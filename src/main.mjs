@@ -87,6 +87,7 @@ import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
+import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -194,9 +195,10 @@ function start(nonblockStage=null,developmentHost=null){
   const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase;
   function requireWorldTransfer(){
     if(developmentHost)throw Error('This Civilization fixture is bound to one world');
+    if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
   }
   let gameplayRecorder=null;
-  let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null;
+  let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
   function loadWorld(seed){
@@ -981,6 +983,7 @@ function start(nonblockStage=null,developmentHost=null){
   // Creative enablement is separate from flying: enabling never lifts the player.
   // A failed physical landing cannot silently turn Creative off midair.
   g2Toggle.addEventListener('change',()=>{
+    if(nativeDimension||crossingBusy){g2Toggle.checked=g2CreativeEnabled;return;}
     if(g2Toggle.checked)g2CreativeEnabled=true;
     else if(g2Active()&&!g2Land()){
       g2CreativeEnabled=true;
@@ -994,7 +997,7 @@ function start(nonblockStage=null,developmentHost=null){
   });
   // Manual UI-owned feature: distinct from the five autonomous world-content lanes.
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
-    onOpen:()=>cancelAllPointers(),canOpen:()=>help.hidden&&!document.hidden&&!graphicsLost,
+    onOpen:()=>cancelAllPointers(),canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
     upperOccupiedAt:(x,z,s)=>upperOccupancy(world,runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
     upperResidentAt:(x,z,s)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
@@ -1256,6 +1259,8 @@ function start(nonblockStage=null,developmentHost=null){
   function mountRelicRuntime(relicWorld,relicSite){
     let oreInFlight=false,oreNeedsRecovery=false,recovery,ownerPromise;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials';
+    let arrivalTerrain=null,destination=null,restoredLocation=false;
+    const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
     const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
@@ -1299,16 +1304,82 @@ function start(nonblockStage=null,developmentHost=null){
     installButton.className='action';
     installButton.hidden=true;
     installButton.textContent='Place Lightning Rod';
-    controls.append(button,craftButton,installButton);
+    const crossButton=document.createElement('button');
+    crossButton.type='button';
+    crossButton.className='action';
+    crossButton.hidden=true;
+    crossButton.textContent='Enter Aetherwilds';
+    controls.append(button,craftButton,installButton,crossButton);
     canvas.parentElement.append(controls);
     const readAnchor=()=>verifyWriter()&&pair?
       observeAetherwildsRodAnchor(relicWorld,pair,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    function currentCrossingPose(){
+      if(!verifyWriter()||!installed||!shrinePlayer()?.onGround)return null;
+      const active=nativeDimension;
+      if(active){
+        if(!active.ready()||!active.contains(player)||!collides(active.world,player.x,player.feet-.05,player.z))return null;
+      }else if(!readAnchor())return null;
+      return {dimension:active?pair.b.dimension:pair.a.dimension,
+        x:Math.floor(player.x),y:Math.floor(player.feet),z:Math.floor(player.z)};
+    }
+    const mainLanding=()=>({dimension:'main',x:pair.a.x-1,y:pair.a.y,z:pair.a.z-1});
+    function inspectCrossingRod(rod){
+      if(!installed)return null;
+      if(rod.dimension===pair.b.dimension)return destination?.inspectRod(rod)??null;
+      const landing=mainLanding(),{x,y,z}=landing;
+      if(!resident(rod.x,rod.y,rod.z)||!resident(x,y,z))return null;
+      const safe=relicWorld.base.aetherwildsGatewayMaterial(relicWorld.get(rod.x,rod.y-1,rod.z))?.symbol==='aw:ancient-rune-masonry'&&
+        relicWorld.get(rod.x,rod.y,rod.z)===BLOCK.AIR&&relicWorld.get(rod.x,rod.y+1,rod.z)===BLOCK.AIR&&
+        !collides(relicWorld,x+.5,y,z+.5)&&collides(relicWorld,x+.5,y-.05,z+.5);
+      return {loaded:true,rod:true,safe,landing};
+    }
+    function ensureDestination(){
+      if(destination?.ready())return destination;
+      destination?.close();
+      if(graphicsLost||gl.isContextLost())throw Error('Aetherwilds renderer is unavailable');
+      destination=stageAetherwildsCrossingView(gl,arrivalTerrain,chunks);
+      return destination;
+    }
+    function ensureMainLanding(){
+      const {x,y,z}=mainLanding();
+      const cx=chunkCoord(x),cz=chunkCoord(z),section=runtimeSectionForY(y);
+      const key=runtimeMeshKey(cx,cz,section);
+      if(!chunks.has(key)){
+        const vertices=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section);
+        const staged=uploadPack2Chunk(vertices,water,section);
+        chunks.set(key,{x:cx,z:cz,section,...staged});
+        pending.delete(key);
+      }
+      if(!inspectCrossingRod(pair.a)?.safe)throw Error('The gateway return landing is unavailable');
+    }
+    function applyCrossingLocation(point){
+      if(!point)return;
+      const active=point.dimension===pair.b.dimension;
+      if(active)nativeDimension=ensureDestination();
+      else{
+        ensureMainLanding();
+        nativeDimension=null;
+        destination?.close();destination=null;
+      }
+      mobSession?.dismount();
+      cancelAllPointers();
+      Object.assign(player,{x:point.x+.5,feet:point.y+.001,z:point.z+.5,
+        vX:0,vY:0,vZ:0,onGround:true,yaw:active?-Math.PI*.75:0,pitch:0});
+      seedLabel.textContent=active?'AETHERWILDS':'WORLD '+world.seed;
+      canvas.dataset.activeDimension=point.dimension;
+    }
+    function nearReturn(){
+      const point=currentCrossingPose();
+      return point?.dimension===pair.b.dimension&&Math.abs(point.x-pair.b.x)+
+        Math.abs(point.y-pair.b.y)+Math.abs(point.z-pair.b.z)<=4;
+    }
     const openRelicOwner=()=>ownerPromise??=import('./world-ascension/aetherwilds-arrival.mjs')
       .then(({createAetherwildsArrival})=>{
-        const {arrival}=createAetherwildsArrival(relicWorld.seed);
-        pair=aetherwildsRodPair(relicSite,arrival);
+        arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
+        pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor}});
+          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,
+            crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod}}});
       }).catch(error=>{
         ownerPromise=null;
         throw error;
@@ -1318,12 +1389,14 @@ function start(nonblockStage=null,developmentHost=null){
       return {ok:false,reason:'ore-recovery-unavailable'};
     });
     const updateControls=()=>{
-      button.hidden=!pedestalReachable;
-      craftButton.hidden=!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
+      button.hidden=Boolean(nativeDimension)||!pedestalReachable;
+      craftButton.hidden=Boolean(nativeDimension)||!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
       craftButton.textContent=craftedStatus==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
-      installButton.hidden=!anchorReachable||craftedStatus!=='crafted'&&craftedStatus!=='installed';
+      installButton.hidden=Boolean(nativeDimension)||!anchorReachable||craftedStatus!=='crafted'&&craftedStatus!=='installed';
       installButton.textContent=installed?'Inspect placed Lightning Rod':'Place Lightning Rod';
-      controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden;
+      crossButton.hidden=!installed||!(nativeDimension?nearReturn():anchorReachable);
+      crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
+      controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden&&crossButton.hidden;
     };
     const syncControls=async()=>{
       const owner=await openRelicOwner();
@@ -1380,9 +1453,20 @@ function start(nonblockStage=null,developmentHost=null){
           message('Gateway ore needs save recovery.');
         }else{
           if(result.receipt&&JSON.parse(result.receipt.outcome).quantity)message('Recovered gateway ore');
-          return syncControls();
+          return syncControls().then(async()=>{
+            if(!installed||restoredLocation||crossingBusy)return;
+            restoredLocation=true;
+            const saved=await (await openRelicOwner()).recoverCrossing();
+            if(!saved.ok){message('The crossing needs save recovery.');return;}
+            const point=JSON.parse(saved.state).crossing?.player;
+            if(point){
+              applyCrossingLocation(point);
+              message(point.dimension===pair.b.dimension?'Returned to your Aetherwilds landing':'Recovered the gateway crossing');
+            }
+          });
         }
-      }).catch(()=>{});
+      }).catch(()=>message('The crossing could not be reopened safely.'));
+      if(nativeDimension){updateControls();return;}
       const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
       if(pedestalReachable===atPedestal&&anchorReachable===atRod)return;
       pedestalReachable=atPedestal;
@@ -1436,14 +1520,44 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
+    crossButton.onclick=async event=>{
+      if(crossingBusy||oreInFlight||oreNeedsRecovery||!currentCrossingPose())return;
+      crossingBusy=true;
+      crossButton.disabled=true;
+      try{
+        if(nativeDimension)ensureMainLanding();
+        else ensureDestination();
+        const result=await (await openRelicOwner()).cross();
+        if(result.ok){
+          applyCrossingLocation(JSON.parse(result.receipt.outcome).destination);
+          message(nativeDimension?'Entered Aetherwilds':'Returned through the gateway');
+          updateControls();
+        }else message('Both rods and their landings must be available.');
+      }catch{
+        message('Crossing interrupted. The last verified landing is preserved.');
+      }finally{
+        if(!nativeDimension){destination?.close();destination=null;}
+        crossingBusy=false;
+        crossButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
     return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
+      restoreGraphics(){if(nativeDimension)nativeDimension=ensureDestination();},
       protects(cell){
         return Boolean(installed&&cell&&aetherwildsRodFootprint(installed).some(point=>point.join(',')===cell.join(',')));
       },
       drawRod(){
         if(!installed||!rodMesh||!resident(installed.a.x,installed.a.y,installed.a.z))return 0;
-        if(!rodBuffer||!gl.isBuffer(rodBuffer))rodBuffer=uploadChunkBuffer(gl,rodMesh);
+        if(!rodBuffer||!gl.isBuffer(rodBuffer)){
+          const now=performance.now();
+          if(!rodRetry.ready('rod',now))return 0;
+          try{
+            rodBuffer=uploadChunkBuffer(gl,rodMesh);
+            rodRetry.success('rod');
+          }catch(error){rodRetry.fail('rod',now,error.message);return 0;}
+        }
         gl.bindBuffer(gl.ARRAY_BUFFER,rodBuffer);
         gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
         gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
@@ -1454,6 +1568,8 @@ function start(nonblockStage=null,developmentHost=null){
       },
       close(){
         controls.remove();
+        destination?.close();
+        nativeDimension=null;
         if(rodBuffer&&!gl.isContextLost()&&gl.isBuffer(rodBuffer))gl.deleteBuffer(rodBuffer);
         void ownerPromise?.then(owner=>owner.close(),()=>{});
       },
@@ -1518,6 +1634,7 @@ function start(nonblockStage=null,developmentHost=null){
   const saveHealth=document.getElementById('saveHealth');
   function save(){return traceMeasure?traceMeasure('saveAndExistingReadback',saveOriginal):saveOriginal();}
   function saveOriginal(){
+    if(nativeDimension){message('Gateway crossing saved');return true;}
     if(storageReadOnly){
       message('SAVE PROTECTION ACTIVE — damaged original world not overwritten');
       saveHealth.textContent='READ ONLY: original damaged save preserved. Import a verified backup or choose another seed.';
@@ -1866,6 +1983,7 @@ function start(nonblockStage=null,developmentHost=null){
     // No world mutation behind settings, during app suspension, or on lost WebGL.
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
+    if(nativeDimension||crossingBusy)return;
     syncRelicRuntime();
     if(relicRuntime&&(relicRuntime.busy||!relicRuntime.verifyWriter()))return;
     if(relicRuntime?.needsRecovery){
@@ -2227,7 +2345,15 @@ function start(nonblockStage=null,developmentHost=null){
   function move(dt){
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
-    if(g2Active()){jumpQueued=false;g2Move(dt);}
+    if(crossingBusy)jumpQueued=false;
+    else if(nativeDimension){
+      const next={...player};
+      stepPlayer(nativeDimension.world,next,{strafe,forward,jump:jumpQueued},dt);
+      jumpQueued=false;
+      if(nativeDimension.contains(next))Object.assign(player,next);
+      else player.vX=player.vY=player.vZ=0;
+    }
+    else if(g2Active()){jumpQueued=false;g2Move(dt);}
     else if(mobSession?.steerMount(strafe,forward,player.yaw,keys.has('ShiftLeft'))){
       // Rider movement belongs to the source creature physics, not a second
       // independent stepPlayer call that would detach the camera on iPhone.
@@ -2257,6 +2383,18 @@ function start(nonblockStage=null,developmentHost=null){
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     syncRelicRuntime();
     relicRuntime?.refresh();
+    if(nativeDimension){
+      if(!document.hidden&&!graphicsLost){
+        if(help.hidden&&!exploration.isOpen())move(dt);
+        const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
+        if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+        canvas.dataset.aetherwildsRenderedVertices=String(nativeDimension.draw(player,width,height,program,
+          {atPos,atColor,atUv,atMat},U));
+        canvas.dataset.playerGrounded=String(player.onGround);
+      }
+      return;
+    }
+    delete canvas.dataset.aetherwildsRenderedVertices;
     if(templeControls){
       updateCourtDiscovery();
       const hidden=!readWillowchoirVisit();
@@ -4073,6 +4211,7 @@ function start(nonblockStage=null,developmentHost=null){
   };
   document.getElementById('switchWorld').onclick=async()=>{
     try{
+      if(nativeDimension||crossingBusy)throw Error('Use the Aetherwilds return rod before switching worlds.');
       const next=worldSeedFromText(seedInput.value);
       if(caveSession&&next===world.seed)
         throw Error('This seed belongs to a cave profile. LOAD CAVE PROFILE or enter a different ordinary world seed.');
@@ -4287,6 +4426,7 @@ function start(nonblockStage=null,developmentHost=null){
       outlineKey='';outlineCount=0;lastTargetText='';
       lastEditMeshKeys=[];lastFrame=performance.now();
       graphicsLost=false;graphicsRestoreCount++;
+      relicRuntime?.restoreGraphics();
       notice.hidden=true;
       message('Graphics restored · rebuilding the nearby world without reloading saves');
       if(!document.hidden)frameDriver.resume();

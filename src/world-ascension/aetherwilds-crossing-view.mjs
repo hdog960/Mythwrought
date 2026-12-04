@@ -1,0 +1,73 @@
+import { forwardVector } from '../camera.mjs';
+import { stageEditedChunkBuffers } from '../gpu-recovery.mjs';
+import { aetherwildsRodVertices } from './aetherwilds-rod.mjs';
+import { admitUpperGpuBatch } from '../world-height-budget.mjs';
+import { physicalBodyRegions, physicalRegionAt } from '../world-height.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
+
+export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
+  const { arrival, world } = terrain;
+  const { batch } = terrain.stageArrival();
+  const key = physicalRegionAt(arrival.rod.x, arrival.rod.y, arrival.rod.z).key;
+  const parent = batch.find(owner => owner.key === key);
+  if (!parent) throw Error('Authored return rod lacks a resident owner');
+  const rodVertices = aetherwildsRodVertices(arrival.rod);
+  const vertices = new Float32Array(parent.vertices.length + rodVertices.length);
+  vertices.set(parent.vertices);
+  vertices.set(rodVertices, parent.vertices.length);
+  parent.vertices = vertices;
+  const budget = admitUpperGpuBatch(mainResidents, batch);
+  const owners = stageEditedChunkBuffers(gl, batch);
+  const keys = new Set(owners.map(owner => owner.key));
+  const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
+  function ready() {
+    return !gl.isContextLost() && owners.every(owner => gl.isBuffer(owner.buffer));
+  }
+  function contains(body) {
+    return physicalBodyRegions(body)?.every(region => keys.has(region.key)) === true;
+  }
+  function inspectRod(rod) {
+    if (!ready() || !keys.has(physicalRegionAt(rod.x, rod.y, rod.z).key) ||
+        !contains({ x: arrival.x, feet: arrival.feet, z: arrival.z })) return null;
+    const safe = world.get(rod.x, rod.y - 1, rod.z) !== BLOCK.AIR &&
+      !collides(world, arrival.x, arrival.feet, arrival.z) && collides(world, arrival.x, arrival.feet - .05, arrival.z);
+    return { loaded: true, rod: true, safe, landing };
+  }
+  function draw(player, width, height, program, attributes, uniforms) {
+    if (!ready()) return 0;
+    const { yaw, pitch } = player;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, width, height);
+    gl.clearColor(.57, .69, .73, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(program);
+    gl.uniform3fv(uniforms.uEye, [player.x, player.feet + 1.55, player.z]);
+    gl.uniform3fv(uniforms.uForward, forwardVector(yaw, pitch));
+    gl.uniform3fv(uniforms.uRight, [-Math.cos(yaw), 0, Math.sin(yaw)]);
+    gl.uniform3fv(uniforms.uUp, [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)]);
+    gl.uniform1f(uniforms.uAspect, width / height);
+    gl.uniform1f(uniforms.uTan, Math.tan(Math.PI / 5));
+    gl.uniform3fv(uniforms.uFog, [.57, .69, .73]);
+    gl.uniform3fv(uniforms.uSkyLight, [1, 1, 1]);
+    gl.uniform1f(uniforms.uArtQuality, 1);
+    gl.uniform1f(uniforms.uVeilreachWorld, 0);
+    gl.uniform1f(uniforms.uCaveHaze, 0);
+    let total = 0;
+    for (const { buffer, count } of owners) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.vertexAttribPointer(attributes.atPos, 3, gl.FLOAT, false, 36, 0);
+      gl.vertexAttribPointer(attributes.atColor, 3, gl.FLOAT, false, 36, 12);
+      gl.vertexAttribPointer(attributes.atUv, 2, gl.FLOAT, false, 36, 24);
+      gl.vertexAttribPointer(attributes.atMat, 1, gl.FLOAT, false, 36, 32);
+      gl.drawArrays(gl.TRIANGLES, 0, count);
+      total += count;
+    }
+    return total;
+  }
+  return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
+    close() {
+      if (!gl.isContextLost()) for (const { buffer } of owners) if (gl.isBuffer(buffer)) gl.deleteBuffer(buffer);
+    },
+  });
+}

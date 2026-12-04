@@ -71,10 +71,11 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
+const aetherwildsCrossing = process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
-const aetherwildsRelic = aetherwildsArrival || aetherwildsOre || process.argv.includes('--aetherwilds-relic');
+const aetherwildsRelic = aetherwildsCrossing || aetherwildsArrival || aetherwildsOre || process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-v42-gateway-native.json', import.meta.url), 'utf8')) : null;
 const deepRoute = deepStair || lowestStair;
@@ -261,6 +262,12 @@ const portableProfile = aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-
   frostfire ? 'frostbound-v7-device-inputs/frostfire-shrine.json' : null;
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
+const crossingFixture = aetherwildsCrossing ? JSON.parse(await readPortable('aetherwilds-paired-rod-browser.json')) : null;
+if (crossingFixture) {
+  const prepared = JSON.parse(imports[basinSeed]);
+  prepared.world = JSON.parse(crossingFixture.worldBytes[0]);
+  imports[basinSeed] = JSON.stringify(prepared);
+}
 if (companion) imports[companion.seed] = await readPortable(companion.portable);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
@@ -295,21 +302,38 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({ viewport: { width: 956, height: 440 }, isMobile: true, hasTouch: true });
-  if (aetherwildsOre) await context.addInitScript(() => {
+  if (aetherwildsOre || aetherwildsCrossing) await context.addInitScript(() => {
     const put = IDBObjectStore.prototype.put;
     IDBObjectStore.prototype.put = function (value, key) {
       const request = put.call(this, value, key);
       if (typeof value !== 'string' || this.name !== 'profiles' ||
-          (!window.rejectGatewayOreCredit && !window.rejectGatewayRod)) return request;
+          (!window.rejectGatewayOreCredit && !window.rejectGatewayRod && !window.rejectAetherwildsCrossing)) return request;
       const claim = JSON.parse(value).receipts?.at(-1)?.claim;
       if (window.rejectGatewayOreCredit && claim?.startsWith('aw:gateway:v2:19:122:-27:146:ore:') ||
-          window.rejectGatewayRod && claim === 'aw:gateway:v2:19:122:-27:146:rod') this.transaction.abort();
+          window.rejectGatewayRod && claim === 'aw:gateway:v2:19:122:-27:146:rod' ||
+          window.rejectAetherwildsCrossing && claim?.startsWith('aw:crossed:')) this.transaction.abort();
       return request;
     };
   });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
+  if (crossingFixture) await page.evaluate(async ({ scope, prefix, canonical }) => {
+    const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+    const { mount } = await new Promise((resolve, reject) => {
+      const request = indexedDB.open(prefix + GAMEPLAY_DB, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore(GAMEPLAY_STORE);
+      request.onsuccess = () => resolve({ mount: request.result });
+      request.onerror = () => reject(request.error);
+    });
+    await new Promise((resolve, reject) => {
+      const transaction = mount.transaction(GAMEPLAY_STORE, 'readwrite', { durability: 'strict' });
+      transaction.objectStore(GAMEPLAY_STORE).add(JSON.stringify(canonical), canonical.scope);
+      transaction.oncomplete = resolve;
+      transaction.onabort = () => reject(transaction.error);
+    });
+    mount.close();
+  }, { scope, prefix: V8_STORAGE_PREFIX, canonical: crossingFixture.canonical });
   await page.evaluate(async ({ scope, profiles, basinSeed, imports }) => {
     const { createMountainV8IsolatedWorld, importMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -466,7 +490,88 @@ try {
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  if (aetherwildsArrival) {
+  if (aetherwildsCrossing) {
+    const startPose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    const readCrossing = () => page.evaluate(async ({ scope, prefix, key }) => {
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(prefix + GAMEPLAY_DB);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const database = request.result, transaction = database.transaction(GAMEPLAY_STORE);
+          const raw = transaction.objectStore(GAMEPLAY_STORE).get(key);
+          transaction.oncomplete = () => { database.close(); resolve(JSON.parse(raw.result)); };
+          transaction.onabort = () => { database.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
+    const waitDimension = dimension => page.waitForFunction(dimension =>
+      document.querySelector('#scene').dataset.activeDimension === dimension, dimension);
+    const expectStatus = text => page.waitForFunction(text => document.querySelector('#status').textContent === text, text);
+    const aimAnchor = () => page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(123.5, -25.3, 145.5));
+    const enter = page.getByRole('button', { name: 'Enter Aetherwilds' });
+    const returns = page.getByRole('button', { name: 'Return through the rod' });
+
+    startPhase('interrupt the crossing commit after its durable main-world reservation');
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await enter.isVisible(), false);
+    await walkApproach({ walkFrom: [122, -26, 138], approach: [122, -26, 144], centered: true });
+    await aimAnchor();
+    await page.evaluate(() => { window.rejectAetherwildsCrossing = true; });
+    await enter.tap();
+    await expectStatus('Crossing interrupted. The last verified landing is preserved.');
+    const pending = await readCrossing();
+    assert.equal(pending.revision, 14);
+    assert.equal(JSON.parse(pending.state).crossing.pending.source.dimension, 'main');
+    assert.equal(Math.floor((await startPose()).z), 144);
+
+    startPhase('recover the original main ward and enter the actual authored landing');
+    await reload(basinSeed, activeGenerator);
+    await waitDimension('main');
+    const cancelled = await readCrossing();
+    assert.equal(cancelled.revision, 15);
+    assert.equal(JSON.parse(cancelled.state).crossing.pending, null);
+    await aimAnchor();
+    await enter.tap();
+    await waitDimension('aetherwilds_v1');
+    await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) === 48960);
+    let arrived = await startPose();
+    assert.ok(Math.abs(arrived.x + 1964.5) < .01 && Math.abs(arrived.z + 2029.5) < .01 && arrived.onGround);
+    await page.locator('#miniMapButton').tap();
+    assert.equal(await page.locator('#explorationOverlay').isVisible(), false);
+    const entered = await readCrossing();
+    assert.equal(entered.revision, 17);
+    assert.deepEqual(JSON.parse(entered.state).crossing.player, { dimension: 'aetherwilds_v1', x: -1965, y: 34, z: -2030 });
+
+    startPhase('walk with normal controls, cold boot in Aetherwilds, and return through the authored rod');
+    await page.locator('#scene').focus();
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(from => {
+        const now = window.__mythwroughtTest.m5ObservedPose();
+        return now.onGround && Math.hypot(now.x - from.x, now.z - from.z) > 1.25;
+      }, arrived);
+    } finally { await page.keyboard.up('w'); }
+    const walked = await startPose();
+    const cold = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(cold.fromServiceWorker());
+    await waitDimension('aetherwilds_v1');
+    await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) === 48960);
+    assert.deepEqual(await readCrossing(), entered);
+    await returns.tap();
+    await waitDimension('main');
+    const returned = await readCrossing();
+    assert.equal(returned.revision, 19);
+    assert.deepEqual(JSON.parse(returned.state).crossing.player, { dimension: 'main', x: 122, y: -26, z: 144 });
+    assert.deepEqual(returned.receipts.slice(0, 13), crossingFixture.canonical.receipts);
+    const back = await startPose();
+    assert.ok(Math.abs(back.x - 122.5) < .01 && Math.abs(back.z - 144.5) < .01);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      pending: pending.receipts.at(-1), aborted: cancelled.receipts.at(-1),
+      arrived, walked, back, returned: returned.receipts.at(-1), canonical: returned, exactColdReplay: true }, null, 2));
+  } else if (aetherwildsArrival) {
     startPhase('native Aetherwilds landing collision and installed offline WebGL render');
     const origin = await saved(basinSeed);
     const terrain = createAetherwildsArrival(19);
