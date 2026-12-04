@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1642593646a46c6af42df3cb1fa7bacd996c1b8d",
+  "head": "8a1a862ed963867a0ffc89e22aa6452f9a7e9e30",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies Mammoth Graveyard and Giant's Stairway in v20",
+  "phase": "CIV qualifies the first two original temperate town residences",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "Mammoth Graveyard reproduces the archived 200 voxels on seed 179. The pinned atlas accepts 195 original voxels at its next viable seed -2026 site and keeps two older Frostfire Shrine ice cells that block the archived route. Giant's Stairway preserves the exact 33 cells and both landings. Three native walks and save deltas reopen. Installed Chromium mines and reopens the seed -2026 Graveyard offline with the historical v19 fixture.",
-  "blocker": "Frozen Leviathan needs its original placement conflicts reconciled. The signed seed-179 site moves from 549 to 540 cells on v19, and seed -28480 selects 535 instead of 536 at its archived origin. Giant's Stairway has native qualification pending its own installed route.",
-  "remaining": "CIV procedural settlements and production admissions, UNI approved catch settlement and commerce, the rest of Frostbound, physical iPhone and creator production approval remain open.",
-  "next": "Advance CIV6 with the original temperate Hearth 009 and 016 on the signed seed-180 town at region [4,0]. Actual terrain accepted both placements and a 61-position native route. Add town-specific placement authority and support north-facing door replay through the existing original materializer and body controller.",
+  "done": "The signed seed-180 town at region [4,0] accepts original Hearth 009 and 016 under its own terrain authority. Both turn-0 houses reopen via original world and construction saves. Native movement verifies 1051 original interior positions, eighteen paired doors and both directions of the 61-position natural connection. The earlier east- and west-facing oasis evidence remains byte-exact.",
+  "blocker": "The first original large Market Square and medium Jeweler both refused the eight sampled areas with their exact terrain and approach limits. Neither advanced to materialization. A dedicated market district search or another verified type remains necessary.",
+  "remaining": "Pave the verified town connection and qualify services, market, population and receipts under CIV6. The target is 12-16 buildings. Wider CIV, UNI, WA, physical iPhone and creator production release are open.",
+  "next": "Extend the road planner to explicit town authority without changing verified village behavior. Replay the original 61-position native connection with limestone paving and preserve both north-facing approaches. Then continue the exact temperate Theater candidate or use the original market receipt in a bounded flatter town district.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-broken-crown.mjs --relics confirms three signed placements, actual earlier shrine conflict and retained ice, original terrain walks, mesh bounds and exact mined edit restore.",
-    "Installed Chromium --mammoth-graveyard imported the portable seed -2026 v20 profile, verified 487 public asset digests, walked and mined the original cell, then cold reopened offline with v19 save bytes. 16 cache/update checks and source manifest v54."
+    "Native node tools/civilization/audit-temperate-town.mjs BUILDER verifies both exact original Hearth versions, qualification denials outside provisional placement, native house/road replay and original base state.",
+    "Existing seed-42 --cohort-service regression report compares byte-for-byte to checkpoint 118. v54 manifest still verifies 489 assets. Syntax and git diff --check."
   ],
   "files": [
-    "src/frostbound/mammoth-graveyard.mjs",
-    "src/frostbound/giants-stairway.mjs",
-    "src/world-ascension/frostbound-landmarks.mjs",
-    "tools/world-ascension/audit-broken-crown.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-relics-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-relics-browser.json"
+    "src/civilization/village-plot.mjs",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-temperate-town.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-native.json"
   ],
   "recovery": [
-    "Pinned Frostbound 9546093f7681f1dafc960318e369d0b9af0b43e2. Stage v54 manifest 1064b2b20495f1ce6cfa2aaefa8f49440f7971a10f95f3f404ecf9ef70f486c6. Mammoth import SHA-256 114dde8d7743a6a216620958667b48f610fdc81138b72a8b91a260774e98ccee.",
-    "Town candidate civ:surface-v1:180:4:0 center [3507,8,460]. Hearth 009 source e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d, pose [3516,9,430]. Hearth 016 source f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7, pose [3555,8,415]. Both turn 0, north-facing. Radius 32, centers site center plus or minus 44 X and -44 Z. Road ends [3528,9,425] and [3573,8,410]."
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Natural town civ:surface-v1:180:4:0. Starter residences [3516,9,430] and [3555,8,415]. Original 61-point road and all exact poses are in civ-temperate-town-native.json.",
+    "Provisional service candidates: Theater r2:theater:temperate:small:02 at 201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b, dimensions [37,14,35], turn 2. Market Square 069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915, Jeweler 91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1. Market and Jeweler each refused 2312 poses across eight settings near the starter district."
   ]
 }
