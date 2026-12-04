@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "23264d6546638ec76298a998d6f6be55c47b2ebe",
+  "head": "04e488d52a821df1b0d58ee4d9b0e6ad00589b2e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension v13 installed Twin-Maw and complete Forgotten Sands discovery catalog",
+  "phase": "CIV bounded source adapter proves the original 15 General Stores versions",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "The installed V13 shell verified all 467 cached public assets. Chromium used stock forward movement through both Twin-Maw Sentinel mouths on seed 42, followed by touch Mine of an original sandstone cell from the second arrival pose. The exact edit and first crest reopened offline along with the exact historical v12 save. Native parent checkpoint covers all 13 original Forgotten Sands discovery families.",
-  "blocker": "Physical iPhone and creator release approvals remain pending. Eager Builder variants need a bounded production source path and the original approved receipt set.",
-  "remaining": "CIV production catalog, settlement, service and world-state admission; UNI active loops, Aetherwilds and remaining World Ascension owner gates; Floating Fix, physical iPhone, creator acceptance and production publication.",
-  "next": "Implement and verify a version-pinned bounded source adapter for the original eager General Stores family. Keep the original catalog query and admission contracts. The effective Builder census shows 619 eager array/object versions in 107 producer groups. The first General Stores group has 15 immutable versions and about 1.48 MB of source bytes.",
+  "done": "A version-pinned build tool extracts each exact original eager layout into one content-addressed file. The original catalog opens all 3,030 identities with no geometry reads, loads the 15 General Stores independently through its existing source port and retains the original two-load cap and duplicate request coalescing. Wrong producer identity, stale version, altered bytes and oversized reads fail closed. The largest General Stores file is 172,000 bytes.",
+  "blocker": "Original production admissions require structural, functional, visual, placement and approval receipts. The adapter supplies exact geometry access for the proved cohort.",
+  "remaining": "Round out the 619 eager versions across 107 groups, then qualify full original evidence and approval for CIV production admission. CIV world generation, living settlements and economy; UNI and broader World Ascension; Floating Fix, physical iPhone and creator release gates remain open.",
+  "next": "Apply the same bounded builder to the remaining effective eager producers in reproducible batches. Verify fixed archive source blobs and article versions without changing the frozen catalog. Preserve exact records for any source that needs a separate historical checkout or adapter.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --twin-maw verified 467 cached public assets, both native passage walks, original touch Mine, exact v13 and v12 offline rereads, 25 ground owners, and 22,192 ms on Linux SwiftShader.",
-    "Native v13 five-site, scoped cache tests and original Forgotten Sands source pins documented in checkpoint 90."
+    "The General Stores archive compiled, reopened 15/15 exact source bytes through the actual original catalog API, and retained all 3,030 identity metadata rows. Checked one read per item, simultaneous cap, duplicate coalescing, and denial for unapproved load/placement, tampering and oversized files.",
+    "Manifest SHA-256 4f0acb79052e7a77ab1a60cc9a4b162ea2702ef299099d919017a7f4786cc175, total source geometry bytes 1,476,541. git diff --check."
   ],
   "files": [
+    "src/civilization/bounded-building-source.mjs",
+    "tools/civilization/build-bounded-builder-source.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/desert-monuments-v13-browser.json",
-    "tests/world-ascension-sands-offline-browser.mjs"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-general-stores-bounded.json"
   ],
   "recovery": [
-    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --twin-maw. Current native reports and exact source commands are in CONTINUATION.md.",
-    "Use the protected original Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b and original src/building-pool/unified/catalog.mjs. Source catalog receipt slots remain structural, functional, visual, placement and approval."
+    "Run node tools/civilization/build-bounded-builder-source.mjs BUILDER_CHECKOUT src/building-pool/roadmap-2a/m1-general-stores.mjs M1_GENERAL_STORES FRESH_OUTPUT_DIRECTORY. Rebuilds exact content-addressed files and does not edit the checkout.",
+    "Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b. Original M1_GENERAL_STORES producer blob b4f54484ea0ec088d262c7bb46f23aaa30b793e1. The original admission contract is in archived src/building-pool/unified/catalog.mjs."
   ]
 }
