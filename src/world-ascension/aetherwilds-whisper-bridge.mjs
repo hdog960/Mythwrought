@@ -10,6 +10,18 @@ export const WHISPER_GATE = Object.freeze({ x: -1726, z: center.z });
 const [entry, exit] = room.entrances.map(point => center.x + point.z);
 const roof = Math.max(...room.cells.map(point => point.y));
 const key = (x, y, z) => [x, y, z].join(',');
+export const WIND_ARCHIVE_GATE = Object.freeze({ x: exit + 1, z: center.z });
+
+function mountRoom(source, site, roofHeight, requireNatural, put) {
+  const authored = new Map(source.cells.map(({ x, y, z, material }) =>
+    [key(site.x + z, site.y + y, site.z - x), material]));
+  for (const point of source.cells) {
+    if (point.y !== 0) continue;
+    const x = site.x + point.z, z = site.z - point.x;
+    requireNatural(x, z, site.y + roofHeight);
+    for (let y = site.y; y <= site.y + roofHeight; y++) put(x, y, z, authored.get(key(x, y, z)) ?? air);
+  }
+}
 
 export function createAetherwildsWhisperBridge(world, gallery) {
   const floor = center.y, arrival = world.arrival();
@@ -22,8 +34,6 @@ export function createAetherwildsWhisperBridge(world, gallery) {
       throw Error('Whisper Bridge far portal must retain its natural seal');
   }
 
-  const authored = new Map(room.cells.map(({ x, y, z, material }) =>
-    [key(center.x + z, floor + y, center.z - x), material]));
   const materials = new Map(), changed = [];
   function put(x, y, z, material) {
     materials.set(key(x, y, z), material);
@@ -33,12 +43,7 @@ export function createAetherwildsWhisperBridge(world, gallery) {
     if (protectedAetherwildsRoomColumn(world, arrival, { biome: room.biome, x, z, floor, top }))
       throw Error('Whisper Bridge conflicts with protected terrain');
   }
-  for (const point of room.cells) {
-    if (point.y !== 0) continue;
-    const x = center.x + point.z, z = center.z - point.x;
-    requireNatural(x, z, floor + roof);
-    for (let y = floor; y <= floor + roof; y++) put(x, y, z, authored.get(key(x, y, z)) ?? air);
-  }
+  mountRoom(room, center, roof, requireNatural, put);
   for (let x = WHISPER_GATE.x + 1; x < entry; x++) {
     for (let z = center.z - 1; z <= center.z + 1; z++) {
       requireNatural(x, z, floor + 4);
@@ -54,6 +59,37 @@ export function createAetherwildsWhisperBridge(world, gallery) {
     nameAt({ x, feet, z, onGround }) {
       return onGround && x >= entry && x <= exit && Math.abs(feet - floor - 1) <= .1 &&
         materials.has(key(Math.floor(x), floor, Math.floor(z))) ? room.name : null;
+    },
+  });
+}
+
+export function createAetherwildsWindArchive(world, bridge) {
+  const source = dungeonRoom13(0, 1);
+  const site = { x: -1658, y: center.y, z: WIND_ARCHIVE_GATE.z };
+  const roof = Math.max(...source.cells.map(point => point.y));
+  const [entrance, end] = source.entrances.map(point => site.x + point.z);
+  if (entrance !== WIND_ARCHIVE_GATE.x) throw Error('Wind Archive entrance separates from the original bridge');
+  for (let dz = -1; dz <= 1; dz++) for (let dy = 1; dy <= 3; dy++) {
+    const y = site.y + dy, z = site.z + dz;
+    if (bridge.cell(entrance - 1, y, z) !== air || world.cell(entrance, y, z) !== world.surface(entrance, z).stone)
+      throw Error('Wind Archive requires the protected Whisper Bridge exit');
+  }
+  const arrival = world.arrival(), materials = new Map(), changed = [];
+  mountRoom(source, site, roof, (x, z, top) => {
+    if (protectedAetherwildsRoomColumn(world, arrival, { biome: source.biome, x, z, floor: site.y, top }))
+      throw Error('Wind Archive conflicts with protected terrain');
+  }, (x, y, z, material) => {
+    materials.set(key(x, y, z), material);
+    changed.push([x, y, z]);
+  });
+  return Object.freeze({ changed,
+    cell(x, y, z) {
+      if (x < entrance || x > end || y < site.y || y > site.y + roof || Math.abs(z - site.z) > 10) return undefined;
+      return materials.get(key(x, y, z));
+    },
+    nameAt({ x, feet, z, onGround }) {
+      return onGround && x >= entrance && x < end + 1 && Math.abs(feet - site.y - 1) <= .1 &&
+        materials.has(key(Math.floor(x), site.y, Math.floor(z))) ? source.name : null;
     },
   });
 }

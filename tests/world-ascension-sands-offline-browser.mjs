@@ -78,6 +78,7 @@ const aetherwildsWindTrial = process.argv.includes('--aetherwilds-wind-trial');
 const aetherwildsCloudGallery = process.argv.includes('--aetherwilds-cloud-gallery');
 const aetherwildsGaleSanctum = process.argv.includes('--aetherwilds-gale-sanctum');
 const aetherwildsWhisperBridge = process.argv.includes('--aetherwilds-whisper-bridge');
+const aetherwildsWindArchive = process.argv.includes('--aetherwilds-wind-archive');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -92,7 +93,7 @@ const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -320,6 +321,10 @@ if (aetherwildsGaleSanctum) {
 if (aetherwildsGpuRecovery || aetherwildsWhisperBridge) {
   const sanctum = JSON.parse(await readPortable('aetherwilds-gale-sanctum-browser.json'));
   crossingFixture.canonical = sanctum.canonical;
+}
+if (aetherwildsWindArchive) {
+  const bridge = JSON.parse(await readPortable('aetherwilds-whisper-bridge-browser.json'));
+  crossingFixture.canonical = bridge.canonical;
 }
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
@@ -605,7 +610,46 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsWhisperBridge) {
+  if (aetherwildsWindArchive) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    startPhase('continue on foot from the original saved Whisper Bridge to its closed east exit');
+    await feedback('Restored your Aetherwilds position');
+    const approach = await walkAetherwilds(Math.PI / 2, 'x', 1, -1667.72);
+    assert.equal(approach.error, 0);
+    await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(-1666.5, -48.6, -2248.5));
+    const gate = page.getByRole('button', { name: 'Open Wind Archive' });
+    await gate.waitFor({ state: 'visible' });
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+
+    startPhase('open the original Wind Archive through the resident bridge exit and walk into the chamber');
+    await gate.tap();
+    await feedback('Wind Archive opened');
+    const opened = await readHarvest(), receipt = opened.receipts.at(-1);
+    assert.equal(opened.revision, crossingFixture.canonical.revision + 1);
+    assert.equal(JSON.parse(receipt.outcome).archive, 'archive-admission');
+    const arrival = await walkAetherwilds(Math.PI / 2, 'x', 1, -1657.75);
+    assert.equal(arrival.error, 0);
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Wind archive');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), position = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, opened.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('reopen the authorized archive and its supported saved pose offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.pose.x, position.x);
+    assert.equal(restored.pose.z, position.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      approach, receipt, arrival, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsWhisperBridge) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     startPhase('reopen the older Gale Sanctum save and reach the closed eastern Cloud Gallery gate');
     await feedback('Restored your Aetherwilds position');

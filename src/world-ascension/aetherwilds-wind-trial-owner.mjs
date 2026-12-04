@@ -1,6 +1,6 @@
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { WIND_BRIDGE, WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_SANCTUM } from './aetherwilds-wind-reliquary.mjs';
+import { WIND_ARCHIVE, WIND_BRIDGE, WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_SANCTUM } from './aetherwilds-wind-reliquary.mjs';
 
 const source = 'aetherwilds:wind-reliquary';
 const initialBells = puzzleStart22(0, 0);
@@ -11,10 +11,13 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
   function validate(record) {
     const sanctum = record && Object.hasOwn(record, 'sanctum');
     const bridge = record && Object.hasOwn(record, 'bridge');
-    if (!exact(record, ['site', 'gate', 'bells', ...(sanctum ? ['sanctum'] : []), ...(bridge ? ['bridge'] : [])]) ||
+    const archive = record && Object.hasOwn(record, 'archive');
+    if (!exact(record, ['site', 'gate', 'bells', ...(sanctum ? ['sanctum'] : []),
+      ...(bridge ? ['bridge'] : []), ...(archive ? ['archive'] : [])]) ||
         record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate ||
         sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true) ||
-        bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate))
+        bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate) ||
+        archive && (!bridge || record.archive !== WIND_ARCHIVE.gate))
       return false;
     const { bells } = record;
     const initialFields = Object.keys(initialBells);
@@ -36,7 +39,10 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         request.attemptId !== String(request.expectedRevision + 1) || request.evidence !== JSON.stringify(target)) return null;
     const prior = state.windReliquary;
     let record;
-    if (target.kind === 'bridge') {
+    if (target.kind === 'archive') {
+      if (prior?.bridge !== WIND_BRIDGE.gate || prior.archive || !trial.prepareArchive(request.expectedRevision)) return null;
+      record = { ...prior, archive: WIND_ARCHIVE.gate };
+    } else if (target.kind === 'bridge') {
       if (prior?.sanctum !== WIND_SANCTUM.gate || prior.bridge || !trial.prepareBridge(request.expectedRevision)) return null;
       record = { ...prior, bridge: WIND_BRIDGE.gate };
     } else if (target.kind === 'gallery') {
