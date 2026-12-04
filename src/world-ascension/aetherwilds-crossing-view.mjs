@@ -29,7 +29,11 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
     return combined;
   }, mainResidents, initialOwners, budget, new Set([key]));
   const { owners, contains } = stream;
-  const actorView = { resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key) };
+  const actorView = {
+    resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key),
+    requestHabitat: (pose, [x, y, z]) =>
+      stream.requestObservation(pose, [[x, y - .05, z], [x, y, z]], performance.now()),
+  };
   let fauna, faunaError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
   let restoredWildlife = null, wildlifePaused = false;
   const skyFog = [.57, .69, .73], caveFog = [.053, .068, .088];
@@ -100,7 +104,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
     requestRefresh: stream.requestRefresh, requestObservation: stream.requestObservation,
     resident: actorView.resident,
     wildlife: () => ({ meadowGlider: null, barkLantern: null, prismHopper: null, sporeSkitter: null,
-      mireWraithling: null, duneHornback: null, ...fauna?.snapshot(),
+      mireWraithling: null, duneHornback: null, petalRunner: null, thornMaw: null, ...fauna?.snapshot(),
       error: faunaError ?? null, ...animalFrame }),
     authorizesDamage: (event, player) => fauna?.authorizesDamage(event, player) === true,
     aimedHostile: (eye, forward) => fauna?.aimedHostile(eye, forward) ?? null,

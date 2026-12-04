@@ -1,3 +1,4 @@
+import { nativeAdmission17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { BOUNDS, createAetherwildsProvider } from '../aetherwilds/provider.mjs';
 import { createComposedWorld } from '../aetherwilds/composed-world.mjs';
 import { CANDIDATE_MATERIALS, createNumericReader, SYMBOLS, VERDANT_PLANTS } from '../aetherwilds/material-port.mjs';
@@ -72,6 +73,23 @@ export function createAetherwildsArrival(seed) {
     for (const cell of added) harvested.add(cell.join(','));
     if (added.length) harvestEpoch++;
     return added;
+  }
+  function admitNativeHabitat(id, point, observation) {
+    const x = Math.floor(point[0]), y = point[1], z = Math.floor(point[2]);
+    const entrance = composed.entrance(Math.floor(x / 256), Math.floor(z / 256));
+    if (Math.max(Math.abs(x - Math.floor(arrival.x)), Math.abs(z - Math.floor(arrival.z))) <= 8 ||
+        entrance && x >= entrance.start - 2 && x <= entrance.end + 5 && Math.abs(z - entrance.z) <= 4) return false;
+    let unchanged = true;
+    const natural = { metadata: composed.metadata, surface: composed.surface,
+      cell(X, Y, Z) {
+        const before = composed.cell(X, Y, Z);
+        if (source.cell(X, Y, Z) !== before || harvested.has(X + ',' + Y + ',' + Z)) unchanged = false;
+        return before;
+      },
+    };
+    const proof = nativeAdmission17(natural, { id, x, y, z, revision: harvestEpoch,
+      observation: { ...observation, revision: harvestEpoch, natural: true, edited: false, reservationClear: true } });
+    return Boolean(proof && unchanged);
   }
   const world = Object.freeze({
     seed,
@@ -157,7 +175,7 @@ export function createAetherwildsArrival(seed) {
   }
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    applyHarvest, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     nearbyLandmark: pose => workplaces?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??
       regionalTrials?.nameAt(pose) ?? sporeTrial?.nameAt(pose) ??
       rootMaze?.nameAt(pose) ?? reliquary?.entranceName(pose) ?? null,

@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
 const aetherwildsSkyStructures = process.argv.includes('--aetherwilds-sky-structures');
 const aetherwildsElevatedSites = process.argv.includes('--aetherwilds-elevated-sites');
 const aetherwildsCatchments = process.argv.includes('--aetherwilds-catchments');
@@ -126,7 +127,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
-  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -463,6 +464,10 @@ if (aetherwildsSkyStructures) {
   const elevated = JSON.parse(await readPortable('aetherwilds-elevated-sites-browser.json'));
   crossingFixture.canonical = elevated.canonical;
 }
+if (aetherwildsVerdantDuo) {
+  const sky = JSON.parse(await readPortable('aetherwilds-sky-structures-browser.json'));
+  crossingFixture.canonical = sky.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -759,7 +764,74 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsSkyStructures) {
+  if (aetherwildsVerdantDuo) {
+    const fauna = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    const position = at => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), at);
+    const admit = async (actor, point) => {
+      await position(point);
+      await page.waitForFunction(actor => {
+        const scene = document.querySelector('#scene'), report = JSON.parse(scene.dataset.aetherwildsWildlife);
+        return report.draws > 0 && report[actor]?.clearance === 'clear' && report[actor]?.modelVertices === 180;
+      }, actor, { timeout: 45000 });
+      return (await fauna())[actor];
+    };
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
+    startPhase('admit and observe the original Petal Runner at its natural Verdant habitat');
+    await position([-1973, 28, -1976]);
+    assert.equal((await fauna()).petalRunner, null);
+    const petal = await admit('petalRunner', [-1973, 31, -1962]);
+    await position([-1973, 28, -1976]);
+    await page.waitForFunction(() => {
+      const report = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      return report.petalRunner?.intent === 'flee-cover' && report.petalRunner.position[0] > -1971.6;
+    });
+    const shelter = (await fauna()).petalRunner;
+    assert.equal(shelter.id, petal.id);
+    assert.equal(shelter.clearance, 'clear');
+
+    startPhase('settle an actual original Thorn Maw ambush through canonical player health');
+    const thorn = await admit('thornMaw', [-2040, 32, -2090]);
+    await position([-2024, 32, -2090]);
+    await page.waitForFunction(() => {
+      const value = Number(document.querySelector('#scene').dataset.mobHealth);
+      return value > 0 && value < 100;
+    }, undefined, { timeout: 45000 });
+    await position([-2040, 32, -2090]);
+    const injured = await readHarvest();
+    const receipt = injured.receipts.find(row => row.request.source === 'health:event' &&
+      JSON.parse(row.request.evidence).source === thorn.id);
+    const damage = JSON.parse(receipt.outcome);
+    assert.equal(damage.healthBefore - damage.healthAfter, 8);
+    assert.equal(damage.kind, 'damage');
+    assert.deepEqual(injured.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state).aetherwildsPosition;
+    assert.equal(state.wildlife.maxEntities, 12);
+    assert.deepEqual(state.wildlife.entities.slice(0, prior.entities.length).map(actor => [actor.id, actor.species]),
+      prior.entities.map(actor => [actor.id, actor.species]));
+    assert.equal(state.wildlife.entities.find(actor => actor.species === petal.species).id, petal.id);
+    assert.equal(state.wildlife.entities.find(actor => actor.species === thorn.species).id, thorn.id);
+    startPhase('cold reopen both original Verdant wildlife identities');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await page.waitForFunction(() => {
+      const wildlife = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      return wildlife?.petalRunner && wildlife?.thornMaw;
+    });
+    const restored = await fauna();
+    assert.equal(restored.petalRunner.id, petal.id);
+    assert.equal(restored.thornMaw.id, thorn.id);
+    assert.equal(restored.error, null);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      petal, shelter, thorn, damage, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsSkyStructures) {
     const sites = [
       { name: 'Sky grain locker', balcony: [-1824, 184, -1639], z: -1635.4 },
       { name: 'Sporewatch lantern', balcony: [-1824, 181, -1448], z: -1443.4 },
