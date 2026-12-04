@@ -23,7 +23,7 @@ export async function openTownService({ builder, inherited, createPlacementContr
 }
 
 export function connectTownService({ terrain, site, source, road, centers, isReserved, planBuildingPlacement,
-  radius = 32, reserveApproaches = false }) {
+  radius = 32, reserveApproaches = false, anchors = road }) {
   const { contract } = source;
   let connections;
   const report = surveyHearthTownPlot(terrain, site, contract, planBuildingPlacement, {
@@ -37,7 +37,7 @@ export function connectTownService({ terrain, site, source, road, centers, isRes
         const end = lane.at(-1);
         const distance = ([x, , z]) => Math.abs(x - end[0]) + Math.abs(z - end[2]);
         let link;
-        for (const point of road.toSorted((a, b) => distance(a) - distance(b)).slice(0, 6)) {
+        for (const point of anchors.toSorted((a, b) => distance(a) - distance(b)).slice(0, 6)) {
           const found = findVillageConnection(terrain, site, point, end,
             (x, z) => isReserved(x, z) || ownReservation(x, z));
           if (found?.forward.ok && found.reverse.ok) {

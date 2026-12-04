@@ -434,7 +434,7 @@ function replayRoadService(world, prepared, service, roadPoses, waterAccess, sta
       expectedNavigation);
     const [firstLink, ...otherLinks] = connections.map(({ route: connection, roadIndex }) => {
       const route = connection.map(([x, feet, z]) => ({ x, feet, z }));
-      const linkedAt = roadPoses[roadIndex];
+      const linkedAt = roadIndex < 0 ? route[0] : roadPoses[roadIndex];
       route[0] = linkedAt;
       const forward = traverseRetainedDescent(targetWorld, route), reverse = traverseRetainedDescent(targetWorld, route.toReversed());
       assert.equal(forward.reached, route.length, JSON.stringify(forward));

@@ -17,12 +17,13 @@ import { connectTownService, openTownService } from './town-service-survey.mjs';
 const [builder, mode, ...flags] = process.argv.slice(2);
 const district = mode === '--district';
 const serviceRequested = flags.includes('--service');
+const secondServiceRequested = flags.includes('--second-service');
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 assert.ok(builder && [undefined, '--bramblebend', '--district'].includes(mode) && (!stageFlag || stagePath) &&
-  (district || flags.length === 0) && new Set(flags).size === flags.length &&
-  flags.every(flag => flag === stageFlag || flag === '--service'),
-  'Pass the pinned Builder checkout with --bramblebend, or --district with optional --service and --stage=PATH.');
+  (district || flags.length === 0) && (!secondServiceRequested || serviceRequested) &&
+  new Set(flags).size === flags.length && flags.every(flag => [stageFlag, '--service', '--second-service'].includes(flag)),
+  'Pass the pinned Builder checkout with --bramblebend, or --district with optional --service, --second-service and --stage=PATH.');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] =
@@ -118,14 +119,20 @@ async function connectDistrict(world, site, first, firstPlot) {
     const reserved = (x, z) => reserveFirst(x, z) || reserveSecond(x, z);
     const services = [];
     const service = serviceRequested ? await surveyDistrictService(world, site, road, reserved, services) : undefined;
+    const secondServices = [];
+    const extendService = secondServiceRequested ? await openSecondDistrictService(site, road, reserved, service, secondServices) : undefined;
     const capture = {};
     const native = stagePath || serviceRequested ? await replayVillageRoad({
-      world, plots: plans, site, route: road, doorCrossing: hearthsDoorCrossing, prepareRoad: prepareTownRoad, reserved, service,
+      world, plots: plans, site, route: road, doorCrossing: hearthsDoorCrossing, prepareRoad: prepareTownRoad, reserved, service, extendService,
       capture: stagePath ? records => Object.assign(capture, records) : undefined,
     }) : await replayVillageCohort({ world, plots: plans, connection: road, doorCrossing: hearthsDoorCrossing });
+    if (secondServiceRequested) assert.ok(native.extension, JSON.stringify(secondServices));
     if (stagePath) await writeFile(stagePath, JSON.stringify(capture) + '\n', { flag: 'wx' });
     return { surveys, ...(serviceRequested ? { services } : {}),
-      ...(stagePath ? { placementSha256: hash(capture.placement), ...(capture.service ? { serviceSha256: hash(capture.service.record) } : {}) } : {}), second: { id, version, origin: candidate.plan.origin, foundationCells: candidate.plan.foundationCells,
+      ...(secondServiceRequested ? { secondServices } : {}),
+      ...(stagePath ? { placementSha256: hash(capture.placement),
+        ...(capture.service ? { serviceSha256: hash(capture.service.record) } : {}),
+        ...(capture.secondService ? { secondServiceSha256: hash(capture.secondService.record) } : {}) } : {}), second: { id, version, origin: candidate.plan.origin, foundationCells: candidate.plan.foundationCells,
       approaches: candidate.approaches }, route: connection.route, replay: native };
   }
   return { surveys };
@@ -147,4 +154,31 @@ async function surveyDistrictService(terrain, site, road, reserved, surveys) {
     surveys.push({ id, version, attempts: result.attempts, refusals: result.refusals });
     if (result.candidate) return result;
   }
+}
+
+async function openSecondDistrictService(site, road, reserved, service, surveys) {
+  assert.ok(service?.candidate, 'The first district service must qualify before its extension');
+  const access = [...road, ...service.connections.flatMap(({ route }) => route)];
+  const byColumn = new Map(access.map(point => [`${point[0]},${point[2]}`, point]));
+  const linkAnchors = [...byColumn.values()];
+  const serviceReservation = hearthPlotReservation(service.candidate);
+  const isReserved = (x, z) => reserved(x, z) || serviceReservation(x, z) || byColumn.has(`${x},${z}`);
+  const anchors = [.1, .4, .7, .94].map(ratio => road[Math.floor((road.length - 1) * ratio)]);
+  const centers = anchors.flatMap(([x, y, z]) => [[x + 32, y, z + 30], [x - 30, y, z - 30]]);
+  const pins = [
+    ['r2:theater:temperate:small:02', '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b'],
+    ['r2:temple:temperate:small:03', '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1'],
+  ];
+  const priorId = service.contract.canonicalId;
+  const sources = await Promise.all(pins.filter(([id]) => id !== priorId)
+    .map(pin => openTownService({ builder, inherited, createPlacementContract }, ...pin)));
+  return terrain => {
+    for (const source of sources) {
+      const result = connectTownService({ terrain, site, source, road, centers, isReserved, planBuildingPlacement,
+        reserveApproaches: true, anchors: linkAnchors });
+      surveys.push({ id: source.contract.canonicalId, attempts: result.attempts, refusals: result.refusals });
+      if (result.candidate) return result;
+    }
+    return null;
+  };
 }

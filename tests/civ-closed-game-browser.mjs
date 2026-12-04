@@ -83,7 +83,8 @@ const villageEvidence = profileEvidence ? JSON.parse(await readFile(resolve(root
   'docs/developer-checkpoints/evidence/2026-12-04', profileEvidence), 'utf8')) : null;
 const placementReceipt = villageEvidence?.startup?.receipt ?? villageEvidence?.durable?.receipt;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
-const districtEvidence = secondTown?.service ? 'civ-v39-second-town-service-native.json' : 'civ-v39-second-town-paved-native.json';
+const districtEvidence = secondTown?.secondService ? 'civ-v39-second-town-four-buildings-native.json' :
+  secondTown?.service ? 'civ-v39-second-town-service-native.json' : 'civ-v39-second-town-paved-native.json';
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', districtEvidence), 'utf8')).surveys.at(-1).district : null;
 if (secondTown) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
@@ -106,12 +107,13 @@ if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record
   '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
-const secondServiceFixture = temperateTown?.secondService ?? null;
+const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? null;
 if (townStages) assert.ok(serviceFixture && secondServiceFixture, 'The current town requires both signed services');
 if (secondServiceFixture) {
   assert.equal(createHash('sha256').update(JSON.stringify(secondServiceFixture.blueprint)).digest('hex'),
-    '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1');
-  assert.equal(createHash('sha256').update(secondServiceFixture.record).digest('hex'), townStages?.secondService.sha256);
+    secondDistrict?.replay.extension?.sourceVersion ?? '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1');
+  assert.equal(createHash('sha256').update(secondServiceFixture.record).digest('hex'),
+    secondDistrict?.secondServiceSha256 ?? townStages?.secondService.sha256);
 }
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
@@ -311,9 +313,10 @@ try {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
         const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
-        const { villagePlacementReceiptReference } = await load('civilization/placement-stage.mjs');
+        const { inspectVillagePlacementStage, villagePlacementReceiptReference, villagePlacementStageExtension } =
+          await load('civilization/placement-stage.mjs');
         const { blueprint, candidate, record: stagedRecord } = followup ? secondServiceFixture : serviceFixture;
-        const { staged, service } = JSON.parse(JSON.parse(stagedRecord).raw);
+        const { service } = villagePlacementStageExtension(stagedRecord);
         if (service !== blueprint.id || candidate.plan.canonicalId !== service) throw Error('Foreign service fixture');
         const placement = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
         const road = { ...placement, source: 'civ:road', attemptId: site + ':road', expectedRevision: 1,
@@ -359,14 +362,15 @@ try {
           return { at, facing, cross, lane: orient([x + .6, y, z + .5], 0)[cross],
             approach: candidate.approaches[index].at(-1) };
         });
-        window.service = { staged, request, road, placement, requests: [...earlier, request] };
+        const recovered = () => inspectVillagePlacementStage(worldStorage, stagedRecord, identity).state === 'staged';
+        window.service = { recovered, request, road, placement, requests: [...earlier, request] };
         return { digest, service, door, approach, entrances,
           ...(service === 'r2:butcher:desert:small:01' ? {
             counterApproach: entrances[1].approach, counterLane: entrances[1].lane,
           } : {}) };
       },
       serviceRecovered() {
-        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.service.staged);
+        return window.service.recovered();
       },
       async commitService() {
         const { request, requests } = window.service;
