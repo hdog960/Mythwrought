@@ -88,6 +88,7 @@ import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwild
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
 import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
+import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -1257,7 +1258,7 @@ function start(nonblockStage=null,developmentHost=null){
     relicRuntime=site?.artifactEligible?mountRelicRuntime(world,site):null;
   }
   function mountRelicRuntime(relicWorld,relicSite){
-    let oreInFlight=false,oreNeedsRecovery=false,recovery,ownerPromise;
+    let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     const rodRetry=new GpuUploadRetry();
@@ -1313,6 +1314,10 @@ function start(nonblockStage=null,developmentHost=null){
     canvas.parentElement.append(controls);
     const readAnchor=()=>verifyWriter()&&pair?
       observeAetherwildsRodAnchor(relicWorld,pair,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    function readPlant(){
+      if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
+      return observeAetherwildsHarvest(arrivalTerrain,shrinePlayer(),eye(),facing(),nativeDimension.resident);
+    }
     function currentCrossingPose(){
       if(!verifyWriter()||!installed||!shrinePlayer()?.onGround)return null;
       const active=nativeDimension;
@@ -1378,7 +1383,7 @@ function start(nonblockStage=null,developmentHost=null){
         arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,
+          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod}}});
       }).catch(error=>{
         ownerPromise=null;
@@ -1405,6 +1410,10 @@ function start(nonblockStage=null,developmentHost=null){
       const state=JSON.parse(saved.state);
       if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
       craftedStatus=privateAetherwildsRodStatus(state);
+      if(state.harvestedFlora?.length){
+        const changedCells=arrivalTerrain.applyHarvest(state.harvestedFlora);
+        nativeDimension?.requestRefresh(changedCells);
+      }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
         rodMesh=aetherwildsRodVertices(installed.a);
@@ -1466,7 +1475,13 @@ function start(nonblockStage=null,developmentHost=null){
           });
         }
       }).catch(()=>message('The crossing could not be reopened safely.'));
-      if(nativeDimension){updateControls();return;}
+      if(nativeDimension){
+        const plant=readPlant();
+        const label=plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':'';
+        if(targetInfo.textContent!==label)targetInfo.textContent=label;
+        updateControls();
+        return;
+      }
       const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
       if(pedestalReachable===atPedestal&&anchorReachable===atRod)return;
       pedestalReachable=atPedestal;
@@ -1520,8 +1535,21 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
+    const gather=async()=>{
+      if(harvestInFlight||!readPlant())return;
+      harvestInFlight=true;
+      try{
+        const result=await (await openRelicOwner()).gather();
+        if(result.ok){
+          const item=JSON.parse(result.receipt.outcome).item;
+          await syncControls();
+          message('Gathered '+aetherwildsItemName(item));
+        }else message('Aim at a reachable natural plant.');
+      }catch{message('The harvest could not be recorded. Try again.');}
+      finally{harvestInFlight=false;}
+    };
     crossButton.onclick=async event=>{
-      if(crossingBusy||oreInFlight||oreNeedsRecovery||!currentCrossingPose())return;
+      if(crossingBusy||oreInFlight||harvestInFlight||oreNeedsRecovery||!currentCrossingPose())return;
       crossingBusy=true;
       crossButton.disabled=true;
       try{
@@ -1542,7 +1570,7 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
-    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
       restoreGraphics(){if(nativeDimension)nativeDimension=ensureDestination();},
       protects(cell){
@@ -1983,7 +2011,11 @@ function start(nonblockStage=null,developmentHost=null){
     // No world mutation behind settings, during app suspension, or on lost WebGL.
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
-    if(nativeDimension||crossingBusy)return;
+    if(crossingBusy)return;
+    if(nativeDimension){
+      if(mode==='mine')void relicRuntime?.gather();
+      return;
+    }
     syncRelicRuntime();
     if(relicRuntime&&(relicRuntime.busy||!relicRuntime.verifyWriter()))return;
     if(relicRuntime?.needsRecovery){

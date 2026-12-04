@@ -4,6 +4,7 @@ import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-grou
 import { BLOCK, collides, raycast } from '../voxel.mjs';
 import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 import { createAetherwildsCrossingOwner } from './aetherwilds-crossing-owner.mjs';
+import { createAetherwildsHarvestOwner } from './aetherwilds-local-harvest.mjs';
 
 const source = 'aetherwilds:gateway-relic';
 const craftSource = 'aetherwilds:lightning-rod';
@@ -72,15 +73,18 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   };
   const ore = oreHost && createPrivateAetherwildsOre({ site, actorId, ...oreHost });
   const crossing = rodHost?.crossing && createAetherwildsCrossingOwner({ pair: rodHost.pair, actorId, ...rodHost.crossing });
+  const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, rodHost.readPlant);
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
   function validate(raw) {
     const state = JSON.parse(raw);
+    const hasInstallation = Object.hasOwn(state, 'rodInstallation');
     const count = state.claimedSite === null ? 0 : state.claimedSite === site.id ? 1 : -1;
     if (count < 0 || !state.inventory ||
-        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation')) + Number(Object.hasOwn(state, 'crossing'))) return false;
+        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation')) + Number(Object.hasOwn(state, 'crossing')) + Number(Object.hasOwn(state, 'harvestedFlora'))) return false;
     if (Object.hasOwn(state, 'ore') && !ore?.validate(state.ore)) return false;
-    const acquired = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}) };
-    const hasInstallation = Object.hasOwn(state, 'rodInstallation');
+    if (Object.hasOwn(state, 'harvestedFlora') && (!hasInstallation || !flora?.validate(state.harvestedFlora))) return false;
+    const acquired = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}),
+      ...(state.harvestedFlora ? flora.counts(state.harvestedFlora) : {}) };
     if (hasInstallation && (!rodHost || JSON.stringify(state.rodInstallation) !== JSON.stringify(rodHost.pair))) return false;
     if (Object.hasOwn(state, 'crossing') && (!hasInstallation || !crossing?.validate(state.crossing))) return false;
     const expected = state.inventory[output] === 1 || hasInstallation ? craftInventory(acquired) : acquired;
@@ -95,6 +99,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       const state = JSON.parse(raw);
       if (ore?.handles(request.source)) return ore.plan(request, state);
       if (crossing?.handles(request.source)) return crossing.plan(request, state);
+      if (flora?.handles(request.source)) return flora.plan(request, state);
       if (request.source === installSource) {
         if (!matchesInstallation(request) || state.ore?.pending || privateAetherwildsRodStatus(state) !== 'crafted') return null;
         return { claim: installationClaim, state: JSON.stringify({ ...state,
@@ -119,6 +124,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     commitGuard(prior, _next, request) {
       if (!request) return false;
       if (ore?.handles(request.source)) return Boolean(ore.plan(request, JSON.parse(JSON.parse(prior).state)));
+      if (flora?.handles(request.source)) return Boolean(flora.matches(request));
       if (crossing?.handles(request.source)) return crossing.verifiesPrior(prior, request) &&
         Boolean(crossing.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (request.source === installSource) return Boolean(matchesInstallation(request));
@@ -159,6 +165,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       cross: () => crossing.use(owner),
       recoverCrossing: () => crossing.recover(owner),
     } : {}),
+    ...(flora ? { gather: () => flora.gather(owner) } : {}),
     claim: () => settlePedestal(source, site.id, true),
     craftRod: () => settlePedestal(craftSource, rodClaim, false),
     async installRod() {

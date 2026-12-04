@@ -71,8 +71,9 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
+const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsCrossing = aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
+const aetherwildsCrossing = aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -491,7 +492,69 @@ try {
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  if (aetherwildsStream) {
+  if (aetherwildsHarvest) {
+    startPhase('gather a naturally generated original Rosebell through stock Mine');
+    const hint = page.locator('#targetInfo');
+    const aimRosebell = () => page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(-1965.5, 34.67, -2025.5));
+    const waitAetherwilds = () => page.waitForFunction(() =>
+      document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1' &&
+      Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) > 0);
+    const readHarvest = () => page.evaluate(async ({ scope, prefix, key }) => {
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      return new Promise((resolve, reject) => {
+        const open = indexedDB.open(prefix + GAMEPLAY_DB);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+          const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+          transaction.oncomplete = () => { db.close(); resolve(JSON.parse(request.result)); };
+          transaction.onabort = () => { db.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
+    const readStream = () => page.locator('#scene').evaluate(scene => ({ count: Number(scene.dataset.aetherwildsRenderedVertices),
+      ...JSON.parse(scene.dataset.aetherwildsOwners) }));
+    await reload(basinSeed, activeGenerator);
+    await walkApproach({ walkFrom: [122, -26, 138], approach: [122, -26, 144], centered: true });
+    await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(123.5, -25.3, 145.5));
+    await page.getByRole('button', { name: 'Enter Aetherwilds' }).tap();
+    await waitAetherwilds();
+    await aimRosebell();
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Rosebell · Gather with Mine');
+    const before = await readStream();
+    await page.locator('#dig').tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Gathered Rosebell Petal');
+    await page.waitForFunction(() => JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners).refreshed === 1);
+    const after = await readStream();
+    assert.equal(after.owners, before.owners);
+    assert.ok(after.count < before.count);
+    const state = await readHarvest();
+    const expected = { cell: [-1966, 34, -2026], plant: 'aw:rosebell', item: 'rosebell-petal' };
+    assert.deepEqual(JSON.parse(state.state).harvestedFlora, [expected]);
+    assert.equal(JSON.parse(state.state).inventory['rosebell-petal'], 1);
+    assert.deepEqual(JSON.parse(state.receipts.at(-1).outcome), { ...expected, quantity: 1 });
+    assert.equal(state.revision, 16);
+    await aimRosebell();
+    assert.doesNotMatch(await hint.textContent(), /Rosebell/);
+    await page.locator('#dig').tap();
+    assert.deepEqual(await readHarvest(), state);
+
+    startPhase('cold offline restore retains the harvested cell, the petal and the original owners');
+    const cold = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(cold.fromServiceWorker());
+    await waitAetherwilds();
+    await aimRosebell();
+    assert.doesNotMatch(await hint.textContent(), /Rosebell/);
+    const reopened = await readStream();
+    assert.equal(reopened.count, after.count);
+    assert.equal(reopened.refreshed, 0);
+    assert.deepEqual(await readHarvest(), state);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      receipt: state.receipts.at(-1), canonical: state, before, after, reopened,
+      exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsStream) {
     startPhase('walk past the original Aetherwilds arrival meshes with native streaming');
     const getPose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
     const getStream = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsOwners));

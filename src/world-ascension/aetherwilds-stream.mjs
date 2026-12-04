@@ -1,6 +1,6 @@
 import { GpuUploadRetry, stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { admitUpperGpuBatch, UPPER_GPU_OWNERS } from '../world-height-budget.mjs';
-import { physicalBodyRegions } from '../world-height.mjs';
+import { physicalBodyRegions, physicalRegionAt } from '../world-height.mjs';
 
 const empty = new Float32Array();
 const maxRecords = 12;
@@ -9,14 +9,16 @@ function residentHandle({ key, cx, cz, section, buffer, count, waterCount }) {
   return { key, cx, cz, section, buffer, count, waterCount };
 }
 
-export function createAetherwildsStream(gl, terrain, mainResidents, initial, initialBudget, pinned) {
+export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, initialBudget, pinned) {
   const owners = new Map(initial.map(owner => [owner.key, residentHandle(owner)]));
   const retry = new GpuUploadRetry();
-  let loaded = 0, retired = 0, peakStagedBytes = initialBudget.staged;
+  const dirty = new Set();
+  let loaded = 0, retired = 0, refreshed = 0, peakStagedBytes = initialBudget.staged;
 
   function contains(body) {
     return physicalBodyRegions(body)?.every(region => owners.has(region.key)) === true;
   }
+  const combined = () => new Map([...mainResidents, ...Array.from(owners.values(), owner => ['aw:' + owner.key, owner])]);
   function admit(current, next, now) {
     const motion = physicalBodyRegions(next);
     const feetNow = physicalBodyRegions(current);
@@ -24,14 +26,14 @@ export function createAetherwildsStream(gl, terrain, mainResidents, initial, ini
     const desired = motion.find(region => !owners.has(region.key));
     if (!desired || !retry.ready(desired.key, now)) return false;
     const occupied = new Set([...feetNow, ...motion].map(region => region.key));
-    const plan = new Map([...mainResidents, ...Array.from(owners.values(), owner => ['aw:' + owner.key, owner])]);
+    const plan = combined();
     const section = desired.kind === 'upper' ? desired.section + 1 : desired.section;
     const distance = owner => Math.abs(owner.cx - desired.cx) + Math.abs(owner.cz - desired.cz) +
       Math.abs(owner.section - section);
     try {
       // One new source mesh per frame. An authenticated empty owner still
       // admits the swept body, without occupying a nonempty GPU slot.
-      const vertices = terrain.meshChunk(desired.cx, desired.cz, section);
+      const vertices = meshChunk(desired.cx, desired.cz, section, desired.key);
       const item = { key: desired.key, section, cx: desired.cx, cz: desired.cz, vertices, water: empty };
       const retiring = [];
       const choices = [...owners.values()].filter(owner => !pinned.has(owner.key) && !occupied.has(owner.key))
@@ -50,6 +52,7 @@ export function createAetherwildsStream(gl, terrain, mainResidents, initial, ini
       const [uploaded] = stageEditedChunkBuffers(gl, [item]);
       for (const owner of retiring) {
         owners.delete(owner.key);
+        dirty.delete(owner.key);
         if (owner.buffer) gl.deleteBuffer(owner.buffer);
       }
       owners.set(item.key, residentHandle(uploaded));
@@ -71,11 +74,35 @@ export function createAetherwildsStream(gl, terrain, mainResidents, initial, ini
     }
     return true;
   }
+  function requestRefresh(cells) {
+    for (const cell of cells) {
+      const key = physicalRegionAt(...cell)?.key;
+      if (owners.has(key)) dirty.add(key);
+    }
+  }
+  function refresh(now) {
+    const key = dirty.values().next().value;
+    if (!key || !retry.ready(key, now)) return;
+    const owner = owners.get(key);
+    if (!owner) { dirty.delete(key); return; }
+    try {
+      const vertices = meshChunk(owner.cx, owner.cz, owner.section, key);
+      const item = { key, cx: owner.cx, cz: owner.cz, section: owner.section, vertices, water: empty };
+      const budget = admitUpperGpuBatch(combined(), [{ ...item, key: 'aw:' + key }]);
+      const [replacement] = stageEditedChunkBuffers(gl, [item]);
+      owners.set(key, residentHandle(replacement));
+      if (owner.buffer) gl.deleteBuffer(owner.buffer);
+      dirty.delete(key);
+      refreshed++;
+      peakStagedBytes = Math.max(peakStagedBytes, budget.staged);
+      retry.success(key);
+    } catch (error) { retry.fail(key, now, error.message); }
+  }
   function stats() {
     const resident = [...owners.values()];
     return { owners: resident.length, nonempty: resident.filter(owner => owner.count > 0).length,
       bytes: resident.reduce((total, owner) => total + ownerBytes(owner), 0),
-      peakStagedBytes, loaded, retired, keys: [...owners.keys()] };
+      peakStagedBytes, loaded, retired, refreshed, keys: [...owners.keys()] };
   }
-  return Object.freeze({ contains, approach, owners, stats });
+  return Object.freeze({ contains, approach, owners, stats, requestRefresh, refresh });
 }

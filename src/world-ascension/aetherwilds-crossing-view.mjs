@@ -19,7 +19,14 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
   parent.vertices = vertices;
   const budget = admitUpperGpuBatch(mainResidents, batch);
   const initialOwners = stageEditedChunkBuffers(gl, batch);
-  const stream = createAetherwildsStream(gl, terrain, mainResidents, initialOwners, budget, new Set([key]));
+  const stream = createAetherwildsStream(gl, (cx, cz, section, ownerKey) => {
+    const output = terrain.meshChunk(cx, cz, section);
+    if (ownerKey !== key) return output;
+    const combined = new Float32Array(output.length + rodVertices.length);
+    combined.set(output);
+    combined.set(rodVertices, output.length);
+    return combined;
+  }, mainResidents, initialOwners, budget, new Set([key]));
   const { owners, contains } = stream;
   const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
   function ready() {
@@ -34,6 +41,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
   }
   function draw(player, width, height, program, attributes, uniforms) {
     if (!ready()) return 0;
+    stream.refresh(performance.now());
     const { yaw, pitch } = player;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, width, height);
@@ -66,7 +74,8 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     return total;
   }
   return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
-    approach: stream.approach, stats: stream.stats,
+    approach: stream.approach, stats: stream.stats, requestRefresh: stream.requestRefresh,
+    resident(x, y, z) { return owners.has(physicalRegionAt(x, y, z)?.key); },
     close() {
       if (!gl.isContextLost()) for (const { buffer } of owners.values()) if (buffer && gl.isBuffer(buffer)) gl.deleteBuffer(buffer);
     },

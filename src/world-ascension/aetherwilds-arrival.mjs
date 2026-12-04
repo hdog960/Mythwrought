@@ -34,9 +34,25 @@ export function createAetherwildsArrival(seed) {
   const reader = createNumericReader(composed, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
   const rendered = new Map();
+  const harvested = new Set();
+  let harvestEpoch = 0;
 
   function getVisual(x, y, z) {
-    return y < BOUNDS.minY || y > BOUNDS.maxY ? BLOCK.AIR : reader.get(x, y, z);
+    return y < BOUNDS.minY || y > BOUNDS.maxY || (harvested.size && harvested.has(x + ',' + y + ',' + z)) ?
+      BLOCK.AIR : reader.get(x, y, z);
+  }
+  function applyHarvest(records) {
+    const added = [];
+    for (const { cell, plant } of records) {
+      const key = cell.join(',');
+      if (harvested.has(key)) continue;
+      const material = byId.get(reader.get(...cell));
+      if (material?.id !== plant || material.solid) throw Error('Saved harvest does not match the original flora');
+      added.push(cell);
+    }
+    for (const cell of added) harvested.add(cell.join(','));
+    if (added.length) harvestEpoch++;
+    return added;
   }
   const world = Object.freeze({
     seed,
@@ -114,5 +130,6 @@ export function createAetherwildsArrival(seed) {
   }
 
   return Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
+    applyHarvest, harvestRevision: () => harvestEpoch,
     metadata: reader.metadata });
 }
