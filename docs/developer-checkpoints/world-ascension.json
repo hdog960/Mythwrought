@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f8e24168027cb3c63c07a8d25738f98b1db719b2",
+  "head": "d46716d43eca1c7f6e84f938e4882a2e5f0f43af",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "A copied ordinary v39 roster recovers and reopens through canonical UNI",
+  "phase": "The regular v39 game acquires the existing per-slot creature writer lock",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The closed Chromium host copies the exact ordinary v39 roster and previous-good backup under the existing scoped roster lock. After simulating corruption in the copy, the rehearsal verifies and explicitly restores the previous-good bytes, then adopts them through the original UNI owner. Both original sidecars and the physical settlement remain exact, and contending writers for the ordinary roster and private world are refused.",
-  "blocker": "The verified recovery and adoption are still a closed development rehearsal. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Attach scoped writer exclusion to the real development host for current saves. Continue eligible UNI, Civilization, World Ascension and integrated Alpha work.",
-  "next": "Attach the existing native roster lock to current-profile gameplay startup and world transitions. Keep retired projections and historical save policies intact, and prove two ordinary game tabs on the same v39 slot cannot both publish a roster.",
+  "done": "Regular current-profile startup and world changes now acquire the native creature writer lease. In Chromium two regular game tabs shared one v39 slot and only one could open the roster. Switching the first tab to another seed released its prior slot and the second reopened the exact roster and its actor. Both seeds then remained independently writable.",
+  "blocker": "Older live clients that bypass the roster lock need a verified handoff. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Qualify an ordinary-current-save UNI canonical handoff under a trusted realm-scoped aggregate. Continue the remaining Civilization, UNI, World Ascension and integrated Alpha gates.",
+  "next": "Prepare the ordinary v39 realm-scoped UNI roster handoff under the now-integrated writer lock. Preserve source and previous-good roster bytes and prove a scoped canonical cold reopen before changing gameplay admission.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium passed tests/civ-closed-game-browser.mjs --copied-ordinary-roster with the existing authenticated v39 --durable storage fixture. Exact canonical SHA-256 matches the original previous-good copy after cold reopening.",
-    "Focused syntax and diff checks passed."
+    "tests/ordinary-v39-mob-writer-browser.mjs passed with real Web Locks, normal game startup and the GO world switch.",
+    "The regenerated stage manifest verifies 521 assets. All 16 focused update and atomic offline cache tests passed."
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-ordinary-roster-copy.json"
+    "src/main.mjs",
+    "sw-m5.js",
+    "tests/ordinary-v39-mob-writer-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-main-mob-writer.json"
   ],
   "recovery": [
-    "Generate the durable v39 fixture with audit-village-cohort.mjs BUILDER_CHECKOUT --durable UNI_CHECKOUT --current-profile and a fresh Node Web Storage file. Candidate 20261204-world-ascension-middle-stair-rc3."
+    "Candidate 20261204-world-ascension-middle-stair-rc4, stage v79, seeds 180 and -743. The lock is scoped to the actual native roster key, while the private projection still holds its existing host lease."
   ]
 }
