@@ -11,14 +11,27 @@ export const privateWillowchoirPlacement = Object.freeze({
   point: Object.freeze([-1957, 10, -1162]),
 });
 
-export function openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease }) {
-  const world = getWorld();
-  const { scope, canonicalId, sourceVersion, point, digest } = privateWillowchoirPlacement;
+export const privateWillowchoirCourt = Object.freeze({
+  id: 'civ:willowchoir-choir-court',
+  point: Object.freeze([-1966, 10, -1162]),
+});
+
+export function openPrivateWillowchoirAltar(ports) {
+  return openWillowchoirVisit(ports, privateWillowchoirPlacement.point);
+}
+
+export function openPrivateWillowchoirCourt(ports) {
+  return openWillowchoirVisit(ports, privateWillowchoirCourt.point, privateWillowchoirCourt.id);
+}
+
+function openWillowchoirVisit({ getWorld, readPlayer, verifyLease }, point, landmark) {
+  const { scope, canonicalId, sourceVersion, digest } = privateWillowchoirPlacement;
   const pose = readPlayer();
   if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2] ||
       Math.abs(pose.feet - point[1]) > .025) return null;
+  const world = getWorld();
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator ||
       verifyLease() !== true) return null;
   return observeGroundedService({ getWorld, readPlayer, isCurrent: verifyLease, point, floor: BLOCK.WOOD,
-    source: { canonicalId, sourceVersion, placementDigest: digest } });
+    source: { canonicalId, sourceVersion, placementDigest: digest, ...(landmark ? { landmark } : {}) } });
 }

@@ -1141,21 +1141,38 @@ function start(nonblockStage=null,developmentHost=null){
     if(access)redwashCounter=candidate;
     return access;
   }
-  let willowchoirAltar=null;
+  let willowchoirAltar=null,willowchoirCourt=null;
+  const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
   function readWillowchoirVisit(){
     if(willowchoirAltar)return willowchoirAltar.read();
-    const candidate=developmentHost?.connectWillowchoir?.(()=>world,()=>
-      storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player);
+    const candidate=developmentHost?.connectWillowchoir?.(()=>world,shrinePlayer);
     const visit=candidate?.read()??null;
     if(visit)willowchoirAltar=candidate;
     return visit;
   }
+  function readWillowchoirCourt(){
+    if(willowchoirCourt)return willowchoirCourt.read();
+    const candidate=developmentHost?.connectWillowchoirCourt?.(()=>world,shrinePlayer);
+    const visit=candidate?.read()??null;
+    if(visit)willowchoirCourt=candidate;
+    return visit;
+  }
   let templeOwnerPromise=null;
   function openTempleDiscovery(){
-    return templeOwnerPromise??=(developmentHost.connectTempleDiscovery(readWillowchoirVisit).catch(error=>{
+    return templeOwnerPromise??=(developmentHost.connectTempleDiscovery(readWillowchoirVisit,readWillowchoirCourt).catch(error=>{
       templeOwnerPromise=null;
       throw error;
     }));
+  }
+  let courtPresent=false;
+  function updateCourtDiscovery(){
+    const atCourt=Boolean(readWillowchoirCourt());
+    if(atCourt&&!courtPresent)void openTempleDiscovery().then(owner=>owner.discoverCourt()).then(result=>{
+      if(!result.ok)return;
+      if(result.credited&&!result.replayed)message('Choir court discovered · '+result.credited+' devotion');
+      else message('Choir court recorded');
+    }).catch(()=>message('Choir court discovery could not be recorded. Return to try again.'));
+    courtPresent=atCourt;
   }
   let templeControls=null,refreshTempleControls=null;
   if(developmentHost?.connectTempleDiscovery){
@@ -1997,6 +2014,7 @@ function start(nonblockStage=null,developmentHost=null){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     if(templeControls){
+      updateCourtDiscovery();
       const hidden=!readWillowchoirVisit();
       if(templeControls.hidden!==hidden){
         templeControls.hidden=hidden;
@@ -4298,6 +4316,7 @@ function start(nonblockStage=null,developmentHost=null){
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
         developmentHost?.connectTempleDiscovery?{
           willowchoirVisit:readWillowchoirVisit,
+          willowchoirCourt:readWillowchoirCourt,
           openTempleDiscovery
         }:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('production-funding-fixture')&&

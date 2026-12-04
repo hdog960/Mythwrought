@@ -6,6 +6,7 @@ import { privateWillowchoirPlacement } from '../civilization/willowchoir-altar.m
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor as actorId } from './private-inventory-ports.mjs';
 import { createPrivateTempleAffiliation } from './private-temple-affiliation.mjs';
+import { createPrivateTempleLandmark, validPrivateCourtProgress } from './private-temple-landmark.mjs';
 
 const source = 'divinity-discovery';
 const claim = 'civ:willowchoir-altar-visit';
@@ -16,7 +17,7 @@ const covenantName = divinity.religions.find(religion => religion.id === covenan
 const mappingRevision = 'fixture:willowchoir:1';
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
-export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, verifyLease }) {
+export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, readCourtVisit = () => null, verifyLease }) {
   const identity = Object.freeze({ ...scope, actorId });
   const placement = privateWillowchoirPlacement;
   const current = () => verifyLease() === true;
@@ -34,9 +35,11 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
   function validateState(raw) {
     const state = JSON.parse(raw), mark = state.willowchoir;
     const hasPending = Object.hasOwn(state, 'divinityPending');
-    return Object.keys(state).length === (hasPending ? 3 : 2) && typeof mark?.known === 'boolean' &&
+    const hasCourt = Object.hasOwn(state, 'willowchoirCourt');
+    return Object.keys(state).length === 2 + Number(hasPending) + Number(hasCourt) && typeof mark?.known === 'boolean' &&
       same(mark, { known: mark.known, revision: Number(mark.known) }) &&
       same(state.divinity, religionSettlement.validate(state.divinity)) && state.divinity.core.scope === religionScope &&
+      (!hasCourt || validPrivateCourtProgress(state.willowchoirCourt, covenant)) &&
       (!hasPending || state.divinityPending === null || religionPendingPlans.validPending(state.divinityPending, { scope: identity }));
   }
   const discovery = {
@@ -61,10 +64,19 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
     willowchoir: { known: false, revision: 0 }, divinityPending: null });
   const affiliation = createPrivateTempleAffiliation({ scope: identity, current, visit, covenant, religionScope,
     validateState, discoveryClaim: claim });
+  const court = createPrivateTempleLandmark({ actorId, current, readCourtVisit, covenant, religionScope });
   const host = { scope, readContext, canInitialize: current, initialState, validateState,
-    plan: (request, raw) => affiliation.handles(request.source) ? affiliation.plan(request, raw) : planSacredDiscovery(request, raw, discovery),
-    commitGuard: (_prior, _next, request) => request !== null &&
-      (affiliation.handles(request.source) ? affiliation.authorize(request) : matchesVisit(request)),
+    plan(request, raw) {
+      if (affiliation.handles(request.source)) return affiliation.plan(request, raw);
+      if (court.handles(request.source)) return court.plan(request, raw);
+      return planSacredDiscovery(request, raw, discovery);
+    },
+    commitGuard(prior, _next, request) {
+      if (!request) return false;
+      if (affiliation.handles(request.source)) return affiliation.authorize(request);
+      if (court.handles(request.source)) return court.authorize(request, JSON.parse(prior).state);
+      return matchesVisit(request);
+    },
   };
   const owner = await openGameplayTransactions({ indexedDB, ...host });
   try {
@@ -73,6 +85,7 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
       throw Error('Temple discovery aggregate is unavailable');
     affiliation.connect(owner, host);
     if (stored.ok && JSON.parse(stored.state).divinityPending) await affiliation.recover();
+    await court.connect(owner);
   } catch (error) {
     owner.close();
     throw error;
@@ -80,7 +93,7 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
   return Object.freeze({
     covenantName,
     changeAffiliation: affiliation.change,
-    recoverAffiliation: affiliation.recover,
+    discoverCourt: court.discover,
     read: owner.read,
     recover: owner.recover,
     close: owner.close,

@@ -13,7 +13,7 @@ import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from '
 import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
-import { openPrivateWillowchoirAltar, privateWillowchoirPlacement } from './willowchoir-altar.mjs';
+import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateWillowchoirPlacement } from './willowchoir-altar.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 
@@ -111,18 +111,19 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           };
         }
       }
-      let connectWillowchoir = null, connectTempleDiscovery = null;
+      let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null;
       const temple = privateWillowchoirPlacement;
       if (slot === temple.scope.seed && generator === temple.scope.generator) {
         const evidence = villagePlacementReceiptReference(temple.scope, temple.digest, 'extension', temple.extension);
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent });
-          connectTempleDiscovery = async readVisit => {
+          connectWillowchoirCourt = (getWorld, readPlayer) => openPrivateWillowchoirCourt({ getWorld, readPlayer, verifyLease: saves.isCurrent });
+          connectTempleDiscovery = async (readVisit, readCourtVisit) => {
             const { openPrivateTempleDiscovery } = await import('../age-of-integration/private-temple-discovery.mjs');
             return openPrivateTempleDiscovery({ indexedDB: databaseFactory, scope: {
               ...scope, generation: 'civ-host-fixture-temple-divinity',
-            }, readVisit, verifyLease: saves.isCurrent });
+            }, readVisit, readCourtVisit, verifyLease: saves.isCurrent });
           };
         }
       }
@@ -157,7 +158,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, connectProductionFunding, connectFishing,
-        connectWillowchoir, connectTempleDiscovery });
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery });
     });
   }
 
@@ -179,6 +180,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
       connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
+      connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });

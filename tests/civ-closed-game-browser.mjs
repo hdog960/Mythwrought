@@ -30,6 +30,8 @@ const templeTouch = process.argv.includes('--temple-touch');
 assert.ok(!templeTouch || templeDiscovery, 'The touch control requires the temple discovery scene');
 const templeAffiliation = process.argv.includes('--temple-affiliation');
 assert.ok(!templeAffiliation || templeTouch, 'Affiliation requires the touch-enabled altar scene');
+const templeDevotion = process.argv.includes('--temple-devotion');
+assert.ok(!templeDevotion || templeAffiliation, 'Devotion requires an active temple affiliation');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -1679,7 +1681,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery, allegiance;
+    let temple, discovery, allegiance, devotion;
     if (firstCityService) {
       const entrances = cityService.builds[0].candidate.plan.entrances;
       const exterior = cityServiceEvidence.replay.buildings[0].exterior;
@@ -1767,7 +1769,7 @@ try {
         assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
       }
       if (templeAffiliation) {
-        async function choose(page, label, feedback) {
+        async function choose(page, label, feedback, expectedDevotion = 0) {
           await page.getByRole('button', { name: label }).tap({ timeout: 20000 });
           await page.waitForFunction(value => document.querySelector('#status').textContent === value,
             feedback, { timeout: 20000 });
@@ -1775,7 +1777,7 @@ try {
           const state = JSON.parse(view.state);
           assert.equal(state.divinityPending, null);
           assert.deepEqual(state.willowchoir, initial.willowchoir);
-          assert.equal(state.divinity.core.records[0].devotion, 0);
+          assert.equal(state.divinity.core.records[0].devotion, expectedDevotion);
           return { view, core: state.divinity.core };
         }
         await armInterruptedWrite(reopened, 'divinity');
@@ -1787,16 +1789,50 @@ try {
         assert.equal(joined.core.active, outcome.covenant);
         assert.equal(joined.core.records[0].joins, 1);
         assert.equal(joined.view.revision, 6);
+        let expectedCold = joined.view, expectedDevotion = 0;
+        if (templeDevotion) {
+          assert.deepEqual(await reopened.evaluate(() => window.templeOwner.discoverCourt()), { ok: false, reason: 'out-of-reach' });
+          const turnPoints = [[-1957, 10, -1163], [-1958, 10, -1163], [-1958, 10, -1164],
+            [-1966, 10, -1164], [-1966, 10, -1162]];
+          for (const at of turnPoints) {
+            await reopened.evaluate(([x, feet, z]) => {
+              window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5);
+            }, at);
+            await reopened.keyboard.down('w');
+            try {
+              await reopened.waitForFunction(([x, feet, z]) => {
+                const pose = window.__mythwroughtTest.m5ObservedPose();
+                return pose.onGround && Math.abs(pose.feet - feet) < .025 &&
+                  Math.hypot(pose.x - x - .5, pose.z - z - .5) < .24;
+              }, at, { timeout: 20000 });
+            } catch (error) {
+              const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+              throw Error('Choir court route stopped before ' + JSON.stringify(at) + ' at ' + JSON.stringify(pose), { cause: error });
+            } finally { await reopened.keyboard.up('w'); }
+          }
+          await reopened.waitForFunction(() => document.querySelector('#status').textContent ===
+            'Choir court discovered · 4 devotion', undefined, { timeout: 20000 });
+          const scored = await reopened.evaluate(() => window.templeOwner.discoverCourt());
+          assert.ok(scored.ok && scored.replayed, JSON.stringify(scored));
+          assert.equal(scored.discovery.revision, 7);
+          assert.equal(scored.receipt.revision, 8);
+          assert.equal(scored.credited, 4);
+          expectedCold = await reopened.evaluate(() => window.templeOwner.read());
+          expectedDevotion = 4;
+          assert.equal(JSON.parse(expectedCold.state).divinity.core.records[0].devotion, expectedDevotion);
+          devotion = { point: turnPoints.at(-1), firstDiscoveryRevision: scored.discovery.revision,
+            awardedRevision: scored.receipt.revision, awarded: expectedDevotion, replayedWithoutDuplicate: true, physicalRoute: turnPoints };
+        }
         await reopened.close();
         reopened = await openApp();
         await expectHost(reopened, 'active');
         await reopened.evaluate(async () => { window.templeOwner = await window.__mythwroughtTest.openTempleDiscovery(); });
-        assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), joined.view);
+        assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), expectedCold);
         await walkToAltar(reopened);
-        const left = await choose(reopened, 'Leave The Wandering Light', 'Left The Wandering Light');
+        const left = await choose(reopened, 'Leave The Wandering Light', 'Left The Wandering Light', expectedDevotion);
         assert.equal(left.core.active, null);
         assert.equal(left.core.records[0].joins, 1);
-        assert.equal(left.view.revision, 9);
+        assert.equal(left.view.revision, templeDevotion ? 11 : 9);
         assert.deepEqual(await reopened.evaluate(request => window.templeOwner.recover(request), newDiscovery.receipt.request),
           { ok: true, replayed: true, receipt: newDiscovery.receipt });
         allegiance = { deniedRevision: denied.view.revision, joinedRevision: joined.view.revision, leftRevision: left.view.revision,
@@ -1819,6 +1855,7 @@ try {
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
       ...(discovery ? { discovery } : {}),
       ...(allegiance ? { allegiance } : {}),
+      ...(devotion ? { devotion: { ...devotion, coldExact: true } } : {}),
       coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 
