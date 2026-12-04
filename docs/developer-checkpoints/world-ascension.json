@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b2928f0b27d3365c61d84a5152582e395f27ab61",
+  "head": "62f3ce578977c6a15a41ff5683974d7ce62adc51",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV and UNI reopen the water-connected Redwash with three strict receipts",
+  "phase": "CIV reopens the six-building seed-42 settlement on its natural oasis road",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The closed Chromium fixture restores the interrupted seed-42 two-house save, applies 58 original paved cells and the exact Redwash service, and waits for the strict original GI2 receipts at revisions 1, 2 and 3. Cold Chromium walk reaches the approved placement counter [2047,15,-387] with the exact original floor and source revision. All receipts, service save bytes and natural water reopen. Stage v53 has 487 source assets.",
-  "blocker": "The live counter proves access. Merchant stock and purchase still require the original supply and transaction authority. The initial Sunshale and Emberwell placements for the next extension have viable provisional paths.",
-  "remaining": "Extend the seed-42 settlement, keep its native oasis route, and qualify population and original resource commerce under their owners. Wider CIV approvals, UNI catch settlement, further WA landmarks, physical iPhone and creator production authorization are open.",
-  "next": "Extend seed 42 from the exact verified Redwash image. The original Sunshale temple fits [2099,11,-392] turn 1, while Hearth 012 fits [2072,7,-435] turn 3; both were found by a protected native search. Find a different viable original sixth residence or targeted district for Hearth 011 and mount the exact three-building extension without cutting the oasis or earlier routes.",
+  "done": "The exact original Sunshale temple and Hearth 012/011 bring the verified seed-42 cohort to six buildings. Four new links measured 107, 110, 11 and 98 native positions and replay both ways. All prior saves, natural water and water approach survive native reopening. Chromium waits for receipt 4, enters Sunshale through stock movement, reopens every receipt and walks to the exact Redwash counter. Source revision change revokes that live counter. The original seed-180 native extension also passes.",
+  "blocker": "The provisional site qualifies a durable six-building native route. Existing source catalog production, citizen population and commerce approvals remain separate.",
+  "remaining": "CIV automatic settlement generation/admissions and citizens, merchant stock, original Harvest catch settlement, other Frostbound landmarks, physical iPhone and creator approval are open.",
+  "next": "Resume Frostbound with Mammoth Graveyard. Native atlas v7 selects seed 179 tile [-8,5] exactly at [-981,10,683] after probe 119. On seed -2026 tile [-12,1], use original survey behavior to retain the two existing v7 blue ice cells [-1472,9,147] and [-1472,10,143] that obstruct the archived first route. The current native survey advances to [-1475,8,156] at probe 112 with 195 original material voxels and a walkable passage.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium tests/civ-closed-game-browser.mjs --oasis-village=STAGES verifies interrupted base recovery, earlier receipt preservation, actual locked service mount, exact cold counter tuple and water.",
-    "Native --cohort-service --stage regenerates the exact original sources and stage digests. Sixteen app-update/atomic-cache checks, stage v53 and git diff --check."
+    "Native audit-village-extension.mjs --oasis-stage produced 6 buildings, 4 native two-way links, exact 49-cell oasis digest and 7776-byte affected upper owner. Seed-180 --replay also passed.",
+    "Chromium --oasis-village=STAGES --village-extension=EXTENSION --redwash-counter verified strict receipt sequence [1,2,3,4], native Sunshale and Redwash walks, cold save and water, and revoked counter after a reverted edit. Runtime is unchanged from v53."
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "src/civilization/redwash-counter.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-village-oasis.mjs",
+    "tools/civilization/audit-village-extension.mjs",
     "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-redwash-browser.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-six-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-six-browser.json"
   ],
   "recovery": [
-    "Recreate via node tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT SEED180_EXTENSION --cohort-service --stage=PATH. Bundle SHA-256 c95d237f5463699f005ce2ba1004a2e3f7298855510d7739687028c5b3cea4d0. Seed-42 house witness 333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6, service witness 33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2.",
-    "The new extension's candidate centers were [2046,13,-453], [2077,12,-407], [2024,12,-514], [1973,8,-446], [2066,13,-485], [2008,10,-368], [2093,12,-366], [1973,9,-392]. Sunshale entrance links have lengths 107 and 110. Hearth 012 joins the original service link at [2057,9,-413] on 11 positions. Hearth 011 exhausted those eight centers at the signed 32-block radius."
+    "Recreate seed-42 bundle from checkpoint 119, then node tools/civilization/audit-village-extension.mjs BUILDER --oasis-stage STAGES EXTENSION. Outer bundle SHA-256 82dbf81e39b4fe1147edc7e8488bbdc0a8fb175d34b0a8e88ddae159938fa1f1 and inner V4 witness e13c758c9828fcb7f98e2c7489c87fe13195f9b3da2bc09d409f5f5737f1253a.",
+    "For Mammoth use pinned Frostbound 9546093f7681f1dafc960318e369d0b9af0b43e2, original s6-mammoth-graveyard.mjs and s9 atlas v7. The earlier two blocked passage voxels are air on v1-v6 and blue ice on v7-v19. Preserve those voxels and the v19 Falls, Gateway, and Broken Crown when mounting the new profile."
   ]
 }
