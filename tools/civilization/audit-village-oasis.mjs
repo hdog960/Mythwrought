@@ -10,11 +10,13 @@ import { WORLD_ASCENSION_PEAKS_GENERATOR as generator } from '../../src/environm
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { privateRedwashPlacement } from '../../src/civilization/redwash-counter.mjs';
+import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey.mjs';
-import { replayVillageOasis, surveySavedVillageOases } from './village-plot-replay.mjs';
+import { replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
-const [builder, extensionPath, ...extra] = process.argv.slice(2);
-assert.ok(builder && extensionPath && !extra.length, 'Pass the detached Builder checkout and exact six-building fixture');
+const [builder, extensionPath, mode, ...extra] = process.argv.slice(2);
+assert.ok(builder && extensionPath && (mode === undefined || mode === '--cohort') && !extra.length,
+  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
 const canonicalId = 'r1:house:desert:small:015', sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
@@ -35,13 +37,20 @@ const [{ openUnifiedBuildingCatalog }, { createPlacementContract, planBuildingPl
   load('unified/catalog.mjs'), load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs'),
 ]);
 const catalog = await openUnifiedBuildingCatalog({ readJson: json });
-const { blueprint, fixture } = await catalog.inspectPlacementSource(canonicalId, sourceVersion);
-assert.equal(hash(JSON.stringify(blueprint)), sourceVersion);
-assert.equal(fixture.qualification, 'provisional');
-assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'village', version: sourceVersion }), null);
-assert.equal(hash(await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence))),
-  fixture.testedSite.evidenceSha256);
-const contract = createPlacementContract(fixture.placement);
+async function readHouse(id, version) {
+  const { blueprint, fixture } = await catalog.inspectPlacementSource(id, version);
+  assert.equal(hash(JSON.stringify(blueprint)), version);
+  assert.equal(fixture.qualification, 'provisional');
+  assert.equal(await catalog.loadBlueprint(id, { settlement: 'village', version }), null);
+  assert.equal(hash(await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence))),
+    fixture.testedSite.evidenceSha256);
+  return { contract: createPlacementContract(fixture.placement), overlay: buildHearthsDoorSuccessor(blueprint) };
+}
+const { contract, overlay } = await readHouse(canonicalId, sourceVersion);
+const stableApproach = ({ approaches: [lane] }) => lane.slice(0, 3).every(([, feet]) => feet === lane[0][1]);
+function coversColumn({ bounds: { min: [x0, , z0], max: [x1, , z1] } }, x, z) {
+  return x >= x0 && x < x1 && z >= z0 && z < z1;
+}
 
 const seed = 42, world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const site = discoverSettlementSite(world, 2, -1);
@@ -49,7 +58,7 @@ assert.equal(site?.id, 'civ:surface-v1:42:2:-1');
 const originalWorld = { base: world.save(), pack2: world.pack2Snapshot() };
 const { candidate } = surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, {
   radius: 32,
-  acceptPlacement: ({ approaches: [lane] }) => lane.slice(0, 3).every(([, feet]) => feet === lane[0][1]),
+  acceptPlacement: stableApproach,
 });
 assert.ok(candidate);
 const { plan, approaches: [approach] } = candidate;
@@ -58,16 +67,50 @@ assert.ok(prepareHearthVillagePlacement(() => world, site, contract, planBuildin
 const start = approach.at(-1);
 const { searchDistance, trials, oases: [oasis] } = surveyVillageOases(world, start);
 assert.deepEqual(oasis?.center, [2002, 7, -527]);
-const { min: [x0, , z0], max: [x1, , z1] } = plan.bounds;
-const walk = findVillageOasisWalk(world, site, start, oasis, (x, z) => x >= x0 && x < x1 && z >= z0 && z < z1);
+const walk = findVillageOasisWalk(world, site, start, oasis, (x, z) => coversColumn(plan, x, z));
 assert.ok(walk);
 const water = new Set(oasis.water.map(({ at: [x, , z] }) => x + ',' + z));
 assert.ok(walk.route.every(([x, , z]) => !water.has(x + ',' + z)));
-const replay = await replayVillageOasis({ world, overlay: buildHearthsDoorSuccessor(blueprint), plan, approach,
-  doorCrossing: hearthsDoorCrossing, route: walk.route, oasis });
+const firstPlot = { plan, overlay, approach };
+let result;
+if (mode === '--cohort') {
+  const secondId = 'r1:house:desert:small:016', secondVersion = '79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9';
+  const secondSource = await readHouse(secondId, secondVersion);
+  const protectedPath = new Set([...walk.route, ...approach].map(([x, , z]) => x + ',' + z));
+  const reserved = (x, z) => protectedPath.has(x + ',' + z) || coversColumn(plan, x, z);
+  let road;
+  const second = surveyHearthVillagePlot(world, site, secondSource.contract, planBuildingPlacement, {
+    radius: 48, centers: [site.center, [2026, 14, -420], [2074, 14, -468]], isReserved: reserved,
+    acceptPlacement(candidate) {
+      if (!stableApproach(candidate)) return false;
+      const end = candidate.approaches[0].at(-1);
+      const link = findVillageConnection(world, site, end, start, (x, z) => reserved(x, z) || coversColumn(candidate.plan, x, z));
+      if (!link?.forward.ok || !link.reverse.ok) return false;
+      road = link.route;
+      return true;
+    },
+  });
+  assert.ok(second.candidate && road);
+  const { plan: otherPlan, approaches: [otherApproach] } = second.candidate;
+  assert.deepEqual(otherPlan.origin, [1983, 10, -414]);
+  assert.ok(prepareHearthVillagePlacement(() => world, site, secondSource.contract, planBuildingPlacement, second.candidate,
+    { isReserved: reserved }).ok);
+  assert.deepEqual(road[0], otherApproach.at(-1));
+  assert.deepEqual(road.at(-1), start);
+  assert.ok(road.slice(1, -1).every(([x, , z]) => !reserved(x, z) && !coversColumn(otherPlan, x, z)));
+  const protectedOther = new Set(otherApproach.map(([x, , z]) => x + ',' + z));
+  const replay = await replayVillageRoad({ world, site, route: road, plots: [firstPlot,
+    { plan: otherPlan, overlay: secondSource.overlay, approach: otherApproach }],
+    reserved: (x, z) => reserved(x, z) || coversColumn(otherPlan, x, z) || protectedOther.has(x + ',' + z),
+    doorCrossing: hearthsDoorCrossing, waterAccess: { route: walk.route, oasis } });
+  result = { secondPlot: { canonicalId: secondId, sourceVersion: secondVersion, origin: otherPlan.origin,
+    approach: otherApproach, foundationCells: otherPlan.foundationCells }, road, replay };
+} else {
+  result = { replay: await replayVillageOasis({ world, ...firstPlot, doorCrossing: hearthsDoorCrossing, route: walk.route, oasis }) };
+}
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, originalWorld);
 console.log(JSON.stringify({ sourceHead, generator, canonicalId, sourceVersion,
   sixBuildingVillage: { site: privateRedwashPlacement.scope.site, point: privateRedwashPlacement.point,
     extensionSha256, searchDistance: redwash.searchDistance, trials: redwash.trials, naturalOases: 0, saveBytesPreserved: true },
   candidate: { site, plot: plan.origin, foundationCells: plan.foundationCells, approach, searchDistance, trials, oasis: oasis.center,
-    retainedWater: oasis.water.length, route: walk.route, replay }, productionAdmitted: false }, null, 2));
+    retainedWater: oasis.water.length, route: walk.route, ...result }, productionAdmitted: false }, null, 2));

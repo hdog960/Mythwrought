@@ -184,16 +184,21 @@ export async function replayVillageOasis({ world, overlay, plan, approach, doorC
   const prepared = await stageVillagePlots(world, [{ overlay, plan, approach }]);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const snapshot = replaySnapshot(loaded, reloaded, prepared.staged);
+  const waterWalk = replayOasisWalk(loaded, route, oasis);
+  const house = walkHouse(loaded, prepared.positioned[0], doorCrossing);
+  assert.deepEqual(replaySnapshot(loaded, reloaded, prepared.staged), snapshot);
+  return { snapshot, house, ...waterWalk };
+}
+
+function replayOasisWalk(world, route, oasis) {
   const waterCells = oasis.water.map(({ at }) => at);
-  assert.deepEqual(readNaturalOasisWater(loaded, waterCells), oasis.water);
+  assert.deepEqual(readNaturalOasisWater(world, waterCells), oasis.water);
   const positions = route.map(([x, feet, z]) => ({ x, feet, z }));
-  const forward = traverseRetainedDescent(loaded, positions), reverse = traverseRetainedDescent(loaded, positions.toReversed());
+  const forward = traverseRetainedDescent(world, positions), reverse = traverseRetainedDescent(world, positions.toReversed());
   assert.ok(forward.ok && reverse.ok);
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
-  const house = walkHouse(loaded, prepared.positioned[0], doorCrossing);
-  assert.deepEqual(replaySnapshot(loaded, reloaded, prepared.staged), snapshot);
-  return { snapshot, house, forward, reverse, waterSha256: sha256(oasis.water) };
+  return { forward, reverse, waterSha256: sha256(oasis.water) };
 }
 
 export function surveySavedVillageOases(extensionFixture, point) {
@@ -219,7 +224,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function replayVillageRoad({ world, plots, site, route, reserved }) {
+export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess }) {
   const prepared = await stageVillagePlots(world, plots);
   const { staged } = prepared;
   const before = { edits: staged.save().edits, pack2: staged.pack2Snapshot().cells };
@@ -265,8 +270,14 @@ export async function replayVillageRoad({ world, plots, site, route, reserved })
   const forward = traverseRetainedDescent(loaded, poses), reverse = traverseRetainedDescent(loaded, poses.toReversed());
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
-  return { ...replaySnapshot(loaded, reloaded, staged), paving: 'limestone-cobbled-walk',
+  const snapshot = replaySnapshot(loaded, reloaded, staged);
+  const houses = doorCrossing ? prepared.positioned.map(plot => ({ canonicalId: plot.plan.canonicalId,
+    ...walkHouse(loaded, plot, doorCrossing) })) : null;
+  const oasisWalk = waterAccess ? replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis) : null;
+  assert.deepEqual(replaySnapshot(loaded, reloaded, staged), snapshot);
+  return { ...snapshot, paving: 'limestone-cobbled-walk',
     roadCells: cells.length, roadSha256: sha256(cells), roadEnds,
+    ...(houses ? { houses } : {}), ...(oasisWalk ? { waterAccess: oasisWalk } : {}),
     forward, reverse, originalConstructionPreserved: true, reservedAndStaleRefused: true };
 }
 
