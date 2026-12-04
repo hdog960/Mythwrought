@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5deb239685d83d0905bc047cbae2bf199e8ab2bd",
+  "head": "b2928f0b27d3365c61d84a5152582e395f27ab61",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV connects original Redwash to the water-connected village",
+  "phase": "CIV and UNI reopen the water-connected Redwash with three strict receipts",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "Seed 42 reopens the two authentic Hearth houses, 58 paved cells and the 90-position dry path to native oasis water. The original Redwash plan mounts at [2027,13,-397] with 1065 foundation cells. A native 83-position two-way connector starts at the earlier paved route. Both service doors open and close correctly and all 355 original navigation positions remain reachable. Native reopening verifies all earlier construction and 49 natural water cells, and the original observer still reaches eight units. The largest of eight upper sections is 54864 bytes.",
-  "blocker": "Seed 42 has a proven connected natural water and service route. It still lacks a same-seed durable UNI service receipt and trusted live Redwash counter owner. Existing other-seed commerce and Harvest mapping status remains open.",
-  "remaining": "Qualify this service under the same durable placement and UNI receipt owners as seed 180, then continue native village composition and legitimate merchant stock. CIV admission, wider UNI and WA, physical iPhone and creator release gates remain open.",
-  "next": "Promote the exact seed-42 two-house, 58-cell road and Redwash snapshots into the existing private browser fixture with the original settlement and service receipt protocol. Reuse the generic native Redwash counter observer after the strict service receipt and verify native entry, floor, precise standing position and cold replay. Keep the seed-180 route working.",
+  "done": "The closed Chromium fixture restores the interrupted seed-42 two-house save, applies 58 original paved cells and the exact Redwash service, and waits for the strict original GI2 receipts at revisions 1, 2 and 3. Cold Chromium walk reaches the approved placement counter [2047,15,-387] with the exact original floor and source revision. All receipts, service save bytes and natural water reopen. Stage v53 has 487 source assets.",
+  "blocker": "The live counter proves access. Merchant stock and purchase still require the original supply and transaction authority. The initial Sunshale and Emberwell placements for the next extension have viable provisional paths.",
+  "remaining": "Extend the seed-42 settlement, keep its native oasis route, and qualify population and original resource commerce under their owners. Wider CIV approvals, UNI catch settlement, further WA landmarks, physical iPhone and creator production authorization are open.",
+  "next": "Extend seed 42 from the exact verified Redwash image. The original Sunshale temple fits [2099,11,-392] turn 1, while Hearth 012 fits [2072,7,-435] turn 3; both were found by a protected native search. Find a different viable original sixth residence or targeted district for Hearth 011 and mount the exact three-building extension without cutting the oasis or earlier routes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT EXTENSION_FIXTURE --cohort-service passed with canonical pinned source, exact prior sidecar rows, native two-way road and shore travel, 355 interior positions, original water observer negatives, exact source cells and upper mesh size caps.",
-    "Syntax and git diff --check passed. Current installed v19 runtime remains evidenced by checkpoint 117."
+    "Chromium tests/civ-closed-game-browser.mjs --oasis-village=STAGES verifies interrupted base recovery, earlier receipt preservation, actual locked service mount, exact cold counter tuple and water.",
+    "Native --cohort-service --stage regenerates the exact original sources and stage digests. Sixteen app-update/atomic-cache checks, stage v53 and git diff --check."
   ],
   "files": [
+    "src/civilization/game-host-fixture.mjs",
+    "src/civilization/redwash-counter.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "tools/civilization/audit-village-oasis.mjs",
     "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-redwash-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-redwash-browser.json"
   ],
   "recovery": [
-    "Builder checkout adcdef7351e4c18a0129c50624cad4f7889e828b. Exact seed-180 V4 reference c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673 obtained using the existing documented reproduction. The new seed-42 audit materializes its own native geometry from exact pinned Builder assignments.",
-    "Seed-42 provisional plot 2027,13,-397 turn 1. road mid-point 2015,10.93017578125,-428 in the actual reopened cobbled world. Both public lanes are in the new evidence. Evaluate the generic openRedwashCounter for the transformed local North public counter only after seed-specific trusted placement proof."
+    "Recreate via node tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT SEED180_EXTENSION --cohort-service --stage=PATH. Bundle SHA-256 c95d237f5463699f005ce2ba1004a2e3f7298855510d7739687028c5b3cea4d0. Seed-42 house witness 333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6, service witness 33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2.",
+    "The new extension's candidate centers were [2046,13,-453], [2077,12,-407], [2024,12,-514], [1973,8,-446], [2066,13,-485], [2008,10,-368], [2093,12,-366], [1973,9,-392]. Sunshale entrance links have lengths 107 and 110. Hearth 012 joins the original service link at [2057,9,-413] on 11 positions. Hearth 011 exhausted those eight centers at the signed 32-block radius."
   ]
 }
