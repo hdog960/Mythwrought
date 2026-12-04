@@ -17,7 +17,8 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR, WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
-  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -49,11 +50,12 @@ const frostboundGrove = process.argv.includes('--frostbound-grove');
 const frostboundScenery = process.argv.includes('--frostbound-scenery');
 const frostboundDebris = process.argv.includes('--frostbound-debris');
 const frostboundRoster = process.argv.includes('--frostbound-roster');
+const frostboundForest = process.argv.includes('--frostbound-forest');
 const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster;
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
   brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove;
-const basinSeed = frostboundRoster ? -84 : sceneryRemoval || frostboundGrove ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+const basinSeed = frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -63,8 +65,10 @@ const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
-  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster].filter(Boolean).length <= 1);
-const landmark = frostboundGrove ? { name: 'Frostfather Grove', cell: [1480, 11, 1736], material: 4,
+  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster, frostboundForest].filter(Boolean).length <= 1);
+const landmark = frostboundForest ? { name: 'Frostbound silver birch', cell: [1464, 8, 1720], material: 369,
+  approach: [1462, 8, 1720], generator: WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR } :
+  frostboundGrove ? { name: 'Frostfather Grove', cell: [1480, 11, 1736], material: 4,
   walkFrom: [1473, 10, 1739], approach: [1479, 11, 1739], generator: WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR } :
   frostboundTempleGlacier ? { name: 'Hollow Glacier', cell: [-116, 12, 362], material: 276,
   walkFrom: [-118, 9, 363], approach: [-114, 10, 363], generator: WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR } :
@@ -131,7 +135,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = frostboundRoster ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, historicEdit]] :
+const historical = frostboundForest ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR, historicEdit]] :
+  frostboundRoster ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, historicEdit]] :
   frostboundDebris ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR, historicEdit]] :
   frostboundScenery ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR, historicEdit]] :
   frostboundGrove ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR, historicEdit]] :
@@ -157,7 +162,8 @@ const historical = frostboundRoster ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = frostboundRoster ? 'frostbound-v28-device-inputs/frostbound-roster.json' :
+const portableProfile = frostboundForest ? 'frostbound-v29-device-inputs/frostbound-silver-birch.json' :
+  frostboundRoster ? 'frostbound-v28-device-inputs/frostbound-roster.json' :
   frostboundDebris ? 'frostbound-v27-device-inputs/frostbound-debris.json' :
   frostboundScenery ? 'frostbound-v26-device-inputs/frostbound-scenery.json' :
   frostboundGrove ? 'frostbound-v25-device-inputs/frostfather-grove.json' :
@@ -432,7 +438,7 @@ try {
     await reload(basinSeed, activeGenerator);
     await verifyTempleSection();
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
+    const preservedGround = frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
       frostboundLabyrinth ? [2402, 7, 20] : mammothGraveyard ? [-1472, 9, 147] :
       frostboundPasses ? [-2240, 8, 867] : brokenCrown ? [1609, 10, 1678] :
       frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
@@ -442,7 +448,7 @@ try {
       wildsStarfall ? [1595, 15, -224] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
     const crest = frostboundGrove ? [1480, 65, 1736, 4] : frostboundTempleGlacier ? [-108, 21, 363, 275] : frostboundCathedral ? [59, 24, 616, 275] : null;
-    const preservedMaterial = frostboundGrove ? 272 : frostboundTempleGlacier ? 272 : frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
+    const preservedMaterial = frostboundForest || frostboundGrove ? 272 : frostboundTempleGlacier ? 272 : frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
       desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 :
       wildsCanopy ? 410 : wildsUncommon || wildsMonument ? 5 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
@@ -538,7 +544,8 @@ try {
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
-      ...(frostboundGrove ? { retainedRootSupport: [...preservedGround, preservedMaterial], crest } :
+      ...(frostboundForest ? { retainedTreeFooting: [...preservedGround, preservedMaterial] } :
+        frostboundGrove ? { retainedRootSupport: [...preservedGround, preservedMaterial], crest } :
         frostboundTempleGlacier ? { naturalGlacierFloor: [...preservedGround, preservedMaterial], crest, sunkenTemple: companionResult } :
         frostboundCathedral ? { earlierIcePreserved: [...preservedGround, preservedMaterial], crest, iceboundFortress: companionResult } :
         frostboundTomb ? { gatewayPreserved: [...preservedGround, preservedMaterial], winterKingsTomb: companionResult } :

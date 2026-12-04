@@ -8,7 +8,7 @@ function unitHash(x, z, seed, salt) {
   return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
 }
 
-function frostwoodWeight(x, z, seed) {
+export function frostwoodWeight(x, z, seed) {
   const snow = v6BiomeAt(x, z, seed);
   if (snow?.name !== 'snow' || snow.weight < .8) return 0;
   const [tx, tz] = snow.center;
