@@ -9,6 +9,7 @@ import { WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR as crown,
   WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR as frostboundRelics,
   WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR as frostboundLabyrinth,
   WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR as frostboundTomb,
+  WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR as frostboundCathedral,
   WORLD_ASCENSION_WILDS_STARFALL_GENERATOR as starfall } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -18,12 +19,20 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode, ...extra] = process.argv.slice(2);
-assert.ok(source && [undefined, '--passes', '--relics', '--labyrinth', '--tomb'].includes(mode) && extra.length === 0,
-  'Pass the clean detached Frostbound checkout and optional --passes, --relics, --labyrinth or --tomb');
+const stages = [
+  [undefined, crown, 'frostbound-broken-crown-native.json'],
+  ['--passes', frostboundPasses, 'frostbound-passes-native.json'],
+  ['--relics', frostboundRelics, 'frostbound-relics-native.json'],
+  ['--labyrinth', frostboundLabyrinth, 'frostbound-labyrinth-native.json'],
+  ['--tomb', frostboundTomb, 'frostbound-tomb-native.json'],
+  ['--cathedral', frostboundCathedral],
+];
+const stage = stages.findIndex(([flag]) => flag === mode);
+assert.ok(source && stage >= 0 && extra.length === 0,
+  'Pass the clean detached Frostbound checkout and optional --passes, --relics, --labyrinth, --tomb or --cathedral');
 const passes = mode === '--passes', relics = mode === '--relics', labyrinth = mode === '--labyrinth';
-const tomb = mode === '--tomb';
-const current = tomb ? frostboundTomb : labyrinth ? frostboundLabyrinth : relics ? frostboundRelics : passes ? frostboundPasses : crown;
-const previous = tomb ? frostboundLabyrinth : labyrinth ? frostboundRelics : relics ? frostboundPasses : passes ? crown : starfall;
+const tomb = mode === '--tomb', cathedral = mode === '--cathedral';
+const current = stages[stage][1], previous = stages[stage - 1]?.[1] ?? starfall;
 const sourceHead = '9546093f7681f1dafc960318e369d0b9af0b43e2';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -32,25 +41,33 @@ const load = path => import(pathToFileURL(resolve(source, 'src/frostbound', path
 const [{ FrostboundSixRegionsCandidate }, { surveyFrostboundLandmarkTile }] =
   await Promise.all([load('s4-silverwood-barrens.mjs'), load('s9-landmark-tiles.mjs')]);
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-function scan(world, tile, version) {
+function scan(world, tile, version, minimumProbe = 0) {
   let result, cursor, probes = 0;
   do {
     result = surveyFrostboundLandmarkTile(world, ...tile, { cursor, limit: 64, version });
-    cursor = result.cursor;
     probes += result.probes;
+    cursor = result.state === 'admitted' && probes < minimumProbe
+      ? { identity: result.identity, next: probes } : result.cursor;
   } while (cursor);
   return { ...result, probes };
 }
 
-function scanReceiving(world, tile, version) {
+function scanReceiving(world, tile, version, minimumProbe) {
   return scan({ seed: world.seed, edits: world.edits, forestSourceVersion: world.generationProfile.generator,
     _columnPlan: world._columnPlan.bind(world), get: world.get.bind(world),
     environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z) ? BLOCK.AIR : world.environmentCaves.get(x, y, z) },
-  }, tile, version);
+  }, tile, version, minimumProbe);
 }
 
 const cases = [];
-const fixtures = tomb ? [
+const fixtures = cathedral ? [
+  [14, 'Icebound Fortress', 20, [0, 4], [107, 13, 604], 101, 232, 17, 228],
+  [14, 'Icebound Fortress', -24, [1, 5], [144, 7, 662], 513, 222, 17, 228],
+  [15, 'Cathedral of Eternal Winter', 24, [0, 4], [62, 9, 610], 89, 171, 19, 256,
+    { origin: [59, 8, 616], probes: 101, cells: 170, blocked: [65, 11, 606] }],
+  [15, 'Cathedral of Eternal Winter', -110, [0, 5], [107, 8, 657], 85, 179, 19, 256,
+    { origin: [101, 5, 669], probes: 110, cells: 166, minimumProbe: 110 }],
+] : tomb ? [
   [9, 'Frozen Leviathan', 179, [-4, 13], [-452, 10, 1683], 33, 549, 21, 284,
     { origin: [-467, 7, 1713], probes: 94, cells: 540, blocked: [-453, 10, 1691] }],
   [9, 'Frozen Leviathan', -28480, [2, 15], [335, 8, 1938], 296, 536, 21, 284,
@@ -117,7 +134,7 @@ for (const [version, family, seed, tile, origin, probes, cells, length, frames, 
       assert.equal(old.get(...blocked), 276);
       assert.equal(world.get(...blocked), 276);
     }
-    const receiving = scanReceiving(old, tile, version);
+    const receiving = scanReceiving(old, tile, version, alternate.minimumProbe);
     assert.equal(receiving.state, 'admitted');
     assert.equal(receiving.probes, alternate.probes);
     assert.deepEqual(receiving.formation.origin, alternate.origin);
@@ -165,6 +182,7 @@ for (const [version, family, seed, tile, origin, probes, cells, length, frames, 
   assert.deepEqual(old.save(), historical);
   cases.push({ family, seed, tile, origin: formation.origin, probes: selection?.probes ?? probes,
     cells: formation.cells.length, layoutSha256: digest(formation), inheritedWalk: exact.walk, ...(selection ? { selection } : {}),
+    ...(cathedral ? { crest: formation.crest } : {}),
     route: formation.route, forward, reverse, meshes, residents: resident.length, removedAndRestored: [a, y, b, id] });
 }
 const retainedFiles = [
@@ -185,15 +203,12 @@ const wilds = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-04/wilds-starfall-v17-native.json', import.meta.url)));
 const [x, y, z, id] = wilds.minedAndRestored;
 assert.equal(new FourRegionWorld(wilds.seed, fourRegionProfile(wilds.seed, current)).get(x, y, z), id);
-if (passes || relics || labyrinth || tomb) {
-  for (const file of ['frostbound-broken-crown-native.json', ...(relics || labyrinth || tomb ? ['frostbound-passes-native.json'] : []),
-    ...(labyrinth || tomb ? ['frostbound-relics-native.json'] : []), ...(tomb ? ['frostbound-labyrinth-native.json'] : [])]) {
-    const { cases } = JSON.parse(await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url)));
-    for (const { seed, family = 'Broken Crown', removedAndRestored: cell } of cases) {
-      const successor = new FourRegionWorld(seed, fourRegionProfile(seed, current));
-      assert.equal(successor.get(...cell.slice(0, 3)), cell[3]);
-      retained.push({ seed, family, cell });
-    }
+for (const [, , file] of stages.slice(0, stage)) {
+  const { cases } = JSON.parse(await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url)));
+  for (const { seed, family = 'Broken Crown', removedAndRestored: cell } of cases) {
+    const successor = new FourRegionWorld(seed, fourRegionProfile(seed, current));
+    assert.equal(successor.get(...cell.slice(0, 3)), cell[3]);
+    retained.push({ seed, family, cell });
   }
 }
 console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), previous, current,

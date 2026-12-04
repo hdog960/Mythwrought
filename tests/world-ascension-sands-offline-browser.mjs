@@ -14,7 +14,8 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR, WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR,
   WORLD_ASCENSION_WILDS_STARFALL_GENERATOR, WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR, WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR,
-  WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -40,10 +41,11 @@ const frostboundPasses = process.argv.includes('--frostbound-passes');
 const mammothGraveyard = process.argv.includes('--mammoth-graveyard');
 const frostboundLabyrinth = process.argv.includes('--frostbound-labyrinth');
 const frostboundTomb = process.argv.includes('--frostbound-tomb');
+const frostboundCathedral = process.argv.includes('--frostbound-cathedral');
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
-  brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb;
-const basinSeed = frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+  brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral;
+const basinSeed = frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -53,8 +55,10 @@ const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
-  frostboundLabyrinth, frostboundTomb].filter(Boolean).length <= 1);
-const landmark = frostboundTomb ? { name: 'Frozen Leviathan', cell: [332, 12, 1942], material: 276,
+  frostboundLabyrinth, frostboundTomb, frostboundCathedral].filter(Boolean).length <= 1);
+const landmark = frostboundCathedral ? { name: 'Cathedral of Eternal Winter', cell: [65, 10, 620], material: 276,
+  walkFrom: [68, 10, 616], approach: [65, 9, 616], generator: WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR } :
+  frostboundTomb ? { name: 'Frozen Leviathan', cell: [332, 12, 1942], material: 276,
   walkFrom: [325, 9, 1946], approach: [329, 10, 1946], generator: WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR } :
   frostboundLabyrinth ? { name: 'Shattered Spire', cell: [2398, 10, 28], material: 276,
   walkFrom: [2392, 8, 30], approach: [2396, 9, 30], generator: WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR } :
@@ -96,7 +100,10 @@ const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
 const activeGenerator = landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
-const companion = frostboundTomb ? { name: "Winter King's Tomb", seed: -142, cell: [82, 9, 657], material: 276,
+const companion = frostboundCathedral ? { name: 'Icebound Fortress', seed: 20, cell: [113, 14, 606], material: 276,
+  footing: [113, 13, 606, 272], walkFrom: [115, 13, 604], approach: [112, 14, 604],
+  portable: 'frostbound-v23-device-inputs/icebound-fortress.json' } :
+  frostboundTomb ? { name: "Winter King's Tomb", seed: -142, cell: [82, 9, 657], material: 276,
   footing: [82, 7, 657, 276], walkFrom: [80, 8, 654], approach: [80, 8, 658],
   portable: 'frostbound-v22-device-inputs/winter-kings-tomb.json', casket: [78, 10, 661, 275] } :
   frostboundLabyrinth ? { name: 'Crystal Labyrinth', seed: 19777, cell: [-2229, 13, 24], material: 275,
@@ -105,7 +112,8 @@ const companion = frostboundTomb ? { name: "Winter King's Tomb", seed: -142, cel
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = frostboundTomb ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR, historicEdit]] :
+const historical = frostboundCathedral ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR, historicEdit]] :
+  frostboundTomb ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR, historicEdit]] :
   frostboundLabyrinth ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR, historicEdit]] :
   mammothGraveyard ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR, historicEdit]] :
   frostboundPasses ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR, historicEdit]] :
@@ -125,7 +133,8 @@ const historical = frostboundTomb ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_L
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = frostboundTomb ? 'frostbound-v22-device-inputs/frozen-leviathan.json' :
+const portableProfile = frostboundCathedral ? 'frostbound-v23-device-inputs/cathedral-of-eternal-winter.json' :
+  frostboundTomb ? 'frostbound-v22-device-inputs/frozen-leviathan.json' :
   frostboundLabyrinth ? 'frostbound-v21-device-inputs/shattered-spire.json' :
   mammothGraveyard ? 'frostbound-v20-device-inputs/mammoth-graveyard.json' :
   frostboundPasses ? 'frostbound-v19-device-inputs/frostbound-gateway.json' :
@@ -299,7 +308,7 @@ try {
     await reload(basinSeed, activeGenerator);
     await verifyTempleSection();
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = frostboundTomb ? [-2240, 11, 867] :
+    const preservedGround = frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
       frostboundLabyrinth ? [2402, 7, 20] : mammothGraveyard ? [-1472, 9, 147] :
       frostboundPasses ? [-2240, 8, 867] : brokenCrown ? [1609, 10, 1678] :
       frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
@@ -308,14 +317,16 @@ try {
       wildsObservatory ? [-200, 21, -579] :
       wildsStarfall ? [1595, 15, -224] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
-    const preservedMaterial = frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb ? 276 : brokenCrown ? 272 :
+    const crest = frostboundCathedral ? [59, 24, 616, 275] : null;
+    const preservedMaterial = frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
       desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 :
       wildsCanopy ? 410 : wildsUncommon || wildsMonument ? 5 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
     if (twinMaw) await walkApproach(firstMaw);
     if (landmark.walkFrom) await walkApproach(landmark);
     await aim(landmark.cell, 'targetBlock', landmark.cell, mineFromWalk ? null : landmark.approach);
-    if (frostbound || frostAtlas || wildsCanopy || wildsObservatory || frostboundLabyrinth)
+    if (crest) assert.equal(await readCell(crest.slice(0, 3)), crest[3]);
+    if (frostbound || frostAtlas || wildsCanopy || wildsObservatory || frostboundLabyrinth || frostboundCathedral)
       await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.upperGpuOwners) > 0);
     const water = lostOasis ? await (await page.waitForFunction(() =>
       Number(document.querySelector('#scene').dataset.waterSections) || false)).jsonValue() : null;
@@ -349,6 +360,7 @@ try {
     assert.equal(await readCell(landmark.cell), 0);
     if (fossil) assert.equal(await readCell(fossil.cell), 0);
     assert.equal(await readCell(preservedGround), preservedMaterial);
+    if (crest) assert.equal(await readCell(crest.slice(0, 3)), crest[3]);
     assert.deepEqual(await saved(basinSeed), mined);
     if (frostfire) {
       await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), landmark.approach);
@@ -398,7 +410,8 @@ try {
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
-      ...(frostboundTomb ? { gatewayPreserved: [...preservedGround, preservedMaterial], winterKingsTomb: companionResult } :
+      ...(frostboundCathedral ? { earlierIcePreserved: [...preservedGround, preservedMaterial], crest, iceboundFortress: companionResult } :
+        frostboundTomb ? { gatewayPreserved: [...preservedGround, preservedMaterial], winterKingsTomb: companionResult } :
         frostboundLabyrinth ? { earlierIcePreserved: [...preservedGround, preservedMaterial], crystalLabyrinth: companionResult } :
         mammothGraveyard ? { shrineIcePreserved: [...preservedGround, preservedMaterial] } :
         frostboundPasses ? { footingPreserved: [...preservedGround, preservedMaterial], everfrozenFalls: companionResult } :

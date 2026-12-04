@@ -11,6 +11,8 @@ import { surveyCrystalLabyrinth } from '../frostbound/crystal-labyrinth.mjs';
 import { surveyShatteredSpire } from '../frostbound/shattered-spire.mjs';
 import { frozenLeviathanWeight, surveyFrozenLeviathan } from '../frostbound/frozen-leviathan.mjs';
 import { surveyWinterKingsTomb } from '../frostbound/winter-kings-tomb.mjs';
+import { surveyIceboundFortress } from '../frostbound/icebound-fortress.mjs';
+import { surveyCathedralOfEternalWinter } from '../frostbound/cathedral-of-eternal-winter.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
@@ -41,9 +43,13 @@ const labyrinth = { weight: glacierlandsWeight, survey: surveyCrystalLabyrinth, 
 const spire = { weight: glacierlandsWeight, survey: surveyShatteredSpire, variants: turns };
 const leviathan = { weight: frozenLeviathanWeight, survey: surveyFrozenLeviathan, variants: turns };
 const tomb = { weight: whiteExpanseWeight, survey: surveyWinterKingsTomb, variants: turns };
+const fortress = { weight: whiteExpanseWeight, survey: surveyIceboundFortress, variants: turns };
+const cathedral = { weight: whiteExpanseWeight, survey: surveyCathedralOfEternalWinter, variants: turns };
 const passLayers = ['baseline', 'expanded', 'crown', 'falls', 'gateway'];
 const relicLayers = [...passLayers, 'mammoth', 'stairway'];
 const labyrinthLayers = [...relicLayers, 'labyrinth', 'spire'];
+const tombLayers = [...labyrinthLayers, 'leviathan', 'tomb'];
+const maxYByLayer = { spire: 28, cathedral: 31 };
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -79,6 +85,7 @@ const formationView = (world, cells) => ({ get: (x, y, z) => cells.get(worldKey(
 
 export function createAscensionFrostboundLandmarks(world, readNatural, {
   readExpansion, readBrokenCrown, readPasses, readRelics, readLabyrinthAndSpire, readTombAndLeviathan,
+  readFortressAndCathedral,
 } = {}) {
   const { seed } = world;
   const source = { seed, get: readNatural, edits: new Map(), _columnPlan: world._columnPlan.bind(world),
@@ -96,6 +103,9 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
   const leviathanSource = readTombAndLeviathan && { ...source, get: readTombAndLeviathan };
   const tombSource = readTombAndLeviathan && { ...source, get: (x, y, z) =>
     readCell(x, y, z, 'leviathan') ?? readTombAndLeviathan(x, y, z) };
+  const fortressSource = readFortressAndCathedral && { ...source, get: readFortressAndCathedral };
+  const cathedralSource = readFortressAndCathedral && { ...source, get: (x, y, z) =>
+    readCell(x, y, z, 'fortress') ?? readFortressAndCathedral(x, y, z) };
   // Each successor keeps its authored family index in the original atlas.
   const layers = {
     baseline: { terrain: source, select: roll => catalog[roll % catalog.length], prior: [] },
@@ -109,6 +119,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
     spire: { terrain: spireSource, select: roll => roll % 15 === 14 ? spire : null, prior: [...relicLayers, 'labyrinth'] },
     leviathan: { terrain: leviathanSource, select: roll => roll % 12 === 11 ? leviathan : null, prior: labyrinthLayers },
     tomb: { terrain: tombSource, select: roll => roll % 16 === 15 ? tomb : null, prior: [...labyrinthLayers, 'leviathan'] },
+    fortress: { terrain: fortressSource, select: roll => roll % 17 === 16 ? fortress : null, prior: tombLayers },
+    cathedral: { terrain: cathedralSource, select: roll => roll % 18 === 17 ? cathedral : null, prior: [...tombLayers, 'fortress'] },
   };
   const tiles = new Map();
   let activeTile;
@@ -180,7 +192,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
   }
 
   function readCell(x, y, z, layer) {
-    if (y < 3 || y > (layer === 'spire' ? 28 : maxLandmarkY) || ![x, y, z].every(Number.isSafeInteger)) return undefined;
+    if (y < 3 || y > (maxYByLayer[layer] ?? maxLandmarkY) || ![x, y, z].every(Number.isSafeInteger)) return undefined;
     const formation = tileAt(x, z, layer);
     if (!formation || x < formation.minX || x > formation.maxX || y < formation.minY || y > formation.maxY ||
         z < formation.minZ || z > formation.maxZ) return undefined;
@@ -211,6 +223,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
       readCell(x, y, z, 'spire') ?? readCell(x, y, z, 'labyrinth') } : {}),
     ...(readTombAndLeviathan ? { getTombAndLeviathan: (x, y, z) =>
       readCell(x, y, z, 'tomb') ?? readCell(x, y, z, 'leviathan') } : {}),
+    ...(readFortressAndCathedral ? { getFortressAndCathedral: (x, y, z) =>
+      readCell(x, y, z, 'cathedral') ?? readCell(x, y, z, 'fortress') } : {}),
     occupied(key) {
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
       if (!match) return false;
@@ -221,7 +235,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
         Boolean(readPasses && (tileAt(x, z, 'falls')?.upper.has(key) || tileAt(x, z, 'gateway')?.upper.has(key))) ||
         Boolean(readRelics && (tileAt(x, z, 'mammoth')?.upper.has(key) || tileAt(x, z, 'stairway')?.upper.has(key))) ||
         Boolean(readLabyrinthAndSpire && (tileAt(x, z, 'labyrinth')?.upper.has(key) || tileAt(x, z, 'spire')?.upper.has(key))) ||
-        Boolean(readTombAndLeviathan && (tileAt(x, z, 'leviathan')?.upper.has(key) || tileAt(x, z, 'tomb')?.upper.has(key))));
+        Boolean(readTombAndLeviathan && (tileAt(x, z, 'leviathan')?.upper.has(key) || tileAt(x, z, 'tomb')?.upper.has(key))) ||
+        Boolean(readFortressAndCathedral && (tileAt(x, z, 'fortress')?.upper.has(key) || tileAt(x, z, 'cathedral')?.upper.has(key))));
     },
   });
 }
