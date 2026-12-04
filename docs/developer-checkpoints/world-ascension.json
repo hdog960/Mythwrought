@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "41c0aaf730f2b9abe21a494ba256bf5e256cff72",
+  "head": "6c131565c00ab0435e38ea8a7ba2062baf21acb4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies Icebound Fortress and Cathedral of Eternal Winter in v23",
-  "session": "alpha-20261204-business-alpha-04",
-  "operator": "business",
-  "done": "The original Fortress mounts 232 and 222 voxels on two signed seeds. The Cathedral mounts 170 and 166 cells at compatible original survey poses, preserving earlier blue ice. All four routes and meshes pass native qualification. Installed Chromium verified both portable imports, played and mined both sites offline, and reopened the exact edits and the historical v22 save.",
-  "blocker": "The development candidate still needs physical device qualification and creator authorization for production publication.",
-  "remaining": "Three Frostbound atlas families remain: Sunken Temple, Hollow Glacier and Frostfather Grove. The wider World Ascension, generated Civilization, UNI resource settlements, physical iPhone and creator release gates remain open.",
-  "next": "Mount the original Sunken Temple and Hollow Glacier. Preserve the exact natural temple water ownership and two dry bank shelves. Qualify the native thawed swimming route and exact ordinary saves. Hollow Glacier source-v17 sites already match the v23 terrain on signed seeds 5 and -84.",
+  "phase": "World Ascension mounts Sunken Temple and Hollow Glacier in v24",
+  "session": "alpha-20261204-personal-frostbound-02",
+  "operator": "personal",
+  "done": "Mounted the exact original signed Sunken Temples with 60 and 19 native water cells and both natural dry shelves intact. Production movement crossed both basins in both directions. Both Hollow Glaciers retain all 513 and 531 original structure voxels and qualify 21-position walks in both directions. Native water section entries, render geometry and ordinary saved edits replayed. Chromium verified the shell and Hollow Glacier offline Mine and exact reload. The first Sunken Temple browser run reached the far shore before its 30-second wait expired.",
+  "blocker": "Production and the Home Screen shortcut require target-device qualification and creator release approval.",
+  "remaining": "Complete the installed Temple round trip with the longer timeout. Frostfather Grove is the final original Frostbound atlas family. Full Alpha still needs wider World Ascension, generated Civilization, UNI settlements and physical iPhone qualification.",
+  "next": "Mount Frostfather Grove with its original ancient root owner and both eight-block snowpines. Use source atlas v4 signed seeds 179 and -28480. The exact original geometry fits established v24 terrain on both. Ensure the entire crown is resident from the ground route under the existing upper GPU limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-broken-crown.mjs --cathedral verified four routes, exact source geometry, retained earlier landmarks, upper buffers and mining restore.",
-    "Installed Chromium --frostbound-cathedral verified 493 public cache asset digests, both stock Mine actions, both cold saves, Cathedral crest and earlier ice, and historical v22.",
-    "Sixteen update and update-cache checks passed, along with the v58 cache manifest check."
+    "node tools/world-ascension/audit-frostbound-temple-glacier.mjs ../mythwrought-frostbound",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/movement12-p2-body-water.test.mjs tests/movement12-p2-water-world.test.mjs (24 focused checks)",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "Installed Chromium --frostbound-temple-glacier verified all 495 cached public assets and completed Hollow Glacier offline Mine and reload. Temple round-trip evidence is pending the longer wait."
   ],
   "files": [
-    "src/frostbound/icebound-fortress.mjs",
-    "src/frostbound/cathedral-of-eternal-winter.mjs",
+    "src/frostbound/sunken-temple.mjs",
+    "src/frostbound/hollow-glacier.mjs",
     "src/world-ascension/frostbound-landmarks.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-cathedral-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-cathedral-browser.json"
+    "src/manual-biomes/profile-world.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-temple-glacier-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-v24-device-inputs"
   ],
   "recovery": [
-    "Original Frostbound ref 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-cathedral-rc1, stage v58 manifest SHA-256 725be6ca9485cacc56d1fe0b0558b29403fb975221592f1157212f41c372932e. Portable v23 fixtures accompany evidence.",
-    "Temple original-v16 seed 86 tile [0,3] origin [112,7,406], probe 95, 39 structure cells and 62 water positions. Seed -31 [1,3] origin [154,9,440], probe 569, 32 structure cells and 21 water positions. Both exact over v23. Use original thawed witness as the source policy for bank shelves.",
-    "Hollow Glacier source-v17 seed 5 tile [-1,2] origin [-108,9,363], probe 417, 513 voxels. Seed -84 [-2,3] origin [-183,11,471], probe 142, 531 voxels. Both exact over v23. The last Frostfather Grove requires its own original ancient root owner."
+    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-temple-glacier-rc1, stage v59 manifest SHA-256 bcb7bab255c7e121967008538f4cf1e4634efccbdb367450663f78c6ee4c9a2c.",
+    "Grove source-v4 seed 179 tile [13,10], origin [1720,12,1336], probe 42, crown Y60. Seed -28480 tile [11,13], origin [1480,10,1736], probe 49, crown Y65. Each original root uses three upper sections and two lower pines with 128 voxels total."
   ]
 }

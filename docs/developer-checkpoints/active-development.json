@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "sequence": 128,
+  "sequence": 129,
   "active": {
     "operator": "personal",
     "session": "alpha-20261204-personal-frostbound-02"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "recover",
-    "previousSession": "alpha-20261204-business-alpha-04",
-    "authorization": "Creator message of 2026-12-04: Business has stopped writing. I authorize recovery of whatever you need to recover.",
-    "reason": "The creator confirmed Business stopped writing and authorized recovery. Verified canonical GitHub branch and draft PR 564 at exact HEAD 6aec72a1f061d81754b8a6ae222b81bfa0172441. This checkout is clean and all published Business milestones are retained.",
-    "previousHead": "6aec72a1f061d81754b8a6ae222b81bfa0172441"
+    "type": "checkpoint",
+    "codeHead": "6c131565c00ab0435e38ea8a7ba2062baf21acb4",
+    "previousHead": "531156f5793db7f4f31ca90640a51fcc979f55c0"
   }
 }
