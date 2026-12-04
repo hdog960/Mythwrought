@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "254e9c8db717b4167a985de24e2ec00b88b54444",
+  "head": "114465dc6d5bac89f18d53a8e641d9436c98ff50",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The installed game crosses into the original Aetherwilds terrain and returns",
+  "phase": "Native Aetherwilds movement now streams terrain beyond the original arrival",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original paired-rod planner now controls a two-phase private crossing from seed 19's real gateway. IndexedDB records the exact intent before committing the destination, and the original source's return planner runs against the actual corresponding resident and supported rods. The normal game renders the four-owner Verdant landing and uses the native controller in both worlds. An interrupted commit retained the main gateway, a cold offline start recovered the committed destination, and the authentic return restored the exact main landing. The v103 rod history and schema-1 overworld save remained byte-for-byte intact.",
-  "blocker": "The playable dimension session is private to the seed-19 development candidate and initially bounded to four original physical mesh owners. Aetherwilds exploration, harvesting, creatures, dungeon progression and promotion still need integration.",
-  "remaining": "Expand Aetherwilds beyond the bounded arrival residency, persist gameplay progress and dimension state, and qualify the remaining content and original Alpha release gates. Ordinary fresh worlds still require the full release integration and physical iPhone acceptance.",
-  "next": "Replace the arrival-only four-owner movement fence with bounded axis-neighbor streaming using the existing upper memory and upload controls. Preserve the reachable return rod and perform one native walk across the current footprint boundary and back. Then mount original local flora acquisition and restore progressed dimension position through the canonical owner.",
+  "done": "The paired dimension session admits new authored native mesh owners for the swept player body and prefetches the adjacent physical region as the player approaches it. The upper GPU owner and byte limits include any retained main-world upper owners, and old resources retire only after a checked upload. The original return rod owner remains resident. The installed offline game walked south across two chunk boundaries, walked back and returned through the authored rod with the main save bytes preserved.",
+  "blocker": "The new streaming and crossing are still private to the exact seed-19 candidate. The original authored flora are drawn and passable but remain unharvestable through the game. Creator production approval and physical iPhone qualification remain separate.",
+  "remaining": "Connect native Aetherwilds flora gathering and durable gameplay position, then integrate original creature, dungeon and progression owners and the wider Alpha release track.",
+  "next": "Reuse the exact pinned harvest-sixteen.mjs planner to collect a visible naturally generated Rosebell at [-1966,34,-2026] in Aetherwilds. Validate a current resident, grounded natural sightline and the original symbolic proposal, then atomically persist one item and the cell's harvested marker in the same private aggregate. Invalidate just its original mesh owner and verify the normal action and offline cold recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-crossing verified authenticated v103 rod recovery, deliberate aborted destination write, exact main source recovery, actual main-to-Aetherwilds control, native movement, blocked main map ownership, offline restored dimension, and real return through the authored rod. All 571 public cached sources passed digest verification.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. Stage manifest, syntax and git diff --check passed."
+    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-stream verified two southern native chunk boundaries and return around the retained rod, exact offline saves and SHA-256 of all 572 cached public sources.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/shared-world-height-h3-budget.test.mjs passed 20 cases. Manifest and git diff --check passed.",
+    "Native scout authenticated the natural south path and the original harvest symbols Rosebell, Cloud Clover and Sun Grass near the original landing."
   ],
   "files": [
-    "src/world-ascension/aetherwilds-crossing-owner.mjs",
+    "src/world-ascension/aetherwilds-stream.mjs",
     "src/world-ascension/aetherwilds-crossing-view.mjs",
-    "src/world-ascension/aetherwilds-relic-claim.mjs",
     "src/main.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-paired-crossing-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-streamed-walk-browser.json"
   ],
   "recovery": [
-    "Development release 20261204-aw-paired-crossing-rc1 stage v104. Manifest SHA-256 c5210cab5a40a0165ba48ed915c87aafbf00c6320e97e950136151ee09d2a061.",
-    "Pinned original Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb. Browser replay imports the authenticated v103 rod aggregate and primary terrain bytes from aetherwilds-paired-rod-browser.json.",
-    "Source and destination preserve exact authored coordinates: native main player [122.5,-25.999,144.5], original Verdant arrival [-1964.5,34,-2029.5]. Live dimension includes 48960 packed vertices, including the return rod, across four native owners."
+    "Development release 20261204-aw-native-stream-rc1 stage v105. Manifest SHA-256 25545c634644342769a7a5c2ea456321c7638cfc8e504ee5dde6c19c4397a6da.",
+    "Pinned original Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb. Exact authentic return rod remains at [-1964,34,-2030]. New original southern meshes admit ['sky:-123,-126,0','sky:-123,-125,0'] from the normal game controls.",
+    "The existing v103 paired rod report includes its authentic input aggregate and terrain bytes. v104 paired crossing report includes its authenticated round-trip aggregate and exact source/target receipts."
   ]
 }
