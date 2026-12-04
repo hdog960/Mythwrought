@@ -1,0 +1,52 @@
+import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
+import { DIMENSION } from '../aetherwilds/provider.mjs';
+import { WIND_ENTRY, WIND_RELIQUARY_SITE } from './aetherwilds-wind-reliquary.mjs';
+
+const source = 'aetherwilds:wind-reliquary';
+const initialBells = puzzleStart22(0, 0);
+const exact = (record, fields) => record && Object.keys(record).length === fields.length &&
+  fields.every(field => Object.hasOwn(record, field));
+
+export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
+  function validate(record) {
+    if (!exact(record, ['site', 'gate', 'bells']) || record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate)
+      return false;
+    const { bells } = record;
+    const initialFields = Object.keys(initialBells);
+    if (bells?.revision === 0) return exact(bells, initialFields) &&
+      initialFields.every(key => JSON.stringify(bells[key]) === JSON.stringify(initialBells[key]));
+    return exact(bells, [...initialFields, 'expectedRevision', 'result']) && bells.room === WIND_ENTRY.to &&
+      bells.kind === initialBells.kind && Number.isSafeInteger(bells.revision) && bells.revision > 0 &&
+      bells.expectedRevision === bells.revision - 1 && Array.isArray(bells.values) &&
+      bells.values.length === 3 && bells.values.every(value => value === 0) && bells.lastTick === null &&
+      Number.isInteger(bells.progress) && bells.progress >= 0 && bells.progress <= Math.min(3, bells.revision) &&
+      bells.complete === (bells.progress === 3) &&
+      bells.result === (bells.complete ? 'request-owner-puzzle-verification' : 'candidate-puzzle-progress');
+  }
+  const standingCrossing = state => state.crossing?.player.dimension === DIMENSION && !state.crossing.pending &&
+    state.crossing.lastCrossingId;
+  function plan(request, state) {
+    const crossing = standingCrossing(state), target = observe();
+    if (!target || !crossing || request.source !== source || request.sourceRevision !== crossing ||
+        request.attemptId !== String(request.expectedRevision + 1) || request.evidence !== JSON.stringify(target)) return null;
+    const prior = state.windReliquary;
+    const bells = target.kind === 'entry' ? (!prior && trial.prepareTrial() ? initialBells : null) :
+      prior && trial.ring(prior.bells, target);
+    if (!bells) return null;
+    const record = { site: WIND_RELIQUARY_SITE, gate: WIND_ENTRY.gate, bells };
+    return { claim: WIND_RELIQUARY_SITE + ':' + request.attemptId,
+      state: JSON.stringify({ ...state, windReliquary: record }),
+      outcome: JSON.stringify({ action: target.kind, ...record }) };
+  }
+  async function act(owner) {
+    const target = observe();
+    if (!target) return { ok: false, reason: 'wind-trial-target-unavailable' };
+    const snapshot = await owner.read();
+    if (!snapshot.ok) return snapshot;
+    const crossing = standingCrossing(JSON.parse(snapshot.state));
+    if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
+    return owner.commit({ actorId, source, sourceRevision: crossing, expectedRevision: snapshot.revision,
+      attemptId: String(snapshot.revision + 1), evidence: JSON.stringify(target) });
+  }
+  return Object.freeze({ handles: kind => kind === source, validate, plan, act });
+}

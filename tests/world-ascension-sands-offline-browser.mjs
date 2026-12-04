@@ -73,12 +73,13 @@ const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
 const aetherwildsReliquary = process.argv.includes('--aetherwilds-reliquary');
+const aetherwildsWindTrial = process.argv.includes('--aetherwilds-wind-trial');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsGlider || aetherwildsPosition;
+const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsGlider || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -329,11 +330,12 @@ try {
     IDBObjectStore.prototype.put = function (value, key) {
       const request = put.call(this, value, key);
       if (typeof value !== 'string' || this.name !== 'profiles' ||
-          (!window.rejectGatewayOreCredit && !window.rejectGatewayRod && !window.rejectAetherwildsCrossing)) return request;
+          (!window.rejectGatewayOreCredit && !window.rejectGatewayRod && !window.rejectAetherwildsCrossing && !window.rejectWindTrial)) return request;
       const claim = JSON.parse(value).receipts?.at(-1)?.claim;
       if (window.rejectGatewayOreCredit && claim?.startsWith('aw:gateway:v2:19:122:-27:146:ore:') ||
           window.rejectGatewayRod && claim === 'aw:gateway:v2:19:122:-27:146:rod' ||
-          window.rejectAetherwildsCrossing && claim?.startsWith('aw:crossed:')) this.transaction.abort();
+          window.rejectAetherwildsCrossing && claim?.startsWith('aw:crossed:') ||
+          window.rejectWindTrial && claim?.startsWith('aw:underground25:entry-trial:')) this.transaction.abort();
       return request;
     };
   });
@@ -550,7 +552,68 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsReliquary) {
+  if (aetherwildsWindTrial) {
+    const original = JSON.parse(await readPortable('aetherwilds-wind-reliquary-native.json'));
+    const { x, z } = original.gate[0], y = original.plan.anchors[0].y;
+    const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
+    const aim = ({ x, y, z }) => page.evaluate(point => window.__mythwroughtTest.aimAt(...point), [x, y, z]);
+    const cold = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+    };
+
+    startPhase('refuse an interrupted gate commit and preserve the closed original entry');
+    await cold();
+    const fixtureStart = await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [x - 4, y, z]);
+    await walkAetherwilds(Math.PI / 2, 'x', 1, x - 1.3);
+    await aim(original.gate[1]);
+    const gate = page.getByRole('button', { name: 'Open trial gate' });
+    await page.evaluate(() => { window.rejectWindTrial = true; });
+    await gate.tap();
+    await feedback('The Wind Reliquary action could not be recorded. Try again.');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await page.evaluate(() => { window.rejectWindTrial = false; });
+
+    startPhase('open the original gate and ring the high bell at its supported mark');
+    await gate.tap();
+    await feedback('Trial open · High bell · Low bell · Middle bell');
+    const opened = await readHarvest();
+    assert.equal(opened.revision, 17);
+    assert.equal(JSON.parse(opened.state).windReliquary.gate, 'entry-verified');
+    assert.deepEqual(opened.receipts.slice(0, 16), crossingFixture.canonical.receipts);
+    await page.waitForFunction(() => JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners).refreshed >= 1);
+    async function ring(ordinal, name, direction, expected) {
+      const { approach, interaction } = original.devices[ordinal];
+      const reached = await walkAetherwilds(direction * Math.PI / 2, 'x', direction, approach.x + .5);
+      assert.ok(reached.pose.onGround && reached.error === 0 && Math.floor(reached.pose.x) === approach.x);
+      await aim(interaction);
+      await page.getByRole('button', { name }).tap();
+      await feedback(expected);
+    }
+    await ring(2, 'Ring high bell', 1, 'Wind bells · 1/3');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const savedTrial = await readHarvest();
+    assert.equal(savedTrial.revision, 19);
+
+    startPhase('restore the gate and first bell offline, then finish the original melody');
+    await cold();
+    await feedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), savedTrial);
+    await ring(0, 'Ring low bell', -1, 'Wind bells · 2/3');
+    await ring(1, 'Ring middle bell', 1, 'Wind-bell trial complete');
+    const complete = await readHarvest();
+    const result = JSON.parse(complete.state).windReliquary;
+    assert.equal(complete.revision, 21);
+    assert.equal(result.bells.complete, true);
+    assert.equal(result.bells.progress, 3);
+    assert.deepEqual(complete.receipts.slice(0, 19), savedTrial.receipts);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      fixtureStart, opened: opened.receipts.at(-1), saved: savedTrial.receipts.at(-1), result,
+      receipts: complete.receipts.slice(16), abortedGatePreserved: true, originalTerrainPreserved: true }, null, 2));
+  } else if (aetherwildsReliquary) {
     startPhase('walk from the authenticated natural cave onto the original Wind Reliquary floor');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await aetherwildsSceneReady();

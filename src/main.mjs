@@ -89,6 +89,7 @@ import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
 import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
 import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
+import {WIND_BELL_NAMES,WIND_BELL_SEQUENCE} from './world-ascension/aetherwilds-wind-reliquary.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -1261,6 +1262,7 @@ function start(nonblockStage=null,developmentHost=null){
     let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
+    let windTrialBusy=false,windBells=null;
     const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
@@ -1310,7 +1312,11 @@ function start(nonblockStage=null,developmentHost=null){
     crossButton.className='action';
     crossButton.hidden=true;
     crossButton.textContent='Enter Aetherwilds';
-    controls.append(button,craftButton,installButton,crossButton);
+    const trialButton=document.createElement('button');
+    trialButton.type='button';
+    trialButton.className='action';
+    trialButton.hidden=true;
+    controls.append(button,craftButton,installButton,crossButton,trialButton);
     canvas.parentElement.append(controls);
     const readAnchor=()=>verifyWriter()&&pair?
       observeAetherwildsRodAnchor(relicWorld,pair,shrinePlayer(),eye(),facing(),resident,readRevision):null;
@@ -1324,6 +1330,12 @@ function start(nonblockStage=null,developmentHost=null){
     function readPlant(){
       if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
       return observeAetherwildsHarvest(arrivalTerrain,shrinePlayer(),eye(),facing(),nativeDimension.resident);
+    }
+    function readWindTrial(){
+      const pose=shrinePlayer();
+      if(!pose||!nativeDimension||!arrivalTerrain?.trial||windBells?.complete||crossingBusy)return null;
+      const target=arrivalTerrain.observeTrial(pose,eye(),facing(),nativeDimension.resident);
+      return target&&readPosition()?target:null;
     }
     function currentCrossingPose(){
       if(!verifyWriter()||!installed||!shrinePlayer()?.onGround)return null;
@@ -1407,6 +1419,7 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
+            windTrial:arrivalTerrain.trial&&{observe:readWindTrial,trial:arrivalTerrain.trial},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
@@ -1417,7 +1430,7 @@ function start(nonblockStage=null,developmentHost=null){
       recovery=null;
       return {ok:false,reason:'ore-recovery-unavailable'};
     });
-    const updateControls=()=>{
+    const updateControls=(trialTarget=null)=>{
       button.hidden=Boolean(nativeDimension)||!pedestalReachable;
       craftButton.hidden=Boolean(nativeDimension)||!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
       craftButton.textContent=craftedStatus==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
@@ -1425,7 +1438,12 @@ function start(nonblockStage=null,developmentHost=null){
       installButton.textContent=pairStatus==='unpaired'?'Pair Lightning Rod':installed?'Inspect placed Lightning Rod':'Place Lightning Rod';
       crossButton.hidden=pairStatus!=='paired'||!(nativeDimension?nearReturn():anchorReachable);
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
-      controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden&&crossButton.hidden;
+      trialButton.hidden=!trialTarget;
+      if(trialTarget){
+        const label=trialTarget.kind==='entry'?'Open trial gate':'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
+        if(trialButton.textContent!==label)trialButton.textContent=label;
+      }
+      controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden&&crossButton.hidden&&trialButton.hidden;
     };
     const syncControls=async()=>{
       const owner=await openRelicOwner();
@@ -1437,6 +1455,11 @@ function start(nonblockStage=null,developmentHost=null){
       if(state.harvestedFlora?.length){
         const changedCells=arrivalTerrain.applyHarvest(state.harvestedFlora);
         nativeDimension?.requestRefresh(changedCells);
+      }
+      if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
+        const changed=arrivalTerrain.trial.openTrial();
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+        windBells=state.windReliquary.bells;
       }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
@@ -1508,7 +1531,7 @@ function start(nonblockStage=null,developmentHost=null){
         const label=plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
-        updateControls();
+        updateControls(readWindTrial());
         return;
       }
       const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
@@ -1586,8 +1609,26 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message('The harvest could not be recorded. Try again.');}
       finally{harvestInFlight=false;}
     };
+    trialButton.onclick=async event=>{
+      if(windTrialBusy||!readWindTrial())return;
+      windTrialBusy=true;
+      trialButton.disabled=true;
+      try{
+        const result=await (await openRelicOwner()).actOnWindTrial();
+        if(!result.ok){message('The Wind Reliquary action could not be recorded. Try again.');return;}
+        await syncControls();
+        const {action,bells}=JSON.parse(result.receipt.outcome);
+        message(action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
+          bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
+      }catch{message('The Wind Reliquary action could not be recorded. Try again.');}
+      finally{
+        windTrialBusy=false;
+        trialButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
     crossButton.onclick=async event=>{
-      if(crossingBusy||oreInFlight||harvestInFlight||oreNeedsRecovery||!currentCrossingPose())return;
+      if(crossingBusy||oreInFlight||harvestInFlight||windTrialBusy||oreNeedsRecovery||!currentCrossingPose())return;
       crossingBusy=true;
       crossButton.disabled=true;
       try{

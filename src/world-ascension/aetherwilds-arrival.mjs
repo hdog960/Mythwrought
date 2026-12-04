@@ -139,9 +139,12 @@ export function createAetherwildsArrival(seed) {
     return Boolean(entrance && Math.abs(feet - (entrance.from + 1)) <= 3);
   }
 
-  return Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
+  const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, nearCaveMouth, harvestRevision: () => harvestEpoch,
     nearbyLandmark: pose => reliquary?.entranceName(pose) ?? null,
+    observeTrial: (pose, eye, facing, resident) => reliquary?.observe(pose, eye, facing, resident, terrain) ?? null,
+    trial: reliquary,
     biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
     metadata: reader.metadata });
+  return terrain;
 }

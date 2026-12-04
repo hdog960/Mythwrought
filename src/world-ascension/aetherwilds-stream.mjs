@@ -16,10 +16,11 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
   const owners = new Map(initial.map(owner => [owner.key, residentHandle(owner)]));
   const retry = new GpuUploadRetry();
   const dirty = new Set();
+  const blocking = new Set();
   let loaded = 0, retired = 0, refreshed = 0, peakStagedBytes = initialBudget.staged;
 
   function contains(body) {
-    return supportedRegions(body)?.every(region => owners.has(region.key)) === true;
+    return supportedRegions(body)?.every(region => owners.has(region.key) && !blocking.has(region.key)) === true;
   }
   const combined = () => new Map([...mainResidents, ...Array.from(owners.values(), owner => ['aw:' + owner.key, owner])]);
   function admit(current, next, now) {
@@ -56,6 +57,7 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       for (const owner of retiring) {
         owners.delete(owner.key);
         dirty.delete(owner.key);
+        blocking.delete(owner.key);
         if (owner.buffer) gl.deleteBuffer(owner.buffer);
       }
       owners.set(item.key, residentHandle(uploaded));
@@ -77,10 +79,12 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
     }
     return true;
   }
-  function requestRefresh(cells) {
+  function requestRefresh(cells, { blockMotion = false } = {}) {
     for (const cell of cells) {
       const key = physicalRegionAt(...cell)?.key;
-      if (owners.has(key)) dirty.add(key);
+      if (!owners.has(key)) continue;
+      dirty.add(key);
+      if (blockMotion) blocking.add(key);
     }
   }
   function preparePosition(pose, now) {
@@ -102,6 +106,7 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       owners.set(key, residentHandle(replacement));
       if (owner.buffer) gl.deleteBuffer(owner.buffer);
       dirty.delete(key);
+      blocking.delete(key);
       refreshed++;
       peakStagedBytes = Math.max(peakStagedBytes, budget.staged, vertices.byteLength);
       retry.success(key);

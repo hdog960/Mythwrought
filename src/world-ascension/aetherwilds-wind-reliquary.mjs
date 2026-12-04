@@ -1,31 +1,75 @@
 import { DUNGEON_THEMES11 } from '../aetherwilds/dungeon-morphology-eleven.mjs';
+import { dungeonGraph12 } from '../aetherwilds/dungeons-twelve.mjs';
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
-import { undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
+import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
+import { DIMENSION } from '../aetherwilds/provider.mjs';
+import { puzzle22 } from '../aetherwilds/puzzles-twentytwo.mjs';
+import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 
 // The seed-19 route from the original Verdant cave reaches this supported anchor.
 // Only this issued placement and its original closed gate are mounted here.
 const anchor = { x: -1821, y: -50, z: -2249 };
 const bounds = { L: -1820, R: -1769, F: -2259, B: -2239, minY: -51, maxY: -44 };
-const planId = 'aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3';
+export const WIND_RELIQUARY_SITE = 'aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3';
+export const WIND_ENTRY = dungeonGraph12(0).edges[0];
+export const WIND_BELL_NAMES = Object.freeze(['Low bell', 'Middle bell', 'High bell']);
+export const WIND_BELL_SEQUENCE = Object.freeze(puzzle22(0).goal.map(index => WIND_BELL_NAMES[index]));
+const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
 
 export function createAetherwildsWindReliquary(composed) {
-  let overlay;
+  let view, openView;
+  function originalView() {
+    if (view) return view;
+    const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
+      { experimental: true, kind: 'entry-trial', rotation: 3 });
+    if (plan?.id !== WIND_RELIQUARY_SITE || Object.entries(bounds).some(([edge, value]) => plan.bounds[edge] !== value))
+      throw Error('Original Wind Reliquary failed protected placement');
+    view = undergroundPuzzle27(composed, plan, { experimental: true });
+    if (!view) throw Error('Original Wind Reliquary gate is unavailable');
+    return view;
+  }
   function cell(x, y, z) {
     if (x < bounds.L || x > bounds.R || z < bounds.F || z > bounds.B || y < bounds.minY || y > bounds.maxY)
       return composed.cell(x, y, z);
-    if (!overlay) {
-      const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
-        { experimental: true, kind: 'entry-trial', rotation: 3 });
-      if (plan?.id !== planId || Object.entries(bounds).some(([edge, value]) => plan.bounds[edge] !== value))
-        throw Error('Original Wind Reliquary failed protected placement');
-      overlay = undergroundPuzzle27(composed, plan, { experimental: true });
-      if (!overlay) throw Error('Original Wind Reliquary gate is unavailable');
+    return originalView().cell(x, y, z);
+  }
+  function prepareTrial() {
+    openView ??= undergroundPuzzle27(composed, originalView().plan, { experimental: true, open: true });
+    return Boolean(openView);
+  }
+  function openTrial() {
+    if (view?.open) return [];
+    if (!prepareTrial()) throw Error('Original Wind Reliquary open gate is unavailable');
+    view = openView;
+    return view.gate.map(({ x, y, z }) => [x, y, z]);
+  }
+  function observe(player, eye, facing, resident, terrain) {
+    if (!player?.onGround || player.x < bounds.L || player.x > bounds.R + 1 || player.z < bounds.F ||
+        player.z > bounds.B + 1 || Math.abs(player.feet - anchor.y) > .06) return null;
+    const current = originalView();
+    const position = { x: Math.floor(player.x), y: anchor.y, z: Math.floor(player.z) };
+    if (!resident(position.x, position.y - 1, position.z)) return null;
+    const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
+      terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
+    if (!hit || !resident(...hit.cell)) return null;
+    if (!current.open) {
+      if (position.x >= current.gate[0].x || !current.gate.some(point => matchesCell(hit.cell, point))) return null;
+      return { kind: 'entry', position, cell: hit.cell };
     }
-    return overlay.cell(x, y, z);
+    const ordinal = current.devices.findIndex(device => matchesCell(hit.cell, device.interaction) &&
+      matchesCell([position.x, position.y, position.z], device.approach));
+    return ordinal < 0 ? null : { kind: 'bell', ordinal, position, cell: hit.cell };
+  }
+  function ring(bells, target) {
+    const device = view?.open && view.devices[target.ordinal];
+    if (!device || !matchesCell(target.cell, device.interaction)) return null;
+    return undergroundDeviceStep27(view, bells, { device: device.id, position: target.position,
+      hit: device.interaction, action: device.action, expectedRevision: bells.revision,
+      dimension: DIMENSION, room: WIND_ENTRY.to, resident: true, pending: false });
   }
   function entranceName({ x, feet, z, onGround }) {
     return onGround && Math.abs(x - anchor.x - .5) <= 6 && Math.abs(z - anchor.z - .5) <= 2 &&
       Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null;
   }
-  return Object.freeze({ metadata: composed.metadata, cell, entranceName });
+  return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, ring });
 }
