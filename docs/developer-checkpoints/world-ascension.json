@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "62f3ce578977c6a15a41ff5683974d7ce62adc51",
+  "head": "1642593646a46c6af42df3cb1fa7bacd996c1b8d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV reopens the six-building seed-42 settlement on its natural oasis road",
+  "phase": "World Ascension qualifies Mammoth Graveyard and Giant's Stairway in v20",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The exact original Sunshale temple and Hearth 012/011 bring the verified seed-42 cohort to six buildings. Four new links measured 107, 110, 11 and 98 native positions and replay both ways. All prior saves, natural water and water approach survive native reopening. Chromium waits for receipt 4, enters Sunshale through stock movement, reopens every receipt and walks to the exact Redwash counter. Source revision change revokes that live counter. The original seed-180 native extension also passes.",
-  "blocker": "The provisional site qualifies a durable six-building native route. Existing source catalog production, citizen population and commerce approvals remain separate.",
-  "remaining": "CIV automatic settlement generation/admissions and citizens, merchant stock, original Harvest catch settlement, other Frostbound landmarks, physical iPhone and creator approval are open.",
-  "next": "Resume Frostbound with Mammoth Graveyard. Native atlas v7 selects seed 179 tile [-8,5] exactly at [-981,10,683] after probe 119. On seed -2026 tile [-12,1], use original survey behavior to retain the two existing v7 blue ice cells [-1472,9,147] and [-1472,10,143] that obstruct the archived first route. The current native survey advances to [-1475,8,156] at probe 112 with 195 original material voxels and a walkable passage.",
+  "done": "Mammoth Graveyard reproduces the archived 200 voxels on seed 179. The pinned atlas accepts 195 original voxels at its next viable seed -2026 site and keeps two older Frostfire Shrine ice cells that block the archived route. Giant's Stairway preserves the exact 33 cells and both landings. Three native walks and save deltas reopen. Installed Chromium mines and reopens the seed -2026 Graveyard offline with the historical v19 fixture.",
+  "blocker": "Frozen Leviathan needs its original placement conflicts reconciled. The signed seed-179 site moves from 549 to 540 cells on v19, and seed -28480 selects 535 instead of 536 at its archived origin. Giant's Stairway has native qualification pending its own installed route.",
+  "remaining": "CIV procedural settlements and production admissions, UNI approved catch settlement and commerce, the rest of Frostbound, physical iPhone and creator production approval remain open.",
+  "next": "Advance CIV6 with the original temperate Hearth 009 and 016 on the signed seed-180 town at region [4,0]. Actual terrain accepted both placements and a 61-position native route. Add town-specific placement authority and support north-facing door replay through the existing original materializer and body controller.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-village-extension.mjs --oasis-stage produced 6 buildings, 4 native two-way links, exact 49-cell oasis digest and 7776-byte affected upper owner. Seed-180 --replay also passed.",
-    "Chromium --oasis-village=STAGES --village-extension=EXTENSION --redwash-counter verified strict receipt sequence [1,2,3,4], native Sunshale and Redwash walks, cold save and water, and revoked counter after a reverted edit. Runtime is unchanged from v53."
+    "Native audit-broken-crown.mjs --relics confirms three signed placements, actual earlier shrine conflict and retained ice, original terrain walks, mesh bounds and exact mined edit restore.",
+    "Installed Chromium --mammoth-graveyard imported the portable seed -2026 v20 profile, verified 487 public asset digests, walked and mined the original cell, then cold reopened offline with v19 save bytes. 16 cache/update checks and source manifest v54."
   ],
   "files": [
-    "tools/civilization/audit-village-extension.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-six-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-six-browser.json"
+    "src/frostbound/mammoth-graveyard.mjs",
+    "src/frostbound/giants-stairway.mjs",
+    "src/world-ascension/frostbound-landmarks.mjs",
+    "tools/world-ascension/audit-broken-crown.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-relics-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-relics-browser.json"
   ],
   "recovery": [
-    "Recreate seed-42 bundle from checkpoint 119, then node tools/civilization/audit-village-extension.mjs BUILDER --oasis-stage STAGES EXTENSION. Outer bundle SHA-256 82dbf81e39b4fe1147edc7e8488bbdc0a8fb175d34b0a8e88ddae159938fa1f1 and inner V4 witness e13c758c9828fcb7f98e2c7489c87fe13195f9b3da2bc09d409f5f5737f1253a.",
-    "For Mammoth use pinned Frostbound 9546093f7681f1dafc960318e369d0b9af0b43e2, original s6-mammoth-graveyard.mjs and s9 atlas v7. The earlier two blocked passage voxels are air on v1-v6 and blue ice on v7-v19. Preserve those voxels and the v19 Falls, Gateway, and Broken Crown when mounting the new profile."
+    "Pinned Frostbound 9546093f7681f1dafc960318e369d0b9af0b43e2. Stage v54 manifest 1064b2b20495f1ce6cfa2aaefa8f49440f7971a10f95f3f404ecf9ef70f486c6. Mammoth import SHA-256 114dde8d7743a6a216620958667b48f610fdc81138b72a8b91a260774e98ccee.",
+    "Town candidate civ:surface-v1:180:4:0 center [3507,8,460]. Hearth 009 source e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d, pose [3516,9,430]. Hearth 016 source f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7, pose [3555,8,415]. Both turn 0, north-facing. Radius 32, centers site center plus or minus 44 X and -44 Z. Road ends [3528,9,425] and [3573,8,410]."
   ]
 }
