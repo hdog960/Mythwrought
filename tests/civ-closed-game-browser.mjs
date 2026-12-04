@@ -62,7 +62,9 @@ const attack = terminalCombat || recovery || process.argv.includes('--starter-at
 assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
 assert.ok([fiberLure, starterCohort, reedRod].filter(Boolean).length <= 1, 'Choose one natural actor fixture');
 const natural = attack || process.argv.includes('--natural-starter');
-const canonical = natural || process.argv.includes('--canonical-roster');
+const copiedRoster = process.argv.includes('--copied-ordinary-roster');
+const canonical = copiedRoster || natural || process.argv.includes('--canonical-roster');
+assert.ok(!copiedRoster || !natural, 'Use the copied roster without natural starter generation');
 assert.ok(!stagedSettlement || !canonical, 'The staged witness covers the settlement path');
 assert.ok(stagedSettlement || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = stagedSettlement ? null : mountainV8Storage(localStorage);
@@ -76,7 +78,7 @@ const sha256 = createHash('sha256').update(record).digest('hex');
 const v39Placement = v39Village || (!stagedSettlement && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const v39Evidence = v39Placement ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json'), 'utf8')) : null;
-if (v39Village) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
+if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-paved-native.json'), 'utf8')).surveys.at(-1).district : null;
 if (secondTown) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
@@ -163,7 +165,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence, copiedRoster }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -488,7 +490,7 @@ try {
         } finally { tx.close(); }
       },
       async adoptRoster(natural, cohort = false, fiberLure = false, rodRoute = null) {
-        const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
+        const { adoptPrivateCreatureRoster, readPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey, readNativeStarterBirth } = await load('mobs/live-game.mjs');
         const { createMobSourceRevision } = await load('mobs/source-edit-epoch.mjs');
         const { findSafeSpawn } = await load('physics.mjs');
@@ -512,7 +514,7 @@ try {
           const rodBirths = rodRoute?.births;
           const point = rodBirths?.[0].origin ?? (fiberLure ? [105.5, -60, 93.5] : natural ? [103.5, -61, 98.5] : [x, feet, z]);
           let observer = rodBirths?.[0].observer ?? (fiberLure ? [104.5, -59, 88.5] : natural ? [96.5, -65, 104.5] : point);
-          const makeSession = () => createLiveMobSession({ world, seed, storage: worldStorage,
+          const makeSession = options => createLiveMobSession({ world, seed, storage: worldStorage,
             resident: (cx, cz, section) => !natural || (rodBirths ?
               cx >= 3 && cx <= 9 && cz >= 3 && cz <= 9 && section < 0 :
               section === -4 && Math.abs(cx - 6) <= 1 && Math.abs(cz - 6) <= 1),
@@ -520,7 +522,7 @@ try {
             skyAt: () => natural ? { light: .29, dayPhase: 'night' } : { light: .8, dayPhase: 'day' },
             playerAt: () => observer, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent,
             spawnOnFirstVisit: natural, trackNaturalStarter: natural,
-            starterWitnessLimit: rodBirths?.filter(row => row.stance).length ?? (cohort ? 2 : 1) });
+            starterWitnessLimit: rodBirths?.filter(row => row.stance).length ?? (cohort ? 2 : 1), ...options });
           const adopt = (session, birth) => adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
             session, storage: worldStorage, isCurrent: saves.isCurrent,
             ...(Array.isArray(birth) ? { starterBirthIds: birth } : { starterBirthId: birth }) });
@@ -544,6 +546,50 @@ try {
               if ((await adopt(trial, observed.id)).state !== 'starter-birth-unverified')
                 throw Error('Stale natural birth passed revision verification');
             } finally { trial.dispose(); }
+          }
+          let copied;
+          if (copiedRoster) {
+            const { openLeasedLiveMobSession } = await load('mobs/leased-live-game.mjs');
+            const { world: ordinary } = openM2World(old, planM2WorldChoice(String(seed)));
+            const writerOptions = { locks: navigator.locks, storage: localStorage, isolated: true,
+              world: ordinary, seed, resident: () => true, biomeAt: () => 'plains',
+              caveAt: () => ({ underground: false }), skyAt: () => ({ light: .8, dayPhase: 'day' }), playerAt: () => point };
+            const writer = await openLeasedLiveMobSession(writerOptions);
+            if (!writer) throw Error('Could not acquire the ordinary roster writer');
+            try {
+              const rival = await openLeasedLiveMobSession(writerOptions);
+              if (rival !== null) {
+                await rival.close();
+                throw Error('A second ordinary writer acquired the same slot');
+              }
+              const id = writer.session.engine.spawn('glownewt', point);
+              if (!id || !writer.session.save()) throw Error('Could not write the first ordinary roster');
+              const backup = old.getItem(key);
+              writer.session.engine.transition(id, 'removed');
+              if (!writer.session.save()) throw Error('Could not advance the ordinary roster');
+              const primary = old.getItem(key);
+              if (primary === backup || old.getItem(key + '.backup') !== backup) throw Error('Ordinary previous-good roster differs');
+              copied = { id, primary, backup };
+              worldStorage.setItem(key, primary);
+              worldStorage.setItem(key + '.backup', backup);
+              if (worldStorage.getItem(key) !== primary || worldStorage.getItem(key + '.backup') !== backup)
+                throw Error('The copied roster differs from the ordinary slot');
+            } finally { await writer.close(); }
+
+            // Simulate a damaged primary and recover the verified previous-good
+            // bytes only in the disposable copy.
+            worldStorage.setItem(key, 'interrupted copied roster');
+            const damaged = makeSession();
+            try {
+              if (!damaged.status().damaged || damaged.save() || worldStorage.getItem(key + '.backup') !== copied.backup)
+                throw Error('Damaged copy did not protect its previous-good roster');
+            } finally { damaged.dispose(); }
+            const verifier = makeSession({ canonicalRoster: copied.backup });
+            try {
+              if (!verifier.engine.checkpoint().entities.some(actor => actor.id === copied.id))
+                throw Error('Previous-good roster did not contain its original creature');
+            } finally { verifier.dispose(); }
+            worldStorage.setItem(key, copied.backup);
           }
           const session = makeSession();
           try {
@@ -573,7 +619,7 @@ try {
               });
               id = eligible[0];
             } else {
-              id = natural ? letEcologySpawn(session)?.id : session.engine.spawn('glownewt', point);
+              id = copied?.id ?? (natural ? letEcologySpawn(session)?.id : session.engine.spawn('glownewt', point));
               if (!id) throw Error('Original creature did not spawn');
               eligible = natural ? id : undefined;
             }
@@ -589,17 +635,33 @@ try {
             if (!adoption.ok) throw Error('Roster adoption refused: ' + JSON.stringify(adoption));
             window.latestRosterAdoption = adoption.receipt.request;
             if (session.save() || session.engine.spawn('glownewt', point) !== null) throw Error('Legacy writer was still active');
-            worldStorage.setItem(key, 'retired legacy primary sentinel');
-            localStorage.setItem(key, 'ordinary creature primary sentinel');
+            let copyProof;
+            if (copied) {
+              const canonical = await readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed, isCurrent: saves.isCurrent });
+              if (canonical.roster !== copied.backup || worldStorage.getItem(key) !== copied.backup ||
+                  worldStorage.getItem(key + '.backup') !== copied.backup ||
+                  old.getItem(key) !== copied.primary || old.getItem(key + '.backup') !== copied.backup)
+                throw Error('Copied roster adoption changed the original or recovered bytes');
+              const digest = async value => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)))]
+                .map(byte => byte.toString(16).padStart(2, '0')).join('');
+              copyProof = { ordinaryPrimarySha256: await digest(copied.primary),
+                ordinaryBackupSha256: await digest(copied.backup), canonicalSha256: await digest(canonical.roster),
+                ordinaryWriterContentionRefused: true, damagedCopyRefused: true };
+            } else {
+              worldStorage.setItem(key, 'retired legacy primary sentinel');
+              localStorage.setItem(key, 'ordinary creature primary sentinel');
+            }
             const { starterBirth, starterBirths } = JSON.parse(adoption.receipt.outcome);
-            return { id, point, revision: adoption.revision, starterBirth: starterBirth ?? starterBirths?.[0], starterBirths, rodTargets };
+            return { id, point, revision: adoption.revision, starterBirth: starterBirth ?? starterBirths?.[0], starterBirths, rodTargets, copyProof };
           } finally { session.dispose(); }
         });
       },
       async rosterSidecars() {
         const { mobSaveKey } = await load('mobs/live-game.mjs');
         const key = mobSaveKey(seed);
-        return { primary: worldStorage.getItem(key), backup: worldStorage.getItem(key + '.backup'), ordinary: localStorage.getItem(key) };
+        return { primary: worldStorage.getItem(key), backup: worldStorage.getItem(key + '.backup'),
+          ordinary: copiedRoster ? old.getItem(key) : localStorage.getItem(key),
+          ...(copiedRoster ? { ordinaryBackup: old.getItem(key + '.backup') } : {}) };
       },
       async combatState(id) {
         const scope = civFixtureReceiptScope(seed, generator);
@@ -634,7 +696,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence, copiedRoster });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -873,8 +935,19 @@ try {
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();
-    assert.equal(before.primary, 'retired legacy primary sentinel');
-    assert.equal(before.ordinary, 'ordinary creature primary sentinel');
+    if (copiedRoster) {
+      assert.equal(before.primary, before.ordinaryBackup);
+      assert.equal(before.backup, before.ordinaryBackup);
+      assert.notEqual(before.ordinary, before.ordinaryBackup);
+      assert.equal(createHash('sha256').update(before.ordinary).digest('hex'), adoption.copyProof.ordinaryPrimarySha256);
+      const competing = await openApp();
+      await expectHost(competing, 'busy');
+      assert.equal(await competing.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+      await competing.close();
+    } else {
+      assert.equal(before.primary, 'retired legacy primary sentinel');
+      assert.equal(before.ordinary, 'ordinary creature primary sentinel');
+    }
     assert.ok(before.backup);
     assert.equal(adoption.revision, 2);
     const starterSpecies = fiberLure ? 'zombie' : 'goblin';
@@ -1335,6 +1408,7 @@ try {
       ...(v39Placement ? { generator: identity.generator, placementSha256: sha256 } : {}),
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
       nativeDrawOnColdReopen: !terminalCombat, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
+      ...(copiedRoster ? { ordinaryCopy: adoption.copyProof, secondHostRefused: true } : {}),
       ...(natural ? { starterBirth: adoption.starterBirth,
         ...(!fiberLure && !reedRod ? { manualSpawnRefused: true, staleSourceRevoked: true } : {}) } : {}),
       ...(attack ? { nativeMineCommitted: true, coldHealth: terminalCombat ? null : 23, combat: hit } : {}),
