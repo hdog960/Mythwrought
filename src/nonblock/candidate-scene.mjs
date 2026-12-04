@@ -73,6 +73,10 @@ export function describeCandidateObject(seed, placement) {
     ceiling ? [[ax,ay+1,az]] : [[ax,ay-1,az]];
   if (family.wall&&family.wallHeight===2) supports.push([ax+wallX,ay,az+wallZ]);
   if (family.attachment==='span') supports.push([ax,ay+3,az]);
+  for (const [dx,dy,dz] of source.supportOffsets??[]) {
+    const [x,z]=rotation(dx,dz,orientation);
+    supports.push([ax+x,ay+dy,az+z]);
+  }
   if (family.corner) {
     const [sideX,sideZ] = rotation(-1,0,orientation);
     supports.push([ax+sideX,ay,az+sideZ]);

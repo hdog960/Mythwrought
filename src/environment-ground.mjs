@@ -34,6 +34,7 @@ export const WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR='mythwrought-world-a
 export const WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR='mythwrought-world-ascension-v24';
 export const WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR='mythwrought-world-ascension-v25';
 export const WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR='mythwrought-world-ascension-v26';
+export const WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR='mythwrought-world-ascension-v27';
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||
@@ -47,7 +48,7 @@ export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GE
   generator===WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR||
   generator===WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR||
   generator===WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR||
-  generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR;
+  generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
   isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);

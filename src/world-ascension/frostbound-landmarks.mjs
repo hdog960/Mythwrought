@@ -56,6 +56,7 @@ const relicLayers = [...passLayers, 'mammoth', 'stairway'];
 const labyrinthLayers = [...relicLayers, 'labyrinth', 'spire'];
 const tombLayers = [...labyrinthLayers, 'leviathan', 'tomb'];
 const cathedralLayers = [...tombLayers, 'fortress', 'cathedral'];
+const groveLayers = [...cathedralLayers, 'temple', 'glacier', 'grove'];
 const maxYByLayer = { spire: 28, cathedral: 31, grove: FROSTFATHER_MAX_Y };
 
 function tileHash(seed, x, z) {
@@ -274,7 +275,13 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
       templeWaterState: (x, y, z) => readCell(x, y, z, 'temple') === SUNKEN_TEMPLE_WATER.id ? SUNKEN_TEMPLE_WATER : null,
       templeWaterEntries: (cx, cz) => tileAt(cx * 16, cz * 16, 'temple')?.waterEntries?.get(worldKey(cx, 0, cz)) ?? [],
     } : {}),
-    ...(groveSource ? { getGrove: (x, y, z) => readCell(x, y, z, 'grove'), groveCrownOccupied } : {}),
+    ...(groveSource ? {
+      getGrove: (x, y, z) => readCell(x, y, z, 'grove'), groveCrownOccupied,
+      reserves: (x, y, z) => {
+        const key = worldKey(x, y, z);
+        return groveLayers.some(layer => tileAt(x, z, layer)?.reserved.has(key));
+      },
+    } : {}),
     occupied(key) {
       if (groveSource && groveCrownOccupied(key)) return true;
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
