@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8d29cb096717f091ce7f476d9c4df4d4ec71c719",
+  "head": "9fcff93d08a1e0d64cbb0d9ea4edf8e8ef625999",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension mounts the Shattered Peaks Glass Cathedral in v31",
+  "phase": "World Ascension qualifies the original Echoing Hall in v32",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "The native atlas mounts 116 original Glass Cathedral cells on seed -743 with ten preserved footings, a 13-position path and Y41 crest. The original player controller completes both directions and the bounded renderer keeps the changed crown sections resident. Installed Chromium verified 505 cached public assets, walked the approach, mined interior crystal and cold reopened its exact edit and the historical v30 save.",
-  "blocker": "The existing Home Screen shortcut still requires physical iPhone qualification and creator release approval to receive Alpha 1.0.",
-  "remaining": "Mount the original Echoing Hall and later Shattered Peaks discoveries. Continue all remaining World Ascension, UNI, Civilization and physical iPhone requirements.",
-  "next": "Mount the Echoing Hall using the original version-4 broken-ridge discovery atlas. Both signed terrain placements fit v31 with exact footings, air and native paths. Keep the earlier Cathedral location and renderer budgets.",
+  "done": "Both original Echoing Hall sites keep their 149 and 153 gneiss and slate cells, all 14 footings per site and the exact 13-position routes. Native traversal passed both directions and the receiving upper meshes stayed within budget. The earlier Glass Cathedral remains present. Installed Chromium verified 506 public assets, walked to the high Hall, mined gneiss and cold reopened the exact edit and historical v31 save.",
+  "blocker": "Production publication to the existing Home Screen shortcut still requires physical iPhone qualification and the creator release gate.",
+  "remaining": "Mount the original Obsidian Crown, Crystal Sanctuary and later Shattered Peaks sites. Continue unresolved regional, UNI, Civilization and physical iPhone requirements.",
+  "next": "Mount the exact Obsidian Crown and Crystal Sanctuary discovery sites. Crystal Sanctuary and the existing higher Echoing Hall share one atlas tile, so retain both with independent protected footprints and unchanged upper caps.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks",
-    "Installed Chromium --glass-cathedral verified 505 public asset digests, a stock approach and Mine, the Y41 crest and exact v31 and historical v30 offline saves.",
-    "16 focused update and atomic-cache checks passed and stage v66 manifest checked."
+    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --echoing-hall",
+    "Installed Chromium --echoing-hall verified 506 public asset digests, a stock approach and Mine, the Y70 crest and exact v32 and historical v31 cold saves.",
+    "16 focused update and atomic-cache checks passed and stage v67 manifest checked."
   ],
   "files": [
-    "src/world-ascension/glass-cathedral.mjs",
+    "src/world-ascension/echoing-hall.mjs",
     "src/world-ascension/peaks-cathedral-source.mjs",
-    "src/world-ascension/shattered-peaks-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/glass-cathedral-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/glass-cathedral-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/echoing-hall-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/echoing-hall-browser.json"
   ],
   "recovery": [
-    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-glass-cathedral-rc1, stage v66 manifest SHA-256 5926ca4af39e9493e4084e1a200f8721a2c0252bebbe6b1b65182a2d6b04c95c.",
-    "Echoing Hall source v4 on seed -743 tile [-4,-2] yields origin [-402,28,-162], 149 cells, crest Y37 and probe 296. Seed 10301 tile [-4,-1] yields origin [-391,61,-54], 153 cells, crest Y70 and probe 424. Both clear every Shattered Peaks Hall cell, foothold and route position over v31."
+    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-echoing-hall-rc1, stage v67 manifest SHA-256 b6a426e23752f1f67c8847658437386c4518c799b30695fe5a19b7baa8b3b901.",
+    "Seed 10301 Obsidian Crown source-v5 tile [-5,-2] selects origin [-538,27,-156], Y36 crest at [-538,36,-153], 47 cells and probe 3446. Crystal Sanctuary source-v6 tile [-4,-1] selects [-392,53,-21], crest [-396,63,-21], 56 cells and probe 1018. Both fit v32 exact receiving terrain, including every foothold, route and clear volume."
   ]
 }
