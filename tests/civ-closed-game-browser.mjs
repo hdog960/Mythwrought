@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
-import { WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
@@ -16,6 +16,7 @@ import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
+const temperateCity = process.argv.includes('--temperate-city');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -67,18 +68,22 @@ const copiedRoster = process.argv.includes('--copied-ordinary-roster');
 const canonical = copiedRoster || natural || process.argv.includes('--canonical-roster');
 assert.ok(!copiedRoster || !natural, 'Use the copied roster without natural starter generation');
 assert.ok(!stagedSettlement || !canonical, 'The staged witness covers the settlement path');
+assert.ok(!temperateCity || (!stagedSettlement && !canonical && !settlementRoad && !extensionArg),
+  'Use the standalone temperate city household witness');
 assert.ok(stagedSettlement || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = stagedSettlement ? null : mountainV8Storage(localStorage);
 const seed = secondTown ? -743 : oasisVillage ? 42 : stagedSettlement ? 180 : Number(source.getItem(SELECTED_SEED_KEY));
 const record = stagedSettlement?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
 const identity = villagePlacementStageScope(record);
-assert.equal(identity.site, secondTown ? 'civ:surface-v1:-743:2:0' :
+assert.equal(identity.site, temperateCity ? 'civ:surface-v1:2026:-3:-2' : secondTown ? 'civ:surface-v1:-743:2:0' :
   oasisVillage ? 'civ:surface-v1:42:2:-1' : temperateTown ? 'civ:surface-v1:180:4:0' : 'civ:surface-v1:180:-4:-3');
 assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
 const v39Placement = v39Village || (!stagedSettlement && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const v40Placement = !stagedSettlement && identity.generator === WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
-const profileEvidence = v39Placement ? 'civ-v39-village-startup-native.json' :
+if (temperateCity) assert.equal(identity.generator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+const profileEvidence = temperateCity ? 'civ-v41-temperate-city-durable.json' :
+  v39Placement ? 'civ-v39-village-startup-native.json' :
   v40Placement ? 'uni-v40-durable-startup.json' : null;
 const villageEvidence = profileEvidence ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', profileEvidence), 'utf8')) : null;
@@ -203,11 +208,13 @@ try {
     const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
     const { before, staged } = JSON.parse(JSON.parse(record).raw);
     const destinationSeed = 2026, destinationCell = [450, 256, 450];
-    const { world: destination } = await createMountainV8IsolatedWorld(String(destinationSeed), {
-      confirmed: true, storage: rawStorage, generator,
-    });
-    if (!destination.set(...destinationCell, 3) || !saveM2World(worldStorage, destination).ok)
-      throw Error('Cannot provision destination fixture');
+    if (destinationSeed !== seed) {
+      const { world: destination } = await createMountainV8IsolatedWorld(String(destinationSeed), {
+        confirmed: true, storage: rawStorage, generator,
+      });
+      if (!destination.set(...destinationCell, 3) || !saveM2World(worldStorage, destination).ok)
+        throw Error('Cannot provision destination fixture');
+    }
     worldStorage.setItem(SELECTED_SEED_KEY, String(seed));
     const old = mountainV8Storage(localStorage);
     for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [i, key] of keys.entries())
@@ -1536,6 +1543,23 @@ try {
       ...(handcraft ? { handcraft, handcraftReopened: true } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
+  } else if (temperateCity) {
+    const native = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+      'civ-v41-temperate-city-native.json'), 'utf8'));
+    const exactBefore = await setup.evaluate(() => window.fixture.sourceDigest());
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const [x, feet, z] = native.replay.exteriorWalk.from;
+    const at = villageEvidence.door, cross = Math.floor(x) === at[0] ? 0 : 2;
+    await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+    assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), seed, generator: identity.generator, site: identity.site, classification: 'city',
+      placementSha256: sha256, receipt: placementReceipt.receiptRevision, door: at,
+      coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 
     const competing = await openApp();

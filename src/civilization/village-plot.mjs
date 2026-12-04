@@ -156,6 +156,10 @@ export function prepareHearthTownPlacement(getWorld, site, contract, planBuildin
   return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'town', options);
 }
 
+export function prepareHearthCityPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'city', { ...options, tradeApproach: false });
+}
+
 function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, classification,
   { isReserved, tradeApproach = false } = {}) {
   const world = getWorld();
