@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "69807813dabf1f7d9111e246fb429670b73783d5",
+  "head": "3dbedc37857c885052a5708b95c2f08002e82f4c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension Frostfire Shrine rendered and qualified in installed Chromium",
+  "phase": "World Ascension v11 Lost Temple mounted and replayed offline",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "Mounted the original two Frostfire emitters in the existing bounded transparent pass for v7 and later. Native source frames match. An actual portable v7 seed-19777 Import reached the shrine offline, displayed 2 emitters and 96 vertices, mined its clear-ice support, removed both flames and preserved the result after reopening. Earlier v6 history stayed exact.",
-  "blocker": "Physical iPhone Safari/PWA acceptance and production publication remain creator gates. Older seed 179 was protected by the Import gate; the device kit now ships a verified original seed-19777 v7 shrine.",
-  "remaining": "CIV settlement services and production admissions, UNI combat and progression, remaining World Ascension content, Floating Fix, physical iPhone qualification, creator Alpha acceptance and publication.",
-  "next": "Mount the original Forgotten Sands medium Lost Temple in an immutable successor. The existing bounded native survey matches both signed source sites (261/249 cells, 19/33 probes, 228 walk ticks each direction). Verify natural edits and historical cache reopening. Continue independent UNI and CIV gates while device validation is pending.",
+  "done": "Mounted authentic medium Lost Temples under immutable v11 with the original survey order, materials, 261/249 exact cells, protected roof and floor, and bounded shared discovery cache. Chromium walked down four blocks into the chamber, touch-mined a natural pillar from the walk endpoint, then reopened the exact edit and structure offline along with the exact previous v10 save.",
+  "blocker": "Physical iPhone qualification and production publication are creator gates. Redwash commerce is waiting for authenticated stock, denomination and provision acquisition.",
+  "remaining": "CIV natural placement and village economy; UNI playable progression, harvest and combat authority; remaining World Ascension content, Floating Fix, physical iPhone qualification and creator Alpha acceptance and publication.",
+  "next": "Extend the verified original Artifice handcraft path to the supported material recipes and preserve exact single-recipe receipt replay. Use earned inputs in the native Inventory panel, then continue independent CIV site qualification and natural provision acquisition work.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native frostfire audit at seeds 179 and 19777 in both v7 and v10: original frame bytes, loss on mine or obstruction, recovery on restore.",
-    "Installed Chromium --frostfire-shrine: 460 cached public assets, actual v7 Import, native walk/Mine and cold reopen at 26,034 ms, historical v6 bytes exact.",
-    "16 app-update and atomic cache tests; git diff --check."
+    "Native audit matched archived plans on seeds -743 and 10301, 19/33 probes, 59 roof cells and 83 footings at each site, both native walks, bounded owner geometry, a mounted pillar edit, and exact v10 plus inherited sampled voxels.",
+    "Installed Chromium --lost-temple, 461 public cache digests, actual descent and touch Mine, same chamber and save on offline reread, older v10 save byte-exact, 25 ground owners and 23,287 ms Linux observation.",
+    "16 scoped app-update and atomic-cache tests; git diff --check."
   ],
   "files": [
-    "src/frostbound/frostfire-effects.mjs",
-    "src/world-ascension/frostbound-landmarks.mjs",
-    "src/main.mjs",
-    "tools/world-ascension/audit-frostfire-effects.mjs",
+    "src/world-ascension/lost-temple.mjs",
+    "src/world-ascension/desert-discoveries.mjs",
+    "src/environment-ground.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/audit-lost-temple.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "docs/civilization/CONTINUATION.md carries commands and links to both exact reports in docs/developer-checkpoints/evidence/2026-12-04.",
-    "The target-device recipe and actual portable input are in frostbound-atlas-rc2-iphone.md and frostbound-v7-device-inputs/frostfire-shrine.json. Import SHA-256 46ca59713700e3ab66c1e973fbe57c6750f834e0d8633e592e923426305d6eea.",
-    "Archived source checkout /workspace/scratch/mythwrought-forgotten-sands at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Prior CIV and UNI handoffs remain linked in CONTINUATION.md."
+    "Native and installed reports committed under docs/developer-checkpoints/evidence/2026-12-04/lost-temple-v11-native.json and lost-temple-v11-browser.json. Reproduction in the Lost Temple section of CONTINUATION.md.",
+    "Original Forgotten Sands source 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54; public New World policy still uses signed v2. Prior save/create separation and verified Import paths remain available.",
+    "Original UNI archive 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d and durable fixture reproduction commands remain in CONTINUATION.md."
   ]
 }
