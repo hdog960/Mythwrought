@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ccd99c2836f077e417cc0efe132be846e852ad1a",
+  "head": "5959448296fc8ec16ca5cc5824685d88304d9a02",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension completes the twenty-family Frostbound landmark atlas in v25",
+  "phase": "World Ascension mounts frost berries and snow-laden boughs in v26",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "Frostfather Grove mounts the original ancient trees and both rooted snowpines on seeds 179 and -28480. Both 15-position routes pass native two-way movement. All three crown sections remain loaded from ground and low flight. Installed Chromium verified all 496 public assets, rendered the whole Y65 crown from the approach, mined the root and reopened the exact save and historical v24 bytes. The v24 browser rerun also passed both Sunken Temple swim directions, both v24 stock Mine actions, and historical v23 reopening.",
-  "blocker": "Production still requires physical iPhone qualification and explicit creator release approval.",
-  "remaining": "Reconcile the rest of the original Frostbound decorations and forest distribution. The wider World Ascension, UNI, Civilization and physical iPhone gates remain open.",
-  "next": "Mount the original Frostbound snow-laden bough and frost berry through the ordinary scenery owner. Preserve existing layout reservations, caps and profile bytes. Then reconcile the rooted debris and collidable log against the established Frostbound routes.",
+  "done": "The ordinary scenery planner places the exact authored frost berry and snow-laden bough on verified current Frostbound caps and conifer needles. The bound remains three placements per chunk and 27 in the live window. Two signed native fixtures preserved every existing placement, matched the authored meshes and removed the new objects through the ordinary scenery sidecar. Chromium verified all 499 public assets and replayed both stock Mine removals offline without changing the terrain bytes or historical v25 save.",
+  "blocker": "The Home Screen production update still requires physical iPhone qualification and creator release approval.",
+  "remaining": "Mount the original exposed root, fallen branch and collidable snow-covered log. Reconcile the complete Frostbound decoration and forest rosters. The wider World Ascension, UNI, Civilization and physical iPhone gates remain open.",
+  "next": "Mount the original exposed root, fallen branch and snow-covered log under the same ordinary scenery owner. Preserve all established locations, water banks and paths. The log must depend on all three natural snowcaps and disappear when an end support is removed.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostfather-grove.mjs ../mythwrought-frostbound",
-    "Installed Chromium --frostbound-grove verified 496 public assets, stock walk/Mine, three upper crown owners at 293,976 bytes, and byte-exact cold v25 and v24 saves.",
-    "Installed Chromium --frostbound-temple-glacier at 6c131565c00ab0435e38ea8a7ba2062baf21acb4 verified 495 public assets, two real swims, both stock Mine actions and historical v23 bytes.",
-    "24 focused update, offline atomic cache and shared height checks passed. Stage v60 manifest checked."
+    "node tools/world-ascension/audit-frostbound-scenery.mjs ../mythwrought-frostbound",
+    "Installed Chromium --frostbound-scenery verified 499 cached assets, stock Mine for both scenery families, exact primary and backup tombstones, exact terrain bytes and cold reopening of historical v25.",
+    "16 focused update and offline-cache checks passed. Stage v61 manifest checked."
   ],
   "files": [
-    "src/frostbound/frostfather-grove.mjs",
-    "src/world-ascension/frostbound-landmarks.mjs",
-    "src/world-height-stream.mjs",
-    "tools/world-ascension/audit-frostfather-grove.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostfather-grove-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostfather-grove-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-temple-glacier-browser.json"
+    "src/frostbound/frostbound-scenery.mjs",
+    "src/frostbound/frost-berries.mjs",
+    "src/frostbound/snow-laden-bough.mjs",
+    "src/nonblock/staged-habitats.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-scenery-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-scenery-browser.json"
   ],
   "recovery": [
-    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-grove-rc1, stage v60 manifest SHA-256 52ae641f0d59d0dcccab45cb3ac8352b47a54e0d4efa059f156155fa5dd98f65. Browser import uses -28480 because source witness 179 is the reserved starter seed.",
-    "All seven Frostbound physical detail witnesses are already represented by createAscensionFrostboundGroundDetails. The original 17 nonblock records in s3-scenery.mjs include the already mounted lichen and seedheads, the original bough, berry, three debris records and inherited generic scenery. Keep the 27-scene resident cap and native support semantics."
+    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-scenery-rc1, stage v61 manifest SHA-256 fe47982b7fefca65539c247d8bae36845d94a120a36dda7cbc70ae46f6faf6cc.",
+    "The original forest-debris.mjs exports the exposed root, fallen branch and snow-covered log. The production scene descriptor currently depends on one ground support; register the two additional end supports for the log. Keep the existing Frostbound route reservation prior to selecting a solid decoration."
   ]
 }
