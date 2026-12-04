@@ -19,14 +19,24 @@ assert.ok(effective.every(source => source.sourceBlob === producerBlob));
 
 await mkdir(directory);
 const originals = new Map(), records = [];
-for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId = canonicalId } of effective) {
+for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId = canonicalId,
+  versionBasis, signature } of effective) {
   const blueprint = await inherited.inspectBlueprint(canonicalId, version);
   assert.equal(blueprint?.id, producerId);
   const encoded = Buffer.from(JSON.stringify(blueprint));
-  assert.equal(sha256(encoded), version);
+  const payloadSha256 = sha256(encoded), compiled = versionBasis === 'compiled-cells-and-source';
+  if (compiled) {
+    const geometry = blueprint.cells ?? blueprint.voxels ?? blueprint.placements;
+    assert.ok(Array.isArray(geometry));
+    assert.equal(sha256(JSON.stringify(geometry)), signature, canonicalId);
+    assert.equal(sha256(sourceBlob + '\n' + signature), version, canonicalId);
+  } else {
+    assert.equal(payloadSha256, version, canonicalId);
+  }
   await writeFile(join(directory, version + '.json'), encoded, { flag: 'wx' });
   originals.set(canonicalId, encoded);
-  records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length });
+  records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length,
+    ...(compiled ? { payloadSha256 } : {}) });
 }
 
 // Never read more than the declared size plus the one byte needed to detect overflow.
