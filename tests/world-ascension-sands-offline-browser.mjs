@@ -71,7 +71,8 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
-const aetherwildsCrossing = process.argv.includes('--aetherwilds-crossing');
+const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
+const aetherwildsCrossing = aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -490,7 +491,52 @@ try {
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  if (aetherwildsCrossing) {
+  if (aetherwildsStream) {
+    startPhase('walk past the original Aetherwilds arrival meshes with native streaming');
+    const getPose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    const getStream = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsOwners));
+    const waitDimension = name => page.waitForFunction(dimension =>
+      document.querySelector('#scene').dataset.activeDimension === dimension, name);
+    const turn = yaw => page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, -.08), yaw);
+    const glide = async target => {
+      await page.locator('#scene').focus();
+      await page.keyboard.down('w');
+      try {
+        await page.waitForFunction(({ direction, z }) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && direction * (pose.z - z) >= 0;
+        }, target, { timeout: 90000 });
+      } finally { await page.keyboard.up('w'); }
+      return getPose();
+    };
+    await reload(basinSeed, activeGenerator);
+    await walkApproach({ walkFrom: [122, -26, 138], approach: [122, -26, 144], centered: true });
+    await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(123.5, -25.3, 145.5));
+    await page.getByRole('button', { name: 'Enter Aetherwilds' }).tap();
+    await waitDimension('aetherwilds_v1');
+    await page.waitForFunction(() => Boolean(document.querySelector('#scene').dataset.aetherwildsOwners));
+    const initial = await getStream();
+    assert.equal(initial.owners, 4);
+    await turn(0);
+    const outward = await glide({ direction: 1, z: -1996 });
+    const expanded = await getStream();
+    assert.ok(outward.z >= -1996 && expanded.loaded >= 2);
+    assert.ok(expanded.keys.includes('sky:-123,-125,0') && expanded.keys.includes('sky:-123,-127,0'));
+    assert.ok(expanded.nonempty <= 8 && expanded.bytes <= 7077888 && expanded.peakStagedBytes <= 2097152);
+
+    startPhase('walk back to the pinned return rod through the streamed terrain');
+    await turn(Math.PI);
+    const home = await glide({ direction: -1, z: -2028.5 });
+    const revisited = await getStream();
+    assert.ok(home.onGround && home.z <= -2028.5);
+    assert.ok(revisited.keys.includes('sky:-123,-127,0'));
+    await page.getByRole('button', { name: 'Return through the rod' }).tap();
+    await waitDimension('main');
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      initial, outward, expanded, home, revisited, mainSavePreserved: true, returnedThroughRod: true }, null, 2));
+  } else if (aetherwildsCrossing) {
     const startPose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
     const readCrossing = () => page.evaluate(async ({ scope, prefix, key }) => {
       const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');

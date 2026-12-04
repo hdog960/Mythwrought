@@ -2350,7 +2350,7 @@ function start(nonblockStage=null,developmentHost=null){
       const next={...player};
       stepPlayer(nativeDimension.world,next,{strafe,forward,jump:jumpQueued},dt);
       jumpQueued=false;
-      if(nativeDimension.contains(next))Object.assign(player,next);
+      if(nativeDimension.approach(player,next,performance.now()))Object.assign(player,next);
       else player.vX=player.vY=player.vZ=0;
     }
     else if(g2Active()){jumpQueued=false;g2Move(dt);}
@@ -2390,11 +2390,13 @@ function start(nonblockStage=null,developmentHost=null){
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
         canvas.dataset.aetherwildsRenderedVertices=String(nativeDimension.draw(player,width,height,program,
           {atPos,atColor,atUv,atMat},U));
+        canvas.dataset.aetherwildsOwners=JSON.stringify(nativeDimension.stats());
         canvas.dataset.playerGrounded=String(player.onGround);
       }
       return;
     }
     delete canvas.dataset.aetherwildsRenderedVertices;
+    delete canvas.dataset.aetherwildsOwners;
     if(templeControls){
       updateCourtDiscovery();
       const hidden=!readWillowchoirVisit();

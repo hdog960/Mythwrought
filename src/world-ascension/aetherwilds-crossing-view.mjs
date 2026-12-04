@@ -1,8 +1,9 @@
 import { forwardVector } from '../camera.mjs';
 import { stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { aetherwildsRodVertices } from './aetherwilds-rod.mjs';
+import { createAetherwildsStream } from './aetherwilds-stream.mjs';
 import { admitUpperGpuBatch } from '../world-height-budget.mjs';
-import { physicalBodyRegions, physicalRegionAt } from '../world-height.mjs';
+import { physicalRegionAt } from '../world-height.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 
 export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
@@ -17,17 +18,15 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
   vertices.set(rodVertices, parent.vertices.length);
   parent.vertices = vertices;
   const budget = admitUpperGpuBatch(mainResidents, batch);
-  const owners = stageEditedChunkBuffers(gl, batch);
-  const keys = new Set(owners.map(owner => owner.key));
+  const initialOwners = stageEditedChunkBuffers(gl, batch);
+  const stream = createAetherwildsStream(gl, terrain, mainResidents, initialOwners, budget, new Set([key]));
+  const { owners, contains } = stream;
   const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
   function ready() {
-    return !gl.isContextLost() && owners.every(owner => gl.isBuffer(owner.buffer));
-  }
-  function contains(body) {
-    return physicalBodyRegions(body)?.every(region => keys.has(region.key)) === true;
+    return !gl.isContextLost() && [...owners.values()].every(owner => owner.count === 0 || gl.isBuffer(owner.buffer));
   }
   function inspectRod(rod) {
-    if (!ready() || !keys.has(physicalRegionAt(rod.x, rod.y, rod.z).key) ||
+    if (!ready() || !owners.has(physicalRegionAt(rod.x, rod.y, rod.z).key) ||
         !contains({ x: arrival.x, feet: arrival.feet, z: arrival.z })) return null;
     const safe = world.get(rod.x, rod.y - 1, rod.z) !== BLOCK.AIR &&
       !collides(world, arrival.x, arrival.feet, arrival.z) && collides(world, arrival.x, arrival.feet - .05, arrival.z);
@@ -54,7 +53,8 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     gl.uniform1f(uniforms.uVeilreachWorld, 0);
     gl.uniform1f(uniforms.uCaveHaze, 0);
     let total = 0;
-    for (const { buffer, count } of owners) {
+    for (const { buffer, count } of owners.values()) {
+      if (!buffer || !count) continue;
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.vertexAttribPointer(attributes.atPos, 3, gl.FLOAT, false, 36, 0);
       gl.vertexAttribPointer(attributes.atColor, 3, gl.FLOAT, false, 36, 12);
@@ -66,8 +66,9 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     return total;
   }
   return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
+    approach: stream.approach, stats: stream.stats,
     close() {
-      if (!gl.isContextLost()) for (const { buffer } of owners) if (gl.isBuffer(buffer)) gl.deleteBuffer(buffer);
+      if (!gl.isContextLost()) for (const { buffer } of owners.values()) if (buffer && gl.isBuffer(buffer)) gl.deleteBuffer(buffer);
     },
   });
 }
