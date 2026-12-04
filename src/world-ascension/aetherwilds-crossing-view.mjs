@@ -103,9 +103,17 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
       mireWraithling: null, duneHornback: null, ...fauna?.snapshot(),
       error: faunaError ?? null, ...animalFrame }),
     authorizesDamage: (event, player) => fauna?.authorizesDamage(event, player) === true,
+    aimedHostile: (eye, forward) => fauna?.aimedHostile(eye, forward) ?? null,
+    applyStrike: (id, before, after) => fauna?.applyStrike(id, before, after) === true,
     captureWildlife: () => fauna?.checkpoint() ?? restoredWildlife,
     restoreWildlife(checkpoint) {
       if (!fauna) restoredWildlife = checkpoint;
+    },
+    recoverWildlife(checkpoint) {
+      fauna?.close();
+      fauna = null;
+      faunaError = null;
+      restoredWildlife = checkpoint;
     },
     pauseWildlife(paused) { wildlifePaused = paused; },
     close() {

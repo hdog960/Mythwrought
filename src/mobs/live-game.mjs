@@ -5,7 +5,7 @@ import {createMobHostView} from './host-view.mjs';
 import {createM7MobCollisionReader} from './ecosystem-world-geometry.mjs';
 import {isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
 import {MobEngine,DEFAULT_ACTIVE_MOBS} from './engine.mjs';
-import {BehaviorController} from './behavior.mjs';
+import {aimedCreature,BehaviorController} from './behavior.mjs';
 import {MobCombat} from './combat.mjs';
 import {LIVE_PROJECTILE_LIMIT} from './live-projectile-budget.mjs';
 import {CompanionManager} from './companion.mjs';
@@ -259,18 +259,8 @@ export function createLiveMobSession({
   }
   function aimedMob(eye,forward){
     if(disposed||!player.alive)return null;
-    let best=null,bestDistance=2.6;
-    for(const mob of engine.all()){
-      if(!['active','idle'].includes(mob.state)||(projection&&!queryResident(mob.position)))continue;
-      const center=[mob.position[0],mob.position[1]+mob.species.body.height*.58,mob.position[2]];
-      const ray=center.map((x,i)=>x-eye[i]);
-      const distance=Math.hypot(...ray);
-      if(distance>bestDistance||distance<.05)continue;
-      const dot=ray.reduce((sum,x,i)=>sum+x*forward[i],0)/distance;
-      if(dot<.965||!query.lineOfSight(eye,center))continue;
-      best=mob;bestDistance=distance;
-    }
-    return best;
+    const actors=engine.all().filter(mob=>['active','idle'].includes(mob.state)&&(!projection||queryResident(mob.position)));
+    return aimedCreature(actors,query,eye,forward);
   }
   function attack(eye,forward){
     if(!canAct())return null;

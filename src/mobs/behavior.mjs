@@ -8,6 +8,22 @@ import { hostileTactics } from './hostile-tactics.mjs';
 export const distanceTo = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const atEye = (point, height) => [point[0], point[1] + height * .72, point[2]];
 
+export function aimedCreature(actors, query, eye, forward) {
+  let best = null, bestDistance = 2.6;
+  for (const actor of actors) {
+    const [x, y, z] = actor.position;
+    const center = [x, y + actor.species.body.height * .58, z];
+    const ray = center.map((value, axis) => value - eye[axis]);
+    const distance = Math.hypot(...ray);
+    if (distance > bestDistance || distance < .05) continue;
+    const dot = ray.reduce((sum, value, axis) => sum + value * forward[axis], 0) / distance;
+    if (dot < .965 || !query.lineOfSight(eye, center)) continue;
+    best = actor;
+    bestDistance = distance;
+  }
+  return best;
+}
+
 export function eligibleTarget(target) {
   return typeof target?.id === 'string' && target.id.length > 0 && validPoint(target.position) &&
     Number.isFinite(target.height) && target.height > 0 && target.height <= 3.5 && target.alive !== false;

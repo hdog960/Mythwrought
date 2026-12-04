@@ -1,7 +1,8 @@
 import { BOUNDS, DIMENSION } from '../aetherwilds/provider.mjs';
-import { validAetherwildsWildlife } from './aetherwilds-native-wildlife.mjs';
+import { NATIVE_CREATURE_STRIKE, validAetherwildsWildlife } from './aetherwilds-native-wildlife.mjs';
 
 const source = 'aetherwilds:save-position';
+const strikeSource = 'aetherwilds:strike-creature';
 const keys = ['x', 'feet', 'z', 'yaw', 'pitch'];
 const exact = (record, fields) => record && Object.keys(record).length === fields.length &&
   fields.every(field => Object.hasOwn(record, field));
@@ -11,7 +12,7 @@ const eligible = pose => exact(pose, keys) && keys.every(key => Number.isFinite(
   Math.abs(pose.pitch) < Math.PI / 2;
 const id = value => typeof value === 'string' && /^crossing:[0-9]+$/.test(value);
 
-export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, readWildlife) {
+export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, readWildlife, readStrike = () => null) {
   function validate(record) {
     const hasWildlife = record && Object.hasOwn(record, 'wildlife');
     return exact(record, hasWildlife ? ['crossingId', 'pose', 'wildlife'] : ['crossingId', 'pose']) &&
@@ -25,16 +26,30 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
     return wildlife ? { pose, wildlife } : { pose };
   }
   const evidence = observed => JSON.stringify(observed.wildlife ? observed : observed.pose);
-  function matchingObservation(request, state) {
-    const crossing = state.crossing, observed = observe();
-    return observed && request.source === source && request.attemptId === String(request.expectedRevision + 1) &&
-      crossing?.player.dimension === DIMENSION && !crossing.pending && id(crossing.lastCrossingId) &&
-      request.sourceRevision === crossing.lastCrossingId && request.evidence === evidence(observed) ? observed : null;
+  function crossingId(state) {
+    const { crossing } = state;
+    return crossing?.player.dimension === DIMENSION && !crossing.pending && id(crossing.lastCrossingId) ?
+      crossing.lastCrossingId : null;
   }
   function plan(request, state) {
-    const observed = matchingObservation(request, state);
-    if (!observed) return null;
-    const saved = { crossingId: state.crossing.lastCrossingId, ...observed };
+    const crossing = crossingId(state), observed = observe();
+    if (!crossing || !observed || request.sourceRevision !== crossing ||
+        request.attemptId !== String(request.expectedRevision + 1)) return null;
+    if (request.source === strikeSource) {
+      const target = readStrike(), row = observed.wildlife?.entities.find(actor => actor.id === target?.id);
+      if (!target || !row || !['active', 'idle'].includes(row.state) || row.health !== target.health ||
+          row.health <= 0 || request.evidence !== JSON.stringify({ id: row.id, health: row.health })) return null;
+      const health = Math.max(0, row.health - NATIVE_CREATURE_STRIKE);
+      const wildlife = { ...observed.wildlife, entities: observed.wildlife.entities.map(actor => actor.id === row.id ?
+        { ...actor, health, ...(health === 0 ? { state: 'downed', velocity: [0, 0, 0] } : {}) } : actor) };
+      const saved = { crossingId: crossing, pose: observed.pose, wildlife };
+      if (!validate(saved)) return null;
+      return { claim: 'aw:creature-strike:' + request.attemptId,
+        state: JSON.stringify({ ...state, aetherwildsPosition: saved }),
+        outcome: JSON.stringify({ id: row.id, healthBefore: row.health, healthAfter: health, position: saved }) };
+    }
+    if (request.source !== source || request.evidence !== evidence(observed)) return null;
+    const saved = { crossingId: crossing, ...observed };
     if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify(saved)) return null;
     return { claim: 'aw:save-position:' + request.attemptId,
       state: JSON.stringify({ ...state, aetherwildsPosition: saved }), outcome: JSON.stringify(saved) };
@@ -45,15 +60,28 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
     const snapshot = await owner.read();
     if (!snapshot.ok) return snapshot;
     const state = JSON.parse(snapshot.state);
-    if (state.crossing?.player.dimension !== DIMENSION || state.crossing.pending)
-      return { ok: false, reason: 'crossing-unavailable' };
-    const crossingId = state.crossing.lastCrossingId;
-    const request = { actorId, source, sourceRevision: crossingId, expectedRevision: snapshot.revision,
+    const crossing = crossingId(state);
+    if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
+    const request = { actorId, source, sourceRevision: crossing, expectedRevision: snapshot.revision,
       attemptId: String(snapshot.revision + 1), evidence: evidence(observed) };
-    if (matchingObservation(request, state) &&
-        JSON.stringify(state.aetherwildsPosition) === JSON.stringify({ crossingId, ...observed }))
-      return { ok: true, unchanged: true };
+    if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify({ crossingId: crossing, ...observed })) {
+      const current = observe();
+      if (current && evidence(current) === request.evidence) return { ok: true, unchanged: true };
+    }
     return owner.commit(request);
   }
-  return Object.freeze({ handles: kind => kind === source, validate, plan, save });
+  async function strike(owner) {
+    const target = readStrike();
+    if (!target) return { ok: false, reason: 'creature-unavailable' };
+    const snapshot = await owner.read();
+    if (!snapshot.ok) return snapshot;
+    const crossing = crossingId(JSON.parse(snapshot.state));
+    if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
+    const request = { actorId, source: strikeSource, sourceRevision: crossing, expectedRevision: snapshot.revision,
+      attemptId: String(snapshot.revision + 1), evidence: JSON.stringify({ id: target.id, health: target.health }) };
+    const result = await owner.commit(request).catch(() => null);
+    if (result?.ok) return result;
+    return owner.recover(request);
+  }
+  return Object.freeze({ handles: kind => kind === source || kind === strikeSource, validate, plan, save, strike });
 }

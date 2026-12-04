@@ -79,7 +79,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const crossing = rodHost?.crossing && createAetherwildsCrossingOwner({ pair: rodHost.pair, actorId, ...rodHost.crossing });
   const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, rodHost.readPlant);
   const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
-    rodHost.readWildlife ?? (() => null));
+    rodHost.readWildlife ?? (() => null), rodHost.readStrike);
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
   const windTrial = rodHost?.windTrial && createAetherwildsWindTrialOwner(actorId, rodHost.windTrial);
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
@@ -188,7 +188,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       recoverCrossing: () => crossing.recover(owner),
     } : {}),
     ...(flora ? { gather: () => flora.gather(owner) } : {}),
-    ...(position ? { savePosition: () => position.save(owner) } : {}),
+    ...(position ? { savePosition: () => position.save(owner), strikeCreature: () => position.strike(owner) } : {}),
     ...(firstPair ? { pairRod: () => firstPair.pairRod(owner) } : {}),
     ...(windTrial ? { actOnWindTrial: () => windTrial.act(owner) } : {}),
     claim: () => settlePedestal(source, site.id, true),

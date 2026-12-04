@@ -1,4 +1,5 @@
 import { NATIVE_CREATURES, nativeIntent } from '../aetherwilds/native-creatures.mjs';
+import { aimedCreature } from '../mobs/behavior.mjs';
 import { MobCombat } from '../mobs/combat.mjs';
 import { MobEngine } from '../mobs/engine.mjs';
 import { createLiveMobRenderer } from '../mobs/live-render.mjs';
@@ -53,6 +54,15 @@ const sourceAnimals = seed => seed === 19 ? [meadow, lantern, hopper, skitter, w
 const exact = (value, fields) => value && Object.keys(value).length === fields.length &&
   fields.every(field => Object.hasOwn(value, field));
 const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+export const NATIVE_CREATURE_STRIKE = 8;
+
+function validCreatureHealth(row, animal) {
+  const maximum = animal.species.combat.health;
+  if (!animal.hostile) return row.health === maximum && row.state !== 'downed';
+  if (row.health === 0) return row.state === 'downed';
+  return ['active', 'idle', 'dormant'].includes(row.state) && row.health > 0 && row.health <= maximum &&
+    Number.isInteger((maximum - row.health) / NATIVE_CREATURE_STRIKE);
+}
 
 export function validAetherwildsWildlife(checkpoint, seed) {
   const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
@@ -73,8 +83,9 @@ export function validAetherwildsWildlife(checkpoint, seed) {
       vector(row.origin) && row.origin.every((coordinate, axis) => coordinate === animal.home[axis]) &&
       vector(row.position) && Math.hypot(row.position[0] - x, row.position[2] - z) <= 6 &&
       Math.abs(row.position[1] - y) <= 5 && vector(row.velocity) && row.velocity.every(value => Math.abs(value) <= 16) &&
-      Number.isFinite(row.yaw) && Math.abs(row.yaw) <= Math.PI && ['active', 'idle', 'dormant'].includes(row.state) &&
-      row.health === animal.species.combat.health && row.homeChunk === null && row.important === false &&
+      Number.isFinite(row.yaw) && Math.abs(row.yaw) <= Math.PI &&
+      ['active', 'idle', 'dormant', 'downed'].includes(row.state) && validCreatureHealth(row, animal) &&
+      row.homeChunk === null && row.important === false &&
       row.juvenile === false && Number.isInteger(row.randomState) && row.randomState >= 0 && row.randomState <= 0xffffffff;
   });
 }
@@ -210,12 +221,22 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     if (!actor) return null;
     const { intent, phase } = behavior.get(animal.id);
     return { id: actor.id, species: animal.id, originalHome: animal.home, position: actor.position,
-      motion: actor.motionMode, intent, state: actor.state, ...(animal.hostile ? { attack: phase } : {}),
+      motion: actor.motionMode, intent, state: actor.state, health: actor.health, ...(animal.hostile ? { attack: phase } : {}),
       clearance: query.volume(actor.position, animal.species.body),
       modelVertices: animal.mesh.length / 7 };
   }
   return Object.freeze({
     advance,
+    aimedHostile(eye, forward) {
+      const actors = engine.all().filter(actor => actor.species.classification === 'hostile' &&
+        (actor.state === 'active' || actor.state === 'idle') && query.residentAt(actor.position));
+      return aimedCreature(actors, query, eye, forward);
+    },
+    applyStrike(id, before, after) {
+      const actor = engine.get(id);
+      return actor?.health === after || actor?.health === before &&
+        engine.damage(id, NATIVE_CREATURE_STRIKE, { recoverable: true });
+    },
     authorizesDamage(event, pose) {
       const actor = engine.get(event?.source);
       return Boolean(actor?.species.classification === 'hostile' && event.type === 'damage' && event.target === target.id &&
@@ -225,7 +246,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     draw(camera) {
       return renderer.render(engine.all().map(actor => {
         const { phase, intent } = behavior.get(actor.species.id);
-        return { ...actor, visual: phase ?? intent };
+        return { ...actor, visual: actor.state === 'downed' ? 'downed' : phase ?? intent };
       }), camera);
     },
     snapshot() {

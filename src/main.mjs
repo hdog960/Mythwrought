@@ -1263,9 +1263,9 @@ function start(nonblockStage=null,developmentHost=null){
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     let windTrialBusy=false,windBells=null;
-    let positionSaveBusy=false,savedNativeWildlife=null;
+    let positionSaveBusy=false,creatureStrikeBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
-    let healthRecovery=null,healthRealm=null,healthActiveTime=0;
+    let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
     const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
@@ -1274,7 +1274,7 @@ function start(nonblockStage=null,developmentHost=null){
       legacyHealth:()=>mobSession?.status().health,
       now:()=>Math.floor(healthActiveTime*1000),
       authorizeDamage(event){
-        if(!shrinePlayer()||crossingBusy||event?.type!=='damage'||event.target!=='player')return false;
+        if(!shrinePlayer()||crossingBusy||creatureStrikeBusy||event?.type!=='damage'||event.target!=='player')return false;
         if(nativeDimension)return nativeDimension.authorizesDamage(event,player);
         const source=mobSession?.engine.get(event.source);
         return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
@@ -1357,6 +1357,10 @@ function start(nonblockStage=null,developmentHost=null){
       if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
       return observeAetherwildsHarvest(arrivalTerrain,shrinePlayer(),eye(),facing(),nativeDimension.resident);
     }
+    function readStrike(){
+      return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
+        nativeDimension?.aimedHostile(eye(),facing())??null:null;
+    }
     function readWindTrial(){
       const pose=shrinePlayer();
       if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy)return null;
@@ -1391,10 +1395,14 @@ function start(nonblockStage=null,developmentHost=null){
         current:()=>nativeDimension===view?canonicalHealth?.project()?.health:null,
         async settle(event){
           if(nativeDimension!==view||!canonicalHealth?.isCurrent())return null;
-          const result=await canonicalHealth.settleDamage(event);
-          if(nativeDimension===view&&result?.status==='committed'&&result.playEffect&&result.health.health<50)
-            message('CREATURE ATTACK · health '+Math.ceil(result.health.health)+'/100');
-          return result;
+          const damage=canonicalHealth.settleDamage(event);
+          nativeDamagePending=damage;
+          try{
+            const result=await damage;
+            if(nativeDimension===view&&result?.status==='committed'&&result.playEffect&&result.health.health<50)
+              message('CREATURE ATTACK · health '+Math.ceil(result.health.health)+'/100');
+            return result;
+          }finally{if(nativeDamagePending===damage)nativeDamagePending=null;}
         },
       });
       destination=view;
@@ -1457,7 +1465,7 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
-            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,
+            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             windTrial:arrivalTerrain.trial&&{observe:readWindTrial,trial:arrivalTerrain.trial},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
@@ -1603,8 +1611,8 @@ function start(nonblockStage=null,developmentHost=null){
         }
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
-        const plant=readPlant();
-        const label=plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
+        const target=readStrike(),plant=target?null:readPlant();
+        const label=target?target.species.displayName+' · Attack with Mine':plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
         updateControls(readWindTrial());
@@ -1685,6 +1693,25 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message('The harvest could not be recorded. Try again.');}
       finally{harvestInFlight=false;}
     };
+    const nativeMine=async()=>{
+      if(!nativeDimension||positionSaveBusy||creatureStrikeBusy||harvestInFlight||windTrialBusy||healthRecovery)return;
+      const target=readStrike();
+      if(!target){await gather();return;}
+      const view=nativeDimension;
+      creatureStrikeBusy=true;
+      positionSaveBusy=true;
+      view.pauseWildlife(true);
+      try{
+        await nativeDamagePending?.catch(()=>{});
+        const result=await (await openRelicOwner()).strikeCreature();
+        if(!result.ok){message('Creature attack could not be saved.');return;}
+        const {id,healthBefore,healthAfter,position}=JSON.parse(result.receipt.outcome);
+        savedNativeWildlife=position.wildlife;
+        if(!nativeDimension?.applyStrike(id,healthBefore,healthAfter))nativeDimension?.recoverWildlife(savedNativeWildlife);
+        message('Hit '+target.species.displayName+' · '+(healthAfter===0?'downed':healthAfter+' health'));
+      }catch{message('Creature attack could not be saved.');}
+      finally{view.pauseWildlife(false);positionSaveBusy=false;creatureStrikeBusy=false;}
+    };
     trialButton.onclick=async event=>{
       if(windTrialBusy||!readWindTrial())return;
       windTrialBusy=true;
@@ -1739,8 +1766,9 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message('The Aetherwilds position could not be saved. Try again.');}
       finally{savedView.pauseWildlife(false);positionSaveBusy=false;}
     };
-    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,savePosition,
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,nativeMine,savePosition,
       get playerDown(){return canonicalHealth?.project()?.health===0;},
+      get creatureStrikeBusy(){return creatureStrikeBusy;},
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
       restoreGraphics(){
         if(!nativeDimension)return;
@@ -2191,7 +2219,7 @@ function start(nonblockStage=null,developmentHost=null){
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
     if(crossingBusy)return;
     if(nativeDimension){
-      if(mode==='mine')void relicRuntime?.gather();
+      if(mode==='mine')void relicRuntime?.nativeMine();
       return;
     }
     syncRelicRuntime();
@@ -2600,7 +2628,7 @@ function start(nonblockStage=null,developmentHost=null){
     relicRuntime?.refresh(dt);
     if(nativeDimension){
       if(!document.hidden&&!graphicsLost){
-        if(help.hidden&&!exploration.isOpen()&&!relicRuntime?.playerDown)move(dt);
+        if(help.hidden&&!exploration.isOpen()&&!relicRuntime?.playerDown&&!relicRuntime?.creatureStrikeBusy)move(dt);
         updateCompass();
         const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
