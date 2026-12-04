@@ -587,14 +587,16 @@ export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlac
 }
 
 export function replayVillageExtension({ serviceFixture, expectedServiceSha256, seed, site, additions, planBuildingPlacement,
-  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage }) {
+  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage, measureStage,
+  preparePlot = prepareHearthVillagePlacement, extension = 'first-six' }) {
   assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), expectedServiceSha256);
   const { staged: original, plots: previousPlots, generator } = JSON.parse(JSON.parse(serviceFixture.record).raw);
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
-  const placed = additions.map(({ blueprint, contract, candidate, reserved, tradeApproach, links }) => {
-    const preflight = prepareHearthVillagePlacement(() => staged, site, contract, planBuildingPlacement, candidate,
+  const targets = typeof additions === 'function' ? additions(staged) : additions;
+  const placed = targets.map(({ blueprint, contract, candidate, reserved, tradeApproach, links }) => {
+    const preflight = preparePlot(() => staged, site, contract, planBuildingPlacement, candidate,
       { isReserved: reserved, tradeApproach });
     assert.ok(preflight.ok, preflight.reason);
     const { plan, approaches } = candidate;
@@ -625,15 +627,25 @@ export function replayVillageExtension({ serviceFixture, expectedServiceSha256, 
   });
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
   let stage;
-  if (captureStage) {
-    const record = encodeVillagePlacementStage({ site: site.id, seed, generator,
-      plans: [...previousPlots, ...placed.map(row => row.plan)], before: original,
-      staged: readVillagePlacementSave(storage, seed), extension: 'first-six' });
-    stage = { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex') };
-    const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
-      door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
-      candidate: row.candidate, door: row.doorCells[0] });
-    captureStage({ record, builds, access: buildings[0].exterior[0] });
+  if ((captureStage || measureStage) && placed.length) {
+    let record;
+    try {
+      record = encodeVillagePlacementStage({ site: site.id, seed, generator,
+        plans: [...previousPlots, ...placed.map(row => row.plan)], before: original,
+        staged: readVillagePlacementSave(storage, seed), extension });
+    } catch (error) {
+      if (captureStage || error.message !== 'Village stage exceeds its save budget') throw error;
+      stage = { rejected: error.message };
+    }
+    if (record) {
+      stage = { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex') };
+      if (captureStage) {
+        const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
+          door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
+          candidate: row.candidate, door: row.doorCells[0] });
+        captureStage({ record, builds, access: buildings[0].exterior[0] });
+      }
+    }
   }
   return { ...replaySnapshot(loaded, reloaded, staged), buildings,
     ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true,
