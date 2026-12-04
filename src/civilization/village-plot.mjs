@@ -9,7 +9,8 @@ const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] 
 const approachLength = 5;
 const searchStride = 4;
 
-function createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved = () => false, tradeApproach = false) {
+function createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved = () => false, tradeApproach = false,
+  classification = 'village') {
   const surfaces = new Map();
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;
@@ -57,7 +58,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, isReser
   }
 
   return (x, z, turns) => {
-    if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome) ||
+    if (site.classification !== classification || !contract.surfaceKinds.includes(site.biome) ||
         !contract.orientations.includes(turns)) return { ok: false, reason: 'plot-contract' };
     const [width, depth] = orientedFootprint(contract, turns);
     const setback = contract.setbacks;
@@ -91,16 +92,26 @@ function orientedFootprint(contract, turns) {
 
 // Return a witnessed plot and its short natural approach for development only.
 // The caller supplies the pinned Builder planner and an inspected fixture contract.
-export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, {
+export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'village', options);
+}
+
+/** Survey a city house without treating the village or trade paths as city authority. */
+export function surveyHearthCityPlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'city',
+    { ...options, tradeApproach: false });
+}
+
+function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, radius = site.radius, tradeApproach = false, centers = [site.center], acceptPlacement = () => true,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   if (!Number.isSafeInteger(radius) || radius < searchStride || radius > 48 || radius % searchStride !== 0)
     return result;
-  if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome)) return result;
+  if (site.classification !== classification || !contract.surfaceKinds.includes(site.biome)) return result;
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
-  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach);
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach, classification);
   const offsets = [];
   for (let dz = -radius; dz <= radius; dz += searchStride) {
     for (let dx = -radius; dx <= radius; dx += searchStride) offsets.push([dx, dz]);
