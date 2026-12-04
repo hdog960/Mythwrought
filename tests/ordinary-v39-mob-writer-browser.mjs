@@ -25,6 +25,7 @@ const server = createServer(async (request, response) => {
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const base = 'http://127.0.0.1:' + server.address().port;
 const app = base + scope + '?production-ui=1';
+const rehearseAdoption = process.argv.includes('--realm-adoption');
 let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -54,10 +55,10 @@ try {
   }, scope);
 
   const errors = [];
-  const open = async () => {
+  const open = async (rehearsal = false) => {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(app, { waitUntil: 'domcontentloaded' });
+    await page.goto(rehearsal ? app + '&ordinary-roster-adoption=1' : app, { waitUntil: 'domcontentloaded' });
     return page;
   };
   const waitWriter = (page, seed, status) => page.waitForFunction(({ seed, status }) =>
@@ -72,12 +73,14 @@ try {
   const first = await open();
   await waitWriter(first, 180, 'active');
   await first.waitForFunction(() => window.__mythwroughtTest?.snapshot().chunks.length >= 9);
-  const actor = await first.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('glownewt'));
   await openAdvanced(first);
   await first.locator('#mobInteract').click();
+  const actor = await first.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('glownewt'));
+  await first.locator('#mobInteract').click();
   const initial = await roster(180);
+  assert.ok(initial[1]);
   assert.ok(JSON.parse(JSON.parse(initial[0]).payload).engine.entities.some(row => row.id === actor.entityId));
-  const second = await open();
+  const second = await open(rehearseAdoption);
   await waitWriter(second, 180, 'busy');
   assert.equal(await second.evaluate(() => window.__mythwroughtTest.mobStatus()), null);
   await openAdvanced(second);
@@ -95,13 +98,43 @@ try {
   assert.equal(await first.locator('#scene').getAttribute('data-mob-writer'), 'active');
   assert.ok(await second.evaluate(id => window.__mythwroughtTest.mobPersistedRoster().some(row => row.id === id), actor.entityId));
   assert.deepEqual(await roster(180), initial);
+  let active = second, adoption;
+  if (rehearseAdoption) {
+    // Freeze only local fixture ecology before the final native flush.
+    const witness = await second.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('glownewt'));
+    await openAdvanced(second);
+    await second.locator('#mobInteract').click();
+    const adoptedBytes = await roster(180);
+    assert.ok(adoptedBytes[1]);
+    const committed = await second.evaluate(() => window.__mythwroughtTest.rehearseOrdinaryMobAdoption());
+    assert.equal(committed.ok, true);
+    assert.equal(committed.revision, 1);
+    const expectProjection = async page => {
+      await waitWriter(page, 180, 'active');
+      const status = await page.evaluate(() => window.__mythwroughtTest.mobStatus());
+      assert.equal(status.projection, 'uni-committed');
+      assert.equal(status.readonly, true);
+      assert.ok(await page.evaluate(id => window.__mythwroughtTest.mobPersistedRoster().some(row => row.id === id), witness.entityId));
+    };
+    await expectProjection(second);
+    await second.close();
+    active = await open();
+    await expectProjection(active);
+    assert.equal(await active.evaluate(() => typeof window.__mythwroughtTest.rehearseOrdinaryMobAdoption), 'undefined');
+    assert.equal(await first.evaluate(() => window.__mythwroughtTest.mobStatus().readonly), false);
+    assert.deepEqual(await roster(180), adoptedBytes);
+    adoption = { revision: committed.revision, actor: witness.entityId, sourceRosterSha256:
+      createHash('sha256').update(adoptedBytes[0]).digest('hex'),
+      coldProjectionBeforeLegacyWriter: true, otherSeedNativeWriterUnaffected: true };
+  }
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ release: await second.locator('meta[name="mythwrought-release"]').getAttribute('content'),
-    chromium: browser.version(), generator: await second.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().generator),
+  console.log(JSON.stringify({ release: await active.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+    chromium: browser.version(), generator: await active.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().generator),
     firstSeed: 180, secondSeed: -743, originalActor: actor.entityId,
     sameSlotSecondWriterRefused: true, inPlaceWorldSwitchReleasedFirstSlot: true,
     differentSlotsWritableAtOnce: true, coldRosterAndBackupPreserved: true,
-    rosterSha256: createHash('sha256').update(initial[0]).digest('hex') }, null, 2));
+    rosterSha256: createHash('sha256').update(initial[0]).digest('hex'),
+    ...(adoption ? { adoption } : {}) }, null, 2));
 } finally {
   await browser?.close();
   await new Promise(closed => server.close(closed));

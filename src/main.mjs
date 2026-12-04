@@ -55,6 +55,7 @@ import {installGameplayRecorder} from './gameplay-recorder.mjs';
 import {installGameUpdater} from './app-update.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
+import {adoptOrdinaryCreatureRoster,readOrdinaryCreatureRoster} from './age-of-integration/ordinary-roster-adoption.mjs';
 import {createLiveMobRenderer} from './mobs/live-render.mjs';
 import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
@@ -578,7 +579,7 @@ function start(nonblockStage=null,developmentHost=null){
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
-  let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0;
+  let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
     world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
   let committedMobRoster=developmentHost?.canonicalRoster;
@@ -634,11 +635,18 @@ function start(nonblockStage=null,developmentHost=null){
       return;
     }
 
-    const epoch=mobWriterEpoch;
+    const epoch=mobWriterEpoch, ownerWorld=world;
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true});
+      const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
+        async loadCanonicalRoster(storage,isHeld){
+          const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
+            isCurrent:()=>epoch===mobWriterEpoch&&isHeld()});
+          if(!result.ok)throw Error('Ordinary creature roster needs recovery: '+result.state);
+          return result.roster??undefined;
+        }
+      });
       if(epoch!==mobWriterEpoch){await writer?.close();return;}
       if(!writer){
         canvas.dataset.mobWriter='busy';
@@ -662,6 +670,22 @@ function start(nonblockStage=null,developmentHost=null){
     mobSession=null;
   }
   function disposeLiveMobSession(){releaseLiveMobSession(true);}
+  async function rehearseOrdinaryMobAdoption(){
+    const writer=mobWriter,ownerWorld=world;
+    if(!writer||!usesMobWriterLease()||storageReadOnly||writer.session.status().readonly||mobAdoptionPending)
+      return {ok:false,state:'write-authority'};
+    mobAdoptionPending=true;
+    try{
+      const result=await adoptOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage:localStorage,
+        writer,isCurrent:()=>mobWriter===writer&&world===ownerWorld&&!storageReadOnly});
+      return result.ok?{ok:true,revision:result.revision,receipt:result.receipt}:result;
+    }catch{
+      return {ok:false,state:'adoption-interrupted'};
+    }finally{
+      mobAdoptionPending=false;
+      if(mobWriter===writer&&!writer.session.status().enabled)resetLiveMobSession();
+    }
+  }
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{mobRenderer=createLiveMobRenderer(gl);mobRuntimeError=null;}
@@ -4180,6 +4204,7 @@ function start(nonblockStage=null,developmentHost=null){
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
       mobStatus(){return mobSession?.status()??null;},
+      ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},
       mobCommittedHealth(id){return committedMobRoster===undefined?null:
         mobSession?.engine.checkpoint().entities.find(actor=>actor.id===id)?.health??null;},

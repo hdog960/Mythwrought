@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-middle-stair-rc4';
-const ASSET_RELEASE='20261204-world-ascension-middle-stair-rc4';
+const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-middle-stair-rc5';
+const ASSET_RELEASE='20261204-world-ascension-middle-stair-rc5';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -213,6 +213,7 @@ const SOURCE_ASSETS=[
   "./src/mobs/hostile-tactics.mjs",
   "./src/mobs/live-game.mjs",
   "./src/mobs/leased-live-game.mjs",
+  "./src/age-of-integration/ordinary-roster-adoption.mjs",
   "./src/mobs/ecosystem-world-geometry.mjs",
   "./src/mobs/live-projectile-budget.mjs",
   "./src/mobs/cave-spawn-column.mjs",
