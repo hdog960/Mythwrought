@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ac19dccd25bb07d81985297036b2635800ddc581",
+  "head": "a6443235f6f7a8b89575bbf3159d1ccd2e990b69",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Ordinary v39 roster adoption has its own scoped strict UNI aggregate",
+  "phase": "The regular v39 host resolves a committed UNI roster before starting its creature writer",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The ordinary v39 adapter uses the native roster lock and the inherited retirement and canonical owners. Chromium commits the original roster once with its receipt, preserves primary and previous-good bytes, denies a competing writer and reopens the same creature as a read-only projection. A second seed reads an independent empty scope.",
-  "blocker": "The realm adoption is still a scoped rehearsal. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Bind the regular current-profile game to read a committed ordinary roster under its lock before starting any native writer. Continue other eligible Alpha requirements.",
-  "next": "Wire ordinary v39 startup to resolve the canonical roster while holding its native slot lock. Use a loopback-only rehearsal to prove adoption, cold startup and saved-world switching through the real game, without adding a public prompt or automatic migration.",
+  "done": "An ordinary v39 startup checks for a realm-scoped receipt under the native roster lock. The loopback-only adoption exercise commits the original roster. An ordinary cold launch restores the same read-only actor and preserves existing native primary and backup bytes. The other seed continues on its native writer.",
+  "blocker": "Ordinary canonical activation remains a local rehearsal and the projection is read-only. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Qualify more natural CIV services, continue source-backed ordinary canonical gameplay, and close regional and combined Alpha gates.",
+  "next": "Add a source-authenticated commercial or specialized-service building beside the second v39 town's paved medium-house district, preserving the two existing placement and road receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "tests/live-mob-writer-lease-browser.mjs --realm-adoption passed with strict IndexedDB, two Chromium tabs and the original roster persistence implementation."
+    "tests/ordinary-v39-mob-writer-browser.mjs --realm-adoption passed with real game startup, GO switching, strict adoption and a cold projection without the rehearsal parameter.",
+    "v80 manifest verifies all 522 staged assets. The 16 focused app update and atomic installation tests passed."
   ],
   "files": [
-    "src/age-of-integration/ordinary-roster-adoption.mjs",
-    "tests/live-mob-writer-lease-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-ordinary-realm-adoption.json"
+    "src/main.mjs",
+    "src/mobs/leased-live-game.mjs",
+    "tests/ordinary-v39-mob-writer-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-main-canonical-adoption.json"
   ],
   "recovery": [
-    "This adapter does not change game admission. It shares the v39 site generation and ordinary native roster lock, and identifies the aggregate generation as ordinary-roster-v1."
+    "Candidate 20261204-world-ascension-middle-stair-rc5, stage v80. Closed developer admission is only exposed on loopback. Current profile remains World Ascension v39."
   ]
 }
