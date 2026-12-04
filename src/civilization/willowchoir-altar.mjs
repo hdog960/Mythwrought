@@ -14,6 +14,9 @@ export const privateWillowchoirPlacement = Object.freeze({
 export function openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease }) {
   const world = getWorld();
   const { scope, canonicalId, sourceVersion, point, digest } = privateWillowchoirPlacement;
+  const pose = readPlayer();
+  if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2] ||
+      Math.abs(pose.feet - point[1]) > .025) return null;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator ||
       verifyLease() !== true) return null;
   return observeGroundedService({ getWorld, readPlayer, isCurrent: verifyLease, point, floor: BLOCK.WOOD,

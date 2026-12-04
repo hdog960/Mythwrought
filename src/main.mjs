@@ -1157,15 +1157,34 @@ function start(nonblockStage=null,developmentHost=null){
       throw error;
     }));
   }
-  let inscriptionButton=null;
+  let templeControls=null,refreshTempleControls=null;
   if(developmentHost?.connectTempleDiscovery){
-    inscriptionButton=document.createElement('button');
+    templeControls=document.createElement('div');
+    templeControls.className='temple-actions';
+    templeControls.hidden=true;
+    const inscriptionButton=document.createElement('button');
     inscriptionButton.type='button';
-    inscriptionButton.className='action temple-inscription';
+    inscriptionButton.className='action';
     inscriptionButton.textContent='Read inscription';
-    inscriptionButton.hidden=true;
-    canvas.parentElement.append(inscriptionButton);
-    inscriptionButton.onclick=async()=>{
+    const affiliationButton=document.createElement('button');
+    affiliationButton.type='button';
+    affiliationButton.className='action';
+    affiliationButton.hidden=true;
+    templeControls.append(inscriptionButton,affiliationButton);
+    canvas.parentElement.append(templeControls);
+    const showAffiliation=async owner=>{
+      const saved=await owner.read();
+      if(!saved.ok)return;
+      const state=JSON.parse(saved.state);
+      const kind=state.divinity.core.active?'leave':'join';
+      affiliationButton.dataset.action=kind;
+      affiliationButton.textContent=(kind==='join'?'Join ':'Leave ')+owner.covenantName;
+      affiliationButton.hidden=!state.willowchoir.known||Boolean(state.divinityPending);
+    };
+    refreshTempleControls=()=>{
+      void openTempleDiscovery().then(showAffiliation).catch(()=>{});
+    };
+    inscriptionButton.onclick=async event=>{
       if(!readWillowchoirVisit())return;
       inscriptionButton.disabled=true;
       try{
@@ -1176,10 +1195,29 @@ function start(nonblockStage=null,developmentHost=null){
           return;
         }
         message(result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName);
+        await showAffiliation(owner);
       }catch{
         message('The inscription could not be recorded. Try again.');
       }finally{
         inscriptionButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    affiliationButton.onclick=async event=>{
+      if(!readWillowchoirVisit())return;
+      const kind=affiliationButton.dataset.action;
+      affiliationButton.disabled=true;
+      try{
+        const owner=await openTempleDiscovery();
+        const result=await owner.changeAffiliation(kind);
+        if(result.ok)message((kind==='join'?'Joined ':'Left ')+owner.covenantName);
+        else message('Affiliation could not be changed. Try again.');
+        await showAffiliation(owner);
+      }catch{
+        message('Affiliation could not be changed. Try again.');
+      }finally{
+        affiliationButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
     window.addEventListener('pagehide',()=>{
@@ -1958,9 +1996,12 @@ function start(nonblockStage=null,developmentHost=null){
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
-    if(inscriptionButton){
+    if(templeControls){
       const hidden=!readWillowchoirVisit();
-      if(inscriptionButton.hidden!==hidden)inscriptionButton.hidden=hidden;
+      if(templeControls.hidden!==hidden){
+        templeControls.hidden=hidden;
+        if(!hidden)refreshTempleControls();
+      }
     }
     if(!veilreachDistance.canStartFrame()){
       // Input and swept collision continue while the previous image renders.

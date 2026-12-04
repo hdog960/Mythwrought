@@ -1,9 +1,11 @@
 import { divinity } from '../age-of-divinity/covenants.mjs';
+import { religionPendingPlans } from '../age-of-divinity/pending-plans.mjs';
 import { religionSettlement } from '../age-of-divinity/settlement.mjs';
 import { planSacredDiscovery } from '../age-of-divinity/trials-discovery.mjs';
 import { privateWillowchoirPlacement } from '../civilization/willowchoir-altar.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor as actorId } from './private-inventory-ports.mjs';
+import { createPrivateTempleAffiliation } from './private-temple-affiliation.mjs';
 
 const source = 'divinity-discovery';
 const claim = 'civ:willowchoir-altar-visit';
@@ -31,9 +33,11 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
   };
   function validateState(raw) {
     const state = JSON.parse(raw), mark = state.willowchoir;
-    return Object.keys(state).length === 2 && typeof mark?.known === 'boolean' &&
+    const hasPending = Object.hasOwn(state, 'divinityPending');
+    return Object.keys(state).length === (hasPending ? 3 : 2) && typeof mark?.known === 'boolean' &&
       same(mark, { known: mark.known, revision: Number(mark.known) }) &&
-      same(state.divinity, religionSettlement.validate(state.divinity)) && state.divinity.core.scope === religionScope;
+      same(state.divinity, religionSettlement.validate(state.divinity)) && state.divinity.core.scope === religionScope &&
+      (!hasPending || state.divinityPending === null || religionPendingPlans.validPending(state.divinityPending, { scope: identity }));
   }
   const discovery = {
     scope: identity, validateState,
@@ -53,21 +57,30 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
       return state.willowchoir.known ? null : JSON.stringify({ ...state, willowchoir: { known: true, revision: 1 } });
     },
   };
-  const initialState = JSON.stringify({ divinity: religionSettlement.initial(religionScope), willowchoir: { known: false, revision: 0 } });
-  const owner = await openGameplayTransactions({ indexedDB, scope, readContext, canInitialize: current, initialState, validateState,
-    plan: (request, raw) => planSacredDiscovery(request, raw, discovery),
-    commitGuard: (_prior, _next, request) => request !== null && matchesVisit(request),
-  });
+  const initialState = JSON.stringify({ divinity: religionSettlement.initial(religionScope),
+    willowchoir: { known: false, revision: 0 }, divinityPending: null });
+  const affiliation = createPrivateTempleAffiliation({ scope: identity, current, visit, covenant, religionScope,
+    validateState, discoveryClaim: claim });
+  const host = { scope, readContext, canInitialize: current, initialState, validateState,
+    plan: (request, raw) => affiliation.handles(request.source) ? affiliation.plan(request, raw) : planSacredDiscovery(request, raw, discovery),
+    commitGuard: (_prior, _next, request) => request !== null &&
+      (affiliation.handles(request.source) ? affiliation.authorize(request) : matchesVisit(request)),
+  };
+  const owner = await openGameplayTransactions({ indexedDB, ...host });
   try {
     const stored = await owner.read();
     if (!stored.ok && (stored.reason !== 'missing-profile' || !(await owner.initialize()).ok))
       throw Error('Temple discovery aggregate is unavailable');
+    affiliation.connect(owner, host);
+    if (stored.ok && JSON.parse(stored.state).divinityPending) await affiliation.recover();
   } catch (error) {
     owner.close();
     throw error;
   }
   return Object.freeze({
     covenantName,
+    changeAffiliation: affiliation.change,
+    recoverAffiliation: affiliation.recover,
     read: owner.read,
     recover: owner.recover,
     close: owner.close,

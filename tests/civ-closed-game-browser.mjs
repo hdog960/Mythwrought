@@ -28,6 +28,8 @@ const templeDiscovery = process.argv.includes('--temple-discovery');
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
 const templeTouch = process.argv.includes('--temple-touch');
 assert.ok(!templeTouch || templeDiscovery, 'The touch control requires the temple discovery scene');
+const templeAffiliation = process.argv.includes('--temple-affiliation');
+assert.ok(!templeAffiliation || templeTouch, 'Affiliation requires the touch-enabled altar scene');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -1677,7 +1679,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery;
+    let temple, discovery, allegiance;
     if (firstCityService) {
       const entrances = cityService.builds[0].candidate.plan.entrances;
       const exterior = cityServiceEvidence.replay.buildings[0].exterior;
@@ -1755,9 +1757,50 @@ try {
         { ok: true, replayed: true, receipt: newDiscovery.receipt });
       if (templeTouch) {
         assert.equal(await inscription(reopened).isVisible(), false);
+        if (templeAffiliation) {
+          assert.equal(await reopened.getByRole('button', { name: 'Join The Wandering Light' }).isVisible(), false);
+          assert.deepEqual(await reopened.evaluate(() => window.templeOwner.changeAffiliation('join')),
+            { ok: false, reason: 'out-of-reach' });
+        }
         await walkToAltar(reopened);
         await readInscription(reopened, 'Inscription recorded · The Wandering Light');
         assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
+      }
+      if (templeAffiliation) {
+        async function choose(page, label, feedback) {
+          await page.getByRole('button', { name: label }).tap({ timeout: 20000 });
+          await page.waitForFunction(value => document.querySelector('#status').textContent === value,
+            feedback, { timeout: 20000 });
+          const view = await page.evaluate(() => window.templeOwner.read());
+          const state = JSON.parse(view.state);
+          assert.equal(state.divinityPending, null);
+          assert.deepEqual(state.willowchoir, initial.willowchoir);
+          assert.equal(state.divinity.core.records[0].devotion, 0);
+          return { view, core: state.divinity.core };
+        }
+        await armInterruptedWrite(reopened, 'divinity');
+        const denied = await choose(reopened, 'Join The Wandering Light', 'Affiliation could not be changed. Try again.');
+        assert.equal(await reopened.evaluate(() => window.interruptedCombatSource), 'divinity');
+        assert.equal(denied.core.active, null);
+        assert.equal(denied.view.revision, 3);
+        const joined = await choose(reopened, 'Join The Wandering Light', 'Joined The Wandering Light');
+        assert.equal(joined.core.active, outcome.covenant);
+        assert.equal(joined.core.records[0].joins, 1);
+        assert.equal(joined.view.revision, 6);
+        await reopened.close();
+        reopened = await openApp();
+        await expectHost(reopened, 'active');
+        await reopened.evaluate(async () => { window.templeOwner = await window.__mythwroughtTest.openTempleDiscovery(); });
+        assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), joined.view);
+        await walkToAltar(reopened);
+        const left = await choose(reopened, 'Leave The Wandering Light', 'Left The Wandering Light');
+        assert.equal(left.core.active, null);
+        assert.equal(left.core.records[0].joins, 1);
+        assert.equal(left.view.revision, 9);
+        assert.deepEqual(await reopened.evaluate(request => window.templeOwner.recover(request), newDiscovery.receipt.request),
+          { ok: true, replayed: true, receipt: newDiscovery.receipt });
+        allegiance = { deniedRevision: denied.view.revision, joinedRevision: joined.view.revision, leftRevision: left.view.revision,
+          actionAbortCleared: true, exactColdJoin: true, touchJoinAndLeave: true, discoveryReceiptRetained: true };
       }
       assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
       discovery = { point, covenant: outcome.covenant, provisionalFixtureMapping: true, revision: claimed.revision,
@@ -1775,6 +1818,7 @@ try {
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
       ...(discovery ? { discovery } : {}),
+      ...(allegiance ? { allegiance } : {}),
       coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 
