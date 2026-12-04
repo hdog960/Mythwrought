@@ -9,6 +9,7 @@ import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
 import { createAetherwildsGaleSanctum } from './aetherwilds-gale-sanctum.mjs';
 import { createAetherwildsWhisperBridge, createAetherwildsWindArchive, WHISPER_GATE, WIND_ARCHIVE_GATE } from './aetherwilds-whisper-bridge.mjs';
+import { createAetherwildsWindReturn, WIND_RETURN_PORTAL } from './aetherwilds-wind-return.mjs';
 
 // The seed-19 route from the original Verdant cave reaches this supported anchor.
 // Only this issued placement and its original closed gate are mounted here.
@@ -20,12 +21,14 @@ const galleryEdge = dungeonGraph12(0).edges[1];
 export const WIND_SANCTUM = dungeonGraph12(0).edges[2];
 export const WIND_BRIDGE = dungeonGraph13(0).edges.find(edge => edge.gate === 'crossing-admission');
 export const WIND_ARCHIVE = dungeonGraph13(0).edges.find(edge => edge.gate === 'archive-admission');
+export const WIND_RETURN = dungeonGraph13(0).edges.find(edge => edge.gate === 'return-verified');
 export const WIND_BELL_NAMES = Object.freeze(['Low bell', 'Middle bell', 'High bell']);
 export const WIND_BELL_SEQUENCE = Object.freeze(puzzle22(0).goal.map(index => WIND_BELL_NAMES[index]));
 const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
 
 export function createAetherwildsWindReliquary(composed) {
   let view, openView, gallery, sanctum, preparedSanctum, bridge, preparedBridge, archive, preparedArchive;
+  let returnPassage, preparedReturn;
   function originalView() {
     if (view) return view;
     const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
@@ -36,8 +39,11 @@ export function createAetherwildsWindReliquary(composed) {
     if (!view) throw Error('Original Wind Reliquary gate is unavailable');
     return view;
   }
+  function priorCell(x, y, z) {
+    return archive?.cell(x, y, z) ?? bridge?.cell(x, y, z) ?? sanctum?.cell(x, y, z) ?? gallery?.cell(x, y, z);
+  }
   function cell(x, y, z) {
-    const afterTrial = archive?.cell(x, y, z) ?? bridge?.cell(x, y, z) ?? sanctum?.cell(x, y, z) ?? gallery?.cell(x, y, z);
+    const afterTrial = returnPassage?.cell(x, y, z) ?? priorCell(x, y, z);
     if (afterTrial !== undefined) return afterTrial;
     if (x < bounds.L || x > bounds.R || z < bounds.F || z > bounds.B || y < bounds.minY || y > bounds.maxY)
       return composed.cell(x, y, z);
@@ -98,15 +104,28 @@ export function createAetherwildsWindReliquary(composed) {
     archive = preparedArchive;
     return archive.changed;
   }
+  function prepareReturn(revision) {
+    if (!archive || !optionalTransition13(0, { ...WIND_RETURN, dimension: DIMENSION, resident: true,
+      pending: false, ownerProof: true, revision })) return false;
+    preparedReturn ??= createAetherwildsWindReturn(composed, { gallery, archive, priorCell });
+    return Boolean(preparedReturn);
+  }
+  function openReturn(revision) {
+    if (returnPassage) return [];
+    if (!prepareReturn(revision)) throw Error('The original Cloud Gallery return is unavailable');
+    returnPassage = preparedReturn;
+    return returnPassage.changed;
+  }
   function observe(player, eye, facing, resident, terrain) {
-    const portal = bridge && !archive ? WIND_ARCHIVE_GATE : sanctum && !bridge ? WHISPER_GATE : null;
+    const portal = archive && !returnPassage ? WIND_RETURN_PORTAL : bridge && !archive ? WIND_ARCHIVE_GATE :
+      sanctum && !bridge ? WHISPER_GATE : null;
     if (portal && player?.onGround && Math.floor(player.x) === portal.x - 1 &&
         Math.floor(player.z) === portal.z && Math.abs(player.feet - anchor.y) <= .06) {
       const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
         terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
       if (hit && hit.cell[0] === portal.x && hit.cell[2] === portal.z &&
           hit.cell[1] >= anchor.y && hit.cell[1] <= anchor.y + 2 && resident(...hit.cell))
-        return { kind: bridge ? 'archive' : 'bridge', cell: hit.cell };
+        return { kind: archive ? 'return' : bridge ? 'archive' : 'bridge', cell: hit.cell };
     }
     const galleryPosition = !sanctum && player && gallery?.observe(player);
     if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
@@ -136,10 +155,11 @@ export function createAetherwildsWindReliquary(composed) {
   }
   function entranceName({ x, feet, z, onGround }) {
     const pose = { x, feet, z, onGround };
-    return archive?.nameAt(pose) ?? bridge?.nameAt(pose) ?? sanctum?.nameAt(pose) ?? gallery?.nameAt(pose) ??
+    return returnPassage?.nameAt(pose) ?? archive?.nameAt(pose) ?? bridge?.nameAt(pose) ??
+      sanctum?.nameAt(pose) ?? gallery?.nameAt(pose) ??
       (onGround && Math.abs(x - anchor.x - .5) <= 6 && Math.abs(z - anchor.z - .5) <= 2 &&
         Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null);
   }
   return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
-    prepareSanctum, openSanctum, prepareBridge, openBridge, prepareArchive, openArchive, ring });
+    prepareSanctum, openSanctum, prepareBridge, openBridge, prepareArchive, openArchive, prepareReturn, openReturn, ring });
 }

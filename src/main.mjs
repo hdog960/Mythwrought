@@ -1487,7 +1487,7 @@ function start(nonblockStage=null,developmentHost=null){
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
       trialButton.hidden=!trialTarget;
       if(trialTarget){
-        const label=trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
+        const label=trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
           trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
           'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
         if(trialButton.textContent!==label)trialButton.textContent=label;
@@ -1540,7 +1540,8 @@ function start(nonblockStage=null,developmentHost=null){
         const sanctum=state.windReliquary.sanctum?arrivalTerrain.trial.openSanctum(saved.revision):[];
         const bridge=state.windReliquary.bridge?arrivalTerrain.trial.openBridge(saved.revision):[];
         const archive=state.windReliquary.archive?arrivalTerrain.trial.openArchive(saved.revision):[];
-        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum,...bridge,...archive],{blockMotion:true});
+        const returnPassage=state.windReliquary.returnGate?arrivalTerrain.trial.openReturn(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum,...bridge,...archive,...returnPassage],{blockMotion:true});
         windBells=state.windReliquary.bells;
       }
       if(!installed&&state.rodInstallation){
@@ -1724,7 +1725,7 @@ function start(nonblockStage=null,developmentHost=null){
         if(!result.ok){message('The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
         const {action,bells}=JSON.parse(result.receipt.outcome);
-        message(action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
+        message(action==='return'?'Cloud Gallery return opened':action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
           action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
       }catch{message('The Wind Reliquary action could not be recorded. Try again.');}
