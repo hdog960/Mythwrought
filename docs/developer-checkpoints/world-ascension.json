@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8f70965fa87f7f8dc68321d11a4aa19c5c3a1be7",
+  "head": "6f4f5218bba0f760935d523def87918e2137abc1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension / installed v9 Lost Oasis dry walk, rendering and offline game replay.",
+  "phase": "World Ascension / immutable v10 native Exposed Fossil and Buried Fragment discoveries.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "Installed Chromium 156 verified all 455 cached assets and used real forward input across the seed-10301 dry bank. Native touch Mine removed banded sandstone [559,9,30,262]. The one edit and exact v9 save reopened offline, while oasis source [566,4,34,76] was preserved and the rendered scene reported two water sections. The v8 historical seed-2026 bytes reopened unchanged. Linux SwiftShader measured 18,636 ms with 25 owners and no upper owners. No runtime changes from the v9 native checkpoint.",
-  "blocker": "World Ascension physical iPhone application evidence remains open. Redwash trade waits for real stock, denomination and provision acquisition in the original authorities.",
-  "remaining": "Target-device acceptance, original Forgotten Sands remaining families, original CIV and UNI authorities, Floating Fix and release qualification.",
-  "next": "Mount the two original low-profile Desert discovery families in unused small catalog rolls under an immutable successor. The original terrain catalog on v9 already reproduced seed-42 Exposed Fossil tile [4,-2] at [544,5,-188] and Buried Fragment tile [5,0] at [685,8,61] in two and three probes. Preserve the already selected arch, basin and oasis distributions and original save ownership. Then continue the remaining UNI and CIV integration.",
+  "done": "Mounted both original small-discovery families in the original tile slots, alongside the exact earlier v8 arches and v9 oases. Seed 42 retains the original hashes, coordinates, and 8 fossil and 10 fragment cells after two and three probes. The native controller completed each 7-position approach both ways. Three ground mesh owners changed. Both source edits reopen as one exact schema-1 row and clear when the original material is restored. Protected footings, earlier generation samples, and prior saves remained exact. Ordinary New World remains v2.",
+  "blocker": "Initial native v10 qualification is complete; installed and physical-device acceptance are open. The Redwash counter is usable for verified access, but original provision and currency authority remain open.",
+  "remaining": "Installed v10 actual touch Mine and offline replay, original medium and colossal Forgotten Sands discoveries, physically qualified device builds, and remaining Alpha authoritative gameplay.",
+  "next": "Use the existing installed Chromium harness for both seed-42 v10 discoveries in a single scenario: walk the fragment approach, Mine one physically reachable voxel at each site, cold-reopen exact two edits offline, preserve the v7 Titan and the historical v9 save. Then advance the original UNI fenced inventory/health work or another independent approved Alpha requirement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --lost-oasis passed for the exact RC1 candidate. Node syntax and git diff checks pass. The earlier native v9 and focused cache results cover unchanged game sources."
+    "node tools/world-ascension/audit-desert-discoveries.mjs FORGOTTEN_SANDS_CHECKOUT passed both original scheduling results, exact native voxels, protection, movement, meshes, earlier terrain and cold save checks.",
+    "16/16 focused app update and atomic cache checks passed. Stage 20261204-v33 verifies 458 asset hashes. git diff --check and Node syntax pass."
   ],
   "files": [
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/lost-oases-v9-browser.json"
+    "src/world-ascension/desert-discoveries.mjs",
+    "src/world-ascension/lost-oasis.mjs",
+    "src/environment-ground.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/persistence.mjs",
+    "src/main.mjs",
+    "tools/world-ascension/audit-desert-discoveries.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/desert-discoveries-v10-native.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify live continuity owner and head. v9 tested code is 5fcd6023e72f5a94f39ffcc24b0cc18457b90559 with release 20261204-world-ascension-oasis-rc1. Reuse published native and browser evidence for the recorded scope.",
-    "Original low-profile discoveries and tile order live in forgotten-sands-small-discoveries.mjs and forgotten-sands-discovery-distribution.mjs at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Exact original plan hashes: Exposed Fossil d1791d8cbc4180afcb3ec7bd9bba3734b511c18456e7b947104b617bfd680070; Buried Fragment 88760e035a50eb4085d8681fa2b80452915619e7beb2bdb57d3a7524bd59287d."
+    "Resume on the live owner and exact head. Candidate release is 20261204-world-ascension-desert-discoveries-rc1. The archived Forgotten Sands source is 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54.",
+    "Original tested selection is seed 42, tile [4,-2] for fossil and tile [5,0] for fragment. Offline checks should keep current branches and original data untouched and use only disposable worlds."
   ]
 }
