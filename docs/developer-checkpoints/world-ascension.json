@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9fcff93d08a1e0d64cbb0d9ea4edf8e8ef625999",
+  "head": "24a63006e2463a6669b521658aef7d9f7d1a7a26",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies the original Echoing Hall in v32",
+  "phase": "World Ascension mounts the Obsidian Crown and Crystal Sanctuary in v33",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "Both original Echoing Hall sites keep their 149 and 153 gneiss and slate cells, all 14 footings per site and the exact 13-position routes. Native traversal passed both directions and the receiving upper meshes stayed within budget. The earlier Glass Cathedral remains present. Installed Chromium verified 506 public assets, walked to the high Hall, mined gneiss and cold reopened the exact edit and historical v31 save.",
-  "blocker": "Production publication to the existing Home Screen shortcut still requires physical iPhone qualification and the creator release gate.",
-  "remaining": "Mount the original Obsidian Crown, Crystal Sanctuary and later Shattered Peaks sites. Continue unresolved regional, UNI, Civilization and physical iPhone requirements.",
-  "next": "Mount the exact Obsidian Crown and Crystal Sanctuary discovery sites. Crystal Sanctuary and the existing higher Echoing Hall share one atlas tile, so retain both with independent protected footprints and unchanged upper caps.",
+  "done": "Mounted the exact original 47-voxel Obsidian Crown and 56-voxel Crystal Sanctuary. Both native routes pass in either direction and retain all footings. Sanctuary and the older Echoing Hall coexist within the same atlas tile, with all 153 Hall voxels and its two-way route preserved. Installed Chromium verified 508 public assets, walked the Sanctuary and mined a crystal before cold reopening its exact edit and the historical v32 save.",
+  "blocker": "Alpha 1.0 production publication still requires physical iPhone validation and creator release approval.",
+  "remaining": "Mount the Vault of Stone and Dragonspine Ridge, then continue later Shattered Peaks, other regional, UNI, Civilization and physical iPhone gates.",
+  "next": "Mount the original native Vault of Stone and Dragonspine Ridge sites. The Vault must use native AIR cuts and preserve its exact roof and floor and the earlier Hall in the same tile. Keep physical owners within the existing upper mesh limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --echoing-hall",
-    "Installed Chromium --echoing-hall verified 506 public asset digests, a stock approach and Mine, the Y70 crest and exact v32 and historical v31 cold saves.",
-    "16 focused update and atomic-cache checks passed and stage v67 manifest checked."
+    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --crown-and-sanctuary",
+    "Installed Chromium --crystal-sanctuary verified 508 public asset digests, a real approach and Mine, the Y63 Sanctuary and Y70 Hall crests, exact saved edit and historical v32 reopening.",
+    "16 focused update and atomic-cache checks passed and stage v68 manifest checked."
   ],
   "files": [
-    "src/world-ascension/echoing-hall.mjs",
+    "src/world-ascension/obsidian-crown.mjs",
+    "src/world-ascension/crystal-sanctuary.mjs",
     "src/world-ascension/peaks-cathedral-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/echoing-hall-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/echoing-hall-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/peaks-sanctuaries-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/peaks-sanctuaries-browser.json"
   ],
   "recovery": [
-    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-echoing-hall-rc1, stage v67 manifest SHA-256 b6a426e23752f1f67c8847658437386c4518c799b30695fe5a19b7baa8b3b901.",
-    "Seed 10301 Obsidian Crown source-v5 tile [-5,-2] selects origin [-538,27,-156], Y36 crest at [-538,36,-153], 47 cells and probe 3446. Crystal Sanctuary source-v6 tile [-4,-1] selects [-392,53,-21], crest [-396,63,-21], 56 cells and probe 1018. Both fit v32 exact receiving terrain, including every foothold, route and clear volume."
+    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-peaks-sanctuaries-rc1, stage v68 manifest SHA-256 eca7b86f7c3dabc475e884f8d37ea336392cee784aa7b0e1e6d72567957be554.",
+    "On seed -743 Vault of Stone source v7 selects tile [-4,-2], origin [-391,34,-148], 243 original cut and marker rows at probe 350. Dragonspine Ridge source v8 selects tile [-6,-2], origin [-672,31,-141], crest [-669,48,-141], 134 rows at probe 1620. Both fit v33 source cells, supports and route exactly."
   ]
 }
