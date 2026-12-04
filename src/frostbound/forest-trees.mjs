@@ -4,7 +4,9 @@ import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 
 const branches = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const caps = new Set([272, 276, 279]);
-const bark = { snowpine: 370, silverbirch: 369, winterwillow: 372, blackfrost: 408, frostfather: BLOCK.WOOD };
+const bark = { snowpine: 370, frostspire: 371, silverbirch: 369, glacierFir: 370, winterwillow: 372,
+  blackfrost: 408, frostfather: BLOCK.WOOD };
+const coniferRadius = { snowpine: 3, frostspire: 2, glacierFir: 4, frostfather: 5 };
 
 export const forestModulo = (n, d) => ((n % d) + d) % d;
 
@@ -28,9 +30,9 @@ export function admitFrostboundTree(world, family, x, floor, z, height, protecte
     if (!cells.has(key) || id === BLOCK.WOOD) cells.set(key, [a, y, b, id]);
   }
   for (let y = 1; y <= height; y++) put(0, y, 0, BLOCK.WOOD);
-  if (family === 'snowpine' || family === 'frostfather') {
-    const ancient = family === 'frostfather';
-    const radius = ancient ? 5 : 3, tier = ancient ? 4 : 3;
+  const radius = coniferRadius[family];
+  if (radius) {
+    const tier = family === 'frostfather' ? 4 : 3;
     const start = Math.max(4, Math.floor(height * .36));
     for (let y = start; y < height; y += tier) {
       const r = Math.max(1, Math.ceil(radius * (height - y) / (height - start)));
@@ -67,7 +69,7 @@ export function admitFrostboundTree(world, family, x, floor, z, height, protecte
       columns.add(key);
     }
     if (world.get(a, y, b) !== BLOCK.AIR || protectedAt(a, y, b)) return null;
-    if (family === 'silverbirch' && id === 406 && !cells.has(worldKey(a, y + 1, b))) row[3] = 407;
+    if ((family === 'silverbirch' || family === 'glacierFir') && id === 406 && !cells.has(worldKey(a, y + 1, b))) row[3] = 407;
     if (id === BLOCK.WOOD && (family === 'blackfrost' ||
         (a === x && b === z && !branches.some(([dx, dz]) => cells.has(worldKey(a + dx, y, b + dz)))))) row[3] = bark[family];
   }

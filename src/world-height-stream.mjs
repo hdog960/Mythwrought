@@ -18,8 +18,8 @@ export function planHeightStream(world,player,legacy){
   const nearby=near&&withinNeighbor&&Math.abs(s-active)<=1;
   const key=runtimeMeshKey(a,b,s),required=body.has(key);
   const mountainApproach=!near&&s===1&&withinNeighbor&&base.surfaceApproachUpperOccupied?.(key)===true;
-  const frostfatherCrown=!natural&&s>1&&s<=4&&withinNeighbor&&base.surfaceFrostfatherCrownOccupied?.(key)===true;
-  const occupied=mountainApproach||frostfatherCrown||upperOccupancy(world,key,{natural:natural||nearby||required});
+  const frostboundCrown=!natural&&s>1&&s<=4&&withinNeighbor&&base.surfaceFrostboundCrownOccupied?.(key)===true;
+  const occupied=mountainApproach||frostboundCrown||upperOccupancy(world,key,{natural:natural||nearby||required});
   if(!required&&!nearby&&!occupied)continue;
   const y=runtimeSectionBounds(s);
   const score=distance(x,a*16,(a+1)*16)**2+distance(z,b*16,(b+1)*16)**2+
