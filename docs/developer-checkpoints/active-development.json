@@ -1,14 +1,16 @@
 {
   "schema": 1,
-  "sequence": 64,
+  "sequence": 65,
   "active": {
-    "operator": "business",
-    "session": "alpha-20261203-business-civ-host-02"
+    "operator": "personal",
+    "session": "alpha-20261203-personal-civ-extension-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "checkpoint",
-    "codeHead": "a1440e954d5a2f5cfa7c589c4bb089c5b730de16",
-    "previousHead": "ba227ab53712b7b82acfdfd647d19fd096bdfdf9"
+    "type": "recover",
+    "previousSession": "alpha-20261203-business-civ-host-02",
+    "authorization": "Creator reply in this Codex conversation authorizing recovery of exact head 2791dbcdea62e560ed556f7b3ec414d9f1e0c134",
+    "reason": "Creator confirmed Business stopped writing and authorized recovery of this exact head.",
+    "previousHead": "2791dbcdea62e560ed556f7b3ec414d9f1e0c134"
   }
 }
