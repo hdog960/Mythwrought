@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "067bb4d2ed84fc23f46beaee1e7417281973da95",
+  "head": "6c43ae17d8aa5caa5250755411e9d72e1257ab91",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "UNI and CIV mount original Harvest fishing at a natural oasis",
+  "phase": "World Ascension mounts and qualifies the original Frostbound Broken Crown",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The closed seed-180 game equips both legitimately crafted gear items, listens to the actual resident native-water owner and uses the exact Harvest cast, bite and reel code. The marked shore yields the original request for [2598,6,509]. Turning away is refused. Cold reopen preserves the earned inventory, original village bytes and exact earlier receipts. Complete offline package v50 covers 484 verified source assets.",
-  "blocker": "Harvest reserves Oasis Perch as candidate-only with an explicit pending population mapping. A private cast currently stops at its observed request, before catch credit and bait or rod changes.",
-  "remaining": "Durable catch needs the original Oasis Perch population mapping, bait consumption and rod wear approval under one GI2 owner. Wider CIV placement, UNI gameplay, WA atlas and device gates remain open.",
-  "next": "While the fishing settlement owner mapping is open, mount the original World Ascension Broken Crown family behind a new immutable profile. Original Frostbound atlas v5 and the v17 receiving terrain already agree at signed seeds 179 and -2026, with 58 and 64 cells and 13-position passages. Preserve older Frostbound, Sands and Wilds profiles.",
+  "done": "The immutable World Ascension v18 profile mounts the two original Broken Crown rims at the exact Frostbound v5 tile selection. Both signed seeds reproduce native snow supports and the 13-position passage. Original voxel mining records one schema-1 delta, and both locations can be restored to exact natural bytes. Installed Chromium imports seed -2026, walks and mines offline, and reopens the exact v18 edit and historical v17 save.",
+  "blocker": "Regular New World stays on signed v2 pending the newer profile rollout gates. The current Harvest item source mapping and canonical catch policy remain open.",
+  "remaining": "CIV natural settlement qualification and admissions, UNI catch mapping and durable settlement, the remaining Frostbound families, broader WA and actual iPhone and creator release gates remain open.",
+  "next": "Mount Everfrozen Falls and Frostbound Gateway as the next bounded WA package. Native probes found exact Falls at seed 195, tile [-2,4], [-164,8,540], probe 2082 and exact Gateway at seeds 179 and -28480. Investigate the original Mammoth Graveyard seed -2026 earlier refusal separately; the receiving survey chose a later native site.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Real closed-game Chromium --oasis-fishing-action earns, equips, casts, reacts to a bite, reels and cold reopens. Verifies actual loaded world owner, turned-away refusal and exact unchanged aggregate and construction save.",
-    "17 pinned Harvest behavior tests and 16 current app-update and atomic-cache checks. Syntax, v50 source manifest and git diff --check."
+    "Native audit-broken-crown.mjs verifies the original v5 layout, exact 58/64 cells, two native walks, sampled meshes and older landmarks, and reversible schema-1 edit for both seeds.",
+    "Installed Chromium tests/world-ascension-sands-offline-browser.mjs --broken-crown verifies portable import, cached source SHA-256, native walk and stock Mine, cold offline reopen and exact historical v17 bytes.",
+    "16 app-update and atomic-cache cases, source-verified v51 manifest and git diff --check."
   ],
   "files": [
-    "src/civilization/private-oasis-fishing.mjs",
-    "src/civilization/oasis-shore-access.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/age-of-harvest/activity.mjs",
-    "src/age-of-harvest/fishing-owner-observer.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-oasis-action-browser.json"
+    "src/frostbound/broken-crown.mjs",
+    "src/world-ascension/frostbound-landmarks.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/audit-broken-crown.mjs",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-broken-crown-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-broken-crown-browser.json"
   ],
   "recovery": [
-    "Use the published original seed-180 Web Storage setup and --oasis-fishing-action in CONTINUATION.md. Shore [2596,8,506], source [2598,6,509]. Exact original Harvest sources at 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d.",
-    "Broken Crown pinned source 9546093f7681f1dafc960318e369d0b9af0b43e2, src/frostbound/s7-broken-crown.mjs, tile selection src/frostbound/s9-landmark-tiles.mjs. Signed tuples in tests/frostbound/s9-landmark-tiles.test.mjs: seed 179 tile [-4,13] origin [-456,8,1691] probe 49, seed -2026 tile [12,13] origin [1614,9,1680] probe 75. Prior probe matched current v17 terrain in both."
+    "Use protected Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2 and tests/frostbound/s9-landmark-tiles.test.mjs. v18 portable export is docs/developer-checkpoints/evidence/2026-12-04/frostbound-v18-device-inputs/broken-crown.json SHA-256 23d12d79bcb50700d92dc2cd48dd762809b7e78aa305d5030c2c7ca4c9b74468.",
+    "Installed release 20261204-world-ascension-broken-crown-rc1, cache 20261204-v51 SHA-256 c34310f91c0e2ae683c8ca7df772794e3e25b166cd0f06384aa336810836be14.",
+    "Falls atlas v6, seed 195 yields an 18-voxel curtain with three-cell drop, nine original footings, nine backing support cells and the same 87-frame source walks. Gateway atlas v8 at seed 179 tile [-10,2] is 53 cells, probe 70; seed -28480 tile [-18,6] is 63 cells, probe 105. Mammoth atlas v7 reproduced seed 179 exactly and moved seed -2026 from [-1472,7,150] probe 100 to [-1475,8,156] probe 112."
   ]
 }
