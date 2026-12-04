@@ -38,13 +38,15 @@ export class MobEngine {
   #time = 0;
   #maxEntities;
   #maxActive;
+  #resolveSpecies;
   #disposed = false;
 
-  constructor(world, seed = 179, { maxEntities = 64, maxActive = DEFAULT_ACTIVE_MOBS } = {}) {
+  constructor(world, seed = 179, { maxEntities = 64, maxActive = DEFAULT_ACTIVE_MOBS, resolveSpecies = getSpecies } = {}) {
     if (typeof world?.volume !== 'function' || typeof world?.grounded !== 'function' ||
-        !Number.isSafeInteger(seed) || !limits(maxEntities, 1, 128) ||
+        typeof resolveSpecies !== 'function' || !Number.isSafeInteger(seed) || !limits(maxEntities, 1, 128) ||
         !limits(maxActive, 1, 32)) throw new TypeError('Invalid mob engine options');
     this.#world = world;
+    this.#resolveSpecies = resolveSpecies;
     this.#seed = seed | 0;
     this.#maxEntities = maxEntities;
     this.#maxActive = Math.min(maxActive, maxEntities);
@@ -58,7 +60,7 @@ export class MobEngine {
   spawn(speciesId, point, { dormant = false, homeChunk = null, juvenile = false } = {}) {
     if (this.#disposed || this.#entities.size >= this.#maxEntities ||
         this.#next >= Number.MAX_SAFE_INTEGER-1 || !validPoint(point)) return null;
-    const species = getSpecies(speciesId);
+    const species = this.#resolveSpecies(speciesId);
     if (!species || species.implementation !== 'preview') return null;
     // Admission is read-only until every physical-world supplier completes.
     // Do not reserve an identity, awake slot or event for a stale sample.

@@ -130,6 +130,6 @@ export function createAetherwildsArrival(seed) {
   }
 
   return Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, harvestRevision: () => harvestEpoch,
+    applyHarvest, harvestRevision: () => harvestEpoch, biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
     metadata: reader.metadata });
 }

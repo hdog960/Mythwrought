@@ -71,10 +71,11 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
+const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsCrossing = aetherwildsPosition || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
+const aetherwildsCrossing = aetherwildsGlider || aetherwildsPosition || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -266,7 +267,7 @@ const portableProfile = aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
 const crossingFixture = aetherwildsCrossing ? JSON.parse(await readPortable('aetherwilds-paired-rod-browser.json')) : null;
-if (aetherwildsPosition) {
+if (aetherwildsGlider || aetherwildsPosition) {
   const harvestFixture = JSON.parse(await readPortable('aetherwilds-rosebell-harvest-browser.json'));
   crossingFixture.canonical = harvestFixture.canonical;
 }
@@ -475,7 +476,7 @@ try {
 
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1'), { waitUntil: 'domcontentloaded' });
-  if (aetherwildsPosition) {
+  if (aetherwildsGlider || aetherwildsPosition) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
@@ -513,7 +514,45 @@ try {
     });
   }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
 
-  if (aetherwildsPosition) {
+  if (aetherwildsGlider) {
+    startPhase('the authored Meadow Glider moves and renders in the offline native world');
+    const cold = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(cold.fromServiceWorker());
+    const firstHandle = await page.waitForFunction(() => {
+      const raw = document.querySelector('#scene').dataset.aetherwildsWildlife;
+      const report = raw && JSON.parse(raw);
+      return report && (report.error || report.actors === 1) ? report : null;
+    });
+    const first = await firstHandle.jsonValue();
+    await firstHandle.dispose();
+    assert.equal(first.error, null);
+    assert.equal(first.draws, 1);
+    assert.equal(first.meadowGlider.species, 'aw:meadow-glider');
+    assert.deepEqual(first.meadowGlider.originalHome, [-1960.5, 34, -2026.5]);
+    assert.equal(first.meadowGlider.clearance, 'clear');
+    assert.ok(first.meadowGlider.modelVertices > 0 && first.meadowGlider.modelVertices < 200);
+    await page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(point[0], point[1] + .45, point[2]),
+      first.meadowGlider.position);
+    const flownHandle = await page.waitForFunction(previous => {
+      const report = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      const actor = report.meadowGlider;
+      return actor?.motion === 'fly' && report.actors === 1 && actor.clearance === 'clear' &&
+        Math.hypot(...actor.position.map((coordinate, axis) => coordinate - previous[axis])) >= .4 ? report : null;
+    }, first.meadowGlider.position);
+    const flown = await flownHandle.jsonValue();
+    await flownHandle.dispose();
+    assert.equal(flown.meadowGlider.id, first.meadowGlider.id);
+    assert.ok(['forage', 'glide-away'].includes(first.meadowGlider.intent) ||
+      ['forage', 'glide-away'].includes(flown.meadowGlider.intent));
+    await page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(point[0], point[1] + .45, point[2]),
+      flown.meadowGlider.position);
+    assert.equal(await page.locator('#scene').evaluate(canvas => canvas.getContext('webgl2').getError()), 0);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      first, flown, originalGameplayStatePreserved: true }, null, 2));
+  } else if (aetherwildsPosition) {
     startPhase('save the actual Aetherwilds position past a streamed boundary');
     const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
     const sceneReady = () => page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1' &&

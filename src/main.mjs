@@ -2448,13 +2448,15 @@ function start(nonblockStage=null,developmentHost=null){
         const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
         canvas.dataset.aetherwildsRenderedVertices=String(nativeDimension.draw(player,width,height,program,
-          {atPos,atColor,atUv,atMat},U));
+          {atPos,atColor,atUv,atMat},U,dt));
+        canvas.dataset.aetherwildsWildlife=JSON.stringify(nativeDimension.wildlife());
         canvas.dataset.aetherwildsOwners=JSON.stringify(nativeDimension.stats());
         canvas.dataset.playerGrounded=String(player.onGround);
       }
       return;
     }
     delete canvas.dataset.aetherwildsRenderedVertices;
+    delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     if(templeControls){
       updateCourtDiscovery();

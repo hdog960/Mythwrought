@@ -26,14 +26,14 @@ function overlaps(body, cell, box) {
 }
 
 export function createWorldQuery(world, {
-  resident, revision = () => 0, observe = () => BLOCKED, overlayRayHit
+  resident, sectionAt = sectionForY, revision = () => 0, observe = () => BLOCKED, overlayRayHit
 } = {}) {
   if (typeof world?.get !== 'function' || typeof resident !== 'function' ||
-      typeof revision !== 'function' || typeof observe !== 'function')
+      typeof sectionAt !== 'function' || typeof revision !== 'function' || typeof observe !== 'function')
     throw new TypeError('World queries require a voxel reader and explicit residency');
 
   function cellResident(x, y, z) {
-    const section = sectionForY(y);
+    const section = sectionAt(y);
     return section !== null && resident(chunkCoord(x), chunkCoord(z), section) === true;
   }
 

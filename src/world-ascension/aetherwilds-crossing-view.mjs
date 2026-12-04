@@ -2,6 +2,7 @@ import { forwardVector } from '../camera.mjs';
 import { stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { aetherwildsRodVertices } from './aetherwilds-rod.mjs';
 import { createAetherwildsStream } from './aetherwilds-stream.mjs';
+import { createAetherwildsMeadowGlider } from './aetherwilds-meadow-glider.mjs';
 import { admitUpperGpuBatch } from '../world-height-budget.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
@@ -28,6 +29,8 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     return combined;
   }, mainResidents, initialOwners, budget, new Set([key]));
   const { owners, contains } = stream;
+  const actorView = { resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key) };
+  let glider, gliderError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
   const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
   function ready() {
     return !gl.isContextLost() && [...owners.values()].every(owner => owner.count === 0 || gl.isBuffer(owner.buffer));
@@ -39,7 +42,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
       !collides(world, arrival.x, arrival.feet, arrival.z) && collides(world, arrival.x, arrival.feet - .05, arrival.z);
     return { loaded: true, rod: true, safe, landing };
   }
-  function draw(player, width, height, program, attributes, uniforms) {
+  function draw(player, width, height, program, attributes, uniforms, dt) {
     if (!ready()) return 0;
     stream.refresh(performance.now());
     const { yaw, pitch } = player;
@@ -71,12 +74,27 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
       gl.drawArrays(gl.TRIANGLES, 0, count);
       total += count;
     }
+    if (!glider && !gliderError) {
+      try { glider = createAetherwildsMeadowGlider(gl, terrain, actorView); }
+      catch (error) { gliderError = error.message; }
+    }
+    if (glider) {
+      animationTime += dt;
+      glider.advance(player, dt);
+      animalFrame = glider.draw({ eye: [player.x, player.feet + 1.55, player.z],
+        forward: forwardVector(yaw, pitch), right: [-Math.cos(yaw), 0, Math.sin(yaw)],
+        up: [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)],
+        light: [1, 1, 1], fog: [.57, .69, .73], aspect: width / height, time: animationTime,
+        restoreProgram: program });
+    }
     return total;
   }
   return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
     approach: stream.approach, stats: stream.stats, requestRefresh: stream.requestRefresh,
-    resident(x, y, z) { return owners.has(physicalRegionAt(x, y, z)?.key); },
+    resident: actorView.resident,
+    wildlife: () => ({ meadowGlider: glider?.snapshot() ?? null, error: gliderError ?? null, ...animalFrame }),
     close() {
+      glider?.close();
       if (!gl.isContextLost()) for (const { buffer } of owners.values()) if (buffer && gl.isBuffer(buffer)) gl.deleteBuffer(buffer);
     },
   });
