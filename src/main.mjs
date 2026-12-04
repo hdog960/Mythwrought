@@ -1267,9 +1267,12 @@ function start(nonblockStage=null,developmentHost=null){
     let regionalTrialState={},shadowElapsed=0,shadowTickBase=0;
     const shadowTick=()=>shadowTickBase+Math.floor(shadowElapsed/1.5);
     const regionalTrialLabels={
-      shadow:{name:'Shadow trial',action:'Pulse %s shadow rune',status:'Shadow timing'},
-      facet:{name:'Facet trial',action:'Rotate %s facet mirror',status:'Facet alignment'},
-      counterweight:{name:'Sandstone trial',action:'Set %s counterweight',status:'Sun counterweights'},
+      shadow:{name:'Shadow trial',action:'Pulse %s shadow rune',status:'Shadow timing',
+        gallery:'Mourning Gallery',sanctum:'Eclipse Sanctum'},
+      facet:{name:'Facet trial',action:'Rotate %s facet mirror',status:'Facet alignment',
+        gallery:'Spectrum Gallery',sanctum:'Prism Sanctum'},
+      counterweight:{name:'Sandstone trial',action:'Set %s counterweight',status:'Sun counterweights',
+        gallery:'Bone Gallery',sanctum:'Sun Sanctum'},
     };
     let positionSaveBusy=false,creatureStrikeBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
@@ -1377,7 +1380,8 @@ function start(nonblockStage=null,developmentHost=null){
       if(!target&&admitObservation){
         // Prefetch the source geometry. Owner actions still require a fresh resident hit.
         const candidate=arrivalTerrain.regionalTrials?.observe(pose,origin,direction,()=>true,arrivalTerrain,regionalTrialState);
-        if(candidate)nativeDimension.requestObservation(pose,candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
+        if(candidate?.cell)nativeDimension.requestObservation(pose,
+          candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
       }
       if(!target||target.kind==='bell'&&windBells?.complete||
          target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
@@ -1524,6 +1528,8 @@ function start(nonblockStage=null,developmentHost=null){
       if(trialTarget){
         const regional=regionalTrialLabels[trialTarget.region];
         const label=regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
+          trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
+          trialTarget.kind==='regional-sanctum'?'Inspect '+regional.gallery:
           regional.action.replace('%s',['first','second','third'][trialTarget.ordinal])):
           trialTarget.kind==='spore-entry'?'Open Spore Lantern gate':
           trialTarget.kind==='spore-toggle'?'Toggle '+['first','second','third'][trialTarget.ordinal]+' spore relay':
@@ -1610,7 +1616,12 @@ function start(nonblockStage=null,developmentHost=null){
         }
         regionalTrialState=state.regionalTrials;
         const {trials}=arrivalTerrain.regionalTrials;
-        const changed=Object.keys(regionalTrialState).flatMap(region=>trials[region].openTrial());
+        const changed=Object.entries(regionalTrialState).flatMap(([region,record])=>{
+          const trial=trials[region], gate=trial.openTrial();
+          const gallery=record.gallery?trial.openGallery(record.puzzle,saved.revision):[];
+          const sanctum=record.sanctum?trial.openSanctum(saved.revision):[];
+          return [...gate,...gallery,...sanctum];
+        });
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
@@ -1809,7 +1820,8 @@ function start(nonblockStage=null,developmentHost=null){
         const {action,bells,memory,relays,puzzle}=JSON.parse(result.receipt.outcome);
         if(regional){
           const progress=target.region==='shadow'?puzzle.progress+'/3':puzzle.values.join(' ');
-          message(action==='regional-entry'?regional.name+' gate opened':regional.status+
+          message(action==='regional-entry'?regional.name+' gate opened':
+            action==='regional-gallery'?regional.gallery+' opened':action==='regional-sanctum'?regional.sanctum+' opened':regional.status+
             (puzzle.complete?' verified':' · '+progress));
           return;
         }

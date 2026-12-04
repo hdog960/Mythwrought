@@ -86,6 +86,7 @@ const aetherwildsHeartwoodSanctum = process.argv.includes('--aetherwilds-heartwo
 const aetherwildsSporeTrial = process.argv.includes('--aetherwilds-spore-trial');
 const aetherwildsFungalRooms = process.argv.includes('--aetherwilds-fungal-rooms');
 const aetherwildsRegionalTrials = process.argv.includes('--aetherwilds-regional-trials');
+const aetherwildsRegionalRooms = process.argv.includes('--aetherwilds-regional-rooms');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -102,7 +103,7 @@ const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn ||
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
-  aetherwildsFungalRooms || aetherwildsRegionalTrials ||
+  aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -363,6 +364,10 @@ if (aetherwildsFungalRooms) {
 if (aetherwildsRegionalTrials) {
   const fungal = JSON.parse(await readPortable('aetherwilds-fungal-rooms-browser.json'));
   crossingFixture.canonical = fungal.canonical;
+}
+if (aetherwildsRegionalRooms) {
+  const trials = JSON.parse(await readPortable('aetherwilds-regional-trials-browser.json'));
+  crossingFixture.canonical = trials.canonical;
 }
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
@@ -648,7 +653,73 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsRegionalTrials) {
+  if (aetherwildsRegionalRooms) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    const sites = [
+      { region: 'shadow', gallery: 'Mourning Gallery', sanctum: 'Eclipse Sanctum',
+        wall: [1327, -63, 545], center: [1343, -63, 521] },
+      { region: 'facet', gallery: 'Spectrum Gallery', sanctum: 'Prism Sanctum',
+        wall: [-1257, -48, -2047], center: [-1231, -48, -2047] },
+      { region: 'counterweight', gallery: 'Bone Gallery', sanctum: 'Sun Sanctum',
+        wall: [-474, -65, -2528], center: [-461, -65, -2528] },
+    ];
+    await feedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const permissions = [];
+    let directArrival;
+    for (const { region, gallery, sanctum, wall, center } of sites) {
+      startPhase('open the original ' + gallery + ' and ' + sanctum + ' through both owner gates');
+      await page.evaluate(([x, y, z]) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(x - 1, y, z);
+        game.aimAtStagedPoint(x + .5, y + 1.5, z + .5);
+      }, wall);
+      await page.getByRole('button', { name: 'Open ' + gallery }).tap();
+      await feedback(gallery + ' opened');
+      const admitted = await readHarvest(), galleryReceipt = JSON.parse(admitted.receipts.at(-1).outcome);
+      assert.equal(galleryReceipt.region, region);
+      assert.equal(galleryReceipt.gallery, 'trial-verified');
+
+      if (region === 'counterweight') {
+        const reached = await walkAetherwilds(Math.PI / 2, 'x', 1, center[0] + .35);
+        assert.ok(reached.pose.onGround && reached.error === 0);
+      } else await page.evaluate(pos => window.__mythwroughtTest.teleportCave(...pos), center);
+      await page.getByRole('button', { name: 'Inspect ' + gallery }).tap();
+      await feedback(sanctum + ' opened');
+      const verified = await readHarvest(), sanctumReceipt = JSON.parse(verified.receipts.at(-1).outcome);
+      assert.equal(sanctumReceipt.sanctum, 'gallery-verified');
+      assert.deepEqual(sanctumReceipt.puzzle, galleryReceipt.puzzle);
+      permissions.push({ region, gallery: galleryReceipt.gallery, sanctum: sanctumReceipt.sanctum });
+      if (region === 'counterweight') {
+        startPhase('walk the original sandstone passage into Sun Sanctum and save');
+        const bend = await walkAetherwilds(Math.PI / 2, 'x', 1, -447.64);
+        const slope = await walkAetherwilds(Math.PI, 'z', -1, -2532.38);
+        directArrival = await walkAetherwilds(Math.PI / 2, 'x', 1, -432.65);
+        assert.ok([bend, slope, directArrival].every(result => result.error === 0 && result.pose.onGround));
+        assert.ok(Math.abs(directArrival.pose.feet + 70) < .06);
+        await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Sun sanctum');
+      }
+    }
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state);
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 7);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('reopen the original Sun Sanctum and all six regional room permissions offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds(), pose = state.aetherwildsPosition.pose;
+    assert.equal(restored.pose.x, pose.x);
+    assert.equal(restored.pose.z, pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      permissions, directArrival, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsRegionalTrials) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     const fixture = [
       { region: 'shadow', trial: 'Shadow trial', action: ordinal => 'Pulse ' + ordinal + ' shadow rune',

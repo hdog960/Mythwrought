@@ -16,9 +16,14 @@ export function createAetherwildsRegionalTrialOwner(actorId, { observe, trials, 
     if (!records || typeof records !== 'object' || !Object.keys(records).length) return false;
     return Object.entries(records).every(([region, record]) => {
       if (!Object.hasOwn(REGIONAL_TRIALS, region)) return false;
-      const { site, edge, biome } = REGIONAL_TRIALS[region], start = initial[region];
-      if (!exact(record, ['site', 'gate', 'puzzle']) || record.site !== site || record.gate !== edge.gate) return false;
+      const { site, edge, biome, galleryEdge, sanctumEdge } = REGIONAL_TRIALS[region], start = initial[region];
+      if (!record) return false;
+      const gallery = Object.hasOwn(record, 'gallery'), sanctum = Object.hasOwn(record, 'sanctum');
+      if (!exact(record, ['site', 'gate', 'puzzle', ...(gallery ? ['gallery'] : []), ...(sanctum ? ['sanctum'] : [])]) ||
+          record.site !== site || record.gate !== edge.gate) return false;
       const { puzzle } = record;
+      if (gallery && (record.gallery !== galleryEdge.gate || puzzle?.complete !== true) ||
+          sanctum && (!gallery || record.sanctum !== sanctumEdge.gate)) return false;
       if (puzzle?.revision === 0) return exact(puzzle, fields) &&
         fields.every(field => JSON.stringify(puzzle[field]) === JSON.stringify(start[field]));
       if (!exact(puzzle, [...fields, 'expectedRevision', 'result']) || puzzle.kind !== start.kind ||
@@ -41,12 +46,23 @@ export function createAetherwildsRegionalTrialOwner(actorId, { observe, trials, 
     if (!target || !crossing || !activeAction || request.source !== source || request.sourceRevision !== crossing ||
         request.attemptId !== String(request.expectedRevision + 1) ||
         request.evidence !== JSON.stringify({ target, tick: activeAction.tick })) return null;
-    const { region } = target, { site, edge } = REGIONAL_TRIALS[region], trial = trials[region];
+    const { region } = target, { site, edge, galleryEdge, sanctumEdge } = REGIONAL_TRIALS[region], trial = trials[region];
     const prior = state.regionalTrials?.[region];
-    const puzzle = target.kind === 'regional-entry' ? (!prior && trial.prepareTrial() ? initial[region] : null) :
-      target.kind === 'regional-device' && prior && trial.step(prior.puzzle, target, activeAction.tick);
-    if (!puzzle) return null;
-    const record = { site, gate: edge.gate, puzzle };
+    let record;
+    if (target.kind === 'regional-entry') {
+      if (prior || !trial.prepareTrial()) return null;
+      record = { site, gate: edge.gate, puzzle: initial[region] };
+    } else if (target.kind === 'regional-device') {
+      const puzzle = prior && trial.step(prior.puzzle, target, activeAction.tick);
+      if (!puzzle) return null;
+      record = { ...prior, puzzle };
+    } else if (target.kind === 'regional-gallery') {
+      if (!prior?.puzzle.complete || prior.gallery || !trial.prepareGallery(prior.puzzle, request.expectedRevision)) return null;
+      record = { ...prior, gallery: galleryEdge.gate };
+    } else if (target.kind === 'regional-sanctum') {
+      if (prior?.gallery !== galleryEdge.gate || prior.sanctum || !trial.prepareSanctum(request.expectedRevision)) return null;
+      record = { ...prior, sanctum: sanctumEdge.gate };
+    } else return null;
     const records = { ...state.regionalTrials, [region]: record };
     if (!validate(records)) return null;
     return { claim: site + ':' + request.attemptId, state: JSON.stringify({ ...state, regionalTrials: records }),
