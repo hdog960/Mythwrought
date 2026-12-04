@@ -27,7 +27,8 @@ const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-villag
 assert.ok([oasisVillage, temperateTown, secondTown, v39Village, serviceArg].filter(Boolean).length <= 1, 'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Village;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
-const redwashCounter = process.argv.includes('--redwash-counter');
+const redwashCommerce = process.argv.includes('--redwash-commerce');
+const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
@@ -173,7 +174,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
-const app = url + scope + '?civ-host-fixture=1';
+const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
 let browser;
@@ -783,6 +784,22 @@ try {
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
 
+  async function armInterruptedWrite(page, source) {
+    // Abort one actual strict write transaction by failing its native put.
+    // The fixture itself never edits or repairs the gameplay aggregate.
+    await page.evaluate(source => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (value, ...args) {
+        if (this.name === 'profiles' && typeof value === 'string' && JSON.parse(value)?.receipts?.at(-1)?.request?.source === source) {
+          window.interruptedCombatSource = source;
+          IDBObjectStore.prototype.put = put;
+          throw new DOMException('Injected strict transaction interruption', 'AbortError');
+        }
+        return put.call(this, value, ...args);
+      };
+    }, source);
+  }
+
   async function walkToCounter(page, serviceInfo, point, sourceVersion) {
     assert.equal(await page.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
     await page.evaluate(({ counterApproach, counterLane, point }) => {
@@ -833,7 +850,7 @@ try {
 
   if (extensionResult) {
     await first.close();
-    const reopened = await openApp();
+    let reopened = await openApp();
     await expectHost(reopened, 'active');
     if (priorRoster) {
       assert.equal(priorRoster.revision, 4);
@@ -863,11 +880,76 @@ try {
         }, extensionResult.doors[0], { timeout: 20000 });
       } finally { await reopened.keyboard.up('w'); }
     }
-    let redwash;
+    let redwash, commerce;
     if (counterWitness) {
       const point = counterWitness.access.point;
       redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
       assert.equal(redwash.canonicalId, counterWitness.canonicalId);
+      if (redwashCommerce) {
+        const itemId = 'artifice:material:dry-twig';
+        const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,
+          currencyRef: 'fixture:currency', catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:valuation:1',
+          stockPolicyRevision: 'fixture:stock:1', stockCapacity: 10, stock: 8, playerFunds: 1000, merchantFunds: 1000,
+          items: 2, baseUnits: 100, regionBps: 10000, rarityBps: 10000, conditionBps: 10000 };
+        const openCommerce = page => page.evaluate(async terms => {
+          window.fixtureCommerce = await window.__mythwroughtTest.openRedwashCommerce(terms);
+        }, terms);
+        const readCommerce = page => page.evaluate(async () => {
+          const saved = await window.fixtureCommerce.read();
+          if (!saved.ok) throw Error('Trade aggregate is unavailable');
+          return { revision: saved.revision, state: JSON.parse(saved.state) };
+        });
+        const quoteTrade = (page, side) => page.evaluate(side => window.fixtureCommerce.quote(side, 2), side);
+        const submitTrade = (page, id) => page.evaluate(id => window.fixtureCommerce.submit(id), id);
+        await openCommerce(reopened);
+        const buy = await quoteTrade(reopened, 'buy');
+        assert.equal(buy.totalUnits, 240);
+        const bought = await submitTrade(reopened, buy.quoteId);
+        assert.equal(bought.status, 'committed');
+        assert.equal(bought.receipt.revision, 2);
+        const afterBuy = await readCommerce(reopened);
+        assert.equal(afterBuy.revision, 3);
+        assert.equal(afterBuy.state.economy.wallet, 760);
+        assert.equal(afterBuy.state.inventory.stock[itemId], 4);
+
+        const sell = await quoteTrade(reopened, 'sell');
+        assert.equal(sell.totalUnits, 160);
+        await armInterruptedWrite(reopened, 'civ:commerce:action');
+        await assert.rejects(() => submitTrade(reopened, sell.quoteId), /Injected strict transaction interruption/);
+        const pending = await readCommerce(reopened);
+        assert.equal(pending.revision, 4);
+        assert.equal(pending.state.adventure.pendingTrade.quoteId, sell.quoteId);
+        assert.deepEqual(pending.state.economy, afterBuy.state.economy);
+        assert.deepEqual(pending.state.inventory, afterBuy.state.inventory);
+        await reopened.close();
+        reopened = await openApp();
+        await expectHost(reopened, 'active');
+        await openCommerce(reopened);
+        assert.deepEqual(await readCommerce(reopened), pending);
+        assert.equal((await quoteTrade(reopened, 'sell')).reason, 'out-of-reach');
+        assert.equal((await reopened.evaluate(() => window.fixtureCommerce.recover())).status, 'denied');
+        const cancelled = await readCommerce(reopened);
+        assert.equal(cancelled.revision, 5);
+        assert.equal(cancelled.state.adventure.pendingTrade, null);
+        assert.deepEqual(cancelled.state.economy, afterBuy.state.economy);
+        assert.deepEqual(cancelled.state.inventory, afterBuy.state.inventory);
+        redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+        const retry = await quoteTrade(reopened, 'sell');
+        assert.equal(retry.totalUnits, 160);
+        const sold = await submitTrade(reopened, retry.quoteId);
+        assert.equal(sold.status, 'committed');
+        assert.equal(sold.receipt.revision, 7);
+        const afterSell = await readCommerce(reopened);
+        assert.equal(afterSell.revision, 8);
+        assert.deepEqual(afterSell.state.economy, { wallet: 920, funds: 1080, stock: 8, revision: 2 });
+        assert.equal(afterSell.state.inventory.stock[itemId], 2);
+        assert.equal(afterSell.state.adventure.pendingTrade, null);
+        const history = await reopened.evaluate(() => window.fixtureCommerce.receipts());
+        assert.equal(history.receipts.length, 8);
+        assert.deepEqual(history.receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => row.revision), [2, 7]);
+        commerce = { fixtureTerms: true, itemId, actionReceipts: [2, 7], finalRevision: afterSell.revision,
+          coldPendingRecovery: true, cancelledWithoutDebits: true, economy: afterSell.state.economy, stock: afterSell.state.inventory.stock };
+      }
       const edit = [point[0], 31, point[2]];
       const revoked = await reopened.evaluate(edit => {
         const game = window.__mythwroughtTest;
@@ -892,6 +974,7 @@ try {
       ...(oasisVillage ? { nativeWaterCell: [2002, 7, -526], pavingCount: roadResult.count } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
+      ...(commerce ? { commerce } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
   } else if (serviceResult) {
     const priorReceipts = stagedSettlement ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
@@ -1063,21 +1146,6 @@ try {
         return text !== previous && /(?:Hit|Defeated) (Goblin|Zombie|Skeleton|Giant Spider)|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
       }, previous);
       assert.equal(await status.jsonValue(), expected);
-    }
-    async function armInterruptedWrite(page, source) {
-      // Abort one actual strict write transaction by failing its native put.
-      // The fixture itself never edits or repairs the gameplay aggregate.
-      await page.evaluate(source => {
-        const put = IDBObjectStore.prototype.put;
-        IDBObjectStore.prototype.put = function (value, ...args) {
-          if (this.name === 'profiles' && typeof value === 'string' && JSON.parse(value)?.receipts?.at(-1)?.request?.source === source) {
-            window.interruptedCombatSource = source;
-            IDBObjectStore.prototype.put = put;
-            throw new DOMException('Injected strict transaction interruption', 'AbortError');
-          }
-          return put.call(this, value, ...args);
-        };
-      }, source);
     }
     async function interrupt(page, source) {
       await armInterruptedWrite(page, source);

@@ -4205,6 +4205,10 @@ function start(nonblockStage=null,developmentHost=null){
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
+      ...(civGameFixture&&new URLSearchParams(location.search).has('redwash-commerce-fixture')&&
+        developmentHost?.connectRedwashCommerce?{
+          openRedwashCommerce:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess)
+        }:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},

@@ -94,7 +94,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
-      let connectRedwash = null;
+      let connectRedwash = null, connectRedwashCommerce = null;
       const redwash = privateRedwashPlacementFor(slot, generator);
       if (redwash) {
         const { scope, digest, service } = redwash;
@@ -102,6 +102,12 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
+          connectRedwashCommerce = async (terms, readCounter) => {
+            const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
+            return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
+              ...civFixtureReceiptScope(slot, generator), generation: 'civ-host-fixture-redwash-commerce',
+            }, terms, readCounter, verifyLease: saves.isCurrent });
+          };
         }
       }
       const connectStarter = canonical.starterBirths?.length ? async (world, canAttack, observeCraft) => {
@@ -111,7 +117,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
-        connectStarter, connectRedwash, connectFishing });
+        connectStarter, connectRedwash, connectRedwashCommerce, connectFishing });
     });
   }
 
@@ -131,7 +137,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     }
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
-      connectRedwash: canonical.connectRedwash, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
+      connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
+      connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });
 }
