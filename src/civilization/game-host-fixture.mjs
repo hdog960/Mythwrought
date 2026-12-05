@@ -55,7 +55,7 @@ export const commitCivFixtureRoad = (host, placement) => commitCivFixtureBuildin
 export const commitCivFixtureService = (host, placement) => commitCivFixtureBuilding('service', host, placement);
 export const commitCivFixtureExtension = (host, placement) => commitCivFixtureBuilding('extension', host, placement);
 
-async function commitCivFixtureBuilding(kind, { storage, indexedDB, locks, hostname }, { record, predecessors }) {
+async function commitCivFixtureBuilding(kind, { storage, indexedDB, locks, hostname }, { record, predecessors, includePlacementIdentities }) {
   if (!['localhost', '127.0.0.1'].includes(hostname)) return { ok: false, state: 'development-only' };
   const scope = villagePlacementStageScope(record);
   if (!scope) return { ok: false, state: 'unmatched-stage' };
@@ -65,7 +65,7 @@ async function commitCivFixtureBuilding(kind, { storage, indexedDB, locks, hostn
   const commit = { placement: commitStagedVillageCohort, road: commitStagedVillageRoad, service: commitStagedVillageService,
     extension: commitStagedVillageExtension }[kind];
   return commit({ indexedDB: databaseFactory, storage: rawStorage, locks, isolated: true, scope,
-    resolveTransactionScope: identity => resolvePlacementScope(databaseFactory, identity), record, predecessors,
+    resolveTransactionScope: identity => resolvePlacementScope(databaseFactory, identity), record, predecessors, includePlacementIdentities,
     verifyWriteAuthority: () => rawStorage.getItem(V8_ACTIVE_KEY) === '1' &&
       readFourRegionProfile(worldStorage, seed)?.profile.generator === generator });
 }

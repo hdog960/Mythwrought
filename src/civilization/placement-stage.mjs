@@ -87,23 +87,44 @@ export function villageExtensionPlacementOutcome(reference, record) {
   } catch { return null; }
 }
 
+export function villageCohortPlacementOutcome(reference, record) {
+  try {
+    const scope = JSON.parse(reference);
+    if (scope.kind !== undefined || !/^[a-f0-9]{64}$/.test(scope.digest)) return null;
+    const { stage } = openVillagePlacementStage(record, scope);
+    if (!stage || stage.road !== undefined || stage.service !== undefined || stage.extension !== undefined) return null;
+    return JSON.stringify({ reference, placements: stage.plots.map(placementIdentity) });
+  } catch { return null; }
+}
+
+function readRecordedPlacements({ digest, site, seed }, reference, outcome) {
+  const record = JSON.parse(outcome);
+  const { placements } = record;
+  if (!/^[a-f0-9]{64}$/.test(digest) || Object.keys(record).length !== 2 || record.reference !== reference ||
+      !Array.isArray(placements) || !placements.length || placements.length > Math.max(legacyPlotLimit, cohortPlotLimit(site, seed)) ||
+      !placements.every(placement => validPlacementIdentity(placement) && Object.keys(placement).length === 4) ||
+      new Set(placements.map(placement => placement.canonicalId)).size !== placements.length) return null;
+  return placements.map(placementIdentity);
+}
+
+export function readVillageCohortPlacements(reference, outcome) {
+  try {
+    const scope = JSON.parse(reference);
+    return scope.kind === undefined ? readRecordedPlacements(scope, reference, outcome) : null;
+  } catch { return null; }
+}
+
 export function readVillageExtensionPlacements(reference, outcome) {
   try {
-    const { kind, extension, digest, site, seed } = JSON.parse(reference);
-    const record = JSON.parse(outcome);
-    const { placements } = record;
-    if (kind !== 'extension' || !/^[a-z0-9-]{1,32}$/.test(extension) || !/^[a-f0-9]{64}$/.test(digest) ||
-        Object.keys(record).length !== 2 || record.reference !== reference || !Array.isArray(placements) ||
-        !placements.length || placements.length > Math.max(legacyPlotLimit, cohortPlotLimit(site, seed)) ||
-        !placements.every(placement => validPlacementIdentity(placement) && Object.keys(placement).length === 4) ||
-        new Set(placements.map(placement => placement.canonicalId)).size !== placements.length) return null;
-    return placements.map(placementIdentity);
+    const scope = JSON.parse(reference);
+    if (scope.kind !== 'extension' || !/^[a-z0-9-]{1,32}$/.test(scope.extension)) return null;
+    return readRecordedPlacements(scope, reference, outcome);
   } catch { return null; }
 }
 
 export const validVillagePlacementReceiptOutcome = (reference, outcome) =>
   typeof reference === 'string' && (outcome === reference || readVillageServicePlacement(reference, outcome) !== null ||
-    readVillageExtensionPlacements(reference, outcome) !== null);
+    readVillageExtensionPlacements(reference, outcome) !== null || readVillageCohortPlacements(reference, outcome) !== null);
 
 function hasScope(stage, scope) {
   return stage.site === scope.site && stage.seed === scope.seed && stage.generator === scope.generator;

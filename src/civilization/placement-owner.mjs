@@ -2,11 +2,13 @@ import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
-import { inspectVillagePlacementStage, repairVillagePlacementStage, villageExtensionPlacementOutcome,
+import { inspectVillagePlacementStage, repairVillagePlacementStage, villageCohortPlacementOutcome, villageExtensionPlacementOutcome,
   villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension, villageServicePlacementOutcome,
   villagePlacementStageScope } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
+const stageOutcomes = { cohort: villageCohortPlacementOutcome, service: villageServicePlacementOutcome,
+  extension: villageExtensionPlacementOutcome };
 
 // Scope the lock to the save slot, independently of the site and generator.
 // The host attests ownership of any writer that cannot join this lock.
@@ -124,9 +126,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
           const result = await readCommittedReceipt(reference);
           const { receipt } = result ?? {};
           const request = receipt?.request;
-          const outcomeMatches = receipt?.outcome === reference || typeof receipt?.outcome === 'string' &&
-            receipt.outcome === (kind === 'service' ? villageServicePlacementOutcome(reference, record) :
-              kind === 'extension' ? villageExtensionPlacementOutcome(reference, record) : null);
+          const outcomeMatches = typeof receipt?.outcome === 'string' && (receipt.outcome === reference ||
+            receipt.outcome === stageOutcomes[kind ?? 'cohort']?.(reference, record));
           if (result?.ok !== true || result.replayed !== true || receipt?.claim !== claim ||
               request?.source !== source || request?.attemptId !== claim ||
               request?.evidence !== reference || !outcomeMatches ||

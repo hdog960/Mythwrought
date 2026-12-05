@@ -90,6 +90,8 @@ if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v29
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
+const placementIdentities = process.argv.includes('--placement-identities');
+assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -523,7 +525,7 @@ try {
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement,
-    destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad }) => {
+    destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad, placementIdentities }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureRoad, commitCivFixtureService } =
       await load('civilization/game-host-fixture.mjs');
@@ -574,15 +576,24 @@ try {
         const { world } = openM2World(old, planM2WorldChoice(String(seed)));
         if (!world.set(440, 256, 442, 3) || !saveM2World(old, world).ok) throw Error('Historical writer failed');
       },
-      async commitPrimary(recordBytes) {
+      async commitPrimary(recordBytes, includePlacementIdentities = placementIdentities) {
         return commitCivFixtureCohort({ storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname },
-          { record: recordBytes ?? record });
+          { record: recordBytes ?? record, includePlacementIdentities });
       },
       async commit() {
         const result = await window.fixture.commitPrimary();
-        if (!result.ok || result.replayed || result.receipt.request.evidence !== reference || result.receipt.outcome !== reference)
+        if (!result.ok || result.replayed || result.receipt.request.evidence !== reference ||
+            !placementIdentities && result.receipt.outcome !== reference)
           throw Error('Primary placement receipt commit refused: ' + JSON.stringify(result));
         return result.receipt;
+      },
+      async readPrimaryPlacements() {
+        const { readPrivateCreatureRoster } = await load('age-of-integration/private-roster-adoption.mjs');
+        const { readVillageCohortPlacements } = await load('civilization/placement-stage.mjs');
+        const scope = civFixtureReceiptScope(seed, generator);
+        const result = await readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed, isCurrent: () => true });
+        const receipt = result.placementReceipts?.find(({ request }) => request.evidence === reference);
+        return receipt ? readVillageCohortPlacements(reference, receipt.outcome) : null;
       },
       async stageRoad() {
         const { prepareVillageRoadPlacement, prepareTownRoadPlacement, prepareCityRoadPlacement } =
@@ -1275,7 +1286,7 @@ try {
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse,
     retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity,
-    dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad });
+    dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1296,6 +1307,18 @@ try {
   assert.ok(repaired.witness && repaired.physicalRecovered);
   const primaryReceipt = await setup.evaluate(() => window.fixture.commit());
   assert.equal(primaryReceipt.revision, 1);
+  let recordedPlacements;
+  if (placementIdentities) {
+    recordedPlacements = openVillagePlacementStage(record, identity).stage.plots;
+    assert.deepEqual(JSON.parse(primaryReceipt.outcome), { reference, placements: recordedPlacements });
+    const forged = structuredClone(primaryReceipt);
+    const forgedOutcome = JSON.parse(forged.outcome);
+    forgedOutcome.placements[0].origin[0]++;
+    forged.outcome = JSON.stringify(forgedOutcome);
+    await assert.rejects(setup.evaluate(args => window.fixture.stageFollowing(...args), [surveyedVillage.paved, forged]),
+      /receipt-unverified/);
+    assert.equal((await state()).witness, true);
+  }
   if (temperateJewelerArg) {
     const exact = await setup.evaluate(() => window.fixture.commitPrimary());
     assert.deepEqual(exact, { ok: true, replayed: true, receipt: primaryReceipt });
@@ -2548,7 +2571,7 @@ try {
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    const entrances = surveyedEvidence.materialized.entrances;
+    const entrances = placementIdentities ? surveyedEvidence.materialized.entrances.slice(0, 1) : surveyedEvidence.materialized.entrances;
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
     let surveyedRoad;
     if (surveyedRoadReceipt) {
@@ -2556,13 +2579,13 @@ try {
       assert.equal(stage.road.length, surveyedEvidence.materialized.paved.pavingCells);
       assert.ok(await reopened.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
         stage.road.map(cell => cell.at)));
-      const walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
       assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
-      surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length, walk };
+      surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length };
+      if (!placementIdentities) surveyedRoad.walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
     }
     let surveyedOasis;
     const oasis = surveyedEvidence.materialized.oasis;
-    if (oasis) {
+    if (oasis && !placementIdentities) {
       const { cell } = oasis.fishingSource.source;
       assert.equal(await reopened.evaluate(at => window.__mythwroughtTest.block(...at), cell), 76);
       surveyedOasis = { cell, shoreWalk: await walkRoadStep(reopened, { from: oasis.route.at(-2), to: oasis.route.at(-1) }) };
@@ -2573,10 +2596,20 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    if (placementIdentities) {
+      assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
+      await reopened.close();
+      assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
+        { ok: true, replayed: true, receipt: primaryReceipt });
+    }
+    console.log(JSON.stringify({ release,
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
-      ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}) }, null, 2));
+      ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
+      ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
+        exactLegacyRetry: true } } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];

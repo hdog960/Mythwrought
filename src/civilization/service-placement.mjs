@@ -2,8 +2,9 @@ import { openGameplayTransactions } from '../age-of-integration/gameplay-transac
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
-import { openVillagePlacementStage, villageExtensionPlacementOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
-  villagePlacementSiteWorldId, villageServicePlacementOutcome } from './placement-stage.mjs';
+import { openVillagePlacementStage, validVillagePlacementReceiptOutcome, villageCohortPlacementOutcome,
+  villageExtensionPlacementOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementSiteWorldId,
+  villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const commitStagedVillageCohort = options => commitStagedVillageBuilding('placement', options);
 export const commitStagedVillageRoad = options => commitStagedVillageBuilding('road', options);
@@ -12,7 +13,8 @@ export const commitStagedVillageExtension = options => commitStagedVillageBuildi
 
 // The live save and strict gameplay receipt are separate storage owners. Keep
 // the placement witness until normal startup reconciles both under the lock.
-async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, resolveTransactionScope, record, predecessors, ...options }) {
+async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, resolveTransactionScope, record, predecessors,
+  includePlacementIdentities = false, ...options }) {
   const { scope } = options;
   const { stage } = openVillagePlacementStage(record, scope);
   const stageKind = ['extension', 'service', 'road'].find(type => stage?.[type] !== undefined) ?? 'placement';
@@ -21,8 +23,10 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
   const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const evidence = villagePlacementReceiptReference(scope, digest, kind, stage[kind]);
-  const outcome = initialPlacement || kind === 'road' ? evidence : kind === 'service' ? villageServicePlacementOutcome(evidence, record) :
-    villageExtensionPlacementOutcome(evidence, record);
+  let outcome = evidence;
+  if (initialPlacement && includePlacementIdentities === true) outcome = villageCohortPlacementOutcome(evidence, record);
+  if (kind === 'service') outcome = villageServicePlacementOutcome(evidence, record);
+  if (kind === 'extension') outcome = villageExtensionPlacementOutcome(evidence, record);
   if (!outcome) return { ok: false, state: 'unmatched-stage' };
   const { source, claim } = villagePlacementReceiptRoute(evidence);
 
@@ -50,9 +54,10 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
     });
     if (!tx) return { ok: false, state: 'unmatched-stage' };
     const request = expectedRevision => ({ actorId, source, sourceRevision: '0', attemptId: claim, expectedRevision, evidence });
+    const matchesOutcome = prior => typeof prior === 'string' && (prior === outcome || prior === evidence ||
+      (initialPlacement && prior === villageCohortPlacementOutcome(evidence, record)));
     async function recoverExisting(prior) {
-      if (!sameRequest(prior.request, request(prior.revision - 1)) ||
-          (prior.outcome !== outcome && prior.outcome !== evidence))
+      if (!sameRequest(prior.request, request(prior.revision - 1)) || !matchesOutcome(prior.outcome))
         return { ok: false, state: 'different-placement' };
       return tx.recover(prior.request);
     }
@@ -76,7 +81,7 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
         const committed = await tx.commit(request(0));
         if (!committed.ok) return committed;
         if (!matchesStage()) return { ok: false, state: 'unmatched-stage' };
-        return committed.receipt.outcome === outcome ? committed : { ok: false, state: 'different-placement' };
+        return matchesOutcome(committed.receipt.outcome) ? committed : { ok: false, state: 'different-placement' };
       }
       const snapshot = await tx.snapshot();
       if (!snapshot.ok) return snapshot;
@@ -96,8 +101,13 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
 }
 
 function previousPlacement(receipt, claim, source) {
-  return receipt.claim === claim && receipt.request.source === source && receipt.request.actorId === actorId &&
-    receipt.request.attemptId === claim && receipt.outcome === receipt.request.evidence;
+  if (receipt.claim !== claim || receipt.request.source !== source || receipt.request.actorId !== actorId ||
+      receipt.request.attemptId !== claim) return false;
+  try {
+    const { evidence } = receipt.request;
+    const route = villagePlacementReceiptRoute(evidence);
+    return route.claim === claim && route.source === source && validVillagePlacementReceiptOutcome(evidence, receipt.outcome);
+  } catch { return false; }
 }
 
 function sameRequest(a, b) {

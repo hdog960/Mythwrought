@@ -4,7 +4,8 @@ import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHand
   readPrivateInventory, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
-import { readVillageExtensionPlacements, readVillageServicePlacement, validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute }
+import { readVillageCohortPlacements, readVillageExtensionPlacements, readVillageServicePlacement,
+  validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute }
   from '../civilization/placement-stage.mjs';
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
@@ -16,14 +17,16 @@ function scopedPlacementReceipts(receipts, scope, seed, settlement) {
   return receipts.filter(receipt => {
     const { actorId: actor, source, evidence, attemptId } = receipt.request;
     if (actor !== actorId) return false;
-    const read = source === 'civ:service' ? readVillageServicePlacement :
-      source === 'civ:extension' ? readVillageExtensionPlacements : null;
+    const read = placementReads.get(source);
     if (!read?.(evidence, receipt.outcome)) return false;
     const reference = JSON.parse(evidence), route = villagePlacementReceiptRoute(evidence);
     return source === route.source && reference.site === settlement && reference.seed === seed && reference.generator === scope.profileId &&
       receipt.claim === route.claim && attemptId === route.claim;
   });
 }
+
+const placementReads = new Map([['civ:placement', readVillageCohortPlacements],
+  ['civ:service', readVillageServicePlacement], ['civ:extension', readVillageExtensionPlacements]]);
 
 export function validPrivateCivilizationState(raw) {
   try {
@@ -203,8 +206,8 @@ export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, sessi
     const previous = JSON.parse(snapshot.raw), state = JSON.parse(previous.state);
     if (state.roster !== undefined && state.roster !== null) return fail('already-adopted');
     const placement = previous.receipts.find(receipt => receipt.claim === state.settlement &&
-      receipt.request?.source === 'civ:placement' && receipt.request.evidence === receipt.outcome);
-    const reference = placement ? JSON.parse(placement.outcome) : null;
+      receipt.request?.source === 'civ:placement' && validVillagePlacementReceiptOutcome(receipt.request.evidence, receipt.outcome));
+    const reference = placement ? JSON.parse(placement.request.evidence) : null;
     if (reference?.seed !== seed || reference?.generator !== scope.profileId || reference.site !== state.settlement)
       return fail('placement-receipt');
 
