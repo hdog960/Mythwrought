@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "52db0b4f5bdb27abc56b4340703dad7ad2c9eecc",
+  "head": "4fd21e12e11bb208c2feab51097c7e155e822193",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV fifth building in the closed v45 temperate village",
+  "phase": "Alpha 1.0 CIV six-building v45 desert oasis candidate",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Willowspan Garden Court House is placed at [3403,11,-1187] with the original Builder source. The native owner verifies 478 authored walk positions, eight door pairs, the 118-position connection in both directions, exactly repaired save bytes and the five predecessor routes. The closed v259 Chromium build holds mounting until the fifth receipt, then reopens and enters Willowspan using native controls with receipts 1–5 and the ordinary save sentinel intact.",
-  "blocker": "The medium village jeweler has no qualified plot in the bounded survey, and the first two compact shingle roofs exceed the original Pack 3 renderer budget. Physical iPhone acceptance and exact production authorization remain open.",
-  "remaining": "Complete a sixth original building for the v45 temperate village and qualify catalog admission, broader CIV gameplay and Alpha release gates.",
-  "next": "Survey the remaining pinned temperate medium house versions on the same v45 village terrain against the five-building predecessor. Preserve the original road topology and qualification limits.",
+  "done": "Requalified the exact six original seed-42 oasis buildings on v45. Native replay preserves the 58 limestone paving cells, the shared natural water source, a 90-position shore approach in both directions, every authored interior and the format-4 journal. Closed Chromium independently reopens the four staged receipts, walks both original temple doors and both additional homes, steps across the road, and retains the ordinary save sentinel.",
+  "blocker": "All seven source-pinned temperate medium houses refused the bounded seed-180 neighborhood. The exact six-building desert candidate stays in the closed game while catalog approval and ordinary procedural admission are still open.",
+  "remaining": "Natural procedural village generation and production admission, multi-biome coverage, towns, cities, the inherited Alpha gates, physical iPhone play and exact publication approval.",
+  "next": "Refresh the natural geography shortlist against the real v45 profile, including signed seed 19, to identify qualified source terrain for a second six-building village and further city placement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Reproduced the exact native stage SHA-256 cdb522c3817907d8df1d965191304acf038ed35ee28ce3b65fbfa5418055fba4",
-    "Targeted closed Chromium village residence and all five receipts",
-    "Foundry debug strict and deep on tools/civilization",
+    "Original v45 seed-42 oasis cohort and six-building native extension",
+    "Closed Chromium native entrances, road, water and exact placement receipts",
+    "Foundry strict and deep static analysis in tools/civilization",
     "node --check and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-temperate-village-residence.mjs",
+    "tools/civilization/audit-village-oasis.mjs",
+    "tools/civilization/audit-village-extension.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-residence-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-oasis-redwash-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-oasis-six-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-oasis-six-browser.json"
   ],
   "recovery": [
-    "Start with the signed four-building v45 theater bundle from checkpoint 378 and run audit-temperate-village-residence with the pinned Builder checkout and --stage=PATH",
-    "Use Chromium harness --temperate-village=THEATER_STAGE --village-extension=RESIDENCE_STAGE"
+    "Recreate the predecessor with audit-village-oasis --connected-galleries --cohort-service --stage=PATH",
+    "Pass that bundle to audit-village-extension --connected-galleries-oasis-stage and the resulting exact extension to the closed Chromium --oasis-village mode",
+    "Stage SHA-256 bb74b5be036df708fa52a89c5becc3677ce7cd7038c37f30403c94ec3ca0aa27"
   ]
 }
