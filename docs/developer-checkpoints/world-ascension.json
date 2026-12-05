@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f0c194586d466bdd9a6423d819b48ea96ad1635b",
+  "head": "c841debacd5ef06bb17be6ea13a5d5c2ae9bf0b2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV9 and CIV10 first v41 Hillwood household resident",
+  "phase": "Alpha 1.0 CIV11 original Adventure commerce at the physical Redwash counter",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original Hillwood residence now authorizes a scholar in the same v41 city creature engine as the street guard and temple attendant. Native replay proved both directions between the sleeping wing and the study with the original two offset open door leaves and no terrain changes. Chromium rendered the scholar at the original oak study position and the stock Save button reopened the exact duty and supported pose. The four original city receipts and the paired door voxels remained exact.",
-  "blocker": "The real Redwash counter, staffed merchant and strict commerce transactions already work with scoped signed fixture terms. The closed browser currently invokes trade through a diagnostic hook. Original Adventure commerce UI source is present at pinned UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d and is detached from the game.",
-  "remaining": "Complete broader settlement roles and integrate the original Adventure commerce, journal and other player-facing Alpha systems. Production currency, authenticated merchant stock and the physical iPhone gate remain open.",
-  "next": "Mount the original Adventure commerce panel at the real Redwash counter in the signed loopback fixture. Adapt its quote review for the existing asynchronous UNI owner without changing settlement. Use the same scoped fixture terms and native touch controls to prove review, confirmation, interrupted trade recovery and retained balances. Keep production merchant funding and stock qualification explicit.",
+  "done": "The inherited Adventure panel now opens through the real Redwash trade control in the signed loopback fixture. It reviews an asynchronous quote using the existing UNI merchant owner and keeps the original panel actions and CSS. Chromium used real touch to buy Dry Twigs, interrupted a sale before the action transaction, cold reopened and recovered the pending sale without debits, then completed a new sale. Settlement receipts 1–4 and trade action receipts 2 and 7 stayed exact, with original currency totals, stock and inventory conserved.",
+  "blocker": "The current UI still uses authenticated closed fixture terms. The original UNI code specifies First Descent as a natural-cave observation objective without an active world owner. Native preflight found a physically supported passage at [-105,-30,154] on the existing signed seed-180 v41 near-entrance route, plus 12 qualifying lowest-stair sites.",
+  "remaining": "Resolve production merchant wallet denomination, valuation and inventory ownership before any broad market release. Connect the natural exploration quest process and original journal while preserving independent game and ownership priorities.",
+  "next": "Mount the original Adventure First Descent quest definition and journal in a signed v41 candidate. Bind progress to the stock native natural-cave witness rather than a synthetic visit, prove the genuine nearby corridor, use the existing UNI transaction authority, and recover the exact quest progress on a cold reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "16 targeted app update and PWA atomic cache tests passed.",
-    "Original Hillwood native room and furniture replay warmed two paired door boundaries and walked both directions in 184 and 182 real fixed steps.",
-    "tests/civ-closed-game-browser.mjs --temperate-city --city-residence=HILLWOOD --city-road --city-service=TEMPLE --hillwood-scholar (original study geometry, real menu Save, exact cold pose and city history)."
+    "16 focused app update and atomic cache tests passed.",
+    "tests/civ-closed-game-browser.mjs --oasis-village=OASIS_STAGE --village-extension=OASIS_EXTENSION --redwash-commerce-ui: native touch buy, interrupted sale, cold pending, cancellation without debits, successful retry.",
+    "Native preliminary signed v41 seed-180 source corridor survey found supported original sites and kept all terrain unchanged."
   ],
   "files": [
-    "src/civilization/hillwood-scholar.mjs",
-    "src/civilization/game-host-fixture.mjs",
+    "src/age-of-discovery/commerce-interface.mjs",
+    "src/age-of-discovery/adventure-journal.css",
+    "src/civilization/private-redwash-commerce-view.mjs",
     "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/hillwood-scholar-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/hillwood-scholar-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-touch-commerce-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/first-descent-v41-native-sites.json"
   ],
   "recovery": [
-    "Loopback release 20261204-civ-hillwood-scholar-rc1, stage 20261204-v180, manifest 13e4fd783b54407e11f26f7fa0a78a73710a10a5d0d348b97a026f993b7722a8, 666 staged files.",
-    "Hillwood receipt 2 original stage deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6. Exact room path uses the original supported positions [-1978.5,9,-1078.37] and [-1974.5,9,-1070.5].",
-    "Pinned original Commerce UI blob 1c91b50e280d0f1a23c3cb59d2d7eadc932ab538, Adventure journal CSS blob 9bc3a30ef13d51b6d14e1e9a6f208b2e4922dd6c. Existing native Redwash scoped quote and trade control is src/age-of-integration/private-merchant-transactions.mjs.",
-    "Draft PR #564 is the development candidate. The existing public Home Screen production points to 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
+    "Loopback release 20261204-civ-redwash-touch-commerce-rc1, stage 20261204-v181, 669 files. Manifest SHA-256 48c98533fc99223591c3a2ff8c37306ae96ff347bd8a0f390c72d192b5ce01d3.",
+    "Original UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Commerce UI source blob 1c91b50e280d0f1a23c3cb59d2d7eadc932ab538 was extended for asynchronous quotes. Original CSS remains exact blob 9bc3a30ef13d51b6d14e1e9a6f208b2e4922dd6c.",
+    "Existing Home Screen production stays on 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 contains candidate changes."
   ]
 }
