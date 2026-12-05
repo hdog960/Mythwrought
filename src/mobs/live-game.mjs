@@ -92,6 +92,7 @@ export function createLiveMobSession({
       protectedCitizens.some(citizen=>typeof citizen?.id!=='string'||typeof citizen.createWorkday!=='function'||
         typeof citizen.isCurrent!=='function'))throw TypeError('Invalid projected citizens');
   const citizens=new Map(protectedCitizens.map(owner=>[owner.id,{owner,workday:owner.createWorkday(),actorId:null}]));
+  const watchesHostiles=protectedCitizens.some(owner=>owner.watchHostiles);
   if(citizens.size!==protectedCitizens.length)throw TypeError('Duplicate projected citizen');
   const engineOptions={
     ...(citizens.size?{resolveSpecies:id=>citizens.get(id)?.owner.species??getSpecies(id)}:{}),
@@ -202,6 +203,7 @@ export function createLiveMobSession({
     bossBattle=createDungeonBossBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
   }
   const citizenActors=new Map();
+  let residentHostiles=[];
   function prepareCitizen(citizen){
     const {owner}=citizen;
     if(!owner.isCurrent()){
@@ -210,6 +212,7 @@ export function createLiveMobSession({
         citizenActors.delete(citizen.actorId);
       }
       citizen.actorId=null;
+      citizen.alert=null;
       return;
     }
     if(!citizen.actorId){
@@ -226,12 +229,30 @@ export function createLiveMobSession({
     }
     const actor=engine.get(citizen.actorId);
     if(!actor)return;
-    if(!queryResident(actor.position))engine.transition(actor.id,'dormant');
+    if(!queryResident(actor.position)){
+      citizen.alert=null;
+      engine.transition(actor.id,'dormant');
+    }
     else if(actor.state==='dormant')engine.transition(actor.id,'idle');
   }
   function citizenCommand(mob,dt){
     const citizen=citizenActors.get(mob.id);
     if(!citizen)return null;
+    if(citizen.owner.watchHostiles&&mob.grounded&&['watch-west','watch-east'].includes(citizen.workday.intent)){
+      let nearest=null,reach=7;
+      const eye=[mob.position[0],mob.position[1]+mob.species.body.height*.72,mob.position[2]];
+      for(const actor of residentHostiles){
+        const [x,y,z]=actor.position,center=[x,y+actor.species.body.height*.58,z];
+        const distance=Math.hypot(x-eye[0],center[1]-eye[1],z-eye[2]);
+        if(distance>reach||!query.lineOfSight(eye,center))continue;
+        nearest=actor;reach=distance;
+      }
+      if(nearest){
+        citizen.alert={id:nearest.id,species:nearest.species.id,post:citizen.workday.intent};
+        return [0,0];
+      }
+    }
+    citizen.alert=null;
     const before=citizen.workday.completedCycles;
     const command=citizen.workday.command(mob,dt,queryResident);
     if(citizen.workday.completedCycles!==before&&mob.grounded&&queryResident(mob.position))
@@ -255,7 +276,8 @@ export function createLiveMobSession({
     if(disposed||!citizen?.owner.isCurrent())return null;
     const {owner,workday}=citizen, actor=engine.get(citizen.actorId);
     return {id:owner.id,registrationRevision:owner.registrationRevision,
-      placementRevision:owner.placementRevision,intent:workday.intent,restored:workday.restored,
+      placementRevision:owner.placementRevision,intent:citizen.alert?'watch-threat':workday.intent,restored:workday.restored,
+      ...(citizen.alert?{alert:{...citizen.alert}}:{}),
       ...(owner.readCompletedCycles?{completedCycles:owner.readCompletedCycles()}:{}),
       actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
   }
@@ -346,6 +368,7 @@ export function createLiveMobSession({
   function advance(seconds,regions=[]){
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
+    residentHostiles=[];
     for(const citizen of citizens.values())prepareCitizen(citizen);
     if(!canAct()){
       weapon?.cancel();
@@ -374,6 +397,8 @@ export function createLiveMobSession({
       }
     }
     const peers=engine.all();
+    if(watchesHostiles)residentHostiles=peers.filter(mob=>mob.species.classification==='hostile'&&
+      ['active','idle'].includes(mob.state)&&queryResident(mob.position));
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{

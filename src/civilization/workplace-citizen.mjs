@@ -6,7 +6,7 @@ import { villagePlacementReceiptRoute } from './placement-stage.mjs';
 
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
-  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false }) {
+  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -43,6 +43,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     return Object.freeze({ id, species, mesh: model.mesh, isCurrent,
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
+      ...(watchHostiles ? { watchHostiles: true } : {}),
       ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });
   } finally { owner.close(); }
 }

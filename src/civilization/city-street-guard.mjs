@@ -11,7 +11,7 @@ const shifts = [pavedRun.slice(1), pavedRun.toReversed().slice(1)];
 export function openCityStreetGuard(ports) {
   return openWorkplaceCitizen({ ...ports, placement, reference: cityStreetReceipt, shifts,
     displayName: 'City Street Guard', appearance: 'aw:leaf-weaver', biome: 'meadow', workplace: 'city-street-guard',
-    registryGeneration: 'civ-host-fixture-city-street-guard', stepHeight: .6,
+    registryGeneration: 'civ-host-fixture-city-street-guard', stepHeight: .6, watchHostiles: true,
     assignment: { id: 'citizen:city-street:2026:guard', occupation: 'street-guard', home: pavedRun[0],
       westStation: pavedRun.at(-1), placement: placement.digest },
     intents: { travel: ['patrol-west', 'patrol-east'], rest: ['watch-west', 'watch-east'] },

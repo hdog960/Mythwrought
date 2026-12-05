@@ -24,12 +24,14 @@ const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
-const cityGuard = process.argv.includes('--city-guard');
+const cityGuardResponse = process.argv.includes('--city-guard-response');
+const cityGuard = process.argv.includes('--city-guard') || cityGuardResponse;
+assert.ok(!cityGuardResponse || cityRoad, 'Guard response requires the authenticated city street');
 const hillwoodScholar = process.argv.includes('--hillwood-scholar');
 assert.ok(!hillwoodScholar || cityResidence && cityServiceArg, 'The scholar requires the original Hillwood city fixture');
 const willowchoirQuest = process.argv.includes('--willowchoir-quest');
 assert.ok(!willowchoirQuest || cityResidence && cityServiceArg, 'The quest requires Hillwood and Willowchoir');
-const templeCitizen = process.argv.includes('--temple-citizen') || cityGuard;
+const templeCitizen = process.argv.includes('--temple-citizen') || cityGuard && !cityGuardResponse;
 const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen;
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
 const templeTouch = process.argv.includes('--temple-touch');
@@ -236,7 +238,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
-    viewport: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest ?
+    viewport: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -800,7 +802,8 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi });
+    townResidence, cityResidence, cityRoad, cityService, copiedRoster,
+    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1965,6 +1968,35 @@ try {
       assert.equal(guardAtWest.glError, 0);
       assert.equal(guardAtWest.contextLost, false);
       guard = { patrolDestination: guardAtWest, roadOwnerSeamCrossed: true };
+      if (cityGuardResponse) {
+        const hostile = await reopened.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(-1968, 9, -1094);
+          game.setOrientation(Math.PI / 2, 0);
+          return game.mobAcceptanceFixture('goblin', { freeze: false, preserveCitizens: true });
+        });
+        const alert = await reopened.waitForFunction(id => {
+          const guard = window.__mythwroughtTest.cityGuard();
+          return guard?.intent === 'watch-threat' && guard.alert?.id === id ? guard : null;
+        }, hostile.entityId, { timeout: 20000 }).then(handle => handle.jsonValue());
+        assert.equal(alert.actor.id, guardAtWest.actor.id);
+        assert.equal(alert.alert.species, 'goblin');
+        assert.equal(alert.alert.post, 'watch-west');
+        assert.ok(alert.actor.position.every((value, axis) => Math.abs(value - guardAtWest.actor.position[axis]) < .025));
+        await reopened.waitForFunction(() => document.querySelector('#status').textContent === 'City guard spotted Goblin');
+        const residentPassive = await reopened.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          game.setOrientation(Math.PI / 2, 0);
+          return game.mobAcceptanceFixture('sheep', { freeze: false, preserveCitizens: true });
+        });
+        const rejoinedPatrol = await reopened.waitForFunction(west => {
+          const guard = window.__mythwroughtTest.cityGuard();
+          return guard?.intent === 'patrol-east' && guard.actor?.grounded && guard.actor.position[0] > west + .4 ? guard : null;
+        }, guardAtWest.actor.position[0], { timeout: 25000 }).then(handle => handle.jsonValue());
+        assert.equal(rejoinedPatrol.actor.id, guardAtWest.actor.id);
+        assert.equal(rejoinedPatrol.alert, undefined);
+        guard.response = { hostile, alert, residentPassive, rejoinedPatrol, heldOriginalPost: true, ignoredPassive: true };
+      }
     }
     if (firstCityService) {
       const entrances = cityService.builds[0].candidate.plan.entrances;
