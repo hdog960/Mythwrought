@@ -16,9 +16,11 @@ const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
 const stagePath = stageFlag?.slice('--native-stage='.length);
 const leased = flags.includes('--leased-write');
 const paved = flags.includes('--paved-road');
+const natural = flags.includes('--natural-layout');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === '--leased-write' || flag === '--paved-road'),
-  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH, --leased-write and --paved-road');
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag ||
+    ['--leased-write', '--paved-road', '--natural-layout'].includes(flag)),
+  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH, --leased-write, --paved-road and --natural-layout');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
@@ -83,7 +85,7 @@ const plotOptions = entry => {
     acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
   };
 };
-const result = surveySettlement({ ...options, catalog: fixtureCatalog, plotOptions });
+const result = surveySettlement({ ...options, catalog: fixtureCatalog, ...(natural ? {} : { plotOptions }) });
 assert.equal(result.ok, true, JSON.stringify(result));
 assert.equal(result.site.id, scope.site);
 assert.equal(result.plots.length, 6);
@@ -112,7 +114,9 @@ if (stagePath) {
     id: building.id, anchor: result.plots[index].candidate.plan.entrances[0],
     from: building.exteriorWalk?.from ?? building.exterior[0].from,
   }));
-  await writeFile(stagePath, JSON.stringify({ placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}) }), { flag: 'wx' });
+  const bundle = { placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}),
+    ...(natural ? { layout: 'natural-districts' } : {}) };
+  await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');
   materialized.placementBytes = Buffer.byteLength(packed);
@@ -134,6 +138,7 @@ if (leased) {
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
+  ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
   plotted: result.plots.map(({ candidate }) => ({ id: candidate.plan.canonicalId,
     version: candidate.plan.sourceVersion, origin: candidate.plan.origin, turns: candidate.plan.turns })),
   linkLengths: result.links.map(link => link.length), originalSnapshotPreserved: true,

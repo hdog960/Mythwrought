@@ -83,8 +83,11 @@ if (thirdStage) {
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
 const surveyedVillagePath = process.argv.find(arg => arg.startsWith('--surveyed-temperate-village='))?.slice('--surveyed-temperate-village='.length);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
+let surveyedEvidenceName = 'v293-surveyed-village-native.json';
+if (surveyedVillage?.paved) surveyedEvidenceName = 'v294-surveyed-village-paving-native.json';
+if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v294-natural-district-village-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-  surveyedVillage.paved ? 'v294-surveyed-village-paving-native.json' : 'v293-surveyed-village-native.json'), 'utf8')) : null;
+  surveyedEvidenceName), 'utf8')) : null;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);

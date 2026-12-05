@@ -10,10 +10,24 @@ const planners = {
   town: { survey: surveyHearthTownPlot, prepare: prepareHearthTownCohort },
   city: { survey: surveyHearthCityPlot, prepare: prepareHearthCityCohort },
 };
+const villageDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [1, -1], [-1, 0], [1, 1], [-1, -1]];
+
+function defaultPlotOptions(entry, site) {
+  if (site.classification !== 'village') return {};
+  // The site radius measures the natural center. The district offsets give
+  // full-size buildings separate areas to fit without altering that terrain.
+  const [x, y, z] = site.center;
+  const spacing = site.radius * 4;
+  return {
+    centers: villageDistricts.map(([dx, dz]) => [x + dx * spacing, y, z + dz * spacing]),
+    radius: site.radius * 2, stride: 2,
+    supportApproach: entry.category === 'house', tradeApproach: entry.category !== 'house',
+  };
+}
 
 /** Find a complete set of plots and walkable connections without changing the save. */
 export function surveySettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
-  isReserved = () => false, plotOptions = () => ({}), candidatesPerPlot = 16 }) {
+  isReserved = () => false, plotOptions = defaultPlotOptions, candidatesPerPlot = 16 }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
