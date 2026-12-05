@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "65d0bb8589948e6293af901c2ffcc0b7bbad9068",
+  "head": "1bde58170de52433ea84c56bd52a2f49d6ea3b68",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV unified native Snow village and road",
+  "phase": "CIV closed unified Snow village and road",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The pinned catalog supplies six exact Snow source versions to one disposable native survey at seed 180. The planner verified 1,154 original standing positions and five natural links of 49, 124, 125, 78 and 129 positions. One leased mixed placement retains 324 roofs and 179 physical fixtures. A separate successor stages 491 original limestone cobbles, walks all five routes and preserves previous-good Pack 3. The historical cottage witness remains byte exact after reuse of the source overlay.",
-  "blocker": "The real catalog still refuses production placement. The survey uses six known terrain poses as disposable development offers. Physical iPhone and creator Alpha launch gates remain open.",
-  "remaining": "Closed-game recovery of the new unified witness and its paved road, followed by terrain-relative plot discovery and renderer-budget qualification for ordinary settlements.",
-  "next": "Reopen the unified Snow placement with typed identities and the separate paved road in closed Chromium. Verify an original portal, a new cobble, cold Pack 3 and exact primary and road receipts.",
+  "done": "v315 Chromium repaired the exact generated-village journal before startup, refused a foreign scope and altered typed pose, and recovered the native 491-cobble road as a strict successor. Stock controls entered Icetrail Stable's original open portal and walked a new cobble. Stock Save and cold reopen retained all 491 cobbles and exact Pack 2, Pack 3, Manual 1/4 and Pack 5 sidecars. Both genuine receipts replayed and the ordinary same-seed slot stayed intact.",
+  "blocker": "The real catalog offers zero production admissions for these sources. The default Snow natural search found three of six plots. A terrain-relative prototype found six connected plots but the exact Pack 3 overlay exceeded the existing physical owner cap.",
+  "remaining": "Natural layout discovery across a bounded Snow district with existing native renderer caps, and ordinary catalog qualification.",
+  "next": "Teach the bounded development survey to discard roof or glazing placements refused by the native owners, then replay a Snow district without retained pose coordinates. Preserve the original terrain, source versions and hard GPU caps.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Pinned native six-building survey, original geometry and bounded natural links",
-    "Leased primary and 491-cell paved successor with stale and reserved-site refusals",
-    "Exact historical v311 cottage digest",
+    "Closed Chromium with typed placements and generated recovery",
+    "Stock stable entry, cobble step, exact construction sidecars and strict receipts after stock Save",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-settlement-survey.mjs",
-    "tools/civilization/native-hearth-overlay.mjs",
-    "tools/civilization/audit-snow-cottage-roof.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-cohort-paved-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-cohort-paved-browser.json"
   ],
   "recovery": [
-    "Disposable input /tmp/mythwrought-v315-snow-greenhouse.stage.json",
-    "Output /tmp/mythwrought-v315-snow-cohort-paved.stage.json",
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
+    "Rebuild the prior Snow bundles using the pinned Builder commands in CONTINUATION.md",
+    "Exact unified bundle /tmp/mythwrought-v315-snow-cohort-paved.stage.json",
+    "Scratch bounded terrain-relative Snow prototype /tmp/mythwrought-v315-snow-natural-corridor.mjs"
   ]
 }
