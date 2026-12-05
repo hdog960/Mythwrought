@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a98ad80cbbb0b17eb75a96d7e56a4edccd4987b3",
+  "head": "b793257cf4a64f097965fe4bacebce725d8f07b7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV authenticated civic extension placements",
+  "phase": "CIV receipt-derived Willowsetting work route",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v275 authenticates and retains the complete native extension cohort. The canonical writer records all seven original source IDs, versions, origins and rotations from the exact Willowsetting stage. Chromium confirmed an altered rotation left the witness intact, an exact retry returned the same receipt, and cold reopen recovered the intended journal, all placement receipts, the jeweler work shift and its map marker.",
-  "blocker": "The private branch does not yet qualify a production release. The Home Screen update still requires the original creator and iPhone acceptance.",
-  "remaining": "CIV remains formally 4%, 1/18 phases and 0/16 acceptance gates. The production catalog is unapproved. Ordinary native settlements, additional biomes and civic roles, and the outstanding World Ascension, UNI and Veilreach gates remain.",
-  "next": "Derive Willowsetting's work route and institution marker from its complete authenticated placement pose. Preserve old reference-only saves and use the reviewed original rotation and footprints.",
+  "done": "Private v276 calculates the native Willowsetting map marker and 15 work positions from the canonical extension receipt, original geometry version and reviewed orientation. The actual v43 save kept its existing placement history, map visit and saved exhibition intent. A focused adapter check verified relocation with a distinct signed scope and refused foreign, reference-only, changed source and changed rotation inputs. The original legacy receipt yields identical assignment coordinates.",
+  "blocker": "The native catalog admission and physical iPhone acceptance remain open. The private browser evidence does not certify production readiness.",
+  "remaining": "CIV remains formally 4%, 1/18 phases and 0/16 acceptance gates. Ordinary settlement admission, additional town and biome layouts, and the remaining World Ascension, UNI and Veilreach gates remain. The alternate v45 town probe did not find a connected pair of the selected medium residences.",
+  "next": "Protect ordinary and Alpha Preview first launch against two same-origin windows simultaneously admitting different initial worlds. Hold a startup lock through the existing selection commit and retain native admission and historical save behavior.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium v275 closed game, exact native extension writer, tampered rotation refusal, identical retry, cold restore of seven placements and jeweler",
-    "17 targeted update and cache tests",
+    "Chromium v276 closed game, exact original Willowsetting work shift, institution marker, and seven canonical receipts",
+    "18 targeted route, app-update and atomic cache tests",
     "762 source-verified cache entries"
   ],
   "files": [
-    "src/civilization/placement-stage.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/service-placement.mjs",
+    "src/civilization/willowsetting-citizen.mjs",
     "src/civilization/game-host-fixture.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v275-civic-placement-receipts-browser.json"
+    "src/age-of-integration/private-roster-adoption.mjs",
+    "tests/civ-willowsetting-placement.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v276-receipt-driven-willowsetting-browser.json"
   ],
   "recovery": [
     "Draft PR 564 on canonical Alpha branch",
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Original Willowsetting stage digest 150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506",
-    "Use the four v43 temperate town audit stages and the --town-jeweler closed game options documented in CIV CONTINUATION",
+    "Use the v43 temperate town, fifth residence, sixth residence and jeweler witness flags documented in CIV CONTINUATION",
     "Production remains 20261129-veilreach-corrective-v2"
   ]
 }
