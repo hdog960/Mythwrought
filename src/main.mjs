@@ -1219,6 +1219,32 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       lastDescentAttempt=now;firstDescent.advance();
     }
   }
+  let discoveryWorld=null,dungeonDiscovery=null,lastDungeonAttempt=-Infinity;
+  function updateDungeonDiscovery(now){
+    const next=world.forgottenDepthsLayout?world:null;
+    if(discoveryWorld!==next){
+      dungeonDiscovery?.dispose();dungeonDiscovery=null;
+      discoveryWorld=next;lastDungeonAttempt=-Infinity;
+      if(!next)return;
+      const isCurrent=()=>world===next&&discoveryWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
+      void import('./age-of-integration/forgotten-depths-discovery.mjs').then(async ({openForgottenDepthsDiscovery})=>{
+        const discovery=await openForgottenDepthsDiscovery({
+          indexedDB:databaseFactory,world:next,isCurrent,
+          readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
+          resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+        });
+        if(isCurrent())dungeonDiscovery=discovery;
+        else discovery.dispose();
+      }).catch(()=>{if(isCurrent())message('Forgotten Depths records are unavailable');});
+    }
+    if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
+      lastDungeonAttempt=now;
+      const discovery=dungeonDiscovery;
+      void discovery.recordRoom().then(added=>{
+        if(added&&dungeonDiscovery===discovery)message('Forgotten Depths room discovered');
+      }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+    }
+  }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
   function readWillowchoirVisit(){
@@ -3049,6 +3075,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       paintSkyClock(now);
       frame++;if(help.hidden&&!exploration.isOpen())move(dt);
       updateFirstDescent(now);
+      if(mountForgottenDepths)updateDungeonDiscovery(now);
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
       // Low-frequency real-cave check: no synthetic map markers or geometry.
@@ -5080,6 +5107,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   window.addEventListener('pagehide',()=>{
     redwashCommerceView?.close();
     firstDescent?.close();
+    dungeonDiscovery?.dispose();dungeonDiscovery=null;discoveryWorld=null;
     veilreachDistance.invalidate(graphicsLost);
     if(usesMobWriterLease())disposeLiveMobSession();
     else mobSession?.save();
@@ -5374,7 +5402,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         developmentHost?.connectRedwashCommerce?{
           openRedwashCommerce:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess)
         }:{}),
-      ...(world.forgottenDepthsSource?{forgottenDepthsSource:()=>world.forgottenDepthsSource??null}:{}),
+      ...(world.forgottenDepthsSource?{
+        forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
+        forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
+      }:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},

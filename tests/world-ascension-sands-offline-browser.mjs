@@ -70,7 +70,8 @@ const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const firstDescentQuest = process.argv.includes('--first-descent-quest');
-const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance');
+const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery');
+const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
@@ -916,7 +917,7 @@ try {
     assert.deepEqual(source, { id: expected.candidate, graph: expected.graph, entrance: expected.stations.at(-2),
       hub: expected.stations.at(-1), socket: expected.socket, theme: 'sunken-treasury', architecture: 6, closedGates: 18 });
     let poses = [];
-    const start = expected.stations[0];
+    const start = forgottenDepthsDiscovery ? [432, -121, 124] : expected.stations[0];
     await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
     async function walkTo([x, feet, z]) {
       await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
@@ -930,44 +931,102 @@ try {
         }, [x, feet, z], { timeout: 80000 }).then(handle => handle.jsonValue());
       } finally { await page.keyboard.up('w'); }
     }
-    for (const point of [...expected.stations.slice(1, 3), [420, -121, 124]]) poses.push(await walkTo(point));
-    const protectedWall = [420, -120, 123];
-    await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), protectedWall);
-    await page.waitForFunction(expected => document.querySelector('#scene').dataset.targetBlock === expected,
-      protectedWall.join(','), { timeout: 20000 });
-    assert.equal(await readCell(protectedWall), 8);
-    await page.locator('#dig').tap();
-    await page.waitForFunction(() => document.querySelector('#status').textContent ===
-      'Forgotten Depths source stone preserved', undefined, { timeout: 20000 });
-    assert.equal(await readCell(protectedWall), 8);
-    for (const point of expected.stations.slice(3)) poses.push(await walkTo(point));
-    const originalMaterials = [
-      { cell: [470, -121, 132], value: 6 }, { cell: [480, -121, 116], value: 5 },
-      { cell: [535, -120, 109], value: 3 }, { cell: [568, -122, 99], value: 3 },
-    ];
-    for (const { cell, value } of originalMaterials) assert.equal(await readCell(cell), value);
-    const rendered = await page.evaluate(() => {
-      const scene = document.querySelector('#scene'), gl = scene.getContext('webgl2');
-      return { chunks: Number(scene.dataset.loadedChunks), vertices: Number(scene.dataset.renderedMeshVertices),
-        contextLost: gl.isContextLost(), glError: gl.getError() };
-    });
-    assert.equal(rendered.contextLost, false);
-    assert.equal(rendered.glError, 0);
-    assert.ok(rendered.chunks >= 18 && rendered.vertices > 0);
-    await saveWithMenu();
-    assert.deepEqual(await saved(basinSeed), original);
-    startPhase('cold offline mount and return to the original deep stair');
-    await reload(basinSeed, activeGenerator);
-    assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), source);
-    assert.equal(await readCell(source.socket), 0);
-    assert.equal(await readCell(protectedWall), 8);
-    for (const { cell, value } of originalMaterials) assert.equal(await readCell(cell), value);
-    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.entrance);
-    poses = [...poses, await walkTo(expected.stations[2])];
-    assert.deepEqual(await saved(basinSeed), original);
-    assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
-      offlineAssets: assets.length, source, poses, rendered, protectedWall, originalMaterials, unchangedWorld: true }, null, 2));
+    if (forgottenDepthsDiscovery) {
+      const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'fd-v41-relocated-candidate-r1']);
+      const readBytes = () => page.evaluate(async ({ scope, prefix, key }) => {
+        const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+        return new Promise((resolve, reject) => {
+          const open = indexedDB.open(prefix + GAMEPLAY_DB);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+            const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+            transaction.oncomplete = () => { db.close(); resolve(request.result); };
+            transaction.onabort = () => { db.close(); reject(transaction.error); };
+          };
+        });
+      }, { scope, prefix: V8_STORAGE_PREFIX, key });
+      const waitForRevision = revision => page.waitForFunction(revision =>
+        window.__mythwroughtTest?.forgottenDepthsDiscovery()?.revision === revision, revision, { timeout: 25000 });
+      startPhase('verify the connector creates no room discovery and walk into the original entrance');
+      await waitForRevision(0);
+      assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, []);
+      poses.push(await walkTo(source.entrance));
+      await waitForRevision(1);
+      assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
+      poses.push(await walkTo(source.hub));
+      await waitForRevision(2);
+      const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state);
+      assert.equal(dungeon.layoutDigest, source.graph);
+      assert.equal(dungeon.dungeonId, source.id);
+      assert.deepEqual(dungeon.discovered, ['r0.0', 'r0.1']);
+      for (const field of ['openDoors', 'disarmedTraps', 'solvedPuzzles', 'defeatedBosses', 'claimedRewards'])
+        assert.deepEqual(dungeon[field], []);
+      const observations = record.receipts.map(receipt => JSON.parse(receipt.outcome));
+      for (const [index, observation] of observations.entries()) {
+        const semanticId = source.id + '/' + source.graph + '/' + dungeon.discovered[index];
+        assert.equal(record.receipts[index].claim, semanticId);
+        assert.deepEqual(observation, {
+          scope: { worldId: 'world:' + basinSeed, profileId: activeGenerator, generation: 'fd-v41-relocated-candidate-r1',
+            actorId: 'player:forgotten-depths' },
+          sourceRevision: source.graph, semanticId, kind: 'dungeon-room-observed', sourceType: 'dungeon-room',
+        });
+      }
+      await saveWithMenu();
+      assert.deepEqual(await saved(basinSeed), original);
+      startPhase('recover both original observations offline and revisit without duplicate receipts');
+      await reload(basinSeed, activeGenerator);
+      await waitForRevision(2);
+      assert.equal(await readBytes(), committed);
+      await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
+      poses.push(await walkTo(source.entrance));
+      await waitForRevision(2);
+      assert.equal(await readBytes(), committed);
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+        generator: activeGenerator, offlineAssets: assets.length, source, poses, observations, dungeon,
+        revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
+    } else {
+      for (const point of [...expected.stations.slice(1, 3), [420, -121, 124]]) poses.push(await walkTo(point));
+      const protectedWall = [420, -120, 123];
+      await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), protectedWall);
+      await page.waitForFunction(expected => document.querySelector('#scene').dataset.targetBlock === expected,
+        protectedWall.join(','), { timeout: 20000 });
+      assert.equal(await readCell(protectedWall), 8);
+      await page.locator('#dig').tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent ===
+        'Forgotten Depths source stone preserved', undefined, { timeout: 20000 });
+      assert.equal(await readCell(protectedWall), 8);
+      for (const point of expected.stations.slice(3)) poses.push(await walkTo(point));
+      const originalMaterials = [
+        { cell: [470, -121, 132], value: 6 }, { cell: [480, -121, 116], value: 5 },
+        { cell: [535, -120, 109], value: 3 }, { cell: [568, -122, 99], value: 3 },
+      ];
+      for (const { cell, value } of originalMaterials) assert.equal(await readCell(cell), value);
+      const rendered = await page.evaluate(() => {
+        const scene = document.querySelector('#scene'), gl = scene.getContext('webgl2');
+        return { chunks: Number(scene.dataset.loadedChunks), vertices: Number(scene.dataset.renderedMeshVertices),
+          contextLost: gl.isContextLost(), glError: gl.getError() };
+      });
+      assert.equal(rendered.contextLost, false);
+      assert.equal(rendered.glError, 0);
+      assert.ok(rendered.chunks >= 18 && rendered.vertices > 0);
+      await saveWithMenu();
+      assert.deepEqual(await saved(basinSeed), original);
+      startPhase('cold offline mount and return to the original deep stair');
+      await reload(basinSeed, activeGenerator);
+      assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), source);
+      assert.equal(await readCell(source.socket), 0);
+      assert.equal(await readCell(protectedWall), 8);
+      for (const { cell, value } of originalMaterials) assert.equal(await readCell(cell), value);
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.entrance);
+      poses = [...poses, await walkTo(expected.stations[2])];
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
+        offlineAssets: assets.length, source, poses, rendered, protectedWall, originalMaterials, unchangedWorld: true }, null, 2));
+    }
   } else if (firstDescentQuest) {
     startPhase('accept the original quest through the touch journal');
     const original = await saved(basinSeed);

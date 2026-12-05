@@ -3,7 +3,7 @@ import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
-import { BLOCK } from '../voxel.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { candidateForRegion } from './foundation.mjs';
 import { buildDungeonGeometry } from './geometry.mjs';
 import { furnishDungeon } from './interior.mjs';
@@ -18,11 +18,12 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
   #readTerrain;
   #protectedCell;
 
-  constructor(world, readTerrain, protectedCell, source) {
+  constructor(world, readTerrain, protectedCell, source, layout) {
     super(world.base, world.pack2Snapshot().cells);
     this.#readTerrain = readTerrain;
     this.#protectedCell = protectedCell;
     this.forgottenDepthsSource = source;
+    this.forgottenDepthsLayout = layout;
   }
 
   get(x, y, z) {
@@ -75,9 +76,25 @@ export function mountClosedV41Entrance(world, storage) {
   }
   const entrance = geometry.rooms.find(room => room.id === graph.entrance);
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
-  return new ForgottenDepthsTerrain(world, terrain, protectedCell, Object.freeze({
+  const layout = Object.freeze({
+    graph,
+    roomAt(position) {
+      if (position?.onGround !== true) return null;
+      const { x, feet, z } = position;
+      const plane = Math.round(feet);
+      const supportedFeet = Math.abs(feet - plane) < .001 ? plane : feet;
+      const cx = Math.floor(x), cy = Math.floor(supportedFeet), cz = Math.floor(z);
+      const room = geometry.rooms.find(({ inner }) => cx >= inner.x0 && cx <= inner.x1 &&
+        cy >= inner.y0 && cy <= inner.y1 && cz >= inner.z0 && cz <= inner.z1);
+      if (!room || interior.materialAt(cx, cy, cz) !== BLOCK.AIR || collides(mounted, x, supportedFeet, z) ||
+          !collides(mounted, x, supportedFeet - .025, z)) return null;
+      return { id: room.id, cell: [cx, cy, cz] };
+    },
+  });
+  const mounted = new ForgottenDepthsTerrain(world, terrain, protectedCell, Object.freeze({
     id: candidate.id, graph: graph.digest, entrance: Object.freeze([entrance.x, entrance.y + 1, entrance.z]),
     hub: Object.freeze([hub.x, hub.y + 1, hub.z]), socket, theme: furnishing.theme.id,
     architecture: furnishing.architectureVersion, closedGates: furnishing.gates.length,
-  }));
+  }), layout);
+  return mounted;
 }

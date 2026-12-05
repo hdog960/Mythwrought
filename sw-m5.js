@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-sunken-treasury-rc1';
-const ASSET_RELEASE='20261204-fd-v41-sunken-treasury-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-room-discovery-rc1';
+const ASSET_RELEASE='20261204-fd-v41-room-discovery-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -193,6 +193,8 @@ const SOURCE_ASSETS=[
   "./src/age-of-discovery/quest-engine.mjs",
   "./src/age-of-discovery/owner-observations.mjs",
   "./src/age-of-discovery/first-descent-journal.mjs",
+  "./src/age-of-discovery/dungeon-exploration.mjs",
+  "./src/age-of-integration/forgotten-depths-discovery.mjs",
   "./src/age-of-integration/first-descent-fixture.mjs",
   "./src/age-of-discovery/adventure-journal.css",
   "./src/age-of-discovery/commerce-settlement.mjs",
