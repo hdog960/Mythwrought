@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "63a9c993127c88cc4b3e8caaf0ef2137d4954a2c",
+  "head": "036091ee2cd6bc8d87ebddb15377832368113c21",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV citizen activity, signed Snow territory and stock persistence",
+  "phase": "CIV5-CIV8 physical geography and CIV15 native owner recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v333 gives the original Meltglass Longhall Inn a reception workday and grounded map marker. Both native directions passed 14 authored positions through the original interior door. Chromium used stock movement through the north entrance, discovered the marker and rendered the grounded innkeeper at reception with zero graphics errors. Save and cold reopen preserved the exact workday, marker, original four placements and all four receipts. All 17 appropriate offline/unit checks passed and the build pins 776 assets. The alternate signed Snow city at 19777 [5,6] screened 589,824 columns and retained three exact native entrances.",
-  "blocker": "The alternate Snow terrain found only three original viable plots under unchanged foundation and entrance constraints. The best connected signed Snow witness at [7,5] retains six original buildings against the 20-building minimum.",
-  "remaining": "Complete procedurally generated CIV settlements and production catalog admission, qualify generalized in-game placement edits and recovery, close the rest of the original Alpha roadmap and physical iPhone acceptance.",
-  "next": "Verify a real stock player edit within the signed northern district and cold reopen through the existing native save and receipt owners. Inspect whether general destruction and restoration already preserve placement authority before changing behavior.",
+  "done": "The v333 stock browser mined one original Pack 4 library table and one original Pack 2 cobble in the six-building signed Snow district. Cold startup restored both edits and all 671 untouched cobbles. All ten typed receipts replayed without overwriting player changes. The native site survey now authenticates oasis access before building selection through the existing desert source and route planners. The seed 42 natural village has a 64-position bidirectional route to 49 original water sources. A seed 180 dry town records no qualifying oasis. World switches and reverted edits revoke the read.",
+  "blocker": "The six-building signed Snow witness remains below city minimum. The new natural resource read currently qualifies original desert oases; broader material and other water-source coverage remain open.",
+  "remaining": "Broader signed site resource coverage, production city layouts and catalog admissions, ordinary settlement activation, the remaining original Alpha gates and physical iPhone verification.",
+  "next": "Check native Snow site water candidates against the existing Mirrorfrost and Frostbound water owners. Extend site access only where a real untouched source and walkable shore qualify, and keep original desert proofs reusable.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native Meltglass workday path and foreign/truncated receipt refusal",
-    "Targeted stock Chromium 156 entrance, marker, grounded reception, Save and cold recovery of four receipts",
-    "17 focused app update, atomic cache and exact manifest tests",
-    "Foundry v333 import graph of 755 modules and exact Meltglass module strict check",
-    "One new signed Snow terrain screen at 19777 [5,6]",
+    "Targeted stock Chromium 156 verified original Manual 1/4 table and Pack 2 cobble edits, 671 untouched cobbles, exact cold native digest 811794f5556365ad8bb7ef2525d9496219c95a8fbd7076836b45608ce6e3b48b and all ten typed receipt retries",
+    "Focused original seed 42 and seed 180 site water audit reproduced byte for byte and verified stale owner and unchanged saves",
+    "node --check tests/civ-closed-game-browser.mjs",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/meltglass-innkeeper.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
+    "src/civilization/site-survey.mjs",
+    "src/civilization/settlement-oasis-access.mjs",
+    "tools/civilization/audit-settlement-oasis-access.mjs",
+    "tools/civilization/village-oasis-survey.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-meltglass-innkeeper.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-meltglass-innkeeper-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-player-edits-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-settlement-oasis-access-native.json"
   ],
   "recovery": [
-    "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status before mutation",
+    "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Use CIV continuation documented stage chain and the v333 stock Meltglass observer. The exact six-building western record ends b26b6bc5337373a758995d3c4d5334f81da1afd03133b89d7f203060b264d630."
+    "Last exact western witness b26b6bc5337373a758995d3c4d5334f81da1afd03133b89d7f203060b264d630. Reproduction documented in CIV continuation."
   ]
 }
