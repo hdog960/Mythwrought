@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "036091ee2cd6bc8d87ebddb15377832368113c21",
+  "head": "38d443a8c5c2333c2fd470b3d9a15b3e6e89ccef",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV5-CIV8 physical geography and CIV15 native owner recovery",
+  "phase": "CIV natural settlement resources, terrain and roads",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v333 stock browser mined one original Pack 4 library table and one original Pack 2 cobble in the six-building signed Snow district. Cold startup restored both edits and all 671 untouched cobbles. All ten typed receipts replayed without overwriting player changes. The native site survey now authenticates oasis access before building selection through the existing desert source and route planners. The seed 42 natural village has a 64-position bidirectional route to 49 original water sources. A seed 180 dry town records no qualifying oasis. World switches and reverted edits revoke the read.",
-  "blocker": "The six-building signed Snow witness remains below city minimum. The new natural resource read currently qualifies original desert oases; broader material and other water-source coverage remain open.",
-  "remaining": "Broader signed site resource coverage, production city layouts and catalog admissions, ordinary settlement activation, the remaining original Alpha gates and physical iPhone verification.",
-  "next": "Check native Snow site water candidates against the existing Mirrorfrost and Frostbound water owners. Extend site access only where a real untouched source and walkable shore qualify, and keep original desert proofs reusable.",
+  "done": "The original seed-42 oasis village planner can reserve all 64 native positions from the natural site center to shore before placing any buildings or paving. The exact six original placements and five roads recovered through the native lease with 450 cobbles. Native walking passed all 64 reserved positions in both directions, and an eight-position approach reaches shore from the village. All 49 original water cells retain digest f954a113eb0f72a15b9423708f473f18b3604449220f5c8e7ea94ef110400628. The final batched planner matched all six poses and five route lengths while yielding through path search and revoking stale terrain.",
+  "blocker": "The original Snow water shortlist offered four viable settlement centers but no qualifying source was observed within the checked Mirrorfrost and nearby Frostbound windows. Desert access protection is qualified for one native six-building cohort.",
+  "remaining": "Stock cold-game check of the protected oasis cohort, broader natural resources and biome coverage, production catalog and the remaining Alpha acceptance gates and iPhone verification.",
+  "next": "Qualify the protected oasis stage with focused stock Chromium controls. Use one original entrance, the final native shore step, one stock Save and cold reopen, and exact typed placement and road receipts. Reuse v294 evidence for previously qualified ordinary doorway coverage.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Targeted stock Chromium 156 verified original Manual 1/4 table and Pack 2 cobble edits, 671 untouched cobbles, exact cold native digest 811794f5556365ad8bb7ef2525d9496219c95a8fbd7076836b45608ce6e3b48b and all ten typed receipt retries",
-    "Focused original seed 42 and seed 180 site water audit reproduced byte for byte and verified stale owner and unchanged saves",
-    "node --check tests/civ-closed-game-browser.mjs",
+    "Native exact materialization and leased owner recovery of protected six-building village and 450 cobbles",
+    "Final batched route planner compared same scope, plots, paths and original water approach to the full native replay",
+    "Earlier site water audit reproduced the exact original positive and dry results",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/site-survey.mjs",
     "src/civilization/settlement-oasis-access.mjs",
-    "tools/civilization/audit-settlement-oasis-access.mjs",
-    "tools/civilization/village-oasis-survey.mjs",
-    "tests/civ-closed-game-browser.mjs",
+    "src/civilization/settlement-survey.mjs",
+    "src/civilization/site-survey.mjs",
+    "tools/civilization/audit-settlement-survey.mjs",
+    "tools/civilization/village-plot-replay.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-player-edits-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-settlement-oasis-access-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-protected-oasis-settlement-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Last exact western witness b26b6bc5337373a758995d3c4d5334f81da1afd03133b89d7f203060b264d630. Reproduction documented in CIV continuation."
+    "Protected placement 9c2447a644b2ed0d9a408ce46749ed3816f9cd32679370795731e7f133a24c94 and road 29c4c8f81881d831e6777900ed235ab8f339dfdf8733265fddcee203dd4884a3. Rebuild with documented original stages and --preserve-oasis-access."
   ]
 }
