@@ -1,0 +1,36 @@
+{
+  "limit": 12000,
+  "proofs": [
+    {
+      "id": "r1:house:enchanted-forest:small:001",
+      "version": "23e681323e93f5baef7fbd9e04ecddfe02ce005dfb746e4a08f23f264824b1eb",
+      "originY": 10,
+      "roofAndTrimCells": 152,
+      "sourceVertices": 55050,
+      "removedMatchedSeamVertices": 2568,
+      "minimumOwnerVertices": 15048,
+      "minimumOwnerVerticesWithoutMatchedSeams": 14514
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:002",
+      "version": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+      "originY": 12,
+      "roofAndTrimCells": 361,
+      "sourceVertices": 127794,
+      "removedMatchedSeamVertices": 7296,
+      "minimumOwnerVertices": 35400,
+      "minimumOwnerVerticesWithoutMatchedSeams": 33360
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:003",
+      "version": "1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da",
+      "originY": 8,
+      "roofAndTrimCells": 340,
+      "sourceVertices": 120360,
+      "removedMatchedSeamVertices": 6804,
+      "minimumOwnerVertices": 31860,
+      "minimumOwnerVerticesWithoutMatchedSeams": 30054
+    }
+  ],
+  "method": "Count only same-symbol adjacent boundary quads with exact matching opposing corners in the original Pack 3 mesh. Subtract both buried quads, then test all 256 horizontal offsets at the recorded base elevation under the existing physical owner partition."
+}
