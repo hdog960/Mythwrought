@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b0f911b061476900c7ebc9ca7394deacbfb45982",
+  "head": "4a10be8991cd0359493166109fe4cc4cf49b2c6c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV housing-aware natural city selection",
+  "phase": "CIV exact review packet for the freshly generated city",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The adaptive planner can prioritize materially screened original residences by beds per footprint area while pursuing an explicit housing target. It refuses a catalog that cannot meet the requested target before scanning terrain. The 21 reviewed source contracts provide 23 authored beds at most, so a 32-bed trial refused early. The broader screened cohort is now being surveyed.",
-  "blocker": "The currently reviewed city package cannot support the 32-bed trial. The additional original residences still need their technical placement evidence and production approval.",
-  "remaining": "Verify whether the wider exact source cohort can land 32 beds while maintaining at least twenty buildings and native roads. Production admissions, ordinary-world integration, and physical iPhone remain open.",
-  "next": "Read the wider housing-target report. If it reaches 32, verify the mounted beds and route journals before proposing those extra exact sources. If it stops below the target, identify the first footprint or material constraint before selecting a repair.",
+  "done": "The original source evidence audit now accepts an exact seed42 native report. The generated city has archived visuals for all 20 versions and original Builder native evidence for 17. Exported its 20 exact geometry files and a matching technical sheet, and reran the strict catalog and planner. Missing approval was refused and the isolated planner reproduced all twenty placements and nineteen two-way links.",
+  "blocker": "These are the exact technical inputs for approval. Production admission still needs its original approval receipt.",
+  "remaining": "The wider 32-bed terrain trial is running. Production admissions, ordinary-world activation and actual iPhone qualification are still open.",
+  "next": "Read the wider housing-target result. Use the new report flags to assemble exact evidence for additional residential versions if the target is reached. Keep the completed v337 city and publication gates separate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node syntax and git diff --check for the optional housing priority",
-    "Reviewed city package refused an impossible 32-bed target at 23 authored beds before any terrain query"
+    "Generated city native and paved SHA checks bind all 20 exact transformed plans",
+    "Archived original visuals for 20 versions and 108 archived image digests",
+    "Original catalog rejects incomplete approval; isolated planner finds 20 plots and 19 links"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "tools/civilization/audit-natural-city.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-reviewed-city-housing-capacity.json"
+    "tools/civilization/audit-seed42-city-admission.mjs",
+    "tools/civilization/audit-city-catalog-path.mjs",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-admission.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-technical-candidates.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --adaptive-city-search --expanded --district-width=704 --housing-target=32 --stage=NEW_PATH"
+    "Use the archived v335 original-catalog native report to regenerate the v337 reviewed 20-building city bundle",
+    "audit-seed42-city-admission.mjs PINNED_BUILDER CITY_STAGE --native-report=NATIVE_REPORT, then audit-city-catalog-path.mjs with both exact reports and --candidate-sheet=NEW_PATH"
   ]
 }
