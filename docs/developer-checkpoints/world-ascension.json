@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "68bd099d81052e48e4ffdec0bd26d2faf9242de4",
+  "head": "73674d748ddb7122ca95da845673fc1da35ff518",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Duneclasp native wall renderer and gate replacement",
+  "phase": "CIV first original fortified desert district and compact street witness",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Measured the exact recovered v45 Duneclasp save with native terrain, water and Manual14 meshes. Checked 300 wall owners and 898 owners across 122 original wall navigation and gate approach positions. Every body owner was selected. The largest wall upper section is 302,184 bytes, sampled upper resident usage peaked at 903,744 bytes and the original 25 total and eight upper owner caps held. Both real gate assemblies replace their surface mesh and reproduce the exact open geometry after reopening. All saved native bytes remained unchanged during this audit.",
-  "blocker": "This wall is qualified on isolated v45 city terrain. Final city cohorts, production admission and physical iPhone qualification remain open.",
-  "remaining": "Advance the 20–30 building city requirement with distinct original medium and large structures and connected roads. Continue exact medium circuit siting and production catalog qualification.",
-  "next": "Survey original medium and large desert buildings on the native Duneclasp city region. Check full-source footprints and exact terrain bearing before materializing the first connected district.",
+  "done": "Surveyed 117,624 Duneclasp interior columns and staged six exact source buildings on the original v45 wall save. Three distinct residences, the large tavern, the large granary and the medium stable share 528 original Pack2 cobbles across five routes. Native reload walked all original building standing positions and routes in both directions. The lease kept all wall bytes and refused withdrawn eligibility. Version ten derives the exact native terrain primary from paving and fits the 2 MiB cap at 1,607,776 bytes. The original upper section cap holds at 67,176 bytes for the new district.",
+  "blocker": "The native six-building district and streets pass. Complete city-size composition, connected gate interiors and production qualification remain open.",
+  "remaining": "Connect the original two gate interiors to the district, open this combined save through the closed game and expand to the 20–30 building city requirement. Later city and release gates remain open.",
+  "next": "Stage and verify the protected-terrain-safe original inner gate approaches on the exact fortified district. Connect them to the existing street, and verify the combined save cold through stock controls.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native wall and neighboring renderer section geometry across 122 original positions",
-    "Current height-stream body ownership and inherited GPU budget validation",
-    "Both gate assemblies close, replace native mesh and reopen byte-exactly",
+    "32 focused native persistence, mixed placement and cache cases",
+    "17 candidate update and atomic cache cases",
+    "Six native building entries and five bidirectional routes across 528 cobbles",
+    "Exact compact city road witness, duplicate cell and foreign scope refused",
+    "Optional Foundry parser checked 748 modules and 2,082 relative imports with none missing",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-duneclasp-city-mesh.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v319-duneclasp-city-mesh.json",
+    "src/civilization/village-road.mjs",
+    "src/civilization/placement-stage.mjs",
+    "src/terrain-save-runs.mjs",
+    "tools/civilization/audit-duneclasp-city-district.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v320-duneclasp-district-native.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Generate the exact wall stage with audit-duneclasp-city-wall.mjs PINNED_BUILDER --stage=PATH",
-    "Run audit-duneclasp-city-mesh.mjs PINNED_BUILDER WALL_STAGE",
+    "Run audit-duneclasp-city-wall.mjs PINNED_BUILDER --stage=WALL",
+    "Run audit-duneclasp-city-district.mjs PINNED_BUILDER WALL --stage=DISTRICT",
+    "Browser-independent candidate release 20261204-city-street-network-rc1",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
