@@ -8,7 +8,7 @@ import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/wate
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
-import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
+import { prepareHearthCityCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
@@ -16,7 +16,8 @@ import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVilla
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { prepareCityRoadPlacement } from '../../src/civilization/road-placement.mjs';
 import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+import { prepareHearthCityPlacement, prepareHearthVillagePlacement, surveyHearthCityPlot,
+  surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
 import { openOasisShoreAccess } from '../../src/civilization/oasis-shore-access.mjs';
@@ -759,7 +760,7 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
     before: prepared.before, staged: expected });
   if (startup) return auditVillageStartup({ scope, prepared, record, expected, reviewReceipt });
   if (finalize) return auditVillageFinalization({ world, cohort, scope, prepared, record, expected, reviewReceipt });
-  if (cohort) return auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected });
+  if (cohort) return auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected, reviewReceipt });
   if (resumePartial) return auditPartialVillage({ scope, prepared, record, expected });
   if (durably) return auditDurableVillage({ scope, prepared, record, expected, reviewReceipt });
   if (reviewReceipt) return reviewReceipt({ storage: prepared.storage, scope, record });
@@ -941,7 +942,7 @@ async function auditVillageFinalization({ world, cohort, scope, prepared, record
     physicalBytesPreserved: true };
 }
 
-async function auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected }) {
+async function auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected, reviewReceipt }) {
   const { seed } = scope;
   const raw = memoryStorage();
   const { storage, options } = startVillagePlacementFixture(raw, scope, prepared);
@@ -957,14 +958,18 @@ async function auditVillageCohortPreflight({ world, cohort, scope, prepared, rec
   };
   const [firstPlot, secondPlot] = cohort.plots;
   const firstBounds = firstPlot.candidate.plan.bounds;
-  const { candidate: overlapping } = surveyHearthVillagePlot(world, cohort.site, secondPlot.contract,
-    cohort.planBuildingPlacement, { radius: 48, acceptPlacement({ plan: { bounds } }) {
+  const city = cohort.site.classification === 'city';
+  const surveyPlot = city ? surveyHearthCityPlot : surveyHearthVillagePlot;
+  const preparePlot = city ? prepareHearthCityPlacement : prepareHearthVillagePlacement;
+  const prepareCohort = city ? prepareHearthCityCohort : prepareHearthVillageCohort;
+  const { candidate: overlapping } = surveyPlot(world, cohort.site, secondPlot.contract,
+    cohort.planBuildingPlacement, { radius: 48, ...(city ? { centers: [firstBounds.min] } : {}), acceptPlacement({ plan: { bounds } }) {
       return [0, 2].every(axis => bounds.min[axis] < firstBounds.max[axis] && bounds.max[axis] > firstBounds.min[axis]);
     } });
   assert.ok(overlapping, 'Expected two independently valid but overlapping plots on the signed terrain');
-  assert.equal(prepareHearthVillagePlacement(() => world, cohort.site, secondPlot.contract,
+  assert.equal(preparePlot(() => world, cohort.site, secondPlot.contract,
     cohort.planBuildingPlacement, overlapping).ok, true);
-  const combined = plots => prepareHearthVillageCohort({ ...cohort, plots, getWorld: () => world });
+  const combined = plots => prepareCohort({ ...cohort, plots, getWorld: () => world });
   assert.deepEqual(combined([firstPlot, { ...secondPlot, candidate: overlapping }]), { ok: false, state: 'plot-reserved' });
   assert.deepEqual(combined([firstPlot, firstPlot]), { ok: false, state: 'duplicate-building' });
   assert.equal(storage.getItem(witnessKey), null);
@@ -972,7 +977,7 @@ async function auditVillageCohortPreflight({ world, cohort, scope, prepared, rec
 
   let activeWorld = world;
   const issue = () => {
-    const preflight = prepareHearthVillageCohort({ ...cohort, getWorld: () => activeWorld });
+    const preflight = prepareCohort({ ...cohort, getWorld: () => activeWorld });
     assert.equal(preflight.ok, true);
     return preflight;
   };
@@ -1010,11 +1015,12 @@ async function auditVillageCohortPreflight({ world, cohort, scope, prepared, rec
   } });
   assert.equal(placed.state, 'staged');
   assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+  const receipt = reviewReceipt?.({ storage, scope, record });
   return { recordSha256: createHash('sha256').update(record).digest('hex'),
     overlappingPlotsRefusedBeforeWitness: true, duplicateBuildingsRefusedBeforeWitness: true,
     revertedEditRefusedBeforeWitness: true, worldSwitchRefusedBeforeWitness: true,
     differentVersionRefusedBeforeWitness: true, midPlacementRevocationPreservedSaves: true,
-    validCohortPlacedExactOwnerBytes: true };
+    validCohortPlacedExactOwnerBytes: true, ...(receipt ? { receipt } : {}) };
 }
 
 async function auditDurableVillage({ scope, prepared, record, expected, reviewReceipt }) {

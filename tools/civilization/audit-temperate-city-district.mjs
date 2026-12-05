@@ -22,15 +22,16 @@ const [builder, ...options] = process.argv.slice(2);
 const alphaProfile = options[0] === '--alpha-profile';
 const [mode, output, roadOutput, ...extra] = alphaProfile ? options.slice(1) : options;
 const roadMode = mode === '--road';
-const compact = mode === '--compact' || roadMode;
+const cohortMode = mode === '--cohort-preflight';
+const compact = mode === '--compact' || roadMode || cohortMode;
 const durableMode = mode === '--durable';
 assert.ok(builder && !extra.length && (!roadOutput || roadMode) &&
-  (durableMode || roadMode ? output : mode === undefined && !output || compact),
-  'Pass pinned Builder, --durable with pinned UNI, --compact with optional output, or --road with the city stage and optional output');
+  (durableMode || roadMode || cohortMode ? output : mode === undefined && !output || compact),
+  'Pass pinned Builder, --durable or --cohort-preflight with pinned UNI, --compact with optional output, or --road with the city stage and optional output');
 const generator = alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const profile = alphaProfile ? 'v43' : 'v41';
 const evidenceRoot = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
-if (compact && output && !roadMode) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
+if (mode === '--compact' && output) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
   'Pass the verified city predecessor Web Storage file when exporting an extension');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const source = path => import(pathToFileURL(resolve(builder, 'src/building-pool', path)));
@@ -150,7 +151,12 @@ for (const pin of durableMode ? [] : neighborPins) {
     assert.equal(hash(JSON.stringify(original.original)), original.sourceVersion);
   }
   let replay;
-  if (roadMode) {
+  if (cohortMode) {
+    const secondPlot = { plan: candidate.plan, approach: candidate.approaches[0], overlay: buildHearthsDoorSuccessor(original.blueprint) };
+    replay = await auditVillageCohortStage({ world, site: site.id, plots: [firstPlot, secondPlot],
+      cohort: { site, planBuildingPlacement, plots: [{ contract: primary.contract, candidate: first.candidate },
+        { contract: original.contract, candidate }] }, reviewReceipt: await openVillageGi2ReceiptAudit(output) });
+  } else if (roadMode) {
     const predecessor = JSON.parse(await readFile(new URL('civ-' + profile + '-city-hillwood-native.json', evidenceRoot)));
     const { record } = JSON.parse(await readFile(output, 'utf8'));
     assert.equal(predecessor.generator, generator);

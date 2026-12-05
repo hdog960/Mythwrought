@@ -1,20 +1,28 @@
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { matchesVillagePlacementPlans } from './placement-stage.mjs';
-import { hearthPlotReservation, prepareHearthVillagePlacement } from './village-plot.mjs';
+import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthVillagePlacement } from './village-plot.mjs';
 
 // Authorize the canonical native placement against the same geometry and
 // collision-source revision that were used for the preflight of every plot.
-export function prepareHearthVillageCohort({ getWorld, site, plots, planBuildingPlacement }) {
+export function prepareHearthVillageCohort(options) {
+  return prepareHearthCohort(options, 8, prepareHearthVillagePlacement);
+}
+
+export function prepareHearthCityCohort(options) {
+  return prepareHearthCohort(options, 30, prepareHearthCityPlacement);
+}
+
+function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement }, limit, preparePlot) {
   const world = getWorld();
   const { generator } = world.base?.generationProfile ?? {};
   const scope = Object.freeze({ site: site.id, seed: world.seed, generator });
-  if (!Array.isArray(plots) || plots.length < 1 || plots.length > 8)
+  if (!Array.isArray(plots) || plots.length < 1 || plots.length > limit)
     return { ok: false, state: 'invalid-cohort' };
   const plans = plots.map(({ candidate }) => structuredClone(candidate.plan));
   if (new Set(plans.map(plan => plan.canonicalId)).size !== plans.length)
     return { ok: false, state: 'duplicate-building' };
   const reserves = plots.map(({ candidate }) => hearthPlotReservation(candidate));
-  const checks = plots.map(({ contract, candidate }, index) => prepareHearthVillagePlacement(
+  const checks = plots.map(({ contract, candidate }, index) => preparePlot(
     getWorld, site, contract, planBuildingPlacement, candidate,
     { isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)) }
   ));
