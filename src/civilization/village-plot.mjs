@@ -8,6 +8,7 @@ import {
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 const approachLength = 5;
 const searchStride = 4;
+const maxClearanceColumns = 8192;
 const builderSurfaceKind = (biome, contract) =>
   biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
 
@@ -15,6 +16,9 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   isReserved = () => false, tradeApproach = false, supportApproach = false,
 } = {}) {
   const surfaces = new Map();
+  const clearedColumns = new Map();
+  const readRevision = createMobSourceRevision(world);
+  let revision = readRevision();
   const gradeApproach = tradeApproach || supportApproach;
   const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
@@ -32,9 +36,28 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
     for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
       if (isReserved(x, z)) return false;
-      for (let y = y0; y < y1; y++) {
-        if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
+      if (!isClearColumn(x, z, y0, y1)) return false;
+    }
+    return true;
+  }
+
+  function isClearColumn(x, z, bottom, top) {
+    const key = x + ',' + z;
+    const known = clearedColumns.get(key);
+    if (known && known.bottom <= bottom && top <= known.top) return true;
+    for (let y = bottom; y < top; y++) {
+      if (known && known.bottom <= y && y < known.top) {
+        y = known.top - 1;
+        continue;
       }
+      if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
+    }
+    // Join only overlapping or adjacent ranges, both verified cell by cell.
+    if (known && bottom <= known.top && top >= known.bottom) {
+      clearedColumns.set(key, { bottom: Math.min(bottom, known.bottom), top: Math.max(top, known.top) });
+    } else {
+      if (!known && clearedColumns.size === maxClearanceColumns) clearedColumns.clear();
+      clearedColumns.set(key, { bottom, top });
     }
     return true;
   }
@@ -80,6 +103,12 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   }
 
   return (x, z, turns) => {
+    const current = readRevision();
+    if (current !== revision) {
+      surfaces.clear();
+      clearedColumns.clear();
+      revision = current;
+    }
     if (site.classification !== classification || !contract.surfaceKinds.includes(surfaceKind) ||
         !contract.orientations.includes(turns)) return { ok: false, reason: 'plot-contract' };
     const [width, depth] = orientedFootprint(contract, turns);
