@@ -95,7 +95,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
 
   for (let slot = 0; slot < offer.count; slot++) {
     let placed = false;
-    for (const entry of offer.candidates(slot, selected).slice(0, candidatesPerPlot)) {
+    for (const entry of offer.candidates(slot, selected, candidatesPerPlot)) {
       const options = plotOptions(entry, site);
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {

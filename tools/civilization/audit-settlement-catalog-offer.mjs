@@ -44,6 +44,15 @@ const rejectedGeography = testRows.filter(entry => !geography(entry) && entry.si
 assert.ok(rejectedGeography.length > 0);
 assert.ok(initial.every(entry => geography(entry) && entry.size !== 'large'));
 assert.deepEqual(offer.candidates(0, []), initial, 'An unchanged site reproduces its offer');
+assert.ok(initial.slice(0, 16).every(entry => entry.size === initial[0].size));
+const bounded = offer.candidates(0, [], 16);
+assert.equal(bounded.length, 16);
+assert.deepEqual(bounded.slice(0, 15), initial.slice(0, 15));
+assert.notEqual(bounded[15].size, bounded[0].size);
+assert.ok(initial.includes(bounded[15]));
+assert.deepEqual(offer.candidates(0, [], 1), initial.slice(0, 1));
+assert.deepEqual(offer.candidates(0, [], 0), []);
+assert.deepEqual(offer.candidates(0, [], initial.length), initial);
 const temple = initial.find(entry => entry.category === 'temple');
 const firstHouse = initial.find(entry => entry.category === 'house');
 const next = offer.candidates(2, [temple.canonicalId, firstHouse.canonicalId]);
@@ -81,5 +90,6 @@ for (const [classification, { weights }] of Object.entries(policies)) {
 }
 console.log(JSON.stringify({ builderHead, originalCatalogAdmissions: 0, deterministicMetadataFixture: true,
   repeatedNonHouseTypeExcluded: true, differentHousesRetained: true, forwardedExactCatalogPlan: true,
+  boundedSizeFallback: { limit: 16, preferredAttempts: 15, eligibleFallback: bounded[15].size, preferred: bounded[0].size },
   rejectedGeography: rejectedGeography.length,
   preferredSizes: counts, draws: measured }, null, 2));

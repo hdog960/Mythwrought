@@ -52,9 +52,10 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   const count = Math.min(capacity, policy.min + roll(id, 0, 'count', policy.max - policy.min + 1));
   const preferredSize = slot => weightedSize(weights, roll(id, slot, 'size', 100));
 
-  function candidates(slot, placed) {
+  function candidates(slot, placed, limit = Infinity) {
     if (!Number.isInteger(slot) || slot < 0 || slot >= count || !Array.isArray(placed) || placed.length !== slot ||
-        new Set(placed).size !== placed.length || !placed.every(key => admitted.has(key))) return [];
+        new Set(placed).size !== placed.length || !placed.every(key => admitted.has(key)) ||
+        limit !== Infinity && (!Number.isSafeInteger(limit) || limit < 1)) return [];
     const used = new Set(placed);
     const placedTypes = placed.map(key => admitted.get(key).category).filter(type => type !== 'house');
     const usedTypes = new Set(placedTypes);
@@ -69,10 +70,16 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     const first = availableSizes.includes(preferred) ? preferred :
       weightedSize(fallbackWeights, roll(id, slot, 'available-size', total));
     const order = [first, ...availableSizes.filter(size => size !== first)];
-    return order.flatMap(size => {
+    const considered = order.slice(0, limit);
+    let remaining = limit;
+    return considered.flatMap((size, index) => {
       const bucket = available.get(size);
       const start = roll(id, slot, size, bucket.length);
-      return bucket.slice(start).concat(bucket.slice(0, start));
+      // Preserve the preferred size's first choices while keeping at least
+      // one attempt for each later eligible size when the budget permits it.
+      const attempts = Math.min(bucket.length, remaining - (considered.length - index - 1));
+      remaining -= attempts;
+      return Array.from({ length: attempts }, (_, offset) => bucket[(start + offset) % bucket.length]);
     });
   }
 
