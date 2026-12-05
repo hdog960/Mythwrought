@@ -1,17 +1,20 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, open, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, producerPath, producerExport, producerDirectory, ...extra] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const resume = args.at(-1) === '--resume';
+if (resume) args.pop();
+const [builder, producerPath, producerExport, producerDirectory, ...extra] = args;
 const cohortPath = producerPath?.startsWith('--cohort=') ? producerPath.slice('--cohort='.length) : null;
 const fullCatalog = producerPath === '--catalog';
 const directory = cohortPath || fullCatalog ? producerExport : producerDirectory;
 assert.ok(builder && directory && !extra.length && (cohortPath || fullCatalog ? !producerDirectory :
   producerExport && /^src\/building-pool\/[a-z0-9-]+\/[a-z0-9-]+\.mjs$/.test(producerPath)),
-  'Pass detached Builder and a producer path and export, --cohort=REPORT, or --catalog, followed by a fresh output directory.');
+  'Pass detached Builder and a producer path and export, --cohort=REPORT, or --catalog, followed by an output directory. Add --resume to reuse verified files.');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager } =
   await openPinnedBuilderSources(builder);
@@ -40,14 +43,50 @@ for (const { sourcePath, sourceBlob } of effective) {
   assert.equal(sourceBlob, sourceBlobs.get(sourcePath));
 }
 
-await mkdir(directory);
+async function readExisting(name) {
+  if (!resume) return null;
+  return readFile(join(directory, name)).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+}
+
+async function publishFile(name, bytes, existing) {
+  const target = join(directory, name);
+  if (existing?.equals(bytes)) return;
+  if (!existing) {
+    await writeFile(target, bytes, { flag: 'wx' });
+    return;
+  }
+  const temporary = target + '.resume-' + process.pid;
+  await writeFile(temporary, bytes, { flag: 'wx' });
+  try {
+    await rename(temporary, target);
+  } finally {
+    await rm(temporary, { force: true });
+  }
+}
+
+await mkdir(directory, { recursive: resume });
+const existingManifest = await readExisting('manifest.json');
+if (existingManifest) {
+  const prior = JSON.parse(existingManifest);
+  assert.equal(prior.builderHead, builderHead);
+  assert.equal(prior.builderTree, builderTree);
+  assert.deepEqual(prior.records.map(({ canonicalId, version }) => [canonicalId, version]),
+    effective.map(({ canonicalId, version }) => [canonicalId, version]), 'Existing manifest belongs to a different source selection');
+}
 const records = [];
+let reusedPayloads = 0;
 for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId = canonicalId,
   versionBasis, signature } of effective) {
-  const blueprint = await inherited.inspectBlueprint(canonicalId, version);
+  const name = version + '.json', compiled = versionBasis === 'compiled-cells-and-source';
+  const existing = await readExisting(name);
+  const reused = !compiled && existing && sha256(existing) === version;
+  const blueprint = reused ? JSON.parse(existing) : await inherited.inspectBlueprint(canonicalId, version);
   assert.equal(blueprint?.id, producerId);
-  const encoded = Buffer.from(JSON.stringify(blueprint));
-  const payloadSha256 = sha256(encoded), compiled = versionBasis === 'compiled-cells-and-source';
+  const encoded = reused ? existing : Buffer.from(JSON.stringify(blueprint));
+  const payloadSha256 = reused ? version : sha256(encoded);
   if (compiled) {
     const geometry = blueprint.cells ?? blueprint.voxels ?? blueprint.placements;
     assert.ok(Array.isArray(geometry));
@@ -56,9 +95,11 @@ for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, produce
   } else {
     assert.equal(payloadSha256, version, canonicalId);
   }
-  await writeFile(join(directory, version + '.json'), encoded, { flag: 'wx' });
+  if (reused) reusedPayloads++;
+  else await publishFile(name, encoded, existing);
   records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length,
     ...(compiled ? { payloadSha256 } : {}) });
+  if (fullCatalog && records.length % 250 === 0) console.error(`Built ${records.length} of ${effective.length} geometry files`);
 }
 
 // Never read more than the declared size plus the one byte needed to detect overflow.
@@ -118,12 +159,14 @@ const unreadable = readBytes => createBoundedBuildingSource(manifest, { expected
 await assert.rejects(unreadable(() => wrongBytes)(boundedSources[0]), /content mismatch/);
 await assert.rejects(unreadable(() => Buffer.concat([wrongBytes, Buffer.from([0])]))(boundedSources[0]), /size mismatch/);
 
-const manifestBytes = JSON.stringify(manifest) + '\n';
-await writeFile(join(directory, 'manifest.json'), manifestBytes, { flag: 'wx' });
+const manifestBytes = Buffer.from(JSON.stringify(manifest) + '\n');
+assert.ok(!existingManifest || existingManifest.equals(manifestBytes), 'Existing manifest belongs to a different source selection');
+await publishFile('manifest.json', manifestBytes, existingManifest);
 console.log(JSON.stringify({ ...manifest,
   ...(cohort ? { cohortSha256: sha256(cohortBytes), cohortSite: cohort.scope?.site } :
     fullCatalog ? { fullCatalog } : { producerPath, producerExport }),
   manifestSha256: sha256(manifestBytes),
+  ...(resume ? { reusedPayloads } : {}),
   catalogIdentities: bounded.query().length, independentlyVerifiedVersions: reads.length,
   eagerVersions: eager.length, eagerProducerGroups: new Set(eager.map(source => source.sourcePath + ':' + source.sourceExport)).size,
   totalGeometryBytes: records.reduce((total, row) => total + row.bytes, 0),
