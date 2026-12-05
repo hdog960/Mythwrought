@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "68fd439bf04a47c51d60736a71b00c2e63765615",
+  "head": "11abda029c057927025eddd479ff15c2635fb466",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 exact service pose survives placement finalization",
+  "phase": "CIV closed settlement services from native receipts",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v266 20261204-service-placement-receipt-rc1 retains an optional service placement outcome under the existing canonical GI2 request. The journal owner derives the exact pose from the verified native stage before removing the witness. It refused a one-cell origin change while retaining the staged journal, then reopened and finalized the genuine Redwash reference and source pose. Chromium recovered all three strict seed-42 receipts and checked both original doors and native supports. Legacy receipt references retain their original bytes and read path.",
-  "blocker": "The v266 placement outcome is exercised in the closed fixture. Dynamic service consumers, ordinary production admissions and real iPhone acceptance remain open.",
-  "remaining": "Connect runtime service access and citizen shift to the authenticated retained pose, then continue ordinary catalogue and inherited Alpha domains, physical device and creator release gates.",
-  "next": "Read the authenticated Redwash placement outcome via the current closed world owner. Derive its exact public counter and staff shift from the original geometry and prove the signed seed-42 town trade cold.",
+  "done": "Private v267 mounts Redwash from the current settlement service receipt and original Builder geometry. Seed 42 town at 4:4 reopened receipt revisions 1–3 and four supports. The original counter was at 3469,14,3475. A grounded merchant staffed the counter, and a touch trade and exact map marker survived cold reopening. An altered pose was refused before cleanup. Reference-only fixtures retain their reviewed placements.",
+  "blocker": "Builder has zero production admissions. Physical iPhone acceptance and creator exact-head release authorization are outstanding.",
+  "remaining": "Production catalog qualification and ordinary settlement placement, city wall contacts and owner capacity, policy-backed production economy, original UNI and World Ascension integration gates, Floating Fix physical iPhone Home Screen evidence, Veilreach activation, and creator release authorization.",
+  "next": "Reuse the authenticated service outcome to qualify more original merchant orientations with native movement and the existing geometry source. Continue independent Alpha gates without changing production.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Real Chromium proved altered origin refused and exact service pose recovered after journal finalization",
-    "Focused native legacy and foreign-scope receipt parsing checks",
-    "16 targeted app update and atomic-cache tests passed",
-    "Stage manifest and Git whitespace verification"
+    "Seed 42 supported-place receipt and closed Redwash touch trade with cold replay on Chromium",
+    "16 targeted update and atomic cache tests",
+    "760 source-verified cache manifest entries and git diff --check"
   ],
   "files": [
-    "src/civilization/placement-stage.mjs",
-    "src/civilization/placement-owner.mjs",
     "src/civilization/game-host-fixture.mjs",
+    "src/civilization/redwash-counter.mjs",
+    "src/civilization/redwash-citizen.mjs",
     "src/age-of-integration/private-roster-adoption.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v266-service-placement-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v267-receipt-driven-redwash-browser.json"
   ],
   "recovery": [
-    "Reuse the supported seed-42 provision witness from checkpoint 405 and run tests/civ-closed-game-browser.mjs --desert-town=PATH --supported-residences --service-placement-outcome.",
-    "The original unchanged service witness SHA-256 is 3a7e5d8744a643d9003a8052b6a3f3de9a189ecbdbe025e379afc9c0609a9f2d."
+    "Branch dev/business/mythwrought-alpha-civilization-20261203 and draft PR 564",
+    "Pin Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Rebuild seed-42 stage with tools/civilization/audit-supported-town-layout.mjs PINNED_BUILDER --provision-house --stage=PATH",
+    "Run tests/civ-closed-game-browser.mjs --desert-town=PATH --supported-residences --service-placement-outcome --redwash-citizen --redwash-map",
+    "Production main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
   ]
 }
