@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "497068ee29a1db39b263172f7b87a29b7917a755",
+  "head": "54fe83a6ad60d14649b598ac84dbd424cc7d0a73",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 CIV6 CIV15 complete provisional desert town paving and quota-safe road receipt",
+  "phase": "CIV2 CIV3 bounded bearing reuse and Enchanted Forest siting diagnosis",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The twelve-building seed-19 v45 town keeps one natural junction and saves 1,006 native limestone cobbles. The original controller crosses all eleven routes in both directions after reopen. Format 7 reconstructs the native terrain primary byte for byte under the existing 2 MiB witness cap. Chromium stored the exact pending record in a 260,156-byte gzip envelope, recovered the intentionally interrupted native primary, committed road revision two, and cold-opened the twelve original placement identities and full paving. The stock forward input crossed the retained natural step. Old raw primary and road stages reproduce byte for byte.",
-  "blocker": "The original Builder catalog still has zero production admissions. The wooded shortlist cannot yet fit the required six provisional structures under original clearance. Physical iPhone, final creator decision, and the one-week Alpha playtest remain open.",
-  "remaining": "Continue production-eligible catalog qualification, varied biomes and ordinary startup with the existing generation owners. CIV and other Alpha release gates remain open.",
-  "next": "Continue the Enchanted Forest village at the qualified Larkhollow landscape. Measure the exact clearance and approach refusals before adding new site bounds or materials.",
+  "done": "Share at most 32,768 native bearing observations across a single revision-checked plot and route survey. In the same Enchanted Forest fixture 270,598 of 422,472 bearing requests were reused, with identical accepted placements and refusal counts. The complete seed-180 temperate building and road bundle is byte-exact and revokes on reverted source edits and new reservations. The enlarged Larkhollow ground inventory finds two separated 27 by 33 clearings and only one 36 by 36 clearing. The broader source set completed two buildings and 154,293 of 164,386 pose attempts refused the surface.",
+  "blocker": "The measured Larkhollow woodland coverage is inadequate for six linked structures. Production Builder admissions, physical iPhone qualification, creator release decision and one-week Alpha playtest remain open.",
+  "remaining": "Qualify a full linked Enchanted Forest village and additional biomes through the original contracts. Continue production catalog, ordinary startup and Alpha qualification.",
+  "next": "Rank neighboring signed Enchanted Forest village sites by disjoint natural clearings before running another full plan. Retain the original forest, catalog and foundation limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native town survey with --town-source --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road --retain-natural-approaches",
-    "Chromium 156 closed game --surveyed-settlement=TOWN_STAGE --placement-identities",
-    "Exact derived stage round trip, malformed compressed witness refusal, and unchanged format 1, 5 and 6 witnesses",
-    "Native road-owner apply reproduces the staged terrain and Pack 2 bytes with the compressed witness",
-    "16 app update and offline cache tests, 764 source-verified assets"
+    "Exact pre-cache and shared-cache Woodland pose and refusal comparison",
+    "Read-only 103,041-column Larkhollow bearing census",
+    "Batched native temperate survey and original placement plus road byte-for-byte, including epoch and reservation refusals",
+    "Five focused plot and route tests",
+    "Sixteen app and offline cache checks with 764 source-verified assets"
   ],
   "files": [
-    "src/civilization/village-road.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/placement-stage.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v299-paved-desert-town-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v299-paved-desert-town-browser.json",
+    "src/civilization/settlement-survey.mjs",
+    "src/civilization/village-plot.mjs",
+    "src/civilization/village-connection.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v300-settlement-bearing-cache.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Original seed-19 witness 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e from pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Primary 3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e, paved stage 11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
-    "Full native town replay bundle 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc"
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Woodland seed 180 region [-1,3] v45, exact source IDs and capacities in the archived report",
+    "Temperate bundle 10d3c35613addf9cfdec01812293f42e4d84b6c5c7280463224cfc112613291b. Rebuild with audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road"
   ]
 }
