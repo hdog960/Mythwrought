@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { architecture9, reinforce8 } from '../src/aetherwilds/architecture-nine.mjs';
+import { architecture10 } from '../src/aetherwilds/architecture-ten.mjs';
+import { architecture11 } from '../src/aetherwilds/architecture-eleven.mjs';
+import { architecture12 } from '../src/aetherwilds/architecture-twelve.mjs';
+import { architecture13 } from '../src/aetherwilds/architecture-thirteen.mjs';
+import { architecture14 } from '../src/aetherwilds/architecture-fourteen.mjs';
+import { architecture15 } from '../src/aetherwilds/architecture-fifteen.mjs';
 import { architecture16 } from '../src/aetherwilds/architecture-sixteen.mjs';
 import { architecture17 } from '../src/aetherwilds/architecture-seventeen.mjs';
 import { architecture18 } from '../src/aetherwilds/architecture-eighteen.mjs';
@@ -15,12 +22,22 @@ import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arr
 
 const cohort = process.argv.includes('--early-architecture') ? 'early-civic-building-survey' :
   process.argv.includes('--later-architecture') ? 'later-civic-building-survey' : 'civic-building-survey';
-const report = new URL('../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-' + cohort + '.json', import.meta.url);
+const evidence = name => JSON.parse(readFileSync(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-' + name + '.json', import.meta.url), 'utf8'));
+const reports = process.argv.includes('--remaining-architecture') ?
+  ['mid-civic-building-survey', 'legacy-civic-building-survey'] : [cohort];
 const sources = new Map([
+  [8, reinforce8], [9, architecture9], [10, architecture10], [11, architecture11],
+  [12, architecture12], [13, architecture13], [14, architecture14], [15, architecture15],
   [16, architecture16], [17, architecture17], [18, architecture18],
   [19, architecture19], [20, architecture20], [21, architecture21],
 ]);
-const { seed, sites } = JSON.parse(readFileSync(report, 'utf8'));
+const seed = 19;
+const sites = reports.flatMap(name => {
+  const report = evidence(name);
+  assert.equal(report.seed, seed);
+  return report.sites;
+});
 const raw = createComposedWorld(createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true }),
   { expandedMorphology: true });
 const terrain = createAetherwildsArrival(seed);
@@ -46,6 +63,7 @@ function walk(axis, entry, site) {
 }
 
 const results = [];
+const mountedCells = new Set();
 let peakCivicResidents = 0;
 for (const site of sites) {
   const [x, y, z] = site.center;
@@ -74,14 +92,18 @@ for (const site of sites) {
     }
   }
   assert.equal(changed.size, site.additions, site.id);
+  for (const point of changed) {
+    assert.ok(!mountedCells.has(point), site.id + ' shares ' + point);
+    mountedCells.add(point);
+  }
 
   const near = site.approaches[0].at(-1), far = site.approaches[1].at(-1);
   const axis = Array.from({ length: far[2] - near[2] + 1 }, (_, offset) => near[2] + offset);
   walk(axis, near, site);
   walk([...axis].reverse(), far, site);
-  assert.equal(terrain.nearbyLandmark({ x: x + .5, feet: y + 1, z: z + .5, onGround: true }), room.name);
+  assert.equal(terrain.nearbyLandmark({ x: x + .5, feet: y + 1, z: z + .5, onGround: true }), site.name);
   peakCivicResidents = Math.max(peakCivicResidents, terrain.civicResidentCount());
-  results.push({ id: site.id, name: room.name, center: site.center, authored: room.cells.length,
+  results.push({ id: site.id, name: site.name, center: site.center, authored: room.cells.length,
     additions: changed.size, nativeStations: axis.length });
 }
 assert.equal(peakCivicResidents, 4);

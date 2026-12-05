@@ -71,7 +71,8 @@ function mountWorkplace(world, room, [cx, floor, cz], rotation = 1) {
   const cos = 1 - rotation, sin = rotation;
   const translate = (x, z) => [cx + cos * x - sin * z, cz + sin * x + cos * z];
   const footprint = room.cells.filter(cell => cell.y === 0);
-  const pierSpacing = footprint.filter(({ x, z }) => x % 4 === 0 && z % 4 === 0).length >= 12 ? 4 : 3;
+  const pierSpacing = [4, 3, 2].find(spacing =>
+    footprint.filter(({ x, z }) => x % spacing === 0 && z % spacing === 0).length >= 12);
   const cells = [], floors = new Set();
   const put = (x, y, z, material) => cells.push({ x, y, z, material });
   const putPier = (x, z, ground, top, material) => {
@@ -159,7 +160,7 @@ function protectedPlacementWorld(world, placed) {
 
 const CIVIC_RESIDENT_LIMIT = 4;
 
-function deferredWorkplace(world, residents, [build, biome, variant, center, bounds]) {
+function deferredWorkplace(world, residents, [build, biome, variant, center, bounds, name]) {
   const [minX, minY, minZ, maxX, maxY, maxZ] = bounds;
   const contains = (x, y, z) =>
     x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ;
@@ -169,7 +170,9 @@ function deferredWorkplace(world, residents, [build, biome, variant, center, bou
     if (layer) {
       residents.delete(bounds);
     } else {
-      layer = mountWorkplace(world, build(biome, variant), center, 0);
+      const blueprint = build(biome, variant);
+      const room = name ? { ...blueprint, name } : blueprint;
+      layer = mountWorkplace(world, room, center, 0);
       if (!layer || !contains(layer.minX, layer.minY, layer.minZ) || !contains(layer.maxX, layer.maxY, layer.maxZ))
         return null;
     }

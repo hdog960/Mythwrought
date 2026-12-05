@@ -121,6 +121,13 @@ const civicBuildingCases = [
       { name: 'Dune apothecary', start: [-2598, 37, -2893], z: -2886.8 },
     ],
   },
+  {
+    flag: '--aetherwilds-complete-surface-catalog', fixture: 'aetherwilds-early-civic-buildings-browser.json',
+    sites: [
+      { name: 'Windward shelter', start: [-2104, 24, -1966], z: -1956.9 },
+      { name: 'Spore library', start: [-2108, 28, -1048], z: -1040.8 },
+    ],
+  },
 ];
 const civicBuildingCase = civicBuildingCases.find(scenario => process.argv.includes(scenario.flag));
 const wildlifeHabitatCases = [
