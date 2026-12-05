@@ -585,7 +585,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let pack2Selection=null;
   let outlineKey='',outlineCount=0,editFeedback=[];
   const targetInfo=document.getElementById('targetInfo');
-  let lastTargetText='',dungeonGatePrompt=false;
+  let lastTargetText='',dungeonGatePrompt='';
   const chunks=new Map(),pending=new Map();
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
@@ -1227,7 +1227,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!target?.hit)return null;
     const [x,y,z]=target.hit;
     if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
-    return world.forgottenDepthsLayout.concealedGateAt(target.hit);
+    return world.forgottenDepthsLayout.gateAt(target.hit);
   }
   function projectDungeonDoors(mounted,ids){
     const cells=mounted.forgottenDepthsLayout.projectOpenDoors(ids);
@@ -2654,9 +2654,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(world.forgottenDepthsSource){
       const gate=mode==='place'&&dungeonDiscovery?readDungeonGate():null;
       if(gate){
-        const discovery=dungeonDiscovery;
-        void discovery.openConcealedGate(gate.id).then(opened=>{
-          if(dungeonDiscovery===discovery)message(opened?'Concealed stone door opened':'Concealed door was not opened');
+        const discovery=dungeonDiscovery,stair=gate.kind==='stair-hatch';
+        void discovery.openGate(gate).then(opened=>{
+          if(dungeonDiscovery!==discovery)return;
+          if(stair)message(opened?'Stair hatch opened':discovery.hasKey(gate.keyId)?
+            'Stair hatch was not opened':'Discover this floor’s key room to unlock the stair hatch');
+          else message(opened?'Concealed stone door opened':'Concealed door was not opened');
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
@@ -3452,16 +3455,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.targetPlace=placeKey;
       canvas.dataset.canPlace=String(Boolean(placeKey));
       const dungeonGate=dungeonDiscovery&&!g2Active()&&!nativeDimension&&player.onGround&&focused?.distance<=3&&
-        world.forgottenDepthsLayout?.concealedGateAt(focused.hit);
-      if(dungeonGatePrompt!==Boolean(dungeonGate)){
-        dungeonGatePrompt=Boolean(dungeonGate);
+        world.forgottenDepthsLayout?.gateAt(focused.hit);
+      const gatePrompt=dungeonGate?.kind??'';
+      if(dungeonGatePrompt!==gatePrompt){
+        dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
           const place=document.getElementById('place');
           place.textContent=dungeonGate?'OPEN':'PLACE';
-          place.setAttribute('aria-label',dungeonGate?'Open concealed stone door':'Place selected block');
+          place.setAttribute('aria-label',gatePrompt==='stair-hatch'?'Open stair hatch':
+            gatePrompt==='concealed-door'?'Open concealed stone door':'Place selected block');
         }
       }
-      const display=dungeonGate?'CONCEALED STONE DOOR\nPLACE = OPEN':sceneryHit
+      const display=dungeonGate?(dungeonGate.kind==='stair-hatch'?'STAIR HATCH\n':'CONCEALED STONE DOOR\n')+
+        (!dungeonGate.keyId||dungeonDiscovery.hasKey(dungeonGate.keyId)?'PLACE = OPEN':'KEY ROOM REQUIRED'):sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?

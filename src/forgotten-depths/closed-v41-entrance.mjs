@@ -79,9 +79,9 @@ export function mountClosedV41Entrance(world, storage) {
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
   const layout = Object.freeze({
     graph,
-    concealedGateAt(cell) {
+    gateAt(cell) {
       const gate = cell && gatesByCell.get(cell.join(','));
-      return gate?.kind === 'concealed-door' && !opened.has(gate.id) ? gate : null;
+      return gate && !opened.has(gate.id) ? gate : null;
     },
     projectOpenDoors(ids) {
       const next = new Set(ids);
