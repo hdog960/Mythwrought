@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6484d7e27497be6796bef56ef88e5678be41374f",
+  "head": "fd0424a9647f95b9af871a22ccafece1b7864d1e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Snowroot barn closed game",
+  "phase": "CIV native Icetrail windbreak stable",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Closed Chromium recovered the fourth original Snow building from its authenticated predecessor and committed receipt 5. Stock movement entered the original open sled door. Stock Save and cold reopen preserved the exact mixed owner construction, all 127 cobbles and 324 roof blocks. All five receipts replayed after closing the game.",
-  "blocker": "Physical iPhone and creator production gates are open. No blocker for the next original roofless stable at the verified plot.",
-  "remaining": "Add the original Snow stable at the next qualified parcel and find the sixth authentic building. The original Alpha gates remain in force.",
-  "next": "Materialize the original r1:stable:snow:small:004 at [-1841,10,621] through the Snowroot predecessor. Preserve the four original buildings and their three routes, then qualify the 124-position link from the barn approach in both directions.",
+  "done": "The original Icetrail Hollow Windbreak Stable fits at [-1841,10,621] using its exact Snow footprint and open wagon entry. Native replay reaches 308 source positions and completes all 124 positions to the Snowroot barn in both directions. The prior 129, 78 and 115 position routes remain usable and both exact roof records survived journal repair. Five original buildings now share this Snow save.",
+  "blocker": "Five Snow district buildings are below the six-building minimum. Physical iPhone and creator release decisions remain open.",
+  "remaining": "Qualify a sixth authentic Snow building and a focused closed-game path covering the latest plots. Other Alpha production, source and mobile gates remain open.",
+  "next": "Seek a native connection for the original Snowbud T-Glass Winterhouse or a qualified original Snow residence from the four retained paths. If the sixth source fits, qualify the stable and newest entry in one closed Chromium run.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium original open sled portal, interrupted placement recovery, stock Save, exact cold construction and five receipt retries",
+    "Exact pinned native Icetrail plot, 308 standing positions, 124-position native link both ways and all previous roads",
+    "Exact mixed journal repair and unchanged prior Pack 3 bytes",
     "git diff --check"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-farm-barn-browser.json"
+    "tools/civilization/audit-snow-bathhouse.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-stable-native.json"
   ],
   "recovery": [
-    "Original road /tmp/mythwrought-v313-snow-road.stage.json; baths /tmp/mythwrought-v315-snow-bathhouse.stage.json; barn /tmp/mythwrought-v315-snow-farm-barn.stage.json",
-    "Stable scratch natural fit /tmp/mythwrought-v315-snow-village-next.json, origin [-1841,10,621], native route starts [-1822,7,519] and has 124 positions"
+    "Regenerate with audit-snow-bathhouse.mjs PINNED_BUILDER SNOW_ROAD_BUNDLE --after-bathhouse=BATHS_STAGE --after-barn=BARN_STAGE --stage=FRESH_STABLE_STAGE",
+    "Stable raw witness SHA-256 d0e8446a6a4e95d28899f9056ee03774c5735c25cc3de6041139ee97d96c8b92",
+    "Local bundle /tmp/mythwrought-v315-snow-stable.stage.json"
   ]
 }
