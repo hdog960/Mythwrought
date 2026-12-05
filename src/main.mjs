@@ -627,6 +627,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const civCitizens=developmentHost?.citizens??[];
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
+  const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
   const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
@@ -5902,6 +5903,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       redwashAccess:readRedwashAccess,
       ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
       ...(civGameFixture&&cinnabarWorker?{cinnabarWorker:()=>mobSession?.citizenStatus?.(cinnabarWorker.id)??null}:{}),
+      ...(civGameFixture&&athenaeumLibrarian?
+        {athenaeumLibrarian:()=>mobSession?.citizenStatus?.(athenaeumLibrarian.id)??null}:{}),
       ...(civGameFixture&&sunshaleAttendant?
         {sunshaleAttendant:()=>mobSession?.citizenStatus?.(sunshaleAttendant.id)??null}:{}),
       ...(civGameFixture&&dunefluteInnkeeper?

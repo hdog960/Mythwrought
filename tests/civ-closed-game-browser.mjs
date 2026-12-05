@@ -135,6 +135,8 @@ if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v2
 const surveyedNaturalDesertCity = surveyedVillage?.layout === 'natural-desert-city';
 if (surveyedNaturalDesertCity) surveyedEvidenceName = 'v323-seed42-twenty-building-city-native.json';
 const surveyedNaturalTemperateCity = surveyedVillage?.layout === 'natural-temperate-city';
+const athenaeumLibrarian = process.argv.includes('--athenaeum-librarian');
+assert.ok(!athenaeumLibrarian || surveyedNaturalTemperateCity, 'The librarian requires the signed temperate city stage.');
 if (surveyedNaturalTemperateCity) surveyedEvidenceName = 'v324-negative88-temperate-city-native.json';
 const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
@@ -653,7 +655,7 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
-      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused ?
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused || athenaeumLibrarian ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -3282,6 +3284,51 @@ try {
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await active.close();
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, captures }, null, 2));
+  } else if (athenaeumLibrarian) {
+    const { athenaeumLibrarianId, athenaeumLibrarianRoute } = await import('../src/civilization/athenaeum-librarian.mjs');
+    const { readTemperateCityInstitutions } = await import('../src/civilization/game-host-fixture.mjs');
+    const library = readTemperateCityInstitutions(primaryReceipt).find(({ id }) => id === 'twin-wing-athenaeum');
+    assert.ok(library);
+    const { origin } = recordedPlacements.find(({ canonicalId }) => canonicalId === library.canonicalId);
+    const course = athenaeumLibrarianRoute.map(point => point.map((coordinate, axis) => coordinate + origin[axis]));
+    const beforeSave = await setup.evaluate(() => window.fixture.sourceDigest());
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { anchor, from } = surveyedEvidence.stockEntrances.find(({ canonicalId }) => canonicalId === library.canonicalId);
+    await enterService(active, entranceWitness(anchor, from), library.point, { timeout: 45000 });
+    const viewReadingHall = page => page.evaluate(({ view, hall }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...view);
+      game.aimAtStagedPoint(hall[0], hall[1] + 1, hall[2]);
+    }, { view: course.at(-4).map(Math.floor), hall: course.at(-1) });
+    const intent = 'tend-reading-hall';
+    await viewReadingHall(active);
+    const serving = await active.waitForFunction(intent => {
+      const game = window.__mythwroughtTest;
+      const librarian = game.athenaeumLibrarian?.();
+      if (librarian?.intent !== intent || !librarian.actor?.grounded) return null;
+      const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(librarian.actor.id);
+      return tracked && drawn ? { librarian, glError, contextLost } : null;
+    }, intent, { timeout: 65000 }).then(handle => handle.jsonValue());
+    assert.equal(serving.librarian.id, athenaeumLibrarianId);
+    assert.equal(serving.librarian.placementRevision, primaryReceipt.revision);
+    assert.equal(serving.librarian.registrationRevision, 1);
+    assert.equal(serving.glError, 0);
+    assert.equal(serving.contextLost, false);
+    const { reopened, saved, restored } = await reopenCitizenShift(active, 'athenaeumLibrarian', intent, viewReadingHall);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), beforeSave);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), surveyedEvidence.selection);
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
+      { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+      { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
+    { ok: true, replayed: true, receipt: surveyedRoadReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, building: library.canonicalId,
+      stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
   } else if (surveyedNaturalCity) {
     assert.ok(recordedPlacements.length >= 20 && recordedPlacements.length <= 30);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);

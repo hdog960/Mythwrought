@@ -28,8 +28,11 @@ const willowcue = Object.freeze({
 });
 
 const temperateCitySite = 'civ:surface-v1:-88:3:1';
-const temperateCityReference = villagePlacementReceiptReference({ site: temperateCitySite, seed: -88,
-  generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR }, '9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359');
+const temperateCityPlacement = {
+  scope: { site: temperateCitySite, seed: -88, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR },
+  digest: '9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359',
+};
+const temperateCityReference = villagePlacementReceiptReference(temperateCityPlacement.scope, temperateCityPlacement.digest);
 // These points are the original supported interior landing cells after the entrances.
 const temperateCityInstitutions = [
   { canonicalId: 'r4:healers-house:temperate:medium:01', sourceVersion: '95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e',
@@ -245,7 +248,18 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
       const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
-      if (saves.isCurrent()) observedInstitutions.push(...readTemperateCityInstitutions(primaryPlacement));
+      if (saves.isCurrent()) {
+        const cityInstitutions = readTemperateCityInstitutions(primaryPlacement);
+        observedInstitutions.push(...cityInstitutions);
+        if (cityInstitutions.some(({ id }) => id === 'twin-wing-athenaeum')) {
+          const { origin } = temperateCityInstitutions.find(({ id }) => id === 'twin-wing-athenaeum');
+          const { openAthenaeumLibrarian } = await import('./athenaeum-librarian.mjs');
+          const librarian = await openAthenaeumLibrarian({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: primaryPlacement, isCurrent: saves.isCurrent },
+          { origin, placement: temperateCityPlacement, reference: temperateCityReference }).catch(() => null);
+          if (librarian) citizens.push(librarian);
+        }
+      }
       const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');
       if (cinnabarReceipts.length && saves.isCurrent()) {
         const { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } =

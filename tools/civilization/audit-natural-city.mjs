@@ -36,7 +36,8 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   flags.length === new Set(flags).size &&
   flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
   'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
-assert.notEqual(seed, DEFAULT_WORLD_SEED, 'Use a signed candidate seed separate from the reserved default save seed.');
+const surveyOnly = seed === DEFAULT_WORLD_SEED;
+assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
@@ -368,8 +369,9 @@ const evidence = { builderHead, generator, site, census: { minX, minZ, size, col
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots: Math.min(poses.size, selected.length) } : {}),
   selected, refused, sourceRefusals, productionAdmitted: false };
-if (!survey.ok) {
-  console.log(JSON.stringify({ ...evidence, state: survey.state, minimum: survey.minimum }, null, 2));
+if (!survey.ok || surveyOnly) {
+  console.log(JSON.stringify({ ...evidence, state: survey.ok ? 'reserved-default-seed' : survey.state,
+    minimum: survey.minimum, ...(surveyOnly ? { surveyOnly } : {}) }, null, 2));
   process.exitCode = 1;
 } else {
   let placement, paved;
