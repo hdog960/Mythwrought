@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cab98121bfadefe0f839ecdd197546cc1997b15e",
+  "head": "2a51f26663bc5f396ad51c6a9789ec02f3ea0f78",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV resumable bounded export and verified manual restart",
+  "phase": "CIV original Builder HTTP catalog in Chromium and grouped exports",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The bounded export accepts --resume. It reuses files whose exact payload version matches, rebuilds a truncated file, and checks each payload through the original owner. A 30-version rehearsal reused 29 source files, rebuilt the original remaining bytes, and reproduced the exact existing manifest. The regular ChatGPT handoff includes safe restart instructions.",
-  "blocker": "Canonical GitHub writes require the recorded writer. The manual ChatGPT workflow can deliver a patch while usage recovers. The current full export directory is disposable and only reusable in a workspace that still has it.",
-  "remaining": "The full catalog export is still processing the large authored wall sources. The next checkpoint should record full coverage if it completes, then build and audit the HTTP metadata index. Production admissions remain open.",
-  "next": "Complete the full export and index, then stream the representative alias, compiled geometry, and largest payload through the original HTTP catalog. If the export is interrupted, use --resume in its retained output directory or regenerate from pinned Builder.",
+  "done": "The stock Chromium engine opened the SHA-pinned Builder catalog from HTTP through the original catalog modules. It made zero geometry requests while opening and read one exact 141105-byte armorer on request. The exporter now generates each authored cohort once, verifies each original payload, and preserves manifest ordering. The three original legacy stables reopened through the bounded owner. The in-progress full export was restarted using the checked --resume path.",
+  "blocker": "Large original wall producers dominate the offline export time. The manual handoff and completed scoped results are durable on GitHub. All geometry exports remain generated work products for the active workspace.",
+  "remaining": "Complete full 3030-geometry verification and the corresponding HTTP index. Ordinary settlement activation through the original receipt owner, production admission, and the required Alpha acceptance gates remain open.",
+  "next": "Record the full catalog manifest if the export completes. Build the compact HTTP index and run the focused --browser-index audit on the exact alias, compiled source and largest original payload, then move to terrain-led placement through the original catalog.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Interrupted package rehearsal with one truncated metalwork geometry and 29 previously verified payloads",
-    "Exact manifest SHA-256 6e7169f5f1d32e30ac47b6b85f00bb368d1b999e02b4825d362f7d3c7ac541a0 and byte comparison on the repaired geometry",
+    "Chromium 156 secure-context fetch with the original catalog and placement modules, no geometry on open, exactly one pinned armorer request",
+    "Three legacy stable versions from the same authored cohort reopened with exact hashes, coalescing and the original load limit",
     "Node syntax and git diff --check"
   ],
   "files": [
     "tools/civilization/build-bounded-builder-source.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v335-bounded-builder-metalwork-resume.json"
+    "tools/civilization/audit-bounded-builder-http.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-bounded-builder-stable-cohort.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-bounded-builder-metalwork-index-chromium.json"
   ],
   "recovery": [
-    "Active personal alpha-20261204-personal-worldscar-03",
+    "Personal alpha-20261204-personal-worldscar-03",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "node tools/civilization/build-bounded-builder-source.mjs PINNED_BUILDER --catalog ORIGINAL_DIRECTORY --resume"
+    "Original CLI command with --resume continues a retained partial geometry directory after its current process stops."
   ]
 }
