@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "eee413bdcd86ad86fc1af048cf42b7b806d76240",
+  "head": "6ef6bb9c2567500fd63b06f947d2e17a0e13e47d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV mountain foothill geography and connected placement",
+  "phase": "CIV native city entrance and bounded supports",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v270 checks bounded alternate mountain centers in the same original region under the same biome, relief and bearing rules. Seed -2026 town 0:10 staged original Hearth 016 and 013 with 753 native interior positions and 19 door pairs. Its 50-position route walked both ways and Chromium reopened 48 cobbles, two strict receipts and four support cells after a simulated interrupted road write. Seed 9502 city -4:-10 meets site limits. Medium Hearth 010 passed plot preflight and failed a precise native entrance seam.",
-  "blocker": "The first foothill city entrance at approximately -2692.6,8.857,-7404.72 blocks the actual controller. Catalog has zero production approvals and the physical iPhone release gate remains open.",
-  "remaining": "CIV remains 4% formally complete, 1/18 phases, 0/16 gates, 3030 original geometries, zero production admissions. Continue authentic mountain city approaches and walls, ordinary catalog and settlement generation, production economy, outstanding UNI and World Ascension gates, physical iPhone Floating Fix acceptance, Veilreach expansion and creator release authorization.",
-  "next": "Diagnose the exact seed-9502 city seam with the existing native controller and bounded grading. Preserve the original contract's orientation, foundation limits, terrain and doorway geometry. Qualify one original city approach before attempting a full street.",
+  "done": "Private v271 adds one native stone cell to fill the single-cell hollow in the seed-9502 mountain city approach. The original medium Hearth 010 pose remained -2711,9,-7445 at rotation 2. Native replay crossed the original doorway in 95 frames, checked 665 interior positions and ten door pairs, and kept the natural source save exact. Chromium cold-opened the original placement receipt and two supports and used native movement to enter the door. A small local probe found no separate accepted plot for the next three medium sources in the central 32-block search.",
+  "blocker": "This mountain city has one native house and no complete district. The catalog production approvals and Home Screen physical iPhone evidence are still open. Main remains the production corrective release.",
+  "remaining": "CIV is formally 4%, 1/18 phases, 0/16 gates, and zero of 3030 catalog versions have production admissions. Continue original houses and connected roads across the remaining surface biomes, city streets and walls, automatic settlement generation, production economy, outstanding UNI and World Ascension gates, physical iPhone Floating Fix acceptance, and creator release authority.",
+  "next": "Use the authentic v45 shortlist to put original Snow and Enchanted Forest houses on ordinary native terrain with the existing support, road and save owner. Start from seed 180 snow town -2:-3 and seed -743 forest town 1:0. Reuse exact Builder fixture contracts and stable site identities.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native foothill town replay with exact two-house save and road",
-    "Native foothill city preflight and authentic entrance refusal",
-    "Chromium v270 mountain town road transaction recovery and two cold house walks",
-    "18 focused terrain and app-cache tests",
-    "761 source-verified cache assets"
+    "Native Hearth 010 grade, save and movement replay",
+    "Chromium v271 cold city placement, two stone supports and native doorway",
+    "18 targeted terrain and cache tests",
+    "761 exact source manifest entries"
   ],
   "files": [
-    "src/civilization/site-discovery.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-mountain-foothill-town-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-mountain-foothill-city-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v270-mountain-foothill-town-browser.json"
+    "src/civilization/village-plot.mjs",
+    "tools/civilization/audit-mountain-city-house.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-mountain-graded-city-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v271-supported-city-approach-browser.json"
   ],
   "recovery": [
-    "Draft PR 564 on dev/business/mythwrought-alpha-civilization-20261203",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Run audit-supported-town-layout.mjs PINNED_BUILDER --mountain-foothill --stage=PATH and tests/civ-closed-game-browser.mjs --mountain-town=PATH --supported-residences",
-    "Run tools/civilization/audit-mountain-city-house.mjs PINNED_BUILDER --foothill for city -4:-10 and Hearth 010",
-    "Verified production main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f remains 20261129-veilreach-corrective-v2."
+    "Canonical draft PR 564",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Run audit-mountain-city-house.mjs PINNED_BUILDER --foothill --stage=PATH and tests/civ-closed-game-browser.mjs --mountain-city=PATH",
+    "The current v45 site shortlist is docs/developer-checkpoints/evidence/2026-12-04/civ-v45-site-distribution.json",
+    "Production main verified at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
   ]
 }
