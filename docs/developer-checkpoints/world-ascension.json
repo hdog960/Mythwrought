@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "747b2adf2f7fb72fcb56d06e41643595d1336ade",
+  "head": "1e20e086dd558c672a0abd96d71f6cb05acc76b7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1-CIV6 bounded fallback across approved settlement building sizes",
+  "phase": "CIV4 and CIV16 cooperative native settlement route planning",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v306 keeps the requested plot attempt limit and deterministic first size while reserving an attempt for each later eligible size when possible. A 16-attempt catalog exercise opens 15 preferred small entries and a medium fallback that the former flat truncation could never reach. A one-attempt plan still uses the original first choice. The exact generated desert town retains all twelve original source versions and poses and eleven route lengths in a read-only native rerun. The production catalog still correctly reports zero admissions.",
-  "blocker": "Production approvals, physical iPhone measurements and creator acceptance remain open.",
-  "remaining": "Continue natural placement qualification and ordinary activation with legitimate catalog approvals. Complete the existing regional and Alpha release gates.",
-  "next": "Yield during large settlement road searches so the host stays responsive while examining terrain. Keep exact native movement, existing route bounds and source-edit revocation.",
+  "done": "v307 yields in bounded groups of 256 searched cells and between forward and reverse native walks. Long searches check source authority before resuming terrain reads. Existing synchronous callers reuse the same route planner. The full seed-19 replay measures 151 in-search yields and 15 walk-boundary yields and reproduces the entire v299 town and road bundle byte for byte. All eleven routes, 1006 cobbles and native owner receipts are preserved.",
+  "blocker": "Native scheduler results still need physical iPhone performance and production acceptance.",
+  "remaining": "Continue natural settlement and infrastructure qualification, ordinary activation and physical device performance work.",
+  "next": "Check an authentic original water crossing for a supported pedestrian connection under the existing terrain and save owners. Keep natural water cells and existing settlement roads exact.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-settlement-catalog-offer.mjs PINNED_BUILDER, original weights and eligible size fallback",
-    "audit-settlement-survey.mjs PINNED_BUILDER SEED19_EAST_STAGE --town-source --natural-layout --batched-search",
-    "Exact prior twelve poses and eleven route lengths reproduced without writing the world",
-    "16 focused app update and cache tests and all 766 candidate manifest assets"
+    "Four native route tests including shortest route, collision detour and revocation before further reads",
+    "Full seed-19 paved town audit with natural layout, batched search, native lease and retained approaches",
+    "cmp v307 and v299 full stage bundles, SHA256 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc",
+    "Sixteen focused offline and app update tests, 766 source-verified manifest assets"
   ],
   "files": [
-    "src/civilization/settlement-catalog-offer.mjs",
     "src/civilization/settlement-survey.mjs",
-    "tools/civilization/audit-settlement-catalog-offer.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v306-catalog-bounded-sizes.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v306-town-catalog-readonly.json"
+    "src/civilization/village-connection.mjs",
+    "tools/civilization/audit-settlement-survey.mjs",
+    "tests/civ-village-connection.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v307-cooperative-town-routes.json"
   ],
   "recovery": [
-    "v306 20261204-settlement-size-fallback-rc1",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and original seed-19 east-residence stage",
-    "Compare the exact report plotted and linkLengths arrays with v299-paved-desert-town-native.json"
+    "v307 20261204-cooperative-settlement-roads-rc1",
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and seed-19 east-residence input",
+    "Original combined stage 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc"
   ]
 }
