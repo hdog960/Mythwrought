@@ -1,15 +1,44 @@
 import { advanceTrap, initialTrapState, trapCatalog } from '../forgotten-depths/traps.mjs';
 import { advanceAlarm, alarmCatalog, initialAlarm } from '../forgotten-depths/alarms.mjs';
 import { BODY_HEIGHT, BODY_RADIUS, outlineVertices } from '../voxel.mjs';
+import { resolveDamage } from '../age-of-valor/damage.mjs';
+import { FAMILIES } from '../age-of-valor/registry.mjs';
+
+const frostDamage = resolveDamage({
+  definition: { id: 'valor:freezing-vent', delivery: 'area', power: 'none', critical: false,
+    damage: [{ family: 'frost', amount: 5, scaling: 0 }] },
+  offense: { physicalAttack: 0, magicalAttack: 0, criticalChance: 0, criticalDamage: 1 },
+  defense: { mitigation: 0, blockReduction: 0, resistance: Object.fromEntries(FAMILIES.map(family => [family, 0])) },
+  roll: 0, blockable: false, parryable: false,
+}).amount;
 
 export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify, deliverAlarm }) {
   const { geometry, furnishing, roomAt } = world.forgottenDepthsLayout;
   const traps = new Map(trapCatalog(geometry, furnishing).map(spec => [spec.roomId, spec]));
   const alarms = new Map(alarmCatalog(geometry, furnishing).map(spec => [spec.roomId, spec]));
   const states = new Map(), alarmStates = new Map();
+  const injuredCycles = new Map();
   const revision = () => geometry.layoutDigest;
   let tick = 0, visible = null, status = null;
   let alarmVisible = null, alarmStatus = null;
+
+  function playerBody({ x, feet, z }) {
+    return [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
+  }
+
+  function consumeDamage(apply) {
+    if (status?.family !== 'freezing-vent' || status.phase !== 'active' || injuredCycles.get(status.id) === status.cycle ||
+        !status.exposure.length || !isCurrent()) return false;
+    const player = readPlayer(), presence = roomAt(player);
+    if (!presence || traps.get(presence.id)?.id !== status.id || !resident(presence.cell)) return false;
+    const body = playerBody(player);
+    const exposed = status.exposure.some(cell => resident(cell) && world.get(...cell) === 0 &&
+      cell.every((coordinate, axis) => body[axis] < coordinate + 1 && body[axis + 3] > coordinate));
+    if (!exposed || apply(frostDamage) !== true) return false;
+    injuredCycles.set(status.id, status.cycle);
+    notify('The freezing vent hit you');
+    return true;
+  }
 
   function stepAlarm(presence, body, read) {
     const spec = presence && alarms.get(presence.id);
@@ -40,8 +69,7 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
       visible = status = alarmVisible = alarmStatus = null;
       return;
     }
-    const { x, feet, z } = player;
-    const body = [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
+    const body = playerBody(player);
     const read = (x, y, z) => resident([x,y,z]) ? world.get(x,y,z) : null;
     stepAlarm(presence, body, read);
     const previous = states.get(spec.id) ?? initialTrapState();
@@ -62,6 +90,6 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
       .flatMap(cell => Array.from(outlineVertices(cell, color)))) };
   }
 
-  return { step, picture: () => visible, status: () => status,
+  return { step, consumeDamage, picture: () => visible, status: () => status,
     alarmPicture: () => alarmVisible, alarmStatus: () => alarmStatus };
 }

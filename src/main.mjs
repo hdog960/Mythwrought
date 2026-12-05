@@ -626,6 +626,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(dungeonEncounter?{
         encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false,
         readEquipment:()=>dungeonDiscovery?.read().equipment??null,
+        consumeDungeonTrap:apply=>dungeonEncounterRuntime===dungeonEncounter&&dungeonDiscovery?.consumeTrapDamage(apply)===true,
         onWeaponImpact:hit=>message(hit.weapon+' hit '+hit.name+' · '+(hit.downed?'downed':Math.ceil(hit.health)+' health')),
       }:{}),
       worldKind:caveSession?'cave':'normal',

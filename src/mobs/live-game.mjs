@@ -68,7 +68,7 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{}
+  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -334,6 +334,7 @@ export function createLiveMobSession({
     else weapon?.cancel();
     if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
+    if(canonicalHealth===null&&encounterAuthority)consumeDungeonTrap?.(amount=>player.damage(amount));
     companions.advance(dt);animals.advance(dt);
     const observer=player.position;
     const revision=trackBirth?query.revision():null;

@@ -80,7 +80,8 @@ const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway
 const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle');
 const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
 const forgottenDepthsRoute = process.argv.includes('--forgotten-depths-route');
-const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap');
+const forgottenDepthsFrostDamage = process.argv.includes('--forgotten-depths-frost-damage');
+const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap') || forgottenDepthsFrostDamage;
 const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
 const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
 const forgottenDepthsRetraction = process.argv.includes('--forgotten-depths-retraction');
@@ -1652,6 +1653,8 @@ try {
         const ready = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsTrap());
         assert.deepEqual(ready, { id: 'trap:r0.15', family: 'freezing-vent', phase: 'ready', cycle: 0, exposure: [] });
         assert.equal(await page.locator('#scene').getAttribute('data-dungeon-trap-vertices'), '0');
+        const readHealth = () => page.evaluate(() => window.__mythwroughtTest.mobStatus()?.health);
+        if (forgottenDepthsFrostDamage) assert.equal(await readHealth(), 100);
         startPhase('step into the original trigger and observe warning and physical exposure');
         const findTrap = phase => page.waitForFunction(phase => {
           const trap = window.__mythwroughtTest.forgottenDepthsTrap();
@@ -1666,6 +1669,17 @@ try {
         const exposure = await findTrap('active');
         assert.equal(exposure.cycle, 1);
         assert.ok(exposure.exposure.some(cell => cell[0] === 445 && cell[2] === 64));
+        let frost;
+        if (forgottenDepthsFrostDamage) {
+          await page.getByText('The freezing vent hit you', { exact: true }).waitFor({ timeout: 24000 });
+          const hitHealth = await readHealth();
+          assert.equal(hitHealth, 95);
+          await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsTrap()?.phase === 'cooldown',
+            undefined, { timeout: 30000 });
+          const cooldownHealth = await readHealth();
+          assert.equal(cooldownHealth, hitHealth);
+          frost = { safeHealth: 100, hitHealth, cooldownHealth, originalCycle: exposure.cycle };
+        }
         const committed = await readBytes(), record = JSON.parse(committed);
         const dungeon = JSON.parse(record.state);
         assert.deepEqual(dungeon.discovered, ['r0.0','r0.15','r0.3']);
@@ -1682,7 +1696,7 @@ try {
         assert.equal(glError, 0);
         assert.deepEqual(errors, []);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
-          generator: activeGenerator, offlineAssets: assets.length, source, poses, ready, warning, exposure,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, ready, warning, exposure, frost,
           revision: record.revision, glError, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsPuzzle) {
         startPhase('walk the original connected rooms to the Sunken Treasury rune puzzle');
@@ -1900,7 +1914,7 @@ try {
           console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
             generator: activeGenerator, offlineAssets: assets.length, source, poses, pickup, hatch, hatchCells, dungeon,
             glError, revision: record.revision, lockedBeforeKey: true, unchangedAfterOfflineReentry: true,
-            unchangedWorld: true }, null, 2));
+          unchangedWorld: true, ...(frost ? { frost } : {}) }, null, 2));
         }
       } else if (forgottenDepthsGate) {
         startPhase('walk to the original concealed Sunken Treasury door');
