@@ -9,21 +9,26 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, readSession, resident, isCurrent }) {
   const { graph, geometry, furnishing, binding, roomAt } = world.forgottenDepthsLayout;
   const encounters = compileEncounters(graph, geometry, furnishing, binding);
-  function findCandidate(roomId, profile) {
+  function findCandidates(roomId, profile) {
     const row = encounters.rows.find(value => value.roomId === roomId);
-    const member = row?.members.find(value => value.speciesId === profile.id);
-    if (!member) throw Error('Original signed ' + profile.displayName + ' socket is unavailable');
-    return { actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
-      encounterId: row.id, roomId, profile };
+    const members = row?.members.filter(value => value.speciesId === profile.id);
+    if (!members?.length) throw Error('Original signed ' + profile.displayName + ' socket is unavailable');
+    return members.map(member => ({ actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
+      encounterId: row.id, roomId, profile }));
   }
 
-  const archer = findCandidate('r0.2', spectralArcherProfile);
-  const keeper = findCandidate('r0.7', vaultKeeperProfile);
+  const [archer] = findCandidates('r0.2', spectralArcherProfile);
+  const [keeper] = findCandidates('r0.7', vaultKeeperProfile);
+  const hall = findCandidates('r0.12', vaultKeeperProfile);
   const arena = bossArena(graph, geometry, furnishing, binding);
   const boss = arena.plan.type.id === boneArchitectProfile.id ? { actorId: arena.plan.actorId,
     encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: boneArchitectProfile } : null;
-  const candidates = [archer, keeper, boss].filter(Boolean);
-  const byRoom = new Map(candidates.map(candidate => [candidate.roomId, candidate]));
+  const candidates = [archer, keeper, ...hall, boss].filter(Boolean);
+  const byRoom = new Map();
+  for (const candidate of candidates) {
+    if (!byRoom.has(candidate.roomId)) byRoom.set(candidate.roomId, []);
+    byRoom.get(candidate.roomId).push(candidate);
+  }
   const profiles = new Map(candidates.map(candidate => [candidate.actorId, candidate.profile]));
   const scope = { ...binding.identity, generation: binding.identity.sourceVersion };
   const readEpoch = createMobSourceRevision(world);
@@ -49,20 +54,28 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
 
   function admit() {
     const lease = readLease(), session = readSession(), engine = session?.engine;
-    const candidate = lease && byRoom.get(lease.roomId);
-    if (!candidate || typeof session?.admitDungeonEncounter !== 'function' || engine.get(candidate.actorId) ||
-        owner.isEncounterTerminal(candidate.actorId, candidate.encounterId) !== false) return null;
+    const group = lease && byRoom.get(lease.roomId);
+    if (!group || typeof session?.admitDungeonEncounter !== 'function') return null;
+    const eligible = group.filter(candidate => !engine.get(candidate.actorId) &&
+      owner.isEncounterTerminal(candidate.actorId, candidate.encounterId) === false);
+    if (!eligible.length) return null;
     const actors = engine.all(), counts = engine.counts();
     const occupied = actors.map(({ position: [x,y,z], species: { body: { radius, height } } }) =>
       [x-radius,y,z-radius,x+radius,y+height,z+radius]);
     const observation = { ...scope, revision: lease.revision, roomId: lease.roomId, player: lease.player,
       live: counts.total, awake: counts.awake, existingIds: actors.map(actor => actor.id), occupied };
     const dungeon = owner.read().dungeon;
-    const proposal = candidate === boss ? arena.admission(dungeon, observation, readCell, readRevision).request :
-      encounters.propose(dungeon, observation, readCell, readRevision).requests.find(request => request.id === candidate.actorId);
-    return proposal ? session.admitDungeonEncounter({ id: proposal.id, modelId: proposal.speciesId ?? proposal.archetype,
-      center: proposal.center, revision: proposal.sourceRevision ?? proposal.revision }) : null;
+    const proposals = group[0] === boss ? [arena.admission(dungeon, observation, readCell, readRevision).request] :
+      encounters.propose(dungeon, observation, readCell, readRevision).requests;
+    let first = null;
+    for (const proposal of proposals) {
+      if (!proposal || !eligible.some(candidate => candidate.actorId === proposal.id)) continue;
+      const admitted = session.admitDungeonEncounter({ id: proposal.id, modelId: proposal.speciesId ?? proposal.archetype,
+        center: proposal.center, revision: proposal.sourceRevision ?? proposal.revision });
+      first ??= admitted;
+    }
+    return first;
   }
 
-  return { world, authority, readRevision, admit, archer, keeper, boss };
+  return { world, authority, readRevision, admit, archer, keeper, boss, candidate: id => candidates.find(value => value.actorId === id) };
 }

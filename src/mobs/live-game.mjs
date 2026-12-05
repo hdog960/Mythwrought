@@ -397,13 +397,16 @@ export function createLiveMobSession({
       const visual=behavior.state(actor.id);
       return visual==='prepare-attack'||visual==='attack'?{...actor,visual}:actor;
     })??[];
-    const keeper=dungeon.find(actor=>actor.species.id===vaultKeeperProfile.id&&actor.visual==='prepare-attack');
-    const warning=keeper&&stomp(engine.get(keeper.id));
-    if(!warning)keeperPicture=null;
+    const warnings=dungeon.filter(actor=>actor.species.id===vaultKeeperProfile.id&&actor.visual==='prepare-attack')
+      .map(actor=>stomp(engine.get(actor.id))).filter(Boolean);
+    if(!warnings.length)keeperPicture=null;
     else{
-      const key=warning.actorId+'/'+warning.revision+'/'+warning.cells.join(';');
-      if(keeperPicture?.key!==key)keeperPicture={key,vertices:Float32Array.from(warning.cells.flatMap(cell=>
-        Array.from(outlineVertices(cell,[1,.63,.3]))))};
+      const key=warnings.map(warning=>warning.actorId+'/'+warning.revision+'/'+warning.cells.join(';')).join('|');
+      if(keeperPicture?.key!==key){
+        const cells=new Map(warnings.flatMap(warning=>warning.cells.map(cell=>[String(cell),cell])));
+        keeperPicture={key,vertices:Float32Array.from([...cells.values()].flatMap(cell=>
+          Array.from(outlineVertices(cell,[1,.63,.3]))))};
+      }
     }
     return [...creatures,...dungeon,...projectiles];
   }

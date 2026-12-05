@@ -5661,15 +5661,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsReward:()=>dungeonDiscovery?.rewardProposal()??null,
         forgottenDepthsModelCount:()=>dungeonModels?.size??0,
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
-        forgottenDepthsLiveEncounter:(isBoss=false)=>{
+        forgottenDepthsLiveEncounter:(reference=false)=>{
           const runtime=dungeonEncounterRuntime;
-          const candidate=isBoss==='keeper'?runtime?.keeper:isBoss?runtime?.boss:runtime?.archer;
+          const candidate=reference===true?runtime?.boss:reference==='keeper'?runtime?.keeper:
+            typeof reference==='string'?runtime?.candidate(reference):runtime?.archer;
           if(!candidate||!mobSession?.admitDungeonEncounter)return null;
           const actor=mobSession.engine.get(candidate.actorId);
           return {id:candidate.actorId,encounterId:candidate.encounterId,
             actor:actor?{position:actor.position,health:actor.health,state:actor.state,height:actor.species.body.height}:null,
             visible:mobSession.drawEntities().some(entity=>entity.id===candidate.actorId),
-            ...(isBoss?{battle:mobSession.dungeonBossStatus()}:{}),
+            ...(reference===true?{battle:mobSession.dungeonBossStatus()}:{}),
           };
         },
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
