@@ -46,6 +46,8 @@ const extensionArg = process.argv.find(arg => arg.startsWith('--village-extensio
 const redwashCommerce = process.argv.includes('--redwash-commerce');
 const redwashCitizen = process.argv.includes('--redwash-citizen');
 assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage), 'The Redwash citizen uses the original settlement and trade fixture');
+const redwashWorkday = process.argv.includes('--redwash-workday');
+assert.ok(!redwashWorkday || redwashCitizen, 'The saved workday needs the authenticated resident');
 const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
@@ -1018,6 +1020,18 @@ try {
         assert.equal(counter.glError, 0);
         assert.equal(counter.contextLost, false);
         citizen = { counter };
+        if (redwashWorkday) {
+          await reopened.locator('#menu').click();
+          const paused = await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen());
+          assert.equal(paused.intent, 'staff-counter');
+          assert.equal(paused.restored, false);
+          assert.deepEqual(paused.actor.position, counter.actor.position);
+          await reopened.locator('#advancedMenu summary').click();
+          await reopened.locator('#save').click();
+          assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
+          await reopened.locator('#closeHelp').click();
+          citizen.menuSave = paused;
+        }
       }
       if (redwashCommerce) {
         const itemId = 'artifice:material:dry-twig';
@@ -1067,6 +1081,20 @@ try {
         assert.equal(cancelled.state.adventure.pendingTrade, null);
         assert.deepEqual(cancelled.state.economy, afterBuy.state.economy);
         assert.deepEqual(cancelled.state.inventory, afterBuy.state.inventory);
+        if (redwashWorkday) {
+          await reopened.evaluate(({ counterApproach, counterLane }) => {
+            window.__mythwroughtTest.teleportCave(...counterApproach, { offsetZ: counterLane - Math.floor(counterLane) });
+          }, serviceResult);
+          const resumed = await reopened.waitForFunction(() => {
+            const entry = window.__mythwroughtTest.redwashCitizen?.();
+            return entry?.actor?.grounded ? entry : null;
+          }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+          assert.equal(resumed.restored, true);
+          assert.equal(resumed.intent, 'staff-counter');
+          assert.equal(resumed.id, citizen.menuSave.id);
+          assert.deepEqual(resumed.actor.position, citizen.menuSave.actor.position);
+          citizen.savedShiftRestored = resumed;
+        }
         redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
         if (citizen) {
           const restored = await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen());
@@ -1099,6 +1127,27 @@ try {
         return game.redwashAccess();
       }, edit);
       assert.equal(revoked, null);
+      if (redwashWorkday) {
+        await reopened.close();
+        await setup.evaluate(async ({ scope, seed }) => {
+          const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
+          const { saveFingerprint } = await import(scope + 'src/persistence.mjs');
+          const { worldStorage } = civFixtureStorage(localStorage, indexedDB);
+          const key = 'mythwrought-civ-redwash-workday-v1:' + seed;
+          const { payload } = JSON.parse(worldStorage.getItem(key));
+          const valid = JSON.parse(payload);
+          const foreign = JSON.stringify({ ...valid, id: 'citizen:redwash:' + (seed === 42 ? 180 : 42) + ':merchant' });
+          worldStorage.setItem(key, JSON.stringify({ payload: foreign, checksum: saveFingerprint(foreign) }));
+        }, { scope, seed });
+        reopened = await openApp();
+        await expectHost(reopened, 'active');
+        const fallback = await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen());
+        assert.equal(fallback.id, citizen.menuSave.id);
+        assert.equal(fallback.registrationRevision, 1);
+        assert.equal(fallback.restored, false);
+        assert.equal(fallback.intent, 'walk-to-counter');
+        citizen.foreignWorkdayRefused = true;
+      }
     }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());

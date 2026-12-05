@@ -4170,7 +4170,10 @@ function start(nonblockStage=null,developmentHost=null){
   };
   document.getElementById('save').onclick=()=>{
     if(nativeDimension){void relicRuntime?.savePosition();return;}
-    if(save())message('World edits verified and saved');
+    if(save()){
+      const citizenSaved=mobSession?.saveCitizen?.();
+      message(citizenSaved===false?'World edits saved. Redwash work shift could not be saved.':'World edits verified and saved');
+    }
   };
   // User-initiated diagnostics only; no world write, migration, auto-repair or
   // fabricated physical-device acceptance. On-screen report can be copied on iOS.

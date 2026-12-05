@@ -171,16 +171,24 @@ export function createLiveMobSession({
     animals=new AnimalInteractions(engine,query);
   }
   let citizenActor=null;
-  const workday=protectedCitizen?.createWorkday();
+  let workday=protectedCitizen?.createWorkday();
   function prepareCitizen(){
     if(!protectedCitizen.isCurrent()){
       if(citizenActor)engine.transition(citizenActor,'removed');
       citizenActor=null;
       return;
     }
-    const {home,species}=protectedCitizen;
-    if(!citizenActor&&queryResident(home)&&query.grounded(home,species.body))
-      citizenActor=engine.spawn(species.id,home,{dormant:true});
+    if(!citizenActor){
+      const {species}=protectedCitizen, point=workday.start;
+      if(!queryResident(point))return;
+      const space=query.volume(point,species.body);
+      if(space==='unknown')return;
+      if(space!=='clear'||!query.grounded(point,species.body)){
+        if(workday.restored)workday=protectedCitizen.createWorkday(true);
+        return;
+      }
+      citizenActor=engine.spawn(species.id,point,{dormant:true});
+    }
     const actor=engine.get(citizenActor);
     if(!actor)return;
     if(!queryResident(actor.position))engine.transition(citizenActor,'dormant');
@@ -190,11 +198,17 @@ export function createLiveMobSession({
     if(mob.id!==citizenActor)return null;
     return workday.command(mob,dt,queryResident)??[0,0];
   }
+  function saveCitizen(){
+    if(disposed||!protectedCitizen.isCurrent())return null;
+    const actor=engine.get(citizenActor);
+    if(!actor?.grounded||!['active','idle'].includes(actor.state)||!queryResident(actor.position))return null;
+    return protectedCitizen.saveWorkday(workday.snapshot(actor.position));
+  }
   function citizenStatus(){
     if(disposed||!protectedCitizen?.isCurrent())return null;
     const actor=engine.get(citizenActor);
     return {id:protectedCitizen.id,registrationRevision:protectedCitizen.registrationRevision,
-      placementRevision:protectedCitizen.placementRevision,intent:workday.intent,
+      placementRevision:protectedCitizen.placementRevision,intent:workday.intent,restored:workday.restored,
       actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
   }
   const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,
@@ -507,7 +521,7 @@ export function createLiveMobSession({
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
-    ...(protectedCitizen?{citizenStatus}:{}),
+    ...(protectedCitizen?{citizenStatus,saveCitizen}:{}),
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),

@@ -104,7 +104,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
           // An interrupted registration can retry on reopen. Counter access
           // remains owned by the already committed placement and trade leases.
-          redwashCitizen = await openRedwashCitizen({ indexedDB: databaseFactory, scope, placement: redwash,
+          redwashCitizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope, placement: redwash,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectRedwashCommerce = async (terms, readCounter) => {
