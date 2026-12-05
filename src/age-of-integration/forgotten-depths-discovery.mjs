@@ -3,6 +3,7 @@ import { buildAdventureJournal } from '../age-of-discovery/discovery-journal.mjs
 import { applyQuestReceipt, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
 import { graphStateBinding } from '../forgotten-depths/graph.mjs';
 import { compileDiscovery } from '../forgotten-depths/discovery.mjs';
+import { assessCamp, campSites } from '../forgotten-depths/camps.mjs';
 import { STATE_FIELDS, validateDungeonState } from '../forgotten-depths/state.mjs';
 import { advanceWalkway, breakawayIntent, initialWalkway } from '../forgotten-depths/structural-traps.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../voxel.mjs';
@@ -33,6 +34,9 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const binding = graphStateBinding(graph, { profile: profileId, sourceVersion: generation });
   const navigation = compileDiscovery(graph, geometry, furnishing, binding);
   const floors = new Map(graph.rooms.map(room => [room.id, room.floor]));
+  const camps = new Map(campSites(geometry, furnishing).map(site => [site.roomId, {
+    site, required: [...site.support, ...site.approach, ...site.rest, ...site.roof, ...site.posts],
+  }]));
   const canonical = state => validateDungeonState(state, binding.identity, binding.catalog);
   const initialState = JSON.stringify(canonical({ schema: 1, ...binding.identity,
     ...Object.fromEntries(STATE_FIELDS.map(field => [field, []])),
@@ -87,6 +91,16 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     if (!isCurrent()) return null;
     const presence = roomAt(player);
     return presence && resident(presence.cell) ? presence.id : null;
+  }
+
+  function readCamp(player = readPlayer()) {
+    if (!player?.onGround) return null;
+    const id = room(player);
+    const camp = id && camps.get(id);
+    if (!camp || !projected.dungeon.discovered.includes(id) || !camp.required.every(resident)) return null;
+    const { site } = camp, [x,y,z] = site.center;
+    if (Math.abs(player.feet - y) > .08 || Math.hypot(player.x - x - .5, player.z - z - .5) > .8) return null;
+    return { id: site.id, ...assessCamp(site, (...cell) => world.get(...cell)) };
   }
 
   function sampleRoute(now) {
@@ -264,7 +278,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       const presence = roomAt(player);
       if (!presence || !resident(presence.cell) || !projected.dungeon.discovered.includes(presence.id)) return null;
       try {
-        return navigation.mapDescriptors(projected.dungeon, floors.get(presence.id));
+        return { ...navigation.mapDescriptors(projected.dungeon, floors.get(presence.id)), camp: readCamp(player) };
       } catch {
         // Records from disconnected physical rehearsals have no authored map.
         return null;
@@ -272,6 +286,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     },
     tickWalkway,
     sampleRoute,
+    readCamp,
     tickTraps: () => traps.step(projected.dungeon),
     trapPicture: traps.picture,
     trapStatus: traps.status,

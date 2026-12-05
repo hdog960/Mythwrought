@@ -80,9 +80,10 @@ const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
 const forgottenDepthsRoute = process.argv.includes('--forgotten-depths-route');
 const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap');
 const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
+const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
-  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild;
+  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -712,26 +713,32 @@ try {
     });
     mount.close();
   }, { scope, prefix: V8_STORAGE_PREFIX, canonical: crossingFixture.canonical });
-  await page.evaluate(async ({ scope, profiles, basinSeed, imports }) => {
+  const campProof = forgottenDepthsCamp ? JSON.parse(await readFile(resolve(root,
+    'docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-expedition-camp-native.json'), 'utf8')) : null;
+  if (campProof) assert.ok(campProof.exactRestore && campProof.seed === basinSeed &&
+    campProof.generator === activeGenerator && campProof.actions.length === campProof.edits.length);
+  await page.evaluate(async ({ scope, profiles, basinSeed, imports, campEdits }) => {
     const { createMountainV8IsolatedWorld, importMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
     const { SELECTED_SEED_KEY } = await import(scope + 'src/seeds.mjs');
     const storage = mountainV8Storage(localStorage);
     for (const [seed, generator, edit] of profiles) {
+      const shelterRows = seed === basinSeed ? campEdits : [];
+      const { world } = imports[seed]
+        ? await importMountainV8IsolatedWorld(imports[seed], { confirmed: true })
+        : await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
       if (imports[seed]) {
-        const { world } = await importMountainV8IsolatedWorld(imports[seed], { confirmed: true });
         if (world.seed !== seed || world.base.generationProfile.generator !== generator) throw Error('Import changed profile identity');
-        continue;
-      }
-      const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
-      if (edit && !world.set(...edit)) throw Error('Could not record historical edit for ' + generator);
+        if (!shelterRows.length) continue;
+      } else if (edit && !world.set(...edit)) throw Error('Could not record historical edit for ' + generator);
+      if (shelterRows.some(row => !world.set(...row))) throw Error('Could not restore the native camp rows');
       const result = saveM2World(storage, world);
       if (!result.ok) throw Error(result.reason);
     }
     storage.setItem(SELECTED_SEED_KEY, String(basinSeed));
     setMountainV8Active(localStorage, true);
-  }, { scope, basinSeed, profiles: [...historical, [basinSeed, activeGenerator],
+  }, { scope, basinSeed, campEdits: campProof?.edits ?? [], profiles: [...historical, [basinSeed, activeGenerator],
     ...(companion ? [[companion.seed, activeGenerator]] : [])], imports });
 
   const saved = seed => {
@@ -978,7 +985,52 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsBuild) {
+      if (forgottenDepthsCamp) {
+        startPhase('walk to the native expedition shelter and inspect it in the existing Map');
+        poses.push(await walkTo(source.hub));
+        await waitForRevision(2);
+        const center = campProof.site.center, roof = [center[0],center[1] + 3,center[2]];
+        const initialRows = new Set(JSON.parse(original[0]).edits.map(String));
+        assert.ok(campProof.edits.every(row => initialRows.has(String(row))));
+        for (const point of [[475,-121,127], center]) poses.push(await walkTo(point));
+        await page.getByText('Sheltered expedition camp', { exact: true }).waitFor({ timeout: 25000 });
+        const reportCamp = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsCamp());
+        const sheltered = await reportCamp();
+        assert.deepEqual(sheltered, { id: 'camp:r0.1', status: 'sheltered', sheltered: true });
+        await page.getByRole('button', { name: 'Open explored world map', exact: true }).tap();
+        await page.getByText('Dungeon floor 1 · 2 discovered rooms · Sheltered camp', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Close exploration map', exact: true }).tap();
+        const committed = await readBytes();
+        startPhase('mine one roof cell through the normal editor and observe the resulting unfinished camp');
+        poses.push(await walkTo([478,-121,128]));
+        await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), roof);
+        await page.waitForFunction(cell => document.querySelector('#scene').dataset.targetBlock === cell,
+          roof.join(','), { timeout: 25000 });
+        await page.locator('#dig').tap();
+        assert.equal(await readCell(roof), 0);
+        poses.push(await walkTo(center));
+        await page.getByText('Expedition camp needs a roof and posts', { exact: true }).waitFor({ timeout: 25000 });
+        const unfinished = await reportCamp();
+        assert.deepEqual(unfinished, { id: 'camp:r0.1', status: 'unfinished', sheltered: false });
+        await saveWithMenu();
+        const before = JSON.parse(original[0]);
+        const modified = await saved(basinSeed);
+        assert.deepEqual(JSON.parse(modified[0]), { ...before,
+          edits: before.edits.filter(row => row.slice(0,3).join(',') !== roof.join(',')) });
+        assert.equal(modified[1], original[1]);
+        startPhase('cold recover the changed native camp without stale shelter status');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(2);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), center);
+        await page.getByText('Expedition camp needs a roof and posts', { exact: true }).waitFor({ timeout: 25000 });
+        assert.deepEqual(await reportCamp(), unfinished);
+        assert.deepEqual(await saved(basinSeed), modified);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, roof, nativeRows: campProof.edits.length,
+          sheltered, unfinished, exactColdRecovery: true, unchangedDungeonReceipts: true }, null, 2));
+      } else if (forgottenDepthsBuild) {
         startPhase('walk to the ordinary Treasury interior and protect the original masonry');
         poses.push(await walkTo(source.hub));
         await waitForRevision(2);

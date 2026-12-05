@@ -1017,7 +1017,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     g2Sync();
   });
   // Manual UI-owned feature: distinct from the five autonomous world-content lanes.
-  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,lastDungeonAttempt=-Infinity;
+  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
     onOpen:()=>cancelAllPointers(),canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
@@ -1249,7 +1249,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(discoveryWorld!==next){
       dungeonJournal?.dispose();dungeonJournal=null;
       dungeonDiscovery?.dispose();dungeonDiscovery=null;
-      discoveryWorld=next;lastDungeonAttempt=-Infinity;
+      discoveryWorld=next;lastDungeonAttempt=-Infinity;lastDungeonCamp=null;
       if(!next)return;
       const isCurrent=()=>world===next&&discoveryWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
       void Promise.all([import('./age-of-integration/forgotten-depths-discovery.mjs'),
@@ -1275,6 +1275,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
       const discovery=dungeonDiscovery;
+      const camp=discovery.readCamp(), campKey=camp?camp.id+'/'+camp.status:null;
+      if(campKey!==lastDungeonCamp){
+        lastDungeonCamp=campKey;
+        if(camp)message(camp.sheltered?'Sheltered expedition camp':
+          camp.status==='unfinished'?'Expedition camp needs a roof and posts':'Expedition camp is obstructed or unsupported');
+      }
       void discovery.recordRoom().then(added=>{
         if(added&&dungeonDiscovery===discovery)message('Forgotten Depths room discovered');
       }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
@@ -5495,6 +5501,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
+        forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,
       }:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),

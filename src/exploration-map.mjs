@@ -248,7 +248,8 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     }
     if(dungeon){
       summary.textContent='Dungeon floor '+(dungeon.floor+1)+' · '+dungeon.rooms.length+
-        (dungeon.rooms.length===1?' discovered room':' discovered rooms');
+        (dungeon.rooms.length===1?' discovered room':' discovered rooms')+
+        (dungeon.camp?.sheltered?' · Sheltered camp':'');
       large.dataset.dungeonRooms=dungeon.rooms.map(room=>room.id).join(',');
       large.dataset.dungeonLinks=dungeon.links.map(link=>link.id).join(',');
     }else{

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-ordinary-interior-rc1';
-const ASSET_RELEASE='20261204-fd-v41-ordinary-interior-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-expedition-camp-rc1';
+const ASSET_RELEASE='20261204-fd-v41-expedition-camp-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -34,6 +34,7 @@ const SOURCE_ASSETS=[
   "./src/forgotten-depths/puzzles.mjs",
   "./src/forgotten-depths/secrets.mjs",
   "./src/forgotten-depths/discovery.mjs",
+  "./src/forgotten-depths/camps.mjs",
   "./src/forgotten-depths/geometry.mjs",
   "./src/forgotten-depths/closed-v41-entrance.mjs",
   "./src/forgotten-depths/interior.mjs",
