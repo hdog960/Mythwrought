@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f45999745ec7b7f1b16d329fad117b13b3a6ad33",
+  "head": "244397032e260aadc55739ab904b6ef5a76cee56",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV seven-building seed-19 desert town with Ochrelamp Theater",
+  "phase": "Alpha 1.0 CIV eight-building seed-19 town and real format-6 owner recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Placed the original Ochrelamp Stepside Theater at [2694,11,3497] with its exact source. Native replay verifies 473 authored positions, both original doors, 19- and 22-position connections and all seven earlier routes. The exact format-5 journal repairs under the existing 2 MiB limit at 2,056,814 bytes. Private v261 Chromium independently enters both Theater doors and recovers all seven receipts after reopening.",
-  "blocker": "The seven-building stage is close to the existing witness limit. Any further construction must retain every owner's exact bytes within that limit. The original Temple candidate also exposed a drop before its entry that blocked the native body.",
-  "remaining": "Reach the 12–16 building target through original eligible construction, then qualify ordinary procedural admission, regional content, economy, device play and publication.",
-  "next": "Find an eighth eligible structure with an uninterrupted original entrance, and measure its real owner encoding and recovery before considering any change to the witness codec.",
+  "done": "Placed Sunshale Court of the Five Lamps at [2737,11,3610]. Native movement verifies 542 original positions, both original doors and 91- and 94-position connections. All nine earlier routes remain exact. The real eight-building witness uses the existing format-6 fallback at 1,169,000 bytes and repairs the exact owner journals. Private v261 Chromium reopens both Temple and Theater entrances and recovers receipts 1–8.",
+  "blocker": "The shorter available Temple approach drops before its doorway and refuses the native body. The qualified arrangement uses a nearby rising approach. Larger exact owner stages and open-world authority still require qualification.",
+  "remaining": "Continue toward a 12–16 building original town. Qualify ordinary procedural settlements, catalog approval, full regional and gameplay coverage, physical iPhone play and release.",
+  "next": "Survey the remaining original seed-19 desert town service types against the eight exact plots and eleven retained routes. Use the existing format-6 witness and avoid repeating an existing building type.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native Ochrelamp stage 8e13bd755c06370b6941ea823177420257601ef2b3e2104b891c33c25eed4c47",
-    "Original two-way pedestrian connections and earlier routes",
-    "Cold Chromium v261 theater access, and strict receipts 1–7",
+    "Native Sunshale placement, both exact connections and exact journal recovery",
+    "Existing compressed fallback format 6 at stage SHA-256 cef09b3fcc22670e475cf648eeec9e9d0b0e23d0261d9a6b1f02484eda842df4",
+    "Combined Chromium test of eight exact receipts and original Temple and Theater entrances",
     "node --check and git diff --check"
   ],
   "files": [
     "tools/civilization/audit-seed19-desert-town-theater.mjs",
+    "tools/civilization/town-service-survey.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-theater-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-theater-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-temple-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-temple-browser.json"
   ],
   "recovery": [
-    "Generate the seed-19 Provision House stage, then both exact town residences and the Theater stage with their pinned audits",
-    "Use --desert-town, --village-extension, --village-followup and --desert-town-theater in the closed browser harness"
+    "Use --after-theater=PATH with the pinned civic audit to reproduce the eighth stage",
+    "Run the preceding seven-building browser command with --desert-town-temple=PATH appended"
   ]
 }
