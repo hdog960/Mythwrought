@@ -27,7 +27,8 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_WORLDSCAR_GENERATOR, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
   WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,
+  WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -75,7 +76,8 @@ const alphaPreviewRepeat = process.argv.includes('--alpha-preview-passages-repea
 const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-complete') || alphaPreviewRepeat;
 const alphaPreviewCanonicalTrap = process.argv.includes('--alpha-preview-canonical-trap');
 const alphaPreviewLanding = process.argv.includes('--alpha-preview-underworld-landing');
-const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap || alphaPreviewLanding;
+const alphaConclaveCrossing = process.argv.includes('--alpha-conclave-crossing');
+const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap || alphaPreviewLanding || alphaConclaveCrossing;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
 const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
@@ -288,7 +290,7 @@ const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || ae
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
-const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave');
+const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave') || alphaConclaveCrossing;
 const trailRationHandcraft = process.argv.includes('--trail-ration-handcraft');
 const trailRationConsumption = process.argv.includes('--trail-ration-consumption');
 const trailRationRepeat = process.argv.includes('--trail-ration-repeat');
@@ -401,7 +403,8 @@ const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatew
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = lowestGallery ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR :
+const activeGenerator = alphaConclaveCrossing ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
+  lowestGallery ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR :
   signedAlphaPreview || aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
   frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
   frostboundScenery ? WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR :
@@ -422,7 +425,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = lowestGallery ? [[-743, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, historicEdit]] :
+const historical = alphaConclaveCrossing ? [[180, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, historicEdit]] :
+  lowestGallery ? [[-743, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, historicEdit]] :
   forgottenDepthsSecondEntrance ? [[180, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
   aetherwildsRelic || buttonMushroomForage ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
   aetherwildsGateway ? [[historicSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
@@ -6051,7 +6055,7 @@ try {
       startPhase('walk into Shattered Conclave on the Aetherwilds world profile');
       const entrance = JSON.parse(await readPortable('forgotten-depths-v43-shattered-conclave-native.json'));
       const source = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
-      assert.equal(entrance.generator, activeGenerator);
+      assert.equal(entrance.generator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR);
       assert.equal(source.graph, entrance.graph);
       assert.deepEqual(source.socket, entrance.socket);
       await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 0,
@@ -6136,10 +6140,18 @@ try {
     assert.deepEqual(JSON.parse(canonical.state).crossing.player, { dimension: 'main', x: 143, y: -26, z: 126 });
     assert.deepEqual(canonical.receipts.slice(0, savedPosition.revision), savedPosition.receipts);
     assert.deepEqual(await saved(basinSeed), surfaceBytes);
+    if (alphaConclaveCrossing) {
+      const gallery = [-116, -175, 360];
+      assert.equal(await readCell(gallery), 0);
+      assert.equal(await readCell([gallery[0], gallery[1] - 1, gallery[2]]), 8);
+      assert.equal(JSON.parse(canonical.scope)[2], activeGenerator);
+      assert.equal(JSON.parse(JSON.parse(dungeonBytes).scope)[1], activeGenerator);
+    }
     for (const [seed, old] of originals) assert.deepEqual(await saved(seed), old);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       site, arrived, canonical, surfaceBytes, returnedThroughRod: true,
+      ...(alphaConclaveCrossing ? { generator: activeGenerator, nativeGalleryRetained: true, independentProfileScopes: true } : {}),
       ...(dungeon ? { dungeon, exactDungeonRecovery: true } : {}) }, null, 2));
   } else if (aetherwildsArrival) {
     startPhase('native Aetherwilds landing collision and installed offline WebGL render');
