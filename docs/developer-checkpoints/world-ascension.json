@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "aa12c26643ac93e026984674899d917a81feac80",
+  "head": "7a260773a4c3cd100b7db0697780a6daab964b0a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV paved three-house snowy district and original hospital connection",
+  "phase": "CIV stock Avalanche Field Hospital discovery and healer",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Native city road placement wrote 318 limestone cobbles with the original approaches and recovered its exact 925171-byte journal. Both 65- and 258-position roads walk in both directions after reopening. Chromium entered all three houses with stock movement, stepped onto the authenticated cobble and recovered all four receipts and the exact native save. The original Avalanche Field Hospital now fits a fourth separate signed parcel at [2794,11,3425] and joins over 14 natural positions. Native reopening checks 335 standings, three door pairs, all five room routes, eight fixtures and 864 deepstone cells. The 1131373-byte hospital extension repaired its exact journal and retained both roads.",
-  "blocker": "This signed district currently has four provisional placements against the 20-building city threshold. Production approval and physical iPhone qualification remain open.",
-  "remaining": "Qualify the original hospital's stock arrival and interaction under its typed extension receipt. Complete natural city composition, ordinary generation, production eligibility, physical iPhone and final release. The public Home Screen release is unchanged.",
-  "next": "Use the original hospital's exact signed south entrance and typed extension receipt for grounded stock map discovery. Continue existing CIV institutional gameplay through canonical owners and expand the snow city or another independent Alpha gate.",
+  "done": "Candidate v329 authenticates the original Avalanche Field Hospital through its exact extension receipt and displays it on the exploration map after grounded stock entry. Chromium selected the map marker and drew the healer staffing treatment. The native controller walked the nine-position course between the original waiting area and treatment room both ways. Save and cold reopen retained the exact map marker, healer position, intent and registration, native district save and all five typed receipts. The Foundry strict parser found no findings in the exact hospital module.",
+  "blocker": "The Rimeglass standalone prototype preserved 400 standing positions and six door pairs, but 4718 poses near the current district found no complete eligible rectangle. All refused on natural bearing or reserved construction before native entrance checks. A terrain screen for its exact wider footprint is the efficient next action.",
+  "remaining": "Continue the authored hospital's canonical treatment interaction and qualify large houses for a complete snow city. Continue ordinary world generation, source approvals, physical iPhone review and final release. The public Home Screen still launches the existing release.",
+  "next": "Screen a bounded strip along the paved snow district for the original Rimeglass footprint, or advance the hospital's canonical treatment integration without creating another health owner. Continue the other mandatory Alpha gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native three-house road owner, 318 limestone cobbles, preserved parcel reservations and original sidecars",
-    "Both road paths bidirectional and exact interrupted road repair",
-    "Chromium stock entry into all houses, ordinary movement onto paving, Save and four exact typed receipts",
-    "Original Avalanche Field Hospital source and native materials, five room routes, 14-position street connection and exact journal",
+    "Native exact original hospital workday, foreign receipt and outside marker refused",
+    "Chromium stock south doorway, map selection, grounded treatment staff, native Save and cold replay of all five receipts",
+    "Foundry strict check of the exact hospital module",
+    "16 focused app update and atomic cache tests with 771 source-pinned assets",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-snow-house-road.mjs",
-    "tools/civilization/audit-snow-district-infirmary.mjs",
+    "src/civilization/avalanche-hospital.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v328-snow-house-road-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v328-snow-house-road-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v328-snow-district-infirmary-native.json",
+    "tools/civilization/audit-avalanche-hospital-workday.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v329-avalanche-hospital-workday-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Rebuild the three house stages through milestones 528 and 529",
-    "Run audit-snow-house-road.mjs PINNED_BUILDER WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=PAVED_STAGE",
-    "Run audit-snow-district-infirmary.mjs PINNED_BUILDER PAVED_STAGE WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=HOSPITAL_STAGE",
-    "Candidate release 20261204-athenaeum-librarian-rc1"
+    "Rebuild the exact linked hospital stage using milestone 530",
+    "Run the paved snow district browser replay with --avalanche-hospital=HOSPITAL_STAGE",
+    "Run audit-avalanche-hospital-workday.mjs PINNED_BUILDER HOSPITAL_STAGE",
+    "Candidate release 20261204-avalanche-field-hospital-rc1"
   ]
 }
