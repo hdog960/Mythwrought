@@ -1,8 +1,9 @@
 // Serve the current candidate and the exact preceding app in one installation.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
-import {resolve,extname,sep} from 'node:path';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {resolve,extname,join,sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR} from '../src/environment-ground.mjs';
@@ -55,10 +56,12 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
-const browser=webkitUpgrade?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
+const browser=webkitUpgrade?null:await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-const context=await browser.newContext({viewport:{width:956,height:440},isMobile:true,hasTouch:true});
-const page=await context.newPage(),errors=[];
+const screen={viewport:{width:956,height:440},isMobile:true,hasTouch:true};
+const webkitProfile=webkitUpgrade?await mkdtemp(join(tmpdir(),'mythwrought-installed-webkit-')):null;
+const context=webkitProfile?await webkit.launchPersistentContext(webkitProfile,screen):await browser.newContext(screen);
+const page=context.pages()[0]??await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('dialog',dialog=>dialog.accept());
 const state=()=>page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
@@ -199,7 +202,9 @@ try{
 
   assert.deepEqual(errors,[]);
   if(upgradeOnly){
-    console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:browser.version(),
+    const version=(browser??context.browser())?.version()??await page.evaluate(()=>navigator.userAgent);
+    console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:version,
+      ...(webkitProfile?{persistentWebKitProfile:true}:{}),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
       incompleteCandidateRefused:true,previousColdOfflineBoot:true,updatedColdOfflineBoot:true,
       historicalBytesPreserved:true}));
@@ -216,7 +221,9 @@ try{
   }catch{}
   throw error;
 }finally{
-  await browser.close();
+  if(browser)await browser.close();
+  else await context.close();
+  if(webkitProfile)await rm(webkitProfile,{recursive:true,force:true});
   await new Promise(r=>server.close(r));
 }
 

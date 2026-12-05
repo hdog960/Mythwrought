@@ -188,7 +188,14 @@ function walkHouse(loaded, { overlay, plan, approach, at, playerAt }, doorCrossi
   const exterior = overlay.doors.find(door => door.from === 'outside');
   const { at: entrance, facing } = plan.entrances[0];
   const cross = facing === 'east' || facing === 'west' ? 2 : 0;
-  const walking = walkExterior(loaded, approach, entrance, center(exterior)[cross]);
+  if (!exterior) {
+    const opening = overlay.original.portals.find(portal => portal.from === 'outside' && portal.passable);
+    assert.ok(opening, 'Expected an original open exterior portal');
+    assert.deepEqual(at(opening.at), entrance);
+    assert.ok(!overlay.original.placements.some(cell => cell.role === 'door' &&
+      cell.mount?.[0] === opening.at[0] && cell.mount[1] === opening.at[2]), 'Expected the original exterior door');
+  }
+  const walking = walkExterior(loaded, approach, entrance, exterior ? center(exterior)[cross] : entrance[cross] + .5);
   for (const door of overlay.doors) {
     const cells = door.cells.map(at);
     for (const position of cells) {
@@ -1059,8 +1066,7 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
   const firstHouse = predecessorHouse && previousStage?.plots.length === 1 && !previousStage.road &&
     previousStage.plots[0].canonicalId === predecessorHouse.plan.canonicalId &&
     matchesVillagePlacementPlans(sourceFixture.record, { ...identity, seed, site: site.id }, [predecessorHouse.plan]);
-  const cityStreet = extension === 'city-service' && site.classification === 'city' && previousStage?.road;
-  assert.ok(firstHouse || cityStreet || previousStage?.extension ||
+  assert.ok(firstHouse || previousStage?.road || previousStage?.extension ||
     (previousStage?.service && previousStage.service === sourceFixture.blueprint?.id),
     'Invalid verified predecessor stage');
   const { staged: original, plots: previousPlots, generator } = previousStage;
@@ -1135,7 +1141,8 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
       if (captureStage) {
         const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
           ...(row.approachFill?.length ? { approachFill: row.approachFill } : {}),
-          door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
+          ...(row.overlay.doors.length ? { door: row.at(row.overlay.doors[0].cells[0]) } :
+            { entrance: row.plan.entrances[0].at }) } : { blueprint: row.blueprint,
           candidate: row.candidate, door: row.doorCells[0] });
         const neighborhood = placed.filter(row => row.overlay).map(({ plan, approach, links }) => ({
           plan, approaches: [approach], routes: links.map(({ route }) => route),
