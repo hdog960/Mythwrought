@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "51bfb40aa00ee255382ad6414ca65a22cb2f5c08",
+  "head": "0df753df9edffd6bb3932e63090b6ca572e41d82",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,37 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV original signed Snow institutions and first taproom",
+  "phase": "CIV northern Avalanche service and four connected original Snow buildings",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Original large bathhouse and Avalanche Field Hospital occupy native seed 19777 city plots with their exact inherited source versions. Their north entrances retain 1,111 authored standing positions and connect over 68 native positions with 66 cobbles. Chromium entered both stock north portals, walked a cobble, repaired the road journal, and cold reopened the exact save and both typed receipts. Native Hearthspruce Lantern Taproom adds 588 positions, nine paired doors and a 118-position trail to those cobbles. Both routes pass both directions and the exact extension journal recovers. Candidate remains v330.",
-  "blocker": "The inherited catalog still refuses production settlement admission for these exact source versions. The two-building v330 browser proof is an isolated city district.",
-  "remaining": "Qualify the remaining Snow city minimum and other mandatory Alpha gates. The new tavern still needs stock-browser entry. The original second-site hospital can share the verified ward and health service after its primary receipt is authenticated. Production admission, Home Screen deployment and physical device qualification remain open.",
-  "next": "Generalize the authenticated Avalanche workday and treatment to the exact northern cohort receipt and use the original taproom extension for the next stock browser proof.",
+  "done": "Candidate v331 authenticates the exact primary 19777 hospital receipt, preserving the earlier −743 workday byte for byte. Native verification walked the nine-position northern workday both ways and checked the grounded ward. Chromium crossed the original bathhouse, hospital and Hearthspruce entrances, saw the north hospital on the map, observed canonical aid, and restored the exact healer workday, world save and three receipts. Native Meltglass Longhall Inn adds 619 original standing positions, nine paired doors and a 150-position connection. Two further native branches add 264 cobbles and preserve all three paths and four original placements.",
+  "blocker": "The exact originals have scoped native evidence. Inherited production admission is still pending and the signed city is below its minimum roster.",
+  "remaining": "Confirm stock Chromium travel through Meltglass and its two new extensions, continue the original 20–30-building Snow city requirement, and finish the other mandatory Alpha acceptance, production admission, release and physical iPhone gates.",
+  "next": "Qualify the Meltglass and paved-route stock replay, then connect the exact signed Snow butcher and remaining source institutions where the existing terrain and road network permit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Two exact native institutions, 68-position bidirectional paved route and complete sidecars",
-    "Focused Chromium both entrances, one cobble step, exact cold stock save and typed receipt replays",
-    "Native Hearthspruce exact 1,078,767-byte interrupted stage and both controller routes",
+    "Northern and old southern native workday proof, southern evidence byte-exact",
+    "Chromium stock three entrances, aid availability, exact cold workday and three receipts",
+    "Native original Meltglass interrupted stage",
+    "Native 264 new cobbles and all retained roads both directions",
+    "16 focused update and atomic cache tests with 774 pinned assets",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-signed-snow-institutions.mjs",
-    "tools/civilization/audit-signed-snow-tavern.mjs",
+    "src/civilization/avalanche-hospital.mjs",
+    "src/civilization/game-host-fixture.mjs",
     "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-avalanche-hospital-workday.mjs",
+    "tools/civilization/audit-signed-snow-tavern.mjs",
+    "tools/civilization/audit-signed-snow-streets.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-institutions-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-institutions-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-tavern-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-northern-avalanche-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-streets-native.json"
   ],
   "recovery": [
-    "Run audit-signed-snow-institutions.mjs PINNED_BUILDER --stage=PATH",
-    "Run browser --surveyed-settlement=PATH --placement-identities",
-    "Run audit-signed-snow-tavern.mjs PINNED_BUILDER DISTRICT_STAGE --stage=PATH",
-    "Exact tavern stage 506306d7086d3685dd5c20caaf1a4f9236ad34670ad8310e8de680e1a3ca3420"
+    "Run the signed institutions browser with --signed-snow-tavern=TAVERN_STAGE",
+    "Run audit-signed-snow-tavern.mjs PINNED_BUILDER DISTRICT_STAGE --after-tavern=TAVERN_STAGE --stage=PATH",
+    "Run audit-signed-snow-streets.mjs INN_STAGE --stage=PATH",
+    "Candidate 20261204-northern-avalanche-hospital-rc1"
   ]
 }
