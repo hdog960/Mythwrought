@@ -1,21 +1,41 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, open, writeFile } from 'node:fs/promises';
+import { mkdir, open, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, producerPath, producerExport, directory, ...extra] = process.argv.slice(2);
-assert.ok(builder && producerPath && producerExport && directory && !extra.length &&
-  /^src\/building-pool\/[a-z0-9-]+\/[a-z0-9-]+\.mjs$/.test(producerPath),
-  'Pass detached Builder checkout, producer path, export name and a fresh output directory');
+const [builder, producerPath, producerExport, producerDirectory, ...extra] = process.argv.slice(2);
+const cohortPath = producerPath?.startsWith('--cohort=') ? producerPath.slice('--cohort='.length) : null;
+const directory = cohortPath ? producerExport : producerDirectory;
+assert.ok(builder && directory && !extra.length && (cohortPath ? !producerDirectory :
+  producerExport && /^src\/building-pool\/[a-z0-9-]+\/[a-z0-9-]+\.mjs$/.test(producerPath)),
+  'Pass detached Builder, then a producer path, export and fresh output directory, or --cohort=REPORT and fresh output directory.');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
-const { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, eager } = await openPinnedBuilderSources(builder);
-const effective = eager.filter(source => source.sourcePath === producerPath && source.sourceExport === producerExport)
-  .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'));
-assert.ok(effective.length, 'The effective catalog has no such eager producer');
-const producerBlob = git('rev-parse', builderHead + ':' + producerPath);
-assert.ok(effective.every(source => source.sourceBlob === producerBlob));
+const { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager } =
+  await openPinnedBuilderSources(builder);
+const cohortBytes = cohortPath ? await readFile(cohortPath) : null;
+const cohort = cohortBytes ? JSON.parse(cohortBytes) : null;
+let effective;
+if (cohort) {
+  assert.equal(cohort.builderHead, builderHead);
+  assert.ok(Array.isArray(cohort.selection) && cohort.selection.length >= 1 && cohort.selection.length <= 30);
+  assert.equal(new Set(cohort.selection.map(row => row.canonicalId)).size, cohort.selection.length);
+  effective = cohort.selection.map(({ canonicalId, sourceVersion }) => {
+    const source = sources.get(canonicalId);
+    assert.ok(source && source.version === sourceVersion, 'Pinned cohort source changed for ' + canonicalId);
+    return source;
+  });
+} else {
+  effective = eager.filter(source => source.sourcePath === producerPath && source.sourceExport === producerExport);
+}
+effective.sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'));
+assert.ok(effective.length, 'The effective catalog has no such geometry source');
+const sourceBlobs = new Map();
+for (const { sourcePath, sourceBlob } of effective) {
+  if (!sourceBlobs.has(sourcePath)) sourceBlobs.set(sourcePath, git('rev-parse', builderHead + ':' + sourcePath));
+  assert.equal(sourceBlob, sourceBlobs.get(sourcePath));
+}
 
 await mkdir(directory);
 const originals = new Map(), records = [];
@@ -95,10 +115,12 @@ await assert.rejects(unreadable(() => Buffer.concat([wrongBytes, Buffer.from([0]
 
 const manifestBytes = JSON.stringify(manifest) + '\n';
 await writeFile(join(directory, 'manifest.json'), manifestBytes, { flag: 'wx' });
-console.log(JSON.stringify({ ...manifest, producerPath, producerExport, manifestSha256: sha256(manifestBytes),
+console.log(JSON.stringify({ ...manifest,
+  ...(cohort ? { cohortSha256: sha256(cohortBytes), cohortSite: cohort.scope?.site } : { producerPath, producerExport }),
+  manifestSha256: sha256(manifestBytes),
   catalogIdentities: bounded.query().length, independentlyVerifiedVersions: reads.length,
   eagerVersions: eager.length, eagerProducerGroups: new Set(eager.map(source => source.sourcePath + ':' + source.sourceExport)).size,
   totalGeometryBytes: records.reduce((total, row) => total + row.bytes, 0),
   largestReadBytes: Math.max(...records.map(row => row.bytes)), metadataReadWithoutGeometry: true,
   duplicateDispatchesOnce: true, concurrentBoundChecked: Boolean(third), staleCorruptOversizeRefused: true,
-  productionAdmissions: bounded.query({ settlement: 'village' }).length }, null, 2));
+  productionAdmissions: bounded.query().filter(entry => entry.settlements.length).length }, null, 2));

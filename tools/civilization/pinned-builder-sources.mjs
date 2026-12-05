@@ -33,5 +33,5 @@ export async function openPinnedBuilderSources(builder) {
   assert.equal(sources.size, 3030);
   assert.equal(inherited.query().length, sources.size);
   const eager = [...sources.values()].filter(source => source.sourceSelection === 'array' || source.sourceSelection === 'object');
-  return { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, eager };
+  return { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager };
 }
