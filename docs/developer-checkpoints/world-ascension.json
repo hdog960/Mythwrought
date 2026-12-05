@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "7a260773a4c3cd100b7db0697780a6daab964b0a",
+  "head": "bb39fab32c1f209a786da593498ac42d471c5edd",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock Avalanche Field Hospital discovery and healer",
+  "phase": "CIV first large connected snow residence",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v329 authenticates the original Avalanche Field Hospital through its exact extension receipt and displays it on the exploration map after grounded stock entry. Chromium selected the map marker and drew the healer staffing treatment. The native controller walked the nine-position course between the original waiting area and treatment room both ways. Save and cold reopen retained the exact map marker, healer position, intent and registration, native district save and all five typed receipts. The Foundry strict parser found no findings in the exact hospital module.",
-  "blocker": "The Rimeglass standalone prototype preserved 400 standing positions and six door pairs, but 4718 poses near the current district found no complete eligible rectangle. All refused on natural bearing or reserved construction before native entrance checks. A terrain screen for its exact wider footprint is the efficient next action.",
-  "remaining": "Continue the authored hospital's canonical treatment interaction and qualify large houses for a complete snow city. Continue ordinary world generation, source approvals, physical iPhone review and final release. The public Home Screen still launches the existing release.",
-  "next": "Screen a bounded strip along the paved snow district for the original Rimeglass footprint, or advance the hospital's canonical treatment integration without creating another health owner. Continue the other mandatory Alpha gates.",
+  "done": "Rimeglass Wintercourt Manor faces south at [2799,10,3781] on signed seed −743. The proposal uses 628 timber roof cells at original coordinates, moves one fixture onto authored timber backing and selects scholar-oak-stack. The original roof's observed minimum was 24,564 against the unchanged 12,000-vertex limit. Native checks verified 400 standing positions, six paired doors, the 107-position link to paving and three retained paths both ways. Chromium repaired the exact manor journal, walked the stock entrance, verified its fixture and backing, and restored the exact native save and six receipts. The Foundry verified the entrance image hash and decoded dimensions. Development build remains v329.",
+  "blocker": "The manor's original tile geometry exceeds the unchanged render budget. Five larger original timber-roof sources had no complete original footprint in the 224 by 416 paved corridor. The closed civic fixture uses a different save authority from the relic health owner.",
+  "remaining": "Qualify additional large and medium buildings and streets for the city gate, seek approval for proposed geometry, implement the hospital interaction through the correct health authority, and continue full Alpha release gates and iPhone qualification.",
+  "next": "Extend the paved district along the existing hospital and manor natural routes or qualify another compact large residence. Continue mandatory Alpha gates without treating closed fixture receipts as production admission.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact original hospital workday, foreign receipt and outside marker refused",
-    "Chromium stock south doorway, map selection, grounded treatment staff, native Save and cold replay of all five receipts",
-    "Foundry strict check of the exact hospital module",
-    "16 focused app update and atomic cache tests with 771 source-pinned assets",
+    "Native authoring, bidirectional route and exact interrupted-stage proof",
+    "Focused Chromium stock entrance and exact cold repair and six receipt replays",
+    "The Foundry visual inventory for the single PNG",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/avalanche-hospital.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
+    "tools/civilization/audit-rimeglass-district.mjs",
+    "tools/civilization/proposed-snow-house-repair.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-avalanche-hospital-workday.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v329-avalanche-hospital-workday-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v329-rimeglass-district-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v329-rimeglass-district-browser.json"
   ],
   "recovery": [
-    "Rebuild the exact linked hospital stage using milestone 530",
-    "Run the paved snow district browser replay with --avalanche-hospital=HOSPITAL_STAGE",
-    "Run audit-avalanche-hospital-workday.mjs PINNED_BUILDER HOSPITAL_STAGE",
-    "Candidate release 20261204-avalanche-field-hospital-rc1"
+    "Rebuild milestone 530 paved district and hospital stage from their pinned Builder witnesses",
+    "Run audit-rimeglass-district.mjs PINNED_BUILDER HOSPITAL_STAGE WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=PATH",
+    "Append --rimeglass=RIMEGLASS_STAGE to milestone 531 browser command",
+    "Keep previous v329 release and production Home Screen unchanged"
   ]
 }
