@@ -4,8 +4,8 @@ import { saveFingerprint } from './persistence.mjs';
 export const MAX_TERRAIN_RUN_ROWS = 300000;
 const storagePrefix = 'mythwrought-terrain-runs-v1:';
 const validSeed = seed => Number.isInteger(seed) && seed === (seed | 0);
-const after = (row, previous) => !previous || row[0] > previous[0] || row[0] === previous[0] &&
-  (row[1] > previous[1] || row[1] === previous[1] && row[2] > previous[2]);
+const terrainOrder = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+const after = (row, previous) => !previous || terrainOrder(row, previous) > 0;
 
 export function packTerrainRuns(raw) {
   if (typeof raw !== 'string') return null;
@@ -44,6 +44,66 @@ export function expandTerrainRuns(packed) {
     previous = edits.at(-1);
   }
   return JSON.stringify({ schema: 1, seed: packed.seed, edits });
+}
+
+// The source is already a verified compact canonical primary. Store only
+// changed edit rows and explicit removals, in canonical coordinate order.
+export function packTerrainDelta(reference, target, packedTarget) {
+  if (!packedTarget) return null;
+  const { seed, edits: source } = JSON.parse(reference);
+  if (seed !== packedTarget.seed) return null;
+  const { edits } = JSON.parse(target);
+  const delta = [];
+  let i = 0, j = 0;
+  while (i < source.length || j < edits.length) {
+    const before = source[i], after = edits[j];
+    const order = !before ? 1 : !after ? -1 : terrainOrder(before, after);
+    if (order < 0) {
+      delta.push([before[0], before[1], before[2], -1]);
+      i++;
+    } else if (order > 0) {
+      delta.push(after);
+      j++;
+    } else {
+      if (before[3] !== after[3]) delta.push(after);
+      i++;
+      j++;
+    }
+  }
+  return delta.length <= MAX_TERRAIN_RUN_ROWS ? { delta } : null;
+}
+
+export function expandTerrainDelta(reference, packed) {
+  const { delta } = packed ?? {};
+  if (!Array.isArray(delta) || delta.length > MAX_TERRAIN_RUN_ROWS || Object.keys(packed).length !== 1)
+    throw Error('Invalid terrain delta');
+  let previous;
+  for (const row of delta) {
+    if (!Array.isArray(row) || row.length !== 4 || !row.every(Number.isSafeInteger) || row[3] < -1 || !after(row, previous))
+      throw Error('Invalid terrain delta row');
+    previous = row;
+  }
+  const { seed, edits: source } = JSON.parse(reference);
+  const edits = [];
+  let i = 0, j = 0;
+  while (i < source.length || j < delta.length) {
+    const before = source[i], change = delta[j];
+    const order = !before ? 1 : !change ? -1 : terrainOrder(before, change);
+    if (order < 0) {
+      edits.push(before);
+      i++;
+    } else if (order > 0) {
+      if (change[3] === -1) throw Error('Terrain delta removes a missing edit');
+      edits.push(change);
+      j++;
+    } else {
+      if (change[3] !== -1) edits.push(change);
+      i++;
+      j++;
+    }
+    if (edits.length > MAX_TERRAIN_RUN_ROWS) throw Error('Terrain delta exceeds the native edit limit');
+  }
+  return JSON.stringify({ schema: 1, seed, edits });
 }
 
 function journalHeader(record) {
