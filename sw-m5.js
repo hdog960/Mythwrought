@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-redwash-workday-supply-rc1';
-const ASSET_RELEASE='20261204-redwash-workday-supply-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-surface-button-mushroom-forage-rc1';
+const ASSET_RELEASE='20261204-surface-button-mushroom-forage-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -201,6 +201,8 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/private-temple-affiliation.mjs",
   "./src/age-of-integration/private-temple-landmark.mjs",
   "./src/age-of-integration/private-inventory-ports.mjs",
+  "./src/age-of-integration/private-button-mushroom-foraging.mjs",
+  "./src/age-of-harvest/button-mushroom-sites.mjs",
   "./src/age-of-harvest/item-catalog.mjs",
   "./src/age-of-harvest/starter-recipes.mjs",
   "./src/age-of-artifice/lr/loot.mjs",

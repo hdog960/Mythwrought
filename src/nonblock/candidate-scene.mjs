@@ -181,7 +181,7 @@ function readSidecar(raw,{version,seed,worldId}) {
 }
 
 export function createCandidateScene(seed,worldId,layout,{
-  storage,blockAt,voxelPick,editedAt=()=>false,residentAt=()=>true
+  storage,blockAt,voxelPick,editedAt=()=>false,residentAt=()=>true,ownedRemoval=()=>false
 }) {
   validateLayout(layout);
   const objects = layout.map(placement=>describeCandidateObject(seed,placement));
@@ -204,7 +204,7 @@ export function createCandidateScene(seed,worldId,layout,{
   const distantObjects=new Set();
   let uncertain = false;
   let epoch = 0;
-  const mounted=object=>!removed.has(object.instanceKey)&&residentAt(...object.anchor)&&
+  const mounted=object=>!removed.has(object.instanceKey)&&!ownedRemoval(object.instanceKey)&&residentAt(...object.anchor)&&
     object.supports.every(support=>residentAt(...support))&&canAttach(object,blockAt,editedAt);
   function visible(){return objects.filter(mounted);}
   function pickFrom(origin,direction,max,checkedObjects=null) {

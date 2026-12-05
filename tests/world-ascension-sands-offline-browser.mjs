@@ -31,6 +31,7 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+import { buttonMushroomGeneration, buttonMushroomItem } from '../src/age-of-harvest/button-mushroom-sites.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(import.meta.dirname, '..');
@@ -278,6 +279,7 @@ const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
 const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave');
+const buttonMushroomForage = process.argv.includes('--button-mushroom-forage');
 const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway') || aetherwildsConclave;
 const aetherwildsRelic = aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
   process.argv.includes('--aetherwilds-relic');
@@ -293,7 +295,7 @@ const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
   brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus || worldscar || nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway;
-const basinSeed = aetherwildsSecondSigned || aetherwildsSignedRosebell || forgottenDepthsSecondWorld ? -743 : aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+const basinSeed = buttonMushroomForage ? 180 : aetherwildsSecondSigned || aetherwildsSignedRosebell || forgottenDepthsSecondWorld ? -743 : aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -305,7 +307,8 @@ assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscov
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
   frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery,
   frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary,
-  vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld, middleStair, deepStair, lowestStair, aetherwildsGateway, aetherwildsRelic].filter(Boolean).length <= 1);
+  vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld, middleStair, deepStair, lowestStair, aetherwildsGateway,
+  aetherwildsRelic, buttonMushroomForage].filter(Boolean).length <= 1);
 const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatewayWitness.mounted.cell,
   material: gatewayWitness.mounted.original, walkFrom: [141, -30, 120], approach: [141, -30, 124],
   generator: WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR } :
@@ -379,7 +382,7 @@ const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatew
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = aetherwildsRelic ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
+const activeGenerator = aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
   frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
   frostboundScenery ? WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR :
   landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
@@ -400,7 +403,7 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
 const historical = forgottenDepthsSecondEntrance ? [[180, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
-  aetherwildsRelic ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
+  aetherwildsRelic || buttonMushroomForage ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
   aetherwildsGateway ? [[historicSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
   lowestStair ? [[historicSeed, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, historicEdit]] :
   deepStair ? [[historicSeed, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, historicEdit]] :
@@ -914,6 +917,7 @@ try {
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1') +
     (firstDescentQuest ? '&first-descent-fixture=1' : '') +
+    (buttonMushroomForage ? '&button-mushroom-fixture=1' : '') +
     (forgottenDepthsEntrance || aetherwildsConclave ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
@@ -6126,6 +6130,73 @@ try {
         inventory: JSON.parse(settled.state).inventory, exactColdReplay: true, brokenPedestalDenied: true,
         historicalSaveDigest: digest(originals.get(historicSeed)) }, null, 2));
     }
+  } else if (buttonMushroomForage) {
+    const original = await saved(basinSeed);
+    const sidecar = V8_STORAGE_PREFIX + 'mythwrought:nonblock-stage:v1:' + encodeURIComponent(activeGenerator) + ':' + basinSeed;
+    const sceneryBytes = () => page.evaluate(key => [localStorage.getItem(key), localStorage.getItem(key + ':previous-good')], sidecar);
+    const earlierScenery = await sceneryBytes();
+    const readRaw = () => page.evaluate(async ({ scope, prefix, key }) => {
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      return new Promise((resolve, reject) => {
+        const open = indexedDB.open(prefix + GAMEPLAY_DB);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+          const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+          transaction.oncomplete = () => { db.close(); resolve(request.result ?? null); };
+          transaction.onabort = () => { db.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + basinSeed, activeGenerator, buttonMushroomGeneration]) });
+    const specimens = [
+      { stance: [-12, 8, -21], look: [-9.5, 8.2355, -20.5], key: 'nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3' },
+      { stance: [31, 7, -27], look: [29.5, 7.2355, -26.5], key: 'nb1:scene48%3Abutton-mushroom:180:29,7,-27:3' },
+    ];
+    const aimSpecimen = async (specimen, visible) => {
+      await page.evaluate(({ stance, look }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...stance);
+        game.aimAtStagedPoint(...look);
+      }, specimen);
+      await page.waitForFunction(({ specimen, visible }) => {
+        const { dataset } = document.querySelector('#scene');
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Number(dataset.loadedChunks) === 25 && Number(dataset.pendingChunks) === 0 &&
+          dataset.nonblockSaveState === 'ready' && (dataset.nonblockTarget === specimen.key) === visible;
+      }, { specimen, visible }, { timeout: 60000 });
+    };
+    startPhase('cancel native Button Mushroom work by turning away');
+    await aimSpecimen(specimens[0], true);
+    const before = await readRaw();
+    assert.equal(JSON.parse(before).revision, 0);
+    await page.locator('#dig').tap();
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, .5));
+    await regionalFeedback('Gathering stopped');
+    assert.equal(await readRaw(), before);
+    startPhase('collect two naturally streamed Button Mushrooms with stock touch Mine');
+    for (const [index, specimen] of specimens.entries()) {
+      await aimSpecimen(specimen, true);
+      await page.locator('#dig').tap();
+      await regionalFeedback('Button Mushroom collected · ' + (index + 1));
+      await aimSpecimen(specimen, false);
+    }
+    const raw = await readRaw(), aggregate = JSON.parse(raw);
+    assert.equal(aggregate.revision, 2);
+    const { inventory } = JSON.parse(aggregate.state);
+    assert.deepEqual(inventory.stock, { [buttonMushroomItem]: 2 });
+    assert.deepEqual(aggregate.receipts.map(row => JSON.parse(row.outcome)), specimens.map(({ key }) =>
+      ({ kind: 'harvest-collected', sourceId: key, itemId: buttonMushroomItem, quantity: 1 })));
+    startPhase('offline cold reopen preserves both receipts and depleted scenery');
+    await reload(basinSeed, activeGenerator);
+    for (const specimen of specimens) await aimSpecimen(specimen, false);
+    assert.equal(await readRaw(), raw);
+    assert.deepEqual(await sceneryBytes(), earlierScenery);
+    assert.deepEqual(await saved(basinSeed), original);
+    await historicalReplay(historical[0]);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      generator: activeGenerator, seed: basinSeed, specimens, inventory, receipts: aggregate.receipts,
+      interruptedGatherUnchanged: true, exactColdDepletion: true, legacySceneryAndWorldUnchanged: true }, null, 2));
   } else if (sceneryRemoval) {
     const original = await saved(basinSeed);
     const targets = frostboundRoster ? [

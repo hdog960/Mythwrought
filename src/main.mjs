@@ -6,6 +6,7 @@ import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
 import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
+import {buttonMushroomScene,buttonMushroomSites} from './age-of-harvest/button-mushroom-sites.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
@@ -212,6 +213,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let gameplayRecorder=null;
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
+  const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
+    new URLSearchParams(location.search).has('button-mushroom-fixture');
+  let buttonForage=null,buttonForageWorld=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
   function loadWorld(seed){
@@ -293,6 +297,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             return block!==BLOCK.AIR&&block!==76;
           },
           editedAt:(x,y,z)=>world.edits.has([x,y,z].join(','))||Boolean(streamed&&placed(x,y,z)),
+          ...(buttonForageEnabled?{ownedRemoval:key=>{
+            if(!buttonMushroomSites(world)?.some(site=>site.instanceKey===key))return false;
+            return buttonForageWorld!==world||!buttonForage||buttonForage.isDepleted(key);
+          }}:{}),
           voxelPick:(origin,direction,maxDistance)=>{
             const voxel=raycast(world,origin,direction,maxDistance);
             const furniture=pack5Builder?.layer.raycast(origin,direction,maxDistance);
@@ -1195,6 +1203,32 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     cancelAllPointers();help.classList.remove('mw-inventory-paused');help.hidden=true;
     canvas.focus({preventScroll:true});
   };
+  function updateButtonForaging(){
+    if(!buttonForageEnabled)return;
+    const sites=buttonMushroomSites(world);
+    const next=sites&&!storageReadOnly&&mobWriter?.isCurrent()===true?world:null;
+    if(buttonForageWorld!==next){
+      buttonForage?.dispose();buttonForage=null;buttonForageWorld=next;
+      if(!next)return;
+      const isCurrent=()=>world===next&&buttonForageWorld===next&&!storageReadOnly&&mobWriter?.isCurrent()===true;
+      void import('./age-of-integration/private-button-mushroom-foraging.mjs').then(async ({openButtonMushroomForaging})=>{
+        if(!isCurrent())return;
+        const owner=await openButtonMushroomForaging({indexedDB:databaseFactory,world:next,sites,isCurrent,
+          readRevision:createMobSourceRevision(next),readHit:()=>
+            isCurrent()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
+              !exploration.isOpen()&&player.onGround&&mobSession?.status().health>0&&nonblockBuffer?
+              stagedScene()?.pick(eye(),facing()):null});
+        if(!isCurrent()){owner.dispose();return;}
+        buttonForage=owner;
+      }).catch(()=>{if(isCurrent())message('Foraging records unavailable');});
+    }
+    const owner=buttonForage;
+    if(!owner?.working())return;
+    void owner.advance(Math.floor(performance.now())).then(result=>{
+      if(result&&buttonForage===owner)
+        message(result.ok?'Button Mushroom collected · '+result.count:'Gathering stopped');
+    }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
+  }
   let redwashCommerceView=null;
   if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
      new URLSearchParams(location.search).has('redwash-commerce-ui-fixture')){
@@ -2904,6 +2938,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const origin=eye(), direction=facing();
       const hit=scene?.pick(origin,direction);
       if(hit){
+        if(buttonForageEnabled&&hit.sceneId===buttonMushroomScene&&
+           buttonMushroomSites(world)?.some(site=>site.instanceKey===hit.instanceKey)){
+          if(buttonForage?.start(hit,Math.floor(performance.now())))message('Gathering Button Mushroom…');
+          return;
+        }
         const removed=scene.breakHit(hit,origin,direction);
         if(removed)markMobSourceMutation(world);
         if(removed)clearCreativeHistory();
@@ -3281,6 +3320,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
       frame++;if(help.hidden&&!exploration.isOpen())move(dt);
+      updateButtonForaging();
       updateFirstDescent(now);
       if(mountForgottenDepths)updateDungeonDiscovery(now);
       // Map owns its independent bounded paint, survey and save clocks.
