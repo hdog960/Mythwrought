@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "89d3d821605bf7bdfb390659777a795cc8812b60",
+  "head": "2237bcde2e741904d90acd3608d018bfc1fbb27d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Snow connected street closed game",
+  "phase": "CIV Frostmug workday, map and Foundry-assisted source verification",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium verified the v313 Snow road after the Rimepine and Frostmug placements. Stock controls moved both ways on the original cobble surface. Stock Save and cold reopen preserved all 127 cobbles, six approach support blocks, 324 roof blocks, 19 fixtures, exact Pack 2 and Pack 3 owner bytes and all three receipts. Zero WebGL errors.",
-  "blocker": "The two-building Snow district does not meet the complete village gate. Physical iPhone qualification and creator release approval remain open.",
-  "remaining": "Connect the original Snow tavern to the canonical workplace and grounded map discovery owners, then resume the wider original settlement and Alpha gates.",
-  "next": "Use only the authenticated Frostmug receipt and original taproom spaces to qualify a grounded innkeeper workday and tavern visit in the same bounded Snow village. Reuse the existing workplace, map and strict save owners.",
+  "done": "v314 binds Frostmug to its exact typed placement receipt, original taproom and wood threshold. Chromium drew the grounded innkeeper at the counter and reopened the exact saved shift and map pin after stock Save. A forged origin was refused and all three original settlement receipts replayed. The optional Foundry parser verified 2,077 relative imports from 747 modules against the 768-asset offline manifest.",
+  "blocker": "Physical iPhone qualification, creator production decision and week-long Alpha playtest remain open. Nearby original stable poses are excluded by terrain, reservations or the unchanged Pack 3 cap.",
+  "remaining": "Confirm the exact v314 package on a staged upgrade from installed production, then advance independent Alpha implementation gates. Snow still needs a complete original village cohort.",
+  "next": "Run the existing production-to-candidate installed WebKit upgrade once for v314. Preserve the original save and offline fallback. Continue a bounded original Snow catalog addition or another unblocked Alpha integration after that evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium road recovery, both native entrances, stock movement and Save, exact cold physical owners and three receipt retries",
-    "git diff --check"
+    "Native original taproom floor and all eight course positions both directions",
+    "Closed Chromium exact typed receipt, real doorway map discovery, rendered grounded counter shift and cold retention",
+    "16 cache/update tests, 768 declared byte hashes and 2,077 Foundry AST import edges. Missing dynamic module negative probe returned failure."
   ],
   "files": [
+    "src/civilization/frostmug-citizen.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v313-snow-village-road-browser.json"
+    "tools/devkit/audit-offline-source-imports.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v314-frostmug-workday-browser.json"
   ],
   "recovery": [
-    "Run the original audit with cottage, tavern and road stage output paths, then tests/civ-closed-game-browser.mjs --snow-road=PATH",
-    "Local bundle /tmp/mythwrought-v313-snow-road.stage.json"
+    "Native bundle /tmp/mythwrought-v313-snow-road.stage.json, regenerate using the documented Snow cottage, tavern, road audit CLI",
+    "Browser node tests/civ-closed-game-browser.mjs --snow-road=PATH --snow-innkeeper",
+    "Optional parser from Foundry v1.0.0 dabb244a580ad1bd19aa724534d73756734b8663"
   ]
 }
