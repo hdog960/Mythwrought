@@ -2,7 +2,7 @@ import { openGameplayTransactions } from '../age-of-integration/gameplay-transac
 import { privateCivilizationActor as actorId, privateHandcraftRecipe } from '../age-of-integration/private-inventory-ports.mjs';
 import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
-import { isWorldAscensionGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
+import { isWorldAscensionGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, prefixedDatabaseFactory, prefixedStorage, V8_ACTIVE_KEY } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
@@ -182,6 +182,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             ...scope, generation: 'civ-host-fixture-redwash-commerce',
           }, terms, readCounter, verifyLease: saves.isCurrent, readSupplyCycle: citizen?.readCompletedCycles });
         };
+      }
+      if (slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) {
+        const { openSunshaleAttendant, sunshaleAttendantReference } = await import('./sunshale-citizen.mjs');
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, sunshaleAttendantReference);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          const attendant = await openSunshaleAttendant({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          if (attendant) citizens.push(attendant);
+        }
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
       let readDoorMate = null;

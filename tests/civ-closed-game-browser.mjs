@@ -317,6 +317,8 @@ if (desertTownTheater) {
 const desertTownTemplePath = process.argv.find(arg => arg.startsWith('--desert-town-temple='))?.slice('--desert-town-temple='.length);
 assert.ok(!desertTownTemplePath || desertTownTheater, 'The Temple requires the seven-building seed-19 town');
 const desertTownTemple = desertTownTemplePath ? JSON.parse(await readFile(desertTownTemplePath, 'utf8')) : null;
+const sunshaleAttendant = process.argv.includes('--sunshale-attendant');
+assert.ok(!sunshaleAttendant || desertTownTemple, 'Sunshale staffing requires the original settled temple');
 const desertTownTempleEvidence = desertTownTemple ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-temple-native.json'), 'utf8')) : null;
 if (desertTownTemple) {
@@ -342,6 +344,7 @@ async function readDesertTownHearth(name, predecessor) {
   return { fixture, evidence };
 }
 const desertTownTavern = await readDesertTownHearth('tavern', desertTownTemple);
+assert.ok(!sunshaleAttendant || !desertTownTavern, 'End the focused Sunshale run at the temple');
 const desertTownStable = await readDesertTownHearth('stable', desertTownTavern?.fixture);
 const desertTownWest = await readDesertTownHearth('west-residence', desertTownStable?.fixture);
 const desertTownEast = await readDesertTownHearth('east-residence', desertTownWest?.fixture);
@@ -805,7 +808,8 @@ try {
         const { source, claim } = villagePlacementReceiptRoute(evidence);
         const request = { ...placement, source, attemptId: claim, expectedRevision: original.revision, evidence };
         window.extension = { recovered, request, history, options, openOwner, originalState: original.state,
-          record, retainPlacement: extension === 'town-commerce-hall' || currentAlphaCity,
+          record, retainPlacement: extension === 'town-commerce-hall' ||
+            extension === 'desert-town-fourth-service' || currentAlphaCity,
           verifyTypedRetry: extension === 'town-commerce-hall' || currentAlphaCity && extension === 'city-theater' };
         return { digest, stageBytes: bytes.length, extension, doors: builds.map(build => build.door), access };
       },
@@ -1356,6 +1360,44 @@ try {
       ...(finalizedRetry ? { finalizedRetry } : {}) } };
   }
 
+  async function verifySunshaleWorkday(page) {
+    const { sunshaleAttendantCourse } = await import('../src/civilization/sunshale-citizen.mjs');
+    const standing = sunshaleAttendantCourse.at(-1).map(Math.floor);
+    const approach = active => active.evaluate(point => window.__mythwroughtTest.teleportCave(...point), standing);
+    await approach(page);
+    const serving = await page.waitForFunction(() => {
+      const game = window.__mythwroughtTest, attendant = game.sunshaleAttendant?.();
+      if (attendant?.intent !== 'attend-lamp-court' || !attendant.actor?.grounded) return null;
+      const vision = game.mobAcceptanceSnapshot(attendant.actor.id);
+      return vision.tracked && vision.drawn ? { attendant, glError: vision.glError, contextLost: vision.contextLost } : null;
+    }, undefined, { timeout: 75000 }).then(handle => handle.jsonValue());
+    assert.equal(serving.attendant.id, 'citizen:sunshale:19:attendant');
+    assert.equal(serving.attendant.placementRevision, 8);
+    assert.equal(serving.attendant.registrationRevision, 1);
+    assert.equal(serving.glError, 0);
+    assert.equal(serving.contextLost, false);
+
+    await page.locator('#menu').tap();
+    const saved = await page.evaluate(() => window.__mythwroughtTest.sunshaleAttendant());
+    assert.equal(saved.intent, 'attend-lamp-court');
+    await page.locator('#advancedMenu summary').tap();
+    await page.locator('#save').tap();
+    assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    await approach(reopened);
+    const restored = await reopened.waitForFunction(() => {
+      const attendant = window.__mythwroughtTest.sunshaleAttendant?.();
+      return attendant?.restored && attendant.actor?.grounded ? attendant : null;
+    }, undefined, { timeout: 30000 }).then(handle => handle.jsonValue());
+    assert.equal(restored.id, saved.id);
+    assert.equal(restored.intent, saved.intent);
+    assert.deepEqual(restored.actor.position, saved.actor.position);
+    assert.equal(restored.registrationRevision, saved.registrationRevision);
+    return { reopened, workday: { serving, saved, restored, exactColdShift: true } };
+  }
+
   async function captureTownService(page, fixture, service) {
     await page.evaluate(async () => {
       const game = window.__mythwroughtTest;
@@ -1784,7 +1826,14 @@ try {
       return { ...result, entrances: entrances.map(({ at }) => at), coldNativeAccess: true };
     }
     if (desertTownTheater) theaterAccess = await enterTownService(desertTownTheater, desertTownTheaterEvidence, townServiceResults[0]);
-    if (desertTownTemple) templeAccess = await enterTownService(desertTownTemple, desertTownTempleEvidence, townServiceResults[1]);
+    if (desertTownTemple) {
+      templeAccess = await enterTownService(desertTownTemple, desertTownTempleEvidence, townServiceResults[1]);
+      if (sunshaleAttendant) {
+        const workday = await verifySunshaleWorkday(reopened);
+        reopened = workday.reopened;
+        templeAccess.workday = workday.workday;
+      }
+    }
     if (desertTownTavern) tavernAccess = await enterTownService(desertTownTavern.fixture, desertTownTavern.evidence, townServiceResults[2]);
     if (desertTownStable) stableAccess = await enterTownService(desertTownStable.fixture, desertTownStable.evidence, townServiceResults[3]);
     if (desertTownWest) westAccess = await enterTownService(desertTownWest.fixture, desertTownWest.evidence, townServiceResults[4]);

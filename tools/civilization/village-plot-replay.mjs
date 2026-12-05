@@ -287,7 +287,7 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
     occluder, unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
-function inspectSavedVillage(extensionFixture, inspect) {
+export function inspectSavedVillage(extensionFixture, inspect) {
   const scope = villagePlacementStageScope(extensionFixture.record);
   const { stage } = openVillagePlacementStage(extensionFixture.record, scope);
   assert.ok(stage?.extension, 'Invalid settlement extension');
