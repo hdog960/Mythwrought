@@ -9,13 +9,20 @@ import { BLOCK, collides, worldKey } from '../../src/voxel.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 
 const useFurnishing = process.argv.includes('--furnished');
-const candidate = candidateForRegion(180, -1, 0);
+const secondSeed = process.argv.includes('--seed=-743');
+const site = secondSeed ? {
+  seed: -743, region: [-1,-1], connection: [-111,-149,375], socket: [-67,-149,375],
+  approach: [[-112,-149,375]], revision: 'fd-v41-relocated-candidate-r2',
+} : {
+  seed: 180, region: [-1,0], connection: [390,-121,124], socket: [434,-121,124],
+  approach: [[389,-121,123], [389,-121,124]], revision: 'fd-v41-relocated-candidate-r1',
+};
+const { seed, region, connection, socket, approach, revision } = site;
+const candidate = candidateForRegion(seed, ...region);
 const graph = buildGraph(candidate);
 const original = buildDungeonGeometry(candidate, graph);
-const source = new Pack2LiveWorld(new FourRegionWorld(180, fourRegionProfile(180, generator)));
+const source = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = JSON.stringify(source.save());
-const connection = [390, -121, 124];
-const socket = [434, -121, 124];
 const offset = socket.map((value, axis) => value - original.entrySocket.cell[axis]);
 const [dx, dy, dz] = offset;
 const { minX, minY, minZ, maxX, maxY, maxZ } = candidate.bounds;
@@ -76,7 +83,7 @@ const terrain = {
 
 const entrance = geometry.rooms.find(room => room.id === graph.entrance);
 const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
-const stations = [[389, -121, 123], [389, -121, 124], connection, [433, -121, 124],
+const stations = [...approach, connection, [socketX - 1, level, row],
   [entrance.x, entrance.y + 1, entrance.z], [hub.x, hub.y + 1, hub.z]];
 for (const [x, feet, z] of stations) {
   assert.equal(collides(terrain, x + .5, feet, z + .5), false);
@@ -106,7 +113,7 @@ const inbound = walk(stations.toReversed().slice(1));
 assert.equal(JSON.stringify(source.save()), before);
 const assessment = assessReservation(candidate, {
   candidateId: candidate.id, generationVersion: candidate.version, worldSeed: candidate.seed,
-  worldProfile: generator, revision: 'fd-v41-relocated-candidate-r1', newWorldEligible: source.save().edits.length === 0,
+  worldProfile: generator, revision, newWorldEligible: source.save().edits.length === 0,
   volumeFits: b.minY >= -210 && b.maxY < -3, terrainUnmodified: JSON.stringify(source.save()) === before,
   noStructureConflict: audited > 0, oneConnectedCaveSocket: outbound.length === stations.length - 1 &&
     inbound.length === stations.length - 1, surfacePreserved: b.maxY < -3,
