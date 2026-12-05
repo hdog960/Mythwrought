@@ -5564,6 +5564,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(world.forgottenDepthsSource?{
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
+        forgottenDepthsReward:()=>dungeonDiscovery?.rewardProposal()??null,
         forgottenDepthsModelCount:()=>dungeonModels?.size??0,
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,

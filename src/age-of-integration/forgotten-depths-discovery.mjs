@@ -17,6 +17,7 @@ import { createForgottenDepthsPlatforms } from './forgotten-depths-platforms.mjs
 import { createForgottenDepthsGravity } from './forgotten-depths-gravity.mjs';
 import { createForgottenDepthsAmbushDoors } from './forgotten-depths-ambush-doors.mjs';
 import { createForgottenDepthsDefeats } from './forgotten-depths-defeats.mjs';
+import { createForgottenDepthsRewardSites } from './forgotten-depths-rewards.mjs';
 
 const actorId = 'player:forgotten-depths';
 const roomSource = 'adventure:dungeon-room:observe';
@@ -53,6 +54,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const gravity = createForgottenDepthsGravity({ world, readPlayer: readGravityPlayer, resident, isCurrent, notify });
   const ambushes = createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, resident, isCurrent, notify });
   const defeats = createForgottenDepthsDefeats({ world, scope, actorId, readPlayer, readEngine: readEncounterEngine, resident, isCurrent });
+  const rewards = createForgottenDepthsRewardSites({ world, readPlayer, resident, isCurrent });
   const claimPrefix = graph.dungeonId + '/' + graph.digest + '/';
   const walkwayById = new Map(walkways.map(spec => [spec.id, spec]));
   const sourceRevision = () => graph.digest;
@@ -345,6 +347,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
 
   return {
     read: () => projected,
+    rewardProposal: () => rewards.proposal(projected.dungeon),
     isEncounterTerminal: (id, encounterId) => isCurrent() ? terminalView?.terminal(id, encounterId) ?? null : null,
     recordEncounterDefeat: () => {
       const id = busy ? null : defeats.next(terminalView);

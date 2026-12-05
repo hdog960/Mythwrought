@@ -71,7 +71,8 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const firstDescentQuest = process.argv.includes('--first-descent-quest');
 const forgottenPassages = process.argv.includes('--forgotten-passages');
-const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate');
+const forgottenDepthsReward = process.argv.includes('--forgotten-depths-reward');
+const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate') || forgottenDepthsReward;
 const forgottenDepthsWeighted = process.argv.includes('--forgotten-depths-weighted');
 const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair') || forgottenDepthsWeighted;
 const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway');
@@ -752,15 +753,17 @@ try {
     ...(companion ? [[companion.seed, activeGenerator]] : [])], imports });
 
   let preparedExpedition = null;
-  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender) {
-    const roomId = forgottenDepthsDefeat || forgottenDepthsRender ? 'r0.2' : forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
+  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
+      forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward) {
+    const roomId = forgottenDepthsReward ? 'r0.8' : forgottenDepthsDefeat || forgottenDepthsRender ? 'r0.2' :
+      forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
     preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat, qualifyDraw }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
       return prepareBrowserExpedition(seed, roomId, { qualifyDefeat, qualifyDraw });
     }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat, qualifyDraw: forgottenDepthsRender });
-    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ? [] :
+    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward ? [] :
       forgottenDepthsWalkway ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
@@ -1654,10 +1657,18 @@ try {
       } else if (forgottenDepthsGate) {
         startPhase('walk to the original concealed Sunken Treasury door');
         const approach = [535, -121, 107], target = [535, -120, 109], nextDoor = [535, -120, 139];
-        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
-        for (const [index, point] of [source.entrance, source.hub, [505,-121,124], [505,-121,94], [535,-121,94]].entries()) {
-          poses.push(await walkTo(point));
-          await waitForRevision(index + 1);
+        const rewardCell = [537,-121,126];
+        const readReward = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward());
+        if (forgottenDepthsReward) {
+          await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), rewardCell);
+          assert.equal(await readReward(), null);
+          await page.evaluate(() => window.__mythwroughtTest.teleportCave(535,-121,94));
+        } else {
+          await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
+          for (const [index, point] of [source.entrance, source.hub, [505,-121,124], [505,-121,94], [535,-121,94]].entries()) {
+            poses.push(await walkTo(point));
+            await waitForRevision(index + 1);
+          }
         }
         poses.push(await walkTo([535, -121, 106]));
         const gateCells = [];
@@ -1671,6 +1682,7 @@ try {
           document.querySelector('#scene').dataset.targetBlock === cell,
         target.join(','), { timeout: 25000 });
         const prior = await readBytes();
+        const doorRevision = JSON.parse(prior).revision + 1, secretRevision = doorRevision + 1;
         const openDoor = page.getByRole('button', { name: 'Open concealed stone door', exact: true });
         await openDoor.waitFor({ state: 'hidden', timeout: 25000 });
         await page.getByRole('button', { name: 'Place selected block', exact: true }).tap();
@@ -1680,36 +1692,55 @@ try {
         await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), target);
         const meshBefore = await page.evaluate(() => window.__mythwroughtTest.snapshot().editMeshBatches);
         await openDoor.tap({ timeout: 25000 });
-        await waitForRevision(6);
+        await waitForRevision(doorRevision);
         assert.deepEqual(new Set(await readGateCells()), new Set([0]));
         assert.equal(await readCell(nextDoor), 3);
         const meshAfter = await page.evaluate(() => window.__mythwroughtTest.snapshot().editMeshBatches);
         assert.equal(meshAfter, meshBefore + 1);
         const secret = [535, -121, 124];
         poses.push(await walkTo(secret));
-        await waitForRevision(7);
+        await waitForRevision(secretRevision);
+        let reward;
+        if (forgottenDepthsReward) {
+          assert.equal(await readReward(), null);
+          poses.push(await walkTo(rewardCell));
+          reward = await readReward();
+          assert.equal(reward?.site.id, 'reward:r0.21');
+          assert.deepEqual(reward.site.cell, rewardCell);
+          assert.equal(reward.request.sourceRef, 'fd:secret:sunken-treasury');
+          assert.equal(reward.request.authority, 'dungeon-proposal');
+          assert.equal(reward.request.claimId, reward.site.claimId);
+          assert.match(reward.request.claimId, /^fd-claim:[a-f0-9]{32}$/);
+        }
         const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state).dungeon;
         assert.deepEqual(dungeon.openDoors, ['e24']);
         assert.ok(dungeon.discovered.includes('r0.21'));
         assert.deepEqual(dungeon.claimedRewards, []);
-        const door = JSON.parse(record.receipts[5].outcome);
+        const door = JSON.parse(record.receipts[doorRevision - 1].outcome);
         assert.equal(door.kind, 'dungeon-concealed-door-revealed');
-        assert.equal(door.receipt.receiptId, 'gi2:6');
+        assert.equal(door.receipt.receiptId, 'gi2:' + doorRevision);
         assert.equal(door.receipt.edgeId, 'e24');
         assert.equal(door.receipt.scope.at(-1), source.graph);
         assert.equal(door.receipt.settledRevision, source.graph);
         assert.deepEqual(new Set(door.receipt.remove.map(String)), new Set(gateCells.map(String)));
         assert.deepEqual(JSON.parse(record.state).secretReceipts, [door.receipt]);
-        assert.equal(record.receipts[5].claim, source.id + '/' + source.graph + '/gate/e24');
+        assert.equal(record.receipts[doorRevision - 1].claim, source.id + '/' + source.graph + '/gate/e24');
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
         startPhase('cold offline recover the original aperture and walk through it again');
         await reload(basinSeed, activeGenerator);
-        await waitForRevision(7);
+        await waitForRevision(secretRevision);
         assert.deepEqual(new Set(await readGateCells()), new Set([0]));
         assert.equal(await readCell(nextDoor), 3);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
         poses.push(await walkTo(secret));
+        if (reward) {
+          poses.push(await walkTo(rewardCell));
+          const cold = await readReward();
+          assert.equal(cold?.request.claimId, reward.request.claimId);
+          assert.equal(cold.request.fullKey, reward.request.fullKey);
+          assert.equal(cold.request.seed, reward.request.seed);
+        }
         assert.equal(await readBytes(), committed);
         assert.deepEqual(await saved(basinSeed), original);
         const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
@@ -1718,7 +1749,7 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, door, gateCells, nextDoor,
           dungeon, outsideAnchorDenied: true, meshBefore, meshAfter, glError, revision: record.revision, unchangedAfterOfflineReentry: true,
-          unchangedWorld: true }, null, 2));
+          unchangedWorld: true, ...(reward ? { reward, preparedExpedition, exactRewardIdentityCold: true } : {}) }, null, 2));
       } else if (forgottenPassages) {
         startPhase('accept Forgotten Passages through the installed Adventure Journal');
         const begin = page.getByRole('button', { name: 'Begin Forgotten Passages', exact: true });
