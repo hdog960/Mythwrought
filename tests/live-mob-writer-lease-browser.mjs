@@ -5,8 +5,9 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { resolve, sep } from 'node:path';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium, webkit } = createRequire(import.meta.url)('playwright');
 const realmAdoption = process.argv.includes('--realm-adoption');
+const useWebKit = process.argv.includes('--webkit');
 const root = resolve(import.meta.dirname, '..');
 const server = createServer(async (request, response) => {
   try {
@@ -92,7 +93,8 @@ async function prepareTab(page) {
 }
 
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
+  browser = useWebKit ? await webkit.launch() :
+    await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
   const context = await browser.newContext();
   const first = await context.newPage(), second = await context.newPage();
   await Promise.all([prepareTab(first), prepareTab(second)]);
@@ -121,7 +123,7 @@ try {
     assert.deepEqual(await call(second, 'bytes', 'recovered'), before);
     assert.equal(await call(second, 'open', 'other-seed', { seed: -743 }), true);
     assert.deepEqual(await call(second, 'canonical', 'other-seed'), { ok: true, roster: null });
-    console.log(JSON.stringify({ chromium: browser.version(), actor, revision: commit.revision,
+    console.log(JSON.stringify({ [useWebKit ? 'webkit' : 'chromium']: browser.version(), actor, revision: commit.revision,
       rosterSha256: createHash('sha256').update(before[0]).digest('hex'),
       backupSha256: createHash('sha256').update(before[1]).digest('hex'),
       coldProjectionReadOnly: true, duplicateRefused: true, competingWriterRefused: true, separateSeedUnadopted: true }, null, 2));
@@ -156,7 +158,7 @@ try {
     assert.deepEqual(await call(first, 'roster', 'recovered'), [actor]);
     assert.deepEqual(await call(first, 'close', 'recovered', false), { saved: null });
     assert.deepEqual(await call(first, 'bytes', 'recovered'), saved);
-    console.log(JSON.stringify({ chromium: browser.version(), contendingSameScopeDenied: true,
+    console.log(JSON.stringify({ [useWebKit ? 'webkit' : 'chromium']: browser.version(), contendingSameScopeDenied: true,
       differentSeedAndNamespacesAllowed: true, finalRosterAndBackupExact: true, staleWriterRefused: true,
       tabClosureReleasedLease: true, ordinaryAndCaveBytesPreserved: true }, null, 2));
   }

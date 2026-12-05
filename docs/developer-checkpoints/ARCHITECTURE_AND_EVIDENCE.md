@@ -25,6 +25,7 @@
 - [R61 underside](evidence/2026-12-03/02b-mounted-underside-detail.png) · [Graphics recovery](evidence/2026-12-03/05-mounted-context-native.png)
 - [World Ascension integrated change and recovery](evidence/2026-12-03/wa-floating-composition-home-screen-retry.log) · [Mirrorfrost installed mining and save](evidence/2026-12-03/wa-mirrorfrost-home-screen.log)
 - [v263 installed upgrade in WebKit](evidence/2026-12-04/v263-installed-production-upgrade-webkit.json) using `VEILREACH_PREVIOUS_ROOT` at exact main `9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f` and `node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit` with Playwright WebKit installed.
+- [v264 WebKit creature writer rehearsal](evidence/2026-12-04/v264-webkit-realm-adoption.json) using `node tests/live-mob-writer-lease-browser.mjs --realm-adoption --webkit`. It exercises strict IndexedDB adoption, duplicate and competing-writer refusal, and cold roster recovery after the first tab releases its lease.
 - [Original regional atlas qualification](evidence/2026-12-03/atlas-veilreach-v2-v10-installed.json)
 - [Aetherwilds S109 exact pixel replay](evidence/2026-12-03/uni-s109-scanline-plane.log) · [Gateway physical clearance survey](evidence/2026-12-03/aetherwilds-gateway-clearance.json)
 - [Builder and CIV intake](../civilization/BUILDER_INTAKE_EVIDENCE.json) · [Continuity rehearsal](evidence/2026-12-03/cross-codex-continuity-native.log)

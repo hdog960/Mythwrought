@@ -527,6 +527,10 @@ The v86 development shell selects v41 on both fresh startup and the regular New 
 
 The v45 seed-19 town has twelve authenticated original buildings. All twelve reopened in the closed game. The v263 merchant check uses Redwash's strict fourth placement receipt and the existing canonical workplace and commerce owners. Chromium walked to the counter, observed the grounded merchant and used touch controls to buy two Dry Twigs using fixture currency. The trade and map discovery reopened exactly. [Town evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-twelve-browser.json) · [Merchant evidence](../developer-checkpoints/evidence/2026-12-04/v263-seed19-redwash-browser.json)
 
+The v264 native views show the Cinnabar Split Yard Exchange and Redwash Provision House in the actual game after a cold reopen and native door crossings. The browser reported zero settled graphics errors and kept both scenes within the existing owner and GPU limits. Foundry checked the captured PNG files. [Replay and captures](../developer-checkpoints/evidence/2026-12-04/v264-town-visuals/replay.json)
+
+Natural road planning now retries within the same survey area when the native body encounters a blocking seam between supported centers. It retains an already walkable shortest route. The exact seed-19 paved road, connection report and replay bytes reproduce unchanged.
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt

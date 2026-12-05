@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
@@ -14,6 +14,8 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
+import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
+import { PACK5_GPU_RESIDENT_BYTES } from '../src/pack5-integration/terrain-buffer.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
@@ -71,6 +73,9 @@ assert.ok([oasisVillage, temperateTown, secondTown, desertTown, v39Village, temp
   'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? desertTown ?? v39Village ?? temperateVillage;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
+const desertTownVisuals = process.argv.find(arg => arg.startsWith('--desert-town-visuals='))?.slice('--desert-town-visuals='.length);
+assert.ok(!desertTownVisuals || (desertTown?.secondService && !extensionArg),
+  'Town visual captures require the Cinnabar and Redwash fixture without additional buildings');
 const redwashRestock = process.argv.includes('--redwash-restock');
 const redwashMap = process.argv.includes('--redwash-map');
 const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui') || redwashRestock || redwashMap;
@@ -390,7 +395,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
-    viewport: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse ?
+    viewport: desertTownVisuals ? { width: 844, height: 390 } :
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -1129,6 +1135,37 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
+  async function captureTownService(page, fixture, service) {
+    await page.evaluate(async () => {
+      const game = window.__mythwroughtTest;
+      game.setOrientation(game.m5ObservedPose().yaw, 0);
+      await new Promise(ready => requestAnimationFrame(() => requestAnimationFrame(ready)));
+    });
+    await page.waitForFunction(() => {
+      const { loadedChunks, pendingChunks, skyDrawn } = document.querySelector('#scene').dataset;
+      return Number(loadedChunks) >= 18 && pendingChunks === '0' && skyDrawn === 'true';
+    }, undefined, { timeout: 20000 });
+    const render = await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      const scene = document.querySelector('#scene');
+      const { loadedChunks, upperGpuOwners, upperGpuBytes, manual14VisibleInstances, pack5GpuBytes } = scene.dataset;
+      return { glError, contextLost, pose: game.m5ObservedPose(), owners: Number(loadedChunks),
+        upperOwners: Number(upperGpuOwners), upperBytes: Number(upperGpuBytes),
+        manual14Instances: Number(manual14VisibleInstances), pack5Bytes: Number(pack5GpuBytes) };
+    });
+    assert.equal(render.glError, 0);
+    assert.equal(render.contextLost, false);
+    assert.ok(render.pose.onGround && render.owners <= 25 && render.manual14Instances > 0 && render.pack5Bytes > 0);
+    assert.ok(render.upperOwners <= UPPER_GPU_OWNERS && render.upperBytes <= UPPER_RESIDENT_BYTES);
+    assert.ok(render.pack5Bytes <= PACK5_GPU_RESIDENT_BYTES);
+    const png = await page.screenshot();
+    const file = service + '-native.png';
+    await writeFile(resolve(desertTownVisuals, file), png, { flag: 'wx' });
+    return { file, sha256: createHash('sha256').update(png).digest('hex'), viewport: page.viewportSize(),
+      canonicalId: fixture.candidate.plan.canonicalId, sourceVersion: fixture.candidate.plan.sourceVersion, render };
+  }
+
   async function enterDesertTownHouses(page) {
     const entrances = [];
     for (const [index, { plan }] of roadWitness.buildings.entries()) {
@@ -1683,6 +1720,7 @@ try {
     const entrances = temperateTown || secondTown || temperateVillage || desertTown ?
       serviceResult.entrances : serviceResult.entrances.slice(0, 1);
     for (const entrance of entrances) await enterService(reopened, entrance);
+    const nativeVisuals = desertTownVisuals ? [await captureTownService(reopened, serviceFixture, 'cinnabar')] : null;
     let redwash;
     if (oasisVillage) {
       redwash = await walkToCounter(reopened, serviceResult, serviceFixture.point, serviceFixture.candidate.plan.sourceVersion);
@@ -1705,6 +1743,7 @@ try {
     }
     if (secondServiceResult) {
       for (const entrance of secondServiceResult.entrances) await enterService(reopened, entrance);
+      if (nativeVisuals) nativeVisuals.push(await captureTownService(reopened, secondServiceFixture, 'redwash'));
       assert.deepEqual(priorReceipts.slice(0, 3), townEarlierReceipts);
       assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     }
@@ -1725,6 +1764,7 @@ try {
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
       ...(desertTown ? { generator: identity.generator, classification: 'town', desertEntrances,
         marketEntrances: entrances, roadCount: roadResult.count,
+        ...(nativeVisuals ? { nativeVisuals } : {}),
         ...(secondServiceResult ? { provisionEntrances: secondServiceResult.entrances } : {}) } : {}) }, null, 2));
   } else if (settlementRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
