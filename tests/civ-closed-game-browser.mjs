@@ -58,13 +58,14 @@ const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice('--desert-town='.length), 'utf8')) : null;
 const generatedResidences = process.argv.includes('--generated-residences');
-assert.ok(!generatedResidences || (desertTown && !desertTown.service),
-  'Generated town residences require the seed-19 residence and road witness');
+assert.ok(!generatedResidences || (desertTown && !desertTown.secondService),
+  'Generated town layout requires the seed-19 residence and road witness');
+const desertTownVariant = desertTown?.service ? (desertTown.secondService ? '-provision' : '-market') : '';
+const desertTownEvidenceName = generatedResidences ?
+  'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json' :
+  'civ-v45-seed19-desert-town' + desertTownVariant + '-native.json';
 const desertTownEvidence = desertTown ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04', desertTown.secondService ?
-    'civ-v45-seed19-desert-town-provision-native.json' : desertTown.service ?
-      'civ-v45-seed19-desert-town-market-native.json' : generatedResidences ?
-        'civ-v45-seed19-generated-residences-native.json' : 'civ-v45-seed19-desert-town-native.json'), 'utf8')) : null;
+  'docs/developer-checkpoints/evidence/2026-12-04', desertTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
 const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-village='.length), 'utf8')) : null;
 const temperateVillageArg = process.argv.find(arg => arg.startsWith('--temperate-village='));

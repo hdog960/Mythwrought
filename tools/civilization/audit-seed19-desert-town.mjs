@@ -12,7 +12,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../.
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { connectTownService, openTownService } from './town-service-survey.mjs';
+import { connectTownService, hasDescendingApproaches, openTownService, townServiceCenters } from './town-service-survey.mjs';
 import { replayVillageRoad } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
@@ -21,9 +21,9 @@ const market = provisionHouse || flags.includes('--market');
 const generated = flags.includes('--generated-residences');
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
-assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length && !(generated && market) &&
+assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length && !(generated && provisionHouse) &&
   flags.every(flag => [stageFlag, '--market', '--provision-house', '--generated-residences'].includes(flag)),
-  'Pass the pinned Builder checkout and optionally --market, --provision-house or --generated-residences, and --stage=PATH.');
+  'Pass the pinned Builder checkout. Use --generated-residences with optional --market, or the original --market or --provision-house fixtures. Add --stage=PATH to export.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
@@ -87,12 +87,17 @@ let service, extendService;
 if (market) {
   const source = await openTownService({ builder, inherited, createPlacementContract },
     'r2:market-square:desert:medium:04', '24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38');
+  const centers = layout ? townServiceCenters(site, paved.route) : [[2690, 12, 3413]];
   service = connectTownService({
-    terrain: world, site, source, road: paved.route, centers: [[2690, 12, 3413]], radius: 4,
+    terrain: world, site, source, road: paved.route, centers, radius: layout ? 12 : 4, stride: layout ? 2 : undefined,
     isReserved: roadReserved, planBuildingPlacement, reserveApproaches: true,
+    acceptApproaches: layout ? hasDescendingApproaches : undefined,
   });
-  assert.deepEqual(service.candidate?.plan.origin, [2671, 12, 3396]);
-  assert.equal(service.candidate.plan.turns, 2);
+  if (layout) assert.ok(service.candidate, JSON.stringify(service.refusals));
+  else {
+    assert.deepEqual(service.candidate?.plan.origin, [2671, 12, 3396]);
+    assert.equal(service.candidate.plan.turns, 2);
+  }
 }
 if (provisionHouse) {
   const source = await openTownService({ builder, inherited, createPlacementContract },
@@ -118,7 +123,9 @@ if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag:
 console.log(JSON.stringify({
   builderHead, generator, seed, site: site.id, sources,
   ...(layout ? { siteGeneratedLayout: { center: site.center, searchCenters: layout.centers, surveys: layout.surveys,
-    walking: { positions: natural.route.length, forward: natural.forward, reverse: natural.reverse } } } :
+    walking: { positions: natural.route.length, forward: natural.forward, reverse: natural.reverse },
+    ...(service ? { market: { searchCenters: townServiceCenters(site, paved.route),
+      attempts: service.attempts, refusals: service.refusals } } : {}) } } :
     { refusedNaturalLink: { positions: natural.route.length, first: natural.route.slice(0, 2), last: natural.route.slice(-2) } }),
   stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(market ? { service: hash(stages.service.record) } : {}),

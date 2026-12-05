@@ -27,12 +27,22 @@ export const connectTownService = options => connectSettlementService(surveyHear
 export const connectCityService = options => connectSettlementService(surveyCityServicePlot, prepareCityServicePlacement, options);
 export const connectVillageService = options => connectSettlementService(surveyHearthVillagePlot, prepareHearthVillagePlacement, options);
 
+export const hasDescendingApproaches = lanes =>
+  lanes.every(lane => lane.every(([, feet], i) => !i || feet <= lane[i - 1][1]));
+
+export function townServiceCenters(site, road) {
+  const [x, y, z] = road[Math.floor(road.length / 2)];
+  const spacing = site.radius * 2;
+  const offsets = [[-1, -1], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 0], [-1, 1], [1, 1]];
+  return offsets.map(([dx, dz]) => [x + dx * spacing, y, z + dz * spacing]);
+}
+
 function connectSettlementService(survey, prepare, { terrain, site, source, road, centers, isReserved, planBuildingPlacement,
-  radius = 32, reserveApproaches = false, anchors = road, acceptApproaches = () => true }) {
+  radius = 32, stride, reserveApproaches = false, anchors = road, acceptApproaches = () => true }) {
   const { contract } = source;
   let connections;
   const report = survey(terrain, site, contract, planBuildingPlacement, {
-    radius, centers, isReserved, tradeApproach: true,
+    radius, stride, centers, isReserved, tradeApproach: true,
     acceptPlacement(candidate) {
       const { plan: { bounds: { min, max } }, approaches } = candidate;
       if (!acceptApproaches(approaches)) return false;
