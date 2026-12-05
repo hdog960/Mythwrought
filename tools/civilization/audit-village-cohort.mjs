@@ -6,24 +6,30 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { hearthPlotReservation as reserve, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
-import { WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
   WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
+import { connectVillageService, openTownService } from './town-service-survey.mjs';
 
 const args = process.argv.slice(2);
 const exportPath = args.at(-1)?.startsWith('--stage=') ? args.pop().slice('--stage='.length) : null;
 const profiles = new Map([
   ['--current-profile', WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR],
   ['--deep-profile', WORLD_ASCENSION_DEEP_STAIR_GENERATOR],
+  ['--temperate-v45', WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR],
+  ['--temperate-temple-v45', WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR],
 ]);
+const temple = args.at(-1) === '--temperate-temple-v45';
+const temperate = temple || args.at(-1) === '--temperate-v45';
 const generator = profiles.has(args.at(-1)) ? profiles.get(args.pop()) : WORLD_ASCENSION_PEAKS_GENERATOR;
 const [sourceRoot, mode, uniRoot, ...extra] = args;
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
 assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--road', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
-  (usesUni ? uniRoot : uniRoot === undefined) && (exportPath === null || (mode === '--road' && exportPath)),
-  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile for v39 or --deep-profile for v40. Add --stage=PATH after the --road options to export a browser fixture.');
+  (usesUni ? uniRoot : uniRoot === undefined) && (exportPath === null || (mode === '--road' && exportPath)) &&
+  (!temple || mode === '--road'),
+  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile for v39, --deep-profile for v40, or --temperate-v45. Use --temperate-temple-v45 with --road for the shrine. Add --stage=PATH after the --road options to export a browser fixture.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -37,7 +43,10 @@ const source = path => import(pathToFileURL(resolve(sourceRoot, path)));
 const { openUnifiedBuildingCatalog } = await source('src/building-pool/unified/catalog.mjs');
 const { createPlacementContract, planBuildingPlacement } = await source('src/building-pool/unified/placement.mjs');
 const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url, 'utf8')) });
-const pins = [
+const pins = temperate ? [
+  ['r1:house:temperate:small:009', 'e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d'],
+  ['r1:house:temperate:small:016', 'f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7'],
+] : [
   ['r1:house:desert:small:015', '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78'],
   ['r1:house:desert:small:016', '79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9'],
 ];
@@ -60,7 +69,7 @@ const seed = 180;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const observed = [];
-let witness, qualification;
+let witness, qualification, stageHashes;
 function contains({ min, max }, x, z) {
   return x >= min[0] && x < max[0] && z >= min[2] && z < max[2];
 }
@@ -71,24 +80,33 @@ function record(result) {
   return { attempts, refusals, plan, approaches: candidate.approaches, foundationColumns: foundation.length };
 }
 
-for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witness; rx++) {
+const villageRegions = temperate ? [[4, -2]] :
+  Array.from({ length: 81 }, (_, index) => [index % 9 - 4, Math.floor(index / 9) - 4]);
+for (const [rx, rz] of villageRegions) {
+  if (witness) break;
   const site = discoverSettlementSite(world, rx, rz);
-  if (site?.classification !== 'village' || site.biome !== 'desert') continue;
+  if (site?.classification !== 'village' || site.biome !== (temperate ? 'temperate' : 'desert')) continue;
   // Both first-placement orders retain their exact Builder orientation and
   // setback rules and the site shortlist's existing bounded search.
-  for (const [first, second] of [contracts, contracts.toReversed()]) {
-    const a = surveyHearthVillagePlot(world, site, first, planBuildingPlacement);
+  for (const [first, second] of temperate ? [contracts] : [contracts, contracts.toReversed()]) {
+    const a = surveyHearthVillagePlot(world, site, first, planBuildingPlacement,
+      temperate ? { radius: 4, centers: [[3442, 7, -1043]] } : undefined);
     if (!a.candidate) {
       observed.push({ site: site.id, first: first.canonicalId, attempts: a.attempts, refusals: a.refusals });
       continue;
     }
     const reserved = reserve(a.candidate);
-    const search = { isReserved: reserved, radius: 48 };
+    const search = temperate ? { isReserved: reserved, radius: 4, centers: [[3401, 7, -1044]] } :
+      { isReserved: reserved, radius: 48 };
     const b = surveyHearthVillagePlot(world, site, second, planBuildingPlacement, search);
     observed.push({ site: site.id, first: first.canonicalId, attempts: [a.attempts, b.attempts],
       refusals: [a.refusals, b.refusals] });
     if (!b.candidate) continue;
     const { plan, approaches } = b.candidate;
+    if (temperate) {
+      assert.deepEqual(a.candidate.plan.origin, [3427, 7, -1057]);
+      assert.deepEqual(plan.origin, [3385, 7, -1061]);
+    }
     for (let x = plan.bounds.min[0]; x < plan.bounds.max[0]; x++) {
       for (let z = plan.bounds.min[2]; z < plan.bounds.max[2]; z++) assert.equal(reserved(x, z), false);
     }
@@ -117,9 +135,29 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
       } else if (mode === '--road') {
         const reservations = candidates.map(reserve);
         const stage = {};
-        qualification = await replayVillageRoad({ world, plots, site, route: connection.route,
-          reserved: (x, z) => reservations.some(check => check(x, z)),
+        const reserved = (x, z) => reservations.some(check => check(x, z));
+        let service;
+        if (temple) {
+          const road = connection.route;
+          const roadCells = new Set(road.map(([x, , z]) => [x, z].join(',')));
+          const id = 'r2:temple:temperate:small:03';
+          const version = '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1';
+          const source = await openTownService({ builder: sourceRoot, inherited: catalog, createPlacementContract },
+            id, version, 'village');
+          service = connectVillageService({ terrain: world, site, source, road,
+            centers: [[3438, 8, -1103]], radius: 4, planBuildingPlacement, reserveApproaches: true,
+            isReserved: (x, z) => reserved(x, z) || roadCells.has([x, z].join(',')),
+          });
+          assert.ok(service.candidate, JSON.stringify(service.refusals));
+          assert.deepEqual(service.candidate.plan.origin, [3418, 8, -1116]);
+          assert.equal(service.candidate.plan.turns, 2);
+        }
+        qualification = await replayVillageRoad({ world, plots, site, route: connection.route, reserved, service,
           capture: exportPath ? records => Object.assign(stage, records) : undefined });
+        if (temperate && exportPath) stageHashes = {
+          placement: sha(stage.placement), road: sha(JSON.stringify(stage.road)),
+          ...(temple ? { service: sha(stage.service.record) } : {}),
+        };
         if (exportPath) await writeFile(exportPath, JSON.stringify(stage) + '\n', { flag: 'wx' });
       } else {
         qualification = await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt,
@@ -134,4 +172,5 @@ assert.ok(witness, 'No two distinct houses passed the bounded site search');
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ sourceHead, seed, generator: world.base.generationProfile.generator,
   contracts: pins, ...(mode ? { site: witness.site.id, [mode.slice(2)]: qualification } : { observed, witness }),
+  ...(stageHashes ? { stageHashes } : {}),
   productionAdmitted: false, worldSaveChanged: false }, null, 2));

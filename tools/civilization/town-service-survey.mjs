@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
-import { hearthPlotReservation, prepareCityServicePlacement, prepareHearthTownPlacement, surveyCityServicePlot,
-  surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
+import { hearthPlotReservation, prepareCityServicePlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
+  surveyCityServicePlot, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -25,6 +25,7 @@ export async function openTownService({ builder, inherited, createPlacementContr
 
 export const connectTownService = options => connectSettlementService(surveyHearthTownPlot, prepareHearthTownPlacement, options);
 export const connectCityService = options => connectSettlementService(surveyCityServicePlot, prepareCityServicePlacement, options);
+export const connectVillageService = options => connectSettlementService(surveyHearthVillagePlot, prepareHearthVillagePlacement, options);
 
 function connectSettlementService(survey, prepare, { terrain, site, source, road, centers, isReserved, planBuildingPlacement,
   radius = 32, reserveApproaches = false, anchors = road }) {
