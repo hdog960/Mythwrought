@@ -2,12 +2,14 @@ import { openGameplayTransactions } from '../age-of-integration/gameplay-transac
 import { privateCivilizationActor as actorId, privateHandcraftRecipe } from '../age-of-integration/private-inventory-ports.mjs';
 import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
-import { isWorldAscensionGenerator } from '../environment-ground.mjs';
+import { isWorldAscensionGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, prefixedDatabaseFactory, prefixedStorage, V8_ACTIVE_KEY } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
@@ -16,6 +18,13 @@ import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateTemperateCityPlacementFor } from './willowchoir-altar.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
+const willowcue = Object.freeze({
+  extension: 'city-theater',
+  digest: '4e3b72190c18d001576bd9e9087c361f50cfee66ae8f3afcb638420ebe96cff6',
+  id: 'willowcue-theater',
+  label: 'Willowcue Lantern Playhouse',
+  point: Object.freeze([-1919, 13, -1145]),
+});
 
 export function civFixtureStorage(raw, indexedDB) {
   const rawStorage = prefixedStorage(raw, namespace);
@@ -118,6 +127,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         }
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
+      let readWillowcueVisit = null;
       const city = privateTemperateCityPlacementFor(slot, generator);
       if (city) {
         const { hillwood, street, temple } = city;
@@ -158,6 +168,20 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             }, placement: temple, scholar, readScholar, readVisit, isCurrent: saves.isCurrent });
           };
         }
+        if (generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) {
+          const evidence = villagePlacementReceiptReference(city.scope, willowcue.digest, 'extension', willowcue.extension);
+          const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+          if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+            readWillowcueVisit = (getWorld, readPlayer) => {
+              const pose = readPlayer(), [x, , z] = willowcue.point;
+              if (pose?.onGround !== true || Math.floor(pose.x) !== x || Math.floor(pose.z) !== z) return null;
+              const world = getWorld();
+              if (world.seed !== slot || world.base?.generationProfile?.generator !== generator) return null;
+              return observeGroundedService({ getWorld, readPlayer, isCurrent: saves.isCurrent, point: willowcue.point,
+                floor: BLOCK.WOOD, source: { id: willowcue.id, label: willowcue.label } })?.read() ?? null;
+            };
+          }
+        }
       }
       const connectStarter = canonical.starterBirths?.length ? async (world, canAttack, observeCraft) => {
         const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
@@ -190,7 +214,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
-        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest });
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readWillowcueVisit });
     });
   }
 
@@ -215,6 +239,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirQuest: canonical.connectWillowchoirQuest,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
+      readWillowcueVisit: canonical.readWillowcueVisit,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });

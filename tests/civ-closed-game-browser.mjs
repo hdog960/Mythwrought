@@ -975,13 +975,16 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
-  function readCivicLandmark(page, id) {
-    return page.evaluate(async ({ scope, seed, id }) => {
+  function readCivicLandmark(page, id, wait = false) {
+    const read = async ({ scope, seed, id, wait }) => {
       const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
       const { worldStorage } = civFixtureStorage(localStorage, indexedDB);
       const raw = worldStorage.getItem('mythwrought-navigation00-observations-v1-' + seed);
-      return raw ? JSON.parse(raw).marks.filter(mark => mark.id === id) : [];
-    }, { scope, seed, id });
+      const markers = raw ? JSON.parse(raw).marks.filter(mark => mark.id === id) : [];
+      return wait && !markers.length ? null : markers;
+    };
+    const input = { scope, seed, id, wait };
+    return wait ? page.waitForFunction(read, input, { timeout: 5000 }).then(handle => handle.jsonValue()) : page.evaluate(read, input);
   }
 
   async function showCivicLandmark(page, id, label) {
@@ -2069,9 +2072,30 @@ try {
         doors: await enterCityService(cityService, cityServiceEvidence), receipts: [1, 2, 3, 4], exactEarlierReceipts: true };
     }
     if (cityTheater) {
+      const landmark = 'willowcue-theater', label = 'Willowcue Lantern Playhouse';
+      assert.deepEqual(await readCivicLandmark(reopened, landmark), []);
       theater = { id: cityTheaterEvidence.id, digest: additionalExtension.digest,
         doors: await enterCityService(followupFixture, cityTheaterEvidence), receipts: expectedCityReceipts,
         coldNativeAccess: true, exactEarlierReceipts: true };
+      assert.deepEqual(await readCivicLandmark(reopened, landmark), []);
+      const foyer = [-1919, 13, -1145], [x, y, z] = foyer;
+      await reopened.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.55, z + .5), foyer);
+      await reopened.keyboard.down('w');
+      try {
+        await reopened.waitForFunction(([x, y, z]) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
+        }, foyer, { timeout: 20000 });
+      } finally { await reopened.keyboard.up('w'); }
+      const marker = { id: landmark, kind: 'institution', x: x + .5, y, z: z + .5, label };
+      const [observed] = await readCivicLandmark(reopened, landmark, true);
+      assert.deepEqual(observed, marker);
+      await showCivicLandmark(reopened, landmark, label);
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      assert.deepEqual(await readCivicLandmark(reopened, landmark), [marker]);
+      theater.landmark = { marker, discoveredAtFoyer: true, coldExact: true };
     }
     const point = [-1957, 10, -1162], altarApproach = [-1957, 10, -1158];
     async function walkToAltar(page) {

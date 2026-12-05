@@ -1,0 +1,103 @@
+{
+  "release": "20261204-native-willowcue-map-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 2026,
+  "generator": "mythwrought-world-ascension-v43",
+  "site": "civ:surface-v1:2026:-3:-2",
+  "classification": "city",
+  "placementSha256": "d5d5230688ecbba16ab9aec7eb55b6c23902d4e2a768ae9aa947c7ea7bd1276a",
+  "receipt": 1,
+  "door": [
+    -1937,
+    12,
+    -1088
+  ],
+  "residence": {
+    "digest": "a88059e7d93cc8b67bf680ea6ea193088fb85b165ef0bce5a952f18264850ff2",
+    "door": [
+      -1976,
+      9,
+      -1083
+    ],
+    "receipts": [
+      1,
+      2
+    ],
+    "predecessorReceiptExact": true
+  },
+  "street": {
+    "digest": "d2fa4d484f42a89b6430e742878b0685e763a70a04ab0939d21d1decc44bd979",
+    "cell": [
+      -1938,
+      9,
+      -1094
+    ],
+    "count": 43,
+    "receipt": 3
+  },
+  "coldCobbleWalk": true,
+  "earlierReceiptsExact": true,
+  "temple": {
+    "id": "r2:temple:temperate:medium:03",
+    "digest": "7086e6effd3fbac6aa5d54f9350de720b63b82548748c59d026974431feac78b",
+    "doors": [
+      [
+        -1986,
+        10,
+        -1169
+      ],
+      [
+        -1986,
+        10,
+        -1170
+      ]
+    ],
+    "receipts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "exactEarlierReceipts": true
+  },
+  "coldTempleEntranceWalks": true,
+  "theater": {
+    "id": "r2:theater:temperate:small:02",
+    "digest": "4e3b72190c18d001576bd9e9087c361f50cfee66ae8f3afcb638420ebe96cff6",
+    "doors": [
+      [
+        -1918,
+        13,
+        -1138
+      ],
+      [
+        -1919,
+        13,
+        -1138
+      ]
+    ],
+    "receipts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "coldNativeAccess": true,
+    "exactEarlierReceipts": true,
+    "landmark": {
+      "marker": {
+        "id": "willowcue-theater",
+        "kind": "institution",
+        "x": -1918.5,
+        "y": 13,
+        "z": -1144.5,
+        "label": "Willowcue Lantern Playhouse"
+      },
+      "discoveredAtFoyer": true,
+      "coldExact": true
+    }
+  },
+  "coldNativeAccess": true,
+  "exactWorldAndOrdinarySlotPreserved": true
+}
