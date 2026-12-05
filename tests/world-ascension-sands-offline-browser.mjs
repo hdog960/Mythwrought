@@ -107,13 +107,14 @@ const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-
 const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-loot') || forgottenDepthsBossEquip || forgottenDepthsArchivistLoot;
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsSecondEntrance = process.argv.includes('--forgotten-depths-second-entrance');
-const forgottenDepthsSecondWorld = forgottenDepthsSecondEntrance || forgottenDepthsArchivist;
+const forgottenDepthsConclaveSecret = process.argv.includes('--forgotten-depths-conclave-secret');
+const forgottenDepthsSecondWorld = forgottenDepthsSecondEntrance || forgottenDepthsArchivist || forgottenDepthsConclaveSecret;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
   forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover ||
-  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance;
+  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance || forgottenDepthsConclaveSecret;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -777,8 +778,9 @@ try {
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat ||
       forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper ||
-      forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover) {
-    const roomId = forgottenDepthsArchivist ? 'r4.16' : forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
+      forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover || forgottenDepthsConclaveSecret) {
+    const roomId = forgottenDepthsConclaveSecret ? 'r0.25' : forgottenDepthsArchivist ? 'r4.16' :
+      forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' : forgottenDepthsKeeper ? 'r0.7' :
       forgottenDepthsKeeperHall ? 'r0.12' : forgottenDepthsWorkshop ? 'r0.5' : forgottenDepthsHover ? 'r0.4' :
       forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' : forgottenDepthsArcDamage ? 'r2.5' :
@@ -792,7 +794,7 @@ try {
     assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsArchivist ? ['e100','e134','e169','e65'] :
       forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
       forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall ||
-      forgottenDepthsWorkshop || forgottenDepthsHover ? [] :
+      forgottenDepthsWorkshop || forgottenDepthsHover || forgottenDepthsConclaveSecret ? [] :
       forgottenDepthsWalkway || forgottenDepthsBoss || forgottenDepthsBossLoot ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
@@ -1102,6 +1104,71 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, guards, gallery, keyReceipt, revision: record.revision,
           firstSource, firstRevision: firstWorld.revision, glError, twoIsolatedWorlds: true, exactColdRecovery: true }, null, 2));
+      } else if (forgottenDepthsConclaveSecret) {
+        startPhase('reveal the authored Shattered Conclave door from its physical inspection stance');
+        const parent = [73,-149,435], approach = [77,-149,435], gateTarget = [79,-148,435];
+        const chamber = [94,-149,435], rewardCell = [96,-149,437];
+        const gateCells = Array.from({ length: 12 }, (_, index) => [79,-149 + Math.floor(index / 3),434 + index % 3]);
+        const readGateCells = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), gateCells);
+        const readReward = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward());
+        const reveal = page.getByRole('button', { name: 'Open concealed stone door', exact: true });
+        const take = page.getByRole('button', { name: 'Take dungeon reward', exact: true });
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), parent);
+        const arrivalFrame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
+        await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 18,
+          arrivalFrame, { timeout: 25000 });
+        assert.equal(await readReward(), null);
+        poses.push(await walkTo(approach, .16));
+        const gateBefore = await readGateCells();
+        assert.ok(gateBefore.every(value => Number.isInteger(value) && value > 0));
+        await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), gateTarget);
+        await reveal.tap({ timeout: 25000 });
+        const doorRevision = preparedExpedition.revision + 1;
+        await waitForRevision(doorRevision);
+        assert.deepEqual(await readGateCells(), Array(12).fill(0));
+        poses.push(await walkTo(chamber));
+        await waitForRevision(doorRevision + 1);
+        startPhase('take the original Shattered Conclave reward in the reached secret chamber');
+        poses.push(await walkTo(rewardCell, .48));
+        const offer = await readReward();
+        assert.equal(offer?.site.id, 'reward:r0.29');
+        assert.equal(offer?.request.sourceRef, 'fd:secret:shattered-conclave');
+        await take.tap({ timeout: 25000 });
+        await waitForRevision(doorRevision + 2);
+        const committed = await readBytes(), ledger = JSON.parse(committed), state = JSON.parse(ledger.state);
+        const door = JSON.parse(ledger.receipts[doorRevision - 1].outcome);
+        const award = JSON.parse(ledger.receipts.at(-1).outcome);
+        assert.equal(door.kind, 'dungeon-concealed-door-revealed');
+        assert.equal(door.receipt.edgeId, 'e32');
+        assert.deepEqual(new Set(door.receipt.remove.map(String)), new Set(gateCells.map(String)));
+        assert.deepEqual(state.dungeon.openDoors, ['e32']);
+        assert.deepEqual(state.dungeon.claimedRewards, [offer.site.id]);
+        assert.deepEqual(state.inventory.stock, { 'artifice:equipment:flint-knife': 1 });
+        assert.equal(award.tableId, 'artifice:loot:shattered-conclave-secret');
+        assert.equal(award.receipt.claimId, offer.site.claimId);
+        await saveWithMenu();
+        assert.equal(await page.getByRole('region', { name: 'Dungeon inventory' }).locator('.dungeon-inventory-item').textContent(),
+          '1 × Knapped Flint Knife');
+        assert.deepEqual(await saved(basinSeed), original);
+
+        startPhase('revisit the opened Shattered Conclave passage offline and refuse another claim');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(doorRevision + 2);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), rewardCell);
+        const frame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
+        await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 12,
+          frame, { timeout: 25000 });
+        assert.deepEqual(await readGateCells(), Array(12).fill(0));
+        assert.equal(await take.count(), 0);
+        assert.equal(await readReward(), null);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, poses, gateBefore, door, award,
+          stock: state.inventory.stock, glError, duplicateDenied: true, exactColdRecovery: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsBossLoot || forgottenDepthsKeeperLoot) {
         startPhase('take the original reward after its native defeat receipt');
         const { reward, lockedBeforeDefeat, encounterId } = preparedExpedition.defeat;
@@ -2248,7 +2315,7 @@ try {
           console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
             generator: activeGenerator, offlineAssets: assets.length, source, poses, pickup, hatch, hatchCells, dungeon,
             glError, revision: record.revision, lockedBeforeKey: true, unchangedAfterOfflineReentry: true,
-          unchangedWorld: true, ...(frost ? { frost } : {}) }, null, 2));
+            unchangedWorld: true }, null, 2));
         }
       } else if (forgottenDepthsGate) {
         startPhase('walk to the original concealed Sunken Treasury door');

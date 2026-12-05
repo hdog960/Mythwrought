@@ -3,12 +3,13 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { claimPreview, known } from '../age-of-artifice/lr/loot.mjs';
 import { boneArchitectReward } from '../age-of-artifice/lr/bone-architect-reward.mjs';
 import { forbiddenArchivistReward } from '../age-of-artifice/lr/forbidden-archivist-reward.mjs';
+import { shatteredConclaveSecret } from '../age-of-artifice/lr/shattered-conclave-secret.mjs';
 import { sunkenTreasurySecret } from '../age-of-artifice/lr/sunken-treasury-secret.mjs';
 import { vaultKeeperReward } from '../age-of-artifice/lr/vault-keeper-reward.mjs';
 import { emptyStarterInventory, validPrivateInventory } from './private-inventory-ports.mjs';
 
 const source = 'artifice:loot:dungeon-site';
-const tables = new Map([sunkenTreasurySecret, boneArchitectReward, vaultKeeperReward, forbiddenArchivistReward]
+const tables = new Map([sunkenTreasurySecret, shatteredConclaveSecret, boneArchitectReward, vaultKeeperReward, forbiddenArchivistReward]
   .map(table => [table.sourceRef, table]));
 const kind = 'dungeon-reward-taken';
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
