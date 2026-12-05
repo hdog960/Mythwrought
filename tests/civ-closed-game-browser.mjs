@@ -92,7 +92,10 @@ assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage || d
 const redwashWorkday = process.argv.includes('--redwash-workday');
 assert.ok(!redwashWorkday || redwashCitizen, 'The saved workday needs the authenticated resident');
 const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
-assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
+const generatedRedwashTrade = generatedResidences && desertTownRedwash && redwashMap && redwashCitizen &&
+  !redwashWorkday && !redwashRestock && !extensionArg;
+assert.ok(!redwashCounter || extensionArg || generatedRedwashTrade,
+  'The Redwash counter requires the original extension or the generated town trade fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const settlementRoad = Boolean(serviceArg || stagedSettlement) || process.argv.includes('--village-road');
@@ -1222,6 +1225,99 @@ try {
     await page.locator('#closeExploration').tap();
   }
 
+  async function verifyRedwashStaff(page, point) {
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.redwashCitizen?.()?.registrationRevision), 1);
+    let counter;
+    try {
+      const observed = await page.waitForFunction(() => {
+        const game = window.__mythwroughtTest;
+        const citizen = game.redwashCitizen?.();
+        if (citizen?.intent !== 'staff-counter' || !citizen.actor?.grounded) return null;
+        const visual = game.mobAcceptanceSnapshot(citizen.actor.id);
+        if (!visual.tracked || !visual.drawn) return null;
+        return { ...citizen, awake: visual.counts.awake, actors: visual.drawn, glError: visual.glError,
+          contextLost: visual.contextLost };
+      }, undefined, { timeout: 105000 });
+      counter = await observed.jsonValue();
+    } catch (error) {
+      const actual = await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        const citizen = game.redwashCitizen?.();
+        return { citizen, visual: game.mobAcceptanceSnapshot(citizen?.actor?.id), pose: game.m5ObservedPose() };
+      });
+      throw Error('Redwash merchant did not staff the counter ' + JSON.stringify(actual), { cause: error });
+    }
+    const staff = [point[0] - 1.5, point[1], point[2] + .5];
+    assert.equal(counter.id, 'citizen:redwash:' + seed + ':merchant');
+    assert.equal(counter.registrationRevision, 1);
+    assert.equal(counter.placementRevision, desertTownRedwash ? 4 : 3);
+    assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
+    assert.equal(counter.actor.state, 'idle');
+    assert.ok(counter.awake >= 1 && counter.awake <= 8);
+    assert.equal(counter.glError, 0);
+    assert.equal(counter.contextLost, false);
+    return { counter };
+  }
+
+  function redwashTouchTools(redwash) {
+    const itemId = 'artifice:material:dry-twig';
+    const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,
+      currencyRef: 'fixture:currency', catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:valuation:1',
+      stockPolicyRevision: 'fixture:stock:1', stockCapacity: 10, stock: 8, playerFunds: 1000, merchantFunds: 1000,
+      items: 2, baseUnits: 100, regionBps: 10000, rarityBps: 10000, conditionBps: 10000 };
+    const entry = page => page.getByRole('button', { name: 'Trade at Redwash' });
+    const panel = page => page.getByRole('region', { name: 'Commerce' });
+    async function feedback(page, text) {
+      await panel(page).locator('p[aria-live="polite"]').filter({ hasText: text }).waitFor({ timeout: 20000 });
+    }
+    async function review(page, side, units) {
+      const row = panel(page).locator('article').filter({ hasText: side + ' 2 Dry Twigs' });
+      await row.getByRole('button', { name: 'Review offer' }).tap();
+      await feedback(page, units + ' fixture units — confirm to trade.');
+    }
+    async function read(page, tryRestock = false) {
+      return page.evaluate(async ({ terms, tryRestock, redwashRestock }) => {
+        const owner = await window.__mythwroughtTest.openRedwashCommerce(terms);
+        try {
+          const decision = tryRestock ? await owner.restock() : null;
+          const saved = await owner.read();
+          if (!saved.ok) throw Error('Trade state unavailable');
+          const log = await owner.receipts();
+          if (!log.ok) throw Error('Trade history unavailable');
+          return { revision: saved.revision, state: JSON.parse(saved.state),
+            ...(redwashRestock ? { decision, supply: log.receipts.filter(row => row.request.source === 'civ:commerce:restock') } : {}),
+            actions: log.receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => row.revision) };
+        } finally { owner.close(); }
+      }, { terms, tryRestock, redwashRestock });
+    }
+    return { itemId, entry, panel, feedback, review, read };
+  }
+
+  async function verifyRedwashMap(page, point, { itemId, entry, panel, feedback, review, read }) {
+    const label = 'Redwash Provision House';
+    assert.deepEqual(await readCivicLandmark(page, 'redwash'), []);
+    await entry(page).tap();
+    await review(page, 'Buy', 240);
+    assert.deepEqual(await readCivicLandmark(page, 'redwash'), []);
+    await panel(page).getByRole('button', { name: 'Confirm trade' }).tap();
+    await feedback(page, 'Trade confirmed.');
+    const bought = await read(page);
+    assert.equal(bought.revision, 3);
+    assert.deepEqual(bought.actions, [2]);
+    const [marker] = await readCivicLandmark(page, 'redwash', true);
+    assert.deepEqual(marker, { id: 'redwash', kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5, label });
+    await panel(page).getByRole('button', { name: 'Close' }).tap();
+    await showCivicLandmark(page, 'redwash', label);
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    await showCivicLandmark(reopened, 'redwash', label);
+    assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), [marker]);
+    assert.deepEqual(await read(reopened), bought);
+    return { reopened, commerce: { touchUi: true, itemId, actionReceipts: bought.actions, finalRevision: bought.revision,
+      marker, quoteDidNotReveal: true, exactColdLandmarkAndTrade: true } };
+  }
+
   async function verifyTownGuard(page) {
     const nearby = [3563, 8, 414], station = [3569.5, 6.93017578125, 413.5];
     const viewRoad = active => active.evaluate(point => {
@@ -1374,39 +1470,7 @@ try {
       redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
       assert.equal(redwash.canonicalId, counterWitness.canonicalId);
       if (redwashCitizen) {
-        assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen?.()?.registrationRevision), 1);
-        const observe = async intent => {
-          try {
-            const result = await reopened.waitForFunction(intent => {
-              const game = window.__mythwroughtTest;
-              const citizen = game.redwashCitizen?.();
-              if (citizen?.intent !== intent || !citizen.actor?.grounded) return null;
-              const visual = game.mobAcceptanceSnapshot(citizen.actor.id);
-              if (!visual.tracked || !visual.drawn) return null;
-              return { ...citizen, awake: visual.counts.awake, actors: visual.drawn, glError: visual.glError,
-                contextLost: visual.contextLost };
-            }, intent, { timeout: 105000 });
-            return result.jsonValue();
-          } catch (error) {
-            const actual = await reopened.evaluate(() => {
-              const game = window.__mythwroughtTest;
-              const citizen = game.redwashCitizen?.();
-              return { citizen, visual: game.mobAcceptanceSnapshot(citizen?.actor?.id), pose: game.m5ObservedPose() };
-            });
-            throw Error('Redwash merchant did not reach ' + intent + ' ' + JSON.stringify(actual), { cause: error });
-          }
-        };
-        const counter = await observe('staff-counter');
-        const staff = [point[0] - 1.5, point[1], point[2] + .5];
-        assert.equal(counter.id, 'citizen:redwash:' + seed + ':merchant');
-        assert.equal(counter.registrationRevision, 1);
-        assert.equal(counter.placementRevision, desertTownRedwash ? 4 : 3);
-        assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
-        assert.equal(counter.actor.state, 'idle');
-        assert.ok(counter.awake >= 1 && counter.awake <= 8);
-        assert.equal(counter.glError, 0);
-        assert.equal(counter.contextLost, false);
-        citizen = { counter };
+        citizen = await verifyRedwashStaff(reopened, point);
         if (redwashWorkday) {
           await reopened.locator('#menu').click();
           const paused = await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen());
@@ -1421,60 +1485,10 @@ try {
         }
       }
       if (redwashCommerceUi) {
-        const itemId = 'artifice:material:dry-twig';
-        const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,
-          currencyRef: 'fixture:currency', catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:valuation:1',
-          stockPolicyRevision: 'fixture:stock:1', stockCapacity: 10, stock: 8, playerFunds: 1000, merchantFunds: 1000,
-          items: 2, baseUnits: 100, regionBps: 10000, rarityBps: 10000, conditionBps: 10000 };
-        const entry = page => page.getByRole('button', { name: 'Trade at Redwash' });
-        const panel = page => page.getByRole('region', { name: 'Commerce' });
-        const status = page => panel(page).locator('p[aria-live="polite"]');
-        async function feedback(page, text) {
-          await status(page).filter({ hasText: text }).waitFor({ timeout: 20000 });
-        }
-        async function review(page, side, units) {
-          const row = panel(page).locator('article').filter({ hasText: side + ' 2 Dry Twigs' });
-          await row.getByRole('button', { name: 'Review offer' }).tap();
-          await feedback(page, units + ' fixture units — confirm to trade.');
-        }
-        async function read(page, tryRestock = false) {
-          return page.evaluate(async ({ terms, tryRestock, redwashRestock }) => {
-            const owner = await window.__mythwroughtTest.openRedwashCommerce(terms);
-            try {
-              const decision = tryRestock ? await owner.restock() : null;
-              const saved = await owner.read();
-              if (!saved.ok) throw Error('Trade state unavailable');
-              const log = await owner.receipts();
-              if (!log.ok) throw Error('Trade history unavailable');
-              return { revision: saved.revision, state: JSON.parse(saved.state),
-                ...(redwashRestock ? { decision, supply: log.receipts.filter(row => row.request.source === 'civ:commerce:restock') } : {}),
-                actions: log.receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => row.revision) };
-            } finally { owner.close(); }
-          }, { terms, tryRestock, redwashRestock });
-        }
+        const ui = redwashTouchTools(redwash);
+        const { itemId, entry, panel, feedback, review, read } = ui;
         if (redwashMap) {
-          const label = 'Redwash Provision House';
-          assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), []);
-          await entry(reopened).tap();
-          await review(reopened, 'Buy', 240);
-          assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), []);
-          await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
-          await feedback(reopened, 'Trade confirmed.');
-          const bought = await read(reopened);
-          assert.equal(bought.revision, 3);
-          assert.deepEqual(bought.actions, [2]);
-          const [marker] = await readCivicLandmark(reopened, 'redwash');
-          assert.deepEqual(marker, { id: 'redwash', kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5, label });
-          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
-          await showCivicLandmark(reopened, 'redwash', label);
-          await reopened.close();
-          reopened = await openApp();
-          await expectHost(reopened, 'active');
-          await showCivicLandmark(reopened, 'redwash', label);
-          assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), [marker]);
-          assert.deepEqual(await read(reopened), bought);
-          commerce = { touchUi: true, itemId, actionReceipts: bought.actions, finalRevision: bought.revision,
-            marker, quoteDidNotReveal: true, exactColdLandmarkAndTrade: true };
+          ({ reopened, commerce } = await verifyRedwashMap(reopened, point, ui));
         } else if (redwashRestock) {
           await entry(reopened).tap();
           for (let i = 0; i < 2; i++) {
@@ -1720,13 +1734,13 @@ try {
   } else if (serviceResult) {
     const priorReceipts = stagedSettlement ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
     await first.close();
-    const reopened = await openApp();
+    let reopened = await openApp();
     await expectHost(reopened, 'active');
     const entrances = temperateTown || secondTown || temperateVillage || desertTown ?
       serviceResult.entrances : serviceResult.entrances.slice(0, 1);
     for (const entrance of entrances) await enterService(reopened, entrance);
     const nativeVisuals = desertTownVisuals ? [await captureTownService(reopened, serviceFixture, 'cinnabar')] : null;
-    let redwash;
+    let redwash, commerce, citizen;
     if (oasisVillage) {
       redwash = await walkToCounter(reopened, serviceResult, serviceFixture.point, serviceFixture.candidate.plan.sourceVersion);
       assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
@@ -1752,6 +1766,13 @@ try {
       assert.deepEqual(priorReceipts.slice(0, 3), townEarlierReceipts);
       assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     }
+    if (generatedRedwashTrade) {
+      const point = counterWitness.access.point;
+      redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
+      assert.equal(redwash.canonicalId, counterWitness.canonicalId);
+      citizen = await verifyRedwashStaff(reopened, point);
+      ({ reopened, commerce } = await verifyRedwashMap(reopened, point, redwashTouchTools(redwash)));
+    }
     if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
@@ -1761,7 +1782,8 @@ try {
       ...(secondServiceResult ? { generator: identity.generator, secondService: secondServiceResult,
         mountHeldForSecondServiceReceipt: true } : {}),
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
-      ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
+      ...(redwash && oasisVillage ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
+      ...(generatedRedwashTrade ? { redwash, commerce, citizen } : {}),
       ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}),
       ...(secondTown ? { generator: identity.generator, classification: 'town', serviceEntrances: entrances,
         districtHouseDoors, roadCount: roadResult.count } : {}),

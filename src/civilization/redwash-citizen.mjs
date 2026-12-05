@@ -1,4 +1,4 @@
-import { privateRedwashPlacement, privateRedwashPlacementFor } from './redwash-counter.mjs';
+import { privateRedwashPlacement, privateRedwashPlacementsFor } from './redwash-counter.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -23,7 +23,7 @@ const paths = [
 ].map(path => Object.freeze(path.map(point => Object.freeze(point))));
 
 export async function openRedwashCitizen(ports, placement) {
-  if (!placement || privateRedwashPlacementFor(placement.scope.seed, ports.scope.profileId) !== placement) return null;
+  if (!placement || !privateRedwashPlacementsFor(placement.scope.seed, ports.scope.profileId).includes(placement)) return null;
   const reference = villagePlacementReceiptReference(placement.scope, placement.digest, 'service', placement.service);
   // The reviewed placements share rotation and native room geometry.
   const offset = placement.point.map((value, axis) => value - privateRedwashPlacement.point[axis]);

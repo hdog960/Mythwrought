@@ -37,17 +37,26 @@ const desertTownRedwashPlacement = Object.freeze({
   digest: '6794c1b6f6325a2e0b428580372fb7c57677f15569edae696e2e3df9ee37e5d3',
   point: Object.freeze([2735, 15, 3566]),
 });
+const generatedTownRedwashPlacement = Object.freeze({
+  ...desertTownRedwashPlacement,
+  digest: '63c32ccf95eb4b7b75f49f7a0a74df60c94c41d8d791bdec285ed38dece02b8a',
+  point: Object.freeze([2736, 15, 3566]),
+});
 const placements = [privateRedwashPlacement, oasisRedwashPlacement, alphaOasisRedwashPlacement,
-  connectedGalleriesOasisRedwashPlacement, desertTownRedwashPlacement];
+  connectedGalleriesOasisRedwashPlacement, desertTownRedwashPlacement, generatedTownRedwashPlacement];
 
-export function privateRedwashPlacementFor(seed, generator) {
-  return placements.find(({ scope }) => scope.seed === seed && scope.generator === generator);
+export function privateRedwashPlacementsFor(seed, generator) {
+  return placements.filter(({ scope }) => scope.seed === seed && scope.generator === generator);
 }
 
-export function openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease }) {
+export function privateRedwashPlacementFor(seed, generator) {
+  return privateRedwashPlacementsFor(seed, generator)[0];
+}
+
+export function openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease, placement }) {
   const world = getWorld();
-  const placement = privateRedwashPlacementFor(world?.seed, world?.base?.generationProfile?.generator);
-  if (!placement || verifyLease() !== true) return null;
+  const options = privateRedwashPlacementsFor(world?.seed, world?.base?.generationProfile?.generator);
+  if (!options.includes(placement) || verifyLease() !== true) return null;
   return observeCounter(getWorld, readPlayer, verifyLease, placement.point);
 }
 
