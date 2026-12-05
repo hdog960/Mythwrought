@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3386919aba3ad5506c9bf9f1ae24b24fe72704ca",
+  "head": "33af7b9ab9e71cb23016d051a9b69572e0965ac1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV twenty-building city generated from the original bounded catalog",
+  "phase": "CIV focused stock Save retry and durable handoff",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The 21 reviewed source contracts produced 20 freshly surveyed buildings through the original Builder catalog, with no saved pose input and no production admission. The controller traversed all 19 original native streets in both directions across 2189 cobbles. Native save owners reopened exact staged terrain and construction. Saffroncup was relocated to the fresh original tavern plot. The native report now includes stock browser replay inputs.",
-  "blocker": "The technically screened original sources were available in a disposable rehearsal only. Exact production approvals remain required.",
-  "remaining": "The exact stock touch and cold-save replay for this new city is running. The full source export remains in flight. Ordinary game generation, production approval and physical iPhone qualification remain open.",
-  "next": "Collect the stock touch and cold reopen for the newly generated 20-building city. Finish and verify the complete source package and its HTTP index if the running export reaches all 3030 geometries.",
+  "done": "The first Chromium touch pass on the freshly generated original-catalog city reached stock Save after the door and street checks. Playwright timed out while performing the tap. The targeted retry adds a longer tap window for this city and preserves status and save-health output if the action stalls. The native twenty-building save and road evidence remains published.",
+  "blocker": "First browser pass stopped at the stock Save tap. The failure conveys no stock save or cold-reopen result. Production catalog admissions and the physical iPhone gate remain open.",
+  "remaining": "The stock cold reopen remains unverified while the retry runs. The catalog export is also still running. Continue only the relevant failing surface rather than repeating unrelated tests.",
+  "next": "Read the focused stock Save result. If it still stalls, use the status and save-health text to isolate the actual handler or browser input issue. Collect and verify the separate full source-package result.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Original bounded catalog drew 20 plots from 21, native material owners staged and reopened, 19 two-way routes and 2189 cobbles",
-    "Native placement SHA-256 ef7f9b4f702bca0989cda25fb61a4091b6adf017684e0805ba3c100c5f4c4f47, paved SHA-256 875315999a7b2fca725446a58e520fcb87b842ad70f1b42f0e02c55fc2335a2c",
-    "Verified stock report scope, placement identities, Saffroncup exact source and anchor, and paved-save digest"
+    "Chromium first stock touch replay reached Save and hit a 30000-ms tap timeout",
+    "Syntax and diff checks for targeted save diagnostics"
   ],
   "files": [
-    "tools/civilization/audit-natural-city.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Native original-catalog command in the continuation register and latest checkpoint; add --stage=NEW_PATH",
-    "Use tests/civ-closed-game-browser.mjs with --surveyed-settlement=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-touch."
+    "Manual ChatGPT handoff is docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "Use the native original-catalog stage and archived report with --placement-identities --surveyed-touch."
   ]
 }
