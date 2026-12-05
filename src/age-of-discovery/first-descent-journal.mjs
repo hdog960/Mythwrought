@@ -17,7 +17,7 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-fixture-dialog';
   document.body.append(dialog);
-  let panel = null, feedback = null, beginButtons = [];
+  let panel = null, feedback = null, actionButtons = [];
 
   function readJournal(filter) {
     const rows = [];
@@ -39,29 +39,32 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
 
   function refresh() {
-    const label = quests.size === 1 ? quests.values().next().value.questName : 'Adventure Journal';
+    const visible = [...quests.values()].filter(({ owner }) => owner.status() !== 'locked');
+    const label = visible.length === 1 ? visible[0].questName : 'Adventure Journal';
     dialog.setAttribute('aria-label', label);
     if (!dialog.open) return;
     panel.refresh();
-    for (const begin of beginButtons) begin.remove();
-    beginButtons = [];
-    for (const { owner, questName } of quests.values()) {
-      const begin = document.createElement('button');
-      begin.type = 'button';
-      begin.textContent = 'Begin ' + questName;
-      begin.hidden = owner.status() !== 'available';
-      begin.addEventListener('click', async () => {
-        begin.disabled = true;
+    for (const action of actionButtons) action.remove();
+    actionButtons = [];
+    for (const { owner, questName } of visible) {
+      const status = owner.status();
+      const complete = status === 'ready' && typeof owner.complete === 'function';
+      if (!complete && status !== 'available') continue;
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.textContent = (complete ? 'Complete ' : 'Begin ') + questName;
+      action.addEventListener('click', async () => {
+        action.disabled = true;
         const message = feedback;
         try {
-          if (!await owner.accept()) throw Error('Acceptance failed');
-          begin.hidden = true;
+          const accepted = complete ? await owner.complete() : await owner.accept();
+          if (!accepted) throw Error('Quest action failed');
           if (dialog.open && feedback === message) refresh();
-        } catch { message.textContent = questName + ' could not be started.'; }
-        finally { begin.disabled = false; }
+        } catch { message.textContent = questName + (complete ? ' could not be completed.' : ' could not be started.'); }
+        finally { action.disabled = false; }
       });
-      beginButtons.push(begin);
-      dialog.insertBefore(begin, feedback);
+      actionButtons.push(action);
+      dialog.insertBefore(action, feedback);
     }
   }
 
@@ -103,6 +106,8 @@ export function mountCandidateAdventureJournal({ root, pauseWorld, resumeWorld, 
 export function mountFirstDescentJournal({ owner, notify, ...options }) {
   const journal = mountCandidateAdventureJournal({ ...options, owner,
     questId: 'discovery:quest:first-descent', questName: 'First Descent', trackingHint: 'Follow a natural passage beneath the surface.' });
+  const survey = mountCandidateAdventureJournal({ ...options, owner: owner.caveSurveyor,
+    questId: 'discovery:quest:cave-surveyor', questName: 'Cave Surveyor', trackingHint: 'Find three distinct natural caves.' });
   return {
     advance() {
       void owner.recordPassage().then(accepted => {
@@ -111,6 +116,7 @@ export function mountFirstDescentJournal({ owner, notify, ...options }) {
     },
     close: journal.close,
     dispose() {
+      survey.dispose();
       journal.dispose();
       owner.dispose();
     },

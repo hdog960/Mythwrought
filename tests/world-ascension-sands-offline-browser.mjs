@@ -71,7 +71,8 @@ const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal');
-const firstDescentQuest = process.argv.includes('--first-descent-quest') || forgottenDepthsSharedJournal;
+const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
+const firstDescentQuest = process.argv.includes('--first-descent-quest') || forgottenDepthsSharedJournal || caveSurveyorUnlock;
 const forgottenPassages = process.argv.includes('--forgotten-passages');
 const forgottenDepthsLoot = process.argv.includes('--forgotten-depths-loot');
 const forgottenDepthsReward = process.argv.includes('--forgotten-depths-reward') || forgottenDepthsLoot;
@@ -477,6 +478,11 @@ const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
 const gatheredMushrooms = trailRationHandcraft ? JSON.parse(await readPortable('button-mushroom-forage-browser.json')) : null;
 const craftedRation = trailRationConsumption ? JSON.parse(await readPortable('trail-ration-handcraft-browser.json')) : null;
+const verifiedFirstDescent = caveSurveyorUnlock ? JSON.parse(await readPortable('first-descent-v41-browser.json')) : null;
+const firstDescentPredecessor = verifiedFirstDescent ? { version: 1,
+  scope: JSON.stringify(['world:' + basinSeed, activeGenerator, 'alpha-first-descent']), revision: verifiedFirstDescent.receiptRevision,
+  state: JSON.stringify({ run: verifiedFirstDescent.coldJournal, observation: JSON.parse(verifiedFirstDescent.receipts[1].outcome) }),
+  receipts: verifiedFirstDescent.receipts } : null;
 const fieldScope = JSON.stringify(['world:' + basinSeed, activeGenerator, buttonMushroomGeneration]);
 const fieldCraftPredecessor = craftedRation ? JSON.parse(craftedRation.raw) : gatheredMushrooms ? { version: 1, scope: fieldScope, revision: 2,
   state: JSON.stringify({ collected: gatheredMushrooms.receipts.map(row => row.claim), inventory: gatheredMushrooms.inventory }),
@@ -743,7 +749,8 @@ try {
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
-  if (crossingFixture || fieldCraftPredecessor) await page.evaluate(async ({ scope, prefix, canonical }) => {
+  const predecessor = crossingFixture?.canonical ?? fieldCraftPredecessor ?? firstDescentPredecessor;
+  if (predecessor) await page.evaluate(async ({ scope, prefix, canonical }) => {
     const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
     const { mount } = await new Promise((resolve, reject) => {
       const request = indexedDB.open(prefix + GAMEPLAY_DB, 1);
@@ -758,7 +765,7 @@ try {
       transaction.onabort = () => reject(transaction.error);
     });
     mount.close();
-  }, { scope, prefix: V8_STORAGE_PREFIX, canonical: crossingFixture?.canonical ?? fieldCraftPredecessor });
+  }, { scope, prefix: V8_STORAGE_PREFIX, canonical: predecessor });
   const campProof = forgottenDepthsCamp ? JSON.parse(await readFile(resolve(root,
     'docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-expedition-camp-native.json'), 'utf8')) : null;
   if (campProof) assert.ok(campProof.exactRestore && campProof.seed === basinSeed &&
@@ -2687,10 +2694,9 @@ try {
         offlineAssets: assets.length, source, poses, rendered, protectedWall, originalMaterials, unchangedWorld: true }, null, 2));
     }
   } else if (firstDescentQuest) {
-    startPhase('accept the original quest through the touch journal');
     const original = await saved(basinSeed);
     const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'alpha-first-descent']);
-    const readQuest = () => page.evaluate(async ({ scope, prefix, key }) => {
+    const readQuestBytes = () => page.evaluate(async ({ scope, prefix, key }) => {
       const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
       return new Promise((resolve, reject) => {
         const open = indexedDB.open(prefix + GAMEPLAY_DB);
@@ -2698,61 +2704,113 @@ try {
         open.onsuccess = () => {
           const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
           const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
-          transaction.oncomplete = () => { db.close(); resolve(JSON.parse(request.result)); };
+          transaction.oncomplete = () => { db.close(); resolve(request.result); };
           transaction.onabort = () => { db.close(); reject(transaction.error); };
         };
       });
     }, { scope, prefix: V8_STORAGE_PREFIX, key });
+    const readQuest = async () => JSON.parse(await readQuestBytes());
     const journal = page.getByRole('region', { name: 'Adventure journal' });
     const entry = page.getByRole('button', { name: 'Adventure Journal', exact: true });
-    await entry.tap({ timeout: 25000 });
-    await page.getByRole('button', { name: 'Begin First Descent' }).tap();
-    const objective = journal.locator('article').getByText(/Reach a previously undiscovered natural cave/);
-    await objective.filter({ hasText: '0/1' }).waitFor({ timeout: 20000 });
-    await journal.getByRole('button', { name: 'Close' }).tap();
-    const accepted = await readQuest();
-    assert.equal(accepted.revision, 1);
-    assert.equal(JSON.parse(accepted.state).observation, null);
-    startPhase('walk into the genuine seeded corridor');
-    const nearby = [-104, -29, 154], cave = [-105, -30, 154];
-    await page.evaluate(({ nearby, cave }) => {
-      const game = window.__mythwroughtTest;
-      game.teleportCave(...nearby);
-      game.aimAtStagedPoint(cave[0] + .5, nearby[1] + 1.55, cave[2] + .5);
-    }, { nearby, cave });
-    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await page.keyboard.down('w');
-    let arrived;
-    try {
-      arrived = await page.waitForFunction(() => {
-        const pose = window.__mythwroughtTest.m5ObservedPose(), x = Math.floor(pose.x);
-        return pose.onGround && x >= -118 && x <= -105 && Math.abs(pose.feet + 30) <= .025 &&
-          Math.floor(pose.z) === 154 ? pose : null;
-      }, undefined, { timeout: 20000 }).then(handle => handle.jsonValue());
-    } finally { await page.keyboard.up('w'); }
-    await page.waitForFunction(() => document.querySelector('#status').textContent ===
-      'First Descent objective recorded', undefined, { timeout: 20000 });
-    const progressed = await readQuest(), state = JSON.parse(progressed.state);
-    assert.equal(progressed.revision, 2);
-    assert.deepEqual(progressed.receipts.map(receipt => receipt.claim), [
-      'discovery:quest:first-descent', 'cave:underworld:v41:180:nearby',
-    ]);
-    assert.deepEqual(state.observation.cell.slice(1), [-30, 154]);
-    assert.ok(state.observation.cell[0] >= -118 && state.observation.cell[0] <= -105);
-    assert.equal(state.run.status, 'ready');
-    startPhase('cold reopen the original journal and quest receipts');
-    await reload(basinSeed, activeGenerator);
-    assert.deepEqual(await readQuest(), progressed);
-    await entry.tap({ timeout: 25000 });
-    await objective.filter({ hasText: '1/1' }).waitFor({ timeout: 20000 });
-    await journal.getByRole('button', { name: 'Ready', exact: true }).tap();
-    assert.equal(await objective.isVisible(), true);
-    await journal.getByRole('button', { name: 'Close' }).tap();
-    assert.deepEqual(await saved(basinSeed), original);
-    assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
-      offlineAssets: assets.length, nativeWalk: { from: nearby, to: state.observation.cell, arrived }, receiptRevision: progressed.revision,
-      receipts: progressed.receipts, coldJournal: state.run, unchangedWorld: true }, null, 2));
+    if (caveSurveyorUnlock) {
+      startPhase('restore the exact original First Descent cave observation');
+      assert.equal(await readQuestBytes(), JSON.stringify(firstDescentPredecessor));
+      await entry.tap({ timeout: 25000 });
+      const complete = page.getByRole('button', { name: 'Complete First Descent', exact: true });
+      const beginSurvey = page.getByRole('button', { name: 'Begin Cave Surveyor', exact: true });
+      const first = journal.locator('article').filter({ has: page.getByRole('heading', { name: 'First Descent', exact: true }) });
+      const survey = journal.locator('article').filter({ has: page.getByRole('heading', { name: 'Cave Surveyor', exact: true }) });
+      await first.getByText('Unlocks Cave Surveyor', { exact: true }).waitFor();
+      assert.equal(await beginSurvey.count(), 0);
+      startPhase('complete First Descent and start its original Cave Surveyor continuation');
+      await complete.tap();
+      await first.getByText('completed', { exact: true }).waitFor();
+      const completed = await readQuest(), completion = completed.receipts[2];
+      assert.equal(completed.revision, 3);
+      assert.equal(completion.request.sourceRevision, '2');
+      assert.deepEqual(JSON.parse(completion.outcome), { kind: 'adventure-quest-complete',
+        questId: 'discovery:quest:first-descent', attempt: 1, observationRevision: 2, unlocks: 'discovery:quest:cave-surveyor' });
+      assert.equal(await complete.count(), 0);
+      await beginSurvey.tap();
+      await survey.getByText(/Discover three distinct previously undiscovered natural caves\. — 0\/3/).waitFor();
+      const raw = await readQuestBytes(), aggregate = JSON.parse(raw), state = JSON.parse(aggregate.state);
+      assert.equal(aggregate.revision, 4);
+      assert.deepEqual(aggregate.receipts.slice(0, 2), firstDescentPredecessor.receipts);
+      assert.equal(aggregate.receipts[3].request.sourceRevision, '3');
+      assert.equal(state.run.completionClaim, completion.claim);
+      assert.equal(state.survey.questId, 'discovery:quest:cave-surveyor');
+      assert.deepEqual(state.survey.seen, []);
+      assert.equal(await beginSurvey.count(), 0);
+      await journal.getByRole('button', { name: 'Close' }).tap();
+      startPhase('cold reopen the completed quest and active continuation together');
+      await reload(basinSeed, activeGenerator);
+      await entry.tap({ timeout: 25000 });
+      await journal.getByRole('button', { name: 'Completed', exact: true }).tap();
+      await first.getByText('Unlocked Cave Surveyor', { exact: true }).waitFor();
+      assert.equal(await survey.count(), 0);
+      await journal.getByRole('button', { name: 'Active', exact: true }).tap();
+      await survey.getByRole('button', { name: 'Track quest' }).tap();
+      await page.getByText('Find three distinct natural caves.', { exact: true }).waitFor();
+      assert.equal(await first.count(), 0);
+      assert.equal(await readQuestBytes(), raw);
+      await journal.getByRole('button', { name: 'Close' }).tap();
+      assert.equal(await entry.count(), 1);
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
+        offlineAssets: assets.length, firstRun: state.run, surveyRun: state.survey, receipts: aggregate.receipts,
+        priorObservationUnchanged: true, lockedBeforeCompletion: true, exactColdRecovery: true, unchangedWorld: true }, null, 2));
+    } else {
+      startPhase('accept the original quest through the touch journal');
+      await entry.tap({ timeout: 25000 });
+      await page.getByRole('button', { name: 'Begin First Descent' }).tap();
+      const objective = journal.locator('article').getByText(/Reach a previously undiscovered natural cave/);
+      await objective.filter({ hasText: '0/1' }).waitFor({ timeout: 20000 });
+      await journal.getByRole('button', { name: 'Close' }).tap();
+      const accepted = await readQuest();
+      assert.equal(accepted.revision, 1);
+      assert.equal(JSON.parse(accepted.state).observation, null);
+      startPhase('walk into the genuine seeded corridor');
+      const nearby = [-104, -29, 154], cave = [-105, -30, 154];
+      await page.evaluate(({ nearby, cave }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...nearby);
+        game.aimAtStagedPoint(cave[0] + .5, nearby[1] + 1.55, cave[2] + .5);
+      }, { nearby, cave });
+      await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await page.keyboard.down('w');
+      let arrived;
+      try {
+        arrived = await page.waitForFunction(() => {
+          const pose = window.__mythwroughtTest.m5ObservedPose(), x = Math.floor(pose.x);
+          return pose.onGround && x >= -118 && x <= -105 && Math.abs(pose.feet + 30) <= .025 &&
+            Math.floor(pose.z) === 154 ? pose : null;
+        }, undefined, { timeout: 20000 }).then(handle => handle.jsonValue());
+      } finally { await page.keyboard.up('w'); }
+      await page.waitForFunction(() => document.querySelector('#status').textContent ===
+        'First Descent objective recorded', undefined, { timeout: 20000 });
+      const progressed = await readQuest(), state = JSON.parse(progressed.state);
+      assert.equal(progressed.revision, 2);
+      assert.deepEqual(progressed.receipts.map(receipt => receipt.claim), [
+        'discovery:quest:first-descent', 'cave:underworld:v41:180:nearby',
+      ]);
+      assert.deepEqual(state.observation.cell.slice(1), [-30, 154]);
+      assert.ok(state.observation.cell[0] >= -118 && state.observation.cell[0] <= -105);
+      assert.equal(state.run.status, 'ready');
+      startPhase('cold reopen the original journal and quest receipts');
+      await reload(basinSeed, activeGenerator);
+      assert.deepEqual(await readQuest(), progressed);
+      await entry.tap({ timeout: 25000 });
+      await objective.filter({ hasText: '1/1' }).waitFor({ timeout: 20000 });
+      await journal.getByRole('button', { name: 'Ready', exact: true }).tap();
+      assert.equal(await objective.isVisible(), true);
+      await journal.getByRole('button', { name: 'Close' }).tap();
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
+        offlineAssets: assets.length, nativeWalk: { from: nearby, to: state.observation.cell, arrived }, receiptRevision: progressed.revision,
+        receipts: progressed.receipts, coldJournal: state.run, unchangedWorld: true }, null, 2));
+    }
   } else if (aetherwildsSkyTravel) {
     const route = skyCatalogSample ? {
       id: 'aw:architecture16:1:4', island: 'Canopy sky refuge', surface: 'Elderwood',
