@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { isHearthLiveMaterial } from '../../src/civilization/hearth-materializer.mjs';
+import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
@@ -467,6 +468,15 @@ if (!survey.ok || surveyOnly) {
     capture: record => { placement = record; }, captureRoad: record => { paved = record; } });
   assert.deepEqual(world.save(), before);
   assert.equal(native.paved?.state, 'staged');
+  const scope = { site: site.id, seed, generator };
+  const selection = selected.map(({ id: canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns }));
+  const tavern = survey.plots.find(({ entry }) => entry.category === 'tavern');
+  const tavernWalk = native.buildings.find(({ id }) => id === tavern?.entry.canonicalId)?.exteriorWalk;
+  const stockEntrance = tavernWalk && { canonicalId: tavern.entry.canonicalId,
+    anchor: tavern.candidate.plan.entrances[0], from: tavernWalk.from };
+  const { stage } = openVillagePlacementStage(paved, scope);
   if (stagePath) await writeFile(stagePath, JSON.stringify({ placement, paved, layout: 'natural-' + biome + '-city' }), { flag: 'wx' });
-  console.log(JSON.stringify({ ...evidence, placementSha256: sha(placement), placementBytes: Buffer.byteLength(placement), native }, null, 2));
+  console.log(JSON.stringify({ ...evidence, scope, selection, ...(stockEntrance ? { stockEntrance } : {}),
+    placementSha256: sha(placement), placementBytes: Buffer.byteLength(placement),
+    pavedSaveSha256: sha(JSON.stringify(stage.staged)), pavedVersion: JSON.parse(paved).version, native }, null, 2));
 }
