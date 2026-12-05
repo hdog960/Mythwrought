@@ -47,6 +47,8 @@ const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-dun
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
 assert.ok(!thirdPath || dualPath, 'The temperate settlement needs the exact combined Forest and Duneflute save');
+const settlementMapDiscovery = process.argv.includes('--settlement-map-discovery');
+assert.ok(!settlementMapDiscovery || thirdPath, 'The settlement map replay needs all three native settlements');
 const dualStage = dualPath ? JSON.parse(await readFile(dualPath, 'utf8')).placement : null;
 const dualEvidence = dualStage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v289-dual-settlement-native.json'), 'utf8')) : null;
@@ -1433,7 +1435,7 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
-  async function enterService(page, { at, cross, lane, approach }) {
+  async function enterService(page, { at, cross, lane, approach }, arrival) {
     assert.ok(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at));
     const axis = cross === 2 ? 0 : 2;
     const direction = Math.sign(at[axis] - approach[axis]);
@@ -1448,10 +1450,13 @@ try {
     await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
     await page.keyboard.down('w');
     try {
-      await page.waitForFunction(({ at, axis, direction }) => {
+      await page.waitForFunction(({ at, axis, direction, arrival }) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
-        return pose.onGround && (pose[axis === 0 ? 'x' : 'z'] - at[axis] - Number(direction > 0)) * direction >= 0;
-      }, { at, axis, direction }, { timeout: 20000 });
+        if (!pose.onGround) return false;
+        if (arrival) return Math.floor(pose.x) === arrival[0] && Math.floor(pose.z) === arrival[2] &&
+          Math.abs(pose.feet - arrival[1]) < .025;
+        return (pose[axis === 0 ? 'x' : 'z'] - at[axis] - Number(direction > 0)) * direction >= 0;
+      }, { at, axis, direction, arrival }, { timeout: 20000 });
     } catch (error) {
       const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
       throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
@@ -2463,7 +2468,20 @@ try {
     await first.close();
     let reopened = await openApp();
     await expectHost(reopened, 'active');
-    await enterService(reopened, entrance);
+    const mapped = [];
+    async function enterObserved(entrance, id, label, point) {
+      if (!settlementMapDiscovery) {
+        await enterService(reopened, entrance);
+        return;
+      }
+      assert.deepEqual(await readCivicLandmark(reopened, id), []);
+      await enterService(reopened, entrance, point);
+      const [x, y, z] = point;
+      const marker = { id, kind: 'institution', x: x + .5, y, z: z + .5, label };
+      assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
+      mapped.push(marker);
+    }
+    await enterObserved(entrance, 'duneflute-tavern', 'Duneflute Caravan Tavern', [2542, 13, 2705]);
     let residence;
     if (dunefluteResidencePath) {
       const { plan } = extensionFixture.builds[0];
@@ -2492,16 +2510,25 @@ try {
     let forest, temperate;
     if (dualEvidence) {
       const forestEntrance = entranceWitness(dualEvidence.accepted.entrances[0], dualEvidence.replay.exteriorWalk.from);
-      await enterService(reopened, forestEntrance);
+      await enterObserved(forestEntrance, 'larkhollow-house', 'Larkhollow Lantern House', [-311, 10, 2688]);
       if (thirdStage) {
         const entrances = thirdStage.road.buildings.map(({ plan }, index) =>
           entranceWitness(plan.entrances[0], thirdEvidence.road.houses[index].exteriorWalk.from));
-        for (const entry of entrances) await enterService(reopened, entry);
+        await enterObserved(entrances[0], 'brookmere-house', 'Brookmere Forked Eave House', [3439, 8, -1055]);
+        await enterService(reopened, entrances[1]);
         const { stage } = openVillagePlacementStage(thirdStage.paved, villagePlacementStageScope(thirdStage.paved));
         assert.equal(await reopened.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
           stage.road.map(cell => cell.at)), true);
         temperate = { site: thirdEvidence.site, entrances, pavingCells: stage.road.length,
           receipts: thirdReceipts.map(receipt => receipt.revision), foreignPredecessorRefused: true };
+      }
+      if (mapped.length) {
+        const { id, label } = mapped.at(-1);
+        await showCivicLandmark(reopened, id, label);
+        await reopened.close();
+        reopened = await openApp();
+        await expectHost(reopened, 'active');
+        for (const marker of mapped) assert.deepEqual(await readCivicLandmark(reopened, marker.id), [marker]);
       }
       const nativeCold = await setup.evaluate(() => window.fixture.secondaryRecovered());
       assert.equal(nativeCold, true);
@@ -2528,7 +2555,8 @@ try {
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
       placementReceiptRevision: 1, exactColdWorld: true, originalDoorReached: true,
       ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}),
-      ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}) }, null, 2));
+      ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}),
+      ...(mapped.length ? { mapDiscovery: { markers: mapped, coldExact: true } } : {}) }, null, 2));
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();

@@ -26,6 +26,17 @@ const willowcue = Object.freeze({
   point: Object.freeze([-1919, 13, -1145]),
 });
 
+const seed180Landmarks = [
+  { site: 'civ:surface-v1:180:3:3', id: 'duneflute-tavern', label: 'Duneflute Caravan Tavern', point: [2542, 13, 2705],
+    digests: ['2370587aaf384633ce16bc10a844e0917e6a2b510a3f64b236aae26b36389a2c'] },
+  { site: 'civ:surface-v1:180:-1:3', id: 'larkhollow-house', label: 'Larkhollow Lantern House', point: [-311, 10, 2688],
+    digests: ['4a0dc660953f8e41eed32ef1023e0f902701994674a0443b65c42ce9387dc45b',
+      '3559bb22a23aeb3799a78f6a558050fb4da8a4268be407ec4e61d768ecd948b5'] },
+  { site: 'civ:surface-v1:180:4:-2', id: 'brookmere-house', label: 'Brookmere Forked Eave House', point: [3439, 8, -1055],
+    digests: ['e7d43b99dbd8687dbd30200c980e888d2a14525024b0f91d4ec499624f269b3f',
+      '9a9f753acaaa3bf75f5e771a86f106d961d468cd9e196ca9f4d38ba6c2204a36'] },
+];
+
 export function civFixtureStorage(raw, indexedDB) {
   const rawStorage = prefixedStorage(raw, namespace);
   return { rawStorage, worldStorage: mountainV8Storage(rawStorage), databaseFactory: prefixedDatabaseFactory(indexedDB, namespace) };
@@ -147,7 +158,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
       let connectRedwash = null, connectRedwashCommerce = null;
-      let observedInstitution = null;
+      const observedInstitutions = [];
       const citizens = [];
       const originalWillowsetting = slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
       const placements = canonical.placementReceipts ?? [];
@@ -161,7 +172,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         }
         const placement = jewelerReceipt && readWillowsettingPlacement(jewelerReceipt, scope);
         if (placement && saves.isCurrent()) {
-          observedInstitution = placement;
+          observedInstitutions.push(placement);
           const jeweler = await openWillowsettingCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: jewelerReceipt, isCurrent: saves.isCurrent }, placement).catch(() => null);
           if (jeweler) citizens.push(jeweler);
@@ -208,13 +219,24 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         const { openSunshaleAttendant, readSunshaleCourt, sunshaleAttendantReference } = await import('./sunshale-citizen.mjs');
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, sunshaleAttendantReference);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
-          observedInstitution = readSunshaleCourt(receipt.receipt) ?? observedInstitution;
+          const court = readSunshaleCourt(receipt.receipt);
+          if (court) observedInstitutions.push(court);
           const attendant = await openSunshaleAttendant({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (attendant) citizens.push(attendant);
         }
       }
       if (slot === 180 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) {
+        for (const { site, digests, id, label, point } of seed180Landmarks) {
+          for (const digest of digests) {
+            const evidence = villagePlacementReceiptReference({ site, seed: slot, generator }, digest);
+            const placement = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+            if (placement?.ok && placement.replayed && saves.isCurrent()) {
+              observedInstitutions.push({ id, label, point, floor: BLOCK.STONE });
+              break;
+            }
+          }
+        }
         const { openDunefluteInnkeeper, dunefluteInnkeeperReference } = await import('./duneflute-citizen.mjs');
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, dunefluteInnkeeperReference);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
@@ -269,7 +291,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         if (city.playhouse) {
           const evidence = villagePlacementReceiptReference(city.scope, city.playhouse, 'extension', willowcue.extension);
           const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
-          if (receipt?.ok && receipt.replayed && saves.isCurrent()) observedInstitution = willowcue;
+          if (receipt?.ok && receipt.replayed && saves.isCurrent()) observedInstitutions.push(willowcue);
         }
       }
       const connectStarter = canonical.starterBirths?.length ? async (world, canAttack, observeCraft) => {
@@ -301,14 +323,18 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         } });
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
-      const readInstitutionVisit = observedInstitution && ((getWorld, readPlayer) => {
-        const { id, label, point } = observedInstitution, [x, , z] = point, pose = readPlayer();
-        if (pose?.onGround !== true || Math.floor(pose.x) !== x || Math.floor(pose.z) !== z) return null;
+      const readInstitutionVisit = observedInstitutions.length ? (getWorld, readPlayer) => {
+        const pose = readPlayer();
+        if (pose?.onGround !== true) return null;
+        const x = Math.floor(pose.x), z = Math.floor(pose.z);
+        const institution = observedInstitutions.find(({ point }) => point[0] === x && point[2] === z);
+        if (!institution) return null;
         const world = getWorld();
         if (world.seed !== slot || world.base?.generationProfile?.generator !== generator) return null;
+        const { id, label, point, floor = BLOCK.WOOD } = institution;
         return observeGroundedService({ getWorld, readPlayer, isCurrent: saves.isCurrent, point,
-          floor: BLOCK.WOOD, source: { id, label } })?.read() ?? null;
-      });
+          floor, source: { id, label } })?.read() ?? null;
+      } : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readInstitutionVisit,

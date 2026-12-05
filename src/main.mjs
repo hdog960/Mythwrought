@@ -1502,12 +1502,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
-  let institutionObserved=false,institutionPresent=false;
+  const observedInstitutions=new Set();
+  let institutionPresent=null;
   function updateInstitutionDiscovery(){
-    if(institutionObserved||g2CreativeEnabled||!developmentHost?.readInstitutionVisit)return;
+    if(g2CreativeEnabled||!developmentHost?.readInstitutionVisit)return;
     const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer);
-    if(visit&&!institutionPresent)institutionObserved=exploration.observeInstitution(visit);
-    institutionPresent=Boolean(visit);
+    if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
+      observedInstitutions.add(visit.id);
+    institutionPresent=visit?.id??null;
   }
   function readWillowchoirVisit(){
     if(willowchoirAltar)return willowchoirAltar.read();
