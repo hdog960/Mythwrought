@@ -1,0 +1,213 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "site": "civ:surface-v1:19:3:4",
+  "seed": 19,
+  "generator": "mythwrought-world-ascension-v45",
+  "canonicalId": "r2:bank:desert:large:01",
+  "sourceVersion": "33c0ef960e1b78ef25f69a8d37daa6484ff2097bac199057b3034dab3bd8b80a",
+  "title": "Sandscript Treasury Archive",
+  "extent": {
+    "x": 24,
+    "y": 15,
+    "z": 22
+  },
+  "contactColumns": 528,
+  "terrain": {
+    "origin": [
+      2777,
+      11,
+      3365
+    ],
+    "turns": 0,
+    "foundationCells": 1356,
+    "approaches": [
+      [
+        [
+          2788,
+          12,
+          3364
+        ],
+        [
+          2788,
+          11,
+          3363
+        ],
+        [
+          2788,
+          10,
+          3362
+        ],
+        [
+          2788,
+          9,
+          3361
+        ],
+        [
+          2788,
+          9,
+          3360
+        ]
+      ],
+      [
+        [
+          2789,
+          12,
+          3364
+        ],
+        [
+          2789,
+          11,
+          3363
+        ],
+        [
+          2789,
+          10,
+          3362
+        ],
+        [
+          2789,
+          9,
+          3361
+        ],
+        [
+          2789,
+          9,
+          3360
+        ]
+      ]
+    ],
+    "approachFill": [
+      {
+        "x": 2788,
+        "z": 3364,
+        "fromY": 9,
+        "toYExclusive": 12
+      },
+      {
+        "x": 2788,
+        "z": 3363,
+        "fromY": 9,
+        "toYExclusive": 11
+      },
+      {
+        "x": 2788,
+        "z": 3362,
+        "fromY": 9,
+        "toYExclusive": 10
+      },
+      {
+        "x": 2789,
+        "z": 3364,
+        "fromY": 10,
+        "toYExclusive": 12
+      },
+      {
+        "x": 2789,
+        "z": 3363,
+        "fromY": 9,
+        "toYExclusive": 11
+      },
+      {
+        "x": 2789,
+        "z": 3362,
+        "fromY": 9,
+        "toYExclusive": 10
+      }
+    ],
+    "attempts": 30,
+    "refusals": {
+      "plot-surface": 28,
+      "foundation-depth": 1
+    },
+    "links": [
+      {
+        "from": [
+          2788,
+          9,
+          3360
+        ],
+        "to": [
+          2802,
+          11,
+          3485
+        ],
+        "stations": 160,
+        "routeSha256": "059e4f282ba3c99ed051967f007fc296724d02083cad7cc0ee7dad4b62244d9f",
+        "forward": {
+          "ok": true,
+          "frames": 2451,
+          "reached": 160,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 2489,
+          "reached": 160,
+          "reason": null
+        }
+      },
+      {
+        "from": [
+          2789,
+          9,
+          3360
+        ],
+        "to": [
+          2802,
+          11,
+          3485
+        ],
+        "stations": 157,
+        "routeSha256": "a677bff28a71f5fd2b3f1dc562102057d294e449564d121bcb4b601ceb99fb61",
+        "forward": {
+          "ok": true,
+          "frames": 2389,
+          "reached": 157,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 2426,
+          "reached": 157,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "missingByMaterial": {
+    "pack5:081": 528,
+    "pack5:079": 690,
+    "pack5:080": 710
+  },
+  "plasterWithoutOtherBacking": 660,
+  "originalPlaster": {
+    "variants": [
+      "chalk-lime",
+      "hand-troweled"
+    ],
+    "requiredBacking": [
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        0
+      ]
+    ]
+  },
+  "sourceSavePreserved": true,
+  "physicalPlacementApproved": false
+}
