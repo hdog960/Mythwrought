@@ -531,6 +531,8 @@ The v264 native views show the Cinnabar Split Yard Exchange and Redwash Provisio
 
 Natural road planning now retries within the same survey area when the native body encounters a blocking seam between supported centers. It retains an already walkable shortest route. The exact seed-19 paved road, connection report and replay bytes reproduce unchanged.
 
+Run `audit-seed19-desert-town.mjs PINNED_BUILDER --generated-residences --stage=PATH` to derive placement positions from the natural site center for the original Clayarch and Sandglass residence contracts. The 116-cobble connection passed all 118 stations in both directions after save replay. Run `tests/civ-closed-game-browser.mjs --desert-town=PATH --generated-residences` for the strict closed browser reopen. The two houses and their road are a provisional layout. [Native generated residences](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-residences-native.json) · [Closed browser](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-residences-browser.json)
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt

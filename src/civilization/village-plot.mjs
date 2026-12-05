@@ -120,11 +120,13 @@ export function surveyCityServicePlot(world, site, contract, planBuildingPlaceme
 }
 
 function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, {
-  isReserved, radius = site.radius, tradeApproach = false, supportApproach = false,
+  isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
+  tradeApproach = false, supportApproach = false,
   centers = [site.center], acceptPlacement = () => true,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
-  if (!Number.isSafeInteger(radius) || radius < searchStride || radius > 48 || radius % searchStride !== 0)
+  if (![2, searchStride].includes(stride) || !Number.isSafeInteger(radius) || radius < stride || radius > 48 ||
+      radius % stride !== 0)
     return result;
   if (site.classification !== classification || !contract.surfaceKinds.includes(site.biome)) return result;
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
@@ -132,8 +134,8 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
     { isReserved, tradeApproach, supportApproach });
   const offsets = [];
-  for (let dz = -radius; dz <= radius; dz += searchStride) {
-    for (let dx = -radius; dx <= radius; dx += searchStride) offsets.push([dx, dz]);
+  for (let dz = -radius; dz <= radius; dz += stride) {
+    for (let dx = -radius; dx <= radius; dx += stride) offsets.push([dx, dz]);
   }
   offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
   const tried = new Set();
