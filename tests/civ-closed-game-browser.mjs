@@ -51,6 +51,13 @@ assert.ok(!avalancheHospitalPath || snowHouseRoad, 'The hospital requires the au
 const avalancheHospital = avalancheHospitalPath ? JSON.parse(await readFile(avalancheHospitalPath, 'utf8')) : null;
 const avalancheHospitalEvidence = avalancheHospital ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v328-snow-district-infirmary-native.json'), 'utf8')) : null;
+const rimeglassPath = process.argv.find(arg => arg.startsWith('--rimeglass='))?.slice('--rimeglass='.length);
+assert.ok(!rimeglassPath || avalancheHospital, 'Rimeglass requires the authenticated hospital district');
+const rimeglass = rimeglassPath ? JSON.parse(await readFile(rimeglassPath, 'utf8')) : null;
+const rimeglassEvidence = rimeglass ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v329-rimeglass-district-native.json'), 'utf8')) : null;
+const rimeglassVisuals = process.argv.find(arg => arg.startsWith('--rimeglass-visuals='))?.slice('--rimeglass-visuals='.length);
+assert.ok(rimeglassVisuals === undefined || rimeglass && rimeglassVisuals, 'Rimeglass capture requires its stage and an output directory');
 const duneflutePath = process.argv.find(arg => arg.startsWith('--duneflute-town='))?.slice('--duneflute-town='.length);
 const dunefluteTown = duneflutePath ? JSON.parse(await readFile(duneflutePath, 'utf8')) : null;
 const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root,
@@ -1587,7 +1594,7 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    const finalSnowStage = avalancheHospital?.record ?? snowHouseRoad;
+    const finalSnowStage = rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
     if (snowFocused || finalSnowStage && record !== finalSnowStage || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
@@ -1599,56 +1606,44 @@ try {
     }
     assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
   };
-  let winterglassReceipt;
-  const commitWinterglass = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
-    { record: winterglass.extension.record, predecessors: [primaryReceipt.request] });
   if (winterglass) {
     assert.equal(winterglass.predecessor, record);
-    assert.equal(createHash('sha256').update(winterglass.extension.record).digest('hex'), winterglassEvidence.replay.stage.sha256);
     assert.equal(winterglass.approach.length, winterglassEvidence.connection);
-    await recoverFollowing(winterglass.extension.record, primaryReceipt);
-    const committed = await commitWinterglass();
-    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
-    winterglassReceipt = committed.receipt;
-    assert.equal(winterglassReceipt.revision, 2);
   }
-  let northglazeReceipt;
-  const commitNorthglaze = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
-    { record: northglaze.extension.record, predecessors: [primaryReceipt.request, winterglassReceipt.request] });
-  if (northglaze) {
-    assert.equal(northglaze.predecessor, winterglass.extension.record);
-    assert.equal(createHash('sha256').update(northglaze.extension.record).digest('hex'), northglazeEvidence.replay.stage.sha256);
-    await recoverFollowing(northglaze.extension.record, winterglassReceipt);
-    const committed = await commitNorthglaze();
+  if (northglaze) assert.equal(northglaze.predecessor, winterglass.extension.record);
+  const snowDistrictStages = [
+    { name: 'winterglass', record: winterglass?.extension.record, digest: winterglassEvidence?.replay.stage.sha256 },
+    { name: 'northglaze', record: northglaze?.extension.record, digest: northglazeEvidence?.replay.stage.sha256 },
+    { name: 'road', record: snowHouseRoad, digest: snowHouseRoadEvidence?.stageSha256 },
+    { name: 'hospital', record: avalancheHospital?.record, digest: avalancheHospitalEvidence?.replay.stage.sha256 },
+    { name: 'rimeglass', record: rimeglass?.record, digest: rimeglassEvidence?.replay.stage.sha256 },
+  ].filter(stage => stage.record);
+  const snowDistrictReceipts = { primary: primaryReceipt };
+  const retrySnowDistrict = [() => setup.evaluate(() => window.fixture.commitPrimary())];
+  for (const step of snowDistrictStages) {
+    assert.equal(createHash('sha256').update(step.record).digest('hex'), step.digest);
+    const prior = Object.values(snowDistrictReceipts);
+    await recoverFollowing(step.record, prior.at(-1));
+    const road = step.name === 'road';
+    const commit = () => setup.evaluate(({ road, record, predecessors }) =>
+      window.fixture[road ? 'commitSecondaryRoad' : 'commitSecondaryExtension']({ record, predecessors }),
+    { road, record: step.record, predecessors: prior.map(receipt => receipt.request) });
+    const committed = await commit();
     assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
-    northglazeReceipt = committed.receipt;
-    assert.equal(northglazeReceipt.revision, 3);
-    const { stage } = openVillagePlacementStage(northglaze.extension.record, identity);
-    const reference = villagePlacementReceiptReference(identity, northglazeEvidence.replay.stage.sha256, 'extension', stage.extension);
-    assert.deepEqual(JSON.parse(northglazeReceipt.outcome), { reference, placements: stage.plots });
+    assert.equal(committed.receipt.revision, prior.length + 1);
+    const { stage } = openVillagePlacementStage(step.record, identity);
+    const reference = villagePlacementReceiptReference(identity, step.digest, road ? 'road' : 'extension', stage.extension);
+    const outcome = road ? reference : JSON.stringify({ reference, placements: stage.plots });
+    assert.equal(committed.receipt.outcome, outcome);
+    snowDistrictReceipts[step.name] = committed.receipt;
+    retrySnowDistrict.push(commit);
   }
-  let snowHouseRoadReceipt;
-  const commitSnowHouseRoad = () => setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
-    { record: snowHouseRoad, predecessors: [primaryReceipt.request, winterglassReceipt.request, northglazeReceipt.request] });
-  if (snowHouseRoad) {
-    assert.equal(createHash('sha256').update(snowHouseRoad).digest('hex'), snowHouseRoadEvidence.stageSha256);
-    await recoverFollowing(snowHouseRoad, northglazeReceipt);
-    const committed = await commitSnowHouseRoad();
-    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
-    snowHouseRoadReceipt = committed.receipt;
-    assert.equal(snowHouseRoadReceipt.revision, 4);
-  }
-  let avalancheHospitalReceipt;
-  const commitAvalancheHospital = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
-    { record: avalancheHospital.record, predecessors: [primaryReceipt.request, winterglassReceipt.request,
-      northglazeReceipt.request, snowHouseRoadReceipt.request] });
-  if (avalancheHospital) {
-    assert.equal(createHash('sha256').update(avalancheHospital.record).digest('hex'), avalancheHospitalEvidence.replay.stage.sha256);
-    await recoverFollowing(avalancheHospital.record, snowHouseRoadReceipt);
-    const committed = await commitAvalancheHospital();
-    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
-    avalancheHospitalReceipt = committed.receipt;
-    assert.equal(avalancheHospitalReceipt.revision, 5);
+  const { winterglass: winterglassReceipt, northglaze: northglazeReceipt, road: snowHouseRoadReceipt,
+    hospital: avalancheHospitalReceipt, rimeglass: rimeglassReceipt } = snowDistrictReceipts;
+  async function verifySnowDistrictReceipts() {
+    for (const [index, receipt] of Object.values(snowDistrictReceipts).entries()) {
+      assert.deepEqual(await retrySnowDistrict[index](), { ok: true, replayed: true, receipt });
+    }
   }
   let snowTavernReceipt;
   const commitSnowTavern = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
@@ -3776,6 +3771,33 @@ try {
       stockOpenPortals: woodlandEvidence.placements.map(({ id }) => id),
       originalDirtPlanters: woodlandEvidence.originalPlanters.length, exactStockSaveAndColdReopen: true,
       receiptRevisions: woodlandReceipts.map(receipt => receipt.revision), exactReceiptRetries: true }, null, 2));
+  } else if (rimeglass) {
+    const { stage } = openVillagePlacementStage(rimeglass.record, identity);
+    const { id, proposedVersion, origin, turns, stockEntrance, fixtures, link } = rimeglassEvidence;
+    const placement = stage.plots.at(-1);
+    assert.deepEqual(placement, { canonicalId: id, sourceVersion: proposedVersion, origin, turns });
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { anchor, from } = stockEntrance;
+    const capture = rimeglassVisuals ? await captureSettlementEntrance(active, placement, anchor, from, rimeglassVisuals) : null;
+    await enterService(active, entranceWitness(anchor, from), undefined, { timeout: 45000 });
+    const readFittings = page => page.evaluate(cells => cells.map(at => window.__mythwroughtTest.block(...at)),
+      [fixtures.mount, fixtures.backing]);
+    assert.deepEqual(await readFittings(active), [frostpineEvidence.mount.numericId, BLOCK.WOOD]);
+    await saveThroughMenu(active);
+    await active.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readNativeSave()), stage.staged);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    await verifySnowDistrictReceipts();
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement, stockEntrance: true,
+      connectedPositions: link.length, nativeMountVerified: true, exactColdWorldAndSixReceipts: true,
+      receiptRevision: rimeglassReceipt.revision, ...(capture ? { capture } : {}) }, null, 2));
   } else if (avalancheHospital) {
     const { avalancheHospitalCitizenId, readAvalancheHospitalWorkday } = await import('../src/civilization/avalanche-hospital.mjs');
     const workday = readAvalancheHospitalWorkday(avalancheHospitalReceipt);
@@ -3818,12 +3840,7 @@ try {
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await reopened.close();
-    const retry = [() => setup.evaluate(() => window.fixture.commitPrimary()), commitWinterglass, commitNorthglaze,
-      commitSnowHouseRoad, commitAvalancheHospital];
-    const receipts = [primaryReceipt, winterglassReceipt, northglazeReceipt, snowHouseRoadReceipt, avalancheHospitalReceipt];
-    for (const [index, commit] of retry.entries()) {
-      assert.deepEqual(await commit(), { ok: true, replayed: true, receipt: receipts[index] });
-    }
+    await verifySnowDistrictReceipts();
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: stage.plots.at(-1),
       marker, stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
@@ -3876,10 +3893,7 @@ try {
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await reopened.close();
-    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()), { ok: true, replayed: true, receipt: primaryReceipt });
-    if (winterglass) assert.deepEqual(await commitWinterglass(), { ok: true, replayed: true, receipt: winterglassReceipt });
-    if (northglaze) assert.deepEqual(await commitNorthglaze(), { ok: true, replayed: true, receipt: northglazeReceipt });
-    if (snowHouseRoad) assert.deepEqual(await commitSnowHouseRoad(), { ok: true, replayed: true, receipt: snowHouseRoadReceipt });
+    await verifySnowDistrictReceipts();
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: recordedPlacements[0],
       stockEntrance: true, liveRoofAndMountVerified: true, timberRoofCells, shelfPlacement,
