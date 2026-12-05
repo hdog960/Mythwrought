@@ -193,12 +193,18 @@ assert.ok(!signedSnowStreetsPath || signedSnowInn, 'The northern streets require
 const signedSnowStreets = signedSnowStreetsPath ? JSON.parse(await readFile(signedSnowStreetsPath, 'utf8')) : null;
 const signedSnowStreetProof = signedSnowStreets ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-streets-native.json'), 'utf8')) : null;
+const signedSnowLibraryPath = process.argv.find(arg => arg.startsWith('--signed-snow-library='))?.slice('--signed-snow-library='.length);
+assert.ok(!signedSnowLibraryPath || signedSnowStreets, 'The original Snow library requires the paved northern district.');
+const signedSnowLibrary = signedSnowLibraryPath ? JSON.parse(await readFile(signedSnowLibraryPath, 'utf8')) : null;
+const signedSnowLibraryEvidence = signedSnowLibrary ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-library-native.json'), 'utf8')) : null;
 const signedSnowStages = [
   { record: signedSnowTavern?.record, extension: 'snow-signed-tavern', building: signedSnowTavernEvidence },
   { record: signedSnowInn?.record, extension: 'snow-signed-inn', building: signedSnowInnEvidence },
   ...(signedSnowStreetProof?.streets.map(({ extension, stageSha256 }, index) => ({
     record: signedSnowStreets.records[index], extension, stageSha256,
   })) ?? []),
+  { record: signedSnowLibrary?.record, extension: 'snow-signed-library', building: signedSnowLibraryEvidence },
 ].filter(({ record }) => record);
 const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity || surveyedSnowInstitutions;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
@@ -3483,8 +3489,9 @@ try {
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrances = [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
-      ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
+    const entrances = signedSnowLibrary ? [signedSnowLibraryEvidence.stockEntrance] :
+      [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
+        ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
     let northernWard;
     if (surveyedNaturalTemperateCity) {
@@ -3502,7 +3509,7 @@ try {
         discovered.push(marker);
       }
     } else {
-      if (surveyedSnowInstitutions) {
+      if (surveyedSnowInstitutions && !signedSnowLibrary) {
         const { readAvalancheHospitalWorkday } = await import('../src/civilization/avalanche-hospital.mjs');
         northernWard = readAvalancheHospitalWorkday(primaryReceipt);
         assert.ok(northernWard);
@@ -3524,9 +3531,12 @@ try {
     }
     if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
-    const step = await walkRoadStep(active, surveyedEvidence.native.paved.sample, surveyedSnowInstitutions ? 45000 : 20000);
+    if (signedSnowLibrary) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
+      window.__mythwroughtTest.block(...at) === id), signedSnowLibraryEvidence.materials.fixtures));
+    const step = signedSnowLibrary ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
+      surveyedSnowInstitutions ? 45000 : 20000);
     const branchSteps = [];
-    for (const { extension, count, sample } of signedSnowStreetProof?.streets ?? []) {
+    for (const { extension, count, sample } of signedSnowLibrary ? [] : signedSnowStreetProof?.streets ?? []) {
       const at = ([x, feet, z]) => [x, feet - 1, z];
       assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
         [at(sample.from), at(sample.to)]));
@@ -3577,11 +3587,12 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       placements: signedSnowPlots.length + Number(Boolean(schoolhouse)),
-      pavingCells: stage.road.length + branchSteps.reduce((total, branch) => total + branch.count, 0), streetStep: step,
+      pavingCells: stage.road.length + (signedSnowStreetProof?.streets.reduce((total, branch) => total + branch.count, 0) ?? 0),
+      ...(step ? { streetStep: step } : {}),
       ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
         surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered,
           ward: wardProof, ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
-          ...(branchSteps.length ? { branchSteps } : {}) } :
+          ...(branchSteps.length ? { branchSteps } : {}), ...(signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :
           { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
