@@ -35,6 +35,9 @@ const hillwoodDoorControl = process.argv.includes('--hillwood-door-control');
 assert.ok(!hillwoodDoorControl || currentAlphaCity && cityResidence, 'Use the authenticated current Hillwood stage');
 const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
+const finalizedHillwoodRetry = process.argv.includes('--finalized-hillwood-retry');
+assert.ok(!finalizedHillwoodRetry || hillwoodDoorControl && !cityRoad,
+  'Use the Hillwood door fixture without later city stages for the finalized retry');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
 const cityTheaterArg = process.argv.find(arg => arg.startsWith('--city-theater='));
@@ -881,6 +884,44 @@ try {
           return recovered.map(({ receipt }) => ({ revision: receipt.revision, outcome: JSON.parse(receipt.outcome) }));
         } finally { owner.close(); }
       },
+      async retryFinalizedHillwood() {
+        const { encodeVillagePlacementStage, openVillagePlacementStage } = await load('civilization/placement-stage.mjs');
+        const { prefixedDatabaseFactory } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { record, request, history, openOwner } = window.extension;
+        const { stage } = openVillagePlacementStage(record, identity);
+        const pack2ChangedAfterMount = readVillagePlacementSave(worldStorage, seed).pack2[0] !== stage.staged.pack2[0];
+        if (!pack2ChangedAfterMount || worldStorage.getItem(witnessKey) !== null)
+          throw Error('Expected an already finalized Hillwood stage and an intervening player edit');
+        const before = await window.fixture.sourceDigest();
+        const owner = await openOwner(() => null);
+        try {
+          const original = await owner.recover(request);
+          const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
+          const retry = await commitCivFixtureExtension(host, { record, predecessors: history });
+          if (JSON.stringify(retry) !== JSON.stringify(original) || !retry.ok || !retry.replayed)
+            throw Error('Finalized retry changed or lost the receipt: ' + JSON.stringify(retry));
+          const makeStage = (extension, plans) => encodeVillagePlacementStage({ ...stage, plans, extension });
+          const changed = stage.plots.map((plot, index) => index ? { ...plot, turns: (plot.turns + 1) % 4 } : plot);
+          const wrongPose = await commitCivFixtureExtension(host, {
+            record: makeStage(stage.extension, changed), predecessors: history,
+          });
+          const newClaim = await commitCivFixtureExtension(host, {
+            record: makeStage('other-hillwood', stage.plots), predecessors: history,
+          });
+          if (wrongPose.state !== 'different-placement' || newClaim.state !== 'unmatched-stage' ||
+              worldStorage.getItem(witnessKey) !== null ||
+              JSON.stringify(await window.fixture.sourceDigest()) !== JSON.stringify(before))
+            throw Error('A changed or new finalized retry affected the world');
+          const empty = prefixedDatabaseFactory(indexedDB, 'civ-finalized-retry-absent:');
+          const unopened = await openGameplayTransactions({ indexedDB: empty, scope: civFixtureReceiptScope(seed, generator),
+            existingOnly: true, readContext: () => null, canInitialize: () => false, initialState: '{}',
+            validateState: () => false, plan: () => null });
+          if (unopened !== null || (await empty.databases()).length)
+            throw Error('Opening a missing recovery database wrote storage');
+          return { exactReceipt: true, changedPoseRefused: true, newClaimRefused: true, closedDoorSavePreserved: true,
+            absentReceiptDatabaseUntouched: true };
+        } finally { owner.close(); }
+      },
       async adoptRoster(natural, cohort = false, fiberLure = false, rodRoute = null) {
         const { adoptPrivateCreatureRoster, readPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey, readNativeStarterBirth } = await load('mobs/live-game.mjs');
@@ -1302,6 +1343,8 @@ try {
     assert.deepEqual(closed, { ...before, pack2: { ...before.pack2, cells: before.pack2.cells.map(cell =>
       leaves.includes(cell.slice(0, 3).join(',')) ? [...cell.slice(0, 4), { ...cell[4], open: false }] : cell) } });
     await page.close();
+    const finalizedRetry = finalizedHillwoodRetry ?
+      await setup.evaluate(() => window.fixture.retryFinalizedHillwood()) : null;
     const reopened = await openApp();
     await expectHost(reopened, 'active');
     assert.deepEqual(await read(), closed);
@@ -1309,7 +1352,8 @@ try {
     assert.deepEqual(await read(), before);
     assert.deepEqual(await setup.evaluate(() => window.fixture.cityExtensionOutcomes()), receipts);
     return { reopened, evidence: { lower, upper, stockTouch: true, closedBothLeaves: true,
-      reopenedBothFromUpperLeaf: true, exactColdSave: true, exactCohortReceipt: true } };
+      reopenedBothFromUpperLeaf: true, exactColdSave: true, exactCohortReceipt: true,
+      ...(finalizedRetry ? { finalizedRetry } : {}) } };
   }
 
   async function captureTownService(page, fixture, service) {

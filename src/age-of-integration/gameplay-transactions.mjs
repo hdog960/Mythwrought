@@ -134,7 +134,7 @@ export function gameplayTransition(raw,command,host){
   return {next,result:{ok:true,replayed:false,receipt}};
  }catch{return unchanged(fail('invalid-or-unavailable'));}
 }
-export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment,commitGuard,lineage}={}){
+export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment,commitGuard,lineage,existingOnly=false}={}){
  if(!indexedDB||typeof indexedDB.open!=='function'||!validScope(scope)||![readContext,canInitialize,validateState,plan].every(f=>typeof f==='function'))
   throw Error('Invalid trusted gameplay host');
  if(receiptConsumers!==undefined&&(!validConsumers(receiptConsumers)||typeof verifyAcknowledgment!=='function'))throw Error('Invalid receipt consumer policy');
@@ -144,12 +144,16 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
   ...(commitGuard===undefined?{}:{commitGuard}),
   ...(receiptConsumers===undefined?{}:{receiptConsumers:Object.freeze([...receiptConsumers]),verifyAcknowledgment})});
  const db=await new Promise((resolve,reject)=>{
-  let abandoned=false;const req=indexedDB.open(GAMEPLAY_DB,1);
-  req.onupgradeneeded=()=>{if(abandoned){req.transaction.abort();return;}req.result.createObjectStore(GAMEPLAY_STORE);};
+  let abandoned=false,missing=false;const req=indexedDB.open(GAMEPLAY_DB,1);
+  req.onupgradeneeded=()=>{
+   if(abandoned||existingOnly){missing=existingOnly;req.transaction.abort();return;}
+   req.result.createObjectStore(GAMEPLAY_STORE);
+  };
   req.onblocked=()=>{abandoned=true;reject(Error('Gameplay database blocked'));};
-  req.onerror=()=>{abandoned=true;reject(req.error);};
+  req.onerror=()=>{abandoned=true;if(missing)resolve(null);else reject(req.error);};
   req.onsuccess=()=>{if(abandoned)req.result.close();else resolve(req.result);};
  });
+ if(db===null)return null;
  db.onversionchange=()=>db.close();
  const transact=(command,write)=>new Promise((resolve,reject)=>{
   let tx;

@@ -32,8 +32,9 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
       const current = owner.read();
       return current.state === 'staged' && current.record === record;
     }
-    if (!matchesStage()) return { ok: false, state: 'unmatched-stage' };
-    const tx = await openGameplayTransactions({ indexedDB, scope: transactionScope,
+    const finalizedRetry = owner.read().state === 'empty';
+    if (!finalizedRetry && !matchesStage()) return { ok: false, state: 'unmatched-stage' };
+    const tx = await openGameplayTransactions({ indexedDB, scope: transactionScope, existingOnly: finalizedRetry,
       readContext: () => ({ ...transactionScope, actorId, mode: 'survival', active: true, writable: true }),
       canInitialize: () => initialPlacement && matchesStage(), initialState: '{}',
       validateState: raw => raw === '{}' ? initialPlacement :
@@ -44,8 +45,24 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
         return JSON.parse(state).attackPending == null ? { claim, state, outcome } : null;
       },
     });
+    if (!tx) return { ok: false, state: 'unmatched-stage' };
     const request = expectedRevision => ({ actorId, source, sourceRevision: '0', attemptId: claim, expectedRevision, evidence });
+    async function recoverExisting(prior) {
+      if (!sameRequest(prior.request, request(prior.revision - 1)) ||
+          (prior.outcome !== outcome && prior.outcome !== evidence))
+        return { ok: false, state: 'different-placement' };
+      return tx.recover(prior.request);
+    }
     try {
+      if (finalizedRetry) {
+        // A finalized receipt is historical even after the player edits the
+        // world. The old witness is never reinstalled to service a retry.
+        const snapshot = await tx.snapshot();
+        const prior = snapshot.ok && JSON.parse(snapshot.raw).receipts.find(receipt => receipt.claim === claim);
+        if (!prior) return { ok: false, state: 'unmatched-stage' };
+        const recovered = await recoverExisting(prior);
+        return owner.read().state === 'empty' ? recovered : { ok: false, state: 'unmatched-stage' };
+      }
       if (initialPlacement) {
         const existing = await tx.read();
         if (!existing.ok) {
@@ -68,9 +85,7 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
           kind === 'service' && !verified.some(receipt => previousPlacement(receipt, scope.site + ':road', 'civ:road')))
         return { ok: false, state: 'missing-predecessor' };
       const prior = receipts.find(receipt => receipt.claim === claim);
-      if (prior) return prior.request.source === source && prior.request.actorId === actorId &&
-        prior.request.evidence === evidence && (prior.outcome === outcome || prior.outcome === evidence) && matchesStage()
-        ? await tx.recover(prior.request) : { ok: false, state: 'different-placement' };
+      if (prior) return matchesStage() ? await recoverExisting(prior) : { ok: false, state: 'different-placement' };
       if (verified.at(-1).revision !== snapshot.revision) return { ok: false, state: 'stale-predecessor' };
       return await tx.commit(request(snapshot.revision));
     } finally { tx.close(); }
