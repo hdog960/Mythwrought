@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
-import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
+import { surveySettlement, surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
@@ -17,10 +17,11 @@ const stagePath = stageFlag?.slice('--native-stage='.length);
 const leased = flags.includes('--leased-write');
 const paved = flags.includes('--paved-road');
 const natural = flags.includes('--natural-layout');
+const batched = flags.includes('--batched-search');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag ||
-    ['--leased-write', '--paved-road', '--natural-layout'].includes(flag)),
-  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH, --leased-write, --paved-road and --natural-layout');
+    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search'].includes(flag)),
+  'Pass pinned Builder and the shared six-building stage. Optional flags are --native-stage=PATH, --leased-write, --paved-road, --natural-layout and --batched-search');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
@@ -85,7 +86,12 @@ const plotOptions = entry => {
     acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
   };
 };
-const result = surveySettlement({ ...options, catalog: fixtureCatalog, ...(natural ? {} : { plotOptions }) });
+const surveyOptions = { ...options, catalog: fixtureCatalog, ...(natural ? {} : { plotOptions }) };
+let yields = 0;
+const result = batched ? await surveySettlementBatched(surveyOptions, { async yieldToHost() {
+  yields++;
+  await new Promise(resolve => setImmediate(resolve));
+} }) : surveySettlement(surveyOptions);
 assert.equal(result.ok, true, JSON.stringify(result));
 assert.equal(result.site.id, scope.site);
 assert.equal(result.plots.length, 6);
@@ -129,8 +135,20 @@ if (leased) {
 }
 const marker = [450, 256, 450];
 assert.equal(world.get(...marker), BLOCK.AIR);
-assert.ok(world.set(...marker, BLOCK.STONE));
-assert.ok(world.set(...marker, BLOCK.AIR));
+function editAndRestore() {
+  assert.ok(world.set(...marker, BLOCK.STONE));
+  assert.ok(world.set(...marker, BLOCK.AIR));
+}
+if (batched) {
+  assert.ok(yields > result.links.length);
+  const revoked = await surveySettlementBatched(surveyOptions, { posesPerBatch: 1, async yieldToHost() {
+    await new Promise(resolve => setImmediate(resolve));
+    editAndRestore();
+  } });
+  assert.deepEqual(revoked, { ok: false, state: 'stale-world' });
+} else {
+  editAndRestore();
+}
 assert.equal(result.isCurrent(), false);
 if (leased) {
   assert.deepEqual(result.preparePlacement(), { ok: false, state: 'stale-survey' });
@@ -139,6 +157,7 @@ if (leased) {
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
+  ...(batched ? { batchedSearch: { hostYields: yields, sourceEditDuringYieldRefused: true } } : {}),
   plotted: result.plots.map(({ candidate }) => ({ id: candidate.plan.canonicalId,
     version: candidate.plan.sourceVersion, origin: candidate.plan.origin, turns: candidate.plan.turns })),
   linkLengths: result.links.map(link => link.length), originalSnapshotPreserved: true,

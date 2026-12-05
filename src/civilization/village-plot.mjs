@@ -167,7 +167,14 @@ export function surveyCityServicePlot(world, site, contract, planBuildingPlaceme
     { ...options, tradeApproach: true });
 }
 
-function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, {
+function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, options) {
+  const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, options);
+  let step = search.next();
+  while (!step.done) step = search.next();
+  return step.value;
+}
+
+export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false,
   centers = [site.center], acceptPlacement = () => true,
@@ -201,6 +208,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
     }
     const reason = plot.ok ? 'unconnected-plot' : plot.reason;
     result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
+    yield;
   }
   return result;
 }
