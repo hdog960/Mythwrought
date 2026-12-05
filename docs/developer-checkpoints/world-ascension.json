@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bc357c903ade8167e9f06f4d2e3e94d6304027c2",
+  "head": "73705347df047441fef7ee6b4301328d27eece55",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV3 through CIV5 resumable original placement survey",
+  "phase": "CIV2 through CIV5 natural desert village and oasis route",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The exact settlement survey now supports bounded plot-attempt batches and yields before each native route evaluation. The original synchronous entry and asynchronous host scheduler use the same search and native placement owner. The seed-180 natural witness yields 2,473 times and reproduces both stages byte for byte. A reverted edit across the first yield interrupts planning before any writes. The five focused plot and route regressions pass. No served runtime dependency changed.",
-  "blocker": "Original production settlement approvals remain zero. A full native route check stays synchronous. Physical iPhone performance and creator release approval remain open.",
-  "remaining": "Prove the same natural planner with the exact original desert village catalog sources and honor oasis access. Continue production source admission, biome coverage, ordinary-world integration and earlier Alpha gates.",
-  "next": "Reuse the pinned seed-42 six-building oasis sources in the same pose-free village survey. Retain the 49 original water source cells and physically qualify the route from the generated settlement to natural shore.",
+  "done": "The seed-42 v45 natural survey picks six new poses from the original pinned desert contracts and retains 2,551 authored walk positions. Paving lowers one approach block, so a native 31-position detour replaces the 27-position natural link. All five routes walk both directions after 432 distinct cobbles, including 70 merged placements. A 40-position path still reaches the original shore. All 49 water sources match the exact earlier snapshot and the fishing observer finds eight source units. Chromium cold reopens all six buildings and uses stock road and shoreline controls.",
+  "blocker": "The original production catalog still supplies zero admissions. The two complete procedural layouts use exact provisional geometry in development fixtures. Ordinary activation, physical iPhone qualification and creator release approval remain open.",
+  "remaining": "Keep exact durable identities and poses for generated building residents by extending the original strict receipt owner. Continue source approvals, additional biome and settlement coverage, and earlier Alpha release gates.",
+  "next": "Add an exact primary cohort placement outcome under the existing strict GI2 receipt, preserving historical outcomes. Use it to authorize authentic generated jobs and map entries after placement witness finalization.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road",
-    "Exact original stage bundle cmp",
-    "node --test tests/civ-plot-surface-kind.test.mjs tests/civ-village-connection.test.mjs; 5 pass"
+    "audit-settlement-survey.mjs PINNED_BUILDER DESERT_SIX --oasis-source --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road",
+    "tests/civ-closed-game-browser.mjs --surveyed-village=PATH Chromium 156",
+    "node --test tests/civ-village-connection.test.mjs tests/civ-plot-surface-kind.test.mjs; five pass"
   ],
   "files": [
     "src/civilization/settlement-survey.mjs",
-    "src/civilization/village-plot.mjs",
+    "src/civilization/village-connection.mjs",
     "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-district-batched-search.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-oasis-village-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-oasis-village-browser.json"
   ],
   "recovery": [
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Temperate baseline from checkpoint 450; six-building stage and five-road stage verified byte for byte"
+    "Seed 42 v45 [2,-1]; six-building source stage bb74b5be036df708fa52a89c5becc3677ce7cd7038c37f30403c94ec3ca0aa27",
+    "Placement e29cc3c6f3187ba6f58627d3edbbfb3ecd4dd40ef80db8f918b2f128a920fc23; paving c52e2728c100c53d9038bb1d5c8cd9c5e5755fa63418ebc1ff98b7c805a7e4ed",
+    "Reproduction in docs/civilization/CONTINUATION.md"
   ]
 }
