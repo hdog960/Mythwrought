@@ -1,4 +1,5 @@
 import { CHUNK_SIZE } from '../voxel.mjs';
+import { raiderCamp11, skullRuin11 } from '../aetherwilds/architecture-eleven.mjs';
 import { architecture18 } from '../aetherwilds/architecture-eighteen.mjs';
 import { architecture19 } from '../aetherwilds/architecture-nineteen.mjs';
 
@@ -53,6 +54,14 @@ const skySites = [
   [-17, -11, 5],
   [-4, -16, 4],
   [-2, -12, 5],
+];
+const savannahLandmarks = [
+  [skullRuin11, 0, 'Skull ruin', [-2570, 38, -2288]],
+  [skullRuin11, 1, 'Skull ruin', [-2210, 36, -2696]],
+  [skullRuin11, 2, 'Skull ruin', [-2330, 35, -2528]],
+  [raiderCamp11, 0, 'Raider camp', [-2162, 43, -2600]],
+  [raiderCamp11, 1, 'Raider camp', [-2546, 40, -2432]],
+  [raiderCamp11, 2, 'Raider camp', [-2570, 39, -2744]],
 ];
 const column = (x, z) => x + ',' + z;
 const key = (x, y, z) => x + ',' + y + ',' + z;
@@ -156,6 +165,22 @@ export function createAetherwildsWorkplaces(world) {
   for (const [i, j, family] of skySites) {
     const plan = planAerial22(world, i, j, { experimental: true, family });
     if (plan) admit(plan, plan.blueprint, aerialOverlay22(world, plan, { experimental: true }));
+  }
+
+  const protectedWorld = {
+    surface: world.surface,
+    cell(x, y, z) {
+      for (const layer of placed) {
+        const occupied = layer.cell(x, y, z);
+        if (occupied !== undefined) return occupied;
+      }
+      return world.cell(x, y, z);
+    },
+  };
+  for (const [build, variant, name, center] of savannahLandmarks) {
+    const room = { ...build(variant), biome: 'golden-savannah', name };
+    const site = mountWorkplace(protectedWorld, room, center, 0);
+    if (site) placed.push(site);
   }
 
   const minY = Math.min(...placed.map(site => site.minY)), maxY = Math.max(...placed.map(site => site.maxY));

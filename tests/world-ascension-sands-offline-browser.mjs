@@ -98,6 +98,7 @@ const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-region
 const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
 const skyRegionalSample = process.argv.includes('--aetherwilds-all-sky-routes');
 const aetherwildsSkyTravel = skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
+const aetherwildsSavannahLandmarks = process.argv.includes('--aetherwilds-savannah-landmarks');
 const wildlifeHabitatCases = [
   {
     flag: '--aetherwilds-batch-two-live', previous: 'aetherwilds-verdant-duo-browser.json', capacity: 22,
@@ -166,7 +167,8 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
-  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsSkyTravel || Boolean(wildlifeHabitatCase) ||
+  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsSkyTravel || aetherwildsSavannahLandmarks ||
+  Boolean(wildlifeHabitatCase) ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -511,6 +513,10 @@ if (aetherwildsVerdantDuo) {
 if (aetherwildsSkyTravel) {
   const profile = skyRegionalSample ? 'aetherwilds-sky-travel-browser.json' : 'aetherwilds-complete-roster-browser.json';
   const previous = JSON.parse(await readPortable(profile));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsSavannahLandmarks) {
+  const previous = JSON.parse(await readPortable('aetherwilds-all-sky-routes-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (wildlifeHabitatCase) {
@@ -1004,18 +1010,21 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       petal, shelter, thorn, damage, restored, canonical, mainSavePreserved: true }, null, 2));
-  } else if (aetherwildsSkyStructures) {
-    const sites = [
-      { name: 'Sky grain locker', balcony: [-1824, 184, -1639], z: -1635.4 },
-      { name: 'Sporewatch lantern', balcony: [-1824, 181, -1448], z: -1443.4 },
-      { name: 'Aurorawatch lantern', balcony: [-3168, 176, -2025], z: -2020.4 },
+  } else if (aetherwildsSkyStructures || aetherwildsSavannahLandmarks) {
+    const sites = aetherwildsSavannahLandmarks ? [
+      { name: 'Skull ruin', start: [-2330, 32, -2548], z: -2541.8 },
+      { name: 'Raider camp', start: [-2162, 39, -2615], z: -2607.8 },
+    ] : [
+      { name: 'Sky grain locker', start: [-1824, 184, -1639], z: -1635.4 },
+      { name: 'Sporewatch lantern', start: [-1824, 181, -1448], z: -1443.4 },
+      { name: 'Aurorawatch lantern', start: [-3168, 176, -2025], z: -2020.4 },
     ];
     await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     const buildings = [];
-    for (const { name, balcony, z } of sites) {
-      startPhase('walk from the original island balcony into ' + name);
-      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), balcony);
+    for (const { name, start, z } of sites) {
+      startPhase('walk from the supported approach into ' + name);
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
       const arrived = await walkAetherwilds(0, 'z', 1, z);
       await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, name);
       assert.ok(arrived.pose.onGround && arrived.error === 0 && arrived.vertices > 0 && arrived.owners.owners <= 12);
@@ -1026,11 +1035,12 @@ try {
     const canonical = await readHarvest(), pose = JSON.parse(canonical.state).aetherwildsPosition.pose;
     assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
     assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
-    startPhase('cold reopen the original Aurorawatch lantern above the Prismatic Valley');
+    const destination = sites.at(-1).name;
+    startPhase('cold reopen in ' + destination);
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await aetherwildsSceneReady();
     await regionalFeedback('Restored your Aetherwilds position');
-    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Aurorawatch lantern');
+    await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, destination);
     const restored = await inspectAetherwilds();
     assert.deepEqual([restored.pose.x, restored.pose.feet, restored.pose.z], [pose.x, pose.feet, pose.z]);
     assert.equal(restored.error, 0);
