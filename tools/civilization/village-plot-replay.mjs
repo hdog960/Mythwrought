@@ -110,7 +110,7 @@ function memoryStorage() {
   };
 }
 
-export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing) {
+export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing, onRefusal) {
   const draft = new Pack2LiveWorld(new FourRegionWorld(world.seed, world.base.generationProfile));
   const layers = mountConstruction(draft, memoryStorage(), { includePack3: plotUsesPack3({ overlay }) });
   const { plan, approaches, approachFill } = candidate;
@@ -120,7 +120,10 @@ export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoo
     walkHouse(draft, { overlay, plan, approach: approaches[0], ...position }, hearthsDoorCrossing);
     return true;
   } catch (error) {
-    if (error.code === 'ERR_ASSERTION' && error.message.startsWith('Native approach ')) return false;
+    if (error.code === 'ERR_ASSERTION' && error.message.startsWith('Native approach ')) {
+      onRefusal?.(error.message);
+      return false;
+    }
     throw error;
   }
 }
