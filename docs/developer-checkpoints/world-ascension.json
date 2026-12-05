@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0df753df9edffd6bb3932e63090b6ca572e41d82",
+  "head": "49f6ec021633bfffe20a13a378eefc78f4c062f5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,37 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV northern Avalanche service and four connected original Snow buildings",
+  "phase": "CIV stock four-building Snow street network and original library",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v331 authenticates the exact primary 19777 hospital receipt, preserving the earlier −743 workday byte for byte. Native verification walked the nine-position northern workday both ways and checked the grounded ward. Chromium crossed the original bathhouse, hospital and Hearthspruce entrances, saw the north hospital on the map, observed canonical aid, and restored the exact healer workday, world save and three receipts. Native Meltglass Longhall Inn adds 619 original standing positions, nine paired doors and a 150-position connection. Two further native branches add 264 cobbles and preserve all three paths and four original placements.",
-  "blocker": "The exact originals have scoped native evidence. Inherited production admission is still pending and the signed city is below its minimum roster.",
-  "remaining": "Confirm stock Chromium travel through Meltglass and its two new extensions, continue the original 20–30-building Snow city requirement, and finish the other mandatory Alpha acceptance, production admission, release and physical iPhone gates.",
-  "next": "Qualify the Meltglass and paved-route stock replay, then connect the exact signed Snow butcher and remaining source institutions where the existing terrain and road network permit.",
+  "done": "Chromium entered all four source-pinned buildings on signed seed 19777, walked both new branches and the original street using stock controls, and recovered the interrupted final street. Stock Save and cold reopen preserved 330 exact cobbles, the hospital marker, the native district and six typed receipts. The exact library original adds 203 authored standing positions, three door pairs, eight fixtures and all three room routes. Its 193-position link and all earlier routes pass both ways. The exact 1,377,559-byte version-five extension journal restores five original buildings. Candidate remains v331.",
+  "blocker": "The original butcher's shortlisted plot intersects the verified roads. Twenty-five close alternatives failed on reservations or surface, and the 24,320-column local screen found no complete eligible rectangle. Continue other original sources instead of repeating that screen.",
+  "remaining": "Verify stock library entry, qualify more original Snow plots toward the 20–30 building city gate, and continue the production and device qualification gates for Alpha 1.0.",
+  "next": "Validate the library in stock play with its current exact predecessor receipts and investigate the original Farm Barn plot at the untouched southern end of the signed 19777 district.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Northern and old southern native workday proof, southern evidence byte-exact",
-    "Chromium stock three entrances, aid availability, exact cold workday and three receipts",
-    "Native original Meltglass interrupted stage",
-    "Native 264 new cobbles and all retained roads both directions",
-    "16 focused update and atomic cache tests with 774 pinned assets",
+    "Targeted Chromium four original doors, three streets, cold exact district, map marker and six typed receipt replays",
+    "Native original library, room routes, fixtures and exact interrupted extension",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/avalanche-hospital.mjs",
-    "src/civilization/game-host-fixture.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-avalanche-hospital-workday.mjs",
-    "tools/civilization/audit-signed-snow-tavern.mjs",
-    "tools/civilization/audit-signed-snow-streets.mjs",
+    "tools/civilization/audit-signed-snow-library.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v331-northern-avalanche-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-streets-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-streets-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-library-native.json"
   ],
   "recovery": [
-    "Run the signed institutions browser with --signed-snow-tavern=TAVERN_STAGE",
-    "Run audit-signed-snow-tavern.mjs PINNED_BUILDER DISTRICT_STAGE --after-tavern=TAVERN_STAGE --stage=PATH",
-    "Run audit-signed-snow-streets.mjs INN_STAGE --stage=PATH",
-    "Candidate 20261204-northern-avalanche-hospital-rc1"
+    "Rebuild the exact Meltglass predecessor and street bundle from checkpoint 536",
+    "Run the closed browser with --surveyed-settlement=DISTRICT_STAGE --placement-identities --signed-snow-tavern=TAVERN_STAGE --signed-snow-inn=INN_STAGE --signed-snow-streets=STREET_BUNDLE",
+    "Run audit-signed-snow-library.mjs PINNED_BUILDER STREET_BUNDLE --stage=PATH"
   ]
 }
