@@ -10,6 +10,7 @@ import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { createForgottenDepthsKeyOwner } from './forgotten-depths-key-owner.mjs';
 import { createForgottenDepthsPuzzleOwner } from './forgotten-depths-puzzle-owner.mjs';
 import { createForgottenDepthsSecretOwner } from './forgotten-depths-secret-owner.mjs';
+import { createForgottenDepthsTraps } from './forgotten-depths-traps.mjs';
 
 // The earlier closed trial keeps its own records. Authored key receipts
 // cannot be recovered from the exploratory room-derived hatch state.
@@ -39,6 +40,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const keyOwner = createForgottenDepthsKeyOwner({ world, binding, readPlayer, resident });
   const puzzleOwner = createForgottenDepthsPuzzleOwner({ world, binding, readPlayer, resident });
   const secretOwner = createForgottenDepthsSecretOwner({ world, binding, readPlayer, readGate, resident });
+  const traps = createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify });
   const claimPrefix = graph.dungeonId + '/' + graph.digest + '/';
   const walkwayById = new Map(walkways.map(spec => [spec.id, spec]));
   const sourceRevision = () => graph.digest;
@@ -270,6 +272,9 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     },
     tickWalkway,
     sampleRoute,
+    tickTraps: () => traps.step(projected.dungeon),
+    trapPicture: traps.picture,
+    trapStatus: traps.status,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),
     keyInteraction: () => keyOwner.interaction(projected.dungeon, projected.keyReceipts),

@@ -1271,6 +1271,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     dungeonDiscovery?.sampleRoute(now);
     dungeonDiscovery?.tickWalkway();
+    dungeonDiscovery?.tickTraps();
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
       const discovery=dungeonDiscovery;
@@ -3515,16 +3516,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           message('Build space clear · choose MINE or PLACE');
       }
       const echo=help.hidden?sampleWorldEditFeedback(editFeedback,now):{key:'',vertices:new Float32Array()};
-      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key;
+      const trap=help.hidden&&!exploration.isOpen()?dungeonDiscovery?.trapPicture():null;
+      if(mountForgottenDepths)canvas.dataset.dungeonTrapVertices=String((trap?.vertices.length??0)/9);
+      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'');
       if(nextOutlineKey!==outlineKey){
         outlineKey=nextOutlineKey;
         // Teal indicates the mineable target; amber marks the adjacent
         // valid placement cell. Both are world-space geometry, not HUD.
         const mine=focused?.hit?outlineVertices(focused.hit,[.44,.90,.81]):new Float32Array();
         const preview=placeKey?outlineVertices(focused.adjacent,[.97,.76,.38]):new Float32Array();
-        const data=new Float32Array(mine.length+preview.length+echo.vertices.length);
+        const data=new Float32Array(mine.length+preview.length+echo.vertices.length+(trap?.vertices.length??0));
         data.set(mine);data.set(preview,mine.length);
         data.set(echo.vertices,mine.length+preview.length);
+        if(trap)data.set(trap.vertices,mine.length+preview.length+echo.vertices.length);
         gl.bindBuffer(gl.ARRAY_BUFFER,outlineBuffer);
         gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
         outlineCount=data.length/9;
@@ -5490,6 +5494,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(world.forgottenDepthsSource?{
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
+        forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
       }:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),

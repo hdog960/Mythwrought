@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-weighted-pedestals-rc1';
-const ASSET_RELEASE='20261204-fd-v41-weighted-pedestals-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-mechanical-traps-rc1';
+const ASSET_RELEASE='20261204-fd-v41-mechanical-traps-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -42,6 +42,7 @@ const SOURCE_ASSETS=[
   "./src/forgotten-depths/themes.mjs",
   "./src/forgotten-depths/monuments.mjs",
   "./src/forgotten-depths/structural-traps.mjs",
+  "./src/forgotten-depths/traps.mjs",
   "./src/forgotten-depths/ceiling-reliefs.mjs",
   "./src/forgotten-depths/corridor-reliefs.mjs",
   "./src/forgotten-depths/bosses.mjs",
@@ -202,6 +203,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/forgotten-depths-key-owner.mjs",
   "./src/age-of-integration/forgotten-depths-puzzle-owner.mjs",
   "./src/age-of-integration/forgotten-depths-secret-owner.mjs",
+  "./src/age-of-integration/forgotten-depths-traps.mjs",
   "./src/age-of-integration/first-descent-fixture.mjs",
   "./src/age-of-discovery/adventure-journal.css",
   "./src/age-of-discovery/commerce-settlement.mjs",
