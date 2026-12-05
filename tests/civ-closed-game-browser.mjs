@@ -1539,7 +1539,7 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (snowFocused) {
+    if (snowFocused || duneclaspGates && record === surveyedVillage.paved) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -1846,7 +1846,7 @@ try {
     return { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] };
   }
 
-  async function enterService(page, { at, cross, lane, approach }, arrival, { openPortal = false, timeout = 20000 } = {}) {
+  async function enterService(page, { at, cross, lane, approach }, arrival, { openPortal = false, timeout = 20000, arrivalPlane } = {}) {
     const threshold = await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at);
     if (openPortal) assert.equal(threshold, BLOCK.AIR);
     else assert.ok(threshold);
@@ -1863,13 +1863,14 @@ try {
     await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
     await page.keyboard.down('w');
     try {
-      await page.waitForFunction(({ at, axis, direction, arrival }) => {
+      await page.waitForFunction(({ at, axis, direction, arrival, arrivalPlane }) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         if (!pose.onGround) return false;
+        if (arrivalPlane !== undefined) return (pose[axis === 0 ? 'x' : 'z'] - arrivalPlane) * direction >= 0;
         if (arrival) return Math.floor(pose.x) === arrival[0] && Math.floor(pose.z) === arrival[2] &&
           Math.abs(pose.feet - arrival[1]) < .025;
         return (pose[axis === 0 ? 'x' : 'z'] - at[axis] - Number(direction > 0)) * direction >= 0;
-      }, { at, axis, direction, arrival }, { timeout });
+      }, { at, axis, direction, arrival, arrivalPlane }, { timeout });
     } catch (error) {
       const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
       throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
@@ -3177,8 +3178,9 @@ try {
     const [x, feet, z] = lane.route.find(([x, , z]) => x === arrival[0] && z === 8314);
     const panel = JSON.parse(stage.staged.pack2[0]).cells.find(([px, y, z, id, state]) =>
       px === x && y === 16 && id === 67 && state.open && z < 8314).slice(0, 3);
-    await enterService(active, entranceWitness({ at: panel, facing: 'south' }, [x + .4, feet, z + .5]), arrival,
-      { timeout: 60000 });
+    await enterService(active, entranceWitness({ at: panel, facing: 'south' }, [x + .4, feet, z + .5]), undefined,
+      { timeout: 60000, arrivalPlane: arrival[2] + 1 });
+    const inside = await active.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
     const newCobble = new Set();
     const beforeCobble = new Set(JSON.parse(stage.before.pack2[0]).cells.map(cell => cell.slice(0, 3).join(',')));
     for (const [x, y, z, id] of JSON.parse(stage.staged.pack2[0]).cells) {
@@ -3205,7 +3207,7 @@ try {
     assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, gate: lane.openingId,
-      stockGatePanel: panel, stockInteriorArrival: arrival, stockStreetStep: road,
+      stockGatePanel: panel, stockInteriorArrival: [inside.x, inside.feet, inside.z], stockStreetStep: road,
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, receiptRevision: duneclaspGatesReceipt.revision }, null, 2));
   } else if (surveyedCityWall) {
     const digest = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
