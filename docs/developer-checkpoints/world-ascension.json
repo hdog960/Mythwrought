@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1d1cd215398bbd3c98457dc4c055ecc210150dff",
+  "head": "57f4ae53b8eb4c8ebe9c130408be6e3cfe9f843b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native northern district compact journal and Winterglass proposal",
+  "phase": "CIV native Northglaze placement and northern city recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Winterglass qualified in the exact northern district as a distinct material proposal at [5273,8,4339]. Native replay checked 268 authored standing positions, four door pairs, 460 timber roof positions, shelf and timber-backed fixture, and a 30-position access link with 28 new cobbles. Eight district routes pass in both directions. The nine-placement format 6 journal repaired exactly at 947760 bytes, and the paved journal is 993353 bytes within the unchanged 2 MiB limit.",
-  "blocker": "The district has seven exact original sources and two source-distinct development proposals. The city count and source approvals remain open.",
-  "remaining": "Verify the Winterglass doorstep, fixture, paving, exact native save and typed receipt chain through the stock game. Continue compact original intake and physically verified candidates for the northern city. Admission and iPhone publication remain pending.",
-  "next": "Bounded preflight for the already pinned Northglaze proposal, then perform one focused Chromium stock-game run for Winterglass and any qualified Northglaze extension.",
+  "done": "The exact source-pinned Northglaze proposal placed at [5248,7,4341] after Winterglass. The native owner verifies 329 authored standing positions, three paired doors, 528 original roof positions using proposed timber, and the mounted fixture's physical backing. Its 41-position spur adds 39 cobbles. Nine routes pass in both directions. The ten-placement format 6 journal repairs exactly and the final paved witness fits the unchanged 2 MiB budget at 1101638 bytes.",
+  "blocker": "Seven original buildings and three separately pinned proposals are staged. No exact medium Icehook foundation rectangle fits the checked 68688-column west window.",
+  "remaining": "The single bundled stock Chromium run for Winterglass and Northglaze is in progress. Production source admission, the 20 to 30 building city requirement, other Alpha gates and physical iPhone acceptance remain pending.",
+  "next": "Archive the bundled stock-game evidence once Chromium completes and continue exact original district intake or generic city placement improvements where measurable.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact pinned Builder audit and interrupted journal repair with nine plots and eight bidirectional routes",
-    "git diff --check"
+    "Pinned Builder native replay through Northglaze and all nine routes, exact format 6 journal repair",
+    "Syntax checks for the audit and stock replay, git diff --check"
   ],
   "files": [
     "tools/civilization/audit-signed-snow-stable.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-winterglass-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-northglaze-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Append --after-frostpine=FROSTPINE_STAGE to the stable audit. Exact paved record 062d4be8fc4b0dc7f06f65d7b97d9da765135c46790a3cef0a22c046d0e2a84c."
+    "Pass --after-winterglass=WINTERGLASS_STAGE to the previous native audit. The paved record is 5c59665cbd2199a1398e5e79c297d6b9ae275efb693d9e9484fe9ad27837ebdc. Append --signed-snow-winterglass=WINTERGLASS_STAGE --signed-snow-northglaze=NORTHGLAZE_STAGE to the Frostpine Chromium command."
   ]
 }
