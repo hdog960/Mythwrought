@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { architecture18 } from '../src/aetherwilds/architecture-eighteen.mjs';
+import { architecture19 } from '../src/aetherwilds/architecture-nineteen.mjs';
+import { createComposedWorld } from '../src/aetherwilds/composed-world.mjs';
+import { createAetherwildsProvider } from '../src/aetherwilds/provider.mjs';
+import { stepPlayer } from '../src/physics.mjs';
+import { collides } from '../src/voxel.mjs';
+import { runtimeSectionForY } from '../src/world-height.mjs';
+import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
+
+const report = new URL('../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-civic-building-survey.json', import.meta.url);
+const { seed, sites } = JSON.parse(readFileSync(report, 'utf8'));
+const raw = createComposedWorld(createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true }),
+  { expandedMorphology: true });
+const terrain = createAetherwildsArrival(seed);
+const { world } = terrain;
+const symbolAt = (x, y, z) => terrain.material(terrain.getVisual(x, y, z))?.id ?? 'aw:air';
+assert.equal(terrain.civicResidentCount(), 0);
+
+function walk(axis, entry, site) {
+  const [x, y, z] = entry;
+  const player = { x: x + .5, feet: y + .001, z: z + .5, yaw: 0, pitch: 0,
+    vX: 0, vY: 0, vZ: 0, onGround: true, coyote: .09, jumpBuffer: 0 };
+  for (const cell of axis) {
+    for (let tick = 0; tick < 60; tick++) {
+      const distance = cell + .5 - player.z;
+      if (Math.abs(distance) < .1 && player.onGround) break;
+      player.yaw = distance > 0 ? 0 : Math.PI;
+      stepPlayer(world, player, { forward: Math.min(1, Math.abs(distance) * 6), strafe: 0, jump: false }, 1 / 60);
+      assert.equal(collides(world, player.x, player.feet, player.z), false, site.id);
+    }
+    assert.ok(Math.abs(player.z - cell - .5) < .1 && player.onGround, JSON.stringify({ id: site.id, cell, player }));
+  }
+  return player;
+}
+
+const results = [];
+let peakCivicResidents = 0;
+for (const site of sites) {
+  const [x, y, z] = site.center;
+  const build = site.kind === 18 ? architecture18 : architecture19;
+  const room = build(site.region, site.variant);
+  assert.equal(room.id, site.id);
+  const changed = new Set();
+  for (const cell of room.cells) {
+    const point = [x + cell.x, y + cell.y, z + cell.z];
+    assert.equal(raw.cell(...point), 'aw:air', site.id);
+    assert.equal(symbolAt(...point), cell.material, site.id);
+    changed.add(point.join(','));
+  }
+  const columns = new Set(room.cells.filter(cell => cell.y === 0).map(cell => [x + cell.x, z + cell.z].join(',')));
+  for (const approach of site.approaches) {
+    for (const [px, , pz] of approach) columns.add([px, pz].join(','));
+  }
+  for (const column of columns) {
+    const [px, pz] = column.split(',').map(Number);
+    const ground = raw.surface(px, pz).height;
+    for (let py = ground + 1; py <= y; py++) {
+      const before = raw.cell(px, py, pz), after = symbolAt(px, py, pz);
+      if (before === after) continue;
+      assert.equal(before, 'aw:air', site.id);
+      changed.add([px, py, pz].join(','));
+    }
+  }
+  assert.equal(changed.size, site.additions, site.id);
+
+  const near = site.approaches[0].at(-1), far = site.approaches[1].at(-1);
+  const axis = Array.from({ length: far[2] - near[2] + 1 }, (_, offset) => near[2] + offset);
+  walk(axis, near, site);
+  walk([...axis].reverse(), far, site);
+  assert.equal(terrain.nearbyLandmark({ x: x + .5, feet: y + 1, z: z + .5, onGround: true }), room.name);
+  peakCivicResidents = Math.max(peakCivicResidents, terrain.civicResidentCount());
+  results.push({ id: site.id, name: room.name, center: site.center, authored: room.cells.length,
+    additions: changed.size, nativeStations: axis.length });
+}
+assert.equal(peakCivicResidents, 4);
+const first = sites[0], [x, y, z] = first.center;
+const oldMesh = terrain.meshChunk(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y + 1));
+assert.equal(terrain.nearbyLandmark({ x: x + .5, feet: y + 1, z: z + .5, onGround: true }), first.name);
+const coldTerrain = createAetherwildsArrival(seed);
+assert.equal(coldTerrain.civicResidentCount(), 0);
+const coldMesh = coldTerrain.meshChunk(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y + 1));
+assert.deepEqual(oldMesh, coldMesh);
+console.log(JSON.stringify({ seed, results, peakCivicResidents, reopenedMeshBytes: oldMesh.byteLength }, null, 2));

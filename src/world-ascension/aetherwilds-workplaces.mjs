@@ -1,4 +1,5 @@
 import { CHUNK_SIZE } from '../voxel.mjs';
+import { AETHERWILDS_CIVIC_SITES } from './aetherwilds-civic-sites.mjs';
 import { raiderCamp11, skullRuin11 } from '../aetherwilds/architecture-eleven.mjs';
 import { architecture18 } from '../aetherwilds/architecture-eighteen.mjs';
 import { architecture19 } from '../aetherwilds/architecture-nineteen.mjs';
@@ -142,6 +143,52 @@ function workplaceLayer(geometry, floors, floor, name) {
   };
 }
 
+function protectedPlacementWorld(world, placed) {
+  return {
+    surface: world.surface,
+    cell(x, y, z) {
+      for (const layer of placed) {
+        const occupied = layer.cell(x, y, z);
+        if (occupied !== undefined) return occupied;
+      }
+      return world.cell(x, y, z);
+    },
+  };
+}
+
+const CIVIC_RESIDENT_LIMIT = 4;
+
+function deferredWorkplace(world, residents, [build, biome, variant, center, bounds]) {
+  const [minX, minY, minZ, maxX, maxY, maxZ] = bounds;
+  const contains = (x, y, z) =>
+    x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ;
+
+  function mounted() {
+    let layer = residents.get(bounds);
+    if (layer) {
+      residents.delete(bounds);
+    } else {
+      layer = mountWorkplace(world, build(biome, variant), center, 0);
+      if (!layer || !contains(layer.minX, layer.minY, layer.minZ) || !contains(layer.maxX, layer.maxY, layer.maxZ))
+        return null;
+    }
+    residents.set(bounds, layer);
+    if (residents.size > CIVIC_RESIDENT_LIMIT) residents.delete(residents.keys().next().value);
+    return layer;
+  }
+
+  return {
+    minX, minY, minZ, maxX, maxY, maxZ,
+    cell(x, y, z) {
+      return contains(x, y, z) ? mounted()?.cell(x, y, z) : undefined;
+    },
+    nameAt(pose) {
+      return contains(Math.floor(pose.x), Math.floor(pose.feet), Math.floor(pose.z)) ?
+        mounted()?.nameAt(pose) ?? null : null;
+    },
+  };
+}
+
 export function createAetherwildsWorkplaces(world) {
   const placed = [
     ...ELDERWOOD_WORKPLACES.map(({ build, center }) => mountWorkplace(world, build(), center)),
@@ -167,21 +214,16 @@ export function createAetherwildsWorkplaces(world) {
     if (plan) admit(plan, plan.blueprint, aerialOverlay22(world, plan, { experimental: true }));
   }
 
-  const protectedWorld = {
-    surface: world.surface,
-    cell(x, y, z) {
-      for (const layer of placed) {
-        const occupied = layer.cell(x, y, z);
-        if (occupied !== undefined) return occupied;
-      }
-      return world.cell(x, y, z);
-    },
-  };
+  const protectedWorld = protectedPlacementWorld(world, placed);
   for (const [build, variant, name, center] of savannahLandmarks) {
     const room = { ...build(variant), biome: 'golden-savannah', name };
     const site = mountWorkplace(protectedWorld, room, center, 0);
     if (site) placed.push(site);
   }
+
+  const civicResidents = new Map();
+  const civicWorld = protectedPlacementWorld(world, placed.slice());
+  placed.push(...AETHERWILDS_CIVIC_SITES.map(site => deferredWorkplace(civicWorld, civicResidents, site)));
 
   const minY = Math.min(...placed.map(site => site.minY)), maxY = Math.max(...placed.map(site => site.maxY));
   const byChunk = new Map();
@@ -196,6 +238,7 @@ export function createAetherwildsWorkplaces(world) {
     }
   }
   return Object.freeze({
+    civicResidentCount: () => civicResidents.size,
     cell(x, y, z) {
       if (y < minY || y > maxY) return undefined;
       const layers = byChunk.get(chunkKey(x, z));

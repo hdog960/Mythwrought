@@ -99,6 +99,7 @@ const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo')
 const skyRegionalSample = process.argv.includes('--aetherwilds-all-sky-routes');
 const aetherwildsSkyTravel = skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
 const aetherwildsSavannahLandmarks = process.argv.includes('--aetherwilds-savannah-landmarks');
+const aetherwildsCivicBuildings = process.argv.includes('--aetherwilds-civic-buildings');
 const wildlifeHabitatCases = [
   {
     flag: '--aetherwilds-batch-two-live', previous: 'aetherwilds-verdant-duo-browser.json', capacity: 22,
@@ -168,7 +169,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
   aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsSkyTravel || aetherwildsSavannahLandmarks ||
-  Boolean(wildlifeHabitatCase) ||
+  aetherwildsCivicBuildings || Boolean(wildlifeHabitatCase) ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -517,6 +518,10 @@ if (aetherwildsSkyTravel) {
 }
 if (aetherwildsSavannahLandmarks) {
   const previous = JSON.parse(await readPortable('aetherwilds-all-sky-routes-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsCivicBuildings) {
+  const previous = JSON.parse(await readPortable('aetherwilds-savannah-special-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (wildlifeHabitatCase) {
@@ -1010,8 +1015,11 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       petal, shelter, thorn, damage, restored, canonical, mainSavePreserved: true }, null, 2));
-  } else if (aetherwildsSkyStructures || aetherwildsSavannahLandmarks) {
-    const sites = aetherwildsSavannahLandmarks ? [
+  } else if (aetherwildsSkyStructures || aetherwildsSavannahLandmarks || aetherwildsCivicBuildings) {
+    const sites = aetherwildsCivicBuildings ? [
+      { name: 'Mycelial drill hall', start: [-1772, 39, -1557], z: -1544.8 },
+      { name: 'Facet record house', start: [-1769, 33, -2493], z: -2483.8 },
+    ] : aetherwildsSavannahLandmarks ? [
       { name: 'Skull ruin', start: [-2330, 32, -2548], z: -2541.8 },
       { name: 'Raider camp', start: [-2162, 39, -2615], z: -2607.8 },
     ] : [

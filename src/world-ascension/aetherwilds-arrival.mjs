@@ -176,6 +176,7 @@ export function createAetherwildsArrival(seed) {
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
     nearbyLandmark: pose => workplaces?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??
       regionalTrials?.nameAt(pose) ?? sporeTrial?.nameAt(pose) ??
       rootMaze?.nameAt(pose) ?? reliquary?.entranceName(pose) ?? null,
