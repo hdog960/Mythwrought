@@ -3,12 +3,14 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
@@ -18,25 +20,35 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const poseFlag = flags.find(flag => flag.startsWith('--poses='));
 const resumeFlag = flags.find(flag => flag.startsWith('--resume-poses='));
 const biomeFlag = flags.find(flag => flag.startsWith('--biome='));
+const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
+const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
+const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
+const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
 const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFlag?.slice('--resume-poses='.length);
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate'].includes(biome) &&
+  Number.isSafeInteger(size) && size >= 576 && size <= 768 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
+  flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
-  { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }] = await Promise.all([
+const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
+  { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution }] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'),
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
+  load('src/building-pool/roadmap-4b/schema.mjs'),
 ]);
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const site = discoverSettlementSite(world, regionX, regionZ);
 assert.ok(site?.classification === 'city' && site.biome === biome);
+const boundedManifest = boundedDirectory && JSON.parse(await readFile(resolve(boundedDirectory, 'manifest.json'), 'utf8'));
+const boundedIds = new Set(boundedManifest?.records.map(row => row.canonicalId));
+const loadBounded = boundedManifest && createBoundedBuildingSource(boundedManifest, { expectedBuilderHead: builderHead,
+  readBytes: path => readFile(resolve(boundedDirectory, path)) });
 const poseBytes = posePath && await readFile(posePath);
 const qualifiedPoses = poseBytes && JSON.parse(poseBytes);
 const poses = qualifiedPoses && new Map(qualifiedPoses.selections);
@@ -46,7 +58,6 @@ if (poses) {
   assert.ok([...poses.values()].every(row => Array.isArray(row) && row.length === 3 && row.every(Number.isSafeInteger)));
 }
 const [cx, , cz] = site.center;
-const size = 576;
 const minX = Math.max(regionX * 768, Math.min(cx - size / 2, (regionX + 1) * 768 - size));
 const minZ = Math.max(regionZ * 768, Math.min(cz - size / 2, (regionZ + 1) * 768 - size));
 const outside = (x, z) => x < minX || z < minZ || x >= minX + size || z >= minZ + size;
@@ -78,19 +89,33 @@ if (expanded && biome === 'desert') for (const id of [
   'r1:house:desert:large:006', 'r1:house:desert:large:007', 'r1:house:desert:large:008', 'r1:house:desert:large:009',
 ]) extraHearths.add(id);
 let fixtures = null;
+const institutions = new Set();
 if (biome === 'temperate') {
   const index = JSON.parse(await readFile(resolve(builder,
     'docs/building-pool/unified/qualification/fixture-placement-candidates.json'), 'utf8'));
   fixtures = new Set(index.rows.map(row => row.canonicalId));
+  for (const type of ['healers-house', 'library', 'schoolhouse']) institutions.add('r4:' + type + ':temperate:medium:01');
 }
 const entries = new Map(), geometry = new Map(), expectedTradePositions = new Map(), sourceRefusals = [];
 const candidates = inherited.query({ biome: site.biome }).filter(entry => extraHearths.has(entry.canonicalId) ||
+  institutions.has(entry.canonicalId) ||
   entry.size !== 'small' && categories.has(entry.category) &&
   (fixtures ? fixtures.has(entry.canonicalId) : entry.disposition === 'provisional'));
 
 for (const item of candidates) {
   const { canonicalId: id, sourceVersion: version } = item;
   if (poseFlag && !poses.has(id)) continue;
+  if (institutions.has(id)) {
+    const blueprint = boundedIds.has(id) ? await loadBounded({ ...eager.find(row => row.canonicalId === id), sourceSelection: 'bounded' }) :
+      await inherited.inspectBlueprint(id, version);
+    assert.equal(sha(JSON.stringify(blueprint)), version);
+    assert.equal(await inherited.loadBlueprint(id, { settlement: 'city', version }), null);
+    validateInstitution(blueprint);
+    const { contract: placement, overlay } = prepareOriginalInstitution(blueprint, version, createPlacementContract);
+    entries.set(id, { ...item, placement, settlements: ['city'] });
+    geometry.set(id, { blueprint, overlay, institution: true });
+    continue;
+  }
   const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
   const supplemental = extraHearths.has(id);
   if (!fixture && !supplemental) continue;
@@ -119,6 +144,13 @@ for (const item of candidates) {
       if (error.message !== 'Missing unique historical stowed leaf' &&
           !(supplemental && unsupportedPortal)) throw error;
       sourceRefusals.push({ id, reason: error.message });
+      continue;
+    }
+    // A missing authored dependency makes every terrain pose equivalent.
+    const missing = biome === 'temperate' && overlay.staticPlacements.find(({ asset, variant }) =>
+      asset.startsWith('pack5:') && (typeof variant !== 'string' || !variant));
+    if (missing) {
+      sourceRefusals.push({ id, asset: missing.asset, at: missing.at, reason: 'Pack 5 requires an explicit authored variant' });
       continue;
     }
   }
@@ -240,13 +272,14 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
     // The recorded replay retains the original attachment order of its roads.
     const nextPose = poseOrder?.[selected.length];
     if (nextPose && id !== nextPose) return { centers: [] };
-    const { blueprint, trade, overlay } = geometry.get(id);
+    const { blueprint, trade, overlay, institution } = geometry.get(id);
     const pose = poses?.get(id);
     const centers = pose ? placement.orientations.map(turn => {
       const [w, , d] = placement.dimensions;
       return [pose[0] + Math.floor((turn % 2 ? d : w) / 2), pose[1], pose[2] + Math.floor((turn % 2 ? w : d) / 2)];
     }) : plotCenters(placement);
-    return { centers, radius: pose ? 2 : 6, stride: 2, supportApproach: !trade, tradeApproach: trade,
+    return { centers, radius: pose ? 2 : 6, stride: 2, supportApproach: !trade && !institution,
+      tradeApproach: Boolean(trade || institution),
       acceptPlacement(candidate) {
         if (pose && !candidate.plan.origin.every((value, axis) => value === pose[axis])) return false;
         let walks;

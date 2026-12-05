@@ -536,7 +536,8 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
     assert.ok(survey.isCurrent(), 'Source changed while loading settlement geometry');
     assert.ok(blueprint, 'The original catalog did not admit this blueprint');
     let place;
-    if (Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
+    if (Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable) ||
+        blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1') {
       const overlay = buildHearthsDoorSuccessor(blueprint);
       place = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
     } else {

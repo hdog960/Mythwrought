@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
@@ -14,6 +13,7 @@ import { pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntrance, replayVillageExtension } from './village-plot-replay.mjs';
 
@@ -49,33 +49,8 @@ assert.deepEqual(site, city.site);
 assert.ok(site?.id === scope.site && site.classification === 'city');
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
-const facings = Object.keys(directions);
-const entries = blueprint.openings.filter(row => row.kind === 'entrance');
-assert.equal(entries.length, 1);
-assert.equal(entries[0].facing, 'north');
-const materials = blueprint.dependencies.map(({ ref }) => {
-  const physical = resolveManualFivePackAsset(ref);
-  assert.equal(physical.sourcePack, 4);
-  return { ref, numericId: physical.numericId, support: physical.supportPolicy };
-});
-const entrances = entries.map(({ at, facing }) => ({ at, facing, road: true }));
-const foundations = blueprint.cells.filter(cell => cell.role === 'foundation').map(({ at: [x, , z] }) => [x, z]);
-const contract = createPlacementContract({ canonicalId: id, sourceVersion: meta.sourceVersion, dimensions: blueprint.bounds,
-  orientations: [0, 1, 2, 3], foundations, entrances, surfaceKinds: ['desert'], setbacks: 1,
-  maxFoundationDepth: 4, maxFoundationCells: foundations.length * 4, maxSurfaceRise: 4 });
-
-const [width, height, depth] = blueprint.bounds;
-const overlay = {
-  original: { id, footprint: { width, height, depth }, walkable: blueprint.navigation.map(({ at }) => at),
-    portals: entries.map(({ at }) => ({ at, from: 'outside', passable: true })) },
-  staticPlacements: blueprint.cells.map(cell => ({ ...cell, orientation: cell.facing })),
-  doors: blueprint.openings.filter(row => row.plannedClosure).map(({ at, kind, facing, plannedClosure }) => {
-    assert.equal(plannedClosure, 'pack2:020');
-    const [x, y, z] = at, yaw = facings.indexOf(facing);
-    return { portalAt: at, from: kind === 'entrance' ? 'outside' : 'inside',
-      cells: [at, [x, y + 1, z]], axis: directions[facing], yaw, openOffset: yaw < 2 ? .1 : -.1, asset: plannedClosure };
-  }),
-};
+const { entries, materials, contract, overlay } = prepareOriginalInstitution(blueprint, meta.sourceVersion, createPlacementContract);
+const [width, , depth] = blueprint.bounds;
 const key = (x, z) => x + ',' + z;
 const base = world.save(), pack2 = world.pack2Snapshot();
 const occupied = new Set([...base.edits, ...pack2.cells].map(([x, , z]) => key(x, z)));
