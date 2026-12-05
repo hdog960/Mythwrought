@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2cedc0116de14163ee09683eb1b917cb17667ba4",
+  "head": "2970a5a53d3692a11e1fa5c0b9badfb66e36188b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock touch crossing and exact cold city save",
+  "phase": "CIV adaptive city survey with byte-identical native journals",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium 156 drove the stock on-screen joystick through the original Saffroncup tavern doorway and from the signed approach onto the adjacent cobble. Stock Save and cold reopen preserved all 21 original structures, 2440 cobbles and both exact typed receipts in candidate v335.",
-  "blocker": "This desktop touch scenario requires a separate physical iPhone result for the installed release gate. Candidate deployment remains subject to the existing release path.",
-  "remaining": "Ordinary natural city generation, original production catalog approval, aggregate Alpha gates, and physical iPhone installed release qualification remain open.",
-  "next": "Finish native qualification of one-pass adaptive city search. Preserve the existing sparse search plots while switching to a bounded exact terrain census only after the first stall, then verify the original city write and two-way connections.",
+  "done": "One terrain-led pass for seed 42 region -9,-10 retains twelve verified sparse district plots, switches once to the 704-wide native census, and adds nine originals. The twenty two-way native paths, 2440 cobbles, exact placement and paving journals, and complete staged bundle equal the existing stock-tested city byte for byte. No saved position list or production admission was used.",
+  "blocker": "The original source catalog and approved placement eligibility remain required for ordinary production. The one-pass outcome is an isolated native stage.",
+  "remaining": "Run the widened exact catalog export and bounded reopen. Ordinary world activation, original production approvals and the physical iPhone installed gate remain open.",
+  "next": "Qualify the complete pinned Builder catalog for bounded source packaging and exact per-geometry reopening, including the historical producer variants and aliases. Preserve the original admission refusals.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium 156 stock touch joystick through Saffroncup and one paved step with exact Save, cold reopen and both typed receipts",
-    "git diff --check"
+    "Native seed42 one-pass adaptive survey with original 35 screened offers, native construction and 20 two-way links",
+    "Byte comparison against the previous native city bundle SHA-256 13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc",
+    "The Foundry strict static check on the survey module and v335 stage manifest check"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-04/v335-seed42-city-touch-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/settlement-survey.mjs",
+    "tools/civilization/audit-natural-city.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-seed42-adaptive-city-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Candidate 20261204-saffroncup-guard-rc1, v335",
-    "Use the continued seed 42 city stage, native v333 continued-city evidence, --placement-identities and --surveyed-touch."
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --adaptive-city-search --expanded --district-width=704 --stage=NEW_PATH"
   ]
 }
