@@ -71,12 +71,14 @@ const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const alphaPreviewJournal = process.argv.includes('--alpha-preview-journal');
+const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-complete');
+const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
 const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
 const caveSurveyorWalk = process.argv.includes('--cave-surveyor-walk') || caveSurveyorRepeat;
 const firstDescentQuest = process.argv.includes('--first-descent-quest') || forgottenDepthsSharedJournal || caveSurveyorUnlock || caveSurveyorWalk;
-const forgottenPassages = process.argv.includes('--forgotten-passages');
+const forgottenPassages = process.argv.includes('--forgotten-passages') || alphaPreviewCompletion;
 const forgottenDepthsLoot = process.argv.includes('--forgotten-depths-loot');
 const forgottenDepthsReward = process.argv.includes('--forgotten-depths-reward') || forgottenDepthsLoot;
 const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate') || forgottenDepthsReward;
@@ -389,7 +391,7 @@ const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatew
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = alphaPreviewJournal || aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
+const activeGenerator = signedAlphaPreview || aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
   frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
   frostboundScenery ? WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR :
   landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
@@ -450,7 +452,7 @@ const historical = forgottenDepthsSecondEntrance ? [[180, WORLD_ASCENSION_LOWEST
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = forgottenDepthsSecondWorld || alphaPreviewJournal ? null :
+const portableProfile = forgottenDepthsSecondWorld || signedAlphaPreview ? null :
   aetherwildsSecondSigned || aetherwildsSignedRosebell ? 'aetherwilds-second-signed-gateway-portable.json' :
   aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-site.json' :
   aetherwildsGateway ? 'aetherwilds-v42-device-inputs/gateway.json' :
@@ -951,10 +953,10 @@ try {
   }
 
   startPhase(activeGenerator + ' shell installation');
-  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : alphaPreviewJournal ? '?alpha-preview=1' : '?production-ui=1') +
-    (firstDescentQuest && !alphaPreviewJournal ? '&first-descent-fixture=1' : '') +
+  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : signedAlphaPreview ? '?alpha-preview=1' : '?production-ui=1') +
+    (firstDescentQuest && !signedAlphaPreview ? '&first-descent-fixture=1' : '') +
     (buttonMushroomForage ? '&button-mushroom-fixture=1' : '') +
-    ((forgottenDepthsEntrance || aetherwildsConclave) && !alphaPreviewJournal ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
+    ((forgottenDepthsEntrance || aetherwildsConclave) && !signedAlphaPreview ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
@@ -2556,6 +2558,7 @@ try {
       } else if (forgottenPassages) {
         startPhase('accept Forgotten Passages through the installed Adventure Journal');
         const begin = page.getByRole('button', { name: 'Begin Forgotten Passages', exact: true });
+        const complete = page.getByRole('button', { name: 'Complete Forgotten Passages', exact: true });
         const journal = page.getByRole('region', { name: 'Adventure journal' });
         const open = () => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap({ timeout: 25000 });
         const close = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
@@ -2564,6 +2567,7 @@ try {
         await open();
         await begin.tap();
         await progress(0);
+        assert.equal(await complete.count(), 0);
         await close();
         await waitForRevision(2);
         assert.equal(JSON.parse(await readBytes()).receipts[0].request.attemptId, 'r0.0');
@@ -2577,15 +2581,31 @@ try {
         await open();
         await progress(5);
         await journal.getByText('ready', { exact: true }).waitFor();
+        const ready = JSON.parse(await readBytes());
+        assert.equal(ready.revision, 7);
+        assert.equal(JSON.parse(ready.state).quest.status, 'ready');
+
+        startPhase('complete the original five-room quest through its Adventure Journal action');
+        await complete.tap();
+        await progress(5);
+        await journal.getByText('completed', { exact: true }).waitFor();
+        assert.equal(await complete.count(), 0);
         await close();
         const committed = await readBytes(), record = JSON.parse(committed);
         const { dungeon, quest } = JSON.parse(record.state);
+        assert.equal(record.revision, 8);
+        assert.deepEqual(record.receipts.slice(0, 7), ready.receipts);
+        assert.deepEqual(dungeon, JSON.parse(ready.state).dungeon);
         assert.deepEqual(dungeon.discovered, ['r0.0', 'r0.1', 'r0.12', 'r0.2', 'r0.20', 'r0.3']);
-        assert.equal(quest.status, 'ready');
+        assert.equal(quest.status, 'completed');
         assert.equal(quest.lastRevision, 7);
         const fresh = ['r0.1', 'r0.12', 'r0.20', 'r0.2', 'r0.3'];
         assert.deepEqual(quest.seen, fresh.map(id => source.id + '/' + source.graph + '/' + id));
-        assert.deepEqual(record.receipts.slice(2).map(receipt => JSON.parse(receipt.outcome).semanticId), quest.seen);
+        assert.deepEqual(record.receipts.slice(2, 7).map(receipt => JSON.parse(receipt.outcome).semanticId), quest.seen);
+        const completion = record.receipts.at(-1);
+        assert.equal(quest.completionClaim, completion.claim);
+        assert.deepEqual(JSON.parse(completion.outcome), { kind: 'adventure-quest-complete', questId: quest.questId,
+          attempt: 1, observedRooms: quest.seen, lastObjectiveRevision: 7 });
         assert.deepEqual(dungeon.claimedRewards, []);
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
@@ -2593,13 +2613,16 @@ try {
         await reload(basinSeed, activeGenerator);
         await open();
         await progress(5);
-        await journal.getByText('ready', { exact: true }).waitFor();
+        await journal.getByRole('button', { name: 'Completed', exact: true }).tap();
+        await journal.getByText('completed', { exact: true }).waitFor();
+        await progress(5);
+        assert.equal(await complete.count(), 0);
         await close();
         assert.equal(await readBytes(), committed);
         assert.deepEqual(await saved(basinSeed), original);
         assert.deepEqual(errors, []);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
-          generator: activeGenerator, offlineAssets: assets.length, source, route, poses, dungeon, quest,
+          generator: activeGenerator, offlineAssets: assets.length, source, route, poses, dungeon, quest, completion,
           revision: record.revision, freshlyDiscovered: fresh, untouchedPriorDiscovery: 'r0.0',
           unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
       } else {
