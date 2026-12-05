@@ -567,6 +567,8 @@ In v273 new-world admission reads the signed owner from known storage formats. C
 
 The installed v273 rehearsal in Linux WebKit preserved the previous Home Screen build when a candidate asset was missing. It then verified all 759 public candidate assets and reopened the exact historical Veilreach save after disconnecting the origin. Physical iPhone acceptance remains open. [Installed WebKit rehearsal](../developer-checkpoints/evidence/2026-12-04/v273-installed-production-upgrade-webkit.json)
 
+The v274 Willowsetting fixture registers the jeweler from the original seventh placement receipt. The verified native route connects the secured work hall and public exhibition crossing in 15 positions each way. Chromium drew the grounded jeweler at the exhibition, saved the work shift through the normal menu and reopened the identical saved position and intent alongside all seven placement receipts and the existing map marker. [Willowsetting work shift](../developer-checkpoints/evidence/2026-12-04/v274-willowsetting-jeweler-browser.json)
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt

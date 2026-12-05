@@ -135,7 +135,13 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         const { townStreetReceipt, openTownStreetGuard } = await import('./town-street-guard.mjs');
         const [receipt, jewelerReceipt] = await Promise.all(
           [townStreetReceipt, jewelerEvidence].map(reference => readCommittedReceipt(databaseFactory, slot, generator, reference)));
-        if (jewelerReceipt?.ok && jewelerReceipt.replayed && saves.isCurrent()) observedInstitution = willowsetting;
+        if (jewelerReceipt?.ok && jewelerReceipt.replayed && saves.isCurrent()) {
+          observedInstitution = willowsetting;
+          const { openWillowsettingCitizen } = await import('./willowsetting-citizen.mjs');
+          const jeweler = await openWillowsettingCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: jewelerReceipt.receipt, isCurrent: saves.isCurrent }, { ...willowsetting, scope: town }).catch(() => null);
+          if (jeweler) citizens.push(jeweler);
+        }
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           const guard = await openTownStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);

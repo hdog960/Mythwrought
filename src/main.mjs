@@ -629,6 +629,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=developmentHost?.citizens??[];
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
+  const willowsettingCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowsetting:'));
   const willowchoirCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowchoir:'));
   const streetGuard=civCitizens.find(citizen=>citizen.watchHostiles);
   const townGuard=streetGuard?.id.startsWith('citizen:town-street:');
@@ -5821,6 +5822,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
       ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
+      ...(civGameFixture&&willowsettingCitizen?{willowsettingCitizen:()=>mobSession?.citizenStatus?.(willowsettingCitizen.id)??null}:{}),
       ...(civGameFixture&&willowchoirCitizen?{willowchoirCitizen:()=>mobSession?.citizenStatus?.(willowchoirCitizen.id)??null}:{}),
       ...(civGameFixture&&streetGuard?{[townGuard?'townGuard':'cityGuard']:()=>mobSession?.citizenStatus?.(streetGuard.id)??null}:{}),
       ...(civGameFixture&&hillwoodScholar?

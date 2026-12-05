@@ -1510,12 +1510,38 @@ try {
       const marker = { id, kind: 'institution', x: x + .5, y, z: z + .5, label };
       assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
       await showCivicLandmark(reopened, id, label);
+      await reopened.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(3397.5, 13.55, 523.5));
+      const working = await reopened.waitForFunction(() => {
+        const game = window.__mythwroughtTest, jeweler = game.willowsettingCitizen?.();
+        if (jeweler?.intent !== 'tend-exhibition' || !jeweler.actor?.grounded) return null;
+        const visual = game.mobAcceptanceSnapshot(jeweler.actor.id);
+        return visual.tracked && visual.drawn ? { ...jeweler, glError: visual.glError } : null;
+      }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
+      assert.equal(working.id, 'citizen:willowsetting:180:jeweler');
+      assert.equal(working.registrationRevision, 1);
+      assert.equal(working.placementRevision, townJewelerEvidence.buildings);
+      assert.equal(working.glError, 0);
+      assert.ok(working.actor.position.every((value, index) => Math.abs(value - [3397.5, 12, 523.5][index]) < .13));
+      await reopened.locator('#menu').click();
+      const savedShift = await reopened.evaluate(() => window.__mythwroughtTest.willowsettingCitizen());
+      await reopened.locator('#advancedMenu summary').click();
+      await reopened.locator('#save').click();
+      assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
       await reopened.close();
       reopened = await openApp();
       await expectHost(reopened, 'active');
       assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
+      await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), point);
+      const restored = await reopened.waitForFunction(() => {
+        const jeweler = window.__mythwroughtTest.willowsettingCitizen?.();
+        return jeweler?.restored && jeweler.actor?.grounded ? jeweler : null;
+      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+      assert.equal(restored.id, savedShift.id);
+      assert.equal(restored.intent, savedShift.intent);
+      assert.deepEqual(restored.actor.position, savedShift.actor.position);
       jewelerAccess = { ...townServiceResults[0], id: townJewelerEvidence.id, buildings: townJewelerEvidence.buildings,
-        southEntrances: entrances.map(({ at }) => at), landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true } };
+        southEntrances: entrances.map(({ at }) => at), landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true },
+        citizen: { working, restored, exactSavedShift: true } };
     }
     async function enterTownService(fixture, evidence, result) {
       const { exterior, exteriorWalk } = evidence.replay.buildings[0];
