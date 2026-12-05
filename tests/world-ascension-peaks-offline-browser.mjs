@@ -250,7 +250,7 @@ try {
       assert.deepEqual(await save(peaksSeed), firstPreview);
       assert.deepEqual(await save(createdSeed), newWorld);
       await page.locator('#closeHelp').tap();
-      startPhase('walk and mine the original south gallery in the newly created offline world');
+      startPhase('walk and mine the original north gallery in the newly created offline world');
       const gallery = await walkSecondGallery(page, cell, reload);
       previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom, firstJournal,
         gallery, aetherheartCollected: true, occupiedSeedsRefused: true, firstSignedWorldPreserved: true };

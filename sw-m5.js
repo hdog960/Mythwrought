@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-native-connected-galleries-rc1';
-const ASSET_RELEASE='20261204-native-connected-galleries-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-native-town-guard-rc1';
+const ASSET_RELEASE='20261204-native-town-guard-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -292,6 +292,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/private-starter-combat.mjs",
   "./src/civilization/game-host-fixture.mjs",
   "./src/civilization/city-street-guard.mjs",
+  "./src/civilization/town-street-guard.mjs",
   "./src/civilization/hillwood-scholar.mjs",
   "./src/civilization/private-inventory-view.mjs",
   "./src/civilization/private-oasis-fishing.mjs",

@@ -137,6 +137,8 @@ const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', districtEvidence), 'utf8')).surveys.at(-1).district : null;
 if (secondTown) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const alphaTown = temperateTown && identity.generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+const townGuard = process.argv.includes('--town-guard');
+assert.ok(!townGuard || alphaTown && extensionArg, 'Town guard requires the original v43 town and a residence extension');
 const currentTown = alphaTown || temperateTown && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
 const townStages = alphaTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-temple-native.json'), 'utf8')).stageHashes :
@@ -1014,6 +1016,58 @@ try {
     await page.locator('#closeExploration').tap();
   }
 
+  async function verifyTownGuard(page) {
+    const nearby = [3563, 8, 414], station = [3569.5, 6.93017578125, 413.5];
+    const viewRoad = active => active.evaluate(point => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...point);
+      game.setOrientation(Math.PI / 2, 0);
+    }, nearby);
+    const atWatch = async (active, restored) => {
+      const reply = await active.waitForFunction(expected => {
+        const game = window.__mythwroughtTest, guard = game.townGuard?.();
+        if (guard?.intent !== 'watch-east' || !guard.actor?.grounded || guard.restored !== expected) return null;
+        const graphics = game.mobAcceptanceSnapshot(guard.actor.id);
+        return graphics.tracked && graphics.drawn ? { ...guard, glError: graphics.glError, contextLost: graphics.contextLost } : null;
+      }, restored, { timeout: 85000 });
+      const guard = await reply.jsonValue();
+      assert.equal(guard.id, 'citizen:town-street:180:guard');
+      assert.equal(guard.registrationRevision, 1);
+      assert.equal(guard.placementRevision, 2);
+      assert.ok(guard.actor.position.every((value, axis) => Math.abs(value - station[axis]) < .13));
+      assert.equal(guard.glError, 0);
+      assert.equal(guard.contextLost, false);
+      return guard;
+    };
+    await viewRoad(page);
+    const patrol = await atWatch(page, false);
+    await page.locator('#menu').tap();
+    await page.locator('#advancedMenu summary').tap();
+    await page.locator('#save').tap();
+    assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+    await page.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    await viewRoad(active);
+    const cold = await atWatch(active, true);
+    assert.equal(cold.id, patrol.id);
+    assert.deepEqual(cold.actor.position, patrol.actor.position);
+    const hostile = await active.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(3568, 7, 413);
+      game.setOrientation(Math.PI / 2, 0);
+      return game.mobAcceptanceFixture('goblin', { freeze: false, preserveCitizens: true });
+    });
+    const alert = await active.waitForFunction(id => {
+      const guard = window.__mythwroughtTest.townGuard?.();
+      return guard?.intent === 'watch-threat' && guard.alert?.id === id ? guard.alert : null;
+    }, hostile.entityId, { timeout: 20000 }).then(handle => handle.jsonValue());
+    assert.equal(alert.species, 'goblin');
+    assert.equal(alert.post, 'watch-east');
+    await active.waitForFunction(() => document.querySelector('#status').textContent === 'Town guard spotted Goblin');
+    return { page: active, guard: { patrol, historicalPost: cold, alert, coldPatrolExact: true } };
+  }
+
   if (extensionResult && !cityResidence) {
     await first.close();
     let reopened = await openApp();
@@ -1365,6 +1419,8 @@ try {
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
     const expectedReceiptCount = additionalExtension ? 6 : priorRoster || townResidence ? 5 : 4;
     assert.deepEqual(receipts, Array.from({ length: expectedReceiptCount }, (_, index) => index + 1));
+    let townGuardEvidence;
+    if (townGuard) ({ page: reopened, guard: townGuardEvidence } = await verifyTownGuard(reopened));
     if (oasisVillage) assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
@@ -1373,6 +1429,7 @@ try {
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
       ...(townResidence ? { generator: identity.generator, classification: 'town', compactWitness: true, roadCount: roadResult.count } : {}),
       ...(additionalExtension ? { previousResidence: firstExtension, bothResidenceEntrancesReopened: true } : {}),
+      ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
         pavingCount: roadResult.count } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,

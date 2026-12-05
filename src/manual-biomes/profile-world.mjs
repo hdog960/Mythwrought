@@ -335,11 +335,11 @@ export class FourRegionWorld extends VoxelWorld{
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
       if(nearbyUnderworld)this.#ascensionNearbyEntrance=nearbyAscensionEntrance(this,this._snowSource.raw);
-      const southGallery=identity.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
-      const lowestGallery=southGallery||identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
+      const northGallery=identity.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+      const lowestGallery=northGallery||identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
       if(middleUnderworld)this.#ascensionMiddleEntrance=middleAscensionEntrance(
         this,this._snowSource.raw,[this.#ascensionEntrance,this.#ascensionNearbyEntrance].filter(Boolean),
-        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,includeSouthGallery:southGallery});
+        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,includeNorthGallery:northGallery});
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});

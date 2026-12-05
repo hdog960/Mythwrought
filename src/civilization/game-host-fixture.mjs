@@ -106,6 +106,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       if (!canonical.ok) return canonical;
       let connectRedwash = null, connectRedwashCommerce = null;
       const citizens = [];
+      if (slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) {
+        const { townStreetReceipt, openTownStreetGuard } = await import('./town-street-guard.mjs');
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, townStreetReceipt);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          const guard = await openTownStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);
+          if (guard) citizens.push(guard);
+        }
+      }
       const redwash = privateRedwashPlacementFor(slot, generator);
       if (redwash) {
         const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);

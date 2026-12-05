@@ -629,8 +629,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const civCitizens=developmentHost?.citizens??[];
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const willowchoirCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowchoir:'));
-  const cityGuard=civCitizens.find(citizen=>citizen.id.startsWith('citizen:city-street:'));
-  let lastCityGuardWarning=null;
+  const streetGuard=civCitizens.find(citizen=>citizen.watchHostiles);
+  const townGuard=streetGuard?.id.startsWith('citizen:town-street:');
+  let lastStreetGuardWarning=null;
   const hillwoodScholar=civCitizens.find(citizen=>citizen.id.startsWith('citizen:hillwood:'));
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
@@ -3591,12 +3592,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             ((b.x*16+8-player.x)**2+(b.z*16+8-player.z)**2))
           .slice(0,32).map(c=>({cx:c.x,cz:c.z,section:c.section,feet:player.feet}));
         mobSession.advance(dt,regions);
-        if(cityGuard){
-          const guard=mobSession.citizenStatus?.(cityGuard.id);
+        if(streetGuard){
+          const guard=mobSession.citizenStatus?.(streetGuard.id);
           const seen=guard?.actor&&guard.alert&&Math.hypot(guard.actor.position[0]-player.x,guard.actor.position[2]-player.z)<=8?
             guard.alert:null;
-          if(seen&&lastCityGuardWarning!==seen.id)message('City guard spotted '+getSpecies(seen.species).displayName);
-          lastCityGuardWarning=seen?.id??null;
+          if(seen&&lastStreetGuardWarning!==seen.id)message((townGuard?'Town':'City')+' guard spotted '+getSpecies(seen.species).displayName);
+          lastStreetGuardWarning=seen?.id??null;
         }
         const riding=mobSession.riderPosition();
         if(riding){
@@ -5804,7 +5805,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       redwashAccess:readRedwashAccess,
       ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
       ...(civGameFixture&&willowchoirCitizen?{willowchoirCitizen:()=>mobSession?.citizenStatus?.(willowchoirCitizen.id)??null}:{}),
-      ...(civGameFixture&&cityGuard?{cityGuard:()=>mobSession?.citizenStatus?.(cityGuard.id)??null}:{}),
+      ...(civGameFixture&&streetGuard?{[townGuard?'townGuard':'cityGuard']:()=>mobSession?.citizenStatus?.(streetGuard.id)??null}:{}),
       ...(civGameFixture&&hillwoodScholar?
         {hillwoodScholar:()=>mobSession?.citizenStatus?.(hillwoodScholar.id)??null}:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
