@@ -2578,12 +2578,24 @@ try {
           feedback: await page.locator('#status').textContent() }), { cause: error });
       }
     }
-    const downed = await hornback(), canonical = await readHarvest();
-    const attackReceipts = canonical.receipts.filter(receipt => receipt.request.source === 'aetherwilds:strike-creature');
-    const actors = JSON.parse(canonical.state).aetherwildsPosition.wildlife.entities;
+    const downed = await hornback(), afterStrikes = await readHarvest();
+    const attackReceipts = afterStrikes.receipts.filter(receipt => receipt.request.source === 'aetherwilds:strike-creature');
+    const actors = JSON.parse(afterStrikes.state).aetherwildsPosition.wildlife.entities;
     assert.equal(downed.state, 'downed');
     assert.deepEqual(attackReceipts.map(receipt => JSON.parse(receipt.outcome).healthAfter), healthSteps);
+    assert.ok(attackReceipts.every(receipt => Buffer.byteLength(receipt.outcome) < 80));
     assert.deepEqual(actors.map(actor => actor.id), original.entities.map(actor => actor.id));
+
+    startPhase('save an updated pose with the complete current wildlife roster and compact receipt');
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(Math.PI / 2, -.12));
+    await saveWithMenu();
+    await status('Aetherwilds position saved');
+    const canonical = await readHarvest(), latest = canonical.receipts.at(-1);
+    const savedPosition = JSON.parse(canonical.state).aetherwildsPosition;
+    assert.equal(canonical.revision, afterStrikes.revision + 1);
+    assert.match(latest.request.evidence, /^sha256:[0-9a-f]{64}$/);
+    assert.deepEqual(JSON.parse(latest.outcome), { crossingId: savedPosition.crossingId, pose: savedPosition.pose });
+    assert.deepEqual(savedPosition.wildlife.entities.map(actor => actor.id), actors.map(actor => actor.id));
     assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
 
     startPhase('cold offline reopen keeps the same downed actor, player position and original world save');
@@ -2599,7 +2611,9 @@ try {
     assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      target, refusedStrikePreservedRoster: true, restored, attackCount: attackReceipts.length, canonical }, null, 2));
+      target, refusedStrikePreservedRoster: true, restored, attackCount: attackReceipts.length,
+      receiptBytes: { saveEvidence: Buffer.byteLength(latest.request.evidence), saveOutcome: Buffer.byteLength(latest.outcome),
+        maxStrikeOutcome: Math.max(...attackReceipts.map(receipt => Buffer.byteLength(receipt.outcome))) }, canonical }, null, 2));
   } else if (aetherwildsHostileRoster) {
     const roster = ['meadowGlider', 'barkLantern', 'prismHopper', 'sporeSkitter', 'mireWraithling', 'duneHornback'];
     const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;

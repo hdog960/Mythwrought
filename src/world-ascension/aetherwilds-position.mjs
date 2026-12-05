@@ -27,7 +27,7 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
     if (wildlife && !validAetherwildsWildlife(wildlife, seed)) return null;
     return wildlife ? { pose, wildlife } : { pose };
   }
-  const evidence = observed => JSON.stringify(observed.wildlife ? observed : observed.pose);
+  let pendingSave = null;
   function crossingId(state) {
     const { crossing } = state;
     return crossing?.player.dimension === DIMENSION && !crossing.pending && id(crossing.lastCrossingId) ?
@@ -58,29 +58,46 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
       if (!validate(saved)) return null;
       return { claim: 'aw:creature-strike:' + request.attemptId,
         state: JSON.stringify({ ...state, aetherwildsPosition: saved }),
-        outcome: JSON.stringify({ id: row.id, healthBefore: row.health, healthAfter: health, position: saved }) };
+        outcome: JSON.stringify({ id: row.id, healthBefore: row.health, healthAfter: health }) };
     }
-    if (request.source !== source || request.evidence !== evidence(observed)) return null;
+    const prepared = pendingSave?.request;
+    if (request.source !== source || !prepared || request.actorId !== prepared.actorId ||
+        request.sourceRevision !== prepared.sourceRevision || request.expectedRevision !== prepared.expectedRevision ||
+        request.evidence !== prepared.evidence || JSON.stringify(observed) !== pendingSave.observedBytes) return null;
     const saved = { crossingId: crossing, ...observed };
     if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify(saved)) return null;
     return { claim: 'aw:save-position:' + request.attemptId,
-      state: JSON.stringify({ ...state, aetherwildsPosition: saved }), outcome: JSON.stringify(saved) };
+      state: JSON.stringify({ ...state, aetherwildsPosition: saved }),
+      outcome: JSON.stringify({ crossingId: crossing, pose: saved.pose }) };
   }
   async function save(owner) {
+    if (pendingSave) return { ok: false, reason: 'position-save-in-progress' };
     const observed = observe();
     if (!observed) return { ok: false, reason: 'position-unavailable' };
-    const snapshot = await owner.read();
-    if (!snapshot.ok) return snapshot;
-    const state = JSON.parse(snapshot.state);
-    const crossing = crossingId(state);
-    if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
-    const request = { actorId, source, sourceRevision: crossing, expectedRevision: snapshot.revision,
-      attemptId: String(snapshot.revision + 1), evidence: evidence(observed) };
-    if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify({ crossingId: crossing, ...observed })) {
-      const current = observe();
-      if (current && evidence(current) === request.evidence) return { ok: true, unchanged: true };
+    const observedBytes = JSON.stringify(observed);
+    pendingSave = { observedBytes, request: null };
+    try {
+      const snapshot = await owner.read();
+      if (!snapshot.ok) return snapshot;
+      const state = JSON.parse(snapshot.state);
+      const crossing = crossingId(state);
+      if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
+      const position = { crossingId: crossing, ...JSON.parse(observedBytes) };
+      if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify(position) &&
+          JSON.stringify(observe()) === observedBytes) return { ok: true, unchanged: true };
+
+      // Bind the receipt to the complete observation. The synchronous owner
+      // rechecks the exact live bytes during planning and the commit guard.
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(observedBytes));
+      const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+      const request = { actorId, source, sourceRevision: crossing, expectedRevision: snapshot.revision,
+        attemptId: String(snapshot.revision + 1), evidence: 'sha256:' + digest };
+      pendingSave.request = request;
+      const result = await owner.commit(request);
+      return result.ok && !result.replayed ? { ...result, position } : result;
+    } finally {
+      pendingSave = null;
     }
-    return owner.commit(request);
   }
   async function strike(owner) {
     const target = readStrike();
@@ -91,9 +108,12 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
     if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
     const request = { actorId, source: strikeSource, sourceRevision: crossing, expectedRevision: snapshot.revision,
       attemptId: String(snapshot.revision + 1), evidence: JSON.stringify({ id: target.id, health: target.health }) };
-    const result = await owner.commit(request).catch(() => null);
-    if (result?.ok) return result;
-    return owner.recover(request);
+    const committed = await owner.commit(request).catch(() => null);
+    const result = committed?.ok ? committed : await owner.recover(request);
+    if (!result.ok) return result;
+    const latest = await owner.read().catch(() => null);
+    const position = latest?.ok ? JSON.parse(latest.state).aetherwildsPosition : null;
+    return position?.crossingId === crossing ? { ...result, position } : result;
   }
   async function transfer(owner) {
     const route = readSkyRoute();

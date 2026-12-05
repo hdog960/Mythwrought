@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { ALL_AW_120 } from '../src/aetherwilds/native-batch-ten.mjs';
 import { gameplayTransition } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
-import { createAetherwildsWildlife, validAetherwildsWildlife } from '../src/world-ascension/aetherwilds-native-wildlife.mjs';
+import { createAetherwildsWildlife, NATIVE_CREATURE_STRIKE, validAetherwildsWildlife } from '../src/world-ascension/aetherwilds-native-wildlife.mjs';
 import { createAetherwildsPositionOwner } from '../src/world-ascension/aetherwilds-position.mjs';
 
 function rendererFixture() {
@@ -87,34 +87,78 @@ const pose = { x: player.x, feet: player.feet, z: player.z, yaw: 0, pitch: 0 };
 const [worldId, profileId, generation] = JSON.parse(canonical.scope);
 const scope = { worldId, profileId, generation };
 const actorId = canonical.receipts.at(-1).request.actorId;
-const owner = createAetherwildsPositionOwner(actorId, seed, () => pose, () => saved);
+let target = null;
+const owner = createAetherwildsPositionOwner(actorId, seed, () => pose, () => saved, () => target);
 const host = {
   scope,
   readContext: () => ({ ...scope, actorId, mode: 'survival', writable: true, active: true }),
   validateState: state => owner.validate(JSON.parse(state).aetherwildsPosition),
   plan: (request, state) => owner.plan(request, JSON.parse(state)),
+  commitGuard: (before, _next, request) => Boolean(owner.plan(request, JSON.parse(JSON.parse(before).state))),
 };
 let raw = JSON.stringify(canonical);
-const savedReceipt = await owner.save({
-  read: async () => gameplayTransition(raw, { kind: 'read' }, host).result,
-  commit: async request => {
-    const transition = gameplayTransition(raw, { kind: 'commit', request }, host);
-    if (transition.next) raw = transition.next;
-    return transition.result;
-  },
-});
+const transition = (kind, request) => {
+  const { next, result } = gameplayTransition(raw, { kind, request }, host);
+  if (next) raw = next;
+  return result;
+};
+const journal = {
+  read: async () => transition('read'),
+  commit: async request => transition('commit', request),
+  recover: async request => transition('recover', request),
+};
+const initialBytes = Buffer.byteLength(raw);
+const legacyReceipt = canonical.receipts.find(({ request }) => request.source === 'aetherwilds:save-position');
+assert.ok(legacyReceipt && !legacyReceipt.request.evidence.startsWith('sha256:'));
+const underway = owner.save(journal);
+assert.equal((await owner.save(journal)).reason, 'position-save-in-progress');
+const savedReceipt = await underway;
 assert.equal(savedReceipt.ok, true, JSON.stringify(savedReceipt));
+assert.deepEqual(savedReceipt.position.wildlife, saved);
+assert.match(savedReceipt.receipt.request.evidence, /^sha256:[0-9a-f]{64}$/);
+assert.ok(Buffer.byteLength(savedReceipt.receipt.outcome) < 180);
+assert.deepEqual(await owner.save(journal), { ok: true, unchanged: true });
+
+pose.x += .001;
+const beforeStale = raw;
+const stale = await owner.save({ ...journal, commit: async request => {
+  pose.x += .001;
+  return journal.commit(request);
+} });
+assert.equal(stale.reason, 'owner-denied');
+assert.equal(raw, beforeStale);
+
+for (let save = 0; save < 80; save++) {
+  pose.x += .001;
+  const result = await owner.save(journal);
+  assert.equal(result.ok, true, JSON.stringify(result));
+}
+assert.deepEqual(transition('recover', legacyReceipt.request), { ok: true, replayed: true, receipt: legacyReceipt });
+assert.deepEqual(transition('commit', savedReceipt.receipt.request), { ok: true, replayed: true, receipt: savedReceipt.receipt });
+assert.deepEqual(JSON.parse(raw).receipts.slice(0, canonical.revision), canonical.receipts);
+assert.ok(Buffer.byteLength(raw) < 350_000);
 const restored = gameplayTransition(raw, { kind: 'read' }, host).result;
-assert.equal(restored.revision, canonical.revision + 1);
+assert.equal(restored.revision, canonical.revision + 81);
 const restoredWildlife = JSON.parse(restored.state).aetherwildsPosition.wildlife;
 assert.deepEqual(restoredWildlife, saved);
 const reopened = createAetherwildsWildlife(rendererFixture(), terrain, view, restoredWildlife);
 assert.deepEqual(identities(reopened.checkpoint()), identities(saved));
 reopened.close();
+const active = saved.entities.find(row => ['active', 'idle'].includes(row.state) && row.health > 0);
+assert.ok(active);
+target = { id: active.id, health: active.health };
+const strike = await owner.strike(journal);
+const healthAfter = Math.max(0, active.health - NATIVE_CREATURE_STRIKE);
+assert.equal(strike.ok, true);
+assert.deepEqual(JSON.parse(strike.receipt.outcome), { id: active.id, healthBefore: active.health, healthAfter });
+assert.equal(strike.position.wildlife.entities.find(row => row.id === active.id).health, healthAfter);
+assert.deepEqual(transition('recover', strike.receipt.request), { ok: true, replayed: true, receipt: strike.receipt });
+assert.deepEqual(transition('read'), { ok: true, revision: restored.revision + 1, state: JSON.parse(raw).state });
 fauna.close();
 console.log(JSON.stringify({
   result,
-  persistence: { revision: restored.revision, entities: saved.entities.length,
+  persistence: { revision: restored.revision + 1, successfulPositionSaves: 81, originalReceiptsPreserved: canonical.revision,
+    initialBytes, strikeOutcomeBytes: Buffer.byteLength(strike.receipt.outcome), entities: saved.entities.length,
     stateBytes: Buffer.byteLength(restored.state), evidenceBytes: Buffer.byteLength(savedReceipt.receipt.request.evidence),
     outcomeBytes: Buffer.byteLength(savedReceipt.receipt.outcome), aggregateBytes: Buffer.byteLength(raw) },
   capacity: { before: prior.maxEntities, installed: saved.maxEntities, active: saved.maxActive },

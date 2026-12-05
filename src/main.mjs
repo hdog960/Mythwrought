@@ -1621,7 +1621,7 @@ function start(nonblockStage=null,developmentHost=null){
           view.pauseWildlife(true);
           const saved=await (await openRelicOwner()).savePosition();
           if(!saved.ok||nativeDimension!==view)return;
-          if(saved.receipt)savedNativeWildlife=JSON.parse(saved.receipt.outcome).wildlife??null;
+          if(saved.position)savedNativeWildlife=saved.position.wildlife??null;
         }else respawnPrototype();
         const result=await canonicalHealth.revive();
         if(view&&result?.status==='committed')message('CREATURE ENCOUNTER · returned safely to the lightning rod');
@@ -1851,9 +1851,13 @@ function start(nonblockStage=null,developmentHost=null){
         await nativeDamagePending?.catch(()=>{});
         const result=await (await openRelicOwner()).strikeCreature();
         if(!result.ok){message('Creature attack could not be saved.');return;}
-        const {id,healthBefore,healthAfter,position}=JSON.parse(result.receipt.outcome);
-        savedNativeWildlife=position.wildlife;
-        if(!nativeDimension?.applyStrike(id,healthBefore,healthAfter))nativeDimension?.recoverWildlife(savedNativeWildlife);
+        if(nativeDimension!==view)return;
+        const {id,healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+        const applied=view.applyStrike(id,healthBefore,healthAfter);
+        if(result.position){
+          savedNativeWildlife=result.position.wildlife;
+          if(!applied)view.recoverWildlife(savedNativeWildlife);
+        }else if(applied)savedNativeWildlife=view.captureWildlife();
         message('Hit '+target.species.displayName+' · '+(healthAfter===0?'downed':healthAfter+' health'));
       }catch{message('Creature attack could not be saved.');}
       finally{view.pauseWildlife(false);positionSaveBusy=false;creatureStrikeBusy=false;}
@@ -2005,7 +2009,7 @@ function start(nonblockStage=null,developmentHost=null){
       savedView.pauseWildlife(true);
       try{
         const result=await (await openRelicOwner()).savePosition();
-        if(result.ok&&result.receipt)savedNativeWildlife=JSON.parse(result.receipt.outcome).wildlife??null;
+        if(result.position)savedNativeWildlife=result.position.wildlife??null;
         const text=result.ok?'Aetherwilds position saved':'Stand on solid terrain to save your Aetherwilds position.';
         saveHealth.textContent=text;
         message(text);
