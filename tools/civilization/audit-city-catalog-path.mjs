@@ -9,16 +9,24 @@ import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { openTownService } from './town-service-survey.mjs';
+import { replaySurveyedSettlement } from './village-plot-replay.mjs';
 
-const [builder, geometry, ...extra] = process.argv.slice(2);
-assert.ok(builder && geometry && !extra.length, 'Pass pinned Builder and the continued city bounded geometry directory.');
+const [builder, geometry, option, ...extra] = process.argv.slice(2);
+const writeLease = option === '--lease';
+assert.ok(builder && geometry && (!option || writeLease) && !extra.length,
+  'Pass pinned Builder and the continued city bounded geometry directory, optionally with --lease.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
-const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { createHearthFixtureContract },
+const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { createHearthFixtureContract }, leasePorts,
   manifestBytes, nativeBytes, intakeBytes] = await Promise.all([
   openPinnedBuilderSources(builder),
   import(pathToFileURL(resolve(builder, 'tools/building-pool/fixture-placement-contracts.mjs'))),
+  writeLease ? Promise.all([
+    import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs'))),
+    import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
+  ]) : null,
   readFile(join(geometry, 'manifest.json')), readFile(new URL(nativePath, archive)), readFile(new URL(intakePath, archive)),
 ]);
 const manifest = JSON.parse(manifestBytes), native = JSON.parse(nativeBytes), intake = JSON.parse(intakeBytes);
@@ -86,8 +94,7 @@ const loadSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: 
 assert.throws(() => createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions: technicalCandidates }),
   /Admission evidence is incomplete or stale/);
 
-// Exercise the owner's normal planning interface in memory with a test receipt.
-// This catalog is not exported and has no placement writer.
+// Keep the test receipt in memory. The lease rehearsal uses a disposable save.
 const projected = createBuildingCatalog(ledger, { sources: projectedSources, loadSource,
   admissions: technicalCandidates.map(candidate => ({ ...candidate,
     receipts: { ...candidate.receipts, approval: 'isolated-planner-rehearsal-only' },
@@ -97,8 +104,9 @@ assert.equal(projected.query().length, 3030);
 assert.equal(projected.query({ biome: 'desert', settlement: 'city' }).length, native.selection.length);
 const candidates = new Map(native.selection.map(row => [row.canonicalId, row]));
 const ordered = [];
+let withdrawn = false;
 const survey = surveySettlement({ getWorld: () => world, regionX: Number(rx), regionZ: Number(rz),
-  catalog: projected, isGeographicallyEligible: entry => candidates.has(entry.canonicalId),
+  catalog: projected, isGeographicallyEligible: entry => !withdrawn && candidates.has(entry.canonicalId),
   candidatesPerPlot: native.selection.length,
   plotOptions(entry) {
     if (entry.canonicalId !== native.selection[ordered.length]?.canonicalId) return { centers: [] };
@@ -123,6 +131,33 @@ const first = native.selection[0];
 assert.ok(await projected.loadBlueprint(first.canonicalId, { settlement: 'city', version: first.sourceVersion }));
 assert.equal(await projected.loadBlueprint(first.canonicalId, { settlement: 'town', version: first.sourceVersion }), null);
 assert.equal(reads, 1);
+let leaseProof;
+if (leasePorts) {
+  const [{ createPlacementContract }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = leasePorts;
+  const expectedTradePositions = new Map();
+  let traceTradeNavigation, stageSha256;
+  for (const id of tradeIds) {
+    const trade = await openTownService({ builder, inherited, createPlacementContract }, id,
+      candidates.get(id).sourceVersion, 'city');
+    traceTradeNavigation = trade.traceTradeNavigation;
+    expectedTradePositions.set(id, trade.expectedNavigation);
+  }
+  const nativeReplay = await replaySurveyedSettlement({ world, survey, catalog: projected,
+    buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
+      ? buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
+    hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
+    capture: record => { stageSha256 = hash(record); },
+    nativeWriter: { withdrawEligibility() {
+      withdrawn = true;
+      return () => { withdrawn = false; };
+    } },
+  });
+  assert.equal(stageSha256, native.placementSha256);
+  assert.equal(nativeReplay.leasedWrite.plots, native.selection.length);
+  assert.equal(reads, native.selection.length + 1);
+  leaseProof = { stageSha256, ...nativeReplay.leasedWrite, verifiedLinks: nativeReplay.linkLengths.length,
+    geometryReadsIncludingProbe: reads };
+}
 assert.deepEqual(world.save(), before);
 
 console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidates: technicalCandidates.length,
@@ -131,5 +166,6 @@ console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidat
   })),
   missingApprovalRefused: true, originalCatalogIdentities: projected.query().length,
   exactReadOnlyPlannerPlacements: ordered.length, bidirectionalLinks: survey.links.length,
-  geometryReadsBeforeExplicitRequest: 0, geometryReadsAfterExplicitRequest: reads, isolatedTestReceipt: true,
+  geometryReadsBeforeExplicitRequest: 0, geometryReadsAfterExplicitRequest: 1, isolatedTestReceipt: true,
+  ...(leaseProof ? { leaseProof } : {}),
   productionAdmitted: false }, null, 2));
