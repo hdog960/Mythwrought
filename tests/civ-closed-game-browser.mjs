@@ -164,10 +164,14 @@ const singlePlotEvidence = frostpineEvidence ?? mountainCityEvidence ?? duneflut
 const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:settlement|(?:temperate-)?village)=/.test(arg));
 const surveyedVillagePath = surveyedVillageArg?.slice(surveyedVillageArg.indexOf('=') + 1);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
+const surveyedProtectedOasis = process.argv.includes('--surveyed-protected-oasis');
+assert.ok(!surveyedProtectedOasis || surveyedVillage?.layout === 'natural-oasis' && surveyedVillage.paved,
+  'The protected oasis requires the natural oasis placement and road stages.');
 let surveyedEvidenceName = 'v293-surveyed-village-native.json';
 if (surveyedVillage?.paved) surveyedEvidenceName = 'v294-surveyed-village-paving-native.json';
 if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v294-natural-district-village-native.json';
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
+if (surveyedProtectedOasis) surveyedEvidenceName = 'v333-protected-oasis-settlement-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
 const surveyedNaturalDesertCity = surveyedVillage?.layout === 'natural-desert-city';
@@ -255,6 +259,7 @@ if (surveyedWoodland) surveyedEvidenceName = surveyedNaturalWoodland
 const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
 const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
 const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland || surveyedMountainVillage;
+const verifySurveyedStockSave = verifySurveyedHearthSave || surveyedProtectedOasis;
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
@@ -265,6 +270,7 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
+assert.ok(!surveyedProtectedOasis || placementIdentities, 'The protected oasis requires typed placement identities.');
 assert.ok(!signedSnowOwnerEdits || westernSnowStreets && placementIdentities,
   'Signed Snow owner edits require the full typed western district.');
 const schoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
@@ -3826,7 +3832,8 @@ try {
       if (snowVisuals) snowCaptures.push(await captureSettlementEntrance(reopened,
         recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, snowVisuals));
       const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
-      await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point, { openPortal });
+      await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point,
+        { openPortal, ...(surveyedProtectedOasis ? { timeout: 45000 } : {}) });
     }
     let surveyedRoad;
     if (surveyedRoadReceipt) {
@@ -3849,10 +3856,11 @@ try {
     }
     let surveyedOasis;
     const oasis = surveyedEvidence.materialized.oasis;
-    if (oasis && !placementIdentities) {
+    if (oasis && (!placementIdentities || surveyedProtectedOasis)) {
       const { cell } = oasis.fishingSource.source;
       assert.equal(await reopened.evaluate(at => window.__mythwroughtTest.block(...at), cell), 76);
-      surveyedOasis = { cell, shoreWalk: await walkRoadStep(reopened, { from: oasis.route.at(-2), to: oasis.route.at(-1) }) };
+      surveyedOasis = { cell, shoreWalk: await walkRoadStep(reopened, { from: oasis.route.at(-2), to: oasis.route.at(-1) },
+        surveyedProtectedOasis ? 45000 : undefined) };
     }
     const cold = await state();
     if (!surveyedRoadReceipt) assert.equal(cold.physicalRecovered, true);
@@ -3926,7 +3934,7 @@ try {
         await showCivicLandmark(currentPage, marker.id, marker.label);
         assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       }
-      if (verifySurveyedHearthSave) {
+      if (verifySurveyedStockSave) {
         const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
         if (snowWorkday) {
           const result = await verifyFrostmugWorkday(currentPage, { ...snowWorkday, placementRevision: primaryReceipt.revision });
@@ -3944,14 +3952,20 @@ try {
           else assert.deepEqual(native[owner], bytes);
         }
         assert.ok(await currentPage.evaluate(cells => cells.every(({ at }) => window.__mythwroughtTest.block(...at) === 71), stage.road));
-        hearthVillage = { exactColdSidecars: true, exactPavingAfterStockSave: true };
+        const proof = { exactColdSidecars: true, exactPavingAfterStockSave: true };
+        if (surveyedProtectedOasis) {
+          assert.deepEqual(native, stage.staged);
+          assert.equal(await currentPage.evaluate(at => window.__mythwroughtTest.block(...at), surveyedOasis.cell), 76);
+          Object.assign(surveyedOasis, proof, { nativeWaterAfterStockSave: true });
+        } else hearthVillage = proof;
       }
       await currentPage.close();
-      if (verifySurveyedHearthSave) {
+      if (verifySurveyedStockSave) {
         assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
           { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
         { ok: true, replayed: true, receipt: surveyedRoadReceipt });
-        hearthVillage.exactRoadReceiptRetry = true;
+        if (surveyedProtectedOasis) surveyedOasis.exactRoadReceiptRetry = true;
+        else hearthVillage.exactRoadReceiptRetry = true;
       }
       if (!destruction) assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
         { ok: true, replayed: true, receipt: primaryReceipt });
