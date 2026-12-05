@@ -409,7 +409,7 @@ export function replaySavedVillageFishingShore(extensionFixture, route, center) 
 
 /** Stage and reopen the catalog plan through the existing native material owners. */
 export async function replaySurveyedVillage({ world, survey, catalog, buildHearthsDoorSuccessor,
-  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture }) {
+  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter }) {
   assert.ok(survey.ok && survey.site.classification === 'village' && survey.isCurrent());
   const village = await openVillageDraft(world);
   const { storage, staged, layers, before } = village;
@@ -420,16 +420,15 @@ export async function replaySurveyedVillage({ world, survey, catalog, buildHeart
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     assert.ok(survey.isCurrent(), 'Source changed while loading settlement geometry');
     assert.ok(blueprint, 'The original catalog did not admit this blueprint');
+    let place;
     if (entry.category === 'house') {
       const overlay = buildHearthsDoorSuccessor(blueprint);
-      const position = housePositions(overlay, plan);
-      placeHouse(staged, layers, overlay, plan, position.at, approachFill);
-      places.push({ plan, overlay, approach: approaches[0], ...position });
+      place = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
     } else {
       const orient = tradePlacementTransform(blueprint, plan);
-      const doors = placeVillageTrade(staged, layers, blueprint, candidate, orient);
-      places.push({ blueprint, plan, approaches, orient, ...doors });
+      place = { blueprint, plan, approaches, orient, candidate };
     }
+    places.push({ ...place, ...placeSurveyedBuilding(staged, layers, place) });
   }
   const { loaded, reloaded } = reopenVillage(world, village);
   const nativeSnapshot = replaySnapshot(loaded, reloaded, staged);
@@ -450,10 +449,43 @@ export async function replaySurveyedVillage({ world, survey, catalog, buildHeart
   });
   assert.ok(survey.isCurrent(), 'Source changed during settlement replay');
   assert.deepEqual(replaySnapshot(loaded, reloaded, staged), nativeSnapshot);
-  if (capture) capture(encodeVillagePlacementStage({ site: site.id, seed: world.seed,
-    generator: world.base.generationProfile.generator, plans: places.map(place => place.plan), before,
-    staged: readVillagePlacementSave(storage, world.seed) }));
-  return { buildings, linkLengths, snapshot: nativeSnapshot };
+  const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
+  const expected = readVillagePlacementSave(storage, world.seed);
+  const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
+  const leasedWrite = nativeWriter && await verifySurveyedVillageWrite({ world, survey, village, scope, record, expected, places, ...nativeWriter });
+  capture?.(record);
+  return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}) };
+}
+
+function placeSurveyedBuilding(world, layers, place) {
+  if (place.overlay) {
+    placeHouse(world, layers, place.overlay, place.plan, place.at, place.approachFill);
+    return {};
+  }
+  return placeVillageTrade(world, layers, place.blueprint, place.candidate, place.orient);
+}
+
+async function verifySurveyedVillageWrite({ world, survey, village, scope, record, expected, places, planBuildingPlacement, plotOptions }) {
+  const plots = survey.plots.map(({ entry, candidate }) => ({
+    contract: entry.placement, candidate, ...plotOptions(entry, survey.site),
+  }));
+  const cohort = prepareHearthVillageCohort({ getWorld: () => world, site: survey.site, plots,
+    planBuildingPlacement, sourceIsCurrent: survey.isCurrent });
+  assert.ok(cohort.ok, JSON.stringify(cohort));
+  const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, village);
+  let wrote = false;
+  const placed = await cohort.place({ ...options, record, writeNative(writes) {
+    const { world: nativeWorld } = openM2World(writes, planM2WorldChoice(String(scope.seed)));
+    const layers = mountConstruction(nativeWorld, writes);
+    for (const place of places) placeSurveyedBuilding(nativeWorld, layers, place);
+    const saved = saveM2World(writes, nativeWorld);
+    assert.ok(saved.ok, JSON.stringify(saved));
+    wrote = true;
+  } });
+  assert.ok(wrote);
+  assert.equal(placed.state, 'staged');
+  assert.deepEqual(readVillagePlacementSave(storage, scope.seed), expected);
+  return { plots: plots.length, exactNativeOwnerBytes: true };
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {

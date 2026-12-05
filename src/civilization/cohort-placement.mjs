@@ -1,6 +1,6 @@
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { matchesVillagePlacementPlans } from './placement-stage.mjs';
-import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthTownPlacement,
+import { hearthPlotReservation, prepareCityServicePlacement, prepareHearthCityPlacement, prepareHearthTownPlacement,
   prepareHearthVillagePlacement } from './village-plot.mjs';
 
 // Authorize the canonical native placement against the same geometry and
@@ -17,7 +17,9 @@ export function prepareHearthCityCohort(options) {
   return prepareHearthCohort(options, 30, prepareHearthCityPlacement);
 }
 
-function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, supportApproach = false }, limit, preparePlot) {
+function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, supportApproach = false,
+  sourceIsCurrent = () => true }, limit, preparePlot) {
+  if (!sourceIsCurrent()) return { ok: false, state: 'stale-survey' };
   const world = getWorld();
   const { generator } = world.base?.generationProfile ?? {};
   const scope = Object.freeze({ site: site.id, seed: world.seed, generator });
@@ -27,14 +29,18 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
   if (new Set(plans.map(plan => plan.canonicalId)).size !== plans.length)
     return { ok: false, state: 'duplicate-building' };
   const reserves = plots.map(({ candidate }) => hearthPlotReservation(candidate));
-  const checks = plots.map(({ contract, candidate }, index) => preparePlot(
-    getWorld, site, contract, planBuildingPlacement, candidate,
-    { supportApproach, isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)) }
-  ));
+  const checks = plots.map(({ contract, candidate, tradeApproach, supportApproach: supported = supportApproach }, index) => {
+    const prepare = preparePlot === prepareHearthCityPlacement && tradeApproach ? prepareCityServicePlacement : preparePlot;
+    return prepare(getWorld, site, contract, planBuildingPlacement, candidate, {
+      tradeApproach, supportApproach: supported,
+      isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)),
+    });
+  });
   const refused = checks.find(check => !check.ok);
   if (refused) return { ok: false, state: refused.reason };
 
   const stale = () => {
+    if (!sourceIsCurrent()) return 'stale-survey';
     for (const check of checks) {
       const failure = check.checkRevision();
       if (failure) return failure.reason;

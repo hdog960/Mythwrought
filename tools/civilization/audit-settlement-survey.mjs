@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -11,10 +12,13 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replaySurveyedVillage } from './village-plot-replay.mjs';
 
-const [builder, completedFixture, stageFlag, ...extra] = process.argv.slice(2);
-const stagePath = stageFlag?.startsWith('--native-stage=') ? stageFlag.slice('--native-stage='.length) : null;
-assert.ok(builder && completedFixture && (!stageFlag || stagePath) && !extra.length,
-  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH');
+const [builder, completedFixture, ...flags] = process.argv.slice(2);
+const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
+const stagePath = stageFlag?.slice('--native-stage='.length);
+const leased = flags.includes('--leased-write');
+assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) &&
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === '--leased-write'),
+  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH and --leased-write');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
@@ -94,7 +98,7 @@ if (stagePath) {
   let packed;
   materialized = await replaySurveyedVillage({ world, survey: result, catalog: fixtureCatalog,
     buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
-    capture: value => { packed = value; } });
+    nativeWriter: leased ? { planBuildingPlacement, plotOptions } : null, capture: value => { packed = value; } });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   materialized.entrances = materialized.buildings.map((building, index) => ({
     id: building.id, anchor: result.plots[index].candidate.plan.entrances[0],
@@ -110,6 +114,13 @@ assert.equal(world.get(...marker), BLOCK.AIR);
 assert.ok(world.set(...marker, BLOCK.STONE));
 assert.ok(world.set(...marker, BLOCK.AIR));
 assert.equal(result.isCurrent(), false);
+if (leased) {
+  const refused = prepareHearthVillageCohort({ getWorld: () => world, site: result.site,
+    plots: result.plots.map(({ entry, candidate }) => ({ contract: entry.placement, candidate, ...plotOptions(entry) })),
+    planBuildingPlacement, sourceIsCurrent: result.isCurrent });
+  assert.deepEqual(refused, { ok: false, state: 'stale-survey' });
+  materialized.leasedWrite.revertedTerrainEditRefused = true;
+}
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
   plotted: result.plots.map(({ candidate }) => ({ id: candidate.plan.canonicalId,
