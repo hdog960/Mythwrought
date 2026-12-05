@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f56b1af2ca79935a2684ddc57e535278b3ee9deb",
+  "head": "de33954fecfd313cefd3cd23531ef55764cfe895",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV six-building v45 temperate village and supported approaches",
+  "phase": "Alpha 1.0 CIV geography on the current v45 profile",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Hazelbarrow Split Garden House joins the closed seed-180 village at [3514,9,-1157]. The original house requires only three stone support voxels across two approach columns. The existing planner confirms untouched bearing terrain, protected-cell clearance and native steps. Replay checks 674 authored walk cells, 12 door pairs, both directions over the 119-position link, all six earlier routes, and exact journal repair. Chromium reopens both residences using native controls and recovers placement receipts 1–6.",
-  "blocker": "The closed placement proofs do not establish ordinary procedural admission. The production shortcut still targets the last approved release.",
-  "remaining": "Qualify deterministic ordinary generated villages and exact catalog admission across all five biomes. Continue towns, cities, the inherited Alpha gates, physical iPhone play and publication authorization.",
-  "next": "Finish the v45 site distribution survey and use its signed current terrain to plan a third natural village or a further city district. Reuse opt-in approach support only where the original terrain requires it.",
+  "done": "Surveyed 810 natural regions across ten seeds on v45, including signed preview seeds 180, −743 and 19. The read-only app survey identifies 281 villages, 75 towns and 20 cities across 13 of the 15 biome/class combinations. Seed 19 contributes 29 sites. The v45 shortlist records exact centers and elevations, preserved world saves and revoked-source checks.",
+  "blocker": "The 810-region sample contains five mountain villages and zero mountain towns or cities. A shortlisted site does not imply structural, settlement or catalog qualification.",
+  "remaining": "Qualify more natural building cohorts, especially snow, enchanted forest and mountain. Find mountain towns and cities beyond the sampled region bounds and complete exact catalog and ordinary play admission, then device and production gates.",
+  "next": "Use the snow village shortlist with pinned Frostbound house versions and the exact path/foundation planner. Continue natural foothill city scouting before spending a native wall replay on a site.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native Hazelbarrow plot refusal before supported approach and exact replay after three supported voxels",
-    "Old Willowspan stage reproduced byte-for-byte",
-    "Closed Chromium five-building predecessor and sixth receipt, both residence walks",
-    "Foundry strict and deep static check for src/civilization",
-    "v259 cache manifest still verifies its 759 assets because placement fixtures are outside the shipped module graph"
+    "One native v45 810-region distribution run on ten exact seeds",
+    "Verified revision revocation, read-only saves and pre-existing class prevalence order",
+    "node --check and git diff --check"
   ],
   "files": [
-    "src/civilization/village-plot.mjs",
-    "src/civilization/hearth-materializer.mjs",
-    "tools/civilization/audit-temperate-village-residence.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-supported-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-supported-browser.json"
+    "tools/civilization/audit-site-distribution.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-site-distribution.json"
   ],
   "recovery": [
-    "Pass the verified v45 theater bundle and --after-residence=PATH to the pinned audit, then use --village-followup=PATH with the browser harness",
-    "Latest sixth building stage SHA-256 81a991074a8df0aa209f67e9c6014217df00e2df768bd5c9d6d9033490421abe"
+    "Run node tools/civilization/audit-site-distribution.mjs --connected-galleries to reproduce the signed profile report",
+    "The two actual six-building v45 village witnesses remain at checkpoints 381 and 382"
   ]
 }
