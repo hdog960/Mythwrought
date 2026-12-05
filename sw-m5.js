@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-bone-architect-loot-rc1';
-const ASSET_RELEASE='20261204-fd-v41-bone-architect-loot-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-artifice-equipment-rc1';
+const ASSET_RELEASE='20261204-fd-v41-artifice-equipment-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -204,6 +204,11 @@ const SOURCE_ASSETS=[
   "./src/age-of-artifice/lr/loot.mjs",
   "./src/age-of-artifice/lr/sunken-treasury-secret.mjs",
   "./src/age-of-artifice/lr/bone-architect-reward.mjs",
+  "./src/age-of-artifice/wa/catalog.mjs",
+  "./assets/age-of-artifice/wa/flint-dirk.svg",
+  "./assets/age-of-artifice/wa/flint-knife.svg",
+  "./assets/age-of-artifice/wa/splitwood-sword.svg",
+  "./assets/age-of-artifice/wa/stoneback-seax.svg",
   "./src/age-of-artifice/rm/catalog.mjs",
   "./src/age-of-artifice/cp/craft.mjs",
   "./src/age-of-discovery/adventure-commit-guard.mjs",
@@ -229,6 +234,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/forgotten-depths-defeats.mjs",
   "./src/age-of-integration/forgotten-depths-live-encounter.mjs",
   "./src/age-of-integration/forgotten-depths-rewards.mjs",
+  "./src/age-of-integration/forgotten-depths-equipment.mjs",
   "./src/age-of-integration/dungeon-defeat-settlement.mjs",
   "./src/age-of-integration/first-descent-fixture.mjs",
   "./src/age-of-discovery/adventure-journal.css",

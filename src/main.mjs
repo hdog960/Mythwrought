@@ -1259,7 +1259,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
     }
   }
-  function updateDungeonInventory(inventory){
+  function updateDungeonInventory(discovery){
+    const {inventory,equipment}=discovery.read();
     if(!inventory)return;
     if(!dungeonInventory){
       dungeonInventory=document.createElement('section');
@@ -1270,14 +1271,39 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       dungeonInventory.append(title,document.createElement('ul'));
       document.querySelector('#advancedMenu > summary').after(dungeonInventory);
     }
-    if(dungeonInventory.dataset.revision===String(inventory.revision))return;
-    const rows=Object.entries(inventory.stock).map(([id,count])=>{
-      const row=document.createElement('li'), name=id.split(':').at(-1).replaceAll('-',' ');
-      row.textContent=count+' × '+name;
+    const revision=inventory.revision+'/'+(equipment??'');
+    if(dungeonInventory.dataset.revision===revision)return;
+    const rows=discovery.readInventory().map(item=>{
+      const row=document.createElement('li');
+      if(item.icon){
+        const icon=document.createElement('img');
+        icon.src=item.icon;icon.alt='';icon.width=24;icon.height=24;
+        row.append(icon);
+      }
+      const label=document.createElement('span');
+      label.className='dungeon-inventory-item';label.textContent=item.count+' × '+item.name;
+      row.append(label);
+      if(item.canEquip){
+        const equip=document.createElement('button');
+        equip.type='button';equip.textContent=(item.equipped?'Unequip ':'Equip ')+item.name;
+        equip.setAttribute('aria-pressed',String(item.equipped));
+        equip.addEventListener('click',async()=>{
+          equip.disabled=true;
+          try{
+            const changed=await discovery.equipMainHand(item.equipped?null:item.id);
+            if(dungeonDiscovery===discovery){
+              if(changed)updateDungeonInventory(discovery);
+              message(changed?(item.equipped?'Weapon unequipped':'Weapon equipped'):'Equipment could not be changed');
+            }
+          }catch{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');}
+          finally{equip.disabled=false;}
+        });
+        row.append(equip);
+      }
       return row;
     });
     dungeonInventory.querySelector('ul').replaceChildren(...rows);
-    dungeonInventory.dataset.revision=String(inventory.revision);
+    dungeonInventory.dataset.revision=revision;
   }
   function updateDungeonDiscovery(now){
     const next=world.forgottenDepthsLayout?world:null;
@@ -1299,6 +1325,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
           onProgress:(...progress)=>projectDungeonProgress(next,...progress),notify:message,
           canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
+          canEquip:()=>!document.hidden&&!graphicsLost&&!help.hidden&&document.getElementById('advancedMenu').open,
           readPlayer,
           readGravityPlayer:()=>mobSession?.riderPosition()?null:readPlayer(),
           readAmbush:()=>next.forgottenDepthsLayout.ambushAt(readDungeonFocus()),
@@ -1348,7 +1375,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
       const discovery=dungeonDiscovery;
-      updateDungeonInventory(discovery.read().inventory);
+      updateDungeonInventory(discovery);
       if(mobSession?.admitDungeonEncounter){
         const session=mobSession;
         dungeonEncounterRuntime?.admit();
@@ -2786,7 +2813,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(reward){
         void discovery.takeReward(reward).then(taken=>{
           if(dungeonDiscovery!==discovery)return;
-          if(taken)updateDungeonInventory(discovery.read().inventory);
+          if(taken)updateDungeonInventory(discovery);
           message(taken?'Dungeon reward taken':'Dungeon reward could not be taken');
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
