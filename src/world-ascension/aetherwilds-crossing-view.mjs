@@ -21,24 +21,25 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
   parent.vertices = vertices;
   const budget = admitUpperGpuBatch(mainResidents, batch);
   const initialOwners = stageEditedChunkBuffers(gl, batch);
-  const markerVertices = new Map([[key, [rodVertices]]]);
+  const markersByOwner = new Map([[key, [arrival.rod]]]);
   if (world.seed === 19) {
     for (const { marker } of AETHERWILDS_SKY_ROUTES) {
       const owner = physicalRegionAt(marker.x, marker.y, marker.z);
-      const meshes = markerVertices.get(owner.key) ?? [];
-      meshes.push(aetherwildsRodVertices(marker));
-      markerVertices.set(owner.key, meshes);
+      const markers = markersByOwner.get(owner.key) ?? [];
+      markers.push(marker);
+      markersByOwner.set(owner.key, markers);
     }
   }
   const stream = createAetherwildsStream(gl, (cx, cz, section, ownerKey) => {
-    const markers = markerVertices.get(ownerKey);
+    const markers = markersByOwner.get(ownerKey);
     if (!markers) return terrain.meshChunk(cx, cz, section);
-    const markerFloats = markers.reduce((total, vertices) => total + vertices.length, 0);
+    const meshes = markers.map(aetherwildsRodVertices);
+    const markerFloats = meshes.reduce((total, vertices) => total + vertices.length, 0);
     const output = terrain.meshChunk(cx, cz, section, UPPER_SECTION_BYTES - markerFloats * Float32Array.BYTES_PER_ELEMENT);
     const combined = new Float32Array(output.length + markerFloats);
     combined.set(output);
     let offset = output.length;
-    for (const mesh of markers) {
+    for (const mesh of meshes) {
       combined.set(mesh, offset);
       offset += mesh.length;
     }

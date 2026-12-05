@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-aw-surface-catalog-rc1';
-const ASSET_RELEASE='20261204-aw-surface-catalog-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-aw-aerial-catalog-rc1';
+const ASSET_RELEASE='20261204-aw-aerial-catalog-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -39,6 +39,7 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/aetherwilds-ore.mjs",
   "./src/world-ascension/aetherwilds-rod.mjs",
   "./src/world-ascension/aetherwilds-sky-access.mjs",
+  "./src/world-ascension/aetherwilds-aerial-buildings.mjs",
   "./src/world-ascension/aetherwilds-crossing-owner.mjs",
   "./src/world-ascension/aetherwilds-crossing-view.mjs",
   "./src/world-ascension/aetherwilds-stream.mjs",

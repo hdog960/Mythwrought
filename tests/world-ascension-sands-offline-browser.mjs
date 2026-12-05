@@ -97,7 +97,8 @@ const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
 const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
 const skyRegionalSample = process.argv.includes('--aetherwilds-all-sky-routes');
-const aetherwildsSkyTravel = skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
+const skyCatalogSample = process.argv.includes('--aetherwilds-complete-aerial-catalog');
+const aetherwildsSkyTravel = skyCatalogSample || skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
 const aetherwildsSavannahLandmarks = process.argv.includes('--aetherwilds-savannah-landmarks');
 const civicBuildingCases = [
   {
@@ -542,7 +543,8 @@ if (aetherwildsVerdantDuo) {
   crossingFixture.canonical = sky.canonical;
 }
 if (aetherwildsSkyTravel) {
-  const profile = skyRegionalSample ? 'aetherwilds-sky-travel-browser.json' : 'aetherwilds-complete-roster-browser.json';
+  const profile = skyCatalogSample ? 'aetherwilds-complete-surface-browser.json' :
+    skyRegionalSample ? 'aetherwilds-sky-travel-browser.json' : 'aetherwilds-complete-roster-browser.json';
   const previous = JSON.parse(await readPortable(profile));
   crossingFixture.canonical = previous.canonical;
 }
@@ -855,7 +857,12 @@ try {
   };
 
   if (aetherwildsSkyTravel) {
-    const route = skyRegionalSample ? {
+    const route = skyCatalogSample ? {
+      id: 'aw:architecture16:1:4', island: 'Canopy sky refuge', surface: 'Elderwood',
+      approach: [-3365, 48, -1076], surfaceMark: [-3366.5, 48.72, -1071.5],
+      walk: [0, 'z', 1, -1071.9], ascendFeet: 189, descendFeet: 48,
+      insideZ: -1062.8, backZ: -1066.25, islandMark: [-3361.5, 189.72, -1066.5],
+    } : skyRegionalSample ? {
       id: 'sporewatch-lantern', island: 'Sporewatch lantern', surface: 'Fungal Expanse',
       approach: [-1827, 39, -1447], surfaceMark: [-1828.5, 39.72, -1450.5],
       walk: [Math.PI, 'z', -1, -1450.2], ascendFeet: 181, descendFeet: 39,
@@ -905,6 +912,7 @@ try {
     assert.deepEqual(await readHarvest(), ascent);
     const inside = await walkAetherwilds(0, 'z', 1, route.insideZ);
     assertBudget(inside);
+    await page.waitForFunction(name => document.querySelector('#targetInfo').textContent === name, route.island);
     await walkAetherwilds(Math.PI, 'z', -1, route.backZ);
     await aim(route.islandMark);
     await descend.tap();

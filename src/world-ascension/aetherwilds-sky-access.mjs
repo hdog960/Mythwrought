@@ -1,4 +1,5 @@
 import { BLOCK, collides, raycast } from '../voxel.mjs';
+import { AETHERWILDS_AERIAL_BUILDINGS } from './aetherwilds-aerial-buildings.mjs';
 
 const sites = [
   ['sky-grain-locker', 'Sky grain locker', 'Verdant Highlands',
@@ -28,7 +29,8 @@ const sites = [
 ];
 const landing = ([x, y, z]) => Object.freeze({ x: x + .5, feet: y + .001, z: z + .5, yaw: 0, pitch: 0 });
 const waypoint = ([x, y, z]) => Object.freeze({ x, y, z });
-export const AETHERWILDS_SKY_ROUTES = Object.freeze(sites.flatMap(
+const newSites = AETHERWILDS_AERIAL_BUILDINGS.map(entry => entry[6]);
+export const AETHERWILDS_SKY_ROUTES = Object.freeze([...sites, ...newSites].flatMap(
   ([site, islandName, surfaceName, surfaceCell, surfaceMarker, islandCell, islandMarker]) => {
     const surface = landing(surfaceCell), island = landing(islandCell);
     return [
