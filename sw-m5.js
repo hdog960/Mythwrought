@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-authored-key-receipts-rc1';
-const ASSET_RELEASE='20261204-fd-v41-authored-key-receipts-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-rune-puzzle-rc1';
+const ASSET_RELEASE='20261204-fd-v41-rune-puzzle-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -31,6 +31,8 @@ const SOURCE_ASSETS=[
   "./src/forgotten-depths/foundation.mjs",
   "./src/forgotten-depths/graph.mjs",
   "./src/forgotten-depths/key-progression.mjs",
+  "./src/forgotten-depths/puzzles.mjs",
+  "./src/forgotten-depths/secrets.mjs",
   "./src/forgotten-depths/geometry.mjs",
   "./src/forgotten-depths/closed-v41-entrance.mjs",
   "./src/forgotten-depths/interior.mjs",
@@ -197,6 +199,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-discovery/dungeon-exploration.mjs",
   "./src/age-of-integration/forgotten-depths-discovery.mjs",
   "./src/age-of-integration/forgotten-depths-key-owner.mjs",
+  "./src/age-of-integration/forgotten-depths-puzzle-owner.mjs",
   "./src/age-of-integration/first-descent-fixture.mjs",
   "./src/age-of-discovery/adventure-journal.css",
   "./src/age-of-discovery/commerce-settlement.mjs",

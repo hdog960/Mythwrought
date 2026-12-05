@@ -585,7 +585,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let pack2Selection=null;
   let outlineKey='',outlineCount=0,editFeedback=[];
   const targetInfo=document.getElementById('targetInfo');
-  let lastTargetText='',dungeonGatePrompt='';
+  let lastTargetText='',dungeonGatePrompt='',puzzleCluePrompt='';
   const chunks=new Map(),pending=new Map();
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
@@ -2666,6 +2666,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
+      const puzzle=discovery?.puzzleInteraction();
+      if(puzzle){
+        void discovery.usePuzzleInteraction(puzzle).then(accepted=>{
+          if(dungeonDiscovery!==discovery)return;
+          message(accepted?(discovery.read().dungeon.solvedPuzzles.includes(puzzle.spec.id)?
+            'Dungeon puzzle solved':'Dungeon station activated'):'Dungeon station did not change');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
       const gate=discovery?readDungeonGate():null;
       if(gate){
         void discovery.openConcealedGate(gate).then(opened=>{
@@ -3467,18 +3476,25 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const dungeonGate=dungeonDiscovery&&!g2Active()&&!nativeDimension&&player.onGround&&focused?.distance<=3&&
         world.forgottenDepthsLayout?.gateAt(focused.hit);
       const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
-      const gatePrompt=keyAction?.kind??(dungeonGate?.kind==='concealed-door'?'door':'');
+      const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
+      const clue=puzzle?.clue?puzzle.clue.title+' · '+puzzle.clue.clue:'';
+      if(clue!==puzzleCluePrompt){
+        puzzleCluePrompt=clue;
+        if(clue)message(clue);
+      }
+      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?.kind==='concealed-door'?'door':'');
       if(dungeonGatePrompt!==gatePrompt){
         dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
           const place=document.getElementById('place');
-          place.textContent=gatePrompt==='key'?'TAKE':gatePrompt?'OPEN':'PLACE';
+          place.textContent=gatePrompt==='key'?'TAKE':gatePrompt==='puzzle'?'USE':gatePrompt?'OPEN':'PLACE';
           place.setAttribute('aria-label',gatePrompt==='key'?'Take dungeon key':gatePrompt==='hatch'?'Open stair hatch':
-            gatePrompt==='door'?'Open concealed stone door':'Place selected block');
+            gatePrompt==='puzzle'?'Use dungeon station':gatePrompt==='door'?'Open concealed stone door':'Place selected block');
         }
       }
       const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
         (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
+        gatePrompt==='puzzle'?(clue||'DUNGEON PUZZLE')+'\nUSE STATION':
         gatePrompt==='door'?'CONCEALED STONE DOOR\nOPEN':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'

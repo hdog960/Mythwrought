@@ -74,8 +74,9 @@ const forgottenPassages = process.argv.includes('--forgotten-passages');
 const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate');
 const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair');
 const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway');
+const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
-  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway;
+  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -923,7 +924,7 @@ try {
       hub: expected.stations.at(-1), socket: expected.socket, theme: 'sunken-treasury', architecture: 6, closedGates: 18 });
     let poses = [];
     const start = forgottenDepthsDiscovery ? [432, -121, 124] : expected.stations[0];
-    if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
+    if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
     async function walkTo([x, feet, z]) {
       await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
       await page.keyboard.down('w');
@@ -955,13 +956,55 @@ try {
         window.__mythwroughtTest?.forgottenDepthsDiscovery()?.revision === revision, revision, { timeout: 25000 });
       await waitForRevision(0);
       assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, []);
-      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway) {
+      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle) {
         startPhase('verify the connector creates no room discovery and walk into the original entrance');
         poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsWalkway) {
+      if (forgottenDepthsPuzzle) {
+        startPhase('walk the original connected rooms to the Sunken Treasury rune puzzle');
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.entrance);
+        await waitForRevision(1);
+        for (const [index, point] of [source.hub, [475,-121,94], [475,-121,64]].entries()) {
+          poses.push(await walkTo(point));
+          await waitForRevision(index + 2);
+        }
+        const stationButton = page.getByRole('button', { name: 'Use dungeon station', exact: true });
+        await stationButton.waitFor({ state: 'hidden', timeout: 20000 });
+        const stations = [[475,-121,61], [478,-121,64], [475,-121,67], [472,-121,64]];
+        const steps = [];
+        startPhase('read the original clue at each rune and use the four native stations in order');
+        for (const [index, station] of stations.entries()) {
+          poses.push(await walkTo(station));
+          await page.getByText('The tribute ledger · Rite position ' + (index + 1) + ' of four', { exact: true })
+            .waitFor({ timeout: 25000 });
+          await stationButton.tap({ timeout: 25000 });
+          await waitForRevision(index + 5);
+          const { puzzleProgress, dungeon } = JSON.parse(JSON.parse(await readBytes()).state);
+          assert.equal(puzzleProgress[0].step, index + 1);
+          assert.deepEqual(dungeon.solvedPuzzles, index === 3 ? ['puzzle:r0.4'] : []);
+          steps.push(puzzleProgress[0]);
+        }
+        await page.getByText('Dungeon puzzle solved', { exact: true }).waitFor();
+        const committed = await readBytes(), record = JSON.parse(committed), state = JSON.parse(record.state);
+        const outcomes = record.receipts.slice(4).map(row => JSON.parse(row.outcome));
+        assert.deepEqual(outcomes.map(value => value.station), ['s1', 's2', 's3', 's0']);
+        assert.equal(outcomes[3].receipt.receiptId, 'gi2:8');
+        assert.deepEqual(outcomes[3].receipt.progress, state.puzzleProgress[0]);
+        assert.deepEqual(state.dungeon.claimedRewards, []);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('cold offline recover the original puzzle outcome and all four station receipts');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(8);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, steps, outcomes,
+          dungeon: state.dungeon, revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsWalkway) {
         const approach = [475, -169, 88], edge = [478, -167, 88], center = [480, -167, 88];
         const cells = [];
         for (let x = 479; x <= 481; x++)
