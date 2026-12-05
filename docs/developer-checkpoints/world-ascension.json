@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f29dc8f3adaad96bbe5f883437323556543eaac0",
+  "head": "89f0ff573797f7dae8e80e7dcacaddeaee24b3f3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV first fully replayed twelve-building v45 town",
+  "phase": "Alpha 1.0 UNI durable oasis fishing",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v261 Chromium reopened the twelve-building seed-19 town with strict receipts 1–12. Real controls entered Coppershade Side Court House and Marrowdune Split-Court House after reopen. The original journal and earlier receipts were exact. The separate intake authenticates the frozen Builder native evidence for all twelve exact versions and hashes all 90 archived candidate visual captures. The separately verified v261 installed upgrade preserves the historical production save.",
-  "blocker": "The twelve-building witness is qualified in the closed game. The original Builder catalog currently supplies zero production admissions for these versions, and physical iPhone acceptance remains open.",
-  "remaining": "Continue original procedural generation and catalog approvals, regional and inherited gameplay coverage, physical iPhone play and exact authorized production publication.",
-  "next": "Continue independent Alpha system work while settlement production approval remains pending. Use the original Harvest and Artifice fishing request boundaries to build the missing durable catch integration in an authorized development witness.",
+  "done": "Private v262 20261204-oasis-catch-rc1 settled the original Harvest request at one natural seed-180 oasis cell through the same exclusive gameplay owner as crafting and combat. The closed game used five natural creature births and the original recipes to earn the kit; Chromium caught one original Oasis Perch, spent one Fiber Lure, recorded one rod wear and recovered exact receipt 56 on cold reopen. The stock save and original recipe receipts were exact. Stage manifest has 760 entries.",
+  "blocker": "This deterministic fishing settlement is scoped to the single closed development witness. The original Builder catalog still has no production admissions for the qualified town, and physical iPhone acceptance remains open.",
+  "remaining": "Qualify a production fishing policy and ordinary runtime admission after the private witness, continue original procedural civilization and regional gameplay coverage, clear physical iPhone acceptance and exact authorized production publication.",
+  "next": "Reuse the original Redwash merchant and trade authority where seed 19 has the exact site-bound placement receipt. Verify the native approach and merchant shift before connecting closed town commerce.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Combined closed Chromium cold witness recovers twelve exact receipts",
-    "Twelve original Builder native source and screenshot manifests with 90 verified image hashes",
-    "Real v261 same-install production upgrade retained 371 previous assets and verified 757 candidate assets offline",
-    "node --check and git diff --check"
+    "18 targeted native fishing, app update and atomic cache tests passed",
+    "Real closed Chromium fishing replay and cold exact catch receipt",
+    "Foundry v1 strict deep scan on committed age-of-integration sources reported zero findings",
+    "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed19-town-admission.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-twelve-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v261-installed-production-upgrade.json"
+    "src/age-of-integration/private-oasis-catch.mjs",
+    "src/age-of-integration/private-starter-combat.mjs",
+    "src/age-of-integration/private-roster-adoption.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v262-oasis-catch-browser.json"
   ],
   "recovery": [
-    "The last exact town stage SHA-256 is 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e",
-    "Recreate the signed fixture chain in checkpoints 385–392 and run audit-seed19-town-admission with pinned Builder and the final stage."
+    "Generate the original seed-180 v2 localStorage witness with audit-village-cohort.mjs PINNED_BUILDER --durable PINNED_UNI and Node experimental Web Storage, then run tests/civ-closed-game-browser.mjs --oasis-fishing-settlement with the same storage file.",
+    "Browser evidence SHA-256 b8b71e8a8f0abae9f4989fddfee243bada0f77928e67c6c23bb828ad25428280."
   ]
 }
