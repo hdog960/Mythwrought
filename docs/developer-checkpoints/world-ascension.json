@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4695d7746e5a7e32f93a415503e76d7e3651db54",
+  "head": "34ffaf4f22ea4cb330aa92a14ffbbde9f7ef39eb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV original catalog admission scope and normal planner path",
+  "phase": "CIV exact original catalog to native city write lease",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Prepared 21 technically evidenced exact original candidates with structural, functional, visual and placement references. The unmodified Builder catalog rejected admission without the original approval receipt. A read-only, in-memory test scope used the true catalog and planner to reproduce all 21 exact poses and 20 bidirectional links, with no read during planning and exactly one geometry read when requested. Fixed lazy fixture metadata overwriting the pinned source index.",
-  "blocker": "The inherited catalog still requires genuine source approval before production admission. The test fixture exercised the original interface only in memory.",
-  "remaining": "Exercise the original catalog and native placement lease together in an isolated store, then continue ordinary-world deployment preparation once production approvals are available. Remaining Alpha gates and actual iPhone qualification are open.",
-  "next": "Use the proven original catalog with the leased native writer in a disposable store. Verify source eligibility revocation, exact bytes, and the existing placement witness without touching the original save.",
+  "done": "The original approved-shape catalog and actual native construction owner now run together in a disposable test save. Withdrawing geography eligibility before the exclusive lease refused placement with no witness or byte changes. Restoring eligibility wrote all 21 physical buildings and reproduced the original 586790-byte placement journal exactly at cb9ba41c9a350463b74b9821cf6d3b2d1b1f99453e02bd9dcaec98c46dbc2635. All 20 links were verified and the original source world remained exact.",
+  "blocker": "The exact original production admission remains empty. The write rehearsal used the actual normal catalog and owner interfaces with a strictly disposable test receipt and save.",
+  "remaining": "Apply genuine production approval once available and continue CIV city behavior, ordinary generation and the remaining Alpha gates. Production Home Screen and physical iPhone qualification remain open.",
+  "next": "Connect a native street guard to the authentic 21-building desert city's paved road receipt and the proven 14-position patrol across two physical chunk owners, reusing the existing civic guard behavior.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "One exact 21-version original catalog rehearsal and bounded read check, plus original rejection of missing approval",
-    "Pinned source index preserved after lazy fixture metadata was loaded",
-    "Syntax and git diff --check"
+    "One actual original catalog city build and leased native write in a disposable store",
+    "Eligibility revocation refused before owner write",
+    "Exact placement digest and all 20 native links",
+    "git diff --check"
   ],
   "files": [
     "tools/civilization/audit-city-catalog-path.mjs",
-    "tools/civilization/pinned-builder-sources.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-city-catalog-path.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-city-catalog-lease.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Run audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY from the checkpoint 561 emitted geometry directory."
+    "Run audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY --lease. Patrol candidate spans x -6773 through -6760 on the paved y8 cells at z -7456."
   ]
 }
