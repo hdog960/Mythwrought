@@ -45,13 +45,18 @@ const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve
   'docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json'), 'utf8')) : null;
 const snowCottagePath = process.argv.find(arg => arg.startsWith('--snow-cottage='))?.slice('--snow-cottage='.length);
 const snowTavernPath = process.argv.find(arg => arg.startsWith('--snow-tavern='))?.slice('--snow-tavern='.length);
-assert.ok(!snowCottagePath || !snowTavernPath, 'Choose one Snow fixture');
-const snowCottage = snowCottagePath || snowTavernPath ? JSON.parse(await readFile(snowCottagePath ?? snowTavernPath, 'utf8')) : null;
+const snowRoadPath = process.argv.find(arg => arg.startsWith('--snow-road='))?.slice('--snow-road='.length);
+const snowFixturePath = snowCottagePath ?? snowTavernPath ?? snowRoadPath;
+assert.ok([snowCottagePath, snowTavernPath, snowRoadPath].filter(Boolean).length <= 1, 'Choose one Snow fixture');
+const snowCottage = snowFixturePath ? JSON.parse(await readFile(snowFixturePath, 'utf8')) : null;
+const snowTavern = snowTavernPath || snowRoadPath ? snowCottage.extension : null;
+const snowRoad = snowRoadPath ? snowCottage.paved : null;
 const snowCottageEvidence = snowCottage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04',
-  snowTavernPath ? 'v312-snow-tavern-native.json' : 'v311-snow-cottage-native.json'), 'utf8')) : null;
-const snowTavern = snowTavernPath ? snowCottage.extension : null;
-const snowTavernEvidence = snowTavernPath ? snowCottageEvidence.tavern : null;
+  snowTavern ? 'v312-snow-tavern-native.json' : 'v311-snow-cottage-native.json'), 'utf8')) : null;
+const snowTavernEvidence = snowCottageEvidence?.tavern;
+const snowRoadEvidence = snowRoadPath ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v313-snow-village-road-native.json'), 'utf8')).road : null;
 const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-duneflute='))?.slice('--larkhollow-after-duneflute='.length);
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
@@ -794,9 +799,9 @@ try {
         const ownedSave = { includePack3: Object.hasOwn(expected, 'pack3') };
         return JSON.stringify(readVillagePlacementSave(worldStorage, seed, ownedSave)) === JSON.stringify(expected);
       },
-      commitSecondaryRoad({ record, predecessor }) {
+      commitSecondaryRoad({ record, predecessor, predecessors = [predecessor] }) {
         const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
-        return commitCivFixtureRoad(host, { record, predecessors: [predecessor] });
+        return commitCivFixtureRoad(host, { record, predecessors });
       },
       commitSecondaryService({ record, predecessors }) {
         const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
@@ -810,7 +815,7 @@ try {
         const { world } = openM2World(worldStorage, planM2WorldChoice(String(seed)));
         return { base: world.save(), pack2: world.pack2Snapshot() };
       },
-      readNativeSave() { return readVillagePlacementSave(worldStorage, seed); },
+      readNativeSave() { return readVillagePlacementSave(worldStorage, seed, placementOwners); },
       async stageService(followup = false) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
@@ -1467,7 +1472,7 @@ try {
   let snowTavernReceipt;
   const commitSnowTavern = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
     { record: snowTavern.record, predecessors: [primaryReceipt.request] });
-  if (snowTavernPath) {
+  if (snowTavern) {
     const { record } = snowTavern, { sha256 } = snowTavernEvidence.native.stage;
     assert.equal(createHash('sha256').update(record).digest('hex'), sha256);
     assert.deepEqual(snowCottage.route, snowTavernEvidence.route);
@@ -1479,6 +1484,19 @@ try {
     const { stage } = openVillagePlacementStage(record, identity);
     const reference = villagePlacementReceiptReference(identity, sha256, 'extension', stage.extension);
     assert.deepEqual(JSON.parse(snowTavernReceipt.outcome), { reference, placements: stage.plots });
+  }
+  let snowRoadReceipt;
+  const commitSnowRoad = () => setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+    { record: snowRoad, predecessors: [primaryReceipt.request, snowTavernReceipt.request] });
+  if (snowRoadPath) {
+    assert.equal(createHash('sha256').update(snowRoad).digest('hex'), snowRoadEvidence.stage.sha256);
+    assert.deepEqual(snowCottage.route, snowRoadEvidence.witness.connection.route);
+    await recoverFollowing(snowRoad, snowTavernReceipt);
+    const committed = await commitSnowRoad();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    snowRoadReceipt = committed.receipt;
+    assert.equal(snowRoadReceipt.revision, 3);
+    assert.equal(snowRoadReceipt.outcome, villagePlacementReceiptReference(identity, snowRoadEvidence.stage.sha256, 'road'));
   }
   let surveyedRoadReceipt;
   if (surveyedVillage?.paved) {
@@ -3105,7 +3123,7 @@ try {
     }
     let snow;
     if (snowCottage) {
-      const { staged, plots } = openVillagePlacementStage(snowTavern?.record ?? record, identity).stage;
+      const { staged, plots, road } = openVillagePlacementStage(snowRoad ?? snowTavern?.record ?? record, identity).stage;
       assert.deepEqual(plots.map(plot => plot.canonicalId), [snowCottageEvidence.canonicalId,
         ...(snowTavernEvidence ? [snowTavernEvidence.id] : [])]);
       const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
@@ -3115,6 +3133,13 @@ try {
       if (snowTavernEvidence) {
         tavernEntrance = entranceWitness(snowTavernEvidence.plan.entrances[0], snowTavernEvidence.native.buildings[0].exteriorWalk.from);
         await enterService(reopened, tavernEntrance);
+      }
+      let roadWalk;
+      if (road) {
+        assert.equal(road.length, snowRoadEvidence.roadCells);
+        const { route } = snowCottage;
+        roadWalk = { forward: await walkRoadStep(reopened, { from: route[2], to: route[3] }),
+          reverse: await walkRoadStep(reopened, { from: route[3], to: route[2] }) };
       }
       const verifyLayers = page => page.evaluate(({ roof, fittings }) => {
         const game = window.__mythwroughtTest;
@@ -3141,8 +3166,15 @@ try {
       reopened = await openApp();
       await expectHost(reopened, 'active');
       assert.deepEqual(await verifyLayers(reopened), physical);
+      if (road) {
+        assert.ok(await reopened.evaluate(cells => cells.every(at => window.__mythwroughtTest.block(...at) === 71), road.map(cell => cell.at)));
+        const coldSave = await setup.evaluate(() => window.fixture.readNativeSave());
+        assert.deepEqual(coldSave.pack3, staged.pack3);
+        assert.deepEqual(coldSave.pack2, staged.pack2);
+      }
       snow = { ...physical, exactAfterStockSave: true,
-        ...(tavernEntrance ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}) };
+        ...(tavernEntrance ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
+        ...(road ? { road: { ...roadWalk, cobbles: road.length, receiptRevision: snowRoadReceipt.revision, exactNativeBytes: true } } : {}) };
     } else {
       await enterObserved(entrance, 'duneflute-tavern', 'Duneflute Caravan Tavern', [2542, 13, 2705]);
     }
@@ -3256,6 +3288,8 @@ try {
         { ok: true, replayed: true, receipt: primaryReceipt });
       if (snowTavernReceipt) assert.deepEqual(await commitSnowTavern(),
         { ok: true, replayed: true, receipt: snowTavernReceipt });
+      if (snowRoadReceipt) assert.deepEqual(await commitSnowRoad(),
+        { ok: true, replayed: true, receipt: snowRoadReceipt });
       snow.exactReceiptRetry = true;
     }
     assert.deepEqual(errors, []);
