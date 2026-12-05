@@ -71,6 +71,13 @@ export function walkDesertDiscoveryApproach(world, route, axis) {
   return frames < 400 && actor.onGround && Math.abs(actor.feet - end[1]) < .16 && Math.abs(goal - along()) < .5;
 }
 
+export function desertApproachCells(routes) {
+  const reserved = new Set();
+  for (const route of routes) for (const [x, feet, z] of route)
+    for (const dy of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + dy, z));
+  return reserved;
+}
+
 function oasisCandidates(seed, tx, tz) {
   const west = tx * tileSize, north = tz * tileSize, centers = new Map();
   for (const x of regionSamples) for (const z of regionSamples) {
@@ -98,31 +105,40 @@ export function createAscensionLostOases(world, readNatural, reservedAt) {
       const cells = new Map(plan.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
       const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? readNatural(x, y, z) };
       if (walkDesertDiscoveryApproach(view, plan.approach, plan.axis) && walkDesertDiscoveryApproach(view, plan.approach.toReversed(), plan.axis))
-        return { cells, x, z, low: Math.min(...plan.cells.map(cell => cell[1])), high: Math.max(...plan.cells.map(cell => cell[1])) };
+        return { cells, x, z, reserved: desertApproachCells([plan.approach]),
+          low: Math.min(...plan.cells.map(cell => cell[1])), high: Math.max(...plan.cells.map(cell => cell[1])) };
     }
     return null;
+  }
+
+  function tileAt(tx, tz) {
+    if (tx !== lastTileX || tz !== lastTileZ) {
+      if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return null;
+      const key = tx + ',' + tz;
+      if (!tiles.has(key)) {
+        if (tiles.size === cacheTiles) tiles.delete(tiles.keys().next().value);
+        tiles.set(key, surveyTile(tx, tz));
+      }
+      lastTileX = tx;
+      lastTileZ = tz;
+      lastResult = tiles.get(key);
+    }
+    return lastResult;
   }
 
   return Object.freeze({
     get(x, y, z) {
       if (y < 3 || y > WORLD_MAX_Y || !Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z)) return undefined;
       const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
-      if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return undefined;
       const localX = x - tx * tileSize, localZ = z - tz * tileSize, edge = margin - radius;
       if (localX < edge || localZ < edge || localX >= tileSize - edge || localZ >= tileSize - edge) return undefined;
-      if (tx !== lastTileX || tz !== lastTileZ) {
-        const key = tx + ',' + tz;
-        if (!tiles.has(key)) {
-          if (tiles.size === cacheTiles) tiles.delete(tiles.keys().next().value);
-          tiles.set(key, surveyTile(tx, tz));
-        }
-        lastTileX = tx;
-        lastTileZ = tz;
-        lastResult = tiles.get(key);
-      }
-      if (!lastResult || y < lastResult.low || y > lastResult.high || Math.abs(x - lastResult.x) > radius || Math.abs(z - lastResult.z) > radius)
+      const found = tileAt(tx, tz);
+      if (!found || y < found.low || y > found.high || Math.abs(x - found.x) > radius || Math.abs(z - found.z) > radius)
         return undefined;
-      return lastResult.cells.get(worldKey(x, y, z));
+      return found.cells.get(worldKey(x, y, z));
+    },
+    reserves(x, y, z) {
+      return tileAt(Math.floor(x / tileSize), Math.floor(z / tileSize))?.reserved.has(worldKey(x, y, z)) === true;
     },
   });
 }

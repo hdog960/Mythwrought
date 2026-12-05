@@ -2,6 +2,7 @@
 import { BLOCK, worldKey } from '../voxel.mjs';
 import { M3_DESERT_IDS as rock } from '../manual-biomes/desert-m3.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
+import { desertApproachCells } from './lost-oasis.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 
 const ledges = [[7, 9], [7, 9], [6, 8], [5, 8], [4, 7], [0, 6], [0, 4]];
@@ -77,31 +78,39 @@ export function createAscensionSandstoneArches(world, readNatural, reservedAt) {
       const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? readNatural(x, y, z) };
       const route = plan.route.map(([x, feet, z]) => ({ x, feet, z }));
       if (traverseRetainedDescent(view, route).ok && traverseRetainedDescent(view, route.toReversed()).ok)
-        return { cells, x, z, crest: plan.crest[1] };
+        return { cells, x, z, crest: plan.crest[1], reserved: desertApproachCells([plan.route]) };
     }
     return null;
+  }
+
+  function tileAt(tx, tz) {
+    if (tx !== lastTileX || tz !== lastTileZ) {
+      if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return null;
+      const key = tx + ',' + tz;
+      if (!tiles.has(key)) {
+        if (tiles.size === cacheTiles) tiles.delete(tiles.keys().next().value);
+        tiles.set(key, surveyTile(tx, tz));
+      }
+      lastTileX = tx;
+      lastTileZ = tz;
+      lastResult = tiles.get(key);
+    }
+    return lastResult;
   }
 
   return Object.freeze({
     get(x, y, z) {
       if (y < 4 || y > 19 || !Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z)) return undefined;
       const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
-      if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return undefined;
       const localX = x - tx * tileSize, localZ = z - tz * tileSize, edge = margin - 6;
       if (localX < edge || localZ < edge || localX >= tileSize - edge || localZ >= tileSize - edge) return undefined;
-      if (tx !== lastTileX || tz !== lastTileZ) {
-        const key = tx + ',' + tz;
-        if (!tiles.has(key)) {
-          if (tiles.size === cacheTiles) tiles.delete(tiles.keys().next().value);
-          tiles.set(key, surveyTile(tx, tz));
-        }
-        lastTileX = tx;
-        lastTileZ = tz;
-        lastResult = tiles.get(key);
-      }
-      if (!lastResult || y > lastResult.crest || Math.abs(x - lastResult.x) > 6 || Math.abs(z - lastResult.z) > 6)
+      const found = tileAt(tx, tz);
+      if (!found || y > found.crest || Math.abs(x - found.x) > 6 || Math.abs(z - found.z) > 6)
         return undefined;
-      return lastResult.cells.get(worldKey(x, y, z));
+      return found.cells.get(worldKey(x, y, z));
+    },
+    reserves(x, y, z) {
+      return tileAt(Math.floor(x / tileSize), Math.floor(z / tileSize))?.reserved.has(worldKey(x, y, z)) === true;
     },
   });
 }

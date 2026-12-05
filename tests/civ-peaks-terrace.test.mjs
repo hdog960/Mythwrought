@@ -50,3 +50,40 @@ test('Civilization keeps the original Observatory and Starfall access clear', ()
   assert.deepEqual(road(-239).cells.map(cell => cell.at), [[1595, 7, -239]]);
   assert.deepEqual(world.save(), before);
 });
+
+test('Civilization preserves Frostfather Grove approach supports and headroom', () => {
+  const seed = -28480;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, latest)));
+  const before = world.save();
+  for (const [x, feet, z] of [[1473, 10, 1739], [1475, 11, 1739]]) {
+    assert.equal(world.get(x, feet, z), 0);
+    assert.equal(world.get(x, feet - 1, z), 272);
+    assert.equal(settlementCellProtected(world, x, feet, z), true);
+    assert.equal(settlementCellProtected(world, x, feet - 1, z), true);
+    assert.equal(readSettlementBearingColumn(world, x, z), null);
+  }
+  assert.deepEqual(readSettlementBearingColumn(world, 1471, 1739), { topY: 9, id: 272 });
+  const site = { classification: 'village', biome: 'snow' };
+  const road = x => prepareVillageRoad(world, { site,
+    route: [1738, 1739, 1740].map(z => [x, 10, z]), reserved: () => false });
+  assert.equal(road(1473), null);
+  assert.deepEqual(road(1471).cells.map(cell => cell.at), [[1471, 9, 1739]]);
+  assert.deepEqual(world.save(), before);
+});
+
+test('Civilization protects the original Buried Fragment path in Forgotten Sands', () => {
+  const seed = 42;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, latest)));
+  const before = world.save();
+  assert.equal(world.get(687, 9, 59), 0);
+  assert.equal(settlementCellProtected(world, 687, 9, 59), true);
+  assert.equal(settlementCellProtected(world, 687, 8, 59), true);
+  assert.equal(readSettlementBearingColumn(world, 687, 59), null);
+  assert.deepEqual(readSettlementBearingColumn(world, 687, 57), { topY: 8, id: 257 });
+  const site = { classification: 'village', biome: 'desert' };
+  const road = z => prepareVillageRoad(world, { site,
+    route: [686, 687, 688].map(x => [x, 9, z]), reserved: () => false });
+  assert.equal(road(59), null);
+  assert.deepEqual(road(57).cells.map(cell => cell.at), [[687, 8, 57]]);
+  assert.deepEqual(world.save(), before);
+});

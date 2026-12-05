@@ -748,10 +748,15 @@ export class FourRegionWorld extends VoxelWorld{
     this.#wildsObservatories?.occupied(key)||this.#wildsStarfallAltars?.occupied(key)||false;}
   surfaceFrostboundCrownOccupied(key){return this.#frostboundForest?.occupied(key)||
     this.#frostboundLandmarks?.groveCrownOccupied?.(key)||false;}
-  wildsLandmarkReserved(x,y,z){
-    if(!this.#wildsLandmarks||v6BiomeAt(x,z,this.seed)?.name!=='enchanted')return false;
-    return this.#wildsLandmarks.reserves(x,y,z)||this.#wildsUncommonLandmarks?.reserves(x,y,z)||
-      this.#wildsObservatories?.reserves(x,y,z)||this.#wildsStarfallAltars?.reserves(x,y,z)||false;
+  surfaceLandmarkReserved(x,y,z){
+    if(!this.#wildsLandmarks&&!this.#dryBasins)return false;
+    const biome=v6BiomeAt(x,z,this.seed)?.name;
+    if(biome==='snow')return this.frostboundLandmarkReserved(x,y,z);
+    if(biome==='desert'&&y>=2&&y<=WORLD_MAX_Y+2)
+      return this.#desertDiscoveries?.reserves(x,y,z)||this.#lostOases?.reserves(x,y,z)||
+        this.#sandstoneArches?.reserves(x,y,z)||this.#dryBasins?.reserves(x,y,z)||false;
+    return biome==='enchanted'&&(this.#wildsLandmarks?.reserves(x,y,z)||this.#wildsUncommonLandmarks?.reserves(x,y,z)||
+      this.#wildsObservatories?.reserves(x,y,z)||this.#wildsStarfallAltars?.reserves(x,y,z)||false);
   }
   frostboundLandmarkReserved(x,y,z){return this.#frostboundLandmarks?.reserves?.(x,y,z)??false;}
   get hasFrostfireShrines(){return this.#frostboundLandmarks?.frostfireNear!==undefined;}

@@ -2,6 +2,7 @@
 import { BLOCK, worldKey } from '../voxel.mjs';
 import { M3_DESERT_IDS as material } from '../manual-biomes/desert-m3.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
+import { desertApproachCells } from './lost-oasis.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 
 const dry = new Set([material.red, material.pale, material.salt, material.hardpan, material.sandstone, material.mud]);
@@ -85,9 +86,19 @@ export function createAscensionDryBasins(world, readNatural, reservedAt) {
       const view = { get: (x, y, z) => cuts.has(worldKey(x, y, z)) ? BLOCK.AIR : readNatural(x, y, z) };
       const route = plan.route.map(([x, feet, z]) => ({ x, feet, z }));
       if (traverseRetainedDescent(view, route).ok && traverseRetainedDescent(view, route.toReversed()).ok)
-        return cuts;
+        return { cuts, reserved: desertApproachCells([plan.route]) };
     }
     return null;
+  }
+
+  function tileAt(tx, tz) {
+    if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return null;
+    const key = tx + ',' + tz;
+    if (!tiles.has(key)) {
+      if (tiles.size === cacheTiles) tiles.delete(tiles.keys().next().value);
+      tiles.set(key, surveyTile(tx, tz));
+    }
+    return tiles.get(key);
   }
 
   return Object.freeze({
@@ -95,16 +106,13 @@ export function createAscensionDryBasins(world, readNatural, reservedAt) {
       if (y < 3 || y > 17 || !Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z))
         return undefined;
       const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
-      if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return undefined;
       const localX = x - tx * tileSize, localZ = z - tz * tileSize, edge = margin - longRadius;
       if (localX < edge || localZ < edge || localX >= tileSize - edge || localZ >= tileSize - edge)
         return undefined;
-      const key = tx + ',' + tz;
-      if (!tiles.has(key)) {
-        if (tiles.size === cacheTiles) tiles.delete(tiles.keys().next().value);
-        tiles.set(key, surveyTile(tx, tz));
-      }
-      return tiles.get(key)?.has(worldKey(x, y, z)) ? BLOCK.AIR : undefined;
+      return tileAt(tx, tz)?.cuts.has(worldKey(x, y, z)) ? BLOCK.AIR : undefined;
+    },
+    reserves(x, y, z) {
+      return tileAt(Math.floor(x / tileSize), Math.floor(z / tileSize))?.reserved.has(worldKey(x, y, z)) === true;
     },
   });
 }
