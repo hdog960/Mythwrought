@@ -81,6 +81,10 @@ if (thirdStage) {
   }
 }
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
+const surveyedVillagePath = process.argv.find(arg => arg.startsWith('--surveyed-temperate-village='))?.slice('--surveyed-temperate-village='.length);
+const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
+const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v293-surveyed-village-native.json'), 'utf8')) : null;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -160,10 +164,10 @@ const temperateVillageEvidence = temperateVillage ? JSON.parse(await readFile(re
   temperateVillage.secondService ? 'civ-v45-temperate-village-theater-native.json' :
     temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
 assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, mountainCity, dunefluteTown, larkhollowVillage,
-  v39Village, temperateVillage, serviceArg].filter(Boolean).length <= 1,
+  v39Village, temperateVillage, surveyedVillage, serviceArg].filter(Boolean).length <= 1,
   'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? naturalTown ?? mountainCity ?? dunefluteTown ??
-  larkhollowVillage ?? v39Village ?? temperateVillage;
+  larkhollowVillage ?? v39Village ?? temperateVillage ?? surveyedVillage;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const desertTownVisuals = process.argv.find(arg => arg.startsWith('--desert-town-visuals='))?.slice('--desert-town-visuals='.length);
 assert.ok(!desertTownVisuals || (naturalTown?.secondService && !extensionArg),
@@ -186,7 +190,7 @@ assert.ok(!redwashCounter || extensionArg || townRedwashTrade,
   'The Redwash counter requires the original extension or the generated town trade fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
-const settlementRoad = Boolean(serviceArg || stagedSettlement && !singlePlotEvidence) || process.argv.includes('--village-road');
+const settlementRoad = Boolean(serviceArg || stagedSettlement && !singlePlotEvidence && !surveyedVillage) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
@@ -228,12 +232,12 @@ assert.ok(!temperateCity || (!stagedSettlement && !canonical && !settlementRoad 
   'Use the standalone temperate city household witness');
 assert.ok(stagedSettlement || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = stagedSettlement ? null : mountainV8Storage(localStorage);
-const seed = naturalTownEvidence?.seed ?? singlePlotEvidence?.seed ?? (secondTown ? -743 : oasisVillage ? 42 : stagedSettlement ? 180 :
+const seed = naturalTownEvidence?.seed ?? surveyedEvidence?.scope.seed ?? singlePlotEvidence?.seed ?? (secondTown ? -743 : oasisVillage ? 42 : stagedSettlement ? 180 :
   Number(source.getItem(SELECTED_SEED_KEY)));
 const destinationSeed = 2026;
 const record = stagedSettlement?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
 const identity = villagePlacementStageScope(record);
-assert.equal(identity.site, naturalTownEvidence?.site ?? singlePlotEvidence?.site.id ?? temperateVillageEvidence?.site ?? (temperateCity ? 'civ:surface-v1:2026:-3:-2' :
+assert.equal(identity.site, naturalTownEvidence?.site ?? surveyedEvidence?.scope.site ?? singlePlotEvidence?.site.id ?? temperateVillageEvidence?.site ?? (temperateCity ? 'civ:surface-v1:2026:-3:-2' :
   secondTown ? 'civ:surface-v1:-743:2:0' : oasisVillage ? 'civ:surface-v1:42:2:-1' :
   temperateTown ? 'civ:surface-v1:180:4:0' : 'civ:surface-v1:180:-4:-3'));
 assert.equal(identity.seed, seed);
@@ -255,7 +259,7 @@ const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
-if (naturalTown || singlePlotEvidence) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
+if (naturalTown || singlePlotEvidence || surveyedEvidence) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
 const districtEvidence = secondTown?.secondService ? 'civ-v39-second-town-four-buildings-native.json' :
   secondTown?.service ? 'civ-v39-second-town-service-native.json' : 'civ-v39-second-town-paved-native.json';
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
@@ -271,7 +275,7 @@ const townStages = alphaTown ? JSON.parse(await readFile(resolve(root,
     'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-service-stages.json'), 'utf8')) : null;
 assert.equal(sha256, placementReceipt?.recordSha256 ?? alphaOasisEvidence?.stageHashes.placement ??
   secondDistrict?.placementSha256 ?? townStages?.placement.sha256 ?? temperateVillageEvidence?.stageHashes.placement ??
-  naturalTownEvidence?.stageHashes.placement ?? singlePlotEvidence?.placementSha256 ??
+  naturalTownEvidence?.stageHashes.placement ?? surveyedEvidence?.materialized.placementSha256 ?? singlePlotEvidence?.placementSha256 ??
   (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
   oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
   '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1'));
@@ -1494,6 +1498,11 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
+  function entranceWitness({ at, facing }, [x, feet, z]) {
+    const cross = facing === 'east' || facing === 'west' ? 2 : 0;
+    return { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] };
+  }
+
   async function enterService(page, { at, cross, lane, approach }, arrival) {
     assert.ok(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at));
     const axis = cross === 2 ? 0 : 2;
@@ -2514,11 +2523,23 @@ try {
       ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
+  } else if (surveyedEvidence) {
+    const saved = await state();
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const entrances = surveyedEvidence.materialized.entrances;
+    for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
+    const cold = await state();
+    assert.equal(cold.physicalRecovered, true);
+    assert.equal(cold.privatePrimary, saved.privatePrimary);
+    assert.equal(cold.witness, false);
+    assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
+      entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true }, null, 2));
   } else if (singlePlotEvidence) {
-    function entranceWitness({ at, facing }, [x, feet, z]) {
-      const cross = facing === 'east' || facing === 'west' ? 2 : 0;
-      return { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] };
-    }
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
     const supports = fills.flatMap(({ x, z, fromY, toYExclusive }) =>

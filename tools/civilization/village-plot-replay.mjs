@@ -99,7 +99,7 @@ function storageForVillageImage(seed, image, storage = memoryStorage()) {
   return storage;
 }
 
-async function stageVillagePlots(world, plots, priorSave) {
+async function openVillageDraft(world, priorSave) {
   const { seed, generationProfile: { generator } } = world.base;
   const raw = memoryStorage(), storage = mountainV8Storage(raw);
   let staged;
@@ -118,10 +118,15 @@ async function stageVillagePlots(world, plots, priorSave) {
   const layers = mountConstruction(staged, storage);
   const before = readVillagePlacementSave(storage, seed);
   const prior = priorSave && constructionRows(staged, layers);
+  return { storage, staged, layers, before, prior };
+}
+
+async function stageVillagePlots(world, plots, priorSave) {
+  const prepared = await openVillageDraft(world, priorSave);
   const positioned = plots.map(plot => ({ ...plot, ...housePositions(plot.overlay, plot.plan) }));
   for (const { overlay, plan, at, approachFill } of positioned)
-    placeHouse(staged, layers, overlay, plan, at, approachFill);
-  return { storage, staged, layers, before, positioned, prior };
+    placeHouse(prepared.staged, prepared.layers, overlay, plan, at, approachFill);
+  return { ...prepared, positioned };
 }
 
 const stageVillagePlot = ({ world, overlay, plan }) => stageVillagePlots(world, [{ overlay, plan }]);
@@ -400,6 +405,55 @@ export function replaySavedVillageFishingShore(extensionFixture, route, center) 
     assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
     return { center, retainedWater: oasis.water.length, route, ...walk };
   });
+}
+
+/** Stage and reopen the catalog plan through the existing native material owners. */
+export async function replaySurveyedVillage({ world, survey, catalog, buildHearthsDoorSuccessor,
+  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture }) {
+  assert.ok(survey.ok && survey.site.classification === 'village' && survey.isCurrent());
+  const village = await openVillageDraft(world);
+  const { storage, staged, layers, before } = village;
+  const { site } = survey;
+  const places = [];
+  for (const { entry, candidate } of survey.plots) {
+    const { plan, approaches, approachFill } = candidate;
+    const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
+    assert.ok(survey.isCurrent(), 'Source changed while loading settlement geometry');
+    assert.ok(blueprint, 'The original catalog did not admit this blueprint');
+    if (entry.category === 'house') {
+      const overlay = buildHearthsDoorSuccessor(blueprint);
+      const position = housePositions(overlay, plan);
+      placeHouse(staged, layers, overlay, plan, position.at, approachFill);
+      places.push({ plan, overlay, approach: approaches[0], ...position });
+    } else {
+      const orient = tradePlacementTransform(blueprint, plan);
+      const doors = placeVillageTrade(staged, layers, blueprint, candidate, orient);
+      places.push({ blueprint, plan, approaches, orient, ...doors });
+    }
+  }
+  const { loaded, reloaded } = reopenVillage(world, village);
+  const nativeSnapshot = replaySnapshot(loaded, reloaded, staged);
+  const buildings = places.map(place => {
+    const id = place.plan.canonicalId;
+    const travel = place.overlay ? walkHouse(loaded, place, hearthsDoorCrossing) :
+      verifyTradeTravel(loaded, place, traceTradeNavigation, expectedTradePositions.get(id));
+    return { id, ...travel };
+  });
+  const linkLengths = survey.links.map(link => {
+    const points = link.map(([x, feet, z]) => ({ x, feet, z }));
+    const forward = traverseRetainedDescent(loaded, points);
+    const reverse = traverseRetainedDescent(loaded, points.toReversed());
+    assert.ok(forward.ok && reverse.ok, 'Native staged settlement link');
+    assert.equal(forward.reached, link.length);
+    assert.equal(reverse.reached, link.length);
+    return link.length;
+  });
+  assert.ok(survey.isCurrent(), 'Source changed during settlement replay');
+  assert.deepEqual(replaySnapshot(loaded, reloaded, staged), nativeSnapshot);
+  if (capture) capture(encodeVillagePlacementStage({ site: site.id, seed: world.seed,
+    generator: world.base.generationProfile.generator, plans: places.map(place => place.plan), before,
+    staged: readVillagePlacementSave(storage, world.seed) }));
+  return { buildings, linkLengths, snapshot: nativeSnapshot };
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {
