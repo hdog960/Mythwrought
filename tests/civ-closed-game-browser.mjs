@@ -3875,15 +3875,17 @@ try {
       const before = await readHealth();
       const hostile = await active.evaluate(([x, y, z]) => {
         const game = window.__mythwroughtTest;
-        game.teleportCave(Math.floor(x), y, Math.floor(z));
+        game.teleportCave(x, y, z);
         game.setOrientation(0, 0);
         return game.mobAcceptanceFixture('goblin', { freeze: false, preserveCitizens: true });
-      }, from);
+      }, [2807, 10, 3455]);
       try {
         await active.waitForFunction(() => window.__mythwroughtTest.mobStatus().health < 100, undefined, { timeout: 20000 });
       } catch (error) {
-        throw Error(JSON.stringify({ hostile, health: await readHealth(),
-          status: await active.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot()) }), { cause: error });
+        const aggregate = await readHealth();
+        const live = await active.evaluate(id => ({ pose: window.__mythwroughtTest.m5ObservedPose(),
+          status: window.__mythwroughtTest.mobAcceptanceSnapshot(id) }), hostile.entityId);
+        throw Error(JSON.stringify({ hostile, live, tail: aggregate.receipts.slice(before.revision) }), { cause: error });
       }
       const harmed = await readHealth();
       const hit = harmed.receipts.slice(before.revision).find(({ request }) => request.source === 'health:event');
