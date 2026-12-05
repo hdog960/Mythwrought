@@ -134,6 +134,9 @@ if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-nat
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
 const surveyedNaturalDesertCity = surveyedVillage?.layout === 'natural-desert-city';
 if (surveyedNaturalDesertCity) surveyedEvidenceName = 'v323-seed42-twenty-building-city-native.json';
+const surveyedNaturalTemperateCity = surveyedVillage?.layout === 'natural-temperate-city';
+if (surveyedNaturalTemperateCity) surveyedEvidenceName = 'v324-negative88-temperate-city-native.json';
+const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
 if (surveyedCityWall) surveyedEvidenceName = 'v319-duneclasp-compact-native.json';
 const duneclaspDistrict = surveyedVillage?.layout === 'duneclasp-city-district';
@@ -163,7 +166,7 @@ if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
-if (surveyedNaturalDesertCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
+if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256 };
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256,
@@ -3279,8 +3282,8 @@ try {
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await active.close();
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, captures }, null, 2));
-  } else if (surveyedNaturalDesertCity) {
-    assert.equal(recordedPlacements.length, 20);
+  } else if (surveyedNaturalCity) {
+    assert.ok(recordedPlacements.length >= 20 && recordedPlacements.length <= 30);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
     const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
     const expectedSave = schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
@@ -3288,13 +3291,13 @@ try {
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrance = schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance;
-    await enterService(active, entranceWitness(entrance.anchor, entrance.from));
+    const entrances = surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance];
+    for (const { anchor, from } of entrances) await enterService(active, entranceWitness(anchor, from));
     if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
     const step = await walkRoadStep(active, surveyedEvidence.native.paved.sample);
     const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
-    assert.equal(stage.road.length, 1884);
+    assert.equal(stage.road.length, surveyedEvidence.native.paved.pavingCells);
     assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
       stage.road.map(({ at }) => at)));
     await saveThroughMenu(active);
@@ -3316,7 +3319,9 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       placements: recordedPlacements.length + Number(Boolean(schoolhouse)),
-      pavingCells: stage.road.length, stockEntrance: schoolhouseEvidence?.id ?? entrance.canonicalId, streetStep: step,
+      pavingCells: stage.road.length, streetStep: step,
+      ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId) } :
+        { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, roadReceiptRevision: surveyedRoadReceipt.revision }, null, 2));
