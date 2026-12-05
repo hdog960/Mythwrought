@@ -178,6 +178,11 @@ assert.ok(!athenaeumLibrarian || surveyedNaturalTemperateCity, 'The librarian re
 if (surveyedNaturalTemperateCity) surveyedEvidenceName = 'v324-negative88-temperate-city-native.json';
 const surveyedSnowInstitutions = surveyedVillage?.layout === 'original-snow-institutions';
 if (surveyedSnowInstitutions) surveyedEvidenceName = 'v330-signed-snow-institutions-native.json';
+const signedSnowTavernPath = process.argv.find(arg => arg.startsWith('--signed-snow-tavern='))?.slice('--signed-snow-tavern='.length);
+assert.ok(!signedSnowTavernPath || surveyedSnowInstitutions, 'The original Hearthspruce tavern requires the signed Snow institutions.');
+const signedSnowTavern = signedSnowTavernPath ? JSON.parse(await readFile(signedSnowTavernPath, 'utf8')) : null;
+const signedSnowTavernEvidence = signedSnowTavern ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-tavern-native.json'), 'utf8')) : null;
 const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity || surveyedSnowInstitutions;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
 if (surveyedCityWall) surveyedEvidenceName = 'v319-duneclasp-compact-native.json';
@@ -1616,7 +1621,7 @@ try {
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
     const finalSnowStage = snowDistrictStreets?.records.at(-1) ?? rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
-    if (snowFocused || finalSnowStage && record !== finalSnowStage || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
+    if (snowFocused || finalSnowStage && record !== finalSnowStage || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity || signedSnowTavern) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
@@ -1749,6 +1754,23 @@ try {
     assert.equal(road.receipt.revision, 2);
     assert.equal(road.receipt.outcome, villagePlacementReceiptReference(identity, stageSha256, 'road'));
     surveyedRoadReceipt = road.receipt;
+  }
+  const commitSignedSnowTavern = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
+    record: signedSnowTavern.record, predecessors: [primaryReceipt.request, surveyedRoadReceipt.request],
+  });
+  let signedSnowTavernReceipt;
+  if (signedSnowTavern) {
+    const { scope, id, sourceVersion, origin, turns, native } = signedSnowTavernEvidence;
+    assert.deepEqual(scope, identity);
+    assert.equal(createHash('sha256').update(signedSnowTavern.record).digest('hex'), native.stage.sha256);
+    await recoverFollowing(signedSnowTavern.record, surveyedRoadReceipt);
+    const result = await commitSignedSnowTavern();
+    assert.ok(result.ok && !result.replayed, JSON.stringify(result));
+    signedSnowTavernReceipt = result.receipt;
+    assert.equal(signedSnowTavernReceipt.revision, 3);
+    const reference = villagePlacementReceiptReference(identity, native.stage.sha256, 'extension', 'snow-signed-tavern');
+    assert.deepEqual(JSON.parse(signedSnowTavernReceipt.outcome), { reference, placements: [...recordedPlacements,
+      { canonicalId: id, sourceVersion, origin, turns }] });
   }
   let schoolhouseReceipt;
   const commitSchoolhouse = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
@@ -3429,13 +3451,15 @@ try {
     else assert.ok(recordedPlacements.length >= 20 && recordedPlacements.length <= 30);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
     const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
-    const expectedSave = schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
+    const expectedSave = signedSnowTavernEvidence?.saveSha256 ?? schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
     assert.equal(await hashSave(), expectedSave);
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrances = surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance];
+    const entrances = [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
+      ...(signedSnowTavern ? [signedSnowTavernEvidence.stockEntrance] : [])];
     const discovered = [];
+    let northernWard;
     if (surveyedNaturalTemperateCity) {
       const { readTemperateCityInstitutions } = await import('../src/civilization/game-host-fixture.mjs');
       const institutions = readTemperateCityInstitutions(primaryReceipt);
@@ -3451,8 +3475,25 @@ try {
         discovered.push(marker);
       }
     } else {
-      for (const { anchor, from, openPortal = false } of entrances)
-        await enterService(active, entranceWitness(anchor, from), undefined, { openPortal });
+      if (surveyedSnowInstitutions) {
+        const { readAvalancheHospitalWorkday } = await import('../src/civilization/avalanche-hospital.mjs');
+        northernWard = readAvalancheHospitalWorkday(primaryReceipt);
+        assert.ok(northernWard);
+        assert.equal(northernWard.citizenId, 'citizen:avalanche-field-hospital:19777:healer');
+        assert.deepEqual(northernWard.treatmentPoint, [5756, 9, 4348]);
+        assert.deepEqual(await readCivicLandmark(active, northernWard.landmark.id), []);
+      }
+      for (const { canonicalId, anchor, from, openPortal = false } of entrances) {
+        const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : null;
+        await enterService(active, entranceWitness(anchor, from), landmark?.point,
+          { openPortal, timeout: surveyedSnowInstitutions ? 45000 : 20000 });
+        if (landmark) {
+          const { id, label, point: [x, y, z] } = landmark;
+          const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
+          assert.deepEqual(await readCivicLandmark(active, id, true), [marker]);
+          discovered.push(marker);
+        }
+      }
     }
     if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
@@ -3461,10 +3502,28 @@ try {
     assert.equal(stage.road.length, surveyedEvidence.native.paved.pavingCells);
     assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
       stage.road.map(({ at }) => at)));
-    await saveThroughMenu(active);
-    await active.close();
-    const reopened = await openApp();
-    await expectHost(reopened, 'active');
+    let reopened, wardProof;
+    if (northernWard) {
+      const readWard = async page => {
+        await page.evaluate(({ at, healer }) => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(...at);
+          game.aimAtStagedPoint(healer[0], healer[1] + 1, healer[2]);
+        }, { at: northernWard.treatmentPoint, healer: northernWard.course.at(-1) });
+        await page.getByRole('button', { name: 'Ask Avalanche Field Healer for aid' }).waitFor({ timeout: 65000 });
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus().healthAuthority), 'canonical');
+      };
+      await readWard(active);
+      const shift = await reopenCitizenShift(active, 'avalancheHospitalHealer', 'staff-treatment', readWard);
+      reopened = shift.reopened;
+      assert.equal(shift.saved.placementRevision, primaryReceipt.revision);
+      wardProof = { point: northernWard.treatmentPoint, saved: shift.saved, restored: shift.restored, canonicalAidAvailable: true };
+    } else {
+      await saveThroughMenu(active);
+      await active.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+    }
     assert.equal(await hashSave(), expectedSave);
     const cold = await state();
     assert.equal(cold.witness, false);
@@ -3479,12 +3538,14 @@ try {
       { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
     { ok: true, replayed: true, receipt: surveyedRoadReceipt });
     if (schoolhouse) assert.deepEqual(await commitSchoolhouse(), { ok: true, replayed: true, receipt: schoolhouseReceipt });
+    if (signedSnowTavern) assert.deepEqual(await commitSignedSnowTavern(), { ok: true, replayed: true, receipt: signedSnowTavernReceipt });
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
-      placements: recordedPlacements.length + Number(Boolean(schoolhouse)),
+      placements: recordedPlacements.length + Number(Boolean(schoolhouse || signedSnowTavern)),
       pavingCells: stage.road.length, streetStep: step,
       ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
-        surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId) } :
+        surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered,
+          ward: wardProof, ...(signedSnowTavern ? { tavernReceiptRevision: signedSnowTavernReceipt.revision } : {}) } :
           { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),

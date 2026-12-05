@@ -261,11 +261,12 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (librarian) citizens.push(librarian);
         }
       }
-      if (slot === -743 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && saves.isCurrent()) {
-        const { avalancheHospitalReference, readAvalancheHospitalWorkday, openAvalancheHospitalHealer,
+      if ((slot === -743 || slot === 19777) && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && saves.isCurrent()) {
+        const { readAvalancheHospitalWorkday, openAvalancheHospitalHealer,
           readAvalancheTreatment } = await import('./avalanche-hospital.mjs');
-        const placementReceipt = placements.find(receipt => receipt.request.evidence === avalancheHospitalReference);
-        const workday = readAvalancheHospitalWorkday(placementReceipt);
+        const matched = placements.map(placementReceipt => ({ placementReceipt, workday: readAvalancheHospitalWorkday(placementReceipt) }))
+          .find(record => record.workday?.placement.scope.seed === slot);
+        const { placementReceipt, workday } = matched ?? {};
         if (workday && saves.isCurrent()) {
           observedInstitutions.push(workday.landmark);
           const healer = await openAvalancheHospitalHealer({ indexedDB: databaseFactory, storage: worldStorage, scope,
@@ -279,9 +280,9 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
                 return saves.isCurrent() && healer.isCurrent() && isCurrent() && world.seed === slot &&
                   world.base?.generationProfile?.generator === generator;
               };
-              const observe = () => readAvalancheTreatment({ getWorld, readPlayer, readHealer, isCurrent: current, point: workday.treatmentPoint });
+              const observe = () => readAvalancheTreatment({ getWorld, readPlayer, readHealer, isCurrent: current }, workday);
               const owner = await openAvalancheHospitalHealth({ ...ports, indexedDB: databaseFactory, scope,
-                site: JSON.parse(avalancheHospitalReference).site, isCurrent: current, observe });
+                site: workday.placement.scope.site, isCurrent: current, observe });
               return owner && Object.freeze({ ...owner, observe });
             };
           }
