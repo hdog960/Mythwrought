@@ -5,34 +5,43 @@ import { dirname, resolve } from 'node:path';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, cityStage, schoolStage, ...extra] = process.argv.slice(2);
-assert.ok(builder && cityStage && schoolStage && !extra.length, 'Pass the pinned Builder checkout and both exact seed 42 records.');
+const [builder, cityStage, schoolStageOrContinued, ...extra] = process.argv.slice(2);
+assert.ok(builder && cityStage && schoolStageOrContinued && !extra.length,
+  'Pass the pinned Builder checkout, seed 42 city record and schoolhouse record or --continued-city.');
+const continued = schoolStageOrContinued === '--continued-city';
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const builderDocs = 'docs/building-pool/unified';
 const qualification = builderDocs + '/qualification';
-const [{ builderHead, inherited, git }, { placement, paved }, { record }, city, school, candidates] = await Promise.all([
-  openPinnedBuilderSources(builder), read(cityStage), read(schoolStage),
-  read(new URL('v323-seed42-twenty-building-city-native.json', archive)),
-  read(new URL('v323-seed42-schoolhouse-native.json', archive)),
+const [{ builderHead, inherited, git }, { placement, paved }, schoolFixture, city, school, candidates] = await Promise.all([
+  openPinnedBuilderSources(builder), read(cityStage), continued ? null : read(schoolStageOrContinued),
+  read(new URL(continued ? 'v333-seed42-continued-city-native.json' : 'v323-seed42-twenty-building-city-native.json', archive)),
+  continued ? null : read(new URL('v323-seed42-schoolhouse-native.json', archive)),
   read(resolve(builder, qualification, 'fixture-placement-candidates.json')),
 ]);
 const { scope } = city;
-assert.deepEqual(school.scope, scope);
 assert.equal(sha(placement), city.placementSha256);
 assert.equal(sha(paved), city.native.paved.stageSha256);
-assert.equal(sha(record), school.replay.stage.sha256);
 const { stage: primary } = openVillagePlacementStage(placement, scope);
 const { stage: road } = openVillagePlacementStage(paved, scope);
-const { stage: extended } = openVillagePlacementStage(record, scope);
+assert.deepEqual(primary.plots, city.selection);
 assert.deepEqual(road.plots, primary.plots);
-assert.deepEqual(extended.plots.slice(0, -1), primary.plots);
-assert.deepEqual(extended.before, road.staged);
-assert.deepEqual(extended.plots.at(-1), { canonicalId: school.id, sourceVersion: school.sourceVersion,
-  origin: school.origin, turns: school.turns });
+assert.deepEqual(road.before, primary.staged);
+let plots = road.plots;
+if (schoolFixture) {
+  const { record } = schoolFixture;
+  assert.deepEqual(school.scope, scope);
+  assert.equal(sha(record), school.replay.stage.sha256);
+  const { stage: extended } = openVillagePlacementStage(record, scope);
+  assert.deepEqual(extended.plots.slice(0, -1), primary.plots);
+  assert.deepEqual(extended.before, road.staged);
+  assert.deepEqual(extended.plots.at(-1), { canonicalId: school.id, sourceVersion: school.sourceVersion,
+    origin: school.origin, turns: school.turns });
+  plots = extended.plots;
+}
 
-const versions = new Set(extended.plots.map(({ sourceVersion }) => sourceVersion));
+const versions = new Set(plots.map(({ sourceVersion }) => sourceVersion));
 const visualManifests = git('ls-files', '--', qualification).split('\n').filter(path => path.endsWith('/manifest.json'));
 const visualReceipts = new Map();
 for (const path of visualManifests) {
@@ -48,11 +57,30 @@ for (const path of visualManifests) {
   verified.push({ path, sha256: sha(manifest), captures: captures.length });
   visualReceipts.set(version, verified);
 }
+const stockVisuals = new Map();
+if (continued) {
+  const [olderCity, visualReport] = await Promise.all([
+    read(new URL('v323-seed42-twenty-building-city-native.json', archive)),
+    read(new URL('v323-seed42-city-entrance-browser.json', archive)),
+  ]);
+  for (const capture of visualReport.captures) {
+    const { canonicalId, sourceVersion, origin, turns, file, bytes, sha256 } = capture;
+    if (!versions.has(sourceVersion)) continue;
+    assert.deepEqual(olderCity.selection.find(plan => plan.canonicalId === canonicalId),
+      { canonicalId, sourceVersion, origin, turns });
+    assert.ok(capture.enteredWithStockControls && capture.render.glError === 0 && !capture.render.contextLost);
+    const path = 'v323-seed42-city-entrances/' + file;
+    const image = await readFile(new URL(path, archive));
+    assert.equal(image.length, bytes);
+    assert.equal(sha(image), sha256);
+    stockVisuals.set(sourceVersion, { path, sha256, origin, turns, release: visualReport.release });
+  }
+}
 
 const nativeReceipts = new Map(candidates.rows.map(row => [row.canonicalId, row]));
 const nativeFiles = new Map();
 const buildings = [];
-for (const plan of extended.plots) {
+for (const plan of plots) {
   const { canonicalId, sourceVersion } = plan;
   const entry = inherited.get(canonicalId);
   assert.equal(entry.sourceVersion, sourceVersion);
@@ -71,12 +99,17 @@ for (const plan of extended.plots) {
     assert.equal(replay.snapshotSha256 ?? replay.snapshotDigest, testedSite.snapshotSha256);
     builderNative = { path, sha256: digest, snapshot: testedSite.snapshotSha256 };
   }
+  const stockVisual = stockVisuals.get(sourceVersion);
   buildings.push({ ...plan, size: entry.size, category: entry.category, builderNative,
-    builderVisuals: visualReceipts.get(sourceVersion) ?? [], approvedSettlementClasses: entry.settlements });
+    builderVisuals: visualReceipts.get(sourceVersion) ?? [], ...(stockVisual ? { stockVisual } : {}),
+    approvedSettlementClasses: entry.settlements });
 }
 
 console.log(JSON.stringify({ builderHead, scope, cityStageSha256: sha(placement), pavedStageSha256: sha(paved),
-  schoolhouseStageSha256: sha(record), exactBuilderNativeVersions: buildings.filter(row => row.builderNative).length,
+  ...(schoolFixture ? { schoolhouseStageSha256: sha(schoolFixture.record) } : {}),
+  exactBuilderNativeVersions: buildings.filter(row => row.builderNative).length,
   exactBuilderVisualVersions: buildings.filter(row => row.builderVisuals.length).length,
+  ...(continued ? { versionsWithArchivedVisuals: buildings.filter(row => row.builderVisuals.length || row.stockVisual).length,
+    additionalStockCaptures: stockVisuals.size } : {}),
   archivedCaptures: buildings.flatMap(row => row.builderVisuals).reduce((sum, row) => sum + row.captures, 0),
   cityAdmissions: buildings.filter(row => row.approvedSettlementClasses.includes('city')).length, buildings }, null, 2));

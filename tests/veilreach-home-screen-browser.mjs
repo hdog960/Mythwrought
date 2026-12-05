@@ -15,13 +15,15 @@ const prior=resolve(process.env.VEILREACH_PREVIOUS_ROOT);
 const candidate=process.cwd();
 const upgradeOnly=process.argv.includes('--upgrade-only');
 const webkitUpgrade=process.argv.includes('--webkit');
+const completeOnly=process.argv.includes('--complete-only');
 assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
 const withheldAssetOption=process.argv.find(arg=>arg.startsWith('--withhold-asset='));
+assert.ok(!completeOnly||upgradeOnly&&!withheldAssetOption,'Use --complete-only with --upgrade-only and no withheld asset');
 const withheldAsset=withheldAssetOption?.slice('--withhold-asset='.length) ?? 'src/veilreach/native-volume-mounted.mjs';
 const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
 const entries=Object.entries(manifest.assets).filter(([name])=>
   !['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(name));
-assert.ok(entries.some(([name])=>name==='./'+withheldAsset),'Withhold an asset from the installed shell');
+assert.ok(completeOnly||entries.some(([name])=>name==='./'+withheldAsset),'Withhold an asset from the installed shell');
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
@@ -134,35 +136,37 @@ try{
   assert.deepEqual(await oldSave(),saved,'Historical save after online reload of the previous app');
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
-  // An incomplete package must preserve the previous-good shell.
   source=candidate;
-  withholdCandidateAsset=true;
-  await page.reload({waitUntil:'domcontentloaded'});
-  const failureDeadline=Date.now()+120000;
-  while(Date.now()<failureDeadline){
-    const retained=await page.evaluate(async release=>{
-      const worker=await navigator.serviceWorker.getRegistration();
-      return !await caches.has('mythwrought-m5-shell-'+release)&&!worker?.installing&&!worker?.waiting;
-    },GAME_RELEASE);
-    if(withheldRequests&&retained)break;
-    await page.waitForTimeout(450);
+  if(!completeOnly){
+    // An incomplete package must preserve the previous-good shell.
+    withholdCandidateAsset=true;
+    await page.reload({waitUntil:'domcontentloaded'});
+    const failureDeadline=Date.now()+120000;
+    while(Date.now()<failureDeadline){
+      const retained=await page.evaluate(async release=>{
+        const worker=await navigator.serviceWorker.getRegistration();
+        return !await caches.has('mythwrought-m5-shell-'+release)&&!worker?.installing&&!worker?.waiting;
+      },GAME_RELEASE);
+      if(withheldRequests&&retained)break;
+      await page.waitForTimeout(450);
+    }
+    assert.ok(withheldRequests>0,'The deliberately withheld asset was requested: '+withheldAsset);
+    assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
+    assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
+    assert.deepEqual(await oldSave(),saved,'Historical save after refusing the incomplete install');
+    await setOffline(true);
+    await reload();
+    assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+    assert.deepEqual(await oldSave(),saved,'Historical save after offline fallback to the previous app');
+    console.log('PASS missing candidate dependency preserves the previous offline installation',withheldAsset);
+    withholdCandidateAsset=false;
+    await setOffline(false);
   }
-  assert.ok(withheldRequests>0,'The deliberately withheld asset was requested: '+withheldAsset);
-  assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
-  assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
-  assert.deepEqual(await oldSave(),saved,'Historical save after refusing the incomplete install');
-  await setOffline(true);
-  await reload();
-  assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
-  assert.deepEqual(await oldSave(),saved,'Historical save after offline fallback to the previous app');
-  console.log('PASS missing candidate dependency preserves the previous offline installation',withheldAsset);
 
   // An ordinary online reopen checks for the complete package on this install.
-  withholdCandidateAsset=false;
-  await setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
-  // Request the existing registration's online check after the deliberate
-  // failure. Chromium may suppress a second implicit check after the reload.
+  // Request an online update from the existing registration. Chromium can
+  // suppress a repeated implicit check after reload.
   await page.evaluate(async()=>{
     const worker=await navigator.serviceWorker.getRegistration();
     if(!worker)throw Error('Previous Home Screen registration was lost');
@@ -210,8 +214,8 @@ try{
       ...(webkitProfile?{persistentWebKitProfile:true}:{}),
       ...(withheldAssetOption?{withheldAsset}:{}),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
-      incompleteCandidateRefused:true,previousColdOfflineBoot:true,updatedColdOfflineBoot:true,
-      historicalBytesPreserved:true}));
+      ...(!completeOnly?{incompleteCandidateRefused:true,previousColdOfflineBoot:true}:{}),
+      updatedColdOfflineBoot:true,historicalBytesPreserved:true}));
   }else await verifyNewWorldAndMixedModules(saved);
 }catch(error){
   try{
