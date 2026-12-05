@@ -5,6 +5,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
@@ -285,7 +286,7 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
 function inspectSavedVillage(extensionFixture, inspect) {
   const scope = villagePlacementStageScope(extensionFixture.record);
   const { stage } = openVillagePlacementStage(extensionFixture.record, scope);
-  assert.ok(stage?.extension, 'Invalid Redwash extension');
+  assert.ok(stage?.extension, 'Invalid settlement extension');
   const { seed, staged } = stage;
   const storage = storageForVillageImage(seed, staged);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
@@ -293,6 +294,65 @@ function inspectSavedVillage(extensionFixture, inspect) {
   const result = inspect(world);
   assert.deepEqual(readVillagePlacementSave(storage, seed), staged);
   return result;
+}
+
+export function auditSavedTradeMaterials(extensionFixture) {
+  return inspectSavedVillage(extensionFixture, world => extensionFixture.builds.map(({ blueprint, candidate }) => {
+    const { plan, approachFill } = candidate;
+    const orient = tradePlacementTransform(blueprint, plan);
+    const authoredDoors = blueprint.openings.filter(opening => opening.type === 'entrance')
+      .flatMap(({ x, y, z }) => [[x, y, z], [x, y + 1, z]]);
+    const doorKeys = new Set(authoredDoors.map(at => at.join(',')));
+    const native = new Map(blueprint.nativeMaterialOverrides.map(({ at, asset }) => [at.join(','), asset]));
+    const checked = { nativeVoxels: 0, pack2Voxels: 0, pack4Voxels: 0, pack5Instances: 0, doorPanels: 0, supportCells: 0 };
+    for (const { x, y, z, material, orientation = 0, physicalVariant: variant } of blueprint.voxels) {
+      const local = [x, y, z], key = local.join(','), at = orient(local);
+      if (doorKeys.has(key)) continue;
+      const override = native.get(key);
+      if (override) {
+        const id = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD }[override];
+        assert.ok(id, 'Unknown original native material ' + override);
+        assert.equal(world.get(...at), id, key);
+        checked.nativeVoxels++;
+        continue;
+      }
+      const expected = resolveManualFivePackAsset(material, {
+        orientation: material === 'pack2:013' ? 0 : (orientation + plan.turns) % 4,
+        variant,
+      });
+      if (expected.sourcePack === 2) {
+        const current = world.getPack2State(...at);
+        assert.equal(current?.id, expected.numericId, key);
+        assert.equal(current.rotation, expected.orientation, key);
+        checked.pack2Voxels++;
+      } else if (expected.sourcePack === 4) {
+        const current = world.manual14Layer.get(at);
+        assert.deepEqual([current?.asset, current?.numericId, current?.orientation],
+          [material, expected.numericId, expected.orientation], key);
+        checked.pack4Voxels++;
+      } else {
+        assert.equal(expected.sourcePack, 5, key);
+        const current = world.pack5Layer.cell(at);
+        assert.deepEqual([current?.symbolicId, current?.rotation, current?.variant, current?.anchor],
+          [material, expected.orientation, expected.variant, at], key);
+        checked.pack5Instances++;
+      }
+    }
+    const expectedDoor = resolveManualFivePackAsset('pack2:020',
+      { orientation: plan.turns, state: { rotation: plan.turns, open: true } });
+    for (const local of authoredDoors) {
+      const cell = world.getPack2State(...orient(local));
+      assert.deepEqual([cell?.id, cell?.rotation, cell?.open], [expectedDoor.numericId, plan.turns, true]);
+      checked.doorPanels++;
+    }
+    for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) {
+      for (let y = fromY; y < toYExclusive; y++) {
+        assert.equal(world.get(x, y, z), BLOCK.STONE);
+        checked.supportCells++;
+      }
+    }
+    return { id: plan.canonicalId, sourceVersion: plan.sourceVersion, checked };
+  }));
 }
 
 export function surveySavedVillageOases(extensionFixture, point) {

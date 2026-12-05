@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { hearthPlotReservation, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { connectTownService, openTownService } from './town-service-survey.mjs';
-import { replayVillageExtension } from './village-plot-replay.mjs';
+import { auditSavedTradeMaterials, replayVillageExtension } from './village-plot-replay.mjs';
 
 const [builder, townPath, residencePath, followupPath, outputPath, ...extra] = process.argv.slice(2);
 assert.ok(builder && townPath && residencePath && followupPath && !extra.length,
@@ -64,8 +64,10 @@ const replay = replayVillageExtension({
   },
 });
 assert.ok(replay.stage.exactJournalRepair);
+const [materials] = auditSavedTradeMaterials(fixture);
+assert.deepEqual([materials.id, materials.sourceVersion], [id, sourceVersion]);
 if (outputPath) await writeFile(outputPath, JSON.stringify(fixture) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({
   builderHead, seed: 180, generator: temple.generator, site: site.id, id, sourceVersion,
-  buildings: priorPlots.length + replay.buildings.length, survey, replay, productionAdmitted: false,
+  buildings: priorPlots.length + replay.buildings.length, survey, replay, materials, productionAdmitted: false,
 }, null, 2));
