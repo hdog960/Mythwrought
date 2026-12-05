@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "acafaf6848580c61bbe2e6484486b8f4e6a163f3",
+  "head": "f0c194586d466bdd9a6423d819b48ea96ad1635b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV9 and CIV10 v41 city street patrol and shared citizen cohort",
+  "phase": "Alpha 1.0 CIV9 and CIV10 first v41 Hillwood household resident",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original v41 street receipt authorizes a guard in the same live creature engine as the Willowchoir attendant. The guard walks a verified 14-cell stretch across two terrain owners. Actual paving support required a small actor step allowance. Native fixed steps walked both directions and Chromium drew the grounded west patrol in the real city. The browser retained both roles in the same engine, slept the distant guard, reopened both identities from their original receipts, and preserved the city and Divinity histories.",
-  "blocker": "The v41 city's workers now use both original temple and paved street geometry. The Hillwood house has a real sleeping room, paired doors and a scholar's furnishing. Initial room-center path choices need native support and navigation qualification before the resident can be mounted.",
-  "remaining": "Qualify the first resident using a genuine home and authored workplace furniture. Continue larger logical populations under the existing awake cap, existing broader CIV and Alpha integration, and device qualification.",
-  "next": "Qualify and mount the original Hillwood resident scholar in the same v41 city engine. Use original Hillwood receipt 2, actual sleeping wing and study doorway, and the pinned scholar-oak-stack study. Recover genuine body clearance and walk the original source geometry both ways before admitting the first household resident.",
+  "done": "The original Hillwood residence now authorizes a scholar in the same v41 city creature engine as the street guard and temple attendant. Native replay proved both directions between the sleeping wing and the study with the original two offset open door leaves and no terrain changes. Chromium rendered the scholar at the original oak study position and the stock Save button reopened the exact duty and supported pose. The four original city receipts and the paired door voxels remained exact.",
+  "blocker": "The real Redwash counter, staffed merchant and strict commerce transactions already work with scoped signed fixture terms. The closed browser currently invokes trade through a diagnostic hook. Original Adventure commerce UI source is present at pinned UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d and is detached from the game.",
+  "remaining": "Complete broader settlement roles and integrate the original Adventure commerce, journal and other player-facing Alpha systems. Production currency, authenticated merchant stock and the physical iPhone gate remain open.",
+  "next": "Mount the original Adventure commerce panel at the real Redwash counter in the signed loopback fixture. Adapt its quote review for the existing asynchronous UNI owner without changing settlement. Use the same scoped fixture terms and native touch controls to prove review, confirmation, interrupted trade recovery and retained balances. Keep production merchant funding and stock qualification explicit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "35 focused Node lifecycle, canonical source revision, app update and PWA atomic cache tests passed.",
-    "Native signed street spans two terrain owners with 229 fixed steps outbound and 227 back. Original paved voxels and exact city extension stayed intact.",
-    "tests/civ-closed-game-browser.mjs --temperate-city --city-residence=HILLWOOD --city-road --city-service=YARD --city-guard observed actual v41 patrol, original chapel route, cohort membership, distant dormancy and exact cold admission."
+    "16 targeted app update and PWA atomic cache tests passed.",
+    "Original Hillwood native room and furniture replay warmed two paired door boundaries and walked both directions in 184 and 182 real fixed steps.",
+    "tests/civ-closed-game-browser.mjs --temperate-city --city-residence=HILLWOOD --city-road --city-service=TEMPLE --hillwood-scholar (original study geometry, real menu Save, exact cold pose and city history)."
   ],
   "files": [
-    "src/civilization/city-street-guard.mjs",
+    "src/civilization/hillwood-scholar.mjs",
     "src/civilization/game-host-fixture.mjs",
-    "src/mobs/engine.mjs",
-    "src/mobs/live-game.mjs",
+    "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/city-street-guard-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/city-street-guard-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/hillwood-scholar-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/hillwood-scholar-browser.json"
   ],
   "recovery": [
-    "Loopback release 20261204-civ-city-street-guard-rc1, stage 20261204-v179, manifest ee60ac8920f04aeb09dedda45da0e1990f6c3256bf5baf6dbf0445b8654cf1bf, 665 staged assets.",
-    "Street receipt digest ca7e6a5c88255bd8e8983738e0dc07c87fcbf3b36984dbb13eaf889e30b38700. Hillwood extension digest deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6 with original r1:house:temperate:medium:003 and native version b5f1de6a37c7d4a93d089dfaf92b7a87c58c000bfea5c1ca429e9798f0a9f894.",
-    "Existing Home Screen production stays at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 is the current development candidate."
+    "Loopback release 20261204-civ-hillwood-scholar-rc1, stage 20261204-v180, manifest 13e4fd783b54407e11f26f7fa0a78a73710a10a5d0d348b97a026f993b7722a8, 666 staged files.",
+    "Hillwood receipt 2 original stage deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6. Exact room path uses the original supported positions [-1978.5,9,-1078.37] and [-1974.5,9,-1070.5].",
+    "Pinned original Commerce UI blob 1c91b50e280d0f1a23c3cb59d2d7eadc932ab538, Adventure journal CSS blob 9bc3a30ef13d51b6d14e1e9a6f208b2e4922dd6c. Existing native Redwash scoped quote and trade control is src/age-of-integration/private-merchant-transactions.mjs.",
+    "Draft PR #564 is the development candidate. The existing public Home Screen production points to 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
   ]
 }
