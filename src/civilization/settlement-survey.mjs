@@ -76,7 +76,8 @@ function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, is
   return { centers, radius: 8, stride: 2, supportApproach: hearth, tradeApproach: !hearth };
 }
 
-/** Find a complete set of plots and walkable connections without changing the save. */
+/** Find plots and walkable connections without changing the save.
+ * A host can refuse an exact pose through verifyPlot(entry, candidate). */
 export function surveySettlement(options) {
   const survey = scanSettlement(options);
   let step = survey.next();
@@ -130,7 +131,7 @@ function openSettlementHostYield() {
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, candidatesPerPlot = 16,
-  observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false }) {
+  observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -182,7 +183,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
           acceptPlacement(candidate) {
-            return Boolean(candidate.approaches[0]?.length) && (options.acceptPlacement?.(candidate) ?? true);
+            return Boolean(candidate.approaches[0]?.length) && (options.acceptPlacement?.(candidate) ?? true) &&
+              verifyPlot(entry, candidate) === true;
           },
         });
       let step = search.next();
