@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d681a98bf0e98135b150df423c2276ef48b814b5",
+  "head": "e028e1e35f6661a495fa1244311dbb20dceb3a27",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Two original lowest galleries in stock signed v45",
+  "phase": "Alpha 1.0 | Original town guard and current installed upgrade rehearsal",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Stock private Alpha preview now creates v45. Seed 180 keeps its exact east gallery. Seed −743 adds the original north gallery at pair 30 through the second existing lowest-stair tread. All 606 connected positions walk both ways. Its 428 cuts hold the previous 3,318-face staging peak. Chromium entered the new gallery, mined deepstone and cold-reopened the exact edit and floor. Journal, Dungeon, forage, relic and older save gates also passed.",
+  "done": "The native six-building seed-180 v43 fixture registers its first guard from original road receipt two. The guard patrols the same 14 cobbled positions, watches the east post, cold-reopens at the exact saved position under the same citizen identity and warns about a native Goblin. All six placement receipts survive. The v256 rehearsal protects the installed production cache with a missing dependency, then upgrades the same installation and restores the exact historical Veilreach save.",
   "blocker": "Physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Advance town citizen work and the remaining broader Alpha scope. The full 80-gallery construction remains outside the existing aggregate gate.",
-  "next": "Add the first native town guard to the six-building v43 town using its authenticated original paved road, then verify patrol, cold registration and hostile response.",
+  "remaining": "Extend canonical gameplay across the current v45 world and finish open CIV, original gallery and physical acceptance gates.",
+  "next": "Walk into the original Shattered Conclave, craft the original Lightning Rod, cross into Aetherwilds and return on one current signed v45 world with exact independent receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native v45 retained both historical profiles and passed exact original floors, new cuts and full two-way route. Sixteen focused update and cache tests passed.",
-    "Installed Chromium verified 756 public cache members and actual New World, original terrain, Mine, journals, merchant-independent forage, Aetherheart and offline recovery. The early test clicked settings under its open modal. Using Return to Game corrected the harness.",
-    "Foundry strict deep reported zero findings in the planner, mount and game entry at d681a98b."
+    "Native v43 audition reproduced the authenticated road digest and all 14 patrol positions in both directions. Closed Chromium restored the guard and alerted on Goblin. Initial harness compared disposable engine IDs; final replay checks the stable citizen ID and exact post.",
+    "Installed Chromium upgrade from 20261129-veilreach-corrective-v2 retained 371 old assets. Complete v256 verified 757 assets and exact offline historical bytes. Sixteen focused update and cache tests passed.",
+    "Foundry strict deep scans of Civilization and main checked 29 files at e028e1e3 with no findings. The v45 north-gallery label matches the original capsule direction."
   ],
   "files": [
-    "src/living-underworld/generated-lowest-gallery.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v45-connected-galleries-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v255-connected-galleries-browser.json"
+    "src/civilization/town-street-guard.mjs",
+    "tools/civilization/audit-temperate-town-guard.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-guard-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v256-installed-production-upgrade.json"
   ],
   "recovery": [
-    "Run audit-mounted-deep-stair.mjs --connected-galleries PINNED_UNDERWORLD and tests/world-ascension-peaks-offline-browser.mjs --alpha-preview-creation. Private release is 20261204-native-connected-galleries-rc1."
+    "Pass the v43 town bundle and the fifth and sixth residence fixtures to tests/civ-closed-game-browser.mjs with --town-guard. Replay tests/veilreach-home-screen-browser.mjs --upgrade-only against production 9f4d8607. Private build is 20261204-native-town-guard-rc1."
   ]
 }
