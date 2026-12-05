@@ -17,10 +17,10 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const previousFlag = flags.find(flag => flag.startsWith('--after-residence='));
 const previousPath = previousFlag?.slice('--after-residence='.length);
-assert.ok(builder && fixturePath && (!stageFlag || stagePath) && (!previousFlag || secondTown && previousPath) &&
+assert.ok(builder && fixturePath && (!stageFlag || stagePath) && (!previousFlag || (secondTown || alpha) && previousPath) &&
   !(alpha && secondTown) && new Set(flags).size === flags.length &&
   flags.every(flag => ['--small', '--second-town', '--alpha-profile', stageFlag, previousFlag].includes(flag)),
-  'Pass pinned Builder and the exact town service bundle. Use --alpha-profile for v43, --small for the smaller house, and --stage=PATH for its witness.');
+  'Pass pinned Builder and the exact town service bundle. Use --alpha-profile for v43, --after-residence=PATH for a follow-up, and --stage=PATH for its witness.');
 const evidence = file => new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url);
 const parse = async file => JSON.parse(await readFile(file, 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -29,7 +29,7 @@ const [{ builderHead, inherited }, bundle, qualification, hashes, previous, prev
     'civ-v39-second-town-four-buildings-native.json' : alpha ? 'civ-v43-town-temple-native.json' : 'civ-v39-town-temple-native.json')),
   secondTown || alpha ? null : parse(evidence('civ-v39-town-service-stages.json')),
   previousPath ? parse(previousPath) : null,
-  previousPath ? parse(evidence('civ-v39-second-town-residence-native.json')) : null,
+  previousPath ? parse(evidence(alpha ? 'civ-v43-town-residence-native.json' : 'civ-v39-second-town-residence-native.json')) : null,
 ]);
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] =
@@ -101,7 +101,9 @@ for (const [id, version] of pins) {
   sources.push({ blueprint, contract: createPlacementContract(fixture.placement) });
 }
 
-const centers = previous ? [[1932, 11, 501], [1965, 11, 496], [1865, 10, 475], [1828, 9, 446],
+const centers = previous && alpha ? [[3473, 8, 405], [3501, 8, 384], [3457, 8, 469], [3524, 8, 518],
+  [3573, 8, 483], [3507, 8, 474], [3602, 8, 382], [3492, 8, 344]] :
+  previous ? [[1932, 11, 501], [1965, 11, 496], [1865, 10, 475], [1828, 9, 446],
   [1904, 8, 395], [1986, 8, 367], [2000, 9, 457], [2030, 9, 431]] : secondTown ? [[1890, 8, 408], [1914, 8, 439], [1945, 9, 459], [1989, 9, 464],
   [1943, 8, 342], [1980, 9, 361], [2017, 9, 393], [1834, 8, 388]] : [[3507, 8, 480], [3450, 8, 490], [3535, 8, 500], [3590, 8, 461],
   [3600, 8, 340], [3490, 8, 358], [3408, 8, 396], [3465, 8, 340]];

@@ -184,14 +184,15 @@ if (cityService) {
 }
 const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
 const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
-assert.ok(!followupArg || (secondTown?.secondService && townResidence), 'A follow-up uses the staged second-town residence');
+assert.ok(!followupArg || ((alphaTown || secondTown?.secondService) && townResidence),
+  'A follow-up requires a verified predecessor residence');
 const followupPath = cityTheaterArg?.slice('--city-theater='.length) ?? followupArg?.slice('--village-followup='.length);
 const followupFixture = followupPath !== undefined ? JSON.parse(await readFile(followupPath, 'utf8')) : null;
 const cityTheaterEvidence = cityTheater ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   'civ-v43-city-theater-native.json'), 'utf8')).service : null;
 if (followupFixture) {
   const stage = cityTheaterEvidence?.replay.stage ?? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-    'civ-v39-second-town-additional-residence-native.json'), 'utf8')).residence.stage;
+    alphaTown ? 'civ-v43-town-sixth-native.json' : 'civ-v39-second-town-additional-residence-native.json'), 'utf8')).residence.stage;
   assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), stage.sha256);
   assert.equal(JSON.parse(followupFixture.record).version, stage.format);
 }
