@@ -7,15 +7,14 @@ import { starterConsumables } from '../age-of-endurance/starter-consumables.mjs'
 import { ENDURANCE_V1 } from '../age-of-endurance/state.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateHandcraftOutcome } from './private-inventory-ports.mjs';
-import { createFieldEndurancePlans, fieldMetabolismSource, maxFieldActivityMs, projectFieldEndurance,
-  rationConsumptionClaim } from './private-field-endurance.mjs';
+import { createFieldEndurancePlans, fieldMetabolismSource, maxFieldActivityMs, projectFieldEndurance } from './private-field-endurance.mjs';
 
 const actorId = 'player:field-harvest';
 const source = 'harvest:foraging:button-mushroom';
 const item = findHarvestItem(buttonMushroomItem);
 const ration = starterConsumables.find(entry => entry.id === trailRationRecipe.outputs[0].itemId);
 const recipe = trailRationRecipe;
-const craftId = 'field:trail-ration:1';
+const ingredientQuantity = recipe.ingredients[0].quantity;
 export const buttonMushroomCrafts = Object.freeze({ recipes: Object.freeze([recipe]), items: Object.freeze([item, ration]) });
 export const trailRationSupply = Object.freeze({ itemId: ration.id, capacity: ENDURANCE_V1.capacity });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
@@ -29,18 +28,19 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
   let known = new Set(), revision = 0, pending = null, craftAttempt = null, inFlight = false, inventory = null;
   let idleMs = 0, walkMs = 0, savedState = null, endurancePreview = null, metabolismIntent = null, eatIntent = null;
 
-  function state(collected, prepared = false) {
-    const count = collected.length;
-    const stock = count ? { [item.id]: count } : {};
-    const capacity = { [item.id]: item.stackMax };
-    if (!prepared) return JSON.stringify({ collected, inventory: { revision: count, stock, capacity } });
-    const crafted = craftPreview({ revision: count, stock, capacity: { ...capacity, [ration.id]: ration.stackMax }, applied: [] },
-      { authority: 'isolated-preview', expectedRevision: count, transactionId: craftId, recipeId: recipe.id,
-        stationRef: recipe.stationRef, elapsedTicks: recipe.durationTicks }, [recipe], [item.id, ration.id]);
-    if (!crafted.ok) return null;
-    const nextStock = Object.fromEntries(Object.entries(crafted.state.stock).filter(([, quantity]) => quantity > 0));
-    return JSON.stringify({ collected, inventory: { revision: crafted.state.revision, stock: nextStock,
-      capacity: crafted.state.capacity }, prepared: true });
+  const craftAttemptId = before => before.prepared ?
+    'field:trail-ration:inventory-' + before.inventory.revision : 'field:trail-ration:1';
+  function inventoryState(revision, mushrooms, meals, prepared) {
+    return { revision, stock: { ...(mushrooms ? { [item.id]: mushrooms } : {}), ...(meals ? { [ration.id]: meals } : {}) },
+      capacity: { [item.id]: item.stackMax, ...(prepared ? { [ration.id]: ration.stackMax } : {}) } };
+  }
+  const initialState = JSON.stringify({ collected: [], inventory: inventoryState(0, 0, 0, false) });
+  function collect(before, site) {
+    const { inventory } = before;
+    const mushrooms = (inventory.stock[item.id] ?? 0) + 1;
+    if (mushrooms > item.stackMax) return null;
+    return JSON.stringify({ ...before, collected: [...before.collected, site.id], inventory:
+      inventoryState(inventory.revision + 1, mushrooms, inventory.stock[ration.id] ?? 0, before.prepared) });
   }
   function identity(site) {
     return { world: scope.worldId, profile: scope.profileId, actor: actorId, attempt: site.id,
@@ -70,31 +70,42 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
     return isCurrent() && terrainRevision === readRevision() && same(pose, readCraftPose());
   }
   function planCraft(request, before) {
-    if (!craftAttempt || before.prepared || !same(request, craftAttempt.request) ||
-        !atCraftPose(craftAttempt.pose, craftAttempt.terrainRevision)) return null;
-    const next = state(before.collected, true);
-    return next ? { claim: 'craft:' + craftId, state: next, outcome: privateHandcraftOutcome(recipe, JSON.parse(next).inventory) } : null;
+    const { inventory } = before;
+    const attempt = craftAttemptId(before);
+    const { pose, terrainRevision } = JSON.parse(request.evidence);
+    if (request.actorId !== actorId || request.attemptId !== attempt || request.sourceRevision !== String(inventory.revision) ||
+        !Array.isArray(pose) || pose.length !== 3 || !pose.every(Number.isFinite) ||
+        !Number.isSafeInteger(terrainRevision) || terrainRevision < 0 || request.evidence !== craftEvidence(pose, terrainRevision)) return null;
+    const crafted = craftPreview({ ...inventory, capacity: { ...inventory.capacity, [ration.id]: ration.stackMax }, applied: [] },
+      { authority: 'isolated-preview', expectedRevision: inventory.revision, transactionId: attempt, recipeId: recipe.id,
+        stationRef: recipe.stationRef, elapsedTicks: recipe.durationTicks }, [recipe], [item.id, ration.id]);
+    if (!crafted.ok) return null;
+    const next = inventoryState(crafted.state.revision, crafted.state.stock[item.id], crafted.state.stock[ration.id], true);
+    return { claim: 'craft:' + attempt, state: JSON.stringify({ ...before, inventory: next, prepared: true }),
+      outcome: privateHandcraftOutcome(recipe, next) };
   }
 
   const beginActivity = () => createHarvestActivity({ observe: observation, submit: request => { pending = request; } });
   let activity = beginActivity();
   const owner = await openGameplayTransactions({ indexedDB, scope, readContext: () => ({
     ...scope, actorId, mode: 'survival', writable: isCurrent(), active: isCurrent(),
-  }), canInitialize: isCurrent, initialState: state([]),
+  }), canInitialize: isCurrent, initialState,
   validateState(raw) {
-    const { collected, prepared, survival, rationConsumed } = JSON.parse(raw);
+    const { collected, inventory, survival } = JSON.parse(raw);
     if (!Array.isArray(collected) || collected.length > sites.length || new Set(collected).size !== collected.length ||
         !collected.every(id => byId.has(id))) return false;
-    const base = JSON.parse(state(collected, prepared === true));
-    if (!base) return false;
+    const mushrooms = inventory?.stock?.[item.id] ?? 0, meals = inventory?.stock?.[ration.id] ?? 0;
+    const crafted = (collected.length - mushrooms) / ingredientQuantity, consumed = crafted - meals;
+    if (![mushrooms, meals, crafted, consumed].every(value => Number.isSafeInteger(value) && value >= 0) ||
+        mushrooms > item.stackMax || meals > ration.stackMax) return false;
+    const base = { collected, inventory: inventoryState(collected.length + crafted + consumed, mushrooms, meals, crafted > 0) };
+    if (crafted) base.prepared = true;
     if (survival) {
-      if (!prepared || !endurance.valid(survival)) return false;
+      if (!crafted || !endurance.valid(survival)) return false;
       base.survival = survival;
     }
-    if (rationConsumed) {
-      if (!survival || base.inventory.stock[ration.id] !== 1) return false;
-      delete base.inventory.stock[ration.id];
-      base.inventory.revision++;
+    if (consumed) {
+      if (!survival) return false;
       base.rationConsumed = true;
     }
     return raw === JSON.stringify(base);
@@ -106,13 +117,17 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
       return eatIntent && same(request, eatIntent.request) && atCraftPose(eatIntent.pose, eatIntent.terrainRevision) ?
         endurance.consume(request, raw) : null;
     const before = JSON.parse(raw);
-    if (request.source === recipe.id) return planCraft(request, before);
+    if (request.source === recipe.id) {
+      return craftAttempt && same(request, craftAttempt.request) && atCraftPose(craftAttempt.pose, craftAttempt.terrainRevision) ?
+        planCraft(request, before) : null;
+    }
     const site = byId.get(request.attemptId);
     const { collected } = before;
-    if (!pending || !site || before.prepared || collected.includes(site.id) || request.source !== source ||
+    if (!pending || !site || collected.includes(site.id) || request.source !== source ||
         request.sourceRevision !== String(pending.expectedRevision) || request.evidence !== evidence(site, pending.expectedRevision) ||
         !same(pending, JSON.parse(request.evidence)) || observation(pending)?.revision !== pending.expectedRevision) return null;
-    return { claim: site.id, state: state([...collected, site.id]), outcome: outcome(site) };
+    const next = collect(before, site);
+    return next ? { claim: site.id, state: next, outcome: outcome(site) } : null;
   } });
 
   async function refresh() {
@@ -120,7 +135,7 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
     if (!snapshot.ok) return false;
     const saved = JSON.parse(snapshot.raw);
     const ids = [];
-    let prepared = false, replayedState = state([]);
+    let replayedState = initialState;
     for (const row of saved.receipts) {
       const q = row.request;
       if (q.source === fieldMetabolismSource || q.source === ration.id) {
@@ -130,22 +145,18 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
         continue;
       }
       if (q.source === recipe.id) {
-        const next = state(ids, true);
-        const { pose, terrainRevision } = JSON.parse(q.evidence);
-        if (prepared || !next || q.actorId !== actorId || q.attemptId !== craftId || row.claim !== 'craft:' + craftId ||
-            q.sourceRevision !== String(ids.length) || !Array.isArray(pose) || pose.length !== 3 || !pose.every(Number.isFinite) ||
-            !Number.isSafeInteger(terrainRevision) || terrainRevision < 0 || q.evidence !== craftEvidence(pose, terrainRevision) ||
-            row.outcome !== privateHandcraftOutcome(recipe, JSON.parse(next).inventory)) return false;
-        prepared = true;
-        replayedState = next;
+        const plan = planCraft(q, JSON.parse(replayedState));
+        if (!plan || row.claim !== plan.claim || row.outcome !== plan.outcome) return false;
+        replayedState = plan.state;
         continue;
       }
       const site = byId.get(q.attemptId), epoch = Number(q.sourceRevision);
       if (!site || !Number.isSafeInteger(epoch) || epoch < 0 || String(epoch) !== q.sourceRevision ||
-          prepared || row.claim !== site.id || q.source !== source || q.actorId !== actorId ||
+          ids.includes(site.id) || row.claim !== site.id || q.source !== source || q.actorId !== actorId ||
           q.evidence !== evidence(site, epoch) || row.outcome !== outcome(site)) return false;
       ids.push(site.id);
-      replayedState = state(ids);
+      replayedState = collect(JSON.parse(replayedState), site);
+      if (!replayedState) return false;
     }
     if (replayedState !== saved.state) return false;
     known = new Set(ids);
@@ -236,7 +247,7 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
     async craft(recipeId) {
       const pose = readCraftPose();
       if (recipeId !== recipe.id || !pose || inFlight || activity.snapshot() || !isCurrent() ||
-          (inventory.stock[item.id] ?? 0) < recipe.ingredients[0].quantity) return false;
+          (inventory.stock[item.id] ?? 0) < ingredientQuantity) return false;
       const terrainRevision = readRevision();
       inFlight = true;
       try {
@@ -244,7 +255,7 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
           await new Promise(ready => requestAnimationFrame(ready));
           if (!atCraftPose(pose, terrainRevision)) return false;
         }
-        const request = { actorId, source: recipe.id, attemptId: craftId, expectedRevision: revision,
+        const request = { actorId, source: recipe.id, attemptId: craftAttemptId(savedState), expectedRevision: revision,
           sourceRevision: String(inventory.revision), evidence: craftEvidence(pose, terrainRevision) };
         craftAttempt = { request, pose, terrainRevision };
         return await commitAndRecover(request);
@@ -258,7 +269,7 @@ export async function openButtonMushroomForaging({ indexedDB, world, sites, read
       inFlight = true;
       try {
         if (!await saveMetabolism() || !atCraftPose(pose, terrainRevision)) return false;
-        const request = { actorId, source: ration.id, attemptId: rationConsumptionClaim, expectedRevision: revision,
+        const request = { actorId, source: ration.id, attemptId: endurance.consumptionAttempt(savedState), expectedRevision: revision,
           sourceRevision: String(inventory.revision), evidence: endurance.consumptionEvidence(savedState) };
         eatIntent = { request, pose, terrainRevision };
         return await commitAndRecover(request);

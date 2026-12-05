@@ -11,12 +11,14 @@ test('the signed v43 mushroom sources stream naturally and meet the original sce
   const generator=WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
   const stances=new Map([
     ['-10,8,-21',[-11.5,8,-20.5]], ['29,7,-27',[31.5,7,-26.5]],
+    ['38,8,5',[40.5,8,5.5]], ['19,7,-38',[21.5,7,-37.5]],
     ['21,9,3',[23.5,10,3.5]], ['-37,6,-14',[-34.5,6,-13.5]],
+    ['-42,6,3',[-39.5,6,3.5]], ['-42,8,59',[-39.5,8,59.5]],
   ]);
   for(const seed of [180,-743]){
     const world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
     const sites=buttonMushroomSites({seed,base:world});
-    assert.equal(sites.length,2);
+    assert.equal(sites.length,4);
     for(const site of sites){
       const [x,,z]=site.cell, layout=planEnvironmentalScenery(world,Math.floor(x/16),Math.floor(z/16));
       const plan=layout.find(candidate=>describeCandidateObject(seed,candidate).instanceKey===site.instanceKey);

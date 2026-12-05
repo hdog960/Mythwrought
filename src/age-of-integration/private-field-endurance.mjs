@@ -3,7 +3,6 @@ import { createSurvivalState, ENDURANCE_V1, stepSurvival, validSurvivalState } f
 import { createSurvivalItemPlan } from './survival-consumption.mjs';
 
 export const fieldMetabolismSource = 'survival:active-metabolism';
-export const rationConsumptionClaim = 'field:eat-trail-ration:1';
 export const maxFieldActivityMs = 300000;
 const natural = value => Number.isSafeInteger(value) && value >= 0;
 
@@ -30,6 +29,8 @@ export function createFieldEndurancePlans(scope, actorId, ration) {
     inventoryRevision: state.inventory.revision, activeMs: read(state).lastEndMs ?? 0 });
   const metabolismEvidence = (idleMs, walkMs) => JSON.stringify({ idleMs, walkMs });
   const metabolismAttempt = revision => 'field:metabolism:' + revision;
+  const consumptionAttempt = state => state.rationConsumed ?
+    'field:eat-trail-ration:inventory-' + state.inventory.revision : 'field:eat-trail-ration:1';
   function metabolism(request, raw) {
     const state = JSON.parse(raw), before = read(state);
     const { idleMs, walkMs } = JSON.parse(request.evidence);
@@ -52,16 +53,17 @@ export function createFieldEndurancePlans(scope, actorId, ration) {
     resolveAttempt(request, raw) {
       const state = JSON.parse(raw);
       const inventoryRevision = String(state.inventory.revision);
-      if (!state.prepared || state.rationConsumed || request.attemptId !== rationConsumptionClaim ||
+      const claim = consumptionAttempt(state);
+      if (!state.prepared || request.attemptId !== claim ||
           request.evidence !== consumptionEvidence(state) || request.sourceRevision !== inventoryRevision) return null;
       const descriptor = ration.effect;
-      const action = { ...scope, actorId, sessionId: state.survival.sessionId, attemptId: rationConsumptionClaim,
+      const action = { ...scope, actorId, sessionId: state.survival.sessionId, attemptId: claim,
         sourceId: ration.id, sourceRevision: inventoryRevision, expectedRevision: state.survival.revision };
       const host = { ...action, active: true, visible: true, creative: false, environmentKnown: true,
         cancelled: false, interrupted: false, ownerDecision: 'eligible', replayStatus: 'unused',
         activeMs: state.survival.lastEndMs, cooldownMs: 0, lastCommitActiveMs: null,
         descriptorRevision: descriptor.revision, availableUnits: state.inventory.stock[ration.id] };
-      return { generation: scope.generation, inventoryRevision, claim: rationConsumptionClaim, action, host, descriptor };
+      return { generation: scope.generation, inventoryRevision, claim, action, host, descriptor };
     },
     applyItemConsumption(raw, { itemId, nextSurvival }) {
       const state = JSON.parse(raw), inventory = state.inventory;
@@ -73,6 +75,6 @@ export function createFieldEndurancePlans(scope, actorId, ration) {
     },
   });
 
-  return { read, metabolism, consume, consumptionEvidence, metabolismEvidence, metabolismAttempt,
+  return { read, metabolism, consume, consumptionAttempt, consumptionEvidence, metabolismEvidence, metabolismAttempt,
     valid(survival) { return validSurvivalState(survival) && survival.sessionId === initial.sessionId; } };
 }

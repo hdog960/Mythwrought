@@ -284,7 +284,8 @@ const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-or
 const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave');
 const trailRationHandcraft = process.argv.includes('--trail-ration-handcraft');
 const trailRationConsumption = process.argv.includes('--trail-ration-consumption');
-const buttonMushroomForage = process.argv.includes('--button-mushroom-forage') || trailRationHandcraft || trailRationConsumption;
+const trailRationRepeat = process.argv.includes('--trail-ration-repeat');
+const buttonMushroomForage = process.argv.includes('--button-mushroom-forage') || trailRationHandcraft || trailRationConsumption || trailRationRepeat;
 const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway') || aetherwildsConclave;
 const aetherwildsRelic = aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
   process.argv.includes('--aetherwilds-relic');
@@ -479,7 +480,8 @@ const portableProfile = forgottenDepthsSecondWorld ? null :
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
 const gatheredMushrooms = trailRationHandcraft ? JSON.parse(await readPortable('button-mushroom-forage-browser.json')) : null;
-const craftedRation = trailRationConsumption ? JSON.parse(await readPortable('trail-ration-handcraft-browser.json')) : null;
+const craftedRation = trailRationConsumption || trailRationRepeat ? JSON.parse(await readPortable('trail-ration-handcraft-browser.json')) : null;
+const consumedRation = trailRationRepeat ? JSON.parse(await readPortable('trail-ration-consumption-browser.json')) : null;
 const verifiedFirstDescent = caveSurveyorUnlock ? JSON.parse(await readPortable('first-descent-v41-browser.json')) : null;
 const verifiedCaveSurveyor = caveSurveyorWalk ? JSON.parse(await readPortable(caveSurveyorRepeat ?
   'cave-surveyor-walk-browser.json' : 'cave-surveyor-unlock-browser.json')) : null;
@@ -501,6 +503,10 @@ const fieldScope = JSON.stringify(['world:' + basinSeed, activeGenerator, button
 const fieldCraftPredecessor = craftedRation ? JSON.parse(craftedRation.raw) : gatheredMushrooms ? { version: 1, scope: fieldScope, revision: 2,
   state: JSON.stringify({ collected: gatheredMushrooms.receipts.map(row => row.claim), inventory: gatheredMushrooms.inventory }),
   receipts: gatheredMushrooms.receipts } : null;
+const fieldMealPredecessor = consumedRation ? { ...fieldCraftPredecessor, revision: consumedRation.meal.revision,
+  state: JSON.stringify({ ...JSON.parse(fieldCraftPredecessor.state), inventory: consumedRation.inventory,
+    survival: consumedRation.survival, rationConsumed: true }),
+  receipts: [...fieldCraftPredecessor.receipts, consumedRation.active, consumedRation.meal] } : null;
 const signedRosebellFixture = aetherwildsSignedRosebell ?
   JSON.parse(await readPortable('aetherwilds-second-signed-gateway-browser.json')) : null;
 const crossingFixture = signedRosebellFixture ? { ...signedRosebellFixture, worldBytes: signedRosebellFixture.surfaceBytes } :
@@ -763,7 +769,7 @@ try {
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
-  const predecessor = crossingFixture?.canonical ?? fieldCraftPredecessor ?? firstDescentPredecessor;
+  const predecessor = crossingFixture?.canonical ?? fieldMealPredecessor ?? fieldCraftPredecessor ?? firstDescentPredecessor;
   if (predecessor) await page.evaluate(async ({ scope, prefix, canonical }) => {
     const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
     const { mount } = await new Promise((resolve, reject) => {
@@ -6340,7 +6346,65 @@ try {
       await advanced.locator(':scope > summary').tap();
       await inventoryPanel.waitFor();
     };
-    if (trailRationConsumption) {
+    if (trailRationRepeat) {
+      const further = [
+        { stance: [40, 8, 5], look: [38.5, 8.2045, 5.5], key: 'nb1:scene48%3Abutton-mushroom:180:38,8,5:1' },
+        { stance: [21, 7, -38], look: [19.5, 7.2045, -37.5], key: 'nb1:scene48%3Abutton-mushroom:180:19,7,-38:1' },
+      ];
+      startPhase('recover the previous original meal and gather two more native mushrooms');
+      await aimSpecimen(specimens[0], false);
+      assert.equal(await readRaw(), JSON.stringify(fieldMealPredecessor));
+      for (const [index, specimen] of further.entries()) {
+        await aimSpecimen(specimen, true);
+        await page.locator('#dig').tap();
+        await regionalFeedback('Button Mushroom collected · ' + (index + 3));
+        await aimSpecimen(specimen, false);
+      }
+      const gathered = JSON.parse(await readRaw());
+      assert.equal(gathered.revision, 7);
+      assert.deepEqual(JSON.parse(gathered.state).inventory.stock, { [buttonMushroomItem]: 2 });
+      assert.deepEqual(gathered.receipts.slice(0, 5), fieldMealPredecessor.receipts);
+      await openInventory();
+      const craft = inventoryPanel.getByRole('button', { name: 'Craft Trail Ration' });
+      await craft.tap();
+      await inventoryPanel.getByText('Crafted Trail Ration.', { exact: true }).waitFor();
+      await inventoryPanel.getByText('1 × Trail Ration', { exact: true }).waitFor();
+      assert.equal(await craft.isEnabled(), false);
+      const prepared = JSON.parse(await readRaw());
+      assert.equal(prepared.revision, 8);
+      assert.equal(prepared.receipts.at(-1).request.attemptId, 'field:trail-ration:inventory-6');
+
+      startPhase('eat the second original ration and reopen all ten receipts offline');
+      const eat = inventoryPanel.getByRole('button', { name: 'Eat Trail Ration' });
+      await eat.tap();
+      await inventoryPanel.getByText('Ate Trail Ration.', { exact: true }).waitFor();
+      assert.equal(await eat.isVisible(), false);
+      const raw = await readRaw(), aggregate = JSON.parse(raw), { inventory, survival } = JSON.parse(aggregate.state);
+      assert.equal(aggregate.revision, 10);
+      assert.equal(inventory.revision, 8);
+      assert.deepEqual(inventory.stock, {});
+      assert.deepEqual(aggregate.receipts.slice(0, 8), prepared.receipts);
+      const [active, meal] = aggregate.receipts.slice(8);
+      const expenditure = JSON.parse(active.outcome);
+      assert.equal(meal.claim, 'field:eat-trail-ration:inventory-7');
+      assert.deepEqual(JSON.parse(meal.outcome).delta, { food: 100000 - expenditure.food, water: 0 });
+      assert.ok(expenditure.food < 100000 && expenditure.water < consumedRation.survival.water);
+      assert.equal(survival.food, 100000);
+      assert.equal(survival.water, expenditure.water);
+      await page.locator('#closeHelp').tap();
+      await reload(basinSeed, activeGenerator);
+      for (const specimen of [...specimens, ...further]) await aimSpecimen(specimen, false);
+      await openInventory();
+      assert.equal(await readRaw(), raw);
+      assert.equal(await craft.isEnabled(), false);
+      assert.equal(await eat.isVisible(), false);
+      assert.deepEqual(await sceneryBytes(), earlierScenery);
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+        generator: activeGenerator, seed: basinSeed, further, inventory, survival, receipts: aggregate.receipts,
+        exactColdRecovery: true, originalReceiptsPreserved: true, allFourDepleted: true, unmodifiedWorldAndLegacyScenery: true }, null, 2));
+    } else if (trailRationConsumption) {
       startPhase('walk on native terrain with the exact original crafted ration');
       await aimSpecimen(specimens[0], false);
       assert.equal(await readRaw(), craftedRation.raw);
