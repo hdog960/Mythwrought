@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c0dcaf0db18569f1ac1fe48e866be81ef91cd932",
+  "head": "ffd4f9b17438edec669f925f694825696710f544",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 six original Golden Savannah special structures",
+  "phase": "Alpha 1.0 MW05 localized architecture 18 and 19 surface buildings",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted all three original Skull ruin variants and all three original Raider camp variants at distinct protected Golden Savannah sites. The original authored structures and supported approaches added 20,338 cells from original air, preserving natural occupied voxels. The regular controller traversed both entrances and the complete interior of each site in both directions.",
-  "blocker": "No blocker for the next site integration. The physical iPhone and exact creator release acceptance remain separate production gates.",
-  "remaining": "Complete more of the original surface and aerial architecture catalog and specialized actors and gameplay. The natural read-only survey now covers the 35 remaining surface profiles from the original architecture 18 and 19 groups. Those profiles still need live placement.",
-  "next": "Connect the 35 remaining original architecture 18 and 19 surface buildings at their new surveyed sites. Use bounded localized geometry residency and qualify physical access and unchanged natural terrain.",
+  "done": "Connected the 35 remaining original architecture 18 and 19 surface buildings at their separately surveyed Aetherwilds sites. The fixed terrain directory retains at most four newly mounted civic geometry layers. The original exact structures, foundations, inner paths, services' physical fixtures and regional identities are preserved.",
+  "blocker": "No blocker for continuing content integration. The physical iPhone and creator release decision remain production gates.",
+  "remaining": "Complete more of the original architecture and natural gameplay. Most newly placed workplace fixtures still require their original authorized services. Stock-world and mobile qualification remain open.",
+  "next": "Connect the other original surface groups from architecture 20 and 21 using the same bounded placement directory and exact original blueprints. Keep the four-layer geometry cap and empty-space admission.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native confirmed 19,462 exact authored cells and 876 approach or support additions, 221 physical controller stations in each direction across six interiors, and 716,688 bytes for the largest sampled owner. Every newly staged coordinate was originally air.",
-    "Installed Chromium verified 650 cache hashes, walked uphill from natural terrain into original Skull ruin variant two and Raider camp variant zero, and cold reopened inside the camp at revision 177. The existing receipt chain and main-world save remained exact.",
-    "Sixteen focused updater and cache checks passed. Read-only preflight surveyed 35 distinct candidate buildings with 64,091 authored cells, 68,862 total planned additions, and disjoint geometry bounds. No placement credit is assigned to those candidates yet."
+    "Native verified 64,091 original authored voxels and 68,862 total air-only additions across all 35 sites. The stock controller moved through 1,128 stations in each direction. Geometry occupancy stayed at four layers and a cold reopen rebuilt a byte-identical 251,424-byte sampled mesh.",
+    "Installed Chromium verified 651 public assets, walked to the original Mycelial drill hall and Facet record house from their natural approaches, and cold reopened in the record house at revision 178. The previous receipts and main-world save stayed exact.",
+    "Sixteen targeted updater and atomic cache checks passed. The native audit is committed and reproducible without regional test startup.",
+    "Read-only preflight issued 39 later architecture sites and confirmed all 78,312 planned coordinates start as air and are independently reserved."
   ],
   "files": [
+    "src/world-ascension/aetherwilds-civic-sites.mjs",
     "src/world-ascension/aetherwilds-workplaces.mjs",
+    "src/world-ascension/aetherwilds-arrival.mjs",
+    "tests/aetherwilds-civic-buildings-native.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-savannah-special-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-savannah-special-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-civic-building-survey.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-civic-buildings-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-civic-buildings-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-later-civic-building-survey.json"
   ],
   "recovery": [
-    "Use 20261204-aw-savannah-landmarks-rc1, stage 20261204-v159, v43 seed 19. Manifest SHA-256 5f2293e058cf95dc3c42c84b5ef74c31fb1e42c300549e32a6e91acc3e354179.",
-    "Run tests/world-ascension-sands-offline-browser.mjs --aetherwilds-savannah-landmarks with Chromium and Playwright. Starts from canonical revision 176.",
-    "Keep the original architecture pin 8540637a96455919916bc54a32531982a2790ffb, the existing terrain and GPU limits, and the stock New World and Home Screen production path."
+    "Use 20261204-aw-civic-buildings-rc1, stage 20261204-v160, v43 seed 19. Manifest SHA-256 12c26cf197f4fb1ae3f9ddd700cd5a49ecc9d480b4408c18375cc81193f41abe.",
+    "Run node tests/aetherwilds-civic-buildings-native.mjs and the installed tests/world-ascension-sands-offline-browser.mjs --aetherwilds-civic-buildings.",
+    "Preserve the fixed natural placement scope, original source pin 8540637a96455919916bc54a32531982a2790ffb, and the approved production path."
   ]
 }
