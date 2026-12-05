@@ -212,6 +212,12 @@ assert.ok(!westernSnowStreetsPath || signedSnowBarn, 'The western Snow streets r
 const westernSnowStreets = westernSnowStreetsPath ? JSON.parse(await readFile(westernSnowStreetsPath, 'utf8')) : null;
 const westernSnowStreetProof = westernSnowStreets ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-western-streets-native.json'), 'utf8')) : null;
+const signedSnowStablePath = process.argv.find(arg => arg.startsWith('--signed-snow-stable='))?.slice('--signed-snow-stable='.length);
+assert.ok(!signedSnowStablePath || westernSnowStreets, 'The Frostbarrow stable requires the paved western district.');
+const signedSnowStable = signedSnowStablePath ? JSON.parse(await readFile(signedSnowStablePath, 'utf8')) : null;
+const signedSnowStableEvidence = signedSnowStable ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-stable-native.json'), 'utf8')) : null;
+const stableStreet = signedSnowStableEvidence?.paving;
 const signedSnowOwnerEdits = process.argv.includes('--signed-snow-owner-edits');
 const signedSnowLibrarian = process.argv.includes('--signed-snow-librarian');
 assert.ok(!signedSnowLibrarian || signedSnowLibrary && !signedSnowBarn,
@@ -219,8 +225,10 @@ assert.ok(!signedSnowLibrarian || signedSnowLibrary && !signedSnowBarn,
 const signedSnowInnkeeper = process.argv.includes('--signed-snow-innkeeper');
 assert.ok(!signedSnowInnkeeper || signedSnowInn && !signedSnowLibrary,
   'The targeted innkeeper replay uses the signed Meltglass inn without later building placements.');
-const focusedSnowBuilding = signedSnowInnkeeper ? signedSnowInnEvidence : signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
-const allSignedSnowStreets = [...(signedSnowStreetProof?.streets ?? []), ...(westernSnowStreetProof?.streets ?? [])];
+const focusedSnowBuilding = signedSnowInnkeeper ? signedSnowInnEvidence :
+  signedSnowStableEvidence ?? signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
+const allSignedSnowStreets = [...(signedSnowStreetProof?.streets ?? []), ...(westernSnowStreetProof?.streets ?? []),
+  ...(stableStreet ? [stableStreet] : [])];
 const signedSnowStages = [
   { record: signedSnowTavern?.record, extension: 'snow-signed-tavern', building: signedSnowTavernEvidence },
   { record: signedSnowInn?.record, extension: 'snow-signed-inn', building: signedSnowInnEvidence },
@@ -232,6 +240,8 @@ const signedSnowStages = [
   ...(westernSnowStreetProof?.streets.map(({ extension, stageSha256 }, index) => ({
     record: westernSnowStreets.records[index], extension, stageSha256,
   })) ?? []),
+  { record: signedSnowStable?.record, extension: 'snow-signed-stable', building: signedSnowStableEvidence },
+  { record: signedSnowStable?.street, extension: stableStreet?.extension, stageSha256: stableStreet?.stageSha256 },
 ].filter(({ record }) => record);
 const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity || surveyedSnowInstitutions;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
@@ -271,7 +281,7 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
 assert.ok(!surveyedProtectedOasis || placementIdentities, 'The protected oasis requires typed placement identities.');
-assert.ok(!signedSnowOwnerEdits || westernSnowStreets && placementIdentities,
+assert.ok(!signedSnowOwnerEdits || westernSnowStreets && !signedSnowStable && placementIdentities,
   'Signed Snow owner edits require the full typed western district.');
 const schoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
 assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
@@ -3603,7 +3613,8 @@ try {
       window.__mythwroughtTest.block(...at) === id), signedSnowLibraryEvidence.materials.fixtures));
     const step = focusedSnowBuilding ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
       surveyedSnowInstitutions ? 45000 : 20000);
-    const streetChecks = signedSnowOwnerEdits ? [] : focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
+    const streetChecks = signedSnowOwnerEdits ? [] : stableStreet ? [stableStreet] :
+      focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
     const branchSteps = [];
     for (const { extension, count, sample } of streetChecks) {
       const at = ([x, feet, z]) => [x, feet - 1, z];
@@ -3697,7 +3708,7 @@ try {
           ward: wardProof, ...(workplaceProof ? { [signedSnowLibrarian ? 'librarian' : 'innkeeper']: workplaceProof } : {}),
           ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
           ...(branchSteps.length ? { branchSteps } : {}),
-          ...(signedSnowOwnerEdits ? {} : signedSnowBarn ? { openBarnPortalCrossed: true } :
+          ...(signedSnowOwnerEdits ? {} : signedSnowStable ? { openStablePortalCrossed: true } : signedSnowBarn ? { openBarnPortalCrossed: true } :
             signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :
           { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
