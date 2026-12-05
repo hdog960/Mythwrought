@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8ea311055a2a17f4bda5671526f0cf5c4cda0ce6",
+  "head": "e4d44edd06ead77b7f8d4146fba65118095d0822",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Snow two-building closed game",
+  "phase": "CIV Snow street and mixed native road owner",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium recovered the original v312 Frostmug Hearth after the Rimepine Shelter receipt. The stock controller entered both original doors and preserved six original approach fill blocks. Stock Save and cold reopen retained 324 roof blocks and 19 fixtures with zero WebGL errors. Receipt revisions one and two replayed exactly after closing the game.",
-  "blocker": "Physical iPhone and creator release gates remain open. The next engineering step has a verified native road candidate.",
-  "remaining": "Qualify the original cobble connection over the verified 129-position Snow path. Keep production catalog work and all original Alpha gates in queue.",
-  "next": "Wire the exact Snow paved successor through the common native road placement owner while verifying the unchanged Pack 3 roof primary and backup. Confirm the existing roofless road witnesses stay byte-exact.",
+  "done": "The original Frostmug route now places 127 authored limestone cobbles while preserving both natural endpoints, both original door approaches, all 324 roof cells and exact previous-good roof bytes. Native Physics traverses all 129 street positions both ways. The scoped road owner refuses a missing roof before and during its lease and repairs an interrupted primary. v313 has 767 source-verified assets.",
+  "blocker": "Physical iPhone qualification and creator release gates remain open. No blocker for the closed road fixture.",
+  "remaining": "Closed Chromium road receipt, stock movement and cold-save evidence. Continue original Alpha workstreams and the open production gates.",
+  "next": "Mount the exact Snow v313 road after the cottage and tavern receipts in the existing closed Chromium harness. Check all 127 native cobbles, original support and roof bytes, real movement, and exact cold receipt retry.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium stock walk at both original doors, interrupted extension recovery, stock Save, cold physical owners and both receipt retries",
-    "Read-only Snow successor survey found 127 original cobbles and a 129-position native walk in both directions"
+    "Original Snow 129-position paved route both directions and injected roof/primary fault cases in native lease",
+    "Roofless Duneflute road stays exact format 2 with SHA e92d90ba6a673ad03d3da06e08b0a16805bc4952834b70baa45d1abe00d72e27",
+    "767-asset manifest check and git diff --check"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v312-snow-tavern-browser.json"
+    "src/civilization/road-placement.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "tools/civilization/audit-snow-cottage-roof.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v313-snow-village-road-native.json"
   ],
   "recovery": [
-    "Use audit-snow-cottage-roof.mjs with --cottage-stage=PATH and --tavern-stage=PATH, then tests/civ-closed-game-browser.mjs --snow-tavern=PATH",
-    "Local bundle /tmp/mythwrought-v312-snow-tavern.stage.json"
+    "Regenerate using audit-snow-cottage-roof.mjs PINNED_BUILDER --cottage-stage=PATH --tavern-stage=PATH --road-stage=PATH",
+    "Road raw stage SHA-256 20e720dca047a18bb97a4cd77b19d9ba3ab718107d0bc18342aa0043e58103b9",
+    "Local bundle /tmp/mythwrought-v313-snow-road.stage.json"
   ]
 }
