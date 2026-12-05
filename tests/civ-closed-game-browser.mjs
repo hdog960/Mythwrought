@@ -58,6 +58,11 @@ const rimeglassEvidence = rimeglass ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v329-rimeglass-district-native.json'), 'utf8')) : null;
 const rimeglassVisuals = process.argv.find(arg => arg.startsWith('--rimeglass-visuals='))?.slice('--rimeglass-visuals='.length);
 assert.ok(rimeglassVisuals === undefined || rimeglass && rimeglassVisuals, 'Rimeglass capture requires its stage and an output directory');
+const snowDistrictStreetsPath = process.argv.find(arg => arg.startsWith('--snow-district-streets='))?.slice('--snow-district-streets='.length);
+assert.ok(!snowDistrictStreetsPath || rimeglass, 'The snow street extensions require the authenticated manor district');
+const snowDistrictStreets = snowDistrictStreetsPath ? JSON.parse(await readFile(snowDistrictStreetsPath, 'utf8')) : null;
+const snowDistrictStreetProof = snowDistrictStreets ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v329-snow-district-streets-native.json'), 'utf8')) : null;
 const duneflutePath = process.argv.find(arg => arg.startsWith('--duneflute-town='))?.slice('--duneflute-town='.length);
 const dunefluteTown = duneflutePath ? JSON.parse(await readFile(duneflutePath, 'utf8')) : null;
 const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root,
@@ -1594,7 +1599,7 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    const finalSnowStage = rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
+    const finalSnowStage = snowDistrictStreets?.records.at(-1) ?? rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
     if (snowFocused || finalSnowStage && record !== finalSnowStage || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
@@ -1617,6 +1622,9 @@ try {
     { name: 'road', record: snowHouseRoad, digest: snowHouseRoadEvidence?.stageSha256 },
     { name: 'hospital', record: avalancheHospital?.record, digest: avalancheHospitalEvidence?.replay.stage.sha256 },
     { name: 'rimeglass', record: rimeglass?.record, digest: rimeglassEvidence?.replay.stage.sha256 },
+    ...(snowDistrictStreetProof?.streets.map(({ extension, stageSha256 }, index) => ({
+      name: extension, record: snowDistrictStreets.records[index], digest: stageSha256,
+    })) ?? []),
   ].filter(stage => stage.record);
   const snowDistrictReceipts = { primary: primaryReceipt };
   const retrySnowDistrict = [() => setup.evaluate(() => window.fixture.commitPrimary())];
@@ -3772,7 +3780,7 @@ try {
       originalDirtPlanters: woodlandEvidence.originalPlanters.length, exactStockSaveAndColdReopen: true,
       receiptRevisions: woodlandReceipts.map(receipt => receipt.revision), exactReceiptRetries: true }, null, 2));
   } else if (rimeglass) {
-    const { stage } = openVillagePlacementStage(rimeglass.record, identity);
+    const { stage } = openVillagePlacementStage(snowDistrictStreets?.records.at(-1) ?? rimeglass.record, identity);
     const { id, proposedVersion, origin, turns, stockEntrance, fixtures, link } = rimeglassEvidence;
     const placement = stage.plots.at(-1);
     assert.deepEqual(placement, { canonicalId: id, sourceVersion: proposedVersion, origin, turns });
@@ -3785,6 +3793,15 @@ try {
     const readFittings = page => page.evaluate(cells => cells.map(at => window.__mythwroughtTest.block(...at)),
       [fixtures.mount, fixtures.backing]);
     assert.deepEqual(await readFittings(active), [frostpineEvidence.mount.numericId, BLOCK.WOOD]);
+    const streets = [];
+    if (snowDistrictStreetProof) {
+      const hospitalEntrance = avalancheHospitalEvidence.stockEntrance;
+      await enterService(active, entranceWitness(hospitalEntrance.anchor, hospitalEntrance.from), undefined, { timeout: 45000 });
+      for (const { extension, count, sample } of snowDistrictStreetProof.streets) {
+        streets.push({ extension, count, cobbleStep: await walkRoadStep(active, sample),
+          receiptRevision: snowDistrictReceipts[extension].revision });
+      }
+    }
     await saveThroughMenu(active);
     await active.close();
     const reopened = await openApp();
@@ -3796,7 +3813,8 @@ try {
     await verifySnowDistrictReceipts();
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement, stockEntrance: true,
-      connectedPositions: link.length, nativeMountVerified: true, exactColdWorldAndSixReceipts: true,
+      connectedPositions: link.length, nativeMountVerified: true,
+      ...(streets.length ? { hospitalStockEntrance: true, streets, exactColdWorldAndEightReceipts: true } : { exactColdWorldAndSixReceipts: true }),
       receiptRevision: rimeglassReceipt.revision, ...(capture ? { capture } : {}) }, null, 2));
   } else if (avalancheHospital) {
     const { avalancheHospitalCitizenId, readAvalancheHospitalWorkday } = await import('../src/civilization/avalanche-hospital.mjs');
