@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "887a65c39b7b4f5255001348c05198ae1b807621",
+  "head": "747b2adf2f7fb72fcb56d06e41643595d1336ade",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV8 and CIV12 Cinnabar town exploration through the existing Adventure Journal",
+  "phase": "CIV1-CIV6 bounded fallback across approved settlement building sizes",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v305 adds Explore Cinnabar Town to the closed generated-town game. The original placement receipt binds both locations. Real grounded arrival unlocks the action, and the original market floor supplies the Adventure objective. The existing Journal tracks the observed arcade and then the market. The original Adventure and GI2 owners persist the exact acceptance, discovery and completion receipts. Chromium verifies the original map entries, completed quest bytes and twelve placement identities after cold reload.",
-  "blocker": "Production settlement admissions, physical iPhone acceptance, the one-week playtest and creator production approval remain open.",
-  "remaining": "Extend the existing quest and economic systems to other eligible settlements, finish ordinary generation and Alpha acceptance.",
-  "next": "Prevent one size group from using all bounded survey attempts before a different eligible building size can be tried. Keep the same total limit, weights, exact admitted source requirements and existing generated town geometry.",
+  "done": "v306 keeps the requested plot attempt limit and deterministic first size while reserving an attempt for each later eligible size when possible. A 16-attempt catalog exercise opens 15 preferred small entries and a medium fallback that the former flat truncation could never reach. A one-attempt plan still uses the original first choice. The exact generated desert town retains all twelve original source versions and poses and eleven route lengths in a read-only native rerun. The production catalog still correctly reports zero admissions.",
+  "blocker": "Production approvals, physical iPhone measurements and creator acceptance remain open.",
+  "remaining": "Continue natural placement qualification and ordinary activation with legitimate catalog approvals. Complete the existing regional and Alpha release gates.",
+  "next": "Yield during large settlement road searches so the host stays responsive while examining terrain. Keep exact native movement, existing route bounds and source-edit revocation.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium 156 --surveyed-settlement=TOWN_STAGE --placement-identities --surveyed-cinnabar-quest",
-    "Existing Journal tracking selects the two exact stock Map markers",
-    "16 focused app update and atomic cache tests and 766 exact asset pins"
+    "audit-settlement-catalog-offer.mjs PINNED_BUILDER, original weights and eligible size fallback",
+    "audit-settlement-survey.mjs PINNED_BUILDER SEED19_EAST_STAGE --town-source --natural-layout --batched-search",
+    "Exact prior twelve poses and eleven route lengths reproduced without writing the world",
+    "16 focused app update and cache tests and all 766 candidate manifest assets"
   ],
   "files": [
-    "src/age-of-integration/private-cinnabar-quest.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v305-cinnabar-quest-browser.json"
+    "src/civilization/settlement-catalog-offer.mjs",
+    "src/civilization/settlement-survey.mjs",
+    "tools/civilization/audit-settlement-catalog-offer.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v306-catalog-bounded-sizes.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v306-town-catalog-readonly.json"
   ],
   "recovery": [
-    "v305 20261204-cinnabar-adventure-rc1",
-    "Seed 19 town and market IDs settlement-19-3-4 and cinnabar-market-19-3-4",
-    "Original full bundle sha256 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc and quest generation civ-adventure:settlement-19-3-4"
+    "v306 20261204-settlement-size-fallback-rc1",
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and original seed-19 east-residence stage",
+    "Compare the exact report plotted and linkLengths arrays with v299-paved-desert-town-native.json"
   ]
 }
