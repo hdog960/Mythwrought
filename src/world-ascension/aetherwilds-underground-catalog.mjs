@@ -3,6 +3,7 @@ import { diagnoseFamily28, familyUnderground28 } from '../aetherwilds/undergroun
 import { diagnoseFamily29, familyUnderground29 } from '../aetherwilds/underground-family-twentynine.mjs';
 import { diagnoseFamily30, familyUnderground30 } from '../aetherwilds/underground-family-thirty.mjs';
 import { CHUNK_SIZE } from '../voxel.mjs';
+import { planAetherwildsUndergroundFootprint } from './aetherwilds-underground-footprint.mjs';
 
 const originalPlacers = new Map([
   ['crypt', [diagnoseUnderground25, undergroundOverlay25]],
@@ -62,10 +63,24 @@ const sites = [
   {"kind": "family13b", "id": "aw:architecture13:5:3", "name": "Dune water vault", "anchor": [-541, -59, -2576], "rotation": 0, "bounds": {"L": -558, "R": -524, "F": -2575, "B": -2553, "minY": -60, "maxY": -53}, "changes": 5780},
   {"kind": "family14", "id": "aw:architecture14:5:3", "name": "Bone sanctuary", "anchor": [-477, -45, -2624], "rotation": 3, "bounds": {"L": -476, "R": -446, "F": -2639, "B": -2609, "minY": -46, "maxY": -40}, "changes": 6727},
   {"kind": "family15", "id": "aw:architecture15:5:5", "name": "Buried titan sanctuary", "anchor": [-413, -51, -2624], "rotation": 3, "bounds": {"L": -412, "R": -380, "F": -2642, "B": -2606, "minY": -52, "maxY": -46}, "changes": 8547},
+  {"kind": "family13b", "id": "aw:architecture13:3:3", "name": "Drowned archive", "anchor": [1384, -70, 536], "rotation": 3, "bounds": {"L": 1389, "R": 1425, "F": 522, "B": 550, "minY": -71, "maxY": -65}, "changes": 5135, "approach": 16},
+  {"kind": "family14", "id": "aw:architecture14:3:3", "name": "Shadow ossuary", "anchor": [1384, -63, 472], "rotation": 3, "bounds": {"L": 1389, "R": 1425, "F": 460, "B": 484, "minY": -64, "maxY": -59}, "changes": 3810, "approach": 16},
+  {"kind": "family15", "id": "aw:architecture15:3:5", "name": "Buried veil sanctuary", "anchor": [1328, -56, 464], "rotation": 2, "bounds": {"L": 1313, "R": 1343, "F": 425, "B": 459, "minY": -57, "maxY": -52}, "changes": 5062, "approach": 12},
 ];
 const voxel = (x, y, z) => x + ',' + y + ',' + z;
 const chunk = (x, z) => x + ',' + z;
 const atChunk = (x, z) => chunk(Math.floor(x / CHUNK_SIZE), Math.floor(z / CHUNK_SIZE));
+
+function admittedOverlay(original, site) {
+  if (site.approach !== undefined) {
+    const plan = planAetherwildsUndergroundFootprint(original, site.anchor, site.kind, site.rotation, site.approach);
+    return plan?.room.id === site.id ? plan : null;
+  }
+  const [diagnose, overlay] = originalPlacers.get(site.kind);
+  const { plan } = diagnose(original, ...site.anchor, { experimental: true, kind: site.kind, rotation: site.rotation });
+  if (plan?.roomIds.length !== 1 || plan.roomIds[0] !== site.id) return null;
+  return { bounds: plan.bounds, changes: overlay(original, plan, { experimental: true }).changes };
+}
 
 export function createAetherwildsUndergroundCatalog(original, readPrevious) {
   const byChunk = new Map(), residents = new Map();
@@ -85,11 +100,10 @@ export function createAetherwildsUndergroundCatalog(original, readPrevious) {
     if (cells) {
       residents.delete(site.id);
     } else {
-      const [diagnose, overlay] = originalPlacers.get(site.kind);
-      const { plan } = diagnose(original, ...site.anchor, { experimental: true, kind: site.kind, rotation: site.rotation });
-      if (plan?.roomIds.length !== 1 || plan.roomIds[0] !== site.id || plan.changes !== site.changes ||
+      const plan = admittedOverlay(original, site);
+      if (!plan || plan.changes.length !== site.changes ||
           !Object.keys(site.bounds).every(key => plan.bounds[key] === site.bounds[key])) return null;
-      const { changes } = overlay(original, plan, { experimental: true });
+      const { changes } = plan;
       cells = new Map();
       for (const { x, y, z, old, material } of changes) {
         if (readPrevious(x, y, z) !== old) return null;

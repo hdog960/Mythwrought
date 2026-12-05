@@ -9,6 +9,7 @@ import { diagnoseFamily30, familyUnderground30 } from '../src/aetherwilds/underg
 import { stepPlayer } from '../src/physics.mjs';
 import { collides } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
+import { planAetherwildsUndergroundFootprint } from '../src/world-ascension/aetherwilds-underground-footprint.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
 
 const evidence = name => JSON.parse(readFileSync(new URL(
@@ -16,6 +17,8 @@ const evidence = name => JSON.parse(readFileSync(new URL(
 const { seed, sites, pending } = evidence('underground-catalog-survey');
 const { classifiedUnderground } = evidence('surface-catalog-reconciliation');
 assert.deepEqual([...sites.map(site => site.id), ...pending].sort(), [...classifiedUnderground].sort());
+const { canonical } = evidence('underground-catalog-browser');
+const saved = JSON.parse(canonical.state);
 
 const originalPlacers = new Map([
   ['crypt', [diagnoseUnderground25, undergroundOverlay25]],
@@ -29,7 +32,27 @@ const originalPlacers = new Map([
 ]);
 const raw = createComposedWorld(createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true }),
   { expandedMorphology: true });
-const terrain = createAetherwildsArrival(seed), { world } = terrain;
+function progressedTerrain() {
+  const terrain = createAetherwildsArrival(seed), revision = canonical.revision;
+  terrain.applyHarvest(saved.harvestedFlora);
+  terrain.trial.restoreProgress(saved.windReliquary, revision);
+  terrain.rootMaze.openTrial();
+  if (saved.rootMaze.gallery) terrain.rootMaze.openGallery(saved.rootMaze.memory, revision);
+  if (saved.rootMaze.sanctum) terrain.rootMaze.openSanctum(revision);
+  terrain.sporeTrial.openTrial();
+  if (saved.sporeTrial.gallery) terrain.sporeTrial.openGallery(saved.sporeTrial.relays, revision);
+  if (saved.sporeTrial.sanctum) terrain.sporeTrial.openSanctum(revision);
+  for (const [region, record] of Object.entries(saved.regionalTrials)) {
+    const trial = terrain.regionalTrials.trials[region];
+    trial.openTrial();
+    if (record.gallery) trial.openGallery(record.puzzle, revision);
+    if (record.sanctum) trial.openSanctum(revision);
+  }
+  terrain.regionalCrossings.restore(saved.regionalBranches, revision);
+  terrain.regionalReservoirs.restore(saved.regionalCouncils, revision);
+  return terrain;
+}
+const terrain = progressedTerrain(), { world } = terrain;
 const sourceMaterial = (x, y, z) => terrain.material(terrain.getVisual(x, y, z))?.id ?? 'aw:air';
 
 function traverse(site, from, to) {
@@ -44,14 +67,29 @@ function traverse(site, from, to) {
   assert.fail(JSON.stringify({ id: site.id, from, to, player }));
 }
 
+function reconstruct(site) {
+  if (site.approach !== undefined) {
+    const plan = planAetherwildsUndergroundFootprint(raw, site.anchor, site.kind, site.rotation, site.approach);
+    assert.equal(plan?.room.id, site.id);
+    for (const { x, y, z, material } of plan.room.cells) {
+      let u = x, v = z;
+      for (let turn = 0; turn < site.rotation; turn++) [u, v] = [-v, u];
+      assert.equal(sourceMaterial(plan.center.x + u, plan.center.y + y, plan.center.z + v), material);
+    }
+    return { plan, changes: plan.changes };
+  }
+
+  const [diagnose, overlay] = originalPlacers.get(site.kind);
+  const { plan } = diagnose(raw, ...site.anchor, { experimental: true, kind: site.kind, rotation: site.rotation });
+  assert.equal(plan?.roomIds[0], site.id);
+  return { plan, changes: overlay(raw, plan, { experimental: true }).changes };
+}
+
 assert.equal(terrain.undergroundResidentCount(), 0);
 const indexed = new Set(), results = [];
 let peakResidentChambers = 0;
 for (const site of sites) {
-  const [diagnose, overlay] = originalPlacers.get(site.kind);
-  const { plan } = diagnose(raw, ...site.anchor, { experimental: true, kind: site.kind, rotation: site.rotation });
-  assert.equal(plan?.roomIds[0], site.id);
-  const { changes } = overlay(raw, plan, { experimental: true });
+  const { plan, changes } = reconstruct(site);
   assert.equal(changes.length, site.changes);
   for (const { x, y, z, old, material } of changes) {
     const key = [x, y, z].join(',');
@@ -74,5 +112,6 @@ assert.equal(peakResidentChambers, 4);
 const { x, y, z } = sites[0].route.at(-1);
 const chunk = [Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y)];
 const reopened = terrain.meshChunk(...chunk);
-assert.deepEqual(reopened, createAetherwildsArrival(seed).meshChunk(...chunk));
-console.log(JSON.stringify({ seed, results, pending, peakResidentChambers, reopenedMeshBytes: reopened.byteLength }, null, 2));
+assert.deepEqual(reopened, progressedTerrain().meshChunk(...chunk));
+console.log(JSON.stringify({ seed, startingRevision: canonical.revision, results, pending, peakResidentChambers,
+  reopenedMeshBytes: reopened.byteLength }, null, 2));

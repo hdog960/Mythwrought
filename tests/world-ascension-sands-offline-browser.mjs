@@ -136,6 +136,12 @@ const civicBuildingCases = [
       { name: 'Root cistern', start: [-949, -64, -484], walk: [-Math.PI / 2, 'x', -1, -955.9] },
     ],
   },
+  {
+    flag: '--aetherwilds-complete-underground-catalog', fixture: 'aetherwilds-underground-catalog-browser.json',
+    sites: [
+      { name: 'Drowned archive', start: [1384, -70, 536], walk: [Math.PI / 2, 'x', 1, 1407.2] },
+    ],
+  },
 ];
 const civicBuildingCase = civicBuildingCases.find(scenario => process.argv.includes(scenario.flag));
 const wildlifeHabitatCases = [
