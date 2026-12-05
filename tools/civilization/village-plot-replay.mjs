@@ -8,7 +8,7 @@ import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/wate
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
-import { prepareHearthCityCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
+import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
@@ -16,8 +16,8 @@ import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVilla
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { prepareCityRoadPlacement } from '../../src/civilization/road-placement.mjs';
 import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { prepareHearthCityPlacement, prepareHearthVillagePlacement, surveyHearthCityPlot,
-  surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+import { prepareHearthCityPlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
+  surveyHearthCityPlot, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
 import { openOasisShoreAccess } from '../../src/civilization/oasis-shore-access.mjs';
@@ -958,12 +958,15 @@ async function auditVillageCohortPreflight({ world, cohort, scope, prepared, rec
   };
   const [firstPlot, secondPlot] = cohort.plots;
   const firstBounds = firstPlot.candidate.plan.bounds;
-  const city = cohort.site.classification === 'city';
-  const surveyPlot = city ? surveyHearthCityPlot : surveyHearthVillagePlot;
-  const preparePlot = city ? prepareHearthCityPlacement : prepareHearthVillagePlacement;
-  const prepareCohort = city ? prepareHearthCityCohort : prepareHearthVillageCohort;
+  const preflight = {
+    village: [surveyHearthVillagePlot, prepareHearthVillagePlacement, prepareHearthVillageCohort],
+    town: [surveyHearthTownPlot, prepareHearthTownPlacement, prepareHearthTownCohort],
+    city: [surveyHearthCityPlot, prepareHearthCityPlacement, prepareHearthCityCohort],
+  };
+  const { classification } = cohort.site;
+  const [surveyPlot, preparePlot, prepareCohort] = preflight[classification];
   const { candidate: overlapping } = surveyPlot(world, cohort.site, secondPlot.contract,
-    cohort.planBuildingPlacement, { radius: 48, ...(city ? { centers: [firstBounds.min] } : {}), acceptPlacement({ plan: { bounds } }) {
+    cohort.planBuildingPlacement, { radius: 48, ...(classification !== 'village' ? { centers: [firstBounds.min] } : {}), acceptPlacement({ plan: { bounds } }) {
       return [0, 2].every(axis => bounds.min[axis] < firstBounds.max[axis] && bounds.max[axis] > firstBounds.min[axis]);
     } });
   assert.ok(overlapping, 'Expected two independently valid but overlapping plots on the signed terrain');

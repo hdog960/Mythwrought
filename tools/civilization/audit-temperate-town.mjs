@@ -12,20 +12,24 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replayVillageCohort, replayVillageRoad } from './village-plot-replay.mjs';
+import { auditVillageCohortStage, replayVillageCohort, replayVillageRoad } from './village-plot-replay.mjs';
+import { openVillageGi2ReceiptAudit } from './village-gi2-receipt.mjs';
 import { connectTownService, openTownService } from './town-service-survey.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
+const cohortFlag = flags.find(flag => flag.startsWith('--cohort-preflight='));
+const uni = cohortFlag?.slice('--cohort-preflight='.length);
 const theater = flags.includes('--theater');
 const temple = flags.includes('--temple');
 const current = flags.includes('--current-profile');
 const alpha = flags.includes('--alpha-profile');
-const knownFlags = [stageFlag, '--theater', '--temple', '--current-profile', '--alpha-profile'];
+const knownFlags = [stageFlag, cohortFlag, '--theater', '--temple', '--current-profile', '--alpha-profile'];
 assert.ok(builder && (!stageFlag || stagePath) && (!theater || stagePath) &&
+  (!cohortFlag || (uni && !stagePath && !temple)) &&
   !(current && alpha) && new Set(flags).size === flags.length && flags.every(flag => knownFlags.includes(flag)),
-  'Pass pinned Builder, with --stage=PATH and optional --theater or --temple. Use --current-profile for v39 or --alpha-profile for v43.');
+  'Pass pinned Builder with --stage=PATH and optional --theater or --temple, or --cohort-preflight=UNI. Use --current-profile for v39 or --alpha-profile for v43.');
 const generator = alpha ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
   current ? WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
 const { builderHead, builderTree, inherited } = await openPinnedBuilderSources(builder);
@@ -87,7 +91,13 @@ assert.ok(prepareHearthTownPlacement(() => world, site, second.contract, planBui
 const plots = [initial, added].map(({ candidate }, index) => ({ plan: candidate.plan, approach: candidate.approaches[0],
   overlay: sources[index].overlay }));
 let replay, stageHashes;
-if (stagePath || temple) {
+if (uni) {
+  const cohort = { site, planBuildingPlacement, plots: [initial, added].map(({ candidate }, index) => ({
+    candidate, contract: sources[index].contract,
+  })) };
+  replay = await auditVillageCohortStage({ world, site: site.id, plots, cohort,
+    reviewReceipt: await openVillageGi2ReceiptAudit(uni) });
+} else if (stagePath || temple) {
   const secondLane = added.candidate.approaches[0];
   const roadReserved = (x, z) => reserved(x, z) || covers(added.candidate.plan.bounds, x, z) ||
     secondLane.some(([a, , b]) => x === a && z === b);

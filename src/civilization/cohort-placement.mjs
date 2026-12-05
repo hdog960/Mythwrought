@@ -1,11 +1,16 @@
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { matchesVillagePlacementPlans } from './placement-stage.mjs';
-import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthVillagePlacement } from './village-plot.mjs';
+import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthTownPlacement,
+  prepareHearthVillagePlacement } from './village-plot.mjs';
 
 // Authorize the canonical native placement against the same geometry and
 // collision-source revision that were used for the preflight of every plot.
 export function prepareHearthVillageCohort(options) {
   return prepareHearthCohort(options, 8, prepareHearthVillagePlacement);
+}
+
+export function prepareHearthTownCohort(options) {
+  return prepareHearthCohort(options, 16, prepareHearthTownPlacement);
 }
 
 export function prepareHearthCityCohort(options) {
