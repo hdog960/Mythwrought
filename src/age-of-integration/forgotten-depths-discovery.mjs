@@ -30,8 +30,9 @@ const [objective] = originalDefinition.stages[0];
 const definition = { ...originalDefinition,
   stages: [[{ ...objective, description: 'Discover previously unrecorded rooms' }]],
 };
-const completionClaim = definition.id + ':complete';
-const acceptanceOutcome = JSON.stringify({ kind: 'adventure-quest-accept', questId: definition.id, attempt: 1 });
+const attemptClaim = attempt => definition.id + (attempt === 1 ? '' : ':' + attempt);
+const completionClaim = attempt => attemptClaim(attempt) + ':complete';
+const acceptanceOutcome = attempt => JSON.stringify({ kind: 'adventure-quest-accept', questId: definition.id, attempt });
 const completionOutcome = quest => JSON.stringify({ kind: 'adventure-quest-complete', questId: definition.id,
   attempt: quest.attempt, observedRooms: quest.seen, lastObjectiveRevision: quest.lastRevision });
 
@@ -42,6 +43,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const scope = { worldId: 'world:' + world.seed, profileId: binding.identity.profile, generation: binding.identity.sourceVersion };
   const actorScope = { ...scope, actorId };
   const navigation = compileDiscovery(graph, geometry, furnishing, binding);
+  const maxQuestRuns = Math.floor(graph.rooms.length / objective.target);
   const floors = new Map(graph.rooms.map(room => [room.id, room.floor]));
   const camps = new Map(campSites(geometry, furnishing).map(site => [site.roomId, {
     site, required: [...site.support, ...site.approach, ...site.rest, ...site.roof, ...site.posts],
@@ -68,9 +70,15 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   let projected = null, terminalView = null, busy = false, walkwayTick = 0, activeWalkway = null;
   let lastRoom = null, passage = null, lastRouteSample = -Infinity;
 
-  function beginQuest(revision) {
-    const history = { completed: [], acceptedAfterRevision: revision };
-    return startQuest(definition, actorScope, 1, history, witness => witness === history);
+  function nextQuestAttempt({ quest, dungeon }) {
+    if (graph.rooms.length - dungeon.discovered.length < objective.target) return null;
+    if (!quest) return 1;
+    return quest.status === 'completed' && quest.attempt < maxQuestRuns ? quest.attempt + 1 : null;
+  }
+
+  function beginQuest(revision, attempt) {
+    const history = { completed: attempt === 1 ? [] : [definition.id], acceptedAfterRevision: revision };
+    return startQuest(definition, actorScope, attempt, history, witness => witness === history);
   }
 
   function applyRoomObservation(quest, observation, revision) {
@@ -80,22 +88,21 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   }
 
   function settleCompletion(request, quest) {
-    if (quest?.status !== 'ready' || request.attemptId !== completionClaim || request.expectedRevision < quest.lastRevision)
+    if (quest?.status !== 'ready' || request.attemptId !== completionClaim(quest.attempt) || request.expectedRevision < quest.lastRevision)
       return null;
-    const completed = confirmQuestCompletion(definition, quest, { claim: completionClaim },
+    const completed = confirmQuestCompletion(definition, quest, { claim: request.attemptId },
       (_, settlement) => request.evidence === JSON.stringify(settlement));
     return completed.ok ? completed.run : null;
   }
 
-  function verifiedQuest(quest, receipts) {
-    const accepted = receipts.find(row => row.claim === definition.id);
-    const completed = receipts.find(row => row.claim === completionClaim);
-    if (!quest) return !accepted && !completed;
+  function verifiedQuest(quest, accepted, completed, preceding, receipts) {
     const owns = (request, source) => request?.actorId === actorId && request.source === source &&
       request.sourceRevision === sourceRevision();
-    if (!owns(accepted?.request, acceptSource) || accepted.request.attemptId !== definition.id ||
-        accepted.request.evidence !== definition.id || accepted.outcome !== acceptanceOutcome) return false;
-    let run = beginQuest(accepted.revision);
+    const claim = attemptClaim(quest.attempt);
+    if (!owns(accepted?.request, acceptSource) || accepted.request.attemptId !== claim || accepted.claim !== claim ||
+        accepted.request.evidence !== claim || accepted.outcome !== acceptanceOutcome(quest.attempt) ||
+        (quest.attempt > 1 && (!preceding || preceding.revision >= accepted.revision))) return false;
+    let run = beginQuest(accepted.revision, quest.attempt);
     for (const row of receipts.slice(accepted.revision)) {
       if (run.status !== 'active') break;
       if (row.request.source !== roomSource) continue;
@@ -109,10 +116,20 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       run = advanced.run;
     }
     if (completed) {
-      if (!owns(completed.request, completeSource) || completed.outcome !== completionOutcome(run)) return false;
+      if (!owns(completed.request, completeSource) || completed.claim !== completionClaim(quest.attempt) ||
+          completed.outcome !== completionOutcome(run)) return false;
       run = settleCompletion(completed.request, run);
     }
     return JSON.stringify(run) === JSON.stringify(quest);
+  }
+
+  function verifiedQuests({ quest, priorQuests }, receipts) {
+    const runs = quest ? [...priorQuests, quest] : [];
+    const acceptances = receipts.filter(row => row.request.source === acceptSource);
+    const completions = receipts.filter(row => row.request.source === completeSource);
+    if (acceptances.length !== runs.length || completions.length !== priorQuests.length + Number(quest?.status === 'completed'))
+      return false;
+    return runs.every((run, index) => verifiedQuest(run, acceptances[index], completions[index], completions[index - 1], receipts));
   }
 
   function unpack(raw) {
@@ -121,10 +138,10 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       const dungeon = canonical(value);
       if (!keyOwner.validate(dungeon, []) || !puzzleOwner.validate(dungeon, []))
         throw Error('Missing Forgotten Depths owner receipts');
-      return { dungeon, quest: null, collapsedWalkways: [], keyReceipts: [], puzzleProgress: [], secretReceipts: [],
+      return { dungeon, quest: null, priorQuests: [], collapsedWalkways: [], keyReceipts: [], puzzleProgress: [], secretReceipts: [],
         retractedStairs: [], floodRecords: [], platformRecords: [], gravityRecords: [], ambushRecords: [], encounterDefeats: 0 };
     }
-    const { quest = null, collapsedWalkways = [], keyReceipts = [], puzzleProgress = [], secretReceipts = [],
+    const { quest = null, priorQuests = [], collapsedWalkways = [], keyReceipts = [], puzzleProgress = [], secretReceipts = [],
       retractedStairs = [], floodRecords = [], platformRecords = [], gravityRecords = [], ambushRecords = [],
       encounterDefeats = 0, inventory, equipment } = value;
     const dungeon = canonical(value.dungeon);
@@ -134,29 +151,34 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
         !gravity.validate(dungeon, gravityRecords) || !ambushes.validate(dungeon, ambushRecords) ||
         !Number.isSafeInteger(encounterDefeats) || encounterDefeats < 0)
       throw Error('Invalid Forgotten Depths owner receipts');
-    if (quest) {
-      validateQuestRun(definition, quest);
-      if (!['active', 'ready', 'completed'].includes(quest.status) || quest.attempt !== 1 ||
-          !Object.keys(actorScope).every(key => quest.scope[key] === actorScope[key]) ||
-          quest.counts[objective.id] !== quest.seen.length ||
-          !quest.seen.every(claim => claim.startsWith(claimPrefix) &&
+    if (!Array.isArray(priorQuests) || priorQuests.length + Number(Boolean(quest)) > maxQuestRuns || (!quest && priorQuests.length))
+      throw Error('Invalid Forgotten Passages history');
+    const runs = quest ? [...priorQuests, quest] : [];
+    for (const [index, run] of runs.entries()) {
+      validateQuestRun(definition, run);
+      if (!['active', 'ready', 'completed'].includes(run.status) || run.attempt !== index + 1 ||
+          (index < priorQuests.length && run.status !== 'completed') ||
+          !Object.keys(actorScope).every(key => run.scope[key] === actorScope[key]) ||
+          run.counts[objective.id] !== run.seen.length ||
+          !run.seen.every(claim => claim.startsWith(claimPrefix) &&
             dungeon.discovered.includes(claim.slice(claimPrefix.length)))) throw Error('Invalid Forgotten Passages state');
     }
     if (!Array.isArray(collapsedWalkways) || new Set(collapsedWalkways).size !== collapsedWalkways.length ||
         collapsedWalkways.some((id, index) => !walkwayById.has(id) ||
           !dungeon.discovered.includes(walkwayById.get(id).roomId) ||
           (index > 0 && collapsedWalkways[index - 1] >= id))) throw Error('Invalid Forgotten Depths walkway state');
-    return { dungeon, quest, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts, retractedStairs, floodRecords,
+    return { dungeon, quest, priorQuests, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts, retractedStairs, floodRecords,
       platformRecords, gravityRecords, ambushRecords, encounterDefeats, inventory, equipment };
   }
 
   // Keep the original on-disk shape until the player adds quest or trap state.
-  function pack({ dungeon, quest, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts,
+  function pack({ dungeon, quest, priorQuests, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts,
     retractedStairs, floodRecords, platformRecords, gravityRecords, ambushRecords, encounterDefeats, inventory, equipment }) {
     if (!quest && !collapsedWalkways.length && !keyReceipts.length && !puzzleProgress.length && !secretReceipts.length &&
         !retractedStairs.length && !floodRecords.length && !platformRecords.length && !gravityRecords.length &&
         !ambushRecords.length && !encounterDefeats && !inventory && !equipment) return JSON.stringify(dungeon);
-    return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(collapsedWalkways.length ? { collapsedWalkways } : {}),
+    return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(priorQuests.length ? { priorQuests } : {}),
+      ...(collapsedWalkways.length ? { collapsedWalkways } : {}),
       ...(keyReceipts.length ? { keyReceipts } : {}), ...(puzzleProgress.length ? { puzzleProgress } : {}),
       ...(secretReceipts.length ? { secretReceipts } : {}), ...(retractedStairs.length ? { retractedStairs } : {}),
       ...(floodRecords.length ? { floodRecords } : {}), ...(platformRecords.length ? { platformRecords } : {}),
@@ -264,14 +286,15 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     if (request.source === completeSource) {
       if (!canAccept()) return null;
       const quest = settleCompletion(request, current.quest);
-      return quest ? { claim: completionClaim, state: pack({ ...current, quest }), outcome: completionOutcome(quest) } : null;
+      return quest ? { claim: completionClaim(quest.attempt), state: pack({ ...current, quest }), outcome: completionOutcome(quest) } : null;
     }
     if (request.evidence !== request.attemptId) return null;
     if (request.source === acceptSource) {
-      if (current.quest !== null || request.attemptId !== definition.id || !canAccept()) return null;
-      const quest = beginQuest(request.expectedRevision + 1);
-      return { claim: definition.id, state: pack({ ...current, quest }),
-        outcome: acceptanceOutcome };
+      const attempt = nextQuestAttempt(current);
+      if (!attempt || request.attemptId !== attemptClaim(attempt) || !canAccept()) return null;
+      const quest = beginQuest(request.expectedRevision + 1, attempt);
+      const priorQuests = current.quest ? [...current.priorQuests, current.quest] : current.priorQuests;
+      return { claim: attemptClaim(attempt), state: pack({ ...current, quest, priorQuests }), outcome: acceptanceOutcome(attempt) };
     }
     if (request.source === puzzleOwner.source) {
       const result = puzzleOwner.settle(request, current.dungeon, current.puzzleProgress);
@@ -325,7 +348,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   function authenticated(raw) {
     const aggregate = JSON.parse(raw);
     const state = unpack(aggregate.state);
-    const verified = verifiedQuest(state.quest, aggregate.receipts) &&
+    const verified = verifiedQuests(state, aggregate.receipts) &&
       keyOwner.verifiedSnapshot(state.dungeon, state.keyReceipts, aggregate) &&
       puzzleOwner.verifiedSnapshot(state.dungeon, state.puzzleProgress, aggregate) &&
       secretOwner.verifiedSnapshot(state.dungeon, state.secretReceipts, aggregate) &&
@@ -472,9 +495,12 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     trapStatus: traps.status,
     alarmPicture: traps.alarmPicture,
     alarmStatus: traps.alarmStatus,
-    status: () => projected.quest?.status ?? 'available',
-    accept: () => commit(acceptSource, definition.id),
-    complete: () => projected.quest?.status === 'ready' && commit(completeSource, completionClaim,
+    status: () => nextQuestAttempt(projected) ? 'available' : projected.quest?.status ?? 'locked',
+    accept() {
+      const attempt = nextQuestAttempt(projected);
+      return attempt ? commit(acceptSource, attemptClaim(attempt)) : false;
+    },
+    complete: () => projected.quest?.status === 'ready' && commit(completeSource, completionClaim(projected.quest.attempt),
       JSON.stringify(questCompletionPlan(definition, projected.quest))),
     keyInteraction: () => keyOwner.interaction(projected.dungeon, projected.keyReceipts),
     useKeyInteraction: action => commit(action.source, action.id),
@@ -484,8 +510,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     secretInteraction: () => secretOwner.interaction(projected.dungeon),
     revealConcealedGate: action => commit(secretOwner.source, action.id),
     readJournal(filter) {
-      const entries = projected.quest ? [{ definition, run: projected.quest }] : [];
-      return buildAdventureJournal(actorScope, entries, entry => entry === entries[0], filter);
+      const entries = projected.quest ? [...projected.priorQuests, projected.quest].map(run => ({ definition, run })) : [];
+      return buildAdventureJournal(actorScope, entries, entry => entries.includes(entry), filter);
     },
     async recordRoom() {
       if (busy) return false;

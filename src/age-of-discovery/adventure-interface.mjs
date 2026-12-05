@@ -40,6 +40,7 @@ export function mountAdventureJournal(root,{readJournal,onTrack,onClose}={}){
  const item=doc.createElement("article"),title=doc.createElement("h3"),status=doc.createElement("p");
  title.textContent=String(r.title??"Quest");status.textContent=String(r.status??"");
  item.append(title,status);
+ if(r.attempt>1){const attempt=doc.createElement("p");attempt.textContent="Attempt "+r.attempt;item.append(attempt);}
  if(r.description){const description=doc.createElement("p");description.textContent=String(r.description);item.append(description);}
  const objectives=doc.createElement("ul");
  for(const o of (Array.isArray(r.objectives)?r.objectives.slice(0,256):[])){

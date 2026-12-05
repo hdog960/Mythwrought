@@ -71,7 +71,8 @@ const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const alphaPreviewJournal = process.argv.includes('--alpha-preview-journal');
-const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-complete');
+const alphaPreviewRepeat = process.argv.includes('--alpha-preview-passages-repeat');
+const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-complete') || alphaPreviewRepeat;
 const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
@@ -2620,11 +2621,64 @@ try {
         await close();
         assert.equal(await readBytes(), committed);
         assert.deepEqual(await saved(basinSeed), original);
+        let repeat;
+        if (alphaPreviewRepeat) {
+          startPhase('start the second Forgotten Passages attempt after exact first completion recovery');
+          await open();
+          await begin.tap();
+          const second = journal.locator('article').filter({ has: page.getByText('Attempt 2', { exact: true }) });
+          await second.getByText('active', { exact: true }).waitFor();
+          await progress(0);
+          await close();
+          const restarted = JSON.parse(await readBytes());
+          assert.equal(restarted.revision, 9);
+          assert.deepEqual(restarted.receipts.slice(0, 8), record.receipts);
+          assert.equal(restarted.receipts.at(-1).claim, quest.questId + ':2');
+          assert.deepEqual(JSON.parse(restarted.state).priorQuests, [quest]);
+
+          startPhase('discover five further original rooms and keep the first attempt immutable');
+          await page.evaluate(() => window.__mythwroughtTest.teleportCave(475, -121, 94));
+          const again = [
+            [[475, -121, 64], 1], [[505, -121, 64], 2], [[475, -121, 64], 2], [[475, -121, 94], 2],
+            [source.hub, 2], [[475, -121, 154], 3], [[475, -121, 184], 4], [[475, -121, 154], 4],
+            [source.hub, 4], [source.entrance, 4], [[445, -121, 154], 5],
+          ];
+          for (const [point, count] of again) {
+            await walkTo(point);
+            await page.waitForFunction(expected => window.__mythwroughtTest.forgottenDepthsDiscovery()?.quest?.counts[
+              'discovery:objective:forgotten-passages'] === expected, count, { timeout: 25000 });
+          }
+          await open();
+          await second.getByText('ready', { exact: true }).waitFor();
+          await complete.tap();
+          await second.getByText('completed', { exact: true }).waitFor();
+          assert.equal(await complete.count(), 0);
+          await close();
+          const repeatedBytes = await readBytes(), repeated = JSON.parse(repeatedBytes), final = JSON.parse(repeated.state);
+          const added = ['r0.4', 'r0.6', 'r0.5', 'r0.18', 'r0.13'];
+          assert.deepEqual(final.quest.seen, added.map(id => source.id + '/' + source.graph + '/' + id));
+          assert.deepEqual(final.priorQuests, [quest]);
+          assert.equal(final.quest.completionClaim, quest.questId + ':2:complete');
+          assert.deepEqual(repeated.receipts.slice(0, 8), record.receipts);
+          assert.deepEqual(final.dungeon.claimedRewards, []);
+
+          startPhase('recover both completed Forgotten Passages attempts offline');
+          await reload(basinSeed, activeGenerator);
+          await open();
+          await journal.getByRole('button', { name: 'Completed', exact: true }).tap();
+          await second.getByText('completed', { exact: true }).waitFor();
+          assert.equal(await journal.getByRole('heading', { name: 'Forgotten Passages', exact: true }).count(), 2);
+          await close();
+          assert.equal(await readBytes(), repeatedBytes);
+          assert.deepEqual(await saved(basinSeed), original);
+          repeat = { added, priorQuest: final.priorQuests[0], completedQuest: final.quest, revision: repeated.revision,
+            receipts: repeated.receipts, exactColdRecovery: true };
+        }
         assert.deepEqual(errors, []);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, route, poses, dungeon, quest, completion,
           revision: record.revision, freshlyDiscovered: fresh, untouchedPriorDiscovery: 'r0.0',
-          unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
+          unchangedAfterOfflineReentry: true, unchangedWorld: true, ...(repeat ? { repeat } : {}) }, null, 2));
       } else {
         poses.push(await walkTo(source.hub));
         await waitForRevision(2);
