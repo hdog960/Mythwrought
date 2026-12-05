@@ -422,7 +422,8 @@ try {
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement }) => {
     const load = path => import(scope + 'src/' + path);
-    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
+    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureService } =
+      await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
     const { withVillagePlacementOwner, withReconciledVillageWorld, villagePlacementWitnessKey } =
@@ -629,7 +630,7 @@ try {
             approach: candidate.approaches[index].at(-1) };
         });
         const recovered = () => inspectVillagePlacementStage(worldStorage, stagedRecord, identity).state === 'staged';
-        window.service = { recovered, request, outcome, road, placement, requests: [...earlier, request] };
+        window.service = { recovered, record: stagedRecord, request, outcome, road, placement, requests: [...earlier, request] };
         return { digest, service, door, approach, entrances,
           ...(service === 'r2:butcher:desert:small:01' ? {
             counterApproach: entrances[1].approach, counterLane: entrances[1].lane,
@@ -639,10 +640,37 @@ try {
         return window.service.recovered();
       },
       async commitService() {
-        const { request, outcome, requests } = window.service;
+        const { record, request, outcome, requests } = window.service;
         const scope = civFixtureReceiptScope(seed, generator);
-        return withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
-          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
+        const options = { storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
+        if (retainServicePlacement) {
+          const host = { storage: localStorage, indexedDB, hostname: location.hostname };
+          const predecessors = requests.slice(0, -1);
+          const write = { record, predecessors };
+          const unmatched = await commitCivFixtureService(host, { ...write, record: record + ' ' });
+          const missing = await commitCivFixtureService(host, { ...write, predecessors: predecessors.slice(0, -1) });
+          if (unmatched.state !== 'unmatched-stage' || missing.state !== 'missing-predecessor')
+            throw Error('A service wrote without its exact stage and predecessors');
+          const result = await commitCivFixtureService(host, write);
+          const retry = await commitCivFixtureService(host, write);
+          if (!result.ok || result.replayed || !retry.ok || !retry.replayed ||
+              JSON.stringify(result.receipt) !== JSON.stringify(retry.receipt) ||
+              JSON.stringify(result.receipt.request) !== JSON.stringify(request) || result.receipt.outcome !== outcome)
+            throw Error('Service receipt did not commit and replay exactly');
+          return withVillagePlacementOwner(options, async owner => {
+            const wrong = JSON.parse(retry.receipt.outcome);
+            wrong.placement.origin[0] += 1;
+            const rejected = await owner.finalize(() => ({
+              ...retry, receipt: { ...retry.receipt, outcome: JSON.stringify(wrong) },
+            }));
+            if (rejected.state !== 'receipt-unverified' || owner.read().state !== 'staged')
+              throw Error('Changed placement accepted during finalization');
+            const saved = await window.fixture.readServiceReceipts();
+            return saved.map(entry => entry.revision);
+          });
+        }
+        return withVillagePlacementOwner(options, async owner => {
           const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
             readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
             canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }),
@@ -657,16 +685,6 @@ try {
             if (!result.ok || receipts.some(entry => !entry.ok || !entry.replayed) ||
                 JSON.stringify(receipts.slice(0, -1)) !== JSON.stringify(earlier))
               throw Error('Service receipts did not recover with their predecessors');
-            if (retainServicePlacement) {
-              const rejected = await owner.finalize(async () => {
-                const proof = await tx.recover(request);
-                const wrong = JSON.parse(proof.receipt.outcome);
-                wrong.placement.origin[0] += 1;
-                return { ...proof, receipt: { ...proof.receipt, outcome: JSON.stringify(wrong) } };
-              });
-              if (rejected.state !== 'receipt-unverified' || owner.read().state !== 'staged')
-                throw Error('Changed placement accepted during finalization');
-            }
             return receipts.map(entry => entry.receipt.revision);
           } finally { tx.close(); }
         });
@@ -1828,7 +1846,8 @@ try {
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
       ...(redwash && oasisVillage ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
       ...(townRedwashTrade ? { redwash, commerce, citizen } : {}),
-      ...(placementOutcome ? { placementOutcome, changedPoseRefused: true, exactColdPlacementOutcome: true } : {}),
+      ...(placementOutcome ? { placementOutcome, changedPoseRefused: true, unmatchedStageRefused: true,
+        missingPredecessorRefused: true, exactServiceRetry: true, exactColdPlacementOutcome: true } : {}),
       ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}),
       ...(secondTown ? { generator: identity.generator, classification: 'town', serviceEntrances: entrances,
         districtHouseDoors, roadCount: roadResult.count } : {}),

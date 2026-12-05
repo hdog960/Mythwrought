@@ -11,7 +11,8 @@ import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
-import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
+  villagePlacementStageScope } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacementsFor, readRedwashPlacement } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
@@ -44,6 +45,19 @@ export function civFixtureReceiptScope(seed, profileId) {
 
 export function civFixtureReceiptRequest(site, evidence) {
   return { actorId, source: 'civ:placement', sourceRevision: '0', attemptId: site, expectedRevision: 0, evidence };
+}
+
+export async function commitCivFixtureService({ storage, indexedDB, locks, hostname }, { record, predecessors }) {
+  if (!['localhost', '127.0.0.1'].includes(hostname)) return { ok: false, state: 'development-only' };
+  const scope = villagePlacementStageScope(record);
+  if (!scope) return { ok: false, state: 'unmatched-stage' };
+  const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(storage, indexedDB);
+  const { seed, generator } = scope;
+  const { commitStagedVillageService } = await import('./service-placement.mjs');
+  return commitStagedVillageService({ indexedDB: databaseFactory, storage: rawStorage, locks, isolated: true, scope,
+    transactionScope: civFixtureReceiptScope(seed, generator), record, predecessors,
+    verifyWriteAuthority: () => rawStorage.getItem(V8_ACTIVE_KEY) === '1' &&
+      readFourRegionProfile(worldStorage, seed)?.profile.generator === generator });
 }
 
 async function readCommittedReceipt(indexedDB, seed, generator, reference) {
