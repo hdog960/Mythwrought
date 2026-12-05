@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "7a3035707eb807f97f154244938355fed88d9d6a",
+  "head": "af109bc2655ecce95af3d777840aea345656364a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 Rosebell growth and historical harvest compatibility",
+  "phase": "Alpha 1.0 MW05 original Sun Grass and Cloud Clover propagation",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Restored the original Rosebell regrowth proposal at its natural seed-19 source. The previously harvested source had no legacy growth timestamp, so it reopens as mature after this update while the earlier petal and exact historical receipt stay credited. Rosebell and Silver Willow share an elapsed world-day maturation owner. Installed Chromium opened the progressed prior save, harvested the original Rosebell, saved and reopened offline before maturity, then advanced the browser clock and harvested the regrown source after offline reopening. Revision 201 retains all 198 original receipts, three Rosebell petals, exact prior Willow data, and unchanged main-world bytes.",
-  "blocker": "The original seed-propagation proposals currently grant natural seed items but have no physical planting, maturation, or reharvest authority. Supported natural sources and adjacent approved soil plots were located for both original species.",
-  "remaining": "Finish original Sun Grass and Cloud Clover seed propagation, broaden verified resource coverage and natural routes, then continue shared Alpha integration and physical-device release gates.",
-  "next": "Admit Sun Grass and Cloud Clover through a natural seed-to-soil lifecycle. Use stock Mine for the two source seed grants, stock Place for exact supported soil admission, an atomic canonical debit, and the existing growth clock for real maturation and reharvest.",
+  "done": "Mounted the two original seed propagation proposals in seed-19 v43. Stock Mine grants the original seed or grain. Stock Place on its original supported soil performs one verified inventory debit. After one existing game day the exact original plant geometry appears and stock Mine returns the corresponding crop item. IndexedDB distinguishes cultivated harvest from natural acquisition. The first installed attempt exposed a terrain-owner seam at the Sun Grass plot. A supported aim now loads the soil and plot owner before admission. Installed Chromium confirmed rejection without a seed, both natural grants, both physical plantings, offline reopening before and after maturity, and both reaps at revision 208. Earlier receipts and original main-world bytes were preserved.",
+  "blocker": "Artifact-bearing gateway admission is still restricted to seed 19. The signed seed -743 has an original rarity match with an artifact-eligible doorway, 45 permitted underlying stone cells, and a projected native controller route between the existing surface opening and pedestal approach. Broader seed and production admission remain open.",
+  "remaining": "Broaden the exact Aetherwilds gateway and arrival acceptance beyond seed 19, generalize original resource and architecture access, and continue the remaining integrated and physical device release gates.",
+  "next": "Qualify the second signed seed -743 through the actual existing gateway, scoped original material and relic owner, and native return landing. Keep the existing seed-19 and visual-only seed-180 ownership intact and preserve the v41 default.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/aetherwilds-willow-cutting-native.mjs and node tests/aetherwilds-lantern-lily-native.mjs (shared solid support and exact mature harvest preserved)",
+    "Focused native survey validated both natural source rays, exact soil, empty plots, grown source shapes, and separation of cultivated and natural harvest actions.",
     "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed)",
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-rosebell-regrowth (658 verified assets, two new mature Rosebell harvests with offline growth, exact older receipt chain and inventory, revision 201)"
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-seed-propagation (659 verified assets, stock Place and Mine, two cold offline reopens, seven canonical revisions and exact source-world bytes)"
   ],
   "files": [
-    "src/world-ascension/aetherwilds-flora-renewal.mjs",
+    "src/world-ascension/aetherwilds-seed-propagation.mjs",
     "src/world-ascension/aetherwilds-arrival.mjs",
-    "src/world-ascension/aetherwilds-local-harvest.mjs",
     "src/world-ascension/aetherwilds-relic-claim.mjs",
     "src/main.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-rosebell-regrowth-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-seed-propagation-survey.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-seed-propagation-browser.json"
   ],
   "recovery": [
-    "Exact implementation 7a3035707eb807f97f154244938355fed88d9d6a. Developer shell 20261204-aw-rosebell-regrowth-rc1 stage 20261204-v171. Manifest SHA-256 c4a76b8cbdcaff5e2b18b4ac01a438da33cfe0319bc05e5e6cf227ab1e7dcd0c.",
-    "Sun Grass natural source [-1960,33,-2029], supported start [-1960,33,-2031], proposed soil plot [-1979,33,-2016]. Cloud Clover source [-1967,34,-2035], supported start [-1967,34,-2037], proposed plot [-1979,36,-2044]. Both plots are original air above supported natural aw:dreamwood.",
-    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 is the consolidated candidate."
+    "Exact implementation af109bc2655ecce95af3d777840aea345656364a. Developer shell 20261204-aw-seed-propagation-rc1 stage 20261204-v172. Manifest SHA-256 33b6e773776b2019a278c513575c5061bb81853184a9363e11d379ce30a2c77e.",
+    "Signed seed -743 proposed gateway origin [143,-27,128], supported surface coordinate [121,4,63], pedestal approach [143,-26,126]. The projected native controller completed all 112 positions in both directions. The exact original Aetherwilds arrival source produced [204.5,39,-992.5] with four nonempty owners and 1,989,792 resident bytes.",
+    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 remains the consolidated candidate."
   ]
 }
