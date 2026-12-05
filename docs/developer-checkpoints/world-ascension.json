@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ac5b61f88d62ed922d5e094d55576703aabbddc0",
+  "head": "84437090906c05cdac8b654f954de14eff2080ac",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock natural geography, settlement and persistence",
+  "phase": "CIV original Snow city native settlement coverage",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium crossed Hearth 016's original east entrance and walked the last native step onto the protected oasis shore in the seed-42 settlement. Stock Save and cold reopen restored all six exact placements, 450 cobbles, original live water at [2003,7,-527] and both exact typed receipts. The focused replay reused prior stock door coverage. Separately, fresh native preflight identified a seventh original Snow city plot, Frostbarrow Six-Pen Stables, connected outside the protected western network.",
-  "blocker": "The new Snow stable is an exact native preflight from a previously unsurveyed compact original. It requires a durable reproduction and entrance qualification. Connected Snow city still requires the original 20-building minimum.",
-  "remaining": "Publish reproducible Frostbarrow stage and stock validation, complete original Snow and other natural settlement coverage, production source admissions, remaining Alpha phases and physical iPhone acceptance.",
-  "next": "Pin the exact Frostbarrow Six-Pen Stables pose and source in a reproducible native tool, preserve the six earlier buildings and five streets, and verify its original open north portal after exact stock cold replay.",
+  "done": "Found a compact original Snow stable that was outside the previously screened fixtures. Reproducible native v333 proves the exact Frostbarrow Six-Pen Stables at [5327,9,4331] with its original open north portal, 438 authored standing positions and two approach rises. The new nine-position link connects to the original library street and adds seven cobbles. All six routes pass the controller in both directions and preserve the previous six original placements and exact construction sidecars. The city candidate contains seven originals and 679 cobbles.",
+  "blocker": "Seven exact northern placements are below the original city minimum. Several compact Builder trade sources use older material and navigation formats, and several compact medium residences need explicit furniture and renderer choices.",
+  "remaining": "Focused stock Frostbarrow portal and seventh placement/road recovery, original medium and large sources to reach the 20-building city minimum, production catalog and remaining Alpha acceptance work.",
+  "next": "Run the targeted stock Frostbarrow browser path against the exact stage and spur. Verify the open portal, one cobble step, stock Save and cold reopen with all 12 typed receipts, then survey more exact compact medium originals.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Targeted stock Chromium 156 protected village entrance, native shore step, source water, exact Stock Save and cold owner bytes",
-    "Exact primary and road receipt retries",
-    "Fresh native preliminary Frostbarrow stable source and interrupted save b26b6bc5337373a758995d3c4d5334f81da1afd03133b89d7f203060b264d630 to c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009",
+    "Reproducible native stage c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009 and exact paved stage cd1d00b2582b54ddc2145a811900630d417d883e23f73ed75b8942853ad0df5c",
+    "All six native routes and 438 stable standing positions",
+    "node --check tests/civ-closed-game-browser.mjs",
     "git diff --check"
   ],
   "files": [
+    "tools/civilization/audit-signed-snow-stable.mjs",
     "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-protected-oasis-settlement-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-stable-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Original r1:stable:snow:medium:004 exact source 7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81 from pinned Builder.",
-    "Frostbarrow pose [5327,9,4331] turn 0; initial western street junction [5338,8,4318] and natural neighbor [5338,8,4319]; initial stable stage c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009."
+    "Frostbarrow original source 7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81. Rebuild via documented original western streets and stable audit."
   ]
 }
