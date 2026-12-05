@@ -1,7 +1,7 @@
 import { saveFingerprint } from './persistence.mjs';
 
 // Lossless runs along Z in the native schema-1 edit ordering.
-const maxRows = 300000;
+export const MAX_TERRAIN_RUN_ROWS = 300000;
 const storagePrefix = 'mythwrought-terrain-runs-v1:';
 const validSeed = seed => Number.isInteger(seed) && seed === (seed | 0);
 const after = (row, previous) => !previous || row[0] > previous[0] || row[0] === previous[0] &&
@@ -13,7 +13,7 @@ export function packTerrainRuns(raw) {
   try { snapshot = JSON.parse(raw); }
   catch { return null; }
   if (snapshot?.schema !== 1 || !validSeed(snapshot.seed) || !Array.isArray(snapshot.edits) ||
-      snapshot.edits.length > maxRows || JSON.stringify({ schema: 1, seed: snapshot.seed, edits: snapshot.edits }) !== raw) return null;
+      snapshot.edits.length > MAX_TERRAIN_RUN_ROWS || JSON.stringify({ schema: 1, seed: snapshot.seed, edits: snapshot.edits }) !== raw) return null;
   const runs = [];
   let previous;
   for (const row of snapshot.edits) {
@@ -30,7 +30,7 @@ export function packTerrainRuns(raw) {
 }
 
 export function expandTerrainRuns(packed) {
-  if (!packed || !validSeed(packed.seed) || !Array.isArray(packed.runs) || packed.runs.length > maxRows ||
+  if (!packed || !validSeed(packed.seed) || !Array.isArray(packed.runs) || packed.runs.length > MAX_TERRAIN_RUN_ROWS ||
       Object.keys(packed).length !== 2) throw Error('Invalid compact terrain image');
   const edits = [];
   let previous;
@@ -38,7 +38,7 @@ export function expandTerrainRuns(packed) {
     if (!Array.isArray(row) || ![4, 5].includes(row.length) || !row.every(Number.isSafeInteger) ||
         row[3] < 0 || !after(row, previous)) throw Error('Invalid compact terrain run');
     const [x, y, z, id, count = 1] = row;
-    if (count < 1 || count + edits.length > maxRows || !Number.isSafeInteger(z + count - 1))
+    if (count < 1 || count + edits.length > MAX_TERRAIN_RUN_ROWS || !Number.isSafeInteger(z + count - 1))
       throw Error('Compact terrain exceeds the native edit limit');
     for (let i = 0; i < count; i++) edits.push([x, y, z + i, id]);
     previous = edits.at(-1);

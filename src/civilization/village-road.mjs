@@ -56,8 +56,8 @@ function prepareRoadNetwork(world, { site, route, routes, reserved, retainNatura
   });
 }
 
-export function prepareCityRoad(world, { site, route, reserved }) {
-  return prepareSettlementRoad(world, site, route, reserved, 'city');
+export function prepareCityRoad(world, options) {
+  return prepareRoadNetwork(world, options, 'city');
 }
 
 // All reaches of a junction share one cobble decision. Starting from the

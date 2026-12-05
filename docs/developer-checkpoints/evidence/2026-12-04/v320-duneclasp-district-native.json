@@ -1,0 +1,616 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:-88:-9:10",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "wallSave": "82771b07677abdbabea06942e9d6d892d94187e28e3b70f81633187fcc33a1ea",
+  "censusColumns": 117624,
+  "surveyed": [
+    {
+      "id": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "attempts": 123,
+      "refusals": {
+        "road": 25,
+        "plot-surface": 61,
+        "foundation-depth": 36
+      },
+      "nativeRefusals": {}
+    },
+    {
+      "id": "r1:house:desert:large:001",
+      "sourceVersion": "035a6ef0229702bde554376cb05ff06402f1fc2efcfaf94068c3fac5e41f6014",
+      "attempts": 648,
+      "refusals": {
+        "foundation-depth": 355,
+        "plot-surface": 224,
+        "plot-reserved": 69
+      },
+      "nativeRefusals": {}
+    },
+    {
+      "id": "r1:house:desert:large:017",
+      "sourceVersion": "e3477dacadd0066d64e8d6c7dc6b87ea7fa4b8ea48f96f0e77abd4823e360029",
+      "attempts": 648,
+      "refusals": {
+        "foundation-budget": 16,
+        "foundation-depth": 229,
+        "plot-surface": 288,
+        "plot-reserved": 115
+      },
+      "nativeRefusals": {}
+    },
+    {
+      "id": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "attempts": 1,
+      "refusals": {},
+      "nativeRefusals": {}
+    },
+    {
+      "id": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "attempts": 1,
+      "refusals": {},
+      "nativeRefusals": {}
+    },
+    {
+      "id": "r1:tavern:desert:large:002",
+      "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+      "attempts": 87,
+      "refusals": {
+        "unconnected-plot": 14,
+        "road": 24,
+        "foundation-budget": 1,
+        "plot-surface": 37,
+        "foundation-depth": 1,
+        "plot-reserved": 9
+      },
+      "nativeRefusals": {
+        "road connection": 14
+      }
+    },
+    {
+      "id": "r1:farm-barn:desert:large:001",
+      "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+      "attempts": 3,
+      "refusals": {
+        "unconnected-plot": 1,
+        "plot-surface": 1
+      },
+      "nativeRefusals": {
+        "road connection": 1
+      }
+    },
+    {
+      "id": "r1:stable:desert:medium:001",
+      "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+      "attempts": 127,
+      "refusals": {
+        "unconnected-plot": 67,
+        "road": 2,
+        "foundation-depth": 25,
+        "plot-surface": 32
+      },
+      "nativeRefusals": {
+        "road connection": 66,
+        "native approach": 1
+      }
+    }
+  ],
+  "placed": [
+    {
+      "id": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "origin": [
+        -6558,
+        13,
+        8030
+      ],
+      "turns": 1,
+      "foundationCells": 2224,
+      "entrance": {
+        "at": [
+          -6509,
+          14,
+          8048
+        ],
+        "facing": "east",
+        "road": true
+      },
+      "approach": [
+        [
+          -6507,
+          13,
+          8048
+        ],
+        [
+          -6506,
+          12,
+          8048
+        ],
+        [
+          -6505,
+          11,
+          8048
+        ],
+        [
+          -6504,
+          10,
+          8048
+        ],
+        [
+          -6503,
+          9,
+          8048
+        ]
+      ]
+    },
+    {
+      "id": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        -6396,
+        12,
+        7978
+      ],
+      "turns": 2,
+      "foundationCells": 1332,
+      "entrance": {
+        "at": [
+          -6375,
+          13,
+          8015
+        ],
+        "facing": "south",
+        "road": true
+      },
+      "approach": [
+        [
+          -6375,
+          12,
+          8017
+        ],
+        [
+          -6375,
+          12,
+          8018
+        ],
+        [
+          -6375,
+          12,
+          8019
+        ],
+        [
+          -6375,
+          11,
+          8020
+        ],
+        [
+          -6375,
+          11,
+          8021
+        ]
+      ]
+    },
+    {
+      "id": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "origin": [
+        -6417,
+        8,
+        8230
+      ],
+      "turns": 3,
+      "foundationCells": 1415,
+      "entrance": {
+        "at": [
+          -6416,
+          9,
+          8254
+        ],
+        "facing": "west",
+        "road": true
+      },
+      "approach": [
+        [
+          -6418,
+          8,
+          8254
+        ],
+        [
+          -6419,
+          7,
+          8254
+        ],
+        [
+          -6420,
+          6,
+          8254
+        ],
+        [
+          -6421,
+          6,
+          8254
+        ],
+        [
+          -6422,
+          6,
+          8254
+        ]
+      ]
+    },
+    {
+      "id": "r1:tavern:desert:large:002",
+      "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+      "origin": [
+        -6371,
+        11,
+        8024
+      ],
+      "turns": 0,
+      "foundationCells": 2609,
+      "entrance": {
+        "at": [
+          -6361,
+          12,
+          8025
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "approach": [
+        [
+          -6361,
+          11,
+          8023
+        ],
+        [
+          -6361,
+          10,
+          8022
+        ],
+        [
+          -6361,
+          10,
+          8021
+        ],
+        [
+          -6361,
+          9,
+          8020
+        ],
+        [
+          -6361,
+          9,
+          8019
+        ]
+      ]
+    },
+    {
+      "id": "r1:farm-barn:desert:large:001",
+      "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+      "origin": [
+        -6530,
+        10,
+        7981
+      ],
+      "turns": 0,
+      "foundationCells": 1237,
+      "entrance": {
+        "at": [
+          -6516,
+          11,
+          7982
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "approach": [
+        [
+          -6516,
+          10,
+          7980
+        ],
+        [
+          -6516,
+          9,
+          7979
+        ],
+        [
+          -6516,
+          9,
+          7978
+        ],
+        [
+          -6516,
+          9,
+          7977
+        ],
+        [
+          -6516,
+          9,
+          7976
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001",
+      "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+      "origin": [
+        -6408,
+        11,
+        8069
+      ],
+      "turns": 1,
+      "foundationCells": 1661,
+      "entrance": {
+        "at": [
+          -6379,
+          12,
+          8090
+        ],
+        "facing": "east",
+        "road": true
+      },
+      "approach": [
+        [
+          -6377,
+          11,
+          8090
+        ],
+        [
+          -6376,
+          10,
+          8090
+        ],
+        [
+          -6375,
+          10,
+          8090
+        ],
+        [
+          -6374,
+          10,
+          8090
+        ],
+        [
+          -6373,
+          10,
+          8090
+        ]
+      ]
+    }
+  ],
+  "preservedWall": true,
+  "placementSha256": "c24abcdf7426dac3b012f80c3bc0adbe1808fba26d4ae8723beb4bdfce2f109f",
+  "placementBytes": 1441740,
+  "native": {
+    "buildings": [
+      {
+        "id": "r1:house:desert:large:012",
+        "walkableCellsChecked": 1013,
+        "doorPairsChecked": 11,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 5,
+          "from": [
+            -6502.5,
+            9,
+            8048.6
+          ],
+          "to": [
+            -6509.014583333329,
+            14.000717773437502,
+            8048.6
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:medium:011",
+        "walkableCellsChecked": 602,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -6374.6,
+            11,
+            8021.5
+          ],
+          "to": [
+            -6374.6,
+            13.0007802734375,
+            8014.985416666671
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:medium:018",
+        "walkableCellsChecked": 576,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            -6421.5,
+            6,
+            8254.4
+          ],
+          "to": [
+            -6414.985416666671,
+            9.000923828125002,
+            8254.4
+          ]
+        }
+      },
+      {
+        "id": "r1:tavern:desert:large:002",
+        "walkableCellsChecked": 754,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            -6360.4,
+            9,
+            8019.5
+          ],
+          "to": [
+            -6360.4,
+            12.000923828125002,
+            8026.014583333329
+          ]
+        }
+      },
+      {
+        "id": "r1:farm-barn:desert:large:001",
+        "walkableCellsChecked": 707,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -6515.5,
+            9,
+            7976.5
+          ],
+          "to": [
+            -6515.5,
+            11.0007802734375,
+            7983.014583333329
+          ]
+        }
+      },
+      {
+        "id": "r1:stable:desert:medium:001",
+        "walkableCellsChecked": 615,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -6372.5,
+            10,
+            8090.5
+          ],
+          "to": [
+            -6379.014583333329,
+            12.0007802734375,
+            8090.5
+          ]
+        }
+      }
+    ],
+    "linkLengths": [
+      156,
+      226,
+      17,
+      92,
+      61
+    ],
+    "snapshot": {
+      "schema": 1,
+      "baseEdits": 266674,
+      "pack2Cells": 178,
+      "manual14Cells": 98,
+      "pack5Instances": 10,
+      "pack5ReplaySource": "journal",
+      "snapshotSha256": "c00382ac915e888dc96fd112df0585f4c9ae68a74f6e2057383ab6655467fdb8"
+    },
+    "upperSections": 18,
+    "maximumUpperBytes": 67176,
+    "leasedWrite": {
+      "plots": 6,
+      "exactNativeOwnerBytes": true,
+      "changedEligibilityBeforeLeaseRefused": true
+    },
+    "paved": {
+      "state": "staged",
+      "pavingCells": 528,
+      "linkLengths": [
+        156,
+        226,
+        17,
+        92,
+        61
+      ],
+      "stageBytes": 1607776,
+      "mergedPavingCells": 9,
+      "retainedApproaches": [
+        {
+          "at": [
+            -6422,
+            9,
+            8046
+          ],
+          "id": 257,
+          "from": [
+            -6422,
+            10,
+            8046
+          ],
+          "to": [
+            -6422,
+            11,
+            8047
+          ]
+        },
+        {
+          "at": [
+            -6421,
+            8,
+            8046
+          ],
+          "id": 257,
+          "from": [
+            -6421,
+            9,
+            8046
+          ],
+          "to": [
+            -6422,
+            10,
+            8046
+          ]
+        },
+        {
+          "at": [
+            -6372,
+            8,
+            8090
+          ],
+          "id": 257,
+          "from": [
+            -6372,
+            9,
+            8090
+          ],
+          "to": [
+            -6373,
+            10,
+            8090
+          ]
+        }
+      ],
+      "sample": {
+        "from": [
+          -6501,
+          9,
+          8048
+        ],
+        "to": [
+          -6500,
+          9,
+          8048
+        ]
+      },
+      "stageSha256": "a5b492aa916bd1b30ca20ca12a2b927a702daaa43df395619265ef7773e56695"
+    }
+  },
+  "roadWitnessVersion": 10,
+  "roadSaveSha256": "74d3677e7fba85cb5af7f9d6e1526740b81f80ebae082c0aed04a576198c8363",
+  "duplicateRoadAndForeignScopeRefused": true
+}

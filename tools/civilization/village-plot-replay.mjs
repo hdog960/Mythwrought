@@ -18,7 +18,7 @@ import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlac
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVillagePlacementPlans, openVillagePlacementStage,
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from '../../src/civilization/road-placement.mjs';
-import { pavedRoadPosition, paveVillageRoad, prepareTownRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID }
+import { pavedRoadPosition, paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID }
   from '../../src/civilization/village-road.mjs';
 export { pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
@@ -506,8 +506,9 @@ export async function replaySurveyedOasisAccess({ placement, paved }, { site, pl
 
 /** Stage and reopen the catalog plan through the existing native material owners. */
 export async function replaySurveyedSettlement({ world, survey, catalog, buildHearthsDoorSuccessor,
-  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad, retainNaturalApproaches, measureUpper }) {
-  assert.ok(survey.ok && ['village', 'town'].includes(survey.site.classification) && survey.isCurrent());
+  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad, retainNaturalApproaches, measureUpper,
+  priorSave, isReserved = () => false }) {
+  assert.ok(survey.ok && ['village', 'town', 'city'].includes(survey.site.classification) && survey.isCurrent());
   const { site } = survey;
   const positioned = [];
   for (const { candidate } of survey.plots) {
@@ -525,11 +526,12 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
     }
     positioned.push(place);
   }
-  const includePack3 = positioned.some(place => place.overlay && plotUsesPack3(place));
-  const village = await openVillageDraft(world, undefined, { includePack3 });
+  const includePack3 = positioned.some(place => place.overlay && plotUsesPack3(place)) || Boolean(priorSave?.pack3);
+  const village = await openVillageDraft(world, priorSave, { includePack3 });
   const { storage, staged, layers, before } = village;
   const places = placeSurveyedBuildings(staged, layers, positioned);
   const { loaded, reloaded } = reopenVillage(world, village);
+  if (village.prior) assertConstructionRetained(village.prior, constructionRows(loaded, reloaded));
   const nativeSnapshot = replaySnapshot(loaded, reloaded, staged);
   const buildings = places.map(place => {
     const id = place.plan.canonicalId;
@@ -553,21 +555,25 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
   const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
   const leasedWrite = nativeWriter && await verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
   capture?.(record);
-  const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches });
+  const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches, isReserved });
   const upper = measureUpper ? upperConstruction(loaded, places.flatMap(place => place.overlay ?
     place.overlay.staticPlacements.map(cell => place.at(cell.at)) : place.blueprint.voxels.map(({ x, y, z }) => place.orient([x, y, z])))) : {};
   return { buildings, linkLengths, snapshot: nativeSnapshot, ...upper, ...(leasedWrite ? { leasedWrite } : {}),
     ...(paved ? { paved } : {}) };
 }
 
-async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches }) {
+async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches, isReserved }) {
   const { raw, storage } = village;
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
-  const reserved = (x, z) => reservations.some(check => check(x, z));
+  const reserved = (x, z) => isReserved(x, z) || reservations.some(check => check(x, z));
   const options = { getWorld: () => loaded, storage, site: survey.site,
     plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches };
-  const preparePlacement = survey.site.classification === 'town' ? prepareTownRoadPlacement : prepareVillageRoadPlacement;
-  const prepareRoad = survey.site.classification === 'town' ? prepareTownRoad : prepareVillageRoad;
+  const { classification } = survey.site;
+  const [preparePlacement, prepareRoad] = {
+    village: [prepareVillageRoadPlacement, prepareVillageRoad],
+    town: [prepareTownRoadPlacement, prepareTownRoad],
+    city: [prepareCityRoadPlacement, prepareCityRoad],
+  }[classification];
   const plan = preparePlacement(options);
   if (!plan.ok) {
     return { state: plan.state, individualRoutes: survey.links.map(route =>
