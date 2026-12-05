@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "133ea0efde039afcffeed80bfe02f60a6fcd39b5",
+  "head": "f810ae6b8e21e6f39c3eada8c7297e1b9a0b2ec6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native authored Pack 1 and snowy greenhouse siting",
+  "phase": "CIV original Athenaeum workday and signed snow siting limits",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v327 binds authored Pack 1 construction to the existing Manual 1/4 owner, retains the exact material and variant, transforms explicit support with the building, and verifies the native cold reopen. A missing explicit wall support fails the whole manual batch. The original Snowglen Greenhouse roof fits the existing 12000-vertex owner cap at four of 4864 audited poses. All require Y9, X alignment 1 or 2 and Z alignment 10 or 11 within a chunk. The full city CLI also rejects the reserved default seed before scanning for a native write.",
-  "blocker": "A first terrain-only search found walkable-sized foundations, but all 113 accepted terrain plans exceeded the original roof budget. The seed 179 surveys never wrote a city stage and belong to the protected default save seed.",
-  "remaining": "Find authentic terrain for a roof-qualified greenhouse pose or continue the original snow city with other authentic sources. The source cornice still explicitly lacks source geometry and creator approval, so this branch stages no production admission. Ordinary generation, physical iPhone qualification and final release approvals remain open.",
-  "next": "Finish the roof-aligned terrain check and signed seed 19777 snow district survey. Continue the Alpha catalog and ordinary-world eligibility gates with the original admission contract and exact evidence.",
+  "done": "Candidate v328 authenticates the original Twin-Wing Athenaeum through the signed city receipt. The librarian works between the catalogue and public reading hall through the original east door. Native controls traversed the nine-position course both ways. Chromium drew the grounded librarian in the reading hall, restored the exact workday after Save, and recovered the exact city and both receipts. The signed seed 19777 snow survey found seven walkable plots and protected two neighboring settlement cores. Five signed sites supplied no qualifying terrain at the Greenhouse's exact roof-compatible alignments. For 12 frozen snow house versions, 18 unspecified Pack 5 records had two individually compatible variants each. Default seed 179 retains read-only surveying and refuses staging.",
+  "blocker": "The best signed snow district in this pass has seven plots against the 20-building minimum. Its twelve excluded source versions need explicit furnishings and full physical acceptance. Original production catalog remains at zero admissions.",
+  "remaining": "Continue narrowly scoped roof, mount and variant qualification for the original Snow designs. Continue ordinary settlement generation, production admissions, physical iPhone and final creator release acceptance. The public Home Screen release has not changed.",
+  "next": "Qualify a narrowly scoped repair of the original Frostpine Cross-Hall Residence using the established Frostwillow timber, structural mount and explicit furnishing pattern. Keep original source and proposed successor identities distinct, then continue qualification of other compact Snow houses or advance another Alpha gate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "10 focused native construction and mixed placement owner tests",
-    "Original Greenhouse source SHA-256 and 4864 exact alignment measurements",
-    "Early default-seed refusal",
+    "Original source hash and nine-position native Athenaeum route both ways",
+    "Focused Chromium stock entrance, grounded render, native Save and cold exact citizen and city receipts",
+    "Verified release cache contains 770 source-pinned paths",
     "16 app update and offline atomic cache tests",
-    "769 pinned cache assets and git diff --check"
+    "Foundry strict static parse passes exact librarian implementation",
+    "Native signed snow city and five roof-aligned terrain refusals",
+    "Default stage file refusal and git diff --check"
   ],
   "files": [
-    "src/civilization/hearth-materializer.mjs",
-    "tools/civilization/audit-natural-city.mjs",
-    "tools/civilization/audit-snow-greenhouse-roof.mjs",
-    "tests/civ-pack3-placement-owner.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v327-snow-greenhouse-roof.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/athenaeum-librarian.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/main.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-athenaeum-librarian.mjs",
+    "tools/civilization/audit-snow-furnishing-choices.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v328-athenaeum-librarian-browser.json"
   ],
   "recovery": [
-    "Run tools/civilization/audit-snow-greenhouse-roof.mjs PINNED_BUILDER to recompute exact roof alignments",
-    "Run tools/civilization/audit-natural-city.mjs PINNED_BUILDER 19777,7,5 --biome=snow --district-width=1024 --expanded --bounded-source=FIRST5_DIRECTORY",
-    "Candidate release 20261204-authored-pack1-construction-rc1"
+    "Candidate release 20261204-athenaeum-librarian-rc1",
+    "Recreate the exact temperate city stage from milestone 521 and run tests/civ-closed-game-browser.mjs --surveyed-settlement=CITY_STAGE --placement-identities --athenaeum-librarian",
+    "Run audit-natural-city.mjs PINNED_BUILDER 19777,7,5 --biome=snow --district-width=1024 --expanded --bounded-source=FIRST5_DIRECTORY"
   ]
 }
