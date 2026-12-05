@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
@@ -33,6 +34,9 @@ test('a mixed settlement witness owns its original Pack 3 bytes and recovers the
   const staged = readVillagePlacementSave(storage, seed, keyOptions);
   const record = encodeVillagePlacementStage({ ...scope, plans: [plan], before, staged });
   assert.equal(JSON.parse(record).version, 8);
+  const duplicateService = ['01', '02'].map(number => ({ ...plan, canonicalId: 'r2:butcher:snow:small:' + number }));
+  assert.throws(() => encodeVillagePlacementStage({ ...scope, plans: duplicateService, before, staged }),
+    /Settlement repeats building type: butcher/);
   const { stage } = openVillagePlacementStage(record, scope);
   assert.deepEqual(stage.before, before);
   assert.deepEqual(stage.staged, staged);
@@ -70,4 +74,24 @@ test('a mixed settlement witness owns its original Pack 3 bytes and recovers the
   assert.deepEqual(readVillagePlacementSave(target, seed, keyOptions), staged);
   const { world: cold } = openM2World(target, planM2WorldChoice(String(seed)));
   assert.equal(createPack3LiveBridge(cold, target).runtime.serialize(), staged.pack3[0]);
+});
+
+test('multiple hearth roofs in one draft retain the previous committed roof image', async () => {
+  const seed = 180;
+  const generator = 'mythwrought-world-ascension-v45';
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged, layers } = await openVillageDraft(world, undefined, { includePack3: true });
+  const at = [-1889, 22, 364], asset = 'pack3:025';
+  assert.ok(layers.pack3.placeMany([{ at, asset, orientation: 0 }]).ok);
+  const prior = storage.getItem(layers.pack3.key);
+  const plots = [-1888, -1887].map(x => ({
+    overlay: { staticPlacements: [{ at: [x, 22, 364], asset, orientation: 'none' }], doors: [] },
+    plan: { foundation: [], foundationCells: 0, turns: 0 },
+    at: cell => cell,
+  }));
+  placeHouses(staged, layers, plots);
+  assert.equal(storage.getItem(layers.pack3.backupKey), prior);
+  const entries = JSON.parse(storage.getItem(layers.pack3.key)).entries;
+  assert.deepEqual(entries.map(row => row.at[0]), [-1889, -1888, -1887]);
+  assert.ok(entries.every(row => row.asset === asset && row.orientation === 0));
 });

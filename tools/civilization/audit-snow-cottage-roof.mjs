@@ -6,19 +6,23 @@ import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
-import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
+import { hearthPlotReservation, prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replayVillagePlot } from './village-plot-replay.mjs';
+import { replayVillageCohort, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...extra] = process.argv.slice(2);
-const stagePath = extra[0]?.startsWith('--cottage-stage=') ? extra[0].slice('--cottage-stage='.length) : null;
-assert.ok(builder && extra.length === Number(Boolean(stagePath)), 'Pass the exact Builder checkout and optional --cottage-stage=PATH');
+const flag = name => extra.find(option => option.startsWith(name + '='))?.slice(name.length + 1);
+const stagePath = flag('--cottage-stage'), tavernPath = flag('--tavern-stage');
+assert.ok(builder && extra.length === Number(Boolean(stagePath)) + Number(Boolean(tavernPath)) && (!tavernPath || stagePath),
+  'Pass pinned Builder and optionally --cottage-stage=PATH and --tavern-stage=PATH');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const [{ inherited, builderHead }, { createHearthFixtureContract }, { planBuildingPlacement }] = await Promise.all([
   openPinnedBuilderSources(builder), load('tools/building-pool/fixture-placement-contracts.mjs'),
@@ -78,34 +82,41 @@ for (const [owner, coordinates] of owners) {
 assert.deepEqual(world.save(), original);
 assert.deepEqual(world.pack2Snapshot(), originalPack2);
 assert.deepEqual(reopenedWorld.save(), original);
-let cottage;
+let cottage, tavern;
 if (stagePath) {
   const [{ buildHearthsDoorSuccessor, hearthsDoorCrossing }, { auditM1PhysicalSources }] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
     load('src/building-pool/roadmap-1a/m1-physical-sources.mjs'),
   ]);
-  const sourceAudit = auditM1PhysicalSources(blueprint);
-  assert.deepEqual(sourceAudit.errors, []);
-  const physicalVariants = new Map(sourceAudit.descriptors.filter(row => row.startsWith('pack5:')).map(row => {
-    const [asset, facing, variant] = row.split('/');
-    return [asset + '/' + facing, variant];
-  }));
-  const doors = buildHearthsDoorSuccessor(blueprint);
+  function physicalHearth(source, update = cell => cell) {
+    const sourceAudit = auditM1PhysicalSources(source);
+    assert.deepEqual(sourceAudit.errors, []);
+    const variants = new Map(sourceAudit.descriptors.filter(row => row.startsWith('pack5:')).map(row => {
+      const [asset, facing, variant] = row.split('/');
+      return [asset + '/' + facing, variant];
+    }));
+    const doors = buildHearthsDoorSuccessor(source);
+    const overlay = { ...doors, staticPlacements: doors.staticPlacements.map(original => {
+      const cell = update(original);
+      if (!cell.asset.startsWith('pack5:') || cell.variant) return cell;
+      const variant = variants.get(cell.asset + '/' + cell.orientation);
+      assert.ok(variant, 'Source Pack 5 fixture variant');
+      return { ...cell, variant };
+    }) };
+    return { overlay, variants };
+  }
   const mount = { asset: 'pack4:064', at: [2, 1, 2], originalFacing: 'north',
     supportedFacing: 'south', wallAt: [2, 1, 1] };
   assert.equal(blueprint.placements.find(cell => cell.at.join(',') === mount.wallAt.join(','))?.asset, 'live:wood');
   const wallFixture = resolveManualFivePackAsset(mount.asset, { orientation: mount.supportedFacing });
   assert.deepEqual(wallFixture.supportOffsets.map(offset => mount.at.map((n, i) => n + offset[i])), [mount.wallAt]);
-  const overlay = { ...doors, staticPlacements: doors.staticPlacements.map(cell => {
+  const { overlay, variants: physicalVariants } = physicalHearth(blueprint, cell => {
     if (cell.asset === mount.asset && cell.at.join(',') === mount.at.join(',')) {
       assert.equal(cell.orientation, mount.originalFacing);
       return { ...cell, orientation: mount.supportedFacing };
     }
-    if (!cell.asset.startsWith('pack5:') || cell.variant) return cell;
-    const variant = physicalVariants.get(cell.asset + '/' + cell.orientation);
-    assert.ok(variant, 'Source Pack 5 fixture variant');
-    return { ...cell, variant };
-  }) };
+    return cell;
+  });
   const fresh = makeWorld();
   const prepared = prepareHearthVillagePlacement(() => fresh, site, contract, planBuildingPlacement, candidate, surveyOptions);
   assert.ok(prepared.ok, prepared.reason);
@@ -119,8 +130,48 @@ if (stagePath) {
   const { origin, turns, entrances, foundationCells } = candidate.plan;
   cottage = { seed, accepted: { origin, turns, entrances, foundationCells }, replay, placementSha256: hash(placement),
     pack5SourceVariants: Object.fromEntries(physicalVariants), mount };
+  if (tavernPath) {
+    const id = 'r1:tavern:snow:small:001', { sourceVersion } = inherited.get(id);
+    const { blueprint: source } = await inherited.inspectPlacementSource(id, sourceVersion);
+    assert.equal(hash(JSON.stringify(source)), sourceVersion);
+    const { overlay: tavernOverlay, variants } = physicalHearth(source);
+    const contract = createHearthFixtureContract(source, { sourceVersion, turns: 0,
+      maxFoundationCells: source.placements.filter(row => row.role === 'foundation').length * 4 });
+    const origin = [-1830, 8, 425], [a, b, c] = origin, [w, , d] = contract.dimensions;
+    const reserved = hearthPlotReservation(candidate);
+    const predecessorHouse = { overlay, plan: candidate.plan, approach: candidate.approaches[0] };
+    let district, connection, extension;
+    const native = replayVillageExtension({ sourceFixture: { record: placement }, expectedSourceSha256: cottage.placementSha256,
+      seed, site, extension: 'frostmug-hearth', planBuildingPlacement, hearthsDoorCrossing, predecessorHouse,
+      buildHearthsDoorSuccessor: () => tavernOverlay, measureStage: true, captureStage: value => { extension = value; },
+      additions(staged) {
+        district = surveyHearthVillagePlot(staged, site, contract, planBuildingPlacement, {
+          centers: [[a + Math.floor(w / 2), b, c + Math.floor(d / 2)]], radius: 2, stride: 2, supportApproach: true,
+          isReserved: reserved, acceptPlacement: ({ plan }) => plan.origin.every((value, i) => value === origin[i]),
+        }).candidate;
+        assert.ok(district);
+        const nextReservation = hearthPlotReservation(district);
+        connection = findVillageConnection(staged, site, candidate.approaches[0].at(-1), district.approaches[0].at(-1),
+          (x, z) => reserved(x, z) || nextReservation(x, z));
+        assert.ok(connection?.forward.ok && connection.reverse.ok);
+        return [{ blueprint: source, contract, candidate: district, reserved, supportApproach: true, links: [connection] }];
+      },
+    });
+    const { stage } = openVillagePlacementStage(extension.record, villagePlacementStageScope(extension.record));
+    assert.equal(stage.staged.pack3[1], stage.before.pack3[0]);
+    const grouped = await replayVillageCohort({ world: fresh, doorCrossing: hearthsDoorCrossing, connection: connection.route,
+      plots: [{ ...predecessorHouse, approachFill: candidate.approachFill },
+        { overlay: tavernOverlay, plan: district.plan, approach: district.approaches[0], approachFill: district.approachFill }] });
+    const roofCells = JSON.parse(stage.staged.pack3[0]).entries.length;
+    assert.equal(roofCells, 324);
+    assert.equal(grouped.pack3Cells, roofCells);
+    await writeFile(tavernPath, JSON.stringify({ placement, extension, route: connection.route }), { flag: 'wx' });
+    tavern = { id, sourceVersion, title: source.title, plan: district.plan, approach: district.approaches[0],
+      approachFill: district.approachFill, pack5SourceVariants: Object.fromEntries(variants), roofCells,
+      exactCottageRoofBackup: true, route: connection.route, native, grouped };
+  }
 }
 console.log(JSON.stringify({ builderHead, canonicalId, sourceVersion, site, plan: candidate.plan,
   approach: candidate.approaches, approachFill: candidate.approachFill, roofCells: records.length,
   roofSidecarSha256: hash(raw), peakVertices: Math.max(...meshes.map(row => row.vertices)), meshes,
-  exactColdRoof: true, nativeTerrainPreserved: true, ...cottage }, null, 2));
+  exactColdRoof: true, nativeTerrainPreserved: true, ...cottage, ...(tavern ? { tavern } : {}) }, null, 2));

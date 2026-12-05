@@ -301,13 +301,13 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
   const includePack3 = Boolean(before && Object.hasOwn(before, 'pack3'));
   const cohort = plots.length > legacyPlotLimit || includePack3;
   validateStage(stage, version, cohort, includePack3);
+  const repeated = repeatedBuildingType(plots);
+  if (repeated) throw Error('Settlement repeats building type: ' + repeated);
   if (includePack3) {
     const record = stageRecord(pack3StageVersion, packCohortStage(stage, version));
     if (record.length <= maxStageLength) return record;
     throw Error('Village stage exceeds its save budget');
   }
-  const repeated = repeatedBuildingType(plots);
-  if (repeated) throw Error('Settlement repeats building type: ' + repeated);
   if (!cohort) {
     const record = stageRecord(version, stage);
     if (record.length <= maxStageLength) return record;
