@@ -1,6 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { settlementClassAtRegion } from './site-discovery.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const placement = Object.freeze({
@@ -23,10 +24,9 @@ const route = [
   [8.5, 1, 5.5], [7.5, 1, 5.5], [6.5, 1, 5.5], [5.5, 1, 5.5],
   [4.5, 1, 5.5], [3.5, 1, 5.5], [3.5, 1, 4.5], [3.5, 1, 3.5],
 ];
-export const frostmugWorkdayCourse = Object.freeze(route.map(point =>
-  Object.freeze(point.map((coordinate, axis) => coordinate + tavern.origin[axis]))));
-const shifts = Object.freeze([Object.freeze(frostmugWorkdayCourse.slice(1)),
-  Object.freeze(frostmugWorkdayCourse.slice(0, -1).reverse())]);
+const workdayCourse = origin => Object.freeze(route.map(point =>
+  Object.freeze(point.map((coordinate, axis) => coordinate + origin[axis]))));
+export const frostmugWorkdayCourse = workdayCourse(tavern.origin);
 
 export function readFrostmugVisit(receipt) {
   if (receipt?.claim !== placement.scope.site + ':extension:frostmug-hearth' ||
@@ -37,13 +37,45 @@ export function readFrostmugVisit(receipt) {
     building.origin.every((coordinate, axis) => coordinate === tavern.origin[axis])) ? landmark : null;
 }
 
+export function readFrostmugWorkday(receipt) {
+  const reference = receipt?.request?.evidence;
+  if (readFrostmugVisit(receipt)) {
+    return { placement, reference, landmark, course: frostmugWorkdayCourse,
+      citizenId: 'citizen:frostmug:180:innkeeper', workplace: 'frostmug', registryGeneration: 'civ-host-fixture-frostmug-innkeeper' };
+  }
+  if (receipt?.request?.source !== 'civ:placement' || typeof reference !== 'string') return null;
+  const buildings = readVillageCohortPlacements(reference, receipt.outcome);
+  if (!buildings || buildings.length < 6) return null;
+  const plot = buildings.find(building => building.canonicalId === tavern.canonicalId &&
+    building.sourceVersion === tavern.sourceVersion && building.turns === tavern.turns);
+  if (!plot) return null;
+  const { site, seed, generator, digest } = JSON.parse(reference);
+  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || receipt.claim !== site ||
+      !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site)) return null;
+  const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
+  if (seed !== siteSeed || seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
+      site !== 'civ:surface-v1:' + [seed, rx, rz].join(':') || settlementClassAtRegion(seed, rx, rz) !== 'village') return null;
+
+  const scope = { site, seed, generator };
+  if (reference !== villagePlacementReceiptReference(scope, digest)) return null;
+  const district = [rx, rz].join(':');
+  return {
+    placement: { scope, digest }, reference, course: workdayCourse(plot.origin),
+    landmark: { ...landmark, id: 'frostmug-hearth-' + [seed, rx, rz].join('-'),
+      point: [5, 1, 2].map((coordinate, axis) => coordinate + plot.origin[axis]) },
+    citizenId: 'citizen:frostmug:' + [seed, rx, rz].join(':') + ':innkeeper',
+    workplace: 'frostmug:' + district, registryGeneration: 'civ-frostmug-innkeeper:' + district,
+  };
+}
+
 export function openFrostmugInnkeeper(ports) {
-  if (!readFrostmugVisit(ports.placementReceipt)) return null;
-  return openWorkplaceCitizen({ ...ports, placement, reference: frostmugInnkeeperReference, shifts,
-    displayName: 'Frostmug Innkeeper', appearance: 'aw:seed-trader', biome: 'snow', workplace: 'frostmug',
-    registryGeneration: 'civ-host-fixture-frostmug-innkeeper',
-    assignment: { id: 'citizen:frostmug:180:innkeeper', occupation: 'innkeeper',
-      home: frostmugWorkdayCourse[0], counter: frostmugWorkdayCourse.at(-1), placement: placement.digest },
+  const workday = readFrostmugWorkday(ports.placementReceipt);
+  if (!workday) return null;
+  const { placement, reference, course, citizenId, workplace, registryGeneration } = workday;
+  const shifts = [course.slice(1), course.slice(0, -1).reverse()];
+  return openWorkplaceCitizen({ ...ports, placement, reference, shifts,
+    displayName: 'Frostmug Innkeeper', appearance: 'aw:seed-trader', biome: 'snow', workplace, registryGeneration,
+    assignment: { id: citizenId, occupation: 'innkeeper', home: course[0], counter: course.at(-1), placement: placement.digest },
     intents: { travel: ['walk-to-counter', 'walk-to-back-table'], rest: ['serve-at-counter', 'rest-at-back-table'] },
   });
 }

@@ -276,13 +276,16 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (innkeeper) citizens.push(innkeeper);
         }
-        const { openFrostmugInnkeeper, frostmugInnkeeperReference, readFrostmugVisit } = await import('./frostmug-citizen.mjs');
-        const frostmug = placements.find(({ request }) => request.evidence === frostmugInnkeeperReference);
-        const taproom = readFrostmugVisit(frostmug);
-        if (taproom && saves.isCurrent()) {
-          observedInstitutions.push(taproom);
+      }
+      if (saves.isCurrent() && (primaryPlacement || slot === 180 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)) {
+        const { openFrostmugInnkeeper, frostmugInnkeeperReference, readFrostmugWorkday } = await import('./frostmug-citizen.mjs');
+        const historical = placements.find(({ request }) => request.evidence === frostmugInnkeeperReference);
+        const placementReceipt = historical ?? primaryPlacement;
+        const workday = readFrostmugWorkday(placementReceipt);
+        if (workday && saves.isCurrent()) {
+          observedInstitutions.push(workday.landmark);
           const innkeeper = await openFrostmugInnkeeper({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: frostmug, isCurrent: saves.isCurrent }).catch(() => null);
+            placementReceipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (innkeeper) citizens.push(innkeeper);
         }
       }

@@ -136,6 +136,9 @@ const placementIdentities = process.argv.includes('--placement-identities');
 const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
 assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
   'Snow visual captures require the terrain-discovered Snow village and typed receipts');
+const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
+assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
+  'The relocated innkeeper requires the typed terrain-discovered Snow village');
 assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
 const oasisBridgePath = process.argv.find(arg => arg.startsWith('--surveyed-oasis-bridge='))?.slice('--surveyed-oasis-bridge='.length);
 assert.ok(!oasisBridgePath || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
@@ -1392,7 +1395,7 @@ try {
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
-    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused,
+    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
     retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -2026,6 +2029,45 @@ try {
     assert.deepEqual(restored.actor.position, saved.actor.position);
     assert.equal(restored.registrationRevision, saved.registrationRevision);
     return { reopened, saved, restored };
+  }
+
+  async function verifyFrostmugWorkday(page, { landmark, course, citizenId, placementRevision }) {
+    const { id, label, point } = landmark;
+    const marker = { id, label, kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5 };
+    assert.equal(await page.evaluate(() => Boolean(window.__mythwroughtTest.frostmugInnkeeper)), true, 'Frostmug owner was registered');
+    assert.deepEqual(await readCivicLandmark(page, id, true), [marker]);
+    await showCivicLandmark(page, id, label);
+    const counter = course.at(-1), intent = 'serve-at-counter';
+    const viewCounter = active => active.evaluate(([x, y, z]) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(x), y, Math.floor(z) + 2);
+      game.aimAtStagedPoint(x, y + 1, z);
+    }, counter);
+    await viewCounter(page);
+    const observe = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest, staff = game.frostmugInnkeeper?.();
+      const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff?.actor?.id);
+      return { staff, tracked: Boolean(tracked), drawn, glError, contextLost };
+    });
+    let serving = await observe();
+    const deadline = performance.now() + 60000;
+    while (!(serving.staff?.intent === intent && serving.staff.actor?.grounded && serving.tracked && serving.drawn) &&
+        performance.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 250));
+      serving = await observe();
+    }
+    assert.equal(serving.staff?.intent, intent, JSON.stringify(serving));
+    assert.ok(serving.staff.actor?.grounded && serving.tracked && serving.drawn, JSON.stringify(serving));
+    assert.equal(serving.staff.id, citizenId);
+    assert.equal(serving.staff.placementRevision, placementRevision);
+    assert.equal(serving.staff.registrationRevision, 1);
+    assert.ok(serving.staff.actor.position.every((value, axis) => Math.abs(value - counter[axis]) < .13));
+    assert.equal(serving.glError, 0);
+    assert.equal(serving.contextLost, false);
+    const shift = await reopenCitizenShift(page, 'frostmugInnkeeper', intent, viewCounter);
+    assert.deepEqual(await readCivicLandmark(shift.reopened, id), [marker]);
+    return { reopened: shift.reopened,
+      innkeeper: { marker, counter, saved: shift.saved, restored: shift.restored, exactColdShiftAndMarker: true } };
   }
 
   async function verifyDunefluteWorkday(page) {
@@ -3061,13 +3103,22 @@ try {
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
+    else if (surveyedSnowInnkeeper) entrances = entrances.filter(({ id }) => id === 'r1:tavern:snow:small:001');
     else if (surveyedNaturalSnow && !snowVisuals) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
     else if (placementIdentities && !snowVisuals) entrances = entrances.slice(0, 1);
+    let snowWorkday;
+    if (surveyedSnowInnkeeper) {
+      const { readFrostmugWorkday } = await import('../src/civilization/frostmug-citizen.mjs');
+      snowWorkday = readFrostmugWorkday(primaryReceipt);
+      assert.ok(snowWorkday);
+      assert.equal(readFrostmugWorkday({ ...primaryReceipt, claim: identity.site + ':foreign' }), null);
+      assert.deepEqual(await readCivicLandmark(reopened, snowWorkday.landmark.id), []);
+    }
     const snowCaptures = [];
     for (const { id, anchor, from } of entrances) {
       if (snowVisuals) snowCaptures.push(await captureSnowEntrance(reopened, recordedPlacements.find(plan => plan.canonicalId === id), anchor, from));
       const openPortal = surveyedSnow && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
-      await enterService(reopened, entranceWitness(anchor, from), undefined, { openPortal });
+      await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point, { openPortal });
     }
     let surveyedRoad;
     if (surveyedRoadReceipt) {
@@ -3077,7 +3128,7 @@ try {
         stage.road.map(cell => cell.at)));
       assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
       surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length };
-      if (!placementIdentities || surveyedSnow) surveyedRoad.walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
+      if (!placementIdentities || surveyedSnow && !snowWorkday) surveyedRoad.walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
       const retainedApproaches = surveyedEvidence.materialized.paved.retainedApproaches;
       if (retainedApproaches?.length) {
         const witnessStorageBytes = await setup.evaluate(() => window.secondaryWitnessLength);
@@ -3101,7 +3152,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge, snowVillage;
+    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge, snowVillage, relocatedInnkeeper;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -3169,10 +3220,16 @@ try {
       }
       if (surveyedSnow) {
         const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
-        await saveThroughMenu(currentPage);
-        await currentPage.close();
-        currentPage = await openApp();
-        await expectHost(currentPage, 'active');
+        if (snowWorkday) {
+          const result = await verifyFrostmugWorkday(currentPage, { ...snowWorkday, placementRevision: primaryReceipt.revision });
+          currentPage = result.reopened;
+          relocatedInnkeeper = result.innkeeper;
+        } else {
+          await saveThroughMenu(currentPage);
+          await currentPage.close();
+          currentPage = await openApp();
+          await expectHost(currentPage, 'active');
+        }
         const native = await setup.evaluate(() => window.fixture.readNativeSave());
         for (const owner of ['pack2', 'pack3', 'manual14', 'pack5']) assert.deepEqual(native[owner], stage.staged[owner]);
         assert.ok(await currentPage.evaluate(cells => cells.every(({ at }) => window.__mythwroughtTest.block(...at) === 71), stage.road));
@@ -3204,6 +3261,7 @@ try {
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
       ...(snowVillage ? { snowVillage } : {}),
       ...(snowVisuals ? { snowCaptures } : {}),
+      ...(relocatedInnkeeper ? { relocatedInnkeeper } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
@@ -3299,42 +3357,10 @@ try {
       let innkeeper;
       if (frostmugVisit) {
         const { frostmugWorkdayCourse } = await import('../src/civilization/frostmug-citizen.mjs');
-        const { id, label, point } = frostmugVisit;
-        const marker = { id, label, kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5 };
-        assert.equal(await reopened.evaluate(() => Boolean(window.__mythwroughtTest.frostmugInnkeeper)), true, 'Frostmug owner was registered');
-        assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
-        await showCivicLandmark(reopened, id, label);
-        const counter = frostmugWorkdayCourse.at(-1), intent = 'serve-at-counter';
-        const viewCounter = active => active.evaluate(([x, y, z]) => {
-          const game = window.__mythwroughtTest;
-          game.teleportCave(Math.floor(x), y, Math.floor(z) + 2);
-          game.aimAtStagedPoint(x, y + 1, z);
-        }, counter);
-        await viewCounter(reopened);
-        const observe = () => reopened.evaluate(() => {
-          const game = window.__mythwroughtTest, staff = game.frostmugInnkeeper?.();
-          const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff?.actor?.id);
-          return { staff, tracked: Boolean(tracked), drawn, glError, contextLost };
-        });
-        let serving = await observe();
-        const deadline = performance.now() + 60000;
-        while (!(serving.staff?.intent === intent && serving.staff.actor?.grounded && serving.tracked && serving.drawn) &&
-            performance.now() < deadline) {
-          await new Promise(resolve => setTimeout(resolve, 250));
-          serving = await observe();
-        }
-        assert.equal(serving.staff?.intent, intent, JSON.stringify(serving));
-        assert.ok(serving.staff.actor?.grounded && serving.tracked && serving.drawn, JSON.stringify(serving));
-        assert.equal(serving.staff.id, 'citizen:frostmug:180:innkeeper');
-        assert.equal(serving.staff.placementRevision, 2);
-        assert.equal(serving.staff.registrationRevision, 1);
-        assert.ok(serving.staff.actor.position.every((value, axis) => Math.abs(value - counter[axis]) < .13));
-        assert.equal(serving.glError, 0);
-        assert.equal(serving.contextLost, false);
-        const shift = await reopenCitizenShift(reopened, 'frostmugInnkeeper', intent, viewCounter);
-        reopened = shift.reopened;
-        assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
-        innkeeper = { marker, counter, saved: shift.saved, restored: shift.restored, exactColdShiftAndMarker: true };
+        const result = await verifyFrostmugWorkday(reopened, { landmark: frostmugVisit, course: frostmugWorkdayCourse,
+          citizenId: 'citizen:frostmug:180:innkeeper', placementRevision: snowTavernReceipt.revision });
+        reopened = result.reopened;
+        innkeeper = result.innkeeper;
       } else {
         await saveThroughMenu(reopened);
         await reopened.close();
