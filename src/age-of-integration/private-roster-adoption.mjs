@@ -9,6 +9,7 @@ import { readVillageCohortPlacements, readVillageExtensionPlacements, readVillag
   from '../civilization/placement-stage.mjs';
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
+import { validWorldHealth } from './world-health-owner.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
 const fail = state => ({ ok: false, state });
@@ -31,11 +32,12 @@ const placementReads = new Map([['civ:placement', readVillageCohortPlacements],
 export function validPrivateCivilizationState(raw) {
   try {
     const state = JSON.parse(raw), keys = Object.keys(state);
-    return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory', 'fishingCatch'].includes(key)) &&
+    return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory', 'fishingCatch', 'health', 'healthPending'].includes(key)) &&
       typeof state.settlement === 'string' && /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(state.settlement) &&
       (state.roster === undefined || state.roster === null || typeof state.roster === 'string') &&
       validPrivateInventory(state.inventory) &&
       validPrivateOasisCatch(state.fishingCatch) &&
+      validWorldHealth(state) &&
       (state.attackPending == null || (typeof state.attackPending === 'object' && !Array.isArray(state.attackPending)));
   } catch {
     return false;
@@ -205,6 +207,7 @@ export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, sessi
     if (!snapshot.ok || isCurrent() !== true) return fail('current-aggregate');
     const previous = JSON.parse(snapshot.raw), state = JSON.parse(previous.state);
     if (state.roster !== undefined && state.roster !== null) return fail('already-adopted');
+    if (state.healthPending != null) return fail('health-recovery');
     const placement = previous.receipts.find(receipt => receipt.claim === state.settlement &&
       receipt.request?.source === 'civ:placement' && validVillagePlacementReceiptOutcome(receipt.request.evidence, receipt.outcome));
     const reference = placement ? JSON.parse(placement.request.evidence) : null;

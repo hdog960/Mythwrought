@@ -189,6 +189,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       if (!canonical.ok) return canonical;
       let connectRedwash = null, connectRedwashCommerce = null;
       let connectCinnabarQuest = null;
+      let connectAvalancheHospital = null;
       const observedInstitutions = [];
       const citizens = [];
       const originalWillowsetting = slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
@@ -261,14 +262,29 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         }
       }
       if (slot === -743 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && saves.isCurrent()) {
-        const { avalancheHospitalReference, readAvalancheHospitalWorkday, openAvalancheHospitalHealer } = await import('./avalanche-hospital.mjs');
+        const { avalancheHospitalReference, readAvalancheHospitalWorkday, openAvalancheHospitalHealer,
+          readAvalancheTreatment } = await import('./avalanche-hospital.mjs');
         const placementReceipt = placements.find(receipt => receipt.request.evidence === avalancheHospitalReference);
         const workday = readAvalancheHospitalWorkday(placementReceipt);
         if (workday && saves.isCurrent()) {
           observedInstitutions.push(workday.landmark);
           const healer = await openAvalancheHospitalHealer({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt, isCurrent: saves.isCurrent }, workday).catch(() => null);
-          if (healer) citizens.push(healer);
+          if (healer) {
+            citizens.push(healer);
+            if (!canonical.roster) connectAvalancheHospital = async ({ getWorld, readPlayer, readHealer, isCurrent, ...ports }) => {
+              const { openAvalancheHospitalHealth } = await import('./avalanche-hospital-health.mjs');
+              const current = () => {
+                const world = getWorld();
+                return saves.isCurrent() && healer.isCurrent() && isCurrent() && world.seed === slot &&
+                  world.base?.generationProfile?.generator === generator;
+              };
+              const observe = () => readAvalancheTreatment({ getWorld, readPlayer, readHealer, isCurrent: current, point: workday.treatmentPoint });
+              const owner = await openAvalancheHospitalHealth({ ...ports, indexedDB: databaseFactory, scope,
+                site: JSON.parse(avalancheHospitalReference).site, isCurrent: current, observe });
+              return owner && Object.freeze({ ...owner, observe });
+            };
+          }
         }
       }
       const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');
@@ -436,7 +452,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, connectCinnabarQuest,
-        readInstitutionVisit,
+        readInstitutionVisit, connectAvalancheHospital,
         readDoorMate });
     });
   }
@@ -462,6 +478,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirQuest: canonical.connectWillowchoirQuest,
       connectCinnabarQuest: canonical.connectCinnabarQuest,
+      connectAvalancheHospital: canonical.connectAvalancheHospital,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       readInstitutionVisit: canonical.readInstitutionVisit,
       readDoorMate: canonical.readDoorMate,

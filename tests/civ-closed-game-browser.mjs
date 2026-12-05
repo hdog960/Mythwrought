@@ -51,6 +51,8 @@ assert.ok(!avalancheHospitalPath || snowHouseRoad, 'The hospital requires the au
 const avalancheHospital = avalancheHospitalPath ? JSON.parse(await readFile(avalancheHospitalPath, 'utf8')) : null;
 const avalancheHospitalEvidence = avalancheHospital ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v328-snow-district-infirmary-native.json'), 'utf8')) : null;
+const avalancheTreatment = process.argv.includes('--avalanche-treatment');
+assert.ok(!avalancheTreatment || avalancheHospital, 'Hospital treatment requires its authenticated original placement');
 const rimeglassPath = process.argv.find(arg => arg.startsWith('--rimeglass='))?.slice('--rimeglass='.length);
 assert.ok(!rimeglassPath || avalancheHospital, 'Rimeglass requires the authenticated hospital district');
 const rimeglass = rimeglassPath ? JSON.parse(await readFile(rimeglassPath, 'utf8')) : null;
@@ -947,6 +949,18 @@ try {
         return { base: world.save(), pack2: world.pack2Snapshot() };
       },
       readNativeSave() { return readVillagePlacementSave(worldStorage, seed, placementOwners); },
+      async readHospitalHealth() {
+        const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
+        const scope = civFixtureReceiptScope(seed, generator);
+        const owner = await openGameplayTransactions({ indexedDB: databaseFactory, scope, existingOnly: true,
+          readContext: () => ({ ...scope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState, plan: () => null });
+        try {
+          const snapshot = await owner.snapshot();
+          if (!snapshot.ok) throw Error(JSON.stringify(snapshot));
+          return JSON.parse(snapshot.raw);
+        } finally { owner.close(); }
+      },
       async stageService(followup = false) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
@@ -3852,7 +3866,55 @@ try {
     assert.equal(serving.healer.registrationRevision, 1);
     assert.equal(serving.glError, 0);
     assert.equal(serving.contextLost, false);
+    let treatment;
+    if (avalancheTreatment) {
+      const aid = active.getByRole('button', { name: 'Ask Avalanche Field Healer for aid' });
+      assert.equal(await aid.isVisible(), false);
+      const readHealth = () => setup.evaluate(() => window.fixture.readHospitalHealth());
+      assert.equal(await active.evaluate(() => window.__mythwroughtTest.mobStatus().healthAuthority), 'canonical');
+      const before = await readHealth();
+      const hostile = await active.evaluate(([x, y, z]) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(Math.floor(x), y, Math.floor(z));
+        game.setOrientation(0, 0);
+        return game.mobAcceptanceFixture('goblin', { freeze: false, preserveCitizens: true });
+      }, from);
+      try {
+        await active.waitForFunction(() => window.__mythwroughtTest.mobStatus().health < 100, undefined, { timeout: 20000 });
+      } catch (error) {
+        throw Error(JSON.stringify({ hostile, health: await readHealth(),
+          status: await active.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot()) }), { cause: error });
+      }
+      const harmed = await readHealth();
+      const hit = harmed.receipts.slice(before.revision).find(({ request }) => request.source === 'health:event');
+      assert.equal(JSON.parse(hit.request.evidence).source, hostile.entityId);
+      assert.equal(JSON.parse(hit.outcome).healthAfter, 93);
+      await active.evaluate(({ stance, healer }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...stance);
+        game.aimAtStagedPoint(healer[0], healer[1] + 1, healer[2]);
+      }, { stance: workday.treatmentPoint, healer: workday.course.at(-1) });
+      await aid.tap({ timeout: 65000 });
+      await active.waitForFunction(() => window.__mythwroughtTest.mobStatus().health === 100);
+      const healed = await readHealth();
+      const aidReceipts = healed.receipts.filter(({ request }) => request.source === 'civ:avalanche-hospital-aid');
+      assert.equal(aidReceipts.length, 1);
+      assert.deepEqual(healed.receipts.slice(0, harmed.revision), harmed.receipts);
+      assert.equal(JSON.parse(healed.state).healthPending, null);
+      const outcome = JSON.parse(aidReceipts[0].outcome);
+      assert.deepEqual([outcome.kind, outcome.healthBefore, outcome.healthAfter], ['heal', 93, 100]);
+      treatment = { hit: JSON.parse(hit.outcome), outcome, receipt: aidReceipts[0], aggregate: healed };
+      await viewTreatment(active);
+      await active.waitForFunction(() => window.__mythwroughtTest.avalancheHospitalHealer()?.intent === 'staff-treatment');
+    }
     const { reopened, saved, restored } = await reopenCitizenShift(active, 'avalancheHospitalHealer', intent, viewTreatment);
+    if (treatment) {
+      await reopened.waitForFunction(() => window.__mythwroughtTest.mobStatus()?.healthAuthority === 'canonical');
+      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.mobStatus().health), 100);
+      const { aggregate, ...proof } = treatment;
+      assert.deepEqual(await setup.evaluate(() => window.fixture.readHospitalHealth()), aggregate);
+      treatment = { ...proof, coldAggregateExact: true };
+    }
     assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
     assert.deepEqual(await setup.evaluate(() => window.fixture.readNativeSave()), stage.staged);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
@@ -3861,7 +3923,7 @@ try {
     await verifySnowDistrictReceipts();
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: stage.plots.at(-1),
-      marker, stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
+      marker, stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true, ...(treatment ? { treatment } : {}) }, null, 2));
   } else if (frostpine) {
     const { id, proposedVersion, origin, accepted, approachFill, replay, timberRoofCells, roofWitness, mount, shelfPlacement } = frostpineEvidence;
     assert.deepEqual(recordedPlacements, [{ canonicalId: id, sourceVersion: proposedVersion, origin, turns: 0 }]);

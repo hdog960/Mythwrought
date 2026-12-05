@@ -8,7 +8,7 @@ import { MobCombat, DemoTarget, ObjectAccess } from '../../src/mobs/combat.mjs';
 import { openCanonicalLiveMobSession } from '../../src/mobs/live-game.mjs';
 import { gameplayTransition } from '../../src/age-of-integration/gameplay-transactions.mjs';
 import { createHealthReservationHost } from '../../src/age-of-integration/health-reservation.mjs';
-import { createPlayerHealthLifecyclePlan } from '../../src/age-of-integration/player-health-lifecycle.mjs';
+import { createPlayerHealthLifecyclePlan, createPlayerTreatment } from '../../src/age-of-integration/player-health-lifecycle.mjs';
 import { arena } from './fixture.mjs';
 
 const clear = () => ({ biome: 'cave', light: .4, hazard: false });
@@ -122,6 +122,26 @@ test('live combat projects health only after an original durable damage acknowle
     lease = false;
     session.dispose();
   }
+});
+
+test('treatment rechecks the visit and keeps the remaining damage cooldown', () => {
+  const scope = { worldId: 'world:-743', profileId: 'fixture:mob-health', generation: 'g1' };
+  const actorId = 'civ-builder', source = 'civ:avalanche-hospital-aid';
+  const health = { health: 93, healthMax: 100, healthRevision: 'health:8', lastActiveMs: 750, cooldownUntilMs: 1450 };
+  const state = { settlement: 'hospital', health, healthPending: null };
+  const ward = { point: [2811, 13, 3445], sourceRevision: '4' };
+  let observation = ward;
+  const { plan } = createPlayerTreatment({ scope, actorId, source, observe: () => observation,
+    isPresent: current => current.settlement === 'hospital' });
+  const request = { actorId, source, sourceRevision: health.healthRevision,
+    attemptId: '10', expectedRevision: 9, evidence: JSON.stringify(ward) };
+  const result = plan(request, JSON.stringify(state));
+  assert.deepEqual(JSON.parse(result.state).health, { ...health, health: 100, healthRevision: 'health:10' });
+  assert.equal(plan(request, JSON.stringify({ ...state, healthPending: {} })), null);
+  assert.equal(plan(request, JSON.stringify({ ...state, settlement: 'other' })), null);
+  assert.equal(plan(request, result.state), null);
+  observation = { ...ward, sourceRevision: '5' };
+  assert.equal(plan(request, JSON.stringify(state)), null);
 });
 
 test('approved nearby doors are requested through a capability gate without mining', () => {

@@ -629,6 +629,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
   const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
+  const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
+  let avalancheHealth=null,mountAvalancheHealth=null;
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
   const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
@@ -679,7 +681,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             sunlight.elevation>=0?'dawn':'dusk'};
       },
       playerAt:()=>[player.x,player.feet,player.z],
-      allowWrites:()=>!storageReadOnly,
+      allowWrites:()=>!storageReadOnly&&(!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
       onPlayerDamage:event=>{
         if(event.down){
           respawnPrototype();
@@ -697,7 +699,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(!usesMobWriterLease()){
       delete canvas.dataset.mobWriter;
-      try{mobSession=createLiveMobSession(options);}
+      try{mobSession=createLiveMobSession(options);mountAvalancheHealth?.(mobSession);}
       catch(error){unavailable(error);}
       return;
     }
@@ -734,6 +736,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(save)mobSession.save();
       mobSession.dispose();
     }
+    avalancheHealth?.close();
+    avalancheHealth=null;
     mobSession=null;
   }
   function disposeLiveMobSession(){releaseLiveMobSession(true);}
@@ -1506,6 +1510,63 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
+  let hospitalControls=null;
+  if(connectAvalancheHospital&&avalancheHospitalHealer){
+    hospitalControls=document.createElement('div');
+    hospitalControls.className='world-context-actions';
+    hospitalControls.hidden=true;
+    const treatment=document.createElement('button');
+    treatment.type='button';
+    treatment.className='action';
+    treatment.textContent='Ask Avalanche Field Healer for aid';
+    hospitalControls.append(treatment);
+    canvas.parentElement.append(hospitalControls);
+    const readPlayer=()=>g2CreativeEnabled?null:shrinePlayer();
+    mountAvalancheHealth=session=>{
+      if(!session)return;
+      const hospitalWorld=world;
+      const isCurrent=()=>mobSession===session&&world===hospitalWorld&&!storageReadOnly;
+      void connectAvalancheHospital({ getWorld:()=>world,readPlayer,isCurrent,
+        readHealer:()=>session.aimedCitizen?.(avalancheHospitalHealer.id,eye(),facing()),
+        legacyHealth:()=>session.status().health,
+        now:()=>Math.floor(session.status().elapsed*1000),
+        authorizeDamage(event){
+          if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          const source=session.engine.get(event.source);
+          return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
+            session.query.residentAt(source.position);
+        },
+        candidateRespawn(){
+          if(!isCurrent())return false;
+          const spawn=newPlayer(hospitalWorld);
+          return Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&Math.abs(player.feet-spawn.feet)<.2&&
+            !collides(hospitalWorld,player.x,player.feet,player.z);
+        },
+      }).then(owner=>{
+        if(!owner||!isCurrent()||!session.useCanonicalHealth(owner.health)){owner?.close();return;}
+        avalancheHealth=owner;
+        if(owner.health.project()?.health===0){
+          respawnPrototype();
+          void session.revive();
+        }
+      }).catch(()=>{if(isCurrent())message('The field hospital health record is unavailable.');});
+    };
+    mountAvalancheHealth(mobSession);
+    treatment.onclick=async event=>{
+      const owner=avalancheHealth;
+      if(!owner?.observe())return;
+      treatment.disabled=true;
+      try{
+        const result=await owner.treat();
+        if(owner!==avalancheHealth)return;
+        if(result.ok){
+          const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+          message('Avalanche Field Healer restored '+(healthAfter-healthBefore)+' health.');
+        }else message(result.reason==='full-health'?'Your health is already full.':'Face the field healer in the treatment room for aid.');
+      }catch{if(owner===avalancheHealth)message('The treatment could not be saved. Try again.');}
+      finally{treatment.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+    };
+  }
   const observedInstitutions=new Set();
   let institutionPresent=null,updateCinnabarQuest=null;
   function updateInstitutionDiscovery(){
@@ -3510,6 +3571,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
+    if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     updateWillowchoirQuestControls?.();
     if(templeControls){
       updateCourtDiscovery();

@@ -58,7 +58,8 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
       plan(request, state) {
         if (request.source !== source || request.attemptId !== claim || request.evidence !== evidence || !matchesStage()) return null;
         if (initialPlacement) return state === '{}' ? { claim, state: JSON.stringify({ settlement: scope.site }), outcome } : null;
-        return JSON.parse(state).attackPending == null ? { claim, state, outcome } : null;
+        const { attackPending, healthPending } = JSON.parse(state);
+        return attackPending == null && healthPending == null ? { claim, state, outcome } : null;
       },
     });
     if (!tx) return { ok: false, state: 'unmatched-stage' };

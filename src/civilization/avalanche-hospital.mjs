@@ -1,4 +1,6 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
 import { housePositions } from './hearth-materializer.mjs';
 import { readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -30,7 +32,7 @@ export function readAvalancheHospitalWorkday(receipt) {
       !plot.origin.every((coordinate, axis) => coordinate === origin[axis])) return null;
   const { playerAt } = housePositions({ original: { footprint } }, { ...plot, entrances: [{ facing: 'south' }] });
   const course = Object.freeze(localCourse.map(point => Object.freeze(playerAt(point))));
-  return Object.freeze({ landmark, course });
+  return Object.freeze({ landmark, course, treatmentPoint: Object.freeze(course.at(-2).map(Math.floor)) });
 }
 
 export function openAvalancheHospitalHealer(ports, { course }) {
@@ -41,4 +43,13 @@ export function openAvalancheHospitalHealer(ports, { course }) {
     assignment: { id: avalancheHospitalCitizenId, occupation: 'healer', home: course[0], treatment: course.at(-1), placement: placement.digest },
     intents: { travel: ['walk-to-treatment', 'walk-to-waiting-area'], rest: ['staff-treatment', 'staff-waiting-area'] },
   });
+}
+
+export function readAvalancheTreatment({ getWorld, readPlayer, readHealer, isCurrent, point }) {
+  const pose = readPlayer();
+  if (!pose?.onGround || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2] || !isCurrent()) return null;
+  const healer = readHealer();
+  if (healer?.id !== avalancheHospitalCitizenId || healer.intent !== 'staff-treatment' || !healer.actor?.grounded) return null;
+  return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor: BLOCK.WOOD,
+    source: { healerId: healer.id, registrationRevision: healer.registrationRevision, placement: placement.digest } })?.read() ?? null;
 }
