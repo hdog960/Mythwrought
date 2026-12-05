@@ -59,7 +59,8 @@ const temperateVillageArg = process.argv.find(arg => arg.startsWith('--temperate
 const temperateVillage = temperateVillageArg ? JSON.parse(await readFile(temperateVillageArg.slice('--temperate-village='.length), 'utf8')) : null;
 const temperateVillageEvidence = temperateVillage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04',
-  temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
+  temperateVillage.secondService ? 'civ-v45-temperate-village-theater-native.json' :
+    temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
 assert.ok([oasisVillage, temperateTown, secondTown, v39Village, temperateVillage, serviceArg].filter(Boolean).length <= 1,
   'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Village ?? temperateVillage;
@@ -178,13 +179,14 @@ if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixt
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 if (temperateVillage?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   temperateVillageEvidence.stageHashes.service);
-const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? null;
+const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? temperateVillage?.secondService ?? null;
 if (townStages) assert.ok(serviceFixture && secondServiceFixture, 'The current town requires both signed services');
 if (secondServiceFixture) {
   assert.equal(createHash('sha256').update(JSON.stringify(secondServiceFixture.blueprint)).digest('hex'),
-    secondDistrict?.replay.extension?.sourceVersion ?? '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1');
+    temperateVillageEvidence?.road.extension?.sourceVersion ?? secondDistrict?.replay.extension?.sourceVersion ??
+    '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1');
   assert.equal(createHash('sha256').update(secondServiceFixture.record).digest('hex'),
-    secondDistrict?.secondServiceSha256 ?? townStages?.secondService.sha256);
+    temperateVillageEvidence?.stageHashes.secondService ?? secondDistrict?.secondServiceSha256 ?? townStages?.secondService.sha256);
 }
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFile = cityResidenceArg?.slice('--city-residence='.length) ?? extensionArg?.slice('--village-extension='.length);
