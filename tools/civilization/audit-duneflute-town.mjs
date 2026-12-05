@@ -10,16 +10,19 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../.
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
+import { replaySettlementRoad, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const residenceFlag = flags.find(flag => flag.startsWith('--residence-stage='));
+const roadFlag = flags.find(flag => flag.startsWith('--road-stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const residencePath = residenceFlag?.slice('--residence-stage='.length);
+const roadPath = roadFlag?.slice('--road-stage='.length);
 assert.ok(builder && (!stageFlag || stagePath) && (!residenceFlag || residencePath) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === residenceFlag),
-  'Pass pinned Builder and optionally --stage=PATH and --residence-stage=PATH');
+  (!roadFlag || roadPath && residencePath) && new Set(flags).size === flags.length &&
+  flags.every(flag => flag === stageFlag || flag === residenceFlag || flag === roadFlag),
+  'Pass pinned Builder and optionally --stage=PATH, --residence-stage=PATH and --road-stage=PATH');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = path => import(pathToFileURL(resolve(builder, 'src/building-pool', path)));
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
@@ -74,10 +77,11 @@ if (residencePath) {
   assert.equal(originalHouse.snapshotSha256, houseFixture.testedSite.snapshotSha256);
   const houseContract = createPlacementContract(houseFixture.placement);
   const reserved = hearthPlotReservation(candidate);
+  const predecessorHouse = { overlay, plan: candidate.plan, approach: candidate.approaches[0] };
   let captured;
   const neighborhood = replayVillageExtension({ sourceFixture: { record: placement }, expectedSourceSha256: placementSha256,
     seed, site, planBuildingPlacement, buildHearthsDoorSuccessor, hearthsDoorCrossing, preparePlot: prepareHearthTownPlacement,
-    predecessorHouse: { overlay, plan: candidate.plan, approach: candidate.approaches[0] },
+    predecessorHouse,
     extension: 'duneflute-residence', measureStage: true, captureStage: value => { captured = value; },
     additions(terrain) {
       let connection;
@@ -104,6 +108,19 @@ if (residencePath) {
   });
   residence.replay = neighborhood;
   await writeFile(residencePath, JSON.stringify(captured), { flag: 'wx' });
+  if (roadPath) {
+    const [{ overlay, plan }] = captured.builds;
+    const [home] = captured.neighborhood;
+    const homeReservation = hearthPlotReservation(home);
+    let roadRecord;
+    residence.road = await replaySettlementRoad({ sourceRecord: captured.record, expectedSourceSha256: neighborhood.stage.sha256,
+      predecessorExtension: 'duneflute-residence', site, route: residence.route,
+      reserved: (x, z) => reserved(x, z) || homeReservation(x, z), doorCrossing: hearthsDoorCrossing,
+      plots: [predecessorHouse, { overlay, plan, approach: home.approaches[0] }],
+      captureStage: record => { roadRecord = record; } });
+    assert.equal(residence.road.roadCells, 103);
+    await writeFile(roadPath, roadRecord, { flag: 'wx' });
+  }
 }
 if (stagePath) await writeFile(stagePath, JSON.stringify({ placement }), { flag: 'wx' });
 console.log(JSON.stringify({ builderHead, generator, seed, site, canonicalId, sourceVersion, title: blueprint.title,

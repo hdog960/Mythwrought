@@ -15,7 +15,7 @@ import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openVillageGi2ReceiptAudit } from './village-gi2-receipt.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { auditVillageCohortStage, replayCityRoad, replayVillageCohort, replayVillageExtension,
+import { auditVillageCohortStage, replaySettlementRoad, replayVillageCohort, replayVillageExtension,
   replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...options] = process.argv.slice(2);
@@ -165,7 +165,8 @@ for (const pin of durableMode ? [] : neighborPins) {
     assert.deepEqual(connection, predecessor.district.connection);
     const reserveSecond = hearthPlotReservation(candidate);
     let roadRecord;
-    replay = await replayCityRoad({ sourceRecord: record, expectedSourceSha256: predecessor.district.replay.stage.sha256,
+    replay = await replaySettlementRoad({ sourceRecord: record, expectedSourceSha256: predecessor.district.replay.stage.sha256,
+      predecessorExtension: 'city-hillwood',
       site, route: connection, reserved: (x, z) => reserveFirst(x, z) || reserveSecond(x, z), doorCrossing: hearthsDoorCrossing,
       plots: [firstPlot, { plan: candidate.plan, approach: candidate.approaches[0],
         overlay: buildHearthsDoorSuccessor(original.blueprint) }], captureStage: stage => { roadRecord = stage; } });

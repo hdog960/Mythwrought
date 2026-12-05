@@ -542,13 +542,16 @@ export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes,
     service: serviceReplay.report };
 }
 
-export async function replayCityRoad({ sourceRecord, expectedSourceSha256, site, plots, route, reserved, doorCrossing, captureStage }) {
+export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256, predecessorExtension,
+  site, plots, route, reserved, doorCrossing, captureStage }) {
+  assert.ok(site.classification === 'city' || site.classification === 'town');
+  const prepareRoad = site.classification === 'city' ? prepareCityRoadPlacement : prepareTownRoadPlacement;
   assert.equal(createHash('sha256').update(sourceRecord).digest('hex'), expectedSourceSha256);
   const scope = villagePlacementStageScope(sourceRecord);
   assert.equal(scope.site, site.id);
   const { seed } = scope;
   const { stage: previous } = openVillagePlacementStage(sourceRecord, scope);
-  assert.equal(previous.extension, 'city-hillwood');
+  assert.equal(previous.extension, predecessorExtension);
   const plans = plots.map(({ plan }) => plan);
   assert.deepEqual(previous.plots, plans.map(({ canonicalId, sourceVersion, origin, turns }) =>
     ({ canonicalId, sourceVersion, origin, turns })));
@@ -559,14 +562,14 @@ export async function replayCityRoad({ sourceRecord, expectedSourceSha256, site,
   const priorConstruction = constructionRows(world, mountConstruction(world, isolated));
   const options = { getWorld: () => world, storage: isolated, site, route, reserved, plots: plans };
   const [blockedX, , blockedZ] = route[1];
-  assert.deepEqual(prepareCityRoadPlacement({ ...options,
+  assert.deepEqual(prepareRoad({ ...options,
     reserved: (x, z) => reserved(x, z) || x === blockedX && z === blockedZ }), { ok: false, state: 'road-preflight' });
-  const prepared = prepareCityRoadPlacement(options);
+  const prepared = prepareRoad(options);
   assert.ok(prepared.ok, prepared.state);
   const { record } = prepared;
   const primary = worldSlotKey(seed);
   const interrupted = await prepared.place({ record, storage: { ...raw, setItem(key, value) {
-    if (key === V8_STORAGE_PREFIX + primary) throw Error('Injected city street primary interruption');
+    if (key === V8_STORAGE_PREFIX + primary) throw Error('Injected road primary interruption');
     raw.setItem(key, value);
   } }, isolated: true, verifyWriteAuthority: identity => identity.seed === seed && identity.isolated });
   assert.equal(interrupted.state, 'journal-recoverable');

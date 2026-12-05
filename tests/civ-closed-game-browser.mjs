@@ -33,6 +33,10 @@ const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root
   'docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-native.json'), 'utf8')) : null;
 const dunefluteResidencePath = process.argv.find(arg => arg.startsWith('--duneflute-residence='))?.slice('--duneflute-residence='.length);
 assert.ok(!dunefluteResidencePath || dunefluteTown, 'A Duneflute residence needs the original tavern stage');
+const dunefluteRoad = process.argv.includes('--duneflute-road');
+assert.ok(!dunefluteRoad || dunefluteResidencePath, 'The Duneflute road needs both original buildings');
+const dunefluteRoadEvidence = dunefluteRoad ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-road-native.json'), 'utf8')).residence.road : null;
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
@@ -231,7 +235,7 @@ assert.equal(sha256, placementReceipt?.recordSha256 ?? alphaOasisEvidence?.stage
 const reference = villagePlacementReceiptReference(identity, sha256);
 const cityRoadEvidence = cityRoad ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   'civ-' + cityProfile + '-city-street-native.json'), 'utf8')).district.replay : null;
-const roadWitness = cityRoadEvidence?.witness ?? stagedSettlement?.road ??
+const roadWitness = cityRoadEvidence?.witness ?? dunefluteRoadEvidence?.witness ?? stagedSettlement?.road ??
   (settlementRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
 const serviceFixture = stagedSettlement?.service ??
   (serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null);
@@ -467,7 +471,7 @@ try {
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement,
-    destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence }) => {
+    destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureRoad, commitCivFixtureService } =
       await load('civilization/game-host-fixture.mjs');
@@ -538,7 +542,7 @@ try {
         const { V8_STORAGE_PREFIX } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
         const { openVillagePlacementStage } = await load('civilization/placement-stage.mjs');
         const placement = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
-        const history = cityRoad ? [placement, window.extension.request] : [placement];
+        const history = cityRoad || dunefluteRoad ? [placement, window.extension.request] : [placement];
         const predecessor = history.at(-1);
         const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
@@ -1166,7 +1170,7 @@ try {
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse,
     retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity,
-    dunefluteResidence: Boolean(dunefluteResidencePath) });
+    dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1228,6 +1232,17 @@ try {
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
+  }
+  let duneflutePaving;
+  if (dunefluteRoad) {
+    duneflutePaving = await setup.evaluate(() => window.fixture.stageRoad());
+    assert.deepEqual(duneflutePaving, { digest: dunefluteRoadEvidence.stage.sha256,
+      cell: dunefluteRoadEvidence.firstCell, count: dunefluteRoadEvidence.roadCells });
+    await first.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
+    duneflutePaving.receipt = await setup.evaluate(() => window.fixture.commitRoad());
+    assert.equal(duneflutePaving.receipt, 3);
   }
   let street;
   if (cityRoad) {
@@ -2318,6 +2333,11 @@ try {
       assert.deepEqual(placement.placements, openVillagePlacementStage(extensionFixture.record, identity).stage.plots);
       residence = { entrance: secondEntrance, receipts, exactPlacements: true };
     }
+    if (duneflutePaving) {
+      assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
+      assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), duneflutePaving.cell), 71);
+      duneflutePaving.walk = await walkRoadStep(reopened);
+    }
     assert.ok(await reopened.evaluate(({ supports, stone }) => supports.every(at =>
       window.__mythwroughtTest.block(...at) === stone), { supports, stone: BLOCK.STONE }));
     const cold = await state();
@@ -2328,7 +2348,7 @@ try {
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
       placementReceiptRevision: 1, exactColdWorld: true, originalDoorReached: true,
-      ...(residence ? { residence } : {}) }, null, 2));
+      ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}) }, null, 2));
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();
