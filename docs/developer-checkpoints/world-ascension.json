@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "82081812ec742d20d8ae69f37b79d0a87bc9f5e1",
+  "head": "c3909a4acb20f3ee1f1029de1c8861e6e9bb57e5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 fresh seed 19 complete original Aetherwilds entry and return",
+  "phase": "Alpha 1.0 normal New World with historical ordinary saves",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "In the installed private v257 Alpha app, ordinary New World created seed 19 with no preloaded world, inventory or gameplay receipts. Native input claimed the original Aetherheart, mined all five recipe blocks, crafted, placed and paired the original Lightning Rod, and crossed to the original arrival. The four active owners reported zero WebGL2 errors. Offline cold reopen kept the exact landing and scope and returned through the same rod at canonical revision 19. The five native edits and both previous signed profile snapshots remained exact.",
-  "blocker": "Production remains on its prior release. The new realm was qualified through its loopback Alpha preview entry and does not yet meet the production admission gates.",
-  "remaining": "Complete production integration, naturally placed CIV settlements, broader regional qualifications, physical iPhone acceptance and creator production approval.",
-  "next": "Fix and qualify the stock New World selector so ordinary reserved seeds are skipped before confirmation, using the existing ordinary and isolated save ownership checks.",
+  "done": "The stock New World menu now uses the same bounded candidate selection as fresh startup. It checks both ordinary and isolated local save ownership before offering a seed. Chromium forced the first choice to be an occupied ordinary seed 10301 while isolation was active. The menu skipped it, offered seed 180 only, and left the ordinary world and journal exact. The new v41 world and prior isolated v1 world reopened byte-exact offline. The installed v258 shell verified 757 public assets.",
+  "blocker": "Production release retains its existing public build. Physical iPhone acceptance and required creator release approval remain open.",
+  "remaining": "Continue ordinary Alpha feature admission against the consolidated content, CIV production placement, full Underworld network admission and physical iPhone release acceptance.",
+  "next": "Find the first production-compatible CIV placement slice by reconciling the exact original Builder qualifications, bounded material owners and natural world admission. Continue other original open Alpha gates while the physical device is unavailable.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium v257 --alpha-expedition-crossing with 757 verified cached assets",
+    "Installed Chromium --creation-only with a reserved historical ordinary slot",
+    "16 focused app update and atomic offline cache tests",
+    "759 source-verified staged cache members",
     "node --check and git diff --check"
   ],
   "files": [
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v257-seed19-expedition-crossing-browser.json"
+    "src/main.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v258-stock-world-admission-browser.json"
   ],
   "recovery": [
-    "Pinned v257 game code 0a2c8b903a73249c653fab2fe19be18cef674b7b",
-    "Prior v45 Conclave and negative signed crossing checkpoint 370"
+    "Game release 20261204-stock-world-admission-rc1 preserves the existing explicit seed admission owner",
+    "Original Aetherwilds full stock preview journey checkpoint 373"
   ]
 }
