@@ -289,14 +289,18 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         }
       }
       if (slot === 19777 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && placements.length && saves.isCurrent()) {
-        const { readSnowLibraryWorkday, openSnowLibraryLibrarian } = await import('./snow-library-librarian.mjs');
-        const libraryReceipt = placements.find(receipt => readSnowLibraryWorkday(receipt));
-        const library = readSnowLibraryWorkday(libraryReceipt);
-        if (library && saves.isCurrent()) {
-          observedInstitutions.push(library.landmark);
-          const librarian = await openSnowLibraryLibrarian({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: libraryReceipt, isCurrent: saves.isCurrent }, library).catch(() => null);
-          if (librarian) citizens.push(librarian);
+        const [{ readSnowLibraryWorkday, openSnowLibraryLibrarian }, { readMeltglassWorkday, openMeltglassInnkeeper }] =
+          await Promise.all([import('./snow-library-librarian.mjs'), import('./meltglass-innkeeper.mjs')]);
+        for (const [readWorkday, openCitizen] of [
+          [readSnowLibraryWorkday, openSnowLibraryLibrarian], [readMeltglassWorkday, openMeltglassInnkeeper],
+        ]) {
+          const workplaceReceipt = placements.find(receipt => readWorkday(receipt));
+          const workday = readWorkday(workplaceReceipt);
+          if (!workday || !saves.isCurrent()) continue;
+          observedInstitutions.push(workday.landmark);
+          const citizen = await openCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: workplaceReceipt, isCurrent: saves.isCurrent }, workday).catch(() => null);
+          if (citizen) citizens.push(citizen);
         }
       }
       const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');

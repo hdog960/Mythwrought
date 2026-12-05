@@ -211,7 +211,10 @@ const westernSnowStreetProof = westernSnowStreets ? JSON.parse(await readFile(re
 const signedSnowLibrarian = process.argv.includes('--signed-snow-librarian');
 assert.ok(!signedSnowLibrarian || signedSnowLibrary && !signedSnowBarn,
   'The targeted librarian replay uses the signed Library stage as its last placement.');
-const focusedSnowBuilding = signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
+const signedSnowInnkeeper = process.argv.includes('--signed-snow-innkeeper');
+assert.ok(!signedSnowInnkeeper || signedSnowInn && !signedSnowLibrary,
+  'The targeted innkeeper replay uses the signed Meltglass inn without later building placements.');
+const focusedSnowBuilding = signedSnowInnkeeper ? signedSnowInnEvidence : signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
 const allSignedSnowStreets = [...(signedSnowStreetProof?.streets ?? []), ...(westernSnowStreetProof?.streets ?? [])];
 const signedSnowStages = [
   { record: signedSnowTavern?.record, extension: 'snow-signed-tavern', building: signedSnowTavernEvidence },
@@ -742,7 +745,8 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
-      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused || athenaeumLibrarian || signedSnowLibrarian || avalancheHospital ?
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse ||
+      snowFocused || athenaeumLibrarian || signedSnowLibrarian || signedSnowInnkeeper || avalancheHospital ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -3512,14 +3516,16 @@ try {
       [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
-    let northernWard, snowLibraryWorkday, librarianReceipt;
-    if (signedSnowLibrarian) {
-      const { readSnowLibraryWorkday } = await import('../src/civilization/snow-library-librarian.mjs');
-      librarianReceipt = signedSnowReceipts.at(-1);
-      snowLibraryWorkday = readSnowLibraryWorkday(librarianReceipt);
-      assert.ok(snowLibraryWorkday);
-      assert.equal(readSnowLibraryWorkday({ ...librarianReceipt, claim: 'foreign:snow-library' }), null);
-      assert.deepEqual(await readCivicLandmark(active, snowLibraryWorkday.landmark.id), []);
+    let northernWard, workplace, workplaceReceipt;
+    if (signedSnowLibrarian || signedSnowInnkeeper) {
+      const readWorkday = signedSnowLibrarian ?
+        (await import('../src/civilization/snow-library-librarian.mjs')).readSnowLibraryWorkday :
+        (await import('../src/civilization/meltglass-innkeeper.mjs')).readMeltglassWorkday;
+      workplaceReceipt = signedSnowReceipts.find(receipt => readWorkday(receipt));
+      workplace = readWorkday(workplaceReceipt);
+      assert.ok(workplace);
+      assert.equal(readWorkday({ ...workplaceReceipt, claim: 'foreign:snow-workplace' }), null);
+      assert.deepEqual(await readCivicLandmark(active, workplace.landmark.id), []);
     }
     if (surveyedNaturalTemperateCity) {
       const { readTemperateCityInstitutions } = await import('../src/civilization/game-host-fixture.mjs');
@@ -3545,7 +3551,7 @@ try {
         assert.deepEqual(await readCivicLandmark(active, northernWard.landmark.id), []);
       }
       for (const { canonicalId, anchor, from, openPortal = false } of entrances) {
-        const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : snowLibraryWorkday?.landmark;
+        const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : workplace?.landmark;
         await enterService(active, entranceWitness(anchor, from), landmark?.point,
           { openPortal, timeout: surveyedSnowInstitutions ? 45000 : 20000 });
         if (landmark) {
@@ -3574,7 +3580,7 @@ try {
     assert.equal(stage.road.length, surveyedEvidence.native.paved.pavingCells);
     assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
       stage.road.map(({ at }) => at)));
-    let reopened, wardProof, librarianProof;
+    let reopened, wardProof, workplaceProof;
     if (northernWard && !signedSnowStreetProof) {
       const readWard = async page => {
         await page.evaluate(({ at, healer }) => {
@@ -3590,28 +3596,29 @@ try {
       reopened = shift.reopened;
       assert.equal(shift.saved.placementRevision, primaryReceipt.revision);
       wardProof = { point: northernWard.treatmentPoint, saved: shift.saved, restored: shift.restored, canonicalAidAvailable: true };
-    } else if (snowLibraryWorkday) {
-      const { course, citizenId } = snowLibraryWorkday;
-      const viewReadingHall = page => page.evaluate(({ view, hall }) => {
+    } else if (workplace) {
+      const { course, citizenId } = workplace;
+      const viewWorkplace = page => page.evaluate(({ view, destination }) => {
         const game = window.__mythwroughtTest;
         game.teleportCave(...view);
-        game.aimAtStagedPoint(hall[0], hall[1] + 1, hall[2]);
-      }, { view: course.at(-4).map(Math.floor), hall: course.at(-1) });
-      await viewReadingHall(active);
-      const intent = 'tend-reading-hall';
-      const serving = await active.waitForFunction(intent => {
+        game.aimAtStagedPoint(destination[0], destination[1] + 1, destination[2]);
+      }, { view: course.at(-4).map(Math.floor), destination: course.at(-1) });
+      await viewWorkplace(active);
+      const probe = signedSnowLibrarian ? 'snowLibraryLibrarian' : 'meltglassInnkeeper';
+      const intent = signedSnowLibrarian ? 'tend-reading-hall' : 'staff-reception';
+      const serving = await active.waitForFunction(({ intent, probe }) => {
         const game = window.__mythwroughtTest;
-        const librarian = game.snowLibraryLibrarian?.();
-        if (librarian?.intent !== intent || !librarian.actor?.grounded) return null;
-        const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(librarian.actor.id);
-        return tracked && drawn && { id: librarian.id, glError, contextLost };
-      }, intent, { timeout: 65000 }).then(handle => handle.jsonValue());
+        const citizen = game[probe]?.();
+        if (citizen?.intent !== intent || !citizen.actor?.grounded) return null;
+        const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(citizen.actor.id);
+        return tracked && drawn && { id: citizen.id, glError, contextLost };
+      }, { intent, probe }, { timeout: 65000 }).then(handle => handle.jsonValue());
       assert.deepEqual(serving, { id: citizenId, glError: 0, contextLost: false });
-      const shift = await reopenCitizenShift(active, 'snowLibraryLibrarian', intent, viewReadingHall);
+      const shift = await reopenCitizenShift(active, probe, intent, viewWorkplace);
       reopened = shift.reopened;
-      assert.equal(shift.saved.placementRevision, librarianReceipt.revision);
+      assert.equal(shift.saved.placementRevision, workplaceReceipt.revision);
       assert.equal(shift.saved.registrationRevision, 1);
-      librarianProof = { serving, saved: shift.saved, restored: shift.restored };
+      workplaceProof = { serving, saved: shift.saved, restored: shift.restored };
     } else {
       await saveThroughMenu(active);
       await active.close();
@@ -3641,7 +3648,7 @@ try {
       ...(step ? { streetStep: step } : {}),
       ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
         surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered,
-          ward: wardProof, librarian: librarianProof,
+          ward: wardProof, ...(workplaceProof ? { [signedSnowLibrarian ? 'librarian' : 'innkeeper']: workplaceProof } : {}),
           ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
           ...(branchSteps.length ? { branchSteps } : {}),
           ...(signedSnowBarn ? { openBarnPortalCrossed: true } :
