@@ -18,40 +18,55 @@ import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntran
 
 const [builder, streets, ...flags] = process.argv.slice(2);
 const option = name => flags.find(flag => flag.startsWith(name + '='))?.slice(name.length + 1);
-const stagePath = option('--stage'), stablePath = option('--after-stable');
-assert.ok(builder && streets && flags.length === Number(Boolean(stagePath)) + Number(Boolean(stablePath)),
-  'Pass pinned Builder, the western Snow street bundle, and optionally --after-stable=PATH and --stage=PATH.');
+const stagePath = option('--stage'), stablePath = option('--after-stable'), frostpinePath = option('--after-frostpine');
+assert.ok(builder && streets && (!frostpinePath || stablePath) &&
+  flags.length === [stagePath, stablePath, frostpinePath].filter(Boolean).length,
+  'Pass pinned Builder and western Snow streets. Options are --after-stable=PATH, --after-frostpine=PATH and --stage=PATH.');
+const locations = [
+  { id: 'r1:stable:snow:medium:004', sourceVersion: '7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81',
+    origin: [5327, 9, 4331], junction: [5338, 8, 4318], adjacent: [5338, 8, 4319], linkLength: 9, extension: 'snow-signed-stable',
+    placementSha256: 'c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009' },
+  { id: 'r1:house:snow:medium:004', sourceVersion: '3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270',
+    origin: [5407, 5, 4340], junction: [5416, 6, 4317], adjacent: [5416, 5, 4318], linkLength: 21, extension: 'snow-signed-frostpine-proposal',
+    placementSha256: '8c47a2762d283b9fa6a1921acfc4012936e473e120a20da8d632edda83bb542f' },
+  { id: 'r1:house:snow:medium:003', sourceVersion: '7e54ae979037a9ecb556f011cc2ab05b136cd3d03a239b07874174b2bf381612',
+    origin: [5273, 8, 4339], junction: [5307, 9, 4328], adjacent: [5307, 9, 4329], linkLength: 30, extension: 'snow-signed-winterglass-proposal',
+    placementSha256: '359d385d7a40ce5f0053b32483c0f123b3604291f0c7bd1ffce1211e551cf2f3' },
+];
+const { id, sourceVersion, origin, junction, adjacent, linkLength, extension, placementSha256 } =
+  locations[Number(Boolean(stablePath)) + Number(Boolean(frostpinePath))];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const [{ inherited, builderHead }, { planBuildingPlacement }, { createHearthFixtureContract },
-  { hearthsDoorCrossing, buildHearthsDoorSuccessor }, { records, scope }, western, district, stable, stableProof, legacy, ...buildings] = await Promise.all([
+  { hearthsDoorCrossing, buildHearthsDoorSuccessor }, { records, scope }, western, district,
+  stable, stableProof, frostpine, frostpineProof, legacy, ...buildings] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
   read(streets), read(new URL('v331-signed-snow-western-streets-native.json', archive)), read(new URL('v330-signed-snow-institutions-native.json', archive)),
   stablePath ? read(stablePath) : null,
   stablePath ? read(new URL('v333-signed-snow-stable-native.json', archive)) : null,
+  frostpinePath ? read(frostpinePath) : null,
+  frostpinePath ? read(new URL('v333-signed-snow-frostpine-native.json', archive)) : null,
   stablePath ? load('src/building-pool/roadmap-1a/legacy-schema.mjs') : null,
   ...['v330-signed-snow-tavern-native.json', 'v331-signed-snow-inn-native.json', 'v331-signed-snow-library-native.json',
     'v331-signed-snow-barn-native.json'].map(file => read(new URL(file, archive))),
 ]);
 assert.deepEqual(scope, western.scope);
 assert.deepEqual(records.map(hash), western.streets.map(street => street.stageSha256));
-const record = stable?.street ?? records.at(-1), expectedSourceSha256 = hash(record);
-if (stable) {
-  assert.deepEqual(stable.scope, scope);
-  assert.equal(hash(stable.record), stableProof.native.stage.sha256);
-  assert.equal(expectedSourceSha256, stableProof.paving.stageSha256);
+for (const [witness, proof] of [[stable, stableProof], [frostpine, frostpineProof]]) {
+  if (!witness) continue;
+  assert.deepEqual(witness.scope, scope);
+  assert.equal(hash(witness.record), proof.native.stage.sha256);
+  assert.equal(hash(witness.street), proof.paving.stageSha256);
 }
+const record = frostpine?.street ?? stable?.street ?? records.at(-1), expectedSourceSha256 = hash(record);
 const { stage: previous } = openVillagePlacementStage(record, scope);
 const world = await inspectSavedVillageStage(record, loaded => loaded);
 const site = discoverSettlementSite(world, 7, 5), before = world.save();
 assert.equal(site.id, scope.site);
-const id = stable ? 'r1:house:snow:medium:004' : 'r1:stable:snow:medium:004';
-const sourceVersion = stable ? '3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270' :
-  '7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81';
-const origin = stable ? [5407, 5, 4340] : [5327, 9, 4331], turns = 0;
+const turns = 0;
 const proposal = stable ? await prepareProposedSnowHouse(inherited, id, legacy.validateBlueprint) : null;
 const placementVersion = proposal?.version ?? sourceVersion;
 const blueprint = proposal?.successor ?? await inherited.inspectBlueprint(id, sourceVersion);
@@ -62,7 +77,7 @@ const overlay = proposal ? buildHearthsDoorSuccessor(blueprint) : { original: bl
 const contract = createHearthFixtureContract(blueprint, {
   sourceVersion: placementVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
 });
-const routes = [district.link, ...buildings.map(({ link }) => link), ...(stableProof ? [stableProof.link] : [])];
+const routes = [district.link, ...buildings.map(({ link }) => link), ...[stableProof, frostpineProof].filter(Boolean).map(({ link }) => link)];
 const occupied = new Set([...before.edits, ...world.pack2Snapshot().cells, ...routes.flat()].map(([x, , z]) => x + ',' + z));
 const reserved = (x, z) => occupied.has(x + ',' + z);
 const [width, , depth] = contract.dimensions;
@@ -76,8 +91,6 @@ const { candidate } = surveyHearthCityPlot(world, site, contract, planBuildingPl
   },
 });
 assert.ok(candidate);
-const junction = proposal ? [5416, 6, 4317] : [5338, 8, 4318];
-const adjacent = proposal ? [5416, 5, 4318] : [5338, 8, 4319];
 assert.equal(world.get(junction[0], junction[1] - 1, junction[2]), VILLAGE_ROAD_PAVING_ID);
 const cobble = pavedRoadPosition(world, ...junction);
 const neighborPose = { x: adjacent[0], feet: adjacent[1], z: adjacent[2] };
@@ -86,16 +99,14 @@ const parcel = hearthPlotReservation(candidate);
 const approach = findVillageConnection(world, site, adjacent, candidate.approaches[0].at(-1), (x, z) => reserved(x, z) || parcel(x, z));
 assert.ok(approach?.forward.ok && approach.reverse.ok);
 const link = [junction, ...approach.route];
-assert.equal(link.length, proposal ? 21 : 9);
+assert.equal(link.length, linkLength);
 let witness;
 const native = replayVillageExtension({ sourceFixture: { record }, expectedSourceSha256, seed: scope.seed, site,
   additions: [{ blueprint, contract, candidate, reserved, links: [{ route: link }], supportApproach: true }],
   planBuildingPlacement, buildHearthsDoorSuccessor: () => overlay, hearthsDoorCrossing,
-  preparePlot: prepareHearthCityPlacement, extension: proposal ? 'snow-signed-frostpine-proposal' : 'snow-signed-stable',
-  retainedRoutes: routes,
+  preparePlot: prepareHearthCityPlacement, extension, retainedRoutes: routes,
   measureStage: true, captureStage: value => { witness = value; } });
-assert.equal(native.stage.sha256, proposal ? '8c47a2762d283b9fa6a1921acfc4012936e473e120a20da8d632edda83bb542f' :
-  'c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009');
+assert.equal(native.stage.sha256, placementSha256);
 const { stage } = openVillagePlacementStage(witness.record, scope);
 assert.deepEqual(stage.before, previous.staged);
 assert.deepEqual(stage.plots, [...previous.plots, { canonicalId: id, sourceVersion: placementVersion, origin, turns }]);
