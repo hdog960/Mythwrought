@@ -291,12 +291,16 @@ async function readDesertTownHearth(name, predecessor) {
 }
 const desertTownTavern = await readDesertTownHearth('tavern', desertTownTemple);
 const desertTownStable = await readDesertTownHearth('stable', desertTownTavern?.fixture);
+const desertTownWest = await readDesertTownHearth('west-residence', desertTownStable?.fixture);
+const desertTownEast = await readDesertTownHearth('east-residence', desertTownWest?.fixture);
 const townServiceStages = [
   ...(townJeweler ? [{ fixture: townJeweler, type: 'town-commerce-hall' }] : []),
   ...(desertTownTheater ? [{ fixture: desertTownTheater, type: 'desert-town-third-service' }] : []),
   ...(desertTownTemple ? [{ fixture: desertTownTemple, type: 'desert-town-fourth-service' }] : []),
   ...(desertTownTavern ? [{ fixture: desertTownTavern.fixture, type: 'desert-town-hearth-addition' }] : []),
   ...(desertTownStable ? [{ fixture: desertTownStable.fixture, type: 'desert-town-second-hearth' }] : []),
+  ...(desertTownWest ? [{ fixture: desertTownWest.fixture, type: 'desert-town-west-residence' }] : []),
+  ...(desertTownEast ? [{ fixture: desertTownEast.fixture, type: 'desert-town-east-residence' }] : []),
 ];
 if (cityResidence) {
   const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
@@ -1261,7 +1265,7 @@ try {
       } finally { await reopened.keyboard.up('w'); }
     }
     let redwash, commerce, citizen;
-    let jewelerAccess, theaterAccess, templeAccess, tavernAccess, stableAccess;
+    let jewelerAccess, theaterAccess, templeAccess, tavernAccess, stableAccess, westAccess, eastAccess;
     if (townJeweler) {
       const id = 'willowsetting-jeweler', label = 'Willowsetting Cross Hall Jeweler', point = [3400, 12, 533];
       assert.deepEqual(await readCivicLandmark(reopened, id), []);
@@ -1306,6 +1310,8 @@ try {
     if (desertTownTemple) templeAccess = await enterTownService(desertTownTemple, desertTownTempleEvidence, townServiceResults[1]);
     if (desertTownTavern) tavernAccess = await enterTownService(desertTownTavern.fixture, desertTownTavern.evidence, townServiceResults[2]);
     if (desertTownStable) stableAccess = await enterTownService(desertTownStable.fixture, desertTownStable.evidence, townServiceResults[3]);
+    if (desertTownWest) westAccess = await enterTownService(desertTownWest.fixture, desertTownWest.evidence, townServiceResults[4]);
+    if (desertTownEast) eastAccess = await enterTownService(desertTownEast.fixture, desertTownEast.evidence, townServiceResults[5]);
     if (counterWitness) {
       const point = counterWitness.access.point;
       redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
@@ -1643,6 +1649,8 @@ try {
       ...(templeAccess ? { temple: templeAccess } : {}),
       ...(tavernAccess ? { tavern: tavernAccess } : {}),
       ...(stableAccess ? { stable: stableAccess } : {}),
+      ...(westAccess ? { westResidence: westAccess } : {}),
+      ...(eastAccess ? { eastResidence: eastAccess } : {}),
       ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
         pavingCount: roadResult.count } : {}),

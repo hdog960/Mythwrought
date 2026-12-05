@@ -13,10 +13,15 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const tavernFlag = flags.find(flag => flag.startsWith('--after-tavern='));
 const tavernPath = tavernFlag?.slice('--after-tavern='.length);
+const stableFlag = flags.find(flag => flag.startsWith('--after-stable='));
+const stablePath = stableFlag?.slice('--after-stable='.length);
+const westFlag = flags.find(flag => flag.startsWith('--after-west='));
+const westPath = westFlag?.slice('--after-west='.length);
 assert.ok(builder && fixturePath && residencePath && secondResidencePath && theaterPath && templePath &&
   (!stageFlag || stagePath) && (!tavernFlag || tavernPath) && new Set(flags).size === flags.length &&
-  flags.every(flag => flag === stageFlag || flag === tavernFlag),
-  'Pass pinned Builder and the seed-19 provision, two residences, Theater and Temple stages. Use --after-tavern=PATH for the stable and --stage=PATH to export.');
+  (!stableFlag || stablePath && tavernPath) && (!westFlag || westPath && stablePath) &&
+  flags.every(flag => [stageFlag, tavernFlag, stableFlag, westFlag].includes(flag)),
+  'Pass pinned Builder and the seed-19 provision, two residences, Theater and Temple stages. Pass later stages with --after-tavern, --after-stable and --after-west, and export using --stage=PATH.');
 const evidence = name => new URL('../../docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-' +
   name + '-native.json', import.meta.url);
 const parse = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -24,6 +29,8 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const stages = [[residencePath, 'residence'], [secondResidencePath, 'second-residence'], [theaterPath, 'theater'], [templePath, 'temple']];
 if (tavernPath) stages.push([tavernPath, 'tavern']);
+if (stablePath) stages.push([stablePath, 'stable']);
+if (westPath) stages.push([westPath, 'west-residence']);
 const [{ builderHead, inherited }, bundle, qualification, prior, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
   openPinnedBuilderSources(builder), parse(fixturePath), parse(evidence('provision')),
@@ -59,12 +66,18 @@ for (const { stage, proof } of prior) {
   retainedRoutes.push(...routes);
 }
 
-const [canonicalId, version, origin, turns, center] = tavernPath ? [
+const [canonicalId, version, origin, turns, center, extension] = westPath ? [
+  'r1:house:desert:small:011', 'b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84',
+  [2842, 11, 3552], 3, [2857, 11, 3569], 'desert-town-east-residence',
+] : stablePath ? [
+  'r1:house:desert:medium:019', 'd2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b',
+  [2583, 10, 3415], 0, [2601, 10, 3435], 'desert-town-west-residence',
+] : tavernPath ? [
   'r1:stable:desert:medium:001', '586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d',
-  [2614, 12, 3564], 1, [2629, 12, 3586],
+  [2614, 12, 3564], 1, [2629, 12, 3586], 'desert-town-second-hearth',
 ] : [
   'r1:tavern:desert:medium:001', '7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9',
-  [2799, 15, 3591], 0, [2817, 15, 3607],
+  [2799, 15, 3591], 0, [2817, 15, 3607], 'desert-town-hearth-addition',
 ];
 const { blueprint, fixture } = await inherited.inspectPlacementSource(canonicalId, version);
 assert.equal(hash(JSON.stringify(blueprint)), version);
@@ -75,10 +88,11 @@ assert.equal(hash(bytes), fixture.testedSite.evidenceSha256);
 const proof = JSON.parse(bytes).rows.find(row => row.canonicalId === canonicalId);
 assert.equal(proof.replay.snapshotSha256, fixture.testedSite.snapshotSha256);
 const contract = createPlacementContract(fixture.placement);
-const { buildOchreshadeFurnishingRepairOverlay } = tavernPath ?
+const stableOverlay = canonicalId === 'r1:stable:desert:medium:001';
+const { buildOchreshadeFurnishingRepairOverlay } = stableOverlay ?
   await load('unified/regional-service-furnishing-repairs.mjs') : {};
 function buildDoorOverlay(original) {
-  if (!tavernPath) return buildHearthsDoorSuccessor(original);
+  if (!stableOverlay) return buildHearthsDoorSuccessor(original);
   const overlay = buildOchreshadeFurnishingRepairOverlay();
   assert.deepEqual(overlay.original, original);
   return overlay;
@@ -91,7 +105,7 @@ let captured, approachFill;
 const replay = replayVillageExtension({
   sourceFixture: prior.at(-1).stage, expectedSourceSha256: predecessor, seed, site, retainedRoutes,
   planBuildingPlacement, buildHearthsDoorSuccessor: buildDoorOverlay, hearthsDoorCrossing, preparePlot: prepareHearthTownPlacement,
-  extension: tavernPath ? 'desert-town-second-hearth' : 'desert-town-hearth-addition',
+  extension,
   measureStage: true, captureStage: value => { captured = value; },
   additions(terrain) {
     let link;
