@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2237bcde2e741904d90acd3608d018bfc1fbb27d",
+  "head": "aeda84d2b4661ddfb5fbd086810c7763ffbcce97",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Frostmug workday, map and Foundry-assisted source verification",
+  "phase": "Alpha preservation of Pack 3 structural supports",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v314 binds Frostmug to its exact typed placement receipt, original taproom and wood threshold. Chromium drew the grounded innkeeper at the counter and reopened the exact saved shift and map pin after stock Save. A forged origin was refused and all three original settlement receipts replayed. The optional Foundry parser verified 2,077 relative imports from 747 modules against the 768-asset offline manifest.",
-  "blocker": "Physical iPhone qualification, creator production decision and week-long Alpha playtest remain open. Nearby original stable poses are excluded by terrain, reservations or the unchanged Pack 3 cap.",
-  "remaining": "Confirm the exact v314 package on a staged upgrade from installed production, then advance independent Alpha implementation gates. Snow still needs a complete original village cohort.",
-  "next": "Run the existing production-to-candidate installed WebKit upgrade once for v314. Preserve the original save and offline fallback. Continue a bounded original Snow catalog addition or another unblocked Alpha integration after that evidence.",
+  "done": "v315 refuses a portable Pack 3 restore or direct native Mine that would remove the backing block under an original Pack 4 chimney. Verified protection occurs before storage or mesh mutation. Restoring identical backing remains valid and removal works after the dependent is removed. The generated offline package retains 768 source-verified assets.",
+  "blocker": "During one v314 Linux WebKit fallback, the exact prior shell loaded but both historical save keys read null. This happened before candidate activation. The v309 rehearsal passed with the same production baseline. Physical iPhone and creator release gates remain open.",
+  "remaining": "Finish the exact v315 installed production-upgrade rehearsal and resolve or document the v314 WebKit fallback discrepancy. Continue independent original Alpha gates.",
+  "next": "Collect the v315 existing WebKit upgrade run with explicit save checks at each transition. Diagnose any failing boundary with exact prior shell, generator and storage key evidence before production readiness claims.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native original taproom floor and all eight course positions both directions",
-    "Closed Chromium exact typed receipt, real doorway map discovery, rendered grounded counter shift and cold retention",
-    "16 cache/update tests, 768 declared byte hashes and 2,077 Foundry AST import edges. Missing dynamic module negative probe returned failure."
+    "17 native Pack 3 portable, live and mixed settlement owner checks",
+    "New real Pack 4 chimney fixture reproduced the missing restore refusal before the fix and now passes, including same bytes and removal after detachment",
+    "768 asset manifest check and git diff --check"
   ],
   "files": [
-    "src/civilization/frostmug-citizen.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "tools/devkit/audit-offline-source-imports.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v314-frostmug-workday-browser.json"
+    "src/builder-assets/pack3-live.mjs",
+    "src/builder-assets/pack3-portable.mjs",
+    "tests/pack3-portable.test.mjs",
+    "tests/veilreach-home-screen-browser.mjs"
   ],
   "recovery": [
-    "Native bundle /tmp/mythwrought-v313-snow-road.stage.json, regenerate using the documented Snow cottage, tavern, road audit CLI",
-    "Browser node tests/civ-closed-game-browser.mjs --snow-road=PATH --snow-innkeeper",
-    "Optional parser from Foundry v1.0.0 dabb244a580ad1bd19aa724534d73756734b8663"
+    "Exact production baseline 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+    "Run existing node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit with VEILREACH_PREVIOUS_ROOT set to exact production",
+    "Local v315 in-flight log /tmp/mythwrought-v315-installed-upgrade-webkit.json"
   ]
 }
