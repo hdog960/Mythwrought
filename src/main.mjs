@@ -3169,16 +3169,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const existing=targeted?world.getPack2State?.(...targeted):null;
       if(existing?.id===selected){
         const next=pack2CycleState(selected,existing,'toggle');
-        if(!next.open&&pack2BodyIntersects(selected,next,targeted,
-          {x:player.x,z:player.z,feet:player.feet,radius:.28,height:1.78})){
+        const readState=(...cell)=>world.getPack2State(...cell);
+        const mate=developmentHost?.readDoorMate?.(targeted,existing,readState);
+        const leaves=mate?[targeted,mate]:[targeted];
+        const previous=leaves.map(cell=>readState(...cell));
+        if(!next.open&&leaves.some(cell=>pack2BodyIntersects(selected,next,cell,
+          {x:player.x,z:player.z,feet:player.feet,radius:.28,height:1.78}))){
           message('Cannot close a door or gate through the player');return;
         }
-        world.updatePack2State(...targeted,next);
-        try{refreshEditedMeshes(targeted[0],targeted[2],targeted[1]);}
-        catch(error){world.updatePack2State(...targeted,existing);
-          message('Gate update failed; original shape retained: '+error.message);return;}
+        try{
+          for(const cell of leaves)if(!world.updatePack2State(...cell,next))throw Error('Door leaf is missing');
+          refreshEditedMeshes(targeted[0],targeted[2],targeted[1],leaves);
+        }
+        catch(error){
+          leaves.forEach((cell,index)=>world.updatePack2State(...cell,previous[index]));
+          message('Gate update failed; original shape retained: '+error.message);return;
+        }
         changed=true;const persisted=save();
-        if(persisted&&g2CreativeEnabled&&safeCreativeVoxelWorld()&&world.pack2Cells?.has(targeted.join(',')))
+        if(persisted&&!mate&&g2CreativeEnabled&&safeCreativeVoxelWorld()&&world.pack2Cells?.has(targeted.join(',')))
           recordCreativeOwner('voxel',targeted,{id:existing.id,rotation:0,pack2:{...existing}});
         else clearCreativeHistory();
         message((next.open?'Opened ':'Closed ')+BLOCK_NAMES[selected]+

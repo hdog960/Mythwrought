@@ -184,13 +184,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         };
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
+      let readDoorMate = null;
       const city = privateTemperateCityPlacementFor(slot, generator);
       if (city) {
         const { hillwood, street, temple } = city;
-        const { hillwoodReceipt, openHillwoodScholar } = await import('./hillwood-scholar.mjs');
+        const { hillwoodReceipt, openHillwoodDoors, openHillwoodScholar } = await import('./hillwood-scholar.mjs');
         const homeReceipt = await readCommittedReceipt(databaseFactory, slot, generator, hillwoodReceipt(hillwood));
         let scholar = null;
         if (homeReceipt?.ok && homeReceipt.replayed && saves.isCurrent()) {
+          readDoorMate = openHillwoodDoors(homeReceipt.receipt, hillwood, saves.isCurrent);
           scholar = await openHillwoodScholar({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: homeReceipt.receipt, isCurrent: saves.isCurrent }, hillwood).catch(() => null);
           if (scholar) citizens.push(scholar);
@@ -269,7 +271,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       });
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
-        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readInstitutionVisit });
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readInstitutionVisit,
+        readDoorMate });
     });
   }
 
@@ -295,6 +298,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectWillowchoirQuest: canonical.connectWillowchoirQuest,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       readInstitutionVisit: canonical.readInstitutionVisit,
+      readDoorMate: canonical.readDoorMate,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });

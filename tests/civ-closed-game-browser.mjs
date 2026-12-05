@@ -31,6 +31,8 @@ const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
 assert.ok(!cityResidence || temperateCity, 'The city residence requires the original temperate city fixture');
+const hillwoodDoorControl = process.argv.includes('--hillwood-door-control');
+assert.ok(!hillwoodDoorControl || currentAlphaCity && cityResidence, 'Use the authenticated current Hillwood stage');
 const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
@@ -483,8 +485,10 @@ try {
         oldPrimary: old.getItem(key), ordinaryPrimary: localStorage.getItem(key),
         privateDestination: worldStorage.getItem(worldSlotKey(destinationSeed)), defaultSeed: worldStorage.getItem(SELECTED_SEED_KEY),
         physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(staged) }; },
-      async sourceDigest() {
-        const bytes = new TextEncoder().encode(JSON.stringify(readVillagePlacementSave(worldStorage, seed)));
+      async sourceDigest(ignorePack2Backup = false) {
+        const image = readVillagePlacementSave(worldStorage, seed);
+        if (ignorePack2Backup) image.pack2[2] = null;
+        const bytes = new TextEncoder().encode(JSON.stringify(image));
         return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))];
       },
       saveOldWorld() {
@@ -1263,6 +1267,49 @@ try {
       const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
       throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
     } finally { await page.keyboard.up('w'); }
+  }
+
+  async function verifyHillwoodDoor(page, lower) {
+    const [x, y, z] = lower, upper = [x, y + 1, z];
+    const leaves = [lower, upper].map(cell => cell.join(','));
+    const read = () => setup.evaluate(() => window.fixture.readPhysicalWorld());
+    const before = await read();
+    assert.equal(before.pack2.cells.filter(cell => leaves.includes(cell.slice(0, 3).join(',')) && cell[4].open).length, 2);
+    const receipts = await setup.evaluate(() => window.fixture.cityExtensionOutcomes());
+
+    async function toggle(active, target, aimX, offsetX, label) {
+      await active.bringToFront();
+      await active.locator('#menu').tap();
+      await active.locator('#advancedMenu summary').tap();
+      await active.locator('#pack2Materials [data-block="67"]').tap();
+      await active.locator('#closeHelp').tap();
+      await active.evaluate(({ x, y, z, aimX, offsetX, target }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(x, y, z - 1, { offsetX });
+        game.aimAtStagedPoint(x + aimX, target[1] + .55, z + .5);
+      }, { x, y, z, aimX, offsetX, target });
+      await active.waitForFunction(cell => !document.hidden && window.__mythwroughtTest.m5ObservedPose().onGround &&
+        document.querySelector('#scene').dataset.targetBlock === cell, target.join(','), { timeout: 15000 });
+      await active.locator('#place').tap();
+      await active.waitForFunction(label => {
+        const status = document.querySelector('#status').textContent;
+        return status.startsWith(label + ' ') && status.endsWith(' · saved');
+      }, label, { timeout: 20000 });
+    }
+
+    await toggle(page, lower, .15, .35, 'Closed');
+    const closed = await read();
+    assert.deepEqual(closed, { ...before, pack2: { ...before.pack2, cells: before.pack2.cells.map(cell =>
+      leaves.includes(cell.slice(0, 3).join(',')) ? [...cell.slice(0, 4), { ...cell[4], open: false }] : cell) } });
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await read(), closed);
+    await toggle(reopened, upper, .5, .5, 'Opened');
+    assert.deepEqual(await read(), before);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.cityExtensionOutcomes()), receipts);
+    return { reopened, evidence: { lower, upper, stockTouch: true, closedBothLeaves: true,
+      reopenedBothFromUpperLeaf: true, exactColdSave: true, exactCohortReceipt: true } };
   }
 
   async function captureTownService(page, fixture, service) {
@@ -2700,14 +2747,14 @@ try {
   } else if (temperateCity) {
     const native = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
       'civ-' + cityProfile + '-temperate-city-native.json'), 'utf8'));
-    const exactBefore = await setup.evaluate(() => window.fixture.sourceDigest());
+    const exactBefore = await setup.evaluate(ignore => window.fixture.sourceDigest(ignore), hillwoodDoorControl);
     await first.close();
     let reopened = await openApp();
     await expectHost(reopened, 'active');
     const [x, feet, z] = native.replay.exteriorWalk.from;
     const at = villageEvidence.door, cross = Math.floor(x) === at[0] ? 0 : 2;
     await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
-    let residence, scholar;
+    let residence, scholar, hingedDoor;
     const expectedCityReceipts = cityTheater ? [1, 2, 3, 4, 5] : firstCityService ? [1, 2, 3, 4] : [1, 2];
     if (cityResidence) {
       const { access: { from: [x, feet, z] }, doors: [at], digest } = extensionResult;
@@ -2718,6 +2765,11 @@ try {
       assert.equal(await setup.evaluate(useRoad => useRoad ? window.fixture.roadRecovered() :
         window.fixture.extensionRecovered(), cityRoad && !firstCityService), true);
       residence = { digest, door: at, receipts: receipts.slice(0, 2), predecessorReceiptExact: true };
+      if (hillwoodDoorControl) {
+        const result = await verifyHillwoodDoor(reopened, at);
+        reopened = result.reopened;
+        hingedDoor = result.evidence;
+      }
     }
     if (hillwoodScholar) {
       const goal = [-1974.5, 9, -1070.5];
@@ -3222,13 +3274,14 @@ try {
           placements: openVillagePlacementStage(record, identity).stage.plots }
       })));
     }
-    assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
+    assert.deepEqual(await setup.evaluate(ignore => window.fixture.sourceDigest(ignore), hillwoodDoorControl), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, generator: identity.generator, site: identity.site, classification: 'city',
       placementSha256: sha256, receipt: placementReceipt.receiptRevision, door: at,
       ...(residence ? { residence } : {}),
+      ...(hingedDoor ? { hingedDoor } : {}),
       ...(scholar ? { scholar } : {}),
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
