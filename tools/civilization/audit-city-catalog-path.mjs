@@ -16,9 +16,13 @@ const [builder, geometry, ...flags] = process.argv.slice(2);
 const writeLease = flags.includes('--lease');
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
-assert.ok(builder && geometry && (!sheetFlag || sheetPath) && new Set(flags).size === flags.length &&
-  flags.every(flag => flag === '--lease' || flag === sheetFlag),
-  'Pass pinned Builder and the continued city bounded geometry directory, optionally with --lease or --candidate-sheet=PATH.');
+const nativeFlag = flags.find(flag => flag.startsWith('--native-report='));
+const intakeFlag = flags.find(flag => flag.startsWith('--admission-report='));
+const nativeReport = nativeFlag?.slice('--native-report='.length);
+const intakeReport = intakeFlag?.slice('--admission-report='.length);
+assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) &&
+  new Set(flags).size === flags.length && flags.every(flag => ['--lease', sheetFlag, nativeFlag, intakeFlag].includes(flag)),
+  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH and the paired --native-report=PATH and --admission-report=PATH.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -30,7 +34,8 @@ const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { cre
     import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs'))),
     import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
   ]) : null,
-  readFile(join(geometry, 'manifest.json')), readFile(new URL(nativePath, archive)), readFile(new URL(intakePath, archive)),
+  readFile(join(geometry, 'manifest.json')), readFile(nativeReport ?? new URL(nativePath, archive)),
+  readFile(intakeReport ?? new URL(intakePath, archive)),
 ]);
 const manifest = JSON.parse(manifestBytes), native = JSON.parse(nativeBytes), intake = JSON.parse(intakeBytes);
 assert.equal(manifest.builderHead, builderHead);

@@ -6,9 +6,11 @@ import { openVillagePlacementStage } from '../../src/civilization/placement-stag
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, cityStage, schoolStageOrContinued, ...extra] = process.argv.slice(2);
-assert.ok(builder && cityStage && schoolStageOrContinued && !extra.length,
-  'Pass the pinned Builder checkout, seed 42 city record and schoolhouse record or --continued-city.');
-const continued = schoolStageOrContinued === '--continued-city';
+const reportFlag = schoolStageOrContinued?.startsWith('--native-report=');
+const nativeReport = reportFlag ? schoolStageOrContinued.slice('--native-report='.length) : null;
+assert.ok(builder && cityStage && schoolStageOrContinued && (!reportFlag || nativeReport) && !extra.length,
+  'Pass pinned Builder, the seed 42 city stage and a schoolhouse stage, --continued-city, or --native-report=PATH.');
+const continued = schoolStageOrContinued === '--continued-city' || Boolean(nativeReport);
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
@@ -16,11 +18,15 @@ const builderDocs = 'docs/building-pool/unified';
 const qualification = builderDocs + '/qualification';
 const [{ builderHead, inherited, git }, { placement, paved }, schoolFixture, city, school, candidates] = await Promise.all([
   openPinnedBuilderSources(builder), read(cityStage), continued ? null : read(schoolStageOrContinued),
-  read(new URL(continued ? 'v333-seed42-continued-city-native.json' : 'v323-seed42-twenty-building-city-native.json', archive)),
+  read(nativeReport ?? new URL(continued ? 'v333-seed42-continued-city-native.json' : 'v323-seed42-twenty-building-city-native.json', archive)),
   continued ? null : read(new URL('v323-seed42-schoolhouse-native.json', archive)),
   read(resolve(builder, qualification, 'fixture-placement-candidates.json')),
 ]);
 const { scope } = city;
+if (nativeReport) {
+  assert.equal(city.builderHead, builderHead);
+  assert.equal(scope.site, 'civ:surface-v1:42:-9:-10');
+}
 assert.equal(sha(placement), city.placementSha256);
 assert.equal(sha(paved), city.native.paved.stageSha256);
 const { stage: primary } = openVillagePlacementStage(placement, scope);
