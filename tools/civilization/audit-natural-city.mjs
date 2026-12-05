@@ -12,6 +12,7 @@ import { hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
@@ -35,6 +36,7 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   flags.length === new Set(flags).size &&
   flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
   'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
+assert.notEqual(seed, DEFAULT_WORLD_SEED, 'Use a signed candidate seed separate from the reserved default save seed.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
@@ -131,15 +133,17 @@ const candidates = inherited.query({ biome: site.biome }).filter(entry => extraH
 
 function unsupportedHearthMaterial(overlay) {
   const verified = new Set();
-  for (const { asset, numericId, orientation, variant, at } of overlay.staticPlacements) {
+  for (const { asset, numericId, orientation, variant, supportAt, at } of overlay.staticPlacements) {
     if (isHearthLiveMaterial(asset)) continue;
-    const key = JSON.stringify([asset, numericId, orientation, variant]);
+    const key = JSON.stringify([asset, numericId, orientation, variant, Boolean(supportAt)]);
     if (verified.has(key)) continue;
     try {
       const physical = resolveManualFivePackAsset(asset, {
         numericId, orientation: orientation === 'none' ? 'north' : orientation, variant,
       });
-      if (physical.sourcePack < 2) return { asset, at, reason: 'The original house material lacks a native construction owner' };
+      if (physical.supportPolicy === 'vertical-face' && !supportAt) {
+        return { asset, at, reason: 'The original wall-mounted material requires its authored adjacent support' };
+      }
     } catch (error) {
       if (!(error instanceof TypeError || error instanceof RangeError) &&
           !/^(Pack 5 requires an explicit authored variant|Ambiguous manual family)/.test(error.message)) throw error;

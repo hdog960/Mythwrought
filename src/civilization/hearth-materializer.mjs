@@ -72,8 +72,13 @@ function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualR
       requirePlacement(world.placePack2(...position, shape.numericId, { rotation }), 'House Pack 2 placement was refused');
     } else if (shape.sourcePack === 3) {
       roofRows.push({ at: position, asset: cell.asset, orientation });
-    } else if (shape.sourcePack === 4) {
-      manualRows.push({ at: position, asset: cell.asset, numericId: shape.numericId, orientation });
+    } else if (shape.sourcePack === 1 || shape.sourcePack === 4) {
+      const row = { at: position, asset: cell.asset, numericId: shape.numericId, orientation };
+      if (shape.sourcePack === 1) {
+        row.variant = shape.variant;
+        if (cell.supportAt) row.supportAt = at(cell.supportAt);
+      }
+      manualRows.push(row);
     } else {
       requirePlacement(shape.sourcePack === 5, 'Unknown house material owner');
       const result = pack5.layer.place(cell.asset, position, orientation, shape.variant);

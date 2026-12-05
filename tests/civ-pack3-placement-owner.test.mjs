@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
@@ -94,4 +95,31 @@ test('multiple hearth roofs in one draft retain the previous committed roof imag
   const entries = JSON.parse(storage.getItem(layers.pack3.key)).entries;
   assert.deepEqual(entries.map(row => row.at[0]), [-1889, -1888, -1887]);
   assert.ok(entries.every(row => row.asset === asset && row.orientation === 0));
+});
+
+test('hearth Pack 1 construction preserves its resolved variant and transformed explicit support', async () => {
+  const seed = 180;
+  const generator = 'mythwrought-world-ascension-v45';
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged, layers } = await openVillageDraft(world);
+  const at = ([x, y, z]) => [500 - z, 24 + y, 500 + x];
+  const foliage = { at: [2, 0, 0], asset: 'pack1:052', numericId: 27, orientation: 'north' };
+  const cornice = { at: [0, 0, 0], asset: 'pack1:005', orientation: 'north' };
+  const supportAt = [2, 0, 1];
+  const plan = { foundation: [], foundationCells: 0, turns: 1 };
+  assert.ok(staged.set(...at(supportAt), BLOCK.STONE));
+  const overlay = { staticPlacements: [cornice, foliage], doors: [] };
+  assert.throws(() => placeHouses(staged, layers, [{ overlay, plan, at }]), /explicit adjacent wall support/);
+  assert.equal(layers.manual14.layer.size(), 0);
+  placeHouses(staged, layers, [{ overlay: { ...overlay, staticPlacements: [cornice, { ...foliage, supportAt }] }, plan, at }]);
+  assert.ok(saveM2World(storage, staged).ok);
+
+  const { world: cold } = openM2World(storage, planM2WorldChoice(String(seed)));
+  const { layer, blocked } = createManual14SavedBridge(cold, storage);
+  assert.equal(blocked, null);
+  const savedCornice = layer.get(at(cornice.at));
+  assert.deepEqual([savedCornice.numericId, savedCornice.orientation, savedCornice.variant], [13, 1, 'lower']);
+  const savedFoliage = layer.get(at(foliage.at));
+  assert.equal(savedFoliage.numericId, foliage.numericId);
+  assert.deepEqual(savedFoliage.supportAt, at(supportAt));
 });
