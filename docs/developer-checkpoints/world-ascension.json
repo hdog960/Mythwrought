@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "25c34a04ffb07b76e4e40e11e6c0726611ed7a90",
+  "head": "4dbf883bd61e50b7ab1115562bc49fc218fab8fa",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV snowy city connected footprint screening",
+  "phase": "CIV native civic interiors and stock map discovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Screened 47 eligible snow city sites across ten signed seeds. The compact screen counts adjacent squares of original low-relief dry samples and preserves the twelve-site shortlist. The expanded native seed 179 survey accepted six original plots across 43 physically bound sources. Exact diagnostic probes identified three original foundation-depth refusals for a medium house and no feasible rectangle for the larger original Schoolhouse. The library and farm barn retained viable terrain poses. All source identities and exact calls remain reproducible.",
-  "blocker": "The first two snow samples have valid original buildings within their native profiles. Neither reaches the required twenty-plot city minimum, and complete city stage authority remains closed for these samples.",
-  "remaining": "Complete an original twenty-building snow city and verify native bidirectional streets. A second qualification is running at signed seed 10301 region [-5,4]. Continue the remaining ordinary generation and mobile acceptance requirements.",
-  "next": "Continue the better contiguous terrain candidate at seed 10301 region [-5,4]. Qualify the original material sources and native city routes or retain the measured reason the site stops below twenty.",
+  "done": "Candidate v326 exposes the original Garden-Court Infirmary, Twin-Wing Athenaeum and Cloverbridge Two-Wing Commons School through the stock grounded map discovery system on the exact signed temperate city receipt. Chromium discovered all three during original entrance walks and restored the same markers after Save and a cold launch. It also selected the Infirmary on the stock map. All twenty original placements, 2279 cobbles and both typed receipts survived. The native audit traversed fourteen authored room routes in both directions and verified all 46 exact original Pack4 fixtures.",
+  "blocker": "Seed 10301 produced one eligible snow plot. Widening seed 179 recovered its six earlier placements, protected five neighboring settlement cores and reached seven plots. These native surveys remain below the twenty-building minimum.",
+  "remaining": "Continue snow and the remaining biomes, original production catalog eligibility and ordinary settlement generation. Physical iPhone and creator release acceptance remain open.",
+  "next": "Qualify the original unresolved Pack1 material for the native snowy Greenhouse through the existing Manual 1 and 4 owner, then continue exact natural snow city fitting or advance another independent Alpha gate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "47 exact natural v45 snow sites screened across ten seeds",
-    "12-site neighboring compact-square rank",
-    "Expanded full source fallback produced six native-walkable original plots",
-    "Four original seed 179 footprints checked with explicit geometry and foundation refusals",
+    "Rebuilt exact temperate placement and road SHA-256 plus the complete native snapshot after the Cloud reset",
+    "Grounded stock field discovery of all three original institution markers and exact cold replay",
+    "Foreign receipt declined, stock map selected original Infirmary",
+    "14 original native room routes both ways and 46 original fixtures",
+    "16 focused app-update and offline-cache tests, 769 source-verified cache assets",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-natural-city.mjs",
-    "tools/civilization/scout-city-districts.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v325-snow-city-compact-screen.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v325-seed179-snow-city-survey.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v325-seed179-snow-city-footprints.json",
+    "src/civilization/game-host-fixture.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-city-institutions.mjs",
+    "tools/civilization/original-institution-placement.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v326-negative88-institution-discovery-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v326-negative88-institution-rooms.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v325-seed179-snow-city-neighbor-survey.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Use node tools/civilization/scout-city-districts.mjs docs/developer-checkpoints/evidence/2026-12-04/v325-snow-city-compact-shortlist.json snow --rank-compact",
-    "Use node tools/civilization/audit-natural-city.mjs PINNED_BUILDER 10301,-5,4 --biome=snow --expanded --district-width=768 --bounded-source=SECOND5_DIRECTORY --stage=OUTPUT",
-    "Candidate release 20261204-snow-city-materials-rc1"
+    "Regenerate the exact signed -88 temperate stage using checkpoint 521, or use --poses=docs/developer-checkpoints/evidence/2026-12-04/v324-negative88-temperate-city-poses.json with the same bounded source and district width",
+    "Browser node tests/civ-closed-game-browser.mjs --surveyed-settlement=TEMPERATE_STAGE --placement-identities",
+    "Room audit tools/civilization/audit-city-institutions.mjs PINNED_BUILDER TEMPERATE_EVIDENCE TEMPERATE_STAGE FIRST5_DIRECTORY",
+    "Candidate release 20261204-civic-institutions-rc1"
   ]
 }
