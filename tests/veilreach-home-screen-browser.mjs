@@ -16,6 +16,12 @@ const candidate=process.cwd();
 const upgradeOnly=process.argv.includes('--upgrade-only');
 const webkitUpgrade=process.argv.includes('--webkit');
 assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
+const withheldAssetOption=process.argv.find(arg=>arg.startsWith('--withhold-asset='));
+const withheldAsset=withheldAssetOption?.slice('--withhold-asset='.length) ?? 'src/veilreach/native-volume-mounted.mjs';
+const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
+const entries=Object.entries(manifest.assets).filter(([name])=>
+  !['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(name));
+assert.ok(entries.some(([name])=>name==='./'+withheldAsset),'Withhold an asset from the installed shell');
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
@@ -26,7 +32,7 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
 const scope='/Mythwrought/';
-let source=prior,withholdRenderer=false,withheldRequests=0;
+let source=prior,withholdCandidateAsset=false,withheldRequests=0;
 let originDisconnected=false;
 const retryRequests={ worker:0, assets:0, missing:[] };
 const server=createServer(async(req,res)=>{
@@ -36,11 +42,11 @@ const server=createServer(async(req,res)=>{
     const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
     if(!pathname.startsWith(scope))return res.writeHead(404).end();
     const path=decodeURIComponent(pathname.slice(scope.length));
-    if(source===candidate&&withholdRenderer&&path==='src/veilreach/native-volume-mounted.mjs'){
+    if(source===candidate&&withholdCandidateAsset&&path===withheldAsset){
       withheldRequests++;
       return res.writeHead(404).end();
     }
-    if(source===candidate&&!withholdRenderer){
+    if(source===candidate&&!withholdCandidateAsset){
       if(path==='sw-m5.js')retryRequests.worker++;
       if(url.searchParams.has('mw-cache-install')){retryRequests.assets++;retriedAsset=path;}
     }
@@ -128,9 +134,9 @@ try{
   assert.deepEqual(await oldSave(),saved,'Historical save after online reload of the previous app');
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
-  // An incomplete atlas package must preserve the previous-good shell.
+  // An incomplete package must preserve the previous-good shell.
   source=candidate;
-  withholdRenderer=true;
+  withholdCandidateAsset=true;
   await page.reload({waitUntil:'domcontentloaded'});
   const failureDeadline=Date.now()+120000;
   while(Date.now()<failureDeadline){
@@ -141,7 +147,7 @@ try{
     if(withheldRequests&&retained)break;
     await page.waitForTimeout(450);
   }
-  assert.ok(withheldRequests>0,'the incomplete renderer package was requested');
+  assert.ok(withheldRequests>0,'The deliberately withheld asset was requested: '+withheldAsset);
   assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
   assert.deepEqual(await oldSave(),saved,'Historical save after refusing the incomplete install');
@@ -149,10 +155,10 @@ try{
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
   assert.deepEqual(await oldSave(),saved,'Historical save after offline fallback to the previous app');
-  console.log('PASS missing renderer dependency preserves the previous offline installation');
+  console.log('PASS missing candidate dependency preserves the previous offline installation',withheldAsset);
 
   // An ordinary online reopen checks for the complete package on this install.
-  withholdRenderer=false;
+  withholdCandidateAsset=false;
   await setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
   // Request the existing registration's online check after the deliberate
@@ -164,9 +170,6 @@ try{
   });
   // A new script byte starts the install while this launch can still render
   // the previous shell. Wait for the candidate cache, then cold-open it.
-  const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
-  const entries=Object.entries(manifest.assets).filter(([name])=>
-    !['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(name));
   const deadline=Date.now()+120000;
   let verified=0;
   while(Date.now()<deadline){
@@ -205,6 +208,7 @@ try{
     const version=(browser??context.browser())?.version()??await page.evaluate(()=>navigator.userAgent);
     console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:version,
       ...(webkitProfile?{persistentWebKitProfile:true}:{}),
+      ...(withheldAssetOption?{withheldAsset}:{}),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
       incompleteCandidateRefused:true,previousColdOfflineBoot:true,updatedColdOfflineBoot:true,
       historicalBytesPreserved:true}));
