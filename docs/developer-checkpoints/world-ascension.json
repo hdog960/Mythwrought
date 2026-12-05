@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e630d44545fb9bbf3c32b50ff0de93ab415ecaa0",
+  "head": "44b3612931f138fa299b914fba2f8ff54d4f0ea5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Native Endurance and original Trail Ration consumption",
+  "phase": "Alpha 1.0 | Original First Descent completion and Cave Surveyor unlock",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v234 drives the original Endurance food and water rates from active native idle and walking frames. The strict field GI2 owner checkpoints bounded activity before eating and resolves the original one-item consumption plan against that saved state. Chromium walked on the original v43 terrain, used the genuine v233-crafted Trail Ration from stock touch inventory, restored exactly the food deficit, left water unchanged by the meal, removed the ration, and reopened the exact aggregate offline. The two original harvest receipts and recipe receipt remained exact.",
-  "blocker": "Physical iPhone qualification and creator production acceptance still apply separately to the private candidate.",
-  "remaining": "Broaden authored Adventure, Endurance, Harvest and other Alpha gameplay, then qualify physical installed iPhone and creator production acceptance. The field clock records active native time and persists through the field save and consumption paths.",
-  "next": "Close the original First Descent Adventure lifecycle. Add verified completion in its existing GI2 owner and unlock the pinned next Cave Surveyor quest with the same stock Adventure Journal. Keep the already verified Forgotten Passages and v232-v234 field state intact.",
+  "done": "Private v235 reopens the exact prior native First Descent observation, then the stock journal uses the original quest reducer to complete First Descent at GI2 revision 3. The accepted Cave Surveyor starter at revision 4 names that verified receipt as its prerequisite. It preserves the original three-distinct-caves target. The offline journal presents Completed and Active correctly and keeps the original quest and world bytes exact across reopening.",
+  "blocker": "Physical installed iPhone and creator production acceptance remain separate release gates.",
+  "remaining": "Advance Cave Surveyor through three independently identified natural caves, continue the remaining inherited Alpha systems, and qualify the physical installed iPhone and creator production release.",
+  "next": "Use the three verified distinct original legacy cave volumes on seed 180 v41. Native survey found closed disjoint components at [64,-1,114], [-230,3,130], and [64,-1,-165] with a supported two-block approach at each. Bind physical visits to the active original Cave Surveyor owner and verify distinct progression.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --trail-ration-consumption verified 753 public asset hashes, natural native walking, GI2 revision 5 and exact cold ration debit and Endurance state",
+    "Installed Chromium --cave-surveyor-unlock with exact archived First Descent receipts, protected unlock, stock touch actions and cold verified filters",
     "16 focused updater and atomic cache tests passed",
-    "Foundry strict committed scans and exact source hashes for original UNI Endurance state, actions and GI2 item plan"
+    "Foundry strict diagnostics ran against the exact committed journal and quest owner"
   ],
   "files": [
-    "src/age-of-integration/private-field-endurance.mjs",
-    "src/age-of-integration/private-button-mushroom-foraging.mjs",
-    "src/age-of-endurance/state.mjs",
-    "src/age-of-endurance/actions.mjs",
-    "src/age-of-integration/survival-consumption.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/trail-ration-consumption-browser.json"
+    "src/age-of-integration/first-descent-fixture.mjs",
+    "src/age-of-discovery/first-descent-journal.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/cave-surveyor-unlock-browser.json"
   ],
   "recovery": [
-    "Read continuity status and follow --trail-ration-consumption with the actual published Trail Ration receipt from v233. Older field worlds with no survival field retain their exact original foraging and recipe bytes."
+    "Read continuity status and run --cave-surveyor-unlock. Existing ready First Descent bytes stay readable without completion or survey fields. Quest evidence uses alpha-first-descent native scope."
   ]
 }
