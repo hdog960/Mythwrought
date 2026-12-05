@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9aafe46d4540b00c9db4d1709b0d0d18ff03856e",
+  "head": "ec3361ef08d813cfeba7b5915d213547d3cf16e9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV default natural city district placement",
+  "phase": "CIV source-screened default natural city placement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Default city planning now ranks sampled dry unreserved areas across the district, then uses the original full footprint, foundation, clearance and approach validation. The same signed seed 42 site and 44 provisional original contracts yielded four near-center plots before and 23 plots with 22 bidirectional routes using the default district search, without input poses. It observed 164790 columns and the source save remained exact. The asynchronous planner yields between rows and refused an active world switch before placement.",
-  "blocker": "This checkpoint proves geographic fit and connected natural routes. The provisional original geometry and exact native materialization require independent verification.",
-  "remaining": "Materialize the 23 default chosen plots through the real construction owners and check the exact preferred poses, then verify native recovery and browser stock flow if qualified. Production admission and Alpha gates remain open.",
-  "next": "Complete the in-progress audit-natural-city native replay from the default search's recorded poses. If an original building refuses, correct the earliest concrete mismatch within inherited geometry and owner limits.",
+  "done": "The default city planner accepts an exact native verification callback before reserving a candidate. The seed 42 city audit now refuses global source defects before terrain search. It found nine absent original Pack 5 variants and two unsupported original jambs, then offered 35 original sources. Native construction and controller checks verified 12 individual entrances with no source save change or partial write. The earlier 23-plot result remains the terrain-only comparison.",
+  "blocker": "The exact source-screened default search stops at twelve plots. The first terrain-only large house has no source-selected Pack 5 variant, which repeated placement would not fix.",
+  "remaining": "Extend physically qualified district coverage to the 20-building minimum with original approved materials, then place, pave, cold-reopen and qualify the city. Production catalog admission, other Alpha gates and physical iPhone remain open.",
+  "next": "Preserve the twelve physical choices as search evidence and check whether a broader exact terrain shortlist can find compatible alternatives from the remaining original sources. Reuse the existing district and original owner limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "One paired pinned Builder seed 42 natural survey",
-    "Focused batched-world revocation check",
-    "The Foundry strict settlement-survey scope at 9aafe46d4540b00c9db4d1709b0d0d18ff03856e: zero findings",
+    "Pinned Builder single-pose refusal for r1:house:desert:large:002",
+    "Source-screened native default city audit with 12 exact individual entrance checks and unchanged source save",
     "Syntax checks and git diff --check"
   ],
   "files": [
     "src/civilization/settlement-survey.mjs",
     "tools/civilization/audit-natural-city.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-default-desert-city-districts.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-default-desert-city-native-screen.json"
   ],
   "recovery": [
-    "Personal alpha-20261204-personal-worldscar-03",
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Reproduce with audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --compare-city-search. Extract districts.selections from CLI output for --poses; archived districts.selected also records the exact original version and turn."
+    "Personal alpha-20261204-personal-worldscar-03",
+    "Audit with audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --default-city-search; archived selected rows include exact source versions, poses and turns."
   ]
 }
