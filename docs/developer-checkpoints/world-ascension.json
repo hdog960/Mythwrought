@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e4201ee71062251069159b0bd45bf6b4d5f338cd",
+  "head": "7a3035707eb807f97f154244938355fed88d9d6a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 renewable Silver Willow cutting",
+  "phase": "Alpha 1.0 MW05 Rosebell growth and historical harvest compatibility",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted the original Silver Willow cutting in the v43 seed-19 fixture. Stock Mine collects the exact living leaf once per growth cycle. The original voxel matures again after one existing 24-minute game day, using elapsed world time independently of the adjustable sky phase. The full solid face halo refreshes and maturation defers if the player occupies the leaf cell, including on cold reopen. Installed Chromium took the first cutting, saved and reopened offline before maturity with the leaf still absent. The browser clock was then advanced past the deadline, and an offline reopen restored the original leaf. A second genuine Mine action committed a new claim, reaching revision 198 and two cuttings while retaining every earlier receipt and the byte-exact original world save.",
-  "blocker": "The existing Rosebell harvest permanently suppresses its original natural source after the first receipt even though its pinned acquisition proposal specifies regrowth. Production release and physical iPhone acceptance are still open.",
-  "remaining": "Mount original Rosebell regrowth while preserving historical one-time acquisitions, then continue original seed propagation, natural access, expanded source family coverage and integrated mobile Alpha gates.",
-  "next": "Mount the original Rosebell regrowth using the same canonical world-day maturation mechanism. Retain earlier Rosebell inventory credits and exact legacy receipts and check the previously harvested original source through an offline save reopen.",
+  "done": "Restored the original Rosebell regrowth proposal at its natural seed-19 source. The previously harvested source had no legacy growth timestamp, so it reopens as mature after this update while the earlier petal and exact historical receipt stay credited. Rosebell and Silver Willow share an elapsed world-day maturation owner. Installed Chromium opened the progressed prior save, harvested the original Rosebell, saved and reopened offline before maturity, then advanced the browser clock and harvested the regrown source after offline reopening. Revision 201 retains all 198 original receipts, three Rosebell petals, exact prior Willow data, and unchanged main-world bytes.",
+  "blocker": "The original seed-propagation proposals currently grant natural seed items but have no physical planting, maturation, or reharvest authority. Supported natural sources and adjacent approved soil plots were located for both original species.",
+  "remaining": "Finish original Sun Grass and Cloud Clover seed propagation, broaden verified resource coverage and natural routes, then continue shared Alpha integration and physical-device release gates.",
+  "next": "Admit Sun Grass and Cloud Clover through a natural seed-to-soil lifecycle. Use stock Mine for the two source seed grants, stock Place for exact supported soil admission, an atomic canonical debit, and the existing growth clock for real maturation and reharvest.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/aetherwilds-willow-cutting-native.mjs (source shape, absence before maturity, occupancy deferral, exact original voxel restored during play and after reopening)",
+    "node tests/aetherwilds-willow-cutting-native.mjs and node tests/aetherwilds-lantern-lily-native.mjs (shared solid support and exact mature harvest preserved)",
     "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed)",
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-willow-cutting (658 verified assets, two original cuttings with offline time-controlled maturity, revision 198 and exact source-world bytes)",
-    "The Foundry v1.0.0 guard verified 63 pinned original blobs. Strict deep debug checked 93 World Ascension modules with zero findings on exact implementation e4201ee71062251069159b0bd45bf6b4d5f338cd."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-rosebell-regrowth (658 verified assets, two new mature Rosebell harvests with offline growth, exact older receipt chain and inventory, revision 201)"
   ],
   "files": [
-    "src/world-ascension/aetherwilds-willow-cutting.mjs",
+    "src/world-ascension/aetherwilds-flora-renewal.mjs",
     "src/world-ascension/aetherwilds-arrival.mjs",
     "src/world-ascension/aetherwilds-local-harvest.mjs",
     "src/world-ascension/aetherwilds-relic-claim.mjs",
-    "tests/aetherwilds-willow-cutting-native.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-willow-cutting-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-willow-cutting-browser.json"
+    "src/main.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-rosebell-regrowth-browser.json"
   ],
   "recovery": [
-    "Exact implementation e4201ee71062251069159b0bd45bf6b4d5f338cd. Developer shell 20261204-aw-willow-cutting-rc1 stage 20261204-v170. Manifest SHA-256 e620eb49751a47b409801ff07a169564136d1b170e8742de7268b128ba8ab568.",
-    "Original Rosebell regrowth proposal is preserved in src/aetherwilds/verdant-flora.mjs at source 8540637a96455919916bc54a32531982a2790ffb. The original harvested Rosebell is [-1966,34,-2026]. Use the existing history from the installed growth fixture.",
-    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 remains the consolidated candidate."
+    "Exact implementation 7a3035707eb807f97f154244938355fed88d9d6a. Developer shell 20261204-aw-rosebell-regrowth-rc1 stage 20261204-v171. Manifest SHA-256 c4a76b8cbdcaff5e2b18b4ac01a438da33cfe0319bc05e5e6cf227ab1e7dcd0c.",
+    "Sun Grass natural source [-1960,33,-2029], supported start [-1960,33,-2031], proposed soil plot [-1979,33,-2016]. Cloud Clover source [-1967,34,-2035], supported start [-1967,34,-2037], proposed plot [-1979,36,-2044]. Both plots are original air above supported natural aw:dreamwood.",
+    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 is the consolidated candidate."
   ]
 }
