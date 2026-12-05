@@ -1504,13 +1504,79 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
   const observedInstitutions=new Set();
-  let institutionPresent=null;
+  let institutionPresent=null,updateCinnabarQuest=null;
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||!developmentHost?.readInstitutionVisit)return;
     const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer);
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
+    updateCinnabarQuest?.(visit);
+  }
+  if(civGameFixture&&launchOptions.has('civ-cinnabar-quest')&&developmentHost?.connectCinnabarQuest){
+    const questWorld=world,readRevision=createMobSourceRevision(questWorld);
+    let closed=false,quest=null,questJournal=null;
+    const isCurrent=()=>!closed&&world===questWorld&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&!g2Active();
+    const readVisit=()=>{
+      if(!isCurrent())return null;
+      const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer);
+      return visit?{...visit,sourceRevision:readRevision()}:null;
+    };
+    const controls=document.createElement('div');
+    controls.className='world-context-actions';
+    controls.hidden=true;
+    const begin=document.createElement('button');
+    begin.type='button';
+    begin.className='action';
+    controls.append(begin);
+    canvas.parentElement.append(controls);
+    window.addEventListener('pagehide',()=>{
+      closed=true;
+      updateCinnabarQuest=null;
+      questJournal?.dispose();
+      quest?.dispose();
+      controls.remove();
+    },{once:true});
+    void Promise.all([
+      developmentHost.connectCinnabarQuest(readVisit,isCurrent),
+      import('./age-of-discovery/first-descent-journal.mjs'),
+      import('./age-of-integration/private-cinnabar-quest.mjs')
+    ]).then(([owner,journal,{cinnabarQuestId,cinnabarQuestName}])=>{
+      if(!isCurrent()){owner.dispose();return;}
+      quest=owner;
+      begin.textContent=cinnabarQuestName;
+      function showJournal(){
+        if(questJournal||!isCurrent()||owner.status()==='available')return;
+        questJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
+          resumeWorld:resumeAdventure,questId:cinnabarQuestId,questName:cinnabarQuestName,
+          trackingHint:'Follow the arcade to the low red market court.',
+          trackLandmark:close=>isCurrent()&&exploration.openLandmark(
+            owner.status()==='active'?owner.townId:owner.marketId,close)});
+      }
+      showJournal();
+      begin.onclick=async()=>{
+        begin.disabled=true;
+        try{
+          if(await owner.begin()){
+            showJournal();
+            message('Explore Cinnabar Town started');
+          }
+        }catch{if(isCurrent())message('The Cinnabar quest could not be started');}
+        finally{begin.disabled=false;canvas.focus({preventScroll:true});}
+      };
+      let lastMarketAttempt=-Infinity;
+      updateCinnabarQuest=visit=>{
+        const available=visit?.id===owner.townId&&owner.canBegin();
+        if(controls.hidden===available)controls.hidden=!available;
+        if(visit?.id!==owner.marketId||owner.status()!=='active')return;
+        const now=performance.now();
+        if(now-lastMarketAttempt<500)return;
+        lastMarketAttempt=now;
+        void Promise.resolve(owner.recordMarket()).then(recorded=>{
+          if(recorded&&isCurrent())message('Cinnabar market recorded in the Adventure Journal');
+        }).catch(()=>{if(isCurrent())message('The Cinnabar market could not be recorded');});
+      };
+    }).catch(()=>{if(isCurrent())message('The Cinnabar Adventure Journal is unavailable');});
   }
   function readWillowchoirVisit(){
     if(willowchoirAltar)return willowchoirAltar.read();

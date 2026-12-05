@@ -160,6 +160,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
       let connectRedwash = null, connectRedwashCommerce = null;
+      let connectCinnabarQuest = null;
       const observedInstitutions = [];
       const citizens = [];
       const originalWillowsetting = slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
@@ -226,7 +227,14 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         if (workday && saves.isCurrent()) {
           observedInstitutions.push(readCinnabarMarket(workday));
           const town = readCinnabarTown(workday);
-          if (town) observedInstitutions.push(town);
+          if (town) {
+            observedInstitutions.push(town);
+            connectCinnabarQuest = async (readVisit, isCurrent) => {
+              const { openCinnabarQuest } = await import('../age-of-integration/private-cinnabar-quest.mjs');
+              return openCinnabarQuest({ indexedDB: databaseFactory, scope, placementReceipt: primaryPlacement,
+                readVisit, isCurrent: () => saves.isCurrent() && isCurrent() });
+            };
+          }
           const worker = await openCinnabarWorker({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, workday).catch(() => null);
           if (worker) citizens.push(worker);
@@ -359,7 +367,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
-        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readInstitutionVisit,
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, connectCinnabarQuest,
+        readInstitutionVisit,
         readDoorMate });
     });
   }
@@ -384,6 +393,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       citizens: canonical.citizens,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirQuest: canonical.connectWillowchoirQuest,
+      connectCinnabarQuest: canonical.connectCinnabarQuest,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       readInstitutionVisit: canonical.readInstitutionVisit,
       readDoorMate: canonical.readDoorMate,

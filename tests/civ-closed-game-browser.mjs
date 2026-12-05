@@ -103,6 +103,9 @@ assert.ok(!surveyedCinnabar || placementIdentities && surveyedVillage?.layout ==
 const surveyedTownIdentity = process.argv.includes('--surveyed-town-identity');
 assert.ok(!surveyedTownIdentity || placementIdentities && surveyedVillage?.layout === 'natural-town-paved' && !surveyedCinnabar,
   'Town identity discovery requires a fresh typed paved town without prior market observations');
+const surveyedCinnabarQuest = process.argv.includes('--surveyed-cinnabar-quest');
+assert.ok(!surveyedCinnabarQuest || placementIdentities && surveyedVillage?.layout === 'natural-town-paved' &&
+  !surveyedTownIdentity && !surveyedCinnabar, 'Cinnabar quest replay requires a fresh typed paved town');
 const generatedRecovery = process.argv.includes('--generated-cohort-recovery');
 assert.ok(!generatedRecovery || placementIdentities, 'Generated recovery requires the exact surveyed cohort and typed receipt');
 const surveyedTownLife = process.argv.includes('--surveyed-town-life');
@@ -532,7 +535,8 @@ const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce || surveyedRe
   (fishingSettlement ? '&oasis-fishing-settlement-fixture=1' : '') +
   (productionFunding ? '&production-funding-fixture=1' : '') +
   (templeDiscovery || willowchoirQuest ? '&temple-discovery-fixture=1' : '') +
-  (willowchoirQuest ? '&civ-willowchoir-quest=1' : '');
+  (willowchoirQuest ? '&civ-willowchoir-quest=1' : '') +
+  (surveyedCinnabarQuest ? '&civ-cinnabar-quest=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
 let browser;
@@ -1759,6 +1763,84 @@ try {
       rollbackCompatibleMapRecords: true, primaryReceiptRevision: receipt.revision } };
   }
 
+  async function readCivicAdventureBytes(page, generation) {
+    return page.evaluate(async ({ scope, seed, profileId, generation }) => {
+      const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      const { databaseFactory } = civFixtureStorage(localStorage, indexedDB);
+      return new Promise((resolve, reject) => {
+        const open = databaseFactory.open(GAMEPLAY_DB);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+          const request = transaction.objectStore(GAMEPLAY_STORE).get(JSON.stringify(['world:' + seed, profileId, generation]));
+          transaction.oncomplete = () => { db.close(); resolve(request.result); };
+          transaction.onabort = () => { db.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, seed, profileId: identity.generator, generation });
+  }
+
+  async function verifyCinnabarQuest(page, receipt) {
+    const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
+    const { cinnabarQuestId, cinnabarQuestName } = await import('../src/age-of-integration/private-cinnabar-quest.mjs');
+    const workday = readCinnabarWorkday(receipt);
+    const town = readCinnabarTown(workday), market = readCinnabarMarket(workday);
+    assert.ok(town);
+    const begin = active => active.getByRole('button', { name: cinnabarQuestName, exact: true });
+    const journal = active => active.getByRole('region', { name: 'Adventure journal' });
+    const openJournal = active => active.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+    const read = active => readCivicAdventureBytes(active, 'civ-adventure:' + town.id);
+    const objective = 'Follow the arrival arcade to the low red court of Cinnabar Split Yard Exchange.';
+    assert.equal(await begin(page).isVisible(), false);
+    const townMarker = await discoverGroundedLandmark(page, town, workday.course[1].map(Math.floor));
+    await begin(page).tap();
+    await page.getByRole('button', { name: 'Adventure Journal', exact: true }).waitFor();
+    const accepted = JSON.parse(await read(page));
+    assert.equal(accepted.revision, 1);
+    assert.equal(accepted.receipts[0].claim, cinnabarQuestId);
+    assert.deepEqual(JSON.parse(accepted.receipts[0].request.evidence).point, town.point);
+    await openJournal(page);
+    await journal(page).getByText(objective + ' — 0/1', { exact: true }).waitFor();
+    await journal(page).getByRole('button', { name: 'Track quest', exact: true }).tap();
+    assert.equal(await page.locator('#navLandmarkList').inputValue(), town.id);
+    await page.locator('#closeExploration').tap();
+    assert.deepEqual(await readCivicLandmark(page, market.id), []);
+    const marketMarker = await discoverGroundedLandmark(page, market, workday.course.at(-2).map(Math.floor));
+    await page.waitForFunction(() => document.querySelector('#status').textContent ===
+      'Cinnabar market recorded in the Adventure Journal');
+    await openJournal(page);
+    const complete = page.getByRole('button', { name: 'Complete ' + cinnabarQuestName, exact: true });
+    await journal(page).getByText(objective + ' — 1/1', { exact: true }).waitFor();
+    await journal(page).getByRole('button', { name: 'Track quest', exact: true }).tap();
+    assert.equal(await page.locator('#navLandmarkList').inputValue(), market.id);
+    await page.locator('#closeExploration').tap();
+    await openJournal(page);
+    await complete.tap();
+    await journal(page).getByRole('button', { name: 'Completed', exact: true }).tap();
+    await journal(page).getByRole('heading', { name: cinnabarQuestName, exact: true }).waitFor();
+    const raw = await read(page);
+    const recorded = JSON.parse(raw);
+    assert.equal(recorded.revision, 3);
+    assert.deepEqual(recorded.receipts.map(row => row.claim), [cinnabarQuestId, market.id, cinnabarQuestId + ':complete']);
+    assert.deepEqual(recorded.receipts[0], accepted.receipts[0]);
+    assert.deepEqual(JSON.parse(recorded.receipts[1].outcome).point, market.point);
+    await journal(page).getByRole('button', { name: 'Close', exact: true }).tap();
+    await saveThroughMenu(page);
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    await openJournal(reopened);
+    await journal(reopened).getByRole('button', { name: 'Completed', exact: true }).tap();
+    await journal(reopened).getByText(objective + ' — 1/1', { exact: true }).waitFor();
+    assert.equal(await read(reopened), raw);
+    assert.deepEqual(await readCivicLandmark(reopened, town.id), [townMarker]);
+    assert.deepEqual(await readCivicLandmark(reopened, market.id), [marketMarker]);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    return { reopened, quest: { receipts: recorded.receipts, townMarker, marketMarker, trackUsesObservedPlaces: true,
+      exactColdQuest: true, exactColdMap: true, originalPlacementReceipt: true } };
+  }
+
   async function reopenCitizenShift(page, probe, intent, resume) {
     await page.locator('#menu').tap();
     const saved = await page.evaluate(name => window.__mythwroughtTest[name](), probe);
@@ -2742,7 +2824,7 @@ try {
       ['r2:temple:desert:small:03', 'r2:butcher:desert:small:01'].includes(id));
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
-    else if (surveyedRedwash || surveyedTownIdentity) entrances = [];
+    else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest) entrances = [];
     else if (placementIdentities) entrances = entrances.slice(0, 1);
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
     let surveyedRoad;
@@ -2777,7 +2859,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash, destruction, cinnabar, townIdentity;
+    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -2801,6 +2883,11 @@ try {
         const result = await verifyTownIdentity(currentPage, primaryReceipt);
         currentPage = result.reopened;
         townIdentity = result.identity;
+      }
+      if (surveyedCinnabarQuest) {
+        const result = await verifyCinnabarQuest(currentPage, primaryReceipt);
+        currentPage = result.reopened;
+        cinnabarQuest = result.quest;
       }
       if (surveyedSunshale) {
         const { readSunshaleWorkday } = await import('../src/civilization/sunshale-citizen.mjs');
@@ -2844,6 +2931,7 @@ try {
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
       ...(destruction ? { destruction } : {}), ...(cinnabar ? { cinnabar } : {}),
       ...(townIdentity ? { townIdentity } : {}),
+      ...(cinnabarQuest ? { cinnabarQuest } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
