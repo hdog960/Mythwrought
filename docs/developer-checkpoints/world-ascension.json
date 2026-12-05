@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "94b292de449e8bf783ea20a4c9af218ca1131cd1",
+  "head": "f0bf00d759ad9ac65a6db051e5b20370b1ea09c5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 Civilization regional Hearths qualification",
+  "phase": "Alpha 1.0 Civilization door and save interaction",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Reproduced natural v45 terrain plots for the original compact Snow and Enchanted Forest sources on seed 180. Both exact roofs were refused before mutation by the existing 12,000-vertex Pack 3 limit. The existing read-only audit now measures the authored geometry and all 256 horizontal owner offsets at the witnessed height. Its original temperate report remains byte-exact.",
-  "blocker": "At the observed natural origins, Snow and Forest peak at 17,664 and 19,296 vertices. Pack 3 also refuses uncertified quarter-turns of these original roof surfaces. No deploy or mobile acceptance is recorded.",
-  "remaining": "Find compatible source geometry and natural terrain for both regions. A theoretical Snow offset meets the vertex cap at the observed elevation. Forest remains above the cap at that elevation. These are read-only views.",
-  "next": "Strengthen authentic Civilization player interaction. Use the now verified typed Hillwood placement to carry its four original door pairs into stock touch controls, including cold reload and independent player door compatibility.",
+  "done": "Hillwood's verified typed receipt authorizes four authored Pack 2 door pairs. Stock Place checks clearance for both leaves and updates their mesh batch together. In Chromium, targeting the exterior lower leaf closed both, cold startup restored both closed leaves, and targeting the upper leaf reopened both. Terrain, unrelated construction and settlement history remained exact. Candidate package v282 is built.",
+  "blocker": "Physical iPhone qualification, creator release acceptance and ordinary generated settlement gates are open.",
+  "remaining": "Broader authenticated building-door placement and production acceptance remain open.",
+  "next": "Verify an exact retry after a completed placement witness is finalized and player edits have been saved. Recover the existing strict receipt without rewriting placement and refuse changed source poses.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Compact Snow and Forest native plot, clearance, exact roof and before/after storage audit",
-    "Historical temperate roof audit compared byte-for-byte",
+    "Focused Chromium current Alpha city with original Hillwood stage and stock touch door cycle",
+    "All four authored door pairs match the native staged source and refuse missing mates or expired writer",
+    "16 update and atomic cache tests",
+    "762 v282 checked cache files",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-temperate-village-roofs.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-compact-regional-roof-budgets.json"
+    "src/main.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/civilization/hillwood-scholar.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v282-hillwood-door-browser.json"
   ],
   "recovery": [
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "The v281 installed candidate and production shortcut remain at their prior releases"
+    "Use pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b to reproduce the native v45 City Hillwood stage described in docs/civilization/CONTINUATION.md",
+    "Production shortcut serves 20261129-veilreach-corrective-v2"
   ]
 }
