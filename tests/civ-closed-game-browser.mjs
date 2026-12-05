@@ -83,8 +83,8 @@ if (thirdStage) {
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
 const surveyedVillagePath = process.argv.find(arg => arg.startsWith('--surveyed-temperate-village='))?.slice('--surveyed-temperate-village='.length);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
-const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/v293-surveyed-village-native.json'), 'utf8')) : null;
+const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+  surveyedVillage.paved ? 'v294-surveyed-village-paving-native.json' : 'v293-surveyed-village-native.json'), 'utf8')) : null;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -1350,6 +1350,20 @@ try {
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
   };
+  let surveyedRoadReceipt;
+  if (surveyedVillage?.paved) {
+    const { paved } = surveyedVillage;
+    const { stageSha256 } = surveyedEvidence.materialized.paved;
+    assert.equal(createHash('sha256').update(paved).digest('hex'), stageSha256);
+    await recoverFollowing(paved, primaryReceipt);
+    const road = await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+      { record: paved, predecessor: primaryReceipt.request });
+    assert.equal(road.ok, true, JSON.stringify(road));
+    assert.equal(road.replayed, false);
+    assert.equal(road.receipt.revision, 2);
+    assert.equal(road.receipt.outcome, villagePlacementReceiptReference(identity, stageSha256, 'road'));
+    surveyedRoadReceipt = road.receipt;
+  }
   let priorTownHistory, forestReceipt, thirdReceipts;
   if (dualStage) {
     priorTownHistory = await setup.evaluate(() => window.fixture.townHistory());
@@ -1719,8 +1733,9 @@ try {
     return supports;
   }
 
-  async function walkRoadStep(page) {
-    const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];
+  async function walkRoadStep(page, sample) {
+    const start = sample?.from ?? roadWitness.connection.route[2];
+    const next = sample?.to ?? roadWitness.connection.route[3];
     await page.evaluate(({ start, next }) => {
       window.__mythwroughtTest.teleportCave(...start);
       window.__mythwroughtTest.aimAt(...next);
@@ -2530,15 +2545,26 @@ try {
     await expectHost(reopened, 'active');
     const entrances = surveyedEvidence.materialized.entrances;
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
+    let surveyedRoad;
+    if (surveyedRoadReceipt) {
+      const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
+      assert.equal(stage.road.length, surveyedEvidence.materialized.paved.pavingCells);
+      assert.ok(await reopened.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
+        stage.road.map(cell => cell.at)));
+      const walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
+      assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
+      surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length, walk };
+    }
     const cold = await state();
-    assert.equal(cold.physicalRecovered, true);
+    if (!surveyedRoadReceipt) assert.equal(cold.physicalRecovered, true);
     assert.equal(cold.privatePrimary, saved.privatePrimary);
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
-      entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true }, null, 2));
+      entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
+      ...(surveyedRoad ? { road: surveyedRoad } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];

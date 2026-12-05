@@ -16,9 +16,10 @@ const [builder, completedFixture, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
 const stagePath = stageFlag?.slice('--native-stage='.length);
 const leased = flags.includes('--leased-write');
-assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === '--leased-write'),
-  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH and --leased-write');
+const paved = flags.includes('--paved-road');
+assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === '--leased-write' || flag === '--paved-road'),
+  'Pass pinned Builder and the shared six-building stage, optionally with --native-stage=PATH, --leased-write and --paved-road');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
@@ -95,16 +96,17 @@ if (stagePath) {
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
     load('tools/building-pool/trace-trade-navigation.mjs'),
   ]);
-  let packed;
+  let packed, pavedRecord;
   materialized = await replaySurveyedVillage({ world, survey: result, catalog: fixtureCatalog,
     buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
-    nativeWriter: leased ? { planBuildingPlacement, plotOptions } : null, capture: value => { packed = value; } });
+    nativeWriter: leased ? { planBuildingPlacement, plotOptions } : null, capture: value => { packed = value; },
+    captureRoad: paved ? value => { pavedRecord = value; } : null });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   materialized.entrances = materialized.buildings.map((building, index) => ({
     id: building.id, anchor: result.plots[index].candidate.plan.entrances[0],
     from: building.exteriorWalk?.from ?? building.exterior[0].from,
   }));
-  await writeFile(stagePath, JSON.stringify({ placement: packed }), { flag: 'wx' });
+  await writeFile(stagePath, JSON.stringify({ placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}) }), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');
   materialized.placementBytes = Buffer.byteLength(packed);

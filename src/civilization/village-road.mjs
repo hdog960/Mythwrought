@@ -13,14 +13,18 @@ export function canStepFromPaving(pavedFeet, approachFeet) {
 }
 
 /** Plan a paved connection between the existing, separately protected approaches. */
-export function prepareVillageRoad(world, { site, route, reserved }) {
-  return prepareSettlementRoad(world, site, route, reserved, 'village');
+export function prepareVillageRoad(world, options) {
+  return prepareRoadNetwork(world, options, 'village');
 }
 
-export function prepareTownRoad(world, { site, route, routes, reserved }) {
-  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, 'town');
+export function prepareTownRoad(world, options) {
+  return prepareRoadNetwork(world, options, 'town');
+}
+
+function prepareRoadNetwork(world, { site, route, routes, reserved }, classification) {
+  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, classification);
   if (route !== undefined || !Array.isArray(routes) || !routes.length) return null;
-  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, 'town'));
+  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, classification));
   if (paths.some(path => !path) || !connectedRoadRoutes(routes)) return null;
 
   // One native paving cell owns each junction. Keep the first route's

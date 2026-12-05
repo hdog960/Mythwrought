@@ -15,9 +15,9 @@ import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementS
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVillagePlacementPlans, openVillagePlacementStage,
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
-import { prepareCityRoadPlacement, prepareTownRoadPlacement } from '../../src/civilization/road-placement.mjs';
+import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from '../../src/civilization/road-placement.mjs';
 import { paveVillageRoad, prepareTownRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { prepareHearthCityPlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
+import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
   surveyHearthCityPlot, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
@@ -118,7 +118,7 @@ async function openVillageDraft(world, priorSave) {
   const layers = mountConstruction(staged, storage);
   const before = readVillagePlacementSave(storage, seed);
   const prior = priorSave && constructionRows(staged, layers);
-  return { storage, staged, layers, before, prior };
+  return { raw, storage, staged, layers, before, prior };
 }
 
 async function stageVillagePlots(world, plots, priorSave) {
@@ -409,7 +409,7 @@ export function replaySavedVillageFishingShore(extensionFixture, route, center) 
 
 /** Stage and reopen the catalog plan through the existing native material owners. */
 export async function replaySurveyedVillage({ world, survey, catalog, buildHearthsDoorSuccessor,
-  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter }) {
+  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad }) {
   assert.ok(survey.ok && survey.site.classification === 'village' && survey.isCurrent());
   const village = await openVillageDraft(world);
   const { storage, staged, layers, before } = village;
@@ -454,7 +454,45 @@ export async function replaySurveyedVillage({ world, survey, catalog, buildHeart
   const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
   const leasedWrite = nativeWriter && await verifySurveyedVillageWrite({ world, survey, village, scope, record, expected, places, ...nativeWriter });
   capture?.(record);
-  return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}) };
+  const paved = captureRoad && await stageSurveyedVillageRoad({ survey, village, scope, loaded, captureRoad });
+  return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}),
+    ...(paved ? { paved } : {}) };
+}
+
+async function stageSurveyedVillageRoad({ survey, village, scope, loaded, captureRoad }) {
+  const { raw, storage } = village;
+  const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
+  const reserved = (x, z) => reservations.some(check => check(x, z));
+  const options = { getWorld: () => loaded, storage, site: survey.site,
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved };
+  const plan = prepareVillageRoadPlacement(options);
+  if (!plan.ok) {
+    return { state: plan.state, individualRoutes: survey.links.map(route =>
+      Boolean(prepareVillageRoad(loaded, { site: survey.site, route, reserved }))) };
+  }
+  const { record } = plan;
+  const { stage } = openVillagePlacementStage(record, scope);
+  const result = await plan.place({ record, storage: raw, isolated: true,
+    verifyWriteAuthority: identity => identity.seed === scope.seed && identity.generator === scope.generator });
+  assert.equal(result.state, 'staged');
+  assert.deepEqual(readVillagePlacementSave(storage, scope.seed), stage.staged);
+
+  const { world } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+  mountConstruction(world, storage);
+  const paving = new Set(stage.road.map(cell => cell.at.join(',')));
+  const linkLengths = survey.links.map(link => {
+    const points = link.map(([x, feet, z]) => paving.has([x, feet - 1, z].join(',')) ?
+      pavedRoadPosition(world, x, feet, z) : { x, feet, z });
+    const forward = traverseRetainedDescent(world, points);
+    const reverse = traverseRetainedDescent(world, points.toReversed());
+    assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
+    return link.length;
+  });
+  captureRoad(record);
+  return { state: 'staged', pavingCells: paving.size, linkLengths, stageBytes: Buffer.byteLength(record),
+    mergedPavingCells: survey.links.reduce((count, link) => count + link.length - 2, 0) - paving.size,
+    sample: { from: survey.links[0][2], to: survey.links[0][3] },
+    stageSha256: createHash('sha256').update(record).digest('hex') };
 }
 
 function placeSurveyedBuilding(world, layers, place) {
