@@ -18,6 +18,18 @@ const maxStageLength = 2 * 1024 * 1024;
 const legacyPlotLimit = 8;
 const cohortPlotLimits = { village: legacyPlotLimit, town: 16, city: 30 };
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
+const catalogBuildingId = /^r[1-4][ab]?:([a-z0-9-]+):[a-z-]+:(small|medium|large):\d+$/;
+
+function repeatedBuildingType(plots) {
+  const types = new Set();
+  for (const { canonicalId } of plots) {
+    const type = catalogBuildingId.exec(canonicalId)?.[1];
+    if (type === undefined || type === 'house') continue;
+    if (types.has(type)) return type;
+    types.add(type);
+  }
+  return null;
+}
 const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
 
 function validPlacementIdentity({ canonicalId, sourceVersion, origin, turns }) {
@@ -235,6 +247,8 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
     ...(service === undefined ? {} : { service }), ...(extension === undefined ? {} : { extension }) };
   const cohort = plots.length > legacyPlotLimit;
   validateStage(stage, version, cohort);
+  const repeated = repeatedBuildingType(plots);
+  if (repeated) throw Error('Settlement repeats building type: ' + repeated);
   if (!cohort) {
     const record = stageRecord(version, stage);
     if (record.length <= maxStageLength) return record;
@@ -288,10 +302,13 @@ export function openVillagePlacementStage(record, expectedScope) {
   return expectedScope && hasScope(result.stage, expectedScope) ? result : { state: 'foreign-stage' };
 }
 
-export function inspectVillagePlacementStage(storage, record, expectedScope) {
+export function inspectVillagePlacementStage(storage, record, expectedScope, { preparing = false } = {}) {
   const result = openVillagePlacementStage(record, expectedScope);
   if (!result.stage) return result;
-  const { seed, before, staged } = result.stage;
+  const { seed, before, staged, plots } = result.stage;
+  // Original historical witnesses can still be read and reconciled.
+  const repeated = preparing ? repeatedBuildingType(plots) : null;
+  if (repeated) return { state: 'duplicate-building-type', type: repeated };
   try {
     return classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed));
   } catch {

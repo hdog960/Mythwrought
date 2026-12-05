@@ -41,7 +41,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       if (held && verifyWriteAuthority(identity) !== true) held = false;
       return held;
     };
-    const inspect = record => inspectVillagePlacementStage(storage, record, identity);
+    const inspect = (record, options) => inspectVillagePlacementStage(storage, record, identity, options);
     const requireCurrent = () => {
       if (!current()) throw Error('Village placement authority expired');
     };
@@ -57,7 +57,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (live) return { state: 'busy' };
         const existing = storage.getItem(witnessKey);
         if (existing !== null) return existing === record ? read() : { state: 'witness-conflict' };
-        const status = inspect(record);
+        const status = inspect(record, { preparing: true });
         if (status.state !== 'prior') return status;
         requireCurrent();
         storage.setItem(witnessKey, record);
