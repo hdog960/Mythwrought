@@ -208,6 +208,9 @@ assert.ok(!westernSnowStreetsPath || signedSnowBarn, 'The western Snow streets r
 const westernSnowStreets = westernSnowStreetsPath ? JSON.parse(await readFile(westernSnowStreetsPath, 'utf8')) : null;
 const westernSnowStreetProof = westernSnowStreets ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-western-streets-native.json'), 'utf8')) : null;
+const signedSnowLibrarian = process.argv.includes('--signed-snow-librarian');
+assert.ok(!signedSnowLibrarian || signedSnowLibrary && !signedSnowBarn,
+  'The targeted librarian replay uses the signed Library stage as its last placement.');
 const focusedSnowBuilding = signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
 const allSignedSnowStreets = [...(signedSnowStreetProof?.streets ?? []), ...(westernSnowStreetProof?.streets ?? [])];
 const signedSnowStages = [
@@ -739,7 +742,7 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
-      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused || athenaeumLibrarian || avalancheHospital ?
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused || athenaeumLibrarian || signedSnowLibrarian || avalancheHospital ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -3509,7 +3512,15 @@ try {
       [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
-    let northernWard;
+    let northernWard, snowLibraryWorkday, librarianReceipt;
+    if (signedSnowLibrarian) {
+      const { readSnowLibraryWorkday } = await import('../src/civilization/snow-library-librarian.mjs');
+      librarianReceipt = signedSnowReceipts.at(-1);
+      snowLibraryWorkday = readSnowLibraryWorkday(librarianReceipt);
+      assert.ok(snowLibraryWorkday);
+      assert.equal(readSnowLibraryWorkday({ ...librarianReceipt, claim: 'foreign:snow-library' }), null);
+      assert.deepEqual(await readCivicLandmark(active, snowLibraryWorkday.landmark.id), []);
+    }
     if (surveyedNaturalTemperateCity) {
       const { readTemperateCityInstitutions } = await import('../src/civilization/game-host-fixture.mjs');
       const institutions = readTemperateCityInstitutions(primaryReceipt);
@@ -3534,7 +3545,7 @@ try {
         assert.deepEqual(await readCivicLandmark(active, northernWard.landmark.id), []);
       }
       for (const { canonicalId, anchor, from, openPortal = false } of entrances) {
-        const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : null;
+        const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : snowLibraryWorkday?.landmark;
         await enterService(active, entranceWitness(anchor, from), landmark?.point,
           { openPortal, timeout: surveyedSnowInstitutions ? 45000 : 20000 });
         if (landmark) {
@@ -3563,7 +3574,7 @@ try {
     assert.equal(stage.road.length, surveyedEvidence.native.paved.pavingCells);
     assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
       stage.road.map(({ at }) => at)));
-    let reopened, wardProof;
+    let reopened, wardProof, librarianProof;
     if (northernWard && !signedSnowStreetProof) {
       const readWard = async page => {
         await page.evaluate(({ at, healer }) => {
@@ -3579,6 +3590,28 @@ try {
       reopened = shift.reopened;
       assert.equal(shift.saved.placementRevision, primaryReceipt.revision);
       wardProof = { point: northernWard.treatmentPoint, saved: shift.saved, restored: shift.restored, canonicalAidAvailable: true };
+    } else if (snowLibraryWorkday) {
+      const { course, citizenId } = snowLibraryWorkday;
+      const viewReadingHall = page => page.evaluate(({ view, hall }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...view);
+        game.aimAtStagedPoint(hall[0], hall[1] + 1, hall[2]);
+      }, { view: course.at(-4).map(Math.floor), hall: course.at(-1) });
+      await viewReadingHall(active);
+      const intent = 'tend-reading-hall';
+      const serving = await active.waitForFunction(intent => {
+        const game = window.__mythwroughtTest;
+        const librarian = game.snowLibraryLibrarian?.();
+        if (librarian?.intent !== intent || !librarian.actor?.grounded) return null;
+        const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(librarian.actor.id);
+        return tracked && drawn && { id: librarian.id, glError, contextLost };
+      }, intent, { timeout: 65000 }).then(handle => handle.jsonValue());
+      assert.deepEqual(serving, { id: citizenId, glError: 0, contextLost: false });
+      const shift = await reopenCitizenShift(active, 'snowLibraryLibrarian', intent, viewReadingHall);
+      reopened = shift.reopened;
+      assert.equal(shift.saved.placementRevision, librarianReceipt.revision);
+      assert.equal(shift.saved.registrationRevision, 1);
+      librarianProof = { serving, saved: shift.saved, restored: shift.restored };
     } else {
       await saveThroughMenu(active);
       await active.close();
@@ -3608,7 +3641,8 @@ try {
       ...(step ? { streetStep: step } : {}),
       ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
         surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered,
-          ward: wardProof, ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
+          ward: wardProof, librarian: librarianProof,
+          ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
           ...(branchSteps.length ? { branchSteps } : {}),
           ...(signedSnowBarn ? { openBarnPortalCrossed: true } :
             signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :

@@ -628,6 +628,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
+  const snowLibraryLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:snow-library:'));
   const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
   const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
   let avalancheHealth=null,mountAvalancheHealth=null;
@@ -5968,6 +5969,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(civGameFixture&&cinnabarWorker?{cinnabarWorker:()=>mobSession?.citizenStatus?.(cinnabarWorker.id)??null}:{}),
       ...(civGameFixture&&athenaeumLibrarian?
         {athenaeumLibrarian:()=>mobSession?.citizenStatus?.(athenaeumLibrarian.id)??null}:{}),
+      ...(civGameFixture&&snowLibraryLibrarian?
+        {snowLibraryLibrarian:()=>mobSession?.citizenStatus?.(snowLibraryLibrarian.id)??null}:{}),
       ...(civGameFixture&&avalancheHospitalHealer?
         {avalancheHospitalHealer:()=>mobSession?.citizenStatus?.(avalancheHospitalHealer.id)??null}:{}),
       ...(civGameFixture&&sunshaleAttendant?

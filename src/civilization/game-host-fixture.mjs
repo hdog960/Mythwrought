@@ -288,6 +288,17 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           }
         }
       }
+      if (slot === 19777 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && placements.length && saves.isCurrent()) {
+        const { readSnowLibraryWorkday, openSnowLibraryLibrarian } = await import('./snow-library-librarian.mjs');
+        const libraryReceipt = placements.find(receipt => readSnowLibraryWorkday(receipt));
+        const library = readSnowLibraryWorkday(libraryReceipt);
+        if (library && saves.isCurrent()) {
+          observedInstitutions.push(library.landmark);
+          const librarian = await openSnowLibraryLibrarian({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: libraryReceipt, isCurrent: saves.isCurrent }, library).catch(() => null);
+          if (librarian) citizens.push(librarian);
+        }
+      }
       const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');
       if (cinnabarReceipts.length && saves.isCurrent()) {
         const { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } =
