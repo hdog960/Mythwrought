@@ -9,7 +9,7 @@ import { discoverSettlementSite } from '../../src/civilization/site-discovery.mj
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { hearthPlotReservation, prepareHearthCityPlacement, surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
 import { villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
-import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
@@ -18,13 +18,17 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { auditVillageCohortStage, replayCityRoad, replayVillageCohort, replayVillageExtension,
   replayVillagePlot } from './village-plot-replay.mjs';
 
-const [builder, mode, output, roadOutput, ...extra] = process.argv.slice(2);
+const [builder, ...options] = process.argv.slice(2);
+const alphaProfile = options[0] === '--alpha-profile';
+const [mode, output, roadOutput, ...extra] = alphaProfile ? options.slice(1) : options;
 const roadMode = mode === '--road';
 const compact = mode === '--compact' || roadMode;
 const durableMode = mode === '--durable';
 assert.ok(builder && !extra.length && (!roadOutput || roadMode) &&
   (durableMode || roadMode ? output : mode === undefined && !output || compact),
   'Pass pinned Builder, --durable with pinned UNI, --compact with optional output, or --road with the city stage and optional output');
+assert.ok(!alphaProfile || !compact, 'The Alpha profile currently qualifies the original Bramblebend plot only');
+const generator = alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 if (compact && output && !roadMode) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
   'Pass the verified city predecessor Web Storage file when exporting an extension');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
@@ -112,7 +116,7 @@ const firstSpec = { id: primary.id, version: primary.version, attempts: first.at
 const firstPlot = { plan: first.candidate.plan, approach: firstLane, overlay: buildHearthsDoorSuccessor(primary.blueprint) };
 const survey = [];
 let district;
-for (const pin of durableMode ? [] : compact ? [compactPin] : pins.slice(1)) {
+for (const pin of durableMode || alphaProfile ? [] : compact ? [compactPin] : pins.slice(1)) {
   const original = compact ? await readCompact() : await readOriginal(pin);
   let connection;
   const { candidate, attempts, refusals } = surveyHearthCityPlot(world, site, original.contract, planBuildingPlacement, {

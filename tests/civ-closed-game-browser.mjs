@@ -6,7 +6,8 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
-import { WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
@@ -16,10 +17,11 @@ import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
-const temperateCity = process.argv.includes('--temperate-city');
+const alphaCity = process.argv.includes('--alpha-city');
+const temperateCity = alphaCity || process.argv.includes('--temperate-city');
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
-assert.ok(!cityResidence || temperateCity, 'The city residence requires the original temperate city fixture');
+assert.ok(!cityResidence || temperateCity && !alphaCity, 'The city residence requires the original temperate city fixture');
 const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
@@ -114,8 +116,8 @@ assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
 const v39Placement = v39Village || (!stagedSettlement && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const v40Placement = !stagedSettlement && identity.generator === WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
-if (temperateCity) assert.equal(identity.generator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
-const profileEvidence = temperateCity ? 'civ-v41-temperate-city-durable.json' :
+if (temperateCity) assert.equal(identity.generator, alphaCity ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+const profileEvidence = alphaCity ? 'civ-v43-temperate-city-durable.json' : temperateCity ? 'civ-v41-temperate-city-durable.json' :
   v39Placement ? 'civ-v39-village-startup-native.json' :
   v40Placement ? 'uni-v40-durable-startup.json' : null;
 const villageEvidence = profileEvidence ? JSON.parse(await readFile(resolve(root,
@@ -1941,7 +1943,7 @@ try {
       physicalPlacementUnchanged: true }, null, 2));
   } else if (temperateCity) {
     const native = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-      'civ-v41-temperate-city-native.json'), 'utf8'));
+      alphaCity ? 'civ-v43-temperate-city-native.json' : 'civ-v41-temperate-city-native.json'), 'utf8'));
     const exactBefore = await setup.evaluate(() => window.fixture.sourceDigest());
     await first.close();
     let reopened = await openApp();
