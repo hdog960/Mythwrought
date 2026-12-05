@@ -91,7 +91,7 @@ function memoryStorage() {
   };
 }
 
-function storageForVillageImage(seed, image, storage = memoryStorage()) {
+export function storageForVillageImage(seed, image, storage = memoryStorage()) {
   storage.setItem(SELECTED_SEED_KEY, String(seed));
   for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) keys.forEach((key, index) => {
     if (image[owner][index] !== null) storage.setItem(key, image[owner][index]);
@@ -691,7 +691,7 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
 }
 
 // Use the original player-body collider to read the authored cobble height.
-function pavedRoadPosition(world, x, feet, z) {
+export function pavedRoadPosition(world, x, feet, z) {
   let low = feet - 1, high = feet;
   for (let index = 0; index < 12; index++) {
     const mid = (low + high) / 2;

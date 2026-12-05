@@ -3,7 +3,9 @@ import { SELECTED_SEED_KEY } from '../seeds.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
+import { prepareVillageBridge } from './village-bridge.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
+import { BLOCK } from '../voxel.mjs';
 
 function copySlot(seed, snapshot) {
   const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
@@ -27,6 +29,44 @@ const writeRoad = (storage, scope, cells) => {
 export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepareVillageRoad, options);
 export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
 export const prepareCityRoadPlacement = options => prepareRoadPlacement(prepareCityRoad, options);
+
+export function prepareVillageBridgePlacement({ getWorld, storage, site, start, end, reserved, plots }) {
+  const world = getWorld();
+  const plan = prepareVillageBridge(world, { site, start, end, reserved });
+  if (!plan) return { ok: false, state: 'bridge-preflight' };
+  const { seed } = world;
+  const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile.generator });
+  const before = readVillagePlacementSave(storage, seed);
+  if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
+    return { ok: false, state: 'unsaved-source' };
+
+  function writeBridge(writes) {
+    const { world: candidate, base, source } = openM2World(writes, planM2WorldChoice(String(seed)));
+    if (source !== 'primary' || base.generationProfile?.generator !== scope.generator ||
+        plan.deck.some(at => candidate.get(...at) !== BLOCK.AIR)) return { ok: false };
+    if (!plan.deck.every(at => candidate.set(...at, plan.material))) return { ok: false };
+    return saveM2World(writes, candidate);
+  }
+
+  const staging = copySlot(seed, before);
+  if (!writeBridge(staging).ok) return { ok: false, state: 'bridge-staging' };
+  const staged = readVillagePlacementSave(staging, seed);
+  const anchor = plan.deck.toSorted(([x, , z], [a, , b]) => x - a || z - b)[0];
+  const extension = 'bridge-' + anchor.join('-');
+  const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, extension });
+  const isCurrent = () => getWorld() === world && plan.isCurrent();
+
+  async function place({ record: supplied, verifyWriteAuthority, ...options }) {
+    if (supplied !== record) return { ok: false, state: 'unmatched-stage' };
+    if (!isCurrent()) return { ok: false, state: 'stale-bridge' };
+    return withVillagePlacementOwner({ ...options, scope,
+      verifyWriteAuthority: identity => verifyWriteAuthority(identity) === true && isCurrent() }, async owner => {
+      const result = await owner.prepare(record);
+      return result.state === 'prior' ? owner.apply(writeBridge) : result;
+    });
+  }
+  return Object.freeze({ ok: true, record, extension, place });
+}
 
 function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots, retainNaturalApproaches }) {
   const world = getWorld(), { seed } = world;
