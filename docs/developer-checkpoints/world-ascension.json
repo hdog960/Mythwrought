@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "60db1c920dc1f0b34990acf3c6c6d94751da9f53",
+  "head": "1d1cd215398bbd3c98457dc4c055ecc210150dff",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock northern residential placement and paved access",
+  "phase": "CIV native northern district compact journal and Winterglass proposal",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium crossed the north entrance of the Frostpine proposal, found the mounted fixture on its actual timber backing and walked its 19-cobble extension. Stock Save and cold reopen preserved seven exact original placements, the separate source-pinned proposal, 698 cobbles and all fourteen typed receipts. The source hash and material successor hash remain explicit.",
-  "blocker": "Seven exact original placements and one proposed residence remain below the required city count. Current exact roofs for several compact original houses and trade sources exceed the existing Pack 3 budget.",
-  "remaining": "Continue compact northern city geometry and physically supported proposal qualification, source approval and production catalog work, and the remaining Alpha and iPhone gates.",
-  "next": "Evaluate the already source-pinned Winterglass proposal in the complete northern network, then validate the first real nine-building compact witness without raising the existing 2 MiB budget. Continue original compact material intake where the exact sources are eligible.",
+  "done": "Winterglass qualified in the exact northern district as a distinct material proposal at [5273,8,4339]. Native replay checked 268 authored standing positions, four door pairs, 460 timber roof positions, shelf and timber-backed fixture, and a 30-position access link with 28 new cobbles. Eight district routes pass in both directions. The nine-placement format 6 journal repaired exactly at 947760 bytes, and the paved journal is 993353 bytes within the unchanged 2 MiB limit.",
+  "blocker": "The district has seven exact original sources and two source-distinct development proposals. The city count and source approvals remain open.",
+  "remaining": "Verify the Winterglass doorstep, fixture, paving, exact native save and typed receipt chain through the stock game. Continue compact original intake and physically verified candidates for the northern city. Admission and iPhone publication remain pending.",
+  "next": "Bounded preflight for the already pinned Northglaze proposal, then perform one focused Chromium stock-game run for Winterglass and any qualified Northglaze extension.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium 156 original northern Frostpine door, actual fixture backing, stock cobble step, stock Save and cold reopen, verified exact typed receipt replay through 14",
+    "Exact pinned Builder audit and interrupted journal repair with nine plots and eight bidirectional routes",
     "git diff --check"
   ],
   "files": [
+    "tools/civilization/audit-signed-snow-stable.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-frostpine-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-winterglass-native.json"
   ],
   "recovery": [
-    "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Latest northern paved record ae8cd23a14af1e0b3a3f54e31e39c1a7f290e59a5db5886aa4ce66fff8dc9de8. Reproduce with stable audit --after-stable, then --signed-snow-frostpine."
+    "Personal alpha-20261204-personal-worldscar-03",
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Append --after-frostpine=FROSTPINE_STAGE to the stable audit. Exact paved record 062d4be8fc4b0dc7f06f65d7b97d9da765135c46790a3cef0a22c046d0e2a84c."
   ]
 }
