@@ -605,7 +605,7 @@ function start(nonblockStage=null,developmentHost=null){
     const options={
       world,seed:world.seed,storage:localStorage,
       canonicalRoster:committedMobRoster,
-      protectedCitizen:developmentHost?.redwashCitizen??null,
+      protectedCitizen:developmentHost?.citizen??null,
       sourceRevision:createMobSourceRevision(world),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
@@ -706,7 +706,7 @@ function start(nonblockStage=null,developmentHost=null){
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{
-      const citizen=developmentHost?.redwashCitizen;
+      const citizen=developmentHost?.citizen;
       mobRenderer=createLiveMobRenderer(gl,citizen?new Map([[citizen.species.id,citizen.mesh]]):undefined);
       mobRuntimeError=null;
     }
@@ -4172,7 +4172,7 @@ function start(nonblockStage=null,developmentHost=null){
     if(nativeDimension){void relicRuntime?.savePosition();return;}
     if(save()){
       const citizenSaved=mobSession?.saveCitizen?.();
-      message(citizenSaved===false?'World edits saved. Redwash work shift could not be saved.':'World edits verified and saved');
+      message(citizenSaved===false?'World edits saved. The citizen work shift could not be saved.':'World edits verified and saved');
     }
   };
   // User-initiated diagnostics only; no world write, migration, auto-repair or
@@ -5289,7 +5289,10 @@ function start(nonblockStage=null,developmentHost=null){
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
-      ...(civGameFixture&&developmentHost?.redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.()??null}:{}),
+      ...(civGameFixture&&developmentHost?.citizen?.id.startsWith('citizen:redwash:')?
+        {redwashCitizen:()=>mobSession?.citizenStatus?.()??null}:{}),
+      ...(civGameFixture&&developmentHost?.citizen?.id.startsWith('citizen:willowchoir:')?
+        {willowchoirCitizen:()=>mobSession?.citizenStatus?.()??null}:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
         developmentHost?.connectTempleDiscovery?{
           willowchoirVisit:readWillowchoirVisit,

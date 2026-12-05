@@ -95,7 +95,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
-      let connectRedwash = null, connectRedwashCommerce = null, redwashCitizen = null;
+      let connectRedwash = null, connectRedwashCommerce = null, citizen = null;
       const redwash = privateRedwashPlacementFor(slot, generator);
       if (redwash) {
         const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
@@ -104,8 +104,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
           // An interrupted registration can retry on reopen. Counter access
           // remains owned by the already committed placement and trade leases.
-          redwashCitizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope, placement: redwash,
-            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          citizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, redwash).catch(() => null);
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectRedwashCommerce = async (terms, readCounter) => {
             const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
@@ -121,6 +121,9 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         const evidence = villagePlacementReceiptReference(temple.scope, temple.digest, 'extension', temple.extension);
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          const { openWillowchoirCitizen } = await import('./willowchoir-citizen.mjs');
+          citizen = await openWillowchoirCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectWillowchoirCourt = (getWorld, readPlayer) => openPrivateWillowchoirCourt({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectTempleDiscovery = async (readVisit, readCourtVisit) => {
@@ -161,7 +164,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
-        connectStarter, connectRedwash, connectRedwashCommerce, redwashCitizen, connectProductionFunding, connectFishing,
+        connectStarter, connectRedwash, connectRedwashCommerce, citizen, connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery });
     });
   }
@@ -183,7 +186,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
       connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
-      redwashCitizen: canonical.redwashCitizen,
+      citizen: canonical.citizen,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,

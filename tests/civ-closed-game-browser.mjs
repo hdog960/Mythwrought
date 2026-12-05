@@ -24,7 +24,8 @@ const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
-const templeDiscovery = process.argv.includes('--temple-discovery');
+const templeCitizen = process.argv.includes('--temple-citizen');
+const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen;
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
 const templeTouch = process.argv.includes('--temple-touch');
 assert.ok(!templeTouch || templeDiscovery, 'The touch control requires the temple discovery scene');
@@ -225,12 +226,12 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
-    viewport: redwashCitizen ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
+    viewport: redwashCitizen || templeCitizen ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
-    extensionFixture, followupFixture, townResidence, cityResidence, cityRoad, cityService, copiedRoster, redwashCitizen }) => {
+    extensionFixture, followupFixture, townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -245,7 +246,7 @@ try {
     const { seed, generator, site } = identity;
     const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(localStorage, indexedDB);
     for (const [key, bytes] of rows) worldStorage.setItem(key, bytes);
-    if (redwashCitizen) {
+    if (economyPreset) {
       const { RENDER_PREF } = await load('render-budget.mjs');
       worldStorage.setItem(RENDER_PREF, 'economy');
     }
@@ -788,7 +789,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    townResidence, cityResidence, cityRoad, cityService, copiedRoster, redwashCitizen });
+    townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset: redwashCitizen || templeCitizen });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1781,7 +1782,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery, allegiance, devotion;
+    let temple, discovery, allegiance, devotion, attendant;
     if (firstCityService) {
       const entrances = cityService.builds[0].candidate.plan.entrances;
       const exterior = cityServiceEvidence.replay.buildings[0].exterior;
@@ -1807,6 +1808,27 @@ try {
           return await (await page.waitForFunction(() => window.__mythwroughtTest.willowchoirVisit(),
             undefined, { timeout: 20000 })).jsonValue();
         } finally { await page.keyboard.up('w'); }
+      }
+      async function walkToCourt(page) {
+        const turnPoints = [[-1957, 10, -1163], [-1958, 10, -1163], [-1958, 10, -1164],
+          [-1966, 10, -1164], [-1966, 10, -1162]];
+        for (const at of turnPoints) {
+          await page.evaluate(([x, feet, z]) => {
+            window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5);
+          }, at);
+          await page.keyboard.down('w');
+          try {
+            await page.waitForFunction(([x, feet, z]) => {
+              const pose = window.__mythwroughtTest.m5ObservedPose();
+              return pose.onGround && Math.abs(pose.feet - feet) < .025 &&
+                Math.hypot(pose.x - x - .5, pose.z - z - .5) < .24;
+            }, at, { timeout: 20000 });
+          } catch (error) {
+            const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+            throw Error('Choir court route stopped before ' + JSON.stringify(at) + ' at ' + JSON.stringify(pose), { cause: error });
+          } finally { await page.keyboard.up('w'); }
+        }
+        return turnPoints;
       }
       const inscription = page => page.getByRole('button', { name: 'Read inscription' });
       async function readInscription(page, feedback) {
@@ -1844,6 +1866,30 @@ try {
       assert.equal(record.devotion, 0);
       assert.deepEqual(await reopened.evaluate(() => window.templeOwner.discover()),
         { ok: true, replayed: true, receipt: newDiscovery.receipt });
+      if (templeCitizen) {
+        const atAltar = await reopened.waitForFunction(() => {
+          const game = window.__mythwroughtTest, citizen = game.willowchoirCitizen?.();
+          if (citizen?.intent !== 'tend-altar' || !citizen.actor?.grounded) return null;
+          const gpu = game.mobAcceptanceSnapshot(citizen.actor.id);
+          return gpu.tracked && gpu.drawn ? { ...citizen, awake: gpu.counts.awake, drawn: gpu.drawn,
+            glError: gpu.glError, contextLost: gpu.contextLost } : null;
+        }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
+        const staff = [-1956.5, 10, -1159.5];
+        assert.equal(atAltar.id, 'citizen:willowchoir:2026:attendant');
+        assert.equal(atAltar.registrationRevision, 1);
+        assert.equal(atAltar.placementRevision, 4);
+        assert.ok(atAltar.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
+        assert.equal(atAltar.actor.state, 'idle');
+        assert.ok(atAltar.awake >= 1 && atAltar.awake <= 8);
+        assert.equal(atAltar.glError, 0);
+        assert.equal(atAltar.contextLost, false);
+        const publicCourtPath = await walkToCourt(reopened);
+        const court = await reopened.evaluate(() => window.__mythwroughtTest.willowchoirCourt());
+        assert.deepEqual(court?.point, [-1966, 10, -1162]);
+        assert.equal(court.placementDigest, firstCityService.digest);
+        await walkToAltar(reopened);
+        attendant = { atAltar, publicCourtPath, publicCourt: court.point, publicAltar: visit.point };
+      }
       await reopened.evaluate(() => {
         const game = window.__mythwroughtTest, cell = [440, 256, 441], before = game.block(...cell);
         if (!game.editBiomeCell(...cell, before === 3 ? 0 : 3) || !game.editBiomeCell(...cell, before))
@@ -1854,6 +1900,13 @@ try {
       reopened = await openApp();
       await expectHost(reopened, 'active');
       await reopened.evaluate(async () => { window.templeOwner = await window.__mythwroughtTest.openTempleDiscovery(); });
+      if (attendant) {
+        const cold = await reopened.evaluate(() => window.__mythwroughtTest.willowchoirCitizen());
+        assert.equal(cold.id, attendant.atAltar.id);
+        assert.equal(cold.registrationRevision, 1);
+        assert.equal(cold.placementRevision, 4);
+        attendant.cold = cold;
+      }
       assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
       assert.deepEqual(await reopened.evaluate(request => window.templeOwner.recover(request), newDiscovery.receipt.request),
         { ok: true, replayed: true, receipt: newDiscovery.receipt });
@@ -1892,24 +1945,7 @@ try {
         let expectedCold = joined.view, expectedDevotion = 0;
         if (templeDevotion) {
           assert.deepEqual(await reopened.evaluate(() => window.templeOwner.discoverCourt()), { ok: false, reason: 'out-of-reach' });
-          const turnPoints = [[-1957, 10, -1163], [-1958, 10, -1163], [-1958, 10, -1164],
-            [-1966, 10, -1164], [-1966, 10, -1162]];
-          for (const at of turnPoints) {
-            await reopened.evaluate(([x, feet, z]) => {
-              window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5);
-            }, at);
-            await reopened.keyboard.down('w');
-            try {
-              await reopened.waitForFunction(([x, feet, z]) => {
-                const pose = window.__mythwroughtTest.m5ObservedPose();
-                return pose.onGround && Math.abs(pose.feet - feet) < .025 &&
-                  Math.hypot(pose.x - x - .5, pose.z - z - .5) < .24;
-              }, at, { timeout: 20000 });
-            } catch (error) {
-              const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
-              throw Error('Choir court route stopped before ' + JSON.stringify(at) + ' at ' + JSON.stringify(pose), { cause: error });
-            } finally { await reopened.keyboard.up('w'); }
-          }
+          const turnPoints = await walkToCourt(reopened);
           await reopened.waitForFunction(() => document.querySelector('#status').textContent ===
             'Choir court discovered · 4 devotion', undefined, { timeout: 20000 });
           const scored = await reopened.evaluate(() => window.templeOwner.discoverCourt());
@@ -1953,6 +1989,7 @@ try {
       ...(residence ? { residence } : {}),
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
+      ...(attendant ? { attendant } : {}),
       ...(discovery ? { discovery } : {}),
       ...(allegiance ? { allegiance } : {}),
       ...(devotion ? { devotion: { ...devotion, coldExact: true } } : {}),
