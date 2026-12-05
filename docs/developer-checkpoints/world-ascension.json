@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8905af937ffe09edcfc5581012f8a6bf36f06830",
+  "head": "77194eb91789d4cf5c9f98ab9b626c61e3957d0d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV closed Snow city building and road qualification",
+  "phase": "CIV northern residential proposals and native paved access",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Stock Chromium crossed the original Frostbarrow stable portal, walked its new seven-cobble spur and restored seven originals, 679 cobbles and twelve typed receipts through stock Save and cold reopen. Fresh native work found a nearby plot for the already qualified Frostpine residence proposal. The new northern pose at [5407,5,4340] connects over 21 native positions, preserving the seven original placements. The placement is a separate proposed source, not an additional exact original.",
-  "blocker": "Birchrime's compact original northern window found 14 dry rectangles but the tested exact plans failed foundation depth or surface rules. Three older clean medium sources still exceed the unchanged Pack 3 roof budget at all north alignments. Proposed material choices require their original approval gates.",
-  "remaining": "Reproduce the northern Frostpine proposal natively with explicit original and proposed fingerprints, complete additional original plots and source approvals needed for the city minimum, and remaining production Alpha and physical iPhone qualification.",
-  "next": "Pin the nearby Frostpine proposal's exact placement and reuse the original physical source adapter to verify the timber roof and fixture support. Pave its 21-position link if retaining native landings preserves both directions.",
+  "done": "The previously source-pinned Frostpine proposal reproduces at [5407,5,4340] on the latest northern signed stage. It preserves the original 360 roof coordinates with native timber, explicit Pack 5 shelf variant and exact mounted fixture backing. Native reopening verifies 192 original standing positions and four door pairs. The 21-position connection adds 19 cobbles and all seven district routes walk both ways. The native district contains seven exact originals, one reviewed-ready proposal, and 698 cobbles.",
+  "blocker": "The current northern district is below the city minimum and the new residence is a separately versioned proposal awaiting source approval.",
+  "remaining": "Stock qualification for the northern Frostpine placement and spur, review of original/proposed source versions, additional original and approved replacement plots, production catalog and the remaining Alpha acceptance and physical iPhone work.",
+  "next": "Run the focused northern Frostpine stock door, fixture and cobble step. Recover fourteen exact typed receipts and preserve all seven earlier original identities. Continue original compact sources when present and record proposals separately.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium 156 stock Frostbarrow north portal, spur and exact stock Save/cold recovery with 12 typed receipts",
-    "Fresh native preliminary northern Frostpine proposal with 192 standing positions, four doors and 21-position bidirectional link",
+    "Exact native Frostpine stage 8c47a2762d283b9fa6a1921acfc4012936e473e120a20da8d632edda83bb542f",
+    "Exact paved stage ae8cd23a14af1e0b3a3f54e31e39c1a7f290e59a5db5886aa4ce66fff8dc9de8 with seven bidirectional paths",
+    "Native material support, timber and shelf proofs",
+    "node --check tests/civ-closed-game-browser.mjs",
     "git diff --check"
   ],
   "files": [
+    "tools/civilization/audit-signed-snow-stable.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-stable-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-frostpine-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Frostpine original 3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270 and proposed 5b0ee441b94c8e31ab5efddca11e89a433343ef168cb1b2d15ebd8e0456d9a34. Origin [5407,5,4340] turn 0; join [5416,6,4317] neighbor [5416,5,4318]. Native placement 8c47a2762d283b9fa6a1921acfc4012936e473e120a20da8d632edda83bb542f."
+    "Use --after-stable on the native audit to reproduce the proposal and its street, then --signed-snow-frostpine on the complete western stock chain."
   ]
 }
