@@ -48,12 +48,16 @@ const snowTavernPath = process.argv.find(arg => arg.startsWith('--snow-tavern=')
 const snowRoadPath = process.argv.find(arg => arg.startsWith('--snow-road='))?.slice('--snow-road='.length);
 const snowBathhousePath = process.argv.find(arg => arg.startsWith('--snow-bathhouse='))?.slice('--snow-bathhouse='.length);
 const snowBarnPath = process.argv.find(arg => arg.startsWith('--snow-barn='))?.slice('--snow-barn='.length);
+const snowStablePath = process.argv.find(arg => arg.startsWith('--snow-stable='))?.slice('--snow-stable='.length);
+const snowGreenhousePath = process.argv.find(arg => arg.startsWith('--snow-greenhouse='))?.slice('--snow-greenhouse='.length);
 const snowInnkeeper = process.argv.includes('--snow-innkeeper');
 const snowFocused = snowInnkeeper || Boolean(snowBathhousePath);
 const snowFixturePath = snowCottagePath ?? snowTavernPath ?? snowRoadPath;
 assert.ok([snowCottagePath, snowTavernPath, snowRoadPath].filter(Boolean).length <= 1, 'Choose one Snow fixture');
 assert.ok(!snowFocused || snowRoadPath, 'Use the paved Snow fixture for the innkeeper or bathhouse');
 assert.ok(!snowBarnPath || snowBathhousePath, 'The Snowroot barn follows the original Hearthfrost bathhouse');
+assert.ok(!snowStablePath || snowBarnPath, 'The Icetrail stable follows the original Snowroot barn');
+assert.ok(!snowGreenhousePath || snowStablePath, 'The Snowbud greenhouse follows the original Icetrail stable');
 const snowCottage = snowFixturePath ? JSON.parse(await readFile(snowFixturePath, 'utf8')) : null;
 const snowTavern = snowTavernPath || snowRoadPath ? snowCottage.extension : null;
 const snowRoad = snowRoadPath ? snowCottage.paved : null;
@@ -66,6 +70,8 @@ const snowRoadEvidence = snowRoadPath ? JSON.parse(await readFile(resolve(root,
 const snowExtensions = await Promise.all([
   { key: 'bathhouse', path: snowBathhousePath, proof: 'v315-snow-bathhouse-native.json' },
   { key: 'barn', path: snowBarnPath, proof: 'v315-snow-farm-barn-native.json' },
+  { key: 'stable', path: snowStablePath, proof: 'v315-snow-stable-native.json' },
+  { key: 'greenhouse', path: snowGreenhousePath, proof: 'v315-snow-greenhouse-native.json' },
 ].filter(row => row.path).map(async ({ key, path, proof }) => {
   const [bundle, evidence] = await Promise.all([
     readFile(path, 'utf8').then(JSON.parse),
@@ -3183,7 +3189,7 @@ try {
       const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
       assert.equal(expected.roof.length, snowTavernEvidence?.roofCells ?? snowCottageEvidence.roofCells);
       if (!snowFocused) await enterService(reopened, entrance);
-      let tavernEntrance, latestEntrance;
+      let tavernEntrance;
       let frostmugVisit;
       if (snowTavernEvidence) {
         tavernEntrance = entranceWitness(snowTavernEvidence.plan.entrances[0], snowTavernEvidence.native.buildings[0].exteriorWalk.from);
@@ -3200,10 +3206,14 @@ try {
         }
         if (!latest || snowInnkeeper) await enterService(reopened, tavernEntrance, frostmugVisit?.point);
       }
-      if (latest) {
-        const { plan, replay } = latest.evidence;
-        latestEntrance = entranceWitness(plan.entrances[0], replay.buildings[0].exteriorWalk.from);
-        await enterService(reopened, latestEntrance, undefined, { openPortal: true });
+      const openEntrances = {};
+      const entranceCount = snowGreenhousePath ? 2 : 1;
+      for (const [index, { key, evidence }] of snowExtensions.entries()) {
+        if (index < snowExtensions.length - entranceCount) continue;
+        const { plan, replay } = evidence;
+        const entrance = entranceWitness(plan.entrances[0], replay.buildings[0].exteriorWalk.from);
+        await enterService(reopened, entrance, undefined, { openPortal: true });
+        openEntrances[key] = { entrance, openPortalReached: true, receiptRevision: snowExtensionReceipts[index].revision };
       }
       let roadWalk;
       if (road) {
@@ -3285,8 +3295,7 @@ try {
       }
       snow = { ...physical, exactAfterStockSave: true,
         ...(tavernEntrance && (!latest || snowInnkeeper) ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
-        ...(latestEntrance ? { [latest.key]: { entrance: latestEntrance, openPortalReached: true,
-          receiptRevision: snowExtensionReceipts.at(-1).revision } } : {}),
+        ...openEntrances,
         ...(innkeeper ? { innkeeper } : {}),
         ...(road ? { road: { ...roadWalk, cobbles: road.length, receiptRevision: snowRoadReceipt.revision, exactNativeBytes: true } } : {}) };
     } else {
