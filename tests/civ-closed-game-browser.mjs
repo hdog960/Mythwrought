@@ -44,9 +44,14 @@ const larkhollowVillage = larkhollowPath ? JSON.parse(await readFile(larkhollowP
 const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json'), 'utf8')) : null;
 const snowCottagePath = process.argv.find(arg => arg.startsWith('--snow-cottage='))?.slice('--snow-cottage='.length);
-const snowCottage = snowCottagePath ? JSON.parse(await readFile(snowCottagePath, 'utf8')) : null;
+const snowTavernPath = process.argv.find(arg => arg.startsWith('--snow-tavern='))?.slice('--snow-tavern='.length);
+assert.ok(!snowCottagePath || !snowTavernPath, 'Choose one Snow fixture');
+const snowCottage = snowCottagePath || snowTavernPath ? JSON.parse(await readFile(snowCottagePath ?? snowTavernPath, 'utf8')) : null;
 const snowCottageEvidence = snowCottage ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/v311-snow-cottage-native.json'), 'utf8')) : null;
+  'docs/developer-checkpoints/evidence/2026-12-04',
+  snowTavernPath ? 'v312-snow-tavern-native.json' : 'v311-snow-cottage-native.json'), 'utf8')) : null;
+const snowTavern = snowTavernPath ? snowCottage.extension : null;
+const snowTavernEvidence = snowTavernPath ? snowCottageEvidence.tavern : null;
 const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-duneflute='))?.slice('--larkhollow-after-duneflute='.length);
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
@@ -767,12 +772,13 @@ try {
         if (!finalized.ok) throw Error('Prior settlement finalization failed: ' + JSON.stringify(finalized));
         const next = villagePlacementStageScope(record);
         const { stage } = openVillagePlacementStage(record, next);
+        const keysByOwner = villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
         return withVillagePlacementOwner({ ...host, scope: next }, async owner => {
           const prepared = await owner.prepare(record);
           if (prepared.state !== 'prior') throw Error('New settlement differs from the native save: ' + prepared.state);
           window.secondaryWitnessLength = worldStorage.getItem(witnessKey)?.length;
           const result = await owner.apply(storage => {
-            for (const [name, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [index, key] of keys.entries()) {
+            for (const [name, keys] of Object.entries(keysByOwner)) for (const [index, key] of keys.entries()) {
               const value = stage.staged[name][index];
               if (name === 'base' && index === 0 || storage.getItem(key) === value) continue;
               if (value === null) storage.removeItem(key);
@@ -784,7 +790,9 @@ try {
         });
       },
       secondaryRecovered() {
-        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.secondarySettlement);
+        const expected = window.secondarySettlement;
+        const ownedSave = { includePack3: Object.hasOwn(expected, 'pack3') };
+        return JSON.stringify(readVillagePlacementSave(worldStorage, seed, ownedSave)) === JSON.stringify(expected);
       },
       commitSecondaryRoad({ record, predecessor }) {
         const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
@@ -1456,6 +1464,22 @@ try {
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
   };
+  let snowTavernReceipt;
+  const commitSnowTavern = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+    { record: snowTavern.record, predecessors: [primaryReceipt.request] });
+  if (snowTavernPath) {
+    const { record } = snowTavern, { sha256 } = snowTavernEvidence.native.stage;
+    assert.equal(createHash('sha256').update(record).digest('hex'), sha256);
+    assert.deepEqual(snowCottage.route, snowTavernEvidence.route);
+    await recoverFollowing(record, primaryReceipt);
+    const committed = await commitSnowTavern();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    snowTavernReceipt = committed.receipt;
+    assert.equal(snowTavernReceipt.revision, 2);
+    const { stage } = openVillagePlacementStage(record, identity);
+    const reference = villagePlacementReceiptReference(identity, sha256, 'extension', stage.extension);
+    assert.deepEqual(JSON.parse(snowTavernReceipt.outcome), { reference, placements: stage.plots });
+  }
   let surveyedRoadReceipt;
   if (surveyedVillage?.paved) {
     const { paved } = surveyedVillage;
@@ -3058,7 +3082,8 @@ try {
         exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}), ...(redwash ? { redwash } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
-    const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
+    const fills = [...singlePlotEvidence.approachFill, ...(snowTavernEvidence?.approachFill ?? []),
+      ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
     const supports = fills.flatMap(({ x, z, fromY, toYExclusive }) =>
       Array.from({ length: toYExclusive - fromY }, (_, index) => [x, fromY + index, z]));
     const saved = await state();
@@ -3080,11 +3105,17 @@ try {
     }
     let snow;
     if (snowCottage) {
-      const { staged, plots } = openVillagePlacementStage(record, identity).stage;
-      assert.deepEqual(plots.map(plot => plot.canonicalId), [snowCottageEvidence.canonicalId]);
+      const { staged, plots } = openVillagePlacementStage(snowTavern?.record ?? record, identity).stage;
+      assert.deepEqual(plots.map(plot => plot.canonicalId), [snowCottageEvidence.canonicalId,
+        ...(snowTavernEvidence ? [snowTavernEvidence.id] : [])]);
       const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
-      assert.equal(expected.roof.length, 156);
+      assert.equal(expected.roof.length, snowTavernEvidence?.roofCells ?? snowCottageEvidence.roofCells);
       await enterService(reopened, entrance);
+      let tavernEntrance;
+      if (snowTavernEvidence) {
+        tavernEntrance = entranceWitness(snowTavernEvidence.plan.entrances[0], snowTavernEvidence.native.buildings[0].exteriorWalk.from);
+        await enterService(reopened, tavernEntrance);
+      }
       const verifyLayers = page => page.evaluate(({ roof, fittings }) => {
         const game = window.__mythwroughtTest;
         const canvas = document.querySelector('#scene').getContext('webgl2');
@@ -3110,7 +3141,8 @@ try {
       reopened = await openApp();
       await expectHost(reopened, 'active');
       assert.deepEqual(await verifyLayers(reopened), physical);
-      snow = { ...physical, exactAfterStockSave: true };
+      snow = { ...physical, exactAfterStockSave: true,
+        ...(tavernEntrance ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}) };
     } else {
       await enterObserved(entrance, 'duneflute-tavern', 'Duneflute Caravan Tavern', [2542, 13, 2705]);
     }
@@ -3222,6 +3254,8 @@ try {
       await reopened.close();
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
         { ok: true, replayed: true, receipt: primaryReceipt });
+      if (snowTavernReceipt) assert.deepEqual(await commitSnowTavern(),
+        { ok: true, replayed: true, receipt: snowTavernReceipt });
       snow.exactReceiptRetry = true;
     }
     assert.deepEqual(errors, []);
