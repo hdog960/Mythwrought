@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "77194eb91789d4cf5c9f98ab9b626c61e3957d0d",
+  "head": "60db1c920dc1f0b34990acf3c6c6d94751da9f53",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV northern residential proposals and native paved access",
+  "phase": "CIV stock northern residential placement and paved access",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The previously source-pinned Frostpine proposal reproduces at [5407,5,4340] on the latest northern signed stage. It preserves the original 360 roof coordinates with native timber, explicit Pack 5 shelf variant and exact mounted fixture backing. Native reopening verifies 192 original standing positions and four door pairs. The 21-position connection adds 19 cobbles and all seven district routes walk both ways. The native district contains seven exact originals, one reviewed-ready proposal, and 698 cobbles.",
-  "blocker": "The current northern district is below the city minimum and the new residence is a separately versioned proposal awaiting source approval.",
-  "remaining": "Stock qualification for the northern Frostpine placement and spur, review of original/proposed source versions, additional original and approved replacement plots, production catalog and the remaining Alpha acceptance and physical iPhone work.",
-  "next": "Run the focused northern Frostpine stock door, fixture and cobble step. Recover fourteen exact typed receipts and preserve all seven earlier original identities. Continue original compact sources when present and record proposals separately.",
+  "done": "Chromium crossed the north entrance of the Frostpine proposal, found the mounted fixture on its actual timber backing and walked its 19-cobble extension. Stock Save and cold reopen preserved seven exact original placements, the separate source-pinned proposal, 698 cobbles and all fourteen typed receipts. The source hash and material successor hash remain explicit.",
+  "blocker": "Seven exact original placements and one proposed residence remain below the required city count. Current exact roofs for several compact original houses and trade sources exceed the existing Pack 3 budget.",
+  "remaining": "Continue compact northern city geometry and physically supported proposal qualification, source approval and production catalog work, and the remaining Alpha and iPhone gates.",
+  "next": "Evaluate the already source-pinned Winterglass proposal in the complete northern network, then validate the first real nine-building compact witness without raising the existing 2 MiB budget. Continue original compact material intake where the exact sources are eligible.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native Frostpine stage 8c47a2762d283b9fa6a1921acfc4012936e473e120a20da8d632edda83bb542f",
-    "Exact paved stage ae8cd23a14af1e0b3a3f54e31e39c1a7f290e59a5db5886aa4ce66fff8dc9de8 with seven bidirectional paths",
-    "Native material support, timber and shelf proofs",
-    "node --check tests/civ-closed-game-browser.mjs",
+    "Chromium 156 original northern Frostpine door, actual fixture backing, stock cobble step, stock Save and cold reopen, verified exact typed receipt replay through 14",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-signed-snow-stable.mjs",
-    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-frostpine-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-frostpine-browser.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Use --after-stable on the native audit to reproduce the proposal and its street, then --signed-snow-frostpine on the complete western stock chain."
+    "Latest northern paved record ae8cd23a14af1e0b3a3f54e31e39c1a7f290e59a5db5886aa4ce66fff8dc9de8. Reproduce with stable audit --after-stable, then --signed-snow-frostpine."
   ]
 }
