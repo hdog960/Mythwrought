@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -31,11 +30,14 @@ const { stage } = openVillagePlacementStage(record, scope);
 const { seed, generator } = scope;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
-const options = { getWorld: () => world, regionX: 4, regionZ: -2, isGeographicallyEligible: () => true };
+let unavailableId, siteReserved = false;
+const options = { getWorld: () => world, regionX: 4, regionZ: -2,
+  isGeographicallyEligible: entry => entry.canonicalId !== unavailableId, isReserved: () => siteReserved };
 const gate = surveySettlement({ ...options, catalog: inherited });
 assert.equal(gate.state, 'insufficient-eligible-buildings');
 assert.equal(gate.eligible, 0);
 assert.equal(gate.site.id, scope.site);
+assert.equal(gate.preparePlacement, undefined);
 
 // Reuse exact pinned geometry contracts and proven local poses in a
 // disposable offers fixture. Catalog production approval remains separate.
@@ -97,9 +99,13 @@ if (stagePath) {
     load('tools/building-pool/trace-trade-navigation.mjs'),
   ]);
   let packed, pavedRecord;
+  const nativeWriter = leased ? { withdrawEligibility() {
+    unavailableId = result.plots[0].entry.canonicalId;
+    return () => { unavailableId = undefined; };
+  } } : null;
   materialized = await replaySurveyedVillage({ world, survey: result, catalog: fixtureCatalog,
     buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
-    nativeWriter: leased ? { planBuildingPlacement, plotOptions } : null, capture: value => { packed = value; },
+    nativeWriter, capture: value => { packed = value; },
     captureRoad: paved ? value => { pavedRecord = value; } : null });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   materialized.entrances = materialized.buildings.map((building, index) => ({
@@ -111,16 +117,19 @@ if (stagePath) {
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');
   materialized.placementBytes = Buffer.byteLength(packed);
 }
+if (leased) {
+  siteReserved = true;
+  assert.deepEqual(result.preparePlacement(), { ok: false, state: 'plot-reserved' });
+  siteReserved = false;
+  materialized.leasedWrite.newSiteReservationRefused = true;
+}
 const marker = [450, 256, 450];
 assert.equal(world.get(...marker), BLOCK.AIR);
 assert.ok(world.set(...marker, BLOCK.STONE));
 assert.ok(world.set(...marker, BLOCK.AIR));
 assert.equal(result.isCurrent(), false);
 if (leased) {
-  const refused = prepareHearthVillageCohort({ getWorld: () => world, site: result.site,
-    plots: result.plots.map(({ entry, candidate }) => ({ contract: entry.placement, candidate, ...plotOptions(entry) })),
-    planBuildingPlacement, sourceIsCurrent: result.isCurrent });
-  assert.deepEqual(refused, { ok: false, state: 'stale-survey' });
+  assert.deepEqual(result.preparePlacement(), { ok: false, state: 'stale-survey' });
   materialized.leasedWrite.revertedTerrainEditRefused = true;
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);

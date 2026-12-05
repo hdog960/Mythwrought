@@ -18,7 +18,7 @@ export function prepareHearthCityCohort(options) {
 }
 
 function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, supportApproach = false,
-  sourceIsCurrent = () => true }, limit, preparePlot) {
+  sourceIsCurrent = () => true, isReserved = () => false }, limit, preparePlot) {
   if (!sourceIsCurrent()) return { ok: false, state: 'stale-survey' };
   const world = getWorld();
   const { generator } = world.base?.generationProfile ?? {};
@@ -33,7 +33,7 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
     const prepare = preparePlot === prepareHearthCityPlacement && tradeApproach ? prepareCityServicePlacement : preparePlot;
     return prepare(getWorld, site, contract, planBuildingPlacement, candidate, {
       tradeApproach, supportApproach: supported,
-      isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)),
+      isReserved: (x, z) => isReserved(x, z) || reserves.some((covers, other) => other !== index && covers(x, z)),
     });
   });
   const refused = checks.find(check => !check.ok);

@@ -36,11 +36,12 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     return { ok: false, state: 'invalid-settlement-offer' };
   }
   const weights = new Map(sizes.map((size, index) => [size, policy.weights[index]]));
-  const entries = catalog.query({ biome, settlement: classification }).filter(entry =>
+  const isEligible = entry =>
     catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
     weights.get(entry.size) > 0 && sourceVersion.test(entry.sourceVersion ?? '') &&
     entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion &&
-    isGeographicallyEligible(entry, site) === true);
+    isGeographicallyEligible(entry, site) === true;
+  const entries = catalog.query({ biome, settlement: classification }).filter(isEligible);
   const admitted = new Map(entries.map(entry => [entry.canonicalId, entry]));
   const groups = new Map(sizes.map(size => [size, entries.filter(entry => entry.size === size)
     .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'))]));
@@ -76,7 +77,7 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   }
 
   function plan(candidate, { origin, turns } = {}, terrain) {
-    if (!candidate || admitted.get(candidate.canonicalId) !== candidate) return null;
+    if (!candidate || admitted.get(candidate.canonicalId) !== candidate || !isEligible(candidate)) return null;
     return catalog.planPlacement(candidate.canonicalId,
       { settlement: classification, version: candidate.sourceVersion, origin, turns }, terrain);
   }

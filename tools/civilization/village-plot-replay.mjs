@@ -452,7 +452,7 @@ export async function replaySurveyedVillage({ world, survey, catalog, buildHeart
   const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
   const expected = readVillagePlacementSave(storage, world.seed);
   const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
-  const leasedWrite = nativeWriter && await verifySurveyedVillageWrite({ world, survey, village, scope, record, expected, places, ...nativeWriter });
+  const leasedWrite = nativeWriter && await verifySurveyedVillageWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
   capture?.(record);
   const paved = captureRoad && await stageSurveyedVillageRoad({ survey, village, scope, loaded, captureRoad });
   return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}),
@@ -503,14 +503,22 @@ function placeSurveyedBuilding(world, layers, place) {
   return placeVillageTrade(world, layers, place.blueprint, place.candidate, place.orient);
 }
 
-async function verifySurveyedVillageWrite({ world, survey, village, scope, record, expected, places, planBuildingPlacement, plotOptions }) {
-  const plots = survey.plots.map(({ entry, candidate }) => ({
-    contract: entry.placement, candidate, ...plotOptions(entry, survey.site),
-  }));
-  const cohort = prepareHearthVillageCohort({ getWorld: () => world, site: survey.site, plots,
-    planBuildingPlacement, sourceIsCurrent: survey.isCurrent });
-  assert.ok(cohort.ok, JSON.stringify(cohort));
+async function verifySurveyedVillageWrite({ survey, village, scope, record, expected, places, withdrawEligibility }) {
   const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, village);
+  const before = readVillagePlacementSave(storage, scope.seed);
+  const revoked = survey.preparePlacement();
+  assert.ok(revoked.ok, JSON.stringify(revoked));
+  const restoreEligibility = withdrawEligibility();
+  try {
+    const declined = await revoked.place({ ...options, record, writeNative() { assert.fail('Ineligible settlement wrote'); } });
+    assert.deepEqual(declined, { ok: false, state: 'catalog-ineligible' });
+    assert.deepEqual(readVillagePlacementSave(storage, scope.seed), before);
+    assert.equal(storage.getItem(villagePlacementWitnessKey(scope.seed)), null);
+  } finally {
+    restoreEligibility();
+  }
+  const cohort = survey.preparePlacement();
+  assert.ok(cohort.ok, JSON.stringify(cohort));
   let wrote = false;
   const placed = await cohort.place({ ...options, record, writeNative(writes) {
     const { world: nativeWorld } = openM2World(writes, planM2WorldChoice(String(scope.seed)));
@@ -523,7 +531,7 @@ async function verifySurveyedVillageWrite({ world, survey, village, scope, recor
   assert.ok(wrote);
   assert.equal(placed.state, 'staged');
   assert.deepEqual(readVillagePlacementSave(storage, scope.seed), expected);
-  return { plots: plots.length, exactNativeOwnerBytes: true };
+  return { plots: places.length, exactNativeOwnerBytes: true, changedEligibilityBeforeLeaseRefused: true };
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {

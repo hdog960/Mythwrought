@@ -1,13 +1,14 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { discoverSettlementSite, surveyMountainSettlementAlternate } from './site-discovery.mjs';
 import { findVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, surveyCityServicePlot, surveyHearthCityPlot, surveyHearthTownPlot, surveyHearthVillagePlot } from './village-plot.mjs';
 
-const surveys = {
-  village: surveyHearthVillagePlot,
-  town: surveyHearthTownPlot,
-  city: surveyHearthCityPlot,
+const planners = {
+  village: { survey: surveyHearthVillagePlot, prepare: prepareHearthVillageCohort },
+  town: { survey: surveyHearthTownPlot, prepare: prepareHearthTownCohort },
+  city: { survey: surveyHearthCityPlot, prepare: prepareHearthCityCohort },
 };
 
 /** Find a complete set of plots and walkable connections without changing the save. */
@@ -25,16 +26,18 @@ export function surveySettlement({ getWorld, regionX, regionZ, catalog, isGeogra
   if (!offer.ok) return { ...offer, site };
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
 
-  const plots = [], selected = [], reservations = [];
+  const planner = planners[site.classification];
+  const plots = [], selected = [], reservations = [], placementOptions = [];
   const reservedPlot = (x, z) => isReserved(x, z) || reservations.some(reserves => reserves(x, z));
+  const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };
 
   for (let slot = 0; slot < offer.count; slot++) {
     let placed = false;
     for (const entry of offer.candidates(slot, selected).slice(0, candidatesPerPlot)) {
       const options = plotOptions(entry, site);
-      const surveyPlot = site.classification === 'city' && options.tradeApproach ? surveyCityServicePlot : surveys[site.classification];
+      const surveyPlot = site.classification === 'city' && options.tradeApproach ? surveyCityServicePlot : planner.survey;
       const result = surveyPlot(world, site, entry.placement,
-        (_contract, pose, terrain) => offer.plan(entry, pose, terrain), {
+        (_contract, pose, terrain) => planFor(entry, pose, terrain), {
           ...options, isReserved: reservedPlot,
           acceptPlacement(candidate) {
             return Boolean(candidate.approaches[0]?.length) && (options.acceptPlacement?.(candidate) ?? true);
@@ -44,6 +47,8 @@ export function surveySettlement({ getWorld, regionX, regionZ, catalog, isGeogra
       if (!result.candidate) continue;
       const { candidate } = result;
       plots.push({ entry, candidate });
+      const { tradeApproach, supportApproach } = options;
+      placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach });
       selected.push(entry.canonicalId);
       reservations.push(hearthPlotReservation(candidate));
       placed = true;
@@ -57,7 +62,11 @@ export function surveySettlement({ getWorld, regionX, regionZ, catalog, isGeogra
   const links = connectSettlementPlots(world, site, plots, reservedPlot);
   if (!isCurrent()) return { ok: false, state: 'stale-world' };
   if (!links) return { ok: false, state: 'disconnected-settlement', site, plotsFound: plots.length };
-  return { ok: true, site, plots, links, isCurrent };
+  const byContract = new Map(plots.map(({ entry }) => [entry.placement, entry]));
+  const preparePlacement = () => planner.prepare({ getWorld, site, plots: placementOptions,
+    planBuildingPlacement: (contract, pose, terrain) => planFor(byContract.get(contract), pose, terrain),
+    sourceIsCurrent: isCurrent, isReserved });
+  return { ok: true, site, plots, links, isCurrent, preparePlacement };
 }
 
 function connectSettlementPlots(world, site, plots, reserved) {
