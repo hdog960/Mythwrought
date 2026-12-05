@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ded1b90e09a5313bfb0ceef7e9c22b56a1151142",
+  "head": "51bfb40aa00ee255382ad6414ca65a22cb2f5c08",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Avalanche Field Hospital canonical treatment and offline dependency repair",
+  "phase": "CIV original signed Snow institutions and first taproom",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v330 adds the grounded field-healer interaction. The original live Goblin hit reduced 100 health to 93 and the stock treatment button restored seven points at verified ward [2811,13,3445]. The exact receipt at revision 10 kept the damage cooldown. Stock Save and cold Chromium startup preserved the full civic aggregate, hospital workday, marker and district. The civic and Aetherwilds hosts share the existing guarded lifecycle, and the civic fixture commits to its current aggregate. Foundry caught a missing historical Hearth import, which v330 now pins alongside both new health modules. The audited 753 modules have zero missing relative imports.",
-  "blocker": "Provisional snow geometry and broader production catalog admissions remain outstanding. Two compact residence terrain windows rejected all candidate placements. The public Home Screen still opens the current production release.",
-  "remaining": "Qualify the snow city building roster and other mandatory Alpha gates, integrate civic institutions through production world ownership, qualify the physical iPhone and promote the final update to the Home Screen URL.",
-  "next": "Continue exact original snow-city plots using the signed 19777 terrain shortlist. Keep the broader production and physical device gates explicit.",
+  "done": "Original large bathhouse and Avalanche Field Hospital occupy native seed 19777 city plots with their exact inherited source versions. Their north entrances retain 1,111 authored standing positions and connect over 68 native positions with 66 cobbles. Chromium entered both stock north portals, walked a cobble, repaired the road journal, and cold reopened the exact save and both typed receipts. Native Hearthspruce Lantern Taproom adds 588 positions, nine paired doors and a 118-position trail to those cobbles. Both routes pass both directions and the exact extension journal recovers. Candidate remains v330.",
+  "blocker": "The inherited catalog still refuses production settlement admission for these exact source versions. The two-building v330 browser proof is an isolated city district.",
+  "remaining": "Qualify the remaining Snow city minimum and other mandatory Alpha gates. The new tavern still needs stock-browser entry. The original second-site hospital can share the verified ward and health service after its primary receipt is authenticated. Production admission, Home Screen deployment and physical device qualification remain open.",
+  "next": "Generalize the authenticated Avalanche workday and treatment to the exact northern cohort receipt and use the original taproom extension for the next stock browser proof.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium exact signed hospital stock entry, live Goblin hit, stock aid, cold health aggregate and unchanged placement receipts",
-    "Five focused combat and treatment tests",
-    "16 focused update and atomic cache tests",
-    "774 pinned offline assets and 2,102 relative imports verified",
-    "Foundry strict hospital treatment module scan and git diff --check"
+    "Two exact native institutions, 68-position bidirectional paved route and complete sidecars",
+    "Focused Chromium both entrances, one cobble step, exact cold stock save and typed receipt replays",
+    "Native Hearthspruce exact 1,078,767-byte interrupted stage and both controller routes",
+    "git diff --check"
   ],
   "files": [
-    "src/civilization/avalanche-hospital-health.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/age-of-integration/world-health-owner.mjs",
-    "src/age-of-integration/player-health-lifecycle.mjs",
-    "src/main.mjs",
+    "tools/civilization/audit-signed-snow-institutions.mjs",
+    "tools/civilization/audit-signed-snow-tavern.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v330-avalanche-hospital-treatment-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v330-foundry-offline-imports.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-institutions-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-institutions-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v330-signed-snow-tavern-native.json"
   ],
   "recovery": [
-    "Rebuild the original hospital placement chain from checkpoints 528–531",
-    "Append --avalanche-treatment to the hospital browser fixture",
-    "Candidate 20261204-avalanche-hospital-treatment-rc1 with 774 pinned assets"
+    "Run audit-signed-snow-institutions.mjs PINNED_BUILDER --stage=PATH",
+    "Run browser --surveyed-settlement=PATH --placement-identities",
+    "Run audit-signed-snow-tavern.mjs PINNED_BUILDER DISTRICT_STAGE --stage=PATH",
+    "Exact tavern stage 506306d7086d3685dd5c20caaf1a4f9236ad34670ad8310e8de680e1a3ca3420"
   ]
 }
