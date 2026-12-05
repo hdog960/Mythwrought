@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "44b3612931f138fa299b914fba2f8ff54d4f0ea5",
+  "head": "d76f4634dcce3beaece94d716e44e647cbc3bbc9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Original First Descent completion and Cave Surveyor unlock",
+  "phase": "Alpha 1.0 | Complete the original three-cave Cave Surveyor quest",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v235 reopens the exact prior native First Descent observation, then the stock journal uses the original quest reducer to complete First Descent at GI2 revision 3. The accepted Cave Surveyor starter at revision 4 names that verified receipt as its prerequisite. It preserves the original three-distinct-caves target. The offline journal presents Completed and Active correctly and keeps the original quest and world bytes exact across reopening.",
-  "blocker": "Physical installed iPhone and creator production acceptance remain separate release gates.",
-  "remaining": "Advance Cave Surveyor through three independently identified natural caves, continue the remaining inherited Alpha systems, and qualify the physical installed iPhone and creator production release.",
-  "next": "Use the three verified distinct original legacy cave volumes on seed 180 v41. Native survey found closed disjoint components at [64,-1,114], [-230,3,130], and [64,-1,-165] with a supported two-block approach at each. Bind physical visits to the active original Cave Surveyor owner and verify distinct progression.",
+  "done": "Private v236 connects Cave Surveyor to three distinct closed legacy-air components on the original seed-180 v41 world. Their surveyed natural components have 1099, 1019, and 807 voxels in disjoint bounds. The native stock controller walked into all three verified locations and recorded a distinct original discovery receipt for each. A repeat visit did not alter the exact aggregate. The stock journal completed the quest at GI2 revision 8. Both completed quests, all earlier receipts and the original physical save reopened unchanged offline.",
+  "blocker": "The existing release holds apply to eventual production. The private branch can continue development.",
+  "remaining": "Support the original repeatable survey definition using three additional disjoint native caves. Continue other inherited Alpha gameplay, physical installed iPhone qualification and creator production acceptance.",
+  "next": "Add the second authentic Cave Surveyor attempt under the same journal owner. Native survey found three more disjoint legacy cave components with documented approaches at [-226,0,-158], [-300,4,483], and [504,2,-37]. Deny credit for any cave already recorded in the preceding attempt.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --cave-surveyor-unlock with exact archived First Descent receipts, protected unlock, stock touch actions and cold verified filters",
+    "Installed Chromium --cave-surveyor-walk verified 754 cached public hashes, stock native walks, repeat-visit denial, verified completion and exact cold bytes",
     "16 focused updater and atomic cache tests passed",
-    "Foundry strict diagnostics ran against the exact committed journal and quest owner"
+    "Foundry strict committed Discovery and Adventure owner scans completed with zero findings"
   ],
   "files": [
+    "src/age-of-discovery/cave-surveyor-sites.mjs",
     "src/age-of-integration/first-descent-fixture.mjs",
-    "src/age-of-discovery/first-descent-journal.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/cave-surveyor-unlock-browser.json"
+    "src/main.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/cave-surveyor-v41-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/cave-surveyor-walk-browser.json"
   ],
   "recovery": [
-    "Read continuity status and run --cave-surveyor-unlock. Existing ready First Descent bytes stay readable without completion or survey fields. Quest evidence uses alpha-first-descent native scope."
+    "Read continuity status and run --cave-surveyor-walk. The scenario loads the exact published first four receipts and presents the actual prior completed First Descent and active original Cave Surveyor."
   ]
 }
