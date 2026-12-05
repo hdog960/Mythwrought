@@ -13,6 +13,7 @@ import { furnishDungeon } from './interior.mjs';
 import { buildGraph, graphStateBinding } from './graph.mjs';
 import { retractCatalog } from './retracting-stairs.mjs';
 import { floodCatalog } from './final-traps.mjs';
+import { platformCatalog } from './platforms-mimic-bridges.mjs';
 
 const seed = 180;
 const connection = Object.freeze([390, -121, 124]);
@@ -24,6 +25,8 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
   #protectedCell;
   #constructionCell;
   #floodWater = new Set();
+  #platformBlocks = new Map();
+  #reservedPlatformCells = new Set();
 
   constructor(world, readTerrain, protectedCell, constructionCell, source, layout) {
     super(world.base, world.pack2Snapshot().cells);
@@ -38,12 +41,40 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
     const authored = this.#readTerrain(x, y, z);
     if (authored === undefined) return super.get(x, y, z);
     const key = worldKey(x, y, z);
+    if (this.#platformBlocks.has(key)) return BLOCK.STONE;
     if (this.#floodWater.has(key) || this.edits.has(key)) return super.get(x, y, z);
     return authored;
   }
 
   ownsForgottenDepthsCell(x, y, z) {
-    return this.#floodWater.has(worldKey(x, y, z)) || this.#protectedCell(x, y, z);
+    const key = worldKey(x, y, z);
+    return this.#floodWater.has(key) || this.#platformBlocks.has(key) ||
+      this.#reservedPlatformCells.has(key) || this.#protectedCell(x, y, z);
+  }
+
+  platformOwnership(...cell) {
+    if (this.#platformBlocks.has(worldKey(...cell))) return 'generated-platform';
+    return this.floodOwnership(...cell) === 'unmodified-air' ? 'unmodified-air' : null;
+  }
+
+  reservePlatformCells(cells) {
+    const keys = cells.map(cell => worldKey(...cell));
+    for (const key of keys) this.#reservedPlatformCells.add(key);
+    return () => { for (const key of keys) this.#reservedPlatformCells.delete(key); };
+  }
+
+  projectPlatformCells(cells) {
+    const requested = new Map(cells.map(cell => [worldKey(...cell), cell]));
+    for (const cell of requested.values()) {
+      if (!this.platformOwnership(...cell)) throw Error('Dungeon platform overlaps an existing edit');
+    }
+    const changed = [
+      ...[...this.#platformBlocks].filter(([key]) => !requested.has(key)).map(([, cell]) => cell),
+      ...[...requested].filter(([key]) => !this.#platformBlocks.has(key)).map(([, cell]) => cell),
+    ];
+    this.#platformBlocks = requested;
+    if (changed.length) markMobSourceMutation(this);
+    return changed;
   }
 
   pack2Snapshot() {
@@ -117,6 +148,8 @@ export function mountClosedV41Entrance(world, storage) {
   });
   const retracts = retractCatalog(geometry, furnishing, binding);
   const floods = floodCatalog(geometry, furnishing, binding);
+  const platforms = platformCatalog(geometry, furnishing, binding);
+  const platformsById = new Map(platforms.map(spec => [spec.id, spec]));
   const floodsById = new Map(floods.map(spec => [spec.id, spec]));
   const retractions = new Map(retracts.map(spec => [spec.id, spec]));
   let interior = furnishing.view(), opened = new Set();
@@ -164,7 +197,15 @@ export function mountClosedV41Entrance(world, storage) {
     connected.get(edge.b).push(edge);
   }
   const layout = Object.freeze({
-    graph, geometry, furnishing, binding, retracts, floods,
+    graph, geometry, furnishing, binding, retracts, floods, platforms,
+    projectPlatforms(stations) {
+      const cells = stations.flatMap(({ id, index }) => {
+        const station = platformsById.get(id)?.stations[index];
+        if (!station) throw Error('Unknown Forgotten Depths platform station');
+        return station;
+      });
+      return mounted.projectPlatformCells(cells);
+    },
     projectFloods(ids) {
       const cells = ids.flatMap(id => {
         const spec = floodsById.get(id);

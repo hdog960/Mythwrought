@@ -539,6 +539,8 @@ export function createLiveMobSession({
     engine.dispose();
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
+  const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
+    [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
     ...(citizens.size?{citizenStatus,saveCitizen}:{}),
     ...(canonicalHealth===null?{}:{
@@ -546,7 +548,7 @@ export function createLiveMobSession({
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
       cancelPendingHealth:()=>canAct()?canonicalHealth.cancelPending():Promise.resolve(null)
     }),
-    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
+    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,physicalBodies,
     get query(){return query;}, get engine(){return rosterView;}};
   if(trackBirth)nativeStarterReaders.set(session,id=>{
     const birth=nativeStarterBirths.get(id);

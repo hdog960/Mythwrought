@@ -82,7 +82,8 @@ const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap');
 const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
 const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
 const forgottenDepthsRetraction = process.argv.includes('--forgotten-depths-retraction');
-const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood');
+const forgottenDepthsPlatform = process.argv.includes('--forgotten-depths-platform');
+const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
@@ -1127,6 +1128,8 @@ try {
           await waitForRevision(index + 2);
         }
         const id = 'flood:r0.15:deep-v1';
+        const startPlatform = page.getByRole('button', { name: 'Start moving platform' });
+        if (forgottenDepthsPlatform) assert.equal(await startPlatform.count(), 0);
         const cells = await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsFloodCells(id), id);
         const readBasin = () => page.evaluate(cells =>
           cells.map(cell => window.__mythwroughtTest.block(...cell)), cells);
@@ -1171,9 +1174,40 @@ try {
         assert.deepEqual(errors, []);
         const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
         assert.equal(glError, 0);
-        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+        const floodEvidence = { release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, cells, wetPose, swimming,
-          fill, drain: checked, revision: drained.revision, glError, wetColdRestore: true, unchangedWorld: true }, null, 2));
+          fill, drain: checked, revision: drained.revision, glError, wetColdRestore: true, unchangedWorld: true };
+        if (forgottenDepthsPlatform) {
+          startPhase('initialize and shift the original platform on the dry track using installed touch controls');
+          const stations = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsPlatformStations('platform:r0.15'));
+          assert.equal(stations.length, 4);
+          const readStations = () => page.evaluate(stations => stations.map(station =>
+            station.map(cell => window.__mythwroughtTest.block(...cell))), stations);
+          assert.deepEqual(await readStations(), [[0,0],[0,0],[0,0],[0,0]]);
+          await page.evaluate(() => window.__mythwroughtTest.teleportCave(445,-121,69));
+          await startPlatform.tap();
+          await waitForRevision(6);
+          assert.deepEqual(await readStations(), [[3,3],[0,0],[0,0],[0,0]]);
+          await page.getByRole('button', { name: 'Move platform', exact: true }).tap();
+          await waitForRevision(7);
+          assert.deepEqual(await readStations(), [[0,0],[3,3],[0,0],[0,0]]);
+          const committed = await readBytes(), aggregate = JSON.parse(committed);
+          const moves = aggregate.receipts.slice(-2).map(entry => JSON.parse(entry.outcome));
+          assert.deepEqual(moves.map(move => [move.kind, JSON.parse(move.record.checkpoint).state.index, move.record.receipt.receiptId]),
+            [['dungeon-platform-station', 0, 'gi2:6'], ['dungeon-platform-station', 1, 'gi2:7']]);
+          await saveWithMenu();
+          assert.deepEqual(await saved(basinSeed), original);
+          startPhase('cold offline restore only the proved platform station');
+          await reload(basinSeed, activeGenerator);
+          await waitForRevision(7);
+          assert.deepEqual(await readStations(), [[0,0],[3,3],[0,0],[0,0]]);
+          assert.equal(await readBytes(), committed);
+          assert.deepEqual(await saved(basinSeed), original);
+          assert.deepEqual(errors, []);
+          const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+          assert.equal(glError, 0);
+          console.log(JSON.stringify({ ...floodEvidence, stations, moves, revision: 7, glError, platformColdRestore: true }, null, 2));
+        } else console.log(JSON.stringify(floodEvidence, null, 2));
       } else if (forgottenDepthsTrap) {
         startPhase('walk the original loop and reach an untriggered freezing vent');
         for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {
