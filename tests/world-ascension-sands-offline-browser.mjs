@@ -79,9 +79,10 @@ const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle')
 const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
 const forgottenDepthsRoute = process.argv.includes('--forgotten-depths-route');
 const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap');
+const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
-  forgottenDepthsRoute || forgottenDepthsTrap;
+  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -977,7 +978,48 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsTrap) {
+      if (forgottenDepthsBuild) {
+        startPhase('walk to the ordinary Treasury interior and protect the original masonry');
+        poses.push(await walkTo(source.hub));
+        await waitForRevision(2);
+        const committed = await readBytes();
+        const standing = [477,-121,128], cell = [477,-121,126], support = [477,-122,126];
+        for (const point of [[475,-121,128], standing]) poses.push(await walkTo(point));
+        const pointAt = target => page.evaluate(target => window.__mythwroughtTest.aimAt(...target), target);
+        const targetIs = point => page.waitForFunction(cell =>
+          document.querySelector('#scene').dataset.targetBlock === cell, point.join(','), { timeout: 25000 });
+        await pointAt(support);
+        await targetIs(support);
+        await page.locator('#dig').tap();
+        await page.getByText('Forgotten Depths source stone preserved', { exact: true }).waitFor({ timeout: 20000 });
+        assert.equal(await readCell(support), 3);
+        assert.equal(await readCell(cell), 0);
+        startPhase('place ordinary stone through the normal editor and save its one native row');
+        await page.getByRole('button', { name: 'Place selected block', exact: true }).tap({ timeout: 25000 });
+        assert.equal(await readCell(cell), 3);
+        await saveWithMenu();
+        const modified = await saved(basinSeed), old = JSON.parse(original[0]);
+        const edits = [...old.edits,[...cell, 3]].sort((a,b) => a[0]-b[0] || a[1]-b[1] || a[2]-b[2]);
+        assert.deepEqual(JSON.parse(modified[0]), { ...old, edits });
+        assert.equal(modified[1], original[1]);
+        startPhase('cold offline recover the stone and mine it back to the original authored cavity');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(2);
+        assert.equal(await readCell(cell), 3);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), standing);
+        await pointAt(cell);
+        await targetIs(cell);
+        await page.locator('#dig').tap();
+        assert.equal(await readCell(cell), 0);
+        assert.equal(await readCell(support), 3);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, cell, support,
+          ordinaryEdit: [...cell,3], restoredOriginalSave: true, unchangedDungeonReceipts: true }, null, 2));
+      } else if (forgottenDepthsTrap) {
         startPhase('walk the original loop and reach an untriggered freezing vent');
         for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {
           poses.push(await walkTo(point));
