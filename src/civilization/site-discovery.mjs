@@ -46,6 +46,7 @@ export function settlementCellProtected(world, x, y, z) {
   const at = [x, y, z];
   return base.edits.has(worldKey(x, y, z)) || base.naturalUnderworldCutAt(x, y, z) ||
     base.environmentCaves.get(x, y, z) !== undefined ||
+    base.wildsLandmarkReserved?.(x, y, z) ||
     (latestTerraces.has(base.generationProfile?.generator) &&
       base.shatteredPeaksDiscoveryReserves(x, y, z)) ||
     Boolean(world.manual14Layer?.get?.(at) || world.pack3Runtime?.get?.(at) ||
