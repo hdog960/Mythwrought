@@ -93,7 +93,8 @@ const forgottenDepthsAmbush = process.argv.includes('--forgotten-depths-ambush')
 const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat');
 const forgottenDepthsRender = process.argv.includes('--forgotten-depths-render');
 const forgottenDepthsLiveCombat = process.argv.includes('--forgotten-depths-live-combat');
-const forgottenDepthsKeeper = process.argv.includes('--forgotten-depths-keeper');
+const forgottenDepthsKeeperLoot = process.argv.includes('--forgotten-depths-keeper-loot');
+const forgottenDepthsKeeper = process.argv.includes('--forgotten-depths-keeper') || forgottenDepthsKeeperLoot;
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
 const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon');
 const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip') || forgottenDepthsWeapon;
@@ -773,7 +774,7 @@ try {
     preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat, qualifyDraw }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
       return prepareBrowserExpedition(seed, roomId, { qualifyDefeat, qualifyDraw });
-    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat || forgottenDepthsBossLoot,
+    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat || forgottenDepthsBossLoot || forgottenDepthsKeeperLoot,
       qualifyDraw: forgottenDepthsRender });
     assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
       forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper ? [] :
@@ -1026,13 +1027,20 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsBossLoot) {
-        startPhase('take the exact arena reward after a real native defeat receipt');
+      if (forgottenDepthsBossLoot || forgottenDepthsKeeperLoot) {
+        startPhase('take the original reward after its native defeat receipt');
         const { reward, lockedBeforeDefeat, encounterId } = preparedExpedition.defeat;
         assert.equal(lockedBeforeDefeat, true);
         assert.equal(reward.defeat, encounterId);
-        assert.equal(reward.sourceRef, 'fd:boss:bone-architect');
-        const approach = [512,-169,184];
+        const expectedLoot = forgottenDepthsKeeperLoot ? {
+          sourceRef: 'fd:miniboss:vault-keeper', tableId: 'artifice:loot:vault-keeper',
+          itemId: 'artifice:equipment:flint-dirk', name: 'Flint Dirk', approach: [507,-121,99],
+        } : {
+          sourceRef: 'fd:boss:bone-architect', tableId: 'artifice:loot:bone-architect',
+          itemId: 'artifice:equipment:stoneback-seax', name: 'Stoneback Seax', approach: [512,-169,184],
+        };
+        const { sourceRef, tableId, itemId, name, approach } = expectedLoot;
+        assert.equal(reward.sourceRef, sourceRef);
         const readReward = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward());
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
         assert.equal(await readReward(), null);
@@ -1049,14 +1057,14 @@ try {
         assert.equal(defeat.receipt.encounterId, reward.defeat);
         assert.equal(claim.kind, 'dungeon-reward-taken');
         assert.equal(claim.receipt.claimId, reward.claimId);
-        assert.equal(claim.tableId, 'artifice:loot:bone-architect');
-        assert.deepEqual(claim.awards, [{ itemId: 'artifice:equipment:stoneback-seax', quantity: 1 }]);
+        assert.equal(claim.tableId, tableId);
+        assert.deepEqual(claim.awards, [{ itemId, quantity: 1 }]);
         assert.deepEqual(progress.dungeon.claimedRewards, [reward.id]);
-        assert.deepEqual(progress.inventory.stock, { 'artifice:equipment:stoneback-seax': 1 });
+        assert.deepEqual(progress.inventory.stock, { [itemId]: 1 });
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
         const inventory = page.getByRole('region', { name: 'Dungeon inventory' });
-        assert.equal(await inventory.locator('.dungeon-inventory-item').textContent(), '1 × Stoneback Seax');
+        assert.equal(await inventory.locator('.dungeon-inventory-item').textContent(), '1 × ' + name);
         let equippedBytes = committed, equippedRevision = revision, equipment, weapon;
         if (forgottenDepthsBossEquip) {
           startPhase('equip the original Stoneback Seax through its main-hand control');
@@ -1112,7 +1120,7 @@ try {
             weapon = { actor: actor.id, healthBefore: 24, healthAfterFirst: 10, terminal };
           }
         }
-        startPhase('recover the boss award offline and deny another claim');
+        startPhase('recover the award offline and deny another claim');
         await reload(basinSeed, activeGenerator);
         await waitForRevision(equippedRevision);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);

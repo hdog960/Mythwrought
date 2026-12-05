@@ -9,6 +9,7 @@ import { mountainV8DatabaseFactory, mountainV8Storage } from '../../src/manual-b
 import { stepPlayer } from '../../src/physics.mjs';
 import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
 import { boneArchitectProfile } from '../../src/forgotten-depths/bone-architect.mjs';
+import { vaultKeeperProfile } from '../../src/forgotten-depths/vault-keeper.mjs';
 import { createDungeonEncounterAuthority } from '../../src/forgotten-depths/encounter-authority.mjs';
 import { compileEncounters, FD_SPECIES } from '../../src/forgotten-depths/encounters.mjs';
 import { createDungeonRenderModels } from '../../src/forgotten-depths/render-models.mjs';
@@ -99,7 +100,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     const request = boss ? observed.request : observed.requests[0];
     if (!request) throw Error('Original room did not propose an encounter: ' + observed.reason);
     const authored = FD_SPECIES.find(spec => spec.id === request.speciesId), base = getSpecies('goblin');
-    const profile = boss ? boneArchitectProfile : { ...base, id: authored.id, displayName: authored.name,
+    const profile = boss ? boneArchitectProfile : authored.id === vaultKeeperProfile.id ? vaultKeeperProfile : { ...base, id: authored.id, displayName: authored.name,
       body: { ...base.body, radius: authored.radius, height: authored.height },
       render: { ...base.render, model: authored.id }, interactions: [],
       lifecycle: { replenishes: false, persistence: 'transient' } };
@@ -145,11 +146,11 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
         return { encounterId, proposal, drawn, painted, catalog: models.size, retired, controlledCombatProfile: true };
       } finally { renderer.dispose(); }
     }
-    const reward = boss ? compileRewardSites(graph, geometry, furnishing, binding).rows.find(site => site.defeat === encounterId) : null;
+    const reward = compileRewardSites(graph, geometry, furnishing, binding).rows.find(site => site.defeat === encounterId);
     if (reward) {
       const [x,y,z] = reward.cell;
       walk(x + .5, z + .5, y);
-      if (owner.rewardProposal()) throw Error('Boss reward unlocked before the terminal receipt');
+      if (owner.rewardProposal()) throw Error('Reward unlocked before the terminal receipt');
     }
     if (!mobSession.engine.damage(proposal.id, profile.combat.health) ||
         mobSession.engine.get(proposal.id)?.state !== 'downed' || mobSession.reconcileDungeonEncounters() !== 0)
