@@ -439,7 +439,7 @@ try {
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement, destinationSeed }) => {
     const load = path => import(scope + 'src/' + path);
-    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureExtension, commitCivFixtureService } =
+    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureService } =
       await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
@@ -449,7 +449,6 @@ try {
     const { openM2World, saveM2World, planM2WorldChoice } = await load('manual-biomes/m2-runtime-bridge.mjs');
     const { createMountainV8IsolatedWorld } = await load('manual-biomes/mountain-v8-new-world-admission.mjs');
     const { SELECTED_SEED_KEY, worldSlotKey } = await load('seeds.mjs');
-    const { inspectVillagePlacementStage } = await load('civilization/placement-stage.mjs');
     const { seed, generator, site } = identity;
     const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(localStorage, indexedDB);
     for (const [key, bytes] of rows) worldStorage.setItem(key, bytes);
@@ -487,24 +486,15 @@ try {
         const { world } = openM2World(old, planM2WorldChoice(String(seed)));
         if (!world.set(440, 256, 442, 3) || !saveM2World(old, world).ok) throw Error('Historical writer failed');
       },
+      async commitPrimary(recordBytes) {
+        return commitCivFixtureCohort({ storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname },
+          { record: recordBytes ?? record });
+      },
       async commit() {
-        const request = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
-        const finalState = JSON.stringify({ settlement: site });
-        const result = await withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
-          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
-          const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
-            readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
-            canInitialize: () => true, initialState: '{}', validateState: raw => raw === '{}' || raw === finalState,
-            plan: req => req.evidence === reference && owner.read().state === 'staged' &&
-              inspectVillagePlacementStage(worldStorage, record, identity).state === 'staged'
-              ? { claim: site, state: finalState, outcome: reference } : null,
-          });
-          try {
-            if (!(await tx.initialize()).ok) throw Error('Receipt initialization failed');
-            return await tx.commit(request);
-          } finally { tx.close(); }
-        });
-        if (!result.ok) throw Error('Receipt commit refused: ' + JSON.stringify(result));
+        const result = await window.fixture.commitPrimary();
+        if (!result.ok || result.replayed || result.receipt.request.evidence !== reference || result.receipt.outcome !== reference)
+          throw Error('Primary placement receipt commit refused: ' + JSON.stringify(result));
+        return result.receipt;
       },
       async stageRoad() {
         const { prepareVillageRoadPlacement, prepareTownRoadPlacement, prepareCityRoadPlacement } =
@@ -1090,12 +1080,23 @@ try {
   };
   const expectHost = (page, status) => page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status,
     status, { timeout: 60000 });
+  if (temperateJewelerArg) {
+    const unstaged = await setup.evaluate(() => window.fixture.commitPrimary());
+    assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
+  }
   const first = await openApp();
   await expectHost(first, 'receipt-unverified');
   assert.equal(await first.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
   const repaired = await state();
   assert.ok(repaired.witness && repaired.physicalRecovered);
-  await setup.evaluate(() => window.fixture.commit());
+  const primaryReceipt = await setup.evaluate(() => window.fixture.commit());
+  assert.equal(primaryReceipt.revision, 1);
+  if (temperateJewelerArg) {
+    const exact = await setup.evaluate(() => window.fixture.commitPrimary());
+    assert.deepEqual(exact, { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(await setup.evaluate(record => window.fixture.commitPrimary(record), serviceFixture.record),
+      { ok: false, state: 'unmatched-stage' });
+  }
   const roadResult = settlementRoad ? await setup.evaluate(() => window.fixture.stageRoad()) : null;
   if (settlementRoad) {
     const expectedRoad = naturalTownEvidence?.network?.roadCells ?? naturalTownEvidence?.replay.roadCells;
@@ -1961,6 +1962,7 @@ try {
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
       ...(relocatedJeweler ? { generator: identity.generator, classification: 'town', temperateEntrances: townEntrances,
         supports, jewelerEntrances: entrances, roadCount: roadResult.count, jeweler: relocatedJeweler,
+        primaryReceipt: { revision: primaryReceipt.revision, priorBytesRefused: true, serviceStageRefused: true, exactRetry: true },
         ...(networkRoad ? { exactColdRoadNetwork: true, roadSha256: roadResult.digest } : {}) } : {}),
       ...(naturalTown && !temperateJewelerArg ? { generator: identity.generator, classification: 'town', desertEntrances: townEntrances,
         ...(supports ? { supports, provisionEntrances: entrances } : { marketEntrances: entrances }),

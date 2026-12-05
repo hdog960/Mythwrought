@@ -5,6 +5,7 @@ import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { openVillagePlacementStage, villageExtensionPlacementOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
   villageServicePlacementOutcome } from './placement-stage.mjs';
 
+export const commitStagedVillageCohort = options => commitStagedVillageBuilding('placement', options);
 export const commitStagedVillageService = options => commitStagedVillageBuilding('service', options);
 export const commitStagedVillageExtension = options => commitStagedVillageBuilding('extension', options);
 
@@ -13,12 +14,14 @@ export const commitStagedVillageExtension = options => commitStagedVillageBuildi
 async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, record, predecessors, ...options }) {
   const { scope } = options;
   const { stage } = openVillagePlacementStage(record, scope);
-  if (!stage?.[kind] || transactionScope?.worldId !== 'world:' + scope.seed ||
+  const stageKind = ['extension', 'service', 'road'].find(type => stage?.[type] !== undefined) ?? 'placement';
+  if (!stage || stageKind !== kind || transactionScope?.worldId !== 'world:' + scope.seed ||
       transactionScope.profileId !== scope.generator) return { ok: false, state: 'unmatched-stage' };
+  const initialPlacement = kind === 'placement';
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
   const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const evidence = villagePlacementReceiptReference(scope, digest, kind, stage[kind]);
-  const outcome = kind === 'service' ? villageServicePlacementOutcome(evidence, record) :
+  const outcome = initialPlacement ? evidence : kind === 'service' ? villageServicePlacementOutcome(evidence, record) :
     villageExtensionPlacementOutcome(evidence, record);
   if (!outcome) return { ok: false, state: 'unmatched-stage' };
   const { source, claim } = villagePlacementReceiptRoute(evidence);
@@ -31,12 +34,29 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
     if (!matchesStage()) return { ok: false, state: 'unmatched-stage' };
     const tx = await openGameplayTransactions({ indexedDB, scope: transactionScope,
       readContext: () => ({ ...transactionScope, actorId, mode: 'survival', active: true, writable: true }),
-      canInitialize: () => false, initialState: '{}',
-      validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === scope.site,
-      plan: (request, state) => request.source === source && request.attemptId === claim &&
-        request.evidence === evidence && JSON.parse(state).attackPending == null && matchesStage() ? { claim, state, outcome } : null,
+      canInitialize: () => initialPlacement && matchesStage(), initialState: '{}',
+      validateState: raw => raw === '{}' ? initialPlacement :
+        validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === scope.site,
+      plan(request, state) {
+        if (request.source !== source || request.attemptId !== claim || request.evidence !== evidence || !matchesStage()) return null;
+        if (initialPlacement) return state === '{}' ? { claim, state: JSON.stringify({ settlement: scope.site }), outcome } : null;
+        return JSON.parse(state).attackPending == null ? { claim, state, outcome } : null;
+      },
     });
+    const request = expectedRevision => ({ actorId, source, sourceRevision: '0', attemptId: claim, expectedRevision, evidence });
     try {
+      if (initialPlacement) {
+        const existing = await tx.read();
+        if (!existing.ok) {
+          if (existing.reason !== 'missing-profile') return existing;
+          const initialized = await tx.initialize();
+          if (!initialized.ok) return initialized;
+        }
+        const committed = await tx.commit(request(0));
+        if (!committed.ok) return committed;
+        if (!matchesStage()) return { ok: false, state: 'unmatched-stage' };
+        return committed.receipt.outcome === outcome ? committed : { ok: false, state: 'different-placement' };
+      }
       const snapshot = await tx.snapshot();
       if (!snapshot.ok) return snapshot;
       const { receipts } = JSON.parse(snapshot.raw);
@@ -51,8 +71,7 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
         prior.request.evidence === evidence && (prior.outcome === outcome || prior.outcome === evidence) && matchesStage()
         ? await tx.recover(prior.request) : { ok: false, state: 'different-placement' };
       if (verified.at(-1).revision !== snapshot.revision) return { ok: false, state: 'stale-predecessor' };
-      return await tx.commit({ actorId, source, sourceRevision: '0', attemptId: claim,
-        expectedRevision: snapshot.revision, evidence });
+      return await tx.commit(request(snapshot.revision));
     } finally { tx.close(); }
   });
 }

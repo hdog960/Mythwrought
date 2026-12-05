@@ -40,6 +40,7 @@ export function civFixtureReceiptRequest(site, evidence) {
   return { actorId, source: 'civ:placement', sourceRevision: '0', attemptId: site, expectedRevision: 0, evidence };
 }
 
+export const commitCivFixtureCohort = (host, placement) => commitCivFixtureBuilding('placement', host, placement);
 export const commitCivFixtureService = (host, placement) => commitCivFixtureBuilding('service', host, placement);
 export const commitCivFixtureExtension = (host, placement) => commitCivFixtureBuilding('extension', host, placement);
 
@@ -49,8 +50,8 @@ async function commitCivFixtureBuilding(kind, { storage, indexedDB, locks, hostn
   if (!scope) return { ok: false, state: 'unmatched-stage' };
   const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(storage, indexedDB);
   const { seed, generator } = scope;
-  const { commitStagedVillageService, commitStagedVillageExtension } = await import('./service-placement.mjs');
-  const commit = kind === 'service' ? commitStagedVillageService : commitStagedVillageExtension;
+  const { commitStagedVillageCohort, commitStagedVillageService, commitStagedVillageExtension } = await import('./service-placement.mjs');
+  const commit = { placement: commitStagedVillageCohort, service: commitStagedVillageService, extension: commitStagedVillageExtension }[kind];
   return commit({ indexedDB: databaseFactory, storage: rawStorage, locks, isolated: true, scope,
     transactionScope: civFixtureReceiptScope(seed, generator), record, predecessors,
     verifyWriteAuthority: () => rawStorage.getItem(V8_ACTIVE_KEY) === '1' &&

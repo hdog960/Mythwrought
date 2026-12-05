@@ -581,6 +581,8 @@ Add `--road-network` to the same temperate native audit for the original third h
 
 Linux WebKit 26.5 checked the shared startup code in the v278 package against the exact installed production build. An incomplete update left all 371 previous assets available. The completed update verified all 760 candidate assets and reopened the exact edited historical save offline. [Installed upgrade rehearsal](../developer-checkpoints/evidence/2026-12-04/v278-installed-production-upgrade-webkit.json)
 
+The v279 primary placement receipt uses the existing native settlement owner and strict gameplay writer. Chromium refused an unrecovered settlement and a service stage presented as a primary stage. The verified native cohort produced receipt 1 and returned the same bytes on retry. The road, hall and exact saved work shift reopened with their original receipt sequence. [Primary receipt evidence](../developer-checkpoints/evidence/2026-12-04/v279-civic-primary-receipt-browser.json)
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt
