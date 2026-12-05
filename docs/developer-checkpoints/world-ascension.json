@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f4b99f2661d8d696ca9be8624ffad17fcaf6242c",
+  "head": "0d6df1ab954e6b86c4214fb49fd47304cc31ada7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW08 installed v309 WebKit upgrade and historical offline save",
+  "phase": "CIV3 and CIV16 exact compact Snow roof fits natural terrain and the native renderer",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Linux WebKit 26.5 checked the exact production Home Screen release on one installation. With one candidate dependency withheld, all 371 previous public assets and the historical edited world still reopened offline. The full v309 update verified every one of its 765 public asset hashes and cold reopened the exact original Veilreach v2 save with the local origin disconnected. The latest production site still uses 20261129-veilreach-corrective-v2.",
-  "blocker": "Release requires the remaining production gameplay qualifications and creator's device and deployment acceptance.",
-  "remaining": "Continue regional ordinary placement and original gameplay scope, then physical iPhone testing and the one-week Alpha playtest.",
-  "next": "Seek an original Snow cottage placement whose real terrain and roof fit the existing Pack 3 owner limit. Restrict the new search to fresh natural districts and keep its original source geometry and terrain protections.",
+  "done": "The original seed-180 compact Snow cottage fits the v45 landscape at [-1895,14,360] in region [-3,0], where its original orientation and native foundation rules both hold. The live Pack 3 sidecar parser cold reopens all 156 authored roof blocks. Eight real mesh owners reproduce their exact vertices with an 11040-vertex maximum under the 12000 cap. The existing native world and Pack 2 bytes are preserved.",
+  "blocker": "The existing multi-owner settlement witness lacks Pack 3. The legacy Hearth materializer also rejects authored unoriented rows and does not submit Pack 3 placements.",
+  "remaining": "Integrate the cottage's native Pack 3 sidecar with the placement transaction, materialize the complete original source and qualify stock gameplay.",
+  "next": "Extend mixed settlement placement and recovery with an explicit Pack 3 owner group while preserving every historical witness format.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "veilreach-home-screen-browser.mjs --upgrade-only --webkit against exact production checkout 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
-    "WebKit 26.5 exact 371 retained and 765 verified public assets, cold offline fallback and exact historical edited save"
+    "audit-snow-cottage-roof.mjs exact Builder checkout",
+    "Exact original source hash, native plot with supported approach, 156 live physical assets",
+    "Exact cold Pack 3 sidecar and all eight native vertex buffers within the unchanged per-owner cap"
   ],
   "files": [
-    "docs/developer-checkpoints/ARCHITECTURE_AND_EVIDENCE.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v309-installed-production-upgrade-webkit.json"
+    "tools/civilization/audit-snow-cottage-roof.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json"
   ],
   "recovery": [
-    "Installed previous release 20261129-veilreach-corrective-v2, current candidate 20261204-native-street-junctions-rc1",
-    "Production baseline main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
-    "Linux desktop WebKit 26.5 used source-disconnected offline navigation"
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and r1:house:snow:small:001",
+    "Source version fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+    "v45 seed 180 origin [-1895,14,360], turn zero"
   ]
 }
