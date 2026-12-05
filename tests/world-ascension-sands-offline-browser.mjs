@@ -99,11 +99,12 @@ const forgottenDepthsKeeper = process.argv.includes('--forgotten-depths-keeper')
 const forgottenDepthsKeeperHall = process.argv.includes('--forgotten-depths-keeper-hall');
 const forgottenDepthsWorkshop = process.argv.includes('--forgotten-depths-workshop');
 const forgottenDepthsHover = process.argv.includes('--forgotten-depths-hover');
-const forgottenDepthsArchivist = process.argv.includes('--forgotten-depths-archivist');
+const forgottenDepthsArchivistLoot = process.argv.includes('--forgotten-depths-archivist-loot');
+const forgottenDepthsArchivist = process.argv.includes('--forgotten-depths-archivist') || forgottenDepthsArchivistLoot;
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss') || forgottenDepthsArchivist;
 const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon');
 const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip') || forgottenDepthsWeapon;
-const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-loot') || forgottenDepthsBossEquip;
+const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-loot') || forgottenDepthsBossEquip || forgottenDepthsArchivistLoot;
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsSecondEntrance = process.argv.includes('--forgotten-depths-second-entrance');
 const forgottenDepthsSecondWorld = forgottenDepthsSecondEntrance || forgottenDepthsArchivist;
@@ -1095,6 +1096,9 @@ try {
         const expectedLoot = forgottenDepthsKeeperLoot ? {
           sourceRef: 'fd:miniboss:vault-keeper', tableId: 'artifice:loot:vault-keeper',
           itemId: 'artifice:equipment:flint-dirk', name: 'Flint Dirk', approach: [507,-121,99],
+        } : forgottenDepthsArchivistLoot ? {
+          sourceRef: 'fd:boss:forbidden-archivist', tableId: 'artifice:loot:forbidden-archivist',
+          itemId: 'artifice:equipment:splitwood-sword', name: 'Splitwood Sword', approach: [101,-197,317],
         } : {
           sourceRef: 'fd:boss:bone-architect', tableId: 'artifice:loot:bone-architect',
           itemId: 'artifice:equipment:stoneback-seax', name: 'Stoneback Seax', approach: [512,-169,184],
@@ -1126,7 +1130,7 @@ try {
         const inventory = page.getByRole('region', { name: 'Dungeon inventory' });
         assert.equal(await inventory.locator('.dungeon-inventory-item').textContent(), '1 × ' + name);
         let equippedBytes = committed, equippedRevision = revision, equipment, weapon;
-        if (forgottenDepthsBossEquip || forgottenDepthsDirk) {
+        if (forgottenDepthsBossEquip || forgottenDepthsDirk || forgottenDepthsArchivistLoot) {
           startPhase('equip the earned ' + name + ' through its main-hand control');
           await inventory.getByRole('button', { name: 'Equip ' + name, exact: true }).tap();
           equippedRevision++;
