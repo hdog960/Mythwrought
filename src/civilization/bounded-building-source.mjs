@@ -9,13 +9,52 @@ async function sha256(bytes) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-/** Read one verified producer output for createBuildingCatalog's loadSource port. */
-export function createBoundedBuildingSource(manifest, { expectedBuilderHead, readBytes } = {}) {
+async function readGeometryResponse(fetchGeometry, directory, name, expectedBytes) {
+  const response = await fetchGeometry(new URL(name, directory), { redirect: 'error' });
+  if (!response.ok || !response.body) {
+    await response.body?.cancel();
+    throw new Error('Bounded building source HTTP ' + response.status);
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value.byteLength > expectedBytes - size) {
+        await reader.cancel();
+        throw new Error('Bounded building source size mismatch');
+      }
+      if (value.byteLength) chunks.push(value);
+      size += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (size !== expectedBytes) throw new Error('Bounded building source size mismatch');
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+/** Read one verified producer output from a byte port or a streamed HTTP directory. */
+export function createBoundedBuildingSource(manifest, {
+  expectedBuilderHead, readBytes, geometryDirectory, fetchGeometry = globalThis.fetch,
+} = {}) {
+  const directory = geometryDirectory === undefined ? null : new URL(geometryDirectory);
+  const validTransport = directory ? readBytes === undefined && typeof fetchGeometry === 'function' &&
+    ['http:', 'https:'].includes(directory.protocol) : typeof readBytes === 'function';
   if (manifest?.schema !== 'mythwrought.bounded-builder-source.v1' ||
       !gitPattern.test(expectedBuilderHead ?? '') || manifest.builderHead !== expectedBuilderHead ||
-      !Array.isArray(manifest.records) || typeof readBytes !== 'function') {
+      !Array.isArray(manifest.records) || !validTransport) {
     throw new TypeError('Invalid bounded building source manifest');
   }
+  if (directory && !directory.pathname.endsWith('/')) directory.pathname += '/';
   const records = new Map();
   for (const record of manifest.records) {
     const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes, payloadSha256 } = record;
@@ -35,11 +74,13 @@ export function createBoundedBuildingSource(manifest, { expectedBuilderHead, rea
         (source.versionBasis === compiledVersion) !== (record.payloadSha256 !== undefined)) {
       throw new Error('Bounded building source identity mismatch');
     }
-    const payload = await readBytes(record.version + '.json', record.bytes);
+    const name = record.version + '.json';
+    const payload = directory ? await readGeometryResponse(fetchGeometry, directory, name, record.bytes) :
+      await readBytes(name, record.bytes);
     if (!(payload instanceof Uint8Array) || payload.byteLength !== record.bytes) {
       throw new Error('Bounded building source size mismatch');
     }
-    const bytes = Uint8Array.from(payload);
+    const bytes = directory ? payload : Uint8Array.from(payload);
     if (await sha256(bytes) !== (record.payloadSha256 ?? record.version))
       throw new Error('Bounded building source content mismatch');
     const blueprint = JSON.parse(decoder.decode(bytes));
