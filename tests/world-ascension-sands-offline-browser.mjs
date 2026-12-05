@@ -205,6 +205,7 @@ const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsLilyHarvest = process.argv.includes('--aetherwilds-lantern-lily-harvest');
 const aetherwildsNaturalMining = process.argv.includes('--aetherwilds-natural-mining');
+const aetherwildsWillow = process.argv.includes('--aetherwilds-willow-cutting');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
@@ -218,7 +219,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   Boolean(civicBuildingCase) || Boolean(wildlifeHabitatCase) ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
-  aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest || aetherwildsNaturalMining;
+  aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest || aetherwildsNaturalMining || aetherwildsWillow;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
@@ -597,6 +598,10 @@ if (aetherwildsLilyHarvest) {
 }
 if (aetherwildsNaturalMining) {
   const previous = JSON.parse(await readPortable('aetherwilds-lantern-lily-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsWillow) {
+  const previous = JSON.parse(await readPortable('aetherwilds-natural-mining-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (crossingFixture) {
@@ -3356,6 +3361,63 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       savePos, resumed, record, receipt: state.receipts.at(-1), canonical: state, resident,
       exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsWillow) {
+    const label = 'Silver Willow Leaves · Cut with Mine', item = 'silver-willow-cutting';
+    const cell = [-1932, 43, -1914], plant = 'aw:silver-willow-leaves';
+    const hint = page.locator('#targetInfo');
+    const waitForLeaf = () => page.waitForFunction(text => document.querySelector('#targetInfo').textContent === text, label);
+    const waitForRemoval = () => page.waitForFunction(text => document.querySelector('#targetInfo').textContent !== text, label);
+    const cut = async () => {
+      await waitForLeaf();
+      await page.locator('#dig').tap();
+      await regionalFeedback('Cut Silver Willow Cutting');
+      await waitForRemoval();
+      return readHarvest();
+    };
+    const reopen = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+      await regionalFeedback('Restored your Aetherwilds position');
+    };
+    await regionalFeedback('Restored your Aetherwilds position');
+    startPhase('take the first cutting from a natural silver willow through stock Mine');
+    await page.evaluate(({ cell }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-1933, 39, -1917);
+      game.aimAtStagedPoint(...cell.map(coordinate => coordinate + .5));
+    }, { cell });
+    const first = await cut();
+    const record = JSON.parse(first.state).willowCuttings, prior = crossingFixture.canonical;
+    assert.deepEqual(record, { cell, plant, item, count: 1, readyAt: record.readyAt });
+    assert.equal(first.revision, prior.revision + 1);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const savedFirst = await readHarvest();
+
+    startPhase('reopen before regrowth and preserve the absent leaf and exact cutting');
+    await reopen();
+    await waitForRemoval();
+    assert.deepEqual(await readHarvest(), savedFirst);
+    assert.notEqual(await hint.textContent(), label);
+
+    startPhase('reopen after one world day and take a second real cutting');
+    await page.clock.setFixedTime(new Date(record.readyAt + 1000));
+    await reopen();
+    const canonical = await cut();
+    assert.equal(canonical.revision, savedFirst.revision + 1);
+    const regrown = JSON.parse(canonical.state), latest = regrown.willowCuttings;
+    assert.deepEqual(latest, { cell, plant, item, count: 2, readyAt: latest.readyAt });
+    assert.ok(latest.readyAt > record.readyAt);
+    assert.equal(regrown.inventory[item], 2);
+    assert.deepEqual(canonical.receipts.slice(0, savedFirst.revision), savedFirst.receipts);
+    const receipts = canonical.receipts.filter(receipt => receipt.request.source === 'aetherwilds:renewable-cutting');
+    assert.equal(receipts.length, 2);
+    assert.notEqual(receipts[0].claim, receipts[1].claim);
+    assert.equal((await inspectAetherwilds()).error, 0);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      firstCut: record, secondCut: latest, canonical, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsNaturalMining) {
     const { sites } = JSON.parse(await readPortable('aetherwilds-natural-mining-survey.json'));
     const items = ['dreamwood-log', 'verdant-stone', 'elder-bark', 'fungal-stone', 'mire-mineral', 'prism-mineral', 'sun-stone'];

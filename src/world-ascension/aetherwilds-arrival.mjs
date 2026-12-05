@@ -17,10 +17,11 @@ import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-rese
 import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
+import { isAetherwildsWillowCutting } from './aetherwilds-willow-cutting.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
-import { BLOCK, CHUNK_SIZE, collides } from '../voxel.mjs';
+import { BLOCK, BODY_HEIGHT, BODY_RADIUS, CHUNK_SIZE, collides } from '../voxel.mjs';
 
 const descriptors = [
   ...CANDIDATE_MATERIALS, ...VERDANT_PLANTS, ...EXTRA_VERDANT,
@@ -59,16 +60,39 @@ export function createAetherwildsArrival(seed) {
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
   const rendered = new Map();
   const harvested = new Set();
-  let harvestEpoch = 0;
+  let harvestEpoch = 0, willowCutting = null, willowHidden = false;
 
   function getVisual(x, y, z) {
-    return y < BOUNDS.minY || y > BOUNDS.maxY || (harvested.size && harvested.has(x + ',' + y + ',' + z)) ?
+    const hiddenLeaf = willowHidden && x === willowCutting.cell[0] && y === willowCutting.cell[1] && z === willowCutting.cell[2];
+    return y < BOUNDS.minY || y > BOUNDS.maxY || hiddenLeaf || (harvested.size && harvested.has(x + ',' + y + ',' + z)) ?
       BLOCK.AIR : reader.get(x, y, z);
   }
-  function isNaturalBloom(x, y, z) {
-    const bloom = 'aw:lantern-lily-bloom';
-    return y > composed.surface(x, z).height && composed.cell(x, y, z) === bloom &&
-      source.cell(x, y, z) === bloom && workplaces?.cell(x, y, z) === undefined;
+  function originalTreeMaterial(x, y, z, material) {
+    return y > composed.surface(x, z).height && composed.cell(x, y, z) === material &&
+      source.cell(x, y, z) === material && workplaces?.cell(x, y, z) === undefined;
+  }
+  const isNaturalBloom = (x, y, z) => originalTreeMaterial(x, y, z, 'aw:lantern-lily-bloom');
+  const isNaturalWillowLeaf = (x, y, z, material) => isAetherwildsWillowCutting(seed, [x, y, z], material) &&
+    originalTreeMaterial(x, y, z, material);
+  function faceOwners([x, y, z]) {
+    return [[x, y, z], ...neighbors.map(([dx, dy, dz]) => [x + dx, y + dy, z + dz])];
+  }
+  function refreshWillow(now, pose, restore = false) {
+    if (!willowCutting || (!restore && (!willowHidden || now < willowCutting.readyAt))) return [];
+    const [x, y, z] = willowCutting.cell;
+    const overlap = pose && Math.abs(pose.x - x - .5) < .5 + BODY_RADIUS &&
+      Math.abs(pose.z - z - .5) < .5 + BODY_RADIUS && pose.feet < y + 1 && pose.feet + BODY_HEIGHT > y;
+    const hidden = now < willowCutting.readyAt || Boolean(overlap);
+    if (hidden === willowHidden) return [];
+    willowHidden = hidden;
+    harvestEpoch++;
+    return faceOwners(willowCutting.cell);
+  }
+  function applyWillowCutting(record, now, pose) {
+    if (willowCutting?.count === record.count && willowCutting.readyAt === record.readyAt) return [];
+    if (!isNaturalWillowLeaf(...record.cell, record.plant)) throw Error('Saved cutting does not match the original willow');
+    willowCutting = record;
+    return refreshWillow(now, pose, true);
   }
   function isNaturalDeposit(x, y, z, material) {
     const family = aetherwildsMiningFamily(seed, [x, y, z]);
@@ -86,10 +110,8 @@ export function createAetherwildsArrival(seed) {
           (deposit ? !isNaturalDeposit(...cell, plant) : material.solid && !isNaturalBloom(...cell)))
         throw Error('Saved harvest does not match the original flora or mineral source');
       added.push(cell);
-      if (material.solid) {
-        const [x, y, z] = cell;
-        solid.push(cell, ...neighbors.map(([dx, dy, dz]) => [x + dx, y + dy, z + dz]));
-      } else foliage.push(cell);
+      if (material.solid) solid.push(...faceOwners(cell));
+      else foliage.push(cell);
     }
     for (const cell of added) harvested.add(cell.join(','));
     if (added.length) harvestEpoch++;
@@ -196,7 +218,8 @@ export function createAetherwildsArrival(seed) {
   }
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, isNaturalBloom, isNaturalDeposit, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    applyHarvest, applyWillowCutting, refreshWillow, isNaturalBloom, isNaturalDeposit, isNaturalWillowLeaf,
+    admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
     undergroundResidentCount: () => undergroundCatalog?.residentCount() ?? 0,
     nearbyLandmark: pose => workplaces?.nameAt(pose) ?? undergroundCatalog?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??

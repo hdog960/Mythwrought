@@ -1281,6 +1281,8 @@ function start(nonblockStage=null,developmentHost=null){
     let positionSaveBusy=false,creatureStrikeBusy=false,skyTransferBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
     let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
+    const growthTimeOrigin=Date.now()-performance.now();
+    const readGrowthTime=()=>Math.floor(growthTimeOrigin+performance.now());
     const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
@@ -1520,7 +1522,7 @@ function start(nonblockStage=null,developmentHost=null){
         arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
+          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,readGrowthTime,
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readSkyRoute:readPreparedSkyRoute,
             readArchivist:()=>readWorkplaceAction('archivist-lore'),
             readSeedTrader:()=>readWorkplaceAction('seed-exchange'),readLeafWeaver:()=>readWorkplaceAction('leaf-weaving'),
@@ -1642,6 +1644,11 @@ function start(nonblockStage=null,developmentHost=null){
         nativeDimension?.requestRefresh(foliage);
         nativeDimension?.requestRefresh(solid,{blockMotion:true});
       }
+      if(state.willowCuttings){
+        const changed=arrivalTerrain.applyWillowCutting(state.willowCuttings,readGrowthTime(),
+          nativeDimension?player:state.aetherwildsPosition?.pose);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
         const changed=arrivalTerrain.trial.restoreProgress(state.windReliquary,saved.revision);
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
@@ -1756,11 +1763,13 @@ function start(nonblockStage=null,developmentHost=null){
         }
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
+        nativeDimension.requestRefresh(arrivalTerrain.refreshWillow(readGrowthTime(),player),{blockMotion:true});
         if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
            arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
         const target=readStrike(),plant=target?null:readPlant();
         const label=target?target.species.displayName+' · Attack with Mine':
-          plant?.resource?aetherwildsItemName(plant.item)+' · Mine':plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
+          plant?.resource?aetherwildsItemName(plant.item)+' · Mine':plant?.cutting?aetherwildsItemName(plant.plant)+' · Cut with Mine':
+          plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
         updateControls(readTrialAction(true));
@@ -1834,9 +1843,9 @@ function start(nonblockStage=null,developmentHost=null){
       try{
         const result=await (await openRelicOwner()).gather();
         if(result.ok){
-          const {item,resource}=JSON.parse(result.receipt.outcome);
+          const {item,resource,readyAt}=JSON.parse(result.receipt.outcome);
           await syncControls();
-          message((resource?'Mined ':'Gathered ')+aetherwildsItemName(item));
+          message((resource?'Mined ':readyAt?'Cut ':'Gathered ')+aetherwildsItemName(item));
         }else message('Aim at a reachable natural resource.');
       }catch{message('The harvest could not be recorded. Try again.');}
       finally{harvestInFlight=false;}

@@ -10,6 +10,7 @@ const exact = (value, keys) => value && Object.keys(value).length === keys.lengt
 const cellKey = cell => cell.join(':');
 const mature = new Map(ACQUISITION16.filter(entry => /mature.*harvest/.test(entry.method))
   .map(entry => [entry.source, entry.item]));
+const willow = ACQUISITION16.find(entry => entry.method === 'renewable cutting');
 const miningFamilies = new Map(RESOURCE_FAMILIES10.filter(family => family.method === 'mining')
   .map(family => [family.id, Object.freeze({ ...family,
     item: ACQUISITION16.find(entry => entry.source === family.material)?.item ?? family.id })]));
@@ -39,14 +40,17 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
     terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
   if (!target || !resident(...target.cell) || terrain.harvestRevision() !== revision) return null;
   const material = terrain.material(terrain.getVisual(...target.cell));
+  if (!material) return null;
   const family = aetherwildsMiningFamily(terrain.world.seed, target.cell);
-  if (!material || (!family && !mature.has(material.id))) return null;
   const [x, y, z] = target.cell;
+  const cutting = material.id === willow.source && terrain.isNaturalWillowLeaf(x, y, z, material.id);
+  if (!family && !cutting && !mature.has(material.id)) return null;
   if (material.solid) {
-    if (!family && !terrain.isNaturalBloom(x, y, z)) return null;
+    if (!family && !cutting && !terrain.isNaturalBloom(x, y, z)) return null;
     const afterCut = { get: (X, Y, Z) => X === x && Y === y && Z === z ? BLOCK.AIR : terrain.world.get(X, Y, Z) };
     if (!collides(afterCut, player.x, player.feet - .05, player.z)) return null;
   }
+  if (cutting) return { cell: target.cell, plant: material.id, item: willow.item, cutting, revision };
   if (family) {
     const candidate = resourceEligibility10(family.id, { dimension: DIMENSION, biome: terrain.biomeAt(x, z),
       material: material.id, method: 'mining', resident: true, edited: false, revision,
@@ -65,7 +69,7 @@ export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant) {
   const evidence = observation => JSON.stringify(observation);
   function matches(request) {
     const observation = readPlant();
-    return observation && request.source === action(observation) && request.attemptId === key(observation) &&
+    return observation && !observation.cutting && request.source === action(observation) && request.attemptId === key(observation) &&
       request.sourceRevision === revision(observation) && request.evidence === evidence(observation) ?
       observation : null;
   }
@@ -111,7 +115,7 @@ export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant) {
   }
   async function gather(owner) {
     const observation = readPlant();
-    if (!observation) return { ok: false, reason: 'plant-unavailable' };
+    if (!observation || observation.cutting) return { ok: false, reason: 'plant-unavailable' };
     const saved = await owner.read();
     if (!saved.ok) return saved;
     return owner.commit({ actorId, source: action(observation), sourceRevision: revision(observation),

@@ -5,6 +5,7 @@ import { BLOCK, collides, raycast } from '../voxel.mjs';
 import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 import { createAetherwildsCrossingOwner } from './aetherwilds-crossing-owner.mjs';
 import { createAetherwildsHarvestOwner } from './aetherwilds-local-harvest.mjs';
+import { createAetherwildsWillowCuttingOwner } from './aetherwilds-willow-cutting.mjs';
 import { createAetherwildsPositionOwner } from './aetherwilds-position.mjs';
 import { createAetherwildsFirstPairOwner } from './aetherwilds-first-pair-owner.mjs';
 import { createAetherwildsWindTrialOwner } from './aetherwilds-wind-trial-owner.mjs';
@@ -85,6 +86,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const ore = oreHost && createPrivateAetherwildsOre({ site, actorId, ...oreHost });
   const crossing = rodHost?.crossing && createAetherwildsCrossingOwner({ pair: rodHost.pair, actorId, ...rodHost.crossing });
   const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, seed, rodHost.readPlant);
+  const willow = flora && rodHost.readGrowthTime &&
+    createAetherwildsWillowCuttingOwner(site, actorId, seed, rodHost.readPlant, rodHost.readGrowthTime);
   const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
     rodHost.readWildlife ?? (() => null), rodHost.readStrike, rodHost.readSkyRoute);
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
@@ -102,7 +105,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const acceptsWorkplaceInventory = source => workplaceInventory.find(([, service]) => service?.handles(source))?.[1];
   const healer = rodHost?.readCanopyHealer && createAetherwildsCanopyHealer({ scope, actorId, observe: rodHost.readCanopyHealer });
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
-  const optionalState = ['ore', 'rodInstallation', 'crossing', 'harvestedFlora', 'minedResources', 'aetherwildsPosition', 'firstPair',
+  const optionalState = ['ore', 'rodInstallation', 'crossing', 'harvestedFlora', 'minedResources', 'willowCuttings', 'aetherwildsPosition', 'firstPair',
     'windReliquary', 'rootMaze', 'sporeTrial', 'regionalTrials', 'regionalBranches', 'regionalCouncils', 'elderwoodLore', 'elderwoodTrades', 'elderwoodWeavings', 'health', 'healthPending'];
   function validate(raw) {
     const state = JSON.parse(raw);
@@ -116,6 +119,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     if (Object.hasOwn(state, 'aetherwildsPosition') && (!state.crossing || !position?.validate(state.aetherwildsPosition))) return false;
     if (Object.hasOwn(state, 'harvestedFlora') && (!hasInstallation || !flora?.validate(state.harvestedFlora))) return false;
     if (Object.hasOwn(state, 'minedResources') && (!hasInstallation || !flora?.validateMined(state.minedResources))) return false;
+    if (Object.hasOwn(state, 'willowCuttings') && (!hasInstallation || !willow?.validate(state.willowCuttings))) return false;
     if (Object.hasOwn(state, 'windReliquary') && (!state.crossing || !windTrial?.validate(state.windReliquary))) return false;
     if (Object.hasOwn(state, 'rootMaze') && (!state.crossing || !rootMaze?.validate(state.rootMaze))) return false;
     if (Object.hasOwn(state, 'sporeTrial') && (!state.crossing || !sporeTrial?.validate(state.sporeTrial))) return false;
@@ -124,7 +128,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     if (Object.hasOwn(state, 'regionalCouncils') && (!state.crossing || !regionalReservoir?.validate(state.regionalCouncils, state))) return false;
     if (Object.hasOwn(state, 'elderwoodLore') && (!state.crossing || !archivist?.validate(state.elderwoodLore))) return false;
     const acquired = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}),
-      ...(flora ? flora.counts([...(state.harvestedFlora ?? []), ...(state.minedResources ?? [])]) : {}) };
+      ...(flora ? flora.counts([...(state.harvestedFlora ?? []), ...(state.minedResources ?? [])]) : {}),
+      ...(state.willowCuttings ? { [state.willowCuttings.item]: state.willowCuttings.count } : {}) };
     if (hasInstallation && (!rodHost || JSON.stringify(state.rodInstallation) !== JSON.stringify(rodHost.pair))) return false;
     if (Object.hasOwn(state, 'crossing') && (!hasInstallation || !crossing?.validate(state.crossing))) return false;
     let expected = state.inventory[output] === 1 || hasInstallation ? craftInventory(acquired) : acquired;
@@ -145,6 +150,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (ore?.handles(request.source)) return ore.plan(request, state);
       if (crossing?.handles(request.source)) return crossing.plan(request, state);
       if (flora?.handles(request.source)) return flora.plan(request, state);
+      if (willow?.handles(request.source)) return willow.plan(request, state);
       if (position?.handles(request.source)) return position.plan(request, state);
       if (firstPair?.handles(request.source)) return firstPair.plan(request, state);
       if (windTrial?.handles(request.source)) return windTrial.plan(request, state);
@@ -183,6 +189,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (!request) return false;
       if (ore?.handles(request.source)) return Boolean(ore.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (flora?.handles(request.source)) return Boolean(flora.matches(request));
+      if (willow?.handles(request.source)) return Boolean(willow.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (position?.handles(request.source)) return Boolean(position.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (firstPair?.handles(request.source)) return Boolean(firstPair.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (windTrial?.handles(request.source)) return Boolean(windTrial.plan(request, JSON.parse(JSON.parse(prior).state)));
@@ -238,7 +245,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       cross: () => crossing.use(owner),
       recoverCrossing: () => crossing.recover(owner),
     } : {}),
-    ...(flora ? { gather: () => flora.gather(owner) } : {}),
+    ...(flora ? { gather: () => willow && rodHost.readPlant()?.cutting ? willow.cut(owner) : flora.gather(owner) } : {}),
     ...(position ? { savePosition: () => position.save(owner), strikeCreature: () => position.strike(owner),
       transferSkyRoute: () => position.transfer(owner) } : {}),
     ...(firstPair ? { pairRod: () => firstPair.pairRod(owner) } : {}),
