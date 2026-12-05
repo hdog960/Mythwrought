@@ -14,6 +14,7 @@ import { createAetherwildsSporeTrial } from './aetherwilds-spore-trial.mjs';
 import { createAetherwildsRegionalTrials } from './aetherwilds-regional-trials.mjs';
 import { createAetherwildsRegionalCrossings } from './aetherwilds-regional-crossings.mjs';
 import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-reservoirs.mjs';
+import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
@@ -47,9 +48,11 @@ export function createAetherwildsArrival(seed) {
   const regionalRoomCells = (x, y, z) => regionalCrossings.cell(x, y, z) ?? localRooms(x, y, z);
   const regionalReservoirs = seed === 19 ? createAetherwildsRegionalReservoirs(composed, regionalRoomCells) : null;
   const workplaces = seed === 19 ? createAetherwildsWorkplaces(composed) : null;
+  const previousCell = (x, y, z) => workplaces.cell(x, y, z) ?? regionalReservoirs.cell(x, y, z) ??
+    regionalRoomCells(x, y, z) ?? reliquary.cell(x, y, z);
+  const undergroundCatalog = seed === 19 ? createAetherwildsUndergroundCatalog(composed, previousCell) : null;
   const source = reliquary ? { ...reliquary,
-    cell: (x, y, z) => workplaces.cell(x, y, z) ?? regionalReservoirs.cell(x, y, z) ??
-      regionalRoomCells(x, y, z) ?? reliquary.cell(x, y, z) } : composed;
+    cell: (x, y, z) => undergroundCatalog.cell(x, y, z) ?? previousCell(x, y, z) } : composed;
   const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
   const reader = createNumericReader(source, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
@@ -177,7 +180,8 @@ export function createAetherwildsArrival(seed) {
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
-    nearbyLandmark: pose => workplaces?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??
+    undergroundResidentCount: () => undergroundCatalog?.residentCount() ?? 0,
+    nearbyLandmark: pose => workplaces?.nameAt(pose) ?? undergroundCatalog?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??
       regionalTrials?.nameAt(pose) ?? sporeTrial?.nameAt(pose) ??
       rootMaze?.nameAt(pose) ?? reliquary?.entranceName(pose) ?? null,
     observeTrial: (pose, eye, facing, resident, records) =>

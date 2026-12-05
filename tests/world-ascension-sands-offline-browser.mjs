@@ -129,6 +129,13 @@ const civicBuildingCases = [
       { name: 'Spore library', start: [-2108, 28, -1048], z: -1040.8 },
     ],
   },
+  {
+    flag: '--aetherwilds-underground-catalog', fixture: 'aetherwilds-aerial-catalog-browser.json',
+    sites: [
+      { name: 'Wind crypt', start: [-1397, -50, -2264], walk: [0, 'z', 1, -2258.1] },
+      { name: 'Root cistern', start: [-949, -64, -484], walk: [-Math.PI / 2, 'x', -1, -955.9] },
+    ],
+  },
 ];
 const civicBuildingCase = civicBuildingCases.find(scenario => process.argv.includes(scenario.flag));
 const wildlifeHabitatCases = [
@@ -1065,10 +1072,10 @@ try {
     await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     const buildings = [];
-    for (const { name, start, z } of sites) {
+    for (const { name, start, z, walk } of sites) {
       startPhase('walk from the supported approach into ' + name);
       await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
-      const arrived = await walkAetherwilds(0, 'z', 1, z);
+      const arrived = await walkAetherwilds(...(walk ?? [0, 'z', 1, z]));
       await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, name);
       assert.ok(arrived.pose.onGround && arrived.error === 0 && arrived.vertices > 0 && arrived.owners.owners <= 12);
       buildings.push({ name, ...arrived });
