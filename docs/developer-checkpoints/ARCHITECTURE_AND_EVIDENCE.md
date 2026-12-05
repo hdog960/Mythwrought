@@ -8,7 +8,7 @@
 | Floating Fix | `src/veilreach/native-volume-mounted.mjs` owns the native rendering bank and its recovery. The limits remain 884,736 GPU bytes, 36,864 triangle vertices and 2,097,152 peak staging CPU bytes for this bank. The full local browser course passed close flight and context recovery. Physical iPhone frame times, feel and creator acceptance are open. |
 | UNI and Aetherwilds | The original UNI sources retain the transaction, actor, save and receipt owners. Use the exact evidence revisions named in the continuation register. Aetherwilds clipping is qualified in the isolated replay. Gameplay still requires material admission, canonical writer integration and an authenticated gateway in reachable actual terrain. |
 | Civilization and Builder | The existing Builder catalog owns canonical geometry, version lookup and placement contracts. The CIV surface shortlist reads current terrain below the ordinary surface ceiling. Its read-only stage cannot allocate materials, admit buildings, or write actor or settlement state. Use actual owner receipts and canonical services to turn a candidate site into playable content. |
-| PWA and release | `sw-m5.js`, `src/app-update.mjs` and the generated cache manifest pin the exact offline package. `node scripts/ci/build-stage-cache-manifest.mjs --check` validates it. Physical iPhone qualification and production authorization remain independent gates. The development owner tool updates the development branch only. |
+| PWA and release | `sw-m5.js`, `src/app-update.mjs` and the generated cache manifest pin the exact offline package. `node scripts/ci/build-stage-cache-manifest.mjs --check` validates it. Linux WebKit 26.5 verified the v263 same-install upgrade and reopened the existing Veilreach save with the HTTP origin disconnected. Physical iPhone qualification and production authorization remain open. [WebKit evidence](evidence/2026-12-04/v263-installed-production-upgrade-webkit.json) |
 
 ## Decisions carried forward
 
@@ -24,6 +24,7 @@
 - [R57 shading comparison report](evidence/2026-12-03/r57-comparison.json) · [Original art](evidence/2026-12-03/r57-prior-art.png) · [Corrected art](evidence/2026-12-03/r57-corrected-art.png)
 - [R61 underside](evidence/2026-12-03/02b-mounted-underside-detail.png) · [Graphics recovery](evidence/2026-12-03/05-mounted-context-native.png)
 - [World Ascension integrated change and recovery](evidence/2026-12-03/wa-floating-composition-home-screen-retry.log) · [Mirrorfrost installed mining and save](evidence/2026-12-03/wa-mirrorfrost-home-screen.log)
+- [v263 installed upgrade in WebKit](evidence/2026-12-04/v263-installed-production-upgrade-webkit.json) using `VEILREACH_PREVIOUS_ROOT` at exact main `9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f` and `node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit` with Playwright WebKit installed.
 - [Original regional atlas qualification](evidence/2026-12-03/atlas-veilreach-v2-v10-installed.json)
 - [Aetherwilds S109 exact pixel replay](evidence/2026-12-03/uni-s109-scanline-plane.log) · [Gateway physical clearance survey](evidence/2026-12-03/aetherwilds-gateway-clearance.json)
 - [Builder and CIV intake](../civilization/BUILDER_INTAKE_EVIDENCE.json) · [Continuity rehearsal](evidence/2026-12-03/cross-codex-continuity-native.log)

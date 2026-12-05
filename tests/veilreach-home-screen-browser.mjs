@@ -7,12 +7,14 @@ import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR} from '../src/environment-ground.mjs';
 
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium,webkit}=createRequire(import.meta.url)('playwright');
 
 assert.ok(process.env.VEILREACH_PREVIOUS_ROOT,'Exact previous app checkout is required');
 const prior=resolve(process.env.VEILREACH_PREVIOUS_ROOT);
 const candidate=process.cwd();
 const upgradeOnly=process.argv.includes('--upgrade-only');
+const webkitUpgrade=process.argv.includes('--webkit');
+assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
@@ -24,8 +26,10 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
   '.svg':'image/svg+xml','.png':'image/png'};
 const scope='/Mythwrought/';
 let source=prior,withholdRenderer=false,withheldRequests=0;
+let originDisconnected=false;
 const retryRequests={ worker:0, assets:0, missing:[] };
 const server=createServer(async(req,res)=>{
+  if(originDisconnected)return req.socket.destroy();
   let retriedAsset=null;
   try{
     const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
@@ -51,7 +55,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
+const browser=webkitUpgrade?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const context=await browser.newContext({viewport:{width:956,height:440},isMobile:true,hasTouch:true});
 const page=await context.newPage(),errors=[];
@@ -60,6 +64,17 @@ page.on('dialog',dialog=>dialog.accept());
 const state=()=>page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
 const settle=()=>page.waitForFunction(()=>
   Number(document.querySelector('#scene')?.dataset.loadedChunks)>=18,undefined,{timeout:120000});
+async function setOffline(value){
+  if(webkitUpgrade){
+    // WPE automation's offline setting blocks service-worker navigations.
+    // Disconnect the HTTP origin so WebKit still dispatches the fetch event.
+    originDisconnected=value;
+    if(value)assert.equal(await page.evaluate(async()=>{
+      try{await fetch('/offline-origin-probe',{cache:'no-store'});return false;}
+      catch{return true;}
+    }),true);
+  }else await context.setOffline(value);
+}
 const reload=async()=>{
   const response=await page.reload({waitUntil:'domcontentloaded'});
   assert.ok(response.fromServiceWorker());
@@ -125,7 +140,7 @@ try{
   assert.ok(withheldRequests>0,'the incomplete renderer package was requested');
   assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
-  await context.setOffline(true);
+  await setOffline(true);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
   assert.deepEqual(await oldSave(),saved);
@@ -133,7 +148,7 @@ try{
 
   // An ordinary online reopen checks for the complete package on this install.
   withholdRenderer=false;
-  await context.setOffline(false);
+  await setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
   // Request the existing registration's online check after the deliberate
   // failure. Chromium may suppress a second implicit check after the reload.
@@ -173,7 +188,7 @@ try{
   }
   assert.equal(verified,entries.length,JSON.stringify(retryRequests));
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
-  await context.setOffline(true);
+  await setOffline(true);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   assert.deepEqual(await oldSave(),saved);
@@ -182,7 +197,7 @@ try{
 
   assert.deepEqual(errors,[]);
   if(upgradeOnly){
-    console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,chromium:browser.version(),
+    console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:browser.version(),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
       incompleteCandidateRefused:true,previousColdOfflineBoot:true,updatedColdOfflineBoot:true,
       historicalBytesPreserved:true}));
