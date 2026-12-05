@@ -305,6 +305,9 @@ const placementIdentities = Boolean(frostpine) || process.argv.includes('--place
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
 assert.ok(!saffroncupPublican || surveyedNaturalDesertCity && placementIdentities,
   'The Saffroncup publican requires a typed desert city placement.');
+const saffroncupGuard = process.argv.includes('--saffroncup-guard');
+assert.ok(!saffroncupGuard || surveyedNaturalDesertCity && placementIdentities && !saffroncupPublican,
+  'The focused Saffroncup patrol requires the typed desert city and street.');
 assert.ok(!surveyedProtectedOasis || placementIdentities, 'The protected oasis requires typed placement identities.');
 assert.ok(!signedSnowOwnerEdits || westernSnowStreets && !signedSnowStable && placementIdentities,
   'Signed Snow owner edits require the full typed western district.');
@@ -3583,7 +3586,7 @@ try {
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrances = signedSnowOwnerEdits ? [] : focusedSnowProposals.length ?
+    const entrances = signedSnowOwnerEdits || saffroncupGuard ? [] : focusedSnowProposals.length ?
       focusedSnowProposals.map(({ evidence }) => evidence.stockEntrance) : focusedSnowBuilding ? [focusedSnowBuilding.stockEntrance] :
       [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
@@ -3644,7 +3647,7 @@ try {
       return fixture?.asset === 'pack4:064' && fixture.supports.some(at => at.every((value, axis) => value === backing[axis])) &&
         game.block(...backing) === wood;
     }, { ...evidence.fixtures, wood: BLOCK.WOOD }));
-    const step = focusedSnowBuilding || saffroncupPublican ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
+    const step = focusedSnowBuilding || saffroncupPublican || saffroncupGuard ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
       stockCityWalkTimeout);
     const streetChecks = signedSnowOwnerEdits ? [] : focalSnowStreets.length ? focalSnowStreets :
       focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
@@ -3659,7 +3662,7 @@ try {
     assert.equal(stage.road.length, surveyedEvidence.native.paved.pavingCells);
     assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
       stage.road.map(({ at }) => at)));
-    let reopened, wardProof, workplaceProof, ownerEdits;
+    let reopened, wardProof, workplaceProof, guardProof, ownerEdits;
     if (northernWard && !signedSnowStreetProof) {
       const readWard = async page => {
         await page.evaluate(({ at, healer }) => {
@@ -3698,6 +3701,32 @@ try {
       assert.equal(shift.saved.placementRevision, workplaceReceipt.revision);
       assert.equal(shift.saved.registrationRevision, 1);
       workplaceProof = { serving, saved: shift.saved, restored: shift.restored };
+    } else if (saffroncupGuard) {
+      const { course, digest, owners } = JSON.parse(await readFile(resolve(root,
+        'docs/developer-checkpoints/evidence/2026-12-04/v335-saffroncup-street-guard-native.json'), 'utf8'));
+      assert.equal(digest, surveyedEvidence.native.paved.stageSha256);
+      const point = course.at(-3), station = course.at(-1);
+      const view = page => page.evaluate(({ point, station }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(Math.floor(point[0]), Math.ceil(point[1]), Math.floor(point[2]));
+        game.aimAtStagedPoint(station[0], station[1] + 1, station[2]);
+      }, { point, station });
+      await view(active);
+      const serving = await active.waitForFunction(() => {
+        const game = window.__mythwroughtTest, guard = game.cityGuard?.();
+        if (guard?.intent !== 'watch-east' || !guard.actor?.grounded) return null;
+        const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(guard.actor.id);
+        return tracked && drawn ? { guard, glError, contextLost } : null;
+      }, undefined, { timeout: 110000 }).then(handle => handle.jsonValue());
+      assert.equal(serving.guard.id, 'citizen:saffroncup-street:42:guard');
+      assert.equal(serving.guard.placementRevision, surveyedRoadReceipt.revision);
+      assert.ok(serving.guard.actor.position.every((value, axis) => Math.abs(value - station[axis]) < .13));
+      assert.equal(serving.glError, 0);
+      assert.equal(serving.contextLost, false);
+      const shift = await reopenCitizenShift(active, 'cityGuard', 'watch-east', view);
+      reopened = shift.reopened;
+      assert.equal(shift.saved.registrationRevision, 1);
+      guardProof = { serving, saved: shift.saved, restored: shift.restored, owners };
     } else {
       if (signedSnowOwnerEdits) {
         ownerEdits = await mineSignedSnowOwners(active);
@@ -3744,10 +3773,11 @@ try {
           ...(signedSnowOwnerEdits || signedSnowProposals.length ? {} : signedSnowStable ? { openStablePortalCrossed: true } :
             signedSnowBarn ? { openBarnPortalCrossed: true } :
             signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :
-          { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
+          entrances.length ? { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId } : {}),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
       ...(saffroncupPublican ? { publican: workplaceProof, discoveredInstitutions: discovered } : {}),
+      ...(guardProof ? { streetGuard: guardProof } : {}),
       ...(ownerEdits ? { stockPlayerEdits: { table: ownerEdits.table, cobble: ownerEdits.cobble,
         remainingCobble: ownerEdits.remainingCobble.length, nativeSaveSha256: expectedSave } } : {}),
       ...(signedSnowProposals.length ? { originalPlacements: signedSnowPlots.length - signedSnowProposals.length,

@@ -270,6 +270,13 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, workday).catch(() => null);
           if (publican) citizens.push(publican);
         }
+        const { openSaffroncupStreetGuard, saffroncupStreetReceipt } = await import('./city-street-guard.mjs');
+        const street = await readCommittedReceipt(databaseFactory, slot, generator, saffroncupStreetReceipt);
+        if (street?.ok && street.replayed && saves.isCurrent()) {
+          const guard = await openSaffroncupStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: street.receipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);
+          if (guard) citizens.push(guard);
+        }
       }
       if ((slot === -743 || slot === 19777) && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && saves.isCurrent()) {
         const { readAvalancheHospitalWorkday, openAvalancheHospitalHealer,
