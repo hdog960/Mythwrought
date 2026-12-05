@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { open, readFile } from 'node:fs/promises';
+import { open, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
@@ -12,10 +12,13 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openTownService } from './town-service-survey.mjs';
 import { replaySurveyedSettlement } from './village-plot-replay.mjs';
 
-const [builder, geometry, option, ...extra] = process.argv.slice(2);
-const writeLease = option === '--lease';
-assert.ok(builder && geometry && (!option || writeLease) && !extra.length,
-  'Pass pinned Builder and the continued city bounded geometry directory, optionally with --lease.');
+const [builder, geometry, ...flags] = process.argv.slice(2);
+const writeLease = flags.includes('--lease');
+const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
+const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
+assert.ok(builder && geometry && (!sheetFlag || sheetPath) && new Set(flags).size === flags.length &&
+  flags.every(flag => flag === '--lease' || flag === sheetFlag),
+  'Pass pinned Builder and the continued city bounded geometry directory, optionally with --lease or --candidate-sheet=PATH.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -160,6 +163,14 @@ if (leasePorts) {
 }
 assert.deepEqual(world.save(), before);
 
+let candidateSheet;
+if (sheetPath) {
+  const bytes = Buffer.from(JSON.stringify({ schema: 'mythwrought.city-catalog-technical-candidates.v1',
+    builderHead, scope: native.scope, placementSha256: native.placementSha256,
+    pavedStageSha256: native.native.paved.stageSha256, selection: native.selection, candidates: technicalCandidates }) + '\n');
+  await writeFile(sheetPath, bytes, { flag: 'wx' });
+  candidateSheet = { bytes: bytes.length, sha256: hash(bytes), candidates: technicalCandidates.length };
+}
 console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidates: technicalCandidates.length,
   reviewedVersions: technicalCandidates.map(({ canonicalId, sourceVersion, placement, receipts }) => ({
     canonicalId, sourceVersion, testedTurns: placement.orientations[0], receipts,
@@ -168,4 +179,5 @@ console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidat
   exactReadOnlyPlannerPlacements: ordered.length, bidirectionalLinks: survey.links.length,
   geometryReadsBeforeExplicitRequest: 0, geometryReadsAfterExplicitRequest: 1, isolatedTestReceipt: true,
   ...(leaseProof ? { leaseProof } : {}),
+  ...(candidateSheet ? { candidateSheet } : {}),
   productionAdmitted: false }, null, 2));
