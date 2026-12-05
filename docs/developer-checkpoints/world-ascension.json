@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a88395eb912f617ee04a3c5e1c5bb5edbfb346e5",
+  "head": "bc357c903ade8167e9f06f4d2e3e94d6304027c2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV3 and CIV16 protected survey source reads",
+  "phase": "CIV3 through CIV5 resumable original placement survey",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The existing plot planner now keeps at most 8,192 exact clearance intervals per candidate search and discards cached bearing and clearance on any observed source edit. The seed-180 natural survey took 7,859 ms compared with 17,960 ms in a same-host sequential Node 24.22.3 trial, with identical results. The full native lease and both building and road snapshots reproduce exactly. The focused obstruction regression and four existing plot and route tests pass. No served runtime dependency changed.",
-  "blocker": "Pinned production Builder catalog admissions are still zero. Linux timing is developer evidence. The full planning call must yield during ordinary gameplay. Creator release approval and physical iPhone qualification remain open.",
-  "remaining": "Make natural planning interruptible before ordinary-world integration. Continue real source approvals, regional population and placement coverage, physical device qualification, and the remaining original Alpha gates.",
-  "next": "Make the native plot search and natural settlement survey resumable in bounded work slices, retaining one shared algorithm, exact stage bytes and stale-world refusal across a yield.",
+  "done": "The exact settlement survey now supports bounded plot-attempt batches and yields before each native route evaluation. The original synchronous entry and asynchronous host scheduler use the same search and native placement owner. The seed-180 natural witness yields 2,473 times and reproduces both stages byte for byte. A reverted edit across the first yield interrupts planning before any writes. The five focused plot and route regressions pass. No served runtime dependency changed.",
+  "blocker": "Original production settlement approvals remain zero. A full native route check stays synchronous. Physical iPhone performance and creator release approval remain open.",
+  "remaining": "Prove the same natural planner with the exact original desert village catalog sources and honor oasis access. Continue production source admission, biome coverage, ordinary-world integration and earlier Alpha gates.",
+  "next": "Reuse the pinned seed-42 six-building oasis sources in the same pose-free village survey. Retain the 49 original water source cells and physically qualify the route from the generated settlement to natural shore.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-plot-surface-kind.test.mjs tests/civ-village-connection.test.mjs; five pass",
-    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --native-stage=PATH --leased-write --paved-road",
-    "Exact stage bundle SHA-256 10d3c35613addf9cfdec01812293f42e4d84b6c5c7280463224cfc112613291b",
-    "Sequential Linux Node timing against checkpoint 450; same complete survey results"
+    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road",
+    "Exact original stage bundle cmp",
+    "node --test tests/civ-plot-surface-kind.test.mjs tests/civ-village-connection.test.mjs; 5 pass"
   ],
   "files": [
+    "src/civilization/settlement-survey.mjs",
     "src/civilization/village-plot.mjs",
-    "tests/civ-plot-surface-kind.test.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "tools/civilization/audit-settlement-survey.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-district-batched-search.json"
   ],
   "recovery": [
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "The unchanged exact v294 stage and Chromium evidence from checkpoint 450 remain the natural layout fixture"
+    "Temperate baseline from checkpoint 450; six-building stage and five-road stage verified byte for byte"
   ]
 }
