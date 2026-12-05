@@ -81,5 +81,5 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
       { settlement: classification, version: candidate.sourceVersion, origin, turns }, terrain);
   }
 
-  return Object.freeze({ ok: true, count, preferredSize, candidates, plan });
+  return Object.freeze({ ok: true, count, minimum: policy.min, preferredSize, candidates, plan });
 }

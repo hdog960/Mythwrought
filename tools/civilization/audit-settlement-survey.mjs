@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+
+const [builder, completedFixture] = process.argv.slice(2);
+assert.ok(builder && completedFixture, 'Pass pinned Builder and the shared six-building stage');
+const parse = async path => JSON.parse(await readFile(path, 'utf8'));
+const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
+  await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
+    '../../docs/developer-checkpoints/evidence/2026-12-04/v292-shared-second-residence-native.json', import.meta.url)),
+  import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs')))]);
+assert.equal(createHash('sha256').update(record).digest('hex'), sourceProof.replay.stage.sha256);
+const scope = villagePlacementStageScope(record);
+const { stage } = openVillagePlacementStage(record, scope);
+const { seed, generator } = scope;
+const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const before = { base: world.save(), pack2: world.pack2Snapshot() };
+const options = { getWorld: () => world, regionX: 4, regionZ: -2, isGeographicallyEligible: () => true };
+const gate = surveySettlement({ ...options, catalog: inherited });
+assert.equal(gate.state, 'insufficient-eligible-buildings');
+assert.equal(gate.eligible, 0);
+assert.equal(gate.site.id, scope.site);
+
+// Reuse exact pinned geometry contracts and proven local poses in a
+// disposable offers fixture. Catalog production approval remains separate.
+const known = new Map(stage.plots.map(plot => [plot.canonicalId, plot]));
+const offered = [];
+for (const plot of stage.plots) {
+  const { entry, fixture } = await inherited.inspectPlacementSource(plot.canonicalId, plot.sourceVersion);
+  assert.equal(fixture.qualification, 'provisional');
+  offered.push({ ...entry, settlements: ['village'], placement: createPlacementContract(fixture.placement) });
+}
+const entries = new Map(offered.map(entry => [entry.canonicalId, entry]));
+const fixtureCatalog = {
+  get: id => entries.get(id),
+  query: ({ biome }) => offered.filter(entry => entry.biome === biome),
+  planPlacement(id, request, terrain) {
+    const entry = entries.get(id);
+    assert.equal(request.version, entry.sourceVersion);
+    assert.equal(request.settlement, 'village');
+    return planBuildingPlacement(entry.placement, { origin: request.origin, turns: request.turns }, terrain);
+  },
+};
+const plotOptions = entry => {
+  const original = known.get(entry.canonicalId);
+  const [w, , d] = entry.placement.dimensions;
+  const [x, y, z] = original.origin;
+  const [width, depth] = original.turns % 2 ? [d, w] : [w, d];
+  return {
+    centers: [[x + Math.floor(width / 2), y, z + Math.floor(depth / 2)]], radius: 2, stride: 2,
+    tradeApproach: entry.category !== 'house', supportApproach: entry.canonicalId === sourceProof.canonicalId,
+    acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
+  };
+};
+const result = surveySettlement({ ...options, catalog: fixtureCatalog, plotOptions });
+assert.equal(result.ok, true, JSON.stringify(result));
+assert.equal(result.site.id, scope.site);
+assert.equal(result.plots.length, 6);
+assert.equal(result.links.length, 5);
+assert.ok(result.isCurrent());
+assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
+
+const marker = [450, 256, 450];
+assert.equal(world.get(...marker), BLOCK.AIR);
+assert.ok(world.set(...marker, BLOCK.STONE));
+assert.ok(world.set(...marker, BLOCK.AIR));
+assert.equal(result.isCurrent(), false);
+assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
+console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
+  plotted: result.plots.map(({ candidate }) => ({ id: candidate.plan.canonicalId,
+    version: candidate.plan.sourceVersion, origin: candidate.plan.origin, turns: candidate.plan.turns })),
+  linkLengths: result.links.map(link => link.length), originalSnapshotPreserved: true,
+  revertedTerrainEditInvalidatedSurvey: true, written: false }, null, 2));
