@@ -1139,7 +1139,7 @@ try {
         const approach = [535, -121, 107], target = [535, -120, 109], nextDoor = [535, -120, 139];
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [535, -121, 94]);
         await waitForRevision(1);
-        poses.push(await walkTo(approach));
+        poses.push(await walkTo([535, -121, 106]));
         const gateCells = [];
         for (let x = 534; x <= 536; x++)
           for (let y = -121; y <= -118; y++) gateCells.push([x, y, 109]);
@@ -1150,8 +1150,16 @@ try {
         await page.waitForFunction(cell =>
           document.querySelector('#scene').dataset.targetBlock === cell,
         target.join(','), { timeout: 25000 });
+        const prior = await readBytes();
+        const openDoor = page.getByRole('button', { name: 'Open concealed stone door', exact: true });
+        await openDoor.waitFor({ state: 'hidden', timeout: 25000 });
+        await page.getByRole('button', { name: 'Place selected block', exact: true }).tap();
+        await page.getByText('Forgotten Depths source stone preserved', { exact: true }).waitFor();
+        assert.equal(await readBytes(), prior);
+        poses.push(await walkTo(approach));
+        await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), target);
         const meshBefore = await page.evaluate(() => window.__mythwroughtTest.snapshot().editMeshBatches);
-        await page.getByRole('button', { name: 'Open concealed stone door', exact: true }).tap({ timeout: 25000 });
+        await openDoor.tap({ timeout: 25000 });
         await waitForRevision(2);
         assert.deepEqual(new Set(await readGateCells()), new Set([0]));
         assert.equal(await readCell(nextDoor), 3);
@@ -1160,12 +1168,18 @@ try {
         const secret = [535, -121, 124];
         poses.push(await walkTo(secret));
         await waitForRevision(3);
-        const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state);
+        const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state).dungeon;
         assert.deepEqual(dungeon.openDoors, ['e24']);
         assert.ok(dungeon.discovered.includes('r0.21'));
         assert.deepEqual(dungeon.claimedRewards, []);
         const door = JSON.parse(record.receipts[1].outcome);
-        assert.deepEqual(door, { kind: 'dungeon-concealed-door-opened', gateId: 'e24', layoutDigest: source.graph });
+        assert.equal(door.kind, 'dungeon-concealed-door-revealed');
+        assert.equal(door.receipt.receiptId, 'gi2:2');
+        assert.equal(door.receipt.edgeId, 'e24');
+        assert.equal(door.receipt.scope.at(-1), source.graph);
+        assert.equal(door.receipt.settledRevision, source.graph);
+        assert.deepEqual(new Set(door.receipt.remove.map(String)), new Set(gateCells.map(String)));
+        assert.deepEqual(JSON.parse(record.state).secretReceipts, [door.receipt]);
         assert.equal(record.receipts[1].claim, source.id + '/' + source.graph + '/gate/e24');
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
@@ -1183,7 +1197,7 @@ try {
         assert.deepEqual(errors, []);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, door, gateCells, nextDoor,
-          dungeon, meshBefore, meshAfter, glError, revision: record.revision, unchangedAfterOfflineReentry: true,
+          dungeon, outsideAnchorDenied: true, meshBefore, meshAfter, glError, revision: record.revision, unchangedAfterOfflineReentry: true,
           unchangedWorld: true }, null, 2));
       } else if (forgottenPassages) {
         startPhase('accept Forgotten Passages through the installed Adventure Journal');

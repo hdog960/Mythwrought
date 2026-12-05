@@ -2675,10 +2675,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
-      const gate=discovery?readDungeonGate():null;
-      if(gate){
-        void discovery.openConcealedGate(gate).then(opened=>{
-          if(dungeonDiscovery===discovery)message(opened?'Concealed stone door opened':'Concealed door was not opened');
+      const secret=discovery?.secretInteraction();
+      if(secret){
+        void discovery.revealConcealedGate(secret).then(opened=>{
+          if(dungeonDiscovery===discovery)message(opened?'Concealed stone door opened':secret.locked?
+            'Solve the room’s puzzle to reveal this passage':'Concealed door was not opened');
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
@@ -3473,8 +3474,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.targetBlock=focusKey;
       canvas.dataset.targetPlace=placeKey;
       canvas.dataset.canPlace=String(Boolean(placeKey));
-      const dungeonGate=dungeonDiscovery&&!g2Active()&&!nativeDimension&&player.onGround&&focused?.distance<=3&&
-        world.forgottenDepthsLayout?.gateAt(focused.hit);
+      const dungeonGate=dungeonDiscovery?.secretInteraction();
       const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
       const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
       const clue=puzzle?.clue?puzzle.clue.title+' · '+puzzle.clue.clue:'';
@@ -3482,7 +3482,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         puzzleCluePrompt=clue;
         if(clue)message(clue);
       }
-      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?.kind==='concealed-door'?'door':'');
+      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':'');
       if(dungeonGatePrompt!==gatePrompt){
         dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
@@ -3495,7 +3495,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
         (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
         gatePrompt==='puzzle'?(clue||'DUNGEON PUZZLE')+'\nUSE STATION':
-        gatePrompt==='door'?'CONCEALED STONE DOOR\nOPEN':sceneryHit
+        gatePrompt==='door'?(dungeonGate.locked?'CONCEALED STONE DOOR\nPUZZLE REQUIRED':'CONCEALED STONE DOOR\nOPEN'):sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
