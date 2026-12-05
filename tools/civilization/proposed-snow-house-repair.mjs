@@ -12,6 +12,11 @@ const sourceRepairs = {
     version: 'fc2b238f418dcd691e64a1a70dc17f19defb0b7a3f8337f3f26380de38b0ed48',
     roofCells: 460, shelfAt: [11, 1, 14], oldMountAt: [11, 1, 4], mountAt: [10, 1, 3], backingAt: [9, 1, 3], orientation: 'east',
   },
+  'r1:house:snow:medium:005': {
+    sourceVersion: '3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7',
+    version: '128cbfedc6061bbebd2e14768790e6de1a26f1b07552c4f97cb40954326432ed',
+    roofCells: 528, shelfAt: [5, 1, 16], oldMountAt: [5, 1, 5], mountAt: [2, 1, 5], backingAt: [1, 1, 5], orientation: 'east',
+  },
 };
 const hash = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
 

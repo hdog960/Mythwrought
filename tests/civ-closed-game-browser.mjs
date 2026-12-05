@@ -31,6 +31,11 @@ const frostpinePath = process.argv.find(arg => arg.startsWith('--frostpine='))?.
 const frostpine = frostpinePath ? { placement: await readFile(frostpinePath, 'utf8') } : null;
 const frostpineEvidence = frostpine ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v328-frostpine-native-repair.json'), 'utf8')) : null;
+const winterglassPath = process.argv.find(arg => arg.startsWith('--winterglass='))?.slice('--winterglass='.length);
+assert.ok(!winterglassPath || frostpine, 'Winterglass requires the authenticated Frostpine predecessor');
+const winterglass = winterglassPath ? JSON.parse(await readFile(winterglassPath, 'utf8')) : null;
+const winterglassEvidence = winterglass ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v328-winterglass-linked-native.json'), 'utf8')) : null;
 const duneflutePath = process.argv.find(arg => arg.startsWith('--duneflute-town='))?.slice('--duneflute-town='.length);
 const dunefluteTown = duneflutePath ? JSON.parse(await readFile(duneflutePath, 'utf8')) : null;
 const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root,
@@ -1578,6 +1583,19 @@ try {
     }
     assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
   };
+  let winterglassReceipt;
+  const commitWinterglass = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+    { record: winterglass.extension.record, predecessors: [primaryReceipt.request] });
+  if (winterglass) {
+    assert.equal(winterglass.predecessor, record);
+    assert.equal(createHash('sha256').update(winterglass.extension.record).digest('hex'), winterglassEvidence.replay.stage.sha256);
+    assert.equal(winterglass.approach.length, winterglassEvidence.connection);
+    await recoverFollowing(winterglass.extension.record, primaryReceipt);
+    const committed = await commitWinterglass();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    winterglassReceipt = committed.receipt;
+    assert.equal(winterglassReceipt.revision, 2);
+  }
   let snowTavernReceipt;
   const commitSnowTavern = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
     { record: snowTavern.record, predecessors: [primaryReceipt.request] });
@@ -3707,7 +3725,7 @@ try {
   } else if (frostpine) {
     const { id, proposedVersion, origin, accepted, approachFill, replay, timberRoofCells, roofWitness, mount, shelfPlacement } = frostpineEvidence;
     assert.deepEqual(recordedPlacements, [{ canonicalId: id, sourceVersion: proposedVersion, origin, turns: 0 }]);
-    const { stage } = openVillagePlacementStage(record, identity);
+    const { stage } = openVillagePlacementStage(winterglass?.extension.record ?? record, identity);
     const supports = approachFill.flatMap(({ x, z, fromY, toYExclusive }) =>
       Array.from({ length: toYExclusive - fromY }, (_, offset) => [x, fromY + offset, z]));
     const witness = entranceWitness(accepted.entrances[0], replay.exteriorWalk.from);
@@ -3719,6 +3737,16 @@ try {
       [roofWitness, mount.at, mount.backing, ...supports]);
     const expected = [BLOCK.WOOD, mount.numericId, BLOCK.WOOD, ...supports.map(() => BLOCK.STONE)];
     assert.deepEqual(await readFixtures(active), expected);
+    if (winterglass) {
+      const { id, proposedVersion, origin, plan, replay, retained } = winterglassEvidence;
+      const reference = villagePlacementReceiptReference(identity, winterglassEvidence.replay.stage.sha256, 'extension', stage.extension);
+      assert.deepEqual(JSON.parse(winterglassReceipt.outcome), { reference, placements: [...recordedPlacements,
+        { canonicalId: id, sourceVersion: proposedVersion, origin, turns: 0 }] });
+      assert.deepEqual(stage.plots, JSON.parse(winterglassReceipt.outcome).placements);
+      await enterService(active, entranceWitness(plan.entrances[0], replay.buildings[0].exteriorWalk.from), undefined, { timeout: 45000 });
+      assert.deepEqual(await active.evaluate(({ mount, backing }) => [window.__mythwroughtTest.block(...mount),
+        window.__mythwroughtTest.block(...backing)], retained), [mount.numericId, BLOCK.WOOD]);
+    }
     await saveThroughMenu(active);
     await active.close();
     const reopened = await openApp();
@@ -3729,9 +3757,12 @@ try {
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await reopened.close();
     assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()), { ok: true, replayed: true, receipt: primaryReceipt });
+    if (winterglass) assert.deepEqual(await commitWinterglass(), { ok: true, replayed: true, receipt: winterglassReceipt });
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: recordedPlacements[0],
       stockEntrance: true, liveRoofAndMountVerified: true, timberRoofCells, shelfPlacement,
+      ...(winterglass ? { winterglass: stage.plots.at(-1), winterglassStockEntrance: true, connection: winterglassEvidence.connection,
+        winterglassReceiptRevision: winterglassReceipt.revision, exactExtensionReplay: true } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
