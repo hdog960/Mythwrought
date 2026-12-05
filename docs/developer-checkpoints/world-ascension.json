@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "389edcbae360c633970e94eea084c344248d03e1",
+  "head": "fd02d7d0690f481e0a2bbd5af44532a745a00ee9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Forgotten Passages native terminal quest settlement",
+  "phase": "Alpha 1.0 | Repeatable Forgotten Passages in the native preview",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v243 completes Forgotten Passages from the original Adventure Journal after five distinct native discoveries. The original Adventure engine confirms the exact ready action. The existing dungeon GI2 owner authenticates acceptance, room claims and the terminal receipt on read and commit. In signed v43 Chromium the player walked all five rooms, reentered previously recorded rooms without earning credit, completed the quest at revision 8, and recovered the exact terminal state and original dungeon bytes offline.",
-  "blocker": "This checkpoint supports the first completed attempt. Physical installed iPhone and creator release approval remain pending.",
-  "remaining": "Support the inherited repeatable definition with a separate receipt sequence and five further native rooms. Continue remaining Alpha content and exact release qualification.",
-  "next": "Add repeatable Forgotten Passages attempts using the original quest engine, a terminal prerequisite and a separate attempt claim. Preserve the first run and its dungeon bytes. Count only newly recorded rooms along the original native layout in the signed preview.",
+  "done": "Private v244 admits another attempt only after a terminal receipt and while at least five original rooms remain to be discovered. Each attempt replays its own original Adventure evidence under the same dungeon GI2 owner, and the journal labels the second attempt. Chromium preserved the whole first run and its eight receipts, walked five additional disjoint rooms with genuine native controls, completed the second run, and recovered both completed runs offline.",
+  "blocker": "The combined native world currently bypasses the existing legacy dungeon trap damage callback once canonical health attaches. Preserve the original trap exposure and settle through the single canonical health owner. Physical installed iPhone and creator production approval remain pending.",
+  "remaining": "Reconcile the original dungeon mechanical damage owner with the canonical v43 health authority that now runs in the same preview. Continue remaining inherited Alpha content and release gates.",
+  "next": "Bridge the original Forgotten Depths freezing vent into the same v43 canonical health owner. Use a genuine resident trap exposure and guarded settlement, retain one hit per cycle and prove exact damage and recovery offline.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium --alpha-preview-passages-complete exercised a genuine five-room route, duplicate denial, stock completion touch and exact cold replay",
+    "Chromium --alpha-preview-passages-repeat used real movement and two independently verified completions, preserved all first-attempt receipts and reopened both",
     "16 focused updater and atomic cache checks passed",
-    "Foundry strict deep scan of the exact committed dungeon discovery owner returned zero findings"
+    "Foundry strict deep scan of the exact committed dungeon quest and Adventure view owners returned zero findings"
   ],
   "files": [
     "src/age-of-integration/forgotten-depths-discovery.mjs",
+    "src/age-of-discovery/adventure-interface.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/signed-alpha-forgotten-passages-completion-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/signed-alpha-forgotten-passages-repeat-browser.json"
   ],
   "recovery": [
-    "Run the signed completion browser scenario against current HEAD and the existing original v43 world. Leave the prior scope keys and original definition intact."
+    "Run the signed Forgotten Passages repeat browser scenario. First-attempt scoped claim IDs and saved quest bytes retain their original contract."
   ]
 }
