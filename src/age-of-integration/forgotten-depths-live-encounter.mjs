@@ -2,7 +2,7 @@ import { bossArena } from '../forgotten-depths/bosses.mjs';
 import { boneArchitectProfile } from '../forgotten-depths/bone-architect.mjs';
 import { createDungeonEncounterAuthority } from '../forgotten-depths/encounter-authority.mjs';
 import { compileEncounters } from '../forgotten-depths/encounters.mjs';
-import { groundCreatureProfiles } from '../forgotten-depths/ground-creature-combat.mjs';
+import { dungeonCreatureProfile } from '../forgotten-depths/dungeon-creature-combat.mjs';
 import { spectralArcherProfile } from '../forgotten-depths/spectral-archer.mjs';
 import { vaultKeeperProfile } from '../forgotten-depths/vault-keeper.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -21,11 +21,14 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   const [archer] = findCandidates('r0.2', spectralArcherProfile);
   const [keeper] = findCandidates('r0.7', vaultKeeperProfile);
   const hall = findCandidates('r0.12', vaultKeeperProfile);
-  const workshop = groundCreatureProfiles.flatMap(profile => findCandidates('r0.5', profile));
+  const mixed = [
+    ['r0.4', ['cursed-scholar', 'rune-wraith']],
+    ['r0.5', ['ironbound-construct', 'crystal-corruptor', 'bone-construct']],
+  ].flatMap(([roomId, species]) => species.flatMap(id => findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
   const arena = bossArena(graph, geometry, furnishing, binding);
   const boss = arena.plan.type.id === boneArchitectProfile.id ? { actorId: arena.plan.actorId,
     encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: boneArchitectProfile } : null;
-  const candidates = [archer, keeper, ...hall, ...workshop, boss].filter(Boolean);
+  const candidates = [archer, keeper, ...hall, ...mixed, boss].filter(Boolean);
   const byRoom = new Map();
   for (const candidate of candidates) {
     if (!byRoom.has(candidate.roomId)) byRoom.set(candidate.roomId, []);

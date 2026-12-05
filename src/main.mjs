@@ -5668,7 +5668,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(!candidate||!mobSession?.admitDungeonEncounter)return null;
           const actor=mobSession.engine.get(candidate.actorId);
           return {id:candidate.actorId,encounterId:candidate.encounterId,
-            actor:actor?{position:actor.position,health:actor.health,state:actor.state,height:actor.species.body.height}:null,
+            actor:actor?{position:actor.position,health:actor.health,state:actor.state,height:actor.species.body.height,
+              grounded:actor.grounded,motionMode:actor.motionMode}:null,
             visible:mobSession.drawEntities().some(entity=>entity.id===candidate.actorId),
             ...(reference===true?{battle:mobSession.dungeonBossStatus()}:{}),
           };

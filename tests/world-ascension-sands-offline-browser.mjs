@@ -98,6 +98,7 @@ const forgottenDepthsKeeperLoot = process.argv.includes('--forgotten-depths-keep
 const forgottenDepthsKeeper = process.argv.includes('--forgotten-depths-keeper') || forgottenDepthsKeeperLoot;
 const forgottenDepthsKeeperHall = process.argv.includes('--forgotten-depths-keeper-hall');
 const forgottenDepthsWorkshop = process.argv.includes('--forgotten-depths-workshop');
+const forgottenDepthsHover = process.argv.includes('--forgotten-depths-hover');
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
 const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon');
 const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip') || forgottenDepthsWeapon;
@@ -107,7 +108,7 @@ const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-disco
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
-  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop ||
+  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover ||
   forgottenDepthsBoss || forgottenDepthsBossLoot;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
@@ -769,10 +770,11 @@ try {
   let preparedExpedition = null;
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat ||
-      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop) {
+      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper ||
+      forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover) {
     const roomId = forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' : forgottenDepthsKeeper ? 'r0.7' :
-      forgottenDepthsKeeperHall ? 'r0.12' : forgottenDepthsWorkshop ? 'r0.5' :
+      forgottenDepthsKeeperHall ? 'r0.12' : forgottenDepthsWorkshop ? 'r0.5' : forgottenDepthsHover ? 'r0.4' :
       forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' : forgottenDepthsArcDamage ? 'r2.5' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
@@ -782,7 +784,8 @@ try {
     }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat || forgottenDepthsBossLoot || forgottenDepthsKeeperLoot,
       qualifyDraw: forgottenDepthsRender });
     assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
-      forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop ? [] :
+      forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall ||
+      forgottenDepthsWorkshop || forgottenDepthsHover ? [] :
       forgottenDepthsWalkway || forgottenDepthsBoss || forgottenDepthsBossLoot ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
@@ -1218,6 +1221,45 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, admission, safe, exposed,
           warnings, hits, defeat, glError, terminalColdNoRespawn: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsHover) {
+        startPhase('admit the original Rune Wraith over air with the two Cursed Scholars');
+        const entry = [475,-121,64], origin = [475.5,-120,70.5];
+        const prefix = source.id + '/' + source.graph + '/encounter:r0.4:member:';
+        const readArchive = () => page.waitForFunction(prefix => {
+          const members = window.__mythwroughtTest.mobRoster().filter(actor => actor.id.startsWith(prefix));
+          return members.length === 3 ? members.sort((a,b) => a.id.localeCompare(b.id)) : null;
+        }, prefix, { timeout: 40000 }).then(handle => handle.jsonValue());
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);
+        const occupants = await readArchive();
+        assert.deepEqual(occupants.map(actor => actor.species), ['fd-species:cursed-scholar',
+          'fd-species:rune-wraith', 'fd-species:cursed-scholar']);
+        const before = await readBytes();
+        const hover = await page.waitForFunction(({ id, origin }) => {
+          const contact = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+          const actor = contact?.actor;
+          if (!contact?.visible || actor?.motionMode !== 'fly' || actor.grounded) return null;
+          const [x,y,z] = actor.position;
+          const travel = Math.hypot(x - origin[0], z - origin[2]);
+          const underfoot = window.__mythwroughtTest.block(Math.floor(x), Math.floor(y) - 1, Math.floor(z));
+          return Math.abs(y - origin[1]) < .01 && travel > .45 && underfoot === 0 ? { ...actor, travel, underfoot } : null;
+        }, { id: occupants[1].id, origin }, { timeout: 30000 }).then(handle => handle.jsonValue());
+        const warningVertices = await page.waitForFunction(() => {
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonEncounterVertices);
+          return vertices > 0 ? vertices : null;
+        }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
+        assert.equal(await readBytes(), before);
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);
+        assert.deepEqual((await readArchive()).map(actor => actor.id), occupants.map(actor => actor.id));
+        assert.equal(await readBytes(), before);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, occupants, origin,
+          hover, warningVertices, glError, exactColdRecovery: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsWorkshop) {
         startPhase('admit the three distinct original ground creatures in the workshop');
         const entry = [475,-121,154], exposed = [472,-121,153];

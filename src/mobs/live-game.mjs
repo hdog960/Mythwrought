@@ -22,7 +22,7 @@ import {bossArena} from '../forgotten-depths/bosses.mjs';
 import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
 import {compileEncounters} from '../forgotten-depths/encounters.mjs';
-import {dungeonHazardHits,groundCreatureHazard} from '../forgotten-depths/ground-creature-combat.mjs';
+import {dungeonCreatureHazard,dungeonHazardHits} from '../forgotten-depths/dungeon-creature-combat.mjs';
 import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
 import {vaultKeeperProfile,vaultStomp} from '../forgotten-depths/vault-keeper.mjs';
 
@@ -307,11 +307,15 @@ export function createLiveMobSession({
     dungeonSound={position:[...position],loudness:1,until:elapsed+.3};
     return true;
   }
-  const holdsEncounterPosition=mob=>mob.species.id===vaultKeeperProfile.id||mob.species.id==='fd-species:ironbound-construct';
+  function encounterMovement(mob){
+    if(mob.species.movement.capabilities.includes('fly'))return 'hover';
+    if(mob.species.id===vaultKeeperProfile.id||mob.species.id==='fd-species:ironbound-construct')return 'hold';
+    return null;
+  }
   function encounterHazard(mob,target){
     const observation={world,actor:mob,target,tick:Math.floor(elapsed*30),
       readRevision:()=>String(query.revision()),resident:queryResident};
-    return mob?.species.id===vaultKeeperProfile.id?vaultStomp(observation):groundCreatureHazard(observation);
+    return mob?.species.id===vaultKeeperProfile.id?vaultStomp(observation):dungeonCreatureHazard(observation);
   }
   function encounterStrike(mob,target){
     if(!queryResident(target.position)||!drawDungeon?.().some(actor=>actor.id===mob.id))return false;
@@ -361,7 +365,7 @@ export function createLiveMobSession({
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
-      ...(drawDungeon?{encounterStrike,holdsEncounterPosition}:{}),
+      ...(drawDungeon?{encounterStrike,encounterMovement}:{}),
       ...(bossBattle?{encounterExposure}:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),

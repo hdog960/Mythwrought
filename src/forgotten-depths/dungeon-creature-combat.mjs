@@ -8,6 +8,8 @@ const roles = [
   ['ironbound-construct', 'troll', 4.5],
   ['crystal-corruptor', 'skeleton', 4.9],
   ['bone-construct', 'troll', 1.86],
+  ['cursed-scholar', 'skeleton', 4.9],
+  ['rune-wraith', 'wraith', 2.85],
 ];
 const entries = roles.map(([id, baselineId, reach]) => {
   const source = FD_SPECIES.find(spec => spec.id === 'fd-species:' + id);
@@ -22,9 +24,9 @@ const entries = roles.map(([id, baselineId, reach]) => {
   return [profile.id, { profile, source }];
 });
 const bySpecies = new Map(entries);
-export const groundCreatureProfiles = Object.freeze(entries.map(([, entry]) => entry.profile));
+export const dungeonCreatureProfile = id => bySpecies.get(id)?.profile ?? null;
 
-export function groundCreatureHazard({ world, actor, target, tick, readRevision, resident }) {
+export function dungeonCreatureHazard({ world, actor, target, tick, readRevision, resident }) {
   const entry = bySpecies.get(actor?.species?.id);
   if (!entry || actor.encounter !== true || !resident(actor.position) || !resident(target) ||
       !Object.keys(entry.profile.combat).every(key => actor.species.combat[key] === entry.profile.combat[key])) return null;

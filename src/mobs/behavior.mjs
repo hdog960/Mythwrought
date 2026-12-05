@@ -484,8 +484,14 @@ export class BehaviorController {
       const tactic = Object.hasOwn(hostileTactics,mob.species.id) ? hostileTactics[mob.species.id] : null;
       const destination = mob.species.classification === 'hostile' ?
         this.#hostile(mob, memory, seen, context,tactic) : this.#passive(mob, memory, seen);
+      const encounterMode = mob.encounter === true ? context.encounterMovement?.(mob) : null;
+      if (encounterMode === 'hover') {
+        const [x,,z] = destination ?? mob.position;
+        return steerInVolume(this.#world, mob, [x,mob.origin[1],z], 'fly');
+      }
+      if (encounterMode === 'hold') return [0, 0];
       if (tactic) return this.#movesForHostile(mob,memory,seen,tactic,destination,peers);
-      if (!destination || mob.encounter === true && context.holdsEncounterPosition?.(mob)) return [0, 0];
+      if (!destination) return [0, 0];
       const heading = this.#navigator.steer(mob, destination);
       if (mob.species.classification === 'hostile' && ['pursue', 'investigate'].includes(memory.state) &&
           !heading.some(Boolean)) context.onBlocked?.(mob, seen);
