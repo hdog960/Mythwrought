@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6a77803c77741c3f44709720ddb47400426cd2d9",
+  "head": "4f264859e1381f16d0d018f0977dd568dbe0ba17",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,21 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Exact v43 Redwash workday and stock replenishment",
+  "phase": "Alpha 1.0 | Authentic lowest Underworld landing on the stock map",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The registered Redwash merchant walks the original v43 workday and restocks after one completed supply cycle. Two native purchases reduced stock from eight to four. The completed workday credits exactly two units on receipt seven without changing player inventory, wallet or merchant funds. Repeating or remotely submitting the supply action is refused. The exact inventory, receipt and six-building village reopen cold.",
+  "done": "The signed v43 world remembers the original lowest Underworld landing only after grounded arrival on the native stair. Seed 180's two-step final descent reached Y−177 with the real control. The stock map selects the saved marker and cold offline reopening preserves it and the exact original terrain. Two original native landing sites match v41. Seed 10301 has no original lowest landing and yields none.",
   "blocker": "Physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Carry forward the current candidate's original terrain and other inherited gameplay connections. The fixture economy terms and production catalog are still provisional.",
-  "next": "Mark the authentic lowest Underworld landing on the stock map only after grounded arrival in the signed v43 world, then verify offline reopening of the marker and exact terrain.",
+  "remaining": "Advance original town capacity and normal integration on current terrain. Broad CIV catalog admission and physical device gates remain open.",
+  "next": "Qualify a sixth original v43 temperate town building with a physically connected route and its own verified placement receipt.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed v43 Chromium --redwash-restock passed the actual workday, touch transactions, correct supply amount, duplicate and remote refusals and exact cold recovery"
+    "30 focused navigation and update tests passed. Exact v252 manifest has 757 staged sources; installed Chromium verified all 755 public digests and stock landing/map/cold save.",
+    "Foundry strict deep scans of the main, entrance, map and observation catalog passed with no findings at 4f264859."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-redwash-restock-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v43-lowest-landing-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v252-underworld-landing-browser.json",
+    "src/exploration-map.mjs"
   ],
   "recovery": [
-    "Run the exact v43 seed-42 bundle and six-building extension from checkpoint 359 with --redwash-restock. Private v251 shell is unchanged."
+    "Replay tests/world-ascension-sands-offline-browser.mjs --alpha-preview-underworld-landing with Chromium. Private build is 20261204-native-underworld-landing-rc1."
   ]
 }
