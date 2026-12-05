@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1b39b9db1314a24aadd664e080b681f62202caca",
+  "head": "58bf7039cdbdcf30491d1bc087c2964f7467a71c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 Duneflute and Clayarch paved connection",
+  "phase": "Alpha 1.0 original Duneflute staffed tavern",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original 105-position native route now carries 103 verified limestone cobbles in the Duneflute town. Both native directions pass after an exact interrupted journal repair. Chromium recovered the third strict road receipt, both earlier placements and both original entrances, then walked on the reopened cobbles with the stock controls. Historical v45 temperate street bytes reproduced. Runtime package remains v286.",
-  "blocker": "Candidate v286 serves the isolated development test path. Creator-approved production building admission and the physical iPhone gates remain open.",
-  "remaining": "Continue civic activity and expand authentic provisional sites toward ordinary settlement generation. Production and device acceptance remain open.",
-  "next": "Activate an authenticated Duneflute innkeeper from the existing typed cohort. Native replay already proved a twelve-position route from the authored taproom through its original open door to the exact Pack 5 ledger counter, both directions.",
+  "done": "The exact typed Duneflute cohort now registers the innkeeper under the original placement. The native save keeps the original Pack 5 ledger-service desk, and all twelve stations from the taproom to the counter walk both ways. Chromium drew the grounded innkeeper and cold-recovered the same shift, position and registration. The underlying Clayarch stage still compares byte for byte. Package v287 built. An independent natural Forest source, Larkhollow Lantern House, also passed full native replay.",
+  "blocker": "Current town and Forest receipts are isolated gameplay fixtures. Production building admission, creator acceptance and physical iPhone remain open.",
+  "remaining": "Extend provisional Enchanted Forest and Snow coverage, then continue ordinary settlement and full Alpha release gates.",
+  "next": "Publish the exact Larkhollow native stage in v45 Enchanted Forest on seed 180 at [-323,9,2655] in village region [-1,3]. Its native original material replay reached 404 walkable positions and eight paired doors. Verify the supported approach and exact source receipt in the closed game.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native 103-cobble road staging and interrupted base journal repair",
-    "All 105 positions forward and reverse after reopen",
-    "Chromium exact third receipt, original doors and normal movement",
-    "Previous temperate city street stage byte comparison",
-    "Unchanged v286 snapshot check and git diff --check"
+    "Native restored Pack 5 ledger desk and staff route in both directions",
+    "Chromium innkeeper render, verified standard save and exact cold shift",
+    "Byte-identical qualified Clayarch stage",
+    "16 atomic update tests and 764 v287 cache assets",
+    "git diff --check"
   ],
   "files": [
+    "src/civilization/duneflute-citizen.mjs",
+    "src/civilization/game-host-fixture.mjs",
     "tools/civilization/audit-duneflute-town.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "tools/civilization/audit-temperate-city-district.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-road-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-road-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v287-duneflute-innkeeper-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v287-duneflute-innkeeper-browser.json"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and documented seed-180 Duneflute stages",
-    "Production shortcut serves the approved Veilreach release"
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b and documented Duneflute stages",
+    "Approved production Home Screen release remains 20261129-veilreach-corrective-v2"
   ]
 }
