@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f0bf00d759ad9ac65a6db051e5b20370b1ea09c5",
+  "head": "f037460e8e1b03aa6232a0ee4503546ee00c0f60",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 Civilization door and save interaction",
+  "phase": "Alpha 1.0 Civilization finalized native save reconciliation",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Hillwood's verified typed receipt authorizes four authored Pack 2 door pairs. Stock Place checks clearance for both leaves and updates their mesh batch together. In Chromium, targeting the exterior lower leaf closed both, cold startup restored both closed leaves, and targeting the upper leaf reopened both. Terrain, unrelated construction and settlement history remained exact. Candidate package v282 is built.",
-  "blocker": "Physical iPhone qualification, creator release acceptance and ordinary generated settlement gates are open.",
-  "remaining": "Broader authenticated building-door placement and production acceptance remain open.",
-  "next": "Verify an exact retry after a completed placement witness is finalized and player edits have been saved. Recover the existing strict receipt without rewriting placement and refuse changed source poses.",
+  "done": "Exact staged placement requests now recover their strict historical receipt after finalization, with no witness reinstatement or terrain writes. Chromium retained a real closed Hillwood door edit and the exact receipt, refused a changed pose and a new claim, and confirmed an absent database stayed absent. The Foundry Persistence Guardian independently recovered the byte-identical disposable Hillwood schema-1 terrain from the backup after rejecting a truncated primary. Candidate v283 built.",
+  "blocker": "The production shortcut is still on the approved Veilreach release. Cold Chromium validation and the supplemental file recovery do not confer mobile or production approval.",
+  "remaining": "Ordinary settlement qualification, production catalog approval, physical iPhone and creator acceptance remain open.",
+  "next": "Use the original Sunshale temple stage in the twelve-building seed-19 town to register and exercise its attendant. The native controller has walked the 20-point source-local attendant chamber to court route in both directions.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused Chromium current Alpha city with original Hillwood stage and stock touch door cycle",
-    "All four authored door pairs match the native staged source and refuse missing mates or expired writer",
-    "16 update and atomic cache tests",
-    "762 v282 checked cache files",
+    "Focused Chromium v45 Hillwood door and finalized-receipt retry",
+    "Foundry disposable staged schema-1 terrain recovery with byte comparison",
+    "16 atomic update tests",
+    "762 v283 cache check",
     "git diff --check"
   ],
   "files": [
-    "src/main.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/civilization/hillwood-scholar.mjs",
+    "src/age-of-integration/gameplay-transactions.mjs",
+    "src/civilization/service-placement.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v282-hillwood-door-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v283-finalized-hillwood-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v283-foundry-hillwood-terrain-recovery.json"
   ],
   "recovery": [
-    "Use pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b to reproduce the native v45 City Hillwood stage described in docs/civilization/CONTINUATION.md",
-    "Production shortcut serves 20261129-veilreach-corrective-v2"
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and Foundry dabb244a580ad1bd19aa724534d73756734b8663",
+    "Current production remains 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
   ]
 }
