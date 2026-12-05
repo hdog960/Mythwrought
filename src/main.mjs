@@ -1483,14 +1483,16 @@ function start(nonblockStage=null,developmentHost=null){
       return destination;
     }
     function ensureMainLanding(){
-      const {x,y,z}=mainLanding();
-      const cx=chunkCoord(x),cz=chunkCoord(z),section=runtimeSectionForY(y);
-      const key=runtimeMeshKey(cx,cz,section);
-      if(!chunks.has(key)){
-        const vertices=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section);
-        const staged=uploadPack2Chunk(vertices,water,section);
-        chunks.set(key,{x:cx,z:cz,section,...staged});
-        pending.delete(key);
+      for(const {x,y,z} of [mainLanding(),pair.a]){
+        const cx=chunkCoord(x),cz=chunkCoord(z);
+        for(const section of new Set([y-1,y,y+1].map(runtimeSectionForY))){
+          const key=runtimeMeshKey(cx,cz,section);
+          if(chunks.has(key))continue;
+          const vertices=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section);
+          const staged=uploadPack2Chunk(vertices,water,section);
+          chunks.set(key,{x:cx,z:cz,section,...staged});
+          pending.delete(key);
+        }
       }
       if(!inspectCrossingRod(pair.a)?.safe)throw Error('The gateway return landing is unavailable');
     }

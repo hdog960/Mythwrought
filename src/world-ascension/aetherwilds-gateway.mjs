@@ -5,6 +5,7 @@ import { BLOCK, worldKey } from '../voxel.mjs';
 import { createAetherwildsGatewayMaterials } from './aetherwilds-gateway-materials.mjs';
 
 const sourcesBySeed = new Map([
+  [-743, { site: Object.freeze({ x: 143, y: -27, z: 128 }), occupied: 45, artifactEligible: true }],
   [180, { site: Object.freeze({ x: 141, y: -31, z: 128 }), occupied: 49, artifactEligible: false }],
   [19, { site: Object.freeze({ x: 122, y: -27, z: 146 }), occupied: 50, artifactEligible: true }],
 ]);
@@ -55,8 +56,8 @@ export function createAscensionAetherwildsGateway(world, readPrior, { includeRel
       local.set(worldKey(x, feet - 1, z), BLOCK.STONE);
     }
     placed = local;
-    // This profile admits only the seed and chamber with the complete native
-    // surface-route and scoped four-owner material witness.
+    // Each admitted seed and chamber has a native surface route and a
+    // scoped material witness.
     return { siteId, revision: 0, caveSourceId: 'living-underworld:initial-chamber',
       newGeneration: true, ownerApproved: true, caveReachable: true, unedited: true,
       reservationClear: true, supported: true, clearVolume: true };
