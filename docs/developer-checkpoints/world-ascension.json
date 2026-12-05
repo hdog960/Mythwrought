@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ea06e7460ca05602b0190c71bc04c3b06615458f",
+  "head": "2eee0a273646c7872b8dcda6098b5e826bb1a4ed",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV2 CIV3 native Enchanted Forest clearing census and exact plot shortlist",
+  "phase": "CIV15 generated town player destruction and historical placement replay",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Added a read-only whole-envelope census using the original v45 bearing and protected-cell owner. Rank four previously signed Enchanted Forest windows and two whole regions. The best region, seed -743 [3,-1], preserves its save across 589,824 sampled columns and all twelve original oriented envelopes. The best observed compact layout fits four exact originals using scarce civic sites first: the butcher, theater, and two houses. The exact four versions, poses and foundation refusals are published. The served game remains the v300 candidate.",
-  "blocker": "The best Woodland region still refuses two additional structures under original terrain, reservation and foundation rules. Raw clearing counts are a shortlist. The original catalog has zero production admissions and final release qualification remains open.",
-  "remaining": "Complete the six-building Enchanted Forest village with supported paths and native material replay. Continue other biomes and ordinary activation. Qualify production catalog admissions, device, and Alpha release gates.",
-  "next": "Preserve the four validated Woodland plot poses and exact evidence. Advance the independent CIV15 gate by exercising legitimate destructive edits after completing a generated settlement receipt and verifying stock save, restart, and idempotent placement recovery.",
+  "done": "Chromium opened the exact twelve-building, 1,006-cobble desert town through the canonical two receipts. The stock Mine control removed one original schema-1 stone wall block and one original Pack 2 cobble. The stock Save control committed both edits with no unrelated terrain or construction changes. After closing the writer, exact building and road retries recovered revision one and two without rewriting any native owner bytes. A cold restart kept both edits, the other 1,005 cobbles, all twelve typed building identities and the unrelated seed.",
+  "blocker": "Production admission and physical iPhone acceptance remain open. The Enchanted Forest best site remains at four of six required original plots under strict terrain and foundation gates.",
+  "remaining": "Extend the same qualified town through native residents and public institutions. Continue CIV ordinary activation and the independent Alpha gates, including physical iPhone and production catalog qualifications.",
+  "next": "Verify the original Cinnabar Split Yard Exchange work route and activate a grounded market worker through the existing workplace owner and authenticated generated town receipt.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --check tools/civilization/audit-settlement-clearings.mjs",
-    "Exact equality against the previous 103,041-column Larkhollow clearing and count inventory",
-    "Full seed -743 [3,-1] exact-envelope census verifies unchanged original native and Pack 2 saves",
-    "Pinned Builder v45 original four woodland plots with unchanged footprint, rotation and foundation contracts; six-building threshold still enforced"
+    "node --check tests/civ-closed-game-browser.mjs",
+    "Chromium 156 --surveyed-settlement=TOWN_STAGE --placement-identities --surveyed-destruction",
+    "Pinned natural block source was air before the original house. Existing terrain and Pack 2 snapshots lost only the targeted native edits.",
+    "Cold terrain, journals, backups, profile and construction bytes all exact after the historical retries"
   ],
   "files": [
-    "tools/civilization/audit-settlement-clearings.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v300-woodland-clearing-reconnaissance.json",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v300-town-destruction-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Full exact census CLI in CONTINUATION.md and native positions, source versions, and refusal counts in the archived report",
-    "Current closed paved town seed 19 v45 [3,4], stage sha 11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb, checkpoint 459"
+    "Original v45 seed-19 town stage 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc and its original two exact witnesses in checkpoint 459",
+    "Served runtime v300 20261204-settlement-survey-bearing-cache-rc1. Independent proof operates only on the disposable closed fixture"
   ]
 }
