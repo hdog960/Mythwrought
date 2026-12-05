@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "aeda84d2b4661ddfb5fbd086810c7763ffbcce97",
+  "head": "b751c0be743c6f60aa905ec9d5f45edbf2a7fae1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha preservation of Pack 3 structural supports",
+  "phase": "Alpha installed v315 upgrade and native third Snow building",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v315 refuses a portable Pack 3 restore or direct native Mine that would remove the backing block under an original Pack 4 chimney. Verified protection occurs before storage or mesh mutation. Restoring identical backing remains valid and removal works after the dependent is removed. The generated offline package retains 768 source-verified assets.",
-  "blocker": "During one v314 Linux WebKit fallback, the exact prior shell loaded but both historical save keys read null. This happened before candidate activation. The v309 rehearsal passed with the same production baseline. Physical iPhone and creator release gates remain open.",
-  "remaining": "Finish the exact v315 installed production-upgrade rehearsal and resolve or document the v314 WebKit fallback discrepancy. Continue independent original Alpha gates.",
-  "next": "Collect the v315 existing WebKit upgrade run with explicit save checks at each transition. Diagnose any failing boundary with exact prior shell, generator and storage key evidence before production readiness claims.",
+  "done": "The same persistent Linux WebKit installation withheld one dependency, retained 371 previous public assets and the original Veilreach edit, then installed 766 exact v315 public assets and reopened the same save offline. The original Hearthfrost Winter Baths fit at [-1838,11,477]. Native placement verifies 241 source positions, the open original portal, a 78-position link to Frostmug, and both earlier roof records and paved route after journal repair.",
+  "blocker": "Physical iPhone qualification and creator publication remain open. Ephemeral Linux WebKit had returned empty storage only after disconnect. A persistent test profile resolved that rehearsal failure without changing the released app or fixture save data.",
+  "remaining": "Closed-game bathhouse recovery, stock doorway entry and exact receipt history. Continue toward a complete original Snow village and the other Alpha gates.",
+  "next": "Verify the exact third Snow building through closed Chromium after the first three receipts. Reach the original open bathhouse threshold with stock controls, then verify the exact fourth receipt and cold physical owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "17 native Pack 3 portable, live and mixed settlement owner checks",
-    "New real Pack 4 chimney fixture reproduced the missing restore refusal before the fix and now passes, including same bytes and removal after detachment",
-    "768 asset manifest check and git diff --check"
+    "Persistent WebKit 26.5 missing-dependency fallback and complete same-install v315 upgrade, with source hash and historical save verification",
+    "Pinned native bathhouse, exact mixed journal repair, original 78-position link and retained 129-position street in both directions",
+    "git diff --check"
   ],
   "files": [
-    "src/builder-assets/pack3-live.mjs",
-    "src/builder-assets/pack3-portable.mjs",
-    "tests/pack3-portable.test.mjs",
-    "tests/veilreach-home-screen-browser.mjs"
+    "tests/veilreach-home-screen-browser.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "tools/civilization/audit-snow-bathhouse.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-installed-production-upgrade-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-bathhouse-native.json"
   ],
   "recovery": [
-    "Exact production baseline 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
-    "Run existing node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit with VEILREACH_PREVIOUS_ROOT set to exact production",
-    "Local v315 in-flight log /tmp/mythwrought-v315-installed-upgrade-webkit.json"
+    "Exact persistent installed candidate v315 release 20261204-pack3-mounted-support-rc1",
+    "node tools/civilization/audit-snow-bathhouse.mjs PINNED_BUILDER SNOW_ROAD_BUNDLE --stage=PATH",
+    "Bathhouse record SHA-256 3895d2a3d8458286e2c6442ad30097515b4452b99cabb0b2b5ef78f3d198d0c1; local bundle /tmp/mythwrought-v315-snow-bathhouse.stage.json"
   ]
 }
