@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f886712374ca1394393566466864aadc976e5fe2",
+  "head": "7f9c4682ffa43c661b7cbaec2464ddd5ad9ec849",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV shared native primary settlement receipt",
+  "phase": "CIV native road receipts and cold player edit replay",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v279 initializes the primary settlement receipt through the existing signed native placement and strict gameplay writer. The writer requires the exact physically staged cohort. Chromium refused an unrecovered native stage and a service record as primary, then initialized receipt 1 and returned its identical bytes on retry. The original signed seed -743 residences, 252 road cells, all three receipts and the relocated jeweler workday reopened correctly.",
-  "blocker": "The exact production build remains unchanged and physical iPhone approval is open.",
-  "remaining": "CIV formally remains 4%, 1/18 phases and 0/16 acceptance gates. The new receipt authority supports the private natural fixtures and preserves the verified historical format. Production catalog admission, biome coverage, ordinary-world activation and the remaining inherited systems are open.",
-  "next": "Move the road receipt to the same checked writer. Exercise the original Mine control on one actual paved cell and verify that a cold reopen keeps both the player's edit and the authenticated settlement history.",
+  "done": "Private v280 routes native road receipts through the same checked placement and strict gameplay owners. Chromium refused a missing primary receipt and recovered the exact road receipt on retry. The closed civic host no longer activates the relic handler without its required creature writer. The stock Mine control removed the native cobble at [1989,7,414]. Cold reopening retained the single Pack 2 sidecar change, all 251 other paving cells, exact base bytes and the full primary, road and service receipt chain.",
+  "blocker": "The current production and Home Screen release gates still require catalog approval, exact physical iPhone evidence and creator authorization.",
+  "remaining": "CIV remains 4%, 1/18 phases and 0/16 acceptance gates. This verifies a bounded private persistence scenario. Production catalog approval, ordinary native generation, full biomes, regional work and the remaining integrated Alpha gates are open. The original temperate city native stages now reproduce on v45 under fresh receipt digests.",
+  "next": "Wire the original Bramblebend, Hillwood, Willowchoir and Willowcue city chain to the verified v45 Alpha profile using its native physical witnesses. Preserve historical v41 and v43 scopes and qualify the current city through the existing closed game.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium v279 primary stage authorization, wrong typed-stage refusal and exact commit retry",
-    "Three civil receipts and full native road network on cold reopen",
-    "16 targeted app-update and atomic cache tests",
+    "Chromium v280 exact road receipt commit and retry",
+    "Native stock Mine and cold reopen with three unchanged receipts",
+    "16 targeted PWA update and atomic cache tests",
     "762 source-verified cache entries"
   ],
   "files": [
+    "src/main.mjs",
     "src/civilization/service-placement.mjs",
     "src/civilization/game-host-fixture.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v279-civic-primary-receipt-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v280-civic-road-mining-browser.json"
   ],
   "recovery": [
     "Draft PR 564 on canonical Alpha branch",
-    "Recreate the signed stage using audit-supported-town-layout.mjs BUILDER --temperate-jeweler --road-network --stage=PATH",
-    "Replay tests/civ-closed-game-browser.mjs --temperate-jeweler-town=PATH",
+    "Stage audit-supported-town-layout.mjs BUILDER --temperate-jeweler --road-network --stage=PATH",
+    "Browser tests/civ-closed-game-browser.mjs --temperate-jeweler-town=PATH --civic-road-mine",
     "Production remains 20261129-veilreach-corrective-v2"
   ]
 }
