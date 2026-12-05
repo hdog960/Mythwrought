@@ -275,6 +275,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     keyInteraction: () => keyOwner.interaction(projected.dungeon, projected.keyReceipts),
     useKeyInteraction: action => commit(action.source, action.id),
     puzzleInteraction: () => puzzleOwner.interaction(projected.dungeon, projected.puzzleProgress),
+    puzzleClue: () => puzzleOwner.clueAt(projected.dungeon),
     usePuzzleInteraction: action => commit(puzzleOwner.source, action.id),
     secretInteraction: () => secretOwner.interaction(projected.dungeon),
     revealConcealedGate: action => commit(secretOwner.source, action.id),

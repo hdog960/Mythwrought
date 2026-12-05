@@ -3479,7 +3479,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const dungeonGate=dungeonDiscovery?.secretInteraction();
       const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
       const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
-      const clue=puzzle?.clue?puzzle.clue.title+' · '+puzzle.clue.clue:'';
+      const hint=puzzle?.clue??(dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.puzzleClue():null);
+      const clue=hint?hint.title+' · '+hint.clue:'';
       if(clue!==puzzleCluePrompt){
         puzzleCluePrompt=clue;
         if(clue)message(clue);

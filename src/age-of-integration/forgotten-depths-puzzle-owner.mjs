@@ -10,22 +10,29 @@ export function createForgottenDepthsPuzzleOwner({ world, binding, readPlayer, r
   const byId = new Map(specs.map(spec => [spec.id, spec]));
   const read = (x, y, z) => world.get(x, y, z);
 
-  function interaction(dungeon, progress) {
+  function stationObservation(dungeon) {
     const player = readPlayer(), presence = roomAt(player);
     const spec = presence && byRoom.get(presence.id);
     if (!spec || !dungeon.discovered.includes(spec.roomId) || dungeon.solvedPuzzles.includes(spec.id)) return null;
-    const body = [player.x, player.feet, player.z], current = progress.find(row => row.id === spec.id) ?? initialPuzzleState(spec);
-    const type = spec.kind === 'weighted-pedestals' ? 'inspect-weights' : 'interact';
+    const body = [player.x, player.feet, player.z];
     const station = spec.stations.find(row => resident(row.cell) &&
       Math.hypot(body[0] - row.cell[0] - .5, body[1] - row.cell[1], body[2] - row.cell[2] - .5) <= 1);
-    if (type === 'interact' && !station) return null;
+    const clue = station && inspectPuzzleClue(spec, furnishing.theme, { station: station.id, body }, read);
+    return { spec, body, station, clue };
+  }
+
+  function interaction(dungeon, progress) {
+    const observed = stationObservation(dungeon);
+    if (!observed) return null;
+    const { spec, body, station, clue } = observed;
+    const current = progress.find(row => row.id === spec.id) ?? initialPuzzleState(spec);
+    const type = spec.kind === 'weighted-pedestals' ? 'inspect-weights' : 'interact';
+    if (type === 'interact' && !clue) return null;
     if (type === 'inspect-weights') {
       const room = geometry.rooms.find(row => row.id === spec.roomId);
       if (Math.hypot(body[0] - room.x - .5, body[1] - room.y - 1, body[2] - room.z - .5) > 1.25 ||
           !spec.stations.every(row => resident(row.cell))) return null;
     }
-    const clue = station && inspectPuzzleClue(spec, furnishing.theme, { station: station.id, body }, read);
-    if (type === 'interact' && !clue) return null;
     return { id: spec.id + '/' + (current.revision + 1), spec, current, event: {
       type, station: station?.id, body, expectedRevision: current.revision,
     }, clue };
@@ -78,5 +85,6 @@ export function createForgottenDepthsPuzzleOwner({ world, binding, readPlayer, r
         progress: result.progress, receipt } };
   }
 
-  return { source: puzzleSource, interaction, validate, verifiedSnapshot, settle };
+  return { source: puzzleSource, interaction, validate, verifiedSnapshot, settle,
+    clueAt: dungeon => stationObservation(dungeon)?.clue ?? null };
 }

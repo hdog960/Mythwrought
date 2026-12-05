@@ -72,7 +72,8 @@ const deepStair = process.argv.includes('--deep-stair');
 const firstDescentQuest = process.argv.includes('--first-descent-quest');
 const forgottenPassages = process.argv.includes('--forgotten-passages');
 const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate');
-const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair');
+const forgottenDepthsWeighted = process.argv.includes('--forgotten-depths-weighted');
+const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair') || forgottenDepthsWeighted;
 const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway');
 const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle');
 const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
@@ -1132,23 +1133,68 @@ try {
         assert.equal(hatch.receipt.gateId, 'e55');
         assert.equal(hatch.receipt.keyReceiptId, pickup.receipt.receiptId);
         assert.equal(hatch.receipt.settledRevision, source.graph);
-        await saveWithMenu();
-        assert.deepEqual(await saved(basinSeed), original);
-        startPhase('cold recover the keyed aperture and walk back up the original twelve-block stair');
-        await reload(basinSeed, activeGenerator);
-        await waitForRevision(9);
-        assert.deepEqual(new Set(await readHatchCells()), new Set([0]));
-        await position([557, -133, 99]);
-        for (const point of [[570, -121, 99], [570, -121, 97]]) poses.push(await walkTo(point));
-        assert.equal(await readBytes(), committed);
-        assert.deepEqual(await saved(basinSeed), original);
-        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
-        assert.equal(glError, 0);
-        assert.deepEqual(errors, []);
-        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
-          generator: activeGenerator, offlineAssets: assets.length, source, poses, pickup, hatch, hatchCells, dungeon,
-          glError, revision: record.revision, lockedBeforeKey: true, unchangedAfterOfflineReentry: true,
-          unchangedWorld: true }, null, 2));
+        if (forgottenDepthsWeighted) {
+          startPhase('walk the lower hall to the weighted pedestals and use real Place controls');
+          for (const [index, point] of [[535,-133,94], [535,-133,64]].entries()) {
+            poses.push(await walkTo(point));
+            await waitForRevision(index + 10);
+          }
+          const cells = [[532,-133,64], [535,-133,61]], inputs = [[532,-133,66], [535,-133,59]];
+          const place = page.getByRole('button', { name: 'Place selected block', exact: true });
+          for (const [index, cell] of cells.entries()) {
+            poses.push(await walkTo(inputs[index]));
+            await page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAt(x,y-1,z), cell);
+            await page.waitForFunction(cell => document.querySelector('#scene').dataset.targetPlace === cell,
+              cell.join(','), { timeout: 25000 });
+            await place.tap({ timeout: 25000 });
+            await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 3,
+              cell, { timeout: 25000 });
+          }
+          poses.push(await walkTo([535,-133,64]));
+          await page.getByRole('button', { name: 'Use dungeon station', exact: true }).tap({ timeout: 25000 });
+          await waitForRevision(12);
+          const solution = await readBytes(), aggregate = JSON.parse(solution);
+          const result = JSON.parse(aggregate.receipts.at(-1).outcome);
+          const progress = JSON.parse(aggregate.state);
+          assert.equal(result.kind, 'dungeon-puzzle-solved');
+          assert.equal(result.receipt.puzzleId, 'puzzle:r1.12');
+          assert.deepEqual(progress.dungeon.solvedPuzzles, ['puzzle:r1.12']);
+          assert.deepEqual(progress.dungeon.claimedRewards, []);
+          await saveWithMenu();
+          const withWeights = await saved(basinSeed), raw = JSON.parse(original[0]);
+          const edits = [...raw.edits, ...cells.map(cell => [...cell, 3])]
+            .sort((a,b) => a[0]-b[0] || a[1]-b[1] || a[2]-b[2]);
+          assert.deepEqual(JSON.parse(withWeights[0]), { ...raw, edits });
+          assert.equal(withWeights[1], original[1]);
+          startPhase('cold recover the original puzzle receipt and ordinary stone save rows');
+          await reload(basinSeed, activeGenerator);
+          await waitForRevision(12);
+          for (const cell of cells) assert.equal(await readCell(cell), 3);
+          assert.equal(await readBytes(), solution);
+          assert.deepEqual(await saved(basinSeed), withWeights);
+          assert.deepEqual(errors, []);
+          console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+            generator: activeGenerator, offlineAssets: assets.length, source, poses, cells, result,
+            revision: aggregate.revision, exactNativeEdits: true, exactColdRecovery: true }, null, 2));
+        } else {
+          await saveWithMenu();
+          assert.deepEqual(await saved(basinSeed), original);
+          startPhase('cold recover the keyed aperture and walk back up the original twelve-block stair');
+          await reload(basinSeed, activeGenerator);
+          await waitForRevision(9);
+          assert.deepEqual(new Set(await readHatchCells()), new Set([0]));
+          await position([557, -133, 99]);
+          for (const point of [[570, -121, 99], [570, -121, 97]]) poses.push(await walkTo(point));
+          assert.equal(await readBytes(), committed);
+          assert.deepEqual(await saved(basinSeed), original);
+          const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+          assert.equal(glError, 0);
+          assert.deepEqual(errors, []);
+          console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+            generator: activeGenerator, offlineAssets: assets.length, source, poses, pickup, hatch, hatchCells, dungeon,
+            glError, revision: record.revision, lockedBeforeKey: true, unchangedAfterOfflineReentry: true,
+            unchangedWorld: true }, null, 2));
+        }
       } else if (forgottenDepthsGate) {
         startPhase('walk to the original concealed Sunken Treasury door');
         const approach = [535, -121, 107], target = [535, -120, 109], nextDoor = [535, -120, 139];

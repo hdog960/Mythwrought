@@ -3,31 +3,39 @@ import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
-import { BLOCK, collides } from '../voxel.mjs';
+import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { candidateForRegion } from './foundation.mjs';
 import { buildDungeonGeometry } from './geometry.mjs';
 import { furnishDungeon } from './interior.mjs';
 import { buildGraph } from './graph.mjs';
+import { puzzleCatalog } from './puzzles.mjs';
 
 const seed = 180;
 const connection = Object.freeze([390, -121, 124]);
 const reviewedSocket = Object.freeze([434, -121, 124]);
 const offset = Object.freeze([2877, -86, -2267]);
+// These original offering materials survive the existing v41 save replay.
+const offeringMaterials = new Set([BLOCK.STONE, BLOCK.WOOD]);
 
 class ForgottenDepthsTerrain extends Pack2LiveWorld {
   #readTerrain;
   #protectedCell;
+  #offeringCell;
 
-  constructor(world, readTerrain, protectedCell, source, layout) {
+  constructor(world, readTerrain, protectedCell, offeringCell, source, layout) {
     super(world.base, world.pack2Snapshot().cells);
     this.#readTerrain = readTerrain;
     this.#protectedCell = protectedCell;
+    this.#offeringCell = offeringCell;
     this.forgottenDepthsSource = source;
     this.forgottenDepthsLayout = layout;
   }
 
   get(x, y, z) {
-    return this.#readTerrain(x, y, z) ?? super.get(x, y, z);
+    const authored = this.#readTerrain(x, y, z);
+    if (authored === undefined || this.#offeringCell(x, y, z) && this.edits.has(worldKey(x, y, z)))
+      return super.get(x, y, z);
+    return authored;
   }
 
   ownsForgottenDepthsCell(x, y, z) {
@@ -36,7 +44,9 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
 
   set(x, y, z, id, rotation = 0) {
     if (this.ownsForgottenDepthsCell(x, y, z)) return false;
-    return super.set(x, y, z, id, rotation);
+    if (!this.#offeringCell(x, y, z)) return super.set(x, y, z, id, rotation);
+    if (id === BLOCK.AIR) return super.set(x, y, z, this.base.naturalAndLandmarkBlock(x, y, z));
+    return offeringMaterials.has(id) && super.set(x, y, z, id, rotation);
   }
 }
 
@@ -57,6 +67,11 @@ export function mountClosedV41Entrance(world, storage) {
       !world.base.naturalUnderworldCutAt(...connection)) return world;
 
   const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
+  const stations = puzzleCatalog(geometry, furnishing).filter(spec => spec.kind === 'weighted-pedestals')
+    .flatMap(spec => spec.stations.map(station => station.cell));
+  const offeringLevels = new Set(stations.map(([, y]) => y));
+  const offeringCells = new Set(stations.map(cell => worldKey(...cell)));
+  const offeringCell = (x, y, z) => offeringLevels.has(y) && offeringCells.has(worldKey(x, y, z));
   let interior = furnishing.view(), opened = new Set();
   let collapsed = new Set(), clearedDeck = new Map();
   const walkways = new Map(furnishing.walkways.map(spec => [spec.id, spec]));
@@ -73,10 +88,14 @@ export function mountClosedV41Entrance(world, storage) {
     // The original rock remains the connective tunnel's floor, roof and walls.
     // Preserve that support along with the mounted room shell and cavity.
     return x > caveX && x <= socketX && y >= level - 1 && y <= level + 3 &&
-      Math.abs(z - row) <= (x >= socketX - 3 ? 2 : 1) || terrain(x, y, z) !== undefined;
+      Math.abs(z - row) <= (x >= socketX - 3 ? 2 : 1) || terrain(x, y, z) !== undefined && !offeringCell(x, y, z);
   }
-  for (const edits of [world.edits, world.pack2Cells]) {
-    for (const key of edits.keys()) if (protectedCell(...key.split(',').map(Number))) return world;
+  for (const [key, id] of world.edits) {
+    const cell = key.split(',').map(Number);
+    if (protectedCell(...cell) || offeringCells.has(key) && !offeringMaterials.has(id)) return world;
+  }
+  for (const key of world.pack2Cells.keys()) {
+    if (offeringCells.has(key) || protectedCell(...key.split(',').map(Number))) return world;
   }
   const entrance = geometry.rooms.find(room => room.id === graph.entrance);
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
@@ -163,7 +182,7 @@ export function mountClosedV41Entrance(world, storage) {
       return { id: room.id, cell: [cx, cy, cz] };
     },
   });
-  const mounted = new ForgottenDepthsTerrain(world, terrain, protectedCell, Object.freeze({
+  const mounted = new ForgottenDepthsTerrain(world, terrain, protectedCell, offeringCell, Object.freeze({
     id: candidate.id, graph: graph.digest, entrance: Object.freeze([entrance.x, entrance.y + 1, entrance.z]),
     hub: Object.freeze([hub.x, hub.y + 1, hub.z]), socket, theme: furnishing.theme.id,
     architecture: furnishing.architectureVersion, closedGates: furnishing.gates.length,
