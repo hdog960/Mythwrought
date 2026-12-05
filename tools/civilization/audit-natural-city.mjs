@@ -3,7 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
+import { isHearthLiveMaterial } from '../../src/civilization/hearth-materializer.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
@@ -28,11 +30,11 @@ const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 5
 const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFlag?.slice('--resume-poses='.length);
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
-  !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate'].includes(biome) &&
+  !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 768 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
   flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
@@ -65,13 +67,13 @@ const before = world.save();
 
 const categories = new Set(['house', 'inn', 'tavern', 'bathhouse', 'farm-barn', 'greenhouse', 'stable', 'bakery', 'bank',
   'general-store', 'magic-shop', 'pet-shop', 'potion-shop', 'bookshop', 'butcher', 'jeweler', 'market-square', 'tailor', 'temple', 'theater']);
-const extraHearths = new Set(biome === 'desert' ? [
+const supplementalHearths = { desert: [
   'r1:house:desert:medium:002', 'r1:house:desert:medium:003', 'r1:house:desert:medium:004', 'r1:house:desert:medium:005',
   'r1:house:desert:large:002', 'r1:house:desert:large:003', 'r1:house:desert:large:004', 'r1:house:desert:large:005',
   'r1:inn:desert:medium:001', 'r1:bathhouse:desert:large:001', 'r1:bathhouse:desert:medium:001',
   'r1:farm-barn:desert:medium:001', 'r1:greenhouse:desert:medium:001',
   'r1:stable:desert:large:003', 'r1:stable:desert:medium:002',
-] : [
+], temperate: [
   'r1:house:temperate:medium:002', 'r1:house:temperate:medium:004', 'r1:house:temperate:medium:005',
   'r1:house:temperate:medium:006', 'r1:house:temperate:medium:007', 'r1:house:temperate:medium:008',
   'r1:house:temperate:medium:013', 'r1:house:temperate:medium:014', 'r1:house:temperate:medium:017',
@@ -83,24 +85,53 @@ const extraHearths = new Set(biome === 'desert' ? [
   'r1:farm-barn:temperate:medium:001', 'r1:farm-barn:temperate:large:001',
   'r1:greenhouse:temperate:medium:001', 'r1:greenhouse:temperate:large:001',
   'r1:stable:temperate:medium:002', 'r1:stable:temperate:large:003',
-]);
+], snow: [
+  'r1:house:snow:medium:013', 'r1:house:snow:medium:014', 'r1:house:snow:medium:017',
+  'r1:house:snow:large:014', 'r1:house:snow:large:015', 'r1:house:snow:large:018',
+  'r1:farm-barn:snow:medium:001', 'r1:farm-barn:snow:large:001',
+  'r1:bathhouse:snow:medium:001', 'r1:bathhouse:snow:large:001',
+  'r1:greenhouse:snow:medium:001', 'r1:greenhouse:snow:large:001',
+  'r1:stable:snow:medium:002', 'r1:stable:snow:large:003',
+] };
+const extraHearths = new Set(supplementalHearths[biome]);
 if (expanded && biome === 'desert') for (const id of [
   'r1:house:desert:medium:006', 'r1:house:desert:medium:007', 'r1:house:desert:medium:008',
   'r1:house:desert:large:006', 'r1:house:desert:large:007', 'r1:house:desert:large:008', 'r1:house:desert:large:009',
 ]) extraHearths.add(id);
 let fixtures = null;
 const institutions = new Set();
-if (biome === 'temperate') {
+if (biome !== 'desert') {
   const index = JSON.parse(await readFile(resolve(builder,
     'docs/building-pool/unified/qualification/fixture-placement-candidates.json'), 'utf8'));
   fixtures = new Set(index.rows.map(row => row.canonicalId));
-  for (const type of ['healers-house', 'library', 'schoolhouse']) institutions.add('r4:' + type + ':temperate:medium:01');
+  for (const type of ['healers-house', 'library', 'schoolhouse']) institutions.add('r4:' + type + ':' + biome + ':medium:01');
 }
 const entries = new Map(), geometry = new Map(), expectedTradePositions = new Map(), sourceRefusals = [];
 const candidates = inherited.query({ biome: site.biome }).filter(entry => extraHearths.has(entry.canonicalId) ||
   institutions.has(entry.canonicalId) ||
   entry.size !== 'small' && categories.has(entry.category) &&
   (fixtures ? fixtures.has(entry.canonicalId) : entry.disposition === 'provisional'));
+
+function unsupportedHearthMaterial(overlay) {
+  const verified = new Set();
+  for (const { asset, numericId, orientation, variant, at } of overlay.staticPlacements) {
+    if (isHearthLiveMaterial(asset)) continue;
+    const key = JSON.stringify([asset, numericId, orientation, variant]);
+    if (verified.has(key)) continue;
+    try {
+      const physical = resolveManualFivePackAsset(asset, {
+        numericId, orientation: orientation === 'none' ? 'north' : orientation, variant,
+      });
+      if (physical.sourcePack < 2) return { asset, at, reason: 'The original house material lacks a native construction owner' };
+    } catch (error) {
+      if (!(error instanceof TypeError || error instanceof RangeError) &&
+          !/^(Pack 5 requires an explicit authored variant|Ambiguous manual family)/.test(error.message)) throw error;
+      return { asset, at, reason: error.message };
+    }
+    verified.add(key);
+  }
+  return null;
+}
 
 for (const item of candidates) {
   const { canonicalId: id, sourceVersion: version } = item;
@@ -112,6 +143,11 @@ for (const item of candidates) {
     assert.equal(await inherited.loadBlueprint(id, { settlement: 'city', version }), null);
     validateInstitution(blueprint);
     const { contract: placement, overlay } = prepareOriginalInstitution(blueprint, version, createPlacementContract);
+    const missing = unsupportedHearthMaterial(overlay);
+    if (missing) {
+      sourceRefusals.push({ id, ...missing });
+      continue;
+    }
     entries.set(id, { ...item, placement, settlements: ['city'] });
     geometry.set(id, { blueprint, overlay, institution: true });
     continue;
@@ -147,10 +183,9 @@ for (const item of candidates) {
       continue;
     }
     // A missing authored dependency makes every terrain pose equivalent.
-    const missing = biome === 'temperate' && overlay.staticPlacements.find(({ asset, variant }) =>
-      asset.startsWith('pack5:') && (typeof variant !== 'string' || !variant));
+    const missing = biome !== 'desert' && unsupportedHearthMaterial(overlay);
     if (missing) {
-      sourceRefusals.push({ id, asset: missing.asset, at: missing.at, reason: 'Pack 5 requires an explicit authored variant' });
+      sourceRefusals.push({ id, ...missing });
       continue;
     }
   }
