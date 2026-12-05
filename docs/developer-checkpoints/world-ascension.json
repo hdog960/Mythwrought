@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "dbd8ab06147e814985f2d7cca21d86ac141fc134",
+  "head": "8ea311055a2a17f4bda5671526f0cf5c4cda0ce6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV Snow linked tavern and mixed settlement assembly",
+  "phase": "CIV Snow two-building closed game",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The pinned original Frostmug Hearth at [-1830,8,425] extends the Rimepine Shelter on seed 180. Native movement enters both original buildings and walks their 129-position natural connection in both directions. Grouped drafts stage their 324 Pack 3 cells once, preserving the previous committed overlay on extension. Version-eight witnesses refuse repeated service types. Journal repair recovered the exact mixed extension. Candidate v312 has 767 verified cache assets.",
-  "blocker": "Device and creator release gates remain open. No blocker on the closed Chromium tavern fixture.",
-  "remaining": "Closed game receipt-gated recovery and stock entry of the linked tavern. Resume ordinary catalog placement development and original Alpha gates.",
-  "next": "Use the existing closed Chromium fixture to recover the v312 Frostmug extension after the original cottage receipt, then verify both entrances, exact roof and fixture owners, cold save and receipt replay.",
+  "done": "Chromium recovered the original v312 Frostmug Hearth after the Rimepine Shelter receipt. The stock controller entered both original doors and preserved six original approach fill blocks. Stock Save and cold reopen retained 324 roof blocks and 19 fixtures with zero WebGL errors. Receipt revisions one and two replayed exactly after closing the game.",
+  "blocker": "Physical iPhone and creator release gates remain open. The next engineering step has a verified native road candidate.",
+  "remaining": "Qualify the original cobble connection over the verified 129-position Snow path. Keep production catalog work and all original Alpha gates in queue.",
+  "next": "Wire the exact Snow paved successor through the common native road placement owner while verifying the unchanged Pack 3 roof primary and backup. Confirm the existing roofless road witnesses stay byte-exact.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native source, two-building batch and exact interrupted extension repair in audit-snow-cottage-roof.mjs",
-    "Historical six-building natural v45 oasis placement e29cc3c6 and paved witness c52e2728 stayed byte-exact under the native lease",
-    "9 Pack 3/placement tests, 9 app-update tests, exact manifest"
+    "Closed Chromium stock walk at both original doors, interrupted extension recovery, stock Save, cold physical owners and both receipt retries",
+    "Read-only Snow successor survey found 127 original cobbles and a 129-position native walk in both directions"
   ],
   "files": [
-    "src/civilization/hearth-materializer.mjs",
-    "src/civilization/placement-stage.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "tools/civilization/audit-snow-cottage-roof.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v312-snow-tavern-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v312-snow-tavern-browser.json"
   ],
   "recovery": [
-    "node tools/civilization/audit-snow-cottage-roof.mjs PATH_TO_PINNED_BUILDER --cottage-stage=FRESH_PATH --tavern-stage=FRESH_PATH",
-    "Exact raw extension 6ff450dd830043414fba2f851cad0e8b202ed1d52a2819d069f946d0eed357ef",
+    "Use audit-snow-cottage-roof.mjs with --cottage-stage=PATH and --tavern-stage=PATH, then tests/civ-closed-game-browser.mjs --snow-tavern=PATH",
     "Local bundle /tmp/mythwrought-v312-snow-tavern.stage.json"
   ]
 }
