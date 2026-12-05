@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6de768bae06b32b0df65dea2686ac5dcfd8f6228",
+  "head": "563cdb2416885f93bdee9632aa654ee77d60453f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Authenticated Willowchoir institution on the native map",
+  "phase": "Alpha 1.0 | Redwash commerce landmark on the native map",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v246 adds a named institution landmark to the existing observations owner and stock map. At original Willowchoir in seed 2026 the player walked to the authenticated altar and used Read inscription. An interrupted canonical write left both records untouched. The next successful inscription produced the exact Willowchoir marker. The stock landmark selector and a cold reopen recovered it, the original four city receipts and the ordinary storage sentinel.",
-  "blocker": "Physical installed iPhone and creator production approval remain pending. The Willowchoir test uses the already authenticated local Civilization host.",
-  "remaining": "Link a genuine commerce visit to an authored civic landmark, then continue the original Alpha content and release gates. Current signed mountain-city coverage remains provisional.",
-  "next": "Project the original Redwash Provision House into the existing map after the stock trade panel acknowledges a real canonical transaction at its authenticated native counter. Verify no advance on quote review and exact cold map and commerce receipts.",
+  "done": "Private v247 reveals the original Redwash Provision House at the authenticated oasis counter in seed 42 after the existing canonical commerce owner acknowledges a real touch purchase. Quote review left the map untouched. The confirmed Dry Twig transaction committed on the fixture's existing terms, and the exact stock map landmark and revision-3 trade reopened cold. Native terrain and prior village placement receipts retained their original digest.",
+  "blocker": "The preset commerce terms remain provisional. Physical installed iPhone and creator production acceptance remain pending.",
+  "remaining": "Advance a first original mountain-city plot for the current v43 terrain. The old v2 site does not qualify in the current profile, and an initial five-seed scan found no qualifying mountain center in 97 city-class regions.",
+  "next": "Identify a naturally suitable mountain-city district on the current v43 terrain. Keep the original biome, bearing, relief and Builder foundation requirements, check bounded alternate centers only where supported by genuine terrain, and proceed to exact plot qualification when available.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium --willowchoir-map with native altar walk, aborted inscription, real durable retry and stock landmark selection",
-    "33 focused map, observation, app update and atomic cache checks passed",
-    "Foundry strict deep exact launcher, exploration map and 24 Navigation modules returned zero findings"
+    "Closed Chromium --redwash-map with the original oasis and Redwash witnesses, real quote and purchase, stock map selection and exact cold trade and landmark replay",
+    "30 focused observation, app update and atomic cache checks passed",
+    "Foundry strict deep exact launcher and Civilization source returned zero findings"
   ],
   "files": [
+    "src/civilization/private-redwash-commerce-view.mjs",
     "src/main.mjs",
-    "src/exploration-map.mjs",
-    "src/navigation00/navigation-observation-catalog.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/willowchoir-map-browser.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-map-browser.json"
   ],
   "recovery": [
-    "Run tests/civ-closed-game-browser.mjs --willowchoir-map with the existing Temperate city, Hillwood residence, street and Willowchoir service witnesses. Map and terrain remain on their existing storage owners."
+    "Run the closed-game harness with --oasis-village=STAGE --village-extension=EXTENSION --redwash-map. Preserve earlier merchant behavior and original placement data."
   ]
 }
