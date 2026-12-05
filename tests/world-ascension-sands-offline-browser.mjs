@@ -104,12 +104,13 @@ const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon')
 const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip') || forgottenDepthsWeapon;
 const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-loot') || forgottenDepthsBossEquip;
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
+const forgottenDepthsSecondEntrance = process.argv.includes('--forgotten-depths-second-entrance');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
   forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover ||
-  forgottenDepthsBoss || forgottenDepthsBossLoot;
+  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -280,13 +281,13 @@ const deepRoute = deepStair || lowestStair;
 const deepEvidence = lowestStair ? 'underworld-mounted-lowest-stair-native.json' : 'underworld-mounted-deep-stair-native.json';
 const deepWitness = deepRoute ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/' + deepEvidence, import.meta.url), 'utf8'))
-  .results.find(row => row.seed === 180).mining : null;
+  .results.find(row => row.seed === (forgottenDepthsSecondEntrance ? -743 : 180)).mining : null;
 const nearbyUnderworld = process.argv.includes('--nearby-underworld');
 const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster;
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
   brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus || worldscar || nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway;
-const basinSeed = aetherwildsSecondSigned || aetherwildsSignedRosebell ? -743 : aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+const basinSeed = aetherwildsSecondSigned || aetherwildsSignedRosebell || forgottenDepthsSecondEntrance ? -743 : aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -392,7 +393,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = aetherwildsRelic ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
+const historical = forgottenDepthsSecondEntrance ? [[180, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
+  aetherwildsRelic ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
   aetherwildsGateway ? [[historicSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
   lowestStair ? [[historicSeed, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, historicEdit]] :
   deepStair ? [[historicSeed, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, historicEdit]] :
@@ -432,7 +434,8 @@ const historical = aetherwildsRelic ? [[historicSeed, WORLD_ASCENSION_AETHERWILD
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = aetherwildsSecondSigned || aetherwildsSignedRosebell ? 'aetherwilds-second-signed-gateway-portable.json' :
+const portableProfile = forgottenDepthsSecondEntrance ? null :
+  aetherwildsSecondSigned || aetherwildsSignedRosebell ? 'aetherwilds-second-signed-gateway-portable.json' :
   aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-site.json' :
   aetherwildsGateway ? 'aetherwilds-v42-device-inputs/gateway.json' :
   lowestStair ? 'underworld-v41-device-inputs/lowest-stair.json' :
@@ -978,14 +981,16 @@ try {
 
   if (forgottenDepthsEntrance) {
     startPhase('walk the original stair into the mounted Forgotten Depths entrance and hub');
-    const expected = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-      'forgotten-depths-v41-entrance-native.json'), 'utf8'));
+    const evidence = forgottenDepthsSecondEntrance ? 'forgotten-depths-v41-shattered-conclave-native.json' :
+      'forgotten-depths-v41-entrance-native.json';
+    const expected = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', evidence), 'utf8'));
     const original = await saved(basinSeed);
     const source = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
     assert.deepEqual(source, { id: expected.candidate, graph: expected.graph, entrance: expected.stations.at(-2),
-      hub: expected.stations.at(-1), socket: expected.socket, theme: 'sunken-treasury', architecture: 6, closedGates: 18 });
+      hub: expected.stations.at(-1), socket: expected.socket, theme: expected.theme?.id ?? 'sunken-treasury',
+      architecture: 6, closedGates: expected.gateAudit?.gates ?? 18 });
     let poses = [];
-    const start = forgottenDepthsDiscovery ? [432, -121, 124] : expected.stations[0];
+    const start = forgottenDepthsDiscovery && !forgottenDepthsSecondEntrance ? [432, -121, 124] : expected.stations[0];
     if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition)
       await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
     async function walkTo([x, feet, z], radius = .24) {
@@ -1029,13 +1034,57 @@ try {
         assert.equal(await readBytes(), before);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
       }
-      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition) {
+      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition && !forgottenDepthsSecondEntrance) {
         startPhase('verify the connector creates no room discovery and walk into the original entrance');
         poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsBossLoot || forgottenDepthsKeeperLoot) {
+      if (forgottenDepthsSecondEntrance) {
+        startPhase('walk the reviewed second native stair and discover its original entrance and hub');
+        const untouched = await readBytes();
+        for (const point of expected.stations.slice(1,-2)) poses.push(await walkTo(point));
+        assert.equal(await readBytes(), untouched);
+        poses.push(await walkTo(source.entrance));
+        await waitForRevision(1);
+        poses.push(await walkTo(source.hub));
+        await waitForRevision(2);
+        poses.push(await walkTo(source.entrance));
+        poses.push(await walkTo([-56,-149,345]));
+        await waitForRevision(3);
+        const prefix = source.id + '/' + source.graph + '/encounter:r0.3:member:';
+        const readGuards = () => page.waitForFunction(prefix => {
+          const actors = window.__mythwroughtTest.mobRoster().filter(actor => actor.id.startsWith(prefix));
+          return actors.length === 2 ? actors.sort((a,b) => a.id.localeCompare(b.id)) : null;
+        }, prefix, { timeout: 40000 }).then(handle => handle.jsonValue());
+        const guards = await readGuards();
+        assert.deepEqual(guards.map(actor => [actor.id, actor.species]),
+          [0,2].map(index => [prefix + index, 'fd-species:vault-keeper']));
+        const committed = await readBytes(), record = JSON.parse(committed);
+        assert.deepEqual(JSON.parse(record.state).discovered, ['r0.0','r0.1','r0.3']);
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(3);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+
+        startPhase('switch offline to the original seed and check its independent signed world');
+        await selectSeed(180);
+        await reload(180, activeGenerator);
+        const firstSource = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+        assert.equal(firstSource.graph, 'fd1:ea34827bc9b99ae0');
+        assert.equal(firstSource.theme, 'sunken-treasury');
+        const firstWorld = await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery())
+          .then(handle => handle.jsonValue());
+        assert.equal(firstWorld.revision, 0);
+        assert.deepEqual(await saved(180), originals.get(180));
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, guards, revision: record.revision,
+          firstSource, firstRevision: firstWorld.revision, glError, twoIsolatedWorlds: true, exactColdRecovery: true }, null, 2));
+      } else if (forgottenDepthsBossLoot || forgottenDepthsKeeperLoot) {
         startPhase('take the original reward after its native defeat receipt');
         const { reward, lockedBeforeDefeat, encounterId } = preparedExpedition.defeat;
         assert.equal(lockedBeforeDefeat, true);

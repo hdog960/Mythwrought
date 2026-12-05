@@ -16,10 +16,12 @@ import { floodCatalog } from './final-traps.mjs';
 import { platformCatalog } from './platforms-mimic-bridges.mjs';
 import { deceptionCatalog } from './deceptions.mjs';
 
-const seed = 180;
-const connection = Object.freeze([390, -121, 124]);
-const reviewedSocket = Object.freeze([434, -121, 124]);
-const offset = Object.freeze([2877, -86, -2267]);
+const reviewedSites = new Map([
+  [180, { region: [-1,0], graphDigest: 'fd1:ea34827bc9b99ae0',
+    connection: [390,-121,124], socket: [434,-121,124], offset: [2877,-86,-2267] }],
+  [-743, { region: [-1,-1], graphDigest: 'fd1:5023b94cfabe1726',
+    connection: [-111,-149,375], socket: [-67,-149,375], offset: [2252,-82,1981] }],
+]);
 
 class ForgottenDepthsTerrain extends Pack2LiveWorld {
   #readTerrain;
@@ -128,20 +130,21 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
 }
 
 export function mountClosedV41Entrance(world, storage) {
-  if (world?.seed !== seed || world.base?.generationProfile?.generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR ||
+  const seed = world?.seed, site = reviewedSites.get(seed);
+  if (!site || world.base?.generationProfile?.generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR ||
       [MANUAL14_STORAGE_PREFIX + seed, pack3OverlayKey(seed), pack5SidecarKey(seed)].some(key => storage.getItem(key) !== null))
     return world;
 
-  const candidate = candidateForRegion(seed, -1, 0);
+  const candidate = candidateForRegion(seed, ...site.region);
   const graph = buildGraph(candidate);
-  const [dx, dy, dz] = offset;
+  const [dx, dy, dz] = site.offset;
   const { minX, minY, minZ, maxX, maxY, maxZ } = candidate.bounds;
   const relocated = { ...candidate, x: candidate.x + dx, z: candidate.z + dz,
     bounds: { minX: minX + dx, minY: minY + dy, minZ: minZ + dz, maxX: maxX + dx, maxY: maxY + dy, maxZ: maxZ + dz } };
   const geometry = buildDungeonGeometry(relocated, graph);
   const socket = geometry.entrySocket.cell;
-  if (graph.digest !== 'fd1:ea34827bc9b99ae0' || socket.some((cell, axis) => cell !== reviewedSocket[axis]) ||
-      !world.base.naturalUnderworldCutAt(...connection)) return world;
+  if (graph.digest !== site.graphDigest || socket.some((cell, axis) => cell !== site.socket[axis]) ||
+      !world.base.naturalUnderworldCutAt(...site.connection)) return world;
 
   const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
   const binding = graphStateBinding(graph, {
@@ -161,7 +164,7 @@ export function mountClosedV41Entrance(world, storage) {
   let collapsed = new Set(), clearedDeck = new Map(), retracted = new Set(), clearedSteps = new Map();
   const walkways = new Map(furnishing.walkways.map(spec => [spec.id, spec]));
   const gatesByCell = new Map(furnishing.gates.flatMap(gate => gate.cells.map(cell => [cell.join(','), gate])));
-  const [caveX, level, row] = connection;
+  const [caveX, level, row] = site.connection;
   const socketX = socket[0];
   function terrain(x, y, z) {
     if (x > caveX && x <= socketX && y >= level && y <= level + 2 &&

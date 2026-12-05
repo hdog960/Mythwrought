@@ -9,6 +9,8 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 
 export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, readSession, resident, isCurrent }) {
   const { graph, geometry, furnishing, binding, roomAt } = world.forgottenDepthsLayout;
+  const treasury = graph.digest === 'fd1:ea34827bc9b99ae0';
+  if (!treasury && graph.digest !== 'fd1:5023b94cfabe1726') return null;
   const encounters = compileEncounters(graph, geometry, furnishing, binding);
   function findCandidates(roomId, profile) {
     const row = encounters.rows.find(value => value.roomId === roomId);
@@ -18,17 +20,19 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
       encounterId: row.id, roomId, profile }));
   }
 
-  const [archer] = findCandidates('r0.2', spectralArcherProfile);
-  const [keeper] = findCandidates('r0.7', vaultKeeperProfile);
-  const hall = findCandidates('r0.12', vaultKeeperProfile);
-  const mixed = [
+  const archer = treasury ? findCandidates('r0.2', spectralArcherProfile)[0] : null;
+  const keepers = findCandidates(treasury ? 'r0.7' : 'r0.3', vaultKeeperProfile);
+  const hall = treasury ? findCandidates('r0.12', vaultKeeperProfile) : [];
+  const mixedRooms = treasury ? [
     ['r0.4', ['cursed-scholar', 'rune-wraith']],
     ['r0.5', ['ironbound-construct', 'crystal-corruptor', 'bone-construct']],
-  ].flatMap(([roomId, species]) => species.flatMap(id => findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
+  ] : [];
+  const mixed = mixedRooms.flatMap(([roomId, species]) => species.flatMap(id =>
+    findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
   const arena = bossArena(graph, geometry, furnishing, binding);
   const boss = arena.plan.type.id === boneArchitectProfile.id ? { actorId: arena.plan.actorId,
     encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: boneArchitectProfile } : null;
-  const candidates = [archer, keeper, ...hall, ...mixed, boss].filter(Boolean);
+  const candidates = [archer, ...keepers, ...hall, ...mixed, boss].filter(Boolean);
   const byRoom = new Map();
   for (const candidate of candidates) {
     if (!byRoom.has(candidate.roomId)) byRoom.set(candidate.roomId, []);
@@ -82,5 +86,6 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     return first;
   }
 
-  return { world, authority, readRevision, admit, archer, keeper, boss, candidate: id => candidates.find(value => value.actorId === id) };
+  return { world, authority, readRevision, admit, archer, keeper: keepers[0], boss,
+    candidate: id => candidates.find(value => value.actorId === id) };
 }
