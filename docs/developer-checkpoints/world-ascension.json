@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "210b641f8857ebd06ad2e84e7fdf038bd6b06ac6",
+  "head": "b39508be8c6682a982c8ccbecc35aa130829a346",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Earned Stoneback Seax action through existing Valor and native health",
+  "phase": "Freezing Vent exposure through native player health",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Recovered the original Valor scheduler, registry and damage resolver. The signed Stoneback Seax now queues a scoped move through those rules and checks the real target and sightline at impact. Installed game play earned the Seax from the Bone Architect, equipped it, entered the original Archer room, moved the Archer from 24 to 10 health with one timed swing and confirmed a real defeat on the next. The original saves and offline equipment behavior were preserved.",
-  "blocker": "The weapon timing and balance are scoped to the signed Alpha candidate. Physical device acceptance and the production decision remain outstanding.",
-  "remaining": "Wire actual damage for the original mechanical traps and other existing encounter families, finish the remaining integrations across the full Alpha roadmap, and qualify the production Home Screen release.",
-  "next": "Connect the existing authored Freezing Vent exposure to the signed native player health owner using the original Valor frost damage resolver. Verify an actual hit while exposed, a safe stance, and one effect per original cycle.",
+  "done": "Connected the original signed r0.15 Freezing Vent exposure to the existing native player damage owner through Valor's frost resolver. The original warning, actual resident clear cells and player body intersection establish exposure. Each activation accepts at most one health effect. Installed Chromium verified the safe stance, a five-point hit, unchanged health through cooldown and exact offline room and world bytes.",
+  "blocker": "The five-point frost balance is scoped to the signed Alpha candidate. Production placement and physical iPhone acceptance remain outstanding.",
+  "remaining": "Wire the remaining original mechanical trap families and complete authored encounter and reward integration. Continue the open World Ascension, UNI, Veilreach and CIV gates and qualify the Home Screen release.",
+  "next": "Apply the same bounded native health contract to the remaining original mechanical traps. Cover each mechanism present in the signed seed and check one distinct mechanism through the installed browser path.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium confirmed the canonical boss award, main-hand equip, actual native Stoneback Seax hit, original Archer terminal receipt 40, cold equipped recovery and unequip. All 735 public cache hashes matched and WebGL reported zero errors.",
-    "The focused native scheduler check passed windup, one impact, recovery and cancel on lease change. Twenty combat and release checks passed. Foundry scanned 43 integration modules under strict deep mode with no findings."
+    "Installed Chromium with --forgotten-depths-frost-damage confirmed 100 to 95 native health, one hit through cooldown, exact cold receipts and legacy world bytes, 735 verified public cache hashes and zero WebGL errors.",
+    "Twenty targeted combat and cache tests passed. Foundry strict deep inspection scanned 44 integration modules with zero findings."
   ],
   "files": [
-    "src/age-of-integration/stoneback-seax-action.mjs",
-    "src/age-of-valor/damage.mjs",
-    "src/age-of-valor/scheduler.mjs",
+    "src/age-of-integration/forgotten-depths-traps.mjs",
+    "src/age-of-integration/forgotten-depths-discovery.mjs",
     "src/mobs/live-game.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-weapon-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-frost-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-stoneback-seax-combat-rc1, stage 20261204-v215. Valor source matches 306f67ab7a66edcabd8b311b5b0b18364fc31f35.",
-    "The signed action maps the existing eight-point strike and the original six-point Artifice power through Valor. It divides the original twenty 30 Hz candidate action ticks across windup, active and recovery. Those timing choices and weapon balance are candidate implementation decisions."
+    "Candidate 20261204-fd-v41-freezing-vent-damage-rc1, stage 20261204-v216. Reproduce with node tests/world-ascension-sands-offline-browser.mjs --forgotten-depths-frost-damage.",
+    "Native seed 180, generator mythwrought-world-ascension-v41, signed fd-v41-relocated-candidate-r2 scope. The verified exposure at x445,z64 is outside the overlapping gravity center."
   ]
 }
