@@ -1269,17 +1269,20 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       });
     });
   }
-  const firstDescentEnabled=loopback&&!civGameFixture&&new URLSearchParams(location.search).has('first-descent-fixture');
+  const firstDescentEnabled=loopback&&!civGameFixture&&(alphaPreview||launchOptions.has('first-descent-fixture'));
+  const canWriteFirstDescent=()=>!alphaPreview||mobWriter?.isCurrent()===true;
   let firstDescent=null, questWorld=null, firstDescentLocation=null, lastDescentAttempt=-Infinity;
   function updateFirstDescent(now){
     if(!firstDescentEnabled)return;
-    const supported=world.seed===180&&world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
-    const next=supported?world:null;
+    const profile=alphaPreview?WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+    const supported=world.seed===180&&world.base?.generationProfile?.generator===profile;
+    const next=supported&&canWriteFirstDescent()?world:null;
     if(questWorld!==next){
       firstDescent?.dispose();firstDescent=null;
       questWorld=next;lastDescentAttempt=-Infinity;
       if(!next)return;
-      const isCurrent=()=>world===next&&questWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
+      const isCurrent=()=>world===next&&questWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&
+        canWriteFirstDescent();
       void Promise.all([import('./age-of-integration/first-descent-fixture.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([quest,journal])=>{
         const owner=await quest.openFirstDescent({

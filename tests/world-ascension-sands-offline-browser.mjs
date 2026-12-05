@@ -70,7 +70,8 @@ const sleepingColossus = process.argv.includes('--sleeping-colossus');
 const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
-const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal');
+const alphaPreviewJournal = process.argv.includes('--alpha-preview-journal');
+const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
 const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
 const caveSurveyorWalk = process.argv.includes('--cave-surveyor-walk') || caveSurveyorRepeat;
@@ -388,7 +389,7 @@ const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatew
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
+const activeGenerator = alphaPreviewJournal || aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
   frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
   frostboundScenery ? WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR :
   landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
@@ -449,7 +450,7 @@ const historical = forgottenDepthsSecondEntrance ? [[180, WORLD_ASCENSION_LOWEST
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = forgottenDepthsSecondWorld ? null :
+const portableProfile = forgottenDepthsSecondWorld || alphaPreviewJournal ? null :
   aetherwildsSecondSigned || aetherwildsSignedRosebell ? 'aetherwilds-second-signed-gateway-portable.json' :
   aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-site.json' :
   aetherwildsGateway ? 'aetherwilds-v42-device-inputs/gateway.json' :
@@ -950,10 +951,10 @@ try {
   }
 
   startPhase(activeGenerator + ' shell installation');
-  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1') +
-    (firstDescentQuest ? '&first-descent-fixture=1' : '') +
+  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : alphaPreviewJournal ? '?alpha-preview=1' : '?production-ui=1') +
+    (firstDescentQuest && !alphaPreviewJournal ? '&first-descent-fixture=1' : '') +
     (buttonMushroomForage ? '&button-mushroom-fixture=1' : '') +
-    (forgottenDepthsEntrance || aetherwildsConclave ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
+    ((forgottenDepthsEntrance || aetherwildsConclave) && !alphaPreviewJournal ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
