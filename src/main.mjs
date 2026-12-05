@@ -626,6 +626,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=developmentHost?.citizens??[];
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
+  const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
   const willowsettingCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowsetting:'));
@@ -5833,6 +5834,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
       ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
+      ...(civGameFixture&&cinnabarWorker?{cinnabarWorker:()=>mobSession?.citizenStatus?.(cinnabarWorker.id)??null}:{}),
       ...(civGameFixture&&sunshaleAttendant?
         {sunshaleAttendant:()=>mobSession?.citizenStatus?.(sunshaleAttendant.id)??null}:{}),
       ...(civGameFixture&&dunefluteInnkeeper?

@@ -219,6 +219,16 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
       const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
+      if (primaryPlacement && saves.isCurrent()) {
+        const { openCinnabarWorker, readCinnabarMarket, readCinnabarWorkday } = await import('./cinnabar-citizen.mjs');
+        const workday = readCinnabarWorkday(primaryPlacement);
+        if (workday && saves.isCurrent()) {
+          observedInstitutions.push(readCinnabarMarket(workday));
+          const worker = await openCinnabarWorker({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, workday).catch(() => null);
+          if (worker) citizens.push(worker);
+        }
+      }
       if (originalSunshale || primaryPlacement) {
         const { openSunshaleAttendant, readSunshaleCourt, sunshaleAttendantReference } = await import('./sunshale-citizen.mjs');
         let placementReceipt = primaryPlacement;

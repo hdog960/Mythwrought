@@ -97,6 +97,9 @@ assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt
 const surveyedDestruction = process.argv.includes('--surveyed-destruction');
 assert.ok(!surveyedDestruction || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
   'Surveyed destruction requires the typed paved town');
+const surveyedCinnabar = process.argv.includes('--surveyed-cinnabar');
+assert.ok(!surveyedCinnabar || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
+  'The Cinnabar market shift requires the typed paved town');
 const generatedRecovery = process.argv.includes('--generated-cohort-recovery');
 assert.ok(!generatedRecovery || placementIdentities, 'Generated recovery requires the exact surveyed cohort and typed receipt');
 const surveyedSunshale = process.argv.includes('--surveyed-sunshale');
@@ -1668,10 +1671,17 @@ try {
 
   async function verifySunshaleWorkday(page, workday) {
     const { sunshaleAttendantCourse } = await import('../src/civilization/sunshale-citizen.mjs');
-    const course = workday?.course ?? sunshaleAttendantCourse;
+    return verifyCourtWorkday(page, {
+      course: workday?.course ?? sunshaleAttendantCourse,
+      id: workday?.markerId ?? 'sunshale-court', label: 'Sunshale Court of the Five Lamps',
+      probe: 'sunshaleAttendant', restIntent: 'attend-lamp-court',
+      citizenId: workday?.citizenId ?? 'citizen:sunshale:19:attendant', placementRevision: workday?.placementRevision ?? 8,
+    });
+  }
+
+  async function verifyCourtWorkday(page, { course, id, label, probe, restIntent, citizenId, placementRevision }) {
     const standing = course.at(-1).map(Math.floor);
     const approach = active => active.evaluate(point => window.__mythwroughtTest.teleportCave(...point), standing);
-    const id = workday?.markerId ?? 'sunshale-court', label = 'Sunshale Court of the Five Lamps';
     const [x, y, z] = standing;
     const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
     assert.deepEqual(await readCivicLandmark(page, id), []);
@@ -1686,19 +1696,19 @@ try {
       assert.deepEqual(await readCivicLandmark(page, id, true), [marker]);
     } finally { await page.keyboard.up('w'); }
     await showCivicLandmark(page, id, label);
-    const serving = await page.waitForFunction(() => {
-      const game = window.__mythwroughtTest, attendant = game.sunshaleAttendant?.();
-      if (attendant?.intent !== 'attend-lamp-court' || !attendant.actor?.grounded) return null;
+    const serving = await page.waitForFunction(({ probe, restIntent }) => {
+      const game = window.__mythwroughtTest, attendant = game[probe]?.();
+      if (attendant?.intent !== restIntent || !attendant.actor?.grounded) return null;
       const vision = game.mobAcceptanceSnapshot(attendant.actor.id);
       return vision.tracked && vision.drawn ? { attendant, glError: vision.glError, contextLost: vision.contextLost } : null;
-    }, undefined, { timeout: 75000 }).then(handle => handle.jsonValue());
-    assert.equal(serving.attendant.id, workday?.citizenId ?? 'citizen:sunshale:19:attendant');
-    assert.equal(serving.attendant.placementRevision, workday?.placementRevision ?? 8);
+    }, { probe, restIntent }, { timeout: 75000 }).then(handle => handle.jsonValue());
+    assert.equal(serving.attendant.id, citizenId);
+    assert.equal(serving.attendant.placementRevision, placementRevision);
     assert.equal(serving.attendant.registrationRevision, 1);
     assert.equal(serving.glError, 0);
     assert.equal(serving.contextLost, false);
 
-    const { reopened, saved, restored } = await reopenCitizenShift(page, 'sunshaleAttendant', 'attend-lamp-court',
+    const { reopened, saved, restored } = await reopenCitizenShift(page, probe, restIntent,
       async active => {
         assert.deepEqual(await readCivicLandmark(active, id), [marker]);
         await approach(active);
@@ -2670,6 +2680,7 @@ try {
     await expectHost(reopened, 'active');
     let entrances = surveyedEvidence.materialized.entrances;
     if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
+    else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash) entrances = [];
     else if (placementIdentities) entrances = entrances.slice(0, 1);
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
@@ -2705,7 +2716,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash, destruction;
+    let sunshale, redwash, destruction, cinnabar;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -2714,6 +2725,16 @@ try {
         const result = await verifySurveyedDestruction(reopened, primaryReceipt, surveyedRoadReceipt);
         currentPage = result.reopened;
         destruction = result.destruction;
+      }
+      if (surveyedCinnabar) {
+        const { readCinnabarMarket, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
+        const workday = readCinnabarWorkday(primaryReceipt);
+        assert.ok(workday);
+        const { id, label } = readCinnabarMarket(workday);
+        const result = await verifyCourtWorkday(currentPage, { ...workday, id, label, probe: 'cinnabarWorker',
+          restIntent: 'staff-market-court', placementRevision: primaryReceipt.revision });
+        currentPage = result.reopened;
+        cinnabar = result.workday;
       }
       if (surveyedSunshale) {
         const { readSunshaleWorkday } = await import('../src/civilization/sunshale-citizen.mjs');
@@ -2747,7 +2768,7 @@ try {
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
-      ...(destruction ? { destruction } : {}),
+      ...(destruction ? { destruction } : {}), ...(cinnabar ? { cinnabar } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
