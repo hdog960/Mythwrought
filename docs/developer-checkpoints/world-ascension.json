@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e149941afd80c0f680f46d5b1436d04fa1a3e6ca",
+  "head": "f7f9078379570810f4701a4936a728f45d41952e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV4 native support at road endpoints",
+  "phase": "Alpha 1.0 CIV shared temperate village shrine and theater",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Village, town and city roads now verify the native player's standing clearance and support at both endpoints before pacing a route. The exact seed-42 regression demonstrates refusal when one end loses its natural floor or the other is blocked. Restoring both returns the original exact paving. The authenticated Duneflute road and full three-settlement temperate cohort and road reproduce byte for byte. Candidate v292 20261204-road-endpoint-qualification-rc1 keeps 764 source-verified assets.",
-  "blocker": "The existing Home Screen launch remains Veilreach corrective v2. All new CIV evidence is in the isolated development host.",
-  "remaining": "Continue original CIV natural settlement composition, source approval and integrated generation. Snow and city-wall qualification, physical iPhone and creator production approval remain open.",
-  "next": "Rebase the original authenticated temperate Shrine and Theater into the verified three-settlement v45 seed-180 save. Use the existing terrain planners and secondary site's road and service receipt lineage. Measure exact witness size and retain existing world and site histories.",
+  "done": "The two original temperate civic buildings now share the authenticated seed-180 v45 save with the three settlement sites, five prior buildings and both roads. The Shrine passes 416 authored walking positions and the Theater passes 558. Their actual stage records use 1,894,868 and 1,119,433 bytes within the existing 2 MiB limit. Chromium required the secondary site's own road receipt, recovered both interrupted service writes, verified their typed placement identities at revisions 3 and 4, walked through the original doors and proved exact finalized retry. Older town and Forest histories stayed exact. No runtime changes were needed in v292.",
+  "blocker": "These are isolated closed-game proofs. Ordinary generation and production publication remain gated. The installed production release remains Veilreach corrective v2.",
+  "remaining": "Complete the current temperate village's minimum building count and continue original procedural generation and production catalog admission. Snow, city walls, physical iPhone and creator release approval remain open.",
+  "next": "Complete the six-building temperate proof in the shared save by reusing the original small and medium residence audits and that site's extension receipt authority. Both authentic houses passed a scratch native replay and the existing compact stage limit. Publish durable commands, both native placement records and the combined Chromium check.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "21 targeted site, road and update checks",
-    "Standalone authenticated Duneflute road comparison",
-    "Exact temperate three-settlement stage comparison",
+    "Authentic Builder feature placements and two native walks between the original houses, roads and service entries",
+    "Chromium recovered and entered both secondary services, refused the missing road dependency and verified exact typed finalization",
     "764 source-verified assets"
   ],
   "files": [
-    "src/civilization/village-road.mjs",
-    "tests/civ-peaks-terrace.test.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "nonblock-stage-assets.json"
+    "tools/civilization/audit-village-cohort.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v292-three-settlements-services-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v292-three-settlements-services-browser.json"
   ],
   "recovery": [
-    "Read CROSS_CODEX_CONTINUITY.md and verify current Personal writer.",
-    "Run node --test tests/civ-peaks-terrace.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs.",
-    "The exact native road commands and prior artifact digests are recorded in docs/civilization/CONTINUATION.md."
+    "Verify the active Personal writer through docs/CROSS_CODEX_CONTINUITY.md.",
+    "Reproduce the shared seed-180 stages using docs/civilization/CONTINUATION.md. Use --temperate-theater-v45 for the native audit and --temperate-shared-services in Chromium."
   ]
 }
