@@ -25,6 +25,7 @@ const resumeFlag = flags.find(flag => flag.startsWith('--resume-poses='));
 const biomeFlag = flags.find(flag => flag.startsWith('--biome='));
 const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
 const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
+const compareCitySearch = flags.includes('--compare-city-search');
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
 const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
@@ -32,10 +33,12 @@ const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFl
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
+  (!compareCitySearch || !stageFlag && !poseFlag && !resumeFlag) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
+  flags.every(flag => ['--expanded', '--compare-city-search'].includes(flag) ||
+    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, or --compare-city-search.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -230,6 +233,27 @@ const catalog = {
   loadBlueprint: (id, { version }) => entries.get(id)?.sourceVersion === version ? geometry.get(id).blueprint : null,
   planPlacement: (id, { origin, turns }, terrain) => planBuildingPlacement(entries.get(id).placement, { origin, turns }, terrain),
 };
+
+if (compareCitySearch) {
+  const compare = options => {
+    const columns = new Set();
+    const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => true,
+      isReserved: reservedDistrict, candidatesPerPlot: 24, ...options,
+      observeBearingColumn(observedWorld, x, z) {
+        columns.add(x + ',' + z);
+        return readSettlementBearingColumn(observedWorld, x, z);
+      },
+    });
+    assert.deepEqual(world.save(), before);
+    return { state: survey.state ?? 'connected', plots: survey.plots?.length ?? survey.plotsFound, columns: columns.size,
+      ...(survey.ok ? { links: survey.links.map(route => route.length),
+        selections: survey.plots.map(({ entry, candidate }) => [entry.canonicalId, candidate.plan.origin]) } : {}) };
+  };
+  const siteCenter = compare({ plotOptions: () => ({}) });
+  const districts = compare({});
+  console.log(JSON.stringify({ builderHead, generator, site, offered: entries.size, siteCenter, districts }, null, 2));
+  process.exit(0);
+}
 
 const heights = new Int16Array(size * size), materials = new Uint16Array(heights.length), edge = size + 1;
 const water = new Uint8Array(heights.length);

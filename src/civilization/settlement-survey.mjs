@@ -2,7 +2,7 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
-import { discoverSettlementSite, readSettlementBearingColumn, surveyMountainSettlementAlternate } from './site-discovery.mjs';
+import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt, surveyMountainSettlementAlternate } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
@@ -17,7 +17,6 @@ const townDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [1, 1]
 const maxSurveyBearingColumns = 32768;
 
 function defaultPlotOptions(entry, site) {
-  if (site.classification === 'city') return {};
   const town = site.classification === 'town';
   // The site radius measures the natural center. The district offsets give
   // full-size buildings separate areas to fit without altering that terrain.
@@ -32,6 +31,49 @@ function defaultPlotOptions(entry, site) {
     radius: town ? 48 : site.radius * 2, stride: 2,
     supportApproach: hearthApproach || woodlandTheater, tradeApproach: !hearthApproach,
   };
+}
+
+function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, isCurrent) {
+  const { dimensions: [width, , depth], orientations, setbacks } = entry.placement;
+  const shapes = [...new Set(orientations.map(turn => turn % 2))]
+    .map(quarterTurn => quarterTurn ? [depth, width] : [width, depth]);
+  const [siteX, , siteZ] = site.center;
+  const spacing = Math.ceil(site.radius / 2), reach = site.radius * 5;
+  const ranked = [];
+  for (let dz = -reach; dz <= reach; dz += spacing) {
+    for (let dx = -reach; dx <= reach; dx += spacing) {
+      const x = siteX + dx, z = siteZ + dz;
+      if (isReserved(x, z) || settlementBiomeAt(x, z, seed) !== site.biome) continue;
+      const center = bearingColumnAt(x, z);
+      if (!center || center.water) continue;
+      let relief = Infinity;
+      for (const [w, d] of shapes) {
+        const hx = Math.floor(w / 2) + setbacks, hz = Math.floor(d / 2) + setbacks;
+        const corners = [[x - hx, z - hz], [x + hx, z - hz], [x - hx, z + hz], [x + hx, z + hz]];
+        const top = [center.topY];
+        for (const [px, pz] of corners) {
+          if (isReserved(px, pz) || settlementBiomeAt(px, pz, seed) !== site.biome) break;
+          const column = bearingColumnAt(px, pz);
+          if (!column || column.water) break;
+          top.push(column.topY);
+        }
+        if (top.length === 5) relief = Math.min(relief, Math.max(...top) - Math.min(...top));
+      }
+      if (Number.isFinite(relief)) ranked.push({ x, z, y: center.topY + 1, relief, distance: Math.abs(dx) + Math.abs(dz) });
+    }
+    yield 'city-district';
+    if (!isCurrent()) return null;
+  }
+  const centers = [];
+  for (const point of ranked.sort((a, b) => a.relief - b.relief || a.distance - b.distance)) {
+    const { x, y, z } = point;
+    if (centers.every(([px, , pz]) => Math.abs(px - x) + Math.abs(pz - z) >= spacing * 2)) centers.push([x, y, z]);
+    if (centers.length === 8) break;
+  }
+  // Settlement placement still checks the full rotated footprint and original
+  // approaches. The sparse district survey only places promising areas first.
+  const hearth = entry.canonicalId.startsWith('r1:');
+  return { centers, radius: 8, stride: 2, supportApproach: hearth, tradeApproach: !hearth };
 }
 
 /** Find a complete set of plots and walkable connections without changing the save. */
@@ -87,7 +129,7 @@ function openSettlementHostYield() {
 }
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
-  isReserved = () => false, plotOptions = defaultPlotOptions, candidatesPerPlot = 16,
+  isReserved = () => false, plotOptions, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -132,7 +174,10 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   for (let slot = 0; slot < offer.count; slot++) {
     let placed = false;
     for (const entry of offer.candidates(slot, selected, candidatesPerPlot)) {
-      const options = plotOptions(entry, site);
+      const options = plotOptions ? plotOptions(entry, site) : site.classification === 'city'
+        ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
+        : defaultPlotOptions(entry, site);
+      if (!isCurrent()) return { ok: false, state: 'stale-world' };
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
