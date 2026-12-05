@@ -442,7 +442,7 @@ try {
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
-    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement, destinationSeed, civicRoadReceipt }) => {
+    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureRoad, commitCivFixtureService } =
       await load('civilization/game-host-fixture.mjs');
@@ -798,14 +798,15 @@ try {
         const { source, claim } = villagePlacementReceiptRoute(evidence);
         const request = { ...placement, source, attemptId: claim, expectedRevision: original.revision, evidence };
         window.extension = { recovered, request, history, options, openOwner, originalState: original.state,
-          record, retainPlacement: extension === 'town-commerce-hall' };
+          record, retainPlacement: extension === 'town-commerce-hall' || currentAlphaCity,
+          verifyTypedRetry: extension === 'town-commerce-hall' || currentAlphaCity && extension === 'city-theater' };
         return { digest, stageBytes: bytes.length, extension, doors: builds.map(build => build.door), access };
       },
       extensionRecovered() {
         return window.extension.recovered();
       },
       async commitExtension() {
-        const { request, history, options, openOwner, originalState, record, retainPlacement } = window.extension;
+        const { request, history, options, openOwner, originalState, record, retainPlacement, verifyTypedRetry } = window.extension;
         if (retainPlacement) {
           const reader = await openOwner(() => null);
           try {
@@ -816,10 +817,12 @@ try {
           const host = { storage: localStorage, indexedDB, hostname: location.hostname };
           const input = { record, predecessors: history };
           const result = await commitCivFixtureExtension(host, input);
+          if (!result.ok || result.replayed || JSON.stringify(result.receipt.request) !== JSON.stringify(request))
+            throw Error('Typed extension receipt differs: ' + JSON.stringify(result));
+          if (!verifyTypedRetry) return;
           const retry = await commitCivFixtureExtension(host, input);
-          if (!result.ok || result.replayed || !retry.ok || !retry.replayed ||
-              JSON.stringify(result.receipt) !== JSON.stringify(retry.receipt) ||
-              JSON.stringify(result.receipt.request) !== JSON.stringify(request)) throw Error('Extension receipt did not replay exactly');
+          if (!retry.ok || !retry.replayed || JSON.stringify(result.receipt) !== JSON.stringify(retry.receipt))
+            throw Error('Typed extension receipt did not replay exactly');
           await withVillagePlacementOwner(options, async owner => {
             const changed = JSON.parse(retry.receipt.outcome);
             changed.placements.at(-1).turns = (changed.placements.at(-1).turns + 1) % 4;
@@ -863,6 +866,16 @@ try {
           if (!result.ok || !result.replayed) throw Error('Typed extension receipt is unavailable');
           return JSON.parse(result.receipt.outcome);
         } finally { tx.close(); }
+      },
+      async cityExtensionOutcomes() {
+        const { request, history, openOwner } = window.extension;
+        const owner = await openOwner(() => null);
+        try {
+          const extensions = [...history, request].filter(entry => entry.source === 'civ:extension');
+          const recovered = await Promise.all(extensions.map(entry => owner.recover(entry)));
+          if (recovered.some(entry => !entry.ok || !entry.replayed)) throw Error('Typed city history was not recovered');
+          return recovered.map(({ receipt }) => ({ revision: receipt.revision, outcome: JSON.parse(receipt.outcome) }));
+        } finally { owner.close(); }
       },
       async adoptRoster(natural, cohort = false, fiberLure = false, rodRoute = null) {
         const { adoptPrivateCreatureRoster, readPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
@@ -1084,7 +1097,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse,
-    retainServicePlacement, destinationSeed, civicRoadReceipt });
+    retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -3196,6 +3209,19 @@ try {
       scholar.cold = restored;
       assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), expectedCityReceipts);
     }
+    let typedCityExtensions;
+    if (currentAlphaCity && cityTheater) {
+      const stages = [
+        [extensionFixture.record, extensionResult, 2],
+        [cityService.record, firstCityService, 4],
+        [followupFixture.record, additionalExtension, 5],
+      ];
+      typedCityExtensions = await setup.evaluate(() => window.fixture.cityExtensionOutcomes());
+      assert.deepEqual(typedCityExtensions, stages.map(([record, result, revision]) => ({
+        revision, outcome: { reference: villagePlacementReceiptReference(identity, result.digest, 'extension', result.extension),
+          placements: openVillagePlacementStage(record, identity).stage.plots }
+      })));
+    }
     assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
@@ -3207,6 +3233,7 @@ try {
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
       ...(theater ? { theater } : {}),
+      ...(typedCityExtensions ? { typedCityExtensions, exactPlayhouseRetry: true, changedPoseRefused: true } : {}),
       ...(attendant ? { attendant } : {}),
       ...(guard ? { guard } : {}),
       ...(discovery ? { discovery } : {}),
