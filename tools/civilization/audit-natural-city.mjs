@@ -31,7 +31,7 @@ const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFl
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
-  Number.isSafeInteger(size) && size >= 576 && size <= 768 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
+  Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
   flags.every(flag => flag === '--expanded' || [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
   'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH and --poses=PATH or --resume-poses=PATH.');
@@ -60,9 +60,19 @@ if (poses) {
   assert.ok([...poses.values()].every(row => Array.isArray(row) && row.length === 3 && row.every(Number.isSafeInteger)));
 }
 const [cx, , cz] = site.center;
-const minX = Math.max(regionX * 768, Math.min(cx - size / 2, (regionX + 1) * 768 - size));
-const minZ = Math.max(regionZ * 768, Math.min(cz - size / 2, (regionZ + 1) * 768 - size));
+const minX = size > 768 ? cx - size / 2 : Math.max(regionX * 768, Math.min(cx - size / 2, (regionX + 1) * 768 - size));
+const minZ = size > 768 ? cz - size / 2 : Math.max(regionZ * 768, Math.min(cz - size / 2, (regionZ + 1) * 768 - size));
 const outside = (x, z) => x < minX || z < minZ || x >= minX + size || z >= minZ + size;
+const neighborSites = [];
+for (let rz = Math.floor(minZ / 768); rz <= Math.floor((minZ + size - 1) / 768); rz++) {
+  for (let rx = Math.floor(minX / 768); rx <= Math.floor((minX + size - 1) / 768); rx++) {
+    if (rx === regionX && rz === regionZ) continue;
+    const neighbor = discoverSettlementSite(world, rx, rz);
+    if (neighbor) neighborSites.push(neighbor);
+  }
+}
+const reservedDistrict = (x, z) => outside(x, z) || neighborSites.some(({ center, radius }) =>
+  (x - center[0]) ** 2 + (z - center[2]) ** 2 <= radius ** 2);
 const before = world.save();
 
 const categories = new Set(['house', 'inn', 'tavern', 'bathhouse', 'farm-barn', 'greenhouse', 'stable', 'bakery', 'bank',
@@ -221,7 +231,8 @@ const water = new Uint8Array(heights.length);
 const usable = new Int32Array(edge * edge);
 for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
   const wx = minX + x, wz = minZ + z;
-  const column = settlementBiomeAt(wx, wz, seed) === site.biome ? readSettlementBearingColumn(world, wx, wz) : null;
+  const column = !reservedDistrict(wx, wz) && settlementBiomeAt(wx, wz, seed) === site.biome ?
+    readSettlementBearingColumn(world, wx, wz) : null;
   const dry = column && !column.water;
   const index = z * size + x;
   if (dry) {
@@ -309,7 +320,7 @@ function plotCenters(contract) {
 
 const poseOrder = poses ? [...poses.keys()] : null;
 const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => true,
-  isReserved: outside, candidatesPerPlot: resumeFlag || biome === 'snow' ? entries.size : 24, observeBearingColumn,
+  isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || biome === 'snow' ? entries.size : 24, observeBearingColumn,
   plotOptions({ canonicalId: id, placement }) {
     // The recorded replay retains the original attachment order of its roads.
     const nextPose = poseOrder?.[selected.length];
@@ -349,6 +360,7 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
 });
 assert.deepEqual(world.save(), before);
 const evidence = { builderHead, generator, site, census: { minX, minZ, size, columns: size ** 2, usable: usable.at(-1) },
+  ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots: Math.min(poses.size, selected.length) } : {}),
   selected, refused, sourceRefusals, productionAdmitted: false };

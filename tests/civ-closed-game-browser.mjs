@@ -1561,7 +1561,7 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (snowFocused || (duneclaspGates || schoolhouse) && record === surveyedVillage.paved ||
+    if (snowFocused || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
@@ -3292,7 +3292,24 @@ try {
     const active = await openApp();
     await expectHost(active, 'active');
     const entrances = surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance];
-    for (const { anchor, from } of entrances) await enterService(active, entranceWitness(anchor, from));
+    const discovered = [];
+    if (surveyedNaturalTemperateCity) {
+      const { readTemperateCityInstitutions } = await import('../src/civilization/game-host-fixture.mjs');
+      const institutions = readTemperateCityInstitutions(primaryReceipt);
+      assert.deepEqual(institutions.map(({ canonicalId }) => canonicalId), entrances.map(({ canonicalId }) => canonicalId));
+      assert.deepEqual(readTemperateCityInstitutions({ ...primaryReceipt, claim: identity.site + ':foreign' }), []);
+      for (const [index, { id, label, point }] of institutions.entries()) {
+        assert.deepEqual(await readCivicLandmark(active, id), []);
+        const { anchor, from } = entrances[index];
+        await enterService(active, entranceWitness(anchor, from), point, { timeout: 45000 });
+        const [x, y, z] = point;
+        const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
+        assert.deepEqual(await readCivicLandmark(active, id, true), [marker]);
+        discovered.push(marker);
+      }
+    } else {
+      for (const { anchor, from } of entrances) await enterService(active, entranceWitness(anchor, from));
+    }
     if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
     const step = await walkRoadStep(active, surveyedEvidence.native.paved.sample);
@@ -3308,6 +3325,8 @@ try {
     const cold = await state();
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    for (const marker of discovered) assert.deepEqual(await readCivicLandmark(reopened, marker.id), [marker]);
+    if (discovered.length) await showCivicLandmark(reopened, discovered[0].id, discovered[0].label);
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await reopened.close();
     assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
@@ -3320,7 +3339,7 @@ try {
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       placements: recordedPlacements.length + Number(Boolean(schoolhouse)),
       pavingCells: stage.road.length, streetStep: step,
-      ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId) } :
+      ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
         { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),

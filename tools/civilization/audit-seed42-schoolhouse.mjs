@@ -4,7 +4,6 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
-import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
@@ -13,7 +12,7 @@ import { pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { prepareOriginalInstitution } from './original-institution-placement.mjs';
+import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntrance, replayVillageExtension } from './village-plot-replay.mjs';
 
@@ -49,7 +48,8 @@ assert.deepEqual(site, city.site);
 assert.ok(site?.id === scope.site && site.classification === 'city');
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
-const { entries, materials, contract, overlay } = prepareOriginalInstitution(blueprint, meta.sourceVersion, createPlacementContract);
+const institution = prepareOriginalInstitution(blueprint, meta.sourceVersion, createPlacementContract);
+const { materials, contract, overlay } = institution;
 const [width, , depth] = blueprint.bounds;
 const key = (x, z) => x + ',' + z;
 const base = world.save(), pack2 = world.pack2Snapshot();
@@ -161,44 +161,8 @@ const replay = replayVillageExtension({ sourceFixture: { record }, expectedSourc
 assert.equal(replay.schema, 1);
 assert.equal(replay.priorConstructionRetained, true);
 assert.deepEqual(world.save(), base);
-const originalRoutes = new Map(blueprint.navigation.map(({ at }) => [at.join(','), at]));
-const { at, playerAt } = housePositions(overlay, candidate.plan);
-const pathByPosition = new Map();
-const queue = [entries[0].at];
-pathByPosition.set(queue[0].join(','), null);
-for (let index = 0; index < queue.length; index++) {
-  const [x, y, z] = queue[index];
-  for (const [dx, dz] of Object.values(directions)) {
-    const next = [x + dx, y, z + dz];
-    if (!originalRoutes.has(next.join(',')) || pathByPosition.has(next.join(','))) continue;
-    pathByPosition.set(next.join(','), queue[index]);
-    queue.push(next);
-  }
-}
-const doorsAt = new Map(overlay.doors.map(door => [door.portalAt.join(','), door]));
-const materialIds = new Map(materials.map(row => [row.ref, row.numericId]));
-const fixtures = overlay.staticPlacements.filter(({ asset }) => materialIds.has(asset))
-  .map(({ at: position, asset }) => ({ at: at(position), id: materialIds.get(asset) }));
-function verifyRoom(world, { kind, access }) {
-  assert.ok(pathByPosition.has(access.join(',')), kind + ' lacks its original navigation route');
-  const route = [];
-  for (let current = access; current; current = pathByPosition.get(current.join(','))) {
-    const door = doorsAt.get(current.join(','));
-    const box = door && hearthsDoorCrossing(door);
-    const point = box ? [(box[0] + box[3]) / 2, box[1], (box[2] + box[5]) / 2] :
-      [current[0] + .5, current[1], current[2] + .5];
-    const [x, feet, z] = playerAt(point);
-    route.push({ x: x - .5, feet, z: z - .5 });
-  }
-  const forward = traverseRetainedDescent(world, route.toReversed());
-  const reverse = traverseRetainedDescent(world, route);
-  assert.ok(forward.ok && reverse.ok, JSON.stringify({ kind, forward, reverse }));
-  return { kind, entranceToRoom: route.length, forward: forward.reached, reverse: reverse.reached };
-}
-const rooms = await inspectSavedVillage(fixture, reopened => {
-  for (const { at, id } of fixtures) assert.equal(reopened.manual14Layer.get(at)?.numericId, id);
-  return blueprint.spaces.map(space => verifyRoom(reopened, space));
-});
+const { rooms, fixtures } = await inspectSavedVillage(fixture, reopened =>
+  verifyOriginalInstitution(reopened, blueprint, institution, candidate.plan, hearthsDoorCrossing));
 const { stage: extended } = openVillagePlacementStage(fixture.record, scope);
 assert.equal(extended.plots.length, stage.plots.length + 1);
 if (output) await writeFile(output, JSON.stringify({ ...fixture, scope }), { flag: 'wx' });
