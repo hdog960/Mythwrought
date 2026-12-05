@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cc6f3b9ce6fb8d6f5a175f13c9032f5ac162c420",
+  "head": "32e98a8bf5e172c37c8e18b5080cf48151f2ca3a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV twelve native seed-19 structures and v261 installed upgrade",
+  "phase": "Alpha 1.0 CIV deterministic roster selection from the admitted catalog",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Coppershade and Marrowdune extend the exact seed-19 desert town to twelve physically qualified structures. Six original houses and six distinct services pass native replay. The last two buildings use successive format-6 witnesses, both under 2 MiB with exact journal repair. The independent v261 Home Screen Chromium rehearsal kept the prior release playable offline when a candidate asset was missing, then verified 757 assets and reopened the original historical save bytes offline after completing the upgrade.",
-  "blocker": "The native town reaches the original count threshold in the closed fixture. Production catalog admission, natural ordinary generation and iPhone device acceptance remain open.",
-  "remaining": "Complete the running twelve-building cold Chromium witness. Continue ordinary procedural settlement admission, the original regional and gameplay gates, physical iPhone play and release acceptance.",
-  "next": "Collect the running twelve-building cold Chromium result, then qualify deterministic catalog selection and natural settlement operation using the preserved original admission contracts.",
+  "done": "Implemented a deterministic scoped roster selector that uses the original village, town and city size ranges and size-selection weights. Only a house category can repeat, and each chosen blueprint keeps its exact source version. A targeted audit queried the actual pinned Builder catalog across thirteen natural v45 biome/class pairs. The pinned catalog supplies zero production-eligible entries for those pairs, so the selector refuses incomplete rosters before any placement work.",
+  "blocker": "The frozen Builder catalog has zero production settlement admissions. Original structural, visual, functional, terrain and approval evidence must carry each admission through the existing authority.",
+  "remaining": "Assemble exact production admission records for original qualified buildings and connect the selected rosters to natural placement. Complete regional coverage, ordinary runtime integration and device/publication gates. The twelve-building cold Chromium witness is still running.",
+  "next": "Record which authoritative exact source evidence supports the twelve original seed-19 structures, and identify missing approvals or qualification before admitting a production selection. Finish the independent cold witness.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact twelve-building scope, six distinct service types and unchanged formation of all prior paths",
-    "Exact recovery in existing format 6, final witness SHA-256 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e",
-    "Same installed Chromium v261 upgrade from exact production with missing asset rollback and historical save recovery",
-    "node --check and git diff --check"
+    "Three scoped roster tests covering repeatability, original size-weight behavior, category uniqueness and refusal of insufficient catalog",
+    "Authenticated pinned Builder query through thirteen natural v45 biome and class pairs",
+    "Foundry strict deep scan of 29 civilization modules and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed19-desert-town-hearths.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-west-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-east-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v261-installed-production-upgrade.json"
+    "src/civilization/settlement-roster.mjs",
+    "tools/civilization/audit-settlement-roster.mjs",
+    "tests/civ-settlement-roster.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-settlement-rosters-native.json"
   ],
   "recovery": [
-    "Run the hearths audit with the signed predecessor stages through the stable using --after-stable and then --after-west, and add --desert-town-west-residence and --desert-town-east-residence to the browser command",
-    "Cold Chromium session pending at publication. The native witnesses and upgrade proof are complete."
+    "Use node tools/civilization/audit-settlement-roster.mjs PINNED_BUILDER to reproduce the original catalog fence",
+    "The selector is exercised through the bounded audit and stays independent of the app shell until ordinary placement is integrated."
   ]
 }
