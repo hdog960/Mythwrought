@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1e2fe6550a27ea83f7932d3a86e5bb5f0b5fffed",
+  "head": "acafaf6848580c61bbe2e6484486b8f4e6a163f3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV9 and CIV10 staff the original v41 Willowchoir temple",
+  "phase": "Alpha 1.0 CIV9 and CIV10 v41 city street patrol and shared citizen cohort",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The current v41 city fixture now recovers a Willowchoir attendant registration only from its original extension receipt. Redwash and Willowchoir share the same saved-workday and citizen owner implementation, and both use the normal UNI creature engine and renderer. The installed candidate browser observed the grounded attendant at its native altar-side duty tile with one awake actor and no graphics errors. It walked the public altar and court, recovered the same worker registration on a cold reopen, replayed the original Divinity discovery receipt and preserved earlier city saves and receipts.",
-  "blocker": "The existing closed-city citizen engine currently mounts one role. Exact native paved-road preflight identified a slight paving lip that the indoor worker's zero-step profile will not traverse. Qualify the patrol against the original movement engine and native paving under the existing cap.",
-  "remaining": "Extend the v41 city from one worker to a small simultaneous cohort and test the first native public-street patrol. Continue original Alpha population targets, service coverage, release qualification and physical iPhone evidence.",
-  "next": "Mount the first city guard alongside the v41 Willowchoir attendant in the same UNI engine. Bind patrol authority to the original signed road receipt. Use the 14-cell paved run near [-1957,9,-1094] through [-1970,9,-1094] only after confirming real movement crosses the shallow paving lip and terrain-owner seam in both directions. Keep existing worker and city receipt bytes.",
+  "done": "The original v41 street receipt authorizes a guard in the same live creature engine as the Willowchoir attendant. The guard walks a verified 14-cell stretch across two terrain owners. Actual paving support required a small actor step allowance. Native fixed steps walked both directions and Chromium drew the grounded west patrol in the real city. The browser retained both roles in the same engine, slept the distant guard, reopened both identities from their original receipts, and preserved the city and Divinity histories.",
+  "blocker": "The v41 city's workers now use both original temple and paved street geometry. The Hillwood house has a real sleeping room, paired doors and a scholar's furnishing. Initial room-center path choices need native support and navigation qualification before the resident can be mounted.",
+  "remaining": "Qualify the first resident using a genuine home and authored workplace furniture. Continue larger logical populations under the existing awake cap, existing broader CIV and Alpha integration, and device qualification.",
+  "next": "Qualify and mount the original Hillwood resident scholar in the same v41 city engine. Use original Hillwood receipt 2, actual sleeping wing and study doorway, and the pinned scholar-oak-stack study. Recover genuine body clearance and walk the original source geometry both ways before admitting the first household resident.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed).",
-    "tests/civ-closed-game-browser.mjs --temperate-city --city-residence=CITY_RESIDENCE --city-road --city-service=CITY_TEMPLE --temple-citizen (real duty, native court route, public altar, no GL errors, registration and original discovery cold replay).",
-    "Exact prior native Willowchoir report verifies the route each way using original stage ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d."
+    "35 focused Node lifecycle, canonical source revision, app update and PWA atomic cache tests passed.",
+    "Native signed street spans two terrain owners with 229 fixed steps outbound and 227 back. Original paved voxels and exact city extension stayed intact.",
+    "tests/civ-closed-game-browser.mjs --temperate-city --city-residence=HILLWOOD --city-road --city-service=YARD --city-guard observed actual v41 patrol, original chapel route, cohort membership, distant dormancy and exact cold admission."
   ],
   "files": [
-    "src/civilization/workplace-citizen.mjs",
-    "src/civilization/redwash-citizen.mjs",
-    "src/civilization/willowchoir-citizen.mjs",
+    "src/civilization/city-street-guard.mjs",
     "src/civilization/game-host-fixture.mjs",
+    "src/mobs/engine.mjs",
+    "src/mobs/live-game.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/willowchoir-citizen-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/city-street-guard-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/city-street-guard-browser.json"
   ],
   "recovery": [
-    "Loopback release 20261204-civ-willowchoir-citizen-rc1, stage 20261204-v178, manifest 8bde6d9a46432b82693be3c614b7062cdbd7467cbd6d3e47af3ae2519ac44f12, 664 staged files.",
-    "Use the original seed-2026 temperate city durable fixture, Hillwood stage, city street stage and Willowchoir extension. The latest Browser output identifies its four preserved receipts and the actual public courtyard approach.",
-    "Public Home Screen deployment remains at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 still holds the development candidate. Physical iPhone evidence and creator release approval remain pending."
+    "Loopback release 20261204-civ-city-street-guard-rc1, stage 20261204-v179, manifest ee60ac8920f04aeb09dedda45da0e1990f6c3256bf5baf6dbf0445b8654cf1bf, 665 staged assets.",
+    "Street receipt digest ca7e6a5c88255bd8e8983738e0dc07c87fcbf3b36984dbb13eaf889e30b38700. Hillwood extension digest deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6 with original r1:house:temperate:medium:003 and native version b5f1de6a37c7d4a93d089dfaf92b7a87c58c000bfea5c1ca429e9798f0a9f894.",
+    "Existing Home Screen production stays at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 is the current development candidate."
   ]
 }
