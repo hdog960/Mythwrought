@@ -70,7 +70,8 @@ const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const firstDescentQuest = process.argv.includes('--first-descent-quest');
-const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery');
+const forgottenPassages = process.argv.includes('--forgotten-passages');
+const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -954,39 +955,90 @@ try {
       poses.push(await walkTo(source.entrance));
       await waitForRevision(1);
       assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
-      poses.push(await walkTo(source.hub));
-      await waitForRevision(2);
-      const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state);
-      assert.equal(dungeon.layoutDigest, source.graph);
-      assert.equal(dungeon.dungeonId, source.id);
-      assert.deepEqual(dungeon.discovered, ['r0.0', 'r0.1']);
-      for (const field of ['openDoors', 'disarmedTraps', 'solvedPuzzles', 'defeatedBosses', 'claimedRewards'])
-        assert.deepEqual(dungeon[field], []);
-      const observations = record.receipts.map(receipt => JSON.parse(receipt.outcome));
-      for (const [index, observation] of observations.entries()) {
-        const semanticId = source.id + '/' + source.graph + '/' + dungeon.discovered[index];
-        assert.equal(record.receipts[index].claim, semanticId);
-        assert.deepEqual(observation, {
-          scope: { worldId: 'world:' + basinSeed, profileId: activeGenerator, generation: 'fd-v41-relocated-candidate-r1',
-            actorId: 'player:forgotten-depths' },
-          sourceRevision: source.graph, semanticId, kind: 'dungeon-room-observed', sourceType: 'dungeon-room',
-        });
+      if (forgottenPassages) {
+        startPhase('accept Forgotten Passages through the installed Adventure Journal');
+        const begin = page.getByRole('button', { name: 'Begin Forgotten Passages', exact: true });
+        const journal = page.getByRole('region', { name: 'Adventure journal' });
+        const open = () => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap({ timeout: 25000 });
+        const close = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
+        const progress = count => journal.getByText('Discover previously unrecorded rooms — ' + count + '/5', { exact: true })
+          .waitFor({ timeout: 25000 });
+        await open();
+        await begin.tap();
+        await progress(0);
+        await close();
+        await waitForRevision(2);
+        assert.equal(JSON.parse(await readBytes()).receipts[0].request.attemptId, 'r0.0');
+        startPhase('walk through five distinct native rooms and revisit two already recorded rooms');
+        const route = [source.hub, [505, -121, 124], [505, -121, 154], [505, -121, 124],
+          source.hub, [475, -121, 94], [445, -121, 94]];
+        for (const [index, point] of route.entries()) {
+          poses.push(await walkTo(point));
+          await waitForRevision([3, 4, 5, 5, 5, 6, 7][index]);
+        }
+        await open();
+        await progress(5);
+        await journal.getByText('ready', { exact: true }).waitFor();
+        await close();
+        const committed = await readBytes(), record = JSON.parse(committed);
+        const { dungeon, quest } = JSON.parse(record.state);
+        assert.deepEqual(dungeon.discovered, ['r0.0', 'r0.1', 'r0.12', 'r0.2', 'r0.20', 'r0.3']);
+        assert.equal(quest.status, 'ready');
+        assert.equal(quest.lastRevision, 7);
+        const fresh = ['r0.1', 'r0.12', 'r0.20', 'r0.2', 'r0.3'];
+        assert.deepEqual(quest.seen, fresh.map(id => source.id + '/' + source.graph + '/' + id));
+        assert.deepEqual(record.receipts.slice(2).map(receipt => JSON.parse(receipt.outcome).semanticId), quest.seen);
+        assert.deepEqual(dungeon.claimedRewards, []);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('cold offline reopen of the original five-room quest and prior discovery');
+        await reload(basinSeed, activeGenerator);
+        await open();
+        await progress(5);
+        await journal.getByText('ready', { exact: true }).waitFor();
+        await close();
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, route, poses, dungeon, quest,
+          revision: record.revision, freshlyDiscovered: fresh, untouchedPriorDiscovery: 'r0.0',
+          unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
+      } else {
+        poses.push(await walkTo(source.hub));
+        await waitForRevision(2);
+        const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state);
+        assert.equal(dungeon.layoutDigest, source.graph);
+        assert.equal(dungeon.dungeonId, source.id);
+        assert.deepEqual(dungeon.discovered, ['r0.0', 'r0.1']);
+        for (const field of ['openDoors', 'disarmedTraps', 'solvedPuzzles', 'defeatedBosses', 'claimedRewards'])
+          assert.deepEqual(dungeon[field], []);
+        const observations = record.receipts.map(receipt => JSON.parse(receipt.outcome));
+        for (const [index, observation] of observations.entries()) {
+          const semanticId = source.id + '/' + source.graph + '/' + dungeon.discovered[index];
+          assert.equal(record.receipts[index].claim, semanticId);
+          assert.deepEqual(observation, {
+            scope: { worldId: 'world:' + basinSeed, profileId: activeGenerator, generation: 'fd-v41-relocated-candidate-r1',
+              actorId: 'player:forgotten-depths' },
+            sourceRevision: source.graph, semanticId, kind: 'dungeon-room-observed', sourceType: 'dungeon-room',
+          });
+        }
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('recover both original observations offline and revisit without duplicate receipts');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(2);
+        assert.equal(await readBytes(), committed);
+        await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
+        poses.push(await walkTo(source.entrance));
+        await waitForRevision(2);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, observations, dungeon,
+          revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
       }
-      await saveWithMenu();
-      assert.deepEqual(await saved(basinSeed), original);
-      startPhase('recover both original observations offline and revisit without duplicate receipts');
-      await reload(basinSeed, activeGenerator);
-      await waitForRevision(2);
-      assert.equal(await readBytes(), committed);
-      await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
-      poses.push(await walkTo(source.entrance));
-      await waitForRevision(2);
-      assert.equal(await readBytes(), committed);
-      assert.deepEqual(await saved(basinSeed), original);
-      assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
-        generator: activeGenerator, offlineAssets: assets.length, source, poses, observations, dungeon,
-        revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
     } else {
       for (const point of [...expected.stations.slice(1, 3), [420, -121, 124]]) poses.push(await walkTo(point));
       const protectedWall = [420, -120, 123];

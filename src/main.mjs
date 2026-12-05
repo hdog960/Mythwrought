@@ -1188,7 +1188,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       });
     });
   }
-  const firstDescentEnabled=loopback&&!civGameFixture&&new URLSearchParams(location.search).has('first-descent-fixture');
+  const firstDescentEnabled=loopback&&!civGameFixture&&!mountForgottenDepths&&new URLSearchParams(location.search).has('first-descent-fixture');
   let firstDescent=null, questWorld=null, firstDescentLocation=null, lastDescentAttempt=-Infinity;
   function updateFirstDescent(now){
     if(!firstDescentEnabled)return;
@@ -1219,22 +1219,29 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       lastDescentAttempt=now;firstDescent.advance();
     }
   }
-  let discoveryWorld=null,dungeonDiscovery=null,lastDungeonAttempt=-Infinity;
+  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,lastDungeonAttempt=-Infinity;
   function updateDungeonDiscovery(now){
     const next=world.forgottenDepthsLayout?world:null;
     if(discoveryWorld!==next){
+      dungeonJournal?.dispose();dungeonJournal=null;
       dungeonDiscovery?.dispose();dungeonDiscovery=null;
       discoveryWorld=next;lastDungeonAttempt=-Infinity;
       if(!next)return;
       const isCurrent=()=>world===next&&discoveryWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
-      void import('./age-of-integration/forgotten-depths-discovery.mjs').then(async ({openForgottenDepthsDiscovery})=>{
-        const discovery=await openForgottenDepthsDiscovery({
+      void Promise.all([import('./age-of-integration/forgotten-depths-discovery.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([dungeon,journal])=>{
+        const discovery=await dungeon.openForgottenDepthsDiscovery({
           indexedDB:databaseFactory,world:next,isCurrent,
+          canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
           readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
           resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
         });
-        if(isCurrent())dungeonDiscovery=discovery;
-        else discovery.dispose();
+        if(!isCurrent()){discovery.dispose();return;}
+        dungeonDiscovery=discovery;
+        dungeonJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner:discovery,
+          pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,questName:'Forgotten Passages',
+          trackingHint:'Explore rooms you have not already recorded.'});
+
       }).catch(()=>{if(isCurrent())message('Forgotten Depths records are unavailable');});
     }
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
@@ -5107,6 +5114,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   window.addEventListener('pagehide',()=>{
     redwashCommerceView?.close();
     firstDescent?.close();
+    dungeonJournal?.dispose();dungeonJournal=null;
     dungeonDiscovery?.dispose();dungeonDiscovery=null;discoveryWorld=null;
     veilreachDistance.invalidate(graphicsLost);
     if(usesMobWriterLease())disposeLiveMobSession();

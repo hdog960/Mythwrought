@@ -1,6 +1,6 @@
 import { mountAdventureJournal } from './adventure-interface.mjs';
 
-export function mountFirstDescentJournal({ root, owner, pauseWorld, resumeWorld, notify }) {
+export function mountCandidateAdventureJournal({ root, owner, pauseWorld, resumeWorld, questName, trackingHint }) {
   const document = root.ownerDocument;
   const style = document.createElement('link');
   style.rel = 'stylesheet';
@@ -13,7 +13,7 @@ export function mountFirstDescentJournal({ root, owner, pauseWorld, resumeWorld,
   root.append(button);
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-fixture-dialog';
-  dialog.setAttribute('aria-label', 'First Descent');
+  dialog.setAttribute('aria-label', questName);
   document.body.append(dialog);
   let panel = null;
 
@@ -33,10 +33,10 @@ export function mountFirstDescentJournal({ root, owner, pauseWorld, resumeWorld,
     const feedback = document.createElement('p');
     feedback.setAttribute('role', 'status');
     panel = mountAdventureJournal(dialog, { readJournal: owner.readJournal, onClose: close,
-      onTrack: () => { feedback.textContent = 'Follow a natural passage beneath the surface.'; } });
+      onTrack: () => { feedback.textContent = trackingHint; } });
     const begin = document.createElement('button');
     begin.type = 'button';
-    begin.textContent = 'Begin First Descent';
+    begin.textContent = 'Begin ' + questName;
     begin.hidden = owner.status() !== 'available';
     begin.addEventListener('click', async () => {
       begin.disabled = true;
@@ -44,25 +44,36 @@ export function mountFirstDescentJournal({ root, owner, pauseWorld, resumeWorld,
         if (!await owner.accept()) throw Error('Acceptance failed');
         begin.hidden = true;
         panel?.refresh();
-      } catch { feedback.textContent = 'First Descent could not be started.'; }
+      } catch { feedback.textContent = questName + ' could not be started.'; }
       finally { begin.disabled = false; }
     });
     dialog.append(begin, feedback);
   });
 
   return {
+    close,
+    dispose() {
+      close();
+      button.remove();
+      dialog.remove();
+      style.remove();
+    },
+  };
+}
+
+export function mountFirstDescentJournal({ owner, notify, ...options }) {
+  const journal = mountCandidateAdventureJournal({ ...options, owner,
+    questName: 'First Descent', trackingHint: 'Follow a natural passage beneath the surface.' });
+  return {
     advance() {
       void owner.recordPassage().then(accepted => {
         if (accepted) notify('First Descent objective recorded');
       }).catch(() => {});
     },
-    close,
+    close: journal.close,
     dispose() {
-      close();
+      journal.dispose();
       owner.dispose();
-      button.remove();
-      dialog.remove();
-      style.remove();
     },
   };
 }
