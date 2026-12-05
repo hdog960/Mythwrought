@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a21088a6ee32e58e75e54c9ca0c9e207e03ea042",
+  "head": "9256125d7076a71e061bcc799340dadafde2dd95",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV15 recoverable generated cohort host operation",
+  "phase": "CIV2 CIV3 CIV6 terrain-led twelve-building desert town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v298 candidate 20261204-generated-cohort-recovery-rc1 can finish an exact interrupted generated cohort under one native placement lease and issue the original strict primary receipt before first game launch. The real Chromium journal recovery refuses newly observed unknown bytes and a foreign road witness. It preserves the ordinary slot and finalizes the actual six-building receipt. The 432-cobble road follows as revision two and the existing readers recover all exact identities after cold startup. All 764 assets and 16 focused PWA tests verify.",
-  "blocker": "The pinned production catalog has zero admissions. The new host operation is proven under a closed authenticated developer fixture and does not supply production catalog approval.",
-  "remaining": "Apply the terrain-led survey to the original twelve-building seed-19 town cohort. Required original source admissions, ordinary-world launch, physical device acceptance and other Alpha gates remain open.",
-  "next": "Survey the twelve exact Builder versions from the seed-19 desert town without fixed poses. Preserve original district sizing, support, grouped roads and the twelve-building minimum. Use an authenticated targeted probe before a full native or browser replay.",
+  "done": "The seed-19 v45 survey chose new natural poses for all twelve exact desert town sources and passed eleven walkable links. The original house, Tavern, Ochreshade Stable and civic material owners stage all twelve together through one leased placement. Reopened native geometry retains 6,989 authored standing positions and all eleven walks in both directions. Chromium recovers the compact format six primary and enters all twelve original buildings after a cold restart. The known six-building temperate placement and paved stages reproduce byte for byte. No served runtime asset changed.",
+  "blocker": "Three native town walks are refused by the strict cobblestone preflight. The original production Builder catalog still has zero approved versions. Physical iPhone and creator release approval remain open.",
+  "remaining": "Qualify the natural town’s paving without changing original terrain or movement limits. Continue ordinary startup, multiple biome coverage, catalog approvals and the remaining Alpha gates.",
+  "next": "Use the measured road failure evidence to produce supported town paving transitions while retaining every original approach, save owner, protected source and existing road witness.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "tests/civ-closed-game-browser.mjs --surveyed-village=DESERT_NATURAL_STAGE --placement-identities --generated-cohort-recovery",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs, 16 pass",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check, 764 assets"
+    "audit-settlement-survey.mjs PINNED_BUILDER SEED19_EAST_STAGE --town-source --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road",
+    "tests/civ-closed-game-browser.mjs --surveyed-settlement=TOWN_STAGE on Chromium 156",
+    "Temperate natural placement and paving bundle exact cmp against checkpoint 450",
+    "Five focused plot and path tests"
   ],
   "files": [
-    "src/civilization/service-placement.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v298-generated-cohort-recovery-browser.json"
+    "src/civilization/settlement-survey.mjs",
+    "tools/civilization/audit-settlement-survey.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v298-natural-desert-town-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v298-natural-desert-town-browser.json"
   ],
   "recovery": [
-    "Exact generated desert placement e29cc3c6f3187ba6f58627d3edbbfb3ecd4dd40ef80db8f918b2f128a920fc23",
-    "Original seed-19 twelve-building evidence in civ-v45-seed19-desert-town-east-residence-native.json, source stage SHA-256 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e"
+    "Source stage 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e and original Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "New town primary 3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e, seed 19 v45 region [3,4]"
   ]
 }
