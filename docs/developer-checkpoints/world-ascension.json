@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b751c0be743c6f60aa905ec9d5f45edbf2a7fae1",
+  "head": "59c29254966d7614170a5f914e254f92d6490a93",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha installed v315 upgrade and native third Snow building",
+  "phase": "CIV original Hearthfrost Baths closed game",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The same persistent Linux WebKit installation withheld one dependency, retained 371 previous public assets and the original Veilreach edit, then installed 766 exact v315 public assets and reopened the same save offline. The original Hearthfrost Winter Baths fit at [-1838,11,477]. Native placement verifies 241 source positions, the open original portal, a 78-position link to Frostmug, and both earlier roof records and paved route after journal repair.",
-  "blocker": "Physical iPhone qualification and creator publication remain open. Ephemeral Linux WebKit had returned empty storage only after disconnect. A persistent test profile resolved that rehearsal failure without changing the released app or fixture save data.",
-  "remaining": "Closed-game bathhouse recovery, stock doorway entry and exact receipt history. Continue toward a complete original Snow village and the other Alpha gates.",
-  "next": "Verify the exact third Snow building through closed Chromium after the first three receipts. Reach the original open bathhouse threshold with stock controls, then verify the exact fourth receipt and cold physical owners.",
+  "done": "v315 Chromium recovered Hearthfrost Winter Baths after the three original Snow receipts, used stock controls through the original open portal, saved and cold reopened the original construction. The 127 cobbles, 324 roof blocks and 25 physical fixtures remained present, the exact Pack 2 and Pack 3 images survived, and all four receipts replayed.",
+  "blocker": "Three buildings are below the six-building minimum. Natural barn and larger stable placements exist in the sampled district, but direct doorstep links failed. Physical iPhone and creator production release remain gated.",
+  "remaining": "Continue toward a complete original Snow village, alongside the other unblocked Alpha integration gates.",
+  "next": "Try a bounded connection from an original roofless Snow service to an existing physically verified footpath junction. Preserve the first three buildings, the existing road, terrain protections and exact authored clearance.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Persistent WebKit 26.5 missing-dependency fallback and complete same-install v315 upgrade, with source hash and historical save verification",
-    "Pinned native bathhouse, exact mixed journal repair, original 78-position link and retained 129-position street in both directions",
+    "Closed Chromium original open doorway, strict fourth receipt, stock Save, exact mixed cold owners and receipt replay",
     "git diff --check"
   ],
   "files": [
-    "tests/veilreach-home-screen-browser.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "tools/civilization/audit-snow-bathhouse.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v315-installed-production-upgrade-webkit.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-bathhouse-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-bathhouse-browser.json"
   ],
   "recovery": [
-    "Exact persistent installed candidate v315 release 20261204-pack3-mounted-support-rc1",
-    "node tools/civilization/audit-snow-bathhouse.mjs PINNED_BUILDER SNOW_ROAD_BUNDLE --stage=PATH",
-    "Bathhouse record SHA-256 3895d2a3d8458286e2c6442ad30097515b4452b99cabb0b2b5ef78f3d198d0c1; local bundle /tmp/mythwrought-v315-snow-bathhouse.stage.json"
+    "Local original road bundle /tmp/mythwrought-v313-snow-road.stage.json and bathhouse bundle /tmp/mythwrought-v315-snow-bathhouse.stage.json",
+    "Regenerate using audit-snow-bathhouse.mjs with PINNED_BUILDER and the existing documented Snow road bundle; run browser with --snow-road=PATH --snow-bathhouse=PATH"
   ]
 }
