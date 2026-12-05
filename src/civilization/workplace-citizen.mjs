@@ -5,7 +5,8 @@ import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-acto
 import { villagePlacementReceiptRoute } from './placement-stage.mjs';
 
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
-  isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents }) {
+  isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
+  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0 }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -13,13 +14,14 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       placementReceipt.request?.source !== source || placementReceipt.request.evidence !== reference ||
       placementReceipt.outcome !== reference) return null;
 
-  const citizenScope = { ...scope, generation: 'civ-host-fixture-citizens' };
+  const citizenScope = { ...scope, generation: registryGeneration };
   const { id, home } = assignment;
   const assignmentBytes = JSON.stringify(assignment);
   const model = ELDERWOOD_WORKERS.find(worker => worker.id === appearance);
   const species = Object.freeze({ ...model.species, id, displayName,
     habitat: Object.freeze({ biomes: Object.freeze([biome]), depth: Object.freeze([0, 20]),
       light: model.species.habitat.light }),
+    movement: Object.freeze({ ...model.species.movement, stepHeight }),
     breeding: Object.freeze({ eligible: false }), render: Object.freeze({ model: id, animation: 'biped' }) });
   const request = { actorId, source: 'civ:citizen:register', sourceRevision: String(placementReceipt.revision),
     attemptId: id, expectedRevision: 0, evidence: reference };

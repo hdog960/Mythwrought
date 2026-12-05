@@ -24,7 +24,8 @@ const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
-const templeCitizen = process.argv.includes('--temple-citizen');
+const cityGuard = process.argv.includes('--city-guard');
+const templeCitizen = process.argv.includes('--temple-citizen') || cityGuard;
 const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen;
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
 const templeTouch = process.argv.includes('--temple-touch');
@@ -1782,7 +1783,27 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery, allegiance, devotion, attendant;
+    let temple, discovery, allegiance, devotion, attendant, guard;
+    if (cityGuard) {
+      const home = [-1961, 9, -1094], west = [-1969.5, 8.93, -1093.5];
+      await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), home);
+      const guardAtWest = await reopened.waitForFunction(() => {
+        const game = window.__mythwroughtTest, citizen = game.cityGuard?.();
+        if (citizen?.intent !== 'watch-west' || !citizen.actor?.grounded) return null;
+        const gpu = game.mobAcceptanceSnapshot(citizen.actor.id);
+        return gpu.tracked && gpu.drawn ? { ...citizen, awake: gpu.counts.awake, drawn: gpu.drawn,
+          glError: gpu.glError, contextLost: gpu.contextLost } : null;
+      }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
+      assert.equal(guardAtWest.id, 'citizen:city-street:2026:guard');
+      assert.equal(guardAtWest.registrationRevision, 1);
+      assert.equal(guardAtWest.placementRevision, 3);
+      assert.ok(guardAtWest.actor.position.every((value, axis) => Math.abs(value - west[axis]) < .13));
+      assert.equal(guardAtWest.actor.state, 'idle');
+      assert.ok(guardAtWest.awake <= 8);
+      assert.equal(guardAtWest.glError, 0);
+      assert.equal(guardAtWest.contextLost, false);
+      guard = { patrolDestination: guardAtWest, roadOwnerSeamCrossed: true };
+    }
     if (firstCityService) {
       const entrances = cityService.builds[0].candidate.plan.entrances;
       const exterior = cityServiceEvidence.replay.buildings[0].exterior;
@@ -1889,6 +1910,13 @@ try {
         assert.equal(court.placementDigest, firstCityService.digest);
         await walkToAltar(reopened);
         attendant = { atAltar, publicCourtPath, publicCourt: court.point, publicAltar: visit.point };
+        if (guard) {
+          const both = await reopened.evaluate(() => window.__mythwroughtTest.mobPersistedRoster().filter(
+            actor => actor.species.startsWith('citizen:')));
+          assert.deepEqual(both.map(actor => actor.species).sort(), [guard.patrolDestination.id, atAltar.id].sort());
+          assert.equal(both.find(actor => actor.species === guard.patrolDestination.id).state, 'dormant');
+          guard.sharedEngineRoster = both;
+        }
       }
       await reopened.evaluate(() => {
         const game = window.__mythwroughtTest, cell = [440, 256, 441], before = game.block(...cell);
@@ -1906,6 +1934,13 @@ try {
         assert.equal(cold.registrationRevision, 1);
         assert.equal(cold.placementRevision, 4);
         attendant.cold = cold;
+        if (guard) {
+          const coldGuard = await reopened.evaluate(() => window.__mythwroughtTest.cityGuard());
+          assert.equal(coldGuard.id, guard.patrolDestination.id);
+          assert.equal(coldGuard.registrationRevision, 1);
+          assert.equal(coldGuard.placementRevision, 3);
+          guard.cold = coldGuard;
+        }
       }
       assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
       assert.deepEqual(await reopened.evaluate(request => window.templeOwner.recover(request), newDiscovery.receipt.request),
@@ -1990,6 +2025,7 @@ try {
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
       ...(attendant ? { attendant } : {}),
+      ...(guard ? { guard } : {}),
       ...(discovery ? { discovery } : {}),
       ...(allegiance ? { allegiance } : {}),
       ...(devotion ? { devotion: { ...devotion, coldExact: true } } : {}),

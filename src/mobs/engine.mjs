@@ -182,7 +182,8 @@ export class MobEngine {
       this.#time = Math.max(0, this.#time - FIXED_STEP);
       // An event or controller may alter admission. Snapshot the bounded roster
       // so entities created by a controller do not receive a same-tick step.
-      const actors = onlyId === null ? [...this.#entities.values()] : [this.#entities.get(onlyId)];
+      const actors = onlyId === null ? [...this.#entities.values()] :
+        (Array.isArray(onlyId) ? onlyId : [onlyId]).map(id => this.#entities.get(id));
       for (const mob of actors) {
         if (!mob || this.#entities.get(mob.id) !== mob) continue;
         if (mob.state === 'downed') {

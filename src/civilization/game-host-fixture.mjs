@@ -95,7 +95,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
-      let connectRedwash = null, connectRedwashCommerce = null, citizen = null;
+      let connectRedwash = null, connectRedwashCommerce = null;
+      const citizens = [];
       const redwash = privateRedwashPlacementFor(slot, generator);
       if (redwash) {
         const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
@@ -104,8 +105,9 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
           // An interrupted registration can retry on reopen. Counter access
           // remains owned by the already committed placement and trade leases.
-          citizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+          const citizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, redwash).catch(() => null);
+          if (citizen) citizens.push(citizen);
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectRedwashCommerce = async (terms, readCounter) => {
             const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
@@ -118,12 +120,20 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null;
       const temple = privateWillowchoirPlacement;
       if (slot === temple.scope.seed && generator === temple.scope.generator) {
+        const { cityStreetReceipt, openCityStreetGuard } = await import('./city-street-guard.mjs');
+        const roadReceipt = await readCommittedReceipt(databaseFactory, slot, generator, cityStreetReceipt);
+        if (roadReceipt?.ok && roadReceipt.replayed && saves.isCurrent()) {
+          const guard = await openCityStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: roadReceipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          if (guard) citizens.push(guard);
+        }
         const evidence = villagePlacementReceiptReference(temple.scope, temple.digest, 'extension', temple.extension);
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           const { openWillowchoirCitizen } = await import('./willowchoir-citizen.mjs');
-          citizen = await openWillowchoirCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+          const citizen = await openWillowchoirCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          if (citizen) citizens.push(citizen);
           connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectWillowchoirCourt = (getWorld, readPlayer) => openPrivateWillowchoirCourt({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectTempleDiscovery = async (readVisit, readCourtVisit) => {
@@ -164,7 +174,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
-        connectStarter, connectRedwash, connectRedwashCommerce, citizen, connectProductionFunding, connectFishing,
+        connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery });
     });
   }
@@ -186,7 +196,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
       connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
-      citizen: canonical.citizen,
+      citizens: canonical.citizens,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,

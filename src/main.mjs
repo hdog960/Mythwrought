@@ -599,13 +599,17 @@ function start(nonblockStage=null,developmentHost=null){
       world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||
       isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
   let committedMobRoster=developmentHost?.canonicalRoster;
+  const civCitizens=developmentHost?.citizens??[];
+  const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
+  const willowchoirCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowchoir:'));
+  const cityGuard=civCitizens.find(citizen=>citizen.id.startsWith('citizen:city-street:'));
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
     const options={
       world,seed:world.seed,storage:localStorage,
       canonicalRoster:committedMobRoster,
-      protectedCitizen:developmentHost?.citizen??null,
+      protectedCitizens:civCitizens,
       sourceRevision:createMobSourceRevision(world),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
@@ -706,8 +710,8 @@ function start(nonblockStage=null,developmentHost=null){
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{
-      const citizen=developmentHost?.citizen;
-      mobRenderer=createLiveMobRenderer(gl,citizen?new Map([[citizen.species.id,citizen.mesh]]):undefined);
+      const citizenMeshes=new Map(civCitizens.map(citizen=>[citizen.species.id,citizen.mesh]));
+      mobRenderer=createLiveMobRenderer(gl,citizenMeshes);
       mobRuntimeError=null;
     }
     catch(error){
@@ -5289,10 +5293,9 @@ function start(nonblockStage=null,developmentHost=null){
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
-      ...(civGameFixture&&developmentHost?.citizen?.id.startsWith('citizen:redwash:')?
-        {redwashCitizen:()=>mobSession?.citizenStatus?.()??null}:{}),
-      ...(civGameFixture&&developmentHost?.citizen?.id.startsWith('citizen:willowchoir:')?
-        {willowchoirCitizen:()=>mobSession?.citizenStatus?.()??null}:{}),
+      ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
+      ...(civGameFixture&&willowchoirCitizen?{willowchoirCitizen:()=>mobSession?.citizenStatus?.(willowchoirCitizen.id)??null}:{}),
+      ...(civGameFixture&&cityGuard?{cityGuard:()=>mobSession?.citizenStatus?.(cityGuard.id)??null}:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
         developmentHost?.connectTempleDiscovery?{
           willowchoirVisit:readWillowchoirVisit,
