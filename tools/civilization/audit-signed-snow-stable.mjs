@@ -18,10 +18,13 @@ import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntran
 
 const [builder, streets, ...flags] = process.argv.slice(2);
 const option = name => flags.find(flag => flag.startsWith(name + '='))?.slice(name.length + 1);
-const stagePath = option('--stage'), stablePath = option('--after-stable'), frostpinePath = option('--after-frostpine');
-assert.ok(builder && streets && (!frostpinePath || stablePath) &&
-  flags.length === [stagePath, stablePath, frostpinePath].filter(Boolean).length,
-  'Pass pinned Builder and western Snow streets. Options are --after-stable=PATH, --after-frostpine=PATH and --stage=PATH.');
+const stagePath = option('--stage');
+const predecessorNames = ['stable', 'frostpine', 'winterglass'];
+const predecessorPaths = predecessorNames.map(name => option('--after-' + name));
+const predecessors = predecessorPaths.filter(Boolean);
+assert.ok(builder && streets && predecessorPaths.slice(0, predecessors.length).every(Boolean) &&
+  flags.length === predecessors.length + Number(Boolean(stagePath)),
+  'Pass pinned Builder and western Snow streets, followed by any consecutive --after-stable, --after-frostpine and --after-winterglass stages and an optional --stage=PATH.');
 const locations = [
   { id: 'r1:stable:snow:medium:004', sourceVersion: '7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81',
     origin: [5327, 9, 4331], junction: [5338, 8, 4318], adjacent: [5338, 8, 4319], linkLength: 9, extension: 'snow-signed-stable',
@@ -32,42 +35,43 @@ const locations = [
   { id: 'r1:house:snow:medium:003', sourceVersion: '7e54ae979037a9ecb556f011cc2ab05b136cd3d03a239b07874174b2bf381612',
     origin: [5273, 8, 4339], junction: [5307, 9, 4328], adjacent: [5307, 9, 4329], linkLength: 30, extension: 'snow-signed-winterglass-proposal',
     placementSha256: '359d385d7a40ce5f0053b32483c0f123b3604291f0c7bd1ffce1211e551cf2f3' },
+  { id: 'r1:house:snow:medium:005', sourceVersion: '3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7',
+    origin: [5248, 7, 4341], junction: [5284, 8, 4333], adjacent: [5285, 8, 4333], linkLength: 41, extension: 'snow-signed-northglaze-proposal',
+    placementSha256: '091abc489daef81cd25d57435de5004479450388b645110ce26d2d36804e83db' },
 ];
 const { id, sourceVersion, origin, junction, adjacent, linkLength, extension, placementSha256 } =
-  locations[Number(Boolean(stablePath)) + Number(Boolean(frostpinePath))];
+  locations[predecessors.length];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const [{ inherited, builderHead }, { planBuildingPlacement }, { createHearthFixtureContract },
   { hearthsDoorCrossing, buildHearthsDoorSuccessor }, { records, scope }, western, district,
-  stable, stableProof, frostpine, frostpineProof, legacy, ...buildings] = await Promise.all([
+  priorStages, legacy, ...buildings] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
   read(streets), read(new URL('v331-signed-snow-western-streets-native.json', archive)), read(new URL('v330-signed-snow-institutions-native.json', archive)),
-  stablePath ? read(stablePath) : null,
-  stablePath ? read(new URL('v333-signed-snow-stable-native.json', archive)) : null,
-  frostpinePath ? read(frostpinePath) : null,
-  frostpinePath ? read(new URL('v333-signed-snow-frostpine-native.json', archive)) : null,
-  stablePath ? load('src/building-pool/roadmap-1a/legacy-schema.mjs') : null,
+  Promise.all(predecessors.map((path, index) => Promise.all([
+    read(path), read(new URL('v333-signed-snow-' + predecessorNames[index] + '-native.json', archive)),
+  ]))),
+  predecessors.length ? load('src/building-pool/roadmap-1a/legacy-schema.mjs') : null,
   ...['v330-signed-snow-tavern-native.json', 'v331-signed-snow-inn-native.json', 'v331-signed-snow-library-native.json',
     'v331-signed-snow-barn-native.json'].map(file => read(new URL(file, archive))),
 ]);
 assert.deepEqual(scope, western.scope);
 assert.deepEqual(records.map(hash), western.streets.map(street => street.stageSha256));
-for (const [witness, proof] of [[stable, stableProof], [frostpine, frostpineProof]]) {
-  if (!witness) continue;
+for (const [witness, proof] of priorStages) {
   assert.deepEqual(witness.scope, scope);
   assert.equal(hash(witness.record), proof.native.stage.sha256);
   assert.equal(hash(witness.street), proof.paving.stageSha256);
 }
-const record = frostpine?.street ?? stable?.street ?? records.at(-1), expectedSourceSha256 = hash(record);
+const record = priorStages.at(-1)?.[0].street ?? records.at(-1), expectedSourceSha256 = hash(record);
 const { stage: previous } = openVillagePlacementStage(record, scope);
 const world = await inspectSavedVillageStage(record, loaded => loaded);
 const site = discoverSettlementSite(world, 7, 5), before = world.save();
 assert.equal(site.id, scope.site);
 const turns = 0;
-const proposal = stable ? await prepareProposedSnowHouse(inherited, id, legacy.validateBlueprint) : null;
+const proposal = predecessors.length ? await prepareProposedSnowHouse(inherited, id, legacy.validateBlueprint) : null;
 const placementVersion = proposal?.version ?? sourceVersion;
 const blueprint = proposal?.successor ?? await inherited.inspectBlueprint(id, sourceVersion);
 assert.equal(hash(JSON.stringify(blueprint)), placementVersion);
@@ -77,7 +81,7 @@ const overlay = proposal ? buildHearthsDoorSuccessor(blueprint) : { original: bl
 const contract = createHearthFixtureContract(blueprint, {
   sourceVersion: placementVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
 });
-const routes = [district.link, ...buildings.map(({ link }) => link), ...[stableProof, frostpineProof].filter(Boolean).map(({ link }) => link)];
+const routes = [district.link, ...buildings.map(({ link }) => link), ...priorStages.map(([, { link }]) => link)];
 const occupied = new Set([...before.edits, ...world.pack2Snapshot().cells, ...routes.flat()].map(([x, , z]) => x + ',' + z));
 const reserved = (x, z) => occupied.has(x + ',' + z);
 const [width, , depth] = contract.dimensions;

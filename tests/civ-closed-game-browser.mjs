@@ -218,13 +218,22 @@ const signedSnowStable = signedSnowStablePath ? JSON.parse(await readFile(signed
 const signedSnowStableEvidence = signedSnowStable ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-stable-native.json'), 'utf8')) : null;
 const stableStreet = signedSnowStableEvidence?.paving;
-const signedSnowFrostpinePath = process.argv.find(arg => arg.startsWith('--signed-snow-frostpine='))?.slice('--signed-snow-frostpine='.length);
-assert.ok(!signedSnowFrostpinePath || signedSnowStable, 'The northern Frostpine proposal requires the paved Frostbarrow district.');
-const signedSnowFrostpine = signedSnowFrostpinePath ? JSON.parse(await readFile(signedSnowFrostpinePath, 'utf8')) : null;
-const signedSnowFrostpineEvidence = signedSnowFrostpine ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-frostpine-native.json'), 'utf8')) : null;
-const frostpineStreet = signedSnowFrostpineEvidence?.paving;
-const focalSnowStreet = frostpineStreet ?? stableStreet;
+const signedSnowProposals = [];
+for (const name of ['frostpine', 'winterglass', 'northglaze']) {
+  const flag = '--signed-snow-' + name + '=';
+  const path = process.argv.find(arg => arg.startsWith(flag))?.slice(flag.length);
+  if (!path) continue;
+  assert.ok(signedSnowStable && signedSnowProposals.length === ['frostpine', 'winterglass', 'northglaze'].indexOf(name),
+    'Northern residence proposals require Frostbarrow and all preceding proposal stages.');
+  const [witness, evidence] = await Promise.all([
+    readFile(path, 'utf8').then(JSON.parse),
+    readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-' + name + '-native.json'), 'utf8').then(JSON.parse),
+  ]);
+  signedSnowProposals.push({ witness, evidence, extension: 'snow-signed-' + name + '-proposal' });
+}
+const focusedSnowProposals = signedSnowProposals.slice(signedSnowProposals.length >= 2 ? 1 : 0);
+const focalSnowStreets = focusedSnowProposals.length ? focusedSnowProposals.map(({ evidence }) => evidence.paving) :
+  stableStreet ? [stableStreet] : [];
 const signedSnowOwnerEdits = process.argv.includes('--signed-snow-owner-edits');
 const signedSnowLibrarian = process.argv.includes('--signed-snow-librarian');
 assert.ok(!signedSnowLibrarian || signedSnowLibrary && !signedSnowBarn,
@@ -233,9 +242,9 @@ const signedSnowInnkeeper = process.argv.includes('--signed-snow-innkeeper');
 assert.ok(!signedSnowInnkeeper || signedSnowInn && !signedSnowLibrary,
   'The targeted innkeeper replay uses the signed Meltglass inn without later building placements.');
 const focusedSnowBuilding = signedSnowInnkeeper ? signedSnowInnEvidence :
-  signedSnowFrostpineEvidence ?? signedSnowStableEvidence ?? signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
+  focusedSnowProposals.at(-1)?.evidence ?? signedSnowStableEvidence ?? signedSnowBarnEvidence ?? signedSnowLibraryEvidence;
 const allSignedSnowStreets = [...(signedSnowStreetProof?.streets ?? []), ...(westernSnowStreetProof?.streets ?? []),
-  ...(stableStreet ? [stableStreet] : []), ...(frostpineStreet ? [frostpineStreet] : [])];
+  ...(stableStreet ? [stableStreet] : []), ...signedSnowProposals.map(({ evidence }) => evidence.paving)];
 const signedSnowStages = [
   { record: signedSnowTavern?.record, extension: 'snow-signed-tavern', building: signedSnowTavernEvidence },
   { record: signedSnowInn?.record, extension: 'snow-signed-inn', building: signedSnowInnEvidence },
@@ -249,9 +258,10 @@ const signedSnowStages = [
   })) ?? []),
   { record: signedSnowStable?.record, extension: 'snow-signed-stable', building: signedSnowStableEvidence },
   { record: signedSnowStable?.street, extension: stableStreet?.extension, stageSha256: stableStreet?.stageSha256 },
-  { record: signedSnowFrostpine?.record, extension: 'snow-signed-frostpine-proposal',
-    building: signedSnowFrostpineEvidence && { ...signedSnowFrostpineEvidence, sourceVersion: signedSnowFrostpineEvidence.proposedVersion } },
-  { record: signedSnowFrostpine?.street, extension: frostpineStreet?.extension, stageSha256: frostpineStreet?.stageSha256 },
+  ...signedSnowProposals.flatMap(({ witness, evidence, extension }) => [
+    { record: witness.record, extension, building: { ...evidence, sourceVersion: evidence.proposedVersion } },
+    { record: witness.street, extension: evidence.paving.extension, stageSha256: evidence.paving.stageSha256 },
+  ]),
 ].filter(({ record }) => record);
 const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity || surveyedSnowInstitutions;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
@@ -3567,7 +3577,8 @@ try {
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrances = signedSnowOwnerEdits ? [] : focusedSnowBuilding ? [focusedSnowBuilding.stockEntrance] :
+    const entrances = signedSnowOwnerEdits ? [] : focusedSnowProposals.length ?
+      focusedSnowProposals.map(({ evidence }) => evidence.stockEntrance) : focusedSnowBuilding ? [focusedSnowBuilding.stockEntrance] :
       [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
@@ -3621,14 +3632,14 @@ try {
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
     if (signedSnowLibrary && !signedSnowBarn) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), signedSnowLibraryEvidence.materials.fixtures));
-    if (signedSnowFrostpine) assert.ok(await active.evaluate(({ mount, backing, wood }) => {
+    for (const { evidence } of focusedSnowProposals) assert.ok(await active.evaluate(({ mount, backing, wood }) => {
       const game = window.__mythwroughtTest, fixture = game.manual14Block(...mount);
       return fixture?.asset === 'pack4:064' && fixture.supports.some(at => at.every((value, axis) => value === backing[axis])) &&
         game.block(...backing) === wood;
-    }, { ...signedSnowFrostpineEvidence.fixtures, wood: BLOCK.WOOD }));
+    }, { ...evidence.fixtures, wood: BLOCK.WOOD }));
     const step = focusedSnowBuilding ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
       surveyedSnowInstitutions ? 45000 : 20000);
-    const streetChecks = signedSnowOwnerEdits ? [] : focalSnowStreet ? [focalSnowStreet] :
+    const streetChecks = signedSnowOwnerEdits ? [] : focalSnowStreets.length ? focalSnowStreets :
       focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
     const branchSteps = [];
     for (const { extension, count, sample } of streetChecks) {
@@ -3723,7 +3734,7 @@ try {
           ward: wardProof, ...(workplaceProof ? { [signedSnowLibrarian ? 'librarian' : 'innkeeper']: workplaceProof } : {}),
           ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
           ...(branchSteps.length ? { branchSteps } : {}),
-          ...(signedSnowOwnerEdits || signedSnowFrostpine ? {} : signedSnowStable ? { openStablePortalCrossed: true } :
+          ...(signedSnowOwnerEdits || signedSnowProposals.length ? {} : signedSnowStable ? { openStablePortalCrossed: true } :
             signedSnowBarn ? { openBarnPortalCrossed: true } :
             signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :
           { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
@@ -3731,9 +3742,11 @@ try {
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
       ...(ownerEdits ? { stockPlayerEdits: { table: ownerEdits.table, cobble: ownerEdits.cobble,
         remainingCobble: ownerEdits.remainingCobble.length, nativeSaveSha256: expectedSave } } : {}),
-      ...(signedSnowFrostpine ? { originalPlacements: signedSnowPlots.length - 1, proposedResidence: {
-        id: signedSnowFrostpineEvidence.id, originalVersion: signedSnowFrostpineEvidence.sourceVersion,
-        proposedVersion: signedSnowFrostpineEvidence.proposedVersion, fixtureSupportVerified: true } } : {}),
+      ...(signedSnowProposals.length ? { originalPlacements: signedSnowPlots.length - signedSnowProposals.length,
+        proposedResidences: signedSnowProposals.map(({ evidence }) => ({
+          id: evidence.id, originalVersion: evidence.sourceVersion, proposedVersion: evidence.proposedVersion,
+        })),
+        fixtureSupportsVerified: focusedSnowProposals.map(({ evidence }) => evidence.id) } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, roadReceiptRevision: surveyedRoadReceipt.revision }, null, 2));
   } else if (duneclaspTrade) {
     const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
