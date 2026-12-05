@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "956294a062d4d41bfd88c8ff3dad1601825c9ac9",
+  "head": "210b641f8857ebd06ad2e84e7fdf038bd6b06ac6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original Artifice equipment in the signed main-hand slot",
+  "phase": "Earned Stoneback Seax action through existing Valor and native health",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Recovered four exact Artifice weapon records and four original icons. The signed game equips an actually owned weapon through the existing r2 inventory and receipts. The installed game displayed the awarded Stoneback Seax and original icon, equipped it without changing its stock, reopened offline with the exact main-hand selection, and unequipped it through the same inventory control.",
-  "blocker": "The original Artifice weapon records define candidate metadata. They still require Combat's action mapping before changing actual play. Production and physical device acceptance remain outstanding.",
-  "remaining": "Bind the equipped weapon to the original Valor action and existing native damage writer, extend original content and finish the integrated Alpha acceptance.",
-  "next": "Recover Valor's exact scheduler, registry and damage resolver. Define the candidate Stoneback Seax action from its authored Artifice power and action time, then verify one real timed touch attack against a live native dungeon actor with presence, hit and duplicate checks.",
+  "done": "Recovered the original Valor scheduler, registry and damage resolver. The signed Stoneback Seax now queues a scoped move through those rules and checks the real target and sightline at impact. Installed game play earned the Seax from the Bone Architect, equipped it, entered the original Archer room, moved the Archer from 24 to 10 health with one timed swing and confirmed a real defeat on the next. The original saves and offline equipment behavior were preserved.",
+  "blocker": "The weapon timing and balance are scoped to the signed Alpha candidate. Physical device acceptance and the production decision remain outstanding.",
+  "remaining": "Wire actual damage for the original mechanical traps and other existing encounter families, finish the remaining integrations across the full Alpha roadmap, and qualify the production Home Screen release.",
+  "next": "Connect the existing authored Freezing Vent exposure to the signed native player health owner using the original Valor frost damage resolver. Verify an actual hit while exposed, a safe stance, and one effect per original cycle.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium acquired the Stoneback Seax through the prior actual boss reward, used the normal menu to equip it under GI2 receipt 38, verified the original icon, reopened offline and unequipped without changing its one-item stock. All 731 public cache assets matched and WebGL had no errors.",
-    "Seventeen original equipment and updater/cache tests passed. The Foundry completed a strict deep scan across 42 integration modules without findings."
+    "Installed Chromium confirmed the canonical boss award, main-hand equip, actual native Stoneback Seax hit, original Archer terminal receipt 40, cold equipped recovery and unequip. All 735 public cache hashes matched and WebGL reported zero errors.",
+    "The focused native scheduler check passed windup, one impact, recovery and cancel on lease change. Twenty combat and release checks passed. Foundry scanned 43 integration modules under strict deep mode with no findings."
   ],
   "files": [
-    "src/age-of-artifice/wa/catalog.mjs",
-    "assets/age-of-artifice/wa/stoneback-seax.svg",
-    "src/age-of-integration/forgotten-depths-equipment.mjs",
-    "src/main.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-equipment-browser.json"
+    "src/age-of-integration/stoneback-seax-action.mjs",
+    "src/age-of-valor/damage.mjs",
+    "src/age-of-valor/scheduler.mjs",
+    "src/mobs/live-game.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-weapon-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-artifice-equipment-rc1, stage 20261204-v214. Artifice equipment catalog and assets match 58e41e8ff7ddda54975b9a964020af7f7b765ab1.",
-    "Equipment recovery reconstructs the main-hand assignment from the same retained inventory award and equip receipts. Equipped items stay in canonical stock."
+    "Candidate 20261204-fd-v41-stoneback-seax-combat-rc1, stage 20261204-v215. Valor source matches 306f67ab7a66edcabd8b311b5b0b18364fc31f35.",
+    "The signed action maps the existing eight-point strike and the original six-point Artifice power through Valor. It divides the original twenty 30 Hz candidate action ticks across windup, active and recovery. Those timing choices and weapon balance are candidate implementation decisions."
   ]
 }
