@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "38d443a8c5c2333c2fd470b3d9a15b3e6e89ccef",
+  "head": "ac5b61f88d62ed922d5e094d55576703aabbddc0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV natural settlement resources, terrain and roads",
+  "phase": "CIV stock natural geography, settlement and persistence",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original seed-42 oasis village planner can reserve all 64 native positions from the natural site center to shore before placing any buildings or paving. The exact six original placements and five roads recovered through the native lease with 450 cobbles. Native walking passed all 64 reserved positions in both directions, and an eight-position approach reaches shore from the village. All 49 original water cells retain digest f954a113eb0f72a15b9423708f473f18b3604449220f5c8e7ea94ef110400628. The final batched planner matched all six poses and five route lengths while yielding through path search and revoking stale terrain.",
-  "blocker": "The original Snow water shortlist offered four viable settlement centers but no qualifying source was observed within the checked Mirrorfrost and nearby Frostbound windows. Desert access protection is qualified for one native six-building cohort.",
-  "remaining": "Stock cold-game check of the protected oasis cohort, broader natural resources and biome coverage, production catalog and the remaining Alpha acceptance gates and iPhone verification.",
-  "next": "Qualify the protected oasis stage with focused stock Chromium controls. Use one original entrance, the final native shore step, one stock Save and cold reopen, and exact typed placement and road receipts. Reuse v294 evidence for previously qualified ordinary doorway coverage.",
+  "done": "Chromium crossed Hearth 016's original east entrance and walked the last native step onto the protected oasis shore in the seed-42 settlement. Stock Save and cold reopen restored all six exact placements, 450 cobbles, original live water at [2003,7,-527] and both exact typed receipts. The focused replay reused prior stock door coverage. Separately, fresh native preflight identified a seventh original Snow city plot, Frostbarrow Six-Pen Stables, connected outside the protected western network.",
+  "blocker": "The new Snow stable is an exact native preflight from a previously unsurveyed compact original. It requires a durable reproduction and entrance qualification. Connected Snow city still requires the original 20-building minimum.",
+  "remaining": "Publish reproducible Frostbarrow stage and stock validation, complete original Snow and other natural settlement coverage, production source admissions, remaining Alpha phases and physical iPhone acceptance.",
+  "next": "Pin the exact Frostbarrow Six-Pen Stables pose and source in a reproducible native tool, preserve the six earlier buildings and five streets, and verify its original open north portal after exact stock cold replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact materialization and leased owner recovery of protected six-building village and 450 cobbles",
-    "Final batched route planner compared same scope, plots, paths and original water approach to the full native replay",
-    "Earlier site water audit reproduced the exact original positive and dry results",
+    "Targeted stock Chromium 156 protected village entrance, native shore step, source water, exact Stock Save and cold owner bytes",
+    "Exact primary and road receipt retries",
+    "Fresh native preliminary Frostbarrow stable source and interrupted save b26b6bc5337373a758995d3c4d5334f81da1afd03133b89d7f203060b264d630 to c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/settlement-oasis-access.mjs",
-    "src/civilization/settlement-survey.mjs",
-    "src/civilization/site-survey.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "tools/civilization/village-plot-replay.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-protected-oasis-settlement-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-protected-oasis-settlement-browser.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03; verify remote continuity status",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Protected placement 9c2447a644b2ed0d9a408ce46749ed3816f9cd32679370795731e7f133a24c94 and road 29c4c8f81881d831e6777900ed235ab8f339dfdf8733265fddcee203dd4884a3. Rebuild with documented original stages and --preserve-oasis-access."
+    "Original r1:stable:snow:medium:004 exact source 7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81 from pinned Builder.",
+    "Frostbarrow pose [5327,9,4331] turn 0; initial western street junction [5338,8,4318] and natural neighbor [5338,8,4319]; initial stable stage c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009."
   ]
 }
