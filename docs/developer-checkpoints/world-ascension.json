@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4f264859e1381f16d0d018f0977dd568dbe0ba17",
+  "head": "3fa6b38f2fdb065aecd723849deef86d2d5df64b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Authentic lowest Underworld landing on the stock map",
+  "phase": "Alpha 1.0 | Six original buildings in the signed v43 temperate town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The signed v43 world remembers the original lowest Underworld landing only after grounded arrival on the native stair. Seed 180's two-step final descent reached Y−177 with the real control. The stock map selects the saved marker and cold offline reopening preserves it and the exact original terrain. Two original native landing sites match v41. Seed 10301 has no original lowest landing and yields none.",
+  "done": "The seed-180 town adds the original medium Bramblebend residence on current terrain. The native run checked 669 walkable positions, ten door pairs, the 73-position link in both directions and the retained 59-position link. The 1,481,127-byte placement survives exact interrupted-save repair. Closed Chromium withheld the mount until receipt six, then reopened both residences and retained the first five receipts and ordinary same-seed save.",
   "blocker": "Physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Advance original town capacity and normal integration on current terrain. Broad CIV catalog admission and physical device gates remain open.",
-  "next": "Qualify a sixth original v43 temperate town building with a physically connected route and its own verified placement receipt.",
+  "remaining": "Finish broader original city and town rosters and obtain production catalog admission. Keep investigating the pending terrain and gameplay gates on the signed candidate.",
+  "next": "Verify the full original Underworld gallery catalog against signed v43 terrain and the existing runtime ownership, preservation and staging limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "30 focused navigation and update tests passed. Exact v252 manifest has 757 staged sources; installed Chromium verified all 755 public digests and stock landing/map/cold save.",
-    "Foundry strict deep scans of the main, entrance, map and observation catalog passed with no findings at 4f264859."
+    "Pinned Builder native source, foundation and both-way routes passed. Closed v43 Chromium completed six strict receipts and reopened both old and new residence entrances.",
+    "Foundry strict deep scan of the edited audit at 3fa6b38f reported no findings."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-04/v43-lowest-landing-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v252-underworld-landing-browser.json",
-    "src/exploration-map.mjs"
+    "tools/civilization/audit-temperate-town-residence.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-sixth-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-sixth-browser.json"
   ],
   "recovery": [
-    "Replay tests/world-ascension-sands-offline-browser.mjs --alpha-preview-underworld-landing with Chromium. Private build is 20261204-native-underworld-landing-rc1."
+    "Run audit-temperate-town-residence.mjs with the pinned Builder, seed-180 town bundle, --alpha-profile, --after-residence=PRIOR_STAGE and --stage=NEW_STAGE. Pass both residence stages to the closed Chromium harness as --village-extension and --village-followup. The private v252 runtime is unchanged."
   ]
 }
