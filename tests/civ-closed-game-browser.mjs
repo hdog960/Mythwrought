@@ -89,6 +89,7 @@ if (surveyedVillage?.paved) surveyedEvidenceName = 'v294-surveyed-village-paving
 if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v294-natural-district-village-native.json';
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
+if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
@@ -733,8 +734,9 @@ try {
         const next = villagePlacementStageScope(record);
         const { stage } = openVillagePlacementStage(record, next);
         return withVillagePlacementOwner({ ...host, scope: next }, async owner => {
-          const prepared = owner.prepare(record);
+          const prepared = await owner.prepare(record);
           if (prepared.state !== 'prior') throw Error('New settlement differs from the native save: ' + prepared.state);
+          window.secondaryWitnessLength = worldStorage.getItem(witnessKey)?.length;
           const result = await owner.apply(storage => {
             for (const [name, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [index, key] of keys.entries()) {
               const value = stage.staged[name][index];
@@ -791,7 +793,7 @@ try {
         result => result).finally(() => tx.close());
         if (!finalized.ok) throw Error('Prior stage finalization refused');
         const result = await withVillagePlacementOwner(options, async owner => {
-          if (owner.prepare(stagedRecord).state !== 'prior') throw Error('Owner bytes differ from the service baseline');
+          if ((await owner.prepare(stagedRecord)).state !== 'prior') throw Error('Owner bytes differ from the service baseline');
           return owner.apply(writes => {
             const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
             const manual14 = createManual14SavedBridge(world, writes), pack5 = createPack5LiveAdapter(world, { storage: writes });
@@ -946,7 +948,7 @@ try {
         if (!original.ok || original.revision !== history.length || JSON.parse(original.state).attackPending != null)
           throw Error('Extension source aggregate is unavailable');
         const result = await withVillagePlacementOwner(options, async owner => {
-          if (owner.prepare(record).state !== 'prior') throw Error('Service bytes differ from the extension baseline');
+          if ((await owner.prepare(record)).state !== 'prior') throw Error('Service bytes differ from the extension baseline');
           return owner.apply(writes => {
             const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
             const manual14 = createManual14SavedBridge(world, writes), pack5 = createPack5LiveAdapter(world, { storage: writes });
@@ -2629,6 +2631,15 @@ try {
       assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
       surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length };
       if (!placementIdentities) surveyedRoad.walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
+      const retainedApproaches = surveyedEvidence.materialized.paved.retainedApproaches;
+      if (retainedApproaches?.length) {
+        const witnessStorageBytes = await setup.evaluate(() => window.secondaryWitnessLength);
+        assert.ok(witnessStorageBytes > 0 && witnessStorageBytes < surveyedVillage.paved.length);
+        surveyedRoad.witnessStorageBytes = witnessStorageBytes;
+        assert.ok(await reopened.evaluate(steps => steps.every(({ at, id }) => window.__mythwroughtTest.block(...at) === id),
+          retainedApproaches));
+        surveyedRoad.retainedApproachWalk = await walkRoadStep(reopened, retainedApproaches[0]);
+      }
     }
     let surveyedOasis;
     const oasis = surveyedEvidence.materialized.oasis;

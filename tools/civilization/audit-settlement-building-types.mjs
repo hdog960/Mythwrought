@@ -63,8 +63,8 @@ await withVillagePlacementOwner(host, owner => {
   assert.equal(owner.read().record, legacyRecord);
 });
 storage.removeItem(key);
-await withVillagePlacementOwner(host, owner => {
-  const accepted = owner.prepare(record);
+await withVillagePlacementOwner(host, async owner => {
+  const accepted = await owner.prepare(record);
   assert.equal(accepted.state, 'prior');
   assert.equal(accepted.record, record);
 });

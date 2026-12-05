@@ -20,10 +20,13 @@ const natural = flags.includes('--natural-layout');
 const batched = flags.includes('--batched-search');
 const oasisSource = flags.includes('--oasis-source');
 const townSource = flags.includes('--town-source');
+const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
+  (!retainNaturalApproaches || paved) &&
   (!(oasisSource || townSource) || natural) && !(oasisSource && townSource) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag ||
-    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source'].includes(flag)),
+    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
+      '--retain-natural-approaches'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage. Use --oasis-source or --town-source with --natural-layout for the original desert sources');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
@@ -128,7 +131,7 @@ if (stagePath) {
   } } : null;
   materialized = await replaySurveyedSettlement({ world, survey: result, catalog: fixtureCatalog,
     buildHearthsDoorSuccessor: buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
-    nativeWriter, capture: value => { packed = value; },
+    nativeWriter, retainNaturalApproaches, capture: value => { packed = value; },
     captureRoad: paved ? value => { pavedRecord = value; } : null });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   materialized.entrances = materialized.buildings.map((building, index) => ({
@@ -144,7 +147,7 @@ if (stagePath) {
   const bundle = { placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}) };
   if (natural) bundle.layout = 'natural-districts';
   if (oasisSource) bundle.layout = 'natural-oasis';
-  if (townSource) bundle.layout = 'natural-town';
+  if (townSource) bundle.layout = retainNaturalApproaches ? 'natural-town-paved' : 'natural-town';
   await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');

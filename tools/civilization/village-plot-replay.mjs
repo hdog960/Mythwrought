@@ -442,7 +442,7 @@ export async function replaySurveyedOasisAccess({ placement, paved }, { site, pl
 
 /** Stage and reopen the catalog plan through the existing native material owners. */
 export async function replaySurveyedSettlement({ world, survey, catalog, buildHearthsDoorSuccessor,
-  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad }) {
+  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad, retainNaturalApproaches }) {
   assert.ok(survey.ok && ['village', 'town'].includes(survey.site.classification) && survey.isCurrent());
   const village = await openVillageDraft(world);
   const { storage, staged, layers, before } = village;
@@ -487,17 +487,17 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
   const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
   const leasedWrite = nativeWriter && await verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
   capture?.(record);
-  const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad });
+  const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches });
   return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}),
     ...(paved ? { paved } : {}) };
 }
 
-async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad }) {
+async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches }) {
   const { raw, storage } = village;
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const reserved = (x, z) => reservations.some(check => check(x, z));
   const options = { getWorld: () => loaded, storage, site: survey.site,
-    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved };
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches };
   const preparePlacement = survey.site.classification === 'town' ? prepareTownRoadPlacement : prepareVillageRoadPlacement;
   const prepareRoad = survey.site.classification === 'town' ? prepareTownRoad : prepareVillageRoad;
   const plan = preparePlacement(options);
@@ -523,9 +523,25 @@ async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, cap
     assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
     return link.length;
   });
+  const interior = survey.links.flatMap(route => route.slice(1, -1));
+  const positionKey = ([x, feet, z]) => [x, feet - 1, z].join(',');
+  const uniqueInterior = new Set(interior.map(positionKey));
+  const retainedApproaches = new Map();
+  if (retainNaturalApproaches) {
+    for (const link of survey.links) for (const [index, from] of link.entries()) {
+      if (index === 0 || index === link.length - 1 || paving.has(positionKey(from))) continue;
+      const to = [link[index - 1], link[index + 1]].find(point => point[1] > from[1] && !paving.has(positionKey(point)));
+      if (!to) continue;
+      const [x, feet, z] = from, at = [x, feet - 1, z];
+      const id = world.get(...at);
+      assert.equal(id, loaded.get(...at));
+      retainedApproaches.set(positionKey(from), { at, id, from, to });
+    }
+  }
   captureRoad(record);
   return { state: 'staged', pavingCells: paving.size, linkLengths, stageBytes: Buffer.byteLength(record),
-    mergedPavingCells: survey.links.reduce((count, link) => count + link.length - 2, 0) - paving.size,
+    mergedPavingCells: interior.length - uniqueInterior.size,
+    ...(retainNaturalApproaches ? { retainedApproaches: [...retainedApproaches.values()] } : {}),
     sample: { from: survey.links[0][2], to: survey.links[0][3] },
     stageSha256: createHash('sha256').update(record).digest('hex') };
 }
@@ -1200,7 +1216,7 @@ async function auditVillageStartup({ scope, prepared, record, expected, reviewRe
   const notMounted = () => assert.fail('An unresolved placement started a writable session');
   const noReceipt = () => assert.fail('A placement receipt was requested unexpectedly');
   assert.deepEqual(await boot(noReceipt, status => status), { ok: true, state: 'empty' });
-  await withVillagePlacementOwner(options, owner => assert.equal(owner.prepare(record).state, 'prior'));
+  await withVillagePlacementOwner(options, async owner => assert.equal((await owner.prepare(record)).state, 'prior'));
   assert.deepEqual(await boot(noReceipt, notMounted), { ok: false, state: 'prior' });
   assert.deepEqual(await boot(noReceipt, notMounted, WORLD_ASCENSION_SANDS_GENERATOR), { ok: false, state: 'foreign-stage' });
   storage.setItem(witness, '{damaged');
@@ -1401,11 +1417,11 @@ async function auditDurableVillage({ scope, prepared, record, expected, reviewRe
     originalWrite(key, value);
   };
   await withVillagePlacementOwner(options, async owner => {
-    assert.throws(() => owner.prepare(record), /Injected witness quota failure/);
+    await assert.rejects(owner.prepare(record), /Injected witness quota failure/);
     assert.equal((await owner.apply(() => assert.fail('Writer ran without a witness'))).state, 'empty');
     rejectWitness = false;
-    assert.equal(owner.prepare(record).state, 'prior');
-    assert.equal(owner.prepare(record + ' ').state, 'witness-conflict');
+    assert.equal((await owner.prepare(record)).state, 'prior');
+    assert.equal((await owner.prepare(record + ' ')).state, 'witness-conflict');
     const competing = await withVillagePlacementOwner({ ...options, scope: { ...scope, site: 'another-site' } },
       () => assert.fail('Second owner entered the same save slot'));
     assert.deepEqual(competing, { ok: false, state: 'busy' });
@@ -1471,7 +1487,7 @@ async function auditPartialVillage({ scope, prepared, record, expected }) {
       put(name, bytes);
     };
     const interrupted = await withVillagePlacementOwner(options, async owner => {
-      assert.equal(owner.prepare(record).state, 'prior');
+      assert.equal((await owner.prepare(record)).state, 'prior');
       return owner.apply(writes => {
         const result = saveNativeVillage(writes, seed, prepared.positioned);
         assert.equal(result.ok, false);

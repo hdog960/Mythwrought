@@ -97,7 +97,7 @@ try {
             if (before[owner][i] !== null) storage.setItem(key, before[owner][i]);
           });
           withVillagePlacementOwner(options, async owner => {
-            check(owner.prepare(record).state === 'prior', 'witness preparation');
+            check((await owner.prepare(record)).state === 'prior', 'witness preparation');
             const result = await owner.apply(writes => {
               // Seed the already-verified construction sidecars of the exact
               // fixture, then reproduce an interruption in the real save code.

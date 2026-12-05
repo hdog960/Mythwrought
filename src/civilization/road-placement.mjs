@@ -28,10 +28,10 @@ export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepa
 export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
 export const prepareCityRoadPlacement = options => prepareRoadPlacement(prepareCityRoad, options);
 
-function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots }) {
+function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots, retainNaturalApproaches }) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
-  const plan = prepareRoad(world, { site, route, routes, reserved });
+  const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
   if (!plan) return { ok: false, state: 'road-preflight' };
   const before = readVillagePlacementSave(storage, seed);
   if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
@@ -49,7 +49,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
     return withVillagePlacementOwner({ ...options, scope,
       verifyWriteAuthority: identity => verifyWriteAuthority(identity) === true && sameSource() }, async owner => {
       if (!isCurrent()) return { ok: false, state: 'stale-road' };
-      const result = owner.prepare(record);
+      const result = await owner.prepare(record);
       return result.state === 'prior' ? owner.apply(writes => writeRoad(writes, scope, plan.cells)) : result;
     });
   }

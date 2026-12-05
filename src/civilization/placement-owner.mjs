@@ -2,13 +2,48 @@ import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
-import { inspectVillagePlacementStage, repairVillagePlacementStage, villageCohortPlacementOutcome, villageExtensionPlacementOutcome,
+import { inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, repairVillagePlacementStage,
+  villageCohortPlacementOutcome, villageExtensionPlacementOutcome,
   villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension, villageServicePlacementOutcome,
   villagePlacementStageScope } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
 const stageOutcomes = { cohort: villageCohortPlacementOutcome, service: villageServicePlacementOutcome,
   extension: villageExtensionPlacementOutcome };
+const packedWitnessPrefix = 'mythwrought-civ-witness-gzip-v1:';
+
+async function packWitness(record) {
+  const compressed = new Blob([record]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(compressed).arrayBuffer());
+  let encoded = '';
+  for (let offset = 0; offset < bytes.length; offset += 8192) {
+    encoded += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+  }
+  const packed = packedWitnessPrefix + btoa(encoded);
+  return packed.length < record.length ? packed : record;
+}
+
+async function openPackedWitness(stored) {
+  try {
+    if (stored.length > MAX_VILLAGE_PLACEMENT_STAGE_LENGTH) return stored;
+    const bytes = Uint8Array.from(atob(stored.slice(packedWitnessPrefix.length)), character => character.charCodeAt(0));
+    const decoded = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+      .pipeThrough(new TextDecoderStream('utf-8', { fatal: true }));
+    const reader = decoded.getReader();
+    let record = '';
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) return record;
+      if (record.length + chunk.value.length > MAX_VILLAGE_PLACEMENT_STAGE_LENGTH) {
+        await reader.cancel();
+        return stored;
+      }
+      record += chunk.value;
+    }
+  } catch {
+    return stored; // The normal stage verifier refuses malformed persisted records.
+  }
+}
 
 // Scope the lock to the save slot, independently of the site and generator.
 // The host attests ownership of any writer that cannot join this lock.
@@ -27,9 +62,15 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
   return locks.request(name, { mode: 'exclusive', ifAvailable: true }, async lock => {
     if (lock === null) return { ok: false, state: 'busy' };
     if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('Invalid village writer lock');
+    let stored = storage.getItem(witnessKey);
+    let decoded = stored?.startsWith(packedWitnessPrefix) ? await openPackedWitness(stored) : stored;
+    const readWitness = () => {
+      const bytes = storage.getItem(witnessKey);
+      return bytes === stored ? decoded : bytes;
+    };
     let activeSite = site;
     if (activeSite === undefined) {
-      const pending = storage.getItem(witnessKey);
+      const pending = readWitness();
       if (pending !== null) {
         const discovered = villagePlacementStageScope(pending);
         if (!discovered) return { ok: false, state: 'invalid-stage' };
@@ -49,21 +90,35 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
     };
     const read = () => {
       requireCurrent();
-      const record = storage.getItem(witnessKey);
+      const record = readWitness();
       return record === null ? { state: 'empty' } : { ...inspect(record), record };
     };
     const api = Object.freeze({
       read,
-      prepare(record) {
+      async prepare(record) {
         requireCurrent();
         if (live) return { state: 'busy' };
-        const existing = storage.getItem(witnessKey);
+        const existing = readWitness();
         if (existing !== null) return existing === record ? read() : { state: 'witness-conflict' };
         const status = inspect(record, { preparing: true });
         if (status.state !== 'prior') return status;
+        // Keep headroom for the native primary, backup and journal. The
+        // original stage remains the receipt input and recovery authority.
+        const pack = isDerivedVillageRoadStage(record);
+        const bytes = pack ? await packWitness(record) : record;
+        if (bytes !== record && await openPackedWitness(bytes) !== record) throw Error('Village witness packing failed');
         requireCurrent();
-        storage.setItem(witnessKey, record);
-        if (storage.getItem(witnessKey) !== record) throw Error('Village witness readback failed');
+        if (live) return { state: 'busy' };
+        const latest = readWitness();
+        if (latest !== null) return latest === record ? read() : { state: 'witness-conflict' };
+        if (pack) {
+          const refreshed = inspect(record, { preparing: true });
+          if (refreshed.state !== 'prior') return refreshed;
+        }
+        storage.setItem(witnessKey, bytes);
+        if (storage.getItem(witnessKey) !== bytes) throw Error('Village witness readback failed');
+        stored = bytes;
+        decoded = record;
         return read();
       },
       async apply(writeNative) {
@@ -71,10 +126,11 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (writing || live) return { state: 'busy' };
         const staged = read();
         if (staged.state !== 'prior') return staged;
+        const witnessBytes = storage.getItem(witnessKey);
         let activeWriter = true;
         const assertWriter = () => {
           requireCurrent();
-          if (!activeWriter || storage.getItem(witnessKey) !== staged.record)
+          if (!activeWriter || storage.getItem(witnessKey) !== witnessBytes)
             throw Error('Village placement writer is no longer active');
         };
         const assertKey = key => {
@@ -105,8 +161,9 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (writing || live) return { ok: false, state: 'busy' };
         const { state, record } = read();
         if (record === undefined) return { ok: false, state };
+        const witnessBytes = storage.getItem(witnessKey);
         return repairVillagePlacementStage(storage, record, identity,
-          () => current() && storage.getItem(witnessKey) === record, { resumePartial: true });
+          () => current() && storage.getItem(witnessKey) === witnessBytes, { resumePartial: true });
       },
       async finalize(readCommittedReceipt) {
         if (typeof readCommittedReceipt !== 'function') throw TypeError('Expected the canonical UNI receipt owner');

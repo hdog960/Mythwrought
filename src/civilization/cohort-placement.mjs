@@ -57,7 +57,7 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
         const latest = check.recheck();
         if (!latest.ok) return { ok: false, state: latest.reason };
       }
-      const prepared = owner.prepare(record);
+      const prepared = await owner.prepare(record);
       return prepared.state === 'prior' ? owner.apply(writeNative) : prepared;
     });
     const failure = result.state === 'write-authority' ? stale() : null;
