@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3e878cb731850c8531262c981d6c4c10a11e7f78",
+  "head": "389edcbae360c633970e94eea084c344248d03e1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Original Adventure Journal in the signed native preview",
+  "phase": "Alpha 1.0 | Forgotten Passages native terminal quest settlement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v242 mounts First Descent and the existing Cave Surveyor owner on signed v43 seed 180 with the current native writer lease. Original v41 keys and receipts retain their existing scope. On v43, Chromium accepted First Descent and Forgotten Passages from one stock journal, recorded the genuine natural passage plus two original dungeon rooms, and recovered both exact aggregates offline. Native side-by-side geometry and movement also verified the nearby passage and all six original Surveyor routes with the v43 dungeon mounted.",
-  "blocker": "The Forgotten Passages owner reaches Ready after five rooms but has no completion button or terminal receipt. Physical installed iPhone and creator release approval remain pending.",
-  "remaining": "Finish Forgotten Passages through the original quest completion contract. Continue remaining inherited Alpha scopes and release qualification.",
-  "next": "Complete Forgotten Passages from the stock journal under the existing dungeon GI2 owner. Authenticate its original quest and five observed rooms before settlement, preserve all other dungeon bytes and verify one terminal completion across offline reopen.",
+  "done": "Private v243 completes Forgotten Passages from the original Adventure Journal after five distinct native discoveries. The original Adventure engine confirms the exact ready action. The existing dungeon GI2 owner authenticates acceptance, room claims and the terminal receipt on read and commit. In signed v43 Chromium the player walked all five rooms, reentered previously recorded rooms without earning credit, completed the quest at revision 8, and recovered the exact terminal state and original dungeon bytes offline.",
+  "blocker": "This checkpoint supports the first completed attempt. Physical installed iPhone and creator release approval remain pending.",
+  "remaining": "Support the inherited repeatable definition with a separate receipt sequence and five further native rooms. Continue remaining Alpha content and exact release qualification.",
+  "next": "Add repeatable Forgotten Passages attempts using the original quest engine, a terminal prerequisite and a separate attempt claim. Preserve the first run and its dungeon bytes. Count only newly recorded rooms along the original native layout in the signed preview.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium --alpha-preview-journal with two authoritative quest routes, exact cold receipts, one launcher and zero graphics errors",
-    "Native v41-to-v43 route witness compared exact four-cell columns and both movement directions for the First Descent passage and six Surveyor caves",
+    "Chromium --alpha-preview-passages-complete exercised a genuine five-room route, duplicate denial, stock completion touch and exact cold replay",
     "16 focused updater and atomic cache checks passed",
-    "Foundry exact committed launcher strict deep scan found zero issues"
+    "Foundry strict deep scan of the exact committed dungeon discovery owner returned zero findings"
   ],
   "files": [
-    "src/main.mjs",
+    "src/age-of-integration/forgotten-depths-discovery.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/signed-alpha-shared-journal-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/signed-alpha-cave-routes-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/signed-alpha-forgotten-passages-completion-browser.json"
   ],
   "recovery": [
-    "Run node tests/world-ascension-sands-offline-browser.mjs --alpha-preview-journal with Chromium and Playwright. The original v41 fixture remains independently reachable. Only seed 180 is admitted for the First Descent provider."
+    "Run the signed completion browser scenario against current HEAD and the existing original v43 world. Leave the prior scope keys and original definition intact."
   ]
 }
