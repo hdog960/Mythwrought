@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8b0714c353118e68518859f26ef564b3f34233f7",
+  "head": "cab98121bfadefe0f839ecdd197546cc1997b15e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV pinned HTTP catalog loading and regular ChatGPT handoff",
+  "phase": "CIV resumable bounded export and verified manual restart",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Published the manual Alpha handoff with a copy-ready prompt, exact starting evidence, a read-only patch path and the authorized writer procedure. The widened exporter verified all 30 original second metalwork variants including four historical producer aliases. The original HTTP catalog opens its 3030 metadata identities without geometry reads and streams exact pinned geometry on request.",
-  "blocker": "A regular ChatGPT session can develop a patch with GitHub read access. Canonical publication still uses a recorded continuity writer, and physical iPhone and creator release decisions remain external.",
-  "remaining": "The full 3030-geometry packaging and reopen command is running and remains unverified at this checkpoint. Rebuild the exact package from the current source if that workspace is unavailable. Original production admissions and ordinary gameplay activation remain open.",
-  "next": "Finish the one full bounded source export, build its HTTP index, and use the focused --index audit to check exact alias, compiled-version and largest geometry loads. Then exercise the ordinary settlement planning path through the original bounded catalog without recorded poses.",
+  "done": "The bounded export accepts --resume. It reuses files whose exact payload version matches, rebuilds a truncated file, and checks each payload through the original owner. A 30-version rehearsal reused 29 source files, rebuilt the original remaining bytes, and reproduced the exact existing manifest. The regular ChatGPT handoff includes safe restart instructions.",
+  "blocker": "Canonical GitHub writes require the recorded writer. The manual ChatGPT workflow can deliver a patch while usage recovers. The current full export directory is disposable and only reusable in a workspace that still has it.",
+  "remaining": "The full catalog export is still processing the large authored wall sources. The next checkpoint should record full coverage if it completes, then build and audit the HTTP metadata index. Production admissions remain open.",
+  "next": "Complete the full export and index, then stream the representative alias, compiled geometry, and largest payload through the original HTTP catalog. If the export is interrupted, use --resume in its retained output directory or regenerate from pinned Builder.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "30 original callable metalwork versions reopened through the bounded original catalog",
-    "HTTP index rejects a wrong hash, opens 3030 metadata identities with zero geometry fetches, coalesces duplicates and enforces the existing two-load cap",
-    "Syntax, stage cache manifest, git diff --check"
+    "Interrupted package rehearsal with one truncated metalwork geometry and 29 previously verified payloads",
+    "Exact manifest SHA-256 6e7169f5f1d32e30ac47b6b85f00bb368d1b999e02b4825d362f7d3c7ac541a0 and byte comparison on the repaired geometry",
+    "Node syntax and git diff --check"
   ],
   "files": [
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "tools/civilization/build-bounded-builder-source.mjs",
-    "tools/civilization/build-bounded-builder-index.mjs",
-    "tools/civilization/audit-bounded-builder-http.mjs",
-    "src/civilization/bounded-building-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v335-bounded-builder-metalwork-index-http.json"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-bounded-builder-metalwork-resume.json"
   ],
   "recovery": [
-    "Personal alpha-20261204-personal-worldscar-03",
+    "Active personal alpha-20261204-personal-worldscar-03",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "build-bounded-builder-source.mjs PINNED_BUILDER --catalog FRESH_DIRECTORY, then build-bounded-builder-index.mjs PINNED_BUILDER BOUNDED_DIRECTORY and audit-bounded-builder-http.mjs PINNED_BUILDER BOUNDED_DIRECTORY --index",
-    "The GitHub manual handoff links the current checkpoint and writer record."
+    "node tools/civilization/build-bounded-builder-source.mjs PINNED_BUILDER --catalog ORIGINAL_DIRECTORY --resume"
   ]
 }
