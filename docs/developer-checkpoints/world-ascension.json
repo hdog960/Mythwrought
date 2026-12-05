@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f4d8fb9e751c9b211cc1eb60f7156693e438f273",
+  "head": "79c3a2983a425148486afc234ecdc249a79dda55",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV original settlement building type admission",
+  "phase": "Alpha 1.0 deterministic catalog offer for CIV settlement sizes",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The native placement encoder and save owner now refuse new cohorts that repeat a building type other than distinct houses. All 3,030 original Builder identifiers map exactly to their catalog category. The previously accepted two-temple proposal now fails before any stored bytes change. The original six-building v292 witness keeps its exact bytes and four distinct house designs. Existing historical witnesses remain readable. Candidate v293 20261204-settlement-type-policy-rc1 holds 764 verified assets.",
-  "blocker": "Production Home Screen remains Veilreach corrective v2. The catalog currently has no production settlement admissions.",
-  "remaining": "Original procedural village, town and city selection weights and natural integrated generation remain open, as do catalog approval, independent iPhone acceptance and release. The current exact native settlements remain development proofs.",
-  "next": "Carry the original 80/20 village, 15/70/15 town and 0/60/40 city size weights into a deterministic metadata-only catalog offer. Bind candidates to exact admitted catalog entries and source-backed geography, use the original placement pipeline for actual fits, and refuse when the catalog has no eligible production rows.",
+  "done": "The metadata-only settlement offer uses original village 80/20, town 15/70/15 and city 0/60/40 size weights and their legal building counts. It binds selection to deterministic seed and region classification, only accepts exact owner-admitted catalog entries, requires source-backed geographic eligibility, and delegates physical fits to the original catalog planner. Used IDs and already placed non-house types are excluded. The focused fixture covers deterministic ordering, exact delegation and 2,584 weighted draws. The actual original pinned catalog refuses the offer with zero approvals. No shipping v293 asset changed.",
+  "blocker": "The actual production catalog currently has no approved settlement rows. Home Screen still launches Veilreach corrective v2.",
+  "remaining": "Connect the offer to real natural plot and route planning, then qualify original dynamic settlement assembly. Catalog approvals, complete biome coverage, original city walls, physical iPhone and creator-governed production release remain open.",
+  "next": "Use the new catalog offer to drive a bounded read-only natural settlement survey through the existing plot, protected-terrain and native road planners. Require a complete legal cohort and a current world revision before exposing a candidate. Exercise the real zero-admission refusal and a clearly isolated geometry replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "All 3,030 native Builder ID category mappings",
-    "Exact six-building shared stage and no-write native owner refusal on the prior two-temple case",
-    "Historical staged bytes remain readable",
-    "16 atomic update tests and all 764 source assets"
+    "Actual pinned Builder no-admission refusal across village, town and city",
+    "Deterministic metadata fixture with original weighted buckets, distinct houses and terrain delegation",
+    "Unchanged v293 package verifies 764 assets"
   ],
   "files": [
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/placement-stage.mjs",
-    "tools/civilization/audit-settlement-building-types.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v293-building-type-policy.json"
+    "src/civilization/settlement-catalog-offer.mjs",
+    "tools/civilization/audit-settlement-catalog-offer.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v293-settlement-catalog-offer.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify the active Personal writer using docs/CROSS_CODEX_CONTINUITY.md.",
-    "Generate the exact shared sixth-building stage from docs/civilization/CONTINUATION.md and run audit-settlement-building-types.mjs with the pinned Builder and that stage."
+    "Verify the exact Personal writer via docs/CROSS_CODEX_CONTINUITY.md.",
+    "Run node tools/civilization/audit-settlement-catalog-offer.mjs PINNED_BUILDER."
   ]
 }
