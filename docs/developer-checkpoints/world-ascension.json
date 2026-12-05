@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "40da8e467a230a881958b99e2a98fc3053c97eda",
+  "head": "aa12c26643ac93e026984674899d917a81feac80",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact linked snow house replay and third native residence",
+  "phase": "CIV paved three-house snowy district and original hospital connection",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium repaired the interrupted Winterglass extension, entered both physical houses with stock movement, checked native fixtures and recovered the exact saves and typed placement receipts after a cold reopen. The third native proposal, Northglaze, keeps 528 timber roof coordinates, 329 standing positions, three door pairs and the exact mounted fixture and bookshelf. It joins the retained Frostpine to Winterglass path at a distinct natural lot. Native controls verified the new 258-position connection and retained 65-position path both ways. The 619319-byte exact extension recovered its interrupted journal.",
-  "blocker": "The isolated three-house district and prior seven-plot signed site are below the 20-building city threshold. Original source and creator approvals remain open.",
-  "remaining": "Pave and verify the two-route snow network on the exact three-house save while preserving its original supported transitions. Continue natural city and production eligibility, physical iPhone review and final release. All three snowy successor versions remain development-only.",
-  "next": "Use the native city road owner to pave the two connected routes and measure the natural approach transitions. Continue complete snow city qualification and the independent Alpha gates.",
+  "done": "Native city road placement wrote 318 limestone cobbles with the original approaches and recovered its exact 925171-byte journal. Both 65- and 258-position roads walk in both directions after reopening. Chromium entered all three houses with stock movement, stepped onto the authenticated cobble and recovered all four receipts and the exact native save. The original Avalanche Field Hospital now fits a fourth separate signed parcel at [2794,11,3425] and joins over 14 natural positions. Native reopening checks 335 standings, three door pairs, all five room routes, eight fixtures and 864 deepstone cells. The 1131373-byte hospital extension repaired its exact journal and retained both roads.",
+  "blocker": "This signed district currently has four provisional placements against the 20-building city threshold. Production approval and physical iPhone qualification remain open.",
+  "remaining": "Qualify the original hospital's stock arrival and interaction under its typed extension receipt. Complete natural city composition, ordinary generation, production eligibility, physical iPhone and final release. The public Home Screen release is unchanged.",
+  "next": "Use the original hospital's exact signed south entrance and typed extension receipt for grounded stock map discovery. Continue existing CIV institutional gameplay through canonical owners and expand the snow city or another independent Alpha gate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium stock entries in both linked snowy houses, exact named extension receipt and exact cold save",
-    "Northglaze exact source and successor versions, 329 standings and three door pairs, proposed geometry mounted with existing owners",
-    "Both directions on 258 new and 65 retained positions",
-    "Exact three-house stage journal recovery",
+    "Exact native three-house road owner, 318 limestone cobbles, preserved parcel reservations and original sidecars",
+    "Both road paths bidirectional and exact interrupted road repair",
+    "Chromium stock entry into all houses, ordinary movement onto paving, Save and four exact typed receipts",
+    "Original Avalanche Field Hospital source and native materials, five room routes, 14-position street connection and exact journal",
     "git diff --check"
   ],
   "files": [
+    "tools/civilization/audit-snow-house-road.mjs",
+    "tools/civilization/audit-snow-district-infirmary.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/proposed-snow-house-repair.mjs",
-    "tools/civilization/audit-northglaze-repair.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v328-northglaze-linked-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v328-winterglass-linked-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v328-snow-house-road-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v328-snow-house-road-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v328-snow-district-infirmary-native.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run audit-frostpine-native-repair.mjs, then audit-winterglass-repair.mjs, then audit-northglaze-repair.mjs with exact preceding stage paths",
-    "Run tests/civ-closed-game-browser.mjs --frostpine=FROSTPINE_STAGE --winterglass=WINTERGLASS_STAGE",
-    "Candidate release stays 20261204-athenaeum-librarian-rc1"
+    "Rebuild the three house stages through milestones 528 and 529",
+    "Run audit-snow-house-road.mjs PINNED_BUILDER WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=PAVED_STAGE",
+    "Run audit-snow-district-infirmary.mjs PINNED_BUILDER PAVED_STAGE WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=HOSPITAL_STAGE",
+    "Candidate release 20261204-athenaeum-librarian-rc1"
   ]
 }
