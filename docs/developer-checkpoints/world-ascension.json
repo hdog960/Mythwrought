@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8a0158c49ad95fdd978a5a197995bc60300ed99d",
+  "head": "56ba85443c1bd09bd26280791954f08dc61c72a1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV closed Snow source visuals and catalog intake",
+  "phase": "CIV native workday at the relocated Frostmug tavern",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium captured all six terrain-discovered Snow entrances and entered each through the stock movement controls. All six visible scenes settled within the existing renderer residency limits with zero WebGL errors. Stock Save and cold reopening retained the physical sidecars, 303 cobbles and exact receipts. Foundry v1.0.0 verified six distinct PNGs and matched all six captures to exact source versions. The pinned catalog intake now retrieves structural source, native navigation, live exterior images and placement evidence for every source.",
-  "blocker": "The original production catalog still refuses all six sources. These are Linux Chromium exterior visual and stock-entry receipts in a disposable development save.",
-  "remaining": "Production building admissions, a procedural Frostmug workday on authenticated typed placements, other natural regions and classification coverage, and all device and final Alpha gates.",
-  "next": "Use the typed Frostmug placement receipt to translate the original innkeeper route and grounded landmark to the natural tavern pose. Preserve the original extension citizen ID, absolute route and previous workday bytes. Qualify stock discovery, rendering and cold workday replay through the existing GI2 citizen and save owner.",
+  "done": "The v317 closed host reads Frostmug's original source version from the typed village placement receipt and translates the original taproom workday to the accepted plot. Native walking covered eight wood positions in both directions. Chromium discovered the grounded map pin with stock movement, rendered the serving innkeeper and reopened the exact station, registration and marker after stock Save. Native checks preserved the archived extension actor ID, absolute route and storage scope and rejected wrong claims and source versions.",
+  "blocker": "The relocated workday is proved in the private typed village host. Actual production offers still have no admitted Snow versions. This checkpoint leaves production deploy approval open.",
+  "remaining": "Original production catalog admissions, ordinary overworld activation, natural Enchanted Forest and mountain settlement coverage, and physical iPhone and creator Alpha gates.",
+  "next": "Extend the proven four-parcel Enchanted Forest district in region [3,-1] on seed -743 with the original compact Hearth sources. The pinned catalog has small Mooncap Taproom, Mossbridge Empty Pens, Moonfern Bath Grove and Glowglass Conservatory with 12–21-block footprints. Use native terrain, exact exterior and renderer checks, and connect two authentic sources through the existing writer to reach six parcels. Reuse all earlier woodland evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "One closed Chromium run with six stock portals, six PNG captures and exact Save recovery",
-    "Foundry visual inventory verified 6 PNGs, no duplicates or decode issues",
-    "Pinned catalog intake validated exact six source versions and zero production offers",
+    "Native placed workday floor and eight steps both directions; historical route and wrong proof refusal",
+    "Closed Chromium stock tavern discovery, rendered serving shift, exact cold marker and station",
+    "16 focused cache and app update tests",
+    "v317 manifest check verified 768 original assets",
     "git diff --check"
   ],
   "files": [
+    "src/civilization/frostmug-citizen.mjs",
+    "src/civilization/game-host-fixture.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-snow-village-admission.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v316-snow-live-visuals-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v316-snow-village-admission.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v317-relocated-frostmug-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v317-relocated-frostmug-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Foundry dabb244a580ad1bd19aa724534d73756734b8663",
-    "Bounded terrain bundle /tmp/mythwrought-v316-snow-terrain-corridor.stage.json",
-    "Six exact portable screenshots in docs/developer-checkpoints/evidence/2026-12-04/v316-snow-live-visuals"
+    "Terrain-discovered Snow bundle /tmp/mythwrought-v316-snow-terrain-corridor.stage.json",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Use v302 woodland regional and Greenbriar replay commands as documented"
   ]
 }
