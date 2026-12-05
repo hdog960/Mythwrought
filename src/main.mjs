@@ -1221,20 +1221,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       lastDescentAttempt=now;firstDescent.advance();
     }
   }
-  function readDungeonGate(){
+  function readDungeonFocus(){
     if(!discoveryWorld||world!==discoveryWorld||storageReadOnly||nativeDimension||g2Active()||
        document.hidden||graphicsLost||!help.hidden||exploration.isOpen()||!player.onGround)return null;
     const target=raycast(world,eye(),facing(),3);
     if(!target?.hit)return null;
     const [x,y,z]=target.hit;
     if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
-    const gate=world.forgottenDepthsLayout.gateAt(target.hit);
+    return target.hit;
+  }
+  function readDungeonGate(){
+    const gate=world.forgottenDepthsLayout?.gateAt(readDungeonFocus());
     return gate?.kind==='concealed-door'?gate:null;
   }
-  function projectDungeonProgress(mounted,doors,walkways,retractions,floods,platforms){
+  function projectDungeonProgress(mounted,doors,walkways,retractions,floods,platforms,ambushes){
     const layout=mounted.forgottenDepthsLayout;
     const cells=[...layout.projectOpenDoors(doors),...layout.projectWalkways(walkways),...layout.projectRetractions(retractions),
-      ...layout.projectFloods(floods),...layout.projectPlatforms(platforms)];
+      ...layout.projectFloods(floods),...layout.projectPlatforms(platforms),...layout.projectAmbushDoors(ambushes)];
     if(!cells.length)return;
     const [[x,y,z]]=cells;
     try{refreshEditedMeshes(x,z,y,cells);}
@@ -1259,10 +1262,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([dungeon,journal])=>{
         const discovery=await dungeon.openForgottenDepthsDiscovery({
           indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
-          onProgress:(doors,walkways,retractions,floods,platforms)=>projectDungeonProgress(next,doors,walkways,retractions,floods,platforms),notify:message,
+          onProgress:(...progress)=>projectDungeonProgress(next,...progress),notify:message,
           canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
           readPlayer,
           readGravityPlayer:()=>mobSession?.riderPosition()?null:readPlayer(),
+          readAmbush:()=>next.forgottenDepthsLayout.ambushAt(readDungeonFocus()),
           deliverAlarm:(alert,point)=>isCurrent()&&mobSession?.hearDungeonAlarm(alert,point)===true,
           readBodies:()=>{
             const creatures=mobSession?.physicalBodies();
@@ -1293,6 +1297,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     dungeonDiscovery?.tickPlatforms();
     dungeonDiscovery?.tickTraps();
     dungeonDiscovery?.tickGravity();
+    dungeonDiscovery?.tickAmbushes();
     if(dungeonPlatformButton){
       const action=dungeonDiscovery.platformInteraction();
       dungeonPlatformButton.hidden=!action;
@@ -2721,6 +2726,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
+      if(discovery?.ambushInteraction()){
+        discovery.inspectAmbush();
+        return;
+      }
       const target=raycast(world,eye(),facing(),6), cell=mode==='mine'?target?.hit:target?.adjacent;
       if(cell&&world.ownsForgottenDepthsCell(...cell)){
         message('Forgotten Depths source stone preserved');return;
@@ -3515,26 +3524,29 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const dungeonGate=dungeonDiscovery?.secretInteraction();
       const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
       const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
+      const ambush=keyAction||puzzle||dungeonGate?null:dungeonDiscovery?.ambushInteraction();
       const hint=puzzle?.clue??(dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.puzzleClue():null);
       const clue=hint?hint.title+' · '+hint.clue:'';
       if(clue!==puzzleCluePrompt){
         puzzleCluePrompt=clue;
         if(clue)message(clue);
       }
-      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':'');
+      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':ambush?'ambush':'');
       if(dungeonGatePrompt!==gatePrompt){
         dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
           const place=document.getElementById('place');
-          place.textContent=gatePrompt==='key'?'TAKE':gatePrompt==='puzzle'?'USE':gatePrompt?'OPEN':'PLACE';
+          place.textContent=gatePrompt==='key'?'TAKE':gatePrompt==='puzzle'?'USE':gatePrompt==='ambush'?'INSPECT':gatePrompt?'OPEN':'PLACE';
           place.setAttribute('aria-label',gatePrompt==='key'?'Take dungeon key':gatePrompt==='hatch'?'Open stair hatch':
-            gatePrompt==='puzzle'?'Use dungeon station':gatePrompt==='door'?'Open concealed stone door':'Place selected block');
+            gatePrompt==='puzzle'?'Use dungeon station':gatePrompt==='door'?'Open concealed stone door':
+            gatePrompt==='ambush'?'Inspect stone alcove':'Place selected block');
         }
       }
       const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
         (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
         gatePrompt==='puzzle'?(clue||'DUNGEON PUZZLE')+'\nUSE STATION':
-        gatePrompt==='door'?(dungeonGate.locked?'CONCEALED STONE DOOR\nPUZZLE REQUIRED':'CONCEALED STONE DOOR\nOPEN'):sceneryHit
+        gatePrompt==='door'?(dungeonGate.locked?'CONCEALED STONE DOOR\nPUZZLE REQUIRED':'CONCEALED STONE DOOR\nOPEN'):
+        gatePrompt==='ambush'?'STONE ALCOVE\nINSPECT':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
@@ -5542,6 +5554,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,
         forgottenDepthsFloodCells:id=>world.forgottenDepthsLayout?.floods.find(spec=>spec.id===id)?.cells??[],
         forgottenDepthsPlatformStations:id=>world.forgottenDepthsLayout?.platforms.find(spec=>spec.id===id)?.stations??[],
+        forgottenDepthsAmbushDoor:id=>world.forgottenDepthsLayout?.ambushes.find(spec=>spec.id===id)?.door??[],
       }:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),

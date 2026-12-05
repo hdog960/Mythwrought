@@ -14,6 +14,7 @@ import { buildGraph, graphStateBinding } from './graph.mjs';
 import { retractCatalog } from './retracting-stairs.mjs';
 import { floodCatalog } from './final-traps.mjs';
 import { platformCatalog } from './platforms-mimic-bridges.mjs';
+import { deceptionCatalog } from './deceptions.mjs';
 
 const seed = 180;
 const connection = Object.freeze([390, -121, 124]);
@@ -149,10 +150,14 @@ export function mountClosedV41Entrance(world, storage) {
   const retracts = retractCatalog(geometry, furnishing, binding);
   const floods = floodCatalog(geometry, furnishing, binding);
   const platforms = platformCatalog(geometry, furnishing, binding);
+  const ambushes = deceptionCatalog(geometry, furnishing, binding).filter(spec => spec.kind === 'ambush-door');
+  const ambushesById = new Map(ambushes.map(spec => [spec.id, spec]));
+  const ambushesByCell = new Map(ambushes.flatMap(spec => spec.door.map(cell => [worldKey(...cell), spec])));
   const platformsById = new Map(platforms.map(spec => [spec.id, spec]));
   const floodsById = new Map(floods.map(spec => [spec.id, spec]));
   const retractions = new Map(retracts.map(spec => [spec.id, spec]));
   let interior = furnishing.view(), opened = new Set();
+  let openAlcoves = new Set();
   let collapsed = new Set(), clearedDeck = new Map(), retracted = new Set(), clearedSteps = new Map();
   const walkways = new Map(furnishing.walkways.map(spec => [spec.id, spec]));
   const gatesByCell = new Map(furnishing.gates.flatMap(gate => gate.cells.map(cell => [cell.join(','), gate])));
@@ -162,6 +167,7 @@ export function mountClosedV41Entrance(world, storage) {
     if (x > caveX && x <= socketX && y >= level && y <= level + 2 &&
         Math.abs(z - row) <= (x >= socketX - 3 ? 1 : 0)) return BLOCK.AIR;
     if (clearedDeck.get(y)?.has(x + ',' + z) || clearedSteps.get(y)?.has(x + ',' + z)) return BLOCK.AIR;
+    if (openAlcoves.size && openAlcoves.has(ambushesByCell.get(worldKey(x, y, z))?.id)) return BLOCK.AIR;
     return interior.materialAt(x, y, z) ?? undefined;
   }
   const mechanismCells = new Set([
@@ -197,7 +203,26 @@ export function mountClosedV41Entrance(world, storage) {
     connected.get(edge.b).push(edge);
   }
   const layout = Object.freeze({
-    graph, geometry, furnishing, binding, retracts, floods, platforms,
+    graph, geometry, furnishing, binding, retracts, floods, platforms, ambushes,
+    ambushAt(cell) {
+      const spec = cell && ambushesByCell.get(worldKey(...cell));
+      return spec && !openAlcoves.has(spec.id) ? spec : null;
+    },
+    readAmbushDoor(spec, ...cell) {
+      const key = worldKey(...cell);
+      if (ambushesByCell.get(key) !== spec || mounted.edits.has(key)) return null;
+      const block = mounted.get(...cell);
+      if (openAlcoves.has(spec.id)) return block === BLOCK.AIR ? 'unmodified-air' : null;
+      return block !== BLOCK.AIR && block === interior.materialAt(...cell) ? 'generated-ambush-door' : null;
+    },
+    projectAmbushDoors(ids) {
+      const next = new Set(ids);
+      if (ids.some(id => !ambushesById.has(id))) throw Error('Unknown Forgotten Depths alcove door');
+      const changed = ambushes.filter(spec => openAlcoves.has(spec.id) !== next.has(spec.id));
+      openAlcoves = next;
+      if (changed.length) markMobSourceMutation(mounted);
+      return changed.flatMap(spec => spec.door);
+    },
     projectPlatforms(stations) {
       const cells = stations.flatMap(({ id, index }) => {
         const station = platformsById.get(id)?.stations[index];

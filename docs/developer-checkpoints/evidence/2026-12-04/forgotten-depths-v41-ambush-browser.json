@@ -1,0 +1,158 @@
+{
+  "release": "20261204-fd-v41-ambush-alcove-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 711,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 1663,
+    "revision": 3,
+    "rooms": [
+      "r0.0",
+      "r0.15",
+      "r0.3"
+    ],
+    "openDoors": []
+  },
+  "poses": [
+    {
+      "x": 441.6530483924712,
+      "z": 67.57652419623565,
+      "feet": -121.00000994768372,
+      "yaw": -2.0344439357957027,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 439.69506886869175,
+      "z": 67.50075312434673,
+      "feet": -121.00000994768372,
+      "yaw": -1.574657120215423,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 441.3135584750095,
+      "z": 67.49917690653605,
+      "feet": -121.00000994768372,
+      "yaw": 1.5707493494060163,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "sealed": [
+    5,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "cells": [
+    [
+      440,
+      -121,
+      66
+    ],
+    [
+      440,
+      -120,
+      66
+    ],
+    [
+      440,
+      -119,
+      66
+    ],
+    [
+      440,
+      -121,
+      67
+    ],
+    [
+      440,
+      -120,
+      67
+    ],
+    [
+      440,
+      -119,
+      67
+    ]
+  ],
+  "outcome": {
+    "kind": "dungeon-ambush-alcove-opened",
+    "record": {
+      "id": "ambush:r0.15",
+      "checkpoint": "{\"binding\":\"[{\\\"seed\\\":180,\\\"profile\\\":\\\"mythwrought-world-ascension-v41\\\",\\\"sourceVersion\\\":\\\"fd-v41-relocated-candidate-r2\\\",\\\"dungeonId\\\":\\\"fd:v1:180:-1:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:ea34827bc9b99ae0\\\"},\\\"ambush:r0.15\\\",\\\"ambush-door\\\",\\\"fd-species:crypt-stalker\\\",{\\\"center\\\":[438.5,-121,66.5],\\\"air\\\":[[438,-121,66],[438,-120,66]],\\\"support\\\":[[438,-122,66]],\\\"body\\\":[438.14,-121,66.14,438.86,-119.75,66.86]},[[440,-121,66],[440,-120,66],[440,-119,66],[440,-121,67],[440,-120,67],[440,-119,67]],[441,-121,67]]\",\"state\":{\"id\":\"ambush:r0.15\",\"phase\":\"ready-actor\",\"until\":0,\"serial\":1,\"proposal\":null,\"tick\":41}}",
+      "receipt": {
+        "id": "[{\"seed\":180,\"profile\":\"mythwrought-world-ascension-v41\",\"sourceVersion\":\"fd-v41-relocated-candidate-r2\",\"dungeonId\":\"fd:v1:180:-1:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:ea34827bc9b99ae0\"},\"ambush:r0.15\",1,\"door\"]",
+        "status": "committed",
+        "receiptId": "gi2:4",
+        "sourceRevision": "fd1:ea34827bc9b99ae0",
+        "tick": 40,
+        "remove": [
+          [
+            440,
+            -121,
+            66
+          ],
+          [
+            440,
+            -120,
+            66
+          ],
+          [
+            440,
+            -119,
+            66
+          ],
+          [
+            440,
+            -121,
+            67
+          ],
+          [
+            440,
+            -120,
+            67
+          ],
+          [
+            440,
+            -119,
+            67
+          ]
+        ]
+      }
+    }
+  },
+  "revision": 4,
+  "glError": 0,
+  "exactColdRecovery": true,
+  "unchangedWorld": true
+}

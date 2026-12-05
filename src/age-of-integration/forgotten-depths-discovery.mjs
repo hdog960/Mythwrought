@@ -15,6 +15,7 @@ import { createForgottenDepthsRetractions } from './forgotten-depths-retractions
 import { createForgottenDepthsFloods } from './forgotten-depths-floods.mjs';
 import { createForgottenDepthsPlatforms } from './forgotten-depths-platforms.mjs';
 import { createForgottenDepthsGravity } from './forgotten-depths-gravity.mjs';
+import { createForgottenDepthsAmbushDoors } from './forgotten-depths-ambush-doors.mjs';
 
 const actorId = 'player:forgotten-depths';
 const roomSource = 'adventure:dungeon-room:observe';
@@ -27,7 +28,7 @@ const definition = { ...originalDefinition,
 };
 
 export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, readBodies = () => null,
-  readGravityPlayer = readPlayer, deliverAlarm = () => false, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
+  readGravityPlayer = readPlayer, deliverAlarm = () => false, readAmbush = () => null, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
   const { graph, geometry, furnishing, binding, roomAt, routeAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
   const scope = { worldId: 'world:' + world.seed, profileId: binding.identity.profile, generation: binding.identity.sourceVersion };
   const actorScope = { ...scope, actorId };
@@ -48,6 +49,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const floods = createForgottenDepthsFloods({ world, readPlayer, resident, isCurrent, notify });
   const platforms = createForgottenDepthsPlatforms({ world, readPlayer, readBodies, resident, isCurrent, notify });
   const gravity = createForgottenDepthsGravity({ world, readPlayer: readGravityPlayer, resident, isCurrent, notify });
+  const ambushes = createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, resident, isCurrent, notify });
   const claimPrefix = graph.dungeonId + '/' + graph.digest + '/';
   const walkwayById = new Map(walkways.map(spec => [spec.id, spec]));
   const sourceRevision = () => graph.digest;
@@ -61,15 +63,15 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       if (!keyOwner.validate(dungeon, []) || !puzzleOwner.validate(dungeon, []))
         throw Error('Missing Forgotten Depths owner receipts');
       return { dungeon, quest: null, collapsedWalkways: [], keyReceipts: [], puzzleProgress: [], secretReceipts: [],
-        retractedStairs: [], floodRecords: [], platformRecords: [], gravityRecords: [] };
+        retractedStairs: [], floodRecords: [], platformRecords: [], gravityRecords: [], ambushRecords: [] };
     }
     const { quest = null, collapsedWalkways = [], keyReceipts = [], puzzleProgress = [], secretReceipts = [],
-      retractedStairs = [], floodRecords = [], platformRecords = [], gravityRecords = [] } = value;
+      retractedStairs = [], floodRecords = [], platformRecords = [], gravityRecords = [], ambushRecords = [] } = value;
     const dungeon = canonical(value.dungeon);
     if (!keyOwner.validate(dungeon, keyReceipts) || !puzzleOwner.validate(dungeon, puzzleProgress) ||
         !secretOwner.validate(dungeon, secretReceipts) || !stairs.validate(dungeon, retractedStairs) ||
         !floods.validate(dungeon, floodRecords) || !platforms.validate(dungeon, platformRecords, floodRecords) ||
-        !gravity.validate(dungeon, gravityRecords))
+        !gravity.validate(dungeon, gravityRecords) || !ambushes.validate(dungeon, ambushRecords))
       throw Error('Invalid Forgotten Depths owner receipts');
     if (quest) {
       validateQuestRun(definition, quest);
@@ -84,19 +86,20 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
           !dungeon.discovered.includes(walkwayById.get(id).roomId) ||
           (index > 0 && collapsedWalkways[index - 1] >= id))) throw Error('Invalid Forgotten Depths walkway state');
     return { dungeon, quest, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts, retractedStairs, floodRecords,
-      platformRecords, gravityRecords };
+      platformRecords, gravityRecords, ambushRecords };
   }
 
   // Keep the original on-disk shape until the player adds quest or trap state.
   function pack({ dungeon, quest, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts,
-    retractedStairs, floodRecords, platformRecords, gravityRecords }) {
+    retractedStairs, floodRecords, platformRecords, gravityRecords, ambushRecords }) {
     if (!quest && !collapsedWalkways.length && !keyReceipts.length && !puzzleProgress.length && !secretReceipts.length &&
-        !retractedStairs.length && !floodRecords.length && !platformRecords.length && !gravityRecords.length) return JSON.stringify(dungeon);
+        !retractedStairs.length && !floodRecords.length && !platformRecords.length && !gravityRecords.length &&
+        !ambushRecords.length) return JSON.stringify(dungeon);
     return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(collapsedWalkways.length ? { collapsedWalkways } : {}),
       ...(keyReceipts.length ? { keyReceipts } : {}), ...(puzzleProgress.length ? { puzzleProgress } : {}),
       ...(secretReceipts.length ? { secretReceipts } : {}), ...(retractedStairs.length ? { retractedStairs } : {}),
       ...(floodRecords.length ? { floodRecords } : {}), ...(platformRecords.length ? { platformRecords } : {}),
-      ...(gravityRecords.length ? { gravityRecords } : {}) });
+      ...(gravityRecords.length ? { gravityRecords } : {}), ...(ambushRecords.length ? { ambushRecords } : {}) });
   }
 
   function room(player = readPlayer()) {
@@ -133,6 +136,13 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   function plan(request, raw) {
     if (request.sourceRevision !== graph.digest) return null;
     const current = unpack(raw);
+    if (request.source === ambushes.source) {
+      const record = ambushes.settle(request, current.dungeon, current.ambushRecords);
+      if (!record) return null;
+      return { claim: claimPrefix + request.attemptId,
+        state: pack({ ...current, ambushRecords: [...current.ambushRecords, record] }),
+        outcome: JSON.stringify({ kind: 'dungeon-ambush-alcove-opened', record }) };
+    }
     if (request.source === gravity.source) {
       const settled = gravity.settle(request, current.dungeon, current.gravityRecords);
       if (!settled) return null;
@@ -238,7 +248,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       puzzleOwner.verifiedSnapshot(state.dungeon, state.puzzleProgress, aggregate) &&
       secretOwner.verifiedSnapshot(state.dungeon, state.secretReceipts, aggregate) &&
       stairs.verifiedSnapshot(state.retractedStairs, aggregate) && floods.verifiedSnapshot(state.floodRecords, aggregate) &&
-      platforms.verifiedSnapshot(state.platformRecords, aggregate) && gravity.verifiedSnapshot(state.gravityRecords, aggregate) ? state : null;
+      platforms.verifiedSnapshot(state.platformRecords, aggregate) && gravity.verifiedSnapshot(state.gravityRecords, aggregate) &&
+      ambushes.verifiedSnapshot(state.ambushRecords, aggregate) ? state : null;
   }
 
   const owner = await openGameplayTransactions({ indexedDB, scope, initialState, canInitialize: isCurrent,
@@ -254,7 +265,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       if (!isCurrent() || !current) return false;
       const next = { revision: result.revision, ...current };
       onProgress(next.dungeon.openDoors, next.collapsedWalkways, next.retractedStairs.map(record => record.id),
-        floods.wetIds(next.floodRecords), platforms.stations(next.platformRecords));
+        floods.wetIds(next.floodRecords), platforms.stations(next.platformRecords), next.ambushRecords.map(record => record.id));
       projected = next;
     }
     return result.ok;
@@ -341,6 +352,13 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     },
     tickGravity() {
       if (!busy) gravity.step(projected.dungeon, projected.gravityRecords, commit);
+    },
+    tickAmbushes() {
+      if (!busy) ambushes.step(projected.dungeon, commit);
+    },
+    ambushInteraction: () => ambushes.interaction(projected.dungeon, projected.ambushRecords),
+    inspectAmbush() {
+      if (!busy) ambushes.begin(projected.dungeon, projected.ambushRecords);
     },
     holdsGravity: gravity.holdsPlayer,
     gravityPicture: gravity.picture,

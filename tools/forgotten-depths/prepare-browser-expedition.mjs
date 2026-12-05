@@ -23,12 +23,13 @@ export async function prepareBrowserExpedition(seed, roomId) {
   const owner = await openForgottenDepthsDiscovery({
     indexedDB: mountainV8DatabaseFactory(indexedDB), world, isCurrent: () => active,
     readPlayer: () => player, resident: () => true, canAccept: () => false, readGate: () => null,
-    onProgress(doors, walkways, retractions, floods, platforms) {
+    onProgress(doors, walkways, retractions, floods, platforms, ambushes) {
       world.forgottenDepthsLayout.projectOpenDoors(doors);
       world.forgottenDepthsLayout.projectWalkways(walkways);
       world.forgottenDepthsLayout.projectRetractions(retractions);
       world.forgottenDepthsLayout.projectFloods(floods);
       world.forgottenDepthsLayout.projectPlatforms(platforms);
+      world.forgottenDepthsLayout.projectAmbushDoors(ambushes);
     },
     notify: () => {},
   });
