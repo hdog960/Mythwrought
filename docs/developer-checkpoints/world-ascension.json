@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "fcc8501497ba80ae8784a7a1105a829f9938d60b",
+  "head": "d3945fe89096929304d119591529d9647b5ba67e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV2/CIV4 regional landmark access reservations",
+  "phase": "Alpha 1.0 CIV2/CIV4/CIV15 three native settlement sites and two roads",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "CIV survey, plot and road planners now avoid the original Frostbound and Forgotten Sands landmark approaches alongside the existing Enchanted Forest and Shattered Peaks protections. The native Frostbound owner supplies its original reserved cells. Existing dry-basin, arch, oasis and discovery sources retain their accepted walk supports and headroom in their bounded terrain caches. Previously accepted Frostfather Grove seed -28480 and Buried Fragment seed 42 road crossings are refused, and adjacent unreserved road cells are admitted. Duneflute's native tavern, house and road stages all reproduced byte for byte. Candidate v290 20261204-regional-approach-protection-rc1.",
-  "blocker": "Ordinary production catalog admission remains open. Existing Home Screen production remains Veilreach corrective v2.",
-  "remaining": "Continue ordinary settlement generation and catalog qualification. The original city-wall and biome requirements, physical iPhone, and creator-controlled production release remain open. CIV0 accounts for 4 percent of CIV.",
-  "next": "Check the exact original v45 seed-180 temperate village district against the two-settlement Duneflute/Larkhollow save. Reuse the existing native cohort writer for the two verified houses and its original road. Measure the real witness size and only change the codec if the bounded authentic footprint requires it.",
+  "done": "The original seed-180 temperate village now shares the exact native v45 save with the Duneflute town and Larkhollow Forest village. Native replay retains all previous construction and adds two authentic houses, 1,051 authored standing positions, 18 paired doors and 43 cobbles. All 45 road positions are walkable both ways. The existing compact format holds the 1,254,739-byte primary and 1,587,741-byte paving stages with no codec or limit change. Chromium repaired both interrupted stages, refused the Forest receipt as a temperate road predecessor, checked all five original entrances and preserved the town and Forest histories byte for byte on exact retries. Candidate remains v290 with 764 verified assets.",
+  "blocker": "The shared save remains under the existing development-only closed host. Production remains Veilreach corrective v2.",
+  "remaining": "Ordinary generation and production approval, original city-wall occupancy, physical Snow house admission, integrated mobile and physical iPhone acceptance remain open. CIV0 accounts for 4 percent of CIV.",
+  "next": "Continue native Snow biome construction qualification. The exact compact r1:house:snow:small:001 Pack 3 roof needs horizontal owner offsets [10,9] or [10,10] at its observed elevation to fit 12,000 vertices. Use the source rotation, existing profile limits and terrain qualification. Check author-supported native alternatives if an acceptable alignment cannot be found.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "20 targeted site protection and offline update checks",
-    "Exact comparison of all three v286 and v290 Duneflute stages, including e92d90ba6a673ad03d3da06e08b0a16805bc4952834b70baa45d1abe00d72e27 road SHA",
-    "Source manifest check for all 764 assets"
+    "Pinned Builder three-settlement native replay with unchanged source and all existing saved construction",
+    "Chromium three-site interrupted primary and road repair, cross-site receipt refusal, exact retry and five stock entrance walks",
+    "v290 source manifest check"
   ],
   "files": [
-    "src/manual-biomes/profile-world.mjs",
-    "src/civilization/site-discovery.mjs",
-    "src/world-ascension/desert-discoveries.mjs",
-    "tests/civ-peaks-terrace.test.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "tools/civilization/audit-village-cohort.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v290-three-settlements-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v290-three-settlements-browser.json"
   ],
   "recovery": [
-    "Read docs/CROSS_CODEX_CONTINUITY.md and verify the Personal writer with continuity status.",
-    "Run node --test tests/civ-peaks-terrace.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs.",
-    "Reopen exact Duneflute and Larkhollow inputs by following the v289 recipe in docs/civilization/CONTINUATION.md."
+    "Verify active Personal owner with continuity status.",
+    "Generate the exact shared Duneflute and Larkhollow inputs from their pinned Builder commands in docs/civilization/CONTINUATION.md.",
+    "Run the temperate cohort audit with --after-larkhollow=SHARED_STAGE and the browser with --temperate-after-larkhollow=TEMPERATE_STAGE."
   ]
 }
