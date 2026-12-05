@@ -77,7 +77,9 @@ const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-c
 const alphaPreviewCanonicalTrap = process.argv.includes('--alpha-preview-canonical-trap');
 const alphaPreviewLanding = process.argv.includes('--alpha-preview-underworld-landing');
 const alphaConclaveCrossing = process.argv.includes('--alpha-conclave-crossing');
-const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap || alphaPreviewLanding || alphaConclaveCrossing;
+const alphaExpeditionCrossing = process.argv.includes('--alpha-expedition-crossing');
+const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap ||
+  alphaPreviewLanding || alphaConclaveCrossing || alphaExpeditionCrossing;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
 const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
@@ -296,7 +298,7 @@ const trailRationConsumption = process.argv.includes('--trail-ration-consumption
 const trailRationRepeat = process.argv.includes('--trail-ration-repeat');
 const buttonMushroomForage = process.argv.includes('--button-mushroom-forage') || trailRationHandcraft || trailRationConsumption || trailRationRepeat;
 const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway') || aetherwildsConclave;
-const aetherwildsRelic = aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
+const aetherwildsRelic = alphaExpeditionCrossing || aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
   process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-v42-gateway-native.json', import.meta.url), 'utf8')) : null;
@@ -403,7 +405,7 @@ const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatew
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = alphaConclaveCrossing ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
+const activeGenerator = alphaConclaveCrossing || alphaExpeditionCrossing ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
   lowestGallery ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR :
   signedAlphaPreview || aetherwildsRelic || buttonMushroomForage ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
   frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
@@ -425,7 +427,10 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = alphaConclaveCrossing ? [[180, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, historicEdit]] :
+const historical = alphaExpeditionCrossing ? [
+  [180, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, historicEdit],
+  [-743, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, historicEdit],
+] : alphaConclaveCrossing ? [[180, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, historicEdit]] :
   lowestGallery ? [[-743, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, historicEdit]] :
   forgottenDepthsSecondEntrance ? [[180, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
   aetherwildsRelic || buttonMushroomForage ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
@@ -809,7 +814,8 @@ try {
     'docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-expedition-camp-native.json'), 'utf8')) : null;
   if (campProof) assert.ok(campProof.exactRestore && campProof.seed === basinSeed &&
     campProof.generator === activeGenerator && campProof.actions.length === campProof.edits.length);
-  await page.evaluate(async ({ scope, profiles, basinSeed, imports, campEdits }) => {
+  const startupSeed = alphaExpeditionCrossing ? -743 : basinSeed;
+  await page.evaluate(async ({ scope, profiles, startupSeed, basinSeed, imports, campEdits }) => {
     const { createMountainV8IsolatedWorld, importMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
@@ -828,9 +834,10 @@ try {
       const result = saveM2World(storage, world);
       if (!result.ok) throw Error(result.reason);
     }
-    storage.setItem(SELECTED_SEED_KEY, String(basinSeed));
+    storage.setItem(SELECTED_SEED_KEY, String(startupSeed));
     setMountainV8Active(localStorage, true);
-  }, { scope, basinSeed, campEdits: campProof?.edits ?? [], profiles: [...historical, [basinSeed, activeGenerator],
+  }, { scope, startupSeed, basinSeed, campEdits: campProof?.edits ?? [], profiles: [...historical,
+    ...(alphaExpeditionCrossing ? [] : [[basinSeed, activeGenerator]]),
     ...(companion ? [[companion.seed, activeGenerator]] : [])], imports });
 
   let preparedExpedition = null;
@@ -976,7 +983,7 @@ try {
     ((forgottenDepthsEntrance || aetherwildsConclave) && !signedAlphaPreview ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
-  } else await settle(basinSeed, activeGenerator);
+  } else await settle(startupSeed, activeGenerator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json'), 'utf8'));
   const assets = Object.entries(manifest.assets).filter(([name]) =>
@@ -997,6 +1004,16 @@ try {
   }, { assets, release: GAME_RELEASE });
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
+  if (alphaExpeditionCrossing) {
+    startPhase('create the expedition seed through the stock Alpha menu without a saved profile');
+    assert.deepEqual(await saved(basinSeed), [null, null]);
+    const dialogMessages = [];
+    page.on('dialog', dialog => { dialogMessages.push(dialog.message()); return dialog.accept(); });
+    await page.locator('#menu').tap();
+    await page.locator('#newWorld').tap();
+    await settle(basinSeed, activeGenerator);
+    assert.deepEqual(dialogMessages, ['CREATE NEW ALPHA PREVIEW WORLD for unused seed 19? Existing worlds stay intact.']);
+  }
 
   const readHarvest = () => page.evaluate(async ({ scope, prefix, key }) => {
     const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
@@ -6027,18 +6044,27 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       pending: pending.receipts.at(-1), aborted: cancelled.receipts.at(-1),
       arrived, walked, back, returned: returned.receipts.at(-1), canonical: returned, exactColdReplay: true }, null, 2));
-  } else if (aetherwildsSecondSigned) {
-    const witness = JSON.parse(await readPortable('aetherwilds-second-signed-gateway-route.json'));
-    const site = 'aw:gateway:v2:-743:143:-27:128', pedestal = [143, -24, 128];
-    // Stock full-speed movement lands just beyond the native route's
-    // controlled-speed stop after the final downward step.
-    const [x, feet, z] = witness.last;
-    const approach = { walkFrom: witness.route.at(-4), approach: [x, feet, z + 1] };
+  } else if (aetherwildsSecondSigned || alphaExpeditionCrossing) {
+    const [gatewayX, gatewayY, gatewayZ] = alphaExpeditionCrossing ? [122, -27, 146] : [143, -27, 128];
+    const offset = ([x, y, z]) => [gatewayX + x, gatewayY + y, gatewayZ + z];
+    const site = ['aw:gateway:v2', basinSeed, gatewayX, gatewayY, gatewayZ].join(':');
+    const pedestal = offset([0, 3, 0]);
+    const walkFrom = [122, -26, 138];
+    const landing = alphaExpeditionCrossing ? [-1964.5, 34, -2029.5] : [204.5, 39, -992.5];
+    const [arrivalX, arrivalFeet, arrivalZ] = landing;
     const aimPoint = point => page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(...point), point);
     const aimPedestal = () => page.evaluate(point => window.__mythwroughtTest.aimAt(...point), pedestal);
     const tap = name => page.getByRole('button', { name, exact: true }).tap();
     async function approachPedestal() {
-      await walkApproach(approach);
+      if (alphaExpeditionCrossing) {
+        await walkApproach({ walkFrom, approach: [122, -26, 142], centered: true });
+        await aimPedestal();
+        return;
+      }
+      const witness = JSON.parse(await readPortable('aetherwilds-second-signed-gateway-route.json'));
+      const [x, feet, z] = witness.last;
+      // Stock speed walks beyond the route witness's controlled-speed stop.
+      await walkApproach({ walkFrom: witness.route.at(-4), approach: [x, feet, z + 1] });
       await page.evaluate(() => window.__mythwroughtTest.setOrientation(Math.PI, 0));
       await page.keyboard.down('w');
       try {
@@ -6071,7 +6097,7 @@ try {
       assert.deepEqual(await saved(basinSeed), before);
       dungeon = { source, poses, receipt: record.receipts[0] };
     }
-    startPhase('walk to the second signed doorway and claim its original Aetherheart');
+    startPhase('walk to the signed doorway and claim its original Aetherheart');
     await approachPedestal();
     await tap('Claim Aetherheart');
     await regionalFeedback('Collected Aetherheart');
@@ -6081,14 +6107,14 @@ try {
     assert.deepEqual(JSON.parse(claimed.state).inventory, { aetherheart: 1 });
     assert.deepEqual(await saved(basinSeed), before);
 
-    startPhase('mine the five original recipe blocks on the second signed seed');
+    startPhase('mine the five original recipe blocks on the signed seed');
     const ore = [
-      { material: 'Veil Metal', cell: [141, -20, 125], from: [141, -26, 125] },
-      { material: 'Veil Metal', cell: [145, -20, 125], from: [145, -26, 125] },
-      { material: 'Luminal Stone', cell: [139, -26, 127], from: [140, -26, 128] },
-      { material: 'Luminal Stone', cell: [139, -26, 128], from: [141, -26, 128] },
-      { material: 'Veil Metal', cell: [141, -20, 131], from: [141, -26, 131] },
-    ];
+      { material: 'Veil Metal', cell: [-2, 7, -3], from: [-2, 1, -3] },
+      { material: 'Veil Metal', cell: [2, 7, -3], from: [2, 1, -3] },
+      { material: 'Luminal Stone', cell: [-4, 1, -1], from: [-3, 1, 0] },
+      { material: 'Luminal Stone', cell: [-4, 1, 0], from: [-2, 1, 0] },
+      { material: 'Veil Metal', cell: [-2, 7, 3], from: [-2, 1, 3] },
+    ].map(({ material, cell, from }) => ({ material, cell: offset(cell), from: offset(from) }));
     for (const { material, cell, from } of ore) {
       await aim(cell, 'targetBlock', cell, from);
       await page.locator('#dig').tap();
@@ -6102,11 +6128,12 @@ try {
       .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]));
     assert.equal(surfaceBytes[1], before[1]);
 
-    startPhase('craft and pair the second signed Lightning Rod');
+    startPhase('craft and pair the original Lightning Rod');
     await approachPedestal();
     await tap('Craft Lightning Rod');
     await regionalFeedback('Crafted Lightning Rod');
-    await aimPoint([144.5, -25.3, 127.5]);
+    if (alphaExpeditionCrossing) await walkApproach({ walkFrom, approach: [122, -26, 144], centered: true });
+    await aimPoint(offset([1.5, 1.7, -.5]));
     await tap('Place Lightning Rod');
     await regionalFeedback('Placed Lightning Rod');
     await tap('Pair Lightning Rod');
@@ -6114,8 +6141,8 @@ try {
     await tap('Enter Aetherwilds');
     await aetherwildsSceneReady();
     const arrived = await inspectAetherwilds();
-    assert.deepEqual([arrived.pose.x, arrived.pose.z], [204.5, -992.5]);
-    assert.ok(Math.abs(arrived.pose.feet - 39) < .03 && arrived.pose.onGround);
+    assert.deepEqual([arrived.pose.x, arrived.pose.z], [arrivalX, arrivalZ]);
+    assert.ok(Math.abs(arrived.pose.feet - arrivalFeet) < .03 && arrived.pose.onGround);
     assert.equal(arrived.owners.owners, 4);
     assert.equal(arrived.error, 0);
     await saveWithMenu();
@@ -6127,7 +6154,7 @@ try {
     await aetherwildsSceneReady();
     await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), savedPosition);
-    await aimPoint([205.5, 39.72, -992.5]);
+    await aimPoint([arrivalX + 1, arrivalFeet + .72, arrivalZ]);
     await tap('Return through the rod');
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'main');
     const canonical = await readHarvest();
@@ -6137,7 +6164,8 @@ try {
       assert.equal(await readWorldGameplayBytes(), dungeonBytes);
       assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), dungeon.source);
     }
-    assert.deepEqual(JSON.parse(canonical.state).crossing.player, { dimension: 'main', x: 143, y: -26, z: 126 });
+    assert.deepEqual(JSON.parse(canonical.state).crossing.player,
+      { dimension: 'main', x: gatewayX, y: gatewayY + 1, z: gatewayZ - 2 });
     assert.deepEqual(canonical.receipts.slice(0, savedPosition.revision), savedPosition.receipts);
     assert.deepEqual(await saved(basinSeed), surfaceBytes);
     if (alphaConclaveCrossing) {
@@ -6151,6 +6179,7 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       site, arrived, canonical, surfaceBytes, returnedThroughRod: true,
+      ...(alphaExpeditionCrossing ? { generator: activeGenerator, freshStockPreviewSeed: basinSeed, historicalProfilesRetained: true } : {}),
       ...(alphaConclaveCrossing ? { generator: activeGenerator, nativeGalleryRetained: true, independentProfileScopes: true } : {}),
       ...(dungeon ? { dungeon, exactDungeonRecovery: true } : {}) }, null, 2));
   } else if (aetherwildsArrival) {
