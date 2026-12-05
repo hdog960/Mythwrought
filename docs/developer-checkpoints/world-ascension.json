@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "28a84658525a1935e3d538ab1e135fd8596bf9a0",
+  "head": "a88395eb912f617ee04a3c5e1c5bb5edbfb346e5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV2 through CIV5 naturally sited temperate village",
+  "phase": "CIV3 and CIV16 protected survey source reads",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Seed 180 v45 region [4,-2] uses the generated center and eight bounded districts to choose six new poses for the exact original four houses, temple and theater. No reviewed fixture coordinates were supplied to the planner. The native writer and save recovery retain 3,177 original standing positions, all five bidirectional routes and 305 cobbles. Chromium repairs both stages, cold enters all six buildings and crosses paving using stock controls. Existing release remains v294 because only tooling and unpublished generation sources changed.",
-  "blocker": "The real pinned Builder catalog has zero production admissions. The six original versions used here remain provisional. The full search takes seconds of synchronous desktop work. Physical iPhone and creator release approval are still pending.",
-  "remaining": "Bound village search cost for future ordinary-world scheduling. Continue qualification of original sources and additional biomes, towns and cities under the canonical approvals, shared owners and inherited acceptance gates.",
-  "next": "Reduce repeated protected clearance reads against the source epoch. CPU profile shows clearance within the exact catalog planner dominates village survey cost. Retain the exact new layout and native stage bytes, and distinguish host timings from physical iPhone performance.",
+  "done": "The existing plot planner now keeps at most 8,192 exact clearance intervals per candidate search and discards cached bearing and clearance on any observed source edit. The seed-180 natural survey took 7,859 ms compared with 17,960 ms in a same-host sequential Node 24.22.3 trial, with identical results. The full native lease and both building and road snapshots reproduce exactly. The focused obstruction regression and four existing plot and route tests pass. No served runtime dependency changed.",
+  "blocker": "Pinned production Builder catalog admissions are still zero. Linux timing is developer evidence. The full planning call must yield during ordinary gameplay. Creator release approval and physical iPhone qualification remain open.",
+  "remaining": "Make natural planning interruptible before ordinary-world integration. Continue real source approvals, regional population and placement coverage, physical device qualification, and the remaining original Alpha gates.",
+  "next": "Make the native plot search and natural settlement survey resumable in bounded work slices, retaining one shared algorithm, exact stage bytes and stale-world refusal across a yield.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
+    "node --test tests/civ-plot-surface-kind.test.mjs tests/civ-village-connection.test.mjs; five pass",
     "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --native-stage=PATH --leased-write --paved-road",
-    "tests/civ-closed-game-browser.mjs --surveyed-temperate-village=PATH on Chromium 156",
-    "Node syntax and git diff --check"
+    "Exact stage bundle SHA-256 10d3c35613addf9cfdec01812293f42e4d84b6c5c7280463224cfc112613291b",
+    "Sequential Linux Node timing against checkpoint 450; same complete survey results"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-district-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-district-village-browser.json"
+    "src/civilization/village-plot.mjs",
+    "tests/civ-plot-surface-kind.test.mjs",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Building stage 5ba49b8023282606a954b13ce2881681f8249dd469dc392770f6970aa579100d, road 778b216b0a1cb89052539216efb21ca339541691e34bd1d987dc38a5a2ef6a0c",
-    "Exact source inputs and replay flags in docs/civilization/CONTINUATION.md"
+    "The unchanged exact v294 stage and Chromium evidence from checkpoint 450 remain the natural layout fixture"
   ]
 }
