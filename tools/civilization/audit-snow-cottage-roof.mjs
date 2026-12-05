@@ -15,6 +15,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replaySettlementRoad, replayVillageCohort, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
 
@@ -89,35 +90,10 @@ if (stagePath) {
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
     load('src/building-pool/roadmap-1a/m1-physical-sources.mjs'),
   ]);
-  function physicalHearth(source, update = cell => cell) {
-    const sourceAudit = auditM1PhysicalSources(source);
-    assert.deepEqual(sourceAudit.errors, []);
-    const variants = new Map(sourceAudit.descriptors.filter(row => row.startsWith('pack5:')).map(row => {
-      const [asset, facing, variant] = row.split('/');
-      return [asset + '/' + facing, variant];
-    }));
-    const doors = buildHearthsDoorSuccessor(source);
-    const overlay = { ...doors, staticPlacements: doors.staticPlacements.map(original => {
-      const cell = update(original);
-      if (!cell.asset.startsWith('pack5:') || cell.variant) return cell;
-      const variant = variants.get(cell.asset + '/' + cell.orientation);
-      assert.ok(variant, 'Source Pack 5 fixture variant');
-      return { ...cell, variant };
-    }) };
-    return { overlay, variants };
-  }
+  const authoredHearth = { buildHearthsDoorSuccessor, auditM1PhysicalSources };
   const mount = { asset: 'pack4:064', at: [2, 1, 2], originalFacing: 'north',
     supportedFacing: 'south', wallAt: [2, 1, 1] };
-  assert.equal(blueprint.placements.find(cell => cell.at.join(',') === mount.wallAt.join(','))?.asset, 'live:wood');
-  const wallFixture = resolveManualFivePackAsset(mount.asset, { orientation: mount.supportedFacing });
-  assert.deepEqual(wallFixture.supportOffsets.map(offset => mount.at.map((n, i) => n + offset[i])), [mount.wallAt]);
-  const { overlay, variants: physicalVariants } = physicalHearth(blueprint, cell => {
-    if (cell.asset === mount.asset && cell.at.join(',') === mount.at.join(',')) {
-      assert.equal(cell.orientation, mount.originalFacing);
-      return { ...cell, orientation: mount.supportedFacing };
-    }
-    return cell;
-  });
+  const { overlay, variants: physicalVariants } = nativeHearthOverlay(blueprint, { ...authoredHearth, mount });
   const fresh = makeWorld();
   const prepared = prepareHearthVillagePlacement(() => fresh, site, contract, planBuildingPlacement, candidate, surveyOptions);
   assert.ok(prepared.ok, prepared.reason);
@@ -135,7 +111,7 @@ if (stagePath) {
     const id = 'r1:tavern:snow:small:001', { sourceVersion } = inherited.get(id);
     const { blueprint: source } = await inherited.inspectPlacementSource(id, sourceVersion);
     assert.equal(hash(JSON.stringify(source)), sourceVersion);
-    const { overlay: tavernOverlay, variants } = physicalHearth(source);
+    const { overlay: tavernOverlay, variants } = nativeHearthOverlay(source, authoredHearth);
     const contract = createHearthFixtureContract(source, { sourceVersion, turns: 0,
       maxFoundationCells: source.placements.filter(row => row.role === 'foundation').length * 4 });
     const origin = [-1830, 8, 425], [a, b, c] = origin, [w, , d] = contract.dimensions;
