@@ -1150,6 +1150,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const privateFishing=developmentHost?.connectFishing?.({
     getWorld:()=>world, readPlayer:()=>starterInputActive()?player:null, readInventory:()=>privateInventory,
     isEquipped:()=>fishingEquipped,
+    submitCatch:new URLSearchParams(location.search).has('oasis-fishing-settlement-fixture')?
+      (request,current)=>starterCombat?.settleFishing(request,current):undefined,
     isResident:([x,y,z])=>{
       const section=runtimeSectionForY(y);
       return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
@@ -1181,10 +1183,32 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     else if(result.stage==='bite')message('Bite! Reel in');
     else if(result.stage==='submitted'){
       fishingReview=result.request;
-      message('Successful reel · catch settlement pending');
+      if(result.settlement){
+        message('Verifying catch');
+        void finishPrivateFishing(result.settlement);
+      }else message('Successful reel · catch settlement pending');
     }else if(result.reason==='early-reel')message('Reeled too early');
     else if(result.reason==='missed-bite')message('Missed the bite');
+    else if(result.reason==='await-owner-recovery')message('Verifying catch');
     else message('Fishing needs an equipped kit and a clear view of nearby natural water');
+  }
+  async function finishPrivateFishing(settlement){
+    try{
+      const result=await settlement;
+      if(starterCombatClosed)return;
+      if(result?.ok){
+        const canonical=await developmentHost.readRoster();
+        if(starterCombatClosed)return;
+        if(canonical.ok){
+          updatePrivateInventory(canonical.inventory);
+          if(!privateInventory.stock['artifice:consumable:fiber-lure'])fishingEquipped=false;
+          showFishingControl();
+          message('Caught Oasis Perch');
+          return;
+        }
+      }
+    }catch{if(starterCombatClosed)return;}
+    message('Oasis catch could not be verified');
   }
   function observePrivateCraft(){
     return help.hidden||!document.getElementById('advancedMenu').open||storageReadOnly||document.hidden||graphicsLost||g2Active()||

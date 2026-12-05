@@ -3,15 +3,16 @@ import { openExclusiveGameplayWorld } from './exclusive-gameplay-world.mjs';
 import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
   privateHandcraftRecipes, readPrivateInventory, replacePrivateInventory } from './private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from './private-roster-adoption.mjs';
+import { planPrivateOasisCatch, privateFishingCatchSource } from './private-oasis-catch.mjs';
 
 const deny = () => false;
 const unavailable = () => null;
 const unmounted = Object.freeze({ authorize: deny, route: unavailable, headroom: deny, owner: Object.freeze({}) });
 const starterWrites = new Set(['mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:starter-lethal-hit', 'mob:attack-clear',
-  ...privateHandcraftRecipes.map(recipe => recipe.id)]);
+  privateFishingCatchSource, ...privateHandcraftRecipes.map(recipe => recipe.id)]);
 
 export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirths, canAttack, observeCraft, attackPending }) {
-  let input = null, crafting = false, craftAttempt = null;
+  let input = null, crafting = false, craftAttempt = null, catchAttempt = null;
   function currentCraft({ pose, worldRevision }) {
     return verifyLease() === true && world.revision() === worldRevision && JSON.stringify(observeCraft()) === JSON.stringify(pose);
   }
@@ -26,6 +27,17 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
     return inventory ? { claim: 'craft:' + request.attemptId, state: replacePrivateInventory(raw, request.actorId, inventory),
       outcome: privateHandcraftOutcome(recipe, inventory) } : null;
   } }));
+  const fishing = { source: privateFishingCatchSource, plan(request, raw) {
+    const state = JSON.parse(raw);
+    if (!catchAttempt || JSON.stringify(request) !== JSON.stringify(catchAttempt.request) ||
+        !catchAttempt.verifySource() || state.attackPending != null) return null;
+    const before = readPrivateInventory(raw, actorId);
+    const plan = planPrivateOasisCatch(request, before, state.fishingCatch);
+    if (!plan) return null;
+    const { claim, outcome, inventory, fishingCatch } = plan;
+    const updated = replacePrivateInventory(raw, actorId, inventory);
+    return updated ? { claim, outcome, state: JSON.stringify({ ...JSON.parse(updated), fishingCatch }) } : null;
+  } };
   const capture = createCanonicalDurableStarterCombat({ actorId, readInput: () => input,
     verifyInput: witness => canAttack() === true && witness.worldRevision === world.revision(),
     authorizeReserve: () => canAttack() === true, authorizeCancel: () => verifyLease() === true,
@@ -33,7 +45,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
     ports: {
       base: { scope, readContext: () => ({ ...scope, actorId, mode: 'survival', active: verifyLease(), writable: verifyLease() }),
         canInitialize: deny, initialState: '{}', validateState: validPrivateCivilizationState },
-      lease: verifyLease, verifyAllWriters: verifyLease, routes: handcraft, health: { authorizeReserve: deny, authorizeClear: deny },
+      lease: verifyLease, verifyAllWriters: verifyLease, routes: [...handcraft, fishing], health: { authorizeReserve: deny, authorizeClear: deny },
       adventure: { ...unmounted, authorize: (before, after, request) => verifyLease() === true && starterWrites.has(request.source) },
       divinity: unmounted,
     },
@@ -51,7 +63,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
     if (attackPending && !(await capture.recover({ cancel: true })).ok) throw Error('Pending creature attack could not be recovered');
     return Object.freeze({ close,
       async attack(eye, forward) {
-        if (input || crafting || !canAttack()) return { ok: false, reason: 'input-unavailable' };
+        if (input || crafting || catchAttempt || !canAttack()) return { ok: false, reason: 'input-unavailable' };
         const id = crypto.randomUUID(), worldRevision = world.revision();
         input = Object.freeze({ attemptId: id, hitId: id, sourceRevision: 'civ-native-' + worldRevision,
           eye: Object.freeze([...eye]), forward: Object.freeze([...forward]), worldRevision, playerAlive: true });
@@ -61,7 +73,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
       async craft(recipeId) {
         const recipe = privateHandcraftRecipe(recipeId);
         const pose = observeCraft(), worldRevision = world.revision();
-        if (!recipe || input || crafting || !pose || !owner.isCurrent()) return { ok: false, reason: 'input-unavailable' };
+        if (!recipe || input || crafting || catchAttempt || !pose || !owner.isCurrent()) return { ok: false, reason: 'input-unavailable' };
         crafting = true;
         try {
           const elapsedTicks = recipe.durationTicks;
@@ -83,6 +95,22 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
           craftAttempt = null;
           crafting = false;
         }
+      },
+      async settleFishing(harvest, verifySource) {
+        if (input || crafting || catchAttempt || harvest.world !== scope.worldId || harvest.profile !== scope.profileId ||
+            !owner.isCurrent() || !verifySource()) return { ok: false, reason: 'input-unavailable' };
+        const attempt = { verifySource, request: null };
+        catchAttempt = attempt;
+        try {
+          const snapshot = await owner.transactions.snapshot();
+          if (!snapshot.ok || !verifySource()) return { ok: false, reason: 'stale-source' };
+          const request = { actorId, source: privateFishingCatchSource, attemptId: harvest.attempt,
+            expectedRevision: snapshot.revision, sourceRevision: String(harvest.expectedRevision),
+            evidence: JSON.stringify(harvest) };
+          attempt.request = request;
+          try { await owner.transactions.commit(request); } catch { /* Recover the exact receipt after an uncertain response. */ }
+          return await owner.transactions.recover(request);
+        } finally { catchAttempt = null; }
       },
     });
   } catch (error) {

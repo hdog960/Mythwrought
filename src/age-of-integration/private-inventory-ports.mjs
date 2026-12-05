@@ -14,7 +14,8 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 const fishingRecipeIds = new Set(['artifice:recipe:fiber-lure', 'artifice:recipe:reed-fishing-rod']);
 const fishingRecipes = harvestRecipes.filter(recipe => fishingRecipeIds.has(recipe.id));
 const fishingItems = fishingRecipes.flatMap(recipe => recipe.outputs.map(({ itemId }) => findHarvestItem(itemId)));
-export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems]);
+export const privateOasisPerch = findHarvestItem('artifice:material:oasis-perch');
+export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
@@ -23,6 +24,7 @@ export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingReci
 const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map(privateHandcraftRecipes.flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)])));
+outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 
 function validCapacity(value) {

@@ -91,7 +91,8 @@ const productionFunding = process.argv.includes('--production-funding');
 assert.ok(!productionFunding || starterHandcraft && !materialHandcraft, 'Production funding uses the original starter handcraft');
 const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
 const fiberLure = process.argv.includes('--starter-fiber-lure');
-const fishingAction = process.argv.includes('--oasis-fishing-action');
+const fishingSettlement = process.argv.includes('--oasis-fishing-settlement');
+const fishingAction = fishingSettlement || process.argv.includes('--oasis-fishing-action');
 const fishingKit = fishingAction || process.argv.includes('--starter-fishing-kit');
 const reedRod = fishingKit || process.argv.includes('--starter-reed-rod');
 const rodBirths = [
@@ -375,6 +376,7 @@ await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
 const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '') +
   (redwashCommerceUi ? '&redwash-commerce-ui-fixture=1' : '') +
+  (fishingSettlement ? '&oasis-fishing-settlement-fixture=1' : '') +
   (productionFunding ? '&production-funding-fixture=1' : '') +
   (templeDiscovery || willowchoirQuest ? '&temple-discovery-fixture=1' : '') +
   (willowchoirQuest ? '&civ-willowchoir-quest=1' : '');
@@ -934,7 +936,7 @@ try {
           const snapshot = await owner.snapshot();
           if (!snapshot.ok) throw Error('Canonical combat state unavailable');
           const { state, receipts } = JSON.parse(snapshot.raw);
-          const { settlement, roster, attackPending, inventory } = JSON.parse(state);
+          const { settlement, roster, attackPending, inventory, fishingCatch } = JSON.parse(state);
           const { engine } = JSON.parse(JSON.parse(roster).payload);
           const priorReceipts = new TextEncoder().encode(JSON.stringify(receipts.slice(0, 2)));
           const priorDigest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', priorReceipts))]
@@ -943,6 +945,7 @@ try {
           const pegReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:wooden-peg');
           const lureReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:fiber-lure');
           const rodReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:reed-fishing-rod');
+          const fishingReceipt = receipts.find(receipt => receipt.request.source === 'harvest:fishing:oasis-perch');
           return { revision: snapshot.revision, settlement, attackPending, inventory,
             health: engine.entities.find(actor => actor.id === id)?.health ?? null,
             receipts: receipts.map(receipt => receipt.request.source),
@@ -951,6 +954,7 @@ try {
             ...(pegReceipt ? { pegReceipt } : {}),
             ...(lureReceipt ? { lureReceipt } : {}),
             ...(rodReceipt ? { rodReceipt } : {}),
+            ...(fishingReceipt ? { fishingReceipt, fishingCatch } : {}),
             priorDigest,
             clearStatuses: receipts.filter(receipt => receipt.request.source === 'mob:attack-clear')
               .map(receipt => JSON.parse(receipt.outcome).status) };
@@ -1978,14 +1982,28 @@ try {
             observer.observe(button, { attributes: true, attributeFilter: ['aria-label'] });
             button.click();
           }));
-          assert.equal(reel, 'Successful reel · catch settlement pending');
+          assert.equal(reel, fishingSettlement ? 'Verifying catch' : 'Successful reel · catch settlement pending');
           const review = await active.evaluate(() => window.__mythwroughtTest.civFishingReview());
           assert.deepEqual(review, { version: 'harvest-activity-v1', world: 'world:180', profile: identity.generator, actor: 'civ-builder',
             attempt: review.attempt, source: 'oasis:civ-host-fixture:180:2598:6:509', kind: 'fishing', cell,
             expectedRevision: review.expectedRevision, outcome: 'catch-request' });
           assert.match(review.attempt, /^private-fishing:[0-9a-f-]{36}$/);
           assert.ok(Number.isSafeInteger(review.expectedRevision));
-          assert.deepEqual(await combatState(), hit);
+          if (fishingSettlement) {
+            await active.getByText('Caught Oasis Perch', { exact: true }).waitFor();
+            const settled = await combatState();
+            assert.equal(settled.revision, hit.revision + 1);
+            assert.equal(settled.inventory.revision, hit.inventory.revision + 1);
+            assert.deepEqual(settled.inventory.stock, { ...leftovers, 'artifice:material:oasis-perch': 1 });
+            assert.deepEqual(settled.receipts, [...hit.receipts, 'harvest:fishing:oasis-perch']);
+            assert.deepEqual(settled.fishingCatch, { source: review.source, rodWear: 1 });
+            assert.deepEqual(JSON.parse(settled.fishingReceipt.request.evidence), review);
+            assert.equal(settled.fishingReceipt.claim, review.source);
+            assert.deepEqual(settled.rodReceipt, hit.rodReceipt);
+            assert.deepEqual(settled.lureReceipt, hit.lureReceipt);
+            hit = settled;
+            visible.splice(visible.indexOf('1 × Fiber Lure'), 1, '1 × Oasis Perch');
+          } else assert.deepEqual(await combatState(), hit);
           assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), savedBeforeFishing);
           await active.close();
           active = await openApp();
@@ -1994,8 +2012,16 @@ try {
           await active.getByRole('button', { name: 'Mine targeted block' }).waitFor();
           assert.equal(await active.evaluate(() => window.__mythwroughtTest.civFishingReview()), null);
           assert.deepEqual(await combatState(), hit);
-          fishing = { shore, review, turnRefused: true, inventoryUnchanged: true, physicalSaveUnchanged: true,
-            coldReopenHasNoActiveCast: true };
+          if (fishingSettlement) {
+            await active.locator('#menu').tap();
+            await active.locator('#advancedMenu > summary').tap();
+            const inventory = active.getByRole('region', { name: 'Inventory' });
+            assert.ok(await inventory.getByText('1 × Oasis Perch', { exact: true }).isVisible());
+            assert.equal(await inventory.getByText('1 × Fiber Lure', { exact: true }).count(), 0);
+          }
+          fishing = { shore, review, turnRefused: true, physicalSaveUnchanged: true, coldReopenHasNoActiveCast: true,
+            ...(fishingSettlement ? { receipt: hit.fishingReceipt, baitConsumed: true, rodWear: hit.fishingCatch.rodWear,
+              coldCatchPreserved: true } : { inventoryUnchanged: true }) };
         }
         handcraft = { births: adoption.starterBirths, before: funded.inventory.stock, after: hit.inventory.stock,
           receipt: hit.rodReceipt, lootReceipts: [...lootReceipts.values()], visibleInventory: visible,

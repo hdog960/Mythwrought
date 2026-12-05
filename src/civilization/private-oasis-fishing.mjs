@@ -9,10 +9,8 @@ const toolId = 'artifice:tool:reed-fishing-rod';
 const baitId = 'artifice:consumable:fiber-lure';
 export const hasPrivateFishingKit = inventory => inventory?.stock[toolId] === 1 && inventory.stock[baitId] > 0;
 
-// This closed-game activity yields the original Harvest request. The GI2
-// writer still needs the approved stock/wear/catch settlement policy.
-export function openPrivateOasisFishing({ scope, getWorld, readPlayer, readInventory, isEquipped, verifyLease, isResident }) {
-  let activity = null;
+export function openPrivateOasisFishing({ scope, getWorld, readPlayer, readInventory, isEquipped, verifyLease, isResident, submitCatch }) {
+  let activity = null, settlement = null;
   const { worldId: world, profileId: profile, generation } = scope;
   const canFish = () => verifyLease() && isEquipped() && hasPrivateFishingKit(readInventory());
   function cancel() {
@@ -47,16 +45,21 @@ export function openPrivateOasisFishing({ scope, getWorld, readPlayer, readInven
       }),
     });
     const attempt = 'private-fishing:' + crypto.randomUUID();
-    const candidate = createHarvestActivity({ observe, submit: () => undefined });
+    const candidate = createHarvestActivity({ observe, submit(request) {
+      if (!submitCatch) return;
+      const current = () => observe(request)?.revision === request.expectedRevision;
+      settlement = Promise.resolve(submitCatch(request, current)).finally(() => { settlement = null; });
+    } });
     const result = candidate.start({ world, profile, actor, kind: 'fishing', source: source.source, cell: source.cell, attempt }, now);
     if (result.ok) activity = candidate;
     return result;
   }
   function action(now) {
+    if (settlement) return { ok: false, reason: 'await-owner-recovery' };
     if (!activity) return start(now);
     const result = activity.reel(now);
     activity = null;
-    return result;
+    return result.ok && settlement ? { ...result, settlement } : result;
   }
   function advance(now) {
     if (!activity) return null;

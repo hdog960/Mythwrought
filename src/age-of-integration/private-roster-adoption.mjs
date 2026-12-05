@@ -5,6 +5,7 @@ import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHand
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
 import { villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
+import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
 const fail = state => ({ ok: false, state });
@@ -12,10 +13,11 @@ const fail = state => ({ ok: false, state });
 export function validPrivateCivilizationState(raw) {
   try {
     const state = JSON.parse(raw), keys = Object.keys(state);
-    return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory'].includes(key)) &&
+    return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory', 'fishingCatch'].includes(key)) &&
       typeof state.settlement === 'string' && /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(state.settlement) &&
       (state.roster === undefined || state.roster === null || typeof state.roster === 'string') &&
       validPrivateInventory(state.inventory) &&
+      validPrivateOasisCatch(state.fishingCatch) &&
       (state.attackPending == null || (typeof state.attackPending === 'object' && !Array.isArray(state.attackPending)));
   } catch {
     return false;
@@ -34,11 +36,12 @@ function verifyStarterInRoster(birth, payload) {
     ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
 }
 
-function rosterReceiptMatches(receipts, adoption, births, { original, checksum, settlement, seed, generator, inventory, payload }) {
+function rosterReceiptMatches(receipts, adoption, births, { original, checksum, settlement, seed, generator, inventory, fishingCatch, payload }) {
   let current = original;
   const starters = new Map(births.map(birth => [birth.id, birth]));
   const defeated = new Set();
   let expectedInventory = readPrivateInventory('{}', actorId);
+  let expectedCatch;
   if (starters.size !== births.length) return false;
   for (const receipt of receipts.slice(adoption.revision)) {
     switch (receipt.request.source) {
@@ -81,6 +84,14 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
         defeated.add(birth.id);
         break;
       }
+      case privateFishingCatchSource: {
+        const plan = planPrivateOasisCatch(receipt.request, expectedInventory, expectedCatch);
+        if (!plan || generator !== JSON.parse(receipt.request.evidence).profile || seed !== 180 ||
+            receipt.claim !== plan.claim || receipt.outcome !== plan.outcome) return false;
+        expectedInventory = plan.inventory;
+        expectedCatch = plan.fishingCatch;
+        break;
+      }
       default: {
         const { actorId: actor, source, attemptId, sourceRevision, evidence } = receipt.request;
         const recipe = privateHandcraftRecipe(source);
@@ -96,7 +107,8 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
   }
   if (current !== checksum) return false;
   const recorded = expectedInventory.revision === 0 ? undefined : expectedInventory;
-  if (JSON.stringify(inventory) !== JSON.stringify(recorded)) return false;
+  if (JSON.stringify(inventory) !== JSON.stringify(recorded) ||
+      JSON.stringify(fishingCatch) !== JSON.stringify(expectedCatch)) return false;
   return births.every(birth => defeated.has(birth.id) ? !payload.engine.entities.some(entry => entry.id === birth.id) :
     verifyStarterInRoster(birth, payload));
 }
@@ -113,9 +125,9 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     if (!isCurrent()) return fail('write-authority');
     if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
     const { state: raw, receipts } = JSON.parse(snapshot.raw);
-    const { roster, attackPending, settlement, inventory } = JSON.parse(raw);
+    const { roster, attackPending, settlement, inventory, fishingCatch } = JSON.parse(raw);
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
-    if (roster == null && !adoption && inventory === undefined) return { ok: true };
+    if (roster == null && !adoption && inventory === undefined && fishingCatch === undefined) return { ok: true };
     try {
       const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
       const payload = JSON.parse(source.payload);
@@ -127,7 +139,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           Array.isArray(births) && births.length <= NATIVE_STARTER_WITNESS_LIMIT &&
           (!Object.hasOwn(outcome, 'starterBirths') || births.length > 1 && !Object.hasOwn(outcome, 'starterBirth')) &&
           rosterReceiptMatches(receipts, adoption, births, { original: outcome.checksum, checksum: source.checksum,
-            settlement, seed, generator: scope.profileId, inventory, payload }))
+            settlement, seed, generator: scope.profileId, inventory, fishingCatch, payload }))
         return { ok: true, roster, starterBirths: births, attackPending, inventory };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
