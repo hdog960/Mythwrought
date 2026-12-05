@@ -16,14 +16,17 @@ export async function openPinnedBuilderSources(builder) {
   // Observe the same metadata payloads the original catalog validates and applies.
   const sources = new Map();
   let ledger, repairs;
+  let collectingSources = true;
   const inherited = await openUnifiedBuildingCatalog({ async readJson(url) {
     const data = JSON.parse(await readFile(url, 'utf8'));
+    if (!collectingSources) return data;
     const file = basename(url.pathname);
     if (file === 'ownership-ledger.json') ledger = data;
     else if (file === 'physical-source-repairs.json') repairs = data.rows;
     else for (const source of data.rows) sources.set(source.canonicalId, source);
     return data;
   } });
+  collectingSources = false;
   for (const repair of repairs) {
     const original = sources.get(repair.canonicalId);
     sources.set(repair.canonicalId, {
