@@ -563,6 +563,10 @@ The v271 supported city planner fills the single-cell hollow at `[−2693, 8, �
 
 In v272 the terrain adapter supplies the original Builder label `enchanted` when a contract requests it for an Enchanted Forest site. The site's biome identity remains `enchanted-forest` for catalog selection and world saves. The original Forest Hearth 014 now reaches natural plot checks. Its sampled v45 plots fail the surface check, including where natural canopy occupies the column. The sampled Snow houses also fail the original surface rule around trees and partial-height frost details. [Surface compatibility regression](../../tests/civ-plot-surface-kind.test.mjs)
 
+In v273 new-world admission reads the signed owner from known storage formats. Chromium created the `2026` slot alongside the original `−2026` mountain town and cold reopened both town entrances and its existing road receipt. Same-seed sidecars and unknown keys still block a conflicting creation. [Signed save slot evidence](../developer-checkpoints/evidence/2026-12-04/v273-signed-world-slots-browser.json)
+
+The installed v273 rehearsal in Linux WebKit preserved the previous Home Screen build when a candidate asset was missing. It then verified all 759 public candidate assets and reopened the exact historical Veilreach save after disconnecting the origin. Physical iPhone acceptance remains open. [Installed WebKit rehearsal](../developer-checkpoints/evidence/2026-12-04/v273-installed-production-upgrade-webkit.json)
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt

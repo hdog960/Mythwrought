@@ -162,7 +162,7 @@ assert.ok(stagedSettlement || process.execArgv.some(arg => arg.startsWith('--loc
 const source = stagedSettlement ? null : mountainV8Storage(localStorage);
 const seed = naturalTownEvidence?.seed ?? mountainCityEvidence?.seed ?? (secondTown ? -743 : oasisVillage ? 42 : stagedSettlement ? 180 :
   Number(source.getItem(SELECTED_SEED_KEY)));
-const destinationSeed = seed === -2026 ? 10301 : 2026;
+const destinationSeed = 2026;
 const record = stagedSettlement?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
 const identity = villagePlacementStageScope(record);
 assert.equal(identity.site, naturalTownEvidence?.site ?? mountainCityEvidence?.site.id ?? temperateVillageEvidence?.site ?? (temperateCity ? 'civ:surface-v1:2026:-3:-2' :
@@ -1907,6 +1907,7 @@ try {
     }
     const townEntrances = naturalTown ? await enterTownHouses(reopened) : null;
     const supports = supportedResidences ? await verifyApproachSupports(reopened) : null;
+    if (mountainTownArg) assert.equal(JSON.parse((await state()).privateDestination).seed, destinationSeed);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
@@ -1915,7 +1916,7 @@ try {
       interruptedPrimaryRepaired: true, mountHeldForRoadReceipt: true, realForwardControlFrom: roadWalk.from,
       realForwardControlTo: roadWalk.to, nativeRoadReopened: true,
       ...(supports ? { supports } : {}),
-      ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances } :
+      ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
   } else if (mountainCity) {

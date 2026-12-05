@@ -8,7 +8,8 @@ import {saveFingerprint,saveWorldSafe} from '../persistence.mjs';
 import {VAULT_DB,VAULT_STORE} from '../vault.mjs';
 import {MIRROR_DB,MIRROR_STORE} from '../mirror.mjs';
 import {M8_MOUNTAIN_GENERATOR,FourRegionWorld,fourRegionProfile} from './profile-world.mjs';
-import {BIOME_PROFILE_SUFFIX,isUnclaimedWorldSeed,readFourRegionProfile} from './profile-storage.mjs';
+import {BIOME_PROFILE_SUFFIX,isUnclaimedWorldSeed,readFourRegionProfile,worldStorageKeySeed} from './profile-storage.mjs';
+import {V8_STORAGE_PREFIX} from './mountain-v8-isolated-storage.mjs';
 import {openM2World,planM2WorldChoice,saveM2World,inspectM2WorldExport,exportM2World} from './m2-runtime-bridge.mjs';
 export const V8_ADMISSION_LOCK='mythwrought-v8-new-world-admission-v1';
 const checkSeed=seed=>{if(!Number.isSafeInteger(seed)||seed!==(seed|0)||seed===DEFAULT_WORLD_SEED)
@@ -102,7 +103,8 @@ function assertLocalUnused(storage,seed){
   for(let i=0;i<storage.length;i++){
     const key=storage.key(i);
     if(typeof key!=='string')throw Error('Local storage inventory changed');
-    if(key.toLowerCase().startsWith('mythwrought')&&token.test(key))
+    const owner=worldStorageKeySeed(key.startsWith(V8_STORAGE_PREFIX)?key.slice(V8_STORAGE_PREFIX.length):key);
+    if(owner===seed||(owner===null&&key.toLowerCase().startsWith('mythwrought')&&token.test(key)))
       throw Error('Additional local seed ownership: '+key);
   }
 }
