@@ -506,7 +506,7 @@ export async function replaySurveyedOasisAccess({ placement, paved }, { site, pl
 
 /** Stage and reopen the catalog plan through the existing native material owners. */
 export async function replaySurveyedSettlement({ world, survey, catalog, buildHearthsDoorSuccessor,
-  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad, retainNaturalApproaches }) {
+  hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad, retainNaturalApproaches, measureUpper }) {
   assert.ok(survey.ok && ['village', 'town'].includes(survey.site.classification) && survey.isCurrent());
   const { site } = survey;
   const positioned = [];
@@ -554,7 +554,9 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
   const leasedWrite = nativeWriter && await verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
   capture?.(record);
   const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches });
-  return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}),
+  const upper = measureUpper ? upperConstruction(loaded, places.flatMap(place => place.overlay ?
+    place.overlay.staticPlacements.map(cell => place.at(cell.at)) : place.blueprint.voxels.map(({ x, y, z }) => place.orient([x, y, z])))) : {};
+  return { buildings, linkLengths, snapshot: nativeSnapshot, ...upper, ...(leasedWrite ? { leasedWrite } : {}),
     ...(paved ? { paved } : {}) };
 }
 

@@ -132,13 +132,15 @@ if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v29
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
+const surveyedMountainVillage = surveyedVillage?.layout === 'natural-mountain-village';
+if (surveyedMountainVillage) surveyedEvidenceName = 'v318-mountain-foothill-village-native.json';
 const surveyedNaturalWoodland = surveyedVillage?.layout === 'natural-woodland';
 const surveyedWoodland = surveyedNaturalWoodland || surveyedVillage?.layout === 'woodland-village';
 if (surveyedWoodland) surveyedEvidenceName = surveyedNaturalWoodland
   ? 'v318-woodland-clearings-village-native.json' : 'v318-woodland-unified-native.json';
 const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
 const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
-const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland;
+const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland || surveyedMountainVillage;
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
@@ -3135,6 +3137,7 @@ try {
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
     else if (surveyedSnowInnkeeper) entrances = entrances.filter(({ id }) => id === 'r1:tavern:snow:small:001');
+    else if (surveyedMountainVillage) entrances = entrances.filter(({ id }) => id === 'r1:bathhouse:mountain:small:001');
     else if (surveyedNaturalWoodland) entrances = entrances.filter(({ id }) => id === 'r1:stable:enchanted-forest:small:004');
     else if (surveyedWoodland) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:enchanted-forest:small:001');
     else if (surveyedNaturalSnow && !snowVisuals) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
@@ -3295,7 +3298,7 @@ try {
       ...(cinnabarQuest ? { cinnabarQuest } : {}),
       ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
-      ...(hearthVillage ? { [surveyedWoodland ? 'woodlandVillage' : 'snowVillage']: hearthVillage } : {}),
+      ...(hearthVillage ? { [surveyedMountainVillage ? 'mountainVillage' : surveyedWoodland ? 'woodlandVillage' : 'snowVillage']: hearthVillage } : {}),
       ...(snowVisuals ? { snowCaptures } : {}),
       ...(relocatedInnkeeper ? { relocatedInnkeeper } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,

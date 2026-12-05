@@ -1,0 +1,116 @@
+{
+  "release": "20261204-woodland-pocket-services-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:180:2:3",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v45",
+  "placementSha256": "6256a17a881ccb3a54182e8cbd335aba7ec1d0f94074be33cd8b699cbc9d6cfe",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:bathhouse:mountain:small:001",
+      "anchor": {
+        "at": [
+          1866,
+          13,
+          2772
+        ],
+        "facing": "north",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 256,
+    "walk": {
+      "from": [
+        1921,
+        7,
+        2786
+      ],
+      "to": [
+        1920,
+        7,
+        2786
+      ]
+    }
+  },
+  "mountainVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "generatedRecovery": {
+    "repairedBeforeGameStartup": true,
+    "unknownSavePreserved": true,
+    "foreignStageRefused": true
+  },
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:farm-barn:mountain:small:001",
+        "sourceVersion": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+        "origin": [
+          1913,
+          10,
+          2792
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:013",
+        "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+        "origin": [
+          1884,
+          10,
+          2796
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:015",
+        "sourceVersion": "99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467",
+        "origin": [
+          2009,
+          9,
+          2786
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:016",
+        "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+        "origin": [
+          1847,
+          9,
+          2812
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:stable:mountain:small:004",
+        "sourceVersion": "4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e",
+        "origin": [
+          1988,
+          9,
+          2796
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:bathhouse:mountain:small:001",
+        "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+        "origin": [
+          1857,
+          12,
+          2771
+        ],
+        "turns": 0
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}
