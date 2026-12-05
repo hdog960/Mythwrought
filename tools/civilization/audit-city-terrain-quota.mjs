@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX } from '../../src/persistence.mjs';
@@ -7,10 +8,14 @@ import { worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [wallStage, ...extra] = process.argv.slice(2);
-assert.ok(wallStage && !extra.length, 'Pass the exact native city wall snapshot.');
-const original = JSON.parse(await readFile(wallStage, 'utf8'));
-const { seed } = original.scope;
+const [stagePath, ...extra] = process.argv.slice(2);
+assert.ok(stagePath && !extra.length, 'Pass the exact native city snapshot or staged witness.');
+const original = JSON.parse(await readFile(stagePath, 'utf8'));
+const record = original.record ?? original.paved ?? original.placement;
+const scope = original.scope ?? villagePlacementStageScope(record);
+const image = original.staged ?? openVillagePlacementStage(record, scope).stage?.staged;
+assert.ok(image, 'Missing the exact native city save');
+const { seed } = scope;
 const key = worldSlotKey(seed);
 const maxBytes = 5 * 1024 * 1024;
 const entries = new Map();
@@ -38,16 +43,16 @@ const raw = {
 const sentinel = 'historical-slot-bytes';
 raw.setItem(key, sentinel);
 const storage = mountainV8Storage(raw);
-storageForVillageImage(seed, original.staged, storage);
+storageForVillageImage(seed, image, storage);
 const choice = planM2WorldChoice(String(seed));
 const { world } = openM2World(storage, choice);
-assert.equal(storage.getItem(key), original.staged.base[0]);
+assert.equal(storage.getItem(key), image.base[0]);
 const marker = [450, 256, 450];
 assert.equal(world.get(...marker), BLOCK.AIR);
 assert.ok(world.set(...marker, BLOCK.STONE));
 assert.equal(saveM2World(storage, world).ok, true);
 const committed = storage.getItem(key);
-assert.equal(storage.getItem(key + SAVE_BACKUP_SUFFIX), original.staged.base[0]);
+assert.equal(storage.getItem(key + SAVE_BACKUP_SUFFIX), image.base[0]);
 
 assert.ok(world.set(...marker, BLOCK.WOOD));
 interruptPrimary = true;

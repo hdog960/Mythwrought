@@ -134,6 +134,13 @@ if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-nat
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
 if (surveyedCityWall) surveyedEvidenceName = 'v319-duneclasp-compact-native.json';
+const duneclaspDistrict = surveyedVillage?.layout === 'duneclasp-city-district';
+if (duneclaspDistrict) surveyedEvidenceName = 'v320-duneclasp-district-native.json';
+const duneclaspGatesPath = process.argv.find(arg => arg.startsWith('--duneclasp-gates='))?.slice('--duneclasp-gates='.length);
+assert.ok(!duneclaspGatesPath || duneclaspDistrict, 'The gates require the original Duneclasp district.');
+const duneclaspGates = duneclaspGatesPath ? JSON.parse(await readFile(duneclaspGatesPath, 'utf8')) : null;
+const duneclaspGatesEvidence = duneclaspGates ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-connected-gates-native.json'), 'utf8')) : null;
 const duneclaspSite = surveyedCityWall ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v318-duneclasp-city-siting.json'), 'utf8')).explored.find(row => row.accepted) : null;
 const surveyedMountainVillage = surveyedVillage?.layout === 'natural-mountain-village';
@@ -149,6 +156,9 @@ if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
+if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
+  placementSha256: surveyedEvidence.placementSha256,
+  entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = process.argv.includes('--placement-identities');
 const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
 assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
@@ -1619,6 +1629,23 @@ try {
     assert.equal(road.receipt.revision, 2);
     assert.equal(road.receipt.outcome, villagePlacementReceiptReference(identity, stageSha256, 'road'));
     surveyedRoadReceipt = road.receipt;
+  }
+  let duneclaspGatesReceipt;
+  const commitDuneclaspGates = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
+    record: duneclaspGates.record, predecessors: [primaryReceipt.request, surveyedRoadReceipt.request],
+  });
+  if (duneclaspGates) {
+    assert.deepEqual(duneclaspGates.scope, identity);
+    const digest = createHash('sha256').update(duneclaspGates.record).digest('hex');
+    assert.equal(digest, duneclaspGatesEvidence.witness.sha256);
+    await recoverFollowing(duneclaspGates.record, surveyedRoadReceipt);
+    const committed = await commitDuneclaspGates();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    assert.equal(committed.receipt.revision, 3);
+    const { stage } = openVillagePlacementStage(duneclaspGates.record, identity);
+    const reference = villagePlacementReceiptReference(identity, digest, 'extension', stage.extension);
+    assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: stage.plots });
+    duneclaspGatesReceipt = committed.receipt;
   }
   let oasisBridgeReceipt;
   const commitOasisBridge = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
@@ -3138,6 +3165,48 @@ try {
       ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
+  } else if (duneclaspGates) {
+    const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
+    assert.equal(await hashSave(), duneclaspGatesEvidence.saveSha256);
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { stage } = openVillagePlacementStage(duneclaspGates.record, identity);
+    const lane = duneclaspGates.lanes.at(-1);
+    const arrival = lane.inside;
+    const [x, feet, z] = lane.route.find(([x, , z]) => x === arrival[0] && z === 8314);
+    const panel = JSON.parse(stage.staged.pack2[0]).cells.find(([px, y, z, id, state]) =>
+      px === x && y === 16 && id === 67 && state.open && z < 8314).slice(0, 3);
+    await enterService(active, entranceWitness({ at: panel, facing: 'south' }, [x + .4, feet, z + .5]), arrival,
+      { timeout: 60000 });
+    const newCobble = new Set();
+    const beforeCobble = new Set(JSON.parse(stage.before.pack2[0]).cells.map(cell => cell.slice(0, 3).join(',')));
+    for (const [x, y, z, id] of JSON.parse(stage.staged.pack2[0]).cells) {
+      const key = [x, y, z].join(',');
+      if (id === 71 && !beforeCobble.has(key)) newCobble.add(key);
+    }
+    assert.equal(newCobble.size, duneclaspGatesEvidence.newCobbleCells);
+    const actual = duneclaspGates.connections.at(-1).route;
+    const inRoad = ([x, y, z]) => newCobble.has([x, y - 1, z].join(','));
+    const step = actual.findIndex((point, i) => i && point[1] === actual[i - 1][1] && inRoad(point) && inRoad(actual[i - 1]));
+    assert.ok(step > 0);
+    const road = await walkRoadStep(active, { from: actual[step - 1], to: actual[step] });
+    await saveThroughMenu(active);
+    await active.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.equal(await hashSave(), duneclaspGatesEvidence.saveSha256);
+    const cold = await state();
+    assert.equal(cold.witness, false);
+    assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await commitDuneclaspGates(), { ok: true, replayed: true, receipt: duneclaspGatesReceipt });
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, gate: lane.openingId,
+      stockGatePanel: panel, stockInteriorArrival: arrival, stockStreetStep: road,
+      exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, receiptRevision: duneclaspGatesReceipt.revision }, null, 2));
   } else if (surveyedCityWall) {
     const digest = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
     assert.equal(await digest(), surveyedEvidence.originalConstructionSha256);
