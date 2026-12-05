@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f810ae6b8e21e6f39c3eada8c7297e1b9a0b2ec6",
+  "head": "4acd8f180620b7bab08caab505c441b6d9722c6a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,36 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV original Athenaeum workday and signed snow siting limits",
+  "phase": "CIV repaired original snowy homes and native connected district",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v328 authenticates the original Twin-Wing Athenaeum through the signed city receipt. The librarian works between the catalogue and public reading hall through the original east door. Native controls traversed the nine-position course both ways. Chromium drew the grounded librarian in the reading hall, restored the exact workday after Save, and recovered the exact city and both receipts. The signed seed 19777 snow survey found seven walkable plots and protected two neighboring settlement cores. Five signed sites supplied no qualifying terrain at the Greenhouse's exact roof-compatible alignments. For 12 frozen snow house versions, 18 unspecified Pack 5 records had two individually compatible variants each. Default seed 179 retains read-only surveying and refuses staging.",
-  "blocker": "The best signed snow district in this pass has seven plots against the 20-building minimum. Its twelve excluded source versions need explicit furnishings and full physical acceptance. Original production catalog remains at zero admissions.",
-  "remaining": "Continue narrowly scoped roof, mount and variant qualification for the original Snow designs. Continue ordinary settlement generation, production admissions, physical iPhone and final creator release acceptance. The public Home Screen release has not changed.",
-  "next": "Qualify a narrowly scoped repair of the original Frostpine Cross-Hall Residence using the established Frostwillow timber, structural mount and explicit furnishing pattern. Keep original source and proposed successor identities distinct, then continue qualification of other compact Snow houses or advance another Alpha gate.",
+  "done": "Frostpine and Winterglass have distinct exact development-only successor versions. The original roofs exceed the unchanged 12000-vertex owner cap across all 4864 inspected alignments. Both proposals retain their original roof coordinates with native timber, restore one fitting onto certified original timber backing, and bind their exact bookshelf variant. Frostpine keeps 192 standing positions and four door pairs and passed stock Chromium entry, Save, exact cold native owner replay and typed receipt. Winterglass adds 268 standing positions and four door pairs on a separate lot. Its native 65-position link works in both directions and the 299556-byte extension repairs the exact interrupted journal.",
+  "blocker": "Inherited roof and mount data affect multiple legacy snow houses. The current repair keeps the original source identities and publishes exact separate candidates. Neither candidate has production admission.",
+  "remaining": "Qualify more distinct winter residences for the signed snow district. Original visual review, version admission, full natural settlement generation, physical iPhone review and final release remain open. The public Home Screen release is unchanged.",
+  "next": "Qualify the linked Winterglass extension through the existing closed game, then expand the signed snow district with the same source-bounded approach for a compact third residence or advance an independent Alpha gate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Original source hash and nine-position native Athenaeum route both ways",
-    "Focused Chromium stock entrance, grounded render, native Save and cold exact citizen and city receipts",
-    "Verified release cache contains 770 source-pinned paths",
-    "16 app update and offline atomic cache tests",
-    "Foundry strict static parse passes exact librarian implementation",
-    "Native signed snow city and five roof-aligned terrain refusals",
-    "Default stage file refusal and git diff --check"
+    "Exact source and successor hashes plus original legacy schema validation",
+    "Frostpine exact native lease, roof, fittings, supports and both physical sidecars",
+    "Focused Chromium stock entrance, Save and cold original receipt",
+    "Winterglass and retained Frostpine native entrances, 65-position path both ways, and exact extension journal recovery",
+    "Shared roof capacity parser reproduced old Greenhouse report byte for byte",
+    "git diff --check"
   ],
   "files": [
-    "src/civilization/athenaeum-librarian.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
+    "tools/civilization/proposed-snow-house-repair.mjs",
+    "tools/civilization/audit-frostpine-native-repair.mjs",
+    "tools/civilization/audit-winterglass-repair.mjs",
+    "tools/civilization/north-roof-budget.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-athenaeum-librarian.mjs",
-    "tools/civilization/audit-snow-furnishing-choices.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v328-athenaeum-librarian-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v328-winterglass-linked-native.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Candidate release 20261204-athenaeum-librarian-rc1",
-    "Recreate the exact temperate city stage from milestone 521 and run tests/civ-closed-game-browser.mjs --surveyed-settlement=CITY_STAGE --placement-identities --athenaeum-librarian",
-    "Run audit-natural-city.mjs PINNED_BUILDER 19777,7,5 --biome=snow --district-width=1024 --expanded --bounded-source=FIRST5_DIRECTORY"
+    "Run audit-frostpine-native-repair.mjs PINNED_BUILDER --stage=FROSTPINE_STAGE",
+    "Run audit-winterglass-repair.mjs PINNED_BUILDER FROSTPINE_STAGE --stage=WINTERGLASS_STAGE",
+    "Frostpine Chromium test tests/civ-closed-game-browser.mjs --frostpine=FROSTPINE_STAGE",
+    "Candidate release stays 20261204-athenaeum-librarian-rc1"
   ]
 }
