@@ -47,11 +47,13 @@ const snowCottagePath = process.argv.find(arg => arg.startsWith('--snow-cottage=
 const snowTavernPath = process.argv.find(arg => arg.startsWith('--snow-tavern='))?.slice('--snow-tavern='.length);
 const snowRoadPath = process.argv.find(arg => arg.startsWith('--snow-road='))?.slice('--snow-road='.length);
 const snowBathhousePath = process.argv.find(arg => arg.startsWith('--snow-bathhouse='))?.slice('--snow-bathhouse='.length);
+const snowBarnPath = process.argv.find(arg => arg.startsWith('--snow-barn='))?.slice('--snow-barn='.length);
 const snowInnkeeper = process.argv.includes('--snow-innkeeper');
 const snowFocused = snowInnkeeper || Boolean(snowBathhousePath);
 const snowFixturePath = snowCottagePath ?? snowTavernPath ?? snowRoadPath;
 assert.ok([snowCottagePath, snowTavernPath, snowRoadPath].filter(Boolean).length <= 1, 'Choose one Snow fixture');
 assert.ok(!snowFocused || snowRoadPath, 'Use the paved Snow fixture for the innkeeper or bathhouse');
+assert.ok(!snowBarnPath || snowBathhousePath, 'The Snowroot barn follows the original Hearthfrost bathhouse');
 const snowCottage = snowFixturePath ? JSON.parse(await readFile(snowFixturePath, 'utf8')) : null;
 const snowTavern = snowTavernPath || snowRoadPath ? snowCottage.extension : null;
 const snowRoad = snowRoadPath ? snowCottage.paved : null;
@@ -61,9 +63,16 @@ const snowCottageEvidence = snowCottage ? JSON.parse(await readFile(resolve(root
 const snowTavernEvidence = snowCottageEvidence?.tavern;
 const snowRoadEvidence = snowRoadPath ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v313-snow-village-road-native.json'), 'utf8')).road : null;
-const snowBathhouse = snowBathhousePath ? JSON.parse(await readFile(snowBathhousePath, 'utf8')) : null;
-const snowBathhouseEvidence = snowBathhouse ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/v315-snow-bathhouse-native.json'), 'utf8')) : null;
+const snowExtensions = await Promise.all([
+  { key: 'bathhouse', path: snowBathhousePath, proof: 'v315-snow-bathhouse-native.json' },
+  { key: 'barn', path: snowBarnPath, proof: 'v315-snow-farm-barn-native.json' },
+].filter(row => row.path).map(async ({ key, path, proof }) => {
+  const [bundle, evidence] = await Promise.all([
+    readFile(path, 'utf8').then(JSON.parse),
+    readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', proof), 'utf8').then(JSON.parse),
+  ]);
+  return { key, bundle, evidence };
+}));
 const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-duneflute='))?.slice('--larkhollow-after-duneflute='.length);
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
@@ -1516,22 +1525,24 @@ try {
     assert.equal(snowRoadReceipt.revision, 3);
     assert.equal(snowRoadReceipt.outcome, villagePlacementReceiptReference(identity, snowRoadEvidence.stage.sha256, 'road'));
   }
-  let snowBathhouseReceipt;
-  const commitSnowBathhouse = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
-    { record: snowBathhouse.extension.record, predecessors: [primaryReceipt.request, snowTavernReceipt.request, snowRoadReceipt.request] });
-  if (snowBathhouse) {
-    const { extension, predecessor, approach } = snowBathhouse, { sha256 } = snowBathhouseEvidence.replay.stage;
-    assert.equal(predecessor, snowRoad);
+  const snowExtensionReceipts = [];
+  const commitSnowExtension = index => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
+    record: snowExtensions[index].bundle.extension.record,
+    predecessors: [primaryReceipt, snowTavernReceipt, snowRoadReceipt, ...snowExtensionReceipts.slice(0, index)].map(receipt => receipt.request),
+  });
+  for (const [index, { bundle, evidence }] of snowExtensions.entries()) {
+    const { extension, predecessor, approach } = bundle, { sha256 } = evidence.replay.stage;
+    assert.equal(predecessor, index === 0 ? snowRoad : snowExtensions[index - 1].bundle.extension.record);
     assert.equal(createHash('sha256').update(extension.record).digest('hex'), sha256);
-    assert.deepEqual(approach, snowBathhouseEvidence.route);
-    await recoverFollowing(extension.record, snowRoadReceipt);
-    const committed = await commitSnowBathhouse();
+    assert.deepEqual(approach, evidence.route);
+    await recoverFollowing(extension.record, snowExtensionReceipts.at(-1) ?? snowRoadReceipt);
+    const committed = await commitSnowExtension(index);
     assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
-    snowBathhouseReceipt = committed.receipt;
-    assert.equal(snowBathhouseReceipt.revision, 4);
+    assert.equal(committed.receipt.revision, index + 4);
     const { stage } = openVillagePlacementStage(extension.record, identity);
     const reference = villagePlacementReceiptReference(identity, sha256, 'extension', stage.extension);
-    assert.deepEqual(JSON.parse(snowBathhouseReceipt.outcome), { reference, placements: stage.plots });
+    assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: stage.plots });
+    snowExtensionReceipts.push(committed.receipt);
   }
   let surveyedRoadReceipt;
   if (surveyedVillage?.paved) {
@@ -3139,7 +3150,7 @@ try {
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(snowTavernEvidence?.approachFill ?? []),
-      ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : []), ...(snowBathhouseEvidence?.approachFill ?? [])];
+      ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : []), ...snowExtensions.flatMap(({ evidence }) => evidence.approachFill)];
     const supports = fills.flatMap(({ x, z, fromY, toYExclusive }) =>
       Array.from({ length: toYExclusive - fromY }, (_, index) => [x, fromY + index, z]));
     const saved = await state();
@@ -3164,14 +3175,15 @@ try {
     }
     let snow;
     if (snowCottage) {
-      const { staged, plots } = openVillagePlacementStage(snowBathhouse?.extension.record ?? snowRoad ?? snowTavern?.record ?? record, identity).stage;
+      const latest = snowExtensions.at(-1);
+      const { staged, plots } = openVillagePlacementStage(latest?.bundle.extension.record ?? snowRoad ?? snowTavern?.record ?? record, identity).stage;
       const road = snowRoad && openVillagePlacementStage(snowRoad, identity).stage.road;
       assert.deepEqual(plots.map(plot => plot.canonicalId), [snowCottageEvidence.canonicalId,
-        ...(snowTavernEvidence ? [snowTavernEvidence.id] : []), ...(snowBathhouseEvidence ? [snowBathhouseEvidence.id] : [])]);
+        ...(snowTavernEvidence ? [snowTavernEvidence.id] : []), ...snowExtensions.map(({ evidence }) => evidence.id)]);
       const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
       assert.equal(expected.roof.length, snowTavernEvidence?.roofCells ?? snowCottageEvidence.roofCells);
       if (!snowFocused) await enterService(reopened, entrance);
-      let tavernEntrance, bathhouseEntrance;
+      let tavernEntrance, latestEntrance;
       let frostmugVisit;
       if (snowTavernEvidence) {
         tavernEntrance = entranceWitness(snowTavernEvidence.plan.entrances[0], snowTavernEvidence.native.buildings[0].exteriorWalk.from);
@@ -3186,12 +3198,12 @@ try {
           assert.equal(readFrostmugVisit(changed), null);
           assert.deepEqual(await readCivicLandmark(reopened, frostmugVisit.id), []);
         }
-        if (!snowBathhouse || snowInnkeeper) await enterService(reopened, tavernEntrance, frostmugVisit?.point);
+        if (!latest || snowInnkeeper) await enterService(reopened, tavernEntrance, frostmugVisit?.point);
       }
-      if (snowBathhouseEvidence) {
-        const { plan, replay } = snowBathhouseEvidence;
-        bathhouseEntrance = entranceWitness(plan.entrances[0], replay.buildings[0].exteriorWalk.from);
-        await enterService(reopened, bathhouseEntrance, undefined, { openPortal: true });
+      if (latest) {
+        const { plan, replay } = latest.evidence;
+        latestEntrance = entranceWitness(plan.entrances[0], replay.buildings[0].exteriorWalk.from);
+        await enterService(reopened, latestEntrance, undefined, { openPortal: true });
       }
       let roadWalk;
       if (road) {
@@ -3272,9 +3284,9 @@ try {
         assert.deepEqual(coldSave.pack2, staged.pack2);
       }
       snow = { ...physical, exactAfterStockSave: true,
-        ...(tavernEntrance && (!snowBathhouse || snowInnkeeper) ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
-        ...(bathhouseEntrance ? { bathhouse: { entrance: bathhouseEntrance, openPortalReached: true,
-          receiptRevision: snowBathhouseReceipt.revision } } : {}),
+        ...(tavernEntrance && (!latest || snowInnkeeper) ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
+        ...(latestEntrance ? { [latest.key]: { entrance: latestEntrance, openPortalReached: true,
+          receiptRevision: snowExtensionReceipts.at(-1).revision } } : {}),
         ...(innkeeper ? { innkeeper } : {}),
         ...(road ? { road: { ...roadWalk, cobbles: road.length, receiptRevision: snowRoadReceipt.revision, exactNativeBytes: true } } : {}) };
     } else {
@@ -3392,8 +3404,8 @@ try {
         { ok: true, replayed: true, receipt: snowTavernReceipt });
       if (snowRoadReceipt) assert.deepEqual(await commitSnowRoad(),
         { ok: true, replayed: true, receipt: snowRoadReceipt });
-      if (snowBathhouseReceipt) assert.deepEqual(await commitSnowBathhouse(),
-        { ok: true, replayed: true, receipt: snowBathhouseReceipt });
+      for (const [index, receipt] of snowExtensionReceipts.entries()) assert.deepEqual(await commitSnowExtension(index),
+        { ok: true, replayed: true, receipt });
       snow.exactReceiptRetry = true;
     }
     assert.deepEqual(errors, []);
