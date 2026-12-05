@@ -169,6 +169,12 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = process.argv.includes('--placement-identities');
+const schoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
+assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
+  'The original Schoolhouse requires the typed seed 42 city');
+const schoolhouse = schoolhousePath ? JSON.parse(await readFile(schoolhousePath, 'utf8')) : null;
+const schoolhouseEvidence = schoolhouse ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-native.json'), 'utf8')) : null;
 const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
 assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
   'Snow visual captures require the terrain-discovered Snow village and typed receipts');
@@ -1548,7 +1554,8 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (snowFocused || duneclaspGates && record === surveyedVillage.paved || duneclaspTrade && record === duneclaspGates.record) {
+    if (snowFocused || (duneclaspGates || schoolhouse) && record === surveyedVillage.paved ||
+        duneclaspTrade && record === duneclaspGates.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -1638,6 +1645,27 @@ try {
     assert.equal(road.receipt.revision, 2);
     assert.equal(road.receipt.outcome, villagePlacementReceiptReference(identity, stageSha256, 'road'));
     surveyedRoadReceipt = road.receipt;
+  }
+  let schoolhouseReceipt;
+  const commitSchoolhouse = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
+    record: schoolhouse.record, predecessors: [primaryReceipt.request, surveyedRoadReceipt.request],
+  });
+  if (schoolhouse) {
+    assert.deepEqual(schoolhouse.scope, identity);
+    const digest = createHash('sha256').update(schoolhouse.record).digest('hex');
+    assert.equal(digest, schoolhouseEvidence.replay.stage.sha256);
+    await recoverFollowing(schoolhouse.record, surveyedRoadReceipt);
+    const committed = await commitSchoolhouse();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    assert.equal(committed.receipt.revision, 3);
+    const { stage } = openVillagePlacementStage(schoolhouse.record, identity);
+    const reference = villagePlacementReceiptReference(identity, digest, 'extension', 'seed42-schoolhouse');
+    assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: [...recordedPlacements, {
+      canonicalId: schoolhouseEvidence.id, sourceVersion: schoolhouseEvidence.sourceVersion,
+      origin: schoolhouseEvidence.origin, turns: schoolhouseEvidence.turns,
+    }] });
+    assert.equal(stage.extension, 'seed42-schoolhouse');
+    schoolhouseReceipt = committed.receipt;
   }
   let duneclaspGatesReceipt;
   const commitDuneclaspGates = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
@@ -3214,12 +3242,15 @@ try {
     assert.equal(recordedPlacements.length, 20);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
     const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
-    assert.equal(await hashSave(), surveyedEvidence.pavedSaveSha256);
+    const expectedSave = schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
+    assert.equal(await hashSave(), expectedSave);
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrance = surveyedEvidence.stockEntrance;
+    const entrance = schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance;
     await enterService(active, entranceWitness(entrance.anchor, entrance.from));
+    if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
+      window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
     const step = await walkRoadStep(active, surveyedEvidence.native.paved.sample);
     const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
     assert.equal(stage.road.length, 1884);
@@ -3229,7 +3260,7 @@ try {
     await active.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    assert.equal(await hashSave(), surveyedEvidence.pavedSaveSha256);
+    assert.equal(await hashSave(), expectedSave);
     const cold = await state();
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
@@ -3240,9 +3271,13 @@ try {
     assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
       { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
     { ok: true, replayed: true, receipt: surveyedRoadReceipt });
+    if (schoolhouse) assert.deepEqual(await commitSchoolhouse(), { ok: true, replayed: true, receipt: schoolhouseReceipt });
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placements: recordedPlacements.length,
-      pavingCells: stage.road.length, stockEntrance: entrance.canonicalId, streetStep: step,
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
+      placements: recordedPlacements.length + Number(Boolean(schoolhouse)),
+      pavingCells: stage.road.length, stockEntrance: schoolhouseEvidence?.id ?? entrance.canonicalId, streetStep: step,
+      ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
+        schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, roadReceiptRevision: surveyedRoadReceipt.revision }, null, 2));
   } else if (duneclaspTrade) {
     const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
