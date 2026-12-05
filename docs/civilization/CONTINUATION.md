@@ -26,11 +26,11 @@ The authoritative directives are preserved as received. [Unified Alpha roadmap](
 | --- | --- |
 | Preserved geometry | 3,030/3,030 canonical IDs with exact effective versions. 42,095,286 occupied cells in the inherited catalog. |
 | Production-qualified versions | 0/3,030. The real catalog refuses city admission and production placement for all three inspected wall versions. |
-| Natural surface siting | 389 read-only candidates across ten signed seeds, with all five biomes and all 15 biome/classification pairs. The shortlist contains 286 village, 79 town and 24 city sites, including the first mountain city candidate. Two exact small houses and the original Redwash provision house passed provisional plot surveys on seed 180. |
+| Natural surface siting | The v45 survey checked 810 regions across ten signed seeds and shortlisted 281 villages, 75 towns and 20 cities across 13 of 15 biome/classification pairs. The earlier terrain survey reached all 15 pairs. |
 | Qualified generated settlements | 0 village, 0 town, 0 city. Witness targets remain 50 of each, at least ten per biome/classification pair, across at least ten seeds. |
-| Citizens and economy | The closed game uses the canonical UNI starter roster and inventory for earned loot. Merchant stock, currency, quests and shrine integration remain open. |
-| Persistence | Two exact houses and the first paved road reopened with independent, revision-checked UNI receipts through existing terrain and construction owners. General settlement, services and destruction replay remain open. |
-| Mobile and PWA | Combined game passes the installed Chromium path. CIV mobile and offline gates await a complete natural settlement and physical iPhone qualification. |
+| Citizens and economy | The closed game uses the canonical UNI starter roster and inventory for earned loot, original handcraft and one durable oasis catch. Existing closed fixtures qualify a Redwash merchant shift and trade, a town guard, and Willowchoir institution activity. Ordinary-world activation and production economy policies remain open. |
+| Persistence | Two six-building v45 villages and the twelve-building v45 seed-19 town reopened through the strict original terrain and construction owners. Chromium recovered all twelve town receipts. Procedural settlement persistence and general destruction replay remain open. |
+| Mobile and PWA | The v261 same-install Chromium rehearsal kept production playable offline during a missing-asset update and reopened the exact historical save after verifying 757 candidate assets. CIV mobile gates still require ordinary settlement generation and physical iPhone qualification. [Upgrade evidence](../developer-checkpoints/evidence/2026-12-04/v261-installed-production-upgrade.json) |
 | Remaining CIV sessions | Rough estimate of 15–30 substantial implementation checkpoints. Reassess after one fully playable natural village and the first complete wall placement. |
 
 The machine-readable evidence records each seed, biome and class count and each exact wall placement result. [Intake evidence](BUILDER_INTAKE_EVIDENCE.json)
@@ -274,6 +274,8 @@ Use `--starter-reed-rod` to earn the original Reed Fishing Rod in the seed-180 v
 Use `--starter-fishing-kit` to earn both items in one seed-180 save. A second natural Giant Spider grants two more Plant Fiber through its own loot claim. The five-witness private roster keeps the intervening natural Wraith outside the starter cohort. Stock Mine funds both original recipes. The inventory reopens with one rod, one lure, one twig and one shard, with all five loot receipts and both craft receipts intact. [Fishing kit browser evidence](../developer-checkpoints/evidence/2026-12-04/uni-fishing-kit-browser.json)
 
 Use `--oasis-fishing-action` to equip the earned kit and use the original Harvest cast, bite and reel at the seed-180 oasis. The closed game checks grounded reach, streamed owner residency, natural water, the current equipment and the active survival lease. The private test uses the original diagnostic's 500 ms bite delay and the inherited two-second reel window. The successful reel yields a Harvest catch request for the observed cell. Durable catch settlement requires the fish source mapping, bait and rod wear policy through the canonical owner. [Fishing action evidence](../developer-checkpoints/evidence/2026-12-04/uni-oasis-action-browser.json)
+
+Use `--oasis-fishing-settlement` with the same original v2 seed-180 witness to exercise private v262 settlement. One transaction claims the observed natural water cell, spends one Fiber Lure, adds one original Oasis Perch and records one rod wear. Chromium restored the exact catch and earlier recipe receipts on a cold reopen. The single-cell catch policy belongs to this development witness. [Durable catch evidence](../developer-checkpoints/evidence/2026-12-04/v262-oasis-catch-browser.json)
 
 ## Reproduce the Shattered Peaks comparison
 
@@ -521,7 +523,9 @@ The v86 development shell selects v41 on both fresh startup and the regular New 
 
 ## Next engineering decision
 
-Use a small authenticated village cohort as the first placement slice. Bind one candidate settlement to existing exact-version building contracts, real access routes and revision-checked world placement. The wall refusals justify a separate perimeter-based terrain search with oriented footprint samples and source-protected foundations. Preserve inherited fill and renderer limits. Advance UNI canonical actor and gameplay integration alongside those CIV foundations. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest.
+The v45 seed-19 town has twelve authenticated original buildings. All twelve reopened in the closed game. The v263 merchant check uses Redwash's strict fourth placement receipt and the existing canonical workplace and commerce owners. Chromium walked to the counter, observed the grounded merchant and used touch controls to buy two Dry Twigs using fixture currency. The trade and map discovery reopened exactly. [Town evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-twelve-browser.json) · [Merchant evidence](../developer-checkpoints/evidence/2026-12-04/v263-seed19-redwash-browser.json)
+
+Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt
 

@@ -76,7 +76,9 @@ const redwashMap = process.argv.includes('--redwash-map');
 const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui') || redwashRestock || redwashMap;
 const redwashCommerce = process.argv.includes('--redwash-commerce') || redwashCommerceUi;
 const redwashCitizen = process.argv.includes('--redwash-citizen') || redwashRestock;
-assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage), 'The Redwash citizen uses the original settlement and trade fixture');
+const desertTownRedwash = desertTown?.secondService?.candidate.plan.canonicalId === 'r2:butcher:desert:small:01';
+assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage || desertTownRedwash),
+  'The Redwash citizen uses the original settlement and trade fixture');
 const redwashWorkday = process.argv.includes('--redwash-workday');
 assert.ok(!redwashWorkday || redwashCitizen, 'The saved workday needs the authenticated resident');
 const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
@@ -336,8 +338,9 @@ if (cityResidence) {
     if (connectedGalleriesOasis) connectedGalleriesOasisBuildings = buildings;
   }
 }
-const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
-  sourceVersion: serviceFixture.candidate.plan.sourceVersion, canonicalId: serviceFixture.candidate.plan.canonicalId } :
+const redwashFixture = desertTownRedwash ? secondServiceFixture : oasisVillage ? serviceFixture : null;
+const counterWitness = redwashCounter ? redwashFixture ? { access: { point: redwashFixture.point },
+  sourceVersion: redwashFixture.candidate.plan.sourceVersion, canonicalId: redwashFixture.candidate.plan.canonicalId } :
   JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 let rows;
@@ -998,6 +1001,7 @@ try {
   }
   const townEarlierReceipts = secondServiceFixture ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
   const secondServiceResult = secondServiceFixture ? await setup.evaluate(() => window.fixture.stageService(true)) : null;
+  const redwashServiceResult = desertTownRedwash ? secondServiceResult : serviceResult;
   if (secondServiceResult) {
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
@@ -1318,7 +1322,7 @@ try {
     if (desertTownEast) eastAccess = await enterTownService(desertTownEast.fixture, desertTownEast.evidence, townServiceResults[5]);
     if (counterWitness) {
       const point = counterWitness.access.point;
-      redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+      redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
       assert.equal(redwash.canonicalId, counterWitness.canonicalId);
       if (redwashCitizen) {
         assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen?.()?.registrationRevision), 1);
@@ -1344,10 +1348,10 @@ try {
           }
         };
         const counter = await observe('staff-counter');
-        const staff = oasisVillage ? [2045.5, 15, -386.5] : [-2614.5, 13, -1900.5];
+        const staff = [point[0] - 1.5, point[1], point[2] + .5];
         assert.equal(counter.id, 'citizen:redwash:' + seed + ':merchant');
         assert.equal(counter.registrationRevision, 1);
-        assert.equal(counter.placementRevision, 3);
+        assert.equal(counter.placementRevision, desertTownRedwash ? 4 : 3);
         assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
         assert.equal(counter.actor.state, 'idle');
         assert.ok(counter.awake >= 1 && counter.awake <= 8);
@@ -1456,7 +1460,7 @@ try {
           const away = await read(reopened, true);
           assert.equal(away.decision.reason, 'out-of-reach');
           assert.deepEqual(away.state, supplied.state);
-          redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+          redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
           assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen().completedCycles), 1);
           await entry(reopened).tap();
           await panel(reopened).waitFor();
@@ -1488,7 +1492,7 @@ try {
           reopened = await openApp();
           await expectHost(reopened, 'active');
           assert.equal(await entry(reopened).isVisible(), false);
-          redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+          redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
           await entry(reopened).tap();
           await feedback(reopened, 'Unresolved trade. Recover before trading.');
           await panel(reopened).getByRole('button', { name: 'Recover trade' }).tap();
@@ -1574,7 +1578,7 @@ try {
           assert.deepEqual(resumed.actor.position, citizen.menuSave.actor.position);
           citizen.savedShiftRestored = resumed;
         }
-        redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+        redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
         if (citizen) {
           const restored = await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen());
           assert.equal(restored.id, citizen.counter.id);
@@ -1659,8 +1663,8 @@ try {
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
         pavingCount: roadResult.count } : {}),
       ...(oasisWalk ? { oasisWalk } : {}),
-      ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
-        awayRefused: true, revertedEditRefused: true } } : {}),
+      ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: redwashServiceResult.digest, nativeCounterWalk: true,
+        awayRefused: true, ...(!redwashMap ? { revertedEditRefused: true } : {}) } } : {}),
       ...(commerce ? { commerce } : {}),
       ...(citizen ? { citizen } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));

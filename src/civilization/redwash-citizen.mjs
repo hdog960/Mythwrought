@@ -25,7 +25,7 @@ const paths = [
 export async function openRedwashCitizen(ports, placement) {
   if (!placement || privateRedwashPlacementFor(placement.scope.seed, ports.scope.profileId) !== placement) return null;
   const reference = villagePlacementReceiptReference(placement.scope, placement.digest, 'service', placement.service);
-  // Both signed placements share rotation and native room geometry.
+  // The reviewed placements share rotation and native room geometry.
   const offset = placement.point.map((value, axis) => value - privateRedwashPlacement.point[axis]);
   const translate = point => Object.freeze(point.map((value, axis) => value + offset[axis]));
   const home = translate(packingBay);

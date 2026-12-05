@@ -31,7 +31,14 @@ const connectedGalleriesOasisRedwashPlacement = Object.freeze({
   scope: Object.freeze({ ...oasisRedwashPlacement.scope, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR }),
   digest: 'c7bca434cde47b98d907603f0ed68cc5fe4a91586024875c29966658eadeefa1',
 });
-const placements = [privateRedwashPlacement, oasisRedwashPlacement, alphaOasisRedwashPlacement, connectedGalleriesOasisRedwashPlacement];
+const desertTownRedwashPlacement = Object.freeze({
+  scope: Object.freeze({ site: 'civ:surface-v1:19:3:4', seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR }),
+  service: redwashId,
+  digest: '6794c1b6f6325a2e0b428580372fb7c57677f15569edae696e2e3df9ee37e5d3',
+  point: Object.freeze([2735, 15, 3566]),
+});
+const placements = [privateRedwashPlacement, oasisRedwashPlacement, alphaOasisRedwashPlacement,
+  connectedGalleriesOasisRedwashPlacement, desertTownRedwashPlacement];
 
 export function privateRedwashPlacementFor(seed, generator) {
   return placements.find(({ scope }) => scope.seed === seed && scope.generator === generator);
