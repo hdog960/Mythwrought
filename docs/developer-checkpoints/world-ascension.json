@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "04eac009dd2104566007b326dffdf728742c65e6",
+  "head": "28a84658525a1935e3d538ab1e135fd8596bf9a0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 through CIV5 bound native settlement placement",
+  "phase": "CIV2 through CIV5 naturally sited temperate village",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "A successful catalog survey now prepares its exact frozen plot choices through the existing class-specific native cohort writer. Geometry, geographic eligibility and outside reservations recheck against the same owner. Losing a geography predicate after preflight refuses before witness or save mutation. A new reservation or a reverted terrain edit also refuses. The six original building and 346-cell road witnesses are byte-identical to v294. The no-approval source exposes zero placements and no writer. No served runtime files changed.",
-  "blocker": "The pinned original Builder catalog currently has zero production settlement approvals. The isolated compatibility replay uses six exact provisional sources. Physical iPhone and creator release approval remain open.",
-  "remaining": "Qualify natural plot distribution without anchored fixture positions, authentic original catalog admissions and ordinary startup. All prior Alpha programs and physical release gates remain in force.",
-  "next": "Generate the first complete village layout without known Builder witness poses. Use bounded district searches from the existing signed-v45 region center, original geometry, terrain protection and shared native road owner.",
+  "done": "Seed 180 v45 region [4,-2] uses the generated center and eight bounded districts to choose six new poses for the exact original four houses, temple and theater. No reviewed fixture coordinates were supplied to the planner. The native writer and save recovery retain 3,177 original standing positions, all five bidirectional routes and 305 cobbles. Chromium repairs both stages, cold enters all six buildings and crosses paving using stock controls. Existing release remains v294 because only tooling and unpublished generation sources changed.",
+  "blocker": "The real pinned Builder catalog has zero production admissions. The six original versions used here remain provisional. The full search takes seconds of synchronous desktop work. Physical iPhone and creator release approval are still pending.",
+  "remaining": "Bound village search cost for future ordinary-world scheduling. Continue qualification of original sources and additional biomes, towns and cities under the canonical approvals, shared owners and inherited acceptance gates.",
+  "next": "Reduce repeated protected clearance reads against the source epoch. CPU profile shows clearance within the exact catalog planner dominates village survey cost. Retain the exact new layout and native stage bytes, and distinguish host timings from physical iPhone performance.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --native-stage=PATH --leased-write --paved-road",
-    "Combined placement and road bundle compares byte for byte against checkpoint 448",
+    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --native-stage=PATH --leased-write --paved-road",
+    "tests/civ-closed-game-browser.mjs --surveyed-temperate-village=PATH on Chromium 156",
     "Node syntax and git diff --check"
   ],
   "files": [
     "src/civilization/settlement-survey.mjs",
-    "src/civilization/settlement-catalog-offer.mjs",
-    "src/civilization/cohort-placement.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-survey-bound-native-lease.json"
+    "tools/civilization/audit-settlement-survey.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-district-village-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-district-village-browser.json"
   ],
   "recovery": [
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Seed 180 [4,-2], v45; original input recipe in docs/civilization/CONTINUATION.md"
+    "Building stage 5ba49b8023282606a954b13ce2881681f8249dd469dc392770f6970aa579100d, road 778b216b0a1cb89052539216efb21ca339541691e34bd1d987dc38a5a2ef6a0c",
+    "Exact source inputs and replay flags in docs/civilization/CONTINUATION.md"
   ]
 }
