@@ -8,14 +8,15 @@ import { hostileTactics } from './hostile-tactics.mjs';
 export const distanceTo = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const atEye = (point, height) => [point[0], point[1] + height * .72, point[2]];
 
-export function aimedCreature(actors, query, eye, forward) {
-  let best = null, bestDistance = 2.6;
+const MELEE_REACH = 2.6;
+export function aimedCreature(actors, query, eye, forward, dungeonReach = MELEE_REACH) {
+  let best = null, bestDistance = Math.max(MELEE_REACH, dungeonReach);
   for (const actor of actors) {
     const [x, y, z] = actor.position;
     const center = [x, y + actor.species.body.height * .58, z];
     const ray = center.map((value, axis) => value - eye[axis]);
     const distance = Math.hypot(...ray);
-    if (distance > bestDistance || distance < .05) continue;
+    if (distance > bestDistance || distance < .05 || distance > (actor.encounter === true ? dungeonReach : MELEE_REACH)) continue;
     const dot = ray.reduce((sum, value, axis) => sum + value * forward[axis], 0) / distance;
     if (dot < .965 || !query.lineOfSight(eye, center)) continue;
     best = actor;

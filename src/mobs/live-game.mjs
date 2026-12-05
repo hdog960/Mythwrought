@@ -17,7 +17,7 @@ import {sectionForY} from '../depth.mjs';
 import {outlineVertices} from '../voxel.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
-import {createStonebackSeaxAction} from '../age-of-integration/stoneback-seax-action.mjs';
+import {createForgottenDepthsWeaponAction} from '../age-of-integration/forgotten-depths-weapon-action.mjs';
 import {bossArena} from '../forgotten-depths/bosses.mjs';
 import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
@@ -82,7 +82,7 @@ export function createLiveMobSession({
     throw TypeError('Invalid canonical health lease');
   if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
     throw TypeError('Missing dungeon world for creature encounter authority');
-  const weapon=encounterAuthority&&typeof readEquipment==='function'?createStonebackSeaxAction(readEquipment):null;
+  const weapon=encounterAuthority&&typeof readEquipment==='function'?createForgottenDepthsWeaponAction(readEquipment):null;
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
@@ -407,29 +407,30 @@ export function createLiveMobSession({
     }
     return [...creatures,...dungeon,...projectiles];
   }
-  function aimedMob(eye,forward){
+  function aimedMob(eye,forward,dungeonReach){
     if(disposed||!player.alive)return null;
     const dungeonIds=drawDungeon?new Set(drawDungeon().map(mob=>mob.id)):null;
     const actors=engine.all().filter(mob=>(mob.encounter!==true||dungeonIds?.has(mob.id))&&
       !citizenActors.has(mob.id)&&['active','idle'].includes(mob.state)&&
       (!projection||queryResident(mob.position)));
-    return aimedCreature(actors,query,eye,forward);
+    return aimedCreature(actors,query,eye,forward,dungeonReach);
   }
   function attack(eye,forward){
     if(!canAct())return null;
-    const best=aimedMob(eye,forward);
+    const action=weapon?.equipped();
+    const best=aimedMob(eye,forward,action?.reach);
     if(!best)return null;
-    if(best.encounter===true&&weapon?.equipped()){
+    if(best.encounter===true&&action){
       weapon.begin(best.id,eye,forward,player.position);
-      return {name:best.species.displayName,weapon:weapon.item.name,pending:true};
+      return {name:best.species.displayName,weapon:action.item.name,pending:true};
     }
     const amount=best.species.classification==='hostile'?8:4;
     if(!engine.damage(best.id,amount))return null;
     return {name:best.species.displayName,health:engine.get(best.id)?.health??0,
       downed:engine.get(best.id)?.state==='downed'};
   }
-  function applyWeaponImpact(id,eye,forward,amount,name){
-    const best=aimedMob(eye,forward);
+  function applyWeaponImpact(id,eye,forward,amount,name,reach){
+    const best=aimedMob(eye,forward,reach);
     if(best?.id!==id||best.encounter!==true||!engine.damage(id,amount))return;
     const actor=engine.get(id);
     save();

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-vault-reward-rc1';
-const ASSET_RELEASE='20261204-fd-v41-vault-reward-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-artifice-weapons-rc1';
+const ASSET_RELEASE='20261204-fd-v41-artifice-weapons-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -237,7 +237,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/forgotten-depths-live-encounter.mjs",
   "./src/age-of-integration/forgotten-depths-rewards.mjs",
   "./src/age-of-integration/forgotten-depths-equipment.mjs",
-  "./src/age-of-integration/stoneback-seax-action.mjs",
+  "./src/age-of-integration/forgotten-depths-weapon-action.mjs",
   "./src/age-of-valor/registry.mjs",
   "./src/age-of-valor/damage.mjs",
   "./src/age-of-valor/scheduler.mjs",

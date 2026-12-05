@@ -93,7 +93,8 @@ const forgottenDepthsAmbush = process.argv.includes('--forgotten-depths-ambush')
 const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat');
 const forgottenDepthsRender = process.argv.includes('--forgotten-depths-render');
 const forgottenDepthsLiveCombat = process.argv.includes('--forgotten-depths-live-combat');
-const forgottenDepthsKeeperLoot = process.argv.includes('--forgotten-depths-keeper-loot');
+const forgottenDepthsDirk = process.argv.includes('--forgotten-depths-dirk');
+const forgottenDepthsKeeperLoot = process.argv.includes('--forgotten-depths-keeper-loot') || forgottenDepthsDirk;
 const forgottenDepthsKeeper = process.argv.includes('--forgotten-depths-keeper') || forgottenDepthsKeeperLoot;
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
 const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon');
@@ -1066,12 +1067,12 @@ try {
         const inventory = page.getByRole('region', { name: 'Dungeon inventory' });
         assert.equal(await inventory.locator('.dungeon-inventory-item').textContent(), '1 × ' + name);
         let equippedBytes = committed, equippedRevision = revision, equipment, weapon;
-        if (forgottenDepthsBossEquip) {
-          startPhase('equip the original Stoneback Seax through its main-hand control');
-          await inventory.getByRole('button', { name: 'Equip Stoneback Seax', exact: true }).tap();
+        if (forgottenDepthsBossEquip || forgottenDepthsDirk) {
+          startPhase('equip the earned ' + name + ' through its main-hand control');
+          await inventory.getByRole('button', { name: 'Equip ' + name, exact: true }).tap();
           equippedRevision++;
           await waitForRevision(equippedRevision);
-          assert.equal(await inventory.getByRole('button', { name: 'Unequip Stoneback Seax', exact: true }).getAttribute('aria-pressed'), 'true');
+          assert.equal(await inventory.getByRole('button', { name: 'Unequip ' + name, exact: true }).getAttribute('aria-pressed'), 'true');
           const iconLoaded = await inventory.locator('img').evaluate(img => img.complete && img.naturalWidth === 32);
           assert.equal(iconLoaded, true);
           equippedBytes = await readBytes();
@@ -1079,12 +1080,12 @@ try {
           equipment = JSON.parse(equipped.receipts.at(-1).outcome);
           assert.equal(equipment.kind, 'dungeon-equipment-change');
           assert.equal(equipment.slot, 'main-hand');
-          assert.equal(equipment.itemId, 'artifice:equipment:stoneback-seax');
+          assert.equal(equipment.itemId, itemId);
           const state = JSON.parse(equipped.state);
           assert.equal(state.equipment, equipment.itemId);
           assert.deepEqual(state.inventory, progress.inventory);
-          if (forgottenDepthsWeapon) {
-            startPhase('use the equipped Stoneback Seax against the living first-floor Spectral Archer');
+          if (forgottenDepthsWeapon || forgottenDepthsDirk) {
+            startPhase('use the equipped ' + name + ' against the living first-floor Spectral Archer');
             await page.locator('#closeHelp').click();
             await page.evaluate(() => window.__mythwroughtTest.teleportCave(475,-121,124));
             poses.push(await walkTo([475,-121,94]));
@@ -1104,7 +1105,8 @@ try {
               await page.locator('#dig').tap();
             };
             await swing();
-            await page.getByText('Stoneback Seax hit Spectral Archer · 10 health', { exact: true }).waitFor({ timeout: 25000 });
+            const healthAfterFirst = forgottenDepthsDirk ? 12 : 10;
+            await page.getByText(name + ' hit Spectral Archer · ' + healthAfterFirst + ' health', { exact: true }).waitFor({ timeout: 25000 });
             // Let the original weapon's recovery elapse in game frames before queuing another swing.
             const frame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
             await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 35,
@@ -1117,7 +1119,7 @@ try {
             assert.equal(terminal.kind, 'dungeon-defeat');
             assert.deepEqual(terminal.receipt.actorIds, [actor.id]);
             assert.equal(JSON.parse(JSON.parse(equippedBytes).state).equipment, equipment.itemId);
-            weapon = { actor: actor.id, healthBefore: 24, healthAfterFirst: 10, terminal };
+            weapon = { actor: actor.id, healthBefore: 24, healthAfterFirst, terminal };
           }
         }
         startPhase('recover the award offline and deny another claim');
@@ -1131,7 +1133,7 @@ try {
         assert.deepEqual(await saved(basinSeed), original);
         if (equipment) {
           await saveWithMenu();
-          const unequip = inventory.getByRole('button', { name: 'Unequip Stoneback Seax', exact: true });
+          const unequip = inventory.getByRole('button', { name: 'Unequip ' + name, exact: true });
           assert.equal(await unequip.getAttribute('aria-pressed'), 'true');
           await unequip.tap();
           await waitForRevision(equippedRevision + 1);
