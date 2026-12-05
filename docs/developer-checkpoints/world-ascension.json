@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bb2f2ec1c9a17696ceb401a222e3cc7ffd940691",
+  "head": "d253e844427d76a2ac7df78643257da34303592d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV one native staging witness for the surveyed village",
+  "phase": "Alpha 1.0 CIV mixed native cohort writer and terrain revision",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The weighted six-plot temperate layout now stages as a single 1,352,279-byte witness through the original house, trade, terrain, Pack 2, Manual14 and Pack 5 material owners. Native reopen confirms 3,177 authored standing positions and the five two-way links with all buildings present. Chromium repaired the interrupted write, committed one exact primary receipt and cold-entered all six original buildings with stock movement. The exact fixture remains production-unadmitted. Candidate remains v293.",
-  "blocker": "The catalog still has zero original approved rows and current Home Screen production remains Veilreach corrective v2.",
-  "remaining": "Use the exact mixed survey with the native cohort writer and revision guard. Ordinary generation, all source approvals, original wall and biome requirements, physical iPhone and creator release approval remain open.",
-  "next": "Extend the original cohort preflight to recheck mixed house and civic plot approach rules and write the complete surveyed primary stage through the native leased cohort writer. Preserve old house-only callers. Refuse an old survey after even a reverted source edit and compare exact writer bytes with the staged village.",
+  "done": "Original cohort preflight now accepts mixed per-plot house and civic approach rules under the same save-slot lease. The surveyed six-building native village writes exact physical owner bytes and reproduces the 1,352,279-byte stage already cold-qualified in Chromium. A reverted source edit rejects the original survey before a new cohort can write. The previous house-only native preflight still produces its exact stage 9a9f753acaaa3bf75f5e771a86f106d961d468cd9e196ca9f4d38ba6c2204a36. Shipping v293 stays unchanged.",
+  "blocker": "The pinned production catalog has zero admitted rows. Current Home Screen remains Veilreach corrective v2.",
+  "remaining": "Continue original public procedural roads and settlement generation with catalog owner approvals. The full roadmap, remaining biomes, city walls, independent physical iPhone and creator release gates remain open.",
+  "next": "Reuse the original town road-network staging policy for the five selected village links. Determine whether this actual native surveyed village can use one paved road stage while preserving all six entrances and links. Verify the original town network behavior and retain natural footpaths for any route that cannot qualify under the native limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Authenticated native one-stage replay and five bidirectional routes after materialization",
-    "Chromium interrupted base write, one strict receipt, exact cold save and six entrance walks",
-    "764 source-verified assets"
+    "Native leased mixed writer with exact same stage and owner bytes",
+    "Original two-house native cohort with exact byte comparison and prior lease refusal tests",
+    "Reverted terrain edit refuses the old survey",
+    "Exact v293 source manifest"
   ],
   "files": [
+    "src/civilization/cohort-placement.mjs",
     "tools/civilization/audit-settlement-survey.mjs",
     "tools/civilization/village-plot-replay.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v293-surveyed-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v293-surveyed-village-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v293-surveyed-village-leased-writer.json"
   ],
   "recovery": [
-    "Verify the active Personal writer using docs/CROSS_CODEX_CONTINUITY.md.",
-    "Use --native-stage=PATH with the pinned Builder survey, then pass --surveyed-temperate-village=PATH to the closed browser."
+    "Read docs/CROSS_CODEX_CONTINUITY.md and verify the active Personal writer.",
+    "Append --leased-write to the surveyed village native stage command documented in docs/civilization/CONTINUATION.md."
   ]
 }
