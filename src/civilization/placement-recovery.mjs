@@ -1,7 +1,8 @@
-const ownerSizes = Object.freeze({ base: 3, profile: 2, pack2: 3, manual14: 2, pack5: 3 });
-const owners = Object.keys(ownerSizes);
+const ownerSizes = Object.freeze({ base: 3, profile: 2, pack2: 3, manual14: 2, pack5: 3, pack3: 2 });
+const ownersWithoutPack3 = Object.keys(ownerSizes).filter(owner => owner !== 'pack3');
+const allOwners = Object.keys(ownerSizes);
 
-function validSnapshot(snapshot) {
+function validSnapshot(snapshot, owners) {
   return snapshot && typeof snapshot === 'object' &&
     Object.keys(snapshot).length === owners.length &&
     owners.every(owner => Object.hasOwn(snapshot, owner) && Array.isArray(snapshot[owner]) &&
@@ -14,7 +15,8 @@ const sameBytes = (a, b) => a.every((bytes, index) => bytes === b[index]);
 // Classify only known byte layouts from an exact before and fully verified
 // staged snapshot. Callers retain the canonical save owners for any recovery.
 export function classifyVillagePlacementRecovery(before, staged, observed) {
-  if (![before, staged, observed].every(validSnapshot) ||
+  const owners = before && Object.hasOwn(before, 'pack3') ? allOwners : ownersWithoutPack3;
+  if (![before, staged, observed].every(snapshot => validSnapshot(snapshot, owners)) ||
       !sameBytes(before.profile, staged.profile) || sameBytes(before.base, staged.base) ||
       staged.base[0] === null || staged.base[1] === null) {
     return { state: 'invalid-snapshot' };

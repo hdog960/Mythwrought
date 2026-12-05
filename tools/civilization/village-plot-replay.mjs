@@ -95,13 +95,14 @@ function memoryStorage() {
 
 export function storageForVillageImage(seed, image, storage = memoryStorage()) {
   storage.setItem(SELECTED_SEED_KEY, String(seed));
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) keys.forEach((key, index) => {
+  const groups = villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(image, 'pack3') });
+  for (const [owner, keys] of Object.entries(groups)) keys.forEach((key, index) => {
     if (image[owner][index] !== null) storage.setItem(key, image[owner][index]);
   });
   return storage;
 }
 
-async function openVillageDraft(world, priorSave) {
+export async function openVillageDraft(world, priorSave, options) {
   const { seed, generationProfile: { generator } } = world.base;
   const raw = memoryStorage(), storage = mountainV8Storage(raw);
   let staged;
@@ -118,7 +119,7 @@ async function openVillageDraft(world, priorSave) {
   assert.deepEqual(staged.save(), world.save());
   assert.deepEqual(staged.pack2Snapshot(), world.pack2Snapshot());
   const layers = mountConstruction(staged, storage);
-  const before = readVillagePlacementSave(storage, seed);
+  const before = readVillagePlacementSave(storage, seed, options);
   const prior = priorSave && constructionRows(staged, layers);
   return { raw, storage, staged, layers, before, prior };
 }
@@ -327,7 +328,7 @@ function inspectVillageImage(stage, inspect) {
   mountConstruction(world, storage);
   const result = inspect(world, staged);
   function verify(value) {
-    assert.deepEqual(readVillagePlacementSave(storage, seed), staged);
+    assert.deepEqual(readVillagePlacementSave(storage, seed, { includePack3: Object.hasOwn(staged, 'pack3') }), staged);
     return value;
   }
   return result instanceof Promise ? result.then(verify) : verify(result);

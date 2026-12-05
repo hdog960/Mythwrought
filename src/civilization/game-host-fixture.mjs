@@ -2,6 +2,7 @@ import { openGameplayTransactions } from '../age-of-integration/gameplay-transac
 import { privateCivilizationActor as actorId, privateHandcraftRecipe } from '../age-of-integration/private-inventory-ports.mjs';
 import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
+import { PACK3_OVERLAY_STORAGE_PREFIX } from '../builder-assets/pack3-live.mjs';
 import { isWorldAscensionGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, prefixedDatabaseFactory, prefixedStorage, V8_ACTIVE_KEY } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -117,7 +118,8 @@ async function readCommittedReceipt(indexedDB, seed, generator, reference) {
 
 function routeStorage(seed, scoped, saves) {
   const suffix = String(seed).length;
-  const prefixes = [worldSlotKey(seed).slice(0, -suffix), MANUAL14_STORAGE_PREFIX, pack5SidecarKey(seed).slice(0, -suffix)];
+  const prefixes = [worldSlotKey(seed).slice(0, -suffix), MANUAL14_STORAGE_PREFIX, PACK3_OVERLAY_STORAGE_PREFIX,
+    pack5SidecarKey(seed).slice(0, -suffix)];
   const writer = key => {
     if (!saves.isCurrent()) throw Error('Civilization fixture lease expired');
     return key === SELECTED_SEED_KEY || prefixes.some(prefix => key.startsWith(prefix)) ? saves : scoped;

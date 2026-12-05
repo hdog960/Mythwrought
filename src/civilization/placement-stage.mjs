@@ -15,6 +15,7 @@ const extensionStageVersion = 4;
 const compactStageVersion = 5;
 const cohortStageVersion = 6;
 const derivedRoadStageVersion = 7;
+const pack3StageVersion = 8;
 const stageFormats = [stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion];
 export const MAX_VILLAGE_PLACEMENT_STAGE_LENGTH = 2 * 1024 * 1024;
 const maxStageLength = MAX_VILLAGE_PLACEMENT_STAGE_LENGTH;
@@ -139,7 +140,7 @@ function cohortPlotLimit(site, seed) {
   return cohortPlotLimits[settlementClassAtRegion(seed, rx, rz)];
 }
 
-function validateStage(stage, version, cohort = false) {
+function validateStage(stage, version, cohort = false, includePack3 = false) {
   const { site, seed, generator, plots, before, staged } = stage;
   const expectedFields = version === roadStageVersion ? [...fields, 'road'] :
     version === serviceStageVersion ? [...fields, 'service'] : version === extensionStageVersion ? [...fields, 'extension'] : fields;
@@ -165,8 +166,15 @@ function validateStage(stage, version, cohort = false) {
     throw Error('Invalid staged village service');
   if (version === extensionStageVersion && (typeof stage.extension !== 'string' || !/^[a-z0-9-]{1,32}$/.test(stage.extension)))
     throw Error('Invalid staged village extension');
-  if (classifyVillagePlacementRecovery(before, staged, staged).state !== 'staged')
+  if (Boolean(before && Object.hasOwn(before, 'pack3')) !== includePack3 ||
+      classifyVillagePlacementRecovery(before, staged, staged).state !== 'staged')
     throw Error('Invalid staged village owner bytes');
+  if (includePack3) {
+    const [previousRoof, previousBackup] = before.pack3;
+    const [roof, backup] = staged.pack3;
+    if (roof === previousRoof ? backup !== previousBackup : roof === null || backup !== (previousRoof ?? previousBackup))
+      throw Error('Invalid staged Pack 3 previous-good bytes');
+  }
   const key = worldSlotKey(seed) + BIOME_PROFILE_SUFFIX;
   const profileRecords = new Map([[key, staged.profile[0]], [key + '-journal', staged.profile[1]]]);
   const identity = readFourRegionProfile({ getItem: key => profileRecords.get(key) ?? null }, seed);
@@ -258,7 +266,7 @@ function roadPrimaryBytes(reference, road) {
   return raw;
 }
 
-function unpackStage({ format, ...stage }, cohort = false, derivedRoad = false) {
+function unpackStage({ format, ...stage }, cohort = false, derivedRoad = false, includePack3 = false) {
   if (!stageFormats.includes(format)) throw Error('Invalid compact stage format');
   if (cohort) {
     const reference = stage.before.base[0];
@@ -273,7 +281,7 @@ function unpackStage({ format, ...stage }, cohort = false, derivedRoad = false) 
   const base = expandBase(stage.before.base);
   stage.before.base = base;
   stage.staged.base = expandBase(stage.staged.base, base[0]);
-  validateStage(stage, format, cohort);
+  validateStage(stage, format, cohort, includePack3);
   return stage;
 }
 
@@ -290,8 +298,14 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
     road !== undefined ? roadStageVersion : stageVersion;
   const stage = { site, seed, generator, plots, before, staged, ...(road === undefined ? {} : { road }),
     ...(service === undefined ? {} : { service }), ...(extension === undefined ? {} : { extension }) };
-  const cohort = plots.length > legacyPlotLimit;
-  validateStage(stage, version, cohort);
+  const includePack3 = Boolean(before && Object.hasOwn(before, 'pack3'));
+  const cohort = plots.length > legacyPlotLimit || includePack3;
+  validateStage(stage, version, cohort, includePack3);
+  if (includePack3) {
+    const record = stageRecord(pack3StageVersion, packCohortStage(stage, version));
+    if (record.length <= maxStageLength) return record;
+    throw Error('Village stage exceeds its save budget');
+  }
   const repeated = repeatedBuildingType(plots);
   if (repeated) throw Error('Settlement repeats building type: ' + repeated);
   if (!cohort) {
@@ -323,12 +337,13 @@ function decodeStage(record) {
     if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
     const { version, checksum, raw } = JSON.parse(record);
     if ((!stageFormats.includes(version) && version !== compactStageVersion && version !== cohortStageVersion &&
-        version !== derivedRoadStageVersion) ||
+        version !== derivedRoadStageVersion && version !== pack3StageVersion) ||
         typeof raw !== 'string' || saveFingerprint(raw) !== checksum) return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
     if (version === compactStageVersion || version === cohortStageVersion)
       return { state: 'verified', stage: unpackStage(stage, version === cohortStageVersion) };
     if (version === derivedRoadStageVersion) return { state: 'verified', stage: unpackStage(stage, true, true) };
+    if (version === pack3StageVersion) return { state: 'verified', stage: unpackStage(stage, true, false, true) };
     validateStage(stage, version);
     return { state: 'verified', stage };
   } catch {
@@ -338,6 +353,10 @@ function decodeStage(record) {
 
 export function isDerivedVillageRoadStage(record) {
   return JSON.parse(record).version === derivedRoadStageVersion;
+}
+
+export function villagePlacementIncludesPack3(record) {
+  return JSON.parse(record).version === pack3StageVersion;
 }
 
 export function villagePlacementStageScope(record) {
@@ -367,7 +386,9 @@ export function inspectVillagePlacementStage(storage, record, expectedScope, { p
   const repeated = preparing ? repeatedBuildingType(plots) : null;
   if (repeated) return { state: 'duplicate-building-type', type: repeated };
   try {
-    return classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed));
+    return classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed, {
+      includePack3: Object.hasOwn(staged, 'pack3'),
+    }));
   } catch {
     return { state: 'owner-unavailable' };
   }

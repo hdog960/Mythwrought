@@ -4,8 +4,8 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, repairVillagePlacementStage,
   villageCohortPlacementOutcome, villageExtensionPlacementOutcome,
-  villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension, villageServicePlacementOutcome,
-  villagePlacementStageScope } from './placement-stage.mjs';
+  villagePlacementIncludesPack3, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension,
+  villagePlacementStageScope, villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
 const stageOutcomes = { cohort: villageCohortPlacementOutcome, service: villageServicePlacementOutcome,
@@ -57,8 +57,9 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
   const storage = isolated ? mountainV8Storage(raw) : raw;
   const name = 'mythwrought-village-placement:' + (isolated ? V8_STORAGE_PREFIX : '') + worldSlotKey(seed);
   const witnessKey = villagePlacementWitnessKey(seed);
-  const { base, manual14, pack2, pack5 } = villagePlacementSaveKeys(seed);
+  const { base, manual14, pack2, pack3, pack5 } = villagePlacementSaveKeys(seed, { includePack3: true });
   const keys = new Set([...base, ...manual14, ...pack2, ...pack5]);
+  const liveKeys = new Set([...keys, ...pack3]);
   return locks.request(name, { mode: 'exclusive', ifAvailable: true }, async lock => {
     if (lock === null) return { ok: false, state: 'busy' };
     if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('Invalid village writer lock');
@@ -104,7 +105,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (status.state !== 'prior') return status;
         // Keep headroom for the native primary, backup and journal. The
         // original stage remains the receipt input and recovery authority.
-        const pack = isDerivedVillageRoadStage(record);
+        const pack = isDerivedVillageRoadStage(record) || villagePlacementIncludesPack3(record);
         const bytes = pack ? await packWitness(record) : record;
         if (bytes !== record && await openPackedWitness(bytes) !== record) throw Error('Village witness packing failed');
         requireCurrent();
@@ -126,6 +127,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (writing || live) return { state: 'busy' };
         const staged = read();
         if (staged.state !== 'prior') return staged;
+        const writerKeys = villagePlacementIncludesPack3(staged.record) ? liveKeys : keys;
         const witnessBytes = storage.getItem(witnessKey);
         let activeWriter = true;
         const assertWriter = () => {
@@ -134,7 +136,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
             throw Error('Village placement writer is no longer active');
         };
         const assertKey = key => {
-          if (!keys.has(key))
+          if (!writerKeys.has(key))
             throw Error('Village placement write is outside the recorded save slot');
         };
         const owner = Object.freeze({
@@ -214,7 +216,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         };
         const write = key => {
           requireLive();
-          if (!keys.has(key)) throw Error('Village live save is outside the recorded save slot');
+          if (!liveKeys.has(key)) throw Error('Village live save is outside the recorded save slot');
         };
         const saves = Object.freeze({
           isCurrent: () => live && current() && storage.getItem(witnessKey) === null,
