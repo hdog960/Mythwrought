@@ -1227,7 +1227,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!target?.hit)return null;
     const [x,y,z]=target.hit;
     if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
-    return world.forgottenDepthsLayout.gateAt(target.hit);
+    const gate=world.forgottenDepthsLayout.gateAt(target.hit);
+    return gate?.kind==='concealed-door'?gate:null;
   }
   function projectDungeonProgress(mounted,doors,walkways){
     const layout=mounted.forgottenDepthsLayout;
@@ -2654,14 +2655,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
     if(crossingBusy)return;
     if(world.forgottenDepthsSource){
-      const gate=mode==='place'&&dungeonDiscovery?readDungeonGate():null;
-      if(gate){
-        const discovery=dungeonDiscovery,stair=gate.kind==='stair-hatch';
-        void discovery.openGate(gate).then(opened=>{
+      const discovery=mode==='place'?dungeonDiscovery:null;
+      const interaction=discovery?.keyInteraction();
+      if(interaction){
+        void discovery.useKeyInteraction(interaction).then(accepted=>{
           if(dungeonDiscovery!==discovery)return;
-          if(stair)message(opened?'Stair hatch opened':discovery.hasKey(gate.keyId)?
-            'Stair hatch was not opened':'Discover this floor’s key room to unlock the stair hatch');
-          else message(opened?'Concealed stone door opened':'Concealed door was not opened');
+          if(interaction.kind==='key')message(accepted?'Dungeon key taken':'Dungeon key was not taken');
+          else message(accepted?'Stair hatch opened':interaction.hasKey?
+            'Stair hatch was not opened':'Take this floor’s dungeon key to unlock the stair hatch');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
+      const gate=discovery?readDungeonGate():null;
+      if(gate){
+        void discovery.openConcealedGate(gate).then(opened=>{
+          if(dungeonDiscovery===discovery)message(opened?'Concealed stone door opened':'Concealed door was not opened');
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
@@ -3458,18 +3466,20 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.canPlace=String(Boolean(placeKey));
       const dungeonGate=dungeonDiscovery&&!g2Active()&&!nativeDimension&&player.onGround&&focused?.distance<=3&&
         world.forgottenDepthsLayout?.gateAt(focused.hit);
-      const gatePrompt=dungeonGate?.kind??'';
+      const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
+      const gatePrompt=keyAction?.kind??(dungeonGate?.kind==='concealed-door'?'door':'');
       if(dungeonGatePrompt!==gatePrompt){
         dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
           const place=document.getElementById('place');
-          place.textContent=dungeonGate?'OPEN':'PLACE';
-          place.setAttribute('aria-label',gatePrompt==='stair-hatch'?'Open stair hatch':
-            gatePrompt==='concealed-door'?'Open concealed stone door':'Place selected block');
+          place.textContent=gatePrompt==='key'?'TAKE':gatePrompt?'OPEN':'PLACE';
+          place.setAttribute('aria-label',gatePrompt==='key'?'Take dungeon key':gatePrompt==='hatch'?'Open stair hatch':
+            gatePrompt==='door'?'Open concealed stone door':'Place selected block');
         }
       }
-      const display=dungeonGate?(dungeonGate.kind==='stair-hatch'?'STAIR HATCH\n':'CONCEALED STONE DOOR\n')+
-        (!dungeonGate.keyId||dungeonDiscovery.hasKey(dungeonGate.keyId)?'PLACE = OPEN':'KEY ROOM REQUIRED'):sceneryHit
+      const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
+        (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
+        gatePrompt==='door'?'CONCEALED STONE DOOR\nOPEN':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?

@@ -81,7 +81,11 @@ export function mountClosedV41Entrance(world, storage) {
   const entrance = geometry.rooms.find(room => room.id === graph.entrance);
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
   const layout = Object.freeze({
-    graph,
+    graph, geometry, furnishing,
+    readWithDoors(ids) {
+      const planned = furnishing.view(ids);
+      return (x, y, z) => planned.materialAt(x, y, z) ?? mounted.get(x, y, z);
+    },
     walkways: furnishing.walkways,
     readWalkwayCell(spec, x, y, z) {
       if (walkways.get(spec.id) !== spec ||

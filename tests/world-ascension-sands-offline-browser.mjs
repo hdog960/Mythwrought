@@ -937,7 +937,7 @@ try {
       } finally { await page.keyboard.up('w'); }
     }
     if (forgottenDepthsDiscovery) {
-      const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'fd-v41-relocated-candidate-r1']);
+      const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'fd-v41-relocated-candidate-r2']);
       const readBytes = () => page.evaluate(async ({ scope, prefix, key }) => {
         const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
         return new Promise((resolve, reject) => {
@@ -1007,41 +1007,44 @@ try {
           generator: activeGenerator, offlineAssets: assets.length, source, poses, originalDeck, collapse,
           collapsedWalkways, revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsStair) {
-        const approach = [568, -121, 97], target = [568, -122, 99];
+        const approach = [571, -121, 99], keyStation = [505, -121, 124];
         const hatchCells = [];
         for (let x = 567; x <= 569; x++)
           for (let z = 98; z <= 100; z++) hatchCells.push([x, -122, z]);
         const readHatchCells = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), hatchCells);
         const position = point => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), point);
-        const useHatch = async () => {
-          await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), target);
-          await page.waitForFunction(cell =>
-            document.querySelector('#scene').dataset.targetBlock === cell, target.join(','), { timeout: 25000 });
-          await page.getByRole('button', { name: 'Open stair hatch', exact: true }).tap({ timeout: 25000 });
-        };
-        startPhase('verify the original stair hatch refuses a player before discovering its key room');
-        await position(approach);
+        const useHatch = () => page.getByRole('button', { name: 'Open stair hatch', exact: true }).tap({ timeout: 25000 });
+        startPhase('walk the connected original rooms without taking their dungeon key');
+        await position(source.entrance);
         await waitForRevision(1);
+        for (const [index, point] of [source.hub, keyStation, [505,-121,94], [535,-121,94], [565,-121,94]].entries()) {
+          poses.push(await walkTo(point));
+          await waitForRevision(index + 2);
+        }
+        const routeRooms = ['r0.0', 'r0.1', 'r0.12', 'r0.7', 'r0.8', 'r0.9'];
+        await position(approach);
         const locked = await readBytes();
-        assert.deepEqual(JSON.parse(JSON.parse(locked).state).discovered, ['r0.9']);
+        assert.deepEqual(JSON.parse(JSON.parse(locked).state).discovered, routeRooms);
         assert.deepEqual(new Set(await readHatchCells()), new Set([3]));
         await useHatch();
-        await page.getByText('Discover this floor’s key room to unlock the stair hatch', { exact: true }).waitFor();
+        await page.getByText('Take this floor’s dungeon key to unlock the stair hatch', { exact: true }).waitFor();
         assert.equal(await readBytes(), locked);
         assert.deepEqual(new Set(await readHatchCells()), new Set([3]));
-        startPhase('discover the graph’s original key room through actual movement and open its hatch');
-        await position(source.hub);
-        await waitForRevision(2);
-        poses.push(await walkTo([505, -121, 124]));
-        await waitForRevision(3);
-        assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.1', 'r0.12', 'r0.9']);
+        startPhase('take the key from its original station and commit its separate hatch receipt');
+        await position(keyStation);
+        await page.getByRole('button', { name: 'Take dungeon key', exact: true }).tap({ timeout: 25000 });
+        await waitForRevision(7);
+        const keyState = JSON.parse(JSON.parse(await readBytes()).state);
+        assert.deepEqual(keyState.dungeon.openDoors, []);
+        assert.equal(keyState.keyReceipts[0].receiptId, 'gi2:7');
+        assert.equal(keyState.keyReceipts[0].kind, 'key');
         await position(approach);
         await useHatch();
-        await waitForRevision(4);
+        await waitForRevision(8);
         assert.deepEqual(new Set(await readHatchCells()), new Set([0]));
         assert.equal(await readCell([535, -120, 109]), 3);
         startPhase('descend the hatch using the original swept player controller');
-        for (const point of [[570, -121, 97], [570, -121, 99]]) poses.push(await walkTo(point));
+        poses.push(await walkTo([570, -121, 99]));
         await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(556.5, -131.45, 99.5));
         await page.keyboard.down('w');
         try {
@@ -1058,17 +1061,24 @@ try {
             pose.x > 554.9 && pose.x < 559.5 && pose.z > 98 && pose.z < 101 ? pose : null;
         }, undefined, { timeout: 20000 }).then(handle => handle.jsonValue()));
         for (const point of [[557, -133, 94], [565, -133, 94]]) poses.push(await walkTo(point));
-        await waitForRevision(5);
-        const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state);
+        await waitForRevision(9);
+        const committed = await readBytes(), record = JSON.parse(committed);
+        const { dungeon, keyReceipts } = JSON.parse(record.state);
         assert.deepEqual(dungeon.openDoors, ['e55']);
-        assert.deepEqual(dungeon.discovered, ['r0.1', 'r0.12', 'r0.9', 'r1.0']);
-        const hatch = JSON.parse(record.receipts[3].outcome);
-        assert.deepEqual(hatch, { kind: 'dungeon-stair-hatch-opened', gateId: 'e55', keyId: 'k0', layoutDigest: source.graph });
+        assert.deepEqual(dungeon.discovered, [...routeRooms, 'r1.0']);
+        const pickup = JSON.parse(record.receipts[6].outcome), hatch = JSON.parse(record.receipts[7].outcome);
+        assert.equal(pickup.kind, 'dungeon-key-claimed');
+        assert.equal(hatch.kind, 'dungeon-stair-hatch-opened');
+        assert.deepEqual(keyReceipts, [pickup.receipt, hatch.receipt]);
+        assert.equal(pickup.receipt.keyId, 'k0');
+        assert.equal(hatch.receipt.gateId, 'e55');
+        assert.equal(hatch.receipt.keyReceiptId, pickup.receipt.receiptId);
+        assert.equal(hatch.receipt.settledRevision, source.graph);
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
         startPhase('cold recover the keyed aperture and walk back up the original twelve-block stair');
         await reload(basinSeed, activeGenerator);
-        await waitForRevision(5);
+        await waitForRevision(9);
         assert.deepEqual(new Set(await readHatchCells()), new Set([0]));
         await position([557, -133, 99]);
         for (const point of [[570, -121, 99], [570, -121, 97]]) poses.push(await walkTo(point));
@@ -1078,7 +1088,7 @@ try {
         assert.equal(glError, 0);
         assert.deepEqual(errors, []);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
-          generator: activeGenerator, offlineAssets: assets.length, source, poses, hatch, hatchCells, dungeon,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, pickup, hatch, hatchCells, dungeon,
           glError, revision: record.revision, lockedBeforeKey: true, unchangedAfterOfflineReentry: true,
           unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsGate) {
@@ -1195,7 +1205,7 @@ try {
           const semanticId = source.id + '/' + source.graph + '/' + dungeon.discovered[index];
           assert.equal(record.receipts[index].claim, semanticId);
           assert.deepEqual(observation, {
-            scope: { worldId: 'world:' + basinSeed, profileId: activeGenerator, generation: 'fd-v41-relocated-candidate-r1',
+            scope: { worldId: 'world:' + basinSeed, profileId: activeGenerator, generation: 'fd-v41-relocated-candidate-r2',
               actorId: 'player:forgotten-depths' },
             sourceRevision: source.graph, semanticId, kind: 'dungeon-room-observed', sourceType: 'dungeon-room',
           });

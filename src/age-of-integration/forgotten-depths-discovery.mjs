@@ -6,13 +6,15 @@ import { STATE_FIELDS, validateDungeonState } from '../forgotten-depths/state.mj
 import { advanceWalkway, breakawayIntent, initialWalkway } from '../forgotten-depths/structural-traps.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
+import { createForgottenDepthsKeyOwner } from './forgotten-depths-key-owner.mjs';
 
-const generation = 'fd-v41-relocated-candidate-r1';
+// The earlier closed trial keeps its own records. Authored key receipts
+// cannot be recovered from the exploratory room-derived hatch state.
+const generation = 'fd-v41-relocated-candidate-r2';
 const actorId = 'player:forgotten-depths';
 const roomSource = 'adventure:dungeon-room:observe';
 const acceptSource = 'adventure:quest:accept';
 const doorSource = 'dungeon:concealed-door:open';
-const stairSource = 'dungeon:stair-hatch:open';
 const walkwaySource = 'dungeon:walkway:collapse';
 const [originalDefinition] = dungeonExplorationCatalog();
 const [objective] = originalDefinition.stages[0];
@@ -30,10 +32,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const initialState = JSON.stringify(canonical({ schema: 1, ...binding.identity,
     ...Object.fromEntries(STATE_FIELDS.map(field => [field, []])),
   }));
-  const keyRooms = new Map(graph.keys.map(key => [key.id, key.room]));
-  const gateEdges = new Map(graph.edges.filter(edge => edge.kind === 'hidden' || edge.kind === 'stair')
-    .map(edge => [edge.id, edge]));
-  const hasKey = (dungeon, keyId) => dungeon.discovered.includes(keyRooms.get(keyId));
+  const keyOwner = createForgottenDepthsKeyOwner({ world, binding, readPlayer, resident });
+  const hiddenEdges = new Map(graph.edges.filter(edge => edge.kind === 'hidden').map(edge => [edge.id, edge]));
   const claimPrefix = graph.dungeonId + '/' + graph.digest + '/';
   const walkwayById = new Map(walkways.map(spec => [spec.id, spec]));
   const sourceRevision = () => graph.digest;
@@ -41,8 +41,13 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
 
   function unpack(raw) {
     const value = JSON.parse(raw);
-    if (!Object.hasOwn(value, 'dungeon')) return { dungeon: canonical(value), quest: null, collapsedWalkways: [] };
-    const { quest = null, collapsedWalkways = [] } = value, dungeon = canonical(value.dungeon);
+    if (!Object.hasOwn(value, 'dungeon')) {
+      const dungeon = canonical(value);
+      if (!keyOwner.validate(dungeon, [])) throw Error('Missing Forgotten Depths key receipts');
+      return { dungeon, quest: null, collapsedWalkways: [], keyReceipts: [] };
+    }
+    const { quest = null, collapsedWalkways = [], keyReceipts = [] } = value, dungeon = canonical(value.dungeon);
+    if (!keyOwner.validate(dungeon, keyReceipts)) throw Error('Invalid Forgotten Depths key receipts');
     if (quest) {
       validateQuestRun(definition, quest);
       if (!['active', 'ready'].includes(quest.status) || quest.attempt !== 1 ||
@@ -55,13 +60,14 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
         collapsedWalkways.some((id, index) => !walkwayById.has(id) ||
           !dungeon.discovered.includes(walkwayById.get(id).roomId) ||
           (index > 0 && collapsedWalkways[index - 1] >= id))) throw Error('Invalid Forgotten Depths walkway state');
-    return { dungeon, quest, collapsedWalkways };
+    return { dungeon, quest, collapsedWalkways, keyReceipts };
   }
 
   // Keep the original on-disk shape until the player adds quest or trap state.
-  function pack({ dungeon, quest, collapsedWalkways }) {
-    if (!quest && !collapsedWalkways.length) return JSON.stringify(dungeon);
-    return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(collapsedWalkways.length ? { collapsedWalkways } : {}) });
+  function pack({ dungeon, quest, collapsedWalkways, keyReceipts }) {
+    if (!quest && !collapsedWalkways.length && !keyReceipts.length) return JSON.stringify(dungeon);
+    return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(collapsedWalkways.length ? { collapsedWalkways } : {}),
+      ...(keyReceipts.length ? { keyReceipts } : {}) });
   }
 
   function room() {
@@ -91,19 +97,22 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       return { claim: definition.id, state: pack({ ...current, quest }),
         outcome: JSON.stringify({ kind: 'adventure-quest-accept', questId: definition.id, attempt: 1 }) };
     }
-    if (request.source === doorSource || request.source === stairSource) {
-      const gate = readGate(), id = request.attemptId, edge = gateEdges.get(id);
-      const stair = request.source === stairSource;
-      if (gate?.id !== id || edge?.kind !== (stair ? 'stair' : 'hidden') ||
-          current.dungeon.openDoors.includes(id) ||
-          ![edge.a, edge.b].some(roomId => current.dungeon.discovered.includes(roomId)) ||
-          (stair && (gate.keyId !== edge.keyId || !hasKey(current.dungeon, edge.keyId)))) return null;
+    if (keyOwner.accepts(request.source)) {
+      const result = keyOwner.settle(request, current.dungeon, current.keyReceipts);
+      if (!result) return null;
+      const { dungeon, receipt } = result;
+      const isKey = receipt.kind === 'key';
+      return { claim: claimPrefix + (isKey ? 'key/' + receipt.keyId : 'gate/' + receipt.gateId),
+        state: pack({ ...current, dungeon, keyReceipts: [...current.keyReceipts, receipt] }),
+        outcome: JSON.stringify({ kind: isKey ? 'dungeon-key-claimed' : 'dungeon-stair-hatch-opened', receipt }) };
+    }
+    if (request.source === doorSource) {
+      const gate = readGate(), id = request.attemptId, edge = hiddenEdges.get(id);
+      if (gate?.id !== id || !edge || current.dungeon.openDoors.includes(id) ||
+          ![edge.a, edge.b].some(roomId => current.dungeon.discovered.includes(roomId))) return null;
       const dungeon = canonical({ ...current.dungeon, openDoors: [...current.dungeon.openDoors, id] });
-      const layoutDigest = graph.digest;
-      const outcome = stair
-        ? { kind: 'dungeon-stair-hatch-opened', gateId: id, keyId: edge.keyId, layoutDigest }
-        : { kind: 'dungeon-concealed-door-opened', gateId: id, layoutDigest };
-      return { claim: claimPrefix + 'gate/' + id, state: pack({ ...current, dungeon }), outcome: JSON.stringify(outcome) };
+      return { claim: claimPrefix + 'gate/' + id, state: pack({ ...current, dungeon }),
+        outcome: JSON.stringify({ kind: 'dungeon-concealed-door-opened', gateId: id, layoutDigest: graph.digest }) };
     }
     const roomId = request.attemptId;
     if (request.source !== roomSource || room() !== roomId || current.dungeon.discovered.includes(roomId)) return null;
@@ -127,16 +136,24 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       outcome: JSON.stringify(result.observation) };
   }
 
+  function authenticated(raw) {
+    const aggregate = JSON.parse(raw);
+    const state = unpack(aggregate.state);
+    return keyOwner.verifiedSnapshot(state.dungeon, state.keyReceipts, aggregate) ? state : null;
+  }
+
   const owner = await openGameplayTransactions({ indexedDB, scope, initialState, canInitialize: isCurrent,
     readContext: () => ({ ...actorScope, active: isCurrent(), writable: isCurrent(), mode: 'survival' }),
     validateState: raw => pack(unpack(raw)) === raw,
+    commitGuard: (prior, next) => !!authenticated(prior) && !!authenticated(next),
     plan,
   });
   async function refresh() {
-    const result = await owner.read();
+    const result = await owner.snapshot();
     if (result.ok) {
-      const next = { revision: result.revision, ...unpack(result.state) };
-      if (!isCurrent()) return false;
+      const current = authenticated(result.raw);
+      if (!isCurrent() || !current) return false;
+      const next = { revision: result.revision, ...current };
       onProgress(next.dungeon.openDoors, next.collapsedWalkways);
       projected = next;
     }
@@ -203,10 +220,9 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     tickWalkway,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),
-    hasKey: keyId => hasKey(projected.dungeon, keyId),
-    openGate(gate) {
-      return commit(gate.kind === 'stair-hatch' ? stairSource : doorSource, gate.id);
-    },
+    keyInteraction: () => keyOwner.interaction(projected.dungeon, projected.keyReceipts),
+    useKeyInteraction: action => commit(action.source, action.id),
+    openConcealedGate: gate => commit(doorSource, gate.id),
     readJournal(filter) {
       const entries = projected.quest ? [{ definition, run: projected.quest }] : [];
       return buildAdventureJournal(actorScope, entries, entry => entry === entries[0], filter);
