@@ -3,14 +3,17 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { dunefluteWorkdayCourse } from '../../src/civilization/duneflute-citizen.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { hearthPlotReservation, prepareHearthTownPlacement, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { collides } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replaySettlementRoad, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
+import { inspectSavedVillage, replaySettlementRoad, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
@@ -107,6 +110,22 @@ if (residencePath) {
     },
   });
   residence.replay = neighborhood;
+  residence.workday = inspectSavedVillage(captured, world => {
+    const ledger = blueprint.placements.find(row => row.asset === 'pack5:086' && row.variant === 'ledger-service');
+    const desk = ledger.at.map((coordinate, axis) => coordinate + candidate.plan.origin[axis]);
+    const live = world.pack5Layer.cell(desk);
+    assert.deepEqual([live.symbolicId, live.variant, live.anchor], [ledger.asset, ledger.variant, desk]);
+    const course = dunefluteWorkdayCourse.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
+    const forward = traverseRetainedDescent(world, course);
+    const reverse = traverseRetainedDescent(world, course.toReversed());
+    assert.ok(forward.ok && reverse.ok);
+    assert.equal(forward.reached, course.length);
+    assert.equal(reverse.reached, course.length);
+    const [x, feet, z] = dunefluteWorkdayCourse.at(-1);
+    assert.equal(collides(world, x, feet, z + 2), false);
+    assert.equal(collides(world, x, feet - .002, z + 2), true);
+    return { desk, sourceVariant: ledger.variant, course: dunefluteWorkdayCourse, forward, reverse };
+  });
   await writeFile(residencePath, JSON.stringify(captured), { flag: 'wx' });
   if (roadPath) {
     const [{ overlay, plan }] = captured.builds;

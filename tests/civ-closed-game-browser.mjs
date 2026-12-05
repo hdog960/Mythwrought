@@ -33,6 +33,8 @@ const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root
   'docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-native.json'), 'utf8')) : null;
 const dunefluteResidencePath = process.argv.find(arg => arg.startsWith('--duneflute-residence='))?.slice('--duneflute-residence='.length);
 assert.ok(!dunefluteResidencePath || dunefluteTown, 'A Duneflute residence needs the original tavern stage');
+const dunefluteInnkeeper = process.argv.includes('--duneflute-innkeeper');
+assert.ok(!dunefluteInnkeeper || dunefluteResidencePath, 'The innkeeper requires both exact town placements');
 const dunefluteRoad = process.argv.includes('--duneflute-road');
 assert.ok(!dunefluteRoad || dunefluteResidencePath, 'The Duneflute road needs both original buildings');
 const dunefluteRoadEvidence = dunefluteRoad ? JSON.parse(await readFile(resolve(root,
@@ -1426,27 +1428,60 @@ try {
     assert.equal(serving.glError, 0);
     assert.equal(serving.contextLost, false);
 
+    const { reopened, saved, restored } = await reopenCitizenShift(page, 'sunshaleAttendant', 'attend-lamp-court',
+      async active => {
+        assert.deepEqual(await readCivicLandmark(active, id), [marker]);
+        await approach(active);
+      });
+    return { reopened, workday: { serving, saved, restored, exactColdShift: true,
+      landmark: { marker, discoveredByWalkingIntoCourt: true, coldExact: true } } };
+  }
+
+  async function reopenCitizenShift(page, probe, intent, resume) {
     await page.locator('#menu').tap();
-    const saved = await page.evaluate(() => window.__mythwroughtTest.sunshaleAttendant());
-    assert.equal(saved.intent, 'attend-lamp-court');
+    const saved = await page.evaluate(name => window.__mythwroughtTest[name](), probe);
+    assert.equal(saved.intent, intent);
     await page.locator('#advancedMenu summary').tap();
     await page.locator('#save').tap();
     assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
     await page.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
-    await approach(reopened);
-    const restored = await reopened.waitForFunction(() => {
-      const attendant = window.__mythwroughtTest.sunshaleAttendant?.();
-      return attendant?.restored && attendant.actor?.grounded ? attendant : null;
-    }, undefined, { timeout: 30000 }).then(handle => handle.jsonValue());
+    await resume(reopened);
+    const restored = await reopened.waitForFunction(name => {
+      const citizen = window.__mythwroughtTest[name]?.();
+      return citizen?.restored && citizen.actor?.grounded ? citizen : null;
+    }, probe, { timeout: 30000 }).then(handle => handle.jsonValue());
     assert.equal(restored.id, saved.id);
     assert.equal(restored.intent, saved.intent);
     assert.deepEqual(restored.actor.position, saved.actor.position);
     assert.equal(restored.registrationRevision, saved.registrationRevision);
-    return { reopened, workday: { serving, saved, restored, exactColdShift: true,
-      landmark: { marker, discoveredByWalkingIntoCourt: true, coldExact: true } } };
+    return { reopened, saved, restored };
+  }
+
+  async function verifyDunefluteWorkday(page) {
+    const { dunefluteWorkdayCourse } = await import('../src/civilization/duneflute-citizen.mjs');
+    const counter = dunefluteWorkdayCourse.at(-1);
+    const viewCounter = active => active.evaluate(([x, y, z]) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(x), y, Math.floor(z) + 2);
+      game.aimAtStagedPoint(x, y + 1, z);
+    }, counter);
+    await viewCounter(page);
+    const serving = await page.waitForFunction(() => {
+      const game = window.__mythwroughtTest, innkeeper = game.dunefluteInnkeeper?.();
+      if (innkeeper?.intent !== 'staff-ledger' || !innkeeper.actor?.grounded) return null;
+      const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(innkeeper.actor.id);
+      return tracked && drawn ? { innkeeper, glError, contextLost } : null;
+    }, undefined, { timeout: 75000 }).then(handle => handle.jsonValue());
+    assert.equal(serving.innkeeper.id, 'citizen:duneflute:180:innkeeper');
+    assert.equal(serving.innkeeper.placementRevision, 2);
+    assert.equal(serving.innkeeper.registrationRevision, 1);
+    assert.ok(serving.innkeeper.actor.position.every((value, axis) => Math.abs(value - counter[axis]) < .13));
+    assert.equal(serving.glError, 0);
+    assert.equal(serving.contextLost, false);
+    const { reopened, saved, restored } = await reopenCitizenShift(page, 'dunefluteInnkeeper', 'staff-ledger', viewCounter);
+    return { reopened, workday: { counter, serving, saved, restored, exactColdShift: true } };
   }
 
   async function captureTownService(page, fixture, service) {
@@ -2319,7 +2354,7 @@ try {
       Array.from({ length: toYExclusive - fromY }, (_, index) => [x, fromY + index, z]));
     const saved = await state();
     await first.close();
-    const reopened = await openApp();
+    let reopened = await openApp();
     await expectHost(reopened, 'active');
     await enterService(reopened, entrance);
     let residence;
@@ -2338,6 +2373,12 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), duneflutePaving.cell), 71);
       duneflutePaving.walk = await walkRoadStep(reopened);
     }
+    let innkeeper;
+    if (dunefluteInnkeeper) {
+      const result = await verifyDunefluteWorkday(reopened);
+      reopened = result.reopened;
+      innkeeper = result.workday;
+    }
     assert.ok(await reopened.evaluate(({ supports, stone }) => supports.every(at =>
       window.__mythwroughtTest.block(...at) === stone), { supports, stone: BLOCK.STONE }));
     const cold = await state();
@@ -2348,7 +2389,8 @@ try {
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
       placementReceiptRevision: 1, exactColdWorld: true, originalDoorReached: true,
-      ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}) }, null, 2));
+      ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}),
+      ...(innkeeper ? { innkeeper } : {}) }, null, 2));
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();

@@ -193,6 +193,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (attendant) citizens.push(attendant);
         }
       }
+      if (slot === 180 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) {
+        const { openDunefluteInnkeeper, dunefluteInnkeeperReference } = await import('./duneflute-citizen.mjs');
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, dunefluteInnkeeperReference);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          const innkeeper = await openDunefluteInnkeeper({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          if (innkeeper) citizens.push(innkeeper);
+        }
+      }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
       let readDoorMate = null;
       const city = privateTemperateCityPlacementFor(slot, generator);
