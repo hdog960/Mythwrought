@@ -1,5 +1,5 @@
 import { bossArena } from '../forgotten-depths/bosses.mjs';
-import { boneArchitectProfile } from '../forgotten-depths/bone-architect.mjs';
+import { dungeonBossProfile } from '../forgotten-depths/dungeon-boss-combat.mjs';
 import { createDungeonEncounterAuthority } from '../forgotten-depths/encounter-authority.mjs';
 import { compileEncounters } from '../forgotten-depths/encounters.mjs';
 import { dungeonCreatureProfile } from '../forgotten-depths/dungeon-creature-combat.mjs';
@@ -30,8 +30,9 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   const mixed = mixedRooms.flatMap(([roomId, species]) => species.flatMap(id =>
     findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
   const arena = bossArena(graph, geometry, furnishing, binding);
-  const boss = arena.plan.type.id === boneArchitectProfile.id ? { actorId: arena.plan.actorId,
-    encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: boneArchitectProfile } : null;
+  const bossProfile = dungeonBossProfile(arena.plan.type.id);
+  const boss = bossProfile ? { actorId: arena.plan.actorId,
+    encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: bossProfile } : null;
   const candidates = [archer, ...keepers, ...hall, ...mixed, boss].filter(Boolean);
   const byRoom = new Map();
   for (const candidate of candidates) {

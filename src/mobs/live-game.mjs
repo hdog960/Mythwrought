@@ -19,7 +19,7 @@ import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
 import {createForgottenDepthsWeaponAction} from '../age-of-integration/forgotten-depths-weapon-action.mjs';
 import {bossArena} from '../forgotten-depths/bosses.mjs';
-import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs';
+import {createDungeonBossBattle} from '../forgotten-depths/dungeon-boss-combat.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
 import {compileEncounters} from '../forgotten-depths/encounters.mjs';
 import {dungeonCreatureHazard,dungeonHazardHits} from '../forgotten-depths/dungeon-creature-combat.mjs';
@@ -199,7 +199,7 @@ export function createLiveMobSession({
       readOwnerFrame:()=>canAct()?encounterAuthority.readOwnerFrame():null,
       readRevision:()=>query.revision(),
     });
-    bossBattle=createBoneArchitectBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
+    bossBattle=createDungeonBossBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
   }
   const citizenActors=new Map();
   function prepareCitizen(citizen){

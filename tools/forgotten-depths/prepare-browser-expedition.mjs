@@ -8,7 +8,7 @@ import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runti
 import { mountainV8DatabaseFactory, mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
-import { boneArchitectProfile } from '../../src/forgotten-depths/bone-architect.mjs';
+import { dungeonBossProfile } from '../../src/forgotten-depths/dungeon-boss-combat.mjs';
 import { vaultKeeperProfile } from '../../src/forgotten-depths/vault-keeper.mjs';
 import { createDungeonEncounterAuthority } from '../../src/forgotten-depths/encounter-authority.mjs';
 import { compileEncounters, FD_SPECIES } from '../../src/forgotten-depths/encounters.mjs';
@@ -22,12 +22,13 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
   const storage = mountainV8Storage(localStorage);
   const base = openM2World(storage, planM2WorldChoice(String(seed))).world;
   const world = mountClosedV41Entrance(base, storage);
-  const { graph, geometry, furnishing, binding } = world.forgottenDepthsLayout;
+  const { graph, geometry, furnishing, binding, nativeApproach } = world.forgottenDepthsLayout;
   const rooms = new Map(geometry.rooms.map(room => [room.id, room]));
   const destination = rooms.get(roomId);
   if (!destination) throw Error('Unknown original expedition room ' + roomId);
   const keys = compileKeyProgression(graph, geometry, furnishing, binding);
-  const player = { x: 389.5, feet: -121, z: 123.5, yaw: 0, vX: 0, vY: 0, vZ: 0,
+  const [startX,startFeet,startZ] = nativeApproach[0];
+  const player = { x: startX + .5, feet: startFeet, z: startZ + .5, yaw: 0, vX: 0, vY: 0, vZ: 0,
     onGround: true, coyote: 0, jumpBuffer: 0 };
   let active = true, from = null, frames = 0, nativeMs = 0, mobSession = null;
   const owner = await openForgottenDepthsDiscovery({
@@ -100,7 +101,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     const request = boss ? observed.request : observed.requests[0];
     if (!request) throw Error('Original room did not propose an encounter: ' + observed.reason);
     const authored = FD_SPECIES.find(spec => spec.id === request.speciesId), base = getSpecies('goblin');
-    const profile = boss ? boneArchitectProfile : authored.id === vaultKeeperProfile.id ? vaultKeeperProfile : { ...base, id: authored.id, displayName: authored.name,
+    const profile = boss ? dungeonBossProfile(arena.plan.type.id) : authored.id === vaultKeeperProfile.id ? vaultKeeperProfile : { ...base, id: authored.id, displayName: authored.name,
       body: { ...base.body, radius: authored.radius, height: authored.height },
       render: { ...base.render, model: authored.id }, interactions: [],
       lifecycle: { replenishes: false, persistence: 'transient' } };
@@ -167,8 +168,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
   try {
     if (owner.read().revision !== 0) throw Error('Expedition requires a fresh browser test profile');
     const entrance = rooms.get(graph.entrance);
-    walk(389.5, 124.5, -121);
-    walk(390.5, 124.5, -121);
+    for (const [x,y,z] of nativeApproach.slice(1)) walk(x + .5, z + .5, y);
     walk(entrance.x + .5, entrance.z + .5, entrance.y + 1);
     await enter(entrance.id);
     for (const row of keys.rows.slice(0, destination.floor)) {

@@ -2,30 +2,30 @@ import { getSpecies, normalizeSpecies } from '../mobs/species.mjs';
 import { BODY_HEIGHT, BODY_RADIUS, outlineVertices } from '../voxel.mjs';
 import { advanceBoss, FD_BOSSES, initialBossProgress } from './bosses.mjs';
 
-const original = FD_BOSSES.find(boss => boss.id === 'bone-architect');
 const baseline = getSpecies('troll');
 
-// The signed Alpha arena uses existing health and damage values. Its timing and
-// terrain effects come from Dungeon DEV's original three-phase arena.
-export const boneArchitectProfile = normalizeSpecies({
-  ...baseline,
-  id: original.id,
-  displayName: original.name,
-  body: { ...baseline.body, radius: original.radius, height: original.height },
-  render: { ...baseline.render, model: original.id },
-  interactions: [],
-  lifecycle: { replenishes: false, persistence: 'transient' },
-}, { dungeon: true });
+// Signed boss balance uses existing health and damage. Shape and timing come from each original arena.
+const profiles = new Map(['bone-architect', 'forbidden-archivist'].map(id => {
+  const original = FD_BOSSES.find(boss => boss.id === id);
+  return [id, normalizeSpecies({
+    ...baseline, id, displayName: original.name,
+    body: { ...baseline.body, radius: original.radius, height: original.height },
+    render: { ...baseline.render, model: id },
+    interactions: [], lifecycle: { replenishes: false, persistence: 'transient' },
+  }, { dungeon: true })];
+}));
+export const dungeonBossProfile = id => profiles.get(id) ?? null;
 
-export function createBoneArchitectBattle({ plan, world, readRevision, resident }) {
-  if (plan.type.id !== original.id) return null;
+export function createDungeonBossBattle({ plan, world, readRevision, resident }) {
+  const profile = dungeonBossProfile(plan.type.id);
+  if (!profile) return null;
   const read = (...cell) => resident(cell) ? world.get(...cell) : null;
   let progress = initialBossProgress(plan), visible = null, latest = null, tick = 0;
 
   function step(actor, player) {
-    if (actor?.encounter !== true || actor.id !== plan.actorId || actor.species.id !== original.id ||
-        actor.species.combat.health !== boneArchitectProfile.combat.health ||
-        actor.species.combat.damage !== boneArchitectProfile.combat.damage || actor.health <= 0) {
+    if (actor?.encounter !== true || actor.id !== plan.actorId || actor.species.id !== profile.id ||
+        actor.species.combat.health !== profile.combat.health ||
+        actor.species.combat.damage !== profile.combat.damage || actor.health <= 0) {
       visible = latest = null;
       return null;
     }

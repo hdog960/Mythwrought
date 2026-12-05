@@ -18,9 +18,9 @@ import { deceptionCatalog } from './deceptions.mjs';
 
 const reviewedSites = new Map([
   [180, { region: [-1,0], graphDigest: 'fd1:ea34827bc9b99ae0',
-    connection: [390,-121,124], socket: [434,-121,124], offset: [2877,-86,-2267] }],
+    approach: [[389,-121,123], [389,-121,124]], connection: [390,-121,124], socket: [434,-121,124], offset: [2877,-86,-2267] }],
   [-743, { region: [-1,-1], graphDigest: 'fd1:5023b94cfabe1726',
-    connection: [-111,-149,375], socket: [-67,-149,375], offset: [2252,-82,1981] }],
+    approach: [[-112,-149,375]], connection: [-111,-149,375], socket: [-67,-149,375], offset: [2252,-82,1981] }],
 ]);
 
 class ForgottenDepthsTerrain extends Pack2LiveWorld {
@@ -207,6 +207,7 @@ export function mountClosedV41Entrance(world, storage) {
   }
   const layout = Object.freeze({
     graph, geometry, furnishing, binding, retracts, floods, platforms, ambushes,
+    nativeApproach: Object.freeze([...site.approach, site.connection].map(cell => Object.freeze([...cell]))),
     ambushAt(cell) {
       const spec = cell && ambushesByCell.get(worldKey(...cell));
       return spec && !openAlcoves.has(spec.id) ? spec : null;
