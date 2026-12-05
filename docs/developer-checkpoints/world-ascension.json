@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "373d4230e7a9bb9e7be32f577c1f1196bc1aa801",
+  "head": "5043e5d5a74182aa69d58c20f45eef9a3a6bc837",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Native journal return guidance",
+  "phase": "Alpha 1.0 | Original temperate city foundation on v43",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v248 adds the original Hillwood Study to the stock map after verified quest acceptance from its resident scholar. Before reading the altar, Track quest keeps the inscription guidance and the unseen altar remains hidden. After the authenticated inscription, Track quest opens the stock map at the study. A completed quest, exact waypoint, all earlier placements and the ordinary same-seed slot reopened intact.",
-  "blocker": "Physical installed iPhone and creator production acceptance remain pending. The v41 city remains a closed candidate.",
-  "remaining": "The broader procedural Civilization city requirements and later Alpha release gates remain open. Establish new v43 authority for naturally admissible city plots.",
-  "next": "Qualify the original Bramblebend temperate city plot on the latest v43 generator in a fresh slot, with its own exact receipt and native traversal. The site metadata matches and the first terrain comparison found no changed block along the existing district footprint.",
+  "done": "The original Bramblebend Hearth plot qualified on the current v43 terrain at the seed-2026 city site with 2,133 foundation cells, 669 native walkable positions and ten paired door replays. It has a fresh v43 placement witness and a new scoped receipt. An interrupted primary repaired across processes. Closed Chromium waited for receipt one, reopened cold, entered the original door with native movement and kept both exact city and ordinary save bytes.",
+  "blocker": "Procedural city counts and production admission are open. Physical installed iPhone and creator production acceptance remain pending.",
+  "remaining": "Qualify the original Hillwood residence, road and Willowchoir institution on new v43 placement scope before admitting any associated live citizen or quest.",
+  "next": "Advance the same authentic v43 city through the second original Hillwood residence and its connected street, then verify both strict receipts and both original entrances in the closed game.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium --willowchoir-quest passed with genuine scholar talk, altar receipt, stock map track and exact cold records",
-    "30 focused navigation observation, app update and atomic cache tests passed",
-    "Foundry v1.0.0 strict deep exact launcher, navigation, Journal and scholar source returned zero findings"
+    "Exact pinned Builder Bramblebend native replay and strict v43 durable interrupted-write recovery passed",
+    "Chromium --alpha-city cold native entrance and ordinary slot preservation passed on the unchanged v248 shell",
+    "Foundry strict deep scan of the committed Alpha city audit returned zero findings"
   ],
   "files": [
-    "src/main.mjs",
-    "src/exploration-map.mjs",
-    "src/age-of-discovery/first-descent-journal.mjs",
-    "src/civilization/hillwood-scholar.mjs",
+    "tools/civilization/audit-temperate-city-district.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/hillwood-study-tracking-browser.json"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-temperate-city-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-temperate-city-durable.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-temperate-city-browser.json"
   ],
   "recovery": [
-    "Run the closed-game browser with the original --temperate-city --city-residence --city-road --city-service witness chain and --willowchoir-quest. Stock production remains unchanged."
+    "Run audit-temperate-city-district.mjs BUILDER --alpha-profile --durable UNI in new disposable Node Web Storage. Use only the v43 receipt scope and a copy of the witness in the browser --alpha-city. The v41 evidence is retained independently."
   ]
 }
