@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ace6adb85a331579306ad94872ff92d9b2274c69",
+  "head": "e7a43f6290ff50ebe372ccfb91330d07b5c0d7a0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 independent original Rosebell growth across signed worlds",
+  "phase": "Alpha 1.0 CIV9 and CIV10 original Redwash merchant at the first staffed counter",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Natural Rosebells now carry independent growth records at their original cells. Existing single Rosebell records and immutable receipts remain readable, and Silver Willow retains its same owner. The native signed -743 sample proved distinct maturity times and the legacy signed 19 record. Installed Chromium recovered the real second signed gateway, entered through its saved rod, gathered two independent Rosebells, saved, reopened offline before maturity, then reopened after the world-day deadlines and gathered both originals again. Revision 26 retains four distinct new claims, all earlier gateway receipts and the exact main-world ore edits.",
-  "blocker": "The real CIV Redwash counter currently provides grounded access and trade settlement without a visible working citizen. A native preflight on the actual six-building settlement clone found a route using the original UNI movement engine from the original Central cutting and packing bay to a staff stance beside the public counter and back. The 16-node routes worked in both directions.",
-  "remaining": "Continue inherited CIV9 and CIV10 citizen simulation and the other integrated Alpha requirements. Aetherwilds still needs broader original architecture and resource coverage beyond its initial signed candidates, and physical-device release gates remain open.",
-  "next": "Mount the first persistent Redwash citizen through the existing CIV fixture lease and original UNI creature lifecycle. Reuse the native path from [-2620.5,13,-1891.5] to [-2614.5,13,-1900.5] while preserving the public counter at [-2613,13,-1901], its current trade ownership, settlement records and the shared awake cap.",
+  "done": "The original seed-180 Redwash placement receipt now authorizes one durable merchant registration. The single live UNI engine moves and renders the citizen between the original packing bay and the staff side of the counter, sharing the existing eight-actor awake limit. The native replay completed two cycles and kept the citizen outside the original creature sidecar. Chromium drew the grounded merchant at the staff stance, recovered its registration on a cold reopen and completed the existing fixture trade interruption, cancellation and retry. The four settlement receipts and ordinary save sentinel stayed exact. A reverted edit still revokes public counter access.",
+  "blocker": "Only the private signed seed-180 Redwash mounts the citizen in this candidate. The native preflight repaired an inherited saved-village survey reference, reproduced the signed seed-42 settlement and verified both staff paths on the real geometry. The two native routes are exact translations by [4660,2,1514].",
+  "remaining": "Apply the authenticated worker to the second Redwash placement. The merchant work cycle currently starts from the packing bay on a new tab. Persistent daily behavior, broader population, live stock and currency policy, other Alpha roadmap requirements and physical device qualification remain open.",
+  "next": "Extend the existing receipt-backed Redwash citizen to the authentic seed-42 Redwash placement. Preserve scope isolation, the original public counter [2047,15,-387] and the natural oasis water. Use the native packing bay [2039.5,15,-377.5] and verified staff stance [2045.5,15,-386.5], preserve the shared awake budget and verify the registered worker survives a cold reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/aetherwilds-rosebell-renewal-native.mjs (legacy single receipt data readable, duplicates denied, two flowers mature independently)",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed)",
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-signed-rosebell (659 verified assets, real signed crossing, four separate Rosebell grants, offline maturity, revision 26, exact main-world save)"
+    "35 focused Node tests for shared creature lifecycle and source authority, app update and PWA atomic cache passed.",
+    "Native signed seed-180 live engine completed two working cycles and preserved the legacy roster. Exact signed seed-42 collision replay completed both 16-node routes. The saved-village oasis and six-building replays regenerated exact prior stage digests.",
+    "tests/civ-closed-game-browser.mjs --village-service=REDWASH_STAGE --village-extension=VILLAGE_STAGE --redwash-commerce --redwash-citizen (Chromium, native movement, GPU draw, registration replay, genuine counter and eight trade receipts)"
   ],
   "files": [
-    "src/world-ascension/aetherwilds-flora-renewal.mjs",
-    "src/world-ascension/aetherwilds-arrival.mjs",
-    "src/world-ascension/aetherwilds-relic-claim.mjs",
-    "src/main.mjs",
-    "tests/aetherwilds-rosebell-renewal-native.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-signed-rosebell-browser.json"
+    "src/civilization/game-host-fixture.mjs",
+    "src/civilization/redwash-citizen.mjs",
+    "src/mobs/live-game.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-citizen-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-citizen-browser.json"
   ],
   "recovery": [
-    "Exact implementation ace6adb85a331579306ad94872ff92d9b2274c69. Developer shell 20261204-aw-signed-rosebell-rc1 stage 20261204-v174. Manifest SHA-256 d8375978b028bc4d7e794ea3e3a36ce430ebe47d275b97207872b3b7dc73b18e.",
-    "CIV source Redwash Offset Provision House r2:butcher:desert:small:01 version dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b. Original signed seed 180 site civ:surface-v1:180:-4:-3. Exact evidence is in docs/civilization/VILLAGE_SIX_BUILDING_CLOSED_GAME_EVIDENCE.json. Use the original staged placement receipts, MobEngine, and local navigation.",
-    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 contains the consolidated candidate."
+    "Loopback release 20261204-civ-redwash-citizen-rc1, stage 20261204-v175, 662 staged assets. Manifest SHA-256 53bdf97c3d36f2a0310f33fcee8303e3f654d5a74ddc5947fe40c0e167bad9ca.",
+    "For seed 42, run audit-village-oasis.mjs BUILDER SEED180_EXTENSION --cohort-service --stage=OASIS_STAGE then audit-village-extension.mjs BUILDER --oasis-stage OASIS_STAGE OASIS_EXTENSION. Original Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Service digest 33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2. Extension digest e13c758c9828fcb7f98e2c7489c87fe13195f9b3da2bc09d409f5f5737f1253a.",
+    "Production and the existing Home Screen shortcut remain on 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Exact candidate is in draft PR #564. Physical iPhone qualification and creator release authorization are pending."
   ]
 }
