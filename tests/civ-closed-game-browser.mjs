@@ -45,7 +45,7 @@ const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Villa
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const redwashCommerce = process.argv.includes('--redwash-commerce');
 const redwashCitizen = process.argv.includes('--redwash-citizen');
-assert.ok(!redwashCitizen || redwashCommerce && serviceArg, 'The Redwash citizen uses the original settlement and trade fixture');
+assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage), 'The Redwash citizen uses the original settlement and trade fixture');
 const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
@@ -1008,8 +1008,8 @@ try {
           }
         };
         const counter = await observe('staff-counter');
-        const staff = [-2614.5, 13, -1900.5];
-        assert.equal(counter.id, 'citizen:redwash:180:merchant');
+        const staff = oasisVillage ? [2045.5, 15, -386.5] : [-2614.5, 13, -1900.5];
+        assert.equal(counter.id, 'citizen:redwash:' + seed + ':merchant');
         assert.equal(counter.registrationRevision, 1);
         assert.equal(counter.placementRevision, 3);
         assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));

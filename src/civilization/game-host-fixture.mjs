@@ -10,7 +10,7 @@ import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
-import { openPrivateRedwashCounter, privateRedwashPlacement, privateRedwashPlacementFor } from './redwash-counter.mjs';
+import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateWillowchoirPlacement } from './willowchoir-altar.mjs';
@@ -101,13 +101,11 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
-          if (redwash === privateRedwashPlacement) {
-            const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
-            // An interrupted registration can retry on reopen. Counter access
-            // remains owned by the already committed placement and trade leases.
-            redwashCitizen = await openRedwashCitizen({ indexedDB: databaseFactory, scope,
-              placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
-          }
+          const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
+          // An interrupted registration can retry on reopen. Counter access
+          // remains owned by the already committed placement and trade leases.
+          redwashCitizen = await openRedwashCitizen({ indexedDB: databaseFactory, scope, placement: redwash,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectRedwashCommerce = async (terms, readCounter) => {
             const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
