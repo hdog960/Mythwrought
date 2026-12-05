@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0c6b1819cc8b77da7935f93100d85dd8bd7207a3",
+  "head": "6484d7e27497be6796bef56ef88e5678be41374f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native Snowroot provision barn and footpath junction",
+  "phase": "CIV Snowroot barn closed game",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original Snowroot Frostproof Provision Barn fits at [-1830,8,524]. The existing natural Bathhouse route provides a real junction at [-1836,9,457], with 115 verified positions to the new barn. Native preflight uses the original footprint and one new approach backing block. Replay verifies the original open portal, all 263 source positions, both older links in both directions and exact Pack 3 records after journal recovery.",
-  "blocker": "Four Snow buildings are still below the six-building minimum. The physical iPhone and creator release gates remain open.",
-  "remaining": "Closed-game receipt 5 and original barn entry, then find two more exact eligible Snow parcels and advance the wider Alpha gates.",
-  "next": "Recover the exact provision barn in closed Chromium using the authenticated bathhouse predecessor. Walk the original open entry with stock movement and preserve the first four receipts and exact physical owners after Save and cold reopen.",
+  "done": "Closed Chromium recovered the fourth original Snow building from its authenticated predecessor and committed receipt 5. Stock movement entered the original open sled door. Stock Save and cold reopen preserved the exact mixed owner construction, all 127 cobbles and 324 roof blocks. All five receipts replayed after closing the game.",
+  "blocker": "Physical iPhone and creator production gates are open. No blocker for the next original roofless stable at the verified plot.",
+  "remaining": "Add the original Snow stable at the next qualified parcel and find the sixth authentic building. The original Alpha gates remain in force.",
+  "next": "Materialize the original r1:stable:snow:small:004 at [-1841,10,621] through the Snowroot predecessor. Preserve the four original buildings and their three routes, then qualify the 124-position link from the barn approach in both directions.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native bounded Snow plot and real junction replay, native controller completed 115 new positions and retained 129 and 78 earlier positions both ways",
-    "Canonical mixed-owner replay and exact interrupted primary repair",
+    "Closed Chromium original open sled portal, interrupted placement recovery, stock Save, exact cold construction and five receipt retries",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-snow-bathhouse.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-farm-barn-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-farm-barn-browser.json"
   ],
   "recovery": [
-    "Regenerate with audit-snow-bathhouse.mjs PINNED_BUILDER SNOW_ROAD_BUNDLE --after-bathhouse=BATHHOUSE_STAGE --stage=FRESH_BARN_STAGE",
-    "Barn raw witness SHA-256 93a2ccff28159a408f45c982d20a76f67b086a40bca55a9b2d72c38df85cd7b3",
-    "Local bundle /tmp/mythwrought-v315-snow-farm-barn.stage.json"
+    "Original road /tmp/mythwrought-v313-snow-road.stage.json; baths /tmp/mythwrought-v315-snow-bathhouse.stage.json; barn /tmp/mythwrought-v315-snow-farm-barn.stage.json",
+    "Stable scratch natural fit /tmp/mythwrought-v315-snow-village-next.json, origin [-1841,10,621], native route starts [-1822,7,519] and has 124 positions"
   ]
 }
