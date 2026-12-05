@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d6630655f1bedceba7da888239af83100b29c4a8",
+  "head": "11d74bc399f3918bba0da89d6d9683ca59905f1d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV second woodland village from native clearings",
+  "phase": "CIV terrain-discovered mountain foothill village",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v318 read-only census inspected 147,456 woodland columns. Reserving scarce house clearings before smaller plots allowed six exact original buildings to fit without an archived position list. The native lease verified five routes of 41,143,93,41,163 positions and a 461-cobble successor. Chromium stock controls entered Fernshade Stable and walked a new cobble. Stock Save and cold reopen retained exact sidecars, terrain and both typed receipts. The original catalog still refused production offers.",
-  "blocker": "The natural woodland layout is qualified in a disposable closed world. A separate mountain scratch run found six native plots on seed 180 region [2,3], but the chosen high and low clearings could not form a continuous route. The original catalog has no production offers.",
-  "remaining": "Connected mountain village, broader production catalog admission, ordinary overworld generator activation and all physical/mobile/Alpha gates.",
-  "next": "Use the native mountain clearing census on seed 180 region [2,3]. The first six compatible buildings include three exact houses plus original bathhouse, barn and stable. Prefer connected lower foothill clearings or an existing native route between them. Keep the original grade, material and renderer limits. The seed-42 alternate has fewer low-relief clearings.",
+  "done": "The v318 mountain census examined 102,400 terrain columns. The first six-building layout straddled disconnected shelves. Lower terrain ranking found a shared foothill network under the original source and slope limits. Three authored houses, a bathhouse, barn and stable preserved 2,118 source standing positions and five routes of 32,57,61,80,36. The busiest upper section among twelve used 98,712 bytes. Chromium entered Screeledge Baths, walked a new cobble and cold reopened the exact terrain, sidecars and all 256 cobbles with both typed receipts.",
+  "blocker": "All five terrain families now have substantial isolated village or district evidence. This native mountain village uses six reviewed fixture offers and the production catalog still has none. The three original medium wall circuits still need natural city terrain.",
+  "remaining": "Actual civil city wall and city cohorts, exact-version production catalog approvals, ordinary overworld placement, and physical iPhone, creator approval and Alpha playtest gates.",
+  "next": "Begin the city-wall lane with exact original sources. A read-only check showed Duneclasp's original V7 desert position also fits the v45 source with 68,832 fill cells and four lanes, but that region is a village. Use the current city shortlist to find real desert city terrain and preserve the archived wall permit, and handle the three original medium circuits under their exact contracts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native terrain-only survey with large-envelope reservation, exact same witness on repeated planning",
-    "Leased cohort refuses withdrawn catalog, new reservation and reverted edit",
-    "Stock Chromium Fernshade doorway, cobble walk, physical save and exact receipt replay",
+    "Full mountain native survey rerun reproduced exact witness bytes",
+    "Five routes both ways, protected original surface, upper section budgets and exact lease refusals",
+    "Closed Chromium stock mountain portal, cobble, generated recovery and exact stock Save receipts",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-woodland-clearings-village.mjs",
+    "tools/civilization/audit-hearth-clearing-village.mjs",
+    "tools/civilization/village-plot-replay.mjs",
     "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-compact-clearings.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-clearings-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-clearings-village-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-mountain-foothill-village-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-mountain-foothill-village-browser.json"
   ],
   "recovery": [
-    "Exact woodland stage /tmp/mythwrought-v318-woodland-natural-final.stage.json",
-    "Mountain census /tmp/mythwrought-v318-mountain-180-clearings.json and candidate /tmp/mythwrought-v318-mountain-clearings-scratch.mjs",
+    "Mountain census and exact stage /tmp/mythwrought-v318-mountain-180-clearings.json and /tmp/mythwrought-v318-mountain-foothill-final.stage.json",
+    "Duneclasp read-only note /tmp/mythwrought-v318-duneclasp-original-site.json",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
