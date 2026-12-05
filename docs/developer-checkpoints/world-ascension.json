@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c3dd94e2e288ec0fce061611d3c598123ba4aab2",
+  "head": "5f947b5810eea27e4913be12234d97f2fcde3a65",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Forgotten Depths ordinary interior construction",
+  "phase": "Forgotten Depths original expedition shelter",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Normal native editing now respects Dungeon DEV's ordinary-interior classification inside authored rooms. The same v41 writer saves supported materials, protects the native shell, connector, gates, stairs and authored structural mechanism cells, and removes an ordinary replacement from originally clear air without leaving a legacy delta. The installed player placed, saved, reopened and mined one ordinary block to restore exact prior bytes.",
-  "blocker": "The signed v41 overlay still rejects unsupported Pack 2 placement and weight/material values that would be elided by the underlying native save. General shipping still needs the approved production profile and physical acceptance.",
-  "remaining": "Connect original expedition shelter assessment and additional retracting, moving and staged mechanisms. Reconcile combat/loot owners and final physical release qualification.",
-  "next": "Bring original Dungeon DEV camp assessment into the installed natural expedition. Prove that a physically built shelter is observed only when its original roof, posts, approach and rest cells are actually valid.",
+  "done": "Original Dungeon DEV camp assessment now reads resident roof, post, support, approach and rest cells directly from the native world. The existing HUD and Map recognized the authored hub shelter built with fifteen verified native placements. Mining one ordinary roof cell changed the site to unfinished, and the installed game recovered the changed structure instead of a stale sheltered status.",
+  "blocker": "The closed candidate still needs approved production combat and dungeon loot inputs, physical iPhone qualification and the creator's release decision.",
+  "remaining": "Qualify a complete native expedition across all original keyed floors, then remaining moving and retracting mechanisms, authenticated damage, encounter and reward owners and final Alpha acceptance.",
+  "next": "Publish a reproducible full-depth expedition using the original FD3/4 waypoint source, native swept player movement, original discovery transitions and authored key/hatch owner proposals. Capture the exact descent and safe return to the original cave for subsequent deeper checks.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native stock placement and restore confirmed ordinary Stone and weighted Wood with exact removal. The connector stone, concealed and keyed doors and generated breakaway deck rejected direct edits.",
-    "Installed Chromium verified protected floor Mine denial, real ordinary Place, exactly one native edit row, offline recovery, real Mine and byte-exact original world and dungeon receipt restoration. All 699 public asset digests verified.",
-    "Sixteen targeted cache and app update tests passed."
+    "Reproducible Node audit constructed all fifteen authentic shelter cells using stock block placement and eligible real body stances, and reopened through the normal v41 loader.",
+    "Installed Chromium checked the shelter through the normal Map, mined a real roof block and verified the changed status and exact native edits offline. All 700 public asset hashes verified and dungeon receipts stayed byte-exact.",
+    "Twenty focused navigation, release and offline cache tests passed."
   ],
   "files": [
-    "src/forgotten-depths/closed-v41-entrance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-build-browser.json"
+    "src/forgotten-depths/camps.mjs",
+    "src/age-of-integration/forgotten-depths-discovery.mjs",
+    "tools/forgotten-depths/audit-v41-expedition-camp.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-expedition-camp-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-expedition-camp-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-ordinary-interior-rc1, stage 20261204-v197. Uses the existing signed schema-1 v41 world writer and same GI2 source scope. Native camp placement feasibility already found 15 stock-editor placements for first hub shelter."
+    "Candidate 20261204-fd-v41-expedition-camp-rc1, stage 20261204-v198. Original camps.mjs exact blob from Dungeon DEV 4267b2c3ebc5c7771df5ca709eb1e2a6e881505a.",
+    "No stale independent shelter state is stored. Assessment is computed from the player's persisted ordinary construction with the existing v41 terrain writer."
   ]
 }
