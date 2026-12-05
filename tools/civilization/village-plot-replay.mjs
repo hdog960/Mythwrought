@@ -8,6 +8,8 @@ import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/wate
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { createPack3LiveBridge, pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
+import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
@@ -44,7 +46,10 @@ import { findVillageOasisWalk, readNaturalOasisWater, surveyVillageOases } from 
 
 const sha256 = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-function mountConstruction(world, storage) {
+function mountConstruction(world, storage, { includePack3 = false } = {}) {
+  const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
+    createPack3LiveBridge(world, storage) : null;
+  if (pack3) assert.equal(pack3.blocked, null);
   const manual14 = createManual14SavedBridge(world, storage);
   assert.equal(manual14.blocked, null);
   world.manual14Layer = manual14.layer;
@@ -52,8 +57,10 @@ function mountConstruction(world, storage) {
   const pack5 = createPack5LiveAdapter(world, { storage });
   world.pack5Layer = pack5.layer;
   world.pack5Collision = pack5.collision;
-  return { manual14, pack5 };
+  return pack3 ? { manual14, pack5, pack3 } : { manual14, pack5 };
 }
+
+const plotUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
 function walkExterior(world, approach, [doorX, doorY, doorZ], crossing) {
   const [x, feet, z] = approach.at(-1);
@@ -118,14 +125,16 @@ export async function openVillageDraft(world, priorSave, options) {
   }
   assert.deepEqual(staged.save(), world.save());
   assert.deepEqual(staged.pack2Snapshot(), world.pack2Snapshot());
-  const layers = mountConstruction(staged, storage);
-  const before = readVillagePlacementSave(storage, seed, options);
+  const layers = mountConstruction(staged, storage, options);
+  const before = readVillagePlacementSave(storage, seed,
+    { includePack3: Boolean(layers.pack3) || (priorSave && Object.hasOwn(priorSave, 'pack3')) });
   const prior = priorSave && constructionRows(staged, layers);
   return { raw, storage, staged, layers, before, prior };
 }
 
 async function stageVillagePlots(world, plots, priorSave) {
-  const prepared = await openVillageDraft(world, priorSave);
+  const includePack3 = plots.some(plotUsesPack3) || (priorSave && Object.hasOwn(priorSave, 'pack3'));
+  const prepared = await openVillageDraft(world, priorSave, { includePack3 });
   const positioned = plots.map(plot => ({ ...plot, ...housePositions(plot.overlay, plot.plan) }));
   for (const { overlay, plan, at, approachFill } of positioned)
     placeHouse(prepared.staged, prepared.layers, overlay, plan, at, approachFill);
@@ -144,7 +153,7 @@ function reopenVillage(world, { storage, staged, layers }) {
   assert.equal(reopened.source, 'primary');
   assert.deepEqual(reopened.base.generationProfile, world.base.generationProfile);
   const loaded = reopened.world;
-  const reloaded = mountConstruction(loaded, storage);
+  const reloaded = mountConstruction(loaded, storage, { includePack3: Boolean(layers.pack3) });
   // Pack 5 prefers its journal even when a successful save wrote identical primary bytes.
   assert.equal(reloaded.pack5.load.source, 'journal');
   assert.equal(storage.getItem(pack5SidecarKey(seed)), JSON.stringify(reloaded.pack5.snapshot()));
@@ -152,6 +161,7 @@ function reopenVillage(world, { storage, staged, layers }) {
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
   assert.deepEqual(reloaded.manual14.snapshot(), layers.manual14.snapshot());
   assert.deepEqual(reloaded.pack5.snapshot(), layers.pack5.snapshot());
+  if (layers.pack3) assert.equal(reloaded.pack3.runtime.serialize(), layers.pack3.runtime.serialize());
   return { loaded, reloaded };
 }
 
@@ -190,30 +200,50 @@ function walkHouse(loaded, { overlay, plan, approach, at, playerAt }, doorCrossi
 
 function replaySnapshot(loaded, reloaded, staged) {
   const snapshots = { base: loaded.save(), pack2: loaded.pack2Snapshot(),
-    manual14: reloaded.manual14.snapshot(), pack5: reloaded.pack5.snapshot() };
+    manual14: reloaded.manual14.snapshot(), pack5: reloaded.pack5.snapshot(),
+    ...(reloaded.pack3 ? { pack3: reloaded.pack3.runtime.serialize() } : {}) };
   assert.deepEqual(snapshots.pack2, staged.pack2Snapshot());
   return {
     schema: snapshots.base.schema, baseEdits: snapshots.base.edits.length,
     pack2Cells: snapshots.pack2.cells.length, manual14Cells: snapshots.manual14.entries.length,
     pack5Instances: snapshots.pack5.entries.length, pack5ReplaySource: reloaded.pack5.load.source,
+    ...(reloaded.pack3 ? { pack3Cells: reloaded.pack3.runtime.size() } : {}),
     snapshotSha256: sha256(snapshots),
   };
 }
 
 /** Native terrain and sidecar replay in a disposable store. */
 export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing, site, capture,
-  measureUpper = false, priorSave }) {
+  measureUpper = false, priorSave, placementPreflight }) {
   const prepared = await stageVillagePlots(world, [{ overlay, plan, approach, approachFill }], priorSave);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   if (prepared.prior) assertConstructionRetained(prepared.prior, constructionRows(loaded, reloaded));
   const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
-  if (capture) capture(encodeVillagePlacementStage({ site: site.id, seed: world.seed,
-    generator: world.base.generationProfile.generator, plans: [plan], before: prepared.before,
-    staged: readVillagePlacementSave(prepared.storage, world.seed) }));
+  const ownedSave = { includePack3: Boolean(reloaded.pack3) };
+  if (capture || placementPreflight) {
+    const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
+    const staged = readVillagePlacementSave(prepared.storage, world.seed, ownedSave);
+    const record = encodeVillagePlacementStage({ ...scope, plans: [plan], before: prepared.before, staged });
+    if (placementPreflight) {
+      const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, prepared);
+      const confirmed = await withVillagePlacementOwner(options, async owner => {
+        assert.ok(placementPreflight.recheck().ok);
+        assert.equal((await owner.prepare(record)).state, 'prior');
+        return owner.apply(writes => {
+          const actual = saveNativeVillage(writes, world.seed, prepared.positioned);
+          assert.ok(actual.ok, actual.reason);
+        });
+      });
+      assert.equal(confirmed.state, 'staged');
+      assert.deepEqual(readVillagePlacementSave(storage, world.seed, ownedSave), staged);
+    }
+    capture?.(record);
+  }
   const { snapshotSha256, ...snapshot } = replaySnapshot(loaded, reloaded, prepared.staged);
   const upper = measureUpper ?
     upperConstruction(loaded, overlay.staticPlacements.map(row => prepared.positioned[0].at(row.at))) : {};
-  return { ...snapshot, ...walking, ...upper, snapshotSha256 };
+  return { ...snapshot, ...walking, ...upper, snapshotSha256,
+    ...(placementPreflight ? { exactLeasedWrite: true } : {}) };
 }
 
 export async function replayVillageOasis({ world, overlay, plan, approach, doorCrossing, route, oasis, fishingSource }) {
@@ -889,9 +919,10 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
     link: { forward, reverse }, upperSections, maximumUpperBytes, priorConstructionRetained: true };
 }
 
-function constructionRows(world, { manual14, pack5 }) {
+function constructionRows(world, { manual14, pack5, pack3 }) {
   return { base: world.save().edits, pack2: world.pack2Snapshot().cells,
-    manual14: manual14.snapshot().entries, pack5: pack5.snapshot().entries };
+    manual14: manual14.snapshot().entries, pack5: pack5.snapshot().entries,
+    ...(pack3 ? { pack3: pack3.runtime.entries().map(({ at, asset, yaw }) => ({ at, asset, yaw })) } : {}) };
 }
 
 function assertConstructionRetained(prior, after) {
@@ -927,8 +958,9 @@ function upperConstruction(loaded, cells) {
   for (const [key, section] of sections) {
     const terrain = meshChunk(loaded, ...section), water = pack2WaterSectionVertices(loaded, ...section);
     const fixtures = meshManual14Chunk(loaded.manual14Layer, ...section);
+    const roof = loaded.pack3Runtime?.chunkMesh(...section, { maxVertices: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
     const total = terrain.byteLength + water.byteLength + fixtures.opaque.byteLength + fixtures.transparent.byteLength +
-      loaded.pack5Layer.upperMesh(key).byteLength;
+      loaded.pack5Layer.upperMesh(key).byteLength + (roof?.byteLength ?? 0);
     assert.ok(total <= UPPER_SECTION_BYTES, 'Original upper section limit at ' + key);
     maximumUpperBytes = Math.max(maximumUpperBytes, total);
   }
@@ -1162,14 +1194,7 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
 }
 
 function startVillagePlacementFixture(raw, scope, prepared) {
-  const storage = mountainV8Storage(raw);
-  storage.setItem(SELECTED_SEED_KEY, String(scope.seed));
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(scope.seed))) {
-    keys.forEach((key, index) => {
-      const bytes = prepared.before[owner][index];
-      if (bytes !== null) storage.setItem(key, bytes);
-    });
-  }
+  const storage = storageForVillageImage(scope.seed, prepared.before, mountainV8Storage(raw));
   return { storage, options: { storage: raw, isolated: true, scope,
     verifyWriteAuthority: who => who.seed === scope.seed && who.isolated } };
 }
@@ -1192,7 +1217,7 @@ async function verifySupportedTownCohort({ world, site, prepared, expected, scop
 
 function saveNativeVillage(writes, seed, positioned) {
   const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
-  const layers = mountConstruction(world, writes);
+  const layers = mountConstruction(world, writes, { includePack3: positioned.some(plotUsesPack3) });
   for (const { overlay, plan, at, approachFill } of positioned) placeHouse(world, layers, overlay, plan, at, approachFill);
   return saveM2World(writes, world);
 }

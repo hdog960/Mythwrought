@@ -7,7 +7,7 @@ function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
 }
 
-export function placeHouse(world, { manual14, pack5 }, overlay, plan, at, approachFill = []) {
+export function placeHouse(world, { manual14, pack5, pack3 }, overlay, plan, at, approachFill = []) {
   const originalEditCount = world.save().edits.length;
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {
     for (let y = fromY; y < toYExclusive; y++) {
@@ -28,13 +28,17 @@ export function placeHouse(world, { manual14, pack5 }, overlay, plan, at, approa
     requirePlacement(world.set(...position, liveIds[cell.asset]), 'Native house voxel was refused');
   }
   const manualRows = [];
+  const roofRows = [];
   for (const cell of overlay.staticPlacements.filter(cell => !Object.hasOwn(liveIds, cell.asset))) {
-    const shape = resolveManualFivePackAsset(cell.asset, { orientation: cell.orientation, variant: cell.variant });
+    const shape = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
+      orientation: cell.orientation === 'none' ? 'north' : cell.orientation, variant: cell.variant });
     const orientation = (shape.orientation + plan.turns) % 4;
     const position = at(cell.at);
     if (shape.sourcePack === 2) {
       const rotation = cell.asset === 'pack2:022' ? 0 : orientation;
       requirePlacement(world.placePack2(...position, shape.numericId, { rotation }), 'House Pack 2 placement was refused');
+    } else if (shape.sourcePack === 3) {
+      roofRows.push({ at: position, asset: cell.asset, orientation });
     } else if (shape.sourcePack === 4) {
       manualRows.push({ at: position, asset: cell.asset, numericId: shape.numericId, orientation });
     } else {
@@ -43,8 +47,15 @@ export function placeHouse(world, { manual14, pack5 }, overlay, plan, at, approa
       requirePlacement(result.ok, result.reason);
     }
   }
-  const manual = manual14.placeMany(manualRows);
-  requirePlacement(manual.ok, manual.reason);
+  if (roofRows.length) {
+    requirePlacement(pack3, 'House requires its Pack 3 construction owner');
+    const roofs = pack3.placeMany(roofRows);
+    requirePlacement(roofs.ok, roofs.reason);
+  }
+  if (manualRows.length) {
+    const manual = manual14.placeMany(manualRows);
+    requirePlacement(manual.ok, manual.reason);
+  }
   for (const door of overlay.doors) {
     const rotation = (door.yaw + plan.turns) % 4;
     const state = { rotation, open: true };
