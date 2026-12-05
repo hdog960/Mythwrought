@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "244397032e260aadc55739ab904b6ef5a76cee56",
+  "head": "e5273e887b2470e1100f04582d1a6c9a4555aa9a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV eight-building seed-19 town and real format-6 owner recovery",
+  "phase": "Alpha 1.0 CIV ten-building seed-19 desert town with tavern and stable",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Placed Sunshale Court of the Five Lamps at [2737,11,3610]. Native movement verifies 542 original positions, both original doors and 91- and 94-position connections. All nine earlier routes remain exact. The real eight-building witness uses the existing format-6 fallback at 1,169,000 bytes and repairs the exact owner journals. Private v261 Chromium reopens both Temple and Theater entrances and recovers receipts 1–8.",
-  "blocker": "The shorter available Temple approach drops before its doorway and refuses the native body. The qualified arrangement uses a nearby rising approach. Larger exact owner stages and open-world authority still require qualification.",
-  "remaining": "Continue toward a 12–16 building original town. Qualify ordinary procedural settlements, catalog approval, full regional and gameplay coverage, physical iPhone play and release.",
-  "next": "Survey the remaining original seed-19 desert town service types against the eight exact plots and eleven retained routes. Use the existing format-6 witness and avoid repeating an existing building type.",
+  "done": "Placed Saffroncup Shade Tavern at [2799,15,3591] and Ochreshade Split-Yard Stable at [2614,12,3564]. The audits preserve 581 and 615 authored walk locations, the original door geometry and 36- and 50-position pedestrian links. Ochreshade uses its exact inherited furnishing repair and stable door overlay. The compact native stage repairs every journal and v261 Chromium cold reopens both new entrances with placement receipts 1–10.",
+  "blocker": "The tenth-building witness remains closed. The public branch and ordinary Home Screen world creation still require the original release and production admission gates.",
+  "remaining": "Reach the original 12–16 building town target, qualify procedural town generation, exact production catalog approval, regional gameplay and economy, physical iPhone acceptance and publication.",
+  "next": "Qualify two more original structures on the same signed seed-19 terrain and protect all current structures and routes. Batch their browser verification if the two authentic layouts fit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native Sunshale placement, both exact connections and exact journal recovery",
-    "Existing compressed fallback format 6 at stage SHA-256 cef09b3fcc22670e475cf648eeec9e9d0b0e23d0261d9a6b1f02484eda842df4",
-    "Combined Chromium test of eight exact receipts and original Temple and Theater entrances",
+    "Exact format-6 native tavern and stable stages and signed original stable overlay",
+    "Cold Chromium v261 all ten placement receipts and both original entrances",
     "node --check and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed19-desert-town-theater.mjs",
-    "tools/civilization/town-service-survey.mjs",
+    "tools/civilization/audit-seed19-desert-town-hearths.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-temple-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-temple-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-tavern-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-stable-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-tavern-stable-browser.json"
   ],
   "recovery": [
-    "Use --after-theater=PATH with the pinned civic audit to reproduce the eighth stage",
-    "Run the preceding seven-building browser command with --desert-town-temple=PATH appended"
+    "Use the signed four-building bundle, both residence stages, Theater stage and Temple stage with audit-seed19-desert-town-hearths.mjs. Pass --after-tavern=PATH for the stable.",
+    "Append --desert-town-tavern and --desert-town-stable to the unchanged browser predecessor arguments."
   ]
 }
