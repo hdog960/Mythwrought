@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e7a43f6290ff50ebe372ccfb91330d07b5c0d7a0",
+  "head": "d397539ba5b166faccb3dbf058cbb63897ca4618",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV9 and CIV10 original Redwash merchant at the first staffed counter",
+  "phase": "Alpha 1.0 CIV9 and CIV10 authenticated Redwash citizens on both signed settlements",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original seed-180 Redwash placement receipt now authorizes one durable merchant registration. The single live UNI engine moves and renders the citizen between the original packing bay and the staff side of the counter, sharing the existing eight-actor awake limit. The native replay completed two cycles and kept the citizen outside the original creature sidecar. Chromium drew the grounded merchant at the staff stance, recovered its registration on a cold reopen and completed the existing fixture trade interruption, cancellation and retry. The four settlement receipts and ordinary save sentinel stayed exact. A reverted edit still revokes public counter access.",
-  "blocker": "Only the private signed seed-180 Redwash mounts the citizen in this candidate. The native preflight repaired an inherited saved-village survey reference, reproduced the signed seed-42 settlement and verified both staff paths on the real geometry. The two native routes are exact translations by [4660,2,1514].",
-  "remaining": "Apply the authenticated worker to the second Redwash placement. The merchant work cycle currently starts from the packing bay on a new tab. Persistent daily behavior, broader population, live stock and currency policy, other Alpha roadmap requirements and physical device qualification remain open.",
-  "next": "Extend the existing receipt-backed Redwash citizen to the authentic seed-42 Redwash placement. Preserve scope isolation, the original public counter [2047,15,-387] and the natural oasis water. Use the native packing bay [2039.5,15,-377.5] and verified staff stance [2045.5,15,-386.5], preserve the shared awake budget and verify the registered worker survives a cold reopen.",
+  "done": "The same native mesh and independently verified packing route now mount under the original Redwash service receipts for seeds 180 and 42. The worker registry binds each citizen to its own exact signed settlement and preserves the first registration bytes. The seed-42 browser walked the original street and public counter, drew the staff-side worker within the shared budget, recovered its own registration on a cold reopen and conserved inventory and currency through the existing scoped trade replay. All four original settlement receipts and the natural oasis water stayed readable.",
+  "blocker": "Durable registration records ownership, role and exact native workplace. A cold tab currently restarts the visible work cycle even if the player last saved while the actor was at the counter. The prior seed-180 evidence and latest seed-42 cold evidence both demonstrate that gap.",
+  "remaining": "Persist each merchant's active work shift and grounded position between tabs under the existing fixture lease. Continue the broader CIV population, services, public release-scoped development and physical device gates.",
+  "next": "Add a bounded work-shift checkpoint to the stock world Save path for the signed Redwash residents. Recover the exact grounded assignment within the existing native route, reject foreign or invalid records, and preserve both underlying settlement and ordinary creature save contracts. Prove the real Save button and a cold reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "35 focused Node tests for shared creature lifecycle and source authority, app update and PWA atomic cache passed.",
-    "Native signed seed-180 live engine completed two working cycles and preserved the legacy roster. Exact signed seed-42 collision replay completed both 16-node routes. The saved-village oasis and six-building replays regenerated exact prior stage digests.",
-    "tests/civ-closed-game-browser.mjs --village-service=REDWASH_STAGE --village-extension=VILLAGE_STAGE --redwash-commerce --redwash-citizen (Chromium, native movement, GPU draw, registration replay, genuine counter and eight trade receipts)"
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed).",
+    "tests/civ-closed-game-browser.mjs --oasis-village=OASIS_STAGE --village-extension=OASIS_EXTENSION --redwash-commerce --redwash-citizen (native counter stance, active/drawn actor, cold registration, original water and four settlement receipts, eight scoped trade receipts).",
+    "Native seed-42 and seed-180 bidirectional route evidence was published with checkpoint 274. Both paths translate exactly by [4660,2,1514]."
   ],
   "files": [
     "src/civilization/game-host-fixture.mjs",
     "src/civilization/redwash-citizen.mjs",
-    "src/mobs/live-game.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/redwash-citizen-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/redwash-citizen-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-oasis-citizen-browser.json"
   ],
   "recovery": [
-    "Loopback release 20261204-civ-redwash-citizen-rc1, stage 20261204-v175, 662 staged assets. Manifest SHA-256 53bdf97c3d36f2a0310f33fcee8303e3f654d5a74ddc5947fe40c0e167bad9ca.",
-    "For seed 42, run audit-village-oasis.mjs BUILDER SEED180_EXTENSION --cohort-service --stage=OASIS_STAGE then audit-village-extension.mjs BUILDER --oasis-stage OASIS_STAGE OASIS_EXTENSION. Original Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Service digest 33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2. Extension digest e13c758c9828fcb7f98e2c7489c87fe13195f9b3da2bc09d409f5f5737f1253a.",
-    "Production and the existing Home Screen shortcut remain on 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Exact candidate is in draft PR #564. Physical iPhone qualification and creator release authorization are pending."
+    "Loopback release 20261204-civ-oasis-redwash-citizen-rc1, stage 20261204-v176, 662 staged files. Manifest SHA-256 935930f18978ddf413a69b6fd39a69636655020d325136621049cf55f01139e1.",
+    "Seed 42 exact Redwash service digest 33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2, extension e13c758c9828fcb7f98e2c7489c87fe13195f9b3da2bc09d409f5f5737f1253a. Use the existing real staged fixtures and native route evidence from checkpoint 274.",
+    "Public Home Screen deployment remains at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 holds candidate changes. No physical iPhone acceptance has been recorded."
   ]
 }
