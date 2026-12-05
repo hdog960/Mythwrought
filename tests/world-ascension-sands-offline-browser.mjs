@@ -84,11 +84,12 @@ const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
 const forgottenDepthsRetraction = process.argv.includes('--forgotten-depths-retraction');
 const forgottenDepthsPlatform = process.argv.includes('--forgotten-depths-platform');
 const forgottenDepthsGravity = process.argv.includes('--forgotten-depths-gravity');
+const forgottenDepthsAlarm = process.argv.includes('--forgotten-depths-alarm');
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
-  forgottenDepthsFlood || forgottenDepthsGravity;
+  forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -747,14 +748,14 @@ try {
     ...(companion ? [[companion.seed, activeGenerator]] : [])], imports });
 
   let preparedExpedition = null;
-  if (forgottenDepthsRetraction || forgottenDepthsWalkway) {
-    const roomId = forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
+  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm) {
+    const roomId = forgottenDepthsAlarm ? 'r2.15' : forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
     preparedExpedition = await page.evaluate(async ({ scope, seed, roomId }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
       return prepareBrowserExpedition(seed, roomId);
     }, { scope, seed: basinSeed, roomId });
-    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsRetraction ? ['e55','e84'] : ['e110','e139','e55','e84']);
+    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsWalkway ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
 
@@ -954,7 +955,7 @@ try {
       hub: expected.stations.at(-1), socket: expected.socket, theme: 'sunken-treasury', architecture: 6, closedGates: 18 });
     let poses = [];
     const start = forgottenDepthsDiscovery ? [432, -121, 124] : expected.stations[0];
-    if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle && !forgottenDepthsRetraction) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
+    if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle && !forgottenDepthsRetraction && !forgottenDepthsAlarm) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
     async function walkTo([x, feet, z], radius = .24) {
       await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
       await page.keyboard.down('w');
@@ -996,13 +997,50 @@ try {
         assert.equal(await readBytes(), before);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
       }
-      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle && !forgottenDepthsRetraction) {
+      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle && !forgottenDepthsRetraction && !forgottenDepthsAlarm) {
         startPhase('verify the connector creates no room discovery and walk into the original entrance');
         poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsRetraction) {
+      if (forgottenDepthsAlarm) {
+        startPhase('walk onto the authentic third-floor alarm plate in the installed game');
+        const approach = [505,-145,185], plate = [505,-145,187];
+        const readAlarm = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsAlarm());
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+        const ready = await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsAlarm()?.phase === 'ready',
+          undefined, { timeout: 25000 });
+        await ready.dispose();
+        const before = await readBytes();
+        const watchWarning = page.waitForFunction(() => {
+          const alarm = window.__mythwroughtTest.forgottenDepthsAlarm();
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonAlarmVertices);
+          return alarm?.phase === 'warning' && vertices > 0 ? { ...alarm, vertices } : null;
+        }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
+        const [standing, warning] = await Promise.all([walkTo(plate), watchWarning]);
+        await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsAlarm()?.phase === 'cooldown',
+          undefined, { timeout: 25000 });
+        const settled = await readAlarm();
+        assert.deepEqual(settled, { id: 'alarm:r2.15', phase: 'cooldown', requests: 1, accepted: 1 });
+        assert.equal(await readBytes(), before);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('verify the original alarm is quiet after cold offline recovery');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+        await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsAlarm()?.phase === 'ready',
+          undefined, { timeout: 25000 });
+        assert.deepEqual(await readAlarm(), { id: 'alarm:r2.15', phase: 'ready', requests: 0, accepted: 0 });
+        assert.equal(await readBytes(), before);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, approach, plate, standing,
+          warning, settled, glError, noColdReplay: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsRetraction) {
         startPhase('walk onto the exact authored retracting staircase on the third floor');
         const start = [565,-145,189], top = [567,-143,189];
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);

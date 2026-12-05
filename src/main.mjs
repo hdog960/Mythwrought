@@ -1263,6 +1263,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
           readPlayer,
           readGravityPlayer:()=>mobSession?.riderPosition()?null:readPlayer(),
+          deliverAlarm:(alert,point)=>isCurrent()&&mobSession?.hearDungeonAlarm(alert,point)===true,
           readBodies:()=>{
             const creatures=mobSession?.physicalBodies();
             if(!creatures)return null;
@@ -3553,23 +3554,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const showHazards=help.hidden&&!exploration.isOpen();
       const trap=showHazards?dungeonDiscovery?.trapPicture():null;
       const gravity=showHazards?dungeonDiscovery?.gravityPicture():null;
+      const alarm=showHazards?dungeonDiscovery?.alarmPicture():null;
       if(mountForgottenDepths){
         canvas.dataset.dungeonTrapVertices=String((trap?.vertices.length??0)/9);
         canvas.dataset.dungeonGravityVertices=String((gravity?.vertices.length??0)/9);
+        canvas.dataset.dungeonAlarmVertices=String((alarm?.vertices.length??0)/9);
       }
-      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'');
+      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'');
       if(nextOutlineKey!==outlineKey){
         outlineKey=nextOutlineKey;
         // Teal indicates the mineable target; amber marks the adjacent
         // valid placement cell. Both are world-space geometry, not HUD.
         const mine=focused?.hit?outlineVertices(focused.hit,[.44,.90,.81]):new Float32Array();
         const preview=placeKey?outlineVertices(focused.adjacent,[.97,.76,.38]):new Float32Array();
-        const hazardOffset=mine.length+preview.length+echo.vertices.length;
-        const data=new Float32Array(hazardOffset+(trap?.vertices.length??0)+(gravity?.vertices.length??0));
-        data.set(mine);data.set(preview,mine.length);
-        data.set(echo.vertices,mine.length+preview.length);
-        if(trap)data.set(trap.vertices,hazardOffset);
-        if(gravity)data.set(gravity.vertices,hazardOffset+(trap?.vertices.length??0));
+        const layers=[mine,preview,echo.vertices,trap?.vertices,gravity?.vertices,alarm?.vertices].filter(Boolean);
+        const data=new Float32Array(layers.reduce((length,vertices)=>length+vertices.length,0));
+        let offset=0;
+        for(const vertices of layers){data.set(vertices,offset);offset+=vertices.length;}
         gl.bindBuffer(gl.ARRAY_BUFFER,outlineBuffer);
         gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
         outlineCount=data.length/9;
@@ -5537,6 +5538,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
+        forgottenDepthsAlarm:()=>dungeonDiscovery?.alarmStatus()??null,
         forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,
         forgottenDepthsFloodCells:id=>world.forgottenDepthsLayout?.floods.find(spec=>spec.id===id)?.cells??[],
         forgottenDepthsPlatformStations:id=>world.forgottenDepthsLayout?.platforms.find(spec=>spec.id===id)?.stations??[],

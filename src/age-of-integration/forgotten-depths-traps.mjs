@@ -1,24 +1,49 @@
 import { advanceTrap, initialTrapState, trapCatalog } from '../forgotten-depths/traps.mjs';
+import { advanceAlarm, alarmCatalog, initialAlarm } from '../forgotten-depths/alarms.mjs';
 import { BODY_HEIGHT, BODY_RADIUS, outlineVertices } from '../voxel.mjs';
 
-export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify }) {
+export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify, deliverAlarm }) {
   const { geometry, furnishing, roomAt } = world.forgottenDepthsLayout;
   const traps = new Map(trapCatalog(geometry, furnishing).map(spec => [spec.roomId, spec]));
-  const states = new Map();
+  const alarms = new Map(alarmCatalog(geometry, furnishing).map(spec => [spec.roomId, spec]));
+  const states = new Map(), alarmStates = new Map();
+  const revision = () => geometry.layoutDigest;
   let tick = 0, visible = null, status = null;
+  let alarmVisible = null, alarmStatus = null;
+
+  function stepAlarm(presence, body, read) {
+    const spec = presence && alarms.get(presence.id);
+    if (!spec) { alarmVisible = alarmStatus = null; return; }
+    const { id, dungeonId, layoutDigest, plates } = spec;
+    const previous = alarmStates.get(id) ?? { state: initialAlarm(spec), requests: 0, accepted: 0 };
+    const observation = { id, dungeonId, layoutDigest, tick, body, revision: revision() };
+    const result = advanceAlarm(spec, previous.state, observation, read, revision, witness => witness === observation);
+    const [x, y, z] = plates[1];
+    const heard = result.alert && deliverAlarm(result.alert, [x + .5, y, z + .5]) === true;
+    const current = { state: result.state, requests: previous.requests + Number(!!result.alert), accepted: previous.accepted + Number(!!heard) };
+    alarmStates.set(id, current);
+    alarmStatus = { id, phase: current.state.phase, requests: current.requests, accepted: current.accepted };
+    const key = id + '/' + current.state.serial;
+    if (current.state.phase === 'warning' && alarmVisible?.key !== key) {
+      alarmVisible = { key, vertices: Float32Array.from(plates.flatMap(cell => Array.from(outlineVertices(cell, [1,.63,.3])))) };
+    } else if (current.state.phase !== 'warning') alarmVisible = null;
+    if (result.cue) notify('A dungeon alarm is rattling');
+    if (result.alert) notify('Dungeon alarm rang');
+  }
 
   function step(dungeon) {
     const player = isCurrent() ? readPlayer() : null;
-    if (!player) { visible = status = null; return; }
+    if (!player) { visible = status = alarmVisible = alarmStatus = null; return; }
     const presence = roomAt(player), spec = presence && traps.get(presence.id);
     tick++;
     if (!spec || !resident(presence.cell) || !dungeon.discovered.includes(spec.roomId)) {
-      visible = status = null;
+      visible = status = alarmVisible = alarmStatus = null;
       return;
     }
     const { x, feet, z } = player;
     const body = [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
     const read = (x, y, z) => resident([x,y,z]) ? world.get(x,y,z) : null;
+    stepAlarm(presence, body, read);
     const previous = states.get(spec.id) ?? initialTrapState();
     const result = advanceTrap(spec, previous, { tick, body, readCell: read, disarmed: dungeon.disarmedTraps.includes(spec.id) });
     const { state, cues, exposure } = result;
@@ -37,5 +62,6 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
       .flatMap(cell => Array.from(outlineVertices(cell, color)))) };
   }
 
-  return { step, picture: () => visible, status: () => status };
+  return { step, picture: () => visible, status: () => status,
+    alarmPicture: () => alarmVisible, alarmStatus: () => alarmStatus };
 }

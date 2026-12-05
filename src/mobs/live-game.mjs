@@ -88,6 +88,7 @@ export function createLiveMobSession({
     throw TypeError('Invalid natural starter witness limit');
   const nativeStarterBirths=trackBirth?new Map():null;
   let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=canonicalHealth===null?100:null,lastStored=null,elapsed=0;
+  let dungeonSound=null;
   let ownsCanonicalHealth=canonicalHealth!==null;
   const playerHealth=()=>canonicalHealth===null?health:canonicalHealth.project()?.health??null;
   function useCanonicalHealth(authority){
@@ -271,6 +272,14 @@ export function createLiveMobSession({
       return true;
     }
   };
+  function hearDungeonAlarm(alert,position){
+    const layout=world.forgottenDepthsLayout;
+    if(!layout||!canAct()||alert?.kind!=='attention-request'||typeof alert.id!=='string'||alert.sourceRevision!==layout.geometry.layoutDigest||
+       !alert.id.startsWith(layout.graph.dungeonId+'/'+alert.sourceRevision+'/alarm:'+alert.roomId+':')||
+       !queryResident(position)||world.get(...position.map(Math.floor))!==0)return false;
+    dungeonSound={position:[...position],loudness:1,until:elapsed+.3};
+    return true;
+  }
   function advance(seconds,regions=[]){
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
@@ -283,6 +292,7 @@ export function createLiveMobSession({
       return;
     }
     elapsed+=dt;
+    if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     companions.advance(dt);animals.advance(dt);
     const observer=player.position;
@@ -299,6 +309,7 @@ export function createLiveMobSession({
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
+      ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
       override:mob=>animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
@@ -548,7 +559,7 @@ export function createLiveMobSession({
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
       cancelPendingHealth:()=>canAct()?canonicalHealth.cancelPending():Promise.resolve(null)
     }),
-    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,physicalBodies,
+    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,physicalBodies,hearDungeonAlarm,
     get query(){return query;}, get engine(){return rosterView;}};
   if(trackBirth)nativeStarterReaders.set(session,id=>{
     const birth=nativeStarterBirths.get(id);

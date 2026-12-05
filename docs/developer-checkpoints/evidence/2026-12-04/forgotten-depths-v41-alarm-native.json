@@ -1,0 +1,64 @@
+{
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "site": {
+    "id": "alarm:r2.15",
+    "dungeonId": "fd:v1:180:-1:0",
+    "layoutDigest": "fd1:ea34827bc9b99ae0",
+    "roomId": "r2.15",
+    "plates": [
+      [
+        504,
+        -145,
+        187
+      ],
+      [
+        505,
+        -145,
+        187
+      ],
+      [
+        506,
+        -145,
+        187
+      ]
+    ],
+    "warning": 30,
+    "cooldown": 240
+  },
+  "delivered": [
+    {
+      "alert": {
+        "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/alarm:r2.15:1",
+        "roomId": "r2.15",
+        "sourceRevision": "fd1:ea34827bc9b99ae0",
+        "tick": 31,
+        "kind": "attention-request"
+      },
+      "position": [
+        505.5,
+        -145,
+        187.5
+      ],
+      "accepted": true
+    }
+  ],
+  "messages": [
+    "A dungeon alarm is rattling",
+    "Dungeon alarm rang"
+  ],
+  "controlledActor": "mob-50-1",
+  "after": "investigate",
+  "spawn": [
+    505.5,
+    -145,
+    184.5
+  ],
+  "position": [
+    505.5,
+    -145,
+    185.31999999999994
+  ],
+  "unchangedPopulation": true,
+  "unchangedHealth": true
+}

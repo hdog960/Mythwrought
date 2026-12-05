@@ -27,7 +27,7 @@ const definition = { ...originalDefinition,
 };
 
 export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, readBodies = () => null,
-  readGravityPlayer = readPlayer, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
+  readGravityPlayer = readPlayer, deliverAlarm = () => false, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
   const { graph, geometry, furnishing, binding, roomAt, routeAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
   const scope = { worldId: 'world:' + world.seed, profileId: binding.identity.profile, generation: binding.identity.sourceVersion };
   const actorScope = { ...scope, actorId };
@@ -43,7 +43,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const keyOwner = createForgottenDepthsKeyOwner({ world, binding, readPlayer, resident });
   const puzzleOwner = createForgottenDepthsPuzzleOwner({ world, binding, readPlayer, resident });
   const secretOwner = createForgottenDepthsSecretOwner({ world, binding, readPlayer, readGate, resident });
-  const traps = createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify });
+  const traps = createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify, deliverAlarm });
   const stairs = createForgottenDepthsRetractions({ world, readPlayer, resident, isCurrent, notify });
   const floods = createForgottenDepthsFloods({ world, readPlayer, resident, isCurrent, notify });
   const platforms = createForgottenDepthsPlatforms({ world, readPlayer, readBodies, resident, isCurrent, notify });
@@ -353,6 +353,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     tickTraps: () => traps.step(projected.dungeon),
     trapPicture: traps.picture,
     trapStatus: traps.status,
+    alarmPicture: traps.alarmPicture,
+    alarmStatus: traps.alarmStatus,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),
     keyInteraction: () => keyOwner.interaction(projected.dungeon, projected.keyReceipts),
