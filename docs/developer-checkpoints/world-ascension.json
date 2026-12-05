@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0172d91703e8b888a58000007f9a22f442a1d565",
+  "head": "f45999745ec7b7f1b16d329fad117b13b3a6ad33",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV two connected seed-19 residences, fifth and sixth buildings",
+  "phase": "Alpha 1.0 CIV seven-building seed-19 desert town with Ochrelamp Theater",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Sundrift Offset Court House at [2651,10,3557] and Clayrill Stepped Hall House at [2624,9,3435] extend the v45 desert town. Each requires three measured stone supports. Exact native replay verifies 684 and 624 authored walking positions, 73- and 29-position links in both directions, exact format-5 journal repair and all earlier paths. Private v261 Chromium independently reopens both residence entrances and recovers receipts 1–6.",
-  "blocker": "The closed witnesses preserve all existing owners. Ordinary procedural generation and release gates remain open.",
-  "remaining": "Continue toward the original 12–16 building town, regional procedural admission, economy, and the inherited device and production requirements.",
-  "next": "Qualify Ochrelamp Stepside Theater at [2694,11,3497] as the seventh original structure. Its native report reaches 473 authored locations and both 19- and 22-position links within the original 2 MiB stage cap.",
+  "done": "Placed the original Ochrelamp Stepside Theater at [2694,11,3497] with its exact source. Native replay verifies 473 authored positions, both original doors, 19- and 22-position connections and all seven earlier routes. The exact format-5 journal repairs under the existing 2 MiB limit at 2,056,814 bytes. Private v261 Chromium independently enters both Theater doors and recovers all seven receipts after reopening.",
+  "blocker": "The seven-building stage is close to the existing witness limit. Any further construction must retain every owner's exact bytes within that limit. The original Temple candidate also exposed a drop before its entry that blocked the native body.",
+  "remaining": "Reach the 12–16 building target through original eligible construction, then qualify ordinary procedural admission, regional content, economy, device play and publication.",
+  "next": "Find an eighth eligible structure with an uninterrupted original entrance, and measure its real owner encoding and recovery before considering any change to the witness codec.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Both pinned native residence stages reproduced byte-for-byte",
-    "One combined closed Chromium residence test with all six receipts and ordinary save sentinel",
+    "Exact native Ochrelamp stage 8e13bd755c06370b6941ea823177420257601ef2b3e2104b891c33c25eed4c47",
+    "Original two-way pedestrian connections and earlier routes",
+    "Cold Chromium v261 theater access, and strict receipts 1–7",
     "node --check and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed19-desert-town-residence.mjs",
+    "tools/civilization/audit-seed19-desert-town-theater.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-second-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-residences-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-theater-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-theater-browser.json"
   ],
   "recovery": [
-    "Recreate the four-building bundle with audit-seed19-desert-town --provision-house. Recreate both residence stages with audit-seed19-desert-town-residence and --after-residence=PATH.",
-    "Browser arguments are --desert-town=PATH --village-extension=PATH --village-followup=PATH"
+    "Generate the seed-19 Provision House stage, then both exact town residences and the Theater stage with their pinned audits",
+    "Use --desert-town, --village-extension, --village-followup and --desert-town-theater in the closed browser harness"
   ]
 }
