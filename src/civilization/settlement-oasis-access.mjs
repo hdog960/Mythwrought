@@ -2,7 +2,7 @@ import { WATER_CANDIDATE_ID } from '../block-packs/pack-2/water.mjs';
 import { oasisSites } from '../manual-biomes/environment-oasis.mjs';
 import { v6BiomeAt, V6_BIOME_TILE_SIZE } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { readSettlementBearingColumn } from './site-discovery.mjs';
-import { findVillageConnection } from './village-connection.mjs';
+import { scanVillageConnection } from './village-connection.mjs';
 
 const searchDistance = 168;
 const bankLimit = 6;
@@ -51,7 +51,17 @@ export function surveyVillageOases(world, point) {
   return { searchDistance, trials, oases: [...oases.values()].sort((a, b) => distance(point, a.center) - distance(point, b.center)) };
 }
 
-export function findVillageOasisWalk(world, site, start, oasis, reserved, { isCurrent } = {}) {
+function finishSurvey(survey) {
+  let step = survey.next();
+  while (!step.done) step = survey.next();
+  return step.value;
+}
+
+export function findVillageOasisWalk(world, site, start, oasis, reserved) {
+  return finishSurvey(scanVillageOasisWalk(world, site, start, oasis, reserved));
+}
+
+function* scanVillageOasisWalk(world, site, start, oasis, reserved, isCurrent) {
   const wet = new Set(oasis.water.map(({ at: [x, , z] }) => columnKey(x, z)));
   const banks = [];
   for (const [x, z] of oasis.shore) {
@@ -63,8 +73,26 @@ export function findVillageOasisWalk(world, site, start, oasis, reserved, { isCu
   }
   banks.sort((a, b) => distance(start, a) - distance(start, b));
   for (const bank of banks.slice(0, bankLimit)) {
-    const result = findVillageConnection(world, site, start, bank, reserved, { isCurrent });
+    const result = yield* scanVillageConnection(world, site, start, bank, reserved, { isCurrent });
     if (result?.forward.ok && result.reverse.ok) return result;
   }
   return null;
+}
+
+export function readNaturalSettlementOasis(world, site, { isCurrent, isReserved = () => false }) {
+  return finishSurvey(scanNaturalSettlementOasis(world, site, { isCurrent, isReserved }));
+}
+
+export function* scanNaturalSettlementOasis(world, site, { isCurrent, isReserved }) {
+  if (!isCurrent()) return { ok: false, reason: 'stale-source' };
+  if (site?.biome !== 'desert' || typeof world.getPack2State !== 'function' || typeof world.base?._oasisNear !== 'function')
+    return { ok: false, reason: 'oasis-site-unavailable' };
+  const { oases } = surveyVillageOases(world, site.center);
+  for (const oasis of oases) {
+    const walk = yield* scanVillageOasisWalk(world, site, site.center, oasis, isReserved, isCurrent);
+    if (!isCurrent()) return { ok: false, reason: 'stale-source' };
+    if (walk) return { ok: true, site: site.id, oasis: { center: oasis.center, sourceCells: oasis.water.length,
+      shore: walk.route.at(-1), ...walk } };
+  }
+  return isCurrent() ? { ok: true, site: site.id, oasis: null } : { ok: false, reason: 'stale-source' };
 }

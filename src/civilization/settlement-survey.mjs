@@ -1,6 +1,7 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
+import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, surveyMountainSettlementAlternate } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -87,7 +88,7 @@ function openSettlementHostYield() {
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions = defaultPlotOptions, candidatesPerPlot = 16,
-  observeBearingColumn = readSettlementBearingColumn }) {
+  observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -104,8 +105,17 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   if (!offer.ok) return { ...offer, site };
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
 
+  let oasisAccess;
+  if (preserveOasisAccess && site.biome === 'desert') {
+    yield 'oasis-access';
+    const access = yield* scanNaturalSettlementOasis(world, site, { isCurrent, isReserved });
+    oasisAccess = access.oasis;
+    if (!isCurrent()) return { ok: false, state: 'stale-world' };
+  }
+  const oasisApproach = new Set(oasisAccess?.route.map(([x, , z]) => x + ',' + z));
+  const reservedGround = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [];
-  const reservedPlot = (x, z) => isReserved(x, z) || reservations.some(reserves => reserves(x, z));
+  const reservedPlot = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
   const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
@@ -160,8 +170,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const byContract = new Map(plots.map(({ entry }) => [entry.placement, entry]));
   const preparePlacement = () => prepareCohort[site.classification]({ getWorld, site, plots: placementOptions,
     planBuildingPlacement: (contract, pose, terrain) => planFor(byContract.get(contract), pose, terrain),
-    sourceIsCurrent: isCurrent, isReserved });
-  return { ok: true, site, plots, links, isCurrent, preparePlacement };
+    sourceIsCurrent: isCurrent, isReserved: reservedGround });
+  return { ok: true, site, plots, links, isCurrent, preparePlacement, ...(oasisAccess ? { oasisAccess } : {}) };
 }
 
 function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearingColumnAt) {

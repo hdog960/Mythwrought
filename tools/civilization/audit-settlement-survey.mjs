@@ -23,6 +23,7 @@ const batched = flags.includes('--batched-search');
 const schedulerFlag = flags.find(flag => flag.startsWith('--host-scheduler='));
 const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
 const oasisSource = flags.includes('--oasis-source');
+const preserveOasisAccess = flags.includes('--preserve-oasis-access');
 const townSource = flags.includes('--town-source');
 const snowSource = flags.includes('--snow-source');
 const woodlandSource = flags.includes('--woodland-source');
@@ -32,12 +33,13 @@ const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!retainNaturalApproaches || paved) &&
-  (!(oasisSource || townSource) || natural) && (!woodlandSource || !natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
+  (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
+  (!woodlandSource || !natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
   [oasisSource, townSource, snowSource, woodlandSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
-      '--retain-natural-approaches', '--snow-source', '--woodland-source'].includes(flag)),
+      '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage. Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -149,7 +151,7 @@ if (stagePath || naturalSnow) {
     };
   }
 }
-const surveyOptions = { ...options, catalog: fixtureCatalog,
+const surveyOptions = { ...options, catalog: fixtureCatalog, preserveOasisAccess,
   ...(naturalSnow ? { plotOptions: snowSurvey.plotOptions } : natural ? {} : { plotOptions }) };
 let yields = 0;
 let routeSearchYields = 0, routeWalkYields = 0;
@@ -170,6 +172,7 @@ assert.equal(result.ok, true, JSON.stringify(naturalSnow ? { ...result, survey: 
 assert.equal(result.site.id, scope.site);
 assert.equal(result.plots.length, townSource ? 12 : 6);
 assert.equal(result.links.length, result.plots.length - 1);
+if (preserveOasisAccess) assert.equal(result.oasisAccess?.route.length, 64);
 assert.ok(result.isCurrent());
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 
@@ -239,6 +242,8 @@ assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
   ...(naturalSnow ? { snowSurvey: snowSurvey.evidence() } : {}),
+  ...(result.oasisAccess ? { oasisSurvey: { sourceCells: result.oasisAccess.sourceCells,
+    approachPositions: result.oasisAccess.route.length, shore: result.oasisAccess.shore } } : {}),
   ...(batched ? { batchedSearch: { ...(scheduler ? { scheduler, elapsedMs } : {}),
     ...(scheduler === 'default' ? {} : { hostYields: yields, routeSearchYields, routeWalkYields }),
     sourceEditDuringYieldRefused: true } } : {}),

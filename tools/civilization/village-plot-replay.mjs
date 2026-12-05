@@ -490,7 +490,7 @@ export function replaySavedVillageFishingShore(extensionFixture, route, center) 
   });
 }
 
-export async function replaySurveyedOasisAccess({ placement, paved }, { site, plots }, originalFishableCell) {
+export async function replaySurveyedOasisAccess({ placement, paved }, { site, plots, oasisAccess }, originalFishableCell) {
   const { oasis, routes } = await inspectSavedVillageStage(placement, world => {
     const { oases } = surveyVillageOases(world, site.center);
     const oasis = oases.find(candidate => candidate.water.some(({ at }) =>
@@ -509,6 +509,15 @@ export async function replaySurveyedOasisAccess({ placement, paved }, { site, pl
   const cells = paved ? openVillagePlacementStage(paved, scope).stage.road : [];
   const paving = new Set(cells.map(cell => cell.at.join(',')));
   return inspectSavedVillageStage(paved ?? placement, world => {
+    let retainedSurveyRoute;
+    if (oasisAccess) {
+      assert.deepEqual(oasisAccess.center, oasis.center);
+      assert.ok(oasisAccess.route.every(([x, feet, z]) => !paving.has([x, feet - 1, z].join(','))));
+      const positions = oasisAccess.route.map(([x, feet, z]) => ({ x, feet, z }));
+      const forward = traverseRetainedDescent(world, positions), reverse = traverseRetainedDescent(world, positions.toReversed());
+      assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
+      retainedSurveyRoute = { length: positions.length, forward, reverse };
+    }
     for (const natural of routes) {
       const route = natural.map(([x, feet, z]) => {
         if (!paving.has([x, feet - 1, z].join(','))) return [x, feet, z];
@@ -517,6 +526,7 @@ export async function replaySurveyedOasisAccess({ placement, paved }, { site, pl
       const points = route.map(([x, feet, z]) => ({ x, feet, z }));
       if (!traverseRetainedDescent(world, points).ok || !traverseRetainedDescent(world, points.toReversed()).ok) continue;
       return { center: oasis.center, waterSources: oasis.water.length, route,
+        ...(retainedSurveyRoute ? { retainedSurveyRoute } : {}),
         ...replayOasisWalk(world, route, oasis, null, true) };
     }
     assert.fail('No native walk from the village to the original oasis');
@@ -585,7 +595,8 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
 async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches, isReserved }) {
   const { raw, storage } = village;
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
-  const reserved = (x, z) => isReserved(x, z) || reservations.some(check => check(x, z));
+  const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
+  const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
   const options = { getWorld: () => loaded, storage, site: survey.site,
     plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches };
   const { classification } = survey.site;
