@@ -25,11 +25,13 @@ const resumeFlag = flags.find(flag => flag.startsWith('--resume-poses='));
 const biomeFlag = flags.find(flag => flag.startsWith('--biome='));
 const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
 const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
+const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
 const adaptiveCitySearch = flags.includes('--adaptive-city-search');
 const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
+const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
 const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
 const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFlag?.slice('--resume-poses='.length);
@@ -38,16 +40,17 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
+  (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
   flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search'].includes(flag) ||
-    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search.');
+    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
+const [{ builderHead, inherited, eager, createBuildingCatalog, ledger, sources }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution }] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'),
@@ -61,6 +64,16 @@ const boundedManifest = boundedDirectory && JSON.parse(await readFile(resolve(bo
 const boundedIds = new Set(boundedManifest?.records.map(row => row.canonicalId));
 const loadBounded = boundedManifest && createBoundedBuildingSource(boundedManifest, { expectedBuilderHead: builderHead,
   readBytes: path => readFile(resolve(boundedDirectory, path)) });
+const sheetBytes = sheetPath && await readFile(sheetPath);
+const sheet = sheetBytes && JSON.parse(sheetBytes);
+const technicalIds = new Set(sheet?.candidates.map(({ canonicalId }) => canonicalId));
+if (sheet) {
+  assert.equal(sheet.schema, 'mythwrought.city-catalog-technical-candidates.v1');
+  assert.equal(sheet.builderHead, builderHead);
+  assert.deepEqual(sheet.scope, { seed, site: site.id, generator });
+  assert.equal(technicalIds.size, sheet.candidates.length);
+  assert.ok([...technicalIds].every(id => boundedIds.has(id)), 'The package must contain each technical source');
+}
 const poseBytes = posePath && await readFile(posePath);
 const qualifiedPoses = poseBytes && JSON.parse(poseBytes);
 const resumedSurvey = resumeFlag && qualifiedPoses?.defaultCitySearch === true ? qualifiedPoses : null;
@@ -177,7 +190,7 @@ function unsupportedHearthMaterial(overlay) {
 
 for (const item of candidates) {
   const { canonicalId: id, sourceVersion: version } = item;
-  if (poseFlag && !poses.has(id)) continue;
+  if (poseFlag && !poses.has(id) || sheet && !technicalIds.has(id)) continue;
   if (institutions.has(id)) {
     const blueprint = boundedIds.has(id) ? await loadBounded({ ...eager.find(row => row.canonicalId === id), sourceSelection: 'bounded' }) :
       await inherited.inspectBlueprint(id, version);
@@ -244,12 +257,24 @@ for (const item of candidates) {
   geometry.set(id, { blueprint, trade, overlay });
 }
 if (poses) assert.ok([...poses.keys()].every(id => entries.has(id)), 'Every shortlisted position needs the original source contract');
-const catalog = {
+let catalog = {
   get: id => entries.get(id),
   query: () => [...entries.values()],
   loadBlueprint: (id, { version }) => entries.get(id)?.sourceVersion === version ? geometry.get(id).blueprint : null,
   planPlacement: (id, { origin, turns }, terrain) => planBuildingPlacement(entries.get(id).placement, { origin, turns }, terrain),
 };
+if (sheet) {
+  assert.equal(entries.size, technicalIds.size, 'Every technical candidate must pass source screening');
+  const projectedSources = [...technicalIds].map(id => ({ ...sources.get(id), sourceSelection: 'bounded' }));
+  assert.throws(() => createBuildingCatalog(ledger, { sources: projectedSources, loadSource: loadBounded,
+    admissions: sheet.candidates }), /Admission evidence is incomplete or stale/);
+  catalog = createBuildingCatalog(ledger, { sources: projectedSources, loadSource: loadBounded,
+    admissions: sheet.candidates.map(candidate => ({ ...candidate,
+      receipts: { ...candidate.receipts, approval: 'isolated-planner-rehearsal-only' },
+    })),
+  });
+  assert.equal(catalog.query({ biome: site.biome, settlement: 'city' }).length, entries.size);
+}
 
 if (compareCitySearch) {
   const compare = options => {
@@ -424,6 +449,7 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
 assert.deepEqual(world.save(), before);
 const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defaultCitySearch } : {}),
   ...(adaptiveCitySearch ? { adaptiveCitySearch: { fallbackAfter: fallbackAfter ?? null } } : {}),
+  ...(sheet ? { originalCatalogRehearsal: { technicalSheetSha256: sha(sheetBytes), missingApprovalRefused: true } } : {}),
   ...(censusReady ? { census: { minX, minZ, size, columns: size ** 2, usable: usable.at(-1) } } : {}),
   ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
