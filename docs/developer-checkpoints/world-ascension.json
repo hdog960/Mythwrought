@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c3909a4acb20f3ee1f1029de1c8861e6e9bb57e5",
+  "head": "e3295d6b61a55c00993620d5f5c9082503af564d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 normal New World with historical ordinary saves",
+  "phase": "Alpha 1.0 CIV Willowsetting source material and support qualification",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The stock New World menu now uses the same bounded candidate selection as fresh startup. It checks both ordinary and isolated local save ownership before offering a seed. Chromium forced the first choice to be an occupied ordinary seed 10301 while isolation was active. The menu skipped it, offered seed 180 only, and left the ordinary world and journal exact. The new v41 world and prior isolated v1 world reopened byte-exact offline. The installed v258 shell verified 757 public assets.",
-  "blocker": "Production release retains its existing public build. Physical iPhone acceptance and required creator release approval remain open.",
-  "remaining": "Continue ordinary Alpha feature admission against the consolidated content, CIV production placement, full Underworld network admission and physical iPhone release acceptance.",
-  "next": "Find the first production-compatible CIV placement slice by reconciling the exact original Builder qualifications, bounded material owners and natural world admission. Continue other original open Alpha gates while the physical device is unavailable.",
+  "done": "The cold native Willowsetting audit now verifies every original stone and timber override, Pack 4 furnishing family and orientation, Pack 5 instance and variant, all four door panels, and every foundation and approach support cell. It checked 6,075 native voxels, 32 Pack 4 cells, seven Pack 5 instances, four door panels and 1,762 supports. The exact 1,833,271-byte stage, seven earlier routes and prior qualified browser evidence are unchanged.",
+  "blocker": "The original Builder record is an authored candidate with creatorApproval false. This native qualification supplies evidence for receiving work without changing the pinned catalog or admitting the design to production.",
+  "remaining": "The signed v43 town still has seven of the required 12–16 buildings. Production catalog approval, natural stock admission, remaining CIV gates, physical iPhone acceptance and creator release approval remain open.",
+  "next": "Qualify source-exact settlement discovery at the verified Willowsetting entrance through the existing map and receipt owners. Continue any original Alpha gates that do not depend on the physical device or release approval.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --creation-only with a reserved historical ordinary slot",
-    "16 focused app update and atomic offline cache tests",
-    "759 source-verified staged cache members",
+    "Replayed the exact native v43 jeweler audit and reopened all verified material owners",
+    "Compared the complete native report with checkpoint 372 after removing only the new material evidence",
     "node --check and git diff --check"
   ],
   "files": [
-    "src/main.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v258-stock-world-admission-browser.json"
+    "tools/civilization/village-plot-replay.mjs",
+    "tools/civilization/audit-temperate-town-jeweler.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-jeweler-native.json"
   ],
   "recovery": [
-    "Game release 20261204-stock-world-admission-rc1 preserves the existing explicit seed admission owner",
-    "Original Aetherwilds full stock preview journey checkpoint 373"
+    "Builder pinned adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Exact jeweler stage 150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506",
+    "Reused v257 browser and placement receipt evidence from checkpoint 372"
   ]
 }
