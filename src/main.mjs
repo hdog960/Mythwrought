@@ -596,6 +596,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const name=chunkKey;
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
+  let dungeonEncounterRuntime=null;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
   let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
@@ -612,11 +613,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
+    const dungeonEncounter=dungeonEncounterRuntime?.world===world?dungeonEncounterRuntime:null;
+    if(world.forgottenDepthsLayout&&!dungeonEncounter){
+      canvas.dataset.mobWriter='pending';
+      return;
+    }
     const options={
       world,seed:world.seed,storage:localStorage,
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
-      sourceRevision:createMobSourceRevision(world),
+      sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
+      ...(dungeonEncounter?{encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false}:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
       resident:(cx,cz,section)=>chunks.has(depthMeshKey(cx,cz,section)),
@@ -1279,12 +1286,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       dungeonInventory?.remove();dungeonInventory=null;
       dungeonJournal?.dispose();dungeonJournal=null;
       dungeonDiscovery?.dispose();dungeonDiscovery=null;
+      dungeonEncounterRuntime=null;
       discoveryWorld=next;lastDungeonAttempt=-Infinity;lastDungeonCamp=null;
       if(!next)return;
       const isCurrent=()=>world===next&&discoveryWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
       const readPlayer=()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null;
+      const resident=([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
       void Promise.all([import('./age-of-integration/forgotten-depths-discovery.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([dungeon,journal])=>{
+        import('./age-of-discovery/first-descent-journal.mjs'),
+        import('./age-of-integration/forgotten-depths-live-encounter.mjs')]).then(async ([dungeon,journal,encounters])=>{
         const discovery=await dungeon.openForgottenDepthsDiscovery({
           indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
           onProgress:(...progress)=>projectDungeonProgress(next,...progress),notify:message,
@@ -1300,10 +1310,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             const {x,feet,z}=player;
             return [[x-BODY_RADIUS,feet,z-BODY_RADIUS,x+BODY_RADIUS,feet+BODY_HEIGHT,z+BODY_RADIUS],...creatures];
           },
-          resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+          resident,
         });
         if(!isCurrent()){discovery.dispose();return;}
         dungeonDiscovery=discovery;
+        dungeonEncounterRuntime=encounters.createForgottenDepthsLiveEncounter({world:next,owner:discovery,
+          readPlayer,readSession:()=>mobSession,resident,isCurrent});
+        resetLiveMobSession();
         dungeonJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner:discovery,
           pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,questName:'Forgotten Passages',
           trackingHint:'Explore rooms you have not already recorded.'});
@@ -1338,6 +1351,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       updateDungeonInventory(discovery.read().inventory);
       if(mobSession?.admitDungeonEncounter){
         const session=mobSession;
+        dungeonEncounterRuntime?.admit();
         const defeat=discovery.recordEncounterDefeat();
         if(defeat){
           void defeat.then(committed=>{
@@ -2777,7 +2791,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
         return;
       }
-      const target=raycast(world,eye(),facing(),6), cell=mode==='mine'?target?.hit:target?.adjacent;
+      const cell=mode==='place'?raycast(world,eye(),facing(),6)?.adjacent:null;
       if(cell&&world.ownsForgottenDepthsCell(...cell)){
         message('Forgotten Depths source stone preserved');return;
       }
@@ -2817,6 +2831,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const hit=mobSession?.attack(origin,direction);
       if(hit){mobSession.save();message('Hit '+hit.name+' · '+
         (hit.downed?'downed':Math.ceil(hit.health)+' health'));return;}
+    }
+    if(mode==='mine'&&world.forgottenDepthsSource){
+      const cell=raycast(world,eye(),facing(),6)?.hit;
+      if(cell&&world.ownsForgottenDepthsCell(...cell)){
+        message('Forgotten Depths source stone preserved');return;
+      }
     }
     // The cave profile stores ordinary schema-1 cube edits ONLY. Reject any
     // shaped/Pack2 placement BEFORE it can write a separate construction
@@ -5302,6 +5322,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     dungeonPlatformButton?.remove();dungeonPlatformButton=null;
     dungeonInventory?.remove();dungeonInventory=null;
     dungeonDiscovery?.dispose();dungeonDiscovery=null;discoveryWorld=null;
+    dungeonEncounterRuntime=null;
     veilreachDistance.invalidate(graphicsLost);
     if(usesMobWriterLease())disposeLiveMobSession();
     else mobSession?.save();
@@ -5602,6 +5623,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsReward:()=>dungeonDiscovery?.rewardProposal()??null,
         forgottenDepthsModelCount:()=>dungeonModels?.size??0,
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
+        forgottenDepthsLiveEncounter:()=>{
+          const runtime=dungeonEncounterRuntime;
+          if(!runtime||!mobSession?.admitDungeonEncounter)return null;
+          const actor=mobSession.engine.get(runtime.actorId);
+          return {id:runtime.actorId,encounterId:runtime.encounterId,
+            actor:actor?{position:actor.position,health:actor.health,state:actor.state,height:actor.species.body.height}:null,
+            visible:mobSession.drawEntities().some(entity=>entity.id===runtime.actorId)};
+        },
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
         forgottenDepthsAlarm:()=>dungeonDiscovery?.alarmStatus()??null,
         forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,

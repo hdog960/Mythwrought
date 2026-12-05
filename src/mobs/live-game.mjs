@@ -66,7 +66,7 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null
+  encounterAuthority=null,persistEncounterActors=true
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -250,7 +250,7 @@ export function createLiveMobSession({
     // Tame ownership persists in the existing per-seed checksummed sidecar.
     // Protect it from six-second ecology GC without elevating a horse to a
     // bonded-only MobEngine.important checkpoint bit.
-    isProtected:mob=>citizenActors.has(mob.id)||creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
+    isProtected:mob=>mob.encounter===true||citizenActors.has(mob.id)||creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
   });
   // A healthy checksummed roster does not grant write permission to a
   // protected current world. Suspend unsaved creature simulation and actions
@@ -538,9 +538,9 @@ export function createLiveMobSession({
       for(const id of creativeSpawnIds)if(!live.has(id))creativeSpawnIds.delete(id);
       // The CIV registration owns this resident. The legacy creature
       // sidecar continues to serialize its original roster and ownership.
-      const savedEngine=citizenActors.size?{checkpoint:()=>{
+      const savedEngine=citizenActors.size||!persistEncounterActors?{checkpoint:()=>{
         const state=engine.checkpoint();
-        return {...state,entities:state.entities.filter(mob=>!citizenActors.has(mob.id))};
+        return {...state,entities:state.entities.filter(mob=>!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
       }}:engine;
       value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
       // Revalidate the authoritative source before both early-return and
