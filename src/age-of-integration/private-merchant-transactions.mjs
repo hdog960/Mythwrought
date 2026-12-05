@@ -14,7 +14,9 @@ const route = request => request.source.split(':').at(-1);
 
 // The private host supplies its approved offer and observes the actual counter.
 // All trade state and receipts belong to the existing strict UNI writer.
-export async function openPrivateMerchantTransactions({ indexedDB, scope, terms, readCounter, verifyLease, readProductionReceipt }) {
+export async function openPrivateMerchantTransactions({
+  indexedDB, scope, terms, readCounter, verifyLease, readProductionReceipt, readSupplyCycle,
+}) {
   const offer = Object.freeze(structuredClone(terms));
   const production = offer.productionFunding;
   if (production && (typeof readProductionReceipt !== 'function' || !natural(production.treasury) ||
@@ -35,7 +37,8 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
     return equal(state.policy, offer) && Boolean(state.adventure && Object.hasOwn(state.adventure, 'pendingTrade')) &&
       Boolean(state.inventory && validPrivateInventory(state.inventory)) &&
       [economy?.wallet, economy?.funds, economy?.stock, economy?.revision].every(natural) && economy.stock <= stockCapacity &&
-      (production ? natural(economy.treasury) && economy.treasury <= production.treasury : economy.treasury === undefined);
+      (production ? natural(economy.treasury) && economy.treasury <= production.treasury : economy.treasury === undefined) &&
+      (economy.lastSupplyCycle === undefined || natural(economy.lastSupplyCycle) && economy.lastSupplyCycle > 0);
   }
   function counter() {
     const access = verifyLease() === true ? readCounter() : null;
@@ -45,6 +48,14 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
     const access = counter();
     return access && String(access.sourceRevision) === request.sourceRevision;
   };
+  function authorize(request) {
+    if (!request) return false;
+    const kind = route(request);
+    if (kind === 'fund') return fundingProof !== null;
+    if (kind === 'clear' || kind === 'cancel') return true;
+    if (!observe(request)) return false;
+    return kind !== 'restock' || request.evidence === String(readSupplyCycle?.());
+  }
   function input(side, quantity, economy) {
     return { side, quantity, itemId, merchantId, revision: economy.revision, stock: economy.stock,
       baseUnits: offer.baseUnits, regionBps: offer.regionBps, rarityBps: offer.rarityBps, conditionBps: offer.conditionBps };
@@ -52,8 +63,7 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
   let committedSnapshot = null, reviewed = null, fundingProof = null, busy = false;
   const host = { scope, readContext: context, canInitialize: () => verifyLease() === true, initialState, validateState,
     commitGuard: createAdventureCommitGuard({ upstreamGuard: () => true, route, headroom: () => true,
-      authorize: (before, after, request) => request &&
-        (['clear', 'cancel'].includes(route(request)) || (route(request) === 'fund' ? fundingProof !== null : observe(request))) === true }),
+      authorize: (_before, _after, request) => authorize(request) }),
     verifyReservation: (request, pending) => observe(request) && equal(pending, reviewed?.pending),
     reservationClaim: request => request.attemptId,
     verifyPending: pending => pending.actionKind === 'trade' && pending.request.actorId === actorId,
@@ -90,6 +100,7 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
     plan(request, rawState) {
       const kind = route(request);
       if (kind === 'fund') return planFunding(request, rawState);
+      if (kind === 'restock') return planRestock(request, rawState);
       if (kind === 'reserve') return planPendingReservation(request, rawState, reviewed?.pending, host);
       if (kind === 'action') return planReservedTrade(request, rawState, host);
       if (kind !== 'clear' && kind !== 'cancel') return null;
@@ -106,6 +117,18 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
       return plan({ raw: committedSnapshot, host, transition: gameplayTransition, request, rawState, ports });
     },
   };
+  const restockQuantity = economy => Math.min(2, offer.stock - economy.stock);
+  function planRestock(request, raw) {
+    const cycle = readSupplyCycle?.();
+    const state = JSON.parse(raw), { economy } = state;
+    const quantity = restockQuantity(economy);
+    const claim = `supply:${cycle}:restock`;
+    if (!natural(cycle) || cycle <= (economy.lastSupplyCycle ?? 0) || quantity <= 0 ||
+        state.adventure.pendingTrade || request.attemptId !== claim || request.evidence !== String(cycle)) return null;
+    return { claim, state: JSON.stringify({ ...state, economy: { ...economy, stock: economy.stock + quantity,
+      revision: economy.revision + 1, lastSupplyCycle: cycle } }),
+      outcome: JSON.stringify({ kind: 'adventure-merchant-restock', merchantId, itemId, cycle, quantity }) };
+  }
   function planFunding(request, raw) {
     if (!fundingProof || request.evidence !== fundingProof.evidence || request.attemptId !== fundingProof.claim) return null;
     const state = JSON.parse(raw), { economy } = state;
@@ -160,6 +183,17 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
   }
 
   return Object.freeze({
+    ...(readSupplyCycle ? { restock: () => exclusive(async () => {
+      const access = counter();
+      if (!access) return { ok: false, reason: 'out-of-reach' };
+      const saved = await owner.read();
+      if (!saved.ok) return saved;
+      const state = JSON.parse(saved.state), cycle = readSupplyCycle();
+      if (state.adventure.pendingTrade) return { ok: false, reason: 'pending-trade' };
+      if (!natural(cycle) || cycle <= (state.economy.lastSupplyCycle ?? 0) || restockQuantity(state.economy) <= 0)
+        return { ok: true, status: 'idle' };
+      return owner.commit(request('restock', 'supply:' + cycle, saved.revision, String(access.sourceRevision), String(cycle)));
+    }) } : {}),
     quote: (side, quantity) => exclusive(async () => {
       const access = counter();
       if (!access) return { ok: false, reason: 'out-of-reach' };

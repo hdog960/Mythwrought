@@ -47,9 +47,10 @@ const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-villag
 assert.ok([oasisVillage, temperateTown, secondTown, v39Village, serviceArg].filter(Boolean).length <= 1, 'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Village;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
-const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui');
+const redwashRestock = process.argv.includes('--redwash-restock');
+const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui') || redwashRestock;
 const redwashCommerce = process.argv.includes('--redwash-commerce') || redwashCommerceUi;
-const redwashCitizen = process.argv.includes('--redwash-citizen');
+const redwashCitizen = process.argv.includes('--redwash-citizen') || redwashRestock;
 assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage), 'The Redwash citizen uses the original settlement and trade fixture');
 const redwashWorkday = process.argv.includes('--redwash-workday');
 assert.ok(!redwashWorkday || redwashCitizen, 'The saved workday needs the authenticated resident');
@@ -1056,63 +1057,111 @@ try {
           await row.getByRole('button', { name: 'Review offer' }).tap();
           await feedback(page, units + ' fixture units — confirm to trade.');
         }
-        async function read(page) {
-          return page.evaluate(async terms => {
+        async function read(page, tryRestock = false) {
+          return page.evaluate(async ({ terms, tryRestock, redwashRestock }) => {
             const owner = await window.__mythwroughtTest.openRedwashCommerce(terms);
             try {
+              const decision = tryRestock ? await owner.restock() : null;
               const saved = await owner.read();
               if (!saved.ok) throw Error('Trade state unavailable');
               const log = await owner.receipts();
               if (!log.ok) throw Error('Trade history unavailable');
               return { revision: saved.revision, state: JSON.parse(saved.state),
+                ...(redwashRestock ? { decision, supply: log.receipts.filter(row => row.request.source === 'civ:commerce:restock') } : {}),
                 actions: log.receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => row.revision) };
             } finally { owner.close(); }
-          }, terms);
+          }, { terms, tryRestock, redwashRestock });
         }
-        await entry(reopened).tap();
-        await review(reopened, 'Buy', 240);
-        await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
-        await feedback(reopened, 'Trade confirmed.');
-        const bought = await read(reopened);
-        assert.equal(bought.revision, 3);
-        assert.equal(bought.state.economy.wallet, 760);
-        assert.equal(bought.state.inventory.stock[itemId], 4);
-        await review(reopened, 'Sell', 160);
-        await armInterruptedWrite(reopened, 'civ:commerce:action');
-        await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
-        await feedback(reopened, 'Unresolved trade. Recover before trading.');
-        const pending = await read(reopened);
-        assert.equal(pending.revision, 4);
-        assert.ok(pending.state.adventure.pendingTrade?.quoteId);
-        assert.deepEqual(pending.state.economy, bought.state.economy);
-        assert.deepEqual(pending.state.inventory, bought.state.inventory);
-        await reopened.close();
-        reopened = await openApp();
-        await expectHost(reopened, 'active');
-        assert.equal(await entry(reopened).isVisible(), false);
-        redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
-        await entry(reopened).tap();
-        await feedback(reopened, 'Unresolved trade. Recover before trading.');
-        await panel(reopened).getByRole('button', { name: 'Recover trade' }).tap();
-        await feedback(reopened, 'Trade denied.');
-        const cleared = await read(reopened);
-        assert.equal(cleared.revision, 5);
-        assert.equal(cleared.state.adventure.pendingTrade, null);
-        assert.deepEqual(cleared.state.economy, bought.state.economy);
-        assert.deepEqual(cleared.state.inventory, bought.state.inventory);
-        await review(reopened, 'Sell', 160);
-        await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
-        await feedback(reopened, 'Trade confirmed.');
-        const sold = await read(reopened);
-        assert.deepEqual(sold.actions, [2, 7]);
-        assert.equal(sold.revision, 8);
-        assert.deepEqual(sold.state.economy, { wallet: 920, funds: 1080, stock: 8, revision: 2 });
-        assert.equal(sold.state.inventory.stock[itemId], 2);
-        assert.equal(sold.state.adventure.pendingTrade, null);
-        await panel(reopened).getByRole('button', { name: 'Close' }).tap();
-        assert.equal(await panel(reopened).isVisible(), false);
-        commerce = { touchUi: true, fixtureTerms: true, itemId, actionReceipts: sold.actions, finalRevision: sold.revision,
-          coldPendingRecovery: true, cancelledWithoutDebits: true, economy: sold.state.economy, stock: sold.state.inventory.stock };
+        if (redwashRestock) {
+          await entry(reopened).tap();
+          for (let i = 0; i < 2; i++) {
+            await review(reopened, 'Buy', 240);
+            await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+            await feedback(reopened, 'Trade confirmed.');
+          }
+          const before = await read(reopened, true);
+          assert.deepEqual(before.actions, [2, 5]);
+          assert.deepEqual(before.supply, []);
+          assert.equal(before.decision.status, 'idle');
+          assert.equal(before.state.economy.stock, 4);
+          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
+          const workday = await reopened.waitForFunction(() => {
+            const merchant = window.__mythwroughtTest.redwashCitizen();
+            return merchant?.completedCycles === 1 ? merchant : null;
+          }, undefined, { timeout: 105000 });
+          citizen.completedWorkday = await workday.jsonValue();
+          await entry(reopened).tap();
+          await panel(reopened).waitFor();
+          const supplied = await read(reopened);
+          assert.equal(supplied.revision, 7);
+          assert.deepEqual(supplied.state.economy, { ...before.state.economy, stock: 6, revision: 3, lastSupplyCycle: 1 });
+          assert.deepEqual(supplied.state.inventory, before.state.inventory);
+          assert.deepEqual(supplied.actions, before.actions);
+          assert.equal(supplied.supply.length, 1);
+          assert.deepEqual(JSON.parse(supplied.supply[0].outcome), { kind: 'adventure-merchant-restock',
+            merchantId: redwash.canonicalId, itemId, cycle: 1, quantity: 2 });
+          await reopened.close();
+          reopened = await openApp();
+          await expectHost(reopened, 'active');
+          const away = await read(reopened, true);
+          assert.equal(away.decision.reason, 'out-of-reach');
+          assert.deepEqual(away.state, supplied.state);
+          redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+          assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen().completedCycles), 1);
+          await entry(reopened).tap();
+          await panel(reopened).waitFor();
+          const restored = await read(reopened);
+          assert.deepEqual(restored, supplied);
+          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
+          commerce = { touchUi: true, itemId, actionReceipts: supplied.actions, beforeSupply: before.state.economy,
+            economy: supplied.state.economy, supplyReceipt: supplied.supply[0], coldExact: true,
+            repeatDenied: true, remoteRestockDenied: true, playerInventoryUnchanged: true };
+        } else {
+          await entry(reopened).tap();
+          await review(reopened, 'Buy', 240);
+          await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+          await feedback(reopened, 'Trade confirmed.');
+          const bought = await read(reopened);
+          assert.equal(bought.revision, 3);
+          assert.equal(bought.state.economy.wallet, 760);
+          assert.equal(bought.state.inventory.stock[itemId], 4);
+          await review(reopened, 'Sell', 160);
+          await armInterruptedWrite(reopened, 'civ:commerce:action');
+          await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+          await feedback(reopened, 'Unresolved trade. Recover before trading.');
+          const pending = await read(reopened);
+          assert.equal(pending.revision, 4);
+          assert.ok(pending.state.adventure.pendingTrade?.quoteId);
+          assert.deepEqual(pending.state.economy, bought.state.economy);
+          assert.deepEqual(pending.state.inventory, bought.state.inventory);
+          await reopened.close();
+          reopened = await openApp();
+          await expectHost(reopened, 'active');
+          assert.equal(await entry(reopened).isVisible(), false);
+          redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+          await entry(reopened).tap();
+          await feedback(reopened, 'Unresolved trade. Recover before trading.');
+          await panel(reopened).getByRole('button', { name: 'Recover trade' }).tap();
+          await feedback(reopened, 'Trade denied.');
+          const cleared = await read(reopened);
+          assert.equal(cleared.revision, 5);
+          assert.equal(cleared.state.adventure.pendingTrade, null);
+          assert.deepEqual(cleared.state.economy, bought.state.economy);
+          assert.deepEqual(cleared.state.inventory, bought.state.inventory);
+          await review(reopened, 'Sell', 160);
+          await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+          await feedback(reopened, 'Trade confirmed.');
+          const sold = await read(reopened);
+          assert.deepEqual(sold.actions, [2, 7]);
+          assert.equal(sold.revision, 8);
+          assert.deepEqual(sold.state.economy, { wallet: 920, funds: 1080, stock: 8, revision: 2 });
+          assert.equal(sold.state.inventory.stock[itemId], 2);
+          assert.equal(sold.state.adventure.pendingTrade, null);
+          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
+          assert.equal(await panel(reopened).isVisible(), false);
+          commerce = { touchUi: true, fixtureTerms: true, itemId, actionReceipts: sold.actions, finalRevision: sold.revision,
+            coldPendingRecovery: true, cancelledWithoutDebits: true, economy: sold.state.economy, stock: sold.state.inventory.stock };
+        }
       } else if (redwashCommerce) {
         const itemId = 'artifice:material:dry-twig';
         const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,

@@ -32,7 +32,7 @@ export async function openRedwashCitizen(ports, placement) {
   const shifts = paths.map(path => path.map(translate));
   const id = 'citizen:redwash:' + placement.scope.seed + ':merchant';
   return openWorkplaceCitizen({ ...ports, placement, reference, shifts, displayName: 'Redwash Merchant',
-    appearance: 'aw:seed-trader', biome: 'desert', workplace: 'redwash',
+    appearance: 'aw:seed-trader', biome: 'desert', workplace: 'redwash', trackCycles: true,
     assignment: { id, occupation: 'merchant', home, counter: shifts[0].at(-1), placement: placement.digest },
     intents: { travel: ['walk-to-counter', 'walk-to-packing-bay'], rest: ['staff-counter', 'pack-provisions'] },
   });

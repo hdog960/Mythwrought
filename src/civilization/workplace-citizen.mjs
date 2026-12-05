@@ -6,7 +6,7 @@ import { villagePlacementReceiptRoute } from './placement-stage.mjs';
 
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
-  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0 }) {
+  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -39,10 +39,11 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     const receipt = initial.revision === 1 ? await owner.recover(request) : await owner.commit(request);
     if (!receipt.ok || receipt.receipt.claim !== id || receipt.receipt.outcome !== assignmentBytes || !isCurrent()) return null;
     const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
-    const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents, isCurrent });
+    const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents, isCurrent, trackCycles });
     return Object.freeze({ id, species, mesh: model.mesh, isCurrent,
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
-      createWorkday: workday.open, saveWorkday: workday.save });
+      createWorkday: workday.open, saveWorkday: workday.save,
+      ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });
   } finally { owner.close(); }
 }
 
@@ -63,8 +64,10 @@ function routePosition(movement, home, shifts) {
     position[axis] <= Math.max(from[axis], target[axis]) + .18);
 }
 
-function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent }) {
+function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles }) {
   let savedBytes, restored = null;
+  const validCycles = movement => !trackCycles || (movement.completedCycles === undefined ||
+    Number.isSafeInteger(movement.completedCycles) && movement.completedCycles >= 0);
   try {
     savedBytes = storage.getItem(key);
     if (savedBytes && savedBytes.length <= 768) {
@@ -72,14 +75,17 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
       if (saveFingerprint(payload) === checksum) {
         const record = JSON.parse(payload);
         if (record.version === 1 && record.id === id && record.placement === placement &&
-            routePosition(record.movement, home, shifts)) restored = record.movement;
+            routePosition(record.movement, home, shifts) && validCycles(record.movement)) restored = record.movement;
       }
     }
   } catch { /* A prior workday is optional when the registration reopens. */ }
   return {
-    open: (restart = false) => createWorkday(shifts, home, intents, restart ? null : restored),
+    open: (restart = false) => createWorkday(shifts, home, intents, restart ? null : restored,
+      trackCycles ? restored?.completedCycles ?? 0 : null),
+    readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
     save(movement) {
-      if (!isCurrent() || !routePosition(movement, home, shifts)) return false;
+      if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
+          trackCycles && (movement.completedCycles ?? 0) < (restored?.completedCycles ?? 0)) return false;
       const payload = JSON.stringify({ version: 1, id, placement, movement });
       const bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
       try {
@@ -94,14 +100,15 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   };
 }
 
-function createWorkday(shifts, home, { travel, rest }, restored) {
+function createWorkday(shifts, home, { travel, rest }, restored, completedCycles) {
   let { shift = 0, waypoint = 0, wait = 0 } = restored ?? {};
   let intent = wait > 0 ? rest[shift] : travel[shift];
   return {
     start: restored?.position ?? home,
     restored: Boolean(restored),
     get intent() { return intent; },
-    snapshot: position => ({ shift, waypoint, wait, position }),
+    get completedCycles() { return completedCycles; },
+    snapshot: position => ({ shift, waypoint, wait, position, ...(completedCycles === null ? {} : { completedCycles }) }),
     command(mob, dt, resident) {
       let goal = shifts[shift][waypoint];
       if (Math.hypot(mob.position[0] - goal[0], mob.position[2] - goal[2]) < arrivalDistance &&
@@ -110,6 +117,7 @@ function createWorkday(shifts, home, { travel, rest }, restored) {
           intent = rest[shift];
           wait += dt;
           if (wait < restSeconds) return;
+          if (shift === 1 && completedCycles !== null) completedCycles++;
           shift = 1 - shift;
           waypoint = 0;
           wait = 0;

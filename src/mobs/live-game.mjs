@@ -232,7 +232,11 @@ export function createLiveMobSession({
   function citizenCommand(mob,dt){
     const citizen=citizenActors.get(mob.id);
     if(!citizen)return null;
-    return citizen.workday.command(mob,dt,queryResident)??[0,0];
+    const before=citizen.workday.completedCycles;
+    const command=citizen.workday.command(mob,dt,queryResident);
+    if(citizen.workday.completedCycles!==before&&mob.grounded&&queryResident(mob.position))
+      citizen.owner.saveWorkday(citizen.workday.snapshot(mob.position));
+    return command??[0,0];
   }
   function saveCitizen(){
     if(disposed)return null;
@@ -252,6 +256,7 @@ export function createLiveMobSession({
     const {owner,workday}=citizen, actor=engine.get(citizen.actorId);
     return {id:owner.id,registrationRevision:owner.registrationRevision,
       placementRevision:owner.placementRevision,intent:workday.intent,restored:workday.restored,
+      ...(owner.readCompletedCycles?{completedCycles:owner.readCompletedCycles()}:{}),
       actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
   }
   const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,

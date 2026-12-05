@@ -81,6 +81,8 @@ export function mountPrivateRedwashCommerce({ root, readAccess, openOwner, pause
     try {
       opening ??= openOwner(offer).catch(error => { opening = null; throw error; });
       const owner = await opening;
+      if (opened !== epoch) return;
+      await owner.restock?.();
       await refresh(owner);
       if (opened !== epoch) return;
       loading.remove();
@@ -88,7 +90,8 @@ export function mountPrivateRedwashCommerce({ root, readAccess, openOwner, pause
         readOffers() {
           if (!readAccess() || !snapshot) return { ok: false };
           const held = snapshot.inventory.stock[offer.itemId] ?? 0;
-          return { ok: true, rows: rows.filter(row => row.offerId === 'buy' ? snapshot.economy.stock >= 2 : held >= 2) };
+          return { ok: true, rows: rows.filter(row => row.offerId === 'buy' ? snapshot.economy.stock >= 2 :
+            held >= 2 && snapshot.economy.stock <= offer.stockCapacity - 2) };
         },
         async requestQuote(side) {
           if (!rows.some(row => row.offerId === side)) return null;

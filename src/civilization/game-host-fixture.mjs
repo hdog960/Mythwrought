@@ -113,7 +113,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
             return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
               ...civFixtureReceiptScope(slot, generator), generation: 'civ-host-fixture-redwash-commerce',
-            }, terms, readCounter, verifyLease: saves.isCurrent });
+            }, terms, readCounter, verifyLease: saves.isCurrent, readSupplyCycle: citizen?.readCompletedCycles });
           };
         }
       }
