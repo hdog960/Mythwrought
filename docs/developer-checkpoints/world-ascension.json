@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5168779346b4fe9014a1b9686ee0f31a9da9cb38",
+  "head": "ad9ee77498c7c9ca0d978eb2137369fa2f373437",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 Sunshale court discovery",
+  "phase": "Alpha 1.0 natural large-building town placement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The exact typed Sunshale placement now authorizes an institution marker at the original court center. Chromium held it hidden from the adjacent cell, recorded it through normal forward movement, used the stock map selection and reopened its exact bytes, retaining the ground attendant shift and eight placement receipts. Candidate v285 built. Independent native Duneflute replay cleared 754 authored positions and ten door pairs at a natural large tavern site.",
-  "blocker": "The current town approach planner leaves one-block hollows on supported paths. The Clayarch pose passed terrain and a two-way link survey, but the actual doorway approach hit the second tread while airborne. Existing bounded city grading already handles this pattern.",
-  "remaining": "Build the exact Duneflute town replay and connect the nearby original Clayarch home. Widen production-qualified settlement coverage only after the original material, rendering and device checks.",
-  "next": "Reuse the bounded support grade for the Clayarch town approach, check historical already-playable stages for compatibility, measure the Duneflute upper owners, and qualify the linked original tavern and residence in the closed game.",
+  "done": "Native seed-180 v45 town [3,3] now stages original Duneflute Caravan Tavern and a relocated Clayarch house. Both rebuild through the existing save owners, reach 754 and 602 authored positions and check ten paired doors each. The bounded city support grade now removes a one-block dip from the supported town approach. The 105-position link walks both ways, Chromium cold-opens both versions and three approach stones, and both strict receipts retain exact placement identities. Candidate v286 built.",
+  "blocker": "The extra large-building and natural-generation coverage is still provisional. Candidate v286 is isolated from the production shortcut.",
+  "remaining": "Commit the connected paved road and extend the natural cohort. Production building and mobile qualification remain open.",
+  "next": "Mount the verified 103-cobble Duneflute-Clayarch road through the existing exact native road owner and strict third receipt. The disposable road proof already traversed all 105 positions in both directions.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact Sunshale pose, grounded wooden court witness and 20-position two-way walk",
-    "Focused Chromium map discovery, selection, exact cold marker and attendant position",
-    "16 update and atomic cache tests",
-    "763 v285 cache assets",
+    "Native paired Duneflute and Clayarch placement, seven upper sections and at most 20,952 bytes per section",
+    "Full native two-way link and exact base-journal repair",
+    "Chromium original entrances and strict receipts",
+    "Byte-identical seed-19 provision and v278 temperate road network stages",
+    "16 cache/update tests; 763 verified cache entries",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/sunshale-citizen.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "tools/civilization/audit-sunshale-attendant.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v285-sunshale-court-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v285-sunshale-court-browser.json"
+    "src/civilization/village-plot.mjs",
+    "tools/civilization/audit-duneflute-town.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-browser.json"
   ],
   "recovery": [
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b; exact v45 seed-19 Sunshale temple stage cef09b3fcc22670e475cf648eeec9e9d0b0e23d0261d9a6b1f02484eda842df4",
-    "The production shortcut remains 20261129-veilreach-corrective-v2"
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b; exact native rebuild and browser flags are in docs/civilization/CONTINUATION.md",
+    "Production shortcut remains 20261129-veilreach-corrective-v2"
   ]
 }
