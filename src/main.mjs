@@ -1020,7 +1020,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     g2Sync();
   });
   // Manual UI-owned feature: distinct from the five autonomous world-content lanes.
-  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,dungeonPlatformButton=null,lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
+  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,dungeonPlatformButton=null,dungeonInventory=null;
+  let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
     onOpen:()=>cancelAllPointers(),canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
@@ -1251,10 +1252,31 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
     }
   }
+  function updateDungeonInventory(inventory){
+    if(!inventory)return;
+    if(!dungeonInventory){
+      dungeonInventory=document.createElement('section');
+      dungeonInventory.className='looksetting';
+      dungeonInventory.setAttribute('aria-label','Dungeon inventory');
+      const title=document.createElement('h2');
+      title.className='audit-title';title.textContent='Inventory';
+      dungeonInventory.append(title,document.createElement('ul'));
+      document.querySelector('#advancedMenu > summary').after(dungeonInventory);
+    }
+    if(dungeonInventory.dataset.revision===String(inventory.revision))return;
+    const rows=Object.entries(inventory.stock).map(([id,count])=>{
+      const row=document.createElement('li'), name=id.split(':').at(-1).replaceAll('-',' ');
+      row.textContent=count+' × '+name;
+      return row;
+    });
+    dungeonInventory.querySelector('ul').replaceChildren(...rows);
+    dungeonInventory.dataset.revision=String(inventory.revision);
+  }
   function updateDungeonDiscovery(now){
     const next=world.forgottenDepthsLayout?world:null;
     if(discoveryWorld!==next){
       dungeonPlatformButton?.remove();dungeonPlatformButton=null;
+      dungeonInventory?.remove();dungeonInventory=null;
       dungeonJournal?.dispose();dungeonJournal=null;
       dungeonDiscovery?.dispose();dungeonDiscovery=null;
       discoveryWorld=next;lastDungeonAttempt=-Infinity;lastDungeonCamp=null;
@@ -1313,6 +1335,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
       const discovery=dungeonDiscovery;
+      updateDungeonInventory(discovery.read().inventory);
       if(mobSession?.admitDungeonEncounter){
         const session=mobSession;
         const defeat=discovery.recordEncounterDefeat();
@@ -2745,6 +2768,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         discovery.inspectAmbush();
         return;
       }
+      const reward=discovery?.rewardInteraction();
+      if(reward){
+        void discovery.takeReward(reward).then(taken=>{
+          if(dungeonDiscovery!==discovery)return;
+          if(taken)updateDungeonInventory(discovery.read().inventory);
+          message(taken?'Dungeon reward taken':'Dungeon reward could not be taken');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
       const target=raycast(world,eye(),facing(),6), cell=mode==='mine'?target?.hit:target?.adjacent;
       if(cell&&world.ownsForgottenDepthsCell(...cell)){
         message('Forgotten Depths source stone preserved');return;
@@ -3540,28 +3572,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
       const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
       const ambush=keyAction||puzzle||dungeonGate?null:dungeonDiscovery?.ambushInteraction();
+      const reward=keyAction||puzzle||dungeonGate||ambush?null:dungeonDiscovery?.rewardInteraction();
       const hint=puzzle?.clue??(dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.puzzleClue():null);
       const clue=hint?hint.title+' · '+hint.clue:'';
       if(clue!==puzzleCluePrompt){
         puzzleCluePrompt=clue;
         if(clue)message(clue);
       }
-      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':ambush?'ambush':'');
+      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':ambush?'ambush':reward?'reward':'');
       if(dungeonGatePrompt!==gatePrompt){
         dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
           const place=document.getElementById('place');
-          place.textContent=gatePrompt==='key'?'TAKE':gatePrompt==='puzzle'?'USE':gatePrompt==='ambush'?'INSPECT':gatePrompt?'OPEN':'PLACE';
+          place.textContent=['key','reward'].includes(gatePrompt)?'TAKE':gatePrompt==='puzzle'?'USE':
+            gatePrompt==='ambush'?'INSPECT':gatePrompt?'OPEN':'PLACE';
           place.setAttribute('aria-label',gatePrompt==='key'?'Take dungeon key':gatePrompt==='hatch'?'Open stair hatch':
             gatePrompt==='puzzle'?'Use dungeon station':gatePrompt==='door'?'Open concealed stone door':
-            gatePrompt==='ambush'?'Inspect stone alcove':'Place selected block');
+            gatePrompt==='ambush'?'Inspect stone alcove':gatePrompt==='reward'?'Take dungeon reward':'Place selected block');
         }
       }
       const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
         (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
         gatePrompt==='puzzle'?(clue||'DUNGEON PUZZLE')+'\nUSE STATION':
         gatePrompt==='door'?(dungeonGate.locked?'CONCEALED STONE DOOR\nPUZZLE REQUIRED':'CONCEALED STONE DOOR\nOPEN'):
-        gatePrompt==='ambush'?'STONE ALCOVE\nINSPECT':sceneryHit
+        gatePrompt==='ambush'?'STONE ALCOVE\nINSPECT':gatePrompt==='reward'?'DUNGEON REWARD\nTAKE':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
@@ -5266,6 +5300,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     firstDescent?.close();
     dungeonJournal?.dispose();dungeonJournal=null;
     dungeonPlatformButton?.remove();dungeonPlatformButton=null;
+    dungeonInventory?.remove();dungeonInventory=null;
     dungeonDiscovery?.dispose();dungeonDiscovery=null;discoveryWorld=null;
     veilreachDistance.invalidate(graphicsLost);
     if(usesMobWriterLease())disposeLiveMobSession();

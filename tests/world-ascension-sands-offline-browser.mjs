@@ -71,7 +71,8 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const firstDescentQuest = process.argv.includes('--first-descent-quest');
 const forgottenPassages = process.argv.includes('--forgotten-passages');
-const forgottenDepthsReward = process.argv.includes('--forgotten-depths-reward');
+const forgottenDepthsLoot = process.argv.includes('--forgotten-depths-loot');
+const forgottenDepthsReward = process.argv.includes('--forgotten-depths-reward') || forgottenDepthsLoot;
 const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate') || forgottenDepthsReward;
 const forgottenDepthsWeighted = process.argv.includes('--forgotten-depths-weighted');
 const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair') || forgottenDepthsWeighted;
@@ -1659,6 +1660,7 @@ try {
         const approach = [535, -121, 107], target = [535, -120, 109], nextDoor = [535, -120, 139];
         const rewardCell = [537,-121,126];
         const readReward = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward());
+        const takeReward = page.getByRole('button', { name: 'Take dungeon reward', exact: true });
         if (forgottenDepthsReward) {
           await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), rewardCell);
           assert.equal(await readReward(), null);
@@ -1700,7 +1702,7 @@ try {
         const secret = [535, -121, 124];
         poses.push(await walkTo(secret));
         await waitForRevision(secretRevision);
-        let reward;
+        let reward, loot;
         if (forgottenDepthsReward) {
           assert.equal(await readReward(), null);
           poses.push(await walkTo(rewardCell));
@@ -1711,11 +1713,29 @@ try {
           assert.equal(reward.request.authority, 'dungeon-proposal');
           assert.equal(reward.request.claimId, reward.site.claimId);
           assert.match(reward.request.claimId, /^fd-claim:[a-f0-9]{32}$/);
+          if (forgottenDepthsLoot) {
+            await takeReward.tap();
+            await waitForRevision(secretRevision + 1);
+            await takeReward.waitFor({ state: 'hidden' });
+            assert.equal(await readReward(), null);
+            loot = JSON.parse(JSON.parse(await readBytes()).receipts.at(-1).outcome);
+            assert.equal(loot.kind, 'dungeon-reward-taken');
+            assert.equal(loot.tableId, 'artifice:loot:sunken-treasury-secret');
+            assert.equal(loot.receipt.claimId, reward.site.claimId);
+            assert.equal(loot.receipt.receiptId, 'gi2:' + (secretRevision + 1));
+            assert.equal(loot.awards.length, 1);
+          }
         }
-        const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state).dungeon;
+        const committed = await readBytes(), record = JSON.parse(committed), state = JSON.parse(record.state), dungeon = state.dungeon;
         assert.deepEqual(dungeon.openDoors, ['e24']);
         assert.ok(dungeon.discovered.includes('r0.21'));
-        assert.deepEqual(dungeon.claimedRewards, []);
+        assert.deepEqual(dungeon.claimedRewards, loot ? [reward.site.id] : []);
+        if (loot) {
+          const [{ itemId, quantity }] = loot.awards;
+          assert.equal(state.inventory.revision, 1);
+          assert.deepEqual(state.inventory.stock, { [itemId]: quantity });
+          assert.equal(record.receipts.filter(entry => entry.request.source === 'artifice:loot:dungeon-site').length, 1);
+        }
         const door = JSON.parse(record.receipts[doorRevision - 1].outcome);
         assert.equal(door.kind, 'dungeon-concealed-door-revealed');
         assert.equal(door.receipt.receiptId, 'gi2:' + doorRevision);
@@ -1727,9 +1747,14 @@ try {
         assert.equal(record.receipts[doorRevision - 1].claim, source.id + '/' + source.graph + '/gate/e24');
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
+        if (loot) {
+          const [{ itemId, quantity }] = loot.awards;
+          const label = quantity + ' × ' + itemId.split(':').at(-1).replaceAll('-', ' ');
+          assert.equal(await page.getByRole('region', { name: 'Dungeon inventory' }).locator('li').textContent(), label);
+        }
         startPhase('cold offline recover the original aperture and walk through it again');
         await reload(basinSeed, activeGenerator);
-        await waitForRevision(secretRevision);
+        await waitForRevision(secretRevision + Number(!!loot));
         assert.deepEqual(new Set(await readGateCells()), new Set([0]));
         assert.equal(await readCell(nextDoor), 3);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
@@ -1737,9 +1762,14 @@ try {
         if (reward) {
           poses.push(await walkTo(rewardCell));
           const cold = await readReward();
-          assert.equal(cold?.request.claimId, reward.request.claimId);
-          assert.equal(cold.request.fullKey, reward.request.fullKey);
-          assert.equal(cold.request.seed, reward.request.seed);
+          if (loot) {
+            assert.equal(cold, null);
+            assert.equal(await takeReward.count(), 0);
+          } else {
+            assert.equal(cold?.request.claimId, reward.request.claimId);
+            assert.equal(cold.request.fullKey, reward.request.fullKey);
+            assert.equal(cold.request.seed, reward.request.seed);
+          }
         }
         assert.equal(await readBytes(), committed);
         assert.deepEqual(await saved(basinSeed), original);
@@ -1749,7 +1779,8 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, door, gateCells, nextDoor,
           dungeon, outsideAnchorDenied: true, meshBefore, meshAfter, glError, revision: record.revision, unchangedAfterOfflineReentry: true,
-          unchangedWorld: true, ...(reward ? { reward, preparedExpedition, exactRewardIdentityCold: true } : {}) }, null, 2));
+          unchangedWorld: true, ...(reward ? { reward, preparedExpedition, exactRewardIdentityCold: true } : {}),
+          ...(loot ? { loot, inventory: state.inventory, duplicateRewardDenied: true } : {}) }, null, 2));
       } else if (forgottenPassages) {
         startPhase('accept Forgotten Passages through the installed Adventure Journal');
         const begin = page.getByRole('button', { name: 'Begin Forgotten Passages', exact: true });

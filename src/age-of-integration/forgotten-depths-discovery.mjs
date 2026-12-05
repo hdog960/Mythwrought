@@ -72,7 +72,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     }
     const { quest = null, collapsedWalkways = [], keyReceipts = [], puzzleProgress = [], secretReceipts = [],
       retractedStairs = [], floodRecords = [], platformRecords = [], gravityRecords = [], ambushRecords = [],
-      encounterDefeats = 0 } = value;
+      encounterDefeats = 0, inventory } = value;
     const dungeon = canonical(value.dungeon);
     if (!keyOwner.validate(dungeon, keyReceipts) || !puzzleOwner.validate(dungeon, puzzleProgress) ||
         !secretOwner.validate(dungeon, secretReceipts) || !stairs.validate(dungeon, retractedStairs) ||
@@ -93,21 +93,21 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
           !dungeon.discovered.includes(walkwayById.get(id).roomId) ||
           (index > 0 && collapsedWalkways[index - 1] >= id))) throw Error('Invalid Forgotten Depths walkway state');
     return { dungeon, quest, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts, retractedStairs, floodRecords,
-      platformRecords, gravityRecords, ambushRecords, encounterDefeats };
+      platformRecords, gravityRecords, ambushRecords, encounterDefeats, inventory };
   }
 
   // Keep the original on-disk shape until the player adds quest or trap state.
   function pack({ dungeon, quest, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts,
-    retractedStairs, floodRecords, platformRecords, gravityRecords, ambushRecords, encounterDefeats }) {
+    retractedStairs, floodRecords, platformRecords, gravityRecords, ambushRecords, encounterDefeats, inventory }) {
     if (!quest && !collapsedWalkways.length && !keyReceipts.length && !puzzleProgress.length && !secretReceipts.length &&
         !retractedStairs.length && !floodRecords.length && !platformRecords.length && !gravityRecords.length &&
-        !ambushRecords.length && !encounterDefeats) return JSON.stringify(dungeon);
+        !ambushRecords.length && !encounterDefeats && !inventory) return JSON.stringify(dungeon);
     return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(collapsedWalkways.length ? { collapsedWalkways } : {}),
       ...(keyReceipts.length ? { keyReceipts } : {}), ...(puzzleProgress.length ? { puzzleProgress } : {}),
       ...(secretReceipts.length ? { secretReceipts } : {}), ...(retractedStairs.length ? { retractedStairs } : {}),
       ...(floodRecords.length ? { floodRecords } : {}), ...(platformRecords.length ? { platformRecords } : {}),
       ...(gravityRecords.length ? { gravityRecords } : {}), ...(ambushRecords.length ? { ambushRecords } : {}),
-      ...(encounterDefeats ? { encounterDefeats } : {}) });
+      ...(encounterDefeats ? { encounterDefeats } : {}), ...(inventory ? { inventory } : {}) });
   }
 
   function room(player = readPlayer()) {
@@ -144,6 +144,12 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   function plan(request, raw) {
     if (request.sourceRevision !== graph.digest) return null;
     const current = unpack(raw);
+    if (request.source === rewards.source) {
+      const settled = rewards.settle(request, current.dungeon, current.inventory);
+      if (!settled) return null;
+      return { claim: settled.claim, state: pack({ ...current, dungeon: settled.dungeon, inventory: settled.inventory }),
+        outcome: settled.outcome };
+    }
     if (request.source === defeats.source) {
       const settled = defeats.settle(request, current.dungeon);
       if (!settled) return null;
@@ -263,7 +269,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       secretOwner.verifiedSnapshot(state.dungeon, state.secretReceipts, aggregate) &&
       stairs.verifiedSnapshot(state.retractedStairs, aggregate) && floods.verifiedSnapshot(state.floodRecords, aggregate) &&
       platforms.verifiedSnapshot(state.platformRecords, aggregate) && gravity.verifiedSnapshot(state.gravityRecords, aggregate) &&
-      ambushes.verifiedSnapshot(state.ambushRecords, aggregate);
+      ambushes.verifiedSnapshot(state.ambushRecords, aggregate) &&
+      rewards.verifiedSnapshot(state.dungeon, state.inventory, aggregate);
     const terminal = verified && defeats.terminalSnapshot(aggregate, raw, host, state.dungeon, state.encounterDefeats);
     return terminal ? { state, terminal } : null;
   }
@@ -348,6 +355,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   return {
     read: () => projected,
     rewardProposal: () => rewards.proposal(projected.dungeon),
+    rewardInteraction: () => rewards.interaction(projected.dungeon),
+    takeReward: offer => commit(rewards.source, offer.site.id, JSON.stringify(offer.request)),
     isEncounterTerminal: (id, encounterId) => isCurrent() ? terminalView?.terminal(id, encounterId) ?? null : null,
     recordEncounterDefeat: () => {
       const id = busy ? null : defeats.next(terminalView);

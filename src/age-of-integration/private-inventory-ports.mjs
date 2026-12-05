@@ -8,7 +8,7 @@ export const privateCivilizationActor = 'civ-builder';
 
 // Retain the original UNI starter fixture capacity in the private game.
 const capacity = Object.freeze(Object.fromEntries(known.map(id => [id, 100])));
-const empty = Object.freeze({ revision: 0, stock: Object.freeze({}), capacity });
+export const emptyStarterInventory = Object.freeze({ revision: 0, stock: Object.freeze({}), capacity });
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 const fishingRecipeIds = new Set(['artifice:recipe:fiber-lure', 'artifice:recipe:reed-fishing-rod']);
@@ -43,13 +43,13 @@ export function validPrivateInventory(value) {
 export function readPrivateInventory(raw, actor) {
   if (actor !== privateCivilizationActor) return null;
   const { inventory } = JSON.parse(raw);
-  return validPrivateInventory(inventory) ? inventory ?? empty : null;
+  return validPrivateInventory(inventory) ? inventory ?? emptyStarterInventory : null;
 }
 
 export function replacePrivateInventory(raw, actor, inventory) {
   if (actor !== privateCivilizationActor || !inventory) return null;
   const state = JSON.parse(raw);
-  if (inventory.revision === 0 && same(inventory, empty)) {
+  if (inventory.revision === 0 && same(inventory, emptyStarterInventory)) {
     const { inventory: previous, ...prior } = state;
     return JSON.stringify(prior);
   }
