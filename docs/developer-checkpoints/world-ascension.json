@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "86d468ea4900c26566a8305a806e297cebaa629b",
+  "head": "80936d40a4cb3efd6bcf80d02e773866c7a5b191",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 protected original underground architecture",
+  "phase": "Alpha 1.0 MW05 complete original Aetherwilds architecture geometry",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted 45 original underground layouts in the v43 seed-19 developer fixture. Each layout uses the exact original rock-or-air placement and immutable bounds. The assembled terrain verifies earlier occupied cells before admitting an overlay. Existing ramps, deep-route paths, 72 prior dungeon rooms and existing upper layouts retain their previous owners.",
-  "blocker": "The older rectangular placements rejected the last three Dreadmire sites because of natural roof voids. Independent preflight located three viable original-footprint placements using short protected entrance corridors. Physical iPhone and exact creator release qualification remain open.",
-  "remaining": "Mount Drowned archive, Shadow ossuary and Buried veil sanctuary, then complete original interactions, access in normal worlds, mobile performance and remaining integrated Alpha gates.",
-  "next": "Mount the three approved Dreadmire footprint plans and verify their exact voxels and supported natural-to-room routes. Reconcile the full original 354-layout catalog across the surface, aerial and underground layers.",
+  "done": "Reconciled and mounted all 354 original architectural geometry entries in the v43 seed-19 developer fixture: 246 surface and special, 60 aerial and 48 classified underground. The three final Dreadmire rooms reuse the original voxel footprints, known protective checks and bounded approach cuts. The first installed attempt exposed Drowned archive overlapping a fully restored earlier branch. Relocated it before publishing. The native replay now restores the exact revision-184 world first, verifies 192,764 source-safe cells, and walks all 661 underground stations in both directions with a four-chamber geometry cache. The installed Chromium run walked into Drowned archive at Y-70, saved revision 185 and cold reopened offline, with eight native terrain owners, no graphics errors and exact main-world save bytes.",
+  "blocker": "Full-roster position persistence copied the entire roster into both receipt evidence and outcome, reaching the canonical byte cap at the 26th save in a local native reproduction. Physical iPhone and creator-qualified production release gates remain open. The public Home Screen app still serves the existing release.",
+  "remaining": "Close the reproduced recurring wildlife save journal capacity bug and qualify natural access, original interactions, general world mounting, mobile performance and the remaining integrated Alpha gates.",
+  "next": "Change Aetherwilds position and strike receipt storage to retain compact exact witnesses and results while keeping the complete latest roster, support replay of original receipt bytes, and verify the real installed menu save and combat paths.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native verified 178,757 changed voxels across 45 separate protected footprints, including 71,375 rock excavations and 107,382 lining changes. The stock controller followed 574 route positions in each direction, the cache held at most four underground overlays, and the first cold rebuilt owner matched 136,512 bytes.",
-    "Installed Chromium verified all 656 public assets, entered Wind crypt and Root cistern using the existing movement controls, and cold reopened in the cistern at canonical revision 184 with earlier receipts and the main-world save exact.",
-    "Sixteen targeted updater/cache checks passed. Three separately surveyed remaining options passed the original per-column rock protections and stock controller using 8-, 16- and 12-block entrance corridors."
+    "node tests/aetherwilds-underground-catalog-native.mjs (48 of 48, restored progress from revision 184, no conflicting voxels, 661 supported stations each way, four resident geometries)",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed)",
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-complete-underground-catalog (657 verified public assets, Drowned archive Y-70, revision 185, no errors, exact main save bytes)",
+    "The Foundry v1.0.0 dabb244a580ad1bd19aa724534d73756734b8663 guard verified 63 Git blobs against the original 8540637a96455919916bc54a32531982a2790ffb. Strict deep debug scanned 92 World Ascension modules and returned zero findings on 80936d40a4cb3efd6bcf80d02e773866c7a5b191."
   ],
   "files": [
-    "src/world-ascension/aetherwilds-arrival.mjs",
+    "src/world-ascension/aetherwilds-underground-footprint.mjs",
     "src/world-ascension/aetherwilds-underground-catalog.mjs",
-    "src/aetherwilds/underground-family-twentyeight.mjs",
-    "src/aetherwilds/underground-family-twentynine.mjs",
-    "src/aetherwilds/underground-family-thirty.mjs",
     "tests/aetherwilds-underground-catalog-native.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-underground-catalog-survey.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-underground-catalog-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-underground-catalog-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-dreadmire-footprint-survey.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-complete-underground-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-complete-underground-browser.json"
   ],
   "recovery": [
-    "Use 20261204-aw-underground-catalog-rc1, stage 20261204-v165, v43 seed 19. Manifest SHA-256 459c2911030b6e28615ce7bf2cc1bef9971850e7f42f2976ea63adb0ad9777ab.",
-    "Run node tests/aetherwilds-underground-catalog-native.mjs and tests/world-ascension-sands-offline-browser.mjs --aetherwilds-underground-catalog with Chromium and Playwright.",
-    "Three additional frozen modules were recovered verbatim from 8540637a96455919916bc54a32531982a2790ffb. Normal New World and the public Home Screen remain on the approved path."
+    "Exact implementation 80936d40a4cb3efd6bcf80d02e773866c7a5b191, developer shell 20261204-aw-complete-architecture-rc1 stage 20261204-v166. Manifest SHA-256 129b45eb1aab74a4aabcb63621a39db897ea1060fc8632ceb867aac4088e007f.",
+    "Source 8540637a96455919916bc54a32531982a2790ffb. Original 72 dungeon rooms are separate from the 354 architecture catalog.",
+    "Production main remains 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Continuity branch and draft PR #564 remain the path for further development."
   ]
 }
