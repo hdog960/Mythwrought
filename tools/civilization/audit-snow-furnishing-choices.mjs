@@ -7,17 +7,18 @@ import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, district, ...extra] = process.argv.slice(2);
-assert.ok(builder && district && !extra.length, 'Pass pinned Builder and an exact snow city survey report.');
+assert.ok(builder && district && !extra.length, 'Pass pinned Builder and an exact city survey report.');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [districtBytes, { inherited, builderHead }] = await Promise.all([readFile(district), openPinnedBuilderSources(builder)]);
 const survey = JSON.parse(districtBytes);
 assert.equal(survey.builderHead, builderHead);
-assert.equal(survey.site.biome, 'snow');
+assert.equal(survey.site.classification, 'city');
 const ids = survey.sourceRefusals.filter(row => row.reason === 'Pack 5 requires an explicit authored variant').map(row => row.id);
 const catalog = new Map(PACK5_BUILDER_CATALOG.map(asset => [asset.symbolicId, asset.variants]));
 
 function inspectVariant(blueprint, cell, variant, byCell) {
-  const model = resolveManualFivePackAsset(cell.asset, { orientation: cell.orientation, variant });
+  const orientation = cell.orientation === 'none' ? 'north' : cell.orientation;
+  const model = resolveManualFivePackAsset(cell.asset, { orientation, variant });
   const position = offset => cell.at.map((coordinate, axis) => coordinate + offset[axis]);
   const occupied = model.occupiedOffsets.map(position).filter(at => byCell.has(at.join(',')) && byCell.get(at.join(',')) !== cell);
   const missingBacking = model.supportOffsets.map(position).filter(at => byCell.get(at.join(','))?.occupancy?.kind !== 'full-cell');
