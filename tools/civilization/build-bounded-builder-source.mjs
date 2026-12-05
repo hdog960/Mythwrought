@@ -7,10 +7,11 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, producerPath, producerExport, producerDirectory, ...extra] = process.argv.slice(2);
 const cohortPath = producerPath?.startsWith('--cohort=') ? producerPath.slice('--cohort='.length) : null;
-const directory = cohortPath ? producerExport : producerDirectory;
-assert.ok(builder && directory && !extra.length && (cohortPath ? !producerDirectory :
+const fullCatalog = producerPath === '--catalog';
+const directory = cohortPath || fullCatalog ? producerExport : producerDirectory;
+assert.ok(builder && directory && !extra.length && (cohortPath || fullCatalog ? !producerDirectory :
   producerExport && /^src\/building-pool\/[a-z0-9-]+\/[a-z0-9-]+\.mjs$/.test(producerPath)),
-  'Pass detached Builder, then a producer path, export and fresh output directory, or --cohort=REPORT and fresh output directory.');
+  'Pass detached Builder and a producer path and export, --cohort=REPORT, or --catalog, followed by a fresh output directory.');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager } =
   await openPinnedBuilderSources(builder);
@@ -26,8 +27,10 @@ if (cohort) {
     assert.ok(source && source.version === sourceVersion, 'Pinned cohort source changed for ' + canonicalId);
     return source;
   });
+} else if (fullCatalog) {
+  effective = [...sources.values()];
 } else {
-  effective = eager.filter(source => source.sourcePath === producerPath && source.sourceExport === producerExport);
+  effective = [...sources.values()].filter(source => source.sourcePath === producerPath && source.sourceExport === producerExport);
 }
 effective.sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'));
 assert.ok(effective.length, 'The effective catalog has no such geometry source');
@@ -38,7 +41,7 @@ for (const { sourcePath, sourceBlob } of effective) {
 }
 
 await mkdir(directory);
-const originals = new Map(), records = [];
+const records = [];
 for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId = canonicalId,
   versionBasis, signature } of effective) {
   const blueprint = await inherited.inspectBlueprint(canonicalId, version);
@@ -54,7 +57,6 @@ for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, produce
     assert.equal(payloadSha256, version, canonicalId);
   }
   await writeFile(join(directory, version + '.json'), encoded, { flag: 'wx' });
-  originals.set(canonicalId, encoded);
   records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length,
     ...(compiled ? { payloadSha256 } : {}) });
 }
@@ -85,6 +87,9 @@ const bounded = createBuildingCatalog(ledger, { sources: boundedSources, loadSou
 assert.equal(bounded.query().length, 3030);
 assert.deepEqual(reads, []);
 
+function verifyReopened(record, reopened) {
+  assert.equal(sha256(JSON.stringify(reopened)), record.payloadSha256 ?? record.version, record.canonicalId);
+}
 const [first, second, third] = records;
 const firstRequest = bounded.inspectBlueprint(first.canonicalId, first.version);
 const duplicate = bounded.inspectBlueprint(first.canonicalId, first.version);
@@ -93,11 +98,11 @@ if (third) await assert.rejects(bounded.inspectBlueprint(third.canonicalId, thir
 const [firstResult, duplicateResult, secondResult] = await Promise.all([firstRequest, duplicate, secondRequest]);
 assert.equal(firstResult, duplicateResult);
 assert.deepEqual(reads, records.slice(0, second ? 2 : 1).map(row => ({ name: row.version + '.json', size: row.bytes })));
-assert.equal(JSON.stringify(firstResult), originals.get(first.canonicalId).toString());
-if (second) assert.equal(JSON.stringify(secondResult), originals.get(second.canonicalId).toString());
+verifyReopened(first, firstResult);
+if (second) verifyReopened(second, secondResult);
 for (const record of records.slice(second ? 2 : 1)) {
   const reopened = await bounded.inspectBlueprint(record.canonicalId, record.version);
-  assert.equal(JSON.stringify(reopened), originals.get(record.canonicalId).toString());
+  verifyReopened(record, reopened);
 }
 assert.equal(reads.length, records.length);
 assert.equal(await bounded.inspectBlueprint(first.canonicalId, '0'.repeat(64)), null);
@@ -107,7 +112,7 @@ assert.equal(reads.length, records.length);
 await assert.rejects(loadSource({ ...boundedSources[0], sourceBlob: '0'.repeat(40) }), /identity mismatch/);
 assert.equal(reads.length, records.length);
 
-const wrongBytes = Buffer.from(originals.get(first.canonicalId));
+const wrongBytes = await readBoundedFile(first.version + '.json', first.bytes);
 wrongBytes[wrongBytes.length - 1] ^= 1;
 const unreadable = readBytes => createBoundedBuildingSource(manifest, { expectedBuilderHead: builderHead, readBytes });
 await assert.rejects(unreadable(() => wrongBytes)(boundedSources[0]), /content mismatch/);
@@ -116,7 +121,8 @@ await assert.rejects(unreadable(() => Buffer.concat([wrongBytes, Buffer.from([0]
 const manifestBytes = JSON.stringify(manifest) + '\n';
 await writeFile(join(directory, 'manifest.json'), manifestBytes, { flag: 'wx' });
 console.log(JSON.stringify({ ...manifest,
-  ...(cohort ? { cohortSha256: sha256(cohortBytes), cohortSite: cohort.scope?.site } : { producerPath, producerExport }),
+  ...(cohort ? { cohortSha256: sha256(cohortBytes), cohortSite: cohort.scope?.site } :
+    fullCatalog ? { fullCatalog } : { producerPath, producerExport }),
   manifestSha256: sha256(manifestBytes),
   catalogIdentities: bounded.query().length, independentlyVerifiedVersions: reads.length,
   eagerVersions: eager.length, eagerProducerGroups: new Set(eager.map(source => source.sourcePath + ':' + source.sourceExport)).size,

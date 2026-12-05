@@ -14,6 +14,8 @@ For an existing checkout, preserve local changes and fast-forward the canonical 
 
 Read the [current checkpoint](developer-checkpoints/world-ascension.json), [active owner record](developer-checkpoints/active-development.json), [consolidated roadmap and dependency register](civilization/CONTINUATION.md), and [architecture and evidence index](developer-checkpoints/ARCHITECTURE_AND_EVIDENCE.md). The status command reads the checkpoint and owner record from the exact remote Git revision. Its outer `head` is the current published commit. The checkpoint's own `head` is the implementation commit being attested. Ownership and evidence commits can follow it without changing the tested game source.
 
+For regular ChatGPT or a manual developer during a usage interruption, use the [Alpha manual handoff](developer-checkpoints/ALPHA_MANUAL_HANDOFF.md). It includes a copy-ready prompt and a patch workflow for read-only GitHub access.
+
 ## During development
 
 The published owner record gives the active session ID. Retain that ID for the session, including across a context compaction. Before modifying a shared path or starting another implementation slice, verify the remote owner record and known HEAD. Keep the hard height and GPU limits, the original terrain and gameplay writers, source pins, and creator release approval. Read the inherited phase or gate before changing it.

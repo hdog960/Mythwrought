@@ -97,3 +97,26 @@ export function createBoundedBuildingSource(manifest, {
     return blueprint;
   };
 }
+
+/** Open a pinned package through the original catalog owner without loading geometry. */
+export async function openBoundedBuildingCatalog(geometryDirectory, {
+  expectedBuilderHead, expectedIndexBytes, expectedIndexSha256, createBuildingCatalog,
+  admissions = [], fetchGeometry = globalThis.fetch,
+} = {}) {
+  const directory = new URL(geometryDirectory);
+  if (!['http:', 'https:'].includes(directory.protocol) || !gitPattern.test(expectedBuilderHead ?? '') ||
+      !Number.isSafeInteger(expectedIndexBytes) || expectedIndexBytes < 2 || !versionPattern.test(expectedIndexSha256 ?? '') ||
+      typeof createBuildingCatalog !== 'function' || typeof fetchGeometry !== 'function') {
+    throw new TypeError('Invalid bounded building catalog connection');
+  }
+  if (!directory.pathname.endsWith('/')) directory.pathname += '/';
+  const bytes = await readGeometryResponse(fetchGeometry, directory, 'catalog.json', expectedIndexBytes);
+  if (await sha256(bytes) !== expectedIndexSha256) throw new Error('Bounded building catalog content mismatch');
+  const { schema, geometry, ledger, sources } = JSON.parse(decoder.decode(bytes));
+  if (schema !== 'mythwrought.bounded-builder-catalog.v1' || !Array.isArray(sources) ||
+      geometry?.records?.length !== sources.length || sources.some(source => source?.sourceSelection !== 'bounded')) {
+    throw new TypeError('Invalid bounded building catalog index');
+  }
+  const loadSource = createBoundedBuildingSource(geometry, { expectedBuilderHead, geometryDirectory: directory, fetchGeometry });
+  return createBuildingCatalog(ledger, { sources, loadSource, admissions });
+}
