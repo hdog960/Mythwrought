@@ -12,7 +12,7 @@ import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-sto
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
-import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+import { openVillagePlacementStage, villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
@@ -61,6 +61,7 @@ const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice
 const generatedResidences = process.argv.includes('--generated-residences');
 const supportedResidences = process.argv.includes('--supported-residences');
 const retainServicePlacement = process.argv.includes('--service-placement-outcome');
+const networkRoadRecord = desertTown?.roadNetwork;
 assert.ok(!generatedResidences || desertTown,
   'Generated town layout requires the seed-19 residence and road witness');
 assert.ok(!supportedResidences || (desertTown && !desertTown.secondService && !generatedResidences),
@@ -72,6 +73,7 @@ let desertTownEvidenceName = 'civ-v45-seed19-desert-town' + desertTownVariant + 
 if (generatedResidences) desertTownEvidenceName = 'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json';
 if (supportedResidences)
   desertTownEvidenceName = 'civ-v45-seed42-supported-' + (desertTown.service ? 'provision' : 'residences') + '-native.json';
+if (networkRoadRecord) desertTownEvidenceName = 'civ-v45-seed42-town-road-network-native.json';
 const desertTownEvidence = desertTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', desertTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
@@ -214,6 +216,8 @@ if (alphaTown) assert.equal(createHash('sha256').update(JSON.stringify(roadWitne
 if (temperateVillage) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), temperateVillageEvidence.stageHashes.road);
 if (desertTown) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), desertTownEvidence.stageHashes.road);
 if (desertTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), desertTownEvidence.stageHashes.service);
+const networkRoad = networkRoadRecord ? openVillagePlacementStage(networkRoadRecord, identity).stage.road : null;
+if (networkRoad) assert.equal(createHash('sha256').update(networkRoadRecord).digest('hex'), desertTownEvidence.network.stageSha256);
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 if (temperateVillage?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
@@ -515,13 +519,13 @@ try {
         world.pack5Layer = pack5.layer;
         world.pack5Collision = pack5.collision;
         const plots = roadWitness.buildings.map(building => building.plan);
-        const approaches = new Set(roadWitness.buildings.flatMap(building => building.approaches.flat()
-          .map(([x, , z]) => x + ',' + z)));
-        for (const [x, , z] of roadWitness.reservedRoute ?? []) approaches.add(x + ',' + z);
-        const reserved = (x, z) => approaches.has(x + ',' + z) || plots.some(({ bounds: { min, max } }) =>
-          x >= min[0] && x < max[0] && z >= min[2] && z < max[2]);
+        const { hearthPlotReservation } = await load('civilization/village-plot.mjs');
+        const buildings = roadWitness.routes ? [...roadWitness.buildings, serviceFixture.candidate] : roadWitness.buildings;
+        const reservations = buildings.map(hearthPlotReservation);
+        const protectedRoute = new Set((roadWitness.reservedRoute ?? []).map(([x, , z]) => x + ',' + z));
+        const reserved = (x, z) => protectedRoute.has(x + ',' + z) || reservations.some(check => check(x, z));
         const roads = { getWorld: () => world, storage: worldStorage, site: roadWitness.site,
-          route: roadWitness.connection.route, reserved, plots };
+          ...(roadWitness.routes ? { routes: roadWitness.routes } : { route: roadWitness.connection.route }), reserved, plots };
         const preflight = prepareRoad(roads);
         if (!preflight.ok) throw Error('Road preflight failed: ' + JSON.stringify(preflight));
         if ((await preflight.place({ ...options, record: preflight.record + ' ' })).state !== 'unmatched-stage')
@@ -1047,8 +1051,10 @@ try {
   await setup.evaluate(() => window.fixture.commit());
   const roadResult = settlementRoad ? await setup.evaluate(() => window.fixture.stageRoad()) : null;
   if (settlementRoad) {
-    assert.equal(roadResult.count, secondDistrict?.replay.roadCells ?? temperateVillageEvidence?.road.roadCells ?? desertTownEvidence?.replay.roadCells ??
+    const expectedRoad = desertTownEvidence?.network?.roadCells ?? desertTownEvidence?.replay.roadCells;
+    assert.equal(roadResult.count, secondDistrict?.replay.roadCells ?? temperateVillageEvidence?.road.roadCells ?? expectedRoad ??
       (oasisVillage ? 58 : temperateTown ? 59 : 66));
+    if (networkRoad) assert.equal(roadResult.digest, desertTownEvidence.network.stageSha256);
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
@@ -1838,6 +1844,8 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
     const supports = supportedResidences ? await verifyApproachSupports(reopened) : null;
+    if (networkRoad) assert.ok(await reopened.evaluate(cells => cells.every(({ at, state }) =>
+      window.__mythwroughtTest.block(...at) === state.id), networkRoad));
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
             chromium: browser.version(), seed, ...serviceResult, receipts: secondServiceResult ? [1, 2, 3, 4] : [1, 2, 3],
@@ -1855,7 +1863,7 @@ try {
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
       ...(desertTown ? { generator: identity.generator, classification: 'town', desertEntrances,
         ...(supports ? { supports, provisionEntrances: entrances } : { marketEntrances: entrances }),
-        roadCount: roadResult.count,
+        roadCount: roadResult.count, ...(networkRoad ? { exactColdRoadNetwork: true, roadSha256: roadResult.digest } : {}),
         ...(nativeVisuals ? { nativeVisuals } : {}),
         ...(secondServiceResult ? { provisionEntrances: secondServiceResult.entrances } : {}) } : {}) }, null, 2));
   } else if (settlementRoad) {

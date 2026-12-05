@@ -17,12 +17,38 @@ export function prepareVillageRoad(world, { site, route, reserved }) {
   return prepareSettlementRoad(world, site, route, reserved, 'village');
 }
 
-export function prepareTownRoad(world, { site, route, reserved }) {
-  return prepareSettlementRoad(world, site, route, reserved, 'town');
+export function prepareTownRoad(world, { site, route, routes, reserved }) {
+  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, 'town');
+  if (route !== undefined || !Array.isArray(routes) || !routes.length) return null;
+  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, 'town'));
+  if (paths.some(path => !path) || !connectedRoadRoutes(routes)) return null;
+
+  // One native paving cell owns each junction. Keep the first route's
+  // orientation at shared cells so adding a branch preserves the main street.
+  const cells = new Map();
+  for (const path of paths) for (const cell of path.cells) {
+    const key = cell.at.join(',');
+    if (!cells.has(key)) cells.set(key, cell);
+  }
+  return Object.freeze({ cells: Object.freeze([...cells.values()]),
+    sameRevision: () => paths.every(path => path.sameRevision()),
+    isCurrent: () => paths.every(path => path.isCurrent()),
+  });
 }
 
 export function prepareCityRoad(world, { site, route, reserved }) {
   return prepareSettlementRoad(world, site, route, reserved, 'city');
+}
+
+function connectedRoadRoutes(routes) {
+  const connected = new Set(routes[0].map(point => point.join(',')));
+  const remaining = routes.slice(1).map(route => route.map(point => point.join(',')));
+  while (remaining.length) {
+    const next = remaining.findIndex(route => route.some(point => connected.has(point)));
+    if (next < 0) return false;
+    for (const point of remaining.splice(next, 1)[0]) connected.add(point);
+  }
+  return true;
 }
 
 function prepareSettlementRoad(world, site, route, reserved, classification) {

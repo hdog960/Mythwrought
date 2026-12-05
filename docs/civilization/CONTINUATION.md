@@ -551,6 +551,10 @@ In v268 the closed game's service writer derives the receipt from the staged wor
 
 Foundry v1.0.0 at `dabb244a580ad1bd19aa724534d73756734b8663` scanned 780 v267 runtime files. Its 14 advisory import-cycle candidates are in legacy voxel and profile generation modules. The service writer builds through Mythwrought's existing browser and cache harnesses. [Foundry runtime diagnostic](../developer-checkpoints/evidence/2026-12-04/v267-foundry-runtime-diagnostic.json)
 
+Add `--road-network` to the seed-42 supported layout audit with `--provision-house`. The v269 town road owner stages the residential street and both provision-house branches as one road. It keeps 89 distinct cobble cells, writes each shared cell once, preserves the original house images, and refuses a detached branch. The native controller completed all 19, 72 and 69 positions in both directions. Both branches were walked again after the original service was placed. [Native road network](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed42-town-road-network-native.json)
+
+The supported-layout browser command accepts that network stage. It recovered the interrupted road write and all three receipts, then verified all 89 cobbles and four original supports on cold reopen. Redwash's merchant and touch trade stayed available at the same counter. [Closed browser network and trade](../developer-checkpoints/evidence/2026-12-04/v269-connected-town-roads-browser.json)
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt

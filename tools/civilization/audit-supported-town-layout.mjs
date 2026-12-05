@@ -12,15 +12,16 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { connectTownService, hasDescendingApproaches, openTownService, townServiceCenters } from './town-service-survey.mjs';
-import { replayVillageRoad } from './village-plot-replay.mjs';
+import { replayTownRoadNetwork, replayVillageRoad } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const provisionHouse = flags.includes('--provision-house');
-assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length &&
-  flags.every(flag => [stageFlag, '--provision-house'].includes(flag)),
-  'Pass the pinned Builder checkout and optional --provision-house and --stage=PATH.');
+const roadNetwork = flags.includes('--road-network');
+assert.ok(builder && (!stageFlag || stagePath) && (!roadNetwork || provisionHouse) && new Set(flags).size === flags.length &&
+  flags.every(flag => [stageFlag, '--provision-house', '--road-network'].includes(flag)),
+  'Pass the pinned Builder checkout. Use --provision-house to include Redwash and --road-network to stage its paved approaches.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -78,6 +79,17 @@ if (provisionHouse) {
 }
 const replay = await replayVillageRoad({ world, plots, site, route, reserved, prepareRoad: prepareTownRoad,
   doorCrossing: hearthsDoorCrossing, service, capture: records => Object.assign(stages, records) });
+const serviceReserved = roadNetwork ? hearthPlotReservation(service.candidate) : null;
+let network;
+if (roadNetwork) {
+  const routes = [route, ...service.connections.map(link => link.route)];
+  network = await replayTownRoadNetwork({ sourceRecord: stages.placement, site,
+    plots: plots.map(plot => plot.plan), routes, service,
+    reserved: (x, z) => reserved(x, z) || serviceReserved(x, z),
+    capture: record => { stages.roadNetwork = record; }, captureService: records => Object.assign(stages, records),
+  });
+  stages.road.routes = routes;
+}
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center: site.center,
@@ -86,4 +98,4 @@ console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center
   })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(service ? { service: hash(stages.service.record) } : {}) },
   ...(service ? { provisionSurvey: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
-  replay, productionAdmitted: false, originalSavePreserved: true }, null, 2));
+  replay, ...(network ? { network } : {}), productionAdmitted: false, originalSavePreserved: true }, null, 2));

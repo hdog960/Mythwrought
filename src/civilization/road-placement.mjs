@@ -28,10 +28,10 @@ export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepa
 export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
 export const prepareCityRoadPlacement = options => prepareRoadPlacement(prepareCityRoad, options);
 
-function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, reserved, plots }) {
+function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots }) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
-  const plan = prepareRoad(world, { site, route, reserved });
+  const plan = prepareRoad(world, { site, route, routes, reserved });
   if (!plan) return { ok: false, state: 'road-preflight' };
   const before = readVillagePlacementSave(storage, seed);
   if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
