@@ -3,6 +3,8 @@ import { buildAdventureJournal } from '../age-of-discovery/discovery-journal.mjs
 import { applyQuestReceipt, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
 import { graphStateBinding } from '../forgotten-depths/graph.mjs';
 import { STATE_FIELDS, validateDungeonState } from '../forgotten-depths/state.mjs';
+import { advanceWalkway, breakawayIntent, initialWalkway } from '../forgotten-depths/structural-traps.mjs';
+import { BODY_HEIGHT, BODY_RADIUS } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 
 const generation = 'fd-v41-relocated-candidate-r1';
@@ -11,14 +13,15 @@ const roomSource = 'adventure:dungeon-room:observe';
 const acceptSource = 'adventure:quest:accept';
 const doorSource = 'dungeon:concealed-door:open';
 const stairSource = 'dungeon:stair-hatch:open';
+const walkwaySource = 'dungeon:walkway:collapse';
 const [originalDefinition] = dungeonExplorationCatalog();
 const [objective] = originalDefinition.stages[0];
 const definition = { ...originalDefinition,
   stages: [[{ ...objective, description: 'Discover previously unrecorded rooms' }]],
 };
 
-export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, resident, isCurrent, canAccept, readGate, onOpenDoors }) {
-  const { graph, roomAt } = world.forgottenDepthsLayout;
+export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
+  const { graph, roomAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
   const profileId = world.base.generationProfile.generator;
   const scope = { worldId: 'world:' + world.seed, profileId, generation };
   const actorScope = { ...scope, actorId };
@@ -32,25 +35,34 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     .map(edge => [edge.id, edge]));
   const hasKey = (dungeon, keyId) => dungeon.discovered.includes(keyRooms.get(keyId));
   const claimPrefix = graph.dungeonId + '/' + graph.digest + '/';
-  let projected = null, busy = false;
+  const walkwayById = new Map(walkways.map(spec => [spec.id, spec]));
+  const sourceRevision = () => graph.digest;
+  let projected = null, busy = false, walkwayTick = 0, activeWalkway = null;
 
   function unpack(raw) {
     const value = JSON.parse(raw);
-    if (!Object.hasOwn(value, 'quest')) return { dungeon: canonical(value), quest: null };
-    const { quest } = value, dungeon = canonical(value.dungeon);
-    validateQuestRun(definition, quest);
-    if (!['active', 'ready'].includes(quest.status) || quest.attempt !== 1 ||
-        !Object.keys(actorScope).every(key => quest.scope[key] === actorScope[key]) ||
-        quest.counts[objective.id] !== quest.seen.length ||
-        !quest.seen.every(claim => claim.startsWith(claimPrefix) &&
-          dungeon.discovered.includes(claim.slice(claimPrefix.length)))) throw Error('Invalid Forgotten Passages state');
-    return { dungeon, quest };
+    if (!Object.hasOwn(value, 'dungeon')) return { dungeon: canonical(value), quest: null, collapsedWalkways: [] };
+    const { quest = null, collapsedWalkways = [] } = value, dungeon = canonical(value.dungeon);
+    if (quest) {
+      validateQuestRun(definition, quest);
+      if (!['active', 'ready'].includes(quest.status) || quest.attempt !== 1 ||
+          !Object.keys(actorScope).every(key => quest.scope[key] === actorScope[key]) ||
+          quest.counts[objective.id] !== quest.seen.length ||
+          !quest.seen.every(claim => claim.startsWith(claimPrefix) &&
+            dungeon.discovered.includes(claim.slice(claimPrefix.length)))) throw Error('Invalid Forgotten Passages state');
+    }
+    if (!Array.isArray(collapsedWalkways) || new Set(collapsedWalkways).size !== collapsedWalkways.length ||
+        collapsedWalkways.some((id, index) => !walkwayById.has(id) ||
+          !dungeon.discovered.includes(walkwayById.get(id).roomId) ||
+          (index > 0 && collapsedWalkways[index - 1] >= id))) throw Error('Invalid Forgotten Depths walkway state');
+    return { dungeon, quest, collapsedWalkways };
   }
 
-  // Existing discovery-only records keep their original on-disk shape until
-  // the player accepts this quest. Previously discovered rooms stay known.
-  const pack = ({ dungeon, quest }) => JSON.stringify(quest ? { dungeon, quest } : dungeon);
-
+  // Keep the original on-disk shape until the player adds quest or trap state.
+  function pack({ dungeon, quest, collapsedWalkways }) {
+    if (!quest && !collapsedWalkways.length) return JSON.stringify(dungeon);
+    return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(collapsedWalkways.length ? { collapsedWalkways } : {}) });
+  }
 
   function room() {
     if (!isCurrent()) return null;
@@ -59,8 +71,19 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   }
 
   function plan(request, raw) {
-    if (request.sourceRevision !== graph.digest || request.evidence !== request.attemptId) return null;
+    if (request.sourceRevision !== graph.digest) return null;
     const current = unpack(raw);
+    if (request.source === walkwaySource) {
+      const { spec, intent } = activeWalkway ?? {};
+      if (!intent || spec.id !== request.attemptId || request.evidence !== JSON.stringify(intent) ||
+          current.collapsedWalkways.includes(spec.id) || !readPlayer() || !current.dungeon.discovered.includes(spec.roomId) ||
+          !spec.deck.every(cell => resident(cell) && readWalkwayCell(spec, ...cell) === 'generated-deck')) return null;
+      return { claim: claimPrefix + spec.id,
+        state: pack({ ...current, collapsedWalkways: [...current.collapsedWalkways, spec.id].sort() }),
+        outcome: JSON.stringify({ kind: 'dungeon-walkway-collapsed', walkwayId: spec.id, proposalId: intent.proposalId,
+          cells: intent.remove, layoutDigest: graph.digest }) };
+    }
+    if (request.evidence !== request.attemptId) return null;
     if (request.source === acceptSource) {
       if (current.quest !== null || request.attemptId !== definition.id || !canAccept()) return null;
       const history = { completed: [], acceptedAfterRevision: request.expectedRevision + 1 };
@@ -100,7 +123,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       if (!advanced.ok) return null;
       quest = advanced.run;
     }
-    return { claim: result.observation.semanticId, state: pack({ dungeon, quest }),
+    return { claim: result.observation.semanticId, state: pack({ ...current, dungeon, quest }),
       outcome: JSON.stringify(result.observation) };
   }
 
@@ -114,7 +137,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     if (result.ok) {
       const next = { revision: result.revision, ...unpack(result.state) };
       if (!isCurrent()) return false;
-      onOpenDoors(next.dungeon.openDoors);
+      onProgress(next.dungeon.openDoors, next.collapsedWalkways);
       projected = next;
     }
     return result.ok;
@@ -129,12 +152,12 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     throw error;
   }
 
-  async function commit(source, attemptId) {
+  async function commit(source, attemptId, evidence = attemptId) {
     if (busy || !isCurrent()) return false;
     busy = true;
     try {
       const result = await owner.commit({ actorId, source, sourceRevision: graph.digest, attemptId,
-        evidence: attemptId, expectedRevision: projected.revision });
+        evidence, expectedRevision: projected.revision });
       if (isCurrent()) await refresh();
       return result.ok && !result.replayed;
     } finally {
@@ -142,8 +165,42 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     }
   }
 
+  function tickWalkway() {
+    if (busy || !isCurrent() || walkways.length === 0) return;
+    const player = readPlayer();
+    if (!player) return;
+    const { x, feet, z, onGround } = player, tick = ++walkwayTick;
+    const body = [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
+    if (!activeWalkway && onGround) {
+      const spec = walkways.find(candidate => Math.abs(x - candidate.x) < 10 && Math.abs(z - candidate.z) < 10 &&
+        Math.abs(feet - candidate.y) < 5 && !projected.collapsedWalkways.includes(candidate.id) &&
+        projected.dungeon.discovered.includes(candidate.roomId) && candidate.deck.every(resident) &&
+        breakawayIntent(candidate, { id: candidate.id, tick, revision: graph.digest, body },
+          (...cell) => readWalkwayCell(candidate, ...cell), sourceRevision));
+      if (spec) activeWalkway = { spec, state: initialWalkway(spec), intent: null };
+    }
+    if (!activeWalkway) return;
+    const active = activeWalkway, { spec, state } = active;
+    if (!spec.deck.every(resident)) { activeWalkway = null; return; }
+    const next = advanceWalkway(spec, state, { id: spec.id, tick, revision: graph.digest, body },
+      (...cell) => readWalkwayCell(spec, ...cell), sourceRevision);
+    active.state = next.state;
+    if (next.cue) notify('The stone walkway is cracking');
+    if (next.intent) {
+      active.intent = next.intent;
+      void commit(walkwaySource, spec.id, JSON.stringify(next.intent)).then(accepted => {
+        if (accepted && isCurrent()) notify('The stone walkway collapsed');
+      }).catch(() => {
+        if (isCurrent()) notify('Forgotten Depths records are unavailable');
+      }).finally(() => {
+        if (activeWalkway === active) activeWalkway = null;
+      });
+    } else if (next.state.phase === 'ready') activeWalkway = null;
+  }
+
   return {
     read: () => projected,
+    tickWalkway,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),
     hasKey: keyId => hasKey(projected.dungeon, keyId),

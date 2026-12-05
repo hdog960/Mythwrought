@@ -1229,13 +1229,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
     return world.forgottenDepthsLayout.gateAt(target.hit);
   }
-  function projectDungeonDoors(mounted,ids){
-    const cells=mounted.forgottenDepthsLayout.projectOpenDoors(ids);
+  function projectDungeonProgress(mounted,doors,walkways){
+    const layout=mounted.forgottenDepthsLayout;
+    const cells=[...layout.projectOpenDoors(doors),...layout.projectWalkways(walkways)];
     if(!cells.length)return;
     const [[x,y,z]]=cells;
     try{refreshEditedMeshes(x,z,y,cells);}
     catch{
-      // The canonical gate is already durable. Retire stale resident geometry
+      // The canonical terrain transition is already durable. Retire stale resident geometry
       // and let the original GPU queue rebuild from the same collision source.
       for(const chunk of chunks.values())deleteChunkBuffers(chunk);
       chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
@@ -1253,7 +1254,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([dungeon,journal])=>{
         const discovery=await dungeon.openForgottenDepthsDiscovery({
           indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
-          onOpenDoors:ids=>projectDungeonDoors(next,ids),
+          onProgress:(doors,walkways)=>projectDungeonProgress(next,doors,walkways),notify:message,
           canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
           readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
           resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
@@ -1266,6 +1267,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
 
       }).catch(()=>{if(isCurrent())message('Forgotten Depths records are unavailable');});
     }
+    dungeonDiscovery?.tickWalkway();
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
       const discovery=dungeonDiscovery;

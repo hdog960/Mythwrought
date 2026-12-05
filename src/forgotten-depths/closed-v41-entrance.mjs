@@ -58,12 +58,15 @@ export function mountClosedV41Entrance(world, storage) {
 
   const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
   let interior = furnishing.view(), opened = new Set();
+  let collapsed = new Set(), clearedDeck = new Map();
+  const walkways = new Map(furnishing.walkways.map(spec => [spec.id, spec]));
   const gatesByCell = new Map(furnishing.gates.flatMap(gate => gate.cells.map(cell => [cell.join(','), gate])));
   const [caveX, level, row] = connection;
   const socketX = socket[0];
   function terrain(x, y, z) {
     if (x > caveX && x <= socketX && y >= level && y <= level + 2 &&
         Math.abs(z - row) <= (x >= socketX - 3 ? 1 : 0)) return BLOCK.AIR;
+    if (clearedDeck.get(y)?.has(x + ',' + z)) return BLOCK.AIR;
     return interior.materialAt(x, y, z) ?? undefined;
   }
   function protectedCell(x, y, z) {
@@ -79,6 +82,30 @@ export function mountClosedV41Entrance(world, storage) {
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
   const layout = Object.freeze({
     graph,
+    walkways: furnishing.walkways,
+    readWalkwayCell(spec, x, y, z) {
+      if (walkways.get(spec.id) !== spec ||
+          !spec.deck.some(([a, b, c]) => x === a && y === b && z === c)) return null;
+      const block = mounted.get(x, y, z);
+      if (collapsed.has(spec.id)) return block === BLOCK.AIR ? 'unmodified-air' : null;
+      return block !== BLOCK.AIR && block === interior.materialAt(x, y, z) ? 'generated-deck' : null;
+    },
+    projectWalkways(ids) {
+      const next = new Set(ids), cells = new Map();
+      for (const id of next) {
+        const spec = walkways.get(id);
+        if (!spec) throw Error('Unknown Forgotten Depths walkway');
+        for (const [x, y, z] of spec.deck) {
+          if (!cells.has(y)) cells.set(y, new Set());
+          cells.get(y).add(x + ',' + z);
+        }
+      }
+      const changed = [...walkways.values()].filter(spec => collapsed.has(spec.id) !== next.has(spec.id));
+      if (!changed.length) return [];
+      collapsed = next;
+      clearedDeck = cells;
+      return changed.flatMap(spec => spec.deck);
+    },
     gateAt(cell) {
       const gate = cell && gatesByCell.get(cell.join(','));
       return gate && !opened.has(gate.id) ? gate : null;

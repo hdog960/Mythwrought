@@ -73,8 +73,9 @@ const firstDescentQuest = process.argv.includes('--first-descent-quest');
 const forgottenPassages = process.argv.includes('--forgotten-passages');
 const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate');
 const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair');
+const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
-  forgottenDepthsGate || forgottenDepthsStair;
+  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -922,7 +923,7 @@ try {
       hub: expected.stations.at(-1), socket: expected.socket, theme: 'sunken-treasury', architecture: 6, closedGates: 18 });
     let poses = [];
     const start = forgottenDepthsDiscovery ? [432, -121, 124] : expected.stations[0];
-    if (!forgottenDepthsGate && !forgottenDepthsStair) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
+    if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
     async function walkTo([x, feet, z]) {
       await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
       await page.keyboard.down('w');
@@ -954,13 +955,58 @@ try {
         window.__mythwroughtTest?.forgottenDepthsDiscovery()?.revision === revision, revision, { timeout: 25000 });
       await waitForRevision(0);
       assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, []);
-      if (!forgottenDepthsGate && !forgottenDepthsStair) {
+      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway) {
         startPhase('verify the connector creates no room discovery and walk into the original entrance');
         poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsStair) {
+      if (forgottenDepthsWalkway) {
+        const approach = [475, -169, 88], edge = [478, -167, 88], center = [480, -167, 88];
+        const cells = [];
+        for (let x = 479; x <= 481; x++)
+          for (let z = 88; z <= 89; z++) cells.push([x, -168, z]);
+        const readDeck = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), cells);
+        startPhase('approach the original authored walkway through the real trap room');
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+        await waitForRevision(1);
+        const before = await readBytes(), originalDeck = await readDeck();
+        assert.deepEqual(JSON.parse(JSON.parse(before).state).discovered, ['r4.16']);
+        assert.ok(originalDeck.every(id => id > 0));
+        poses.push(await walkTo(edge));
+        assert.equal(await readBytes(), before);
+        const warning = page.getByText('The stone walkway is cracking', { exact: true }).waitFor({ timeout: 25000 });
+        const [standing] = await Promise.all([walkTo(center), warning]);
+        poses.push(standing);
+        startPhase('observe the collapse receipt and the actual two-block fall onto the room floor');
+        await waitForRevision(2);
+        assert.deepEqual(await readDeck(), cells.map(() => 0));
+        const landed = await page.waitForFunction(() => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.abs(pose.feet + 169) < .035 && pose.x > 479 && pose.x < 482 ? pose : null;
+        }, undefined, { timeout: 20000 }).then(handle => handle.jsonValue());
+        poses.push(landed);
+        const committed = await readBytes(), record = JSON.parse(committed);
+        const { dungeon, collapsedWalkways } = JSON.parse(record.state);
+        assert.deepEqual(collapsedWalkways, ['walkway:r4.16']);
+        assert.deepEqual(dungeon.disarmedTraps, []);
+        assert.deepEqual(dungeon.openDoors, []);
+        const collapse = JSON.parse(record.receipts[1].outcome);
+        assert.deepEqual(collapse, { kind: 'dungeon-walkway-collapsed', walkwayId: 'walkway:r4.16',
+          proposalId: source.id + '/walkway:r4.16:1', cells, layoutDigest: source.graph });
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('recover the six collapsed cells on a cold offline restart');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(2);
+        assert.deepEqual(await readDeck(), cells.map(() => 0));
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, originalDeck, collapse,
+          collapsedWalkways, revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsStair) {
         const approach = [568, -121, 97], target = [568, -122, 99];
         const hatchCells = [];
         for (let x = 567; x <= 569; x++)
