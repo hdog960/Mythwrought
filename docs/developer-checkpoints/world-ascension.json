@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "db65d9349a342771aa394865e10f22cdb92cd480",
+  "head": "83944c6c1695b0ff1c89073af7f1093e86bd5e8d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock Saffroncup workday and v334 candidate",
+  "phase": "Alpha installed v334 upgrade and exact city intake",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Stock Chromium v334 walked through the original tavern door, discovered the Saffroncup marker and showed the grounded publican serving in the taproom with no WebGL errors. Stock Save and cold reopen restored the exact actor position, shift and registration, the marker, all 21 original plots, 2440 cobbles and both typed receipts. Both archived native city receipts resolve the workday using their own exact tavern origins.",
-  "blocker": "All observed browser and native tests passed for this signed workday. These candidate checks do not supply physical iPhone or production admission evidence.",
-  "remaining": "Production source admission, automatic ordinary-world generation, remaining Alpha qualification and physical iPhone release approval remain open.",
-  "next": "Verify the installed production shortcut's WebKit upgrade to the v334 candidate with exact historical save and offline cold boot, reusing earlier withholding and rollback proofs. Then continue ordinary world and catalog qualification.",
+  "done": "Linux WPE WebKit 26.5 upgraded a persistent production v2 installation to v334, verified all 775 new shell assets, retained all 371 old cache entries, and cold-opened the exact historically edited save offline. The prior files matched published production 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. The new 21-building city audit authenticated 18 Builder native versions, 114 Builder captures and three exact earlier stock entrance captures, covering all 21 exact versions with archived visuals.",
+  "blocker": "The original catalog admits none of the new 21-building cohort to production. The installed upgrade is Linux WebKit evidence.",
+  "remaining": "Physical iPhone release qualification, ordinary-world city placement, exact production admissions and the remaining Alpha gates are open.",
+  "next": "Use the exact 21-city evidence to identify the original production admission and ordinary-placement interface inputs. Advance a source-owned, reviewable candidate without changing the existing launch approval.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "One focused Chromium 156 publican route, map, real Save, cold workday and both exact placement receipts",
-    "Both exact city receipt origins and unsupported-turn refusal",
+    "One complete WebKit installed upgrade from authenticated production v2 with exact historical edit, byte-verified cache and origin-disconnected cold boot",
+    "Pinned Builder city intake and archived stock capture verification",
     "git diff --check"
   ],
   "files": [
+    "tests/veilreach-home-screen-browser.mjs",
+    "tools/civilization/audit-seed42-city-admission.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v334-saffroncup-publican-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v334-installed-upgrade-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-continued-city-admission.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Candidate 20261204-saffroncup-publican-rc1, v334",
-    "Reproduce with the continued seed 42 stock replay and --saffroncup-publican. Use the historical production v2 inputs for the installed upgrade gate."
+    "Production baseline 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f; candidate 20261204-saffroncup-publican-rc1",
+    "Run installed rehearsal with --upgrade-only --webkit --complete-only and exact production root. Native city stage paved SHA 968d827d272e21f4fd870ddbdd3f0a1333318d95e43fb0556fad32e8b9b2e82c."
   ]
 }
