@@ -1742,10 +1742,16 @@ try {
     await expectHost(reopened, 'active');
     assert.deepEqual(await readCivicLandmark(reopened, town.id), [townMarker]);
     assert.deepEqual(await readCivicLandmark(reopened, market.id), [marketMarker]);
+    const mapRecords = await reopened.evaluate(ids => ids.map(id => window.readCivLandmarkRecords(id)),
+      [town.id, market.id]);
+    assert.deepEqual(mapRecords, [
+      { legacy: [], companion: [townMarker] },
+      { legacy: [], companion: [marketMarker] },
+    ]);
     await showCivicLandmark(reopened, town.id, town.label);
     assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
     return { reopened, identity: { town: townMarker, market: marketMarker, exactColdMarkers: true,
-      primaryReceiptRevision: receipt.revision } };
+      rollbackCompatibleMapRecords: true, primaryReceiptRevision: receipt.revision } };
   }
 
   async function reopenCitizenShift(page, probe, intent, resume) {
@@ -1871,11 +1877,22 @@ try {
   async function readCivicLandmark(page, id, wait = false) {
     await page.evaluate(async ({ scope, seed }) => {
       if (window.readCivLandmark) return;
-      const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
+      const [{ civFixtureStorage }, { NAVIGATION_LANDMARK_STORAGE_PREFIX }] = await Promise.all([
+        import(scope + 'src/civilization/game-host-fixture.mjs'),
+        import(scope + 'src/navigation00/navigation-observation-catalog.mjs'),
+      ]);
       const { worldStorage } = civFixtureStorage(localStorage, indexedDB);
+      window.readCivLandmarkRecords = id => {
+        const marks = key => {
+          const raw = worldStorage.getItem(key + seed);
+          return raw ? JSON.parse(raw).marks.filter(mark => mark.id === id) : [];
+        };
+        return { companion: marks(NAVIGATION_LANDMARK_STORAGE_PREFIX),
+          legacy: marks('mythwrought-navigation00-observations-v1-') };
+      };
       window.readCivLandmark = id => {
-        const raw = worldStorage.getItem('mythwrought-navigation00-observations-v1-' + seed);
-        return raw ? JSON.parse(raw).marks.filter(mark => mark.id === id) : [];
+        const { companion, legacy } = window.readCivLandmarkRecords(id);
+        return companion.length ? companion : legacy;
       };
     }, { scope, seed });
     if (!wait) return page.evaluate(id => window.readCivLandmark(id), id);

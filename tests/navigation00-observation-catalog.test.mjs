@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createObservationCatalog,sampleNearbyObservations,SAMPLE_LIMIT} from '../src/navigation00/navigation-observation-catalog.mjs';
+import {worldStorageKeySeed} from '../src/manual-biomes/profile-storage.mjs';
 import {classifyHeightObservation,inspectUpperCover,createPhysicalNavigationReader,observePhysicalNavigationSurface,flightDiscoveryRadius} from '../src/navigation00/navigation-height-observation.mjs';
 const discovery=()=>({seen:new Set(Array.from({length:49},(_,i)=>(i%7-3)+','+(Math.floor(i/7)-3))),has(x,z){return this.seen.has(Math.floor(x/4)+','+Math.floor(z/4));}});
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
@@ -25,6 +26,46 @@ test('corrupt and stale observations never overwrite storage',()=>{
  a.observeTile(0,0,'#abcdef',4,{witnessed:true});assert.ok(a.flush());const raw=s.getItem(a.key);
  b.observeTile(1,0,'#123456',5,{witnessed:true});assert.equal(b.flush(),false);assert.equal(s.getItem(a.key),raw);
  s.setItem(a.key,'{bad');const c=open();assert.ok(c.readOnly);assert.equal(c.flush(),false);assert.equal(s.getItem(a.key),'{bad');
+});
+test('migration preserves the old map record when cleanup is interrupted and merges rollback observations',()=>{
+ const d=discovery(),bytes=new Map();
+ let rejectKey;
+ const storage={getItem:key=>bytes.get(key)??null,setItem(key,value){
+  if(key===rejectKey)throw Error('Interrupted map cleanup');
+  bytes.set(key,value);
+ }};
+ const seed=-4,open=()=>createObservationCatalog({seed,discovery:d,storage}),{key,landmarkKey}=open();
+ assert.equal(worldStorageKeySeed(landmarkKey),seed);
+ const cave={id:'cave',kind:'cave',x:1,y:-4,z:1};
+ const town={id:'settlement',kind:'institution',label:'Cinnabar Town',x:2,y:4,z:2};
+ const shared={version:1,seed,tiles:[[0,0,'#abcdef',7]],marks:[cave,town]};
+ storage.setItem(key,JSON.stringify(shared));
+
+ const migrating=open();
+ rejectKey=key;
+ assert.equal(migrating.flush(),false);
+ assert.deepEqual(JSON.parse(storage.getItem(key)),shared);
+ assert.deepEqual(JSON.parse(storage.getItem(landmarkKey)),{version:1,seed,marks:[town]});
+ const resumed=open();
+ assert.equal(resumed.readOnly,false);
+ assert.equal(resumed.visible().length,2);
+ rejectKey=undefined;
+ assert.ok(resumed.flush());
+ assert.deepEqual(JSON.parse(storage.getItem(key)),{...shared,marks:[cave]});
+
+ const alpine={id:'alpine',kind:'alpine',x:3,y:5,z:3};
+ storage.setItem(key,JSON.stringify({...shared,marks:[cave,alpine]}));
+ const restored=open();
+ assert.deepEqual(restored.visible().map(({id})=>id),[cave.id,alpine.id,town.id]);
+ assert.equal(restored.height(0,0),7);
+
+ const stale=open(),legacyAfterRollback=storage.getItem(key);
+ assert.ok(restored.observeLandmark({...town,id:'market',label:'Cinnabar Market'},{witnessed:true}));
+ assert.ok(restored.flush());
+ assert.equal(storage.getItem(key),legacyAfterRollback);
+ assert.ok(stale.observeLandmark({...town,id:'another-market'},{witnessed:true}));
+ assert.equal(stale.flush(),false);
+ assert.deepEqual(open().visible().map(({id})=>id),[cave.id,alpine.id,town.id,'market']);
 });
 test('legacy-only classification fails closed at Y255 without physical evidence',()=>{
  const base={legacyMax:19,physicalMax:256,legacyObservation:{kind:'surface',surfaceY:7},upperCover:false};

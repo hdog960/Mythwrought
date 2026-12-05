@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
+import { NAVIGATION_LANDMARK_STORAGE_PREFIX } from '../src/navigation00/navigation-observation-catalog.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
@@ -6842,7 +6843,7 @@ try {
     const original = await saved(basinSeed);
     const markerId = 'underworld-lowest';
     const label = 'Lowest Underworld Landing';
-    const key = V8_STORAGE_PREFIX + 'mythwrought-navigation00-observations-v1-' + basinSeed;
+    const key = V8_STORAGE_PREFIX + NAVIGATION_LANDMARK_STORAGE_PREFIX + basinSeed;
     const readMarker = ({ key, markerId }) => {
       const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw).marks.find(mark => mark.id === markerId) ?? null : null;

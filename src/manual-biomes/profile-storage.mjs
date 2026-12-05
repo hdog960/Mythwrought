@@ -1,6 +1,7 @@
 // MANUAL M1: checked per-seed generator identity. Production startup/export
 // remain unchanged until explicitly approved M2 wiring.
 import {usesMountainV8Terrain} from '../environment-ground.mjs';
+import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../navigation00/navigation-observation-catalog.mjs';
 import {worldSlotKey,SELECTED_SEED_KEY} from '../seeds.mjs';
 import {saveFingerprint,loadWorldSafe,saveWorldSafe,
   SAVE_JOURNAL_SUFFIX,SAVE_BACKUP_SUFFIX} from '../persistence.mjs';
@@ -11,7 +12,7 @@ export const BIOME_PROFILE_SUFFIX='-four-biomes-profile-v1';
 const PROFILE_JOURNAL='-journal';
 const profileKey=seed=>worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
 const worldStoragePrefixes=[worldSlotKey(0).slice(0,-1),'mythwrought-exploration-v1-','mythwrought-navigation00-v1-',
-  'mythwrought-navigation00-observations-v1-','mythwrought-sky-s1-clock-','mythwrought-sky-s3-lunar-',
+  'mythwrought-navigation00-observations-v1-',NAVIGATION_LANDMARK_STORAGE_PREFIX,'mythwrought-sky-s1-clock-','mythwrought-sky-s3-lunar-',
   'mythwrought-mobs-v1-seed-','mythwrought.manual14.seed.','mythwrought-pack3-construction-v1:',
   'mythwrought.pack5.builder.seed.','mythwrought-caves-v1-seed-'];
 const nonblockStagePrefix='mythwrought:nonblock-stage:v1:';
