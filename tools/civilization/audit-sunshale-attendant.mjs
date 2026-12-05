@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { sunshaleAttendantCourse, sunshaleAttendantReference } from '../../src/civilization/sunshale-citizen.mjs';
+import { observeGroundedService } from '../../src/civilization/grounded-service-visit.mjs';
+import { villageExtensionPlacementOutcome } from '../../src/civilization/placement-stage.mjs';
+import { readSunshaleCourt, sunshaleAttendantCourse, sunshaleAttendantReference } from '../../src/civilization/sunshale-citizen.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
 import { inspectSavedVillage } from './village-plot-replay.mjs';
 
 const [stagePath, ...extra] = process.argv.slice(2);
@@ -27,6 +30,8 @@ const eastOpening = blueprint.openings.find(opening => opening.type === 'interna
 assert.ok(eastOpening);
 const doorway = orient([eastOpening.x + .5, eastOpening.y, eastOpening.z + .5], 0);
 assert.ok(sunshaleAttendantCourse.some(point => point.every((value, i) => value === doorway[i])));
+const landmark = readSunshaleCourt({ outcome: villageExtensionPlacementOutcome(sunshaleAttendantReference, fixture.record) });
+assert.deepEqual(landmark.point, authoredCenter('Open five-lamp court').map(Math.floor));
 
 const result = inspectSavedVillage(fixture, world => {
   assert.equal(world.seed, seed);
@@ -37,7 +42,14 @@ const result = inspectSavedVillage(fixture, world => {
   assert.ok(forward.ok && reverse.ok);
   assert.equal(forward.reached, poses.length);
   assert.equal(reverse.reached, poses.length);
-  return { forward, reverse };
+  const [x, feet, z] = sunshaleAttendantCourse.at(-1);
+  let player = { x, feet, z, onGround: true };
+  const visit = observeGroundedService({ getWorld: () => world, readPlayer: () => player, isCurrent: () => true,
+    point: landmark.point, floor: BLOCK.WOOD, source: { id: landmark.id, label: landmark.label } });
+  assert.deepEqual(visit.read().point, landmark.point);
+  player = { ...player, x: x - 1 };
+  assert.equal(visit.read(), null);
+  return { forward, reverse, groundedCourtWitness: landmark };
 });
 console.log(JSON.stringify({ site, seed, generator, digest, canonicalId: blueprint.id,
   sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns, doorway,

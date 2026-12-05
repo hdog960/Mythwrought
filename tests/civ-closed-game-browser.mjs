@@ -1364,7 +1364,21 @@ try {
     const { sunshaleAttendantCourse } = await import('../src/civilization/sunshale-citizen.mjs');
     const standing = sunshaleAttendantCourse.at(-1).map(Math.floor);
     const approach = active => active.evaluate(point => window.__mythwroughtTest.teleportCave(...point), standing);
-    await approach(page);
+    const id = 'sunshale-court', label = 'Sunshale Court of the Five Lamps';
+    const [x, y, z] = standing;
+    const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
+    assert.deepEqual(await readCivicLandmark(page, id), []);
+    await page.evaluate(({ before, x, y, z }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...before);
+      game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
+    }, { before: sunshaleAttendantCourse.at(-2).map(Math.floor), x, y, z });
+    assert.deepEqual(await readCivicLandmark(page, id), []);
+    await page.keyboard.down('w');
+    try {
+      assert.deepEqual(await readCivicLandmark(page, id, true), [marker]);
+    } finally { await page.keyboard.up('w'); }
+    await showCivicLandmark(page, id, label);
     const serving = await page.waitForFunction(() => {
       const game = window.__mythwroughtTest, attendant = game.sunshaleAttendant?.();
       if (attendant?.intent !== 'attend-lamp-court' || !attendant.actor?.grounded) return null;
@@ -1386,6 +1400,7 @@ try {
     await page.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
+    assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
     await approach(reopened);
     const restored = await reopened.waitForFunction(() => {
       const attendant = window.__mythwroughtTest.sunshaleAttendant?.();
@@ -1395,7 +1410,8 @@ try {
     assert.equal(restored.intent, saved.intent);
     assert.deepEqual(restored.actor.position, saved.actor.position);
     assert.equal(restored.registrationRevision, saved.registrationRevision);
-    return { reopened, workday: { serving, saved, restored, exactColdShift: true } };
+    return { reopened, workday: { serving, saved, restored, exactColdShift: true,
+      landmark: { marker, discoveredByWalkingIntoCourt: true, coldExact: true } } };
   }
 
   async function captureTownService(page, fixture, service) {

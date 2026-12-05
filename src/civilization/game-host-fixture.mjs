@@ -184,9 +184,10 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         };
       }
       if (slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) {
-        const { openSunshaleAttendant, sunshaleAttendantReference } = await import('./sunshale-citizen.mjs');
+        const { openSunshaleAttendant, readSunshaleCourt, sunshaleAttendantReference } = await import('./sunshale-citizen.mjs');
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, sunshaleAttendantReference);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          observedInstitution = readSunshaleCourt(receipt.receipt) ?? observedInstitution;
           const attendant = await openSunshaleAttendant({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (attendant) citizens.push(attendant);

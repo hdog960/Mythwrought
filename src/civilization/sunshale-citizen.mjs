@@ -26,13 +26,20 @@ export const sunshaleAttendantCourse = Object.freeze(localCourse.map(([x, z]) =>
   Object.freeze(orient([x + .5, 2, z + .5], 0))));
 const shifts = Object.freeze([Object.freeze(sunshaleAttendantCourse.slice(1)),
   Object.freeze(sunshaleAttendantCourse.slice(0, -1).reverse())]);
+const court = sunshaleAttendantCourse.at(-1);
+const landmark = Object.freeze({ id: 'sunshale-court', label: 'Sunshale Court of the Five Lamps',
+  point: Object.freeze(court.map(Math.floor)) });
+
+export function readSunshaleCourt(receipt) {
+  const buildings = readVillageExtensionPlacements(sunshaleAttendantReference, receipt?.outcome);
+  return buildings?.some(building => building.canonicalId === temple.canonicalId &&
+      building.sourceVersion === temple.sourceVersion && building.turns === temple.turns &&
+      building.origin.every((coordinate, axis) => coordinate === temple.origin[axis])) ? landmark : null;
+}
 
 export function openSunshaleAttendant(ports) {
-  const buildings = readVillageExtensionPlacements(sunshaleAttendantReference, ports.placementReceipt?.outcome);
-  if (!buildings?.some(building => building.canonicalId === temple.canonicalId &&
-      building.sourceVersion === temple.sourceVersion && building.turns === temple.turns &&
-      building.origin.every((coordinate, axis) => coordinate === temple.origin[axis]))) return null;
-  const home = sunshaleAttendantCourse[0], court = sunshaleAttendantCourse.at(-1);
+  if (!readSunshaleCourt(ports.placementReceipt)) return null;
+  const home = sunshaleAttendantCourse[0];
   return openWorkplaceCitizen({ ...ports, placement, reference: sunshaleAttendantReference, shifts,
     displayName: 'Sunshale Attendant', appearance: 'aw:root-archivist', biome: 'desert', workplace: 'sunshale',
     registryGeneration: 'civ-host-fixture-sunshale-attendant',
