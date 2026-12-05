@@ -1,5 +1,4 @@
 import { getSpecies, normalizeSpecies } from '../mobs/species.mjs';
-import { BODY_HEIGHT, BODY_RADIUS } from '../voxel.mjs';
 import { creatureHazard } from './creature-content.mjs';
 import { FD_SPECIES } from './encounters.mjs';
 
@@ -27,9 +26,4 @@ export function vaultStomp({ world, actor, tick, readRevision, resident }) {
     actionId: actor.id + '/stomp/' + tick, tick, revision: readRevision(),
     origin: actor.position.map(Math.floor), facing: [1, 0],
   }, (...cell) => resident(cell) ? world.get(...cell) : null, readRevision);
-}
-
-export function intersectsVaultStomp(hazard, [x, feet, z]) {
-  const body = [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
-  return hazard?.cells.some(cell => cell.every((coordinate, axis) => body[axis] < coordinate + 1 && body[axis + 3] > coordinate)) === true;
 }

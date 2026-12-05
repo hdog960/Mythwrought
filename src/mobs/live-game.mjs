@@ -22,8 +22,9 @@ import {bossArena} from '../forgotten-depths/bosses.mjs';
 import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
 import {compileEncounters} from '../forgotten-depths/encounters.mjs';
+import {dungeonHazardHits,groundCreatureHazard} from '../forgotten-depths/ground-creature-combat.mjs';
 import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
-import {intersectsVaultStomp,vaultKeeperProfile,vaultStomp} from '../forgotten-depths/vault-keeper.mjs';
+import {vaultKeeperProfile,vaultStomp} from '../forgotten-depths/vault-keeper.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -187,7 +188,7 @@ export function createLiveMobSession({
     companions=new CompanionManager(engine,query,combat);
     animals=new AnimalInteractions(engine,query);
   }
-  let drawDungeon=null, bossBattle=null, keeperPicture=null;
+  let drawDungeon=null, bossBattle=null, encounterPicture=null;
   if(typeof encounterAuthority?.readOwnerFrame==='function'){
     const {graph,geometry,furnishing,binding}=world.forgottenDepthsLayout;
     const arena=bossArena(graph,geometry,furnishing,binding);
@@ -306,14 +307,16 @@ export function createLiveMobSession({
     dungeonSound={position:[...position],loudness:1,until:elapsed+.3};
     return true;
   }
-  const holdsEncounterPosition=mob=>mob.species.id===vaultKeeperProfile.id;
-  function stomp(mob){
-    return vaultStomp({world,actor:mob,tick:Math.floor(elapsed*30),
-      readRevision:()=>String(query.revision()),resident:queryResident});
+  const holdsEncounterPosition=mob=>mob.species.id===vaultKeeperProfile.id||mob.species.id==='fd-species:ironbound-construct';
+  function encounterHazard(mob,target){
+    const observation={world,actor:mob,target,tick:Math.floor(elapsed*30),
+      readRevision:()=>String(query.revision()),resident:queryResident};
+    return mob?.species.id===vaultKeeperProfile.id?vaultStomp(observation):groundCreatureHazard(observation);
   }
   function encounterStrike(mob,target){
-    if(!drawDungeon?.().some(actor=>actor.id===mob.id))return false;
-    if(holdsEncounterPosition(mob))return queryResident(target.position)&&intersectsVaultStomp(stomp(mob),target.position);
+    if(!queryResident(target.position)||!drawDungeon?.().some(actor=>actor.id===mob.id))return false;
+    const hazard=encounterHazard(mob,target.position);
+    if(hazard)return dungeonHazardHits(hazard,target.position);
     const readRevision=()=>String(query.revision());
     const result=spectralArcherVolley({world,actor:mob,target:target.position,
       tick:Math.floor(elapsed*30),readRevision,resident:queryResident});
@@ -397,14 +400,14 @@ export function createLiveMobSession({
       const visual=behavior.state(actor.id);
       return visual==='prepare-attack'||visual==='attack'?{...actor,visual}:actor;
     })??[];
-    const warnings=dungeon.filter(actor=>actor.species.id===vaultKeeperProfile.id&&actor.visual==='prepare-attack')
-      .map(actor=>stomp(engine.get(actor.id))).filter(Boolean);
-    if(!warnings.length)keeperPicture=null;
+    const warnings=dungeon.filter(actor=>actor.visual==='prepare-attack')
+      .map(actor=>encounterHazard(engine.get(actor.id),player.position)).filter(Boolean);
+    if(!warnings.length)encounterPicture=null;
     else{
       const key=warnings.map(warning=>warning.actorId+'/'+warning.revision+'/'+warning.cells.join(';')).join('|');
-      if(keeperPicture?.key!==key){
+      if(encounterPicture?.key!==key){
         const cells=new Map(warnings.flatMap(warning=>warning.cells.map(cell=>[String(cell),cell])));
-        keeperPicture={key,vertices:Float32Array.from([...cells.values()].flatMap(cell=>
+        encounterPicture={key,vertices:Float32Array.from([...cells.values()].flatMap(cell=>
           Array.from(outlineVertices(cell,[1,.63,.3]))))};
       }
     }
@@ -641,7 +644,7 @@ export function createLiveMobSession({
       reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
       dungeonBossPicture:()=>bossBattle?.picture()??null,
       dungeonBossStatus:()=>bossBattle?.status()??null,
-      dungeonKeeperPicture:()=>keeperPicture,
+      dungeonEncounterPicture:()=>encounterPicture,
       cancelWeaponAction:()=>weapon?.cancel(),
     }:{}),
     ...(canonicalHealth===null?{}:{

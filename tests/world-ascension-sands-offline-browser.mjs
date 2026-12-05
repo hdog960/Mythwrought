@@ -97,6 +97,7 @@ const forgottenDepthsDirk = process.argv.includes('--forgotten-depths-dirk');
 const forgottenDepthsKeeperLoot = process.argv.includes('--forgotten-depths-keeper-loot') || forgottenDepthsDirk;
 const forgottenDepthsKeeper = process.argv.includes('--forgotten-depths-keeper') || forgottenDepthsKeeperLoot;
 const forgottenDepthsKeeperHall = process.argv.includes('--forgotten-depths-keeper-hall');
+const forgottenDepthsWorkshop = process.argv.includes('--forgotten-depths-workshop');
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
 const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon');
 const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip') || forgottenDepthsWeapon;
@@ -106,7 +107,7 @@ const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-disco
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
-  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall ||
+  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop ||
   forgottenDepthsBoss || forgottenDepthsBossLoot;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
@@ -768,10 +769,10 @@ try {
   let preparedExpedition = null;
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat ||
-      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper || forgottenDepthsKeeperHall) {
+      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop) {
     const roomId = forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' : forgottenDepthsKeeper ? 'r0.7' :
-      forgottenDepthsKeeperHall ? 'r0.12' :
+      forgottenDepthsKeeperHall ? 'r0.12' : forgottenDepthsWorkshop ? 'r0.5' :
       forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' : forgottenDepthsArcDamage ? 'r2.5' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
@@ -781,7 +782,7 @@ try {
     }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat || forgottenDepthsBossLoot || forgottenDepthsKeeperLoot,
       qualifyDraw: forgottenDepthsRender });
     assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
-      forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall ? [] :
+      forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop ? [] :
       forgottenDepthsWalkway || forgottenDepthsBoss || forgottenDepthsBossLoot ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
@@ -1217,6 +1218,43 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, admission, safe, exposed,
           warnings, hits, defeat, glError, terminalColdNoRespawn: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsWorkshop) {
+        startPhase('admit the three distinct original ground creatures in the workshop');
+        const entry = [475,-121,154], exposed = [472,-121,153];
+        const prefix = source.id + '/' + source.graph + '/encounter:r0.5:member:';
+        const readWorkshop = () => page.waitForFunction(prefix => {
+          const members = window.__mythwroughtTest.mobRoster().filter(actor => actor.id.startsWith(prefix));
+          return members.length === 3 ? members.sort((a,b) => a.id.localeCompare(b.id)) : null;
+        }, prefix, { timeout: 40000 }).then(handle => handle.jsonValue());
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);
+        const occupants = await readWorkshop();
+        assert.deepEqual(occupants.map(actor => actor.species), ['fd-species:ironbound-construct',
+          'fd-species:crystal-corruptor', 'fd-species:bone-construct']);
+        const before = await readBytes();
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus()?.health), 100);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), exposed);
+        const warningVertices = await page.waitForFunction(() => {
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonEncounterVertices);
+          return vertices > 0 ? vertices : null;
+        }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
+        const hitHealth = await page.waitForFunction(() => {
+          const health = window.__mythwroughtTest.mobStatus()?.health;
+          return health < 100 ? health : null;
+        }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
+        assert.equal(hitHealth, 95);
+        assert.equal(await readBytes(), before);
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);
+        assert.deepEqual((await readWorkshop()).map(actor => actor.id), occupants.map(actor => actor.id));
+        assert.equal(await readBytes(), before);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, occupants, exposed,
+          warningVertices, hitHealth, glError, exactColdRecovery: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsKeeperHall) {
         startPhase('admit the three authored Vault Keepers in their original gallery');
         const entry = [505,-121,124], safe = [503,-121,128];
@@ -1236,7 +1274,7 @@ try {
         assert.equal(new Set(appeared.map(actor => String(actor.position))).size, 3);
         assert.deepEqual(await readTerminals(), [false,false,false]);
         const warnings = await page.waitForFunction(() => {
-          const vertices = Number(document.querySelector('#scene').dataset.dungeonKeeperVertices);
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonEncounterVertices);
           return vertices > 504 ? vertices : null;
         }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
 
@@ -1289,10 +1327,10 @@ try {
         assert.deepEqual(admission.actor.position, [508.5,-121,91.5]);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), safe);
         const warningVertices = await page.waitForFunction(() => {
-          const vertices = Number(document.querySelector('#scene').dataset.dungeonKeeperVertices);
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonEncounterVertices);
           return vertices > 0 ? vertices : null;
         }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
-        await page.waitForFunction(() => document.querySelector('#scene').dataset.dungeonKeeperVertices === '0');
+        await page.waitForFunction(() => document.querySelector('#scene').dataset.dungeonEncounterVertices === '0');
         const safeHealth = await readHealth();
         assert.equal(safeHealth, 100);
         poses.push(await walkTo(ring, .13));
