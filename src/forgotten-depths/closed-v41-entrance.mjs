@@ -1,6 +1,6 @@
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
+import { isAetherwildsRelicGenerator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
@@ -132,7 +132,7 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
 export function mountClosedV41Entrance(world, storage) {
   const seed = world?.seed, site = reviewedSites.get(seed);
   const generator = world?.base?.generationProfile?.generator;
-  if (!site || (generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR && generator !== WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) ||
+  if (!site || (generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR && !isAetherwildsRelicGenerator(generator)) ||
       [MANUAL14_STORAGE_PREFIX + seed, pack3OverlayKey(seed), pack5SidecarKey(seed)].some(key => storage.getItem(key) !== null))
     return world;
 

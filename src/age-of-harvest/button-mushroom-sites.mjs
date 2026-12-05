@@ -1,4 +1,4 @@
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
+import { isAetherwildsRelicGenerator } from '../environment-ground.mjs';
 
 export const buttonMushroomScene = 'scene48:button-mushroom';
 export const buttonMushroomItem = 'artifice:material:button-mushroom';
@@ -16,6 +16,6 @@ const signed = new Map([
 })))]));
 
 export function buttonMushroomSites(world) {
-  return world.base?.generationProfile?.generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR ?
+  return isAetherwildsRelicGenerator(world.base?.generationProfile?.generator) ?
     signed.get(world.seed) ?? null : null;
 }

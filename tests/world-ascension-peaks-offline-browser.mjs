@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -19,7 +19,7 @@ const historicSeed = 2026, peaksSeed = 180;
 const alphaPreview = process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const createdSeed = alphaPreview ? -743 : peaksSeed;
-const createdGenerator = alphaPreview ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const createdGenerator = alphaPreview ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const stairCell = [404, -177, 124];
 const viewport = { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -69,6 +69,22 @@ function settle(page, seed, generator) {
 const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
 const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(seed));
 
+async function verifyFirstPreview(page) {
+  const galleryThreshold = [405, -181, 128];
+  assert.equal(await page.evaluate(point => window.__mythwroughtTest.block(...point), galleryThreshold), 0);
+  await page.locator('dialog.adventure-fixture-dialog[aria-label="Adventure Journal"]')
+    .waitFor({ state: 'attached', timeout: 45000 });
+  const entry = page.getByRole('button', { name: 'Adventure Journal', exact: true });
+  await entry.tap({ timeout: 60000 });
+  const journal = page.getByRole('dialog', { name: 'Adventure Journal', exact: true });
+  await journal.getByRole('button', { name: 'Begin First Descent', exact: true }).tap();
+  await journal.getByRole('button', { name: 'Begin Forgotten Passages', exact: true }).tap();
+  await journal.getByRole('heading', { name: 'First Descent', exact: true }).waitFor();
+  await journal.getByRole('heading', { name: 'Forgotten Passages', exact: true }).waitFor();
+  await journal.getByRole('button', { name: 'Close', exact: true }).tap();
+  return { galleryThreshold, firstDescent: true, forgottenPassages: true };
+}
+
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
@@ -82,6 +98,7 @@ try {
   await settle(page, peaksSeed, createdGenerator);
   assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
   assert.equal(await page.evaluate(position => window.__mythwroughtTest.block(...position), stairCell), 0);
+  const firstJournal = alphaPreview ? await verifyFirstPreview(page) : null;
   const firstPreview = alphaPreview ? await save(peaksSeed) : null;
   if (alphaPreview) await page.close();
   else await firstRun.close();
@@ -195,7 +212,7 @@ try {
       await page.getByText(/Both signed Alpha preview seeds are reserved/).waitFor();
       assert.deepEqual(await save(peaksSeed), firstPreview);
       assert.deepEqual(await save(createdSeed), newWorld);
-      previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom,
+      previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom, firstJournal,
         aetherheartCollected: true, occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
     }
     await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {

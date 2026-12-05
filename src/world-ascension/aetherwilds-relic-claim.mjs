@@ -1,6 +1,6 @@
 import { planRelicEligibility, ROD_RECIPE_PROPOSAL } from '../aetherwilds/gateway.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR } from '../environment-ground.mjs';
+import { isAetherwildsRelicGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK, collides, raycast } from '../voxel.mjs';
 import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 import { createAetherwildsCrossingOwner } from './aetherwilds-crossing-owner.mjs';
@@ -62,8 +62,7 @@ export function observeAetherwildsPedestal(world, player, eye, facing, resident,
 
 export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter,
   generation = WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, oreHost, rodHost, healthHost }) {
-  if (generation !== WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR && generation !== WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR)
-    throw new Error('Unsupported Aetherwilds relic generation');
+  if (!isAetherwildsRelicGenerator(generation)) throw new Error('Unsupported Aetherwilds relic generation');
   const scope = { worldId: 'world:' + seed, profileId: 'private-aetherwilds', generation };
   const current = () => verifyWriter() === true;
   const observe = () => {

@@ -1,4 +1,4 @@
-import {isAetherwildsGatewayGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR} from './environment-ground.mjs';
+import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -128,7 +128,7 @@ const launchOptions=new URLSearchParams(location.search);
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
-const newWorldGenerator=alphaPreview?WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const newWorldGenerator=alphaPreview?WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 function unusedPreviewSeed(storage,currentSeed){
   // These two seeds have the existing v43 dungeon, Aetherwilds and forage witnesses.
@@ -143,7 +143,7 @@ else if(loopback&&(alphaPreview||launchOptions.has('forgotten-depths-fixture')))
     .then(([{mountClosedV41Entrance},{createDungeonRenderModels}])=>{
       const models=new Map(Object.entries(createDungeonRenderModels()));
       if(!alphaPreview)return start(null,null,mountClosedV41Entrance,models);
-      return startLatestProductionWorld((world,storage)=>world.base.generationProfile.generator===newWorldGenerator?
+      return startLatestProductionWorld((world,storage)=>isAetherwildsRelicGenerator(world.base.generationProfile.generator)?
         mountClosedV41Entrance(world,storage):world,models);
     })
     .catch(error=>fatal('Forgotten Depths candidate unavailable. '+error.message));
@@ -1278,8 +1278,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let firstDescent=null, questWorld=null, firstDescentLocation=null, lastDescentAttempt=-Infinity;
   function updateFirstDescent(now){
     if(!firstDescentEnabled)return;
-    const profile=alphaPreview?WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
-    const supported=world.seed===180&&world.base?.generationProfile?.generator===profile;
+    const generator=world.base?.generationProfile?.generator;
+    const supported=world.seed===180&&(alphaPreview?isAetherwildsRelicGenerator(generator):generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
     const next=supported&&canWriteFirstDescent()?world:null;
     if(questWorld!==next){
       firstDescent?.dispose();firstDescent=null;
