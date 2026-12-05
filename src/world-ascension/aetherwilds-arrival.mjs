@@ -18,6 +18,7 @@ import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-c
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
+import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -59,14 +60,16 @@ export function createAetherwildsArrival(seed) {
   const reader = createNumericReader(source, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
   const rendered = new Map();
-  const harvested = new Set(), growing = new Set(), floraRenewals = new Map();
+  const harvested = new Set(), growing = new Set(), floraRenewals = new Map(), seedPlots = new Map();
   let harvestEpoch = 0;
 
   function getVisual(x, y, z) {
     if (y < BOUNDS.minY || y > BOUNDS.maxY) return BLOCK.AIR;
-    if (harvested.size || growing.size) {
+    if (harvested.size || growing.size || seedPlots.size) {
       const key = x + ',' + y + ',' + z;
       if (harvested.has(key) || growing.has(key)) return BLOCK.AIR;
+      const crop = seedPlots.get(key);
+      if (crop?.mature) return mapping[crop.record.plant];
     }
     return reader.get(x, y, z);
   }
@@ -77,6 +80,43 @@ export function createAetherwildsArrival(seed) {
   const isNaturalBloom = (x, y, z) => originalFlora(x, y, z, 'aw:lantern-lily-bloom');
   const isNaturalRenewal = (x, y, z, plant) => Boolean(aetherwildsFloraRenewal(seed, [x, y, z], plant)) &&
     originalFlora(x, y, z, plant);
+  function hasOriginalSeedSoil(plot) {
+    const [x, y, z] = plot.cell;
+    const surface = composed.surface(x, z);
+    return aetherwildsSeedPlot(seed, plot.cell) === plot && surface.biome === 'verdant-highlands' &&
+      y === surface.height + 1 && source.cell(x, y, z) === 'aw:air' && composed.cell(x, y, z) === 'aw:air' &&
+      source.cell(x, y - 1, z) === plot.soil && composed.cell(x, y - 1, z) === plot.soil;
+  }
+  const seedPlotReady = plot => seedPlots.get(plot.cell.join(','))?.mature === true;
+  const seedPlotOccupied = plot => seedPlots.has(plot.cell.join(','));
+  function applySeedPropagation(records, now) {
+    const changed = [];
+    for (const record of records) {
+      const plot = aetherwildsSeedPlot(seed, record.cell);
+      if (!plot || !hasOriginalSeedSoil(plot)) throw Error('Saved crop no longer matches its original soil');
+      const key = record.cell.join(','), previous = seedPlots.get(key);
+      if (record.readyAt === null) {
+        if (previous?.mature) changed.push(record.cell);
+        seedPlots.delete(key);
+      } else {
+        const mature = previous?.record.readyAt === record.readyAt && previous.mature || now >= record.readyAt;
+        if (mature !== Boolean(previous?.mature)) changed.push(record.cell);
+        seedPlots.set(key, { record, mature });
+      }
+    }
+    if (changed.length) harvestEpoch++;
+    return changed;
+  }
+  function refreshSeedPropagation(now) {
+    const changed = [];
+    for (const crop of seedPlots.values()) {
+      if (crop.mature || now < crop.record.readyAt) continue;
+      crop.mature = true;
+      changed.push(crop.record.cell);
+    }
+    if (changed.length) harvestEpoch++;
+    return changed;
+  }
   function faceOwners([x, y, z]) {
     return [[x, y, z], ...neighbors.map(([dx, dy, dz]) => [x + dx, y + dy, z + dz])];
   }
@@ -234,6 +274,8 @@ export function createAetherwildsArrival(seed) {
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, applyFloraRenewal, refreshFlora, isNaturalBloom, isNaturalDeposit, isNaturalRenewal,
+    hasOriginalSeedSoil, seedPlotReady, seedPlotOccupied, applySeedPropagation, refreshSeedPropagation,
+    hasPlantedCrop: (x, y, z) => seedPlots.get(x + ',' + y + ',' + z)?.mature === true,
     admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
     undergroundResidentCount: () => undergroundCatalog?.residentCount() ?? 0,

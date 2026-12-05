@@ -6,6 +6,7 @@ import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 import { createAetherwildsCrossingOwner } from './aetherwilds-crossing-owner.mjs';
 import { createAetherwildsHarvestOwner } from './aetherwilds-local-harvest.mjs';
 import { AETHERWILDS_FLORA_RENEWALS, createAetherwildsFloraRenewalOwner } from './aetherwilds-flora-renewal.mjs';
+import { createAetherwildsSeedPropagationOwner } from './aetherwilds-seed-propagation.mjs';
 import { createAetherwildsPositionOwner } from './aetherwilds-position.mjs';
 import { createAetherwildsFirstPairOwner } from './aetherwilds-first-pair-owner.mjs';
 import { createAetherwildsWindTrialOwner } from './aetherwilds-wind-trial-owner.mjs';
@@ -90,6 +91,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     AETHERWILDS_FLORA_RENEWALS.map(renewal => [renewal, createAetherwildsFloraRenewalOwner(
       site, actorId, seed, rodHost.readPlant, rodHost.readGrowthTime, renewal)]) : []);
   const renewalForSource = source => renewalOwners.get(AETHERWILDS_FLORA_RENEWALS.find(renewal => renewal.source === source));
+  const propagation = rodHost?.readSeedPlot && rodHost.readGrowthTime &&
+    createAetherwildsSeedPropagationOwner(site, actorId, seed, rodHost.readSeedPlot, rodHost.readGrowthTime);
   const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
     rodHost.readWildlife ?? (() => null), rodHost.readStrike, rodHost.readSkyRoute);
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
@@ -107,7 +110,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const acceptsWorkplaceInventory = source => workplaceInventory.find(([, service]) => service?.handles(source))?.[1];
   const healer = rodHost?.readCanopyHealer && createAetherwildsCanopyHealer({ scope, actorId, observe: rodHost.readCanopyHealer });
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
-  const optionalState = ['ore', 'rodInstallation', 'crossing', 'harvestedFlora', 'minedResources', 'aetherwildsPosition', 'firstPair',
+  const optionalState = ['ore', 'rodInstallation', 'crossing', 'harvestedFlora', 'minedResources', 'seedPropagation', 'aetherwildsPosition', 'firstPair',
     'windReliquary', 'rootMaze', 'sporeTrial', 'regionalTrials', 'regionalBranches', 'regionalCouncils', 'elderwoodLore',
     'elderwoodTrades', 'elderwoodWeavings', 'health', 'healthPending', ...AETHERWILDS_FLORA_RENEWALS.map(renewal => renewal.field)];
   function validate(raw) {
@@ -137,6 +140,13 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (!hasInstallation || !renewalOwners.get(renewal)?.validate(record)) return false;
       acquired[record.item] = (acquired[record.item] ?? 0) + record.count;
     }
+    if (Object.hasOwn(state, 'seedPropagation')) {
+      if (!hasInstallation || !propagation?.validate(state.seedPropagation)) return false;
+      for (const plot of state.seedPropagation) {
+        if (!Number.isSafeInteger(acquired[plot.item]) || acquired[plot.item] < 1) return false;
+        if (plot.readyAt !== null) acquired[plot.item]--;
+      }
+    }
     if (hasInstallation && (!rodHost || JSON.stringify(state.rodInstallation) !== JSON.stringify(rodHost.pair))) return false;
     if (Object.hasOwn(state, 'crossing') && (!hasInstallation || !crossing?.validate(state.crossing))) return false;
     let expected = state.inventory[output] === 1 || hasInstallation ? craftInventory(acquired) : acquired;
@@ -157,6 +167,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (ore?.handles(request.source)) return ore.plan(request, state);
       if (crossing?.handles(request.source)) return crossing.plan(request, state);
       if (flora?.handles(request.source)) return flora.plan(request, state);
+      if (propagation?.handles(request.source)) return propagation.plan(request, state);
       const renewal = renewalForSource(request.source);
       if (renewal) return renewal.plan(request, state);
       if (position?.handles(request.source)) return position.plan(request, state);
@@ -197,6 +208,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (!request) return false;
       if (ore?.handles(request.source)) return Boolean(ore.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (flora?.handles(request.source)) return Boolean(flora.matches(request));
+      if (propagation?.handles(request.source)) return Boolean(propagation.plan(request, JSON.parse(JSON.parse(prior).state)));
       const renewal = renewalForSource(request.source);
       if (renewal) return Boolean(renewal.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (position?.handles(request.source)) return Boolean(position.plan(request, JSON.parse(JSON.parse(prior).state)));
@@ -259,6 +271,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       const renewal = AETHERWILDS_FLORA_RENEWALS.find(renewal => target?.[renewal.observation]);
       return (renewalOwners.get(renewal) ?? flora).gather(owner);
     } } : {}),
+    ...(propagation ? { propagate: action => propagation.perform(owner, action) } : {}),
     ...(position ? { savePosition: () => position.save(owner), strikeCreature: () => position.strike(owner),
       transferSkyRoute: () => position.transfer(owner) } : {}),
     ...(firstPair ? { pairRod: () => firstPair.pairRod(owner) } : {}),

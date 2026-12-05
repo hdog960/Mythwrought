@@ -39,6 +39,7 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
   const target = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
     terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
   if (!target || !resident(...target.cell) || terrain.harvestRevision() !== revision) return null;
+  if (terrain.hasPlantedCrop(...target.cell)) return null;
   const material = terrain.material(terrain.getVisual(...target.cell));
   if (!material) return null;
   const family = aetherwildsMiningFamily(terrain.world.seed, target.cell);

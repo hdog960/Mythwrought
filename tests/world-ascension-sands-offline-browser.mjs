@@ -207,6 +207,7 @@ const aetherwildsLilyHarvest = process.argv.includes('--aetherwilds-lantern-lily
 const aetherwildsNaturalMining = process.argv.includes('--aetherwilds-natural-mining');
 const aetherwildsWillow = process.argv.includes('--aetherwilds-willow-cutting');
 const aetherwildsRosebell = process.argv.includes('--aetherwilds-rosebell-regrowth');
+const aetherwildsSeedPropagation = process.argv.includes('--aetherwilds-seed-propagation');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
@@ -221,7 +222,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest ||
-  aetherwildsNaturalMining || aetherwildsWillow || aetherwildsRosebell;
+  aetherwildsNaturalMining || aetherwildsWillow || aetherwildsRosebell || aetherwildsSeedPropagation;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
@@ -608,6 +609,10 @@ if (aetherwildsWillow) {
 }
 if (aetherwildsRosebell) {
   const previous = JSON.parse(await readPortable('aetherwilds-willow-cutting-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsSeedPropagation) {
+  const previous = JSON.parse(await readPortable('aetherwilds-rosebell-regrowth-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (crossingFixture) {
@@ -3367,6 +3372,81 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       savePos, resumed, record, receipt: state.receipts.at(-1), canonical: state, resident,
       exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsSeedPropagation) {
+    const { results: sites } = JSON.parse(await readPortable('aetherwilds-seed-propagation-survey.json'));
+    const crops = [
+      { name: 'Sun Grass', item: 'sun-grass-grain', itemName: 'Sun Grass Grain' },
+      { name: 'Cloud Clover', item: 'clover-seed', itemName: 'Clover Seed' },
+    ].map((crop, index) => ({ ...sites[index], ...crop }));
+    const prior = crossingFixture.canonical;
+    const waitLabel = label => page.waitForFunction(text => document.querySelector('#targetInfo').textContent === text, label);
+    const target = ({ pose, aim }) => page.evaluate(({ pose, aim }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...pose);
+      game.aimAtStagedPoint(...aim);
+    }, { pose, aim });
+    const reopen = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+      await regionalFeedback('Restored your Aetherwilds position');
+    };
+    await regionalFeedback('Restored your Aetherwilds position');
+    startPhase('reject sowing before a natural seed is acquired');
+    await target(crops[0].plot);
+    await waitLabel(crops[0].name + ' · Needs ' + crops[0].itemName);
+    await page.locator('#place').tap();
+    await regionalFeedback('Needs ' + crops[0].itemName);
+    assert.deepEqual(await readHarvest(), prior);
+
+    for (const crop of crops) {
+      startPhase('gather and sow the original ' + crop.name + ' seed');
+      await target(crop.original);
+      await waitLabel(crop.name + ' · Gather with Mine');
+      await page.locator('#dig').tap();
+      await regionalFeedback('Gathered ' + crop.itemName);
+      await target(crop.plot);
+      await waitLabel(crop.name + ' · Sow with Place');
+      await page.locator('#place').tap();
+      await regionalFeedback('Sowed ' + crop.name);
+      await waitLabel(crop.name + ' · Growing');
+    }
+    const planted = await readHarvest(), state = JSON.parse(planted.state), newest = state.seedPropagation;
+    assert.equal(planted.revision, prior.revision + 4);
+    assert.equal(newest.length, 2);
+    for (const crop of crops) assert.equal(state.inventory[crop.item], 0);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const savedPlanting = await readHarvest();
+    startPhase('cold reopen before maturity with both canonical seed debits intact');
+    await reopen();
+    await waitLabel(crops.at(-1).name + ' · Growing');
+    assert.deepEqual(await readHarvest(), savedPlanting);
+
+    startPhase('offline reopen after one game day with both crops ready');
+    await page.clock.setFixedTime(new Date(Math.max(...newest.map(crop => crop.readyAt)) + 1000));
+    await reopen();
+    for (const crop of crops) {
+      const aim = crop.original.aim.map((coordinate, index) => coordinate + crop.plot.cell[index] - crop.original.cell[index]);
+      await target({ ...crop.plot, aim });
+      await waitLabel(crop.name + ' · Reap with Mine');
+      await page.locator('#dig').tap();
+      await regionalFeedback('Reaped ' + crop.itemName);
+    }
+    const canonical = await readHarvest(), finalState = JSON.parse(canonical.state);
+    assert.equal(canonical.revision, savedPlanting.revision + 2);
+    assert.deepEqual(canonical.receipts.slice(0, prior.revision), prior.receipts);
+    assert.deepEqual(finalState.seedPropagation, crops.map(crop => ({
+      cell: crop.plot.cell, plant: crop.plant, item: crop.item, cycles: 1, readyAt: null,
+    })));
+    for (const crop of crops) assert.equal(finalState.inventory[crop.item], 1);
+    const actions = canonical.receipts.filter(row => row.request.source === 'aetherwilds:seed-propagation')
+      .map(row => JSON.parse(row.outcome).action);
+    assert.deepEqual(actions, ['plant', 'plant', 'harvest', 'harvest']);
+    assert.equal((await inspectAetherwilds()).error, 0);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      crops, planted: newest, canonical, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsWillow || aetherwildsRosebell) {
     const scenario = aetherwildsWillow ? {
       label: 'Silver Willow Leaves · Cut with Mine', item: 'silver-willow-cutting', feedback: 'Cut Silver Willow Cutting',

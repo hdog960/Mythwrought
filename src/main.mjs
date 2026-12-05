@@ -92,6 +92,7 @@ import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observ
 import {observeAetherwildsSkyRoute,supportedAetherwildsLanding} from './world-ascension/aetherwilds-sky-access.mjs';
 import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
 import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
+import {observeAetherwildsSeedPlot} from './world-ascension/aetherwilds-seed-propagation.mjs';
 import {WIND_BELL_NAMES,WIND_BELL_SEQUENCE} from './world-ascension/aetherwilds-wind-reliquary.mjs';
 import {ROOT_MAZE_CUE,ROOT_MAZE_MARKERS} from './world-ascension/aetherwilds-root-maze.mjs';
 
@@ -1280,6 +1281,7 @@ function start(nonblockStage=null,developmentHost=null){
     };
     let positionSaveBusy=false,creatureStrikeBusy=false,skyTransferBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
+    let nativeInventory={};
     let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
     const growthTimeOrigin=Date.now()-performance.now();
     const readGrowthTime=()=>Math.floor(growthTimeOrigin+performance.now());
@@ -1373,6 +1375,20 @@ function start(nonblockStage=null,developmentHost=null){
     function readPlant(){
       if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
       return observeAetherwildsHarvest(arrivalTerrain,shrinePlayer(),eye(),facing(),nativeDimension.resident);
+    }
+    function readSeedPlot(admitObservation=false){
+      const pose=readPosition();
+      if(!pose)return null;
+      const view=nativeDimension, origin=eye(), direction=facing(), grounded={...pose,onGround:true};
+      const target=observeAetherwildsSeedPlot(arrivalTerrain,grounded,origin,direction,view.resident);
+      if(!target&&admitObservation){
+        const visible=observeAetherwildsSeedPlot(arrivalTerrain,grounded,origin,direction,()=>true);
+        if(visible){
+          const [x,y,z]=visible.cell;
+          view.requestObservation(grounded,[[x,y-1,z],[x,y,z]],performance.now());
+        }
+      }
+      return target;
     }
     function readStrike(){
       return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
@@ -1522,7 +1538,8 @@ function start(nonblockStage=null,developmentHost=null){
         arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,readGrowthTime,
+          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,
+            readPlant,readSeedPlot,readPosition,readGrowthTime,
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readSkyRoute:readPreparedSkyRoute,
             readArchivist:()=>readWorkplaceAction('archivist-lore'),
             readSeedTrader:()=>readWorkplaceAction('seed-exchange'),readLeafWeaver:()=>readWorkplaceAction('leaf-weaving'),
@@ -1634,6 +1651,7 @@ function start(nonblockStage=null,developmentHost=null){
       const saved=await owner.read();
       if(!saved.ok)return;
       const state=JSON.parse(saved.state);
+      nativeInventory=state.inventory;
       healthRealm=state.crossing?.player.dimension??'main';
       await bindHealth(owner);
       savedNativeWildlife=state.aetherwildsPosition?.wildlife??null;
@@ -1648,6 +1666,10 @@ function start(nonblockStage=null,developmentHost=null){
         if(!growth)continue;
         const changed=arrivalTerrain.applyFloraRenewal(growth,readGrowthTime(),nativeDimension?player:state.aetherwildsPosition?.pose);
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(state.seedPropagation?.length){
+        const changed=arrivalTerrain.applySeedPropagation(state.seedPropagation,readGrowthTime());
+        nativeDimension?.requestRefresh(changed);
       }
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
         const changed=arrivalTerrain.trial.restoreProgress(state.windReliquary,saved.revision);
@@ -1763,13 +1785,15 @@ function start(nonblockStage=null,developmentHost=null){
         }
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
-        nativeDimension.requestRefresh(arrivalTerrain.refreshFlora(readGrowthTime(),player),{blockMotion:true});
+        const growthTime=readGrowthTime();
+        nativeDimension.requestRefresh(arrivalTerrain.refreshFlora(growthTime,player),{blockMotion:true});
+        nativeDimension.requestRefresh(arrivalTerrain.refreshSeedPropagation(growthTime));
         if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
            arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
-        const target=readStrike(),plant=target?null:readPlant();
+        const target=readStrike(),plant=target?null:readPlant(),seedPlot=target||plant?null:readSeedPlot(true);
         const label=target?target.species.displayName+' · Attack with Mine':
           plant?.resource?aetherwildsItemName(plant.item)+' · Mine':plant?.cutting?aetherwildsItemName(plant.plant)+' · Cut with Mine':
-          plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
+          plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':seedPlot?seedPlotLabel(seedPlot):
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
         updateControls(readTrialAction(true));
@@ -1851,10 +1875,37 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message('The harvest could not be recorded. Try again.');}
       finally{harvestInFlight=false;}
     };
+    function seedPlotLabel(plot){
+      const name=aetherwildsItemName(plot.plant);
+      if(plot.action==='growing')return name+' · Growing';
+      if(plot.action==='mature')return name+' · Mature';
+      if(plot.action==='harvest')return name+' · Reap with Mine';
+      return nativeInventory[plot.item]>0?name+' · Sow with Place':name+' · Needs '+aetherwildsItemName(plot.item);
+    }
+    async function propagateSeed(action){
+      if(positionSaveBusy||creatureStrikeBusy||harvestInFlight||windTrialBusy||healthRecovery)return;
+      const plot=readSeedPlot();
+      if(plot?.action!==action)return;
+      harvestInFlight=true;
+      try{
+        const result=await (await openRelicOwner()).propagate(action);
+        if(!result.ok){
+          message(result.reason==='seed-unavailable'?'Needs '+aetherwildsItemName(plot.item):'The crop action could not be recorded.');
+          return;
+        }
+        await syncControls();
+        message(action==='plant'?'Sowed '+aetherwildsItemName(plot.plant):'Reaped '+aetherwildsItemName(plot.item));
+      }catch{message('The crop action could not be recorded.');}
+      finally{harvestInFlight=false;}
+    }
     const nativeMine=async()=>{
       if(!nativeDimension||positionSaveBusy||creatureStrikeBusy||harvestInFlight||windTrialBusy||healthRecovery)return;
       const target=readStrike();
-      if(!target){await gather();return;}
+      if(!target){
+        if(readSeedPlot()?.action==='harvest')await propagateSeed('harvest');
+        else await gather();
+        return;
+      }
       const view=nativeDimension;
       creatureStrikeBusy=true;
       positionSaveBusy=true;
@@ -2028,7 +2079,7 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message('The Aetherwilds position could not be saved. Try again.');}
       finally{savedView.pauseWildlife(false);positionSaveBusy=false;}
     };
-    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,nativeMine,savePosition,
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,nativeMine,nativePlant:()=>propagateSeed('plant'),savePosition,
       get playerDown(){return canonicalHealth?.project()?.health===0;},
       get creatureStrikeBusy(){return creatureStrikeBusy||skyTransferBusy;},
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
@@ -2482,6 +2533,7 @@ function start(nonblockStage=null,developmentHost=null){
     if(crossingBusy)return;
     if(nativeDimension){
       if(mode==='mine')void relicRuntime?.nativeMine();
+      if(mode==='place')void relicRuntime?.nativePlant();
       return;
     }
     syncRelicRuntime();
