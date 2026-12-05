@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8d3dbf84dfc5c4588127f862df77f7b1ee5202cf",
+  "head": "232407cac85eded8104093f398bc5a6ba1a645cc",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV twenty-building temperate city and original native institutions",
+  "phase": "CIV temperate city stock institutions and exact cold recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The native temperate city at signed seed -88 region [3,1] reached twenty original buildings with 2279 cobbles, nineteen routes traversed both ways, and 13570 authored standing positions. The first seventeen original plot positions survived. The original Healer's House, Library and Schoolhouse supplied the remaining three placements with native Pack4 fixtures and eight paired doors. The isolated city retained exact native save owners and stayed within the original upper-section limits. The survey now refuses unspecified historical Pack5 source variants once before terrain probing.",
-  "blocker": "The original catalog still reserves production admission. The temperate city has an exact isolated native record and an in-flight stock Chromium check.",
-  "remaining": "Finish the focused stock browser pass for the twenty-building temperate city, then continue the remaining biome, ordinary generation, production and physical iPhone acceptance work.",
-  "next": "Recover the temperate city through its typed primary and road receipts in Chromium, enter all three original institutions under stock controls, and verify Save and exact cold reopen.",
+  "done": "Chromium entered the original Healer's House, Library and Schoolhouse in the twenty-building temperate city using stock controls, then walked onto an original paved street. Save and cold reopen retained all twenty exact placements, 2279 cobbles and both original typed receipts. The same focused stock harness continues to serve the signed seed 42 desert city.",
+  "blocker": "Both class-size city witnesses are isolated development saves. Historic unresolved source material remains a separate acquisition issue for ordinary catalog admission.",
+  "remaining": "Finish original snow and other biome city qualification, ordinary generation and eligible catalog admissions. Physical iPhone and creator release acceptance remain open.",
+  "next": "Continue the natural snow city survey in signed seed -743 region [3,4]. Screen original material bindings before terrain poses, then use the same exact native placement and street owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Signed natural 704-column-wide terrain survey and preserved ordered seventeen-plot prefix",
-    "20 exact original native placements and 13570 authored standing positions",
-    "19 bidirectional native streets and exact 2279 cobbles",
-    "Original Healer's House, Library and Schoolhouse eight native door pairs",
-    "Shared institution adapter reproduced the exact prior desert Schoolhouse overlay",
+    "Chromium stock movement into all three original temperate institutions",
+    "Stock city street step and all 2279 exact native cobbles",
+    "Stock Save, exact cold owner bytes and both typed receipt replays",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-natural-city.mjs",
-    "tools/civilization/original-institution-placement.mjs",
-    "tools/civilization/audit-seed42-schoolhouse.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v324-negative88-temperate-city-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v324-negative88-temperate-city-poses.json",
-    "docs/civilization/CONTINUATION.md"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v324-negative88-temperate-city-browser.json"
   ],
   "recovery": [
-    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Build the bounded original src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs export M3_SCHOOLHOUSES_FIRST5 with build-bounded-builder-source.mjs if its exact artifact directory is unavailable",
-    "node tools/civilization/audit-natural-city.mjs PINNED_BUILDER -88,3,1 --biome=temperate --expanded --district-width=704 --bounded-source=FIRST5_DIRECTORY --resume-poses=docs/developer-checkpoints/evidence/2026-12-04/v324-temperate-city-first-poses.json --stage=OUTPUT",
-    "Placement SHA-256 9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359 and road SHA-256 72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e"
+    "Regenerate TEMPERATE_STAGE using checkpoint 521",
+    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=TEMPERATE_STAGE --placement-identities",
+    "Candidate release 20261204-city-material-resolution-rc1"
   ]
 }
