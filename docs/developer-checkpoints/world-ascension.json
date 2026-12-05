@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "643a1e5591080d471167d1a5eb04fd6b69c4d348",
+  "head": "0172d91703e8b888a58000007f9a22f442a1d565",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV second native service in the seed-19 desert town",
+  "phase": "Alpha 1.0 CIV two connected seed-19 residences, fifth and sixth buildings",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Placed the exact original Redwash Provision House at [2715,13,3556] on v45 seed 19. Both 47- and 50-position native connections reach the town road in each direction. All 355 authored reachable positions, the two provision entrances and existing Cinnabar and house geometry survive. Closed Chromium opens all four buildings from native controls after recovering strict receipts 1–4.",
-  "blocker": "The settled town still uses the closed development host for its approved witnesses. Ordinary generation and the seed-19 merchant and inventory authority remain open.",
-  "remaining": "Continue expanding an authentic v45 town to 12–16 buildings, then qualify ordinary generation, production catalog and economy, physical iPhone acceptance and the full Alpha release.",
-  "next": "Connect the original medium desert residence at [2651,10,3557] with its three measured approach blocks and 73-position native link, preserving the existing five routes.",
+  "done": "Sundrift Offset Court House at [2651,10,3557] and Clayrill Stepped Hall House at [2624,9,3435] extend the v45 desert town. Each requires three measured stone supports. Exact native replay verifies 684 and 624 authored walking positions, 73- and 29-position links in both directions, exact format-5 journal repair and all earlier paths. Private v261 Chromium independently reopens both residence entrances and recovers receipts 1–6.",
+  "blocker": "The closed witnesses preserve all existing owners. Ordinary procedural generation and release gates remain open.",
+  "remaining": "Continue toward the original 12–16 building town, regional procedural admission, economy, and the inherited device and production requirements.",
+  "next": "Qualify Ochrelamp Stepside Theater at [2694,11,3497] as the seventh original structure. Its native report reaches 473 authored locations and both 19- and 22-position links within the original 2 MiB stage cap.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native Redwash placement and both original pedestrian links",
-    "Cold Chromium v261 two homes, two Cinnabar doors, two Redwash doors and all four receipts",
-    "Foundry strict and deep tools/civilization, node --check and git diff --check"
+    "Both pinned native residence stages reproduced byte-for-byte",
+    "One combined closed Chromium residence test with all six receipts and ordinary save sentinel",
+    "node --check and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed19-desert-town.mjs",
+    "tools/civilization/audit-seed19-desert-town-residence.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-provision-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-provision-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-second-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-residences-browser.json"
   ],
   "recovery": [
-    "Run audit-seed19-desert-town.mjs with pinned Builder, --provision-house and --stage=PATH",
-    "Pass --desert-town=PATH to the browser harness",
-    "The exact fourth placement stage SHA-256 is 6794c1b6f6325a2e0b428580372fb7c57677f15569edae696e2e3df9ee37e5d3"
+    "Recreate the four-building bundle with audit-seed19-desert-town --provision-house. Recreate both residence stages with audit-seed19-desert-town-residence and --after-residence=PATH.",
+    "Browser arguments are --desert-town=PATH --village-extension=PATH --village-followup=PATH"
   ]
 }
