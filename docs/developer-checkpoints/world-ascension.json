@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8105b17870f3ddc8bdbea07f14dccc08d93a5e32",
+  "head": "4bc9fd796afc2f86c29fa441e5fc37a9a724ce48",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV3 CIV4 native woodland house and civic parcels with supported theater approach",
+  "phase": "CIV3 CIV4 native Greenbriar extension and Woodland roof budget evidence",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Three exact Enchanted Forest buildings now share one native seed -743 settlement image. The existing supported approach grade fills the single-cell theater dip at [2785,10,-289], retaining the original movement and foundation limits. The native player enters both theater doors and walks the 239- and 70-position civic links in both directions after reopening. The 1,461 original interior standing positions qualify in the disposable replay. Its 847,243-byte format-four extension recovers every original owner byte after a simulated primary interruption and write-authority check.",
-  "blocker": "Current staged Woodland scope is three originals. The Builder has fourteen small Enchanted Forest house geometries without fixture contracts; several are far smaller than the existing provisional set. Production and physical-device acceptance remain open.",
-  "remaining": "Qualify more exact regional buildings to complete the six-building Woodland village. Continue ordinary generation, catalog production admissions and the remaining Alpha gates.",
-  "next": "Inspect original foundation, entrance and geometry metadata for the smallest exact uncontracted Woodland houses. Qualify only defensible provisional contracts and reuse the existing native plot and placement owners to extend the real village.",
+  "done": "The original Greenbriar Twin Eave House extends the native Enchanted Forest site to four buildings. Native replay checks 350 authored positions and six paired doors in Greenbriar, retains all older construction bytes, and walks the 70-, 128- and 152-position links in both directions. The unpaved butcher link now passes through the Greenbriar approach. The extension stage is 1,650,056 bytes and recovers the interrupted primary through the original owner. Across 256 horizontal offsets, exact hidden-seam analysis leaves the three compact older roof versions at best owner counts of 14,514, 33,360 and 30,054 against the existing 12,000 ceiling.",
+  "blocker": "Available smaller original Woodland houses carry unresolved Pack 3 roof qualifications, and the tested remaining small native-ready houses fail current plot clearance. Production catalog and real mobile acceptance remain open.",
+  "remaining": "Qualify two more exact original buildings for this Woodland village and extend real ordinary gameplay. Continue other biome, source admission, and Alpha release work.",
+  "next": "Use the existing whole-envelope census to rank the six original provisional Woodland medium residences, all of which already use native physical materials. Only run exact placement for actual compatible clearings, and advance another release gate if the census has no fit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-woodland-regional-parcels.mjs PINNED_BUILDER --stage=PATH, 436 house positions, 525 butcher positions, 500 theater positions, native journal readback and supported dip",
-    "Five focused plot and route tests, sixteen update and atomic cache tests; all 21 pass",
-    "v302 exact manifest check, 765 source-verified assets"
+    "audit-woodland-greenbriar-parcel.mjs PINNED_BUILDER REGIONAL_STAGE --stage=PATH",
+    "Native Greenbriar entrances, exact predecessor construction, all three relinked paths and interrupted primary recovery",
+    "Exact same-symbol matched-seam census for three archived compact originals, all 256 horizontal offsets, existing 12,000 vertex budget"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "tools/civilization/audit-woodland-regional-parcels.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v302-woodland-regional-parcels-native.json",
+    "tools/civilization/audit-woodland-greenbriar-parcel.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v302-woodland-greenbriar-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v302-woodland-pack3-compact-limits.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Original Builder adcdef7351e4c18a0129c50624cad4f7889e828b and exact original plots from checkpoint 461",
-    "House placement 17f91221c0aab395ce3018c691d64ebcfd018340c7b3fb6cc27073796ad5c193, civic extension 5da498678daa5f407040c08792ad78d25a788fe86bdf268a5c897923d8aea811",
-    "Stage bundle 5b6ec34cd582970f61f48af77166ced3adaa244d84a11da1d4858aa5296af872"
+    "Active candidate runtime v302 20261204-woodland-theater-approach-rc1",
+    "Predecessor three-parcel bundle 5b6ec34cd582970f61f48af77166ced3adaa244d84a11da1d4858aa5296af872 and Greenbriar extension record c78ff0cd97062f1ce27abad0e82cfde0f936318a77221c3b91286af1b6944d40",
+    "Original Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
