@@ -553,7 +553,7 @@ async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, cap
   const result = await plan.place({ record, storage: raw, isolated: true,
     verifyWriteAuthority: identity => identity.seed === scope.seed && identity.generator === scope.generator });
   assert.equal(result.state, 'staged');
-  assert.deepEqual(readVillagePlacementSave(storage, scope.seed), stage.staged);
+  assert.deepEqual(readVillagePlacementSave(storage, scope.seed, { includePack3: Object.hasOwn(stage.staged, 'pack3') }), stage.staged);
 
   const { world } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
   mountConstruction(world, storage);
@@ -793,13 +793,16 @@ export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes,
 
 export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256, predecessorExtension,
   site, plots, route, reserved, doorCrossing, captureStage }) {
-  assert.ok(site.classification === 'city' || site.classification === 'town');
-  const prepareRoad = site.classification === 'city' ? prepareCityRoadPlacement : prepareTownRoadPlacement;
+  assert.ok(['city', 'town', 'village'].includes(site.classification));
+  const village = site.classification === 'village';
+  const prepareRoad = village ? prepareVillageRoadPlacement :
+    site.classification === 'city' ? prepareCityRoadPlacement : prepareTownRoadPlacement;
   assert.equal(createHash('sha256').update(sourceRecord).digest('hex'), expectedSourceSha256);
   const scope = villagePlacementStageScope(sourceRecord);
   assert.equal(scope.site, site.id);
   const { seed } = scope;
   const { stage: previous } = openVillagePlacementStage(sourceRecord, scope);
+  const includePack3 = Object.hasOwn(previous.staged, 'pack3');
   assert.equal(previous.extension, predecessorExtension);
   const plans = plots.map(({ plan }) => plan);
   assert.deepEqual(previous.plots, plans.map(({ canonicalId, sourceVersion, origin, turns }) =>
@@ -809,13 +812,26 @@ export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256,
   const readWorld = () => openM2World(isolated, planM2WorldChoice(String(seed))).world;
   const world = readWorld();
   const priorConstruction = constructionRows(world, mountConstruction(world, isolated));
-  const options = { getWorld: () => world, storage: isolated, site, route, reserved, plots: plans };
+  const options = { getWorld: () => world, storage: isolated, site, reserved, plots: plans,
+    ...(village ? { routes: [route], retainNaturalApproaches: true } : { route }) };
   const [blockedX, , blockedZ] = route[1];
   assert.deepEqual(prepareRoad({ ...options,
     reserved: (x, z) => reserved(x, z) || x === blockedX && z === blockedZ }), { ok: false, state: 'road-preflight' });
   const prepared = prepareRoad(options);
   assert.ok(prepared.ok, prepared.state);
   const { record } = prepared;
+  if (includePack3) {
+    const roofKey = pack3OverlayKey(seed);
+    const verifiedRoof = isolated.getItem(roofKey);
+    isolated.removeItem(roofKey);
+    try {
+      assert.deepEqual(prepareRoad(options), { ok: false, state: 'unsaved-source' });
+      assert.equal((await prepared.place({ record, storage: raw, isolated: true,
+        verifyWriteAuthority: identity => identity.seed === seed && identity.isolated })).state, 'unknown-bytes');
+    } finally {
+      isolated.setItem(roofKey, verifiedRoof);
+    }
+  }
   const primary = worldSlotKey(seed);
   const interrupted = await prepared.place({ record, storage: { ...raw, setItem(key, value) {
     if (key === V8_STORAGE_PREFIX + primary) throw Error('Injected road primary interruption');
@@ -825,7 +841,7 @@ export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256,
   assert.deepEqual(repairVillagePlacementStage(isolated, record, scope, () => true),
     { ok: true, state: 'staged', repaired: true });
   const { stage } = openVillagePlacementStage(record, scope);
-  assert.deepEqual(readVillagePlacementSave(isolated, seed), stage.staged);
+  assert.deepEqual(readVillagePlacementSave(isolated, seed, { includePack3 }), stage.staged);
   assert.deepEqual(stage.before, previous.staged);
   const loaded = readWorld(), reloaded = mountConstruction(loaded, isolated);
   const roadKeys = new Set(stage.road.map(({ at }) => at.join(',')));
@@ -834,8 +850,8 @@ export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256,
   assert.deepEqual({ ...current, base: current.base.filter(outsideRoad), pack2: current.pack2.filter(outsideRoad) },
     priorConstruction);
   for (const { at, state } of stage.road) assert.deepEqual(loaded.getPack2State(...at), state);
-  const access = route.map(([x, feet, z], index) => index === 0 || index === route.length - 1 ?
-    { x, feet, z } : pavedRoadPosition(loaded, x, feet, z));
+  const access = route.map(([x, feet, z]) => roadKeys.has([x, feet - 1, z].join(',')) ?
+    pavedRoadPosition(loaded, x, feet, z) : { x, feet, z });
   const forward = traverseRetainedDescent(loaded, access), reverse = traverseRetainedDescent(loaded, access.toReversed());
   assert.ok(forward.ok && reverse.ok);
   const houses = plots.map(plot => walkHouse(loaded, { ...plot, ...housePositions(plot.overlay, plot.plan) }, doorCrossing));
@@ -844,6 +860,7 @@ export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256,
     stage: { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex'),
       format: JSON.parse(record).version, exactJournalRepair: true },
     forward, reverse, houses, constructionOutsideStreetPreserved: true,
+    ...(includePack3 ? { missingRoofRefusedBeforeAndWithinLease: true } : {}),
     witness: { site, connection: { route }, buildings: plots.map(({ plan: { canonicalId, sourceVersion, origin, turns, bounds }, approach }) => ({
       plan: { canonicalId, sourceVersion, origin, turns, bounds }, approaches: [approach],
     })) } };

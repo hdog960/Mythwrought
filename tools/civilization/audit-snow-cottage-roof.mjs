@@ -16,13 +16,14 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replayVillageCohort, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
+import { replaySettlementRoad, replayVillageCohort, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...extra] = process.argv.slice(2);
 const flag = name => extra.find(option => option.startsWith(name + '='))?.slice(name.length + 1);
-const stagePath = flag('--cottage-stage'), tavernPath = flag('--tavern-stage');
-assert.ok(builder && extra.length === Number(Boolean(stagePath)) + Number(Boolean(tavernPath)) && (!tavernPath || stagePath),
-  'Pass pinned Builder and optionally --cottage-stage=PATH and --tavern-stage=PATH');
+const stagePath = flag('--cottage-stage'), tavernPath = flag('--tavern-stage'), roadPath = flag('--road-stage');
+assert.ok(builder && extra.length === [stagePath, tavernPath, roadPath].filter(Boolean).length &&
+  (!tavernPath || stagePath) && (!roadPath || tavernPath),
+  'Pass pinned Builder and optionally --cottage-stage=PATH, --tavern-stage=PATH and --road-stage=PATH');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const [{ inherited, builderHead }, { createHearthFixtureContract }, { planBuildingPlacement }] = await Promise.all([
   openPinnedBuilderSources(builder), load('tools/building-pool/fixture-placement-contracts.mjs'),
@@ -82,7 +83,7 @@ for (const [owner, coordinates] of owners) {
 assert.deepEqual(world.save(), original);
 assert.deepEqual(world.pack2Snapshot(), originalPack2);
 assert.deepEqual(reopenedWorld.save(), original);
-let cottage, tavern;
+let cottage, tavern, road;
 if (stagePath) {
   const [{ buildHearthsDoorSuccessor, hearthsDoorCrossing }, { auditM1PhysicalSources }] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
@@ -169,9 +170,22 @@ if (stagePath) {
     tavern = { id, sourceVersion, title: source.title, plan: district.plan, approach: district.approaches[0],
       approachFill: district.approachFill, pack5SourceVariants: Object.fromEntries(variants), roofCells,
       exactCottageRoofBackup: true, route: connection.route, native, grouped };
+    if (roadPath) {
+      const nextReservation = hearthPlotReservation(district);
+      let paved;
+      road = await replaySettlementRoad({ sourceRecord: extension.record, expectedSourceSha256: native.stage.sha256,
+        predecessorExtension: 'frostmug-hearth', site, route: connection.route, doorCrossing: hearthsDoorCrossing,
+        reserved: (x, z) => reserved(x, z) || nextReservation(x, z),
+        plots: [predecessorHouse, { overlay: tavernOverlay, plan: district.plan, approach: district.approaches[0] }],
+        captureStage: record => { paved = record; } });
+      const { stage: pavedStage } = openVillagePlacementStage(paved, villagePlacementStageScope(paved));
+      assert.equal(road.roadCells, 127);
+      assert.deepEqual(pavedStage.staged.pack3, stage.staged.pack3);
+      await writeFile(roadPath, JSON.stringify({ placement, extension, route: connection.route, paved }), { flag: 'wx' });
+    }
   }
 }
 console.log(JSON.stringify({ builderHead, canonicalId, sourceVersion, site, plan: candidate.plan,
   approach: candidate.approaches, approachFill: candidate.approachFill, roofCells: records.length,
   roofSidecarSha256: hash(raw), peakVertices: Math.max(...meshes.map(row => row.vertices)), meshes,
-  exactColdRoof: true, nativeTerrainPreserved: true, ...cottage, ...(tavern ? { tavern } : {}) }, null, 2));
+  exactColdRoof: true, nativeTerrainPreserved: true, ...cottage, ...(tavern ? { tavern } : {}), ...(road ? { road } : {}) }, null, 2));

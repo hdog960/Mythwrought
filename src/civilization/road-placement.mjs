@@ -1,3 +1,4 @@
+import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { SELECTED_SEED_KEY } from '../seeds.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
@@ -9,7 +10,7 @@ import { BLOCK } from '../voxel.mjs';
 
 function copySlot(seed, snapshot) {
   const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) {
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(snapshot, 'pack3') }))) {
     keys.forEach((key, index) => {
       const value = snapshot[owner][index];
       if (value !== null) bytes.set(key, value);
@@ -75,12 +76,16 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
   const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
   if (!plan) return { ok: false, state: 'road-preflight' };
-  const before = readVillagePlacementSave(storage, seed);
+  const includePack3 = Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null;
+  const saveOwners = { includePack3 };
+  const before = readVillagePlacementSave(storage, seed, saveOwners);
   if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
+    return { ok: false, state: 'unsaved-source' };
+  if (includePack3 && (!world.pack3Runtime || before.pack3[0] !== world.pack3Runtime.serialize()))
     return { ok: false, state: 'unsaved-source' };
   const staging = copySlot(seed, before);
   if (!writeRoad(staging, scope, plan.cells).ok) return { ok: false, state: 'road-staging' };
-  const staged = readVillagePlacementSave(staging, seed);
+  const staged = readVillagePlacementSave(staging, seed, saveOwners);
   const extension = extendExistingStreet ? 'street-' + route.at(-1).join('-') : undefined;
   const detail = extension ? { extension } : { road: plan.cells };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, ...detail });
