@@ -47,6 +47,8 @@ const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-dun
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
 assert.ok(!thirdPath || dualPath, 'The temperate settlement needs the exact combined Forest and Duneflute save');
+const secondaryCivicServices = process.argv.includes('--temperate-shared-services');
+assert.ok(!secondaryCivicServices || thirdPath, 'The civic institutions need the exact shared temperate settlement');
 const settlementMapDiscovery = process.argv.includes('--settlement-map-discovery');
 assert.ok(!settlementMapDiscovery || thirdPath, 'The settlement map replay needs all three native settlements');
 const dualStage = dualPath ? JSON.parse(await readFile(dualPath, 'utf8')).placement : null;
@@ -55,10 +57,16 @@ const dualEvidence = dualStage ? JSON.parse(await readFile(resolve(root,
 if (dualStage) assert.equal(createHash('sha256').update(dualStage).digest('hex'), dualEvidence.placementSha256);
 const thirdStage = thirdPath ? JSON.parse(await readFile(thirdPath, 'utf8')) : null;
 const thirdEvidence = thirdStage ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/v290-three-settlements-native.json'), 'utf8')) : null;
+  'docs/developer-checkpoints/evidence/2026-12-04',
+  secondaryCivicServices ? 'v292-three-settlements-services-native.json' : 'v290-three-settlements-native.json'), 'utf8')) : null;
 if (thirdStage) {
   for (const name of ['placement', 'paved']) {
     assert.equal(createHash('sha256').update(thirdStage[name]).digest('hex'), thirdEvidence.stageHashes[name]);
+  }
+  if (secondaryCivicServices) {
+    for (const name of ['service', 'secondService']) {
+      assert.equal(createHash('sha256').update(thirdStage[name].record).digest('hex'), thirdEvidence.stageHashes[name]);
+    }
   }
 }
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
@@ -689,6 +697,10 @@ try {
       commitSecondaryRoad({ record, predecessor }) {
         const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
         return commitCivFixtureRoad(host, { record, predecessors: [predecessor] });
+      },
+      commitSecondaryService({ record, predecessors }) {
+        const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
+        return commitCivFixtureService(host, { record, predecessors });
       },
       readPhysicalWorld() {
         const { world } = openM2World(worldStorage, planM2WorldChoice(String(seed)));
@@ -1354,6 +1366,25 @@ try {
     assert.equal(road.receipt.revision, 2);
     assert.equal(road.receipt.outcome, villagePlacementReceiptReference(thirdScope, thirdEvidence.stageHashes.paved, 'road'));
     thirdReceipts = [first.receipt, road.receipt];
+    if (secondaryCivicServices) {
+      for (const name of ['service', 'secondService']) {
+        const { record } = thirdStage[name];
+        await recoverFollowing(record, thirdReceipts.at(-1));
+        const commit = predecessors => setup.evaluate(args => window.fixture.commitSecondaryService(args),
+          { record, predecessors });
+        if (name === 'service') {
+          assert.deepEqual(await commit([first.receipt.request]), { ok: false, state: 'missing-predecessor' });
+        }
+        const committed = await commit(thirdReceipts.map(receipt => receipt.request));
+        assert.equal(committed.ok, true, JSON.stringify(committed));
+        assert.equal(committed.replayed, false);
+        assert.equal(committed.receipt.revision, thirdReceipts.length + 1);
+        const { stage } = openVillagePlacementStage(record, thirdScope);
+        const evidence = villagePlacementReceiptReference(thirdScope, thirdEvidence.stageHashes[name], 'service', stage.service);
+        assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference: evidence, placement: stage.plots.at(-1) });
+        thirdReceipts.push(committed.receipt);
+      }
+    }
   }
   let street;
   if (cityRoad) {
@@ -2521,6 +2552,17 @@ try {
           stage.road.map(cell => cell.at)), true);
         temperate = { site: thirdEvidence.site, entrances, pavingCells: stage.road.length,
           receipts: thirdReceipts.map(receipt => receipt.revision), foreignPredecessorRefused: true };
+        if (secondaryCivicServices) {
+          temperate.services = [];
+          for (const [index, name] of ['service', 'secondService'].entries()) {
+            const { plan } = thirdStage[name].candidate;
+            const proof = index === 0 ? thirdEvidence.road.service : thirdEvidence.road.extension;
+            const entrance = entranceWitness(plan.entrances[0], proof.exterior[0].from);
+            await enterService(reopened, entrance);
+            temperate.services.push({ canonicalId: plan.canonicalId, entrance, revision: thirdReceipts[index + 2].revision,
+              placement: JSON.parse(thirdReceipts[index + 2].outcome).placement });
+          }
+        }
       }
       if (mapped.length) {
         const { id, label } = mapped.at(-1);
@@ -2540,6 +2582,12 @@ try {
         assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
           { record: thirdStage.paved, predecessor: thirdReceipts[0].request }),
         { ok: true, replayed: true, receipt: thirdReceipts[1] });
+        if (secondaryCivicServices) {
+          const predecessors = thirdReceipts.slice(0, -1).map(receipt => receipt.request);
+          assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryService(args),
+            { record: thirdStage.secondService.record, predecessors }),
+          { ok: true, replayed: true, receipt: thirdReceipts.at(-1) });
+        }
       }
       assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
       forest = { site: forestReceipt.claim, placementSha256: dualEvidence.placementSha256,

@@ -34,7 +34,7 @@ const [sourceRoot, mode, uniRoot, ...extra] = args;
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
 assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--road', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
   (usesUni ? uniRoot : uniRoot === undefined) && (exportPath === null || (mode === '--road' && exportPath)) &&
-  (!temple || mode === '--road') && (priorIndex < 0 || priorPath && temperate && !temple && exportPath && mode === '--road'),
+  (!temple || mode === '--road') && (priorIndex < 0 || priorPath && temperate && exportPath && mode === '--road'),
   'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile for v39, --deep-profile for v40, or --temperate-v45. With --road, --temperate-temple-v45 adds the shrine and --temperate-theater-v45 adds both services. Add --stage=PATH to export a browser fixture. With --temperate-v45 and --road, --after-larkhollow=PATH uses the exact combined Forest and Duneflute save.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
@@ -191,8 +191,13 @@ for (const [rx, rz] of villageRegions) {
           ...(priorSave ? { paved: sha(stage.paved), placementBytes: Buffer.byteLength(stage.placement),
             pavedBytes: Buffer.byteLength(stage.paved), placementFormat: JSON.parse(stage.placement).version,
             pavedFormat: JSON.parse(stage.paved).version } : {}),
-          ...(temple ? { service: sha(stage.service.record) } : {}),
-          ...(theater ? { secondService: sha(stage.secondService.record) } : {}),
+          ...(temple ? { service: sha(stage.service.record), ...(priorSave ? {
+            serviceBytes: Buffer.byteLength(stage.service.record), serviceFormat: JSON.parse(stage.service.record).version,
+          } : {}) } : {}),
+          ...(theater ? { secondService: sha(stage.secondService.record), ...(priorSave ? {
+            secondServiceBytes: Buffer.byteLength(stage.secondService.record),
+            secondServiceFormat: JSON.parse(stage.secondService.record).version,
+          } : {}) } : {}),
         };
         if (exportPath) await writeFile(exportPath, JSON.stringify(stage) + '\n', { flag: 'wx' });
       } else {
