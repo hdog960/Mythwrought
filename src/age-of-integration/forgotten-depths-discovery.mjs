@@ -9,13 +9,14 @@ const generation = 'fd-v41-relocated-candidate-r1';
 const actorId = 'player:forgotten-depths';
 const roomSource = 'adventure:dungeon-room:observe';
 const acceptSource = 'adventure:quest:accept';
+const gateSource = 'dungeon:concealed-door:open';
 const [originalDefinition] = dungeonExplorationCatalog();
 const [objective] = originalDefinition.stages[0];
 const definition = { ...originalDefinition,
   stages: [[{ ...objective, description: 'Discover previously unrecorded rooms' }]],
 };
 
-export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, resident, isCurrent, canAccept }) {
+export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, resident, isCurrent, canAccept, readGate, onOpenDoors }) {
   const { graph, roomAt } = world.forgottenDepthsLayout;
   const profileId = world.base.generationProfile.generator;
   const scope = { worldId: 'world:' + world.seed, profileId, generation };
@@ -25,6 +26,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const initialState = JSON.stringify(canonical({ schema: 1, ...binding.identity,
     ...Object.fromEntries(STATE_FIELDS.map(field => [field, []])),
   }));
+  const hiddenEdges = new Map(graph.edges.filter(edge => edge.kind === 'hidden').map(edge => [edge.id, edge]));
   const claimPrefix = graph.dungeonId + '/' + graph.digest + '/';
   let projected = null, busy = false;
 
@@ -62,6 +64,14 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       return { claim: definition.id, state: pack({ ...current, quest }),
         outcome: JSON.stringify({ kind: 'adventure-quest-accept', questId: definition.id, attempt: 1 }) };
     }
+    if (request.source === gateSource) {
+      const gate = readGate(), id = request.attemptId, edge = hiddenEdges.get(id);
+      if (gate?.id !== id || !edge || current.dungeon.openDoors.includes(id) ||
+          ![edge.a, edge.b].some(roomId => current.dungeon.discovered.includes(roomId))) return null;
+      const dungeon = canonical({ ...current.dungeon, openDoors: [...current.dungeon.openDoors, id] });
+      return { claim: claimPrefix + 'gate/' + id, state: pack({ ...current, dungeon }),
+        outcome: JSON.stringify({ kind: 'dungeon-concealed-door-opened', gateId: id, layoutDigest: graph.digest }) };
+    }
     const roomId = request.attemptId;
     if (request.source !== roomSource || room() !== roomId || current.dungeon.discovered.includes(roomId)) return null;
     const dungeon = canonical({ ...current.dungeon, discovered: [...current.dungeon.discovered, roomId] });
@@ -91,7 +101,12 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   });
   async function refresh() {
     const result = await owner.read();
-    if (result.ok) projected = { revision: result.revision, ...unpack(result.state) };
+    if (result.ok) {
+      const next = { revision: result.revision, ...unpack(result.state) };
+      if (!isCurrent()) return false;
+      onOpenDoors(next.dungeon.openDoors);
+      projected = next;
+    }
     return result.ok;
   }
 
@@ -121,6 +136,9 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     read: () => projected,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),
+    openConcealedGate(id) {
+      return commit(gateSource, id);
+    },
     readJournal(filter) {
       const entries = projected.quest ? [{ definition, run: projected.quest }] : [];
       return buildAdventureJournal(actorScope, entries, entry => entry === entries[0], filter);

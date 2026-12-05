@@ -57,7 +57,8 @@ export function mountClosedV41Entrance(world, storage) {
       !world.base.naturalUnderworldCutAt(...connection)) return world;
 
   const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
-  const interior = furnishing.view();
+  let interior = furnishing.view(), opened = new Set();
+  const gatesByCell = new Map(furnishing.gates.flatMap(gate => gate.cells.map(cell => [cell.join(','), gate])));
   const [caveX, level, row] = connection;
   const socketX = socket[0];
   function terrain(x, y, z) {
@@ -78,6 +79,18 @@ export function mountClosedV41Entrance(world, storage) {
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
   const layout = Object.freeze({
     graph,
+    concealedGateAt(cell) {
+      const gate = cell && gatesByCell.get(cell.join(','));
+      return gate?.kind === 'concealed-door' && !opened.has(gate.id) ? gate : null;
+    },
+    projectOpenDoors(ids) {
+      const next = new Set(ids);
+      const changed = furnishing.gates.filter(gate => opened.has(gate.id) !== next.has(gate.id));
+      if (!changed.length) return [];
+      interior = furnishing.view(ids);
+      opened = next;
+      return changed.flatMap(gate => gate.cells);
+    },
     roomAt(position) {
       if (position?.onGround !== true) return null;
       const { x, feet, z } = position;

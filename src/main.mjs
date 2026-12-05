@@ -585,7 +585,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let pack2Selection=null;
   let outlineKey='',outlineCount=0,editFeedback=[];
   const targetInfo=document.getElementById('targetInfo');
-  let lastTargetText='';
+  let lastTargetText='',dungeonGatePrompt=false;
   const chunks=new Map(),pending=new Map();
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
@@ -1220,6 +1220,27 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
   }
   let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,lastDungeonAttempt=-Infinity;
+  function readDungeonGate(){
+    if(!discoveryWorld||world!==discoveryWorld||storageReadOnly||nativeDimension||g2Active()||
+       document.hidden||graphicsLost||!help.hidden||exploration.isOpen()||!player.onGround)return null;
+    const target=raycast(world,eye(),facing(),3);
+    if(!target?.hit)return null;
+    const [x,y,z]=target.hit;
+    if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
+    return world.forgottenDepthsLayout.concealedGateAt(target.hit);
+  }
+  function projectDungeonDoors(mounted,ids){
+    const cells=mounted.forgottenDepthsLayout.projectOpenDoors(ids);
+    if(!cells.length)return;
+    const [[x,y,z]]=cells;
+    try{refreshEditedMeshes(x,z,y,cells);}
+    catch{
+      // The canonical gate is already durable. Retire stale resident geometry
+      // and let the original GPU queue rebuild from the same collision source.
+      for(const chunk of chunks.values())deleteChunkBuffers(chunk);
+      chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
+    }
+  }
   function updateDungeonDiscovery(now){
     const next=world.forgottenDepthsLayout?world:null;
     if(discoveryWorld!==next){
@@ -1231,7 +1252,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       void Promise.all([import('./age-of-integration/forgotten-depths-discovery.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([dungeon,journal])=>{
         const discovery=await dungeon.openForgottenDepthsDiscovery({
-          indexedDB:databaseFactory,world:next,isCurrent,
+          indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
+          onOpenDoors:ids=>projectDungeonDoors(next,ids),
           canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
           readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
           resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
@@ -2630,6 +2652,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
     if(crossingBusy)return;
     if(world.forgottenDepthsSource){
+      const gate=mode==='place'&&dungeonDiscovery?readDungeonGate():null;
+      if(gate){
+        const discovery=dungeonDiscovery;
+        void discovery.openConcealedGate(gate.id).then(opened=>{
+          if(dungeonDiscovery===discovery)message(opened?'Concealed stone door opened':'Concealed door was not opened');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
       const target=raycast(world,eye(),facing(),6), cell=mode==='mine'?target?.hit:target?.adjacent;
       if(cell&&world.ownsForgottenDepthsCell(...cell)){
         message('Forgotten Depths source stone preserved');return;
@@ -3421,7 +3451,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.targetBlock=focusKey;
       canvas.dataset.targetPlace=placeKey;
       canvas.dataset.canPlace=String(Boolean(placeKey));
-      const display=sceneryHit
+      const dungeonGate=dungeonDiscovery&&!g2Active()&&!nativeDimension&&player.onGround&&focused?.distance<=3&&
+        world.forgottenDepthsLayout?.concealedGateAt(focused.hit);
+      if(dungeonGatePrompt!==Boolean(dungeonGate)){
+        dungeonGatePrompt=Boolean(dungeonGate);
+        if(!g2Active()){
+          const place=document.getElementById('place');
+          place.textContent=dungeonGate?'OPEN':'PLACE';
+          place.setAttribute('aria-label',dungeonGate?'Open concealed stone door':'Place selected block');
+        }
+      }
+      const display=dungeonGate?'CONCEALED STONE DOOR\nPLACE = OPEN':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
