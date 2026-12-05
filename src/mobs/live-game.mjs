@@ -61,7 +61,8 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[]
+  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
+  encounterAuthority=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -71,6 +72,8 @@ export function createLiveMobSession({
     throw TypeError('Invalid live mob host');
   if(canonicalHealth!==null&&!validCanonicalHealth(canonicalHealth))
     throw TypeError('Invalid canonical health lease');
+  if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
+    throw TypeError('Missing dungeon world for creature encounter authority');
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
@@ -80,9 +83,10 @@ export function createLiveMobSession({
         typeof citizen.isCurrent!=='function'))throw TypeError('Invalid projected citizens');
   const citizens=new Map(protectedCitizens.map(owner=>[owner.id,{owner,workday:owner.createWorkday(),actorId:null}]));
   if(citizens.size!==protectedCitizens.length)throw TypeError('Duplicate projected citizen');
-  const engineOptions=citizens.size?{
-    resolveSpecies:id=>citizens.get(id)?.owner.species??getSpecies(id)
-  }:undefined;
+  const engineOptions={
+    ...(citizens.size?{resolveSpecies:id=>citizens.get(id)?.owner.species??getSpecies(id)}:{}),
+    encounterAuthority
+  };
   const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
   if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
     throw TypeError('Invalid natural starter witness limit');
@@ -554,6 +558,7 @@ export function createLiveMobSession({
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
     ...(citizens.size?{citizenStatus,saveCitizen}:{}),
+    ...(encounterAuthority?{admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null}:{}),
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),

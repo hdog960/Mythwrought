@@ -17,7 +17,7 @@ export function validPoint(point) {
 
 function validBody(body, maxRadius) {
   return body && body.radius >= .08 && body.radius <= maxRadius &&
-    body.height >= .12 && body.height <= 3.5;
+    body.height >= .12 && body.height <= (body.dungeon === true ? 4.2 : 3.5);
 }
 
 function overlaps(body, cell, box) {
