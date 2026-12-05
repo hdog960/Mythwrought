@@ -8,6 +8,7 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides, worldKey } from '../../src/voxel.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 
+const useFurnishing = process.argv.includes('--furnished');
 const candidate = candidateForRegion(180, -1, 0);
 const graph = buildGraph(candidate);
 const original = buildDungeonGeometry(candidate, graph);
@@ -23,6 +24,10 @@ const relocated = { ...candidate, x: candidate.x + dx, z: candidate.z + dz,
 const geometry = buildDungeonGeometry(relocated, graph);
 assert.deepEqual(geometry.entrySocket.cell, socket);
 const layoutAudit = verifyGeometry(geometry);
+const authored = useFurnishing ? await import('../../src/forgotten-depths/interior.mjs') : null;
+const furnishing = authored?.furnishDungeon(geometry, { architectureVersion: 6 });
+const interior = furnishing?.view();
+const gateAudit = authored?.verifyGatePlanes(geometry, furnishing);
 
 let audited = 0;
 const b = relocated.bounds;
@@ -60,6 +65,7 @@ const terrain = {
   seed: source.seed,
   get(x, y, z) {
     if (tunnel.has(worldKey(x, y, z))) return BLOCK.AIR;
+    if (interior) return interior.materialAt(x, y, z) ?? source.get(x, y, z);
     const cell = geometry.cell(x, y, z);
     if (cell === CELLS.air) return BLOCK.AIR;
     if (cell === CELLS.masonry) return BLOCK.DEEPSTONE;
@@ -109,4 +115,7 @@ assert.equal(assessment.status, 'eligible-for-review');
 console.log(JSON.stringify({ assessment, source: '2416c0584455cd34e0a965134e9048b5d7d56525', generator,
   candidate: candidate.id, graph: graph.digest, originalSocket: original.entrySocket.cell, socket, offset,
   reservation: geometry.reservation, audited, layoutAudit, tunnelCells: tunnel.size, stations, outbound, inbound,
+  ...(furnishing ? { architecture: furnishing.architectureVersion, theme: furnishing.theme,
+    templates: furnishing.templates.length, structures: furnishing.structures.length,
+    corridorReliefs: furnishing.vaults.length, ceilingReliefs: furnishing.reliefs.length, gateAudit } : {}),
   originalSavePreserved: true }, null, 2));

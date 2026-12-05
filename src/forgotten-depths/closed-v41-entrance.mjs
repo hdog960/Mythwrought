@@ -5,7 +5,8 @@ import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { candidateForRegion } from './foundation.mjs';
-import { buildDungeonGeometry, CELLS } from './geometry.mjs';
+import { buildDungeonGeometry } from './geometry.mjs';
+import { furnishDungeon } from './interior.mjs';
 import { buildGraph } from './graph.mjs';
 
 const seed = 180;
@@ -54,13 +55,14 @@ export function mountClosedV41Entrance(world, storage) {
   if (graph.digest !== 'fd1:ea34827bc9b99ae0' || socket.some((cell, axis) => cell !== reviewedSocket[axis]) ||
       !world.base.naturalUnderworldCutAt(...connection)) return world;
 
+  const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
+  const interior = furnishing.view();
   const [caveX, level, row] = connection;
   const socketX = socket[0];
   function terrain(x, y, z) {
     if (x > caveX && x <= socketX && y >= level && y <= level + 2 &&
         Math.abs(z - row) <= (x >= socketX - 3 ? 1 : 0)) return BLOCK.AIR;
-    const cell = geometry.cell(x, y, z);
-    return cell === CELLS.air ? BLOCK.AIR : cell === CELLS.masonry ? BLOCK.DEEPSTONE : undefined;
+    return interior.materialAt(x, y, z) ?? undefined;
   }
   function protectedCell(x, y, z) {
     // The original rock remains the connective tunnel's floor, roof and walls.
@@ -75,6 +77,7 @@ export function mountClosedV41Entrance(world, storage) {
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
   return new ForgottenDepthsTerrain(world, terrain, protectedCell, Object.freeze({
     id: candidate.id, graph: graph.digest, entrance: Object.freeze([entrance.x, entrance.y + 1, entrance.z]),
-    hub: Object.freeze([hub.x, hub.y + 1, hub.z]), socket,
+    hub: Object.freeze([hub.x, hub.y + 1, hub.z]), socket, theme: furnishing.theme.id,
+    architecture: furnishing.architectureVersion, closedGates: furnishing.gates.length,
   }));
 }

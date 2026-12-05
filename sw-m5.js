@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-entrance-rc1';
-const ASSET_RELEASE='20261204-fd-v41-entrance-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-sunken-treasury-rc1';
+const ASSET_RELEASE='20261204-fd-v41-sunken-treasury-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -32,6 +32,17 @@ const SOURCE_ASSETS=[
   "./src/forgotten-depths/graph.mjs",
   "./src/forgotten-depths/geometry.mjs",
   "./src/forgotten-depths/closed-v41-entrance.mjs",
+  "./src/forgotten-depths/interior.mjs",
+  "./src/forgotten-depths/architecture.mjs",
+  "./src/forgotten-depths/ambush-geometry.mjs",
+  "./src/forgotten-depths/themes.mjs",
+  "./src/forgotten-depths/monuments.mjs",
+  "./src/forgotten-depths/structural-traps.mjs",
+  "./src/forgotten-depths/ceiling-reliefs.mjs",
+  "./src/forgotten-depths/corridor-reliefs.mjs",
+  "./src/forgotten-depths/bosses.mjs",
+  "./src/forgotten-depths/state.mjs",
+  "./src/forgotten-depths/encounters.mjs",
   "./src/world-ascension/desert-ground.mjs",
   "./src/world-ascension/dry-basin.mjs",
   "./src/world-ascension/sandstone-arch.mjs",

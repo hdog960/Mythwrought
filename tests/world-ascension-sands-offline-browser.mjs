@@ -914,7 +914,7 @@ try {
     const original = await saved(basinSeed);
     const source = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
     assert.deepEqual(source, { id: expected.candidate, graph: expected.graph, entrance: expected.stations.at(-2),
-      hub: expected.stations.at(-1), socket: expected.socket });
+      hub: expected.stations.at(-1), socket: expected.socket, theme: 'sunken-treasury', architecture: 6, closedGates: 18 });
     let poses = [];
     const start = expected.stations[0];
     await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
@@ -941,6 +941,11 @@ try {
       'Forgotten Depths source stone preserved', undefined, { timeout: 20000 });
     assert.equal(await readCell(protectedWall), 8);
     for (const point of expected.stations.slice(3)) poses.push(await walkTo(point));
+    const originalMaterials = [
+      { cell: [470, -121, 132], value: 6 }, { cell: [480, -121, 116], value: 5 },
+      { cell: [535, -120, 109], value: 3 }, { cell: [568, -122, 99], value: 3 },
+    ];
+    for (const { cell, value } of originalMaterials) assert.equal(await readCell(cell), value);
     const rendered = await page.evaluate(() => {
       const scene = document.querySelector('#scene'), gl = scene.getContext('webgl2');
       return { chunks: Number(scene.dataset.loadedChunks), vertices: Number(scene.dataset.renderedMeshVertices),
@@ -956,12 +961,13 @@ try {
     assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), source);
     assert.equal(await readCell(source.socket), 0);
     assert.equal(await readCell(protectedWall), 8);
+    for (const { cell, value } of originalMaterials) assert.equal(await readCell(cell), value);
     await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.entrance);
     poses = [...poses, await walkTo(expected.stations[2])];
     assert.deepEqual(await saved(basinSeed), original);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
-      offlineAssets: assets.length, source, poses, rendered, protectedWall, unchangedWorld: true }, null, 2));
+      offlineAssets: assets.length, source, poses, rendered, protectedWall, originalMaterials, unchangedWorld: true }, null, 2));
   } else if (firstDescentQuest) {
     startPhase('accept the original quest through the touch journal');
     const original = await saved(basinSeed);
