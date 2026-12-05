@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "11abda029c057927025eddd479ff15c2635fb466",
+  "head": "c68b815edabdf9b97f1bf98d53c199a8ab76202b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV closed settlement services from native receipts",
+  "phase": "CIV service placement, strict persistence",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v267 mounts Redwash from the current settlement service receipt and original Builder geometry. Seed 42 town at 4:4 reopened receipt revisions 1–3 and four supports. The original counter was at 3469,14,3475. A grounded merchant staffed the counter, and a touch trade and exact map marker survived cold reopening. An altered pose was refused before cleanup. Reference-only fixtures retain their reviewed placements.",
-  "blocker": "Builder has zero production admissions. Physical iPhone acceptance and creator exact-head release authorization are outstanding.",
-  "remaining": "Production catalog qualification and ordinary settlement placement, city wall contacts and owner capacity, policy-backed production economy, original UNI and World Ascension integration gates, Floating Fix physical iPhone Home Screen evidence, Veilreach activation, and creator release authorization.",
-  "next": "Reuse the authenticated service outcome to qualify more original merchant orientations with native movement and the existing geometry source. Continue independent Alpha gates without changing production.",
+  "done": "Private v268 writes authenticated native service outcomes through the settlement save-slot lock and canonical UNI transaction owner. Seed-42 browser refused a different stage, a missing road receipt, and a changed pose. Repeated commit recovered the same receipt and cold startup cleaned its journal. Original settlement, road, merchant touch trade and map marker reopened. Foundry's complete v267 static scan covered 780 runtime files and reported 14 advisory import-cycle paths in existing generation modules.",
+  "blocker": "The pinned Redwash Builder contract allows only its reviewed rotation. Production qualification and physical iPhone acceptance remain open. The current Home Screen build is 20261129-veilreach-corrective-v2.",
+  "remaining": "Production catalog receipts, ordinary settlement generation and wider biome coverage, production economy policy, outstanding UNI and World Ascension integration, Floating Fix physical iPhone signoff, Veilreach activation, and creator release authorization. CIV remains at 4% formally closed, 1/18 phases and 0/16 gates, with all 3030 source geometries preserved and zero production admissions.",
+  "next": "Explore bounded alternate mountain town and city locations inside the same regions under unchanged terrain rules, then use an original Builder placement on any viable site. Continue independent Alpha scopes if no natural site qualifies.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Seed 42 supported-place receipt and closed Redwash touch trade with cold replay on Chromium",
-    "16 targeted update and atomic cache tests",
-    "760 source-verified cache manifest entries and git diff --check"
+    "Exact v268 Chromium closed service writer retry, refusal and cold trade replay",
+    "17 app-update and atomic cache tests",
+    "761 source-verified cache entries",
+    "Foundry v1.0.0 complete v267 runtime debug scan"
   ],
   "files": [
+    "src/civilization/service-placement.mjs",
     "src/civilization/game-host-fixture.mjs",
-    "src/civilization/redwash-counter.mjs",
-    "src/civilization/redwash-citizen.mjs",
-    "src/age-of-integration/private-roster-adoption.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v267-receipt-driven-redwash-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v268-service-receipt-writer-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v267-foundry-runtime-diagnostic.json"
   ],
   "recovery": [
-    "Branch dev/business/mythwrought-alpha-civilization-20261203 and draft PR 564",
-    "Pin Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Rebuild seed-42 stage with tools/civilization/audit-supported-town-layout.mjs PINNED_BUILDER --provision-house --stage=PATH",
-    "Run tests/civ-closed-game-browser.mjs --desert-town=PATH --supported-residences --service-placement-outcome --redwash-citizen --redwash-map",
-    "Production main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+    "Canonical draft PR 564 and branch dev/business/mythwrought-alpha-civilization-20261203",
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+    "Recreate the seed-42 stage using tools/civilization/audit-supported-town-layout.mjs PINNED_BUILDER --provision-house --stage=PATH",
+    "Replay tests/civ-closed-game-browser.mjs --desert-town=PATH --supported-residences --service-placement-outcome --redwash-citizen --redwash-map",
+    "Production main remains 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
   ]
 }
