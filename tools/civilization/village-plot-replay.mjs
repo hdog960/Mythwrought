@@ -16,7 +16,9 @@ import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlac
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVillagePlacementPlans, openVillagePlacementStage,
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from '../../src/civilization/road-placement.mjs';
-import { paveVillageRoad, prepareTownRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
+import { pavedRoadPosition, paveVillageRoad, prepareTownRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID }
+  from '../../src/civilization/village-road.mjs';
+export { pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
   surveyHearthCityPlot, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
@@ -691,16 +693,6 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
 }
 
 // Use the original player-body collider to read the authored cobble height.
-export function pavedRoadPosition(world, x, feet, z) {
-  let low = feet - 1, high = feet;
-  for (let index = 0; index < 12; index++) {
-    const mid = (low + high) / 2;
-    if (collides(world, x + .5, mid, z + .5)) low = mid;
-    else high = mid;
-  }
-  return { x, feet: high, z };
-}
-
 export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes, reserved, service, capture, captureService }) {
   const scope = villagePlacementStageScope(sourceRecord);
   assert.equal(scope?.site, site.id);

@@ -29,6 +29,7 @@ const writeRoad = (storage, scope, cells) => {
 export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepareVillageRoad, options);
 export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
 export const prepareCityRoadPlacement = options => prepareRoadPlacement(prepareCityRoad, options);
+export const prepareCityRoadExtension = options => prepareRoadPlacement(prepareCityRoad, options, true);
 
 export function prepareVillageBridgePlacement({ getWorld, storage, site, start, end, reserved, plots }) {
   const world = getWorld();
@@ -68,7 +69,8 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
   return Object.freeze({ ok: true, record, extension, place });
 }
 
-function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots, retainNaturalApproaches }) {
+function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots, retainNaturalApproaches },
+  extendExistingStreet = false) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
   const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
@@ -79,7 +81,9 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const staging = copySlot(seed, before);
   if (!writeRoad(staging, scope, plan.cells).ok) return { ok: false, state: 'road-staging' };
   const staged = readVillagePlacementSave(staging, seed);
-  const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, road: plan.cells });
+  const extension = extendExistingStreet ? 'street-' + route.at(-1).join('-') : undefined;
+  const detail = extension ? { extension } : { road: plan.cells };
+  const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, ...detail });
   const sameSource = () => getWorld() === world && plan.sameRevision();
   const isCurrent = () => sameSource() && plan.isCurrent();
 
@@ -93,5 +97,5 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
       return result.state === 'prior' ? owner.apply(writes => writeRoad(writes, scope, plan.cells)) : result;
     });
   }
-  return Object.freeze({ ok: true, record, place });
+  return Object.freeze({ ok: true, record, ...(extension ? { extension } : {}), place });
 }

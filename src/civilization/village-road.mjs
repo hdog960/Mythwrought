@@ -12,6 +12,20 @@ export function canStepFromPaving(pavedFeet, approachFeet) {
   return approachFeet - (pavedFeet - 1 + highestCobble) <= STEP_HEIGHT;
 }
 
+export function pavedRoadPosition(world, x, feet, z) {
+  let low = feet - 1, high = feet;
+  for (let index = 0; index < 12; index++) {
+    const mid = (low + high) / 2;
+    if (collides(world, x + .5, mid, z + .5)) low = mid;
+    else high = mid;
+  }
+  return { x, feet: high, z };
+}
+
+function roadEndpointFeet(world, [x, feet, z]) {
+  return world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ? pavedRoadPosition(world, x, feet, z).feet : feet;
+}
+
 /** Plan a paved connection between the existing, separately protected approaches. */
 export function prepareVillageRoad(world, options) {
   return prepareRoadNetwork(world, options, 'village');
@@ -34,7 +48,7 @@ function prepareRoadNetwork(world, { site, route, routes, reserved, retainNatura
     const key = cell.at.join(',');
     if (!cells.has(key)) cells.set(key, cell);
   }
-  if (retainNaturalApproaches) preserveApproachTransitions(cells, routes);
+  if (retainNaturalApproaches) preserveApproachTransitions(world, cells, routes);
   if (!cells.size) return null;
   return Object.freeze({ cells: Object.freeze([...cells.values()]),
     sameRevision: () => paths.every(path => path.sameRevision()),
@@ -49,12 +63,12 @@ export function prepareCityRoad(world, { site, route, reserved }) {
 // All reaches of a junction share one cobble decision. Starting from the
 // natural approaches, leave any neighboring lower step that paving would
 // put beyond the existing controller limit at its native height.
-function preserveApproachTransitions(paving, routes) {
+function preserveApproachTransitions(world, paving, routes) {
   const key = ([x, feet, z]) => [x, feet - 1, z].join(',');
   const neighbors = new Map(), natural = new Map();
   for (const route of routes) {
     for (const endpoint of [route[0], route.at(-1)]) {
-      natural.set(key(endpoint), endpoint);
+      natural.set(key(endpoint), [endpoint[0], roadEndpointFeet(world, endpoint), endpoint[2]]);
       paving.delete(key(endpoint));
     }
     for (const [i, current] of route.entries()) {
@@ -95,18 +109,19 @@ function prepareSettlementRoad(world, site, route, reserved, classification, def
   if (new Set(path.map(([x, , z]) => x + ',' + z)).size !== path.length ||
       path.slice(1).some(([x, feet, z], i) => Math.abs(x - path[i][0]) + Math.abs(z - path[i][2]) !== 1 ||
         Math.abs(feet - path[i][1]) > 1)) return null;
-  // A natural one-block step can become too high when the lower block is paved.
-  if (!deferApproachTransitions && (!canStepFromPaving(path[1][1], path[0][1]) ||
-      !canStepFromPaving(path.at(-2)[1], path.at(-1)[1]))) return null;
-
   const endpoints = [path[0], path.at(-1)];
   const revision = createMobSourceRevision(world), expectedRevision = revision();
   const sameRevision = () => revision() === expectedRevision;
   function read() {
-    // Existing approaches can have placed support, so check the controller's
-    // standing body directly instead of requiring unedited bearing terrain.
-    if (!endpoints.every(([x, feet, z]) => !collides(world, x + .5, feet, z + .5) &&
-        collides(world, x + .5, feet - .002, z + .5))) return null;
+    // A branch may start partway along an existing cobbled street. Resolve
+    // the real standing height while keeping the authored route grid intact.
+    for (const [index, endpoint] of endpoints.entries()) {
+      const [x, , z] = endpoint;
+      const feet = roadEndpointFeet(world, endpoint);
+      if (collides(world, x + .5, feet, z + .5) || !collides(world, x + .5, feet - .002, z + .5)) return null;
+      const neighborFeet = (index === 0 ? path[1] : path.at(-2))[1];
+      if (!deferApproachTransitions && Math.abs(feet - (neighborFeet - 1 + highestCobble)) > STEP_HEIGHT) return null;
+    }
     const cells = [];
     for (let i = 1; i < path.length - 1; i++) {
       const [x, feet, z] = path[i], y = feet - 1;
