@@ -205,17 +205,24 @@ if (cityService) {
 const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
 const temperateVillageResidence = Boolean(temperateVillage && extensionFixture);
 const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
-assert.ok(!followupArg || ((alphaTown || secondTown?.secondService) && townResidence),
+assert.ok(!followupArg || temperateVillageResidence || ((alphaTown || secondTown?.secondService) && townResidence),
   'A follow-up requires a verified predecessor residence');
 const followupPath = cityTheaterArg?.slice('--city-theater='.length) ?? followupArg?.slice('--village-followup='.length);
 const followupFixture = followupPath !== undefined ? JSON.parse(await readFile(followupPath, 'utf8')) : null;
 const cityTheaterEvidence = cityTheater ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   'civ-v43-city-theater-native.json'), 'utf8')).service : null;
 if (followupFixture) {
-  const stage = cityTheaterEvidence?.replay.stage ?? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-    alphaTown ? 'civ-v43-town-sixth-native.json' : 'civ-v39-second-town-additional-residence-native.json'), 'utf8')).residence.stage;
+  const followupFile = temperateVillageResidence ? 'civ-v45-temperate-village-supported-native.json' :
+    alphaTown ? 'civ-v43-town-sixth-native.json' : 'civ-v39-second-town-additional-residence-native.json';
+  const native = cityTheater ? cityTheaterEvidence : JSON.parse(await readFile(resolve(root,
+    'docs/developer-checkpoints/evidence/2026-12-04', followupFile), 'utf8'));
+  const stage = native.replay?.stage ?? native.residence.stage;
   assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), stage.sha256);
   assert.equal(JSON.parse(followupFixture.record).version, stage.format);
+  if (temperateVillageResidence) {
+    assert.equal(native.predecessor, createHash('sha256').update(extensionFixture.record).digest('hex'));
+    assert.deepEqual(followupFixture.builds[0].approachFill, native.approachFill);
+  }
 }
 const townJewelerPath = process.argv.find(arg => arg.startsWith('--town-jeweler='))?.slice('--town-jeweler='.length);
 assert.ok(!townJewelerPath || alphaTown && followupFixture, 'The jeweler requires the six-building v43 town');
@@ -587,7 +594,8 @@ try {
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
-        const expected = jeweler ? 'town-commerce-hall' : afterStreet ? 'city-service' : followup ? (cityTheater ? 'city-theater' : 'town-residence-followup') :
+        const expected = jeweler ? 'town-commerce-hall' : afterStreet ? 'city-service' : followup ?
+          (cityTheater ? 'city-theater' : temperateVillageResidence ? 'village-supported-residence' : 'town-residence-followup') :
           cityResidence ? 'city-hillwood' : townResidence ? 'town-residence' :
             temperateVillageResidence ? 'temperate-village-residences' : 'first-six';
         const predecessorRecovered = afterStreet ? window.fixture.roadRecovered() :
@@ -618,7 +626,8 @@ try {
             for (const build of builds) {
               if (build.blueprint) placeVillageTrade(world, { manual14, pack5 }, build.blueprint, build.candidate,
                 tradePlacementTransform(build.blueprint, build.candidate.plan));
-              else placeHouse(world, { manual14, pack5 }, build.overlay, build.plan, housePositions(build.overlay, build.plan).at);
+              else placeHouse(world, { manual14, pack5 }, build.overlay, build.plan,
+                housePositions(build.overlay, build.plan).at, build.approachFill);
             }
             if (!saveM2World(writes, world).ok) throw Error('Extension save refused');
           });
@@ -1524,6 +1533,7 @@ try {
       ...(townResidence ? { generator: identity.generator, classification: 'town', compactWitness: true, roadCount: roadResult.count } : {}),
       ...(temperateVillageResidence ? { generator: identity.generator, classification: 'village', roadCount: roadResult.count } : {}),
       ...(additionalExtension ? { previousResidence: firstExtension, bothResidenceEntrancesReopened: true } : {}),
+      ...(temperateVillageResidence && followupFixture ? { approachFill: followupFixture.builds[0].approachFill } : {}),
       ...(jewelerAccess ? { jeweler: jewelerAccess } : {}),
       ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],

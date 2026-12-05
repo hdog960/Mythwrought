@@ -7,7 +7,7 @@ function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
 }
 
-export function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
+export function placeHouse(world, { manual14, pack5 }, overlay, plan, at, approachFill = []) {
   const originalEditCount = world.save().edits.length;
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {
     for (let y = fromY; y < toYExclusive; y++) {
@@ -16,6 +16,12 @@ export function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
     }
   }
   requirePlacement(world.save().edits.length === originalEditCount + plan.foundationCells, 'House foundation differs from its plan');
+  for (const { x, z, fromY, toYExclusive } of approachFill) {
+    for (let y = fromY; y < toYExclusive; y++) {
+      requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'House approach is occupied');
+      requirePlacement(world.set(x, y, z, BLOCK.STONE), 'House approach was refused');
+    }
+  }
   for (const cell of overlay.staticPlacements.filter(cell => Object.hasOwn(liveIds, cell.asset))) {
     const position = at(cell.at);
     requirePlacement(world.get(...position) === BLOCK.AIR, 'House voxel is occupied');

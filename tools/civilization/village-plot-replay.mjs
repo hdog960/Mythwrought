@@ -728,9 +728,9 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
   const targets = typeof additions === 'function' ? additions(staged) : additions;
-  const placed = targets.map(({ blueprint, contract, candidate, reserved, tradeApproach, links, expectedNavigation }) => {
+  const placed = targets.map(({ blueprint, contract, candidate, reserved, tradeApproach, supportApproach, links, expectedNavigation }) => {
     const preflight = preparePlot(() => staged, site, contract, planBuildingPlacement, candidate,
-      { isReserved: reserved, tradeApproach });
+      { isReserved: reserved, tradeApproach, supportApproach });
     assert.ok(preflight.ok, preflight.reason);
     const { plan, approaches } = candidate;
     if (tradeApproach) {
@@ -740,9 +740,9 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
       return { blueprint, candidate, plan, approaches, orient, links, cells, expectedNavigation, ...doors };
     }
     const overlay = buildHearthsDoorSuccessor(blueprint), { at, playerAt } = housePositions(overlay, plan);
-    placeHouse(staged, layers, overlay, plan, at);
+    placeHouse(staged, layers, overlay, plan, at, candidate.approachFill);
     const cells = overlay.staticPlacements.map(placement => at(placement.at));
-    return { plan, overlay, approach: approaches[0], at, playerAt, links, cells };
+    return { plan, overlay, approach: approaches[0], approachFill: candidate.approachFill, at, playerAt, links, cells };
   });
   const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers });
   assertConstructionRetained(prior, constructionRows(loaded, reloaded));
@@ -793,6 +793,7 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
       }
       if (captureStage) {
         const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
+          ...(row.approachFill?.length ? { approachFill: row.approachFill } : {}),
           door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
           candidate: row.candidate, door: row.doorCells[0] });
         const neighborhood = placed.filter(row => row.overlay).map(({ plan, approach, links }) => ({

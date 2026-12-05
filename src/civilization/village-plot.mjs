@@ -9,9 +9,11 @@ const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] 
 const approachLength = 5;
 const searchStride = 4;
 
-function createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved = () => false, tradeApproach = false,
-  classification = 'village') {
+function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
+  isReserved = () => false, tradeApproach = false, supportApproach = false,
+} = {}) {
   const surfaces = new Map();
+  const gradeApproach = tradeApproach || supportApproach;
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;
     const key = x + ',' + z;
@@ -40,13 +42,14 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, isReser
     let previousY = y;
     // The Hearth source already supplies the exterior threshold. The trade
     // source uses its original stepped approach starting at the first cell.
+    // Supported approaches step down from the threshold and meet natural terrain.
     const first = tradeApproach ? 1 : 2;
     for (let offset = first; offset < first + length; offset++) {
       const px = x + offset * dx, pz = z + offset * dz;
       const surface = surfaceAt(px, pz);
       if (surface?.kind !== site.biome) break;
       const fromY = surface.topY + 1;
-      const feetY = tradeApproach && offset < 4 ? Math.max(fromY, y - offset) : fromY;
+      const feetY = gradeApproach && offset < 4 ? Math.max(fromY, y - offset + first - 1) : fromY;
       if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
           feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
           collides(world, px + .5, feetY, pz + .5)) break;
@@ -81,7 +84,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, isReser
     if (!plan.ok) return plan;
     const lanes = plan.entrances.map(anchor => approach(anchor, approachLength));
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
-      ...(tradeApproach ? { approachFill: lanes.flatMap(lane => lane.fill) } : {}) } };
+      ...(gradeApproach ? { approachFill: lanes.flatMap(lane => lane.fill) } : {}) } };
   };
 }
 
@@ -117,7 +120,8 @@ export function surveyCityServicePlot(world, site, contract, planBuildingPlaceme
 }
 
 function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, {
-  isReserved, radius = site.radius, tradeApproach = false, centers = [site.center], acceptPlacement = () => true,
+  isReserved, radius = site.radius, tradeApproach = false, supportApproach = false,
+  centers = [site.center], acceptPlacement = () => true,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   if (!Number.isSafeInteger(radius) || radius < searchStride || radius > 48 || radius % searchStride !== 0)
@@ -125,7 +129,8 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
   if (site.classification !== classification || !contract.surfaceKinds.includes(site.biome)) return result;
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
-  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach, classification);
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
+    { isReserved, tradeApproach, supportApproach });
   const offsets = [];
   for (let dz = -radius; dz <= radius; dz += searchStride) {
     for (let dx = -radius; dx <= radius; dx += searchStride) offsets.push([dx, dz]);
@@ -170,7 +175,7 @@ export function prepareCityServicePlacement(getWorld, site, contract, planBuildi
 }
 
 function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, classification,
-  { isReserved, tradeApproach = false } = {}) {
+  options = {}) {
   const world = getWorld();
   const revision = createMobSourceRevision(world);
   const expectedRevision = revision();
@@ -189,7 +194,7 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
   function recheck() {
     checkRevision();
     if (refusal) return Object.freeze(refusal);
-    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach, classification)(x, z, turns);
+    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, options)(x, z, turns);
     refusal ??= stale();
     if (!refusal && !current.ok) refusal = current;
     if (!refusal && JSON.stringify(current.candidate) !== expected) {

@@ -8,19 +8,25 @@ import { hearthPlotReservation, prepareHearthVillagePlacement, surveyHearthVilla
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replayVillageExtension } from './village-plot-replay.mjs';
 
-const [builder, fixturePath, stageFlag, ...rest] = process.argv.slice(2);
+const [builder, fixturePath, ...flags] = process.argv.slice(2);
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
-assert.ok(builder && fixturePath && !rest.length && (!stageFlag || stageFlag.startsWith('--stage=') && stagePath),
-  'Pass pinned Builder and the v45 temperate village theater stage, optionally with --stage=PATH.');
+const previousFlag = flags.find(flag => flag.startsWith('--after-residence='));
+const previousPath = previousFlag?.slice('--after-residence='.length);
+assert.ok(builder && fixturePath && (!stageFlag || stagePath) && (!previousFlag || previousPath) &&
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === previousFlag),
+  'Pass pinned Builder and the v45 village theater stage. Use --after-residence=PATH for the sixth building and --stage=PATH to export.');
 
-const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-theater-native.json', import.meta.url);
+const evidence = file => new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url);
 const parse = async file => JSON.parse(await readFile(file, 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited }, bundle, qualification, { createPlacementContract, planBuildingPlacement },
-  { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
-  openPinnedBuilderSources(builder), parse(fixturePath), parse(evidence),
+  { buildHearthsDoorSuccessor, hearthsDoorCrossing }, previous, previousEvidence] = await Promise.all([
+  openPinnedBuilderSources(builder), parse(fixturePath), parse(evidence('civ-v45-temperate-village-theater-native.json')),
   load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs'),
+  previousPath ? parse(previousPath) : null,
+  previousPath ? parse(evidence('civ-v45-temperate-village-residence-native.json')) : null,
 ]);
 const { seed, generator, stageHashes } = qualification;
 const { site, buildings, connection: { route: road } } = bundle.road;
@@ -30,9 +36,22 @@ assert.equal(hash(JSON.stringify(bundle.road)), stageHashes.road);
 assert.equal(hash(bundle.service.record), stageHashes.service);
 assert.equal(hash(bundle.secondService.record), stageHashes.secondService);
 
-const id = 'r1:house:temperate:small:017';
-const version = '924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708';
-const origin = [3403, 11, -1187];
+const supportApproach = Boolean(previous);
+const predecessor = previousEvidence?.replay.stage.sha256 ?? stageHashes.secondService;
+if (previous) {
+  assert.equal(hash(previous.record), predecessor);
+  assert.equal(previous.neighborhood.length, 1);
+  assert.equal(previous.neighborhood[0].plan.canonicalId, previousEvidence.canonicalId);
+  assert.deepEqual(previous.neighborhood[0].plan.origin, previousEvidence.origin);
+  assert.equal(previous.neighborhood[0].routes[0].length, previousEvidence.replay.buildings[0].links[0].forward.reached);
+}
+const [id, version, origin, turns, center] = supportApproach ? [
+  'r1:house:temperate:medium:012', 'bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e',
+  [3514, 9, -1157], 3, [3530, 9, -1134],
+] : [
+  'r1:house:temperate:small:017', '924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708',
+  [3403, 11, -1187], 0, [3420, 11, -1172],
+];
 const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
 assert.equal(hash(JSON.stringify(blueprint)), version);
 assert.equal(fixture.qualification, 'provisional');
@@ -45,22 +64,33 @@ const contract = createPlacementContract(fixture.placement);
 
 const serviceRoutes = [qualification.road.service, qualification.road.extension]
   .flatMap(({ connection, otherLinks }) => [connection, ...otherLinks.map(link => link.connection)]);
-const retainedRoutes = [road, ...serviceRoutes];
+const retainedRoutes = [road, ...serviceRoutes, ...(previous?.neighborhood.flatMap(row => row.routes) ?? [])];
 const cells = new Map(retainedRoutes.flat().map(point => [point[0] + ',' + point[2], point]));
-const reservations = [...buildings, bundle.service.candidate, bundle.secondService.candidate].map(hearthPlotReservation);
+const reservations = [...buildings, bundle.service.candidate, bundle.secondService.candidate,
+  ...(previous?.neighborhood ?? [])].map(hearthPlotReservation);
 const reserved = (x, z) => cells.has(x + ',' + z) || reservations.some(contains => contains(x, z));
 let captured;
+let approachFill;
 const replay = replayVillageExtension({
-  sourceFixture: bundle.secondService, expectedSourceSha256: stageHashes.secondService, seed, site, retainedRoutes,
+  sourceFixture: previous ?? bundle.secondService, expectedSourceSha256: predecessor, seed, site, retainedRoutes,
   planBuildingPlacement, buildHearthsDoorSuccessor, hearthsDoorCrossing,
-  preparePlot: prepareHearthVillagePlacement, extension: 'temperate-village-residences', measureStage: true,
+  preparePlot: prepareHearthVillagePlacement,
+  extension: supportApproach ? 'village-supported-residence' : 'temperate-village-residences', measureStage: true,
   captureStage: value => { captured = value; },
   additions(terrain) {
     let link;
+    const exactPlot = ({ plan }) => plan.turns === turns && origin.every((value, i) => value === plan.origin[i]);
+    const search = { centers: [center], radius: 4, isReserved: reserved };
+    if (supportApproach) {
+      const ungraded = surveyHearthVillagePlot(terrain, site, contract, planBuildingPlacement,
+        { ...search, acceptPlacement: exactPlot });
+      assert.equal(ungraded.candidate, null);
+      assert.ok(ungraded.refusals.entrance > 0);
+    }
     const { candidate } = surveyHearthVillagePlot(terrain, site, contract, planBuildingPlacement, {
-      centers: [[3420, 11, -1172]], radius: 4, isReserved: reserved,
+      ...search, supportApproach,
       acceptPlacement(plot) {
-        if (plot.plan.turns !== 0 || !origin.every((value, i) => value === plot.plan.origin[i])) return false;
+        if (!exactPlot(plot)) return false;
         const footprint = hearthPlotReservation(plot);
         const end = plot.approaches[0].at(-1);
         const distance = ([x, , z]) => Math.abs(x - end[0]) + Math.abs(z - end[2]);
@@ -75,14 +105,18 @@ const replay = replayVillageExtension({
         return false;
       },
     });
-    assert.ok(candidate, 'The original Willowspan plot and connection must pass on the signed terrain.');
-    return [{ blueprint, contract, candidate, reserved, links: [link] }];
+    assert.ok(candidate, 'The original house plot and connection must pass on the signed terrain.');
+    if (supportApproach) {
+      approachFill = candidate.approachFill;
+      assert.ok(approachFill.length > 0);
+    }
+    return [{ blueprint, contract, candidate, reserved, supportApproach, links: [link] }];
   },
 });
 assert.ok(captured, 'The village residence must pass the native placement and save gates.');
 if (stagePath) await writeFile(stagePath, JSON.stringify(captured) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({
-  builderHead, seed, generator, site: site.id, profile: 'Willowspan Garden Court House',
-  canonicalId: id, sourceVersion: version, origin, predecessor: stageHashes.secondService, replay,
+  builderHead, seed, generator, site: site.id, profile: blueprint.title,
+  canonicalId: id, sourceVersion: version, origin, predecessor, ...(approachFill ? { approachFill } : {}), replay,
   productionAdmitted: false,
 }, null, 2));
