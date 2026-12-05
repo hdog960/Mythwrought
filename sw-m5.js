@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-civ-redwash-touch-commerce-rc1';
-const ASSET_RELEASE='20261204-civ-redwash-touch-commerce-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-adv-first-descent-rc1';
+const ASSET_RELEASE='20261204-adv-first-descent-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -173,6 +173,12 @@ const SOURCE_ASSETS=[
   "./src/age-of-discovery/atomic-trade-cancellation.mjs",
   "./src/age-of-discovery/commerce-quote.mjs",
   "./src/age-of-discovery/commerce-interface.mjs",
+  "./src/age-of-discovery/adventure-interface.mjs",
+  "./src/age-of-discovery/discovery-journal.mjs",
+  "./src/age-of-discovery/quest-engine.mjs",
+  "./src/age-of-discovery/owner-observations.mjs",
+  "./src/age-of-discovery/first-descent-journal.mjs",
+  "./src/age-of-integration/first-descent-fixture.mjs",
   "./src/age-of-discovery/adventure-journal.css",
   "./src/age-of-discovery/commerce-settlement.mjs",
   "./src/age-of-discovery/economic-transfer.mjs",

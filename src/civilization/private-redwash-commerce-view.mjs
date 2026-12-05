@@ -20,13 +20,14 @@ export function mountPrivateRedwashCommerce({ root, readAccess, openOwner, pause
   style.href = new URL('../age-of-discovery/adventure-journal.css', import.meta.url).href;
   document.head.append(style);
   const entry = document.createElement('button');
+  entry.className = 'adventure-fixture-entry';
   entry.id = 'redwashTrade';
   entry.type = 'button';
   entry.textContent = 'Trade at Redwash';
   entry.hidden = true;
   root.append(entry);
   const dialog = document.createElement('dialog');
-  dialog.className = 'redwash-commerce-dialog';
+  dialog.className = 'adventure-fixture-dialog';
   dialog.setAttribute('aria-label', 'Redwash trade');
   document.body.append(dialog);
 

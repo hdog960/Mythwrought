@@ -1166,6 +1166,14 @@ function start(nonblockStage=null,developmentHost=null){
     if(access)redwashCounter=candidate;
     return access;
   }
+  const pauseAdventure=()=>{
+    if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost)return false;
+    cancelAllPointers();help.hidden=false;help.classList.add('mw-inventory-paused');return true;
+  };
+  const resumeAdventure=()=>{
+    cancelAllPointers();help.classList.remove('mw-inventory-paused');help.hidden=true;
+    canvas.focus({preventScroll:true});
+  };
   let redwashCommerceView=null;
   if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
      new URLSearchParams(location.search).has('redwash-commerce-ui-fixture')){
@@ -1173,16 +1181,40 @@ function start(nonblockStage=null,developmentHost=null){
       redwashCommerceView=mountPrivateRedwashCommerce({
         root:status.parentElement,readAccess:readRedwashAccess,
         openOwner:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess),
-        pauseWorld(){
-          if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost)return false;
-          cancelAllPointers();help.hidden=false;help.classList.add('mw-inventory-paused');return true;
-        },
-        resumeWorld(){
-          cancelAllPointers();help.classList.remove('mw-inventory-paused');help.hidden=true;
-          canvas.focus({preventScroll:true});
-        }
+        pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,
       });
     });
+  }
+  const firstDescentEnabled=loopback&&!civGameFixture&&new URLSearchParams(location.search).has('first-descent-fixture');
+  let firstDescent=null, questWorld=null, firstDescentLocation=null, lastDescentAttempt=-Infinity;
+  function updateFirstDescent(now){
+    if(!firstDescentEnabled)return;
+    const supported=world.seed===180&&world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+    const next=supported?world:null;
+    if(questWorld!==next){
+      firstDescent?.dispose();firstDescent=null;
+      questWorld=next;lastDescentAttempt=-Infinity;
+      if(!next)return;
+      const isCurrent=()=>world===next&&questWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
+      void Promise.all([import('./age-of-integration/first-descent-fixture.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([quest,journal])=>{
+        const owner=await quest.openFirstDescent({
+          indexedDB:databaseFactory,world:next,readPlayer:()=>!document.hidden&&help.hidden?player:null,
+          readRevision:createMobSourceRevision(next),resident:([x,y,z])=>
+            chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+          isCurrent,
+        });
+        if(!isCurrent()){owner.dispose();return;}
+        firstDescentLocation=quest.firstDescentLocation;
+        firstDescent=journal.mountFirstDescentJournal({root:status.parentElement,owner,
+          pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,notify:message});
+      }).catch(()=>{
+        if(isCurrent())message('Adventure Journal is unavailable');
+      });
+    }
+    if(firstDescent&&now-lastDescentAttempt>=350&&help.hidden&&!exploration.isOpen()&&firstDescentLocation(player)){
+      lastDescentAttempt=now;firstDescent.advance();
+    }
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
@@ -3007,6 +3039,7 @@ function start(nonblockStage=null,developmentHost=null){
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
       frame++;if(help.hidden&&!exploration.isOpen())move(dt);
+      updateFirstDescent(now);
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
       // Low-frequency real-cave check: no synthetic map markers or geometry.
@@ -5037,6 +5070,7 @@ function start(nonblockStage=null,developmentHost=null){
   });
   window.addEventListener('pagehide',()=>{
     redwashCommerceView?.close();
+    firstDescent?.close();
     veilreachDistance.invalidate(graphicsLost);
     if(usesMobWriterLease())disposeLiveMobSession();
     else mobSession?.save();

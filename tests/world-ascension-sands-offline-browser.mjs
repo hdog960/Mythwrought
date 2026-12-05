@@ -69,7 +69,8 @@ const sleepingColossus = process.argv.includes('--sleeping-colossus');
 const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
-const lowestStair = process.argv.includes('--lowest-stair');
+const firstDescentQuest = process.argv.includes('--first-descent-quest');
+const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
@@ -660,7 +661,8 @@ startPhase('profile preparation');
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const context = await browser.newContext({ viewport: { width: 956, height: 440 }, isMobile: true, hasTouch: true });
+  const context = await browser.newContext({ viewport: firstDescentQuest ? { width: 480, height: 272 } : { width: 956, height: 440 },
+    isMobile: true, hasTouch: true });
   if (aetherwildsOre || aetherwildsCrossing) await context.addInitScript(() => {
     const put = IDBObjectStore.prototype.put;
     IDBObjectStore.prototype.put = function (value, key) {
@@ -829,7 +831,8 @@ try {
   }
 
   startPhase(activeGenerator + ' shell installation');
-  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1'), { waitUntil: 'domcontentloaded' });
+  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1') +
+    (firstDescentQuest ? '&first-descent-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
@@ -902,7 +905,74 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsSkyTravel) {
+  if (firstDescentQuest) {
+    startPhase('accept the original quest through the touch journal');
+    const original = await saved(basinSeed);
+    const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'alpha-first-descent']);
+    const readQuest = () => page.evaluate(async ({ scope, prefix, key }) => {
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      return new Promise((resolve, reject) => {
+        const open = indexedDB.open(prefix + GAMEPLAY_DB);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+          const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+          transaction.oncomplete = () => { db.close(); resolve(JSON.parse(request.result)); };
+          transaction.onabort = () => { db.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, prefix: V8_STORAGE_PREFIX, key });
+    const journal = page.getByRole('region', { name: 'Adventure journal' });
+    const entry = page.getByRole('button', { name: 'Adventure Journal', exact: true });
+    await entry.tap({ timeout: 25000 });
+    await page.getByRole('button', { name: 'Begin First Descent' }).tap();
+    const objective = journal.locator('article').getByText(/Reach a previously undiscovered natural cave/);
+    await objective.filter({ hasText: '0/1' }).waitFor({ timeout: 20000 });
+    await journal.getByRole('button', { name: 'Close' }).tap();
+    const accepted = await readQuest();
+    assert.equal(accepted.revision, 1);
+    assert.equal(JSON.parse(accepted.state).observation, null);
+    startPhase('walk into the genuine seeded corridor');
+    const nearby = [-104, -29, 154], cave = [-105, -30, 154];
+    await page.evaluate(({ nearby, cave }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...nearby);
+      game.aimAtStagedPoint(cave[0] + .5, nearby[1] + 1.55, cave[2] + .5);
+    }, { nearby, cave });
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await page.keyboard.down('w');
+    let arrived;
+    try {
+      arrived = await page.waitForFunction(() => {
+        const pose = window.__mythwroughtTest.m5ObservedPose(), x = Math.floor(pose.x);
+        return pose.onGround && x >= -118 && x <= -105 && Math.abs(pose.feet + 30) <= .025 &&
+          Math.floor(pose.z) === 154 ? pose : null;
+      }, undefined, { timeout: 20000 }).then(handle => handle.jsonValue());
+    } finally { await page.keyboard.up('w'); }
+    await page.waitForFunction(() => document.querySelector('#status').textContent ===
+      'First Descent objective recorded', undefined, { timeout: 20000 });
+    const progressed = await readQuest(), state = JSON.parse(progressed.state);
+    assert.equal(progressed.revision, 2);
+    assert.deepEqual(progressed.receipts.map(receipt => receipt.claim), [
+      'discovery:quest:first-descent', 'cave:underworld:v41:180:nearby',
+    ]);
+    assert.deepEqual(state.observation.cell.slice(1), [-30, 154]);
+    assert.ok(state.observation.cell[0] >= -118 && state.observation.cell[0] <= -105);
+    assert.equal(state.run.status, 'ready');
+    startPhase('cold reopen the original journal and quest receipts');
+    await reload(basinSeed, activeGenerator);
+    assert.deepEqual(await readQuest(), progressed);
+    await entry.tap({ timeout: 25000 });
+    await objective.filter({ hasText: '1/1' }).waitFor({ timeout: 20000 });
+    await journal.getByRole('button', { name: 'Ready', exact: true }).tap();
+    assert.equal(await objective.isVisible(), true);
+    await journal.getByRole('button', { name: 'Close' }).tap();
+    assert.deepEqual(await saved(basinSeed), original);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
+      offlineAssets: assets.length, nativeWalk: { from: nearby, to: state.observation.cell, arrived }, receiptRevision: progressed.revision,
+      receipts: progressed.receipts, coldJournal: state.run, unchangedWorld: true }, null, 2));
+  } else if (aetherwildsSkyTravel) {
     const route = skyCatalogSample ? {
       id: 'aw:architecture16:1:4', island: 'Canopy sky refuge', surface: 'Elderwood',
       approach: [-3365, 48, -1076], surfaceMark: [-3366.5, 48.72, -1071.5],
