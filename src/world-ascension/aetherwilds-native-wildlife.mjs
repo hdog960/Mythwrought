@@ -13,6 +13,14 @@ import { runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
 import { BLOCK } from '../voxel.mjs';
 
 const toRGB = value => [1, 3, 5].map(index => parseInt(value.slice(index, index + 2), 16) / 255);
+
+function habitatWitnesses([x, feet, z], { radius, height }) {
+  // A surveyed body fits within two adjacent owners on each axis.
+  const inset = 1e-5;
+  return [x - radius + inset, x + radius - inset].flatMap(px =>
+    [z - radius + inset, z + radius - inset].flatMap(pz =>
+      [feet - .05, feet + height - inset].map(y => [px, y, pz])));
+}
 function nativeAnimal(id, displayName, template, home, flying, { model, intent = nativeIntent } = {}) {
   const original = model ?? NATIVE_CREATURES.find(creature => creature.id === id);
   const prototype = getSpecies(template);
@@ -37,7 +45,8 @@ function nativeAnimal(id, displayName, template, home, flying, { model, intent =
     });
   }));
   return Object.freeze({ id, biome: original.biome, hostile: original.hostile, warning: original.behavior,
-    home: Object.freeze(home), species, mesh, intent, surveyed: Boolean(model), range: original.range ?? 8 });
+    home: Object.freeze(home), species, mesh, intent, flying,
+    habitat: model ? habitatWitnesses(home, body) : null, range: original.range ?? 8 });
 }
 
 const meadow = nativeAnimal('aw:meadow-glider', 'Meadow Glider', 'cloudfinch', [-1960.5, 34, -2026.5], true);
@@ -50,6 +59,18 @@ const petal = nativeAnimal('aw:petal-runner', 'Petal Runner', 'rabbit', [-1972.5
   { model: nativeModel17('aw:petal-runner'), intent: batch2Intent });
 const thorn = nativeAnimal('aw:thorn-maw', 'Thorn Maw', 'ashfang', [-2022.5, 32, -2089.5], false,
   { model: nativeModel17('aw:thorn-maw'), intent: batch2Intent });
+const batchTwoSites = [
+  ['aw:root-tortoise', 'rabbit', [-2146.5, 41, -1747.5]],
+  ['aw:hollow-bough', 'thornwraith', [-2299.5, 34, -1825.5]],
+  ['aw:cap-waddler', 'chicken', [-1918.5, 38, -1564.5]],
+  ['aw:mycelial-lurker', 'giant-spider', [-1914.5, 38, -1625.5]],
+  ['aw:veil-moth', 'cloudfinch', [-864.5, 35, -652.5]],
+  ['aw:bog-sentinel', 'thornwraith', [-748.5, 32, -747.5]],
+  ['aw:glass-grazer', 'sheep', [-2007.5, 30, -2463.5]],
+  ['aw:facet-stinger', 'giant-spider', [-1919.5, 27, -2423.5]],
+  ['aw:sand-sailer', 'fox', [-2329.5, 23, -2305.5]],
+  ['aw:suncrest-hunter', 'ashfang', [-2226.5, 36, -2417.5]],
+];
 const petalCover = Object.freeze([{ cell: [-1971, 28, -1978], material: 'aw:sun-grass' }]);
 const cover = Object.freeze([
   { cell: [-2222, 42, -1836], material: 'aw:amber-frond' },
@@ -64,8 +85,16 @@ const ELDERWOOD_WORKPLACE_ACTIONS = [
 const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
 const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',
   'important', 'juvenile', 'randomState'];
-const seed19Actors = [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn];
-const sourceAnimals = seed => seed === 19 ? seed19Actors : [meadow];
+let seed19Actors;
+function sourceAnimals(seed) {
+  if (seed !== 19) return [meadow];
+  return seed19Actors ??= [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn,
+    ...batchTwoSites.map(([id, template, home]) => {
+      const name = id.slice(3).split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
+      return nativeAnimal(id, name, template, home, id === 'aw:veil-moth', { model: nativeModel17(id), intent: batch2Intent });
+    }),
+  ];
+}
 const activeCapacity = capacity => Math.min(capacity, DEFAULT_ACTIVE_MOBS);
 const exact = (value, fields) => value && Object.keys(value).length === fields.length &&
   fields.every(field => Object.hasOwn(value, field));
@@ -82,7 +111,7 @@ function validCreatureHealth(row, animal) {
 
 export function validAetherwildsWildlife(checkpoint, seed) {
   const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
-  const legacyCapacity = seed === 19 && [2, 3, 4, 6, 10].includes(capacity);
+  const legacyCapacity = seed === 19 && [2, 3, 4, 6, 10, 12].includes(capacity);
   if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) ||
       !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== activeCapacity(capacity) || !Array.isArray(checkpoint.entities) ||
       checkpoint.entities.length < 1 || checkpoint.entities.length > capacity ||
@@ -167,7 +196,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     state.intent = intent;
     state.cooldown = Math.max(0, state.cooldown - seconds);
     state.phase = null;
-    const preparing = animal.surveyed && intent === animal.warning && distance <= 2;
+    const preparing = animal.habitat && intent === animal.warning && distance <= 2;
     if ((intent === 'request-owner-attack' || preparing) && inReach) {
       if (state.cooldown > 0) return still;
       state.elapsed += seconds;
@@ -188,17 +217,17 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   function advance(nextPlayer, seconds) {
     player = nextPlayer;
     for (const animal of animals) {
-      const { id, home, surveyed } = animal;
+      const { id, home, habitat } = animal;
       const [x, feet, z] = home, horizontal = Math.hypot(player.x - x, player.z - z);
       const distance = Math.hypot(horizontal, player.feet - feet);
-      if (actorIds.has(id) || horizontal >= 24 || surveyed && (distance < 12 || distance >= 24)) continue;
-      const loaded = view.resident(...home) && (!surveyed || view.resident(x, feet - .05, z));
+      if (actorIds.has(id) || horizontal >= 24 || habitat && (distance < 12 || distance >= 24)) continue;
+      const loaded = habitat ? habitat.every(point => view.resident(...point)) : view.resident(...home);
       if (!loaded) {
-        if (surveyed) view.requestHabitat?.(player, home);
+        if (habitat) view.requestHabitat?.(player, habitat);
         continue;
       }
       if (!validHabitat(animal)) continue;
-      if (surveyed && !terrain.admitNativeHabitat(id, home, {
+      if (habitat && !terrain.admitNativeHabitat(id, home, {
         playerDistance: distance, resident: loaded, capacityAvailable: engine.counts().total < definitions.size,
         occupied: engine.all().some(actor => Math.abs(actor.position[1] - feet) < Math.max(actor.species.body.height, animal.species.body.height) &&
           Math.hypot(actor.position[0] - x, actor.position[2] - z) < actor.species.body.radius + animal.species.body.radius),
@@ -214,12 +243,12 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   function decide(actor, seconds, combat) {
     const [x, y, z] = actor.position, { id } = actor.species;
     const animal = definitions.get(id), { home, species } = animal;
-    const isLantern = id === lantern.id, hides = isLantern || id === petal.id, canHop = id === hopper.id, flying = id === meadow.id;
+    const isLantern = id === lantern.id, hides = isLantern || id === petal.id, canHop = id === hopper.id, flying = animal.flying;
     const state = behavior.get(id), tick = state.tick++;
     if (animal.route) return advanceWorkplaceActor(animal, actor, state, view.resident);
     const distance = Math.hypot(player.x - x, player.feet - y, player.z - z);
     if (animal.hostile) return hostileMovement(actor, seconds, combat, distance, animal, state);
-    const threatened = animal.surveyed ? distance <= animal.range : distance < animal.range;
+    const threatened = animal.habitat ? distance <= animal.range : distance < animal.range;
     const threat = threatened && query.lineOfSight([x, y + (isLantern ? 1.15 : .45), z], [player.x, player.feet + 1.35, player.z]);
     const returnHome = Math.hypot(x - home[0], z - home[2]) > 4.5;
     const fleeing = threat && !returnHome;
@@ -241,7 +270,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
       distance, tick, threat: fleeing, pathClear });
     const intent = command?.kind ?? 'hold';
     state.intent = intent;
-    const stopped = intent === 'hold' || intent === 'sleep';
+    const stopped = intent === 'hold' || intent === 'sleep' || intent === 'withdraw-shell';
     if (!flying) {
       const jump = canHop && intent === 'hop-away' && tick % 24 === 0 ? .68 : 0;
       const pace = intent === 'seek-shelter' || intent === 'flee-cover' ? .65 : intent === 'hop-away' ? .76 : .24;
@@ -303,6 +332,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
         prismHopper: observed(hopper) ?? null, sporeSkitter: observed(skitter) ?? null,
         mireWraithling: observed(wraithling) ?? null, duneHornback: observed(hornback) ?? null,
       petalRunner: observed(petal) ?? null, thornMaw: observed(thorn) ?? null,
+      surveyedAnimals: animals.filter(animal => animal.habitat).map(observed).filter(Boolean),
       workplaceActors: animals.filter(animal => animal.route).map(observed).filter(Boolean) };
     },
     checkpoint: () => engine.checkpoint(),

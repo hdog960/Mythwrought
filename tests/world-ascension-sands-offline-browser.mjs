@@ -96,6 +96,7 @@ const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regio
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
 const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
+const aetherwildsBatchTwoLive = process.argv.includes('--aetherwilds-batch-two-live');
 const aetherwildsSkyStructures = process.argv.includes('--aetherwilds-sky-structures');
 const aetherwildsElevatedSites = process.argv.includes('--aetherwilds-elevated-sites');
 const aetherwildsCatchments = process.argv.includes('--aetherwilds-catchments');
@@ -127,7 +128,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
-  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsBatchTwoLive || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -468,6 +469,10 @@ if (aetherwildsVerdantDuo) {
   const sky = JSON.parse(await readPortable('aetherwilds-sky-structures-browser.json'));
   crossingFixture.canonical = sky.canonical;
 }
+if (aetherwildsBatchTwoLive) {
+  const verdant = JSON.parse(await readPortable('aetherwilds-verdant-duo-browser.json'));
+  crossingFixture.canonical = verdant.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -764,7 +769,61 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsVerdantDuo) {
+  if (aetherwildsBatchTwoLive) {
+    const fauna = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    const position = at => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), at);
+    const sites = [
+      { species: 'aw:root-tortoise', point: [-2130, 42, -1748], motion: 'walk', vertices: 180 },
+      { species: 'aw:veil-moth', point: [-848, 37, -653], motion: 'fly', vertices: 144 },
+      { species: 'aw:suncrest-hunter', point: [-2210, 36, -2418], motion: 'walk', vertices: 216 },
+    ];
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
+    const observed = [];
+    for (const site of sites) {
+      startPhase('observe original ' + site.species + ' at its surveyed habitat');
+      await position(site.point);
+      await page.waitForFunction(({ species, motion, vertices }) => {
+        const report = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+        return report.draws > 0 && report.surveyedAnimals.some(actor => actor.species === species &&
+          actor.motion === motion && actor.clearance === 'clear' && actor.modelVertices === vertices);
+      }, site, { timeout: 45000 });
+      observed.push((await fauna()).surveyedAnimals.find(actor => actor.species === site.species));
+      if (site.species === 'aw:root-tortoise') {
+        await position([-2146, 41, -1748]);
+        await page.waitForFunction(() => {
+          const report = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+          return report.surveyedAnimals.some(actor =>
+            actor.species === 'aw:root-tortoise' && actor.intent === 'withdraw-shell' && actor.state === 'idle');
+        });
+      }
+    }
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state).aetherwildsPosition;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, -1), crossingFixture.canonical.receipts);
+    assert.equal(state.wildlife.maxEntities, 22);
+    assert.equal(state.wildlife.maxActive, 8);
+    assert.deepEqual(state.wildlife.entities.slice(0, prior.entities.length).map(actor => [actor.id, actor.species]),
+      prior.entities.map(actor => [actor.id, actor.species]));
+    startPhase('cold reopen the expanded wildlife and preserve original identities');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await page.waitForFunction(sites => {
+      const report = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      return sites.every(site => report.surveyedAnimals.some(actor => actor.id === site.id && actor.species === site.species));
+    }, observed);
+    const restored = await fauna();
+    assert.equal(restored.error, null);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      observed, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsVerdantDuo) {
     const fauna = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
     const position = at => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), at);
     const admit = async (actor, point) => {

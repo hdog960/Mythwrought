@@ -31,8 +31,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
   const { owners, contains } = stream;
   const actorView = {
     resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key),
-    requestHabitat: (pose, [x, y, z]) =>
-      stream.requestObservation(pose, [[x, y - .05, z], [x, y, z]], performance.now()),
+    requestHabitat: (pose, cells) => stream.requestObservation(pose, cells, performance.now()),
   };
   let fauna, faunaError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
   let restoredWildlife = null, wildlifePaused = false;
