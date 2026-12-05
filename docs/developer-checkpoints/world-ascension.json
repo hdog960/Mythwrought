@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "616365da232a56e7c8e6a49d1eebc528f88e4734",
+  "head": "76b9ff1de6beeefc72aadf2d5e6ff6f4dfa58931",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV both Duneclasp gates connected to the native district",
+  "phase": "CIV stock connected Duneclasp recovery and original gates",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The six-building desert city save now retains both original gate assemblies and all 528 prior cobbles. Added 58 protected-terrain-safe interior supports under the archived wall fill limit. The controller crossed all four outside-to-inside gate lanes in both directions and followed 152- and 273-position streets with 421 new cobbles. The version-eleven terrain delta keeps the exact canonical native owner bytes under the unchanged cap at 1,122,784 bytes, and refuses malformed replacement and removal rows.",
-  "blocker": "The original connected wall, new paving and v11 witness pass natively. Chromium qualification is in progress. No production catalog admission or physical iPhone release has occurred.",
-  "remaining": "Close the running Chromium three-receipt save and cold reopen check, then add the exact medium Cinnabar market and original bookshop plots where their connected entrances were found. Continue the city composition and release gates.",
-  "next": "Complete the stock Chromium gate and street walk after exact journal recovery. Publish the combined receipt replay. Continue the authenticated Duneclasp trade district while staying below the existing native edit cap.",
+  "done": "Chromium recovered the exact connected gate journal under the six-building city save, crossed original gate-1 under stock forward control to the interior and stepped onto the new cobbled street. The stock Save menu and cold reopen kept the exact native byte digest and all three typed receipts. The 5 MiB native quota rehearsal after two edits peaked at 2,373,831 bytes and recovered the primary, previous-good copy and ordinary slot. Foundry found no static issues in the placement witness module and resolved 2,082 relative imports across 748 candidate modules.",
+  "blocker": "The isolated connected city passes native and stock Chromium recovery. It has six exact buildings so far and is not a production city. The 20–30 building, original admission and release gates remain open.",
+  "remaining": "Finish the in-flight native placements for the original Cinnabar market and Ochreprint bookshop and bind any new workday to the exact city receipt. Continue city size, original catalog and physical iPhone qualification.",
+  "next": "Complete the checked Cinnabar and Ochreprint trade entrances on the same city streets. Preserve the booked plot reservations, the canonical save and native 300,000 edit cap. Publish the recovered exact trade extension.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "22 focused historical and mixed placement persistence cases",
-    "Exact compact terrain delta write, replacement, removal and malformed witnesses",
-    "Four complete gate lane walks and two paved routes in both directions",
-    "Exact native cold reload of all prior paving and gate sidecars",
-    "769 source-verified staged cache assets",
+    "Chromium stock gate walk and cobble step",
+    "Chromium exact Save and cold three-receipt replay",
+    "5 MiB strict quota and interrupted primary recovery",
+    "Foundry scoped static diagnostic and offline import closure",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/placement-stage.mjs",
-    "src/terrain-save-runs.mjs",
-    "tools/civilization/audit-duneclasp-interior-gates.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-connected-gates-native.json",
-    "docs/civilization/CONTINUATION.md"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-connected-gates-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-connected-gates-quota.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-foundry-placement-debug.json"
   ],
   "recovery": [
-    "Regenerate the wall and district per checkpoint 508",
-    "Run node tools/civilization/audit-duneclasp-interior-gates.mjs DISTRICT_GATE_STAGE_PATH OUTPUT_STAGE_PATH",
-    "Exact candidate release 20261204-duneclasp-gate-connections-rc1",
-    "Pending Chromium uses the isolated district and --duneclasp-gates with the generated witnesses"
+    "Regenerate the original Duneclasp wall, district and connected gate witnesses per checkpoints 508 and 509",
+    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=DISTRICT --duneclasp-gates=GATES --placement-identities",
+    "Run node tools/civilization/audit-city-terrain-quota.mjs GATES",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
