@@ -12,17 +12,22 @@ const prepareCohort = {
   city: prepareHearthCityCohort,
 };
 const villageDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [1, -1], [-1, 0], [1, 1], [-1, -1]];
+const townDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [1, 1], [-1, -1]];
 
 function defaultPlotOptions(entry, site) {
-  if (site.classification !== 'village') return {};
+  if (site.classification === 'city') return {};
+  const town = site.classification === 'town';
   // The site radius measures the natural center. The district offsets give
   // full-size buildings separate areas to fit without altering that terrain.
   const [x, y, z] = site.center;
-  const spacing = site.radius * 4;
+  const spacing = site.radius * (town ? 5 : 4);
+  const districts = town ? townDistricts : villageDistricts;
+  const hearthApproach = entry.category === 'house' ||
+    (entry.canonicalId.startsWith('r1:') && ['tavern', 'stable'].includes(entry.category));
   return {
-    centers: villageDistricts.map(([dx, dz]) => [x + dx * spacing, y, z + dz * spacing]),
-    radius: site.radius * 2, stride: 2,
-    supportApproach: entry.category === 'house', tradeApproach: entry.category !== 'house',
+    centers: districts.map(([dx, dz]) => [x + dx * spacing, y, z + dz * spacing]),
+    radius: town ? 48 : site.radius * 2, stride: 2,
+    supportApproach: hearthApproach, tradeApproach: !hearthApproach,
   };
 }
 
@@ -146,7 +151,7 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent) {
       const found = findVillageConnection(world, site, start, end, reserved);
       if (!found?.forward.ok || !found.reverse.ok) continue;
       let { route } = found;
-      if (site.classification === 'village' &&
+      if (site.classification !== 'city' &&
           (!canStepFromPaving(route[1][1], start[1]) || !canStepFromPaving(route.at(-2)[1], end[1]))) {
         // Cobble slightly lowers the lower step. Keep a native footpath if
         // neither approach can be connected by another supported paving lane.

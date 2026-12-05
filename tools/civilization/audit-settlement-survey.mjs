@@ -9,7 +9,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replaySurveyedOasisAccess, replaySurveyedVillage } from './village-plot-replay.mjs';
+import { replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, completedFixture, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
@@ -19,13 +19,17 @@ const paved = flags.includes('--paved-road');
 const natural = flags.includes('--natural-layout');
 const batched = flags.includes('--batched-search');
 const oasisSource = flags.includes('--oasis-source');
+const townSource = flags.includes('--town-source');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
-  (!oasisSource || natural) &&
+  (!(oasisSource || townSource) || natural) && !(oasisSource && townSource) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag ||
-    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source'].includes(flag)),
-  'Pass pinned Builder and a six-building stage. Use --oasis-source with --natural-layout for the original desert source');
+    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source'].includes(flag)),
+  'Pass pinned Builder and an exact cohort stage. Use --oasis-source or --town-source with --natural-layout for the original desert sources');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
-const sourceEvidence = oasisSource ? 'civ-v45-oasis-six-native.json' : 'v292-shared-second-residence-native.json';
+let sourceEvidence = 'v292-shared-second-residence-native.json';
+if (oasisSource) sourceEvidence = 'civ-v45-oasis-six-native.json';
+if (townSource) sourceEvidence = 'civ-v45-seed19-desert-town-east-residence-native.json';
+const classification = townSource ? 'town' : 'village';
 const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
     '../../docs/developer-checkpoints/evidence/2026-12-04/' + sourceEvidence, import.meta.url)),
@@ -54,14 +58,14 @@ for (const plot of stage.plots) {
   const { entry, fixture, blueprint } = await inherited.inspectPlacementSource(plot.canonicalId, plot.sourceVersion);
   assert.equal(fixture.qualification, 'provisional');
   assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), plot.sourceVersion);
-  offered.push({ ...entry, settlements: ['village'], placement: createPlacementContract(fixture.placement) });
+  offered.push({ ...entry, settlements: [classification], placement: createPlacementContract(fixture.placement) });
   blueprints.set(plot.canonicalId, blueprint);
   if (entry.category !== 'house') {
     const bytes = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), fixture.testedSite.evidenceSha256);
     const { replay } = JSON.parse(bytes).rows.find(row => row.canonicalId === plot.canonicalId);
-    assert.equal(replay.snapshotDigest, fixture.testedSite.snapshotSha256);
-    expectedTradePositions.set(plot.canonicalId, replay.navigation.reachedPositions);
+    assert.equal(replay.snapshotDigest ?? replay.snapshotSha256, fixture.testedSite.snapshotSha256);
+    if (replay.navigation) expectedTradePositions.set(plot.canonicalId, replay.navigation.reachedPositions);
   }
 }
 const entries = new Map(offered.map(entry => [entry.canonicalId, entry]));
@@ -75,7 +79,7 @@ const fixtureCatalog = {
   planPlacement(id, request, terrain) {
     const entry = entries.get(id);
     assert.equal(request.version, entry.sourceVersion);
-    assert.equal(request.settlement, 'village');
+    assert.equal(request.settlement, classification);
     return planBuildingPlacement(entry.placement, { origin: request.origin, turns: request.turns }, terrain);
   },
 };
@@ -98,25 +102,32 @@ const result = batched ? await surveySettlementBatched(surveyOptions, { async yi
 } }) : surveySettlement(surveyOptions);
 assert.equal(result.ok, true, JSON.stringify(result));
 assert.equal(result.site.id, scope.site);
-assert.equal(result.plots.length, 6);
-assert.equal(result.links.length, 5);
+assert.equal(result.plots.length, townSource ? 12 : 6);
+assert.equal(result.links.length, result.plots.length - 1);
 assert.ok(result.isCurrent());
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 
 let materialized;
 if (stagePath) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
-  const [{ buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }] = await Promise.all([
+  const [{ buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, regionalRepairs] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
     load('tools/building-pool/trace-trade-navigation.mjs'),
+    townSource ? load('src/building-pool/unified/regional-service-furnishing-repairs.mjs') : null,
   ]);
+  function buildDoorOverlay(blueprint) {
+    if (blueprint.id !== 'r1:stable:desert:medium:001') return buildHearthsDoorSuccessor(blueprint);
+    const overlay = regionalRepairs.buildOchreshadeFurnishingRepairOverlay();
+    assert.deepEqual(overlay.original, blueprint);
+    return overlay;
+  }
   let packed, pavedRecord;
   const nativeWriter = leased ? { withdrawEligibility() {
     unavailableId = result.plots[0].entry.canonicalId;
     return () => { unavailableId = undefined; };
   } } : null;
-  materialized = await replaySurveyedVillage({ world, survey: result, catalog: fixtureCatalog,
-    buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
+  materialized = await replaySurveyedSettlement({ world, survey: result, catalog: fixtureCatalog,
+    buildHearthsDoorSuccessor: buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
     nativeWriter, capture: value => { packed = value; },
     captureRoad: paved ? value => { pavedRecord = value; } : null });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
@@ -130,8 +141,10 @@ if (stagePath) {
       expectedWater.fishingSource.source.cell);
     assert.equal(materialized.oasis.waterSha256, expectedWater.waterSha256);
   }
-  const bundle = { placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}),
-    ...(natural ? { layout: oasisSource ? 'natural-oasis' : 'natural-districts' } : {}) };
+  const bundle = { placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}) };
+  if (natural) bundle.layout = 'natural-districts';
+  if (oasisSource) bundle.layout = 'natural-oasis';
+  if (townSource) bundle.layout = 'natural-town';
   await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');

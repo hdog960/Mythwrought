@@ -441,20 +441,20 @@ export async function replaySurveyedOasisAccess({ placement, paved }, { site, pl
 }
 
 /** Stage and reopen the catalog plan through the existing native material owners. */
-export async function replaySurveyedVillage({ world, survey, catalog, buildHearthsDoorSuccessor,
+export async function replaySurveyedSettlement({ world, survey, catalog, buildHearthsDoorSuccessor,
   hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions, capture, nativeWriter, captureRoad }) {
-  assert.ok(survey.ok && survey.site.classification === 'village' && survey.isCurrent());
+  assert.ok(survey.ok && ['village', 'town'].includes(survey.site.classification) && survey.isCurrent());
   const village = await openVillageDraft(world);
   const { storage, staged, layers, before } = village;
   const { site } = survey;
   const places = [];
-  for (const { entry, candidate } of survey.plots) {
+  for (const { candidate } of survey.plots) {
     const { plan, approaches, approachFill } = candidate;
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     assert.ok(survey.isCurrent(), 'Source changed while loading settlement geometry');
     assert.ok(blueprint, 'The original catalog did not admit this blueprint');
     let place;
-    if (entry.category === 'house') {
+    if (Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = buildHearthsDoorSuccessor(blueprint);
       place = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
     } else {
@@ -485,23 +485,25 @@ export async function replaySurveyedVillage({ world, survey, catalog, buildHeart
   const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
   const expected = readVillagePlacementSave(storage, world.seed);
   const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
-  const leasedWrite = nativeWriter && await verifySurveyedVillageWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
+  const leasedWrite = nativeWriter && await verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
   capture?.(record);
-  const paved = captureRoad && await stageSurveyedVillageRoad({ survey, village, scope, loaded, captureRoad });
+  const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad });
   return { buildings, linkLengths, snapshot: nativeSnapshot, ...(leasedWrite ? { leasedWrite } : {}),
     ...(paved ? { paved } : {}) };
 }
 
-async function stageSurveyedVillageRoad({ survey, village, scope, loaded, captureRoad }) {
+async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad }) {
   const { raw, storage } = village;
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const reserved = (x, z) => reservations.some(check => check(x, z));
   const options = { getWorld: () => loaded, storage, site: survey.site,
     plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved };
-  const plan = prepareVillageRoadPlacement(options);
+  const preparePlacement = survey.site.classification === 'town' ? prepareTownRoadPlacement : prepareVillageRoadPlacement;
+  const prepareRoad = survey.site.classification === 'town' ? prepareTownRoad : prepareVillageRoad;
+  const plan = preparePlacement(options);
   if (!plan.ok) {
     return { state: plan.state, individualRoutes: survey.links.map(route =>
-      Boolean(prepareVillageRoad(loaded, { site: survey.site, route, reserved }))) };
+      Boolean(prepareRoad(loaded, { site: survey.site, route, reserved }))) };
   }
   const { record } = plan;
   const { stage } = openVillagePlacementStage(record, scope);
@@ -536,7 +538,7 @@ function placeSurveyedBuilding(world, layers, place) {
   return placeVillageTrade(world, layers, place.blueprint, place.candidate, place.orient);
 }
 
-async function verifySurveyedVillageWrite({ survey, village, scope, record, expected, places, withdrawEligibility }) {
+async function verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, withdrawEligibility }) {
   const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, village);
   const before = readVillagePlacementSave(storage, scope.seed);
   const revoked = survey.preparePlacement();

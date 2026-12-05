@@ -81,13 +81,14 @@ if (thirdStage) {
   }
 }
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
-const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:temperate-)?village=/.test(arg));
+const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:settlement|(?:temperate-)?village)=/.test(arg));
 const surveyedVillagePath = surveyedVillageArg?.slice(surveyedVillageArg.indexOf('=') + 1);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
 let surveyedEvidenceName = 'v293-surveyed-village-native.json';
 if (surveyedVillage?.paved) surveyedEvidenceName = 'v294-surveyed-village-paving-native.json';
 if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v294-natural-district-village-native.json';
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
+if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
@@ -479,7 +480,7 @@ const counterWitness = redwashCounter ? redwashFixture ? { access: { point: redw
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 let rows;
 if (stagedSettlement) {
-  const { before, staged } = JSON.parse(JSON.parse(record).raw);
+  const { before, staged } = openVillagePlacementStage(record, identity).stage;
   rows = [[SELECTED_SEED_KEY, String(seed)], [villagePlacementWitnessKey(seed), record]];
   // Resume a witnessed interruption just before the base primary write.
   for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) {
@@ -542,6 +543,7 @@ try {
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
     const { withVillagePlacementOwner, withReconciledVillageWorld, villagePlacementWitnessKey } =
       await load('civilization/placement-owner.mjs');
+    const { openVillagePlacementStage } = await load('civilization/placement-stage.mjs');
     const { villagePlacementSaveKeys, readVillagePlacementSave } = await load('civilization/placement-save-repair.mjs');
     const { openM2World, saveM2World, planM2WorldChoice } = await load('manual-biomes/m2-runtime-bridge.mjs');
     const { createMountainV8IsolatedWorld } = await load('manual-biomes/mountain-v8-new-world-admission.mjs');
@@ -555,7 +557,7 @@ try {
     }
     setMountainV8Active(rawStorage, true);
     const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
-    const { before, staged } = JSON.parse(JSON.parse(record).raw);
+    const { before, staged } = openVillagePlacementStage(record, identity).stage;
     const destinationCell = [450, 256, 450];
     if (destinationSeed !== seed) {
       const { world: destination } = await createMountainV8IsolatedWorld(String(destinationSeed), {
