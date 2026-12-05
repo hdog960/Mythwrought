@@ -99,8 +99,30 @@ const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo')
 const skyRegionalSample = process.argv.includes('--aetherwilds-all-sky-routes');
 const aetherwildsSkyTravel = skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
 const aetherwildsSavannahLandmarks = process.argv.includes('--aetherwilds-savannah-landmarks');
-const aetherwildsLaterCivicBuildings = process.argv.includes('--aetherwilds-later-civic-buildings');
-const aetherwildsCivicBuildings = aetherwildsLaterCivicBuildings || process.argv.includes('--aetherwilds-civic-buildings');
+const civicBuildingCases = [
+  {
+    flag: '--aetherwilds-civic-buildings', fixture: 'aetherwilds-savannah-special-browser.json',
+    sites: [
+      { name: 'Mycelial drill hall', start: [-1772, 39, -1557], z: -1544.8 },
+      { name: 'Facet record house', start: [-1769, 33, -2493], z: -2483.8 },
+    ],
+  },
+  {
+    flag: '--aetherwilds-later-civic-buildings', fixture: 'aetherwilds-civic-buildings-browser.json',
+    sites: [
+      { name: 'Wind forge court', start: [-1840, 30, -2135], z: -2128.8 },
+      { name: 'Titan memorial', start: [-2502, 27, -2715], z: -2701.8 },
+    ],
+  },
+  {
+    flag: '--aetherwilds-early-civic-buildings', fixture: 'aetherwilds-later-civic-buildings-browser.json',
+    sites: [
+      { name: 'Cloud signal station', start: [-1960, 33, -1897], z: -1886.8 },
+      { name: 'Dune apothecary', start: [-2598, 37, -2893], z: -2886.8 },
+    ],
+  },
+];
+const civicBuildingCase = civicBuildingCases.find(scenario => process.argv.includes(scenario.flag));
 const wildlifeHabitatCases = [
   {
     flag: '--aetherwilds-batch-two-live', previous: 'aetherwilds-verdant-duo-browser.json', capacity: 22,
@@ -170,7 +192,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
   aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsSkyTravel || aetherwildsSavannahLandmarks ||
-  aetherwildsCivicBuildings || Boolean(wildlifeHabitatCase) ||
+  Boolean(civicBuildingCase) || Boolean(wildlifeHabitatCase) ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -521,10 +543,8 @@ if (aetherwildsSavannahLandmarks) {
   const previous = JSON.parse(await readPortable('aetherwilds-all-sky-routes-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
-if (aetherwildsCivicBuildings) {
-  const profile = aetherwildsLaterCivicBuildings ? 'aetherwilds-civic-buildings-browser.json' :
-    'aetherwilds-savannah-special-browser.json';
-  const previous = JSON.parse(await readPortable(profile));
+if (civicBuildingCase) {
+  const previous = JSON.parse(await readPortable(civicBuildingCase.fixture));
   crossingFixture.canonical = previous.canonical;
 }
 if (wildlifeHabitatCase) {
@@ -1018,21 +1038,15 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       petal, shelter, thorn, damage, restored, canonical, mainSavePreserved: true }, null, 2));
-  } else if (aetherwildsSkyStructures || aetherwildsSavannahLandmarks || aetherwildsCivicBuildings) {
-    const sites = aetherwildsLaterCivicBuildings ? [
-      { name: 'Wind forge court', start: [-1840, 30, -2135], z: -2128.8 },
-      { name: 'Titan memorial', start: [-2502, 27, -2715], z: -2701.8 },
-    ] : aetherwildsCivicBuildings ? [
-      { name: 'Mycelial drill hall', start: [-1772, 39, -1557], z: -1544.8 },
-      { name: 'Facet record house', start: [-1769, 33, -2493], z: -2483.8 },
-    ] : aetherwildsSavannahLandmarks ? [
+  } else if (aetherwildsSkyStructures || aetherwildsSavannahLandmarks || civicBuildingCase) {
+    const sites = civicBuildingCase?.sites ?? (aetherwildsSavannahLandmarks ? [
       { name: 'Skull ruin', start: [-2330, 32, -2548], z: -2541.8 },
       { name: 'Raider camp', start: [-2162, 39, -2615], z: -2607.8 },
     ] : [
       { name: 'Sky grain locker', start: [-1824, 184, -1639], z: -1635.4 },
       { name: 'Sporewatch lantern', start: [-1824, 181, -1448], z: -1443.4 },
       { name: 'Aurorawatch lantern', start: [-3168, 176, -2025], z: -2020.4 },
-    ];
+    ]);
     await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     const buildings = [];

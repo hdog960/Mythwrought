@@ -71,6 +71,7 @@ function mountWorkplace(world, room, [cx, floor, cz], rotation = 1) {
   const cos = 1 - rotation, sin = rotation;
   const translate = (x, z) => [cx + cos * x - sin * z, cz + sin * x + cos * z];
   const footprint = room.cells.filter(cell => cell.y === 0);
+  const pierSpacing = footprint.filter(({ x, z }) => x % 4 === 0 && z % 4 === 0).length >= 12 ? 4 : 3;
   const cells = [], floors = new Set();
   const put = (x, y, z, material) => cells.push({ x, y, z, material });
   const putPier = (x, z, ground, top, material) => {
@@ -92,7 +93,7 @@ function mountWorkplace(world, room, [cx, floor, cz], rotation = 1) {
   for (const { x, z, material } of footprint) {
     const [X, Z] = translate(x, z), surface = world.surface(X, Z);
     if (surface.biome !== room.biome || surface.height >= floor) return null;
-    if (x % 4 === 0 && z % 4 === 0 && putPier(X, Z, surface.height, floor - 1, material)) {
+    if (x % pierSpacing === 0 && z % pierSpacing === 0 && putPier(X, Z, surface.height, floor - 1, material)) {
       braced.add(column(x < 0, z < 0));
       piers++;
     }

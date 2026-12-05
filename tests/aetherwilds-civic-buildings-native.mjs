@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { architecture16 } from '../src/aetherwilds/architecture-sixteen.mjs';
+import { architecture17 } from '../src/aetherwilds/architecture-seventeen.mjs';
 import { architecture18 } from '../src/aetherwilds/architecture-eighteen.mjs';
 import { architecture19 } from '../src/aetherwilds/architecture-nineteen.mjs';
 import { architecture20 } from '../src/aetherwilds/architecture-twenty.mjs';
@@ -11,9 +13,13 @@ import { collides } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
 
-const cohort = process.argv.includes('--later-architecture') ? 'later-civic-building-survey' : 'civic-building-survey';
+const cohort = process.argv.includes('--early-architecture') ? 'early-civic-building-survey' :
+  process.argv.includes('--later-architecture') ? 'later-civic-building-survey' : 'civic-building-survey';
 const report = new URL('../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-' + cohort + '.json', import.meta.url);
-const sources = new Map([[18, architecture18], [19, architecture19], [20, architecture20], [21, architecture21]]);
+const sources = new Map([
+  [16, architecture16], [17, architecture17], [18, architecture18],
+  [19, architecture19], [20, architecture20], [21, architecture21],
+]);
 const { seed, sites } = JSON.parse(readFileSync(report, 'utf8'));
 const raw = createComposedWorld(createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true }),
   { expandedMorphology: true });
