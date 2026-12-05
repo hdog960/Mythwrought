@@ -176,7 +176,9 @@ const surveyedNaturalTemperateCity = surveyedVillage?.layout === 'natural-temper
 const athenaeumLibrarian = process.argv.includes('--athenaeum-librarian');
 assert.ok(!athenaeumLibrarian || surveyedNaturalTemperateCity, 'The librarian requires the signed temperate city stage.');
 if (surveyedNaturalTemperateCity) surveyedEvidenceName = 'v324-negative88-temperate-city-native.json';
-const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity;
+const surveyedSnowInstitutions = surveyedVillage?.layout === 'original-snow-institutions';
+if (surveyedSnowInstitutions) surveyedEvidenceName = 'v330-signed-snow-institutions-native.json';
+const surveyedNaturalCity = surveyedNaturalDesertCity || surveyedNaturalTemperateCity || surveyedSnowInstitutions;
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
 if (surveyedCityWall) surveyedEvidenceName = 'v319-duneclasp-compact-native.json';
 const duneclaspDistrict = surveyedVillage?.layout === 'duneclasp-city-district';
@@ -3423,7 +3425,8 @@ try {
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, building: library.canonicalId,
       stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
   } else if (surveyedNaturalCity) {
-    assert.ok(recordedPlacements.length >= 20 && recordedPlacements.length <= 30);
+    if (surveyedSnowInstitutions) assert.equal(recordedPlacements.length, 2);
+    else assert.ok(recordedPlacements.length >= 20 && recordedPlacements.length <= 30);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
     const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
     const expectedSave = schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
@@ -3448,7 +3451,8 @@ try {
         discovered.push(marker);
       }
     } else {
-      for (const { anchor, from } of entrances) await enterService(active, entranceWitness(anchor, from));
+      for (const { anchor, from, openPortal = false } of entrances)
+        await enterService(active, entranceWitness(anchor, from), undefined, { openPortal });
     }
     if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
@@ -3480,7 +3484,8 @@ try {
       placements: recordedPlacements.length + Number(Boolean(schoolhouse)),
       pavingCells: stage.road.length, streetStep: step,
       ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
-        { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
+        surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId) } :
+          { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, roadReceiptRevision: surveyedRoadReceipt.revision }, null, 2));
