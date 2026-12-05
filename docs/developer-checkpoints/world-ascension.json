@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4867c2d28608de2b17aef207b2563da1b9861969",
+  "head": "3fab1aed9220dcd441831d7d470871bf1132f6fc",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | UNI repeatable native foraging and field ration use",
+  "phase": "Alpha 1.0 | Single signed local world preview and native New World",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Extends the existing signed v43 food loop to four original Mushroom sources per seed and removes the single-craft and single-meal limits under the same inventory and Endurance GI2 owner. Preserved first gather, craft and meal IDs. Started Chromium with the original revision-5 consumed save, collected two additional natural sources, crafted the unchanged 24-tick recipe and consumed another ration at revision 10. All ten exact receipts and four depleted sources reopened offline.",
-  "blocker": "The original prepared-water route still requires authentic potability, finite source, food-safe vessel and completed heat and station owners. The civic hearth has no functional flame. This candidate does not grant water or alter the existing production checkout.",
-  "remaining": "Extend authentic UNI systems and combine the private prototype through normal world selection. Physical installed iPhone and creator production acceptance remain required.",
-  "next": "Use the stock New World menu to add a single local, signed Alpha preview path for v43 encompassing the existing World Ascension, Forgotten Depths, Aetherwilds and forage owners. Preserve historic profile bytes and production selection behavior.",
+  "done": "The local Alpha preview opens the signed v43 profile through existing Mountain world admission and the stock New World menu. First run selects seed 180, and the stock menu selects the remaining seed -743. Native Forgotten Depths, Aetherwilds gateway and foraging use the same launched world and their existing owners. Occupied signed seeds refuse a third creation. Earlier edits and both signed saves retain their exact bytes.",
+  "blocker": "This is a loopback development entry. Public production and the installed phone remain on the existing release.",
+  "remaining": "Include the original First Descent and Cave Surveyor progress in the single preview and continue the other inherited content and release gates. Installed iPhone and creator release acceptance are pending.",
+  "next": "Qualify and mount the exact First Descent and Cave Surveyor routes from seed 180 in the v43 Alpha preview. Keep the Original v41 scope separate. Exercise original First Descent and Forgotten Passages through one journal, with independent receipt owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium --trail-ration-repeat resumed the exact original GI2 receipts and tested the additional food loop with native Mine, Craft and Eat and exact cold replay",
-    "22 focused source-streaming, app update and atomic cache checks passed",
-    "Exact committed Foundry strict deep checks passed for Harvest and Integration source"
+    "Real Chromium first run and normal New World, authentic signed dungeon, foraging and Aetherheart touch, candidate offline shell and prior v1 edit reopening",
+    "16 focused updater and atomic cache checks passed",
+    "Foundry strict deep static scan ran on the exact committed launcher"
   ],
   "files": [
-    "src/age-of-harvest/button-mushroom-sites.mjs",
-    "src/age-of-integration/private-button-mushroom-foraging.mjs",
-    "src/age-of-integration/private-field-endurance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/trail-ration-repeat-browser.json"
+    "src/main.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/signed-alpha-preview-browser.json"
   ],
   "recovery": [
-    "Run the existing world-ascension-sands offline browser harness with --trail-ration-repeat. It reconstructs the earlier v234 receipt from published evidence and tests backward compatibility before any interaction."
+    "Run tests/world-ascension-peaks-offline-browser.mjs --alpha-preview-creation. The single loopback query is alpha-preview=1. Keep candidate scopes private and use existing PWA checks."
   ]
 }
