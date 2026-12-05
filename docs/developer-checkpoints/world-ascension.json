@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4f0d08ae757b02b2c2c801749b153e82a8035a52",
+  "head": "5e53873c436e810a1bb6146a17dd6050e592e9ca",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 first v45 temperate village road and Pearvesper Shrine",
+  "phase": "Alpha 1.0 fourth source-exact building in the v45 temperate village",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The native seed-180 site civ:surface-v1:180:4:-2 now has original Hearth 009 and 016 houses, 43 original limestone cobbles on a 45-position route, and the original Pearvesper Shrine at [3418,8,-1116]. Native movement crossed the paved road and both shrine links in both directions, retaining 416 original shrine walk positions. Closed Chromium independently mounted each stage through the real placement owner and three strict UNI receipts, reopened the paving, and walked into both house and shrine entrances. The original ordinary slot stayed exact.",
-  "blocker": "These exact placement stages are provisional under the original Builder catalog. The public game still uses production release 20261129-veilreach-corrective-v2.",
-  "remaining": "Grow this qualified v45 village toward six to eight buildings and the other original settlement categories. Continue ordinary Alpha admission, physical iPhone verification and creator production acceptance.",
-  "next": "Use the proven v45 temperate village stage and road to survey the fourth original commercial or civic building with its precise Builder contract, unchanged limits and canonical placement receipt.",
+  "done": "The original Willowcue Lantern Playhouse mounts at [3378,11,-1154] in the v45 seed-180 temperate village. It uses 1,313 foundation cells, restores 558 authored positions and four internal stairs, and connects both original doors to the district through 57- and 58-position links. Native replay kept both original homes, the paved route and shrine entrances. Chromium cold reopened the stage, recovered all four canonical receipts and walked the paved road and both pairs of service entrances using regular input.",
+  "blocker": "The original Builder catalog still requires production approval. The natural fifth and sixth compact plots need the original Pack 3 roof owner and placement journal support.",
+  "remaining": "Continue toward the original six to eight buildings and natural production admission in the v45 village. Broader CIV and Alpha gates, iPhone acceptance and creator production release remain open.",
+  "next": "Qualify Foxglove Croft and Ashgrove Twin-Hearth Cottage at their verified v45 natural plots with the original Pack 3 roof geometry, existing mesh limits and native save ownership.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native --temperate-v45 and --temperate-temple-v45 original Builder placement and physical paths",
-    "Closed-game Chromium --temperate-village with the third placement stage",
-    "node --check and git diff --check"
+    "Native --temperate-theater-v45 with both original service stages",
+    "Closed Chromium --temperate-village with four physical placement receipts",
+    "Syntax and git diff --check"
   ],
   "files": [
     "tools/civilization/audit-village-cohort.mjs",
-    "tools/civilization/town-service-survey.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-shrine-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-shrine-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-theater-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-theater-browser.json"
   ],
   "recovery": [
-    "Builder pin adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Native shrine stage b0abba9b9aa1375a77d665af3c2e3d41702cd1978084b95fbb7647b91db13b70",
-    "Private v259 shell 20261204-civic-jeweler-discovery-rc1"
+    "Theater service digest c41aa8f9a24fa715fc1a1523064baa92a6f1254ec5c1dde3dbe4526c17f2a133",
+    "Original road and shrine from checkpoint 377",
+    "Private v259 development shell"
   ]
 }
