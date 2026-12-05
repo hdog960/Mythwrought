@@ -130,11 +130,16 @@ const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
-function unusedPreviewSeed(storage,currentSeed){
-  // The two gallery worlds and the original Aetherwilds expedition world.
+function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
-  return [180,-743,19].find(seed=>seed!==currentSeed&&isUnclaimedWorldSeed(storage,seed)&&
-    isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed))??null;
+  const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
+    isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed);
+  if(alphaPreview)return [180,-743,19].find(available)??null;
+  for(let attempt=0;attempt<32;attempt++){
+    const seed=crypto.getRandomValues(new Int32Array(1))[0];
+    if(available(seed))return seed;
+  }
+  return null;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
@@ -191,11 +196,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
     const raw=window.localStorage,scope=mountainV8Storage(raw);
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
-      let seed=alphaPreview?unusedPreviewSeed(raw):null;
-      for(let i=0;!alphaPreview&&i<32;i++){
-        const n=crypto.getRandomValues(new Int32Array(1))[0];
-        if(n!==DEFAULT_WORLD_SEED&&isUnclaimedWorldSeed(raw,n)&&isUnclaimedWorldSeed(scope,n)&&canAdmitCombinedRandomSeed(n)){seed=n;break;}
-      }
+      const seed=unusedCombinedSeed(raw);
       if(seed===null)throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
       const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
       const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:newWorldGenerator,storage:raw});
@@ -5275,15 +5276,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const button=document.getElementById('newWorld');if(button.disabled)return;button.disabled=true;
     try{
       requireWorldTransfer();
-      // A fresh random signed 32-bit seed, checked against the actual existing
-      // profile/slot/sidecar gate. No old world is reinterpreted or deleted.
-      let next=alphaPreview?unusedPreviewSeed(rawStorage,world.seed):null;
-      for(let attempt=0;!alphaPreview&&attempt<32;attempt++){
-        const candidate=crypto.getRandomValues(new Int32Array(1))[0];
-        if(candidate===DEFAULT_WORLD_SEED||candidate===world.seed||readFourRegionProfile(localStorage,candidate)||
-           !isUnclaimedWorldSeed(localStorage,candidate)||!canAdmitCombinedRandomSeed(candidate))continue;
-        next=candidate;break;
-      }
+      const next=unusedCombinedSeed(rawStorage,world.seed);
       if(next===null)throw Error(alphaPreview?'All Alpha preview seeds are reserved. Use GO to reopen a saved world.':
         'Could not find a safe unused seed. Try again.');
       await createLatestMenuWorld(next);

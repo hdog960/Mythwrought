@@ -16,6 +16,7 @@ const fixture = '/prepare-test-profiles';
 const crest = [-528, 127, 0];
 const approach = [-560, 12, 0];
 const historicSeed = 2026, peaksSeed = 180;
+const ordinaryReservedSeed = 10301;
 const alphaPreview = process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const createdSeed = alphaPreview ? -743 : peaksSeed;
@@ -47,11 +48,12 @@ let phase = 'profile preparation';
 const errors = [];
 const startPhase = message => { phase = message; if (alphaPreview) console.error(message); };
 
-function useFreshSeed(seed) {
+function useFreshSeed(candidates) {
   const random = crypto.getRandomValues.bind(crypto);
+  let index = 0;
   crypto.getRandomValues = values => {
     if (values instanceof Int32Array && values.length === 1) {
-      values[0] = seed;
+      values[0] = candidates[Math.min(index++, candidates.length - 1)];
       return values;
     }
     return random(values);
@@ -130,7 +132,7 @@ try {
   const firstRun = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await firstRun.newPage();
   page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(useFreshSeed, peaksSeed);
+  await page.addInitScript(useFreshSeed, [peaksSeed]);
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
   await settle(page, peaksSeed, createdGenerator);
   assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
@@ -146,9 +148,9 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
-  await page.addInitScript(useFreshSeed, peaksSeed);
+  await page.addInitScript(useFreshSeed, alphaPreview ? [peaksSeed] : [ordinaryReservedSeed, peaksSeed]);
   await page.goto(url + fixture);
-  await page.evaluate(async ({ scope, historicSeed, historicGenerator }) => {
+  const ordinaryReserved = await page.evaluate(async ({ scope, historicSeed, historicGenerator, ordinaryReservedSeed }) => {
     const { createMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
@@ -162,7 +164,17 @@ try {
     if (!result.ok) throw Error(result.reason);
     storage.setItem(SELECTED_SEED_KEY, String(historicSeed));
     setMountainV8Active(localStorage, true);
-  }, { scope, historicSeed, historicGenerator: WORLD_ASCENSION_GENERATOR });
+    if (ordinaryReservedSeed === null) return null;
+    const { VoxelWorld } = await import(scope + 'src/voxel.mjs');
+    const { saveWorldSafe, SAVE_JOURNAL_SUFFIX } = await import(scope + 'src/persistence.mjs');
+    const { worldSlotKey } = await import(scope + 'src/seeds.mjs');
+    const ordinary = new VoxelWorld(ordinaryReservedSeed);
+    if (!ordinary.set(451, 200, 449, 3) || !saveWorldSafe(localStorage, ordinary, { select: false }).ok)
+      throw Error('Could not save the ordinary reserved world');
+    const key = worldSlotKey(ordinaryReservedSeed);
+    return [key, key + SAVE_JOURNAL_SUFFIX].map(key => [key, localStorage.getItem(key)]);
+  }, { scope, historicSeed, historicGenerator: WORLD_ASCENSION_GENERATOR,
+    ordinaryReservedSeed: alphaPreview ? null : ordinaryReservedSeed });
 
   const originalV1 = await save(historicSeed);
   assert.ok(originalV1.every(Boolean));
@@ -181,7 +193,14 @@ try {
   await page.locator('#menu').click();
   await page.locator('#newWorld').click();
   await settle(page, createdSeed, createdGenerator);
-  if (!alphaPreview) assert.equal(await cell(stairCell), 0);
+  if (!alphaPreview) {
+    assert.equal(await cell(stairCell), 0);
+    assert.deepEqual(confirmations, ['CREATE NEW WORLD with all current released systems for unused seed 180? Existing worlds stay intact.']);
+    assert.ok(ordinaryReserved[0][1]);
+    assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)),
+      ordinaryReserved.map(([key]) => key)), ordinaryReserved.map(([, bytes]) => bytes));
+    assert.deepEqual(await save(ordinaryReservedSeed), [null, null]);
+  }
   assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
   assert.deepEqual(await save(historicSeed), originalV1);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
@@ -295,7 +314,8 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       historicSeed, peaksSeed: createdSeed, generator: createdGenerator,
       firstRunCreatedCurrent: true, normalNewWorldCreatedCurrent: true, stairCell, creatureWriterLeaseActive: true,
-      offlineCreatedWorldBytesPreserved: true, historicalV1BytesPreserved: true, ...(previewEvidence ? { previewEvidence } : {}) }, null, 2));
+      offlineCreatedWorldBytesPreserved: true, historicalV1BytesPreserved: true,
+      ...(previewEvidence ? { previewEvidence } : { ordinaryReservedSeed, ordinarySavePreserved: true }), }, null, 2));
   } else {
     phase = 'offline foothill streaming';
     await context.setOffline(true);
