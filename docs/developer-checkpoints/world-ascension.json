@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "43b0a9b3edfd8a83ae5899b50b7adecf20bcd558",
+  "head": "9af8318a7d54a7f81a70f382b0d4561c7ece8ce9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Forgotten Depths native moving platform and durable station",
+  "phase": "Forgotten Depths gravity warning and bounded native displacement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Recovered Dungeon DEV's exact moving-platform source and attached the two-cell platform to stock collision, terrain rendering and reachable touch controls. In the first-floor room the track overlaps the authored basin, so it unlocks once the basin drains. The installed game initialized and shifted the platform, removed both old cells, restored the new station cold offline and preserved the original save.",
-  "blocker": "Original dungeon combat profile and eligible release loot inputs remain unresolved. The signed candidate remains separate from production and the creator's final deployment decision is outstanding.",
-  "remaining": "Original gravity disturbance, actor-driven traps, approved encounter and loot settlement, coordinated Alpha release and physical device acceptance.",
-  "next": "Mount the original gravity disturbance through the existing player collider on its source-authored lane. Verify the warning, bounded swept displacement, obstruction rejection and cold recovery without replay.",
+  "done": "Attached the exact Dungeon DEV gravity mechanism to the original player's collision resolver, scoped to the discovered authored room and intact resident lane. Installed play showed the warning geometry, moved the actual grounded player just under three blocks and settled once. Offline reopening preserved the original save and did not replay the spent trap.",
+  "blocker": "Original dungeon combat balance and release loot tables still lack verified production admission. The signed seed 180 build is isolated from production and requires final Alpha acceptance.",
+  "remaining": "Native creature response to the original dungeon alarm, authenticated encounter and loot settlement, coordinated Alpha release and physical device acceptance.",
+  "next": "Wire the original dungeon alarm to bounded ordinary mob perception. Request attention only from the real active roster, preserve authored plate and timing checks, and verify eligible existing creatures react without a new actor or damage authority.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium verified original flood, swimming, drain, touch platform initialization and shift, exact GI2 receipts 6/7, cold restore and zero WebGL errors; all 707 public cache assets matched.",
-    "Sixteen targeted release and offline-cache checks passed.",
-    "The Foundry strict deep scan completed over 34 integration modules with zero findings. Original platform module matches Dungeon DEV blob 0f29b33fa9f4865bdce587b5d32b8930868f52c2."
+    "Installed Chromium traversed the connected first-floor route under real controls, showed 192 world-space warning vertices, displaced 2.9999917667 blocks, preserved exact GI2 receipt 4 and resumed cold without replay. All 709 public cache hashes matched and WebGL reported zero errors.",
+    "Thirty-one physics, updater and offline-cache tests passed. The focused obstruction check rejects an intermediate wall even with a clear final body and also rejects an unsupported landing.",
+    "The Foundry strict deep scan completed over 35 integration modules without findings. The original gravity module matches Dungeon DEV blob 4a56edc7a72cf1d9428a056b668017b65b3d2e23."
   ],
   "files": [
-    "src/forgotten-depths/platforms-mimic-bridges.mjs",
-    "src/age-of-integration/forgotten-depths-platforms.mjs",
-    "src/forgotten-depths/closed-v41-entrance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-platform-browser.json"
+    "src/forgotten-depths/gravity.mjs",
+    "src/age-of-integration/forgotten-depths-gravity.mjs",
+    "src/physics.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-gravity-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-moving-platform-rc1, stage 20261204-v201. Original platform module recovered byte-exact from Dungeon DEV 4267b2c3ebc5c7771df5ca709eb1e2a6e881505a.",
-    "The existing r2 gameplay owner stores optional platformRecords, the authored station checkpoint and its exact commit receipt. Generated cells remain separate from ordinary saves. The authored move checks the real player and creature bodies and waits for an empty track."
+    "Candidate 20261204-fd-v41-gravity-lane-rc1, stage 20261204-v202. Exact gravity source from Dungeon DEV 4267b2c3ebc5c7771df5ca709eb1e2a6e881505a.",
+    "The existing r2 owner stores optional gravityRecords. The player's short displacement changes the in-memory native controller only after the one durable receipt, without changing saved terrain or replaying the displacement after a reload."
   ]
 }
