@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f92040fec2ef39b18025a41453a1bd148da92315",
+  "head": "652398730c1f1c9e05875fe11405b009dedae881",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Playable civic roles in the signed v43 district",
+  "phase": "Alpha 1.0 | Revision-bound city residence cohort",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v249 uses the exact new v43 Hillwood, street and Willowchoir placements to open the existing native citizen, guard, scripture and quest owners. The player accepts in person, reads the original inscription, tracks the study from the native Journal and reports to the scholar. The guard holds its post for a visible hostile and resumes for a passive creature. All city receipts, the cold quest, map marker and the ordinary slot remain exact. The historical v41 altar and pending devotion also recover with their original bytes.",
-  "blocker": "Physical installed iPhone and creator production acceptance remain pending. Production catalog approvals are still open.",
-  "remaining": "Advance procedural placement authority for complete settlement rosters. The three admitted-to-fixture buildings are a partial candidate city. Exact v41 and v43 phases retain separate scopes.",
-  "next": "Qualify a single city placement lease and strict aggregate receipt covering both authentic v43 house plots, with overlap and changed-world refusals before any save write.",
+  "done": "The two authentic v43 Bramblebend and Hillwood plots can now stage together under one native write lease using the original city plot authority. Their 433,187-byte witness retains exact owner bytes and the pinned UNI transition returns the same scoped receipt on replay. Overlap, duplicate buildings, changed versions, a reverted terrain edit, a world switch and mid-placement revocation all fail closed. The existing village cohort still produces its exact source result.",
+  "blocker": "Production catalog approval, physical installed iPhone and creator production acceptance remain pending.",
+  "remaining": "Qualify additional original services and broaden connected procedural settlement rosters within current terrain and GPU budgets.",
+  "next": "Qualify a compact original public service as the next connected building at the v43 city site. Keep the existing houses, street, Willowchoir approaches and placement receipts intact.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed v43 Chromium --willowchoir-quest --city-guard-response passed. A first test read crossed a normal work shift; the verified replay samples the live study intent and enabled talk control together.",
-    "Historical Willowchoir Chromium --court-recovery passed, including exact legacy receipt, cold pending recovery and four devotion",
-    "Both directions of mixed v41/v43 placement scope refused for all three exact witnesses; 16 focused cache/update tests and 757 staged asset hashes passed",
-    "Foundry strict deep committed Civilization and Integration source returned zero findings"
+    "Native v43 city --cohort-preflight on pinned Builder and UNI passed real plots, multiple write refusals and exact physical and receipt replay",
+    "Existing native desert village --cohort-preflight passed on the shared owner; Foundry exact Civilization tooling scan returned zero findings"
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "src/civilization/willowchoir-altar.mjs",
-    "src/age-of-integration/private-willowchoir-quest.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-civic-roles-browser.json"
+    "src/civilization/cohort-placement.mjs",
+    "tools/civilization/audit-temperate-city-district.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-cohort-preflight.json"
   ],
   "recovery": [
-    "Use the v43 Bramblebend, Hillwood, street and Willowchoir witnesses from checkpoints 353–354. Keep historical v41 records under their original generator and the public Home Screen release unchanged until its gates pass."
+    "Run audit-temperate-city-district.mjs BUILDER --alpha-profile --cohort-preflight UNI. This exercises the grouped candidate in a fresh slot. The existing four-stage playable v43 fixture is still identified by checkpoints 353–355."
   ]
 }
