@@ -27,6 +27,10 @@ const mountainCityArg = process.argv.find(arg => arg.startsWith('--mountain-city
 const mountainCity = mountainCityArg ? JSON.parse(await readFile(mountainCityArg.slice('--mountain-city='.length), 'utf8')) : null;
 const mountainCityEvidence = mountainCity ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v45-mountain-graded-city-native.json'), 'utf8')) : null;
+const frostpinePath = process.argv.find(arg => arg.startsWith('--frostpine='))?.slice('--frostpine='.length);
+const frostpine = frostpinePath ? { placement: await readFile(frostpinePath, 'utf8') } : null;
+const frostpineEvidence = frostpine ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v328-frostpine-native-repair.json'), 'utf8')) : null;
 const duneflutePath = process.argv.find(arg => arg.startsWith('--duneflute-town='))?.slice('--duneflute-town='.length);
 const dunefluteTown = duneflutePath ? JSON.parse(await readFile(duneflutePath, 'utf8')) : null;
 const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root,
@@ -122,7 +126,7 @@ if (thirdStage) {
     }
   }
 }
-const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence ?? snowCottageEvidence;
+const singlePlotEvidence = frostpineEvidence ?? mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence ?? snowCottageEvidence;
 const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:settlement|(?:temperate-)?village)=/.test(arg));
 const surveyedVillagePath = surveyedVillageArg?.slice(surveyedVillageArg.indexOf('=') + 1);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
@@ -173,7 +177,7 @@ if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.n
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
-const placementIdentities = process.argv.includes('--placement-identities');
+const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
 const schoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
 assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
   'The original Schoolhouse requires the typed seed 42 city');
@@ -190,8 +194,8 @@ assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && pla
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
   'The relocated innkeeper requires the typed terrain-discovered Snow village');
-assert.ok(!placementIdentities || surveyedVillage?.paved || surveyedCityWall,
-  'Typed primary receipt replay requires a surveyed settlement or city wall');
+assert.ok(!placementIdentities || surveyedVillage?.paved || surveyedCityWall || frostpine,
+  'Typed primary receipt replay requires an authenticated placement fixture');
 const oasisBridgePath = process.argv.find(arg => arg.startsWith('--surveyed-oasis-bridge='))?.slice('--surveyed-oasis-bridge='.length);
 assert.ok(!oasisBridgePath || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The footbridge requires the original paved and typed oasis village');
@@ -306,10 +310,10 @@ const temperateVillageEvidence = temperateVillage ? JSON.parse(await readFile(re
   'docs/developer-checkpoints/evidence/2026-12-04',
   temperateVillage.secondService ? 'civ-v45-temperate-village-theater-native.json' :
     temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
-assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, mountainCity, dunefluteTown, larkhollowVillage, snowCottage,
+assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, frostpine, mountainCity, dunefluteTown, larkhollowVillage, snowCottage,
   v39Village, temperateVillage, surveyedVillage, woodland, serviceArg].filter(Boolean).length <= 1,
   'Choose one settlement fixture');
-const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? naturalTown ?? mountainCity ?? dunefluteTown ??
+const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? naturalTown ?? frostpine ?? mountainCity ?? dunefluteTown ??
   larkhollowVillage ?? snowCottage ?? v39Village ?? temperateVillage ?? surveyedVillage ?? woodland;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const desertTownVisuals = process.argv.find(arg => arg.startsWith('--desert-town-visuals='))?.slice('--desert-town-visuals='.length);
@@ -1498,7 +1502,7 @@ try {
   if (placementIdentities) {
     recordedPlacements = openVillagePlacementStage(record, identity).stage.plots;
     assert.deepEqual(JSON.parse(primaryReceipt.outcome), { reference, placements: recordedPlacements });
-    if (surveyedVillage.paved) {
+    if (surveyedVillage?.paved) {
       const forged = structuredClone(primaryReceipt);
       const forgedOutcome = JSON.parse(forged.outcome);
       forgedOutcome.placements[0].origin[0]++;
@@ -3700,6 +3704,35 @@ try {
       stockOpenPortals: woodlandEvidence.placements.map(({ id }) => id),
       originalDirtPlanters: woodlandEvidence.originalPlanters.length, exactStockSaveAndColdReopen: true,
       receiptRevisions: woodlandReceipts.map(receipt => receipt.revision), exactReceiptRetries: true }, null, 2));
+  } else if (frostpine) {
+    const { id, proposedVersion, origin, accepted, approachFill, replay, timberRoofCells, roofWitness, mount, shelfPlacement } = frostpineEvidence;
+    assert.deepEqual(recordedPlacements, [{ canonicalId: id, sourceVersion: proposedVersion, origin, turns: 0 }]);
+    const { stage } = openVillagePlacementStage(record, identity);
+    const supports = approachFill.flatMap(({ x, z, fromY, toYExclusive }) =>
+      Array.from({ length: toYExclusive - fromY }, (_, offset) => [x, fromY + offset, z]));
+    const witness = entranceWitness(accepted.entrances[0], replay.exteriorWalk.from);
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    await enterService(active, witness, undefined, { timeout: 45000 });
+    const readFixtures = page => page.evaluate(cells => cells.map(at => window.__mythwroughtTest.block(...at)),
+      [roofWitness, mount.at, mount.backing, ...supports]);
+    const expected = [BLOCK.WOOD, mount.numericId, BLOCK.WOOD, ...supports.map(() => BLOCK.STONE)];
+    assert.deepEqual(await readFixtures(active), expected);
+    await saveThroughMenu(active);
+    await active.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readNativeSave()), stage.staged);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()), { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: recordedPlacements[0],
+      stockEntrance: true, liveRoofAndMountVerified: true, timberRoofCells, shelfPlacement,
+      exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(snowTavernEvidence?.approachFill ?? []),
