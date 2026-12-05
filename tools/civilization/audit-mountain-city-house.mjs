@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
@@ -12,10 +12,12 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replayVillagePlot } from './village-plot-replay.mjs';
 
-const [builder, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && !extra.length && [undefined, '--district', '--foothill'].includes(mode),
-  'Pass the clean detached Builder checkout and optional --district or --foothill');
+const [builder, mode, stageFlag, ...extra] = process.argv.slice(2);
 const foothill = mode === '--foothill';
+const stagePath = stageFlag?.startsWith('--stage=') ? stageFlag.slice('--stage='.length) : null;
+assert.ok(builder && !extra.length && [undefined, '--district', '--foothill'].includes(mode) &&
+  (stageFlag === undefined || foothill && stagePath),
+  'Pass the pinned Builder checkout and optional --district or --foothill. Use --stage=PATH with --foothill.');
 const generator = foothill ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
 const { builderHead, builderTree, inherited: catalog } = await openPinnedBuilderSources(builder);
 const { createPlacementContract, planBuildingPlacement } = await import(pathToFileURL(resolve(builder,
@@ -55,7 +57,7 @@ const shortlistPlacement = candidate => {
 };
 const { candidate: surveyed, ...survey } = surveyHearthCityPlot(world, site, contract, planBuildingPlacement,
   { ...options, acceptPlacement: foothill ? shortlistPlacement : acceptPlacement });
-let candidate = surveyed, replay;
+let candidate = surveyed, replay, placement;
 const nativeRefusals = [];
 if (foothill) {
   const { buildHearthsDoorSuccessor, hearthsDoorCrossing } = await import(pathToFileURL(resolve(builder,
@@ -67,7 +69,8 @@ if (foothill) {
     assert.ok(checked.ok && checked.recheck().ok);
     try {
       replay = await replayVillagePlot({ world, overlay, plan: plot.plan, approach: plot.approaches[0],
-        approachFill: plot.approachFill, doorCrossing: hearthsDoorCrossing });
+        approachFill: plot.approachFill, doorCrossing: hearthsDoorCrossing, site,
+        capture: record => { placement = record; } });
       candidate = plot;
       break;
     } catch (error) {
@@ -77,8 +80,13 @@ if (foothill) {
   }
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, original);
+if (stagePath) {
+  assert.ok(placement, 'No foothill entrance passed native movement');
+  await writeFile(stagePath, JSON.stringify({ placement }) + '\n', { flag: 'wx' });
+}
 const accepted = candidate ? {
   origin: candidate.plan.origin, turns: candidate.plan.turns, approaches: candidate.approaches,
+  ...(foothill ? { entrances: candidate.plan.entrances } : {}),
   foundationCells: candidate.plan.foundationCells, contactColumns: candidate.plan.foundation.length,
   footprint: candidate.plan.bounds,
 } : null;
@@ -86,5 +94,5 @@ console.log(JSON.stringify({ builderHead, builderTree, generator, seed, site, ca
   foundationLimits: { count: contract.maxFoundationCells, depth: contract.maxFoundationDepth, rise: contract.maxSurfaceRise },
   search: { radius: options.radius ?? site.radius, centers: options.centers ?? [site.center] },
   ...survey, accepted, ...(foothill ? { nativeRefusals } : {}),
-  ...(replay ? { approachFill: candidate.approachFill, replay } : {}),
+  ...(replay ? { approachFill: candidate.approachFill, placementSha256: sha(placement), replay } : {}),
   productionAdmitted: false, savePreserved: true }, null, 2));

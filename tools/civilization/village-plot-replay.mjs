@@ -185,10 +185,13 @@ function replaySnapshot(loaded, reloaded, staged) {
 }
 
 /** Native terrain and sidecar replay in a disposable store. */
-export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing }) {
+export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing, site, capture }) {
   const prepared = await stageVillagePlots(world, [{ overlay, plan, approach, approachFill }]);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
+  if (capture) capture(encodeVillagePlacementStage({ site: site.id, seed: world.seed,
+    generator: world.base.generationProfile.generator, plans: [plan], before: prepared.before,
+    staged: readVillagePlacementSave(prepared.storage, world.seed) }));
   const { snapshotSha256, ...snapshot } = replaySnapshot(loaded, reloaded, prepared.staged);
   return { ...snapshot, ...walking, snapshotSha256 };
 }

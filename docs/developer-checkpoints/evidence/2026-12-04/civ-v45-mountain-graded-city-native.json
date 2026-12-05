@@ -1,0 +1,164 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "generator": "mythwrought-world-ascension-v45",
+  "seed": 9502,
+  "site": {
+    "id": "civ:surface-v1:9502:-4:-10",
+    "classification": "city",
+    "biome": "mountain",
+    "center": [
+      -2688,
+      7,
+      -7416
+    ],
+    "radius": 48,
+    "minY": 6,
+    "maxY": 16,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      400,
+      401,
+      402,
+      502,
+      503,
+      504,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "canonicalId": "r1:house:mountain:medium:010",
+  "sourceVersion": "bceb2a314b84ec634ca4f7444ae0fe7059e950ad52d1fef02fa6e12d5f626e1e",
+  "sourceDimensions": [
+    31,
+    12,
+    39
+  ],
+  "foundationLimits": {
+    "count": 3000,
+    "depth": 4,
+    "rise": 4
+  },
+  "search": {
+    "radius": 32,
+    "centers": [
+      [
+        -2688,
+        7,
+        -7416
+      ]
+    ]
+  },
+  "attempts": 1089,
+  "refusals": {
+    "foundation-depth": 316,
+    "plot-surface": 772,
+    "unconnected-plot": 1
+  },
+  "accepted": {
+    "origin": [
+      -2711,
+      9,
+      -7445
+    ],
+    "turns": 2,
+    "approaches": [
+      [
+        [
+          -2693,
+          9,
+          -7406
+        ],
+        [
+          -2693,
+          9,
+          -7405
+        ],
+        [
+          -2693,
+          9,
+          -7404
+        ],
+        [
+          -2693,
+          9,
+          -7403
+        ],
+        [
+          -2693,
+          9,
+          -7402
+        ]
+      ]
+    ],
+    "entrances": [
+      {
+        "at": [
+          -2693,
+          10,
+          -7408
+        ],
+        "facing": "south",
+        "road": true
+      }
+    ],
+    "foundationCells": 2155,
+    "contactColumns": 994,
+    "footprint": {
+      "min": [
+        -2712,
+        9,
+        -7446
+      ],
+      "max": [
+        -2679,
+        21,
+        -7405
+      ]
+    }
+  },
+  "nativeRefusals": [],
+  "approachFill": [
+    {
+      "x": -2693,
+      "z": -7406,
+      "fromY": 8,
+      "toYExclusive": 9
+    },
+    {
+      "x": -2693,
+      "z": -7405,
+      "fromY": 8,
+      "toYExclusive": 9
+    }
+  ],
+  "placementSha256": "29640f84f8ce7c0dddfe4c587b068e31bc29a26a713707a6039a2afb53ca9d36",
+  "replay": {
+    "schema": 1,
+    "baseEdits": 8025,
+    "pack2Cells": 26,
+    "manual14Cells": 15,
+    "pack5Instances": 3,
+    "pack5ReplaySource": "journal",
+    "walkableCellsChecked": 665,
+    "doorPairsChecked": 10,
+    "exteriorWalk": {
+      "frames": 95,
+      "stepUps": 1,
+      "from": [
+        -2692.6,
+        9,
+        -7401.5
+      ],
+      "to": [
+        -2692.6,
+        10.00063671875,
+        -7408.014583333329
+      ]
+    },
+    "snapshotSha256": "14080003288c3b57eebf9da56b6cafaea746ef79eef6e1ffbbd7261dc5f0f227"
+  },
+  "productionAdmitted": false,
+  "savePreserved": true
+}

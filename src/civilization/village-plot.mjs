@@ -57,6 +57,22 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       if (feetY > fromY) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
       previousY = feetY;
     }
+    if (supportApproach && classification === 'city') {
+      // A falling player cannot immediately step back up from a single-cell
+      // hollow. Fill that hollow when both adjoining surfaces are level.
+      for (let index = 1; index < route.length - 1; index++) {
+        const [px, feetY, pz] = route[index];
+        const raisedY = feetY + 1;
+        if (route[index - 1][1] !== raisedY || route[index + 1][1] !== raisedY) continue;
+        const support = fill.find(cell => cell.x === px && cell.z === pz);
+        const fromY = support?.fromY ?? feetY;
+        if (raisedY - fromY > 4 || !isClear({ min: [px, feetY, pz], max: [px + 1, raisedY + 2, pz + 1] }) ||
+            collides(world, px + .5, raisedY, pz + .5)) continue;
+        route[index][1] = raisedY;
+        if (support) support.toYExclusive = raisedY;
+        else fill.push({ x: px, z: pz, fromY, toYExclusive: raisedY });
+      }
+    }
     return { route, fill };
   }
 
