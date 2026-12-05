@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "380db20dc561986a71bb6e15f9022be9da8fc98b",
+  "head": "d300d1d4781085c2dbebbfe039f7cc5741feb5ab",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | CIV11 Redwash workday and canonical stock replenishment",
+  "phase": "Alpha 1.0 | Original surface Harvest Button Mushroom acquisition",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v231 connects the original Redwash merchant route and packing-bay rest to bounded stock replenishment in the existing GI2 trade owner. At the original seed 42 counter, two stock touch purchases lowered dry-twig stock 8 to 4. One observed complete native workday replenished two units through exact receipt 7. Player inventory and both balances remained exact. Cold reopen restored cycle 1 and the same merchant aggregate, refused out-of-reach supply and produced no duplicate stock or receipt for that workday. Old workday and commerce bytes without a supply cursor remain readable.",
-  "blocker": "The private candidate remains under development. Physical installed iPhone and creator production acceptance are pending separately.",
-  "remaining": "Complete original Harvest, Survival, Adventure, CIV and other Alpha gameplay and release obligations. Real physical iPhone qualification and creator production acceptance remain.",
-  "next": "Advance original Harvest and Endurance acquisition. The pinned Trail Ration recipe requires two exact scene48 Button Mushrooms. Start with a bounded native v43 source survey and canonical depletion and material credit using the real streamed mushroom witness.",
+  "done": "Private v232 mounts original scene48 Button Mushroom foraging on four signed v43 sites across seeds 180 and -743. Native scene rays verify streamed and grounded source support and terrain occlusion. Stock touch Mine runs the original timed Harvest action, while the strict GI2 owner commits one raw material credit and one scene depletion in the same transaction. The installed seed-180 route interrupted one attempt by turning away, then collected two distinct originals and reopened exact inventory, receipts, and depleted meshes offline. Existing world saves and legacy scenery sidecars stayed byte-identical.",
+  "blocker": "Private candidate scope remains deliberate. Physical installed iPhone and creator production acceptance are pending separately.",
+  "remaining": "Mount the original Trail Ration recipe and remaining Endurance and Harvest gameplay. Continue other Alpha roadmap gates, physical installed iPhone qualification and creator production acceptance.",
+  "next": "Import the exact approved Trail Ration recipe and consumable from pinned UNI 2416c0584455cd34e0a965134e9048b5d7d56525. Use the original handcraft reducer and the same field inventory owner to debit two earned mushrooms and award one ration with a real 24-tick handcraft path.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed-game Chromium --redwash-restock on seed 42, authenticated six-building oasis and real workday, GI2 revision 7, cold exact and no repeat",
-    "16 focused updater and cache tests passed",
-    "Foundry strict deep Civilization scan completed with zero findings across 27 modules"
+    "Installed Chromium --button-mushroom-forage, 742 matching offline public hashes, touch Mine, two actual receipts, exact cold depletion",
+    "21 focused updater, atomic cache and scenery tests plus the targeted signed native four-site ray proof passed",
+    "Foundry strict deep age-of-integration scan completed with zero findings across 44 modules"
   ],
   "files": [
-    "src/age-of-integration/private-merchant-transactions.mjs",
-    "src/civilization/workplace-citizen.mjs",
-    "src/civilization/redwash-citizen.mjs",
-    "src/mobs/live-game.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/redwash-workday-restock-browser.json"
+    "src/age-of-harvest/button-mushroom-sites.mjs",
+    "src/age-of-integration/private-button-mushroom-foraging.mjs",
+    "src/nonblock/candidate-scene.mjs",
+    "src/main.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/button-mushroom-forage-browser.json"
   ],
   "recovery": [
-    "Restore exact published branch once continuity status matches. Browser fixture uses --oasis-village=STAGE --village-extension=EXTENSION --redwash-restock. Regenerate the two signed bundles with tools/civilization/audit-village-oasis.mjs --cohort-service --stage=STAGE and tools/civilization/audit-village-extension.mjs --oasis-stage STAGE EXTENSION with the pinned Builder checkout, as documented in docs/civilization/CONTINUATION.md."
+    "Read continuity status before resuming. Run the installed browser scenario with --button-mushroom-forage and the native ray proof in tests/nonblock-environment-streaming.test.mjs. The private stage uses query button-mushroom-fixture and the scope alpha-button-mushroom-forage-v1."
   ]
 }
