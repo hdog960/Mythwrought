@@ -175,6 +175,10 @@ assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
 const schoolhouse = schoolhousePath ? JSON.parse(await readFile(schoolhousePath, 'utf8')) : null;
 const schoolhouseEvidence = schoolhouse ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-native.json'), 'utf8')) : null;
+const cityVisuals = process.argv.find(arg => arg.startsWith('--seed42-city-visuals='))?.slice('--seed42-city-visuals='.length);
+assert.ok(cityVisuals === undefined || cityVisuals && schoolhouse, 'City visual qualification requires the complete Schoolhouse stage');
+const cityIntake = cityVisuals ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-city-admission.json'), 'utf8')) : null;
 const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
 assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
   'Snow visual captures require the terrain-discovered Snow village and typed receipts');
@@ -1555,7 +1559,7 @@ try {
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
     if (snowFocused || (duneclaspGates || schoolhouse) && record === surveyedVillage.paved ||
-        duneclaspTrade && record === duneclaspGates.record) {
+        duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -2278,7 +2282,7 @@ try {
       canonicalId: fixture.candidate.plan.canonicalId, sourceVersion: fixture.candidate.plan.sourceVersion, render };
   }
 
-  async function captureSnowEntrance(page, plan, anchor, from) {
+  async function captureSettlementEntrance(page, plan, anchor, from, directory) {
     const [x, feet, z] = from;
     await page.evaluate(({ player, at }) => {
       const game = window.__mythwroughtTest;
@@ -2290,7 +2294,7 @@ try {
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
-    await writeFile(resolve(snowVisuals, file), png, { flag: 'wx' });
+    await writeFile(resolve(directory, file), png, { flag: 'wx' });
     return { file, sha256: createHash('sha256').update(png).digest('hex'), bytes: png.length,
       viewport: page.viewportSize(), ...plan, render };
   }
@@ -3238,6 +3242,43 @@ try {
       ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
+  } else if (cityVisuals) {
+    assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'), schoolhouseEvidence.saveSha256);
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { stage } = openVillagePlacementStage(schoolhouse.record, identity);
+    const captures = [];
+    for (const { canonicalId, sourceVersion, builderVisuals } of cityIntake.buildings) {
+      if (builderVisuals.length) continue;
+      const plan = stage.plots.find(plot => plot.canonicalId === canonicalId);
+      assert.equal(plan.sourceVersion, sourceVersion);
+      const school = canonicalId === schoolhouseEvidence.id;
+      const native = school ? schoolhouseEvidence.replay.buildings[0] :
+        surveyedEvidence.native.buildings.find(building => building.id === canonicalId);
+      assert.equal(native.id, canonicalId);
+      const { from, to } = native.exteriorWalk;
+      // The native replay stops just beyond the far edge of the exact portal.
+      const eastWest = Math.abs(to[0] - from[0]) > Math.abs(to[2] - from[2]);
+      const axis = eastWest ? 0 : 2;
+      const direction = Math.sign(to[axis] - from[axis]);
+      const at = to.map(Math.floor);
+      at[axis] -= direction;
+      const facing = eastWest ? (direction > 0 ? 'west' : 'east') : (direction > 0 ? 'north' : 'south');
+      const anchor = { at, facing };
+      if (school) {
+        const { at, facing } = schoolhouseEvidence.stockEntrance.anchor;
+        assert.deepEqual(anchor, { at, facing });
+      }
+      const capture = await captureSettlementEntrance(active, plan, anchor, from, cityVisuals);
+      await enterService(active, entranceWitness(anchor, from), undefined, { openPortal: native.doorPairsChecked === 0 });
+      captures.push({ ...capture, entrance: anchor, enteredWithStockControls: true });
+    }
+    assert.equal(captures.length, 4);
+    assert.deepEqual(errors, []);
+    const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await active.close();
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, captures }, null, 2));
   } else if (surveyedNaturalDesertCity) {
     assert.equal(recordedPlacements.length, 20);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
@@ -3403,7 +3444,8 @@ try {
     }
     const snowCaptures = [];
     for (const { id, anchor, from } of entrances) {
-      if (snowVisuals) snowCaptures.push(await captureSnowEntrance(reopened, recordedPlacements.find(plan => plan.canonicalId === id), anchor, from));
+      if (snowVisuals) snowCaptures.push(await captureSettlementEntrance(reopened,
+        recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, snowVisuals));
       const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point, { openPortal });
     }
