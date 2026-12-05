@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ac005d163967905120ba6f510e0c1bbf6106f338",
+  "head": "b0f911b061476900c7ebc9ca7394deacbfb45982",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV v337 stock Save, generated receipts and exact housing capacity",
+  "phase": "CIV housing-aware natural city selection",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium v337 completed the stock Save menu path in 12.3 seconds and cold-opened all 20 generated buildings, 2189 cobbles, and both typed receipts. The stock generated-owner path refuses foreign stages and preserves unknown save bytes. The exact cold housing audit verified eight authored houses and 20 physical beds with their intended variants and rotations.",
-  "blocker": "The current bounded cohort is a technically reviewed development slice. Its housing measurement is real, but it does not establish a production population.",
-  "remaining": "CIV9's proposed 32 to 64 city residents need appropriate housing and existing actor assignments. Ordinary-world activation, production admissions, and physical iPhone qualification remain open.",
-  "next": "Select a materially valid residential cohort with enough authored housing for the proposed city population and connect house placement and citizen assignment through the existing actors. Reuse the exact v337 scoped save, generated-receipt recovery, and full Builder verification.",
+  "done": "The adaptive planner can prioritize materially screened original residences by beds per footprint area while pursuing an explicit housing target. It refuses a catalog that cannot meet the requested target before scanning terrain. The 21 reviewed source contracts provide 23 authored beds at most, so a 32-bed trial refused early. The broader screened cohort is now being surveyed.",
+  "blocker": "The currently reviewed city package cannot support the 32-bed trial. The additional original residences still need their technical placement evidence and production approval.",
+  "remaining": "Verify whether the wider exact source cohort can land 32 beds while maintaining at least twenty buildings and native roads. Production admissions, ordinary-world integration, and physical iPhone remain open.",
+  "next": "Read the wider housing-target report. If it reaches 32, verify the mounted beds and route journals before proposing those extra exact sources. If it stops below the target, identify the first footprint or material constraint before selecting a repair.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium v337 stock Save and cold generated-receipt replay with revisions 1 and 2",
-    "Native cold Pack 5 owner matches all twenty authored bed anchors, variants and rotations in eight exact residences",
-    "Syntax, diff and v337 source cache manifest validation"
+    "Node syntax and git diff --check for the optional housing priority",
+    "Reviewed city package refused an impossible 32-bed target at 23 authored beds before any terrain query"
   ],
   "files": [
-    "tools/civilization/audit-city-housing.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-housing.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-generated-save.json"
+    "src/civilization/settlement-survey.mjs",
+    "tools/civilization/audit-natural-city.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-reviewed-city-housing-capacity.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Current candidate v337 20261205-verified-save-rc2",
-    "Run audit-city-housing.mjs PINNED_BUILDER EXACT_CITY_STAGE ARCHIVED_NATIVE_REPORT",
-    "For a regular ChatGPT handoff open docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md."
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --adaptive-city-search --expanded --district-width=704 --housing-target=32 --stage=NEW_PATH"
   ]
 }
