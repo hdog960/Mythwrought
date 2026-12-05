@@ -27,8 +27,9 @@ const durableMode = mode === '--durable';
 assert.ok(builder && !extra.length && (!roadOutput || roadMode) &&
   (durableMode || roadMode ? output : mode === undefined && !output || compact),
   'Pass pinned Builder, --durable with pinned UNI, --compact with optional output, or --road with the city stage and optional output');
-assert.ok(!alphaProfile || !compact, 'The Alpha profile currently qualifies the original Bramblebend plot only');
 const generator = alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const profile = alphaProfile ? 'v43' : 'v41';
+const evidenceRoot = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 if (compact && output && !roadMode) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
   'Pass the verified city predecessor Web Storage file when exporting an extension');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
@@ -116,7 +117,8 @@ const firstSpec = { id: primary.id, version: primary.version, attempts: first.at
 const firstPlot = { plan: first.candidate.plan, approach: firstLane, overlay: buildHearthsDoorSuccessor(primary.blueprint) };
 const survey = [];
 let district;
-for (const pin of durableMode || alphaProfile ? [] : compact ? [compactPin] : pins.slice(1)) {
+const neighborPins = compact ? [compactPin] : alphaProfile ? [] : pins.slice(1);
+for (const pin of durableMode ? [] : neighborPins) {
   const original = compact ? await readCompact() : await readOriginal(pin);
   let connection;
   const { candidate, attempts, refusals } = surveyHearthCityPlot(world, site, original.contract, planBuildingPlacement, {
@@ -149,9 +151,9 @@ for (const pin of durableMode || alphaProfile ? [] : compact ? [compactPin] : pi
   }
   let replay;
   if (roadMode) {
-    const predecessor = JSON.parse(await readFile(new URL(
-      '../../docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-hillwood-native.json', import.meta.url)));
+    const predecessor = JSON.parse(await readFile(new URL('civ-' + profile + '-city-hillwood-native.json', evidenceRoot)));
     const { record } = JSON.parse(await readFile(output, 'utf8'));
+    assert.equal(predecessor.generator, generator);
     assert.deepEqual(connection, predecessor.district.connection);
     const reserveSecond = hearthPlotReservation(candidate);
     let roadRecord;
@@ -161,8 +163,8 @@ for (const pin of durableMode || alphaProfile ? [] : compact ? [compactPin] : pi
         overlay: buildHearthsDoorSuccessor(original.blueprint) }], captureStage: stage => { roadRecord = stage; } });
     if (roadOutput) await writeFile(roadOutput, roadRecord, { flag: 'wx' });
   } else if (compact && output) {
-    const predecessorEvidence = JSON.parse(await readFile(new URL(
-      '../../docs/developer-checkpoints/evidence/2026-12-04/civ-v41-temperate-city-durable.json', import.meta.url)));
+    const predecessorEvidence = JSON.parse(await readFile(new URL('civ-' + profile + '-temperate-city-durable.json', evidenceRoot)));
+    assert.equal(predecessorEvidence.generator, generator);
     const record = mountainV8Storage(localStorage).getItem(villagePlacementWitnessKey(seed));
     const houses = [{ blueprint: original.blueprint, contract: original.contract, candidate, reserved: reserveFirst,
       links: [{ route: connection }] }];

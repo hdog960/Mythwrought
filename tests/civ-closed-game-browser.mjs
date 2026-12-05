@@ -19,9 +19,10 @@ const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
 const alphaCity = process.argv.includes('--alpha-city');
 const temperateCity = alphaCity || process.argv.includes('--temperate-city');
+const cityProfile = alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
-assert.ok(!cityResidence || temperateCity && !alphaCity, 'The city residence requires the original temperate city fixture');
+assert.ok(!cityResidence || temperateCity, 'The city residence requires the original temperate city fixture');
 const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
@@ -43,6 +44,8 @@ const templeAffiliation = process.argv.includes('--temple-affiliation');
 assert.ok(!templeAffiliation || templeTouch, 'Affiliation requires the touch-enabled altar scene');
 const templeDevotion = process.argv.includes('--temple-devotion');
 assert.ok(!templeDevotion || templeAffiliation, 'Devotion requires an active temple affiliation');
+assert.ok(!alphaCity || !(hillwoodScholar || cityGuard || templeDiscovery || willowchoirQuest),
+  'The v43 city fixture currently qualifies placement and access only');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -117,7 +120,7 @@ const sha256 = createHash('sha256').update(record).digest('hex');
 const v39Placement = v39Village || (!stagedSettlement && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const v40Placement = !stagedSettlement && identity.generator === WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
 if (temperateCity) assert.equal(identity.generator, alphaCity ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
-const profileEvidence = alphaCity ? 'civ-v43-temperate-city-durable.json' : temperateCity ? 'civ-v41-temperate-city-durable.json' :
+const profileEvidence = temperateCity ? 'civ-' + cityProfile + '-temperate-city-durable.json' :
   v39Placement ? 'civ-v39-village-startup-native.json' :
   v40Placement ? 'uni-v40-durable-startup.json' : null;
 const villageEvidence = profileEvidence ? JSON.parse(await readFile(resolve(root,
@@ -137,7 +140,7 @@ assert.equal(sha256, placementReceipt?.recordSha256 ?? secondDistrict?.placement
   '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1'));
 const reference = villagePlacementReceiptReference(identity, sha256);
 const cityRoadEvidence = cityRoad ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-  'civ-v41-city-street-native.json'), 'utf8')).district.replay : null;
+  'civ-' + cityProfile + '-city-street-native.json'), 'utf8')).district.replay : null;
 const roadWitness = cityRoadEvidence?.witness ?? stagedSettlement?.road ??
   (settlementRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
 const serviceFixture = stagedSettlement?.service ??
@@ -163,7 +166,7 @@ const extensionFile = cityResidenceArg?.slice('--city-residence='.length) ?? ext
 const extensionFixture = extensionFile ? JSON.parse(await readFile(extensionFile, 'utf8')) : null;
 const cityService = cityServiceArg ? JSON.parse(await readFile(cityServiceArg.slice('--city-service='.length), 'utf8')) : null;
 const cityServiceEvidence = cityService ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-service-native.json'), 'utf8')).service : null;
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-' + cityProfile + '-city-service-native.json'), 'utf8')).service : null;
 if (cityService) {
   assert.equal(createHash('sha256').update(cityService.record).digest('hex'), cityServiceEvidence.replay.stage.sha256);
   assert.equal(JSON.parse(cityService.record).version, cityServiceEvidence.replay.stage.format);
@@ -181,7 +184,7 @@ if (followupFixture) {
 }
 if (cityResidence) {
   const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-    'civ-v41-city-hillwood-native.json'), 'utf8'));
+    'civ-' + cityProfile + '-city-hillwood-native.json'), 'utf8'));
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), evidence.district.replay.stage.sha256);
   assert.equal(JSON.parse(extensionFixture.record).version, evidence.district.replay.stage.format);
 } else if (townResidence) {
@@ -1943,7 +1946,7 @@ try {
       physicalPlacementUnchanged: true }, null, 2));
   } else if (temperateCity) {
     const native = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-      alphaCity ? 'civ-v43-temperate-city-native.json' : 'civ-v41-temperate-city-native.json'), 'utf8'));
+      'civ-' + cityProfile + '-temperate-city-native.json'), 'utf8'));
     const exactBefore = await setup.evaluate(() => window.fixture.sourceDigest());
     await first.close();
     let reopened = await openApp();

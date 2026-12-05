@@ -10,13 +10,16 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { connectCityService, openTownService } from './town-service-survey.mjs';
 import { replayVillageExtension } from './village-plot-replay.mjs';
 
-const [builder, roadStage, stageOutput, ...extra] = process.argv.slice(2);
+const [builder, ...options] = process.argv.slice(2);
+const alphaProfile = options[0] === '--alpha-profile';
+const [roadStage, stageOutput, ...extra] = alphaProfile ? options.slice(1) : options;
+const profile = alphaProfile ? 'v43' : 'v41';
 assert.ok(builder && roadStage && !extra.length, 'Pass the pinned Builder, signed city road stage, and optional output');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const { createPlacementContract, planBuildingPlacement } = await import(pathToFileURL(resolve(builder,
   'src/building-pool/unified/placement.mjs')));
 const { generator, site, district: { replay: { stage: street, witness } } } = JSON.parse(await readFile(new URL(
-  '../../docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-street-native.json', import.meta.url), 'utf8'));
+  '../../docs/developer-checkpoints/evidence/2026-12-04/civ-' + profile + '-city-street-native.json', import.meta.url), 'utf8'));
 const record = await readFile(roadStage, 'utf8');
 assert.equal(createHash('sha256').update(record).digest('hex'), street.sha256);
 const seed = Number(site.id.split(':')[2]);
@@ -35,7 +38,7 @@ const sources = [
 ];
 const surveys = [];
 let service;
-for (const [id, version] of sources) {
+for (const [id, version] of alphaProfile ? sources.slice(-1) : sources) {
   const source = await openTownService({ builder, inherited, createPlacementContract }, id, version, 'city');
   const { candidate, connections, attempts, refusals } = connectCityService({ terrain, site, source, road, centers,
     isReserved: reserved, planBuildingPlacement, radius: 24, reserveApproaches: true });
