@@ -120,6 +120,13 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null;
       const temple = privateWillowchoirPlacement;
       if (slot === temple.scope.seed && generator === temple.scope.generator) {
+        const { hillwoodReceipt, openHillwoodScholar } = await import('./hillwood-scholar.mjs');
+        const homeReceipt = await readCommittedReceipt(databaseFactory, slot, generator, hillwoodReceipt);
+        if (homeReceipt?.ok && homeReceipt.replayed && saves.isCurrent()) {
+          const scholar = await openHillwoodScholar({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: homeReceipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          if (scholar) citizens.push(scholar);
+        }
         const { cityStreetReceipt, openCityStreetGuard } = await import('./city-street-guard.mjs');
         const roadReceipt = await readCommittedReceipt(databaseFactory, slot, generator, cityStreetReceipt);
         if (roadReceipt?.ok && roadReceipt.replayed && saves.isCurrent()) {

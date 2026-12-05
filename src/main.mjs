@@ -603,6 +603,7 @@ function start(nonblockStage=null,developmentHost=null){
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const willowchoirCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowchoir:'));
   const cityGuard=civCitizens.find(citizen=>citizen.id.startsWith('citizen:city-street:'));
+  const hillwoodScholar=civCitizens.find(citizen=>citizen.id.startsWith('citizen:hillwood:'));
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
@@ -5296,6 +5297,8 @@ function start(nonblockStage=null,developmentHost=null){
       ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
       ...(civGameFixture&&willowchoirCitizen?{willowchoirCitizen:()=>mobSession?.citizenStatus?.(willowchoirCitizen.id)??null}:{}),
       ...(civGameFixture&&cityGuard?{cityGuard:()=>mobSession?.citizenStatus?.(cityGuard.id)??null}:{}),
+      ...(civGameFixture&&hillwoodScholar?
+        {hillwoodScholar:()=>mobSession?.citizenStatus?.(hillwoodScholar.id)??null}:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
         developmentHost?.connectTempleDiscovery?{
           willowchoirVisit:readWillowchoirVisit,

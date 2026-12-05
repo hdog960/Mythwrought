@@ -25,6 +25,8 @@ assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
 const cityGuard = process.argv.includes('--city-guard');
+const hillwoodScholar = process.argv.includes('--hillwood-scholar');
+assert.ok(!hillwoodScholar || cityResidence && cityServiceArg, 'The scholar requires the original Hillwood city fixture');
 const templeCitizen = process.argv.includes('--temple-citizen') || cityGuard;
 const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen;
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
@@ -227,7 +229,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
-    viewport: redwashCitizen || templeCitizen ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
+    viewport: redwashCitizen || templeCitizen || hillwoodScholar ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
@@ -790,7 +792,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset: redwashCitizen || templeCitizen });
+    townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset: redwashCitizen || templeCitizen || hillwoodScholar });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1768,7 +1770,7 @@ try {
     const [x, feet, z] = native.replay.exteriorWalk.from;
     const at = villageEvidence.door, cross = Math.floor(x) === at[0] ? 0 : 2;
     await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
-    let residence;
+    let residence, scholar;
     if (cityResidence) {
       const { access: { from: [x, feet, z] }, doors: [at], digest } = extensionResult;
       const cross = Math.floor(x) === at[0] ? 0 : 2;
@@ -1778,6 +1780,36 @@ try {
       assert.equal(await setup.evaluate(useRoad => useRoad ? window.fixture.roadRecovered() :
         window.fixture.extensionRecovered(), cityRoad && !firstCityService), true);
       residence = { digest, door: at, receipts: receipts.slice(0, 2), predecessorReceiptExact: true };
+    }
+    if (hillwoodScholar) {
+      const goal = [-1974.5, 9, -1070.5];
+      const atStudy = await reopened.waitForFunction(() => {
+        const game = window.__mythwroughtTest, citizen = game.hillwoodScholar?.();
+        if (citizen?.intent !== 'study' || !citizen.actor?.grounded) return null;
+        const gpu = game.mobAcceptanceSnapshot(citizen.actor.id);
+        return gpu.tracked && gpu.drawn ? { ...citizen, awake: gpu.counts.awake, drawn: gpu.drawn,
+          glError: gpu.glError, contextLost: gpu.contextLost } : null;
+      }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
+      assert.equal(atStudy.id, 'citizen:hillwood:2026:scholar');
+      assert.equal(atStudy.registrationRevision, 1);
+      assert.equal(atStudy.placementRevision, 2);
+      assert.ok(atStudy.actor.position.every((value, axis) => Math.abs(value - goal[axis]) < .13));
+      assert.equal(atStudy.actor.state, 'idle');
+      assert.ok(atStudy.awake <= 8);
+      assert.equal(atStudy.glError, 0);
+      assert.equal(atStudy.contextLost, false);
+      await reopened.locator('#menu').click();
+      const menuSave = await reopened.evaluate(() => window.__mythwroughtTest.hillwoodScholar());
+      assert.equal(menuSave.intent, 'study');
+      assert.deepEqual(menuSave.actor.position, atStudy.actor.position);
+      await reopened.locator('#advancedMenu summary').click();
+      await reopened.locator('#save').click();
+      assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
+      await reopened.locator('#closeHelp').click();
+      const originalDoorCells = [[-1978, 9, -1079], [-1978, 10, -1079], [-1976, 9, -1073], [-1976, 10, -1073]];
+      assert.deepEqual(await reopened.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)),
+        originalDoorCells), [67, 67, 67, 67]);
+      scholar = { atStudy, menuSave, originalDoorCells };
     }
     if (street) {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
@@ -2015,6 +2047,24 @@ try {
         repeatReplayed: true, revertedEditRevokedVisit: true, devotion: record.devotion,
         ...(templeTouch ? { touch: { nearbyOnly: true, retryFeedback: true, discoveryFeedback: true, coldFeedback: true } } : {}) };
     }
+    if (scholar) {
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      await reopened.evaluate(() => window.__mythwroughtTest.teleportCave(-1975, 9, -1072, { offsetX: .63 }));
+      const restored = await reopened.waitForFunction(() => {
+        const citizen = window.__mythwroughtTest.hillwoodScholar?.();
+        return citizen?.actor?.grounded ? citizen : null;
+      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+      assert.equal(restored.id, scholar.menuSave.id);
+      assert.equal(restored.registrationRevision, 1);
+      assert.equal(restored.placementRevision, 2);
+      assert.equal(restored.restored, true);
+      assert.equal(restored.intent, 'study');
+      assert.deepEqual(restored.actor.position, scholar.menuSave.actor.position);
+      scholar.cold = restored;
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+    }
     assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
@@ -2022,6 +2072,7 @@ try {
       chromium: browser.version(), seed, generator: identity.generator, site: identity.site, classification: 'city',
       placementSha256: sha256, receipt: placementReceipt.receiptRevision, door: at,
       ...(residence ? { residence } : {}),
+      ...(scholar ? { scholar } : {}),
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
       ...(attendant ? { attendant } : {}),
