@@ -292,8 +292,10 @@ const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland || surveyedMou
 const verifySurveyedStockSave = verifySurveyedHearthSave || surveyedProtectedOasis;
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
-const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-  surveyedEvidenceName), 'utf8')) : null;
+const surveyedEvidencePath = process.argv.find(arg => arg.startsWith('--surveyed-evidence='))?.slice('--surveyed-evidence='.length);
+assert.ok(!surveyedEvidencePath || surveyedVillage, 'An explicit survey report requires its placement fixture.');
+const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(surveyedEvidencePath ??
+  resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', surveyedEvidenceName), 'utf8')) : null;
 if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256 };
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,

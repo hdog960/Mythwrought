@@ -62,10 +62,13 @@ const loadBounded = boundedManifest && createBoundedBuildingSource(boundedManife
 const poseBytes = posePath && await readFile(posePath);
 const qualifiedPoses = poseBytes && JSON.parse(poseBytes);
 const poses = qualifiedPoses && new Map(qualifiedPoses.selections);
+const poseTurns = new Map((qualifiedPoses?.selections ?? []).filter(row => row.length === 3)
+  .map(([id, , turns]) => [id, turns]));
 if (poses) {
   assert.equal(qualifiedPoses.site, site.id);
   assert.ok(poses.size >= (resumeFlag ? 1 : 20) && poses.size <= 30 && poses.size === qualifiedPoses.selections.length);
   assert.ok([...poses.values()].every(row => Array.isArray(row) && row.length === 3 && row.every(Number.isSafeInteger)));
+  assert.ok([...poseTurns.values()].every(turns => Number.isInteger(turns) && turns >= 0 && turns <= 3));
 }
 const [cx, , cz] = site.center;
 const minX = size > 768 ? cx - size / 2 : Math.max(regionX * 768, Math.min(cx - size / 2, (regionX + 1) * 768 - size));
@@ -210,7 +213,7 @@ for (const item of candidates) {
       continue;
     }
     // A missing authored dependency makes every terrain pose equivalent.
-    const missing = (biome !== 'desert' || defaultCitySearch) && unsupportedHearthMaterial(overlay);
+    const missing = (biome !== 'desert' || defaultCitySearch || resumeFlag) && unsupportedHearthMaterial(overlay);
     if (missing) {
       sourceRefusals.push({ id, ...missing });
       continue;
@@ -359,13 +362,15 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
     if (nextPose && id !== nextPose) return { centers: [] };
     const { trade, institution } = geometry.get(id);
     const pose = poses?.get(id);
+    const exactTurn = poseTurns.get(id);
     const centers = pose ? placement.orientations.map(turn => {
       const [w, , d] = placement.dimensions;
       return [pose[0] + Math.floor((turn % 2 ? d : w) / 2), pose[1], pose[2] + Math.floor((turn % 2 ? w : d) / 2)];
     }) : plotCenters(placement);
     return { centers, radius: pose ? 2 : 6, stride: 2, supportApproach: !trade && !institution,
       tradeApproach: Boolean(trade || institution),
-      acceptPlacement: candidate => !pose || candidate.plan.origin.every((value, axis) => value === pose[axis]) };
+      acceptPlacement: ({ plan }) => (!pose || plan.origin.every((value, axis) => value === pose[axis])) &&
+        (exactTurn === undefined || plan.turns === exactTurn) };
   },
   verifyPlot({ canonicalId: id, size, category }, candidate) {
     const { blueprint, trade, overlay } = geometry.get(id);
