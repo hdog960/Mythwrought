@@ -72,7 +72,8 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal');
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
-const caveSurveyorWalk = process.argv.includes('--cave-surveyor-walk');
+const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
+const caveSurveyorWalk = process.argv.includes('--cave-surveyor-walk') || caveSurveyorRepeat;
 const firstDescentQuest = process.argv.includes('--first-descent-quest') || forgottenDepthsSharedJournal || caveSurveyorUnlock || caveSurveyorWalk;
 const forgottenPassages = process.argv.includes('--forgotten-passages');
 const forgottenDepthsLoot = process.argv.includes('--forgotten-depths-loot');
@@ -480,13 +481,19 @@ const imports = portableProfile ? { [basinSeed]: await readPortable(portableProf
 const gatheredMushrooms = trailRationHandcraft ? JSON.parse(await readPortable('button-mushroom-forage-browser.json')) : null;
 const craftedRation = trailRationConsumption ? JSON.parse(await readPortable('trail-ration-handcraft-browser.json')) : null;
 const verifiedFirstDescent = caveSurveyorUnlock ? JSON.parse(await readPortable('first-descent-v41-browser.json')) : null;
-const verifiedCaveSurveyor = caveSurveyorWalk ? JSON.parse(await readPortable('cave-surveyor-unlock-browser.json')) : null;
-const surveyedCaves = caveSurveyorWalk ? JSON.parse(await readPortable('cave-surveyor-v41-native.json')) : null;
+const verifiedCaveSurveyor = caveSurveyorWalk ? JSON.parse(await readPortable(caveSurveyorRepeat ?
+  'cave-surveyor-walk-browser.json' : 'cave-surveyor-unlock-browser.json')) : null;
+const surveyedCaves = caveSurveyorWalk ? JSON.parse(await readPortable(caveSurveyorRepeat ?
+  'cave-surveyor-repeat-v41-native.json' : 'cave-surveyor-v41-native.json')) : null;
 const firstDescentScope = JSON.stringify(['world:' + basinSeed, activeGenerator, 'alpha-first-descent']);
-const firstDescentPredecessor = verifiedCaveSurveyor ? { version: 1, scope: firstDescentScope, revision: 4,
+const firstDescentPredecessor = verifiedCaveSurveyor ? { version: 1, scope: firstDescentScope,
+  revision: verifiedCaveSurveyor.receipts.length,
   state: JSON.stringify({ run: verifiedCaveSurveyor.firstRun, observation: JSON.parse(verifiedCaveSurveyor.receipts[1].outcome),
     completion: { claim: verifiedCaveSurveyor.receipts[2].claim, observationRevision: 2, receiptRevision: 3 },
-    survey: verifiedCaveSurveyor.surveyRun }), receipts: verifiedCaveSurveyor.receipts } : verifiedFirstDescent ? { version: 1,
+    survey: verifiedCaveSurveyor.surveyRun,
+    ...(caveSurveyorRepeat ? { surveyObservations: verifiedCaveSurveyor.receipts.slice(4, 7).map(row => JSON.parse(row.outcome)),
+      surveyCompletion: { claim: verifiedCaveSurveyor.receipts[7].claim, receiptRevision: 8 } } : {}) }),
+  receipts: verifiedCaveSurveyor.receipts } : verifiedFirstDescent ? { version: 1,
   scope: firstDescentScope, revision: verifiedFirstDescent.receiptRevision,
   state: JSON.stringify({ run: verifiedFirstDescent.coldJournal, observation: JSON.parse(verifiedFirstDescent.receipts[1].outcome) }),
   receipts: verifiedFirstDescent.receipts } : null;
@@ -2744,20 +2751,35 @@ try {
           }, cell, { timeout: 30000 }).then(handle => handle.jsonValue());
         } finally { await page.keyboard.up('w'); }
       };
+      const surveyTitle = caveSurveyorRepeat ? 'Cave Surveyor (attempt 2)' : 'Cave Surveyor';
+      const survey = journal.locator('article').filter({ has: page.getByRole('heading', { name: surveyTitle, exact: true }) });
+      const visited = count => survey.getByText('Discover three distinct previously undiscovered natural caves. — ' + count + '/3', { exact: true });
+      if (caveSurveyorRepeat) {
+        startPhase('begin repeat Cave Surveyor and revisit a cave from its completed attempt');
+        await entry.tap();
+        await page.getByRole('button', { name: 'Begin Cave Surveyor', exact: true }).tap();
+        await visited(0).waitFor();
+        await journal.getByRole('button', { name: 'Close', exact: true }).tap();
+        const accepted = await readQuestBytes(), row = JSON.parse(accepted).receipts[8];
+        assert.equal(row.request.sourceRevision, '8');
+        assert.equal(JSON.parse(row.outcome).attempt, 2);
+        await walkToCave(verifiedCaveSurveyor.sites[0]);
+        await page.waitForTimeout(450);
+        assert.equal(await readQuestBytes(), accepted);
+      }
       startPhase('walk into three distinct native legacy cave volumes');
       const arrivals = [];
       for (const [index, site] of sites.entries()) {
         arrivals.push(await walkToCave(site));
         await regionalFeedback('Cave Surveyor objective recorded · ' + (index + 1) + '/3');
-        if (index !== 0) continue;
+        if (index !== 0 || caveSurveyorRepeat) continue;
         const observed = await readQuestBytes();
         await walkToCave(site);
         await page.waitForTimeout(450);
         assert.equal(await readQuestBytes(), observed);
       }
-      const survey = journal.locator('article').filter({ has: page.getByRole('heading', { name: 'Cave Surveyor', exact: true }) });
       await entry.tap();
-      await survey.getByText(/Discover three distinct previously undiscovered natural caves\. — 3\/3/).waitFor();
+      await visited(3).waitFor();
       const complete = page.getByRole('button', { name: 'Complete Cave Surveyor', exact: true });
       startPhase('finish Cave Surveyor through the stock journal');
       await complete.tap();
@@ -2765,11 +2787,13 @@ try {
       assert.equal(await complete.count(), 0);
       const raw = await readQuestBytes(), aggregate = JSON.parse(raw), state = JSON.parse(aggregate.state);
       const claimed = sites.map(site => 'cave:legacy:v41:180:' + site.cell.join(':'));
-      assert.equal(aggregate.revision, 8);
-      assert.deepEqual(aggregate.receipts.slice(0, 4), firstDescentPredecessor.receipts);
-      assert.deepEqual(state.survey.seen, claimed);
-      assert.deepEqual(state.surveyObservations.map(observation => observation.cell), sites.map(site => site.cell));
-      assert.deepEqual(JSON.parse(aggregate.receipts[7].outcome).verifiedCaves, claimed);
+      assert.equal(aggregate.revision, caveSurveyorRepeat ? 13 : 8);
+      assert.deepEqual(aggregate.receipts.slice(0, firstDescentPredecessor.revision), firstDescentPredecessor.receipts);
+      const finalRun = caveSurveyorRepeat ? state.moreSurveys[0].run : state.survey;
+      const observations = caveSurveyorRepeat ? state.moreSurveys[0].observations : state.surveyObservations;
+      assert.deepEqual(finalRun.seen, claimed);
+      assert.deepEqual(observations.map(observation => observation.cell), sites.map(site => site.cell));
+      assert.deepEqual(JSON.parse(aggregate.receipts.at(-1).outcome).verifiedCaves, claimed);
       await journal.getByRole('button', { name: 'Close', exact: true }).tap();
       startPhase('recover both completed original quests offline');
       await reload(basinSeed, activeGenerator);
@@ -2777,12 +2801,17 @@ try {
       await journal.getByRole('button', { name: 'Completed', exact: true }).tap();
       await survey.getByText('completed', { exact: true }).waitFor();
       await journal.getByRole('heading', { name: 'First Descent', exact: true }).waitFor();
+      if (caveSurveyorRepeat) {
+        await journal.getByRole('heading', { name: 'Cave Surveyor', exact: true }).waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Begin Cave Surveyor', exact: true }).count(), 0);
+      }
       assert.equal(await readQuestBytes(), raw);
       await journal.getByRole('button', { name: 'Close', exact: true }).tap();
       assert.deepEqual(await saved(basinSeed), original);
       assert.deepEqual(errors, []);
       console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
-        offlineAssets: assets.length, sites, arrivals, firstRun: state.run, surveyRun: state.survey, receipts: aggregate.receipts,
+        offlineAssets: assets.length, sites, arrivals, firstRun: state.run, surveyRun: finalRun, receipts: aggregate.receipts,
+        ...(caveSurveyorRepeat ? { originalSurveyRun: state.survey } : {}),
         repeatVisitUnchanged: true, exactColdRecovery: true, unchangedWorld: true }, null, 2));
     } else if (caveSurveyorUnlock) {
       startPhase('restore the exact original First Descent cave observation');

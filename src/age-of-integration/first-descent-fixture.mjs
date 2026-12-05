@@ -13,17 +13,42 @@ const acceptSource = 'adventure:quest:accept';
 const caveSource = 'adventure:cave:observe';
 const completeSource = 'adventure:quest:complete';
 const completionClaim = definition.id + ':complete';
-const surveyCompletionClaim = surveyDefinition.id + ':complete';
+const surveyAttemptClaim = attempt => surveyDefinition.id + (attempt === 1 ? '' : ':' + attempt);
+const surveyCompletionClaim = attempt => surveyAttemptClaim(attempt) + ':complete';
 const passageFloor = -30;
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 const signedCell = ([x, y, z]) => Number.isSafeInteger(x) && x >= -118 && x <= -105 &&
   y === passageFloor && z === 154;
 const surveySites = new Map(caveSurveyorSites.map(site => [site.id, site]));
-const acceptOutcome = quest => JSON.stringify({ kind: 'adventure-quest-accept', questId: quest.id, attempt: 1 });
+const surveyObjective = surveyDefinition.stages[0][0];
+const maxSurveys = Math.floor(surveySites.size / surveyObjective.target);
+const acceptOutcome = (quest, attempt = 1) => JSON.stringify({ kind: 'adventure-quest-accept', questId: quest.id, attempt });
 const completionOutcome = proof => JSON.stringify({ kind: 'adventure-quest-complete',
   questId: definition.id, attempt: 1, observationRevision: proof.observationRevision, unlocks: surveyDefinition.id });
 const surveyCompletionOutcome = run => JSON.stringify({ kind: 'adventure-quest-complete',
-  questId: surveyDefinition.id, attempt: 1, verifiedCaves: run.seen });
+  questId: surveyDefinition.id, attempt: run.attempt, verifiedCaves: run.seen });
+
+function surveysFrom(state) {
+  return state.survey ? [{ run: state.survey, observations: state.surveyObservations ?? [],
+    completion: state.surveyCompletion ?? null }, ...(state.moreSurveys ?? [])] : [];
+}
+
+function replaceSurvey(state, entry) {
+  const { run, observations, completion } = entry;
+  // Preserve the original single-attempt bytes and extend only on a repeat.
+  if (run.attempt === 1) return { ...state, survey: run, ...(observations.length ? { surveyObservations: observations } : {}),
+    ...(completion ? { surveyCompletion: completion } : {}) };
+  const moreSurveys = [...(state.moreSurveys ?? [])];
+  moreSurveys[run.attempt - 2] = entry;
+  return { ...state, moreSurveys };
+}
+
+function nextSurvey(state, surveys) {
+  if (!state.completion || surveys.length >= maxSurveys) return null;
+  const previous = surveys.at(-1);
+  if (previous && !previous.completion) return null;
+  return { attempt: surveys.length + 1, previousRevision: previous?.completion.receiptRevision ?? state.completion.receiptRevision };
+}
 
 export function firstDescentLocation(position) {
   if (position?.onGround !== true || Math.abs(position.feet - passageFloor) > .025) return null;
@@ -72,7 +97,9 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
   }
   function validate(raw) {
     if (raw === birth) return true;
-    const { run, observation, completion, survey, surveyObservations = [], surveyCompletion } = JSON.parse(raw);
+    const state = JSON.parse(raw);
+    const { run, observation, completion, survey, surveyObservations = [], surveyCompletion, moreSurveys = [] } = state;
+    if (!Array.isArray(moreSurveys) || !survey && moreSurveys.length) return false;
     if (!validateQuestRun(definition, run) || !Object.keys(actorScope).every(key => actorScope[key] === run.scope[key]))
       return false;
     if (run.status === 'active') return observation === null && run.lastRevision === 1 && !completion && !survey &&
@@ -85,25 +112,39 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     if (run.status !== 'completed' || run.completionClaim !== completionClaim ||
         !same(completion, { claim: completionClaim, observationRevision: 2, receiptRevision: 3 })) return false;
     if (!survey) return !surveyObservations.length && !surveyCompletion;
-    if (!validateQuestRun(surveyDefinition, survey) || survey.attempt !== 1 || !same(survey.scope, actorScope) ||
-        !Array.isArray(surveyObservations) || survey.lastRevision !== 4 + surveyObservations.length ||
-        !same(survey.seen, surveyObservations.map(item => item.id)) ||
-        survey.counts[surveyDefinition.stages[0][0].id] !== surveyObservations.length ||
-        !surveyObservations.every((item, index) => item.id === item.locationId && surveySites.has(item.id) &&
-          same(item.cell, surveySites.get(item.id).cell) && item.revision === 5 + index)) return false;
-    if (survey.status === 'completed') return survey.completionClaim === surveyCompletionClaim &&
-      same(surveyCompletion, { claim: surveyCompletionClaim, receiptRevision: survey.lastRevision + 1 });
-    return ['active', 'ready'].includes(survey.status) && !surveyCompletion;
+    const surveys = surveysFrom(state), visitedCaves = new Set();
+    if (surveys.length > maxSurveys) return false;
+    let acceptedRevision = 4;
+    for (const [index, entry] of surveys.entries()) {
+      const { run, observations, completion } = entry;
+      if (!validateQuestRun(surveyDefinition, run) || run.attempt !== index + 1 || !same(run.scope, actorScope) ||
+          !Array.isArray(observations) || run.lastRevision !== acceptedRevision + observations.length ||
+          !same(run.seen, observations.map(item => item.id)) || run.counts[surveyObjective.id] !== observations.length) return false;
+      for (const [position, item] of observations.entries()) {
+        if (visitedCaves.has(item.id) || item.id !== item.locationId || !surveySites.has(item.id) ||
+            !same(item.cell, surveySites.get(item.id).cell) || item.revision !== acceptedRevision + 1 + position) return false;
+        visitedCaves.add(item.id);
+      }
+      if (run.status !== 'completed') return index === surveys.length - 1 && ['active', 'ready'].includes(run.status) && !completion;
+      const claim = surveyCompletionClaim(run.attempt);
+      if (run.completionClaim !== claim || !same(completion, { claim, receiptRevision: run.lastRevision + 1 })) return false;
+      acceptedRevision = completion.receiptRevision + 1;
+    }
+    return true;
   }
   function plan(request, raw) {
     const state = JSON.parse(raw);
+    const surveys = surveysFrom(state), current = surveys.at(-1);
     if (request.source === acceptSource) {
-      if (request.attemptId === surveyDefinition.id) {
-        if (state.run?.status !== 'completed' || state.survey || request.evidence !== surveyDefinition.id ||
-            request.sourceRevision !== String(state.completion.receiptRevision) || request.expectedRevision !== 3) return null;
-        const history = { completed: [definition.id], acceptedAfterRevision: request.expectedRevision + 1 };
-        const survey = startQuest(surveyDefinition, actorScope, 1, history, witness => witness === history);
-        return { claim: surveyDefinition.id, state: JSON.stringify({ ...state, survey }), outcome: acceptOutcome(surveyDefinition) };
+      if (request.evidence === surveyDefinition.id) {
+        const next = nextSurvey(state, surveys);
+        if (!next || state.run?.status !== 'completed' || request.attemptId !== surveyAttemptClaim(next.attempt) ||
+            request.sourceRevision !== String(next.previousRevision) || request.expectedRevision !== next.previousRevision) return null;
+        const completed = current ? [definition.id, surveyDefinition.id] : [definition.id];
+        const history = { completed, acceptedAfterRevision: request.expectedRevision + 1 };
+        const run = startQuest(surveyDefinition, actorScope, next.attempt, history, witness => witness === history);
+        return { claim: request.attemptId, state: JSON.stringify(replaceSurvey(state, { run, observations: [], completion: null })),
+          outcome: acceptOutcome(surveyDefinition, run.attempt) };
       }
       if (raw !== birth || request.evidence !== definition.id || request.expectedRevision !== 0) return null;
       const history = { completed: [], acceptedAfterRevision: request.expectedRevision + 1 };
@@ -112,13 +153,14 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
         outcome: acceptOutcome(definition) };
     }
     if (request.source === completeSource) {
-      if (request.attemptId === surveyCompletionClaim) {
-        if (state.survey?.status !== 'ready' || request.expectedRevision !== state.survey.lastRevision ||
-            request.sourceRevision !== String(state.survey.lastRevision) ||
-            request.evidence !== JSON.stringify(questCompletionPlan(surveyDefinition, state.survey))) return null;
-        const surveyCompletion = { claim: surveyCompletionClaim, receiptRevision: request.expectedRevision + 1 };
-        const result = confirmQuestCompletion(surveyDefinition, state.survey, surveyCompletion, proof => proof === surveyCompletion);
-        return result.ok ? { claim: surveyCompletionClaim, state: JSON.stringify({ ...state, survey: result.run, surveyCompletion }),
+      if (current && request.attemptId === surveyCompletionClaim(current.run.attempt)) {
+        if (current.run.status !== 'ready' || request.expectedRevision !== current.run.lastRevision ||
+            request.sourceRevision !== String(current.run.lastRevision) ||
+            request.evidence !== JSON.stringify(questCompletionPlan(surveyDefinition, current.run))) return null;
+        const completion = { claim: request.attemptId, receiptRevision: request.expectedRevision + 1 };
+        const result = confirmQuestCompletion(surveyDefinition, current.run, completion, proof => proof === completion);
+        return result.ok ? { claim: completion.claim,
+          state: JSON.stringify(replaceSurvey(state, { ...current, run: result.run, completion })),
           outcome: surveyCompletionOutcome(result.run) } : null;
       }
       if (state.run?.status !== 'ready' || request.attemptId !== completionClaim || request.expectedRevision !== 2 ||
@@ -137,10 +179,10 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
       return next ? { claim: id, state: JSON.stringify({ run: next.run, observation: next.observation }),
         outcome: JSON.stringify(next.observation) } : null;
     }
-    if (!surveySites.has(id)) return null;
-    const next = observedProgress(request, surveyDefinition, state.survey, id);
-    return next ? { claim: id, state: JSON.stringify({ ...state, survey: next.run,
-      surveyObservations: [...(state.surveyObservations ?? []), next.observation] }), outcome: JSON.stringify(next.observation) } : null;
+    if (!surveySites.has(id) || !current || surveys.some(({ run }) => run.seen.includes(id))) return null;
+    const next = observedProgress(request, surveyDefinition, current.run, id);
+    return next ? { claim: id, state: JSON.stringify(replaceSurvey(state, { ...current, run: next.run,
+      observations: [...current.observations, next.observation] })), outcome: JSON.stringify(next.observation) } : null;
   }
 
   const owner = await openGameplayTransactions({ indexedDB, scope, readContext: () =>
@@ -151,16 +193,19 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     const result = await owner.snapshot();
     if (!result.ok) return false;
     const { state: raw, receipts } = JSON.parse(result.raw), state = JSON.parse(raw);
-    const { run, observation, completion, survey, surveyObservations = [], surveyCompletion } = state;
-    const claims = [run && definition.id, observation && locationId, completion && completionClaim, survey && surveyDefinition.id,
-      ...surveyObservations.map(item => item.id), surveyCompletion && surveyCompletionClaim]
+    const { run, observation, completion } = state;
+    const surveys = surveysFrom(state);
+    const claims = [run && definition.id, observation && locationId, completion && completionClaim,
+      ...surveys.flatMap(entry => [surveyAttemptClaim(entry.run.attempt), ...entry.observations.map(item => item.id),
+        entry.completion && surveyCompletionClaim(entry.run.attempt)])]
       .filter(Boolean);
     if (!same(receipts.map(row => row.claim), claims)) return false;
     const outcomes = [run && acceptOutcome(definition), observation && JSON.stringify(observation),
-      completion && completionOutcome(completion), survey && acceptOutcome(surveyDefinition),
-      ...surveyObservations.map(item => JSON.stringify(item)), surveyCompletion && surveyCompletionOutcome(survey)].filter(Boolean);
+      completion && completionOutcome(completion),
+      ...surveys.flatMap(entry => [acceptOutcome(surveyDefinition, entry.run.attempt),
+        ...entry.observations.map(item => JSON.stringify(item)), entry.completion && surveyCompletionOutcome(entry.run)])].filter(Boolean);
     if (!same(receipts.map(row => row.outcome), outcomes)) return false;
-    projected = { ...state, revision: result.revision };
+    projected = { ...state, surveys, revision: result.revision };
     return true;
   }
   try {
@@ -194,24 +239,31 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     },
     async recordPassage() {
       if (busy) return null;
-      const surveying = projected.survey?.status === 'active';
+      const surveying = projected.surveys.at(-1)?.run.status === 'active';
       const id = surveying ? caveSurveyorLocation(readPlayer())?.id : projected.run?.status === 'active' ? locationId : null;
-      if (!id || surveying && projected.survey.seen.includes(id)) return null;
+      if (!id || surveying && projected.surveys.some(({ run }) => run.seen.includes(id))) return null;
       const evidence = observe(id);
       if (!evidence.ok || !await commit(caveSource, id, evidence.observation.sourceRevision, JSON.stringify(evidence.observation)))
         return null;
-      return surveying ? 'Cave Surveyor objective recorded · ' + projected.survey.seen.length + '/3' :
+      return surveying ? 'Cave Surveyor objective recorded · ' + projected.surveys.at(-1).run.seen.length + '/3' :
         'First Descent objective recorded';
     },
     caveSurveyor: {
-      status: () => projected.survey?.status ?? (projected.completion ? 'available' : 'locked'),
-      accept: () => projected.completion && commit(acceptSource, surveyDefinition.id,
-        String(projected.completion.receiptRevision), surveyDefinition.id),
-      complete: () => projected.survey?.status === 'ready' && commit(completeSource, surveyCompletionClaim,
-        String(projected.survey.lastRevision), JSON.stringify(questCompletionPlan(surveyDefinition, projected.survey))),
+      status: () => nextSurvey(projected, projected.surveys) ? 'available' : projected.surveys.at(-1)?.run.status ?? 'locked',
+      accept() {
+        const next = nextSurvey(projected, projected.surveys);
+        return next && commit(acceptSource, surveyAttemptClaim(next.attempt), String(next.previousRevision), surveyDefinition.id);
+      },
+      complete() {
+        const run = projected.surveys.at(-1)?.run;
+        return run?.status === 'ready' && commit(completeSource, surveyCompletionClaim(run.attempt),
+          String(run.lastRevision), JSON.stringify(questCompletionPlan(surveyDefinition, run)));
+      },
       readJournal(filter) {
-        const entries = projected.survey ? [{ definition: surveyDefinition, run: projected.survey }] : [];
-        return buildAdventureJournal(actorScope, entries, row => row === entries[0], filter);
+        const entries = projected.surveys.map(({ run }) => ({ definition: surveyDefinition, run }));
+        const result = buildAdventureJournal(actorScope, entries, row => entries.includes(row), filter);
+        if (result.ok) for (const row of result.rows) if (row.attempt > 1) row.title += ' (attempt ' + row.attempt + ')';
+        return result;
       },
     },
     dispose: () => owner.close(),
