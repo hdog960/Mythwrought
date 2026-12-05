@@ -94,6 +94,9 @@ const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(roo
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
 assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
+const surveyedDestruction = process.argv.includes('--surveyed-destruction');
+assert.ok(!surveyedDestruction || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
+  'Surveyed destruction requires the typed paved town');
 const generatedRecovery = process.argv.includes('--generated-cohort-recovery');
 assert.ok(!generatedRecovery || placementIdentities, 'Generated recovery requires the exact surveyed cohort and typed receipt');
 const surveyedSunshale = process.argv.includes('--surveyed-sunshale');
@@ -768,6 +771,7 @@ try {
         const { world } = openM2World(worldStorage, planM2WorldChoice(String(seed)));
         return { base: world.save(), pack2: world.pack2Snapshot() };
       },
+      readNativeSave() { return readVillagePlacementSave(worldStorage, seed); },
       async stageService(followup = false) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
@@ -1883,28 +1887,24 @@ try {
       citizen: { working, restored, exactSavedShift: true } };
   }
 
-  async function verifyRoadMining(page, receipts) {
-    const [stance, [x, feet, z]] = roadWitness.connection.route.slice(2, 4);
-    const target = [x, feet - 1, z];
-    const targetKey = target.join(',');
-    const saveThroughMenu = async active => {
-      await active.locator('#menu').tap();
-      const advanced = active.locator('#advancedMenu');
-      if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
-      await active.locator('#save').tap();
-      assert.equal(await active.locator('#status').textContent(), 'World edits verified and saved');
-      await active.locator('#closeHelp').tap();
-    };
+  async function saveThroughMenu(page) {
     await page.bringToFront();
-    await saveThroughMenu(page);
-    const before = await setup.evaluate(() => window.fixture.readPhysicalWorld());
-    assert.equal(before.pack2.cells.find(cell => cell.slice(0, 3).join(',') === targetKey)?.[3], 71);
+    await page.locator('#menu').tap();
+    const advanced = page.locator('#advancedMenu');
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await page.locator('#save').tap();
+    assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+    await page.locator('#closeHelp').tap();
+  }
+
+  async function mineNativeBlock(page, stance, target) {
     await page.evaluate(({ stance, target }) => {
       const game = window.__mythwroughtTest;
       game.teleportCave(...stance);
       game.aimAt(...target);
     }, { stance, target });
     await page.bringToFront();
+    const targetKey = target.join(',');
     await page.waitForFunction(key => !document.hidden && document.querySelector('#help').hidden &&
       document.querySelector('#explorationOverlay').hidden && window.__mythwroughtTest.m5ObservedPose().onGround &&
       document.querySelector('#scene').dataset.targetBlock === key, targetKey, { timeout: 20000 });
@@ -1923,8 +1923,18 @@ try {
         target: document.querySelector('#scene').dataset.targetBlock,
         pose: window.__mythwroughtTest.m5ObservedPose(),
       }), target);
-      throw Error('Native road mine result ' + JSON.stringify({ ...observed, errors }), { cause: error });
+      throw Error('Native mine result ' + JSON.stringify({ ...observed, errors }), { cause: error });
     }
+  }
+
+  async function verifyRoadMining(page, receipts) {
+    const [stance, [x, feet, z]] = roadWitness.connection.route.slice(2, 4);
+    const target = [x, feet - 1, z];
+    const targetKey = target.join(',');
+    await saveThroughMenu(page);
+    const before = await setup.evaluate(() => window.fixture.readPhysicalWorld());
+    assert.equal(before.pack2.cells.find(cell => cell.slice(0, 3).join(',') === targetKey)?.[3], 71);
+    await mineNativeBlock(page, stance, target);
     await saveThroughMenu(page);
     const after = await setup.evaluate(() => window.fixture.readPhysicalWorld());
     assert.deepEqual(after.base, before.base);
@@ -1937,6 +1947,47 @@ try {
     assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), target), 0);
     return { reopened, mining: { target, untouchedPaving: networkRoad.length - 1, stockMine: true,
       exactColdPlayerEdit: true, exactColdSettlementReceipts: true } };
+  }
+
+  async function verifySurveyedDestruction(page, placementReceipt, roadReceipt) {
+    const wall = [2810, 14, 3467], wallKey = wall.join(',');
+    const { from: roadStance, to: [x, feet, z] } = surveyedEvidence.materialized.paved.sample;
+    const cobble = [x, feet - 1, z], cobbleKey = cobble.join(',');
+    const cellKey = cell => cell.slice(0, 3).join(',');
+    await saveThroughMenu(page);
+    const before = await setup.evaluate(() => window.fixture.readPhysicalWorld());
+    assert.equal(before.base.edits.find(cell => cellKey(cell) === wallKey)?.[3], BLOCK.STONE);
+    assert.equal(before.pack2.cells.find(cell => cellKey(cell) === cobbleKey)?.[3], 71);
+    await mineNativeBlock(page, [2812, 12, 3466], wall);
+    await mineNativeBlock(page, roadStance, cobble);
+    await saveThroughMenu(page);
+
+    const changed = await setup.evaluate(() => window.fixture.readNativeSave());
+    const after = await setup.evaluate(() => window.fixture.readPhysicalWorld());
+    assert.deepEqual(after.base, { ...before.base, edits: before.base.edits.filter(cell => cellKey(cell) !== wallKey) });
+    assert.deepEqual(after.pack2, { ...before.pack2, cells: before.pack2.cells.filter(cell => cellKey(cell) !== cobbleKey) });
+    await page.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
+      { ok: true, replayed: true, receipt: placementReceipt });
+    assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+      { record: surveyedVillage.paved, predecessor: placementReceipt.request }), { ok: true, replayed: true, receipt: roadReceipt });
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readNativeSave()), changed);
+
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
+    const intact = stage.road.map(({ at }) => at).filter(at => at.join(',') !== cobbleKey);
+    assert.ok(await reopened.evaluate(({ wall, cobble, intact }) => {
+      const { block } = window.__mythwroughtTest;
+      return block(...wall) === 0 && block(...cobble) === 0 && intact.every(at => block(...at) === 71);
+    }, { wall, cobble, intact }));
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readNativeSave()), changed);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    const cold = await state();
+    assert.equal(cold.witness, false);
+    assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    return { reopened, destruction: { wall, cobble, remainingPaving: intact.length, exactNativeSave: true,
+      recoveredReceipts: [placementReceipt.revision, roadReceipt.revision] } };
   }
 
   async function showCivicLandmark(page, id, label) {
@@ -2654,11 +2705,16 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash;
+    let sunshale, redwash, destruction;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
       let currentPage = reopened;
+      if (surveyedDestruction) {
+        const result = await verifySurveyedDestruction(reopened, primaryReceipt, surveyedRoadReceipt);
+        currentPage = result.reopened;
+        destruction = result.destruction;
+      }
       if (surveyedSunshale) {
         const { readSunshaleWorkday } = await import('../src/civilization/sunshale-citizen.mjs');
         const workday = readSunshaleWorkday(primaryReceipt);
@@ -2683,7 +2739,7 @@ try {
         redwash = { access, staff: staff.counter, commerce: result.commerce };
       }
       await currentPage.close();
-      assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
+      if (!destruction) assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
         { ok: true, replayed: true, receipt: primaryReceipt });
     }
     assert.deepEqual(errors, []);
@@ -2691,6 +2747,7 @@ try {
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
+      ...(destruction ? { destruction } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
