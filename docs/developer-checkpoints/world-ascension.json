@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "795b9e9091d799cb491fd998334abda046ff0d61",
+  "head": "4e9bba5265955fcbc0cfc6d9bac7d2df68328b2d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV seed-19 town road and paved entrance compatibility",
+  "phase": "Alpha 1.0 CIV Cinnabar Split Yard Exchange on v45 seed 19",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Placed original Clayarch Dogleg Terrace House and Sandglass Three Wing House on v45 seed 19. Their direct natural route passed, but the original recessed cobbles made the final rise unwalkable. Road preflight now rejects that step before terrain writes and the alternate route uses 114 cobbles across 116 supported positions in both directions. Private v261 Chromium cold reopened both original entrances and the paved road, recovered both receipts and repaired the interrupted primary.",
-  "blocker": "The settlement is a closed two-building town slice. Natural discovery and source evidence do not establish ordinary generation or production acceptance.",
-  "remaining": "Verify the first original seed-19 marketplace, grow the town toward its original size, finish procedural settlement and catalog admission, and complete the independent Alpha device and release gates.",
-  "next": "Qualify the exact medium desert market at [2671,12,3396] against the existing signed seed-19 house and road witness. Native travel already preserved both house doors and its two marketplace connections.",
+  "done": "Placed the original Cinnabar Split Yard Exchange at [2671,12,3396] on the qualified seed-19 town. The native worker verifies all 593 authored reachable positions, two original entrances and two links to the existing town road, with 120 and 121 native positions. The earlier Clayarch and Sandglass doors and 114 cobbles remain exact. Private Chromium cold reopens both original houses and both market entrances through native controls and recovers receipts 1–3.",
+  "blocker": "Cinnabar currently has a physical and receipt qualification in the closed branch fixture. Production commerce and ordinary generation remain open.",
+  "remaining": "Grow seed-19 or another v45 town toward the original settlement scale. Qualify procedural catalog admission, real citizen and economy authority, regional variety, device and release gates.",
+  "next": "Find an eligible fourth original building against the v45 market footprint and both existing routes, preserving the prior native road and market journals.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact road with refusal of the incompatible 114-position direct path",
-    "Cold Chromium v261 road, both doors, durable recovery and ordinary save sentinel",
-    "Five exact recent road witnesses retain both compatible endpoint grades",
-    "16 targeted PWA tests and 759 verified cache assets",
-    "Foundry strict, deep civilization analysis"
+    "Reproduced exact native market stage 709d62e6df06f1fe12b13815ebfdf0a80c2148e8e3f1ba3505b478472ea259ea",
+    "Closed v261 Chromium original houses, both market entrances, and all three receipts",
+    "node --check and git diff --check"
   ],
   "files": [
-    "src/civilization/village-road.mjs",
     "tools/civilization/audit-seed19-desert-town.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-market-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-market-browser.json"
   ],
   "recovery": [
-    "Run audit-seed19-desert-town.mjs with the pinned Builder checkout and --stage=PATH, then use tests/civ-closed-game-browser.mjs --desert-town=PATH",
-    "Closed release 20261204-civic-road-approach-rc1, stage cache 20261204-v261"
+    "Run audit-seed19-desert-town.mjs with pinned Builder, --market and --stage=PATH",
+    "Pass --desert-town=PATH to the closed game browser harness"
   ]
 }
