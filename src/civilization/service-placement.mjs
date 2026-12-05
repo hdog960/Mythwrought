@@ -7,6 +7,9 @@ import { openVillagePlacementStage, validVillagePlacementReceiptOutcome, village
   villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const commitStagedVillageCohort = options => commitStagedVillageBuilding('placement', options);
+export const resumeGeneratedVillageCohort = options => commitStagedVillageBuilding('placement', {
+  ...options, includePlacementIdentities: true, recoverPhysical: true,
+});
 export const commitStagedVillageRoad = options => commitStagedVillageBuilding('road', options);
 export const commitStagedVillageService = options => commitStagedVillageBuilding('service', options);
 export const commitStagedVillageExtension = options => commitStagedVillageBuilding('extension', options);
@@ -14,7 +17,7 @@ export const commitStagedVillageExtension = options => commitStagedVillageBuildi
 // The live save and strict gameplay receipt are separate storage owners. Keep
 // the placement witness until normal startup reconciles both under the lock.
 async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, resolveTransactionScope, record, predecessors,
-  includePlacementIdentities = false, ...options }) {
+  includePlacementIdentities = false, recoverPhysical = false, ...options }) {
   const { scope } = options;
   const { stage } = openVillagePlacementStage(record, scope);
   const stageKind = ['extension', 'service', 'road'].find(type => stage?.[type] !== undefined) ?? 'placement';
@@ -35,7 +38,13 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
       const current = owner.read();
       return current.state === 'staged' && current.record === record;
     }
-    const finalizedRetry = owner.read().state === 'empty';
+    const pending = owner.read();
+    const finalizedRetry = pending.state === 'empty';
+    if (!finalizedRetry && pending.record !== record) return { ok: false, state: 'unmatched-stage' };
+    if (!finalizedRetry && initialPlacement && recoverPhysical && pending.state !== 'staged') {
+      const repaired = owner.repair();
+      if (!repaired.ok) return repaired;
+    }
     if (!finalizedRetry && !matchesStage()) return { ok: false, state: 'unmatched-stage' };
     const receiptScope = resolveTransactionScope ? await resolveTransactionScope(scope) : transactionScope;
     if (receiptScope?.profileId !== scope.generator ||

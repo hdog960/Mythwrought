@@ -92,6 +92,8 @@ const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(roo
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
 assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
+const generatedRecovery = process.argv.includes('--generated-cohort-recovery');
+assert.ok(!generatedRecovery || placementIdentities, 'Generated recovery requires the exact surveyed cohort and typed receipt');
 const surveyedSunshale = process.argv.includes('--surveyed-sunshale');
 assert.ok(!surveyedSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The surveyed Sunshale shift requires the typed desert village receipt');
@@ -533,7 +535,8 @@ try {
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement,
     destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad, placementIdentities }) => {
     const load = path => import(scope + 'src/' + path);
-    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureRoad, commitCivFixtureService } =
+    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension,
+      commitCivFixtureRoad, commitCivFixtureService, resumeCivFixtureCohort } =
       await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
@@ -585,6 +588,20 @@ try {
       async commitPrimary(recordBytes, includePlacementIdentities = placementIdentities) {
         return commitCivFixtureCohort({ storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname },
           { record: recordBytes ?? record, includePlacementIdentities });
+      },
+      resumeGenerated(recordBytes = record) {
+        return resumeCivFixtureCohort({ storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname },
+          { record: recordBytes });
+      },
+      async tryGeneratedWithUnknownBytes() {
+        const original = worldStorage.getItem(key), unknown = 'other save bytes';
+        worldStorage.setItem(key, unknown);
+        try {
+          const result = await window.fixture.resumeGenerated();
+          return { result, preserved: worldStorage.getItem(key) === unknown && worldStorage.getItem(witnessKey) === record };
+        } finally {
+          worldStorage.setItem(key, original);
+        }
       },
       async commit() {
         const result = await window.fixture.commitPrimary();
@@ -1306,12 +1323,27 @@ try {
     const unstaged = await setup.evaluate(() => window.fixture.commitPrimary());
     assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
   }
-  const first = await openApp();
-  await expectHost(first, 'receipt-unverified');
-  assert.equal(await first.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
-  const repaired = await state();
-  assert.ok(repaired.witness && repaired.physicalRecovered);
-  const primaryReceipt = await setup.evaluate(() => window.fixture.commit());
+  let first, primaryReceipt;
+  if (generatedRecovery) {
+    const pending = await state();
+    assert.ok(pending.witness && !pending.physicalRecovered);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()), { ok: false, state: 'unmatched-stage' });
+    assert.deepEqual(await setup.evaluate(record => window.fixture.resumeGenerated(record), surveyedVillage.paved),
+      { ok: false, state: 'unmatched-stage' });
+    assert.deepEqual(await setup.evaluate(() => window.fixture.tryGeneratedWithUnknownBytes()),
+      { result: { ok: false, state: 'unknown-bytes' }, preserved: true });
+    const resumed = await setup.evaluate(() => window.fixture.resumeGenerated());
+    assert.ok(resumed.ok && !resumed.replayed, JSON.stringify(resumed));
+    assert.ok((await state()).physicalRecovered);
+    primaryReceipt = resumed.receipt;
+  } else {
+    first = await openApp();
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await first.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+    const repaired = await state();
+    assert.ok(repaired.witness && repaired.physicalRecovered);
+    primaryReceipt = await setup.evaluate(() => window.fixture.commit());
+  }
   assert.equal(primaryReceipt.revision, 1);
   let recordedPlacements;
   if (placementIdentities) {
@@ -1380,7 +1412,8 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    await first.reload({ waitUntil: 'domcontentloaded' });
+    if (first) await first.reload({ waitUntil: 'domcontentloaded' });
+    else first = await openApp();
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
   };
@@ -2645,6 +2678,8 @@ try {
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
+      ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
+        foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
         exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}), ...(redwash ? { redwash } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
