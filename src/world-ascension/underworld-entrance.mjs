@@ -4,6 +4,7 @@ import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs'
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
 import { planGeneratedMiddleStairs } from '../living-underworld/generated-middle-stair.mjs';
 import { planGeneratedDeepStair, planGeneratedLowestStair } from '../living-underworld/generated-deep-stair.mjs';
+import { planGeneratedLowestGallery } from '../living-underworld/generated-lowest-gallery.mjs';
 import { measureMiddleStairStaging } from '../living-underworld/middle-stair-staging.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -92,7 +93,7 @@ function composedEntranceSource(world, rawAt) {
 
 // Use at most one new staircase per profile. Its depth owner windows must
 // remain separate from any already generated entrance.
-export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeDeep = false, includeLowest = false } = {}) {
+export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeDeep = false, includeLowest = false, includeGallery = false } = {}) {
   const { seed } = world;
   const key = world.generationProfile.generator + ':' + seed;
   if (middleEntries.has(key)) return middleEntries.get(key);
@@ -120,7 +121,9 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeD
     const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
     const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, best.candidate, source, conflicts) : null;
     const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts) : null;
-    entrance = indexedEntrance(lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts, best.candidate.openings, lowest?.route[0]);
+    const gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
+    entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts,
+      best.candidate.openings, lowest?.route[0]);
     break;
   }
   middleEntries.set(key, entrance);

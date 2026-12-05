@@ -1918,7 +1918,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,
+          seed:relicWorld.seed,generation:relicWorld.base.generationProfile.generator,
+          readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,
             readPlant,readSeedPlot,readPosition,readGrowthTime,
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readSkyRoute:readPreparedSkyRoute,
             readArchivist:()=>readWorkplaceAction('archivist-lore'),

@@ -51,8 +51,9 @@ export const WORLD_ASCENSION_DEEP_STAIR_GENERATOR='mythwrought-world-ascension-v
 export const WORLD_ASCENSION_LOWEST_STAIR_GENERATOR='mythwrought-world-ascension-v41';
 export const WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR='mythwrought-world-ascension-v42';
 export const WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR='mythwrought-world-ascension-v43';
+export const WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR='mythwrought-world-ascension-v44';
 export const isAetherwildsGatewayGenerator=generator=>generator===WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+  generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR||generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||

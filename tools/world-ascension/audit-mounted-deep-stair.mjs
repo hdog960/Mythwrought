@@ -1,19 +1,39 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR as baseGenerator } from '../../src/environment-ground.mjs';
 import { planGeneratedMiddleStairs } from '../../src/living-underworld/generated-middle-stair.mjs';
 import { planGeneratedDeepStair, planGeneratedLowestStair } from '../../src/living-underworld/generated-deep-stair.mjs';
+import { planGeneratedLowestGallery } from '../../src/living-underworld/generated-lowest-gallery.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { baseBlock, BLOCK } from '../../src/voxel.mjs';
 
-const lowest = process.argv.includes('--lowest');
-const generator = lowest ? WORLD_ASCENSION_LOWEST_STAIR_GENERATOR : WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
-const priorGenerator = lowest ? WORLD_ASCENSION_DEEP_STAIR_GENERATOR : WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
+const galleryFlag = process.argv.indexOf('--gallery');
+const gallery = galleryFlag >= 0;
+const lowest = gallery || process.argv.includes('--lowest');
+const generator = gallery ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR :
+  lowest ? WORLD_ASCENSION_LOWEST_STAIR_GENERATOR : WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
+const priorGenerator = gallery ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
+  lowest ? WORLD_ASCENSION_DEEP_STAIR_GENERATOR : WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
+const originalGalleryHead = '42856f74008f1004566b5cfedff42bbefa7f6a06';
+let constructOriginalGallery;
+if (gallery) {
+  const root = process.argv[galleryFlag + 1];
+  assert.ok(root, 'Pass the pinned Living Underworld checkout after --gallery');
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  assert.equal(git('rev-parse', 'HEAD'), originalGalleryHead);
+  assert.equal(git('status', '--porcelain', '--untracked-files=no'), '');
+  ({ constructRetainedRoofGalleryCohort: constructOriginalGallery } = await import(pathToFileURL(
+    resolve(root, 'src/living-underworld/physical-gallery-construction.mjs'))));
+}
 const coordinates = key => key.split(',').map(Number);
 const { cases } = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-04/underworld-mounted-middle-stair-native.json', import.meta.url), 'utf8'));
@@ -49,6 +69,61 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
   assert.equal(deep.joinIndex, 0);
   const stair = lowest ? planGeneratedLowestStair(composed, rx, rz, deep, source, () => false) : deep;
   assert.ok(stair, `No supported lowest stair on seed ${seed}`);
+  if (gallery) {
+    const dock = stair.route[0];
+    const landing = [dock.x, dock.feet, dock.z];
+    assert.deepEqual(world.base.lowestUnderworldLanding, landing);
+    assert.deepEqual(prior.lowestUnderworldLanding, landing);
+    for (const key of stair.supports) assert.equal(world.get(...coordinates(key)), prior.get(...coordinates(key)));
+    for (const key of stair.cuts) assert.equal(world.get(...coordinates(key)), BLOCK.AIR);
+    const admitted = planGeneratedLowestGallery(composed, rx, rz, stair, source, () => false);
+    if (!admitted) {
+      assert.equal(seed, -743);
+      const station = [-116, -175, 360];
+      assert.notEqual(prior.get(...station), BLOCK.AIR);
+      assert.equal(world.get(...station), prior.get(...station));
+      assert.deepEqual(world.save(), prior.save());
+      results.push({ seed, region: [rx, rz], galleryMounted: false, landing, existingLowestRetained: true });
+      continue;
+    }
+    assert.equal(seed, 180);
+    let original;
+    const authored = constructOriginalGallery(seed, [{ rx, rz, index: 28 }], {
+      clearance: 'swept-body', inspectCandidate: value => { original = value; },
+    });
+    assert.ok(authored.completeCohort);
+    assert.deepEqual(admitted.galleryStations, original.routes[0].route);
+    for (const key of original.cuts) assert.equal(world.get(...coordinates(key)), BLOCK.AIR);
+    for (const key of original.support) assert.equal(world.get(...coordinates(key)), prior.get(...coordinates(key)));
+    for (const key of admitted.galleryCuts) {
+      const point = coordinates(key);
+      assert.notEqual(prior.get(...point), BLOCK.AIR);
+      assert.equal(world.get(...point), BLOCK.AIR);
+    }
+    const up = traverseRetainedDescent(world, admitted.route), down = traverseRetainedDescent(world, admitted.route.toReversed());
+    assert.equal(up.reached, admitted.route.length);
+    assert.equal(down.reached, admitted.route.length);
+    assert.deepEqual(world.save(), prior.save());
+    const { x, feet: y, z } = admitted.galleryStations[0];
+    assert.equal(y, -181);
+    const wall = [x, y + 1, z - 1], support = [x, y - 1, z];
+    const material = world.get(...wall), floorMaterial = world.get(...support);
+    assert.equal(material, BLOCK.DEEPSTONE);
+    assert.equal(floorMaterial, BLOCK.DEEPSTONE);
+    assert.equal(world.set(...wall, BLOCK.AIR), true);
+    const saved = world.save(), reopened = restoreFourRegionWorld(saved, profile);
+    assert.deepEqual(saved.edits, [[...wall, BLOCK.AIR]]);
+    assert.deepEqual(reopened.save(), saved);
+    assert.equal(reopened.get(...support), floorMaterial);
+    assert.equal(prior.get(...wall), material);
+    results.push({ seed, region: [rx, rz], galleryMounted: true, originalIndex: 28, landing,
+      bridge: admitted.bridge.toReversed().map(({ x, feet, z }) => [x, feet, z]).slice(1),
+      threshold: [x, y, z], originalGalleryStations: admitted.galleryStations.length,
+      originalCuts: original.cuts.size, newCuts: admitted.galleryCuts.size, jointCuts: admitted.cuts.size,
+      stations: admitted.route.length, residentFaces: admitted.residentFaces, stagingFaces: admitted.stagingFaces,
+      sourceReads: admitted.sourceReads, up, down, wall, material, support, floorMaterial, exactOfflineSavePayload: saved });
+    continue;
+  }
   const predecessor = lowest ? deep : middle;
   if (lowest) {
     for (const key of predecessor.supports) assert.equal(world.get(...coordinates(key)), prior.get(...coordinates(key)));
@@ -97,4 +172,4 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
     up, down, priorMiddleStations: middle.route.length, mining: { walkFrom: [from.x, from.feet, from.z],
       approach: [at.x, at.feet, at.z], wall, material, floor, floorMaterial }, exactOfflineSavePayload: saved });
 }
-console.log(JSON.stringify({ generator, priorGenerator, results }, null, 2));
+console.log(JSON.stringify({ generator, priorGenerator, ...(gallery ? { originalGalleryHead } : {}), results }, null, 2));
