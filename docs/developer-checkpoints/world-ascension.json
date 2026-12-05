@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1e20e086dd558c672a0abd96d71f6cb05acc76b7",
+  "head": "f5e884777c62246ea54a3086b6fe60c8a44925cc",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 and CIV16 cooperative native settlement route planning",
+  "phase": "CIV4 original desert oasis footbridge and durable native extension",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v307 yields in bounded groups of 256 searched cells and between forward and reverse native walks. Long searches check source authority before resuming terrain reads. Existing synchronous callers reuse the same route planner. The full seed-19 replay measures 151 in-search yields and 15 walk-boundary yields and reproduces the entire v299 town and road bundle byte for byte. All eleven routes, 1006 cobbles and native owner receipts are preserved.",
-  "blocker": "Native scheduler results still need physical iPhone performance and production acceptance.",
-  "remaining": "Continue natural settlement and infrastructure qualification, ordinary activation and physical device performance work.",
-  "next": "Check an authentic original water crossing for a supported pedestrian connection under the existing terrain and save owners. Keep natural water cells and existing settlement roads exact.",
+  "done": "v308 plans and writes a supported seven-block timber footbridge across the original seed-42 oasis. The native controller crosses the 16-position shore-to-cobble route in both directions after cold reopen. The existing placement lease writes an exact infrastructure extension and the native journal repairs the interrupted primary. All 49 original water sources, 432 paving states, other construction owner bytes and the stock fishing target remain exact. A reverted edit revokes the prepared bridge before it writes.",
+  "blocker": "The first bridge is qualified under the native development fixture. Ordinary generation and production release gates remain open.",
+  "remaining": "Verify fixture gameplay and durable canonical receipts through the stock controls. Continue ordinary activation, original regional coverage and physical device acceptance.",
+  "next": "Reopen the approved native footbridge as the next extension after the exact original village and road receipts. Walk the whole deck and back in the actual closed game, save and cold reopen the crossing and original water.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Four native route tests including shortest route, collision detour and revocation before further reads",
-    "Full seed-19 paved town audit with natural layout, batched search, native lease and retained approaches",
-    "cmp v307 and v299 full stage bundles, SHA256 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc",
-    "Sixteen focused offline and app update tests, 766 source-verified manifest assets"
+    "audit-oasis-bridge.mjs v294 natural desert stage with existing native surface and save owners",
+    "Exact interrupted bridge primary journal repair with unchanged Pack 2, manual and profile owners",
+    "Sixteen focused app update and atomic cache tests and 767 exact source assets"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "src/civilization/village-connection.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "tests/civ-village-connection.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v307-cooperative-town-routes.json"
+    "src/civilization/village-bridge.mjs",
+    "src/civilization/road-placement.mjs",
+    "tools/civilization/audit-oasis-bridge.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v308-oasis-bridge-native.json"
   ],
   "recovery": [
-    "v307 20261204-cooperative-settlement-roads-rc1",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and seed-19 east-residence input",
-    "Original combined stage 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc"
+    "v308 20261204-oasis-footbridge-rc1, seed 42 region [2,-1]",
+    "Bridge uses original water at Y7 and new timber at Y8, X1999 to X2005 on Z-525",
+    "Full bridge artifact sha256 b5d2e1b5c15bae0ee6ede04a44870ec106d04bf7e5ad9c279d894cad3ee8a531"
   ]
 }
