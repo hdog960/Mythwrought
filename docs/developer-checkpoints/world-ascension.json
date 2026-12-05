@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "52a41297259314da49668dcf6b2dcc3dabaf75e4",
+  "head": "020c94c1628b6f7571b681ef4f25ed25a3a9dbc1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV first native 20-building city and merged streets",
+  "phase": "CIV closed-game 20-building desert city and exact street recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The authentic v45 desert city on seed 42 in region [-9,-10] met the inherited 20-building minimum. Six large and 14 medium original sources reopened with 13,881 authored standing positions. The 19 native street routes walk both directions on 1,884 cobbles. The largest building upper section is 76,464 bytes and terrain used 138,504 edits before paving. The original catalog selections remain provisional. Added a revision-checked natural bearing observation port and independently replayed the same 20 original plots and exact native construction hash from the discovered siting record.",
-  "blocker": "The native class-size city passes. Stock browser replay is active. Duneclasp remains a separately verified fortified city district. Production admission, broader biome coverage, physical iPhone qualification and creator release approval are still open.",
-  "remaining": "Finish the running Chromium closed-game 20-building city save and typed road proof. Complete any gate and institution roles the cohort still needs, then apply the same city qualification to the remaining biomes and ordinary generation.",
-  "next": "Close the stock 20-building city entrance, street and exact cold receipt replay. Continue institution breadth and the inherited city coverage rather than repeating existing native geometry checks.",
+  "done": "Chromium mounted all 20 authenticated native city placements in seed 42, recovered and verified the full 1,884-cobble road record, entered the original tavern with stock controls and took a stock street step. Save and cold reopen kept the exact native terrain and construction and both typed receipts. The candidate reaches the original 20-building minimum in an isolated city and retains every original seed identity and ordinary save slot.",
+  "blocker": "One class-size desert city and a separate eight-building fortified district have closed-game evidence. Full production approval, ordinary generation and multi-biome qualification remain open.",
+  "remaining": "Finish the independent ordered exact layout reproduction and continue the original city-only institutions. The ordinary production catalog and the remaining biome, mobile and physical iPhone gates are still open.",
+  "next": "Authenticate the original desert Schoolhouse source, its symbolic physical dependencies and native terrain before adding the educational institution to the connected 20-building city.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "20 original native buildings and 13,881 authored standing positions",
-    "19 bidirectional paved routes and 1,884 retained native cobbles",
-    "Independent 20-pose replay preserved every exact source pose and native geometry digest",
-    "11 deterministic roster and atomic cache cases",
-    "769 source-verified cache assets",
+    "Chromium closed-game exact 20 typed placements and 1,884 real cobbles",
+    "Stock tavern entry and city street step",
+    "Stock Save and cold exact owner bytes and two receipt replays",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "tools/civilization/audit-natural-desert-city.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-twenty-building-city-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-twenty-city-poses.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-twenty-building-city-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Run node tools/civilization/audit-natural-desert-city.mjs BUILDER 42,-9,-10 --poses=ARCHIVED_POSES --stage=PATH",
-    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=PATH --placement-identities",
+    "Regenerate the exact city's stage with the terrain-discovered poses archived at checkpoint 514",
+    "Browser node tests/civ-closed-game-browser.mjs --surveyed-settlement=PATH --placement-identities",
     "Candidate release 20261204-desert-city-survey-rc1"
   ]
 }
