@@ -11,9 +11,10 @@ import { replayVillageExtension } from './village-plot-replay.mjs';
 
 const [builder, bundle, ...flags] = process.argv.slice(2);
 const flag = name => flags.find(value => value.startsWith(name + '='))?.slice(name.length + 1);
-const stagePath = flag('--stage'), bathsPath = flag('--after-bathhouse'), barnPath = flag('--after-barn');
-assert.ok(builder && bundle && flags.length === [stagePath, bathsPath, barnPath].filter(Boolean).length && (!barnPath || bathsPath),
-  'Pass pinned Builder and the exact Snow road bundle with optional --stage=PATH, --after-bathhouse=PATH and --after-barn=PATH');
+const stagePath = flag('--stage'), bathsPath = flag('--after-bathhouse'), barnPath = flag('--after-barn'), stablePath = flag('--after-stable');
+assert.ok(builder && bundle && flags.length === [stagePath, bathsPath, barnPath, stablePath].filter(Boolean).length &&
+  (!barnPath || bathsPath) && (!stablePath || barnPath),
+  'Pass pinned Builder and the Snow road bundle with optional --stage=PATH, --after-bathhouse=PATH, --after-barn=PATH and --after-stable=PATH');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -27,6 +28,7 @@ const [{ inherited, builderHead }, { createHearthFixtureContract }, { planBuildi
   Promise.all([
     { path: bathsPath, name: 'v315-snow-bathhouse-native.json' },
     { path: barnPath, name: 'v315-snow-farm-barn-native.json' },
+    { path: stablePath, name: 'v315-snow-stable-native.json' },
   ].filter(row => row.path).map(async ({ path, name }) => {
     const [bundle, proof] = await Promise.all([parse(path), parse(new URL(name, evidence))]);
     return { bundle, proof };
@@ -52,6 +54,8 @@ const { id, extensionId, origin, junction, length } = [
     junction: [-1836, 9, 457], length: 115 },
   { id: 'r1:stable:snow:small:004', extensionId: 'snow-stable', origin: [-1841, 10, 621],
     junction: [-1822, 7, 519], length: 124 },
+  { id: 'r1:greenhouse:snow:small:001', extensionId: 'snow-greenhouse', origin: [-1837, 10, 653],
+    junction: [-1832, 8, 616], length: 49 },
 ][previous.length];
 const { sourceVersion } = inherited.get(id);
 const { blueprint } = await inherited.inspectPlacementSource(id, sourceVersion);
