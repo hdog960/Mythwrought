@@ -208,6 +208,7 @@ assert.ok(!westernSnowStreetsPath || signedSnowBarn, 'The western Snow streets r
 const westernSnowStreets = westernSnowStreetsPath ? JSON.parse(await readFile(westernSnowStreetsPath, 'utf8')) : null;
 const westernSnowStreetProof = westernSnowStreets ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-western-streets-native.json'), 'utf8')) : null;
+const signedSnowOwnerEdits = process.argv.includes('--signed-snow-owner-edits');
 const signedSnowLibrarian = process.argv.includes('--signed-snow-librarian');
 assert.ok(!signedSnowLibrarian || signedSnowLibrary && !signedSnowBarn,
   'The targeted librarian replay uses the signed Library stage as its last placement.');
@@ -264,6 +265,8 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
+assert.ok(!signedSnowOwnerEdits || westernSnowStreets && placementIdentities,
+  'Signed Snow owner edits require the full typed western district.');
 const schoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
 assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
   'The original Schoolhouse requires the typed seed 42 city');
@@ -746,7 +749,7 @@ try {
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
       redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse ||
-      snowFocused || athenaeumLibrarian || signedSnowLibrarian || signedSnowInnkeeper || avalancheHospital ?
+      snowFocused || athenaeumLibrarian || signedSnowLibrarian || signedSnowInnkeeper || signedSnowOwnerEdits || avalancheHospital ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -2703,6 +2706,32 @@ try {
       exactColdPlayerEdit: true, exactColdSettlementReceipts: true } };
   }
 
+  async function mineSignedSnowOwners(page) {
+    const table = [5314, 11, 4334], tableStance = [5313, 11, 4335];
+    const { from: streetStance, to: [x, feet, z] } = westernSnowStreetProof.streets[0].sample;
+    const cobble = [x, feet - 1, z];
+    const sameCell = (left, right) => right.every((value, axis) => left[axis] === value);
+    const read = () => setup.evaluate(() => window.fixture.readNativeSave());
+    const before = await read();
+    const furnishing = JSON.parse(before.manual14[0]), pack2 = JSON.parse(before.pack2[0]);
+    assert.equal(furnishing.entries.find(({ at }) => sameCell(at, table))?.numericId, 172);
+    assert.equal(pack2.cells.find(cell => sameCell(cell, cobble))?.[3], 71);
+    await mineNativeBlock(page, tableStance, table);
+    await mineNativeBlock(page, streetStance, cobble);
+    await saveThroughMenu(page);
+    const changed = await read();
+    assert.deepEqual(JSON.parse(changed.manual14[0]),
+      { ...furnishing, entries: furnishing.entries.filter(({ at }) => !sameCell(at, table)) });
+    assert.equal(changed.manual14[1], before.manual14[0]);
+    assert.deepEqual(JSON.parse(changed.pack2[0]),
+      { ...pack2, cells: pack2.cells.filter(cell => !sameCell(cell, cobble)) });
+    assert.deepEqual(JSON.parse(changed.base[0]), JSON.parse(before.base[0]));
+    for (const owner of ['profile', 'pack5', 'pack3']) assert.deepEqual(changed[owner], before[owner]);
+    const remainingCobble = pack2.cells.filter(cell => cell[3] === 71 && !sameCell(cell, cobble)).map(cell => cell.slice(0, 3));
+    assert.equal(remainingCobble.length, 671);
+    return { changed, table, cobble, remainingCobble };
+  }
+
   async function verifySurveyedDestruction(page, placementReceipt, roadReceipt) {
     const wall = [2810, 14, 3467], wallKey = wall.join(',');
     const { from: roadStance, to: [x, feet, z] } = surveyedEvidence.materialized.paved.sample;
@@ -3506,13 +3535,13 @@ try {
     const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
     const finalSnowRecord = signedSnowStages.at(-1)?.record;
     const snowSave = finalSnowRecord && openVillagePlacementStage(finalSnowRecord, identity).stage.staged;
-    const expectedSave = snowSave ? createHash('sha256').update(JSON.stringify(snowSave)).digest('hex') :
+    let expectedSave = snowSave ? createHash('sha256').update(JSON.stringify(snowSave)).digest('hex') :
       schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
     assert.equal(await hashSave(), expectedSave);
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const entrances = focusedSnowBuilding ? [focusedSnowBuilding.stockEntrance] :
+    const entrances = signedSnowOwnerEdits ? [] : focusedSnowBuilding ? [focusedSnowBuilding.stockEntrance] :
       [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
@@ -3568,7 +3597,7 @@ try {
       window.__mythwroughtTest.block(...at) === id), signedSnowLibraryEvidence.materials.fixtures));
     const step = focusedSnowBuilding ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
       surveyedSnowInstitutions ? 45000 : 20000);
-    const streetChecks = focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
+    const streetChecks = signedSnowOwnerEdits ? [] : focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
     const branchSteps = [];
     for (const { extension, count, sample } of streetChecks) {
       const at = ([x, feet, z]) => [x, feet - 1, z];
@@ -3580,7 +3609,7 @@ try {
     assert.equal(stage.road.length, surveyedEvidence.native.paved.pavingCells);
     assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
       stage.road.map(({ at }) => at)));
-    let reopened, wardProof, workplaceProof;
+    let reopened, wardProof, workplaceProof, ownerEdits;
     if (northernWard && !signedSnowStreetProof) {
       const readWard = async page => {
         await page.evaluate(({ at, healer }) => {
@@ -3620,12 +3649,22 @@ try {
       assert.equal(shift.saved.registrationRevision, 1);
       workplaceProof = { serving, saved: shift.saved, restored: shift.restored };
     } else {
-      await saveThroughMenu(active);
+      if (signedSnowOwnerEdits) {
+        ownerEdits = await mineSignedSnowOwners(active);
+        expectedSave = createHash('sha256').update(JSON.stringify(ownerEdits.changed)).digest('hex');
+      } else await saveThroughMenu(active);
       await active.close();
       reopened = await openApp();
       await expectHost(reopened, 'active');
     }
     assert.equal(await hashSave(), expectedSave);
+    if (ownerEdits) {
+      const { table, cobble, remainingCobble } = ownerEdits;
+      assert.ok(await reopened.evaluate(({ table, cobble, remainingCobble }) => {
+        const { block } = window.__mythwroughtTest;
+        return block(...table) === 0 && block(...cobble) === 0 && remainingCobble.every(at => block(...at) === 71);
+      }, { table, cobble, remainingCobble }));
+    }
     const cold = await state();
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
@@ -3641,6 +3680,7 @@ try {
     if (schoolhouse) assert.deepEqual(await commitSchoolhouse(), { ok: true, replayed: true, receipt: schoolhouseReceipt });
     for (const [index, receipt] of signedSnowReceipts.entries())
       assert.deepEqual(await signedSnowRetries[index](), { ok: true, replayed: true, receipt });
+    if (ownerEdits) assert.equal(await hashSave(), expectedSave);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       placements: signedSnowPlots.length + Number(Boolean(schoolhouse)),
@@ -3651,11 +3691,13 @@ try {
           ward: wardProof, ...(workplaceProof ? { [signedSnowLibrarian ? 'librarian' : 'innkeeper']: workplaceProof } : {}),
           ...(signedSnowReceipts.length ? { extensionReceiptRevisions: signedSnowReceipts.map(({ revision }) => revision) } : {}),
           ...(branchSteps.length ? { branchSteps } : {}),
-          ...(signedSnowBarn ? { openBarnPortalCrossed: true } :
+          ...(signedSnowOwnerEdits ? {} : signedSnowBarn ? { openBarnPortalCrossed: true } :
             signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :
           { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
+      ...(ownerEdits ? { stockPlayerEdits: { table: ownerEdits.table, cobble: ownerEdits.cobble,
+        remainingCobble: ownerEdits.remainingCobble.length, nativeSaveSha256: expectedSave } } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, roadReceiptRevision: surveyedRoadReceipt.revision }, null, 2));
   } else if (duneclaspTrade) {
     const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');

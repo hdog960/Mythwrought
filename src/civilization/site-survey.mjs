@@ -1,5 +1,6 @@
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { findVillageOasisWalk, surveyVillageOases } from './settlement-oasis-access.mjs';
 import { discoverSettlementSite } from './site-discovery.mjs';
 
 const maxSide = 25;
@@ -37,6 +38,23 @@ export function openSettlementSiteSurvey(getWorld, bounds) {
       const surveyed = end - nextIndex;
       nextIndex = end;
       return { ok: true, sites, surveyed, remaining: total - end };
+    },
+    readOasisAccess(regionX, regionZ) {
+      if (!Number.isSafeInteger(regionX) || regionX < minX || regionX > maxX ||
+          !Number.isSafeInteger(regionZ) || regionZ < minZ || regionZ > maxZ) throw new RangeError('Settlement site outside survey bounds');
+      if (!isCurrent()) return { ok: false, reason: 'stale-source' };
+      const site = discoverSettlementSite(world, regionX, regionZ);
+      if (!isCurrent()) return { ok: false, reason: 'stale-source' };
+      if (site?.biome !== 'desert' || typeof world.getPack2State !== 'function' || typeof world.base?._oasisNear !== 'function')
+        return { ok: false, reason: 'oasis-site-unavailable' };
+      const { oases } = surveyVillageOases(world, site.center);
+      for (const oasis of oases) {
+        const walk = findVillageOasisWalk(world, site, site.center, oasis, () => false, { isCurrent });
+        if (!isCurrent()) return { ok: false, reason: 'stale-source' };
+        if (walk) return { ok: true, site: site.id, oasis: { center: oasis.center, sourceCells: oasis.water.length,
+          shore: walk.route.at(-1), ...walk } };
+      }
+      return isCurrent() ? { ok: true, site: site.id, oasis: null } : { ok: false, reason: 'stale-source' };
     },
   });
 }
