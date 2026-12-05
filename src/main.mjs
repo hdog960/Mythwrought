@@ -1265,17 +1265,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       firstDescent?.dispose();firstDescent=null;
       questWorld=next;lastDescentAttempt=-Infinity;
       if(!next)return;
-      const isCurrent=()=>world===next&&questWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
+      const isCurrent=()=>world===next&&questWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
       void Promise.all([import('./age-of-integration/first-descent-fixture.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([quest,journal])=>{
         const owner=await quest.openFirstDescent({
-          indexedDB:databaseFactory,world:next,readPlayer:()=>!document.hidden&&help.hidden?player:null,
+          indexedDB:databaseFactory,world:next,readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
           readRevision:createMobSourceRevision(next),resident:([x,y,z])=>
             chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
           isCurrent,
         });
         if(!isCurrent()){owner.dispose();return;}
-        firstDescentLocation=quest.firstDescentLocation;
+        firstDescentLocation=position=>quest.firstDescentLocation(position)??quest.caveSurveyorLocation(position);
         firstDescent=journal.mountFirstDescentJournal({root:status.parentElement,owner,
           pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,notify:message});
       }).catch(()=>{

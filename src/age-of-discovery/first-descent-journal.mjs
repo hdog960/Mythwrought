@@ -110,8 +110,8 @@ export function mountFirstDescentJournal({ owner, notify, ...options }) {
     questId: 'discovery:quest:cave-surveyor', questName: 'Cave Surveyor', trackingHint: 'Find three distinct natural caves.' });
   return {
     advance() {
-      void owner.recordPassage().then(accepted => {
-        if (accepted) notify('First Descent objective recorded');
+      void owner.recordPassage().then(message => {
+        if (message) notify(message);
       }).catch(() => {});
     },
     close: journal.close,
