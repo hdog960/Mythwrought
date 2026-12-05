@@ -17,9 +17,9 @@ const covenantName = divinity.religions.find(religion => religion.id === covenan
 const mappingRevision = 'fixture:willowchoir:1';
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
-export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, readCourtVisit = () => null, verifyLease }) {
+export async function openPrivateTempleDiscovery({ indexedDB, scope, placement = privateWillowchoirPlacement,
+  readVisit, readCourtVisit = () => null, verifyLease }) {
   const identity = Object.freeze({ ...scope, actorId });
-  const placement = privateWillowchoirPlacement;
   const current = () => verifyLease() === true;
   const readContext = () => ({ ...identity, mode: 'survival', active: current(), writable: true });
   const visit = () => {
@@ -64,7 +64,7 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
     willowchoir: { known: false, revision: 0 }, divinityPending: null });
   const affiliation = createPrivateTempleAffiliation({ scope: identity, current, visit, covenant, religionScope,
     validateState, discoveryClaim: claim });
-  const court = createPrivateTempleLandmark({ actorId, current, readCourtVisit, covenant, religionScope });
+  const court = createPrivateTempleLandmark({ actorId, current, readCourtVisit, covenant, religionScope, temple: placement });
   const host = { scope, readContext, canInitialize: current, initialState, validateState,
     plan(request, raw) {
       if (affiliation.handles(request.source)) return affiliation.plan(request, raw);

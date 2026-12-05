@@ -13,7 +13,7 @@ import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from '
 import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
-import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateWillowchoirPlacement } from './willowchoir-altar.mjs';
+import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateTemperateCityPlacementFor } from './willowchoir-altar.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 
@@ -118,21 +118,22 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         }
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
-      const temple = privateWillowchoirPlacement;
-      if (slot === temple.scope.seed && generator === temple.scope.generator) {
+      const city = privateTemperateCityPlacementFor(slot, generator);
+      if (city) {
+        const { hillwood, street, temple } = city;
         const { hillwoodReceipt, openHillwoodScholar } = await import('./hillwood-scholar.mjs');
-        const homeReceipt = await readCommittedReceipt(databaseFactory, slot, generator, hillwoodReceipt);
+        const homeReceipt = await readCommittedReceipt(databaseFactory, slot, generator, hillwoodReceipt(hillwood));
         let scholar = null;
         if (homeReceipt?.ok && homeReceipt.replayed && saves.isCurrent()) {
           scholar = await openHillwoodScholar({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: homeReceipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+            placementReceipt: homeReceipt.receipt, isCurrent: saves.isCurrent }, hillwood).catch(() => null);
           if (scholar) citizens.push(scholar);
         }
         const { cityStreetReceipt, openCityStreetGuard } = await import('./city-street-guard.mjs');
-        const roadReceipt = await readCommittedReceipt(databaseFactory, slot, generator, cityStreetReceipt);
+        const roadReceipt = await readCommittedReceipt(databaseFactory, slot, generator, cityStreetReceipt(street));
         if (roadReceipt?.ok && roadReceipt.replayed && saves.isCurrent()) {
           const guard = await openCityStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: roadReceipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+            placementReceipt: roadReceipt.receipt, isCurrent: saves.isCurrent }, street).catch(() => null);
           if (guard) citizens.push(guard);
         }
         const evidence = villagePlacementReceiptReference(temple.scope, temple.digest, 'extension', temple.extension);
@@ -140,21 +141,21 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           const { openWillowchoirCitizen } = await import('./willowchoir-citizen.mjs');
           const citizen = await openWillowchoirCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, temple).catch(() => null);
           if (citizen) citizens.push(citizen);
-          connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent });
-          connectWillowchoirCourt = (getWorld, readPlayer) => openPrivateWillowchoirCourt({ getWorld, readPlayer, verifyLease: saves.isCurrent });
+          connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent }, temple);
+          connectWillowchoirCourt = (getWorld, readPlayer) => openPrivateWillowchoirCourt({ getWorld, readPlayer, verifyLease: saves.isCurrent }, temple);
           connectTempleDiscovery = async (readVisit, readCourtVisit) => {
             const { openPrivateTempleDiscovery } = await import('../age-of-integration/private-temple-discovery.mjs');
             return openPrivateTempleDiscovery({ indexedDB: databaseFactory, scope: {
               ...scope, generation: 'civ-host-fixture-temple-divinity',
-            }, readVisit, readCourtVisit, verifyLease: saves.isCurrent });
+            }, placement: temple, readVisit, readCourtVisit, verifyLease: saves.isCurrent });
           };
           if (scholar && roadReceipt?.ok && roadReceipt.replayed) connectWillowchoirQuest = async (readScholar, readVisit) => {
             const { openWillowchoirQuest } = await import('../age-of-integration/private-willowchoir-quest.mjs');
             return openWillowchoirQuest({ indexedDB: databaseFactory, scope: {
               ...scope, generation: 'civ-host-fixture-willowchoir-quest',
-            }, scholar, readScholar, readVisit, isCurrent: saves.isCurrent });
+            }, placement: temple, scholar, readScholar, readVisit, isCurrent: saves.isCurrent });
           };
         }
       }

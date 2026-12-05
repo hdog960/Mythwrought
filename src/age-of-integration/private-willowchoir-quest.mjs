@@ -19,25 +19,24 @@ const completeClaim = definition.id + ':complete';
 const sources = Object.freeze({ accept: 'adventure:quest:accept', visit: 'adventure:willowchoir:inscription',
   complete: 'adventure:quest:complete' });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-const placement = privateWillowchoirPlacement;
-
-function validTempleVisit(value) {
+function validTempleVisit(value, placement) {
   return value?.canonicalId === placement.canonicalId && value.sourceVersion === placement.sourceVersion &&
     value.placementDigest === placement.digest && same(value.point, placement.point);
 }
-function validTempleReceipt(receipt) {
+function validTempleReceipt(receipt, placement) {
   const q = receipt?.request;
   if (!q || q.source !== 'divinity-discovery' || q.actorId !== actorId || q.attemptId !== templeClaim ||
       receipt.claim !== templeClaim || !Number.isSafeInteger(receipt.revision) || receipt.revision !== q.expectedRevision + 1) return false;
   try {
     const visit = JSON.parse(q.evidence);
-    return validTempleVisit(visit) && q.sourceRevision === 'terrain:' + visit.sourceRevision &&
+    return validTempleVisit(visit, placement) && q.sourceRevision === 'terrain:' + visit.sourceRevision &&
       JSON.parse(receipt.outcome).locationId === placement.canonicalId;
   }
   catch { return false; }
 }
 
-export async function openWillowchoirQuest({ indexedDB, scope, scholar, readScholar, readVisit, isCurrent }) {
+export async function openWillowchoirQuest({ indexedDB, scope, placement = privateWillowchoirPlacement,
+  scholar, readScholar, readVisit, isCurrent }) {
   const actorScope = { ...scope, actorId };
   let projected, revision, busy = false, observedTemple = null;
   function trustedScholar(value) {
@@ -65,7 +64,7 @@ export async function openWillowchoirQuest({ indexedDB, scope, scholar, readScho
   }
   function readCurrentVisit() {
     const value = isCurrent() ? readVisit() : null;
-    return validTempleVisit(value) ? value : null;
+    return validTempleVisit(value, placement) ? value : null;
   }
   function validate(raw) {
     if (raw === birth) return true;
@@ -74,7 +73,7 @@ export async function openWillowchoirQuest({ indexedDB, scope, scholar, readScho
         acceptedFrom !== scholar.id) return false;
     if (run.status === 'active') return run.lastRevision === 1 && !observed && !completion;
     if (run.lastRevision !== 2 || !same(run.seen, [templeClaim]) ||
-        !validTempleReceipt(observed?.templeReceipt) || !validTempleVisit(observed?.visit)) return false;
+        !validTempleReceipt(observed?.templeReceipt, placement) || !validTempleVisit(observed?.visit, placement)) return false;
     return run.status === 'ready' ? !completion : run.status === 'completed' && run.completionClaim === completeClaim &&
       same(completion, { claim: completeClaim, receiptRevision: 3 });
   }
@@ -141,7 +140,7 @@ export async function openWillowchoirQuest({ indexedDB, scope, scholar, readScho
       finally { busy = false; }
     },
     async recordVisit(receipt, recoverTemple) {
-      if (busy || projected.run?.status !== 'active' || !validTempleReceipt(receipt) || !readCurrentVisit()) return false;
+      if (busy || projected.run?.status !== 'active' || !validTempleReceipt(receipt, placement) || !readCurrentVisit()) return false;
       busy = true;
       try {
         const proof = await recoverTemple(receipt.request), visit = readCurrentVisit();

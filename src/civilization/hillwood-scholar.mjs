@@ -1,10 +1,7 @@
-import { privateWillowchoirPlacement } from './willowchoir-altar.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
-const placement = Object.freeze({ scope: privateWillowchoirPlacement.scope,
-  digest: 'deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6' });
-export const hillwoodReceipt = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', 'city-hillwood');
+export const hillwoodReceipt = ({ scope, digest }) => villagePlacementReceiptReference(scope, digest, 'extension', 'city-hillwood');
 const home = Object.freeze([-1978.5, 9, -1078.37]);
 // The sleeping and study doors are open along their original leaf edges.
 // Approach them from the clear side of each leaf and turn inside the spine.
@@ -23,9 +20,9 @@ const shifts = [
   ],
 ].map(path => Object.freeze(path.map(point => Object.freeze(point))));
 
-export async function openHillwoodScholar(ports) {
+export async function openHillwoodScholar(ports, placement) {
   const study = shifts[0].at(-1);
-  const scholar = await openWorkplaceCitizen({ ...ports, placement, reference: hillwoodReceipt, shifts,
+  const scholar = await openWorkplaceCitizen({ ...ports, placement, reference: hillwoodReceipt(placement), shifts,
     displayName: 'Hillwood Scholar', appearance: 'aw:canopy-healer', biome: 'meadow', workplace: 'hillwood',
     registryGeneration: 'civ-host-fixture-hillwood-scholar',
     assignment: { id: 'citizen:hillwood:2026:scholar', occupation: 'resident-scholar', home,

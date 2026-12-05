@@ -1,5 +1,5 @@
 import { religionSettlement } from '../age-of-divinity/settlement.mjs';
-import { privateWillowchoirCourt as court, privateWillowchoirPlacement as temple } from '../civilization/willowchoir-altar.mjs';
+import { privateWillowchoirCourt as court } from '../civilization/willowchoir-altar.mjs';
 
 const discoverySource = 'civ:landmark-discovery';
 const activitySource = 'divinity:landmark-activity';
@@ -12,7 +12,7 @@ export function validPrivateCourtProgress(mark, covenant) {
     (mark.covenant === null && mark.joinEpoch === 0 || mark.covenant === covenant && positive(mark.joinEpoch));
 }
 
-export function createPrivateTempleLandmark({ actorId, current, readCourtVisit, covenant, religionScope }) {
+export function createPrivateTempleLandmark({ actorId, current, readCourtVisit, covenant, religionScope, temple }) {
   let owner, observedSnapshot, busy = false;
   const handles = source => [discoverySource, activitySource].includes(source);
   const request = (source, attemptId, expectedRevision, sourceRevision, evidence) =>

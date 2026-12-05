@@ -44,8 +44,6 @@ const templeAffiliation = process.argv.includes('--temple-affiliation');
 assert.ok(!templeAffiliation || templeTouch, 'Affiliation requires the touch-enabled altar scene');
 const templeDevotion = process.argv.includes('--temple-devotion');
 assert.ok(!templeDevotion || templeAffiliation, 'Devotion requires an active temple affiliation');
-assert.ok(!alphaCity || !(hillwoodScholar || cityGuard || templeDiscovery || willowchoirQuest),
-  'The v43 city fixture currently qualifies placement and access only');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -2103,13 +2101,18 @@ try {
           game.teleportCave(-1975, 9, -1072, { offsetX: .63 });
           game.aimAtStagedPoint(-1974.5, 9.9744, -1070.5);
         });
-        await action(page).waitFor({ timeout: 105000 });
-        const source = await page.evaluate(() => window.__mythwroughtTest.hillwoodScholar());
+        const source = await page.waitForFunction(label => {
+          const scholar = window.__mythwroughtTest.hillwoodScholar();
+          const button = [...document.querySelectorAll('.world-context-actions button')].find(node => node.textContent === label);
+          return scholar?.intent === 'study' && scholar.actor?.grounded &&
+            button && !button.disabled && !button.closest('[hidden]') ? scholar : null;
+        }, action === ask ? 'Ask Hillwood Scholar about Willowchoir' : 'Report to Hillwood Scholar',
+        { timeout: 105000 }).then(handle => handle.jsonValue());
         assert.equal(source.id, 'citizen:hillwood:2026:scholar');
         assert.equal(source.intent, 'study');
         assert.equal(source.registrationRevision, 1);
         assert.equal(source.placementRevision, 2);
-        await action(page).tap();
+        await action(page).tap({ timeout: 105000 });
         return source;
       }
       assert.equal(await ask(reopened).isVisible(), false);
@@ -2130,6 +2133,7 @@ try {
       await journal(reopened).getByRole('button', { name: 'Close' }).tap();
       const visit = await walkToAltar(reopened);
       assert.deepEqual(visit.point, point);
+      assert.equal(visit.placementDigest, cityServiceEvidence.replay.stage.sha256);
       await reopened.getByRole('button', { name: 'Read inscription', exact: true }).tap();
       await reopened.waitForFunction(() => document.querySelector('#status').textContent ===
         'Inscription recorded · report to the Hillwood Scholar');

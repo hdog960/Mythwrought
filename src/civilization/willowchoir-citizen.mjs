@@ -1,4 +1,3 @@
-import { privateWillowchoirPlacement as placement } from './willowchoir-altar.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -19,7 +18,7 @@ const shifts = [
   ],
 ].map(path => Object.freeze(path.map(point => Object.freeze(point))));
 
-export function openWillowchoirCitizen(ports) {
+export function openWillowchoirCitizen(ports, placement) {
   const reference = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', placement.extension);
   return openWorkplaceCitizen({ ...ports, placement, reference, shifts, displayName: 'Willowchoir Attendant',
     appearance: 'aw:root-archivist', biome: 'meadow', workplace: 'willowchoir',
