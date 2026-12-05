@@ -70,6 +70,9 @@ const generatedResidences = process.argv.includes('--generated-residences');
 const supportedResidences = Boolean(temperateJewelerArg) || process.argv.includes('--supported-residences');
 const retainServicePlacement = Boolean(temperateJewelerArg) || process.argv.includes('--service-placement-outcome');
 const networkRoadRecord = naturalTown?.roadNetwork;
+const civicRoadMine = process.argv.includes('--civic-road-mine');
+const civicRoadReceipt = civicRoadMine || process.argv.includes('--civic-road-receipt');
+assert.ok(!civicRoadReceipt || temperateJewelerArg && networkRoadRecord, 'Road receipt evidence uses the signed temperate town network');
 assert.ok(!generatedResidences || naturalTown,
   'Generated town layout requires the seed-19 residence and road witness');
 assert.ok(!supportedResidences || (naturalTown && !naturalTown.secondService && !generatedResidences),
@@ -437,9 +440,9 @@ try {
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
-    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement, destinationSeed }) => {
+    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement, destinationSeed, civicRoadReceipt }) => {
     const load = path => import(scope + 'src/' + path);
-    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureService } =
+    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension, commitCivFixtureRoad, commitCivFixtureService } =
       await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
@@ -549,7 +552,7 @@ try {
         const bytes = new TextEncoder().encode(prepared.record);
         const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
           .map(byte => byte.toString(16).padStart(2, '0')).join('');
-        window.road = { staged: stage.staged, digest, cell: stage.road[0].at, count: stage.road.length, history };
+        window.road = { record: prepared.record, staged: stage.staged, digest, cell: stage.road[0].at, count: stage.road.length, history };
         return { digest, cell: window.road.cell, count: window.road.count };
       },
       roadRecovered() {
@@ -558,27 +561,36 @@ try {
       async commitRoad() {
         const { villagePlacementReceiptReference } = await load('civilization/placement-stage.mjs');
         const scope = civFixtureReceiptScope(seed, generator), evidence = villagePlacementReceiptReference(identity, window.road.digest, 'road');
-        const { history } = window.road, claim = site + ':road';
+        const { history, record } = window.road, claim = site + ':road';
         const request = { ...history[0], source: 'civ:road', attemptId: claim, expectedRevision: history.length, evidence };
-        return withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
-          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
-          const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
-            readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
-            canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }),
-            plan: (candidate, state) => candidate.evidence === evidence && owner.read().state === 'staged' && window.fixture.roadRecovered()
-              ? { claim, state, outcome: evidence } : null,
-          });
-          try {
-            const original = await Promise.all(history.map(entry => tx.recover(entry)));
-            if (original.some(entry => !entry.ok || !entry.replayed)) throw Error('Prior placement receipts unavailable');
-            const result = await tx.commit(request);
-            const after = await Promise.all(history.map(entry => tx.recover(entry)));
-            if (!result.ok || JSON.stringify(after) !== JSON.stringify(original) || !(await tx.recover(request)).ok)
-              throw Error('Road and prior placement receipts did not recover exactly');
-            window.road.request = request;
-            return result.receipt.revision;
-          } finally { tx.close(); }
-        });
+        const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
+        const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+          readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }), plan: () => null });
+        try {
+          const original = await Promise.all(history.map(entry => tx.recover(entry)));
+          if (original.some(entry => !entry.ok || !entry.replayed)) throw Error('Prior placement receipts unavailable');
+          if (civicRoadReceipt) {
+            const missing = await commitCivFixtureRoad(host, { record, predecessors: [] });
+            if (missing.ok || missing.state !== 'missing-predecessor') throw Error('Road receipt accepted without primary history');
+          }
+          const result = await commitCivFixtureRoad(host, { record, predecessors: history });
+          const after = await Promise.all(history.map(entry => tx.recover(entry)));
+          if (!result.ok || result.replayed || result.receipt.outcome !== evidence ||
+              JSON.stringify(after) !== JSON.stringify(original) || !(await tx.recover(request)).ok)
+            throw Error('Road and prior placement receipts did not recover exactly: ' + JSON.stringify(result));
+          if (civicRoadReceipt) {
+            const retry = await commitCivFixtureRoad(host, { record, predecessors: history });
+            if (!retry.ok || !retry.replayed || JSON.stringify(retry.receipt) !== JSON.stringify(result.receipt))
+              throw Error('Road receipt did not retry exactly');
+          }
+          window.road.request = request;
+          return result.receipt.revision;
+        } finally { tx.close(); }
+      },
+      readPhysicalWorld() {
+        const { world } = openM2World(worldStorage, planM2WorldChoice(String(seed)));
+        return { base: world.save(), pack2: world.pack2Snapshot() };
       },
       async stageService(followup = false) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
@@ -1070,7 +1082,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse,
-    retainServicePlacement, destinationSeed });
+    retainServicePlacement, destinationSeed, civicRoadReceipt });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1368,6 +1380,62 @@ try {
     assert.deepEqual(restored.actor.position, savedShift.actor.position);
     return { reopened, landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true },
       citizen: { working, restored, exactSavedShift: true } };
+  }
+
+  async function verifyRoadMining(page, receipts) {
+    const [stance, [x, feet, z]] = roadWitness.connection.route.slice(2, 4);
+    const target = [x, feet - 1, z];
+    const targetKey = target.join(',');
+    const saveThroughMenu = async active => {
+      await active.locator('#menu').tap();
+      const advanced = active.locator('#advancedMenu');
+      if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+      await active.locator('#save').tap();
+      assert.equal(await active.locator('#status').textContent(), 'World edits verified and saved');
+      await active.locator('#closeHelp').tap();
+    };
+    await page.bringToFront();
+    await saveThroughMenu(page);
+    const before = await setup.evaluate(() => window.fixture.readPhysicalWorld());
+    assert.equal(before.pack2.cells.find(cell => cell.slice(0, 3).join(',') === targetKey)?.[3], 71);
+    await page.evaluate(({ stance, target }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...stance);
+      game.aimAt(...target);
+    }, { stance, target });
+    await page.bringToFront();
+    await page.waitForFunction(key => !document.hidden && document.querySelector('#help').hidden &&
+      document.querySelector('#explorationOverlay').hidden && window.__mythwroughtTest.m5ObservedPose().onGround &&
+      document.querySelector('#scene').dataset.targetBlock === key, targetKey, { timeout: 20000 });
+    try {
+      await page.locator('#dig').tap();
+      await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 0, target, { timeout: 12000 });
+    } catch (error) {
+      const observed = await page.evaluate(cell => ({
+        block: window.__mythwroughtTest.block(...cell),
+        status: document.querySelector('#status').textContent,
+        mine: document.querySelector('#dig').getAttribute('aria-label'),
+        visibility: document.visibilityState,
+        disabled: document.querySelector('#dig').disabled,
+        modal: !document.querySelector('#help').hidden || !document.querySelector('#explorationOverlay').hidden,
+        graphicsLost: document.querySelector('#scene').getContext('webgl2')?.isContextLost(),
+        target: document.querySelector('#scene').dataset.targetBlock,
+        pose: window.__mythwroughtTest.m5ObservedPose(),
+      }), target);
+      throw Error('Native road mine result ' + JSON.stringify({ ...observed, errors }), { cause: error });
+    }
+    await saveThroughMenu(page);
+    const after = await setup.evaluate(() => window.fixture.readPhysicalWorld());
+    assert.deepEqual(after.base, before.base);
+    assert.deepEqual(after.pack2, { ...before.pack2, cells: before.pack2.cells.filter(cell => cell.slice(0, 3).join(',') !== targetKey) });
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPhysicalWorld()), after);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), receipts);
+    assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), target), 0);
+    return { reopened, mining: { target, untouchedPaving: networkRoad.length - 1, stockMine: true,
+      exactColdPlayerEdit: true, exactColdSettlementReceipts: true } };
   }
 
   async function showCivicLandmark(page, id, label) {
@@ -1881,6 +1949,28 @@ try {
       ...(commerce ? { commerce } : {}),
       ...(citizen ? { citizen } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
+  } else if (civicRoadReceipt) {
+    const priorReceipts = await setup.evaluate(() => window.fixture.readServiceReceipts());
+    await first.close();
+    let reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
+    assert.ok(await reopened.evaluate(cells => cells.every(({ at, state }) =>
+      window.__mythwroughtTest.block(...at) === state.id), networkRoad));
+    let roadMining;
+    if (civicRoadMine) {
+      const result = await verifyRoadMining(reopened, priorReceipts);
+      reopened = result.reopened;
+      roadMining = result.mining;
+      const intact = networkRoad.filter(({ at }) => at.join(',') !== roadMining.target.join(','));
+      assert.ok(await reopened.evaluate(cells => cells.every(({ at, state }) =>
+        window.__mythwroughtTest.block(...at) === state.id), intact));
+    }
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), seed, generator: identity.generator, receipts: priorReceipts.map(receipt => receipt.revision),
+      roadReceipt: { revision: 2, missingPrimaryRefused: true, exactRetry: true }, exactColdPaving: networkRoad.length,
+      ...(roadMining ? { roadMining } : {}) }, null, 2));
   } else if (serviceResult) {
     const priorReceipts = stagedSettlement ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
     await first.close();

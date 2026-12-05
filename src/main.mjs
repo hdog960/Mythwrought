@@ -1661,7 +1661,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!loopback||!isolatedMountain||relicRuntimeWorld===world)return;
     relicRuntime?.close();
     relicRuntimeWorld=world;
-    const site=world.base?.aetherwildsGatewaySite;
+    // The relic host requires the ordinary creature writer. A closed civic
+    // world uses its own save owner and cannot authorize relic transactions.
+    const site=usesMobWriterLease()?world.base?.aetherwildsGatewaySite:null;
     relicRuntime=site?.artifactEligible?mountRelicRuntime(world,site):null;
   }
   function mountRelicRuntime(relicWorld,relicSite){

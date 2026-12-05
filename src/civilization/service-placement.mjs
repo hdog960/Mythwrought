@@ -6,6 +6,7 @@ import { openVillagePlacementStage, villageExtensionPlacementOutcome, villagePla
   villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const commitStagedVillageCohort = options => commitStagedVillageBuilding('placement', options);
+export const commitStagedVillageRoad = options => commitStagedVillageBuilding('road', options);
 export const commitStagedVillageService = options => commitStagedVillageBuilding('service', options);
 export const commitStagedVillageExtension = options => commitStagedVillageBuilding('extension', options);
 
@@ -21,7 +22,7 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
   const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const evidence = villagePlacementReceiptReference(scope, digest, kind, stage[kind]);
-  const outcome = initialPlacement ? evidence : kind === 'service' ? villageServicePlacementOutcome(evidence, record) :
+  const outcome = initialPlacement || kind === 'road' ? evidence : kind === 'service' ? villageServicePlacementOutcome(evidence, record) :
     villageExtensionPlacementOutcome(evidence, record);
   if (!outcome) return { ok: false, state: 'unmatched-stage' };
   const { source, claim } = villagePlacementReceiptRoute(evidence);
