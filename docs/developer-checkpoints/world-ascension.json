@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "45b0bc9eeeb312bf5856b247d25f2ebe089dc996",
+  "head": "fcc8501497ba80ae8784a7a1105a829f9938d60b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV15 and CIV2 multiple exact settlement sites in one v45 save",
+  "phase": "Alpha 1.0 CIV2/CIV4 regional landmark access reservations",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Native seed 180 now stages the original Larkhollow forest house after the verified Duneflute tavern, Clayarch residence and 103-cobble road. Existing schema-1 terrain, Pack 2, Manual14 and Pack 5 rows are retained. Under the original per-save lock, the first settlement keeps its world receipt scope and secondary placements use their exact site scope. Chromium repaired the second settlement journal, verified its revision-one receipt and the original three town receipts byte for byte, walked all three original entrances and restored the innkeeper shift after reopening. Finalized Forest retry replayed the receipt with exact durable bytes. Candidate v289 20261204-two-settlements-rc1.",
-  "blocker": "Both settlements use the existing development-only closed host. The existing Home Screen production package remains Veilreach corrective v2.",
-  "remaining": "Ordinary settlement activation, catalog admission, more native biome and city-wall qualification, physical iPhone testing and creator production approval remain open. CIV0 accounts for 4 percent of CIV.",
-  "next": "Close the same real CIV reservation gap at the source-owned Frostfather Grove approach in Frostbound. On v45 seed -28480, a natural road currently accepts the protected step near [1473,10,1739]. Reuse native Snow reservation and verify adjacent legal ground and the original route.",
+  "done": "CIV survey, plot and road planners now avoid the original Frostbound and Forgotten Sands landmark approaches alongside the existing Enchanted Forest and Shattered Peaks protections. The native Frostbound owner supplies its original reserved cells. Existing dry-basin, arch, oasis and discovery sources retain their accepted walk supports and headroom in their bounded terrain caches. Previously accepted Frostfather Grove seed -28480 and Buried Fragment seed 42 road crossings are refused, and adjacent unreserved road cells are admitted. Duneflute's native tavern, house and road stages all reproduced byte for byte. Candidate v290 20261204-regional-approach-protection-rc1.",
+  "blocker": "Ordinary production catalog admission remains open. Existing Home Screen production remains Veilreach corrective v2.",
+  "remaining": "Continue ordinary settlement generation and catalog qualification. The original city-wall and biome requirements, physical iPhone, and creator-controlled production release remain open. CIV0 accounts for 4 percent of CIV.",
+  "next": "Check the exact original v45 seed-180 temperate village district against the two-settlement Duneflute/Larkhollow save. Reuse the existing native cohort writer for the two verified houses and its original road. Measure the real witness size and only change the codec if the bounded authentic footprint requires it.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact authenticated Duneflute source and dual-settlement native replay",
-    "Chromium interrupted second-site repair, exact dual histories, three stock entrance walks, cobble walking, innkeeper cold shift and finalized retry",
-    "16 targeted update/cache tests and 764 source-verified game assets"
+    "20 targeted site protection and offline update checks",
+    "Exact comparison of all three v286 and v290 Duneflute stages, including e92d90ba6a673ad03d3da06e08b0a16805bc4952834b70baa45d1abe00d72e27 road SHA",
+    "Source manifest check for all 764 assets"
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "src/civilization/service-placement.mjs",
-    "tools/civilization/audit-larkhollow-village.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v289-dual-settlement-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v289-dual-settlement-browser.json"
+    "src/manual-biomes/profile-world.mjs",
+    "src/civilization/site-discovery.mjs",
+    "src/world-ascension/desert-discoveries.mjs",
+    "tests/civ-peaks-terrace.test.mjs",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify active owner through docs/CROSS_CODEX_CONTINUITY.md and continuity status.",
-    "Use the pinned Builder to generate the original Duneflute placement, residence and road, then pass --after-duneflute-road=ROAD_STAGE to the Larkhollow audit.",
-    "Use the closed-browser commands in docs/civilization/CONTINUATION.md."
+    "Read docs/CROSS_CODEX_CONTINUITY.md and verify the Personal writer with continuity status.",
+    "Run node --test tests/civ-peaks-terrace.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs.",
+    "Reopen exact Duneflute and Larkhollow inputs by following the v289 recipe in docs/civilization/CONTINUATION.md."
   ]
 }
