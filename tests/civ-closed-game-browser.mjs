@@ -94,15 +94,16 @@ const redwashMap = process.argv.includes('--redwash-map');
 const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui') || redwashRestock || redwashMap;
 const redwashCommerce = process.argv.includes('--redwash-commerce') || redwashCommerceUi;
 const redwashCitizen = process.argv.includes('--redwash-citizen') || redwashRestock;
-const desertTownRedwash = desertTown?.secondService?.candidate.plan.canonicalId === 'r2:butcher:desert:small:01';
+const desertTownRedwash = (desertTown?.secondService ?? (retainServicePlacement ? desertTown.service : null))
+  ?.candidate.plan.canonicalId === 'r2:butcher:desert:small:01';
 assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage || desertTownRedwash),
   'The Redwash citizen uses the original settlement and trade fixture');
 const redwashWorkday = process.argv.includes('--redwash-workday');
 assert.ok(!redwashWorkday || redwashCitizen, 'The saved workday needs the authenticated resident');
 const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
-const generatedRedwashTrade = generatedResidences && desertTownRedwash && redwashMap && redwashCitizen &&
+const townRedwashTrade = (generatedResidences || retainServicePlacement) && desertTownRedwash && redwashMap && redwashCitizen &&
   !redwashWorkday && !redwashRestock && !extensionArg;
-assert.ok(!redwashCounter || extensionArg || generatedRedwashTrade,
+assert.ok(!redwashCounter || extensionArg || townRedwashTrade,
   'The Redwash counter requires the original extension or the generated town trade fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
@@ -359,7 +360,7 @@ if (cityResidence) {
     if (connectedGalleriesOasis) connectedGalleriesOasisBuildings = buildings;
   }
 }
-const redwashFixture = desertTownRedwash ? secondServiceFixture : oasisVillage ? serviceFixture : null;
+const redwashFixture = desertTownRedwash ? secondServiceFixture ?? serviceFixture : oasisVillage ? serviceFixture : null;
 const counterWitness = redwashCounter ? redwashFixture ? { access: { point: redwashFixture.point },
   sourceVersion: redwashFixture.candidate.plan.sourceVersion, canonicalId: redwashFixture.candidate.plan.canonicalId } :
   JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
@@ -1044,7 +1045,7 @@ try {
   }
   const townEarlierReceipts = secondServiceFixture ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
   const secondServiceResult = secondServiceFixture ? await setup.evaluate(() => window.fixture.stageService(true)) : null;
-  const redwashServiceResult = desertTownRedwash ? secondServiceResult : serviceResult;
+  const redwashServiceResult = desertTownRedwash ? secondServiceResult ?? serviceResult : serviceResult;
   if (secondServiceResult) {
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
@@ -1284,7 +1285,7 @@ try {
     const staff = [point[0] - 1.5, point[1], point[2] + .5];
     assert.equal(counter.id, 'citizen:redwash:' + seed + ':merchant');
     assert.equal(counter.registrationRevision, 1);
-    assert.equal(counter.placementRevision, desertTownRedwash ? 4 : 3);
+    assert.equal(counter.placementRevision, desertTownRedwash && secondServiceFixture ? 4 : 3);
     assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
     assert.equal(counter.actor.state, 'idle');
     assert.ok(counter.awake >= 1 && counter.awake <= 8);
@@ -1800,7 +1801,7 @@ try {
       assert.deepEqual(priorReceipts.slice(0, 3), townEarlierReceipts);
       assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     }
-    if (generatedRedwashTrade) {
+    if (townRedwashTrade) {
       const point = counterWitness.access.point;
       redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
       assert.equal(redwash.canonicalId, counterWitness.canonicalId);
@@ -1826,7 +1827,7 @@ try {
         mountHeldForSecondServiceReceipt: true } : {}),
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
       ...(redwash && oasisVillage ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
-      ...(generatedRedwashTrade ? { redwash, commerce, citizen } : {}),
+      ...(townRedwashTrade ? { redwash, commerce, citizen } : {}),
       ...(placementOutcome ? { placementOutcome, changedPoseRefused: true, exactColdPlacementOutcome: true } : {}),
       ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}),
       ...(secondTown ? { generator: identity.generator, classification: 'town', serviceEntrances: entrances,

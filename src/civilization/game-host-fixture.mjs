@@ -12,7 +12,7 @@ import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
-import { openPrivateRedwashCounter, privateRedwashPlacementsFor } from './redwash-counter.mjs';
+import { openPrivateRedwashCounter, privateRedwashPlacementsFor, readRedwashPlacement } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateTemperateCityPlacementFor } from './willowchoir-altar.mjs';
@@ -128,27 +128,33 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (guard) citizens.push(guard);
         }
       }
-      for (const redwash of privateRedwashPlacementsFor(slot, generator)) {
-        const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
-        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
-        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
-          const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
-          // An interrupted registration can retry on reopen. Counter access
-          // remains owned by the already committed placement and trade leases.
-          const citizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, redwash).catch(() => null);
-          if (citizen) citizens.push(citizen);
-          connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({
-            getWorld, readPlayer, verifyLease: saves.isCurrent, placement: redwash,
-          });
-          connectRedwashCommerce = async (terms, readCounter) => {
-            const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
-            return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
-              ...civFixtureReceiptScope(slot, generator), generation: 'civ-host-fixture-redwash-commerce',
-            }, terms, readCounter, verifyLease: saves.isCurrent, readSupplyCycle: citizen?.readCompletedCycles });
-          };
-          break;
+      let placementReceipt = canonical.serviceReceipts?.find(receipt => readRedwashPlacement(receipt, scope));
+      if (!placementReceipt) {
+        for (const redwash of privateRedwashPlacementsFor(slot, generator)) {
+          const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
+          const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+          if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+            placementReceipt = receipt.receipt;
+            break;
+          }
         }
+      }
+      if (placementReceipt && saves.isCurrent()) {
+        const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
+        // An interrupted registration can retry on reopen. Counter access
+        // remains owned by the already committed placement and trade leases.
+        const citizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+          placementReceipt, isCurrent: saves.isCurrent }).catch(() => null);
+        if (citizen) citizens.push(citizen);
+        connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({
+          getWorld, readPlayer, verifyLease: saves.isCurrent, placementReceipt,
+        });
+        connectRedwashCommerce = async (terms, readCounter) => {
+          const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
+          return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
+            ...scope, generation: 'civ-host-fixture-redwash-commerce',
+          }, terms, readCounter, verifyLease: saves.isCurrent, readSupplyCycle: citizen?.readCompletedCycles });
+        };
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
       const city = privateTemperateCityPlacementFor(slot, generator);

@@ -4,12 +4,23 @@ import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHand
   readPrivateInventory, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
-import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
+import { readVillageServicePlacement, validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute }
+  from '../civilization/placement-stage.mjs';
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
 const fail = state => ({ ok: false, state });
+
+function scopedServiceReceipts(receipts, scope, seed, settlement) {
+  return receipts.filter(receipt => {
+    const { actorId: actor, source, evidence, attemptId } = receipt.request;
+    if (actor !== actorId || source !== 'civ:service' || !readVillageServicePlacement(evidence, receipt.outcome)) return false;
+    const reference = JSON.parse(evidence), route = villagePlacementReceiptRoute(evidence);
+    return reference.site === settlement && reference.seed === seed && reference.generator === scope.profileId &&
+      receipt.claim === route.claim && attemptId === route.claim;
+  });
+}
 
 export function validPrivateCivilizationState(raw) {
   try {
@@ -128,8 +139,10 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
     const { state: raw, receipts } = JSON.parse(snapshot.raw);
     const { roster, attackPending, settlement, inventory, fishingCatch } = JSON.parse(raw);
+    const services = scopedServiceReceipts(receipts, scope, seed, settlement);
+    const serviceState = services.length ? { serviceReceipts: services } : {};
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
-    if (roster == null && !adoption && inventory === undefined && fishingCatch === undefined) return { ok: true };
+    if (roster == null && !adoption && inventory === undefined && fishingCatch === undefined) return { ok: true, ...serviceState };
     try {
       const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
       const payload = JSON.parse(source.payload);
@@ -143,7 +156,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           rosterReceiptMatches(receipts, adoption, births, { original: outcome.checksum, checksum: source.checksum,
             settlement, seed, generator: scope.profileId, inventory, fishingCatch, payload })) {
         const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
-        if (combatOutcomes) return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes };
+        if (combatOutcomes) return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes, ...serviceState };
       }
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');

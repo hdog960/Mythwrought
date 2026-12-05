@@ -2,7 +2,7 @@ import { openGameplayTransactions } from '../age-of-integration/gameplay-transac
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
-import { villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } from './placement-stage.mjs';
 
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
@@ -12,7 +12,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
   const { source, claim } = villagePlacementReceiptRoute(reference);
   if (placementReceipt?.claim !== claim ||
       placementReceipt.request?.source !== source || placementReceipt.request.evidence !== reference ||
-      placementReceipt.outcome !== reference) return null;
+      !validVillagePlacementReceiptOutcome(reference, placementReceipt.outcome)) return null;
 
   const citizenScope = { ...scope, generation: registryGeneration };
   const { id, home } = assignment;

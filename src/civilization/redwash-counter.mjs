@@ -1,10 +1,13 @@
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
+import { readVillageServicePlacement, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 
 const redwashId = 'r2:butcher:desert:small:01';
 const redwashVersion = 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b';
+const redwashExtents = Object.freeze({ x: 31, z: 28 });
+const redwashCounterCell = Object.freeze([10, 2, 7]);
 
 // The closed fixture can reopen after the large placement witness is finalized.
 // Its exact strict service receipt identifies this reviewed Builder source.
@@ -53,10 +56,30 @@ export function privateRedwashPlacementFor(seed, generator) {
   return privateRedwashPlacementsFor(seed, generator)[0];
 }
 
-export function openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease, placement }) {
+export function readRedwashPlacement(receipt, { worldId, profileId }) {
+  try {
+    const { actorId, source, evidence, attemptId } = receipt.request;
+    const { site, seed, generator, digest, kind, service } = JSON.parse(evidence);
+    const route = villagePlacementReceiptRoute(evidence);
+    if (actorId !== 'civ-builder' || source !== 'civ:service' || kind !== 'service' || service !== redwashId ||
+        worldId !== 'world:' + seed || profileId !== generator || route.claim !== receipt.claim ||
+        attemptId !== receipt.claim) return null;
+    if (receipt.outcome === evidence) return privateRedwashPlacementsFor(seed, generator)
+      .find(placement => placement.scope.site === site && placement.digest === digest) ?? null;
+    const pose = readVillageServicePlacement(evidence, receipt.outcome);
+    // The existing merchant shift was qualified in this orientation.
+    if (!pose || pose.sourceVersion !== redwashVersion || pose.turns !== 1) return null;
+    const point = tradePlacementTransform({ extents: redwashExtents }, pose)(redwashCounterCell);
+    return Object.freeze({ scope: Object.freeze({ site, seed, generator }), service: redwashId,
+      digest, point: Object.freeze(point) });
+  } catch { return null; }
+}
+
+export function openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease, placementReceipt }) {
   const world = getWorld();
-  const options = privateRedwashPlacementsFor(world?.seed, world?.base?.generationProfile?.generator);
-  if (!options.includes(placement) || verifyLease() !== true) return null;
+  const placement = readRedwashPlacement(placementReceipt, { worldId: 'world:' + world?.seed,
+    profileId: world?.base?.generationProfile?.generator });
+  if (!placement || verifyLease() !== true) return null;
   return observeCounter(getWorld, readPlayer, verifyLease, placement.point);
 }
 
