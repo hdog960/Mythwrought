@@ -200,6 +200,7 @@ if (cityService) {
   assert.ok(Buffer.byteLength(cityService.record) <= 2 * 1024 * 1024);
 }
 const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
+const temperateVillageResidence = Boolean(temperateVillage && extensionFixture);
 const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
 assert.ok(!followupArg || ((alphaTown || secondTown?.secondService) && townResidence),
   'A follow-up requires a verified predecessor residence');
@@ -234,6 +235,12 @@ if (cityResidence) {
   const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', residenceEvidence), 'utf8'));
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.residence.stage.sha256);
   assert.equal(JSON.parse(extensionFixture.record).version, residence.residence.stage.format);
+} else if (temperateVillageResidence) {
+  const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+    'civ-v45-temperate-village-residence-native.json'), 'utf8'));
+  assert.equal(residence.predecessor, temperateVillageEvidence.stageHashes.secondService);
+  assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.replay.stage.sha256);
+  assert.equal(JSON.parse(extensionFixture.record).version, residence.replay.stage.format);
 } else if (extensionFixture) {
   assert.equal(JSON.parse(JSON.parse(extensionFixture.record).raw).plots.length, 6);
   if (alphaOasis) {
@@ -299,7 +306,8 @@ try {
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
-    extensionFixture, followupFixture, townJeweler, townResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset }) => {
+    extensionFixture, followupFixture, townJeweler, townResidence, temperateVillageResidence,
+    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -576,10 +584,12 @@ try {
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
         const expected = jeweler ? 'town-commerce-hall' : afterStreet ? 'city-service' : followup ? (cityTheater ? 'city-theater' : 'town-residence-followup') :
-          cityResidence ? 'city-hillwood' : townResidence ? 'town-residence' : 'first-six';
+          cityResidence ? 'city-hillwood' : townResidence ? 'town-residence' :
+            temperateVillageResidence ? 'temperate-village-residences' : 'first-six';
         const predecessorRecovered = afterStreet ? window.fixture.roadRecovered() :
           prior ? prior.recovered() : cityResidence ? window.fixture.state().physicalRecovered : window.fixture.serviceRecovered();
-        if (extension !== expected || builds.length !== (cityResidence || townResidence ? 1 : 3) || !predecessorRecovered)
+        if (extension !== expected ||
+            builds.length !== (cityResidence || townResidence || temperateVillageResidence ? 1 : 3) || !predecessorRecovered)
           throw Error('Extension does not match the qualified predecessor save');
         const previous = await openOwner(() => null);
         let original;
@@ -857,7 +867,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture, townJeweler,
-    townResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
+    townResidence, temperateVillageResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
@@ -1113,7 +1123,7 @@ try {
     }
     for (const door of extensionResult.doors)
       assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
-    if (townResidence) {
+    if (townResidence || temperateVillageResidence) {
       const arrivals = additionalExtension ? [firstExtension, additionalExtension] : [extensionResult];
       for (const { access: { from: [x, feet, z] }, doors: [at] } of arrivals) {
         const cross = Math.floor(x) === at[0] ? 0 : 2;
@@ -1481,7 +1491,8 @@ try {
     }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
-    const expectedReceiptCount = jewelerExtension ? 7 : additionalExtension ? 6 : priorRoster || townResidence ? 5 : 4;
+    const expectedReceiptCount = jewelerExtension ? 7 : additionalExtension ? 6 :
+      priorRoster || townResidence || temperateVillageResidence ? 5 : 4;
     assert.deepEqual(receipts, Array.from({ length: expectedReceiptCount }, (_, index) => index + 1));
     let townGuardEvidence;
     if (townGuard) ({ page: reopened, guard: townGuardEvidence } = await verifyTownGuard(reopened));
@@ -1492,6 +1503,7 @@ try {
       chromium: browser.version(), seed, ...extensionResult, receipts,
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
       ...(townResidence ? { generator: identity.generator, classification: 'town', compactWitness: true, roadCount: roadResult.count } : {}),
+      ...(temperateVillageResidence ? { generator: identity.generator, classification: 'village', roadCount: roadResult.count } : {}),
       ...(additionalExtension ? { previousResidence: firstExtension, bothResidenceEntrancesReopened: true } : {}),
       ...(jewelerAccess ? { jeweler: jewelerAccess } : {}),
       ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
