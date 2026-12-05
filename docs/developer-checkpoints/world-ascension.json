@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "dff12687ac112f2d197d9466b17355f985caf1e1",
+  "head": "3386919aba3ad5506c9bf9f1ae24b24fe72704ca",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV terrain-led rehearsal through the original bounded catalog",
+  "phase": "CIV twenty-building city generated from the original bounded catalog",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The adaptive city audit now opens the original Builder catalog using the 21 technical contracts and bounded geometry. It verifies the original refusal for missing approval before introducing disposable in-memory rehearsal receipts. The native run has accepted six fresh plots from the restricted catalog without using stored coordinates.",
-  "blocker": "The disposable catalog rehearsal uses only technically reviewed sources. The exact production admission and physical iPhone release requirements still apply.",
-  "remaining": "The native city survey and the 3030-source catalog export are both running. Confirm the final cohort size, original doors, two-way road links and exact save result before claiming any larger pass. Ordinary game integration and production approval remain open.",
-  "next": "Collect the terrain-led original catalog result and diagnose its first actual failure if it falls below twenty plots. Preserve the full source export pending or verified state and qualify its HTTP index after export.",
+  "done": "The 21 reviewed source contracts produced 20 freshly surveyed buildings through the original Builder catalog, with no saved pose input and no production admission. The controller traversed all 19 original native streets in both directions across 2189 cobbles. Native save owners reopened exact staged terrain and construction. Saffroncup was relocated to the fresh original tavern plot. The native report now includes stock browser replay inputs.",
+  "blocker": "The technically screened original sources were available in a disposable rehearsal only. Exact production approvals remain required.",
+  "remaining": "The exact stock touch and cold-save replay for this new city is running. The full source export remains in flight. Ordinary game generation, production approval and physical iPhone qualification remain open.",
+  "next": "Collect the stock touch and cold reopen for the newly generated 20-building city. Finish and verify the complete source package and its HTTP index if the running export reaches all 3030 geometries.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node syntax, git diff --check and the unchanged v335 cache's 777 exact assets",
-    "Native original catalog startup rejected absent approvals and the adaptive run accepted its first six exact source plots"
+    "Original bounded catalog drew 20 plots from 21, native material owners staged and reopened, 19 two-way routes and 2189 cobbles",
+    "Native placement SHA-256 ef7f9b4f702bca0989cda25fb61a4091b6adf017684e0805ba3c100c5f4c4f47, paved SHA-256 875315999a7b2fca725446a58e520fcb87b842ad70f1b42f0e02c55fc2335a2c",
+    "Verified stock report scope, placement identities, Saffroncup exact source and anchor, and paved-save digest"
   ],
   "files": [
     "tools/civilization/audit-natural-city.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v335-seed42-city-technical-candidates.json"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "PINNED_BUILDER at adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --adaptive-city-search --expanded --district-width=704 --bounded-source=EXACT_CITY_COHORT --candidate-sheet=ARCHIVED_SHEET --stage=NEW_PATH"
+    "Native original-catalog command in the continuation register and latest checkpoint; add --stage=NEW_PATH",
+    "Use tests/civ-closed-game-browser.mjs with --surveyed-settlement=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-touch."
   ]
 }
