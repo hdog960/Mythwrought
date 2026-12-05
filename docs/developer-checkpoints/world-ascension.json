@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c77315b071fd53adf7c45a337294497b741166ef",
+  "head": "ac005d163967905120ba6f510e0c1bbf6106f338",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact generated city lease, receipt recovery and faster journal validation",
+  "phase": "CIV v337 stock Save, generated receipts and exact housing capacity",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The exclusive writer refused withdrawn eligibility, then reproduced all 20 native placements and the complete 2189-cobble city bundle after eligibility returned. Chromium v336 refused a foreign stage, preserved unknown save bytes, and recovered and cold-replayed typed revisions one and two. v337 reuses a verified terrain world when its journal payload is byte-identical. The local Save check took 7.0 seconds with the same 143311 edits and exact cold reopen.",
-  "blocker": "Scoped write and receipt paths are qualified in a disposable host. Activation in ordinary worlds still needs the approved catalog and production route.",
-  "remaining": "The focused stock v337 Save/recovery replay is in flight. Production admissions, ordinary-world integration and physical iPhone remain open.",
-  "next": "Collect the focused v337 Save and generated receipt proof. Connect the existing native placement and receipt owners to the production-shaped world host using an admitted cohort, keeping the ordinary world and historical save safeguards.",
+  "done": "Chromium v337 completed the stock Save menu path in 12.3 seconds and cold-opened all 20 generated buildings, 2189 cobbles, and both typed receipts. The stock generated-owner path refuses foreign stages and preserves unknown save bytes. The exact cold housing audit verified eight authored houses and 20 physical beds with their intended variants and rotations.",
+  "blocker": "The current bounded cohort is a technically reviewed development slice. Its housing measurement is real, but it does not establish a production population.",
+  "remaining": "CIV9's proposed 32 to 64 city residents need appropriate housing and existing actor assignments. Ordinary-world activation, production admissions, and physical iPhone qualification remain open.",
+  "next": "Select a materially valid residential cohort with enough authored housing for the proposed city population and connect house placement and citizen assignment through the existing actors. Reuse the exact v337 scoped save, generated-receipt recovery, and full Builder verification.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native city bundle SHA-256 f4d9d449d6f3194068a83f481694e709a951b08e62c76d71d62c7df74287b222 after exclusive lease",
-    "v336 Chromium recovery preserves unknown bytes and replays typed revisions 1 and 2",
-    "36 persistence, save replay and runtime bridge tests, 16 cache and application tests",
-    "v337 777 cache hashes and exact native cold open of 143311 edits"
+    "Chromium v337 stock Save and cold generated-receipt replay with revisions 1 and 2",
+    "Native cold Pack 5 owner matches all twenty authored bed anchors, variants and rotations in eight exact residences",
+    "Syntax, diff and v337 source cache manifest validation"
   ],
   "files": [
-    "src/persistence.mjs",
-    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-city-housing.mjs",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v336-original-catalog-adaptive-city-lease.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v336-original-catalog-generated-receipts.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-save-timing.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-housing.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-generated-save.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "v337 20261205-verified-save-rc2",
-    "Use the exact original-catalog city stage and native report with --placement-identities --generated-city-save for the focused browser check."
+    "Current candidate v337 20261205-verified-save-rc2",
+    "Run audit-city-housing.mjs PINNED_BUILDER EXACT_CITY_STAGE ARCHIVED_NATIVE_REPORT",
+    "For a regular ChatGPT handoff open docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md."
   ]
 }
