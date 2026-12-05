@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9256125d7076a71e061bcc799340dadafde2dd95",
+  "head": "497068ee29a1db39b263172f7b87a29b7917a755",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV2 CIV3 CIV6 terrain-led twelve-building desert town",
+  "phase": "CIV4 CIV6 CIV15 complete provisional desert town paving and quota-safe road receipt",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The seed-19 v45 survey chose new natural poses for all twelve exact desert town sources and passed eleven walkable links. The original house, Tavern, Ochreshade Stable and civic material owners stage all twelve together through one leased placement. Reopened native geometry retains 6,989 authored standing positions and all eleven walks in both directions. Chromium recovers the compact format six primary and enters all twelve original buildings after a cold restart. The known six-building temperate placement and paved stages reproduce byte for byte. No served runtime asset changed.",
-  "blocker": "Three native town walks are refused by the strict cobblestone preflight. The original production Builder catalog still has zero approved versions. Physical iPhone and creator release approval remain open.",
-  "remaining": "Qualify the natural town’s paving without changing original terrain or movement limits. Continue ordinary startup, multiple biome coverage, catalog approvals and the remaining Alpha gates.",
-  "next": "Use the measured road failure evidence to produce supported town paving transitions while retaining every original approach, save owner, protected source and existing road witness.",
+  "done": "The twelve-building seed-19 v45 town keeps one natural junction and saves 1,006 native limestone cobbles. The original controller crosses all eleven routes in both directions after reopen. Format 7 reconstructs the native terrain primary byte for byte under the existing 2 MiB witness cap. Chromium stored the exact pending record in a 260,156-byte gzip envelope, recovered the intentionally interrupted native primary, committed road revision two, and cold-opened the twelve original placement identities and full paving. The stock forward input crossed the retained natural step. Old raw primary and road stages reproduce byte for byte.",
+  "blocker": "The original Builder catalog still has zero production admissions. The wooded shortlist cannot yet fit the required six provisional structures under original clearance. Physical iPhone, final creator decision, and the one-week Alpha playtest remain open.",
+  "remaining": "Continue production-eligible catalog qualification, varied biomes and ordinary startup with the existing generation owners. CIV and other Alpha release gates remain open.",
+  "next": "Continue the Enchanted Forest village at the qualified Larkhollow landscape. Measure the exact clearance and approach refusals before adding new site bounds or materials.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-settlement-survey.mjs PINNED_BUILDER SEED19_EAST_STAGE --town-source --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road",
-    "tests/civ-closed-game-browser.mjs --surveyed-settlement=TOWN_STAGE on Chromium 156",
-    "Temperate natural placement and paving bundle exact cmp against checkpoint 450",
-    "Five focused plot and path tests"
+    "Native town survey with --town-source --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road --retain-natural-approaches",
+    "Chromium 156 closed game --surveyed-settlement=TOWN_STAGE --placement-identities",
+    "Exact derived stage round trip, malformed compressed witness refusal, and unchanged format 1, 5 and 6 witnesses",
+    "Native road-owner apply reproduces the staged terrain and Pack 2 bytes with the compressed witness",
+    "16 app update and offline cache tests, 764 source-verified assets"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v298-natural-desert-town-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v298-natural-desert-town-browser.json"
+    "src/civilization/village-road.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/placement-stage.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v299-paved-desert-town-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v299-paved-desert-town-browser.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Source stage 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e and original Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "New town primary 3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e, seed 19 v45 region [3,4]"
+    "Original seed-19 witness 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e from pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Primary 3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e, paved stage 11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "Full native town replay bundle 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc"
   ]
 }
