@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "49f6ec021633bfffe20a13a378eefc78f4c062f5",
+  "head": "4f9745693991e2c8dd0ba61321b521e4d301e7af",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock four-building Snow street network and original library",
+  "phase": "CIV original Snow city and stock PWA qualification",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium entered all four source-pinned buildings on signed seed 19777, walked both new branches and the original street using stock controls, and recovered the interrupted final street. Stock Save and cold reopen preserved 330 exact cobbles, the hospital marker, the native district and six typed receipts. The exact library original adds 203 authored standing positions, three door pairs, eight fixtures and all three room routes. Its 193-position link and all earlier routes pass both ways. The exact 1,377,559-byte version-five extension journal restores five original buildings. Candidate remains v331.",
-  "blocker": "The original butcher's shortlisted plot intersects the verified roads. Twenty-five close alternatives failed on reservations or surface, and the 24,320-column local screen found no complete eligible rectangle. Continue other original sources instead of repeating that screen.",
-  "remaining": "Verify stock library entry, qualify more original Snow plots toward the 20–30 building city gate, and continue the production and device qualification gates for Alpha 1.0.",
-  "next": "Validate the library in stock play with its current exact predecessor receipts and investigate the original Farm Barn plot at the untouched southern end of the signed 19777 district.",
+  "done": "Stock Chromium crossed the original western library entrance, verified all eight original fixtures and cold reopened five exact placements, 330 cobbles and seven typed receipts. Native replay connected the original Fircrest Raised-Ridge Sled Barn by 153 walkable positions and verified 573 authored standing positions. Two western street extensions added 342 cobbles. All five native routes pass in both directions, preserving six original placements and 672 total cobbles with exact construction owners.",
+  "blocker": "The northern city is at six original placements against the 20-building minimum. The shortlisted original butcher conflicts with established streets and needs a viable alternate natural pose. The street proof retains existing terrain and construction budgets.",
+  "remaining": "Stock Barn and western cobble qualification, further original northern city plots, terrain and source choices, production catalog intake and the remaining creator Alpha gates. The production Home Screen release is unchanged.",
+  "next": "Verify the original open Fircrest barn portal and two new western street branches using focused stock Chromium controls and one exact cold reopen. Continue viable original northern city placement work after the terrain screen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Targeted Chromium four original doors, three streets, cold exact district, map marker and six typed receipt replays",
-    "Native original library, room routes, fixtures and exact interrupted extension",
+    "Native signed Barn witness recovered ac3b185e72fe76acf034388492f8f97f08b2b987e2cde0e381eb48c72aff2c15",
+    "Western street CLI matched independent native report byte for byte and recovered b26b6bc5337373a758995d3c4d5334f81da1afd03133b89d7f203060b264d630",
+    "Chromium 156 v331 library proof verified eight fixtures, seven receipts and exact Save/cold reopen",
     "git diff --check"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
     "tools/civilization/audit-signed-snow-library.mjs",
+    "tools/civilization/audit-signed-snow-streets.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-streets-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-library-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-barn-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-library-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v331-signed-snow-western-streets-native.json"
   ],
   "recovery": [
-    "Rebuild the exact Meltglass predecessor and street bundle from checkpoint 536",
-    "Run the closed browser with --surveyed-settlement=DISTRICT_STAGE --placement-identities --signed-snow-tavern=TAVERN_STAGE --signed-snow-inn=INN_STAGE --signed-snow-streets=STREET_BUNDLE",
-    "Run audit-signed-snow-library.mjs PINNED_BUILDER STREET_BUNDLE --stage=PATH"
+    "Personal session alpha-20261204-personal-worldscar-03; continuity status before mutations",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Use the documented original v331 native chain and browser options in docs/civilization/CONTINUATION.md. No production deploy."
   ]
 }
