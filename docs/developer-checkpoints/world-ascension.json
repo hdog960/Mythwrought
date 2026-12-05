@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "af109bc2655ecce95af3d777840aea345656364a",
+  "head": "93b2680b5a52f48901a4f0c1b49059fea5358406",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 original Sun Grass and Cloud Clover propagation",
+  "phase": "Alpha 1.0 MW05 second signed Aetherwilds stock gateway round trip",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted the two original seed propagation proposals in seed-19 v43. Stock Mine grants the original seed or grain. Stock Place on its original supported soil performs one verified inventory debit. After one existing game day the exact original plant geometry appears and stock Mine returns the corresponding crop item. IndexedDB distinguishes cultivated harvest from natural acquisition. The first installed attempt exposed a terrain-owner seam at the Sun Grass plot. A supported aim now loads the soil and plot owner before admission. Installed Chromium confirmed rejection without a seed, both natural grants, both physical plantings, offline reopening before and after maturity, and both reaps at revision 208. Earlier receipts and original main-world bytes were preserved.",
-  "blocker": "Artifact-bearing gateway admission is still restricted to seed 19. The signed seed -743 has an original rarity match with an artifact-eligible doorway, 45 permitted underlying stone cells, and a projected native controller route between the existing surface opening and pedestal approach. Broader seed and production admission remain open.",
-  "remaining": "Broaden the exact Aetherwilds gateway and arrival acceptance beyond seed 19, generalize original resource and architecture access, and continue the remaining integrated and physical device release gates.",
-  "next": "Qualify the second signed seed -743 through the actual existing gateway, scoped original material and relic owner, and native return landing. Keep the existing seed-19 and visual-only seed-180 ownership intact and preserve the v41 default.",
+  "done": "Admitted the original artifact-bearing gateway on signed seed -743 in the v43 developer fixture. The actual mounted controller walked all 112 positions from the natural surface route to the pedestal in both directions. Scoped geometry preserved all 353 original authored cells and four mesh owners. Installed Chromium claimed the Aetherheart, mined five actual recipe blocks, crafted and paired the Lightning Rod, entered the original Y39 Aetherwilds landing, saved and reopened offline, and returned at revision 19. This seed exposed a cold-return seam: the rod and landing occupy different main depth owners. The return now loads both before settlement. The five authorized origin ore edits and older profile bytes replayed exactly.",
+  "blocker": "Rosebell regrowth is still keyed to the first seed-19 test specimen. Two genuine natural Rosebells have been identified near the new signed landing. Physical iPhone review and creator-qualified release remain open.",
+  "remaining": "Broaden mature original flora and regeneration across both signed fixtures, then continue seed-aware content coverage, wider world mounting, integrated Alpha qualification and the production Home Screen gate.",
+  "next": "Make original Rosebell regrowth keep independent canonical state at each admitted natural plant. Preserve the legacy seed-19 single record and test two independent naturally generated Rosebells on signed seed -743 through the new gateway.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused native survey validated both natural source rays, exact soil, empty plots, grown source shapes, and separation of cultivated and natural harvest actions.",
+    "node tests/aetherwilds-second-signed-gateway-native.mjs (353 exact source cells, 112 mounted controller stations in both directions, scoped mesh bytes, four arrival owners, exact original world save)",
     "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed)",
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-seed-propagation (659 verified assets, stock Place and Mine, two cold offline reopens, seven canonical revisions and exact source-world bytes)"
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-second-signed-gateway (659 verified assets, original stock recipe and crossing, exact cold reopen and return at revision 19)"
   ],
   "files": [
-    "src/world-ascension/aetherwilds-seed-propagation.mjs",
-    "src/world-ascension/aetherwilds-arrival.mjs",
-    "src/world-ascension/aetherwilds-relic-claim.mjs",
+    "src/world-ascension/aetherwilds-gateway.mjs",
     "src/main.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-seed-propagation-survey.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-seed-propagation-browser.json"
+    "tests/aetherwilds-second-signed-gateway-native.mjs",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-second-signed-gateway-route.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-second-signed-gateway-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-second-signed-gateway-browser.json"
   ],
   "recovery": [
-    "Exact implementation af109bc2655ecce95af3d777840aea345656364a. Developer shell 20261204-aw-seed-propagation-rc1 stage 20261204-v172. Manifest SHA-256 33b6e773776b2019a278c513575c5061bb81853184a9363e11d379ce30a2c77e.",
-    "Signed seed -743 proposed gateway origin [143,-27,128], supported surface coordinate [121,4,63], pedestal approach [143,-26,126]. The projected native controller completed all 112 positions in both directions. The exact original Aetherwilds arrival source produced [204.5,39,-992.5] with four nonempty owners and 1,989,792 resident bytes.",
-    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 remains the consolidated candidate."
+    "Exact implementation 93b2680b5a52f48901a4f0c1b49059fea5358406. Developer shell 20261204-aw-second-signed-gateway-rc1 stage 20261204-v173. Manifest SHA-256 00b2c9dc1a2db53955899aa1b030b84d7959147e797980b451237fd33c977123.",
+    "Signed -743 original Rosebell witnesses: cell [205,39,-1002] from supported [205,39,-1004] and cell [201,39,-1003] from supported [201,39,-1005]. Use exact prior canonical and surfaceBytes from the signed gateway browser evidence.",
+    "The public Home Screen release remains on 20261129-veilreach-corrective-v2 at main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 is the consolidated developer candidate."
   ]
 }
