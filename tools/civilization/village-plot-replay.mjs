@@ -111,7 +111,8 @@ async function stageVillagePlots(world, plots) {
   const layers = mountConstruction(staged, storage);
   const before = readVillagePlacementSave(storage, seed);
   const positioned = plots.map(plot => ({ ...plot, ...housePositions(plot.overlay, plot.plan) }));
-  for (const { overlay, plan, at } of positioned) placeHouse(staged, layers, overlay, plan, at);
+  for (const { overlay, plan, at, approachFill } of positioned)
+    placeHouse(staged, layers, overlay, plan, at, approachFill);
   return { storage, staged, layers, before, positioned };
 }
 
@@ -395,7 +396,9 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     reopenVillage(world, prepared);
     capture({ placement: encodeVillagePlacementStage({ ...scope, plans, before: prepared.before,
       staged: readVillagePlacementSave(storage, world.seed) }), road: {
-      site, connection: { route }, buildings: plots.map(({ plan, approach }) => ({ plan, approaches: [approach] })),
+      site, connection: { route }, buildings: plots.map(({ plan, approach, approachFill }) => ({
+        plan, approaches: [approach], ...(approachFill?.length ? { approachFill } : {}),
+      })),
       reservedRoute: waterAccess?.route ?? [],
     } });
   }

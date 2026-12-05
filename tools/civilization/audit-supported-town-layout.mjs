@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
+import { surveyTownResidenceLayout } from '../../src/civilization/town-residence-layout.mjs';
+import { hearthPlotReservation, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
+import { prepareTownRoad } from '../../src/civilization/village-road.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { replayVillageRoad } from './village-plot-replay.mjs';
+
+const [builder, stageFlag, ...extra] = process.argv.slice(2);
+const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
+assert.ok(builder && !extra.length && (!stageFlag || stagePath), 'Pass the pinned Builder checkout and optional --stage=PATH.');
+const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
+const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
+  { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
+  openPinnedBuilderSources(builder), load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs'),
+]);
+const pins = [
+  ['r1:house:desert:medium:011', '912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4'],
+  ['r1:house:desert:small:015', '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78'],
+];
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const sources = await Promise.all(pins.map(async ([id, version]) => {
+  const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
+  assert.equal(hash(JSON.stringify(blueprint)), version);
+  assert.equal(fixture.qualification, 'provisional');
+  assert.equal(await inherited.loadBlueprint(id, { settlement: 'town', version }), null);
+  const native = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+  assert.equal(hash(native), fixture.testedSite.evidenceSha256);
+  assert.equal(JSON.parse(native).rows.find(row => row.canonicalId === id).replay.snapshotSha256,
+    fixture.testedSite.snapshotSha256);
+  return { blueprint, contract: createPlacementContract(fixture.placement) };
+}));
+
+const seed = 42, world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const before = { base: world.save(), pack2: world.pack2Snapshot() };
+const site = discoverSettlementSite(world, 4, 4);
+assert.equal(site?.classification, 'town');
+assert.equal(site.biome, 'desert');
+const layout = surveyTownResidenceLayout(world, site, sources.map(({ contract }) => contract), planBuildingPlacement,
+  { supportApproach: true });
+assert.ok(layout.ok, JSON.stringify(layout.surveys));
+const reservations = layout.plots.map(hearthPlotReservation);
+const plots = layout.plots.map((candidate, index) => {
+  const { blueprint, contract } = sources[index];
+  const isReserved = (x, z) => reservations.some((check, other) => index !== other && check(x, z));
+  const checked = prepareHearthTownPlacement(() => world, site, contract, planBuildingPlacement, candidate,
+    { isReserved, supportApproach: true });
+  assert.ok(checked.ok && checked.recheck().ok);
+  const { plan, approaches, approachFill } = candidate;
+  return { plan, approach: approaches[0], approachFill, overlay: buildHearthsDoorSuccessor(blueprint) };
+});
+
+const stages = {};
+const replay = await replayVillageRoad({ world, plots, site, route: layout.links[0].route,
+  reserved: (x, z) => reservations.some(check => check(x, z)), prepareRoad: prepareTownRoad,
+  doorCrossing: hearthsDoorCrossing, capture: records => Object.assign(stages, records) });
+assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
+if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center: site.center,
+  surveys: layout.surveys, sources: plots.map(({ plan, approachFill }) => ({
+    canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns, approachFill,
+  })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)) },
+  replay, productionAdmitted: false, originalSavePreserved: true }, null, 2));

@@ -13,6 +13,7 @@ import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+import { BLOCK } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
 import { PACK5_GPU_RESIDENT_BYTES } from '../src/pack5-integration/terrain-buffer.mjs';
@@ -58,12 +59,15 @@ const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice('--desert-town='.length), 'utf8')) : null;
 const generatedResidences = process.argv.includes('--generated-residences');
+const supportedResidences = process.argv.includes('--supported-residences');
 assert.ok(!generatedResidences || desertTown,
   'Generated town layout requires the seed-19 residence and road witness');
+assert.ok(!supportedResidences || (desertTown && !desertTown.service && !generatedResidences),
+  'Supported town entrances require the seed-42 residence and road witness');
 const desertTownVariant = desertTown?.service ? (desertTown.secondService ? '-provision' : '-market') : '';
-const desertTownEvidenceName = generatedResidences ?
-  'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json' :
-  'civ-v45-seed19-desert-town' + desertTownVariant + '-native.json';
+let desertTownEvidenceName = 'civ-v45-seed19-desert-town' + desertTownVariant + '-native.json';
+if (generatedResidences) desertTownEvidenceName = 'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json';
+if (supportedResidences) desertTownEvidenceName = 'civ-v45-seed42-supported-residences-native.json';
 const desertTownEvidence = desertTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', desertTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
@@ -1823,6 +1827,16 @@ try {
       northEntrances.push({ canonicalId: plan.canonicalId, approach, door: door.at });
     }
     const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
+    const supports = [];
+    if (supportedResidences) {
+      for (const { approachFill } of roadWitness.buildings) {
+        for (const { x, z, fromY, toYExclusive } of approachFill)
+          for (let y = fromY; y < toYExclusive; y++) supports.push([x, y, z]);
+      }
+      assert.ok(supports.length > 0);
+      assert.ok(await reopened.evaluate(({ cells, stone }) =>
+        cells.every(cell => window.__mythwroughtTest.block(...cell) === stone), { cells: supports, stone: BLOCK.STONE }));
+    }
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
@@ -1830,6 +1844,7 @@ try {
       roadReceiptRevision: 2, priorPlacementReceiptPreserved: true, changedStageRefused: true, staleSourceRefused: true,
       interruptedPrimaryRepaired: true, mountHeldForRoadReceipt: true, realForwardControlFrom: roadWalk.from,
       realForwardControlTo: roadWalk.to, nativeRoadReopened: true,
+      ...(supportedResidences ? { supports } : {}),
       ...(desertTown ? { classification: 'town', desertEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
   } else if (canonical) {
