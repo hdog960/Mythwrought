@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-surface-button-mushroom-forage-rc1';
-const ASSET_RELEASE='20261204-surface-button-mushroom-forage-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-trail-ration-handcraft-rc1';
+const ASSET_RELEASE='20261204-trail-ration-handcraft-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -205,6 +205,13 @@ const SOURCE_ASSETS=[
   "./src/age-of-harvest/button-mushroom-sites.mjs",
   "./src/age-of-harvest/item-catalog.mjs",
   "./src/age-of-harvest/starter-recipes.mjs",
+  "./src/age-of-endurance/approved-starter-recipes.mjs",
+  "./src/age-of-endurance/starter-acquisition.mjs",
+  "./src/age-of-endurance/starter-consumables.mjs",
+  "./assets/age-of-artifice/rm/harvest-button-mushroom.svg",
+  "./assets/age-of-artifice/rm/endurance-prepared-water-portion.svg",
+  "./assets/age-of-artifice/tc/endurance-trail-ration.svg",
+  "./assets/age-of-artifice/tc/endurance-sealed-water-flask.svg",
   "./src/age-of-artifice/lr/loot.mjs",
   "./src/age-of-artifice/lr/sunken-treasury-secret.mjs",
   "./src/age-of-artifice/lr/shattered-conclave-secret.mjs",

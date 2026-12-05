@@ -279,7 +279,8 @@ const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
 const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave');
-const buttonMushroomForage = process.argv.includes('--button-mushroom-forage');
+const trailRationHandcraft = process.argv.includes('--trail-ration-handcraft');
+const buttonMushroomForage = process.argv.includes('--button-mushroom-forage') || trailRationHandcraft;
 const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway') || aetherwildsConclave;
 const aetherwildsRelic = aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
   process.argv.includes('--aetherwilds-relic');
@@ -473,6 +474,11 @@ const portableProfile = forgottenDepthsSecondWorld ? null :
   frostfire ? 'frostbound-v7-device-inputs/frostfire-shrine.json' : null;
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
+const gatheredMushrooms = trailRationHandcraft ? JSON.parse(await readPortable('button-mushroom-forage-browser.json')) : null;
+const fieldScope = JSON.stringify(['world:' + basinSeed, activeGenerator, buttonMushroomGeneration]);
+const fieldCraftPredecessor = gatheredMushrooms ? { version: 1, scope: fieldScope, revision: 2,
+  state: JSON.stringify({ collected: gatheredMushrooms.receipts.map(row => row.claim), inventory: gatheredMushrooms.inventory }),
+  receipts: gatheredMushrooms.receipts } : null;
 const signedRosebellFixture = aetherwildsSignedRosebell ?
   JSON.parse(await readPortable('aetherwilds-second-signed-gateway-browser.json')) : null;
 const crossingFixture = signedRosebellFixture ? { ...signedRosebellFixture, worldBytes: signedRosebellFixture.surfaceBytes } :
@@ -735,7 +741,7 @@ try {
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
-  if (crossingFixture) await page.evaluate(async ({ scope, prefix, canonical }) => {
+  if (crossingFixture || fieldCraftPredecessor) await page.evaluate(async ({ scope, prefix, canonical }) => {
     const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
     const { mount } = await new Promise((resolve, reject) => {
       const request = indexedDB.open(prefix + GAMEPLAY_DB, 1);
@@ -750,7 +756,7 @@ try {
       transaction.onabort = () => reject(transaction.error);
     });
     mount.close();
-  }, { scope, prefix: V8_STORAGE_PREFIX, canonical: crossingFixture.canonical });
+  }, { scope, prefix: V8_STORAGE_PREFIX, canonical: crossingFixture?.canonical ?? fieldCraftPredecessor });
   const campProof = forgottenDepthsCamp ? JSON.parse(await readFile(resolve(root,
     'docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-expedition-camp-native.json'), 'utf8')) : null;
   if (campProof) assert.ok(campProof.exactRestore && campProof.seed === basinSeed &&
@@ -6147,7 +6153,7 @@ try {
           transaction.onabort = () => { db.close(); reject(transaction.error); };
         };
       });
-    }, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + basinSeed, activeGenerator, buttonMushroomGeneration]) });
+    }, { scope, prefix: V8_STORAGE_PREFIX, key: fieldScope });
     const specimens = [
       { stance: [-12, 8, -21], look: [-9.5, 8.2355, -20.5], key: 'nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3' },
       { stance: [31, 7, -27], look: [29.5, 7.2355, -26.5], key: 'nb1:scene48%3Abutton-mushroom:180:29,7,-27:3' },
@@ -6165,38 +6171,93 @@ try {
           dataset.nonblockSaveState === 'ready' && (dataset.nonblockTarget === specimen.key) === visible;
       }, { specimen, visible }, { timeout: 60000 });
     };
-    startPhase('cancel native Button Mushroom work by turning away');
-    await aimSpecimen(specimens[0], true);
-    const before = await readRaw();
-    assert.equal(JSON.parse(before).revision, 0);
-    await page.locator('#dig').tap();
-    await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, .5));
-    await regionalFeedback('Gathering stopped');
-    assert.equal(await readRaw(), before);
-    startPhase('collect two naturally streamed Button Mushrooms with stock touch Mine');
-    for (const [index, specimen] of specimens.entries()) {
-      await aimSpecimen(specimen, true);
+    if (trailRationHandcraft) {
+      const rationId = 'artifice:consumable:trail-ration';
+      const inventoryPanel = page.getByRole('region', { name: 'Foraging inventory' });
+      const craft = inventoryPanel.getByRole('button', { name: 'Craft Trail Ration' });
+      const advanced = page.locator('#advancedMenu');
+      const openInventory = async () => {
+        await page.locator('#menu').tap();
+        await advanced.locator(':scope > summary').tap();
+        await inventoryPanel.waitFor();
+      };
+      startPhase('restore the exact gathered mushroom receipts in the handcraft inventory');
+      await aimSpecimen(specimens[0], false);
+      const before = await readRaw();
+      assert.equal(before, JSON.stringify(fieldCraftPredecessor));
+      await openInventory();
+      await inventoryPanel.getByText('2 × Button Mushroom', { exact: true }).waitFor();
+      assert.equal(await craft.isEnabled(), true);
+      await craft.evaluate(button => {
+        button.click();
+        document.querySelector('#advancedMenu').open = false;
+      });
+      await page.waitForFunction(() => document.querySelector('#fieldHarvestInventory').textContent.includes('Crafting could not complete.'));
+      assert.equal(await readRaw(), before);
+      await advanced.locator(':scope > summary').tap();
+
+      startPhase('complete the original 24-tick Trail Ration handcraft with stock touch input');
+      await craft.tap();
+      await inventoryPanel.getByText('Crafted Trail Ration.', { exact: true }).waitFor();
+      await inventoryPanel.getByText('1 × Trail Ration', { exact: true }).waitFor();
+      assert.equal(await craft.isEnabled(), false);
+      const raw = await readRaw(), aggregate = JSON.parse(raw), { inventory } = JSON.parse(aggregate.state);
+      assert.equal(aggregate.revision, 3);
+      assert.deepEqual(aggregate.receipts.slice(0, 2), fieldCraftPredecessor.receipts);
+      assert.deepEqual(inventory.stock, { [rationId]: 1 });
+      const receipt = aggregate.receipts[2];
+      assert.equal(JSON.parse(receipt.request.evidence).elapsedTicks, 24);
+      assert.deepEqual(JSON.parse(receipt.outcome), { kind: 'private-handcraft', recipeId: receipt.request.source,
+        ingredients: [{ itemId: buttonMushroomItem, quantity: 2 }], outputs: [{ itemId: rationId, quantity: 1 }],
+        inventoryRevision: 3 });
+      await page.locator('#closeHelp').tap();
+      startPhase('reopen the original ration and both depleted sources offline');
+      await reload(basinSeed, activeGenerator);
+      for (const specimen of specimens) await aimSpecimen(specimen, false);
+      assert.equal(await readRaw(), raw);
+      await openInventory();
+      await inventoryPanel.getByText('1 × Trail Ration', { exact: true }).waitFor();
+      assert.equal(await craft.isEnabled(), false);
+      assert.deepEqual(await sceneryBytes(), earlierScenery);
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+        generator: activeGenerator, seed: basinSeed, inventory, receipt, earlierReceipts: aggregate.receipts.slice(0, 2),
+        cancelledCraftUnchanged: true, duplicateUnavailable: true, exactColdRecovery: true, raw }, null, 2));
+    } else {
+      startPhase('cancel native Button Mushroom work by turning away');
+      await aimSpecimen(specimens[0], true);
+      const before = await readRaw();
+      assert.equal(JSON.parse(before).revision, 0);
       await page.locator('#dig').tap();
-      await regionalFeedback('Button Mushroom collected · ' + (index + 1));
-      await aimSpecimen(specimen, false);
+      await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, .5));
+      await regionalFeedback('Gathering stopped');
+      assert.equal(await readRaw(), before);
+      startPhase('collect two naturally streamed Button Mushrooms with stock touch Mine');
+      for (const [index, specimen] of specimens.entries()) {
+        await aimSpecimen(specimen, true);
+        await page.locator('#dig').tap();
+        await regionalFeedback('Button Mushroom collected · ' + (index + 1));
+        await aimSpecimen(specimen, false);
+      }
+      const raw = await readRaw(), aggregate = JSON.parse(raw);
+      assert.equal(aggregate.revision, 2);
+      const { inventory } = JSON.parse(aggregate.state);
+      assert.deepEqual(inventory.stock, { [buttonMushroomItem]: 2 });
+      assert.deepEqual(aggregate.receipts.map(row => JSON.parse(row.outcome)), specimens.map(({ key }) =>
+        ({ kind: 'harvest-collected', sourceId: key, itemId: buttonMushroomItem, quantity: 1 })));
+      startPhase('offline cold reopen preserves both receipts and depleted scenery');
+      await reload(basinSeed, activeGenerator);
+      for (const specimen of specimens) await aimSpecimen(specimen, false);
+      assert.equal(await readRaw(), raw);
+      assert.deepEqual(await sceneryBytes(), earlierScenery);
+      assert.deepEqual(await saved(basinSeed), original);
+      await historicalReplay(historical[0]);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+        generator: activeGenerator, seed: basinSeed, specimens, inventory, receipts: aggregate.receipts,
+        interruptedGatherUnchanged: true, exactColdDepletion: true, legacySceneryAndWorldUnchanged: true }, null, 2));
     }
-    const raw = await readRaw(), aggregate = JSON.parse(raw);
-    assert.equal(aggregate.revision, 2);
-    const { inventory } = JSON.parse(aggregate.state);
-    assert.deepEqual(inventory.stock, { [buttonMushroomItem]: 2 });
-    assert.deepEqual(aggregate.receipts.map(row => JSON.parse(row.outcome)), specimens.map(({ key }) =>
-      ({ kind: 'harvest-collected', sourceId: key, itemId: buttonMushroomItem, quantity: 1 })));
-    startPhase('offline cold reopen preserves both receipts and depleted scenery');
-    await reload(basinSeed, activeGenerator);
-    for (const specimen of specimens) await aimSpecimen(specimen, false);
-    assert.equal(await readRaw(), raw);
-    assert.deepEqual(await sceneryBytes(), earlierScenery);
-    assert.deepEqual(await saved(basinSeed), original);
-    await historicalReplay(historical[0]);
-    assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      generator: activeGenerator, seed: basinSeed, specimens, inventory, receipts: aggregate.receipts,
-      interruptedGatherUnchanged: true, exactColdDepletion: true, legacySceneryAndWorldUnchanged: true }, null, 2));
   } else if (sceneryRemoval) {
     const original = await saved(basinSeed);
     const targets = frostboundRoster ? [

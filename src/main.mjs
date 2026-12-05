@@ -215,7 +215,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
   const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
     new URLSearchParams(location.search).has('button-mushroom-fixture');
-  let buttonForage=null,buttonForageWorld=null;
+  let buttonForage=null,buttonForageWorld=null,buttonForageView=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
   function loadWorld(seed){
@@ -1209,24 +1209,34 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const next=sites&&!storageReadOnly&&mobWriter?.isCurrent()===true?world:null;
     if(buttonForageWorld!==next){
       buttonForage?.dispose();buttonForage=null;buttonForageWorld=next;
+      buttonForageView?.dispose();buttonForageView=null;
       if(!next)return;
       const isCurrent=()=>world===next&&buttonForageWorld===next&&!storageReadOnly&&mobWriter?.isCurrent()===true;
-      void import('./age-of-integration/private-button-mushroom-foraging.mjs').then(async ({openButtonMushroomForaging})=>{
+      void Promise.all([import('./age-of-integration/private-button-mushroom-foraging.mjs'),
+        import('./civilization/private-inventory-view.mjs')]).then(async ([forage,view])=>{
         if(!isCurrent())return;
-        const owner=await openButtonMushroomForaging({indexedDB:databaseFactory,world:next,sites,isCurrent,
+        const owner=await forage.openButtonMushroomForaging({indexedDB:databaseFactory,world:next,sites,isCurrent,
+          readCraftPose:()=>isCurrent()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
           readRevision:createMobSourceRevision(next),readHit:()=>
             isCurrent()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
               !exploration.isOpen()&&player.onGround&&mobSession?.status().health>0&&nonblockBuffer?
               stagedScene()?.pick(eye(),facing()):null});
         if(!isCurrent()){owner.dispose();return;}
         buttonForage=owner;
+        buttonForageView=view.mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),async recipe=>{
+          const crafted=await owner.craft(recipe);
+          if(buttonForage===owner)buttonForageView?.(owner.inventory());
+          return crafted;
+        },null,{...forage.buttonMushroomCrafts,id:'fieldHarvestInventory',titleText:'Foraging inventory'});
       }).catch(()=>{if(isCurrent())message('Foraging records unavailable');});
     }
     const owner=buttonForage;
     if(!owner?.working())return;
     void owner.advance(Math.floor(performance.now())).then(result=>{
-      if(result&&buttonForage===owner)
+      if(result&&buttonForage===owner){
+        if(result.ok)buttonForageView?.(owner.inventory());
         message(result.ok?'Button Mushroom collected · '+result.count:'Gathering stopped');
+      }
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
   let redwashCommerceView=null;

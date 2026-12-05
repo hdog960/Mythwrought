@@ -1,11 +1,12 @@
 import { privateHandcraftRecipes, privateInventoryItems } from '../age-of-integration/private-inventory-ports.mjs';
 import { hasPrivateFishingKit } from './private-oasis-fishing.mjs';
 
-const itemNames = new Map(privateInventoryItems.map(({ id, name }) => [id, name]));
-const itemLabel = ({ itemId, quantity }) => `${quantity} × ${itemNames.get(itemId) ?? itemId}`;
-
-export function mountPrivateInventory(root, inventory, craft, fishing) {
+export function mountPrivateInventory(root, inventory, craft, fishing, {
+  id = 'civInventory', titleText = 'Inventory', items: catalog = privateInventoryItems, recipes = privateHandcraftRecipes,
+} = {}) {
   const { ownerDocument: doc } = root;
+  const itemNames = new Map(catalog.map(({ id, name }) => [id, name]));
+  const itemLabel = ({ itemId, quantity }) => `${quantity} × ${itemNames.get(itemId) ?? itemId}`;
   const section = doc.createElement('section');
   const title = doc.createElement('h2');
   const empty = doc.createElement('p');
@@ -13,13 +14,13 @@ export function mountPrivateInventory(root, inventory, craft, fishing) {
   const feedback = doc.createElement('p');
   const actions = doc.createElement('div');
   let crafting = false, current = inventory;
-  section.id = 'civInventory';
+  section.id = id;
   section.className = 'looksetting';
-  section.setAttribute('aria-labelledby', 'civInventoryTitle');
-  title.id = 'civInventoryTitle';
+  section.setAttribute('aria-labelledby', id + 'Title');
+  title.id = id + 'Title';
   title.className = 'audit-title';
-  title.textContent = 'Inventory';
-  empty.id = 'civInventoryEmpty';
+  title.textContent = titleText;
+  empty.id = id + 'Empty';
   empty.textContent = 'No items yet.';
   feedback.setAttribute('role', 'status');
   section.append(title, empty, items, actions, feedback);
@@ -37,14 +38,14 @@ export function mountPrivateInventory(root, inventory, craft, fishing) {
 
   const canAfford = recipe => recipe.ingredients.every(({ itemId, quantity }) =>
     (current?.stock[itemId] ?? 0) >= quantity);
-  const controls = privateHandcraftRecipes.map((recipe, index) => {
+  const controls = recipes.map((recipe, index) => {
     const row = doc.createElement('div');
     const button = doc.createElement('button');
     const requirements = doc.createElement('span');
     const outputName = recipe.outputs.map(({ itemId }) => itemNames.get(itemId)).join(', ');
     button.type = 'button';
     button.textContent = 'Craft ' + outputName;
-    requirements.id = 'civHandcraftRequirements' + index;
+    requirements.id = (id === 'civInventory' ? 'civHandcraft' : id) + 'Requirements' + index;
     requirements.textContent = ' Needs ' + recipe.ingredients.map(itemLabel).join(', ');
     button.setAttribute('aria-describedby', requirements.id);
     row.append(button, requirements);
@@ -84,5 +85,6 @@ export function mountPrivateInventory(root, inventory, craft, fishing) {
     }));
   }
   update(inventory);
+  update.dispose = () => section.remove();
   return update;
 }
