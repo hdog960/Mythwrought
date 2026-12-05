@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4e9bba5265955fcbc0cfc6d9bac7d2df68328b2d",
+  "head": "643a1e5591080d471167d1a5eb04fd6b69c4d348",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV Cinnabar Split Yard Exchange on v45 seed 19",
+  "phase": "Alpha 1.0 CIV second native service in the seed-19 desert town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Placed the original Cinnabar Split Yard Exchange at [2671,12,3396] on the qualified seed-19 town. The native worker verifies all 593 authored reachable positions, two original entrances and two links to the existing town road, with 120 and 121 native positions. The earlier Clayarch and Sandglass doors and 114 cobbles remain exact. Private Chromium cold reopens both original houses and both market entrances through native controls and recovers receipts 1–3.",
-  "blocker": "Cinnabar currently has a physical and receipt qualification in the closed branch fixture. Production commerce and ordinary generation remain open.",
-  "remaining": "Grow seed-19 or another v45 town toward the original settlement scale. Qualify procedural catalog admission, real citizen and economy authority, regional variety, device and release gates.",
-  "next": "Find an eligible fourth original building against the v45 market footprint and both existing routes, preserving the prior native road and market journals.",
+  "done": "Placed the exact original Redwash Provision House at [2715,13,3556] on v45 seed 19. Both 47- and 50-position native connections reach the town road in each direction. All 355 authored reachable positions, the two provision entrances and existing Cinnabar and house geometry survive. Closed Chromium opens all four buildings from native controls after recovering strict receipts 1–4.",
+  "blocker": "The settled town still uses the closed development host for its approved witnesses. Ordinary generation and the seed-19 merchant and inventory authority remain open.",
+  "remaining": "Continue expanding an authentic v45 town to 12–16 buildings, then qualify ordinary generation, production catalog and economy, physical iPhone acceptance and the full Alpha release.",
+  "next": "Connect the original medium desert residence at [2651,10,3557] with its three measured approach blocks and 73-position native link, preserving the existing five routes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Reproduced exact native market stage 709d62e6df06f1fe12b13815ebfdf0a80c2148e8e3f1ba3505b478472ea259ea",
-    "Closed v261 Chromium original houses, both market entrances, and all three receipts",
-    "node --check and git diff --check"
+    "Exact native Redwash placement and both original pedestrian links",
+    "Cold Chromium v261 two homes, two Cinnabar doors, two Redwash doors and all four receipts",
+    "Foundry strict and deep tools/civilization, node --check and git diff --check"
   ],
   "files": [
     "tools/civilization/audit-seed19-desert-town.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-market-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-market-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-provision-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-provision-browser.json"
   ],
   "recovery": [
-    "Run audit-seed19-desert-town.mjs with pinned Builder, --market and --stage=PATH",
-    "Pass --desert-town=PATH to the closed game browser harness"
+    "Run audit-seed19-desert-town.mjs with pinned Builder, --provision-house and --stage=PATH",
+    "Pass --desert-town=PATH to the browser harness",
+    "The exact fourth placement stage SHA-256 is 6794c1b6f6325a2e0b428580372fb7c57677f15569edae696e2e3df9ee37e5d3"
   ]
 }
