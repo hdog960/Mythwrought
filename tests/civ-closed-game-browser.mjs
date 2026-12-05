@@ -217,10 +217,11 @@ if (cityService) {
   assert.equal(JSON.parse(cityService.record).version, cityServiceEvidence.replay.stage.format);
   assert.ok(Buffer.byteLength(cityService.record) <= 2 * 1024 * 1024);
 }
-const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
+const desertTownResidence = Boolean(desertTown?.secondService && extensionFixture);
+const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture) || desertTownResidence;
 const temperateVillageResidence = Boolean(temperateVillage && extensionFixture);
 const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
-assert.ok(!followupArg || temperateVillageResidence || ((alphaTown || secondTown?.secondService) && townResidence),
+assert.ok(!followupArg || temperateVillageResidence || desertTownResidence || ((alphaTown || secondTown?.secondService) && townResidence),
   'A follow-up requires a verified predecessor residence');
 const followupPath = cityTheaterArg?.slice('--city-theater='.length) ?? followupArg?.slice('--village-followup='.length);
 const followupFixture = followupPath !== undefined ? JSON.parse(await readFile(followupPath, 'utf8')) : null;
@@ -228,13 +229,14 @@ const cityTheaterEvidence = cityTheater ? JSON.parse(await readFile(resolve(root
   'civ-v43-city-theater-native.json'), 'utf8')).service : null;
 if (followupFixture) {
   const followupFile = temperateVillageResidence ? 'civ-v45-temperate-village-supported-native.json' :
+    desertTownResidence ? 'civ-v45-seed19-desert-town-second-residence-native.json' :
     alphaTown ? 'civ-v43-town-sixth-native.json' : 'civ-v39-second-town-additional-residence-native.json';
   const native = cityTheater ? cityTheaterEvidence : JSON.parse(await readFile(resolve(root,
     'docs/developer-checkpoints/evidence/2026-12-04', followupFile), 'utf8'));
   const stage = native.replay?.stage ?? native.residence.stage;
   assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), stage.sha256);
   assert.equal(JSON.parse(followupFixture.record).version, stage.format);
-  if (temperateVillageResidence) {
+  if (temperateVillageResidence || desertTownResidence) {
     assert.equal(native.predecessor, createHash('sha256').update(extensionFixture.record).digest('hex'));
     assert.deepEqual(followupFixture.builds[0].approachFill, native.approachFill);
   }
@@ -255,11 +257,17 @@ if (cityResidence) {
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), evidence.district.replay.stage.sha256);
   assert.equal(JSON.parse(extensionFixture.record).version, evidence.district.replay.stage.format);
 } else if (townResidence) {
-  const residenceEvidence = secondTown ? 'civ-v39-second-town-residence-native.json' :
+  const residenceEvidence = desertTownResidence ? 'civ-v45-seed19-desert-town-residence-native.json' :
+    secondTown ? 'civ-v39-second-town-residence-native.json' :
     alphaTown ? 'civ-v43-town-residence-native.json' : 'civ-v39-town-compact-residence.json';
   const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', residenceEvidence), 'utf8'));
-  assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.residence.stage.sha256);
-  assert.equal(JSON.parse(extensionFixture.record).version, residence.residence.stage.format);
+  const stage = residence.replay?.stage ?? residence.residence.stage;
+  assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), stage.sha256);
+  assert.equal(JSON.parse(extensionFixture.record).version, stage.format);
+  if (desertTownResidence) {
+    assert.equal(residence.predecessor, desertTownEvidence.stageHashes.secondService);
+    assert.deepEqual(extensionFixture.builds[0].approachFill, residence.approachFill);
+  }
 } else if (temperateVillageResidence) {
   const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
     'civ-v45-temperate-village-residence-native.json'), 'utf8'));
@@ -332,7 +340,7 @@ try {
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
-    extensionFixture, followupFixture, townJeweler, townResidence, temperateVillageResidence,
+    extensionFixture, followupFixture, townJeweler, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
@@ -610,8 +618,9 @@ try {
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
         const expected = jeweler ? 'town-commerce-hall' : afterStreet ? 'city-service' : followup ?
-          (cityTheater ? 'city-theater' : temperateVillageResidence ? 'village-supported-residence' : 'town-residence-followup') :
-          cityResidence ? 'city-hillwood' : townResidence ? 'town-residence' :
+          (cityTheater ? 'city-theater' : temperateVillageResidence ? 'village-supported-residence' :
+            desertTownResidence ? 'desert-town-second-residence' : 'town-residence-followup') :
+          cityResidence ? 'city-hillwood' : desertTownResidence ? 'desert-town-residence' : townResidence ? 'town-residence' :
             temperateVillageResidence ? 'temperate-village-residences' : 'first-six';
         const predecessorRecovered = afterStreet ? window.fixture.roadRecovered() :
           prior ? prior.recovered() : cityResidence ? window.fixture.state().physicalRecovered : window.fixture.serviceRecovered();
@@ -895,7 +904,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture, townJeweler,
-    townResidence, temperateVillageResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
+    townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
@@ -1561,6 +1570,7 @@ try {
       ...(temperateVillageResidence ? { generator: identity.generator, classification: 'village', roadCount: roadResult.count } : {}),
       ...(additionalExtension ? { previousResidence: firstExtension, bothResidenceEntrancesReopened: true } : {}),
       ...(temperateVillageResidence && followupFixture ? { approachFill: followupFixture.builds[0].approachFill } : {}),
+      ...(desertTownResidence ? { approaches: [extensionFixture, followupFixture].filter(Boolean).map(stage => stage.builds[0].approachFill) } : {}),
       ...(jewelerAccess ? { jeweler: jewelerAccess } : {}),
       ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
