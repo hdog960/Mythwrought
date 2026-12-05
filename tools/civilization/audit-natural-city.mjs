@@ -30,6 +30,7 @@ const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
 const adaptiveCitySearch = flags.includes('--adaptive-city-search');
+const writeLease = flags.includes('--lease');
 const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
@@ -42,11 +43,12 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
+  (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search'].includes(flag) ||
+  flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal.');
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease with that rehearsal and a stage path to exercise the native writer.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -414,7 +416,8 @@ function exactPlotOptions({ canonicalId: id, placement }) {
       (exactTurn === undefined || plan.turns === exactTurn) };
 }
 
-const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => true,
+let eligibilityWithdrawn = false;
+const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => !eligibilityWithdrawn,
   isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || biome === 'snow' ? entries.size : 24,
   observeBearingColumn,
   plotOptions: startsWithDistricts ? undefined : exactPlotOptions,
@@ -462,8 +465,12 @@ if (!survey.ok || surveyOnly) {
   process.exitCode = 1;
 } else {
   let placement, paved;
+  const nativeWriter = writeLease ? { withdrawEligibility() {
+    eligibilityWithdrawn = true;
+    return () => { eligibilityWithdrawn = false; };
+  } } : undefined;
   const native = await replaySurveyedSettlement({ world, survey, catalog,
-    buildHearthsDoorSuccessor: blueprint => geometry.get(blueprint.id).overlay, hearthsDoorCrossing,
+    buildHearthsDoorSuccessor: blueprint => geometry.get(blueprint.id).overlay, hearthsDoorCrossing, nativeWriter,
     traceTradeNavigation, expectedTradePositions, retainNaturalApproaches: true, measureUpper: true,
     capture: record => { placement = record; }, captureRoad: record => { paved = record; } });
   assert.deepEqual(world.save(), before);
