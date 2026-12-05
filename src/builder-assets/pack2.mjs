@@ -4,6 +4,7 @@
 // changing Pack 3, other packs, settlement blueprints, saves or world generation.
 import {PACK2_LIVE_IDS,pack2Spec,pack2NormalizeState,
   pack2ShapeOf,pack2AuthoredMesh} from '../pack2-integration.mjs';
+import {PACK_2_IDS as timberIds} from '../block-packs/pack-2/definitions.mjs';
 
 const symbolFor=roster=>'pack2:'+String(roster).padStart(3,'0');
 const items=Object.freeze(PACK2_LIVE_IDS.map(id=>{
@@ -30,6 +31,7 @@ if(items.length!==18||bySymbol.size!==18||
   throw Error('Pack 2 symbolic construction roster changed');
 
 const TURNS=Object.freeze({north:0,east:1,south:2,west:3,none:0});
+const timberTriangleCounts=new Map();
 function yawOf(value){
   if(Number.isInteger(value)&&value>=0&&value<=3)return value;
   if(typeof value==='string'&&Object.hasOwn(TURNS,value))return TURNS[value];
@@ -63,9 +65,16 @@ export function resolvePack2BuilderAsset(symbol,orientation='north',configuratio
   if(Object.keys(requested).some(key=>!Object.hasOwn(state,key)))
     throw new TypeError('Unexpected Pack 2 builder state key');
   const shape=pack2ShapeOf(id,state);
-  const mesh=pack2AuthoredMesh(id,state);
-  if(!mesh||!Number.isInteger(mesh.triangles)||mesh.triangles<=0)
-    throw Error('Approved Pack 2 authored mesh missing');
+  // Timber geometry depends only on its authored ID and validated rotation.
+  // Reuse the count while continuing to return freshly validated shapes.
+  const timberKey=timberIds.includes(id)?id*4+state.rotation:undefined;
+  let triangleCount=timberTriangleCounts.get(timberKey);
+  if(triangleCount===undefined){
+    triangleCount=pack2AuthoredMesh(id,state)?.triangles;
+    if(!Number.isInteger(triangleCount)||triangleCount<=0)
+      throw Error('Approved Pack 2 authored mesh missing');
+    if(timberKey!==undefined)timberTriangleCounts.set(timberKey,triangleCount);
+  }
   const isFluid=id===76;
   if(isFluid){
     if(shape.boxes.length!==0||shape.solidCollision!==false||
@@ -79,7 +88,7 @@ export function resolvePack2BuilderAsset(symbol,orientation='north',configuratio
     yaw:isWater?null:yaw,state,
     shape:Object.freeze({boxes:shape.boxes}),
     fluid:isFluid,fluidVolume:isFluid?shape.occupiedVolume:null,
-    triangleCount:mesh.triangles,physical:true,builderUsable:true,
+    triangleCount,physical:true,builderUsable:true,
     worldRegistered:false,livePlaceable:false
   });
 }
