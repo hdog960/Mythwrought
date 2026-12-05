@@ -3636,19 +3636,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const trap=showHazards?dungeonDiscovery?.trapPicture():null;
       const gravity=showHazards?dungeonDiscovery?.gravityPicture():null;
       const alarm=showHazards?dungeonDiscovery?.alarmPicture():null;
+      const boss=showHazards?mobSession?.dungeonBossPicture?.():null;
       if(mountForgottenDepths){
         canvas.dataset.dungeonTrapVertices=String((trap?.vertices.length??0)/9);
         canvas.dataset.dungeonGravityVertices=String((gravity?.vertices.length??0)/9);
         canvas.dataset.dungeonAlarmVertices=String((alarm?.vertices.length??0)/9);
+        canvas.dataset.dungeonBossVertices=String((boss?.vertices.length??0)/9);
       }
-      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'');
+      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'')+'|'+(boss?.key??'');
       if(nextOutlineKey!==outlineKey){
         outlineKey=nextOutlineKey;
         // Teal indicates the mineable target; amber marks the adjacent
         // valid placement cell. Both are world-space geometry, not HUD.
         const mine=focused?.hit?outlineVertices(focused.hit,[.44,.90,.81]):new Float32Array();
         const preview=placeKey?outlineVertices(focused.adjacent,[.97,.76,.38]):new Float32Array();
-        const layers=[mine,preview,echo.vertices,trap?.vertices,gravity?.vertices,alarm?.vertices].filter(Boolean);
+        const layers=[mine,preview,echo.vertices,trap?.vertices,gravity?.vertices,alarm?.vertices,boss?.vertices].filter(Boolean);
         const data=new Float32Array(layers.reduce((length,vertices)=>length+vertices.length,0));
         let offset=0;
         for(const vertices of layers){data.set(vertices,offset);offset+=vertices.length;}
@@ -5623,13 +5625,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsReward:()=>dungeonDiscovery?.rewardProposal()??null,
         forgottenDepthsModelCount:()=>dungeonModels?.size??0,
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
-        forgottenDepthsLiveEncounter:()=>{
+        forgottenDepthsLiveEncounter:(isBoss=false)=>{
           const runtime=dungeonEncounterRuntime;
-          if(!runtime||!mobSession?.admitDungeonEncounter)return null;
-          const actor=mobSession.engine.get(runtime.actorId);
-          return {id:runtime.actorId,encounterId:runtime.encounterId,
+          const candidate=isBoss?runtime?.boss:runtime?.archer;
+          if(!candidate||!mobSession?.admitDungeonEncounter)return null;
+          const actor=mobSession.engine.get(candidate.actorId);
+          return {id:candidate.actorId,encounterId:candidate.encounterId,
             actor:actor?{position:actor.position,health:actor.health,state:actor.state,height:actor.species.body.height}:null,
-            visible:mobSession.drawEntities().some(entity=>entity.id===runtime.actorId)};
+            visible:mobSession.drawEntities().some(entity=>entity.id===candidate.actorId),
+            ...(isBoss?{battle:mobSession.dungeonBossStatus()}:{}),
+          };
         },
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
         forgottenDepthsAlarm:()=>dungeonDiscovery?.alarmStatus()??null,

@@ -184,6 +184,13 @@ export class MobCombat {
     return true;
   }
 
+  #strikeEncounter(mob, target) {
+    const damage = mob?.species.combat.damage ?? 0;
+    if (!active(mob) || mob.encounter !== true || !eligibleTarget(target) || damage <= 0 ||
+        (typeof target.damage !== 'function' && typeof target.settleDamage !== 'function')) return false;
+    return this.#applyTargetDamage(target, Object.freeze({ type: 'damage', source: mob.id, target: target.id, amount: damage }));
+  }
+
   defend(companion, targetId) {
     const target = this.#engine.get(targetId);
     if (!companion?.important || !companion.species.behavior.defensive ||
@@ -212,15 +219,15 @@ export class MobCombat {
       this.#settledDamage=null;
     }
     if (Number.isFinite(seconds) && seconds >= 0) this.#time += Math.min(seconds, 4 / 30);
+    const encounter = context.encounterExposure?.(target);
+    if (encounter) this.#strikeEncounter(this.#engine.get(encounter), target);
     for (const id of this.#attempts.keys()) if (!this.#engine.get(id)) this.#attempts.delete(id);
     const steps = this.#behavior.advance(seconds, {
       ...context, target,
       onAttack: (mob, candidate) => {
         if (candidate !== target || (typeof target.damage !== 'function' && typeof target.settleDamage !== 'function')) return;
         if (mob.encounter === true) {
-          const { damage } = mob.species.combat;
-          if (damage > 0 && context.encounterStrike?.(mob, target) === true)
-            this.#applyTargetDamage(target, Object.freeze({ type: 'damage', source: mob.id, target: target.id, amount: damage }));
+          if (context.encounterStrike?.(mob, target) === true) this.#strikeEncounter(mob, target);
           return;
         }
         if (hostileTactics[mob.species.id]?.attack === 'ranged') this.#launch(mob,target);

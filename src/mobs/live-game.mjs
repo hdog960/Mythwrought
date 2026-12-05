@@ -17,6 +17,7 @@ import {sectionForY} from '../depth.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
 import {bossArena} from '../forgotten-depths/bosses.mjs';
+import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
 import {compileEncounters} from '../forgotten-depths/encounters.mjs';
 import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
@@ -182,16 +183,18 @@ export function createLiveMobSession({
     companions=new CompanionManager(engine,query,combat);
     animals=new AnimalInteractions(engine,query);
   }
-  let drawDungeon=null;
+  let drawDungeon=null, bossBattle=null;
   if(typeof encounterAuthority?.readOwnerFrame==='function'){
     const {graph,geometry,furnishing,binding}=world.forgottenDepthsLayout;
+    const arena=bossArena(graph,geometry,furnishing,binding);
     drawDungeon=createDungeonDrawProjection({
       scope:{...binding.identity,generation:binding.identity.sourceVersion},
       encounters:compileEncounters(graph,geometry,furnishing,binding),
-      bossPlan:bossArena(graph,geometry,furnishing,binding).plan,
+      bossPlan:arena.plan,
       readOwnerFrame:()=>canAct()?encounterAuthority.readOwnerFrame():null,
       readRevision:()=>query.revision(),
     });
+    bossBattle=createBoneArchitectBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
   }
   const citizenActors=new Map();
   function prepareCitizen(citizen){
@@ -306,6 +309,11 @@ export function createLiveMobSession({
       tick:Math.floor(elapsed*30),readRevision,resident:queryResident});
     return result?.hit===true;
   }
+  function encounterExposure(target){
+    const mob=engine.get(bossBattle.actorId);
+    const current=mob&&drawDungeon().some(actor=>actor.id===mob.id);
+    return bossBattle.step(mob,current?target?.position??null:null);
+  }
   function advance(seconds,regions=[]){
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
@@ -337,9 +345,10 @@ export function createLiveMobSession({
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
       ...(drawDungeon?{encounterStrike}:{}),
+      ...(bossBattle?{encounterExposure}:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
-      override:mob=>animals.directive(mob)??
+      override:mob=>mob.id===bossBattle?.actorId?{state:'arena',heading:[0,0]}:animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
         // An owned animal must not run from its own player as though the
         // threatening flag represented a stranger. Stay approachable within
@@ -370,6 +379,7 @@ export function createLiveMobSession({
       yaw:Math.atan2(shot.velocity[0],shot.velocity[2]),visual:'projectile'
     }));
     const dungeon=drawDungeon?.().map(actor=>{
+      if(actor.id===bossBattle?.actorId&&bossBattle.status()?.mode==='warning')return {...actor,visual:'prepare-attack'};
       const visual=behavior.state(actor.id);
       return visual==='prepare-attack'||visual==='attack'?{...actor,visual}:actor;
     })??[];
@@ -590,7 +600,9 @@ export function createLiveMobSession({
     ...(citizens.size?{citizenStatus,saveCitizen}:{}),
     ...(encounterAuthority?{
       admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null,
-      reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0
+      reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
+      dungeonBossPicture:()=>bossBattle?.picture()??null,
+      dungeonBossStatus:()=>bossBattle?.status()??null,
     }:{}),
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),

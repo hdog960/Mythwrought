@@ -91,12 +91,13 @@ const forgottenDepthsAmbush = process.argv.includes('--forgotten-depths-ambush')
 const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat');
 const forgottenDepthsRender = process.argv.includes('--forgotten-depths-render');
 const forgottenDepthsLiveCombat = process.argv.includes('--forgotten-depths-live-combat');
+const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
-  forgottenDepthsRender || forgottenDepthsLiveCombat;
+  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsBoss;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -756,8 +757,9 @@ try {
 
   let preparedExpedition = null;
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
-      forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat) {
-    const roomId = forgottenDepthsReward ? 'r0.8' : forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' :
+      forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsBoss) {
+    const roomId = forgottenDepthsBoss ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
+      forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' :
       forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
@@ -767,7 +769,7 @@ try {
     }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat, qualifyDraw: forgottenDepthsRender });
     assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
       forgottenDepthsReward || forgottenDepthsLiveCombat ? [] :
-      forgottenDepthsWalkway ? ['e110','e139','e55','e84'] : ['e55','e84']);
+      forgottenDepthsWalkway || forgottenDepthsBoss ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
 
@@ -1016,7 +1018,73 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsLiveCombat) {
+      if (forgottenDepthsBoss) {
+        startPhase('enter the original fifth-floor Bone Architect arena after all four native hatches');
+        const entry = [512,-169,184], fightingCell = [506,-169,185];
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);
+        const admission = await page.waitForFunction(() => {
+          const frame = window.__mythwroughtTest.forgottenDepthsLiveEncounter(true);
+          return frame?.visible && frame.actor?.health === 74 ? frame : null;
+        }, undefined, { timeout: 45000 }).then(handle => handle.jsonValue());
+        const warningOf = ability => page.waitForFunction(ability => {
+          const frame = window.__mythwroughtTest.forgottenDepthsLiveEncounter(true);
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonBossVertices);
+          return frame?.battle?.ability === ability && frame.battle.mode === 'warning' && vertices > 0 ?
+            { ...frame.battle, vertices } : null;
+        }, ability, { timeout: 35000 }).then(handle => handle.jsonValue());
+        const warnings = [await warningOf('bone-rows')];
+        const safe = await page.waitForFunction(() => {
+          const battle = window.__mythwroughtTest.forgottenDepthsLiveEncounter(true)?.battle;
+          return battle?.lastPulse?.hit === false ? battle.lastPulse : null;
+        }, undefined, { timeout: 30000 }).then(handle => handle.jsonValue());
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus()?.health), 100);
+        poses.push(await walkTo(fightingCell, .12));
+        const exposed = await page.waitForFunction(() => {
+          const game = window.__mythwroughtTest, battle = game.forgottenDepthsLiveEncounter(true)?.battle;
+          return battle?.lastPulse?.hit === true ? { ...battle.lastPulse, health: game.mobStatus()?.health } : null;
+        }, undefined, { timeout: 35000 }).then(handle => handle.jsonValue());
+        assert.equal(exposed.health, 87);
+        startPhase('use normal touch control through all three authored arena phases');
+        const hits = [];
+        for (const remaining of [66,58,50,42,34,26,18,10,2,0]) {
+          await page.evaluate(() => {
+            const game = window.__mythwroughtTest;
+            const { position, height } = game.forgottenDepthsLiveEncounter(true).actor;
+            game.aimAtStagedPoint(position[0], position[1] + height * .58, position[2]);
+          });
+          await page.locator('#dig').tap();
+          await page.getByText(remaining ? 'Hit Bone Architect · ' + remaining + ' health' : 'Hit Bone Architect · downed',
+            { exact: true }).waitFor({ timeout: 20000 });
+          hits.push(remaining);
+          if (remaining === 42) warnings.push(await warningOf('ossuary-collapse'));
+          if (remaining === 18) warnings.push(await warningOf('rib-cage'));
+        }
+        const revision = preparedExpedition.revision + 1;
+        await waitForRevision(revision);
+        const committed = await readBytes(), ledger = JSON.parse(committed), defeat = JSON.parse(ledger.receipts.at(-1).outcome);
+        assert.deepEqual(JSON.parse(ledger.state).dungeon.defeatedBosses, [admission.encounterId]);
+        assert.equal(defeat.kind, 'dungeon-defeat');
+        assert.deepEqual(defeat.receipt.actorIds, [admission.id]);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('re-enter the original arena offline and recover the exact boss defeat');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(revision);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);
+        await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsLiveEncounter(true)?.actor === null);
+        const frame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
+        await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 55,
+          frame, { timeout: 25000 });
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsLiveEncounter(true)?.actor), null);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, admission, safe, exposed,
+          warnings, hits, defeat, glError, terminalColdNoRespawn: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsLiveCombat) {
         startPhase('fight the original Spectral Archer admitted by the normal signed game session');
         const entry = [472,-121,95];
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);

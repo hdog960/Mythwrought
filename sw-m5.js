@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-live-spectral-archer-rc1';
-const ASSET_RELEASE='20261204-fd-v41-live-spectral-archer-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-bone-architect-rc1';
+const ASSET_RELEASE='20261204-fd-v41-bone-architect-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -52,6 +52,7 @@ const SOURCE_ASSETS=[
   "./src/forgotten-depths/alarms.mjs",
   "./src/forgotten-depths/creature-content.mjs",
   "./src/forgotten-depths/spectral-archer.mjs",
+  "./src/forgotten-depths/bone-architect.mjs",
   "./src/forgotten-depths/boss-models.mjs",
   "./src/forgotten-depths/render-models.mjs",
   "./src/forgotten-depths/rewards.mjs",

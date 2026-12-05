@@ -1,4 +1,5 @@
 import { bossArena } from '../forgotten-depths/bosses.mjs';
+import { boneArchitectProfile } from '../forgotten-depths/bone-architect.mjs';
 import { createDungeonEncounterAuthority } from '../forgotten-depths/encounter-authority.mjs';
 import { compileEncounters } from '../forgotten-depths/encounters.mjs';
 import { spectralArcherProfile } from '../forgotten-depths/spectral-archer.mjs';
@@ -10,7 +11,14 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   const row = encounters.rows.find(value => value.roomId === 'r0.2');
   const member = row?.members.find(value => value.speciesId === spectralArcherProfile.id);
   if (!member) throw Error('Original signed Spectral Archer socket is unavailable');
-  const actorId = graph.dungeonId + '/' + graph.digest + '/' + member.id;
+  const arena = bossArena(graph, geometry, furnishing, binding);
+  const archer = { actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id, encounterId: row.id,
+    roomId: row.roomId, profile: spectralArcherProfile };
+  const boss = arena.plan.type.id === boneArchitectProfile.id ? { actorId: arena.plan.actorId,
+    encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: boneArchitectProfile } : null;
+  const candidates = [archer, boss].filter(Boolean);
+  const byRoom = new Map(candidates.map(candidate => [candidate.roomId, candidate]));
+  const profiles = new Map(candidates.map(candidate => [candidate.actorId, candidate.profile]));
   const scope = { ...binding.identity, generation: binding.identity.sourceVersion };
   const readEpoch = createMobSourceRevision(world);
   const readRevision = () => graph.digest + '/' + readEpoch();
@@ -20,31 +28,34 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   function readLease() {
     if (!isCurrent()) return null;
     const player = readPlayer(), room = roomAt(player);
-    if (!room || room.id !== row.roomId || !owner.read().dungeon.discovered.includes(room.id) || !resident(room.cell)) return null;
+    if (!room || !byRoom.has(room.id) || !owner.read().dungeon.discovered.includes(room.id) || !resident(room.cell)) return null;
     return { ...scope, authorized: true, active: true, revision: readRevision(), roomId: room.id,
       player: [player.x, player.feet, player.z], residentAt: point => resident(point.map(Math.floor)) };
   }
 
-  const authority = createDungeonEncounterAuthority({ scope, encounters, arena: bossArena(graph, geometry, furnishing, binding),
+  const authority = createDungeonEncounterAuthority({ scope, encounters, arena,
     readLease, readState: () => owner.read().dungeon, readCell, readRevision, readEngine,
-    readApprovedProfile: (id, modelId) => id === actorId && modelId === spectralArcherProfile.id ? spectralArcherProfile : null,
+    readApprovedProfile: (id, modelId) => profiles.get(id)?.id === modelId ? profiles.get(id) : null,
     readTerminal: owner.isEncounterTerminal,
     verifyRestore: () => false,
   });
 
   function admit() {
     const lease = readLease(), session = readSession(), engine = session?.engine;
-    if (!lease || typeof session?.admitDungeonEncounter !== 'function' || engine.get(actorId) ||
-        owner.isEncounterTerminal(actorId, row.id) !== false) return null;
+    const candidate = lease && byRoom.get(lease.roomId);
+    if (!candidate || typeof session?.admitDungeonEncounter !== 'function' || engine.get(candidate.actorId) ||
+        owner.isEncounterTerminal(candidate.actorId, candidate.encounterId) !== false) return null;
     const actors = engine.all(), counts = engine.counts();
     const occupied = actors.map(({ position: [x,y,z], species: { body: { radius, height } } }) =>
       [x-radius,y,z-radius,x+radius,y+height,z+radius]);
     const observation = { ...scope, revision: lease.revision, roomId: lease.roomId, player: lease.player,
       live: counts.total, awake: counts.awake, existingIds: actors.map(actor => actor.id), occupied };
-    const proposal = encounters.propose(owner.read().dungeon, observation, readCell, readRevision).requests.find(request => request.id === actorId);
-    return proposal ? session.admitDungeonEncounter({ id: proposal.id, modelId: proposal.speciesId,
+    const dungeon = owner.read().dungeon;
+    const proposal = candidate === boss ? arena.admission(dungeon, observation, readCell, readRevision).request :
+      encounters.propose(dungeon, observation, readCell, readRevision).requests.find(request => request.id === candidate.actorId);
+    return proposal ? session.admitDungeonEncounter({ id: proposal.id, modelId: proposal.speciesId ?? proposal.archetype,
       center: proposal.center, revision: proposal.sourceRevision ?? proposal.revision }) : null;
   }
 
-  return { world, authority, readRevision, admit, actorId, encounterId: row.id };
+  return { world, authority, readRevision, admit, archer, boss };
 }
