@@ -185,7 +185,8 @@ function replaySnapshot(loaded, reloaded, staged) {
 }
 
 /** Native terrain and sidecar replay in a disposable store. */
-export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing, site, capture }) {
+export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing, site, capture,
+  measureUpper = false }) {
   const prepared = await stageVillagePlots(world, [{ overlay, plan, approach, approachFill }]);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
@@ -193,7 +194,9 @@ export async function replayVillagePlot({ world, overlay, plan, approach, approa
     generator: world.base.generationProfile.generator, plans: [plan], before: prepared.before,
     staged: readVillagePlacementSave(prepared.storage, world.seed) }));
   const { snapshotSha256, ...snapshot } = replaySnapshot(loaded, reloaded, prepared.staged);
-  return { ...snapshot, ...walking, snapshotSha256 };
+  const upper = measureUpper ?
+    upperConstruction(loaded, overlay.staticPlacements.map(row => prepared.positioned[0].at(row.at))) : {};
+  return { ...snapshot, ...walking, ...upper, snapshotSha256 };
 }
 
 export async function replayVillageOasis({ world, overlay, plan, approach, doorCrossing, route, oasis, fishingSource }) {

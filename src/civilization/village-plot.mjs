@@ -60,7 +60,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       if (feetY > fromY) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
       previousY = feetY;
     }
-    if (supportApproach && classification === 'city') {
+    if (supportApproach) {
       // A falling player cannot immediately step back up from a single-cell
       // hollow. Fill that hollow when both adjoining surfaces are level.
       for (let index = 1; index < route.length - 1; index++) {
