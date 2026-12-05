@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "537b67c6909b4afcb85557c25eaafd6a3748bfdd",
+  "head": "c46e635575b41a56b197963edf374ead0b53e401",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Original Underworld gallery compatibility on signed v43 terrain",
+  "phase": "Alpha 1.0 | Connected original Underworld gallery on versioned v44 candidate",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "All 80 original compact galleries and 10,320 stations walk in both directions in one read-only v43 projection. The audit verifies 62,505 source cells, retains 30,657 original floors and preserves both saves. Projected gallery windows peak at 942 resident and 1,536 staging faces. The exact whole-network union exceeds the inherited global construction gate with 31,848 cuts and 84,728 positive faces.",
-  "blocker": "Full gallery construction exceeds the inherited global caps. Physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Keep the full network outside live generation while the aggregate gate applies. Advance original connected galleries that fit within existing source and renderer limits.",
-  "next": "Carry the lowest-cost native connection from seed 180 into a separate versioned receiving candidate, preserving the signed v43 save and all current protected terrain.",
+  "done": "The original east lowest-layer gallery joins seed 180's native stair. All 617 native positions walk both ways, with 280 added cuts, 1,881 resident and 3,181 staging faces. Seed −743 keeps its proven stair after the connector refuses. The v253 installed browser descended into the gallery, mined deepstone, and preserved its floor and exact save offline. Historical v43 reopened intact and the two relic-receipt scopes stay independent.",
+  "blocker": "Full original gallery construction exceeds the existing aggregate cap. Physical installed iPhone and creator production acceptance remain pending.",
+  "remaining": "Qualify v44 as the default private Alpha preview with its existing Dungeon, Journal, forage and relic paths. Retain the original whole-network gallery gate and accepted historical profiles.",
+  "next": "Run the stock Alpha preview creation flow on v44 with original Journal, Forgotten Depths, mushroom and Aetherheart interactions, preserving existing saved worlds.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The pinned 42856f74 original source and current native v43 replay passed the complete bounded comparison, movement, exact cuts, ownership cost and unchanged save checks.",
-    "Foundry strict scan of the new audit at 537b67c6 reported no findings."
+    "Native original gallery and support parity, 617-position new route both ways and historical profile fallback passed. Seventeen focused update, cache and terrace tests passed.",
+    "Installed Chromium verified 756 public digests and passed native descent, Mine, exact offline recovery and v43/v44 relic receipt isolation. The initial replay stalled while requiring intermediate grounded samples. The corrected harness checks the stable end of the continuous descent and turn.",
+    "Foundry strict deep scanned 97 affected planner, renderer entry and World Ascension modules at 5807cc35 with zero findings. The final commit adds the exact browser receipt only."
   ],
   "files": [
-    "tools/world-ascension/audit-current-underworld-galleries.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/underworld-v43-gallery-intake.json"
+    "src/living-underworld/generated-lowest-gallery.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v44-lowest-gallery-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v253-underworld-gallery-browser.json"
   ],
   "recovery": [
-    "Run node tools/world-ascension/audit-current-underworld-galleries.mjs PATH_TO_PINNED_UNDERWORLD. This milestone leaves the private v252 shell unchanged."
+    "Run audit-mounted-deep-stair.mjs --gallery PINNED_UNDERWORLD and tests/world-ascension-sands-offline-browser.mjs --lowest-gallery using Chromium. The candidate build is 20261204-native-underworld-gallery-rc1."
   ]
 }
