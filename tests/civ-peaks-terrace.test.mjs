@@ -7,6 +7,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as latest, WORLD_ASCENSIO
   from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
+import { BLOCK } from '../src/voxel.mjs';
 
 test('Civilization surveys upper Shattered Peaks terrain and excludes protected landmarks', () => {
   const seed = -743;
@@ -86,4 +87,24 @@ test('Civilization protects the original Buried Fragment path in Forgotten Sands
   assert.equal(road(59), null);
   assert.deepEqual(road(57).cells.map(cell => cell.at), [[687, 8, 57]]);
   assert.deepEqual(world.save(), before);
+});
+
+test('Civilization refuses roads with an unsupported or obstructed endpoint', () => {
+  const seed = 42;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, latest)));
+  const site = { classification: 'village', biome: 'desert' };
+  const route = [686, 687, 688].map(x => [x, 9, 57]);
+  const plan = () => prepareVillageRoad(world, { site, route, reserved: () => false });
+  const initial = plan();
+  assert.ok(initial?.isCurrent());
+
+  assert.equal(world.set(686, 8, 57, BLOCK.AIR), true);
+  assert.equal(initial.isCurrent(), false);
+  assert.equal(plan(), null);
+  assert.equal(world.set(686, 8, 57, 257), true);
+
+  assert.equal(world.set(688, 9, 57, BLOCK.STONE), true);
+  assert.equal(plan(), null);
+  assert.equal(world.set(688, 9, 57, BLOCK.AIR), true);
+  assert.deepEqual(plan().cells, initial.cells);
 });

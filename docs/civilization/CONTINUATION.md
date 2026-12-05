@@ -555,6 +555,8 @@ Run `audit-village-cohort.mjs PINNED_BUILDER --road --temperate-v45 --after-lark
 
 Append `--settlement-map-discovery` to the three-settlement replay. The original placement receipts unlock grounded discovery at Duneflute Caravan Tavern, Larkhollow Lantern House, and Brookmere Forked Eave House. Each landmark starts hidden and records only after the player walks onto its intact stone entry. Chromium selected Brookmere in the stock map and cold-reopened all three exact markers with the original terrain and receipt histories. [Settlement map replay](../developer-checkpoints/evidence/2026-12-04/v291-settlement-map-browser.json)
 
+The original road planner now checks native standing support and player headroom at both endpoints. A seed-42 road crossed accepted land even after its departure floor was removed or arrival was blocked. It now refuses both cases, and the unchanged road, the supported Duneflute road and the combined temperate village all reproduce their original stages. [Endpoint regression](../../tests/civ-peaks-terrace.test.mjs)
+
 The v264 native views show the Cinnabar Split Yard Exchange and Redwash Provision House in the actual game after a cold reopen and native door crossings. The browser reported zero settled graphics errors and kept both scenes within the existing owner and GPU limits. Foundry checked the captured PNG files. [Replay and captures](../developer-checkpoints/evidence/2026-12-04/v264-town-visuals/replay.json)
 
 Natural road planning now retries within the same survey area when the native body encounters a blocking seam between supported centers. It retains an already walkable shortest route. The exact seed-19 paved road, connection report and replay bytes reproduce unchanged.

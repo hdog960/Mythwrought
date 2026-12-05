@@ -2,7 +2,7 @@ import { groundCell, groundShape } from '../block-packs/pack-2/ground.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
-import { BLOCK } from '../voxel.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
 export const VILLAGE_ROAD_PAVING_ID = 71;
@@ -65,9 +65,14 @@ function prepareSettlementRoad(world, site, route, reserved, classification) {
   if (!canStepFromPaving(path[1][1], path[0][1]) ||
       !canStepFromPaving(path.at(-2)[1], path.at(-1)[1])) return null;
 
+  const endpoints = [path[0], path.at(-1)];
   const revision = createMobSourceRevision(world), expectedRevision = revision();
   const sameRevision = () => revision() === expectedRevision;
   function read() {
+    // Existing approaches can have placed support, so check the controller's
+    // standing body directly instead of requiring unedited bearing terrain.
+    if (!endpoints.every(([x, feet, z]) => !collides(world, x + .5, feet, z + .5) &&
+        collides(world, x + .5, feet - .002, z + .5))) return null;
     const cells = [];
     for (let i = 1; i < path.length - 1; i++) {
       const [x, feet, z] = path[i], y = feet - 1;
