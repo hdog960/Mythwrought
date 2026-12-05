@@ -96,8 +96,35 @@ const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regio
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
 const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
-const aetherwildsBatchTwoLive = process.argv.includes('--aetherwilds-batch-two-live');
-const aetherwildsBatchThreeLive = process.argv.includes('--aetherwilds-batch-three-live');
+const wildlifeHabitatCases = [
+  {
+    flag: '--aetherwilds-batch-two-live', previous: 'aetherwilds-verdant-duo-browser.json', capacity: 22,
+    sites: [
+      { species: 'aw:root-tortoise', point: [-2130, 42, -1748], motion: 'walk', vertices: 180,
+        defense: { point: [-2146, 41, -1748], intent: 'withdraw-shell' } },
+      { species: 'aw:veil-moth', point: [-848, 37, -653], motion: 'fly', vertices: 144 },
+      { species: 'aw:suncrest-hunter', point: [-2210, 36, -2418], motion: 'walk', vertices: 216 },
+    ],
+  },
+  {
+    flag: '--aetherwilds-batch-three-live', previous: 'aetherwilds-batch-two-live-browser.json', capacity: 34,
+    sites: [
+      { species: 'aw:dewback', point: [-1994, 31, -2005], motion: 'walk', vertices: 180,
+        defense: { point: [-2010, 32, -2005], intent: 'curl-defend' } },
+      { species: 'aw:bramble-kite', point: [-1953, 33, -2093], motion: 'fly', vertices: 144 },
+      { species: 'aw:lament-owl', point: [-735, 18, -619], motion: 'fly', vertices: 144 },
+    ],
+  },
+  {
+    flag: '--aetherwilds-batches-four-five', previous: 'aetherwilds-batch-three-browser.json', capacity: 58,
+    sites: [
+      { species: 'aw:mirror-finch', point: [-2011, 35, -2544], motion: 'fly', vertices: 144 },
+      { species: 'aw:amber-gecko', point: [-2231, 33, -2454], motion: 'walk', vertices: 180 },
+      { species: 'aw:dune-hammer', point: [-2180, 38, -2454], motion: 'walk', vertices: 180 },
+    ],
+  },
+];
+const wildlifeHabitatCase = wildlifeHabitatCases.find(scenario => process.argv.includes(scenario.flag));
 const aetherwildsSkyStructures = process.argv.includes('--aetherwilds-sky-structures');
 const aetherwildsElevatedSites = process.argv.includes('--aetherwilds-elevated-sites');
 const aetherwildsCatchments = process.argv.includes('--aetherwilds-catchments');
@@ -129,8 +156,8 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
-  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsBatchTwoLive ||
-  aetherwildsBatchThreeLive || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || Boolean(wildlifeHabitatCase) ||
+  aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -471,12 +498,8 @@ if (aetherwildsVerdantDuo) {
   const sky = JSON.parse(await readPortable('aetherwilds-sky-structures-browser.json'));
   crossingFixture.canonical = sky.canonical;
 }
-if (aetherwildsBatchTwoLive) {
-  const verdant = JSON.parse(await readPortable('aetherwilds-verdant-duo-browser.json'));
-  crossingFixture.canonical = verdant.canonical;
-}
-if (aetherwildsBatchThreeLive) {
-  const previous = JSON.parse(await readPortable('aetherwilds-batch-two-live-browser.json'));
+if (wildlifeHabitatCase) {
+  const previous = JSON.parse(await readPortable(wildlifeHabitatCase.previous));
   crossingFixture.canonical = previous.canonical;
 }
 if (aetherwildsPrismHopper) {
@@ -775,20 +798,10 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsBatchTwoLive || aetherwildsBatchThreeLive) {
+  if (wildlifeHabitatCase) {
     const fauna = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
     const position = at => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), at);
-    const sites = aetherwildsBatchThreeLive ? [
-      { species: 'aw:dewback', point: [-1994, 31, -2005], motion: 'walk', vertices: 180,
-        defense: { point: [-2010, 32, -2005], intent: 'curl-defend' } },
-      { species: 'aw:bramble-kite', point: [-1953, 33, -2093], motion: 'fly', vertices: 144 },
-      { species: 'aw:lament-owl', point: [-735, 18, -619], motion: 'fly', vertices: 144 },
-    ] : [
-      { species: 'aw:root-tortoise', point: [-2130, 42, -1748], motion: 'walk', vertices: 180,
-        defense: { point: [-2146, 41, -1748], intent: 'withdraw-shell' } },
-      { species: 'aw:veil-moth', point: [-848, 37, -653], motion: 'fly', vertices: 144 },
-      { species: 'aw:suncrest-hunter', point: [-2210, 36, -2418], motion: 'walk', vertices: 216 },
-    ];
+    const { sites, capacity } = wildlifeHabitatCase;
     await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
@@ -801,7 +814,10 @@ try {
         return report.draws > 0 && report.surveyedAnimals.some(actor => actor.species === species &&
           actor.motion === motion && actor.clearance === 'clear' && actor.modelVertices === vertices);
       }, site, { timeout: 45000 });
-      observed.push((await fauna()).surveyedAnimals.find(actor => actor.species === site.species));
+      const report = await fauna();
+      assert.ok(report.actors <= 8 && report.models <= 12);
+      assert.ok((await inspectAetherwilds()).owners.owners <= 12);
+      observed.push(report.surveyedAnimals.find(actor => actor.species === site.species));
       if (site.defense) {
         await position(site.defense.point);
         await page.waitForFunction(({ species, defense }) => {
@@ -816,7 +832,7 @@ try {
     const canonical = await readHarvest(), state = JSON.parse(canonical.state).aetherwildsPosition;
     assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
     assert.deepEqual(canonical.receipts.slice(0, -1), crossingFixture.canonical.receipts);
-    assert.equal(state.wildlife.maxEntities, aetherwildsBatchThreeLive ? 34 : 22);
+    assert.equal(state.wildlife.maxEntities, capacity);
     assert.equal(state.wildlife.maxActive, 8);
     assert.deepEqual(state.wildlife.entities.slice(0, prior.entities.length).map(actor => [actor.id, actor.species]),
       prior.entities.map(actor => [actor.id, actor.species]));
