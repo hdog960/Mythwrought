@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0d6df1ab954e6b86c4214fb49fd47304cc31ada7",
+  "head": "a13376f0577f394a0090a2c92e1895cbac2e2c3c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV3 and CIV16 exact compact Snow roof fits natural terrain and the native renderer",
+  "phase": "CIV15 explicit Pack 3 ownership in native settlement placement and recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original seed-180 compact Snow cottage fits the v45 landscape at [-1895,14,360] in region [-3,0], where its original orientation and native foundation rules both hold. The live Pack 3 sidecar parser cold reopens all 156 authored roof blocks. Eight real mesh owners reproduce their exact vertices with an 11040-vertex maximum under the 12000 cap. The existing native world and Pack 2 bytes are preserved.",
-  "blocker": "The existing multi-owner settlement witness lacks Pack 3. The legacy Hearth materializer also rejects authored unoriented rows and does not submit Pack 3 placements.",
-  "remaining": "Integrate the cottage's native Pack 3 sidecar with the placement transaction, materialize the complete original source and qualify stock gameplay.",
-  "next": "Extend mixed settlement placement and recovery with an explicit Pack 3 owner group while preserving every historical witness format.",
+  "done": "v310 adds a bounded compressed version-eight placement witness carrying the Pack 3 primary and previous-good bytes. The existing placement lease verifies the native roof before repairing an interrupted terrain primary. The live Pack 3 owner can atomically place and verify a draft roof batch and restores both original records and runtime cells if the write fails. Historical stages retain their owner groups and bytes. The full original Snow roof evidence replaces the malformed one-line evidence file from checkpoint 479.",
+  "blocker": "The older Hearth assembly still needs to map its source orientations and route Pack 3 assets to the authorized native batch writer.",
+  "remaining": "Materialize the complete original cottage with the exact authored roof, furniture, foundations, approach and native doors, then qualify it through gameplay.",
+  "next": "Assemble the complete original small Snow cottage at [-1895,14,360] and reopen the resulting exact mixed-owner world and all authored positions.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-snow-cottage-roof.mjs exact Builder checkout",
-    "Exact original source hash, native plot with supported approach, 156 live physical assets",
-    "Exact cold Pack 3 sidecar and all eight native vertex buffers within the unchanged per-owner cap"
+    "12 focused Pack 3 runtime, bulk rollback, cold save and settlement witness tests",
+    "Decode exact original v299 building and format-seven road records under the unchanged owner set",
+    "16 focused offline cache and update tests and 767 exact candidate manifest assets"
   ],
   "files": [
-    "tools/civilization/audit-snow-cottage-roof.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json"
+    "src/builder-assets/pack3-live.mjs",
+    "src/civilization/placement-stage.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/placement-save-repair.mjs",
+    "tests/civ-pack3-placement-owner.test.mjs"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and r1:house:snow:small:001",
-    "Source version fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
-    "v45 seed 180 origin [-1895,14,360], turn zero"
+    "v310 20261204-settlement-pack3-recovery-rc1",
+    "Version-eight scoped witness uses the existing gzip envelope and the native Pack 3 codec",
+    "Retain the original roof source fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da and exact seed-180 site"
   ]
 }
