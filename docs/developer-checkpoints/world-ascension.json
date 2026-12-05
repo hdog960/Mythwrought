@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "41d0ebba53c08bf3766a7b62d281bd90f82dfa50",
+  "head": "84155ae8e839cb9b53346b900623e6574413d314",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV2/CIV3 authenticated Larkhollow Forest placement",
+  "phase": "Alpha 1.0 CIV2/CIV4 native Enchanted Wilds landmark reservations",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original small Larkhollow Lantern House was authenticated against Builder adcdef7351e4c18a0129c50624cad4f7889e828b and accepted on natural Enchanted Forest in v45 seed 180. Native replay covered 404 authored walking positions and eight paired doors with the original south entrance step-up. Chromium repaired the interrupted base write, committed the exact typed placement receipt at revision 1, cold-reopened the world and walked through the original entrance. Candidate remains v287 with 764 verified game assets.",
-  "blocker": "This is bounded closed development evidence. Ordinary generation and production catalog admission are still gated. Homescreen production remains on Veilreach corrective v2.",
-  "remaining": "Continue ordinary settlement protection and production qualification. CIV0 accounts for 4 percent of the CIV roadmap. Catalog, integrated generation, physical iPhone acceptance and creator-controlled production release remain open.",
-  "next": "Verify that CIV site, clearance and road planners respect native Enchanted Wilds approach reservations, including an AIR cell on the exact original seed-42 Starfall or Observatory path. Reuse the source terrain reservation owner and check an existing confirmed unaffected placement.",
+  "done": "CIV planning now checks native common and uncommon Wilds landmark and monument approach reservations. On v45 seed 42 the previously unprotected natural AIR cells at the Observatory and Starfall stay clear. A previously accepted three-position road crossing Starfall is refused, while a nearby unreserved road still admits the same cobble. Original Larkhollow placement stage and native report reproduced byte for byte. Candidate v288 20261204-wilds-approach-protection-rc1 uses 764 verified game assets.",
+  "blocker": "Candidate and site qualification are limited to development. Ordinary catalog production admission remains open. The current Home Screen production package remains Veilreach corrective v2.",
+  "remaining": "Continue ordinary settlement generation and catalog qualification. CIV0 accounts for 4 percent of CIV. Integrated mobile, physical iPhone and creator-controlled production release remain open.",
+  "next": "Qualify a second settlement on the same native save by adding the exact Forest Larkhollow stage after the existing v45 seed-180 Duneflute town and its receipts. Preserve old native layers, commerce roster authority and strict site receipt lineage.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Authenticated Builder native Larkhollow survey and exact staged bytes",
-    "Chromium stock movement, interrupted repair, exact typed receipt and cold world",
-    "Source manifest checks 764 v287 assets"
+    "Original Observatory and Starfall cells and affected Starfall road regression",
+    "Exact Larkhollow native stage and report compare",
+    "18 targeted CIV and offline app-update checks",
+    "764 source-verified cache assets"
   ],
   "files": [
-    "tools/civilization/audit-larkhollow-village.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-browser.json"
+    "src/manual-biomes/profile-world.mjs",
+    "src/civilization/site-discovery.mjs",
+    "tests/civ-peaks-terrace.test.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Read docs/CROSS_CODEX_CONTINUITY.md and run continuity status before writing.",
-    "Run node tools/civilization/audit-larkhollow-village.mjs PINNED_BUILDER --stage=LARKHOLLOW_STAGE. Replay with Chromium node tests/civ-closed-game-browser.mjs --larkhollow-village=LARKHOLLOW_STAGE."
+    "Read docs/CROSS_CODEX_CONTINUITY.md and verify owner with continuity status.",
+    "Run node --test tests/civ-peaks-terrace.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs.",
+    "Regenerate Larkhollow with the v287 native audit recipe and compare its placement hash to v287-larkhollow-native.json."
   ]
 }
