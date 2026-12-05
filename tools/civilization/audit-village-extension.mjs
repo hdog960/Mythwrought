@@ -12,12 +12,13 @@ import { surveyVillageOases } from './village-oasis-survey.mjs';
 import { privateRedwashPlacementFor } from '../../src/civilization/redwash-counter.mjs';
 
 const [source, mode, servicePath, extensionPath, ...extra] = process.argv.slice(2);
-const alphaOasis = mode === '--alpha-oasis-stage';
+const connectedGalleries = mode === '--connected-galleries-oasis-stage';
+const alphaOasis = connectedGalleries || mode === '--alpha-oasis-stage';
 const oasis = alphaOasis || ['--oasis-replay', '--oasis-stage'].includes(mode);
 const staging = alphaOasis || ['--stage', '--oasis-stage'].includes(mode);
 assert.ok(source && !extra.length && (staging ? servicePath && extensionPath :
   ['--replay', '--oasis-replay'].includes(mode) ? servicePath && !extensionPath : !mode && !servicePath),
-  'Pass pinned Builder and optional --replay or --stage with a Redwash fixture. Use --oasis-replay or --oasis-stage for legacy seed 42, or --alpha-oasis-stage with the v43 seed-42 bundle.');
+  'Pass pinned Builder and optional --replay or --stage with a Redwash fixture. Use --oasis-replay or --oasis-stage for legacy seed 42, --alpha-oasis-stage for v43, or --connected-galleries-oasis-stage for v45.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -32,7 +33,7 @@ const sha256 = value => createHash('sha256').update(value).digest('hex');
 const evidence = file => json(new URL('../../docs/civilization/' + file, import.meta.url));
 const oasisStages = oasis ? await json(servicePath) : null;
 const archived = oasis ? await json(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/civ-' +
-  (alphaOasis ? 'v43-' : '') + 'oasis-redwash-native.json', import.meta.url)) : null;
+  (connectedGalleries ? 'v45-' : alphaOasis ? 'v43-' : '') + 'oasis-redwash-native.json', import.meta.url)) : null;
 const waterVillage = archived?.candidate;
 const bases = oasis ? { sourceHead: archived.sourceHead, seed: 42, generator: archived.generator, witness: oasisStages.road } :
   await evidence('VILLAGE_COHORT_EVIDENCE.json');

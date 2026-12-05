@@ -135,9 +135,11 @@ const profileEvidence = temperateCity ? 'civ-' + cityProfile + '-temperate-city-
 const villageEvidence = profileEvidence ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', profileEvidence), 'utf8')) : null;
 const placementReceipt = villageEvidence?.startup?.receipt ?? villageEvidence?.durable?.receipt;
-const alphaOasis = oasisVillage && identity.generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+const connectedGalleriesOasis = oasisVillage && identity.generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+const alphaOasis = connectedGalleriesOasis || oasisVillage && identity.generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+const oasisProfile = connectedGalleriesOasis ? 'v45' : 'v43';
 const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/civ-v43-oasis-redwash-native.json'), 'utf8')).candidate : null;
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
 const districtEvidence = secondTown?.secondService ? 'civ-v39-second-town-four-buildings-native.json' :
@@ -191,6 +193,7 @@ if (secondServiceFixture) {
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFile = cityResidenceArg?.slice('--city-residence='.length) ?? extensionArg?.slice('--village-extension='.length);
 const extensionFixture = extensionFile ? JSON.parse(await readFile(extensionFile, 'utf8')) : null;
+let connectedGalleriesOasisBuildings;
 const cityService = cityServiceArg ? JSON.parse(await readFile(cityServiceArg.slice('--city-service='.length), 'utf8')) : null;
 const cityServiceEvidence = cityService ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-' + cityProfile + '-city-service-native.json'), 'utf8')).service : null;
@@ -244,10 +247,11 @@ if (cityResidence) {
 } else if (extensionFixture) {
   assert.equal(JSON.parse(JSON.parse(extensionFixture.record).raw).plots.length, 6);
   if (alphaOasis) {
-    const { replay: { stage } } = JSON.parse(await readFile(resolve(root,
-      'docs/developer-checkpoints/evidence/2026-12-04/civ-v43-oasis-six-native.json'), 'utf8'));
+    const { replay: { stage, buildings } } = JSON.parse(await readFile(resolve(root,
+      'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-six-native.json'), 'utf8'));
     assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), stage.sha256);
     assert.equal(JSON.parse(extensionFixture.record).version, stage.format);
+    if (connectedGalleriesOasis) connectedGalleriesOasisBuildings = buildings;
   }
 }
 const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
@@ -1123,7 +1127,22 @@ try {
     }
     for (const door of extensionResult.doors)
       assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
-    if (townResidence || temperateVillageResidence) {
+    let oasisWalk;
+    if (connectedGalleriesOasisBuildings) {
+      const entrances = [];
+      for (const [index, build] of extensionFixture.builds.entries()) {
+        const plan = build.candidate?.plan ?? build.plan;
+        const { exterior, exteriorWalk } = connectedGalleriesOasisBuildings[index];
+        for (const [door, { at, facing }] of plan.entrances.entries()) {
+          const [x, feet, z] = (exterior?.[door] ?? exteriorWalk).from;
+          const cross = facing === 'east' || facing === 'west' ? 2 : 0;
+          await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+          entrances.push(at);
+        }
+      }
+      assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
+      oasisWalk = { entrances, road: await walkRoadStep(reopened) };
+    } else if (townResidence || temperateVillageResidence) {
       const arrivals = additionalExtension ? [firstExtension, additionalExtension] : [extensionResult];
       for (const { access: { from: [x, feet, z] }, doors: [at] } of arrivals) {
         const cross = Math.floor(x) === at[0] ? 0 : 2;
@@ -1509,6 +1528,7 @@ try {
       ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
         pavingCount: roadResult.count } : {}),
+      ...(oasisWalk ? { oasisWalk } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
       ...(commerce ? { commerce } : {}),

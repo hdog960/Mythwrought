@@ -6,7 +6,8 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
+  WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { privateRedwashPlacement } from '../../src/civilization/redwash-counter.mjs';
@@ -15,14 +16,16 @@ import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey
 import { replaySavedVillageFishingShore, replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
 const [builder, ...options] = process.argv.slice(2);
-const alphaProfile = options[0] === '--alpha-profile';
+const connectedGalleries = options[0] === '--connected-galleries';
+const alphaProfile = connectedGalleries || options[0] === '--alpha-profile';
 const [extensionPath, mode, stageFlag, ...extra] = alphaProfile ? [null, ...options.slice(1)] : options;
 const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
 assert.ok(builder && !extra.length && (alphaProfile ? mode === '--cohort-service' && stagePath :
   extensionPath && [undefined, '--cohort', '--cohort-service', '--fishing-source', '--same-world-shore'].includes(mode) &&
   (!stageFlag || mode === '--cohort-service' && stagePath)),
-  'Pass pinned Builder followed by the original six-building fixture and optional mode, or --alpha-profile --cohort-service --stage=PATH');
-const generator = alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
+  'Pass pinned Builder followed by the original six-building fixture, or --alpha-profile or --connected-galleries followed by --cohort-service --stage=PATH');
+const generator = connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
+  alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
 const canonicalId = 'r1:house:desert:small:015', sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
