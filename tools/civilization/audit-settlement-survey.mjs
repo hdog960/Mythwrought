@@ -9,6 +9,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
+import { createNativeHearthSurvey } from './native-hearth-survey.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
@@ -24,17 +25,22 @@ const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
 const oasisSource = flags.includes('--oasis-source');
 const townSource = flags.includes('--town-source');
 const snowSource = flags.includes('--snow-source');
+const naturalSnow = snowSource && natural;
+const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
+const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!retainNaturalApproaches || paved) &&
-  (!(oasisSource || townSource) || natural) && (!snowSource || !natural) &&
+  (!(oasisSource || townSource) || natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
   [oasisSource, townSource, snowSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag ||
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source'].includes(flag)),
-  'Pass pinned Builder and an exact cohort stage. Use --snow-source for the original six-building Snow witness');
+  'Pass pinned Builder and an exact cohort stage. Use --snow-source for the six original Snow sources, ' +
+    'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
+const load = path => import(pathToFileURL(resolve(builder, path)));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
 if (oasisSource) sourceEvidence = 'civ-v45-oasis-six-native.json';
 if (townSource) sourceEvidence = 'civ-v45-seed19-desert-town-east-residence-native.json';
@@ -43,7 +49,7 @@ const classification = townSource ? 'town' : 'village';
 const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
     '../../docs/developer-checkpoints/evidence/2026-12-04/' + sourceEvidence, import.meta.url)),
-  import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs')))]);
+  load('src/building-pool/unified/placement.mjs')]);
 const record = snowSource ? fixtureBundle.extension.record : fixtureBundle.record;
 assert.equal(createHash('sha256').update(record).digest('hex'), sourceProof.replay.stage.sha256);
 const scope = villagePlacementStageScope(record);
@@ -65,8 +71,7 @@ assert.equal(gate.preparePlacement, undefined);
 // disposable offers fixture. Catalog production approval remains separate.
 const known = new Map(stage.plots.map(plot => [plot.canonicalId, plot]));
 const offered = [], blueprints = new Map(), expectedTradePositions = new Map();
-const hearthContract = snowSource ? (await import(pathToFileURL(resolve(builder,
-  'tools/building-pool/fixture-placement-contracts.mjs')))).createHearthFixtureContract : null;
+const hearthContract = snowSource ? (await load('tools/building-pool/fixture-placement-contracts.mjs')).createHearthFixtureContract : null;
 for (const plot of stage.plots) {
   const { entry, fixture, blueprint } = await inherited.inspectPlacementSource(plot.canonicalId, plot.sourceVersion);
   assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), plot.sourceVersion);
@@ -110,7 +115,35 @@ const plotOptions = entry => {
     acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
   };
 };
-const surveyOptions = { ...options, catalog: fixtureCatalog, ...(natural ? {} : { plotOptions }) };
+let buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, snowSurvey, snowOverlays;
+if (stagePath || naturalSnow) {
+  const [hearths, navigation, regionalRepairs, snowBuilder, cottageProof] = await Promise.all([
+    load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
+    stagePath ? load('tools/building-pool/trace-trade-navigation.mjs') : null,
+    townSource ? load('src/building-pool/unified/regional-service-furnishing-repairs.mjs') : null,
+    snowSource ? load('src/building-pool/roadmap-1a/m1-physical-sources.mjs') : null,
+    snowSource ? parse(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/v311-snow-cottage-native.json', import.meta.url)) : null,
+  ]);
+  const { buildHearthsDoorSuccessor } = hearths;
+  hearthsDoorCrossing = hearths.hearthsDoorCrossing;
+  traceTradeNavigation = navigation?.traceTradeNavigation;
+  if (snowSource) {
+    snowOverlays = new Map([...blueprints.values()].map(blueprint => [blueprint.id, nativeHearthOverlay(blueprint,
+      { buildHearthsDoorSuccessor, auditM1PhysicalSources: snowBuilder.auditM1PhysicalSources,
+        mount: blueprint.id === cottageProof.canonicalId ? cottageProof.mount : undefined }).overlay]));
+    buildDoorOverlay = blueprint => snowOverlays.get(blueprint.id);
+    if (naturalSnow) snowSurvey = createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant);
+  } else {
+    buildDoorOverlay = blueprint => {
+      if (blueprint.id !== 'r1:stable:desert:medium:001') return buildHearthsDoorSuccessor(blueprint);
+      const overlay = regionalRepairs.buildOchreshadeFurnishingRepairOverlay();
+      assert.deepEqual(overlay.original, blueprint);
+      return overlay;
+    };
+  }
+}
+const surveyOptions = { ...options, catalog: fixtureCatalog,
+  ...(naturalSnow ? { plotOptions: snowSurvey.plotOptions } : natural ? {} : { plotOptions }) };
 let yields = 0;
 let routeSearchYields = 0, routeWalkYields = 0;
 const timer = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -126,7 +159,7 @@ const started = performance.now();
 const result = batched ? await surveySettlementBatched(surveyOptions, scheduler === 'default' ? undefined : customHost) :
   surveySettlement(surveyOptions);
 const elapsedMs = Math.round(performance.now() - started);
-assert.equal(result.ok, true, JSON.stringify(result));
+assert.equal(result.ok, true, JSON.stringify(naturalSnow ? { ...result, survey: snowSurvey.evidence() } : result));
 assert.equal(result.site.id, scope.site);
 assert.equal(result.plots.length, townSource ? 12 : 6);
 assert.equal(result.links.length, result.plots.length - 1);
@@ -135,22 +168,6 @@ assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 
 let materialized;
 if (stagePath) {
-  const load = path => import(pathToFileURL(resolve(builder, path)));
-  const [{ buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, regionalRepairs, snowBuilder, cottageProof] = await Promise.all([
-    load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
-    load('tools/building-pool/trace-trade-navigation.mjs'),
-    townSource ? load('src/building-pool/unified/regional-service-furnishing-repairs.mjs') : null,
-    snowSource ? load('src/building-pool/roadmap-1a/m1-physical-sources.mjs') : null,
-    snowSource ? parse(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/v311-snow-cottage-native.json', import.meta.url)) : null,
-  ]);
-  function buildDoorOverlay(blueprint) {
-    if (snowSource) return nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources: snowBuilder.auditM1PhysicalSources,
-      mount: blueprint.id === cottageProof.canonicalId ? cottageProof.mount : undefined }).overlay;
-    if (blueprint.id !== 'r1:stable:desert:medium:001') return buildHearthsDoorSuccessor(blueprint);
-    const overlay = regionalRepairs.buildOchreshadeFurnishingRepairOverlay();
-    assert.deepEqual(overlay.original, blueprint);
-    return overlay;
-  }
   let packed, pavedRecord;
   const nativeWriter = leased ? { withdrawEligibility() {
     unavailableId = result.plots[0].entry.canonicalId;
@@ -175,7 +192,7 @@ if (stagePath) {
   if (natural) bundle.layout = 'natural-districts';
   if (oasisSource) bundle.layout = 'natural-oasis';
   if (townSource) bundle.layout = retainNaturalApproaches ? 'natural-town-paved' : 'natural-town';
-  if (snowSource) bundle.layout = 'snow-village';
+  if (snowSource) bundle.layout = naturalSnow ? 'natural-snow-village' : 'snow-village';
   await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');
@@ -195,7 +212,9 @@ function editAndRestore() {
 }
 if (batched) {
   if (scheduler !== 'default') assert.ok(yields > result.links.length);
-  const revoked = await surveySettlementBatched(surveyOptions, { posesPerBatch: 1, async yieldToHost() {
+  const revokedOptions = naturalSnow ? { ...surveyOptions,
+    plotOptions: createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant).plotOptions } : surveyOptions;
+  const revoked = await surveySettlementBatched(revokedOptions, { posesPerBatch: 1, async yieldToHost() {
     await new Promise(resolve => setImmediate(resolve));
     editAndRestore();
   } });
@@ -211,6 +230,7 @@ if (leased) {
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
+  ...(naturalSnow ? { snowSurvey: snowSurvey.evidence() } : {}),
   ...(batched ? { batchedSearch: { ...(scheduler ? { scheduler, elapsedMs } : {}),
     ...(scheduler === 'default' ? {} : { hostYields: yields, routeSearchYields, routeWalkYields }),
     sourceEditDuringYieldRefused: true } } : {}),

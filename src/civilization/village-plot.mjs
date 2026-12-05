@@ -181,7 +181,8 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
-  if (![2, searchStride].includes(stride) || !Number.isSafeInteger(radius) || radius < stride || radius > 48 ||
+  // A physical mesh budget can depend on either coordinate's parity.
+  if (![1, 2, searchStride].includes(stride) || !Number.isSafeInteger(radius) || radius < stride || radius > 48 ||
       radius % stride !== 0)
     return result;
   if (site.classification !== classification || !contract.surfaceKinds.includes(builderSurfaceKind(site.biome, contract))) return result;

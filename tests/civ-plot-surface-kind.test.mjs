@@ -27,6 +27,13 @@ test('Enchanted Forest plots use the original Builder surface kind', () => {
   const prepared = prepareHearthTownPlacement(() => world, site, contract, planBuilding, candidate);
   assert.ok(prepared.ok && prepared.recheck().ok);
   assert.equal(surveyHearthTownPlot(world, { ...site, biome: 'snow' }, contract, planBuilding).attempts, 0);
+
+  // Pack 3 can fit one alignment of a roof in its owner's chunk and reject
+  // the immediately adjacent one. Coarse searches must preserve their stride.
+  const acceptPlacement = ({ plan }) => plan.origin[0] === 1194 && plan.origin[2] === 390;
+  const alternate = surveyHearthTownPlot(world, site, contract, planBuilding, { radius: 2, stride: 1, acceptPlacement });
+  assert.deepEqual(alternate.candidate?.plan.origin, [1194, 6, 390]);
+  assert.equal(surveyHearthTownPlot(world, site, contract, planBuilding, { radius: 2, stride: 2, acceptPlacement }).candidate, null);
 });
 
 test('overlapping plot searches invalidate clearance after a source edit', () => {

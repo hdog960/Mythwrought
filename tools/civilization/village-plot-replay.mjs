@@ -29,10 +29,11 @@ import { openOasisShoreAccess } from '../../src/civilization/oasis-shore-access.
 import { settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
+import { FourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
-import { pack2StorageKey, savePack2LiveWorld } from '../../src/pack2-world.mjs';
+import { Pack2LiveWorld, pack2StorageKey, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../../src/pack5-integration/live-adapter.mjs';
 import { pack5SidecarKey } from '../../src/pack5-integration/sidecar-storage.mjs';
@@ -93,7 +94,7 @@ function walkExterior(world, approach, [doorX, doorY, doorZ], crossing) {
     assert.equal(action.hitWall, false, 'Native approach blocked at ' + JSON.stringify(p));
     if (action.stepped) stepUps++;
   }
-  assert.ok(progress() >= 0 && Math.abs(p.feet - doorY) < .01 && p.onGround);
+  assert.ok(progress() >= 0 && Math.abs(p.feet - doorY) < .01 && p.onGround, 'Native approach did not reach the entrance');
   assert.equal(collides(world, p.x, p.feet, p.z), false);
   return { frames, stepUps, from, to: [p.x, p.feet, p.z] };
 }
@@ -107,6 +108,21 @@ function memoryStorage() {
     key: index => [...entries.keys()][index] ?? null,
     get length() { return entries.size; },
   };
+}
+
+export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing) {
+  const draft = new Pack2LiveWorld(new FourRegionWorld(world.seed, world.base.generationProfile));
+  const layers = mountConstruction(draft, memoryStorage(), { includePack3: plotUsesPack3({ overlay }) });
+  const { plan, approaches, approachFill } = candidate;
+  const position = housePositions(overlay, plan);
+  placeHouse(draft, layers, overlay, plan, position.at, approachFill);
+  try {
+    walkHouse(draft, { overlay, plan, approach: approaches[0], ...position }, hearthsDoorCrossing);
+    return true;
+  } catch (error) {
+    if (error.code === 'ERR_ASSERTION' && error.message.startsWith('Native approach ')) return false;
+    throw error;
+  }
 }
 
 export function storageForVillageImage(seed, image, storage = memoryStorage()) {

@@ -126,8 +126,10 @@ if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v29
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
-const surveyedSnow = surveyedVillage?.layout === 'snow-village';
-if (surveyedSnow) surveyedEvidenceName = 'v315-snow-cohort-paved-native.json';
+const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
+const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
+if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
+  ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
@@ -3033,6 +3035,7 @@ try {
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
+    else if (surveyedNaturalSnow) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
     else if (placementIdentities) entrances = entrances.slice(0, 1);
     for (const { id, anchor, from } of entrances) {
       const openPortal = surveyedSnow && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
