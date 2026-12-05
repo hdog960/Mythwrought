@@ -260,6 +260,17 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (librarian) citizens.push(librarian);
         }
       }
+      if (slot === -743 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && saves.isCurrent()) {
+        const { avalancheHospitalReference, readAvalancheHospitalWorkday, openAvalancheHospitalHealer } = await import('./avalanche-hospital.mjs');
+        const placementReceipt = placements.find(receipt => receipt.request.evidence === avalancheHospitalReference);
+        const workday = readAvalancheHospitalWorkday(placementReceipt);
+        if (workday && saves.isCurrent()) {
+          observedInstitutions.push(workday.landmark);
+          const healer = await openAvalancheHospitalHealer({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt, isCurrent: saves.isCurrent }, workday).catch(() => null);
+          if (healer) citizens.push(healer);
+        }
+      }
       const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');
       if (cinnabarReceipts.length && saves.isCurrent()) {
         const { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } =

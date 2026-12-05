@@ -46,6 +46,11 @@ assert.ok(!snowHouseRoadPath || northglaze, 'The snow street requires all three 
 const snowHouseRoad = snowHouseRoadPath ? await readFile(snowHouseRoadPath, 'utf8') : null;
 const snowHouseRoadEvidence = snowHouseRoad ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v328-snow-house-road-native.json'), 'utf8')) : null;
+const avalancheHospitalPath = process.argv.find(arg => arg.startsWith('--avalanche-hospital='))?.slice('--avalanche-hospital='.length);
+assert.ok(!avalancheHospitalPath || snowHouseRoad, 'The hospital requires the authenticated paved snow district');
+const avalancheHospital = avalancheHospitalPath ? JSON.parse(await readFile(avalancheHospitalPath, 'utf8')) : null;
+const avalancheHospitalEvidence = avalancheHospital ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v328-snow-district-infirmary-native.json'), 'utf8')) : null;
 const duneflutePath = process.argv.find(arg => arg.startsWith('--duneflute-town='))?.slice('--duneflute-town='.length);
 const dunefluteTown = duneflutePath ? JSON.parse(await readFile(duneflutePath, 'utf8')) : null;
 const dunefluteEvidence = dunefluteTown ? JSON.parse(await readFile(resolve(root,
@@ -674,7 +679,7 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
-      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused || athenaeumLibrarian ?
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused || athenaeumLibrarian || avalancheHospital ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -1582,7 +1587,8 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (snowFocused || snowHouseRoad && record !== snowHouseRoad || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
+    const finalSnowStage = avalancheHospital?.record ?? snowHouseRoad;
+    if (snowFocused || finalSnowStage && record !== finalSnowStage || (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
@@ -1631,6 +1637,18 @@ try {
     assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
     snowHouseRoadReceipt = committed.receipt;
     assert.equal(snowHouseRoadReceipt.revision, 4);
+  }
+  let avalancheHospitalReceipt;
+  const commitAvalancheHospital = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+    { record: avalancheHospital.record, predecessors: [primaryReceipt.request, winterglassReceipt.request,
+      northglazeReceipt.request, snowHouseRoadReceipt.request] });
+  if (avalancheHospital) {
+    assert.equal(createHash('sha256').update(avalancheHospital.record).digest('hex'), avalancheHospitalEvidence.replay.stage.sha256);
+    await recoverFollowing(avalancheHospital.record, snowHouseRoadReceipt);
+    const committed = await commitAvalancheHospital();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    avalancheHospitalReceipt = committed.receipt;
+    assert.equal(avalancheHospitalReceipt.revision, 5);
   }
   let snowTavernReceipt;
   const commitSnowTavern = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
@@ -3758,6 +3776,57 @@ try {
       stockOpenPortals: woodlandEvidence.placements.map(({ id }) => id),
       originalDirtPlanters: woodlandEvidence.originalPlanters.length, exactStockSaveAndColdReopen: true,
       receiptRevisions: woodlandReceipts.map(receipt => receipt.revision), exactReceiptRetries: true }, null, 2));
+  } else if (avalancheHospital) {
+    const { avalancheHospitalCitizenId, readAvalancheHospitalWorkday } = await import('../src/civilization/avalanche-hospital.mjs');
+    const workday = readAvalancheHospitalWorkday(avalancheHospitalReceipt);
+    assert.ok(workday);
+    assert.equal(readAvalancheHospitalWorkday({ ...avalancheHospitalReceipt, claim: identity.site + ':foreign' }), null);
+    const { stage } = openVillagePlacementStage(avalancheHospital.record, identity);
+    const { id, label, point: [x, y, z] } = workday.landmark;
+    const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    assert.deepEqual(await readCivicLandmark(active, id), []);
+    const { anchor, from } = avalancheHospitalEvidence.stockEntrance;
+    await enterService(active, entranceWitness(anchor, from), [x, y, z], { timeout: 45000 });
+    assert.deepEqual(await readCivicLandmark(active, id, true), [marker]);
+    await showCivicLandmark(active, id, label);
+
+    const viewTreatment = page => page.evaluate(({ view, treatment }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...view);
+      game.aimAtStagedPoint(treatment[0], treatment[1] + 1, treatment[2]);
+    }, { view: workday.course.at(-4).map(Math.floor), treatment: workday.course.at(-1) });
+    await viewTreatment(active);
+    const intent = 'staff-treatment';
+    const serving = await active.waitForFunction(intent => {
+      const game = window.__mythwroughtTest;
+      const healer = game.avalancheHospitalHealer?.();
+      if (healer?.intent !== intent || !healer.actor?.grounded) return null;
+      const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(healer.actor.id);
+      return tracked && drawn ? { healer, glError, contextLost } : null;
+    }, intent, { timeout: 65000 }).then(handle => handle.jsonValue());
+    assert.equal(serving.healer.id, avalancheHospitalCitizenId);
+    assert.equal(serving.healer.placementRevision, avalancheHospitalReceipt.revision);
+    assert.equal(serving.healer.registrationRevision, 1);
+    assert.equal(serving.glError, 0);
+    assert.equal(serving.contextLost, false);
+    const { reopened, saved, restored } = await reopenCitizenShift(active, 'avalancheHospitalHealer', intent, viewTreatment);
+    assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readNativeSave()), stage.staged);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    const retry = [() => setup.evaluate(() => window.fixture.commitPrimary()), commitWinterglass, commitNorthglaze,
+      commitSnowHouseRoad, commitAvalancheHospital];
+    const receipts = [primaryReceipt, winterglassReceipt, northglazeReceipt, snowHouseRoadReceipt, avalancheHospitalReceipt];
+    for (const [index, commit] of retry.entries()) {
+      assert.deepEqual(await commit(), { ok: true, replayed: true, receipt: receipts[index] });
+    }
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: stage.plots.at(-1),
+      marker, stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
   } else if (frostpine) {
     const { id, proposedVersion, origin, accepted, approachFill, replay, timberRoofCells, roofWitness, mount, shelfPlacement } = frostpineEvidence;
     assert.deepEqual(recordedPlacements, [{ canonicalId: id, sourceVersion: proposedVersion, origin, turns: 0 }]);
