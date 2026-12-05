@@ -16,6 +16,9 @@ import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionForY} from '../depth.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
+import {bossArena} from '../forgotten-depths/bosses.mjs';
+import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
+import {compileEncounters} from '../forgotten-depths/encounters.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -178,6 +181,17 @@ export function createLiveMobSession({
     companions=new CompanionManager(engine,query,combat);
     animals=new AnimalInteractions(engine,query);
   }
+  let drawDungeon=null;
+  if(typeof encounterAuthority?.readOwnerFrame==='function'){
+    const {graph,geometry,furnishing,binding}=world.forgottenDepthsLayout;
+    drawDungeon=createDungeonDrawProjection({
+      scope:{...binding.identity,generation:binding.identity.sourceVersion},
+      encounters:compileEncounters(graph,geometry,furnishing,binding),
+      bossPlan:bossArena(graph,geometry,furnishing,binding).plan,
+      readOwnerFrame:()=>canAct()?encounterAuthority.readOwnerFrame():null,
+      readRevision:()=>query.revision(),
+    });
+  }
   const citizenActors=new Map();
   function prepareCitizen(citizen){
     const {owner}=citizen;
@@ -296,6 +310,7 @@ export function createLiveMobSession({
       return;
     }
     elapsed+=dt;
+    encounterAuthority?.reconcile?.();
     if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     companions.advance(dt);animals.advance(dt);
@@ -332,7 +347,7 @@ export function createLiveMobSession({
     if(disposed)return [];
     const creatures=[];
     for(const mob of engine.all()){
-      if(mob.state==='dormant'||projection&&!queryResident(mob.position))continue;
+      if(mob.encounter===true||mob.state==='dormant'||projection&&!queryResident(mob.position))continue;
       const citizen=citizenActors.get(mob.id);
       if(citizen&&(!citizen.owner.isCurrent()||!queryResident(mob.position)))continue;
       const visual=citizen?(mob.state==='active'?'walk':citizen.workday.intent):behavior.state(mob.id);
@@ -345,11 +360,13 @@ export function createLiveMobSession({
       ...shot,species:{id:shot.visual},state:'active',juvenile:false,
       yaw:Math.atan2(shot.velocity[0],shot.velocity[2]),visual:'projectile'
     }));
-    return [...creatures,...projectiles];
+    return [...creatures,...(drawDungeon?.()??[]),...projectiles];
   }
   function aimedMob(eye,forward){
     if(disposed||!player.alive)return null;
-    const actors=engine.all().filter(mob=>!citizenActors.has(mob.id)&&['active','idle'].includes(mob.state)&&
+    const dungeonIds=drawDungeon?new Set(drawDungeon().map(mob=>mob.id)):null;
+    const actors=engine.all().filter(mob=>(mob.encounter!==true||dungeonIds?.has(mob.id))&&
+      !citizenActors.has(mob.id)&&['active','idle'].includes(mob.state)&&
       (!projection||queryResident(mob.position)));
     return aimedCreature(actors,query,eye,forward);
   }

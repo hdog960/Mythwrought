@@ -10,10 +10,12 @@ import { stepPlayer } from '../../src/physics.mjs';
 import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
 import { createDungeonEncounterAuthority } from '../../src/forgotten-depths/encounter-authority.mjs';
 import { compileEncounters, FD_SPECIES } from '../../src/forgotten-depths/encounters.mjs';
+import { createDungeonRenderModels } from '../../src/forgotten-depths/render-models.mjs';
 import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
+import { createLiveMobRenderer } from '../../src/mobs/live-render.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
 
-export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false } = {}) {
+export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false, qualifyDraw = false } = {}) {
   const storage = mountainV8Storage(localStorage);
   const base = openM2World(storage, planM2WorldChoice(String(seed))).world;
   const world = mountClosedV41Entrance(base, storage);
@@ -76,7 +78,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     }
   }
 
-  async function settleControlledDefeat() {
+  async function qualifyControlledEncounter() {
     const encounters = compileEncounters(graph, geometry, furnishing, binding);
     const arena = bossArena(graph, geometry, furnishing, binding);
     const revision = graph.digest, scope = { ...binding.identity, generation: binding.identity.sourceVersion };
@@ -93,8 +95,9 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
       lifecycle: { replenishes: false, persistence: 'transient' } };
     const proposal = { id: request.id, modelId: request.speciesId, center: request.center, revision };
     const encounterId = encounters.rows.find(row => row.roomId === roomId).id;
+    let leaseActive = true;
     const authority = createDungeonEncounterAuthority({ scope, encounters, arena,
-      readLease: () => ({ ...scope, revision, player: position(), roomId, active, authorized: true, residentAt: () => true }),
+      readLease: () => ({ ...scope, revision, player: position(), roomId, active: active && leaseActive, authorized: true, residentAt: () => true }),
       readState: () => owner.read().dungeon, readCell, readRevision: () => revision, readEngine: () => mobSession.engine,
       readApprovedProfile: (id, modelId) => id === proposal.id && modelId === proposal.modelId ? profile : null,
       readTerminal: owner.isEncounterTerminal, verifyRestore: () => false,
@@ -104,6 +107,34 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
       playerAt: position, sourceRevision: () => revision, encounterAuthority: authority });
     if (mobSession.admitDungeonEncounter(proposal) !== proposal.id || await owner.recordEncounterDefeat())
       throw Error('Defeat owner admitted an alive creature');
+    if (qualifyDraw) {
+      const models = new Map(Object.entries(createDungeonRenderModels()));
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 96;
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+      if (!gl) throw Error('Dungeon creature draw requires actual WebGL2');
+      const renderer = createLiveMobRenderer(gl, models);
+      try {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.enable(gl.DEPTH_TEST);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        const [x,y,z] = proposal.center;
+        const view = { eye: [x,y + .95,z + 3], forward: [0,0,-1], right: [-1,0,0], up: [0,1,0],
+          aspect: 1, light: [1,1,1], fog: [0,0,0], time: 1 };
+        const actors = mobSession.drawEntities(), drawn = renderer.render(actors, view);
+        const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+        gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+        let painted = 0;
+        for (let i = 0; i < pixels.length; i += 4) if (pixels[i] || pixels[i+1] || pixels[i+2]) painted++;
+        if (actors.length !== 1 || actors[0].id !== proposal.id || drawn.actors !== 1 || drawn.models !== 1 || !painted || gl.getError() !== gl.NO_ERROR)
+          throw Error('Original dungeon creature did not draw through the current renderer');
+        leaseActive = false;
+        const retired = renderer.render(mobSession.drawEntities(), view);
+        if (retired.actors !== 0 || !mobSession.engine.get(proposal.id)) throw Error('Revoked dungeon frame remained visible');
+        return { encounterId, proposal, drawn, painted, catalog: models.size, retired, controlledCombatProfile: true };
+      } finally { renderer.dispose(); }
+    }
     if (!mobSession.engine.damage(proposal.id, profile.combat.health) ||
         mobSession.engine.get(proposal.id)?.state !== 'downed' || mobSession.reconcileDungeonEncounters() !== 0)
       throw Error('Creature was not retained pending its defeat receipt');
@@ -136,10 +167,10 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
       await travel(geometry.stairs.find(stair => stair.id === row.gateId).lower);
     }
     await travel(roomId);
-    const defeat = qualifyDefeat ? await settleControlledDefeat() : null;
+    const qualification = qualifyDefeat || qualifyDraw ? await qualifyControlledEncounter() : null;
     const snapshot = owner.read();
     return { frames, revision: snapshot.revision, rooms: snapshot.dungeon.discovered, openDoors: snapshot.dungeon.openDoors,
-      ...(defeat ? { defeat } : {}) };
+      ...(qualification ? { [qualifyDraw ? 'draw' : 'defeat']: qualification } : {}) };
   } finally {
     active = false;
     mobSession?.dispose();

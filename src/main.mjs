@@ -129,7 +129,9 @@ const developerWorldFixtures=loopback&&!civGameFixture&&
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
 else if(loopback&&new URLSearchParams(location.search).has('forgotten-depths-fixture'))
-  void import('./forgotten-depths/closed-v41-entrance.mjs').then(({mountClosedV41Entrance})=>start(null,null,mountClosedV41Entrance))
+  void Promise.all([import('./forgotten-depths/closed-v41-entrance.mjs'),import('./forgotten-depths/render-models.mjs')])
+    .then(([{mountClosedV41Entrance},{createDungeonRenderModels}])=>
+      start(null,null,mountClosedV41Entrance,new Map(Object.entries(createDungeonRenderModels()))))
     .catch(error=>fatal('Forgotten Depths candidate unavailable. '+error.message));
 else if(loopback&&
     new URLSearchParams(location.search).has('nonblock-stage')){
@@ -194,7 +196,7 @@ async function startLatestProductionWorld(){
   }
 }
 
-function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null){
+function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null){
   const rawStorage=developmentHost?.rawStorage??window.localStorage;
   // Combined production profile uses internal storage isolation, not a player opt-in.
   const mountainEnabled=!nonblockStage;
@@ -714,8 +716,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{
-      const citizenMeshes=new Map(civCitizens.map(citizen=>[citizen.species.id,citizen.mesh]));
-      mobRenderer=createLiveMobRenderer(gl,citizenMeshes);
+      const scopedModels=new Map(dungeonModels);
+      for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
+      mobRenderer=createLiveMobRenderer(gl,scopedModels);
       mobRuntimeError=null;
     }
     catch(error){
@@ -5561,6 +5564,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(world.forgottenDepthsSource?{
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
+        forgottenDepthsModelCount:()=>dungeonModels?.size??0,
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
         forgottenDepthsAlarm:()=>dungeonDiscovery?.alarmStatus()??null,

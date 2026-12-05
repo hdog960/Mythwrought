@@ -87,11 +87,13 @@ const forgottenDepthsGravity = process.argv.includes('--forgotten-depths-gravity
 const forgottenDepthsAlarm = process.argv.includes('--forgotten-depths-alarm');
 const forgottenDepthsAmbush = process.argv.includes('--forgotten-depths-ambush');
 const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat');
+const forgottenDepthsRender = process.argv.includes('--forgotten-depths-render');
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
-  forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat;
+  forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
+  forgottenDepthsRender;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -750,15 +752,15 @@ try {
     ...(companion ? [[companion.seed, activeGenerator]] : [])], imports });
 
   let preparedExpedition = null;
-  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat) {
-    const roomId = forgottenDepthsDefeat ? 'r0.2' : forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
+  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender) {
+    const roomId = forgottenDepthsDefeat || forgottenDepthsRender ? 'r0.2' : forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
-    preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat }) => {
+    preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat, qualifyDraw }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
-      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat });
-    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat });
-    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat ? [] :
+      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat, qualifyDraw });
+    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat, qualifyDraw: forgottenDepthsRender });
+    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ? [] :
       forgottenDepthsWalkway ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
@@ -1008,7 +1010,31 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsDefeat) {
+      if (forgottenDepthsRender) {
+        startPhase('verify the full authored model catalog in the installed renderer');
+        const { draw } = preparedExpedition;
+        assert.equal(draw.drawn.actors, 1);
+        assert.equal(draw.drawn.models, 1);
+        assert.equal(draw.retired.actors, 0);
+        assert.ok(draw.painted > 0);
+        const modelCount = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsModelCount());
+        assert.equal(await modelCount(), 26);
+        assert.equal(draw.catalog, 26);
+        const committed = await readBytes();
+        assert.equal(JSON.parse(committed).receipts.some(entry => entry.request.source === 'fd:defeat'), false);
+        startPhase('cold offline restore the original model catalog and unmodified save');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        assert.equal(await modelCount(), 26);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, glError,
+          coldModelCatalog: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsDefeat) {
         startPhase('verify the native defeat receipt in the installed ordinary game shell');
         const { proposal, encounterId, priorRevision } = preparedExpedition.defeat;
         const terminal = () => page.evaluate(({ id, encounterId }) =>
