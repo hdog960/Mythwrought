@@ -215,14 +215,21 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           }, terms, readCounter, verifyLease: saves.isCurrent, readSupplyCycle: citizen?.readCompletedCycles });
         };
       }
-      if (slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) {
+      const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+      const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
+      if (originalSunshale || primaryPlacement) {
         const { openSunshaleAttendant, readSunshaleCourt, sunshaleAttendantReference } = await import('./sunshale-citizen.mjs');
-        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, sunshaleAttendantReference);
-        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
-          const court = readSunshaleCourt(receipt.receipt);
-          if (court) observedInstitutions.push(court);
+        let placementReceipt = primaryPlacement;
+        let court = placementReceipt && readSunshaleCourt(placementReceipt);
+        if (originalSunshale && !court) {
+          const prior = await readCommittedReceipt(databaseFactory, slot, generator, sunshaleAttendantReference);
+          placementReceipt = prior?.ok && prior.replayed ? prior.receipt : null;
+          court = placementReceipt && readSunshaleCourt(placementReceipt);
+        }
+        if (court && saves.isCurrent()) {
+          observedInstitutions.push(court);
           const attendant = await openSunshaleAttendant({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+            placementReceipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (attendant) citizens.push(attendant);
         }
       }

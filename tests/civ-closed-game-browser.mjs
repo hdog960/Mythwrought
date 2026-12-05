@@ -92,6 +92,9 @@ const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(roo
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
 assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
+const surveyedSunshale = process.argv.includes('--surveyed-sunshale');
+assert.ok(!surveyedSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
+  'The surveyed Sunshale shift requires the typed desert village receipt');
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -1619,11 +1622,12 @@ try {
       ...(finalizedRetry ? { finalizedRetry } : {}) } };
   }
 
-  async function verifySunshaleWorkday(page) {
+  async function verifySunshaleWorkday(page, workday) {
     const { sunshaleAttendantCourse } = await import('../src/civilization/sunshale-citizen.mjs');
-    const standing = sunshaleAttendantCourse.at(-1).map(Math.floor);
+    const course = workday?.course ?? sunshaleAttendantCourse;
+    const standing = course.at(-1).map(Math.floor);
     const approach = active => active.evaluate(point => window.__mythwroughtTest.teleportCave(...point), standing);
-    const id = 'sunshale-court', label = 'Sunshale Court of the Five Lamps';
+    const id = workday?.markerId ?? 'sunshale-court', label = 'Sunshale Court of the Five Lamps';
     const [x, y, z] = standing;
     const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
     assert.deepEqual(await readCivicLandmark(page, id), []);
@@ -1631,7 +1635,7 @@ try {
       const game = window.__mythwroughtTest;
       game.teleportCave(...before);
       game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
-    }, { before: sunshaleAttendantCourse.at(-2).map(Math.floor), x, y, z });
+    }, { before: course.at(-2).map(Math.floor), x, y, z });
     assert.deepEqual(await readCivicLandmark(page, id), []);
     await page.keyboard.down('w');
     try {
@@ -1644,8 +1648,8 @@ try {
       const vision = game.mobAcceptanceSnapshot(attendant.actor.id);
       return vision.tracked && vision.drawn ? { attendant, glError: vision.glError, contextLost: vision.contextLost } : null;
     }, undefined, { timeout: 75000 }).then(handle => handle.jsonValue());
-    assert.equal(serving.attendant.id, 'citizen:sunshale:19:attendant');
-    assert.equal(serving.attendant.placementRevision, 8);
+    assert.equal(serving.attendant.id, workday?.citizenId ?? 'citizen:sunshale:19:attendant');
+    assert.equal(serving.attendant.placementRevision, workday?.placementRevision ?? 8);
     assert.equal(serving.attendant.registrationRevision, 1);
     assert.equal(serving.glError, 0);
     assert.equal(serving.contextLost, false);
@@ -2571,7 +2575,9 @@ try {
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    const entrances = placementIdentities ? surveyedEvidence.materialized.entrances.slice(0, 1) : surveyedEvidence.materialized.entrances;
+    let entrances = surveyedEvidence.materialized.entrances;
+    if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
+    else if (placementIdentities) entrances = entrances.slice(0, 1);
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
     let surveyedRoad;
     if (surveyedRoadReceipt) {
@@ -2595,21 +2601,31 @@ try {
     assert.equal(cold.privatePrimary, saved.privatePrimary);
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
-    assert.deepEqual(errors, []);
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    let sunshale;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
-      await reopened.close();
+      let currentPage = reopened;
+      if (surveyedSunshale) {
+        const { readSunshaleWorkday } = await import('../src/civilization/sunshale-citizen.mjs');
+        const workday = readSunshaleWorkday(primaryReceipt);
+        assert.ok(workday);
+        const result = await verifySunshaleWorkday(reopened, { ...workday, placementRevision: primaryReceipt.revision });
+        currentPage = result.reopened;
+        sunshale = result.workday;
+      }
+      await currentPage.close();
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
         { ok: true, replayed: true, receipt: primaryReceipt });
     }
+    assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release,
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
-        exactLegacyRetry: true } } : {}) }, null, 2));
+        exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
