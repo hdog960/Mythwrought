@@ -49,6 +49,17 @@ assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Dun
 assert.ok(!thirdPath || dualPath, 'The temperate settlement needs the exact combined Forest and Duneflute save');
 const secondaryCivicServices = process.argv.includes('--temperate-shared-services');
 assert.ok(!secondaryCivicServices || thirdPath, 'The civic institutions need the exact shared temperate settlement');
+const thirdFirstResidence = process.argv.find(arg => arg.startsWith('--temperate-shared-first-residence='))?.slice('--temperate-shared-first-residence='.length);
+const thirdSecondResidence = process.argv.find(arg => arg.startsWith('--temperate-shared-second-residence='))?.slice('--temperate-shared-second-residence='.length);
+assert.ok(!thirdFirstResidence || secondaryCivicServices, 'The shared residence needs both civic buildings');
+assert.ok(!thirdSecondResidence || thirdFirstResidence, 'The sixth shared building needs the first residence');
+const thirdResidences = await Promise.all([thirdFirstResidence, thirdSecondResidence].filter(Boolean).map(async (path, index) => {
+  const stage = JSON.parse(await readFile(path, 'utf8'));
+  const proof = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+    'v292-shared-' + ['first', 'second'][index] + '-residence-native.json'), 'utf8'));
+  assert.equal(createHash('sha256').update(stage.record).digest('hex'), proof.replay.stage.sha256);
+  return { ...stage, proof };
+}));
 const settlementMapDiscovery = process.argv.includes('--settlement-map-discovery');
 assert.ok(!settlementMapDiscovery || thirdPath, 'The settlement map replay needs all three native settlements');
 const dualStage = dualPath ? JSON.parse(await readFile(dualPath, 'utf8')).placement : null;
@@ -701,6 +712,10 @@ try {
       commitSecondaryService({ record, predecessors }) {
         const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
         return commitCivFixtureService(host, { record, predecessors });
+      },
+      commitSecondaryExtension({ record, predecessors }) {
+        const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
+        return commitCivFixtureExtension(host, { record, predecessors });
       },
       readPhysicalWorld() {
         const { world } = openM2World(worldStorage, planM2WorldChoice(String(seed)));
@@ -1384,6 +1399,19 @@ try {
         assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference: evidence, placement: stage.plots.at(-1) });
         thirdReceipts.push(committed.receipt);
       }
+    }
+    for (const { record, proof } of thirdResidences) {
+      await recoverFollowing(record, thirdReceipts.at(-1));
+      const committed = await setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+        { record, predecessors: thirdReceipts.map(receipt => receipt.request) });
+      assert.equal(committed.ok, true, JSON.stringify(committed));
+      assert.equal(committed.replayed, false);
+      assert.equal(committed.receipt.revision, thirdReceipts.length + 1);
+      const { stage } = openVillagePlacementStage(record, thirdScope);
+      const evidence = villagePlacementReceiptReference(thirdScope, proof.replay.stage.sha256, 'extension', stage.extension);
+      assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference: evidence, placements: stage.plots });
+      assert.equal(stage.plots.at(-1).canonicalId, proof.canonicalId);
+      thirdReceipts.push(committed.receipt);
     }
   }
   let street;
@@ -2563,6 +2591,20 @@ try {
               placement: JSON.parse(thirdReceipts[index + 2].outcome).placement });
           }
         }
+        if (thirdResidences.length) {
+          temperate.residences = [];
+          for (const [index, { proof, neighborhood }] of thirdResidences.entries()) {
+            const { plan } = neighborhood[0];
+            const entrance = entranceWitness(plan.entrances[0], proof.replay.buildings[0].exteriorWalk.from);
+            await enterService(reopened, entrance);
+            const supports = (proof.approachFill ?? []).flatMap(({ x, z, fromY, toYExclusive }) =>
+              Array.from({ length: toYExclusive - fromY }, (_, offset) => [x, fromY + offset, z]));
+            assert.ok(await reopened.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 3), supports));
+            const receipt = thirdReceipts[index + 4];
+            temperate.residences.push({ canonicalId: plan.canonicalId, entrance, supports, revision: receipt.revision,
+              placements: JSON.parse(receipt.outcome).placements });
+          }
+        }
       }
       if (mapped.length) {
         const { id, label } = mapped.at(-1);
@@ -2582,7 +2624,12 @@ try {
         assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
           { record: thirdStage.paved, predecessor: thirdReceipts[0].request }),
         { ok: true, replayed: true, receipt: thirdReceipts[1] });
-        if (secondaryCivicServices) {
+        if (thirdResidences.length) {
+          const predecessors = thirdReceipts.slice(0, -1).map(receipt => receipt.request);
+          assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+            { record: thirdResidences.at(-1).record, predecessors }),
+          { ok: true, replayed: true, receipt: thirdReceipts.at(-1) });
+        } else if (secondaryCivicServices) {
           const predecessors = thirdReceipts.slice(0, -1).map(receipt => receipt.request);
           assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryService(args),
             { record: thirdStage.secondService.record, predecessors }),

@@ -13,9 +13,10 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const previousFlag = flags.find(flag => flag.startsWith('--after-residence='));
 const previousPath = previousFlag?.slice('--after-residence='.length);
+const shared = flags.includes('--shared-world');
 assert.ok(builder && fixturePath && (!stageFlag || stagePath) && (!previousFlag || previousPath) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === previousFlag),
-  'Pass pinned Builder and the v45 village theater stage. Use --after-residence=PATH for the sixth building and --stage=PATH to export.');
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === previousFlag || flag === '--shared-world'),
+  'Pass pinned Builder and the v45 village theater stage. Use --shared-world for the three-settlement save, --after-residence=PATH for the sixth building, and --stage=PATH to export.');
 
 const evidence = file => new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url);
 const parse = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -23,10 +24,10 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited }, bundle, qualification, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }, previous, previousEvidence] = await Promise.all([
-  openPinnedBuilderSources(builder), parse(fixturePath), parse(evidence('civ-v45-temperate-village-theater-native.json')),
+  openPinnedBuilderSources(builder), parse(fixturePath), parse(evidence(shared ? 'v292-three-settlements-services-native.json' : 'civ-v45-temperate-village-theater-native.json')),
   load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs'),
   previousPath ? parse(previousPath) : null,
-  previousPath ? parse(evidence('civ-v45-temperate-village-residence-native.json')) : null,
+  previousPath ? parse(evidence(shared ? 'v292-shared-first-residence-native.json' : 'civ-v45-temperate-village-residence-native.json')) : null,
 ]);
 const { seed, generator, stageHashes } = qualification;
 const { site, buildings, connection: { route: road } } = bundle.road;
