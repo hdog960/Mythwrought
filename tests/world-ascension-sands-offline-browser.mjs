@@ -81,6 +81,7 @@ const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle')
 const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
 const forgottenDepthsRoute = process.argv.includes('--forgotten-depths-route');
 const forgottenDepthsFrostDamage = process.argv.includes('--forgotten-depths-frost-damage');
+const forgottenDepthsArcDamage = process.argv.includes('--forgotten-depths-arc-damage');
 const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap') || forgottenDepthsFrostDamage;
 const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
 const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
@@ -99,7 +100,7 @@ const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-l
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
-  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
+  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
   forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsBoss || forgottenDepthsBossLoot;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
@@ -762,10 +763,10 @@ try {
   let preparedExpedition = null;
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat ||
-      forgottenDepthsBoss || forgottenDepthsBossLoot) {
+      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage) {
     const roomId = forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' :
-      forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
+      forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' : forgottenDepthsArcDamage ? 'r2.5' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
     preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat, qualifyDraw }) => {
@@ -1314,6 +1315,40 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, outcome,
           glError, exactTerminalRecovery: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsArcDamage) {
+        startPhase('walk into the authored Electric Arc after establishing a safe stance');
+        const approach = [535,-145,150], target = [535.5,-145,154.5];
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+        await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsTrap()?.phase === 'ready',
+          undefined, { timeout: 25000 });
+        const before = await readBytes();
+        const readHealth = () => page.evaluate(() => window.__mythwroughtTest.mobStatus()?.health);
+        const safeHealth = await readHealth();
+        assert.equal(safeHealth, 100);
+        const [standing, warning] = await Promise.all([walkTo(target, .11), page.waitForFunction(() => {
+          const trap = window.__mythwroughtTest.forgottenDepthsTrap();
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonTrapVertices);
+          return trap?.id === 'trap:r2.5' && trap.phase === 'warning' && vertices > 0 ? { ...trap, vertices } : null;
+        }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue())]);
+        assert.equal(warning.family, 'electric-arc');
+        await page.getByText('The electric arc hit you', { exact: true }).waitFor({ timeout: 25000 });
+        const hitHealth = await readHealth();
+        assert.equal(hitHealth, 94);
+        await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsTrap()?.phase === 'cooldown',
+          undefined, { timeout: 25000 });
+        const cooldownHealth = await readHealth();
+        assert.equal(cooldownHealth, hitHealth);
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsTrap()), null);
+        assert.equal(await readBytes(), before);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, approach, standing, warning,
+          safeHealth, hitHealth, cooldownHealth, glError, unchangedWorld: true, noColdReplay: true }, null, 2));
       } else if (forgottenDepthsAlarm) {
         startPhase('walk onto the authentic third-floor alarm plate in the installed game');
         const approach = [505,-145,185], plate = [505,-145,187];

@@ -4,13 +4,34 @@ import { BODY_HEIGHT, BODY_RADIUS, outlineVertices } from '../voxel.mjs';
 import { resolveDamage } from '../age-of-valor/damage.mjs';
 import { FAMILIES } from '../age-of-valor/registry.mjs';
 
-const frostDamage = resolveDamage({
-  definition: { id: 'valor:freezing-vent', delivery: 'area', power: 'none', critical: false,
-    damage: [{ family: 'frost', amount: 5, scaling: 0 }] },
+// Signed Alpha balance for the original FD8 mechanisms. The source owns timing and exposure.
+const profiles = {
+  'spike-floor': ['piercing', 7],
+  'dart-launcher': ['piercing', 5],
+  'swinging-blade': ['slashing', 9],
+  'crushing-ceiling': ['crushing', 13],
+  'rolling-stone': ['crushing', 11],
+  'toxic-mist': ['poison', 6],
+  'flame-vent': ['fire', 7],
+  'falling-rubble': ['crushing', 9],
+  'crushing-wall': ['crushing', 13],
+  'electric-arc': ['lightning', 6],
+  'freezing-vent': ['frost', 5],
+  'cursed-tiles': ['arcane', 6],
+  'magical-pulse': ['resonance', 8],
+  'spectral-projectiles': ['arcane', 7],
+};
+const damage = new Map(Object.entries(profiles).map(([trap, [family, amount]]) => [trap, resolveDamage({
+  definition: { id: 'valor:' + trap, delivery: 'area', power: 'none', critical: false,
+    damage: [{ family, amount, scaling: 0 }] },
   offense: { physicalAttack: 0, magicalAttack: 0, criticalChance: 0, criticalDamage: 1 },
   defense: { mitigation: 0, blockReduction: 0, resistance: Object.fromEntries(FAMILIES.map(family => [family, 0])) },
   roll: 0, blockable: false, parryable: false,
-}).amount;
+}).amount]));
+
+function trapLabel(family) {
+  return family[0].toUpperCase() + family.slice(1).replaceAll('-', ' ');
+}
 
 export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify, deliverAlarm }) {
   const { geometry, furnishing, roomAt } = world.forgottenDepthsLayout;
@@ -27,16 +48,17 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
   }
 
   function consumeDamage(apply) {
-    if (status?.family !== 'freezing-vent' || status.phase !== 'active' || injuredCycles.get(status.id) === status.cycle ||
+    const amount = damage.get(status?.family);
+    if (amount === undefined || status.phase !== 'active' || injuredCycles.get(status.id) === status.cycle ||
         !status.exposure.length || !isCurrent()) return false;
     const player = readPlayer(), presence = roomAt(player);
     if (!presence || traps.get(presence.id)?.id !== status.id || !resident(presence.cell)) return false;
     const body = playerBody(player);
     const exposed = status.exposure.some(cell => resident(cell) && world.get(...cell) === 0 &&
       cell.every((coordinate, axis) => body[axis] < coordinate + 1 && body[axis + 3] > coordinate));
-    if (!exposed || apply(frostDamage) !== true) return false;
+    if (!exposed || apply(amount) !== true) return false;
     injuredCycles.set(status.id, status.cycle);
-    notify('The freezing vent hit you');
+    notify('The ' + trapLabel(status.family).toLowerCase() + ' hit you');
     return true;
   }
 
@@ -77,7 +99,7 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
     const { state, cues, exposure } = result;
     states.set(spec.id, state);
     status = { id: spec.id, family: spec.family, phase: state.phase, cycle: state.cycle, exposure };
-    const label = spec.family[0].toUpperCase() + spec.family.slice(1).replaceAll('-', ' ');
+    const label = trapLabel(spec.family);
     if (cues.includes('warning')) notify('Trap warning · ' + label);
     if (cues.includes('activate')) notify(label + ' active');
     if (state.phase !== 'warning' && state.phase !== 'active') { visible = null; return; }
