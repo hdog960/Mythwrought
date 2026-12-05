@@ -29,8 +29,9 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     if (!isCurrent()) return null;
     const player = readPlayer(), room = roomAt(player);
     if (!room || !byRoom.has(room.id) || !owner.read().dungeon.discovered.includes(room.id) || !resident(room.cell)) return null;
+    const floor = room.cell[1], feet = Math.abs(player.feet - floor) < .001 ? floor : player.feet;
     return { ...scope, authorized: true, active: true, revision: readRevision(), roomId: room.id,
-      player: [player.x, player.feet, player.z], residentAt: point => resident(point.map(Math.floor)) };
+      player: [player.x, feet, player.z], residentAt: point => resident(point.map(Math.floor)) };
   }
 
   const authority = createDungeonEncounterAuthority({ scope, encounters, arena,

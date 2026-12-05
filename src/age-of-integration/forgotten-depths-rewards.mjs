@@ -1,11 +1,12 @@
 import { compileRewardSites } from '../forgotten-depths/rewards.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { claimPreview, known } from '../age-of-artifice/lr/loot.mjs';
+import { boneArchitectReward } from '../age-of-artifice/lr/bone-architect-reward.mjs';
 import { sunkenTreasurySecret } from '../age-of-artifice/lr/sunken-treasury-secret.mjs';
 import { emptyStarterInventory, validPrivateInventory } from './private-inventory-ports.mjs';
 
 const source = 'artifice:loot:dungeon-site';
-const table = sunkenTreasurySecret;
+const tables = new Map([sunkenTreasurySecret, boneArchitectReward].map(table => [table.sourceRef, table]));
 const kind = 'dungeon-reward-taken';
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
@@ -18,11 +19,11 @@ export function createForgottenDepthsRewardSites({ world, readPlayer, resident, 
   const revision = () => graph.digest + '/' + sourceEpoch();
   const read = (...cell) => resident(cell) ? world.get(...cell) : null;
 
-  function proposal(dungeon, sourceRef = null) {
+  function proposal(dungeon, requiresTable = false) {
     const player = isCurrent() ? readPlayer() : null;
     const room = roomAt(player);
     const site = room && byRoom.get(room.id);
-    if (!site || sourceRef && site.sourceRef !== sourceRef || !resident(room.cell) ||
+    if (!site || requiresTable && !tables.has(site.sourceRef) || !resident(room.cell) ||
         Math.hypot(player.x - site.cell[0] - .5, player.z - site.cell[2] - .5) > 1.25) return null;
     const floor = room.cell[1];
     const feet = Math.abs(player.feet - floor) < .001 ? floor : player.feet;
@@ -32,10 +33,10 @@ export function createForgottenDepthsRewardSites({ world, readPlayer, resident, 
   }
 
   function interaction(dungeon) {
-    return proposal(dungeon, table.sourceRef);
+    return proposal(dungeon, true);
   }
 
-  function award(site, inventory, claimed) {
+  function award(site, table, inventory, claimed) {
     const event = { authority: 'isolated-preview', sourceRef: site.sourceRef, claimId: site.claimId,
       seed: site.seed, expectedRevision: inventory.revision };
     const result = claimPreview({ ...inventory, claimed }, event, table, known, [table.sourceRef]);
@@ -52,8 +53,8 @@ export function createForgottenDepthsRewardSites({ world, readPlayer, resident, 
   function settle(request, dungeon, inventory) {
     const offer = interaction(dungeon);
     if (!offer || request.attemptId !== offer.site.id || request.evidence !== JSON.stringify(offer.request)) return null;
-    const { site } = offer;
-    const result = award(site, inventory ?? emptyStarterInventory, dungeon.claimedRewards.map(id => byId.get(id).claimId));
+    const { site } = offer, table = tables.get(site.sourceRef);
+    const result = award(site, table, inventory ?? emptyStarterInventory, dungeon.claimedRewards.map(id => byId.get(id).claimId));
     if (!result) return null;
     const receipt = settlementRecord(site, offer.request.sourceRevision, request.expectedRevision + 1);
     const applied = rewards.reflectCommitted(dungeon, site.id, receipt, value => value === receipt);
@@ -68,8 +69,8 @@ export function createForgottenDepthsRewardSites({ world, readPlayer, resident, 
     let recovered = emptyStarterInventory;
     for (const entry of aggregate.receipts) {
       if (entry.request.source !== source) continue;
-      const site = byId.get(entry.request.attemptId);
-      if (!site || site.sourceRef !== table.sourceRef || records.has(site.claimId) || entry.claim !== site.claimId) return false;
+      const site = byId.get(entry.request.attemptId), table = tables.get(site?.sourceRef);
+      if (!table || records.has(site.claimId) || entry.claim !== site.claimId) return false;
       const observation = JSON.parse(entry.request.evidence);
       const epoch = observation.sourceRevision;
       if (typeof epoch !== 'string' || !epoch.startsWith(graph.digest + '/') ||
@@ -77,7 +78,7 @@ export function createForgottenDepthsRewardSites({ world, readPlayer, resident, 
           !same(observation, { authority: 'dungeon-proposal', identity: binding.identity, claimId: site.claimId,
             fullKey: site.fullKey, sourceRef: site.sourceRef, seed: site.seed, rewardId: site.id, sourceRevision: epoch })) return false;
       const receipt = settlementRecord(site, epoch, entry.revision);
-      const result = award(site, recovered, claimed);
+      const result = award(site, table, recovered, claimed);
       if (!result || entry.outcome !== JSON.stringify({ kind, rewardId: site.id, tableId: table.id, receipt, awards: result.awards }))
         return false;
       recovered = result.inventory;

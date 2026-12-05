@@ -8,9 +8,11 @@ import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runti
 import { mountainV8DatabaseFactory, mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
+import { boneArchitectProfile } from '../../src/forgotten-depths/bone-architect.mjs';
 import { createDungeonEncounterAuthority } from '../../src/forgotten-depths/encounter-authority.mjs';
 import { compileEncounters, FD_SPECIES } from '../../src/forgotten-depths/encounters.mjs';
 import { createDungeonRenderModels } from '../../src/forgotten-depths/render-models.mjs';
+import { compileRewardSites } from '../../src/forgotten-depths/rewards.mjs';
 import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
 import { createLiveMobRenderer } from '../../src/mobs/live-render.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
@@ -81,20 +83,28 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
   async function qualifyControlledEncounter() {
     const encounters = compileEncounters(graph, geometry, furnishing, binding);
     const arena = bossArena(graph, geometry, furnishing, binding);
+    const boss = roomId === arena.plan.roomId;
+    if (boss) walk(arena.plan.center[0] + 7, arena.plan.center[2], arena.plan.center[1]);
     const revision = graph.digest, scope = { ...binding.identity, generation: binding.identity.sourceVersion };
-    const position = () => [player.x, player.feet, player.z];
+    const position = () => {
+      const floor = world.forgottenDepthsLayout.roomAt(player)?.cell[1];
+      const feet = Math.abs(player.feet - floor) < .001 ? floor : player.feet;
+      return [player.x, feet, player.z];
+    };
     const readCell = (...cell) => world.get(...cell);
     const dungeon = owner.read().dungeon;
     const witness = { ...scope, revision, roomId, player: position(), live: 0, awake: 0, existingIds: [], occupied: [] };
-    const [request] = encounters.propose(dungeon, witness, readCell, () => revision).requests;
-    if (!request) throw Error('Original room did not propose an encounter');
+    const observed = boss ? arena.admission(dungeon, witness, readCell, () => revision) :
+      encounters.propose(dungeon, witness, readCell, () => revision);
+    const request = boss ? observed.request : observed.requests[0];
+    if (!request) throw Error('Original room did not propose an encounter: ' + observed.reason);
     const authored = FD_SPECIES.find(spec => spec.id === request.speciesId), base = getSpecies('goblin');
-    const profile = { ...base, id: authored.id, displayName: authored.name,
+    const profile = boss ? boneArchitectProfile : { ...base, id: authored.id, displayName: authored.name,
       body: { ...base.body, radius: authored.radius, height: authored.height },
       render: { ...base.render, model: authored.id }, interactions: [],
       lifecycle: { replenishes: false, persistence: 'transient' } };
-    const proposal = { id: request.id, modelId: request.speciesId, center: request.center, revision };
-    const encounterId = encounters.rows.find(row => row.roomId === roomId).id;
+    const proposal = { id: request.id, modelId: request.speciesId ?? request.archetype, center: request.center, revision };
+    const encounterId = boss ? arena.plan.id : encounters.rows.find(row => row.roomId === roomId).id;
     let leaseActive = true;
     const authority = createDungeonEncounterAuthority({ scope, encounters, arena,
       readLease: () => ({ ...scope, revision, player: position(), roomId, active: active && leaseActive, authorized: true, residentAt: () => true }),
@@ -135,6 +145,12 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
         return { encounterId, proposal, drawn, painted, catalog: models.size, retired, controlledCombatProfile: true };
       } finally { renderer.dispose(); }
     }
+    const reward = boss ? compileRewardSites(graph, geometry, furnishing, binding).rows.find(site => site.defeat === encounterId) : null;
+    if (reward) {
+      const [x,y,z] = reward.cell;
+      walk(x + .5, z + .5, y);
+      if (owner.rewardProposal()) throw Error('Boss reward unlocked before the terminal receipt');
+    }
     if (!mobSession.engine.damage(proposal.id, profile.combat.health) ||
         mobSession.engine.get(proposal.id)?.state !== 'downed' || mobSession.reconcileDungeonEncounters() !== 0)
       throw Error('Creature was not retained pending its defeat receipt');
@@ -143,7 +159,8 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
         mobSession.reconcileDungeonEncounters() !== 1 || mobSession.engine.get(proposal.id) ||
         mobSession.admitDungeonEncounter(proposal) || await owner.recordEncounterDefeat())
       throw Error('Native defeat was not settled exactly once');
-    return { encounterId, proposal, priorRevision, controlledCombatProfile: true };
+    return { encounterId, proposal, priorRevision, controlledCombatProfile: true,
+      ...(reward ? { reward, lockedBeforeDefeat: true } : {}) };
   }
 
   try {

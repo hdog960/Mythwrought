@@ -92,12 +92,13 @@ const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat')
 const forgottenDepthsRender = process.argv.includes('--forgotten-depths-render');
 const forgottenDepthsLiveCombat = process.argv.includes('--forgotten-depths-live-combat');
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
+const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-loot');
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
-  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsBoss;
+  forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsBoss || forgottenDepthsBossLoot;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -757,8 +758,9 @@ try {
 
   let preparedExpedition = null;
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
-      forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsBoss) {
-    const roomId = forgottenDepthsBoss ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
+      forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat ||
+      forgottenDepthsBoss || forgottenDepthsBossLoot) {
+    const roomId = forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' :
       forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
       forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
@@ -766,10 +768,11 @@ try {
     preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat, qualifyDraw }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
       return prepareBrowserExpedition(seed, roomId, { qualifyDefeat, qualifyDraw });
-    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat, qualifyDraw: forgottenDepthsRender });
+    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat || forgottenDepthsBossLoot,
+      qualifyDraw: forgottenDepthsRender });
     assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
       forgottenDepthsReward || forgottenDepthsLiveCombat ? [] :
-      forgottenDepthsWalkway || forgottenDepthsBoss ? ['e110','e139','e55','e84'] : ['e55','e84']);
+      forgottenDepthsWalkway || forgottenDepthsBoss || forgottenDepthsBossLoot ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
 
@@ -1018,7 +1021,53 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsBoss) {
+      if (forgottenDepthsBossLoot) {
+        startPhase('take the exact arena reward after a real native defeat receipt');
+        const { reward, lockedBeforeDefeat, encounterId } = preparedExpedition.defeat;
+        assert.equal(lockedBeforeDefeat, true);
+        assert.equal(reward.defeat, encounterId);
+        assert.equal(reward.sourceRef, 'fd:boss:bone-architect');
+        const approach = [512,-169,184];
+        const readReward = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward());
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+        assert.equal(await readReward(), null);
+        poses.push(await walkTo(reward.cell));
+        const offer = await readReward();
+        assert.equal(offer?.request.claimId, reward.claimId);
+        const take = page.getByRole('button', { name: 'Take dungeon reward', exact: true });
+        await take.tap();
+        const revision = preparedExpedition.revision + 1;
+        await waitForRevision(revision);
+        const committed = await readBytes(), ledger = JSON.parse(committed), progress = JSON.parse(ledger.state);
+        const [defeat, claim] = ledger.receipts.slice(-2).map(entry => JSON.parse(entry.outcome));
+        assert.equal(defeat.kind, 'dungeon-defeat');
+        assert.equal(defeat.receipt.encounterId, reward.defeat);
+        assert.equal(claim.kind, 'dungeon-reward-taken');
+        assert.equal(claim.receipt.claimId, reward.claimId);
+        assert.equal(claim.tableId, 'artifice:loot:bone-architect');
+        assert.deepEqual(claim.awards, [{ itemId: 'artifice:equipment:stoneback-seax', quantity: 1 }]);
+        assert.deepEqual(progress.dungeon.claimedRewards, [reward.id]);
+        assert.deepEqual(progress.inventory.stock, { 'artifice:equipment:stoneback-seax': 1 });
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        const inventory = page.getByRole('region', { name: 'Dungeon inventory' });
+        assert.equal(await inventory.locator('li').textContent(), '1 × stoneback seax');
+        startPhase('recover the boss award offline and deny another claim');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(revision);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+        poses.push(await walkTo(reward.cell));
+        assert.equal(await take.count(), 0);
+        assert.equal(await readReward(), null);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, poses, defeat, claim,
+          stock: progress.inventory.stock, exactColdRecovery: true, duplicateDenied: true, glError, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsBoss) {
         startPhase('enter the original fifth-floor Bone Architect arena after all four native hatches');
         const entry = [512,-169,184], fightingCell = [506,-169,185];
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entry);

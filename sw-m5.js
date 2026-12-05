@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-bone-architect-rc1';
-const ASSET_RELEASE='20261204-fd-v41-bone-architect-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-bone-architect-loot-rc1';
+const ASSET_RELEASE='20261204-fd-v41-bone-architect-loot-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -203,6 +203,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-harvest/starter-recipes.mjs",
   "./src/age-of-artifice/lr/loot.mjs",
   "./src/age-of-artifice/lr/sunken-treasury-secret.mjs",
+  "./src/age-of-artifice/lr/bone-architect-reward.mjs",
   "./src/age-of-artifice/rm/catalog.mjs",
   "./src/age-of-artifice/cp/craft.mjs",
   "./src/age-of-discovery/adventure-commit-guard.mjs",
