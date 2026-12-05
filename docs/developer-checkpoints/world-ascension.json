@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4fd21e12e11bb208c2feab51097c7e155e822193",
+  "head": "f56b1af2ca79935a2684ddc57e535278b3ee9deb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV six-building v45 desert oasis candidate",
+  "phase": "Alpha 1.0 CIV six-building v45 temperate village and supported approaches",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Requalified the exact six original seed-42 oasis buildings on v45. Native replay preserves the 58 limestone paving cells, the shared natural water source, a 90-position shore approach in both directions, every authored interior and the format-4 journal. Closed Chromium independently reopens the four staged receipts, walks both original temple doors and both additional homes, steps across the road, and retains the ordinary save sentinel.",
-  "blocker": "All seven source-pinned temperate medium houses refused the bounded seed-180 neighborhood. The exact six-building desert candidate stays in the closed game while catalog approval and ordinary procedural admission are still open.",
-  "remaining": "Natural procedural village generation and production admission, multi-biome coverage, towns, cities, the inherited Alpha gates, physical iPhone play and exact publication approval.",
-  "next": "Refresh the natural geography shortlist against the real v45 profile, including signed seed 19, to identify qualified source terrain for a second six-building village and further city placement.",
+  "done": "Hazelbarrow Split Garden House joins the closed seed-180 village at [3514,9,-1157]. The original house requires only three stone support voxels across two approach columns. The existing planner confirms untouched bearing terrain, protected-cell clearance and native steps. Replay checks 674 authored walk cells, 12 door pairs, both directions over the 119-position link, all six earlier routes, and exact journal repair. Chromium reopens both residences using native controls and recovers placement receipts 1–6.",
+  "blocker": "The closed placement proofs do not establish ordinary procedural admission. The production shortcut still targets the last approved release.",
+  "remaining": "Qualify deterministic ordinary generated villages and exact catalog admission across all five biomes. Continue towns, cities, the inherited Alpha gates, physical iPhone play and publication authorization.",
+  "next": "Finish the v45 site distribution survey and use its signed current terrain to plan a third natural village or a further city district. Reuse opt-in approach support only where the original terrain requires it.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Original v45 seed-42 oasis cohort and six-building native extension",
-    "Closed Chromium native entrances, road, water and exact placement receipts",
-    "Foundry strict and deep static analysis in tools/civilization",
-    "node --check and git diff --check"
+    "Native Hazelbarrow plot refusal before supported approach and exact replay after three supported voxels",
+    "Old Willowspan stage reproduced byte-for-byte",
+    "Closed Chromium five-building predecessor and sixth receipt, both residence walks",
+    "Foundry strict and deep static check for src/civilization",
+    "v259 cache manifest still verifies its 759 assets because placement fixtures are outside the shipped module graph"
   ],
   "files": [
-    "tools/civilization/audit-village-oasis.mjs",
-    "tools/civilization/audit-village-extension.mjs",
+    "src/civilization/village-plot.mjs",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-temperate-village-residence.mjs",
+    "tools/civilization/village-plot-replay.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-oasis-redwash-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-oasis-six-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-oasis-six-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-supported-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-supported-browser.json"
   ],
   "recovery": [
-    "Recreate the predecessor with audit-village-oasis --connected-galleries --cohort-service --stage=PATH",
-    "Pass that bundle to audit-village-extension --connected-galleries-oasis-stage and the resulting exact extension to the closed Chromium --oasis-village mode",
-    "Stage SHA-256 bb74b5be036df708fa52a89c5becc3677ce7cd7038c37f30403c94ec3ca0aa27"
+    "Pass the verified v45 theater bundle and --after-residence=PATH to the pinned audit, then use --village-followup=PATH with the browser harness",
+    "Latest sixth building stage SHA-256 81a991074a8df0aa209f67e9c6014217df00e2df768bd5c9d6d9033490421abe"
   ]
 }
