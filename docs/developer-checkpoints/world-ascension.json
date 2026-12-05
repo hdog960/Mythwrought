@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "78c1971cd5d599efbb295be28969435fc0c7e691",
+  "head": "f4d8fb9e751c9b211cc1eb60f7156693e438f273",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV six-building temperate village in the shared three-site save",
+  "phase": "Alpha 1.0 CIV original settlement building type admission",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Willowspan Garden Court House and Hazelbarrow Split Garden House joined the existing two temperate homes, shrine and theater in the original native v45 seed-180 save. Both existing scale rooms kept 478 and 674 authored positions. Hazelbarrow uses the three original supported approach cells. The two exact new stages are 1,321,789 and 1,383,229 bytes in the existing compact format. Chromium repaired both interrupted writes, verified typed revisions 5 and 6, entered all nine shared buildings on the three sites, cold-reopened exact world bytes and replayed finalized receipts with the town and Forest histories unchanged. Candidate remains v292.",
-  "blocker": "Production Home Screen still uses Veilreach corrective v2. Original production approvals and independent target-device tests remain required.",
-  "remaining": "The original ordinary procedural generator, all biome coverage requirements, production catalog admission, city walls, physical iPhone and creator production approval remain open. This is a six-building closed-world witness.",
-  "next": "Enforce the original one-per-type settlement composition rule for new native placement witnesses. A reproducible exact v292 six-building input currently admits replacing the theater entry with an authenticated second distinct temple ID. Check the ID type grammar against all 3030 original Builder entries, allow distinct house designs, and keep existing historical stage reads.",
+  "done": "The native placement encoder and save owner now refuse new cohorts that repeat a building type other than distinct houses. All 3,030 original Builder identifiers map exactly to their catalog category. The previously accepted two-temple proposal now fails before any stored bytes change. The original six-building v292 witness keeps its exact bytes and four distinct house designs. Existing historical witnesses remain readable. Candidate v293 20261204-settlement-type-policy-rc1 holds 764 verified assets.",
+  "blocker": "Production Home Screen remains Veilreach corrective v2. The catalog currently has no production settlement admissions.",
+  "remaining": "Original procedural village, town and city selection weights and natural integrated generation remain open, as do catalog approval, independent iPhone acceptance and release. The current exact native settlements remain development proofs.",
+  "next": "Carry the original 80/20 village, 15/70/15 town and 0/60/40 city size weights into a deterministic metadata-only catalog offer. Bind candidates to exact admitted catalog entries and source-backed geography, use the original placement pipeline for actual fits, and refuse when the catalog has no eligible production rows.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Official shared native replay reproduced both stages and both reports byte for byte",
-    "Chromium stock movement, two repaired residence journals, both typed receipt identities, exact final retry, original approaches and earlier receipts",
-    "764 source-verified cache assets"
+    "All 3,030 native Builder ID category mappings",
+    "Exact six-building shared stage and no-write native owner refusal on the prior two-temple case",
+    "Historical staged bytes remain readable",
+    "16 atomic update tests and all 764 source assets"
   ],
   "files": [
-    "tools/civilization/audit-temperate-village-residence.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v292-shared-first-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v292-shared-second-residence-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v292-shared-six-browser.json"
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/placement-stage.mjs",
+    "tools/civilization/audit-settlement-building-types.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v293-building-type-policy.json"
   ],
   "recovery": [
-    "Verify the active Personal writer through docs/CROSS_CODEX_CONTINUITY.md.",
-    "Use the shared civic bundle and --shared-world in the native residence audit. The sixth audit adds --after-residence=FIRST_HOME.",
-    "Both browser inputs and all source stage commands are documented in docs/civilization/CONTINUATION.md."
+    "Verify the active Personal writer using docs/CROSS_CODEX_CONTINUITY.md.",
+    "Generate the exact shared sixth-building stage from docs/civilization/CONTINUATION.md and run audit-settlement-building-types.mjs with the pinned Builder and that stage."
   ]
 }
