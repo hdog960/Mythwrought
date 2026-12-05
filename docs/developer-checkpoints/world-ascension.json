@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1be6da853671709615ffccd43956dc4143e0fbcc",
+  "head": "e4201ee71062251069159b0bd45bf6b4d5f338cd",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 original finite Aetherwilds mining and timber",
+  "phase": "Alpha 1.0 MW05 renewable Silver Willow cutting",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted one approved finite natural deposit for each of the seven original mining families in the seed-19 v43 fixture. Exact prior biome and material eligibility, supported native reach, and canonical inventory and terrain persistence govern stock Mine. The progressed native survey matched all seven source blocks outside the protected catalog bounds and route witnesses. Installed Chromium mined Dreamwood Log, Verdant Stone, Elder Bark, Fungal Stone, Mire Mineral, Prism Mineral and Sun Stone with the existing Mine button. Seven credits and physical removals, five regions of terrain ownership crossing plus the starting region, and an offline menu save reopened at exact revision 195 with a 12-owner peak and retained earlier flora, receipts and main-world bytes.",
-  "blocker": "The original Silver Willow leaves have reached the terrain but their cutting and regrowth rules have no current gameplay owner. The public Home Screen candidate still awaits device evidence and creator release qualification.",
-  "remaining": "Implement Silver Willow renewable cutting and other original maturation and regeneration behavior, broaden verified resource coverage and natural access, and close integrated and physical device Alpha gates.",
-  "next": "Connect the Silver Willow renewable cutting proposal to the existing Mine host, record each cutting once, and restore the original leaf after a world-day growth interval without overlapping the player. Use the surveyed natural specimen and keep original inventory history intact.",
+  "done": "Mounted the original Silver Willow cutting in the v43 seed-19 fixture. Stock Mine collects the exact living leaf once per growth cycle. The original voxel matures again after one existing 24-minute game day, using elapsed world time independently of the adjustable sky phase. The full solid face halo refreshes and maturation defers if the player occupies the leaf cell, including on cold reopen. Installed Chromium took the first cutting, saved and reopened offline before maturity with the leaf still absent. The browser clock was then advanced past the deadline, and an offline reopen restored the original leaf. A second genuine Mine action committed a new claim, reaching revision 198 and two cuttings while retaining every earlier receipt and the byte-exact original world save.",
+  "blocker": "The existing Rosebell harvest permanently suppresses its original natural source after the first receipt even though its pinned acquisition proposal specifies regrowth. Production release and physical iPhone acceptance are still open.",
+  "remaining": "Mount original Rosebell regrowth while preserving historical one-time acquisitions, then continue original seed propagation, natural access, expanded source family coverage and integrated mobile Alpha gates.",
+  "next": "Mount the original Rosebell regrowth using the same canonical world-day maturation mechanism. Retain earlier Rosebell inventory credits and exact legacy receipts and check the previously harvested original source through an offline save reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native source observation against the fully restored revision-184 progression matched all seven natural mining families at the exact cells in the survey",
-    "node tests/aetherwilds-lantern-lily-native.mjs (shared mature and solid cut paths preserved)",
+    "node tests/aetherwilds-willow-cutting-native.mjs (source shape, absence before maturity, occupancy deferral, exact original voxel restored during play and after reopening)",
     "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed)",
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-natural-mining (657 offline assets, seven exact stock Mine credits and visual refreshes, revision 195, 12 terrain owners)"
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-willow-cutting (658 verified assets, two original cuttings with offline time-controlled maturity, revision 198 and exact source-world bytes)",
+    "The Foundry v1.0.0 guard verified 63 pinned original blobs. Strict deep debug checked 93 World Ascension modules with zero findings on exact implementation e4201ee71062251069159b0bd45bf6b4d5f338cd."
   ],
   "files": [
+    "src/world-ascension/aetherwilds-willow-cutting.mjs",
     "src/world-ascension/aetherwilds-arrival.mjs",
     "src/world-ascension/aetherwilds-local-harvest.mjs",
     "src/world-ascension/aetherwilds-relic-claim.mjs",
-    "src/main.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-natural-mining-survey.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-natural-mining-browser.json"
+    "tests/aetherwilds-willow-cutting-native.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-willow-cutting-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-willow-cutting-browser.json"
   ],
   "recovery": [
-    "Exact implementation 1be6da853671709615ffccd43956dc4143e0fbcc. Developer shell 20261204-aw-natural-mining-rc1 stage 20261204-v169. Manifest SHA-256 9d031050e08008376e6f740799048c896b31ead6595ff6f6e0fa0033117853f7.",
-    "Original Silver Willow tree source x=-1928, z=-1912, y=39. Exact solid leaf [-1932,43,-1914] is directly visible from supported stance [-1932.5,39,-1916.5]. The active original source is 8540637a96455919916bc54a32531982a2790ffb.",
-    "The public Home Screen build and main remain on 20261129-veilreach-corrective-v2 at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 contains the consolidated candidate."
+    "Exact implementation e4201ee71062251069159b0bd45bf6b4d5f338cd. Developer shell 20261204-aw-willow-cutting-rc1 stage 20261204-v170. Manifest SHA-256 e620eb49751a47b409801ff07a169564136d1b170e8742de7268b128ba8ab568.",
+    "Original Rosebell regrowth proposal is preserved in src/aetherwilds/verdant-flora.mjs at source 8540637a96455919916bc54a32531982a2790ffb. The original harvested Rosebell is [-1966,34,-2026]. Use the existing history from the installed growth fixture.",
+    "Public main and the Home Screen release remain at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 remains the consolidated candidate."
   ]
 }
