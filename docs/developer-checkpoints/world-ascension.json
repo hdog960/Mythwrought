@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a6183c3b200fff2018153d6f8d934330cae51e02",
+  "head": "65d0bb8589948e6293af901c2ffcc0b7bbad9068",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV closed six-building Snow village",
+  "phase": "CIV unified native Snow village and road",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v315 Chromium recovered the exact stable and greenhouse additions after the five earlier Snow receipts, and stock controls entered their original open portals. Stock Save and cold reopen retained 324 roof blocks, 179 physical fixtures, 127 original cobbles and exact native Pack 2 and Pack 3 bytes. All seven receipts replayed. Linux browser reported zero WebGL errors.",
-  "blocker": "Production catalog admissions and ordinary procedural settlement activation remain open, alongside physical iPhone and creator Alpha release approval. The isolated Snow district now meets the six-building count.",
-  "remaining": "Catalog-driven unified placement of the six sources, more natural seed/classification coverage, and all original production gates remain open.",
-  "next": "Use the existing catalog and bounded settlement survey to materialize these six original Snow blueprints in one native leased cohort. The read-only six-source preflight already found all six exact poses and five links of 49,124,125,78,129 positions. Reuse those native paths and keep the real catalog's production refusal.",
+  "done": "The pinned catalog supplies six exact Snow source versions to one disposable native survey at seed 180. The planner verified 1,154 original standing positions and five natural links of 49, 124, 125, 78 and 129 positions. One leased mixed placement retains 324 roofs and 179 physical fixtures. A separate successor stages 491 original limestone cobbles, walks all five routes and preserves previous-good Pack 3. The historical cottage witness remains byte exact after reuse of the source overlay.",
+  "blocker": "The real catalog still refuses production placement. The survey uses six known terrain poses as disposable development offers. Physical iPhone and creator Alpha launch gates remain open.",
+  "remaining": "Closed-game recovery of the new unified witness and its paved road, followed by terrain-relative plot discovery and renderer-budget qualification for ordinary settlements.",
+  "next": "Reopen the unified Snow placement with typed identities and the separate paved road in closed Chromium. Verify an original portal, a new cobble, cold Pack 3 and exact primary and road receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium stable and greenhouse stock entry, retained construction, stock Save, historical and exact cold receipts",
-    "Read-only native catalog preflight with six exact source versions and five verified links",
+    "Pinned native six-building survey, original geometry and bounded natural links",
+    "Leased primary and 491-cell paved successor with stale and reserved-site refusals",
+    "Exact historical v311 cottage digest",
     "git diff --check"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-settlement-survey.mjs",
+    "tools/civilization/native-hearth-overlay.mjs",
+    "tools/civilization/audit-snow-cottage-roof.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-six-building-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v315-snow-cohort-paved-native.json"
   ],
   "recovery": [
-    "Local greenhouse /tmp/mythwrought-v315-snow-greenhouse.stage.json, earlier road/bathhouse/barn/stable outputs as named in prior continuity",
-    "Scratch native catalog preflight /tmp/mythwrought-v315-snow-catalog-preflight.mjs, with result /tmp/mythwrought-v315-snow-catalog-preflight.json"
+    "Disposable input /tmp/mythwrought-v315-snow-greenhouse.stage.json",
+    "Output /tmp/mythwrought-v315-snow-cohort-paved.stage.json",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
