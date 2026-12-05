@@ -1,0 +1,216 @@
+{
+  "baselineImplementation": "1920555a49115f44c7e0b7378d3e32014bd61084",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "samplesPerProfile": 3,
+  "coldWorldWindow": true,
+  "sharedSeedCaveStartupExcluded": true,
+  "cpuProfilerEnabledBothRuns": true,
+  "geometryComparedByProfile": true,
+  "cases": [
+    {
+      "landmark": "Frozen Worldwyrm",
+      "v4": {
+        "beforeMs": [
+          812,
+          641,
+          631
+        ],
+        "afterMs": [
+          902,
+          601,
+          582
+        ],
+        "beforeMedianMs": 641,
+        "afterMedianMs": 601,
+        "sha256": "20ce8ccc9ea0f90982add9a1364cfcb8ef1a264034602a62c65874d658918b85",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 3245832
+      },
+      "v5": {
+        "beforeMs": [
+          739,
+          665,
+          658
+        ],
+        "afterMs": [
+          817,
+          591,
+          572
+        ],
+        "beforeMedianMs": 665,
+        "afterMedianMs": 591,
+        "sha256": "7d9d52df82c61f27789721ccd27ffeeb6d27dbb87d1a436e6defe5bfd3691850",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 3176280
+      }
+    },
+    {
+      "landmark": "Crown of Winter",
+      "v4": {
+        "beforeMs": [
+          726,
+          697,
+          686
+        ],
+        "afterMs": [
+          597,
+          592,
+          574
+        ],
+        "beforeMedianMs": 697,
+        "afterMedianMs": 592,
+        "sha256": "5e045383987a53e3f6ba81efb478857b5e8b90d1c964ca8b13b6fd535dc6cea3",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 5575608
+      },
+      "v5": {
+        "beforeMs": [
+          768,
+          711,
+          715
+        ],
+        "afterMs": [
+          649,
+          604,
+          603
+        ],
+        "beforeMedianMs": 715,
+        "afterMedianMs": 604,
+        "sha256": "b8392193ba4afaedc1f5cf24447565b65503a25e40bfd1225b46edf4d3f69b89",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 5549256
+      }
+    },
+    {
+      "landmark": "Glacier Bridge",
+      "v4": {
+        "beforeMs": [
+          747,
+          701,
+          741
+        ],
+        "afterMs": [
+          580,
+          561,
+          558
+        ],
+        "beforeMedianMs": 741,
+        "afterMedianMs": 561,
+        "sha256": "5c6ac2cd079e6765de4e8532eaeac6c25b2cac806ca6b3a9c47db9da9fd94fcf",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 4100976
+      },
+      "v5": {
+        "beforeMs": [
+          750,
+          716,
+          744
+        ],
+        "afterMs": [
+          610,
+          633,
+          601
+        ],
+        "beforeMedianMs": 744,
+        "afterMedianMs": 610,
+        "sha256": "3cf93a540d57853665a51bcc678cfae8d673264fa8575e80e44951f8196dcbe5",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 4141800
+      }
+    },
+    {
+      "landmark": "Whispering Stones",
+      "v4": {
+        "beforeMs": [
+          666,
+          662,
+          663
+        ],
+        "afterMs": [
+          545,
+          556,
+          565
+        ],
+        "beforeMedianMs": 663,
+        "afterMedianMs": 556,
+        "sha256": "1317d5e0f37ee19bcbb35a06b63f5c2a476c3f91e6b94ea6c2e8ba25a0b96b88",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 5695272
+      },
+      "v5": {
+        "beforeMs": [
+          842,
+          732,
+          803
+        ],
+        "afterMs": [
+          758,
+          616,
+          616
+        ],
+        "beforeMedianMs": 803,
+        "afterMedianMs": 616,
+        "sha256": "9a245628b823ea0220aef6627881318ff72b0e5ed1e5492322aeba4288c44ee0",
+        "owners": 25,
+        "meshed": 25,
+        "bytes": 5715792
+      }
+    }
+  ],
+  "offlineBrowser": {
+    "release": "20261203-world-ascension-stream-rc1",
+    "chromium": "156.0.8078.79",
+    "offlineAssets": 429,
+    "seed": -743,
+    "generator": "mythwrought-world-ascension-v5",
+    "landmark": "Frozen Worldwyrm",
+    "approach": [
+      -186,
+      10,
+      545
+    ],
+    "naturalBlock": [
+      -187,
+      13,
+      543,
+      276
+    ],
+    "minedEdit": [
+      -187,
+      13,
+      543,
+      0
+    ],
+    "coldReadyMs": 20205,
+    "renderer": {
+      "owners": 25,
+      "upperGpuOwners": 2,
+      "upperGpuBytes": 8424
+    },
+    "offlineMineReplayed": true,
+    "dryBasinBaselinePreserved": true,
+    "historicalSaves": [
+      {
+        "seed": 10301,
+        "generator": "mythwrought-world-ascension-v4",
+        "edit": [
+          152,
+          8,
+          -730,
+          0
+        ],
+        "exactBytesPreserved": true,
+        "saveAndProfileDigest": "b13e0283ef0528433d2f618097844b4bdb6ecb7960d62cd42149fd9ea148af52"
+      }
+    ],
+    "exactCandidateBytesPreserved": true
+  }
+}

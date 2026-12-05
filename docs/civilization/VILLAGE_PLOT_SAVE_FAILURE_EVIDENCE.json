@@ -1,0 +1,91 @@
+{
+  "builderCommit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "canonicalId": "r1:house:desert:small:015",
+  "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+  "fixture": {
+    "evidence": "qualification/small-dwellings-native.json",
+    "evidenceSha256": "441077afe7a301a01f0a30a61916148c06e798c24470ca33c88f85f9a862c381",
+    "snapshotSha256": "94d8538bcf7bbd0c2a42e3473faadb7c7bf8a07ed98679cd923f761e4c793a5c"
+  },
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v1",
+  "site": "civ:surface-v1:180:-4:-3",
+  "origin": [
+    -2651,
+    13,
+    -1942
+  ],
+  "writeFailures": [
+    {
+      "failedBaseWrite": "journal",
+      "partialCommit": true,
+      "ownerEvidence": {
+        "base": {
+          "before": "12442dff8a1aa866c103057b20d742f40078b18f3d460b6c5d7b1d3b57ac3abe",
+          "after": "eb9e9bfa2cadcb4acc3ce975ac658d13493a9a83385d174776f5660ff8f7a460"
+        },
+        "profile": {
+          "before": "d50826ffe4223109684516514ac6eced06e2c67813803b93765e47f526b65d88",
+          "after": "d50826ffe4223109684516514ac6eced06e2c67813803b93765e47f526b65d88"
+        },
+        "pack2": {
+          "before": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+          "after": "28df7458475bacbef2c7d75c4595204bd16e93412279ed8da1824ca10e73507f"
+        },
+        "manual14": {
+          "before": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+          "after": "1085d511b54ba40e60a5b10ba9e75971befed8cee4cd6b7fba38df7278b50c24"
+        },
+        "pack5": {
+          "before": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+          "after": "1a4227ec4c107ef3a699230af4b3abdd1f768e55072a0f81fd90171c171c8019"
+        }
+      },
+      "reload": {
+        "baseSource": "primary",
+        "baseEdits": 0,
+        "pack2Cells": 20,
+        "manual14Restored": false,
+        "pack5Restored": false,
+        "recovered": false
+      }
+    },
+    {
+      "failedBaseWrite": "primary",
+      "partialCommit": true,
+      "ownerEvidence": {
+        "base": {
+          "before": "12442dff8a1aa866c103057b20d742f40078b18f3d460b6c5d7b1d3b57ac3abe",
+          "after": "2ada5af3600f9fba9c909a2744fb552618ff41a9fc2a626a4de615400c8f5894"
+        },
+        "profile": {
+          "before": "d50826ffe4223109684516514ac6eced06e2c67813803b93765e47f526b65d88",
+          "after": "d50826ffe4223109684516514ac6eced06e2c67813803b93765e47f526b65d88"
+        },
+        "pack2": {
+          "before": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+          "after": "28df7458475bacbef2c7d75c4595204bd16e93412279ed8da1824ca10e73507f"
+        },
+        "manual14": {
+          "before": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+          "after": "1085d511b54ba40e60a5b10ba9e75971befed8cee4cd6b7fba38df7278b50c24"
+        },
+        "pack5": {
+          "before": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+          "after": "1a4227ec4c107ef3a699230af4b3abdd1f768e55072a0f81fd90171c171c8019"
+        }
+      },
+      "reload": {
+        "baseSource": "journal",
+        "baseEdits": 3587,
+        "pack2Cells": 20,
+        "manual14Restored": true,
+        "pack5Restored": true,
+        "recovered": true
+      }
+    }
+  ],
+  "productionAdmitted": false,
+  "worldSaveChanged": false
+}

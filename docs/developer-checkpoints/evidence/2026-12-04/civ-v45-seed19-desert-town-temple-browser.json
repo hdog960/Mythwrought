@@ -1,0 +1,181 @@
+{
+  "release": "20261204-civic-road-approach-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 19,
+  "digest": "7d9a84f39a5e5ee5c328013ff2e5331d5a9aecfcc837d9e90b3d8ddb25a76f6f",
+  "stageBytes": 1692456,
+  "extension": "desert-town-second-residence",
+  "doors": [
+    [
+      2665,
+      10,
+      3453
+    ]
+  ],
+  "access": {
+    "frames": 95,
+    "stepUps": 4,
+    "from": [
+      2671.5,
+      6,
+      3453.6
+    ],
+    "to": [
+      2664.9854166666655,
+      10.000574218750002,
+      3453.6
+    ]
+  },
+  "receipts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "mountHeldForExtensionReceipt": true,
+  "coldNativeAccess": true,
+  "earlierReceiptsPreserved": true,
+  "generator": "mythwrought-world-ascension-v45",
+  "classification": "town",
+  "compactWitness": true,
+  "roadCount": 114,
+  "previousResidence": {
+    "digest": "c2d208e8a0c3735c3aa1286e8902432953238d59a57dcae8e7d3e41051e07dd8",
+    "stageBytes": 1360544,
+    "extension": "desert-town-residence",
+    "doors": [
+      [
+        2665,
+        11,
+        3558
+      ]
+    ],
+    "access": {
+      "frames": 95,
+      "stepUps": 3,
+      "from": [
+        2665.6,
+        8,
+        3552.5
+      ],
+      "to": [
+        2665.6,
+        11.000923828125002,
+        3559.0145833333345
+      ]
+    }
+  },
+  "bothResidenceEntrancesReopened": true,
+  "approaches": [
+    [
+      {
+        "x": 2665,
+        "z": 3556,
+        "fromY": 8,
+        "toYExclusive": 10
+      },
+      {
+        "x": 2665,
+        "z": 3555,
+        "fromY": 8,
+        "toYExclusive": 9
+      }
+    ],
+    [
+      {
+        "x": 2667,
+        "z": 3453,
+        "fromY": 7,
+        "toYExclusive": 9
+      },
+      {
+        "x": 2668,
+        "z": 3453,
+        "fromY": 7,
+        "toYExclusive": 8
+      }
+    ]
+  ],
+  "theater": {
+    "digest": "8e13bd755c06370b6941ea823177420257601ef2b3e2104b891c33c25eed4c47",
+    "stageBytes": 2056814,
+    "extension": "desert-town-third-service",
+    "doors": [
+      [
+        2717,
+        13,
+        3527
+      ]
+    ],
+    "access": {
+      "frames": 81,
+      "stepUps": 4,
+      "from": [
+        2717.4,
+        9,
+        3532.5
+      ],
+      "to": [
+        2717.4,
+        13.000574218750002,
+        3526.977083333328
+      ]
+    },
+    "entrances": [
+      [
+        2717,
+        13,
+        3527
+      ],
+      [
+        2716,
+        13,
+        3527
+      ]
+    ],
+    "coldNativeAccess": true
+  },
+  "temple": {
+    "digest": "cef09b3fcc22670e475cf648eeec9e9d0b0e23d0261d9a6b1f02484eda842df4",
+    "stageBytes": 1169000,
+    "extension": "desert-town-fourth-service",
+    "doors": [
+      [
+        2771,
+        13,
+        3626
+      ]
+    ],
+    "access": {
+      "frames": 81,
+      "stepUps": 3,
+      "from": [
+        2776.5,
+        10,
+        3626.6
+      ],
+      "to": [
+        2770.977083333328,
+        13.000923828125002,
+        3626.6
+      ]
+    },
+    "entrances": [
+      [
+        2771,
+        13,
+        3626
+      ],
+      [
+        2771,
+        13,
+        3627
+      ]
+    ],
+    "coldNativeAccess": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "release": "20261204-fd-v41-mechanical-traps-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 735,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 8618,
+    "revision": 19,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.7",
+      "r0.8",
+      "r0.9",
+      "r1.0",
+      "r1.14",
+      "r1.3",
+      "r1.4",
+      "r1.6",
+      "r1.7",
+      "r2.0",
+      "r2.1",
+      "r2.5"
+    ],
+    "openDoors": [
+      "e55",
+      "e84"
+    ]
+  },
+  "approach": [
+    535,
+    -145,
+    150
+  ],
+  "standing": {
+    "x": 535.9936353515898,
+    "z": 154.9427181643078,
+    "feet": -144.99900375,
+    "yaw": 0.11065722117389565,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "warning": {
+    "id": "trap:r2.5",
+    "family": "electric-arc",
+    "phase": "warning",
+    "cycle": 1,
+    "exposure": [],
+    "vertices": 360
+  },
+  "safeHealth": 100,
+  "hitHealth": 94,
+  "cooldownHealth": 94,
+  "glError": 0,
+  "unchangedWorld": true,
+  "noColdReplay": true
+}

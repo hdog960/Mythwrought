@@ -6,6 +6,7 @@ import { WATER_CANDIDATE_ID, waterVolumeContains } from '../block-packs/pack-2/w
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 
 const EPSILON = 1e-5;
+export const DEFAULT_MOB_QUERY_RADIUS = 1.25;
 const EMPTY = Object.freeze({ boxes: [] });
 const BLOCKED = Object.freeze({ biome: null, light: null, hazard: true, dayPhase: null, objects: [] });
 
@@ -14,9 +15,9 @@ export function validPoint(point) {
     point.every(value => Number.isFinite(value) && Math.abs(value) < 2 ** 26);
 }
 
-function validBody(body) {
-  return body && body.radius >= .08 && body.radius <= 1.25 &&
-    body.height >= .12 && body.height <= 3.5;
+function validBody(body, maxRadius) {
+  return body && body.radius >= .08 && body.radius <= maxRadius &&
+    body.height >= .12 && body.height <= (body.dungeon === true ? 4.2 : 3.5);
 }
 
 function overlaps(body, cell, box) {
@@ -26,14 +27,17 @@ function overlaps(body, cell, box) {
 }
 
 export function createWorldQuery(world, {
-  resident, revision = () => 0, observe = () => BLOCKED, overlayRayHit
+  resident, sectionAt = sectionForY, revision = () => 0, observe = () => BLOCKED, overlayRayHit,
+  maxBodyRadius = DEFAULT_MOB_QUERY_RADIUS
 } = {}) {
   if (typeof world?.get !== 'function' || typeof resident !== 'function' ||
-      typeof revision !== 'function' || typeof observe !== 'function')
+      typeof sectionAt !== 'function' || typeof revision !== 'function' || typeof observe !== 'function')
     throw new TypeError('World queries require a voxel reader and explicit residency');
+  if (!Number.isFinite(maxBodyRadius) || maxBodyRadius < DEFAULT_MOB_QUERY_RADIUS || maxBodyRadius > 2)
+    throw new RangeError('World query body radius exceeds the bounded collision budget');
 
   function cellResident(x, y, z) {
-    const section = sectionForY(y);
+    const section = sectionAt(y);
     return section !== null && resident(chunkCoord(x), chunkCoord(z), section) === true;
   }
 
@@ -56,7 +60,7 @@ export function createWorldQuery(world, {
   }
 
   function volume(point, body) {
-    if (!validPoint(point) || !validBody(body)) return 'unknown';
+    if (!validPoint(point) || !validBody(body, maxBodyRadius)) return 'unknown';
     const [x, y, z] = point;
     const { radius, height } = body;
     const bounds = [x - radius, y, z - radius, x + radius, y + height, z + radius];

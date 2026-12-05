@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
+import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs';
+
+const [profile, ...extra] = process.argv.slice(2);
+const connectedGalleries = profile === '--connected-galleries';
+assert.ok(!extra.length && (profile === undefined || connectedGalleries),
+  'Use --connected-galleries for the v45 profile and its signed seed 19.');
+const generator = connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
+const seeds = [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
+const biomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
+const kinds = ['village', 'town', 'city'];
+const groups = new Map(biomes.flatMap(biome => kinds.map(kind => [`${biome}/${kind}`, []])));
+const bounds = Object.freeze({ minX: -4, maxX: 4, minZ: -4, maxZ: 4 });
+assert.equal(openSettlementSiteSurvey(() => null, { ...bounds, maxX: 40 }), null);
+const fields = seeds.map(seed => {
+  const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
+  const world = new Pack2LiveWorld(base), original = world.save();
+  let active = world, surveyed = 0;
+  const survey = openSettlementSiteSurvey(() => active, bounds);
+  const sites = [];
+  while (surveyed < survey.total) {
+    const batch = survey.read();
+    assert.ok(batch.ok && batch.surveyed > 0 && batch.surveyed <= 16);
+    surveyed += batch.surveyed;
+    assert.equal(batch.remaining, survey.total - surveyed);
+    sites.push(...batch.sites);
+  }
+  assert.equal(survey.read().surveyed, 0);
+  const ids = new Set();
+  for (const site of sites) {
+    assert.ok(!ids.has(site.id));
+    assert.equal(site.id.split(':')[2], String(seed));
+    ids.add(site.id);
+    const group = groups.get(`${site.biome}/${site.classification}`);
+    group.push({ id: site.id, center: site.center, minY: site.minY, maxY: site.maxY, waterSamples: site.waterSamples });
+  }
+  assert.deepEqual(world.save(), original);
+  if (seed === seeds[0]) {
+    const paused = openSettlementSiteSurvey(() => active, bounds);
+    assert.equal(paused.read(5).surveyed, 5);
+    active = null;
+    assert.deepEqual(paused.read(5), { ok: false, reason: 'stale-source' });
+    active = world;
+    assert.deepEqual(paused.read(5), { ok: false, reason: 'stale-source' });
+    const changed = openSettlementSiteSurvey(() => active, bounds);
+    const cell = [0, 256, 0], before = world.get(...cell);
+    assert.equal(before, BLOCK.AIR);
+    assert.equal(world.set(...cell, BLOCK.STONE), true);
+    assert.equal(world.set(...cell, before), true);
+    assert.deepEqual(changed.read(5), { ok: false, reason: 'stale-source' });
+    assert.deepEqual(world.save(), original);
+  }
+  return { seed, surveyed, sites: sites.length };
+});
+const counts = Object.fromEntries([...groups].map(([group, sites]) => [group, sites.length]));
+const totals = Object.fromEntries(kinds.map(kind => [kind, biomes.reduce((total, biome) => total + counts[`${biome}/${kind}`], 0)]));
+assert.ok(totals.village > totals.town && totals.town > totals.city);
+const belowTen = Object.fromEntries(Object.entries(counts).filter(([, count]) => count < 10));
+console.log(JSON.stringify({ generator, bounds, seeds: fields, totals, counts, belowTen,
+  firstWitnesses: Object.fromEntries([...groups].map(([group, sites]) => [group, sites.slice(0, 10)])),
+  sourceRevocationVerified: true, savePreserved: true }, null, 2));

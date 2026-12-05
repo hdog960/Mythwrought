@@ -1,0 +1,127 @@
+{
+  "builderCommit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "geometries": 3030,
+  "placementFixtures": 200,
+  "productionAdmissions": 0,
+  "candidateFields": [
+    {
+      "seed": 180,
+      "counts": {
+        "temperate/village": 15,
+        "snow/village": 7,
+        "desert/village": 3,
+        "snow/town": 1,
+        "mountain/village": 2,
+        "enchanted-forest/village": 5,
+        "temperate/town": 2,
+        "mountain/town": 1,
+        "desert/town": 1,
+        "desert/city": 1
+      }
+    },
+    {
+      "seed": -743,
+      "counts": {
+        "temperate/village": 16,
+        "snow/town": 3,
+        "enchanted-forest/village": 6,
+        "temperate/town": 2,
+        "desert/village": 4,
+        "snow/village": 6,
+        "desert/town": 2,
+        "enchanted-forest/town": 2,
+        "mountain/village": 1,
+        "temperate/city": 1,
+        "snow/city": 1
+      }
+    },
+    {
+      "seed": 3912,
+      "counts": {
+        "temperate/village": 15,
+        "snow/town": 4,
+        "snow/village": 3,
+        "desert/village": 11,
+        "enchanted-forest/city": 2,
+        "enchanted-forest/town": 2,
+        "temperate/town": 6,
+        "enchanted-forest/village": 2,
+        "snow/city": 1
+      }
+    }
+  ],
+  "walls": [
+    {
+      "canonicalId": "r3:city-wall:desert:medium:3",
+      "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+      "trials": [
+        {
+          "seed": 180,
+          "site": "civ:surface-v1:180:2:4",
+          "origin": [
+            1805,
+            16,
+            3312
+          ],
+          "result": "surface"
+        }
+      ],
+      "productionAdmitted": false
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:medium:3",
+      "sourceVersion": "e0d461e6f84021bc6be6f1798351b3f5a4f4e0a83a4ad2f98e87d32ae50b7e49",
+      "trials": [
+        {
+          "seed": 3912,
+          "site": "civ:surface-v1:3912:3:-3",
+          "origin": [
+            2518,
+            14,
+            -2093
+          ],
+          "result": "clearance"
+        },
+        {
+          "seed": 3912,
+          "site": "civ:surface-v1:3912:-1:4",
+          "origin": [
+            -458,
+            14,
+            3350
+          ],
+          "result": "clearance"
+        }
+      ],
+      "productionAdmitted": false
+    },
+    {
+      "canonicalId": "r3:city-wall:snow:medium:3",
+      "sourceVersion": "c57c4116ce17768d58e20b2c927e0d847d6d12600ea172179892176cc62bcbe6",
+      "trials": [
+        {
+          "seed": -743,
+          "site": "civ:surface-v1:-743:3:4",
+          "origin": [
+            2515,
+            15,
+            3381
+          ],
+          "result": "clearance"
+        },
+        {
+          "seed": 3912,
+          "site": "civ:surface-v1:3912:-3:3",
+          "origin": [
+            -2054,
+            15,
+            2475
+          ],
+          "result": "clearance"
+        }
+      ],
+      "productionAdmitted": false
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "release": "20261204-fd-v41-reward-sites-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 719,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": 535.5,
+      "z": 106.30195228641367,
+      "feet": -121.00000997314672,
+      "yaw": 0,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 535.5,
+      "z": 107.28365832446185,
+      "feet": -121.00000997314672,
+      "yaw": 0,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 535.5,
+      "z": 124.31249637171486,
+      "feet": -121.00000997314672,
+      "yaw": 0,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 537.3189172463415,
+      "z": 126.50992405544146,
+      "feet": -121.00000997314672,
+      "yaw": 0.7406511059400249,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 535.5,
+      "z": 124.2935386580963,
+      "feet": -120.99900375,
+      "yaw": 0,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 537.3158953222331,
+      "z": 126.5097988201768,
+      "feet": -120.99900375,
+      "yaw": 0.7363555660036456,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "door": {
+    "kind": "dungeon-concealed-door-revealed",
+    "receipt": {
+      "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"secret\",\"e24\"]",
+      "scope": [
+        180,
+        "mythwrought-world-ascension-v41",
+        "fd-v41-relocated-candidate-r2",
+        "fd:v1:180:-1:0",
+        1,
+        "fd1:ea34827bc9b99ae0"
+      ],
+      "edgeId": "e24",
+      "sourceRevision": "fd1:ea34827bc9b99ae0",
+      "remove": [
+        [
+          534,
+          -121,
+          109
+        ],
+        [
+          535,
+          -121,
+          109
+        ],
+        [
+          536,
+          -121,
+          109
+        ],
+        [
+          534,
+          -120,
+          109
+        ],
+        [
+          535,
+          -120,
+          109
+        ],
+        [
+          536,
+          -120,
+          109
+        ],
+        [
+          534,
+          -119,
+          109
+        ],
+        [
+          535,
+          -119,
+          109
+        ],
+        [
+          536,
+          -119,
+          109
+        ],
+        [
+          534,
+          -118,
+          109
+        ],
+        [
+          535,
+          -118,
+          109
+        ],
+        [
+          536,
+          -118,
+          109
+        ]
+      ],
+      "receiptId": "gi2:6",
+      "status": "committed",
+      "settledRevision": "fd1:ea34827bc9b99ae0"
+    }
+  },
+  "gateCells": [
+    [
+      534,
+      -121,
+      109
+    ],
+    [
+      534,
+      -120,
+      109
+    ],
+    [
+      534,
+      -119,
+      109
+    ],
+    [
+      534,
+      -118,
+      109
+    ],
+    [
+      535,
+      -121,
+      109
+    ],
+    [
+      535,
+      -120,
+      109
+    ],
+    [
+      535,
+      -119,
+      109
+    ],
+    [
+      535,
+      -118,
+      109
+    ],
+    [
+      536,
+      -121,
+      109
+    ],
+    [
+      536,
+      -120,
+      109
+    ],
+    [
+      536,
+      -119,
+      109
+    ],
+    [
+      536,
+      -118,
+      109
+    ]
+  ],
+  "nextDoor": [
+    535,
+    -120,
+    139
+  ],
+  "dungeon": {
+    "schema": 1,
+    "seed": 180,
+    "profile": "mythwrought-world-ascension-v41",
+    "sourceVersion": "fd-v41-relocated-candidate-r2",
+    "dungeonId": "fd:v1:180:-1:0",
+    "layoutVersion": 1,
+    "layoutDigest": "fd1:ea34827bc9b99ae0",
+    "discovered": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.21",
+      "r0.7",
+      "r0.8"
+    ],
+    "openDoors": [
+      "e24"
+    ],
+    "disarmedTraps": [],
+    "solvedPuzzles": [],
+    "defeatedBosses": [],
+    "claimedRewards": []
+  },
+  "outsideAnchorDenied": true,
+  "meshBefore": 0,
+  "meshAfter": 1,
+  "glError": 0,
+  "revision": 7,
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true,
+  "reward": {
+    "site": {
+      "id": "reward:r0.21",
+      "claimId": "fd-claim:d4f0d5aaeef4c6f48ba2c1e041e7c7a7",
+      "fullKey": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"reward:r0.21\"]",
+      "sourceRef": "fd:secret:sunken-treasury",
+      "roomId": "r0.21",
+      "kind": "secret",
+      "defeat": null,
+      "tier": "rare",
+      "cell": [
+        537,
+        -121,
+        126
+      ],
+      "head": [
+        537,
+        -120,
+        126
+      ],
+      "support": [
+        537,
+        -122,
+        126
+      ],
+      "seed": "fd-seed:634480372348e6825567fa5972c489b9"
+    },
+    "request": {
+      "authority": "dungeon-proposal",
+      "identity": {
+        "seed": 180,
+        "profile": "mythwrought-world-ascension-v41",
+        "sourceVersion": "fd-v41-relocated-candidate-r2",
+        "dungeonId": "fd:v1:180:-1:0",
+        "layoutVersion": 1,
+        "layoutDigest": "fd1:ea34827bc9b99ae0"
+      },
+      "claimId": "fd-claim:d4f0d5aaeef4c6f48ba2c1e041e7c7a7",
+      "fullKey": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"reward:r0.21\"]",
+      "sourceRef": "fd:secret:sunken-treasury",
+      "seed": "fd-seed:634480372348e6825567fa5972c489b9",
+      "rewardId": "reward:r0.21",
+      "sourceRevision": "fd1:ea34827bc9b99ae0/1"
+    }
+  },
+  "preparedExpedition": {
+    "frames": 2514,
+    "revision": 5,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.7",
+      "r0.8"
+    ],
+    "openDoors": []
+  },
+  "exactRewardIdentityCold": true
+}

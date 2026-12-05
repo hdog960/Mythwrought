@@ -1,0 +1,123 @@
+{
+  "release": "20261204-fd-v41-retracting-stairs-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 702,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 8619,
+    "revision": 19,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.7",
+      "r0.8",
+      "r0.9",
+      "r1.0",
+      "r1.14",
+      "r1.3",
+      "r1.4",
+      "r1.6",
+      "r1.7",
+      "r2.0",
+      "r2.1",
+      "r2.8"
+    ],
+    "openDoors": [
+      "e55",
+      "e84"
+    ]
+  },
+  "poses": [
+    {
+      "x": 567.3898752909067,
+      "z": 189.5,
+      "feet": -142.99920980468752,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 567.3947876659475,
+      "z": 189.5,
+      "feet": -145.00000904269513,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "outcome": {
+    "kind": "dungeon-stairs-retracted",
+    "record": {
+      "id": "retract:r2.8",
+      "checkpoint": "{\"identity\":{\"seed\":180,\"profile\":\"mythwrought-world-ascension-v41\",\"sourceVersion\":\"fd-v41-relocated-candidate-r2\",\"dungeonId\":\"fd:v1:180:-1:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:ea34827bc9b99ae0\"},\"state\":{\"id\":\"retract:r2.8\",\"phase\":\"retracted\",\"until\":0,\"serial\":1,\"proposal\":null,\"tick\":79}}",
+      "receipt": {
+        "id": "[{\"seed\":180,\"profile\":\"mythwrought-world-ascension-v41\",\"sourceVersion\":\"fd-v41-relocated-candidate-r2\",\"dungeonId\":\"fd:v1:180:-1:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:ea34827bc9b99ae0\"},\"retract:r2.8\",1]",
+        "status": "committed",
+        "receiptId": "gi2:20",
+        "sourceRevision": "fd1:ea34827bc9b99ae0",
+        "cells": [
+          [
+            566,
+            -145,
+            189
+          ],
+          [
+            566,
+            -145,
+            190
+          ],
+          [
+            567,
+            -145,
+            189
+          ],
+          [
+            567,
+            -144,
+            189
+          ],
+          [
+            567,
+            -145,
+            190
+          ],
+          [
+            567,
+            -144,
+            190
+          ]
+        ]
+      }
+    }
+  },
+  "revision": 20,
+  "glError": 0,
+  "exactColdRecovery": true,
+  "unchangedWorld": true
+}

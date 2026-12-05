@@ -1,0 +1,182 @@
+{
+  "release": "20261204-fd-v41-forbidden-archivist-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": -743,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 738,
+  "source": {
+    "id": "fd:v1:-743:-1:-1",
+    "graph": "fd1:5023b94cfabe1726",
+    "entrance": [
+      -56,
+      -149,
+      375
+    ],
+    "hub": [
+      -26,
+      -149,
+      375
+    ],
+    "socket": [
+      -67,
+      -149,
+      375
+    ],
+    "theme": "shattered-conclave",
+    "architecture": 6,
+    "closedGates": 10
+  },
+  "preparedExpedition": {
+    "frames": 23637,
+    "revision": 47,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.2",
+      "r0.3",
+      "r0.4",
+      "r1.0",
+      "r1.1",
+      "r1.10",
+      "r1.13",
+      "r1.16",
+      "r1.17",
+      "r1.23",
+      "r1.4",
+      "r1.5",
+      "r1.7",
+      "r2.0",
+      "r2.1",
+      "r2.14",
+      "r2.15",
+      "r2.18",
+      "r2.3",
+      "r2.6",
+      "r3.0",
+      "r3.1",
+      "r3.11",
+      "r3.16",
+      "r3.22",
+      "r3.5",
+      "r3.6",
+      "r3.7",
+      "r3.8",
+      "r3.9",
+      "r4.0",
+      "r4.1",
+      "r4.16",
+      "r4.2",
+      "r4.4",
+      "r4.5",
+      "r4.9"
+    ],
+    "openDoors": [
+      "e100",
+      "e134",
+      "e169",
+      "e65"
+    ]
+  },
+  "admission": {
+    "id": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r4.16:boss",
+    "encounterId": "encounter:r4.16",
+    "actor": {
+      "position": [
+        94.5,
+        -197,
+        315.5
+      ],
+      "health": 74,
+      "state": "idle",
+      "height": 2.9,
+      "grounded": true,
+      "motionMode": "walk"
+    },
+    "visible": true,
+    "battle": {
+      "actorId": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r4.16:boss",
+      "phase": 0,
+      "mode": "warning",
+      "ability": "sealed-page",
+      "serial": 1,
+      "tick": 1,
+      "lastPulse": null
+    }
+  },
+  "safe": {
+    "hit": false,
+    "cells": 50
+  },
+  "exposed": {
+    "hit": true,
+    "cells": 50,
+    "health": 87
+  },
+  "warnings": [
+    {
+      "actorId": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r4.16:boss",
+      "phase": 0,
+      "mode": "warning",
+      "ability": "sealed-page",
+      "serial": 1,
+      "tick": 2,
+      "lastPulse": null,
+      "vertices": 600
+    },
+    {
+      "actorId": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r4.16:boss",
+      "phase": 1,
+      "mode": "warning",
+      "ability": "glyph-lattice",
+      "serial": 3,
+      "tick": 181,
+      "lastPulse": {
+        "hit": true,
+        "cells": 50
+      },
+      "vertices": 312
+    },
+    {
+      "actorId": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r4.16:boss",
+      "phase": 2,
+      "mode": "warning",
+      "ability": "forbidden-index",
+      "serial": 4,
+      "tick": 198,
+      "lastPulse": {
+        "hit": true,
+        "cells": 50
+      },
+      "vertices": 384
+    }
+  ],
+  "hits": [
+    66,
+    58,
+    50,
+    42,
+    34,
+    26,
+    18,
+    10,
+    2,
+    0
+  ],
+  "defeat": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[-743,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:-743:-1:-1\",1,\"fd1:5023b94cfabe1726\",\"defeat\",\"encounter:r4.16\"]",
+      "encounterId": "encounter:r4.16",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r4.16:boss"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:48"
+    }
+  },
+  "glError": 0,
+  "terminalColdNoRespawn": true,
+  "unchangedWorld": true
+}

@@ -1,0 +1,79 @@
+{
+  "requests": [
+    [
+      -1972.5,
+      28,
+      -1977.5
+    ]
+  ],
+  "petalBefore": {
+    "id": "mob-j-7",
+    "species": "aw:petal-runner",
+    "originalHome": [
+      -1972.5,
+      28,
+      -1977.5
+    ],
+    "position": [
+      -1972.4808,
+      28,
+      -1977.5
+    ],
+    "motion": "walk",
+    "intent": "forage",
+    "state": "active",
+    "health": 7,
+    "clearance": "clear",
+    "modelVertices": 180
+  },
+  "hiding": {
+    "id": "mob-j-7",
+    "species": "aw:petal-runner",
+    "originalHome": [
+      -1972.5,
+      28,
+      -1977.5
+    ],
+    "position": [
+      -1971.440800000002,
+      28,
+      -1977.5
+    ],
+    "motion": "walk",
+    "intent": "flee-cover",
+    "state": "idle",
+    "health": 7,
+    "clearance": "clear",
+    "modelVertices": 180
+  },
+  "thornBefore": {
+    "id": "mob-j-8",
+    "species": "aw:thorn-maw",
+    "originalHome": [
+      -2022.5,
+      32,
+      -2089.5
+    ],
+    "position": [
+      -2022.481205874694,
+      32,
+      -2089.499530048957
+    ],
+    "motion": "walk",
+    "intent": "patrol",
+    "state": "active",
+    "health": 37,
+    "attack": null,
+    "clearance": "clear",
+    "modelVertices": 180
+  },
+  "damage": [
+    {
+      "type": "damage",
+      "source": "mob-j-8",
+      "target": "player",
+      "amount": 8
+    }
+  ],
+  "capacity": 12
+}

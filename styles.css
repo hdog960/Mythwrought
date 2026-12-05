@@ -450,3 +450,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .nav-marker-editor{touch-action:pan-y;scrollbar-width:thin}
 .nav-marker-editor input:focus,.nav-marker-editor select:focus{outline:2px solid #ffe2a5;outline-offset:1px}
 @media(min-width:481px){.exploration-panel{grid-template-columns:minmax(0,1fr) minmax(180px,220px)}}
+
+.world-context-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+}
+.world-context-actions:not([hidden]) {
+  display: flex;
+  gap: 6px;
+}
+.world-context-actions .action {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+
+.adventure-fixture-entry[hidden]{display:none}
+.adventure-fixture-entry{min-height:44px}
+[aria-label="Dungeon inventory"] li img{vertical-align:middle;margin-inline-end:.4rem}
+[aria-label="Dungeon inventory"] li button{min-height:44px;margin-inline-start:.5rem}
+.adventure-fixture-dialog{max-width:min(32rem,calc(100vw - 1rem));padding:0;border:1px solid #c6a95c;border-radius:.4rem;background:#182b2e;color:#f4e6b9}
+.adventure-fixture-dialog::backdrop{background:rgba(10,18,21,.68)}
+.adventure-fixture-dialog>p,.adventure-fixture-dialog>button{margin:.75rem}

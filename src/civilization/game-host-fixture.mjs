@@ -1,0 +1,301 @@
+import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { privateCivilizationActor as actorId, privateHandcraftRecipe } from '../age-of-integration/private-inventory-ports.mjs';
+import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
+import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
+import { isWorldAscensionGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
+import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
+import { mountainV8Storage, prefixedDatabaseFactory, prefixedStorage, V8_ACTIVE_KEY } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
+import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
+import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
+import { withReconciledVillageWorld } from './placement-owner.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
+  villagePlacementStageScope } from './placement-stage.mjs';
+import { openPrivateRedwashCounter, privateRedwashPlacementsFor, readRedwashPlacement } from './redwash-counter.mjs';
+import { mountPrivateInventory } from './private-inventory-view.mjs';
+import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
+import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateTemperateCityPlacementFor } from './willowchoir-altar.mjs';
+
+const namespace = 'mythwrought-civ-host-fixture-v1:';
+const willowcue = Object.freeze({
+  extension: 'city-theater',
+  id: 'willowcue-theater',
+  label: 'Willowcue Lantern Playhouse',
+  point: Object.freeze([-1919, 13, -1145]),
+});
+
+export function civFixtureStorage(raw, indexedDB) {
+  const rawStorage = prefixedStorage(raw, namespace);
+  return { rawStorage, worldStorage: mountainV8Storage(rawStorage), databaseFactory: prefixedDatabaseFactory(indexedDB, namespace) };
+}
+
+export function civFixtureReceiptScope(seed, profileId) {
+  return { worldId: 'world:' + seed, profileId, generation: 'civ-host-fixture' };
+}
+
+export function civFixtureReceiptRequest(site, evidence) {
+  return { actorId, source: 'civ:placement', sourceRevision: '0', attemptId: site, expectedRevision: 0, evidence };
+}
+
+export const commitCivFixtureCohort = (host, placement) => commitCivFixtureBuilding('placement', host, placement);
+export const commitCivFixtureRoad = (host, placement) => commitCivFixtureBuilding('road', host, placement);
+export const commitCivFixtureService = (host, placement) => commitCivFixtureBuilding('service', host, placement);
+export const commitCivFixtureExtension = (host, placement) => commitCivFixtureBuilding('extension', host, placement);
+
+async function commitCivFixtureBuilding(kind, { storage, indexedDB, locks, hostname }, { record, predecessors }) {
+  if (!['localhost', '127.0.0.1'].includes(hostname)) return { ok: false, state: 'development-only' };
+  const scope = villagePlacementStageScope(record);
+  if (!scope) return { ok: false, state: 'unmatched-stage' };
+  const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(storage, indexedDB);
+  const { seed, generator } = scope;
+  const { commitStagedVillageCohort, commitStagedVillageRoad, commitStagedVillageService, commitStagedVillageExtension } = await import('./service-placement.mjs');
+  const commit = { placement: commitStagedVillageCohort, road: commitStagedVillageRoad, service: commitStagedVillageService,
+    extension: commitStagedVillageExtension }[kind];
+  return commit({ indexedDB: databaseFactory, storage: rawStorage, locks, isolated: true, scope,
+    transactionScope: civFixtureReceiptScope(seed, generator), record, predecessors,
+    verifyWriteAuthority: () => rawStorage.getItem(V8_ACTIVE_KEY) === '1' &&
+      readFourRegionProfile(worldStorage, seed)?.profile.generator === generator });
+}
+
+async function readCommittedReceipt(indexedDB, seed, generator, reference) {
+  const { site } = JSON.parse(reference);
+  const scope = civFixtureReceiptScope(seed, generator);
+  const owner = await openGameplayTransactions({ indexedDB, scope,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: true, writable: true }),
+    canInitialize: () => false, initialState: '{}',
+    validateState: raw => raw === '{}' || (validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site),
+    plan: () => null,
+  });
+  try {
+    const { source, claim } = villagePlacementReceiptRoute(reference);
+    if (source === 'civ:placement') return await owner.recover(civFixtureReceiptRequest(site, reference));
+    const snapshot = await owner.snapshot();
+    if (!snapshot.ok) return snapshot;
+    const receipt = JSON.parse(snapshot.raw).receipts.find(entry => entry.claim === claim &&
+      entry.request.source === source && entry.request.evidence === reference &&
+      validVillagePlacementReceiptOutcome(reference, entry.outcome));
+    return receipt ? await owner.recover(receipt.request) : { ok: false, state: 'receipt-unverified' };
+  }
+  finally { owner.close(); }
+}
+
+function routeStorage(seed, scoped, saves) {
+  const suffix = String(seed).length;
+  const prefixes = [worldSlotKey(seed).slice(0, -suffix), MANUAL14_STORAGE_PREFIX, pack5SidecarKey(seed).slice(0, -suffix)];
+  const writer = key => {
+    if (!saves.isCurrent()) throw Error('Civilization fixture lease expired');
+    return key === SELECTED_SEED_KEY || prefixes.some(prefix => key.startsWith(prefix)) ? saves : scoped;
+  };
+  return Object.freeze({
+    getItem: key => key === SELECTED_SEED_KEY ? String(seed) : scoped.getItem(key),
+    key: scoped.key, get length() { return scoped.length; },
+    setItem(key, value) {
+      const storage = writer(key);
+      // A live save acknowledges the explicitly opened tab's world. The
+      // private namespace's persistent default belongs to its fixture setup.
+      if (key === SELECTED_SEED_KEY && value === String(seed)) return;
+      storage.setItem(key, value);
+    },
+    removeItem: key => writer(key).removeItem(key),
+  });
+}
+
+// Open previously provisioned saves in the private test namespace. A tab may
+// choose a saved seed without changing the namespace's persistent default.
+export async function mountCivGameFixture({ storage, indexedDB, locks, hostname, requestedSeed }, start) {
+  if (!['localhost', '127.0.0.1'].includes(hostname)) return { ok: false, state: 'development-only' };
+  const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(storage, indexedDB);
+  const selected = requestedSeed ?? worldStorage.getItem(SELECTED_SEED_KEY);
+  if (rawStorage.getItem(V8_ACTIVE_KEY) !== '1' || selected === null) return { ok: false, state: 'fixture-unavailable' };
+  const seed = worldSeedFromText(selected);
+  function openSlot(slot, run) {
+    const generator = readFourRegionProfile(worldStorage, slot)?.profile.generator;
+    if (!isWorldAscensionGenerator(generator)) return { ok: false, state: 'fixture-profile' };
+    return withReconciledVillageWorld({ storage: rawStorage, isolated: true, seed: slot, generator, locks,
+      verifyWriteAuthority: identity => identity.seed === slot && identity.generator === generator &&
+        rawStorage.getItem(V8_ACTIVE_KEY) === '1',
+      readCommittedReceipt: reference => readCommittedReceipt(databaseFactory, slot, generator, reference),
+    }, async (result, saves) => {
+      const opened = openM2World(saves, planM2WorldChoice(String(slot)));
+      if (opened.source === 'new' || opened.base.generationProfile?.generator !== generator)
+        return { ok: false, state: 'fixture-profile' };
+      const scope = civFixtureReceiptScope(slot, generator);
+      const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
+      const canonical = await readRoster();
+      if (!canonical.ok) return canonical;
+      let connectRedwash = null, connectRedwashCommerce = null;
+      let observedInstitution = null;
+      const citizens = [];
+      const originalWillowsetting = slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+      const placements = canonical.placementReceipts ?? [];
+      if (originalWillowsetting || placements.length) {
+        const { openWillowsettingCitizen, originalWillowsettingReference, readWillowsettingPlacement } =
+          await import('./willowsetting-citizen.mjs');
+        let jewelerReceipt = placements.findLast(receipt => readWillowsettingPlacement(receipt, scope));
+        if (!jewelerReceipt && originalWillowsetting) {
+          const prior = await readCommittedReceipt(databaseFactory, slot, generator, originalWillowsettingReference);
+          if (prior?.ok && prior.replayed) jewelerReceipt = prior.receipt;
+        }
+        const placement = jewelerReceipt && readWillowsettingPlacement(jewelerReceipt, scope);
+        if (placement && saves.isCurrent()) {
+          observedInstitution = placement;
+          const jeweler = await openWillowsettingCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: jewelerReceipt, isCurrent: saves.isCurrent }, placement).catch(() => null);
+          if (jeweler) citizens.push(jeweler);
+        }
+      }
+      if (originalWillowsetting) {
+        const { townStreetReceipt, openTownStreetGuard } = await import('./town-street-guard.mjs');
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, townStreetReceipt);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          const guard = await openTownStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);
+          if (guard) citizens.push(guard);
+        }
+      }
+      let placementReceipt = placements.find(receipt => readRedwashPlacement(receipt, scope));
+      if (!placementReceipt) {
+        for (const redwash of privateRedwashPlacementsFor(slot, generator)) {
+          const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
+          const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+          if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+            placementReceipt = receipt.receipt;
+            break;
+          }
+        }
+      }
+      if (placementReceipt && saves.isCurrent()) {
+        const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
+        // An interrupted registration can retry on reopen. Counter access
+        // remains owned by the already committed placement and trade leases.
+        const citizen = await openRedwashCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+          placementReceipt, isCurrent: saves.isCurrent }).catch(() => null);
+        if (citizen) citizens.push(citizen);
+        connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({
+          getWorld, readPlayer, verifyLease: saves.isCurrent, placementReceipt,
+        });
+        connectRedwashCommerce = async (terms, readCounter) => {
+          const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
+          return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
+            ...scope, generation: 'civ-host-fixture-redwash-commerce',
+          }, terms, readCounter, verifyLease: saves.isCurrent, readSupplyCycle: citizen?.readCompletedCycles });
+        };
+      }
+      let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
+      const city = privateTemperateCityPlacementFor(slot, generator);
+      if (city) {
+        const { hillwood, street, temple } = city;
+        const { hillwoodReceipt, openHillwoodScholar } = await import('./hillwood-scholar.mjs');
+        const homeReceipt = await readCommittedReceipt(databaseFactory, slot, generator, hillwoodReceipt(hillwood));
+        let scholar = null;
+        if (homeReceipt?.ok && homeReceipt.replayed && saves.isCurrent()) {
+          scholar = await openHillwoodScholar({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: homeReceipt.receipt, isCurrent: saves.isCurrent }, hillwood).catch(() => null);
+          if (scholar) citizens.push(scholar);
+        }
+        const { cityStreetReceipt, openCityStreetGuard } = await import('./city-street-guard.mjs');
+        const roadReceipt = await readCommittedReceipt(databaseFactory, slot, generator, cityStreetReceipt(street));
+        if (roadReceipt?.ok && roadReceipt.replayed && saves.isCurrent()) {
+          const guard = await openCityStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: roadReceipt.receipt, isCurrent: saves.isCurrent }, street).catch(() => null);
+          if (guard) citizens.push(guard);
+        }
+        const evidence = villagePlacementReceiptReference(temple.scope, temple.digest, 'extension', temple.extension);
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          const { openWillowchoirCitizen } = await import('./willowchoir-citizen.mjs');
+          const citizen = await openWillowchoirCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, temple).catch(() => null);
+          if (citizen) citizens.push(citizen);
+          connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent }, temple);
+          connectWillowchoirCourt = (getWorld, readPlayer) => openPrivateWillowchoirCourt({ getWorld, readPlayer, verifyLease: saves.isCurrent }, temple);
+          connectTempleDiscovery = async (readVisit, readCourtVisit) => {
+            const { openPrivateTempleDiscovery } = await import('../age-of-integration/private-temple-discovery.mjs');
+            return openPrivateTempleDiscovery({ indexedDB: databaseFactory, scope: {
+              ...scope, generation: 'civ-host-fixture-temple-divinity',
+            }, placement: temple, readVisit, readCourtVisit, verifyLease: saves.isCurrent });
+          };
+          if (scholar && roadReceipt?.ok && roadReceipt.replayed) connectWillowchoirQuest = async (readScholar, readVisit) => {
+            const { openWillowchoirQuest } = await import('../age-of-integration/private-willowchoir-quest.mjs');
+            return openWillowchoirQuest({ indexedDB: databaseFactory, scope: {
+              ...scope, generation: 'civ-host-fixture-willowchoir-quest',
+            }, placement: temple, scholar, readScholar, readVisit, isCurrent: saves.isCurrent });
+          };
+        }
+        if (city.playhouse) {
+          const evidence = villagePlacementReceiptReference(city.scope, city.playhouse, 'extension', willowcue.extension);
+          const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+          if (receipt?.ok && receipt.replayed && saves.isCurrent()) observedInstitution = willowcue;
+        }
+      }
+      const connectStarter = canonical.starterBirths?.length ? async (world, canAttack, observeCraft) => {
+        const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
+        return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
+          starterBirths: canonical.starterBirths, canAttack, observeCraft, attackPending: canonical.attackPending });
+      } : null;
+      const connectProductionFunding = connectStarter ? async terms => {
+        const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
+        return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
+          ...scope, generation: 'civ-host-fixture-production-funding',
+        }, terms, readCounter: () => null, verifyLease: saves.isCurrent,
+        async readProductionReceipt(request, recipeId) {
+          const recipe = privateHandcraftRecipe(recipeId);
+          if (!recipe || request?.actorId !== actorId || request.source !== recipe.id || !saves.isCurrent()) return null;
+          if (!(await readRoster()).ok || !saves.isCurrent()) return null;
+          const owner = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+            readContext: () => ({ ...scope, actorId, mode: 'survival', active: saves.isCurrent(), writable: true }),
+            canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState, plan: () => null,
+          });
+          try {
+            const { ok, replayed, receipt } = await owner.recover(request);
+            if (!ok || !replayed || receipt.claim !== 'craft:' + request.attemptId) return null;
+            const outcome = JSON.parse(receipt.outcome);
+            return outcome.kind === 'private-handcraft' && outcome.recipeId === recipe.id &&
+              JSON.stringify(outcome.ingredients) === JSON.stringify(recipe.ingredients) &&
+              JSON.stringify(outcome.outputs) === JSON.stringify(recipe.outputs) ? receipt : null;
+          } finally { owner.close(); }
+        } });
+      } : null;
+      const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
+      const readInstitutionVisit = observedInstitution && ((getWorld, readPlayer) => {
+        const { id, label, point } = observedInstitution, [x, , z] = point, pose = readPlayer();
+        if (pose?.onGround !== true || Math.floor(pose.x) !== x || Math.floor(pose.z) !== z) return null;
+        const world = getWorld();
+        if (world.seed !== slot || world.base?.generationProfile?.generator !== generator) return null;
+        return observeGroundedService({ getWorld, readPlayer, isCurrent: saves.isCurrent, point,
+          floor: BLOCK.WOOD, source: { id, label } })?.read() ?? null;
+      });
+      return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
+        connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readInstitutionVisit });
+    });
+  }
+
+  return openSlot(seed, (result, saves, canonical) => {
+    let switching = false;
+    async function switchSavedWorld(next, navigate) {
+      if (switching || !saves.isCurrent()) return { ok: false, state: 'busy' };
+      switching = true;
+      try {
+        return await openSlot(next, () => {
+          if (!saves.isCurrent()) return { ok: false, state: 'source-released' };
+          return navigate();
+        });
+      } finally {
+        switching = false;
+      }
+    }
+    return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
+      canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
+      connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
+      citizens: canonical.citizens,
+      connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
+      connectWillowchoirQuest: canonical.connectWillowchoirQuest,
+      connectWillowchoirCourt: canonical.connectWillowchoirCourt,
+      readInstitutionVisit: canonical.readInstitutionVisit,
+      connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
+      mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
+  });
+}

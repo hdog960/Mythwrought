@@ -1,0 +1,157 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": 19,
+  "generator": "mythwrought-world-ascension-v45",
+  "site": "civ:surface-v1:19:3:4",
+  "profile": "Sundrift Offset Court House",
+  "canonicalId": "r1:house:desert:medium:010",
+  "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+  "origin": [
+    2651,
+    10,
+    3557
+  ],
+  "predecessor": "6794c1b6f6325a2e0b428580372fb7c57677f15569edae696e2e3df9ee37e5d3",
+  "approachFill": [
+    {
+      "x": 2665,
+      "z": 3556,
+      "fromY": 8,
+      "toYExclusive": 10
+    },
+    {
+      "x": 2665,
+      "z": 3555,
+      "fromY": 8,
+      "toYExclusive": 9
+    }
+  ],
+  "replay": {
+    "schema": 1,
+    "baseEdits": 30148,
+    "pack2Cells": 194,
+    "manual14Cells": 94,
+    "pack5Instances": 15,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "90ef15fbbf044d7836a6e0c6a46140e1e3d44b7699432619c56f285426ca29dd",
+    "buildings": [
+      {
+        "id": "r1:house:desert:medium:010",
+        "walkableCellsChecked": 684,
+        "doorPairsChecked": 8,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            2665.6,
+            8,
+            3552.5
+          ],
+          "to": [
+            2665.6,
+            11.000923828125002,
+            3559.0145833333345
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 1133,
+              "reached": 73,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 1093,
+              "reached": 73,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "retainedRoutes": [
+      {
+        "forward": {
+          "ok": true,
+          "frames": 1974,
+          "reached": 116,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1971,
+          "reached": 116,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 1862,
+          "reached": 120,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1937,
+          "reached": 120,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 1895,
+          "reached": 121,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1971,
+          "reached": 121,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 678,
+          "reached": 47,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 679,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 723,
+          "reached": 50,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 723,
+          "reached": 50,
+          "reason": null
+        }
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1360544,
+      "sha256": "c2d208e8a0c3735c3aa1286e8902432953238d59a57dcae8e7d3e41051e07dd8",
+      "format": 5,
+      "exactJournalRepair": true
+    }
+  },
+  "productionAdmitted": false
+}

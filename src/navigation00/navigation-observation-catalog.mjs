@@ -4,7 +4,13 @@ const OBSERVATION_BYTE_LIMIT=2500000;
 const keyOf=(x,z)=>x+','+z;
 const coord=n=>Number.isSafeInteger(n)&&Math.abs(n)<=10000000;
 const tile=t=>Array.isArray(t)&&t.length===4&&coord(t[0])&&coord(t[1])&&/^#[0-9a-f]{6}$/i.test(t[2])&&Number.isInteger(t[3])&&t[3]>=-210&&t[3]<=257;
-const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&['cave','alpine'].includes(p.kind)&&[p.x,p.y,p.z].every(Number.isFinite)&&Math.abs(p.x)<=40000000&&Math.abs(p.z)<=40000000&&p.y>=-210&&p.y<=257;
+const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock',
+ 'underworld-lowest':'Lowest Underworld Landing'});
+const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
+const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&
+ (Object.hasOwn(landmarkTitles,p.kind)||p.kind==='institution'&&institutionLabel(p.label))&&
+ [p.x,p.y,p.z].every(Number.isFinite)&&Math.abs(p.x)<=40000000&&Math.abs(p.z)<=40000000&&p.y>=-210&&p.y<=257;
+const landmarkData=({id,kind,x,y,z,label})=>Object.freeze({id,kind,x,y,z,...(kind==='institution'?{label}:{})});
 export function createObservationCatalog({seed,discovery,storage=null}){
  if(!Number.isSafeInteger(seed)||!(discovery?.seen instanceof Set)||typeof discovery.has!=='function')throw Error('Real discovery required');
  const key='mythwrought-navigation00-observations-v1-'+seed;
@@ -15,7 +21,7 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    const v=JSON.parse(rawBefore);
    if(v.version!==1||v.seed!==seed||!Array.isArray(v.tiles)||v.tiles.length>OBSERVATION_LIMIT||!v.tiles.every(tile)||!Array.isArray(v.marks)||v.marks.length>LANDMARK_LIMIT||!v.marks.every(mark))throw Error('Invalid observation record');
    tiles=new Map(v.tiles.map(t=>[keyOf(t[0],t[1]),Object.freeze([...t])]));
-   marks=new Map(v.marks.map(p=>[p.id,Object.freeze({id:p.id,kind:p.kind,x:p.x,y:p.y,z:p.z})]));
+   marks=new Map(v.marks.map(p=>[p.id,landmarkData(p)]));
    if(tiles.size!==v.tiles.length||marks.size!==v.marks.length)throw Error('Duplicate observation record');
   }
  }catch(e){tiles.clear();marks.clear();readOnly=true;warning=String(e);}
@@ -36,9 +42,9 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    if(readOnly||!witnessed||!mark(p)||!discovery.has(p.x,p.z))return false;
    if(marks.has(p.id))return true;
    if(marks.size>=LANDMARK_LIMIT){warning='Landmark capacity reached';return false;}
-   marks.set(p.id,Object.freeze({id:p.id,kind:p.kind,x:p.x,y:p.y,z:p.z}));dirty=true;return true;
+   marks.set(p.id,landmarkData(p));dirty=true;return true;
   },
-  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.kind==='cave'?'Observed natural cave passage':'Observed alpine rock'}));},
+  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.label??landmarkTitles[p.kind]}));},
   flush(){
    if(readOnly)return false;
    if(!dirty)return true;

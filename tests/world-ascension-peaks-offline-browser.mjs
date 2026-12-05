@@ -1,0 +1,463 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, resolve, sep } from 'node:path';
+import { GAME_RELEASE } from '../src/app-update.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
+import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = process.cwd();
+const scope = '/Mythwrought/';
+const fixture = '/prepare-test-profiles';
+const crest = [-528, 127, 0];
+const approach = [-560, 12, 0];
+const historicSeed = 2026, peaksSeed = 180;
+const ordinaryReservedSeed = 10301;
+const alphaPreview = process.argv.includes('--alpha-preview-creation');
+const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
+const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
+const createdSeed = alphaPreview ? -743 : peaksSeed;
+const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const stairCell = [404, -177, 124];
+const viewport = { width: 956, height: 440 };
+const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
+  '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml', '.png': 'image/png' };
+
+const server = createServer(async (request, response) => {
+  try {
+    const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if (path === fixture) return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<!doctype html>');
+    if (!path.startsWith(scope)) return response.writeHead(404).end();
+    const file = resolve(root, path.slice(scope.length) || 'index.html');
+    if (!file.startsWith(root + sep)) return response.writeHead(404).end();
+    const bytes = await readFile(file);
+    response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream',
+      'Cache-Control': 'no-store' }).end(bytes);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+await new Promise(ready => server.listen(0, '127.0.0.1', ready));
+const url = 'http://127.0.0.1:' + server.address().port;
+let browser, page;
+let phase = 'profile preparation';
+const errors = [];
+const startPhase = message => { phase = message; if (alphaPreview) console.error(message); };
+
+function useFreshSeed(candidates) {
+  const random = crypto.getRandomValues.bind(crypto);
+  let index = 0;
+  crypto.getRandomValues = values => {
+    if (values instanceof Int32Array && values.length === 1) {
+      values[0] = candidates[Math.min(index++, candidates.length - 1)];
+      return values;
+    }
+    return random(values);
+  };
+}
+
+function settle(page, seed, generator) {
+  return page.waitForFunction(({ seed, generator }) => {
+    const profile = window.__mythwroughtTest?.fourBiomeProfile();
+    return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
+      Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18;
+  }, { seed, generator }, { timeout: 120000 });
+}
+
+const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
+const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(seed));
+
+async function verifyFirstPreview(page) {
+  const galleryThreshold = [405, -181, 128];
+  assert.equal(await page.evaluate(point => window.__mythwroughtTest.block(...point), galleryThreshold), 0);
+  await page.locator('dialog.adventure-fixture-dialog[aria-label="Adventure Journal"]')
+    .waitFor({ state: 'attached', timeout: 45000 });
+  const entry = page.getByRole('button', { name: 'Adventure Journal', exact: true });
+  await entry.tap({ timeout: 60000 });
+  const journal = page.getByRole('dialog', { name: 'Adventure Journal', exact: true });
+  await journal.getByRole('button', { name: 'Begin First Descent', exact: true }).tap();
+  await journal.getByRole('button', { name: 'Begin Forgotten Passages', exact: true }).tap();
+  await journal.getByRole('heading', { name: 'First Descent', exact: true }).waitFor();
+  await journal.getByRole('heading', { name: 'Forgotten Passages', exact: true }).waitFor();
+  await journal.getByRole('button', { name: 'Close', exact: true }).tap();
+  return { galleryThreshold, firstDescent: true, forgottenPassages: true };
+}
+
+async function walkSecondGallery(page, readCell, reload) {
+  const { results } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-04/v45-connected-galleries-native.json', import.meta.url)));
+  const { stairJunction, bridge, threshold, wall, material, support, floorMaterial, exactOfflineSavePayload } =
+    results.find(row => row.seed === createdSeed && row.galleryMounted);
+  await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), stairJunction);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  const elbow = bridge.findLast(point => point[0] === stairJunction[0]);
+  for (const point of [elbow, threshold]) {
+    await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.55, z + .5), point);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(([x, y, z]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.abs(pose.feet - y) < .035 && Math.hypot(pose.x - x - .5, pose.z - z - .5) < .34;
+      }, point, { timeout: 40000 });
+    } finally { await page.keyboard.up('w'); }
+  }
+  assert.equal(await readCell(wall), material);
+  assert.equal(await readCell(support), floorMaterial);
+  await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), wall);
+  await page.waitForFunction(target => document.querySelector('#scene').dataset.targetBlock === target, wall.join(','));
+  await page.locator('#dig').tap();
+  assert.equal(await readCell(wall), 0);
+  await page.locator('#menu').tap();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  const mined = await save(createdSeed);
+  assert.deepEqual(JSON.parse(mined[0]), exactOfflineSavePayload);
+  await reload(createdSeed, createdGenerator);
+  assert.equal(await readCell(wall), 0);
+  assert.equal(await readCell(support), floorMaterial);
+  assert.deepEqual(await save(createdSeed), mined);
+  return { stairJunction, elbow, threshold, wall, support, nativeMine: true, exactColdRecovery: true };
+}
+
+async function verifyConcurrentFirstLaunch(appUrl) {
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  const primary = await context.newPage();
+  const competing = await context.newPage();
+  page = primary;
+  for (const tab of [primary, competing]) tab.on('pageerror', error => errors.push(error.message));
+  await primary.addInitScript(useFreshSeed, [peaksSeed]);
+  await competing.addInitScript(useFreshSeed, [-743]);
+  await primary.addInitScript(() => {
+    const enumerate = indexedDB.databases.bind(indexedDB);
+    const initialAudit = new Promise(resolve => { window.releaseInitialAudit = resolve; });
+    indexedDB.databases = async () => {
+      window.initialAuditWaiting = true;
+      await initialAudit;
+      return enumerate();
+    };
+  });
+  await competing.addInitScript(() => {
+    const request = navigator.locks.request.bind(navigator.locks);
+    navigator.locks.request = (name, ...args) => {
+      if (name === 'mythwrought-v8-first-launch-v1') window.initialSelectionQueued = true;
+      return request(name, ...args);
+    };
+  });
+  await primary.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await primary.waitForFunction(() => window.initialAuditWaiting === true);
+  await competing.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await competing.waitForFunction(() => window.initialSelectionQueued === true);
+  assert.equal(await primary.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), null);
+  await primary.evaluate(() => window.releaseInitialAudit());
+  try {
+    await Promise.all([primary, competing].map(tab => tab.waitForFunction(() => {
+      const writer = document.querySelector('#scene')?.dataset.mobWriter;
+      return Boolean(window.__mythwroughtTest?.fourBiomeProfile()) && ['active', 'busy'].includes(writer);
+    }, undefined, { polling: 100, timeout: 45000 })));
+  } catch (error) {
+    const states = await Promise.all([primary, competing].map(tab => tab.evaluate(() => ({
+      profile: window.__mythwroughtTest?.fourBiomeProfile(), writer: document.querySelector('#scene')?.dataset.mobWriter,
+      notice: document.querySelector('#notice')?.textContent,
+    }))));
+    throw Error('Concurrent game startup state ' + JSON.stringify(states), { cause: error });
+  }
+  const profiles = await Promise.all([primary, competing].map(tab =>
+    tab.evaluate(() => window.__mythwroughtTest.fourBiomeProfile())));
+  assert.deepEqual(profiles.map(({ seed, generator }) => ({ seed, generator })),
+    Array.from({ length: 2 }, () => ({ seed: peaksSeed, generator: createdGenerator })));
+  const writers = await Promise.all([primary, competing].map(tab => tab.locator('#scene').getAttribute('data-mob-writer')));
+  assert.deepEqual(writers.toSorted(), ['active', 'busy']);
+  assert.deepEqual(await competing.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(-743)), [null, null]);
+  const initial = await save(peaksSeed);
+  assert.deepEqual(JSON.parse(initial[0]), { schema: 1, seed: peaksSeed, edits: [] });
+  assert.equal(await competing.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), String(peaksSeed));
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: createdGenerator,
+    simultaneousFirstLaunches: 2, selectedSeed: peaksSeed, competingSeedUnclaimed: true, writers,
+    exactInitialSave: JSON.parse(initial[0]), firstLaunchErrors: errors }, null, 2));
+  await context.close();
+}
+
+async function verifyWorldCreationAndRoute(appUrl) {
+  startPhase('first-run fresh World Ascension creation');
+  const firstRun = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await firstRun.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(useFreshSeed, [peaksSeed]);
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await settle(page, peaksSeed, createdGenerator);
+  assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
+  assert.equal(await page.evaluate(position => window.__mythwroughtTest.block(...position), stairCell), 0);
+  const firstJournal = alphaPreview ? await verifyFirstPreview(page) : null;
+  const firstPreview = alphaPreview ? await save(peaksSeed) : null;
+  if (alphaPreview) await page.close();
+  else await firstRun.close();
+
+  startPhase('historical profile preparation');
+  const context = alphaPreview ? firstRun : await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+  await page.addInitScript(useFreshSeed, alphaPreview ? [peaksSeed] : [ordinaryReservedSeed, peaksSeed]);
+  await page.goto(url + fixture);
+  const ordinaryReserved = await page.evaluate(async ({ scope, historicSeed, historicGenerator, ordinaryReservedSeed }) => {
+    const { createMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
+    const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
+    const { SELECTED_SEED_KEY } = await import(scope + 'src/seeds.mjs');
+    const storage = mountainV8Storage(localStorage);
+    const { world } = await createMountainV8IsolatedWorld(String(historicSeed), {
+      confirmed: true, generator: historicGenerator,
+    });
+    if (!world.set(450, 256, 450, 3)) throw Error('Could not record historical edit');
+    const result = saveM2World(storage, world);
+    if (!result.ok) throw Error(result.reason);
+    storage.setItem(SELECTED_SEED_KEY, String(historicSeed));
+    setMountainV8Active(localStorage, true);
+    if (ordinaryReservedSeed === null) return null;
+    const { VoxelWorld } = await import(scope + 'src/voxel.mjs');
+    const { saveWorldSafe, SAVE_JOURNAL_SUFFIX } = await import(scope + 'src/persistence.mjs');
+    const { worldSlotKey } = await import(scope + 'src/seeds.mjs');
+    const ordinary = new VoxelWorld(ordinaryReservedSeed);
+    if (!ordinary.set(451, 200, 449, 3) || !saveWorldSafe(localStorage, ordinary, { select: false }).ok)
+      throw Error('Could not save the ordinary reserved world');
+    const key = worldSlotKey(ordinaryReservedSeed);
+    return [key, key + SAVE_JOURNAL_SUFFIX].map(key => [key, localStorage.getItem(key)]);
+  }, { scope, historicSeed, historicGenerator: WORLD_ASCENSION_GENERATOR,
+    ordinaryReservedSeed: alphaPreview ? null : ordinaryReservedSeed });
+
+  const originalV1 = await save(historicSeed);
+  assert.ok(originalV1.every(Boolean));
+  const reload = async (seed, generator) => {
+    const response = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(response.fromServiceWorker());
+    await settle(page, seed, generator);
+  };
+  const cell = position => page.evaluate(position => window.__mythwroughtTest.block(...position), position);
+
+  startPhase('ordinary New World and shell installation');
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await settle(page, historicSeed, WORLD_ASCENSION_GENERATOR);
+  assert.equal(await page.locator('#createFourBiomeWorld').count(), 0);
+  assert.equal(await page.locator('#newWorld').count(), 1);
+  await page.locator('#menu').click();
+  await page.locator('#newWorld').click();
+  await settle(page, createdSeed, createdGenerator);
+  if (!alphaPreview) {
+    assert.equal(await cell(stairCell), 0);
+    assert.deepEqual(confirmations, ['CREATE NEW WORLD with all current released systems for unused seed 180? Existing worlds stay intact.']);
+    assert.ok(ordinaryReserved[0][1]);
+    assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)),
+      ordinaryReserved.map(([key]) => key)), ordinaryReserved.map(([, bytes]) => bytes));
+    assert.deepEqual(await save(ordinaryReservedSeed), [null, null]);
+  }
+  assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
+  assert.deepEqual(await save(historicSeed), originalV1);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
+  const manifest = JSON.parse(await readFile('nonblock-stage-assets.json', 'utf8'));
+  const assets = Object.entries(manifest.assets).filter(([name]) =>
+    !['./src/nonblock/stage-offline.mjs', './sw-nonblock-stage.js'].includes(name));
+  startPhase('verify the exact public shell inventory');
+  await page.evaluate(async ({ assets, release }) => {
+    const cache = await caches.open('mythwrought-m5-shell-' + release);
+    if ((await cache.keys()).length !== assets.length) throw Error('Cached asset inventory differs from manifest');
+    const verify = async ([name, digest]) => {
+      const hit = await cache.match(new URL(name, location.href));
+      if (!hit) throw Error('Missing cached ' + name);
+      const bytes = await crypto.subtle.digest('SHA-256', await hit.arrayBuffer());
+      if (Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('') !== digest)
+        throw Error('Cached asset mismatch ' + name);
+    };
+    for (let offset = 0; offset < assets.length; offset += 12) await Promise.all(assets.slice(offset, offset + 12).map(verify));
+  }, { assets, release: GAME_RELEASE });
+
+  if (creationOnly) {
+    startPhase('offline new world and historical profile reopening');
+    const newWorld = await save(createdSeed);
+    assert.ok(newWorld.every(Boolean));
+    await context.setOffline(true);
+    await reload(createdSeed, createdGenerator);
+    if (!alphaPreview) assert.equal(await cell(stairCell), 0);
+    assert.deepEqual(await save(createdSeed), newWorld);
+    let previewEvidence;
+    if (alphaPreview) {
+      startPhase('signed Alpha preview mounts the original dungeon offline');
+      assert.deepEqual(confirmations, ['CREATE NEW ALPHA PREVIEW WORLD for unused seed -743? Existing worlds stay intact.']);
+      assert.ok(firstPreview.every(Boolean));
+      assert.deepEqual(await save(peaksSeed), firstPreview);
+      const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+      assert.equal(dungeon.graph, 'fd1:5023b94cfabe1726');
+      assert.deepEqual(dungeon.socket, [-67, -149, 375]);
+      await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 0);
+
+      const mushroom = 'nb1:scene48%3Abutton-mushroom:-743:-37,6,-14:1';
+      startPhase('collect an original mushroom through the stock Mine input');
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(-35, 6, -14);
+        game.aimAtStagedPoint(-36.5, 6.2045, -13.5);
+      });
+      await page.waitForFunction(key => document.querySelector('#scene').dataset.nonblockTarget === key, mushroom);
+      await page.locator('#dig').tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Button Mushroom collected · 1');
+
+      startPhase('collect the original Aetherheart through the native pedestal');
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(143, -26, 126);
+        game.aimAt(143, -24, 128);
+      });
+      const pedestal = page.getByRole('button', { name: 'Claim Aetherheart', exact: true });
+      await pedestal.tap({ timeout: 60000 });
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
+      assert.deepEqual(await save(createdSeed), newWorld);
+
+      startPhase('walk and mine the original north gallery in the newly created offline world');
+      const gallery = await walkSecondGallery(page, cell, reload);
+      const minedSecond = await save(createdSeed);
+
+      startPhase('create the original Aetherwilds expedition world offline through New World');
+      const expeditionSeed = 19;
+      assert.deepEqual(await save(expeditionSeed), [null, null]);
+      await page.locator('#menu').tap();
+      await page.locator('#newWorld').tap();
+      await settle(page, expeditionSeed, createdGenerator);
+      assert.equal(confirmations.at(-1), 'CREATE NEW ALPHA PREVIEW WORLD for unused seed 19? Existing worlds stay intact.');
+      const expedition = await save(expeditionSeed);
+      assert.ok(expedition.every(Boolean));
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(122, -26, 143);
+        game.aimAt(122, -24, 146);
+      });
+      await pedestal.tap({ timeout: 60000 });
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
+      await reload(expeditionSeed, createdGenerator);
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(122, -26, 143);
+        game.aimAt(122, -24, 146);
+      });
+      await page.getByRole('button', { name: 'Inspect pedestal', exact: true }).tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
+
+      startPhase('refuse reuse of all three Alpha preview seeds');
+      await page.locator('#menu').tap();
+      await page.locator('#newWorld').tap();
+      await page.getByText(/All Alpha preview seeds are reserved/).waitFor();
+      assert.deepEqual(await save(peaksSeed), firstPreview);
+      assert.deepEqual(await save(createdSeed), minedSecond);
+      assert.deepEqual(await save(expeditionSeed), expedition);
+      await page.locator('#closeHelp').tap();
+      previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom, firstJournal,
+        gallery, expeditionSeed, expeditionRelicReopened: true, aetherheartCollected: true,
+        occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
+    }
+    await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
+      seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
+    });
+    await reload(historicSeed, WORLD_ASCENSION_GENERATOR);
+    assert.equal(await cell([450, 256, 450]), 3);
+    if (alphaPreview) assert.equal(await page.evaluate(() => typeof window.__mythwroughtTest.forgottenDepthsSource), 'undefined');
+    assert.deepEqual(await save(historicSeed), originalV1);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      historicSeed, peaksSeed: createdSeed, generator: createdGenerator,
+      firstRunCreatedCurrent: true, normalNewWorldCreatedCurrent: true, stairCell, creatureWriterLeaseActive: true,
+      offlineCreatedWorldBytesPreserved: true, historicalV1BytesPreserved: true,
+      ...(previewEvidence ? { previewEvidence } : { ordinaryReservedSeed, ordinarySavePreserved: true }), }, null, 2));
+  } else {
+    phase = 'offline foothill streaming';
+    await context.setOffline(true);
+    await reload(peaksSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+    assert.equal(await cell(crest), 505);
+    const readUpperView = () => page.locator('#scene').evaluate(scene => ({
+      owners: Number(scene.dataset.loadedChunks), upperGpuOwners: Number(scene.dataset.upperGpuOwners),
+      upperGpuBytes: Number(scene.dataset.upperGpuBytes),
+    }));
+    function checkUpperView(view) {
+      assert.equal(view.owners, 25);
+      assert.ok(view.upperGpuOwners > 0 && view.upperGpuOwners <= 8);
+      assert.ok(view.upperGpuBytes > 0 && view.upperGpuBytes <= 7077888);
+    }
+    await page.evaluate(({ approach, crest }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...approach);
+      game.aimAt(...crest);
+    }, { approach, crest });
+    await page.waitForFunction(([x, y, z]) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      const { dataset } = document.querySelector('#scene');
+      return Math.floor(pose.x) === x && Math.abs(pose.feet - y) < .1 && Math.floor(pose.z) === z &&
+        Number(dataset.upperMeshVertices) > 0 && Number(dataset.loadedChunks) === 25;
+    }, approach, { timeout: 120000 });
+    const approachView = await readUpperView();
+    checkUpperView(approachView);
+    phase = 'offline summit streaming';
+    await page.evaluate(([x, y, z]) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(x, y + 1, z);
+      game.aimAt(x, y, z);
+    }, crest);
+    await page.waitForFunction(target => {
+      const { dataset: data } = document.querySelector('#scene');
+      return data.targetBlock === target && Number(data.upperMeshVertices) > 0 && Number(data.loadedChunks) === 25;
+    }, crest.join(','), { timeout: 120000 });
+    const crestView = await readUpperView();
+    checkUpperView(crestView);
+    phase = 'offline crest mining and replay';
+    await page.locator('#dig').tap();
+    await page.waitForFunction(position => window.__mythwroughtTest.block(...position) === 0, crest);
+    await page.locator('#menu').click();
+    await page.locator('#advancedMenu > summary').click();
+    await page.locator('#save').click();
+    const current = await save(peaksSeed);
+    assert.deepEqual(JSON.parse(current[0]).edits, [[...crest, 0]]);
+    await reload(peaksSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+    assert.equal(await cell(crest), 0);
+    assert.deepEqual(await save(peaksSeed), current);
+
+    phase = 'historical v1 offline reopening';
+    await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
+      seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
+    });
+    await reload(historicSeed, WORLD_ASCENSION_GENERATOR);
+    assert.equal(await cell([450, 256, 450]), 3);
+    assert.deepEqual(await save(historicSeed), originalV1);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      historicSeed, peaksSeed, generator: WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, firstRunCreatedCurrent: true, normalNewWorldCreatedCurrent: true,
+      approach, approachView, crest, crestView,
+      offlineMiningReplay: true, historicalV1BytesPreserved: true }, null, 2));
+  }
+}
+
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+    args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
+  const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
+  if (concurrentFirstLaunch) {
+    startPhase('concurrent first launch selection');
+    await verifyConcurrentFirstLaunch(appUrl);
+  } else await verifyWorldCreationAndRoute(appUrl);
+} catch (error) {
+  const state = await page?.evaluate(() => {
+    const { dataset } = document.querySelector('#scene') ?? {};
+    return { notice: document.querySelector('#notice')?.textContent,
+      profile: window.__mythwroughtTest?.fourBiomeProfile(),
+      pose: window.__mythwroughtTest?.m5ObservedPose(),
+      loadedChunks: dataset?.loadedChunks, upperGpuBytes: dataset?.upperGpuBytes, targetBlock: dataset?.targetBlock };
+  }).catch(() => undefined);
+  console.error(JSON.stringify({ phase, state, errors }));
+  throw error;
+} finally {
+  await browser?.close();
+  await new Promise(closed => server.close(closed));
+}

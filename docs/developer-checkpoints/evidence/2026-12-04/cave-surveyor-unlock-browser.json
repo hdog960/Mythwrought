@@ -1,0 +1,106 @@
+{
+  "release": "20261204-first-descent-cave-surveyor-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 753,
+  "firstRun": {
+    "version": 1,
+    "questId": "discovery:quest:first-descent",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 1,
+    "status": "completed",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:first-descent-caves": 1
+    },
+    "lastRevision": 2,
+    "seen": [
+      "cave:underworld:v41:180:nearby"
+    ],
+    "completionClaim": "discovery:quest:first-descent:complete"
+  },
+  "surveyRun": {
+    "version": 1,
+    "questId": "discovery:quest:cave-surveyor",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 1,
+    "status": "active",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:cave-surveyor-caves": 0
+    },
+    "lastRevision": 4,
+    "seen": []
+  },
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "evidence": "discovery:quest:first-descent",
+        "expectedRevision": 0,
+        "attemptId": "discovery:quest:first-descent"
+      },
+      "claim": "discovery:quest:first-descent",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:first-descent\",\"attempt\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "sourceRevision": "1",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154]}",
+        "expectedRevision": 1,
+        "attemptId": "cave:underworld:v41:180:nearby"
+      },
+      "claim": "cave:underworld:v41:180:nearby",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154],\"id\":\"cave:underworld:v41:180:nearby\",\"locationId\":\"cave:underworld:v41:180:nearby\",\"sourceType\":\"legacy-natural-cave\",\"revision\":2}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:first-descent:complete",
+        "sourceRevision": "2",
+        "evidence": "{\"questId\":\"discovery:quest:first-descent\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"objectiveCounts\":{\"discovery:objective:first-descent-caves\":1}}",
+        "expectedRevision": 2
+      },
+      "claim": "discovery:quest:first-descent:complete",
+      "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:first-descent\",\"attempt\":1,\"observationRevision\":2,\"unlocks\":\"discovery:quest:cave-surveyor\"}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:cave-surveyor",
+        "sourceRevision": "3",
+        "evidence": "discovery:quest:cave-surveyor",
+        "expectedRevision": 3
+      },
+      "claim": "discovery:quest:cave-surveyor",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:cave-surveyor\",\"attempt\":1}"
+    }
+  ],
+  "priorObservationUnchanged": true,
+  "lockedBeforeCompletion": true,
+  "exactColdRecovery": true,
+  "unchangedWorld": true
+}
