@@ -629,6 +629,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
+  const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
   const willowsettingCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowsetting:'));
   const willowchoirCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowchoir:'));
   const streetGuard=civCitizens.find(citizen=>citizen.watchHostiles);
@@ -5905,6 +5906,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         {sunshaleAttendant:()=>mobSession?.citizenStatus?.(sunshaleAttendant.id)??null}:{}),
       ...(civGameFixture&&dunefluteInnkeeper?
         {dunefluteInnkeeper:()=>mobSession?.citizenStatus?.(dunefluteInnkeeper.id)??null}:{}),
+      ...(civGameFixture&&frostmugInnkeeper?
+        {frostmugInnkeeper:()=>mobSession?.citizenStatus?.(frostmugInnkeeper.id)??null}:{}),
       ...(civGameFixture&&willowsettingCitizen?{willowsettingCitizen:()=>mobSession?.citizenStatus?.(willowsettingCitizen.id)??null}:{}),
       ...(civGameFixture&&willowchoirCitizen?{willowchoirCitizen:()=>mobSession?.citizenStatus?.(willowchoirCitizen.id)??null}:{}),
       ...(civGameFixture&&streetGuard?{[townGuard?'townGuard':'cityGuard']:()=>mobSession?.citizenStatus?.(streetGuard.id)??null}:{}),

@@ -276,6 +276,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (innkeeper) citizens.push(innkeeper);
         }
+        const { openFrostmugInnkeeper, frostmugInnkeeperReference, readFrostmugVisit } = await import('./frostmug-citizen.mjs');
+        const frostmug = placements.find(({ request }) => request.evidence === frostmugInnkeeperReference);
+        const taproom = readFrostmugVisit(frostmug);
+        if (taproom && saves.isCurrent()) {
+          observedInstitutions.push(taproom);
+          const innkeeper = await openFrostmugInnkeeper({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: frostmug, isCurrent: saves.isCurrent }).catch(() => null);
+          if (innkeeper) citizens.push(innkeeper);
+        }
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
       let readDoorMate = null;

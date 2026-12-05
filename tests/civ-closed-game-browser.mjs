@@ -46,8 +46,10 @@ const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve
 const snowCottagePath = process.argv.find(arg => arg.startsWith('--snow-cottage='))?.slice('--snow-cottage='.length);
 const snowTavernPath = process.argv.find(arg => arg.startsWith('--snow-tavern='))?.slice('--snow-tavern='.length);
 const snowRoadPath = process.argv.find(arg => arg.startsWith('--snow-road='))?.slice('--snow-road='.length);
+const snowInnkeeper = process.argv.includes('--snow-innkeeper');
 const snowFixturePath = snowCottagePath ?? snowTavernPath ?? snowRoadPath;
 assert.ok([snowCottagePath, snowTavernPath, snowRoadPath].filter(Boolean).length <= 1, 'Choose one Snow fixture');
+assert.ok(!snowInnkeeper || snowRoadPath, 'The innkeeper uses the fully linked Frostmug fixture');
 const snowCottage = snowFixturePath ? JSON.parse(await readFile(snowFixturePath, 'utf8')) : null;
 const snowTavern = snowTavernPath || snowRoadPath ? snowCottage.extension : null;
 const snowRoad = snowRoadPath ? snowCottage.paved : null;
@@ -570,7 +572,7 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
-      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse ?
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowInnkeeper ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -798,6 +800,10 @@ try {
         const expected = window.secondarySettlement;
         const ownedSave = { includePack3: Object.hasOwn(expected, 'pack3') };
         return JSON.stringify(readVillagePlacementSave(worldStorage, seed, ownedSave)) === JSON.stringify(expected);
+      },
+      repairSecondary() {
+        return withVillagePlacementOwner({ storage: rawStorage, isolated: true, locks: navigator.locks, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, owner => owner.repair());
       },
       commitSecondaryRoad({ record, predecessor, predecessors = [predecessor] }) {
         const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
@@ -1359,7 +1365,7 @@ try {
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
-    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse,
+    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowInnkeeper,
     retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -1376,14 +1382,16 @@ try {
     assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
   }
   let first, primaryReceipt;
-  if (generatedRecovery) {
+  if (generatedRecovery || snowInnkeeper) {
     const pending = await state();
     assert.ok(pending.witness && !pending.physicalRecovered);
-    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()), { ok: false, state: 'unmatched-stage' });
-    assert.deepEqual(await setup.evaluate(record => window.fixture.resumeGenerated(record), surveyedVillage.paved),
-      { ok: false, state: 'unmatched-stage' });
-    assert.deepEqual(await setup.evaluate(() => window.fixture.tryGeneratedWithUnknownBytes()),
-      { result: { ok: false, state: 'unknown-bytes' }, preserved: true });
+    if (generatedRecovery) {
+      assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()), { ok: false, state: 'unmatched-stage' });
+      assert.deepEqual(await setup.evaluate(record => window.fixture.resumeGenerated(record), surveyedVillage.paved),
+        { ok: false, state: 'unmatched-stage' });
+      assert.deepEqual(await setup.evaluate(() => window.fixture.tryGeneratedWithUnknownBytes()),
+        { result: { ok: false, state: 'unknown-bytes' }, preserved: true });
+    }
     const resumed = await setup.evaluate(() => window.fixture.resumeGenerated());
     assert.ok(resumed.ok && !resumed.replayed, JSON.stringify(resumed));
     assert.ok((await state()).physicalRecovered);
@@ -1464,9 +1472,14 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (first) await first.reload({ waitUntil: 'domcontentloaded' });
-    else first = await openApp();
-    await expectHost(first, 'receipt-unverified');
+    if (snowInnkeeper) {
+      assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
+        { ok: true, state: 'staged', repaired: true });
+    } else {
+      if (first) await first.reload({ waitUntil: 'domcontentloaded' });
+      else first = await openApp();
+      await expectHost(first, 'receipt-unverified');
+    }
     assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
   };
   let snowTavernReceipt;
@@ -1661,7 +1674,8 @@ try {
   const adoption = canonical ? await setup.evaluate(({ natural, starterCohort, fiberLure, rodRoute }) =>
     window.fixture.adoptRoster(natural, starterCohort, fiberLure, rodRoute),
   { natural, starterCohort, fiberLure, rodRoute: reedRod ? rodRoute : null }) : null;
-  await first.reload({ waitUntil: 'domcontentloaded' });
+  if (first) await first.reload({ waitUntil: 'domcontentloaded' });
+  else first = await openApp();
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
@@ -3105,9 +3119,12 @@ try {
     const supports = fills.flatMap(({ x, z, fromY, toYExclusive }) =>
       Array.from({ length: toYExclusive - fromY }, (_, index) => [x, fromY + index, z]));
     const saved = await state();
-    await first.close();
-    let reopened = await openApp();
-    await expectHost(reopened, 'active');
+    let reopened = first;
+    if (!snowInnkeeper) {
+      await first.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+    }
     const mapped = [];
     async function enterObserved(entrance, id, label, point) {
       if (!settlementMapDiscovery) {
@@ -3128,18 +3145,32 @@ try {
         ...(snowTavernEvidence ? [snowTavernEvidence.id] : [])]);
       const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
       assert.equal(expected.roof.length, snowTavernEvidence?.roofCells ?? snowCottageEvidence.roofCells);
-      await enterService(reopened, entrance);
+      if (!snowInnkeeper) await enterService(reopened, entrance);
       let tavernEntrance;
+      let frostmugVisit;
       if (snowTavernEvidence) {
         tavernEntrance = entranceWitness(snowTavernEvidence.plan.entrances[0], snowTavernEvidence.native.buildings[0].exteriorWalk.from);
-        await enterService(reopened, tavernEntrance);
+        if (snowInnkeeper) {
+          const { readFrostmugVisit } = await import('../src/civilization/frostmug-citizen.mjs');
+          frostmugVisit = readFrostmugVisit(snowTavernReceipt);
+          assert.ok(frostmugVisit);
+          const changed = structuredClone(snowTavernReceipt);
+          const outcome = JSON.parse(changed.outcome);
+          outcome.placements.at(-1).origin[0]++;
+          changed.outcome = JSON.stringify(outcome);
+          assert.equal(readFrostmugVisit(changed), null);
+          assert.deepEqual(await readCivicLandmark(reopened, frostmugVisit.id), []);
+        }
+        await enterService(reopened, tavernEntrance, frostmugVisit?.point);
       }
       let roadWalk;
       if (road) {
         assert.equal(road.length, snowRoadEvidence.roadCells);
-        const { route } = snowCottage;
-        roadWalk = { forward: await walkRoadStep(reopened, { from: route[2], to: route[3] }),
-          reverse: await walkRoadStep(reopened, { from: route[3], to: route[2] }) };
+        if (!snowInnkeeper) {
+          const { route } = snowCottage;
+          roadWalk = { forward: await walkRoadStep(reopened, { from: route[2], to: route[3] }),
+            reverse: await walkRoadStep(reopened, { from: route[3], to: route[2] }) };
+        }
       }
       const verifyLayers = page => page.evaluate(({ roof, fittings }) => {
         const game = window.__mythwroughtTest;
@@ -3158,13 +3189,51 @@ try {
       }, expected);
       const physical = { roof: expected.roof.length, fittings: expected.fittings.length, graphicsError: 0, contextLost: false };
       assert.deepEqual(await verifyLayers(reopened), physical);
-      await reopened.locator('#menu').tap();
-      await reopened.locator('#advancedMenu summary').tap();
-      await reopened.locator('#save').tap();
-      assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
-      await reopened.close();
-      reopened = await openApp();
-      await expectHost(reopened, 'active');
+      let innkeeper;
+      if (frostmugVisit) {
+        const { frostmugWorkdayCourse } = await import('../src/civilization/frostmug-citizen.mjs');
+        const { id, label, point } = frostmugVisit;
+        const marker = { id, label, kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5 };
+        assert.equal(await reopened.evaluate(() => Boolean(window.__mythwroughtTest.frostmugInnkeeper)), true, 'Frostmug owner was registered');
+        assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
+        await showCivicLandmark(reopened, id, label);
+        const counter = frostmugWorkdayCourse.at(-1), intent = 'serve-at-counter';
+        const viewCounter = active => active.evaluate(([x, y, z]) => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(Math.floor(x), y, Math.floor(z) + 2);
+          game.aimAtStagedPoint(x, y + 1, z);
+        }, counter);
+        await viewCounter(reopened);
+        const observe = () => reopened.evaluate(() => {
+          const game = window.__mythwroughtTest, staff = game.frostmugInnkeeper?.();
+          const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff?.actor?.id);
+          return { staff, tracked: Boolean(tracked), drawn, glError, contextLost };
+        });
+        let serving = await observe();
+        const deadline = performance.now() + 60000;
+        while (!(serving.staff?.intent === intent && serving.staff.actor?.grounded && serving.tracked && serving.drawn) &&
+            performance.now() < deadline) {
+          await new Promise(resolve => setTimeout(resolve, 250));
+          serving = await observe();
+        }
+        assert.equal(serving.staff?.intent, intent, JSON.stringify(serving));
+        assert.ok(serving.staff.actor?.grounded && serving.tracked && serving.drawn, JSON.stringify(serving));
+        assert.equal(serving.staff.id, 'citizen:frostmug:180:innkeeper');
+        assert.equal(serving.staff.placementRevision, 2);
+        assert.equal(serving.staff.registrationRevision, 1);
+        assert.ok(serving.staff.actor.position.every((value, axis) => Math.abs(value - counter[axis]) < .13));
+        assert.equal(serving.glError, 0);
+        assert.equal(serving.contextLost, false);
+        const shift = await reopenCitizenShift(reopened, 'frostmugInnkeeper', intent, viewCounter);
+        reopened = shift.reopened;
+        assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
+        innkeeper = { marker, counter, saved: shift.saved, restored: shift.restored, exactColdShiftAndMarker: true };
+      } else {
+        await saveThroughMenu(reopened);
+        await reopened.close();
+        reopened = await openApp();
+        await expectHost(reopened, 'active');
+      }
       assert.deepEqual(await verifyLayers(reopened), physical);
       if (road) {
         assert.ok(await reopened.evaluate(cells => cells.every(at => window.__mythwroughtTest.block(...at) === 71), road.map(cell => cell.at)));
@@ -3174,6 +3243,7 @@ try {
       }
       snow = { ...physical, exactAfterStockSave: true,
         ...(tavernEntrance ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
+        ...(innkeeper ? { innkeeper } : {}),
         ...(road ? { road: { ...roadWalk, cobbles: road.length, receiptRevision: snowRoadReceipt.revision, exactNativeBytes: true } } : {}) };
     } else {
       await enterObserved(entrance, 'duneflute-tavern', 'Duneflute Caravan Tavern', [2542, 13, 2705]);
@@ -3295,7 +3365,7 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release,
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
-      placementReceiptRevision: 1, exactColdWorld: true, originalDoorReached: true,
+      placementReceiptRevision: 1, exactColdWorld: true, ...(snowInnkeeper ? {} : { originalDoorReached: true }),
       ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}),
       ...(snow ? { snow } : {}), ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}),
       ...(mapped.length ? { mapDiscovery: { markers: mapped, coldExact: true } } : {}) }, null, 2));
