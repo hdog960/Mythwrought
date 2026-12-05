@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "56ba85443c1bd09bd26280791954f08dc61c72a1",
+  "head": "dc7aac6f608027f32cb25f62b8dedf4166139430",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native workday at the relocated Frostmug tavern",
+  "phase": "CIV six authentic Enchanted Forest buildings in the closed game",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v317 closed host reads Frostmug's original source version from the typed village placement receipt and translates the original taproom workday to the accepted plot. Native walking covered eight wood positions in both directions. Chromium discovered the grounded map pin with stock movement, rendered the serving innkeeper and reopened the exact station, registration and marker after stock Save. Native checks preserved the archived extension actor ID, absolute route and storage scope and rejected wrong claims and source versions.",
-  "blocker": "The relocated workday is proved in the private typed village host. Actual production offers still have no admitted Snow versions. This checkpoint leaves production deploy approval open.",
-  "remaining": "Original production catalog admissions, ordinary overworld activation, natural Enchanted Forest and mountain settlement coverage, and physical iPhone and creator Alpha gates.",
-  "next": "Extend the proven four-parcel Enchanted Forest district in region [3,-1] on seed -743 with the original compact Hearth sources. The pinned catalog has small Mooncap Taproom, Mossbridge Empty Pens, Moonfern Bath Grove and Glowglass Conservatory with 12–21-block footprints. Use native terrain, exact exterior and renderer checks, and connect two authentic sources through the existing writer to reach six parcels. Reuse all earlier woodland evidence.",
+  "done": "The v318 bounded native survey added Moonfern Pocket Bath Grove and Glowglass Fern Conservatory to the existing seed -743 Enchanted Forest district. Their 17- and 49-position connections walk in both directions and retain the earlier 70-, 128- and 152-position routes. The native Hearth writer now places the exact original dirt material, preserving all 18 conservatory planters. Chromium recovered all six buildings through four receipts, entered the two new open portals with stock controls and reopened exact construction sidecars and planters after Save.",
+  "blocker": "This six-building district uses a verified disposable save. Actual production catalog offers are still gated. Physical iPhone, creator approval and one-week Alpha playtest remain open.",
+  "remaining": "Unified one-write Enchanted Forest placement and road, original production catalog admissions, ordinary procedural activation and the remaining regional approvals.",
+  "next": "Bring the six pinned woodland versions into the existing unified catalog survey. A scratch native run has already produced one leased cohort with five links of 76,130,101,75,26 and a 388-cobble successor within the existing owner limits. Persist the integration and qualify exact closed typed receipts and road once.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native placed workday floor and eight steps both directions; historical route and wrong proof refusal",
-    "Closed Chromium stock tavern discovery, rendered serving shift, exact cold marker and station",
-    "16 focused cache and app update tests",
-    "v317 manifest check verified 768 original assets",
+    "Two original woodland sources on native terrain; 231 and 161 source standing cells; exact interrupted journal repair",
+    "Closed Chromium cold recovery of six buildings, both new portals, eighteen soil cells and four exact receipts",
+    "v318 manifest verified 768 assets",
     "git diff --check"
   ],
   "files": [
-    "src/civilization/frostmug-citizen.mjs",
-    "src/civilization/game-host-fixture.mjs",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-woodland-pocket-services.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v317-relocated-frostmug-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v317-relocated-frostmug-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-pocket-services-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-pocket-services-browser.json"
   ],
   "recovery": [
-    "Terrain-discovered Snow bundle /tmp/mythwrought-v316-snow-terrain-corridor.stage.json",
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Use v302 woodland regional and Greenbriar replay commands as documented"
+    "Browser-ready bundle /tmp/mythwrought-v318-woodland-complete.stage.json",
+    "Native scratch /tmp/mythwrought-v318-woodland-cohort-preflight.mjs and /tmp/mythwrought-v318-woodland-unified.stage.json",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
