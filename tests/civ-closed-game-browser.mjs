@@ -56,8 +56,9 @@ const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice('--desert-town='.length), 'utf8')) : null;
 const desertTownEvidence = desertTown ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04', desertTown.service ?
-    'civ-v45-seed19-desert-town-market-native.json' : 'civ-v45-seed19-desert-town-native.json'), 'utf8')) : null;
+  'docs/developer-checkpoints/evidence/2026-12-04', desertTown.secondService ?
+    'civ-v45-seed19-desert-town-provision-native.json' : desertTown.service ?
+      'civ-v45-seed19-desert-town-market-native.json' : 'civ-v45-seed19-desert-town-native.json'), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
 const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-village='.length), 'utf8')) : null;
 const temperateVillageArg = process.argv.find(arg => arg.startsWith('--temperate-village='));
@@ -192,14 +193,17 @@ if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixt
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 if (temperateVillage?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   temperateVillageEvidence.stageHashes.service);
-const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? temperateVillage?.secondService ?? null;
+const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? temperateVillage?.secondService ??
+  desertTown?.secondService ?? null;
 if (townStages) assert.ok(serviceFixture && secondServiceFixture, 'The current town requires both signed services');
 if (secondServiceFixture) {
   assert.equal(createHash('sha256').update(JSON.stringify(secondServiceFixture.blueprint)).digest('hex'),
-    temperateVillageEvidence?.road.extension?.sourceVersion ?? secondDistrict?.replay.extension?.sourceVersion ??
+    desertTownEvidence?.replay.extension?.sourceVersion ?? temperateVillageEvidence?.road.extension?.sourceVersion ??
+    secondDistrict?.replay.extension?.sourceVersion ??
     '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1');
   assert.equal(createHash('sha256').update(secondServiceFixture.record).digest('hex'),
-    temperateVillageEvidence?.stageHashes.secondService ?? secondDistrict?.secondServiceSha256 ?? townStages?.secondService.sha256);
+    desertTownEvidence?.stageHashes.secondService ?? temperateVillageEvidence?.stageHashes.secondService ??
+    secondDistrict?.secondServiceSha256 ?? townStages?.secondService.sha256);
 }
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFile = cityResidenceArg?.slice('--city-residence='.length) ?? extensionArg?.slice('--village-extension='.length);
@@ -1616,7 +1620,8 @@ try {
       ...(temperateVillage ? { generator: identity.generator, classification: 'village', districtHouseDoors,
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
       ...(desertTown ? { generator: identity.generator, classification: 'town', desertEntrances,
-        marketEntrances: entrances, roadCount: roadResult.count } : {}) }, null, 2));
+        marketEntrances: entrances, roadCount: roadResult.count,
+        ...(secondServiceResult ? { provisionEntrances: secondServiceResult.entrances } : {}) } : {}) }, null, 2));
   } else if (settlementRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const roadWalk = await walkRoadStep(first);

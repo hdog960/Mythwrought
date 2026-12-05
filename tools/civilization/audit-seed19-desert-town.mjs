@@ -15,12 +15,13 @@ import { connectTownService, openTownService } from './town-service-survey.mjs';
 import { replayVillageRoad } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
-const market = flags.includes('--market');
+const provisionHouse = flags.includes('--provision-house');
+const market = provisionHouse || flags.includes('--market');
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length &&
-  flags.every(flag => flag === stageFlag || flag === '--market'),
-  'Pass the pinned Builder checkout and optionally --market and --stage=PATH.');
+  flags.every(flag => flag === stageFlag || flag === '--market' || flag === '--provision-house'),
+  'Pass the pinned Builder checkout and optionally --market or --provision-house and --stage=PATH.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
@@ -78,28 +79,45 @@ const avoidsExcessiveStep = (x, z) => {
 };
 const paved = findVillageConnection(world, site, start, end, avoidsExcessiveStep);
 assert.ok(paved?.forward.ok && paved.reverse.ok, 'The alternate connection must retain both natural approaches.');
-let service;
+const roadCells = new Set(paved.route.map(([x, , z]) => x + ',' + z));
+const roadReserved = (x, z) => reserved(x, z) || roadCells.has(x + ',' + z);
+let service, extendService;
 if (market) {
   const source = await openTownService({ builder, inherited, createPlacementContract },
     'r2:market-square:desert:medium:04', '24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38');
-  const roadCells = new Set(paved.route.map(([x, , z]) => x + ',' + z));
   service = connectTownService({
     terrain: world, site, source, road: paved.route, centers: [[2690, 12, 3413]], radius: 4,
-    isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z),
-    planBuildingPlacement, reserveApproaches: true,
+    isReserved: roadReserved, planBuildingPlacement, reserveApproaches: true,
   });
   assert.deepEqual(service.candidate?.plan.origin, [2671, 12, 3396]);
   assert.equal(service.candidate.plan.turns, 2);
 }
+if (provisionHouse) {
+  const source = await openTownService({ builder, inherited, createPlacementContract },
+    'r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+  extendService = (terrain, prior) => {
+    const plot = hearthPlotReservation(prior.candidate);
+    const links = new Set(prior.connections.flatMap(({ route }) => route.map(([x, , z]) => x + ',' + z)));
+    const result = connectTownService({
+      terrain, site, source, road: paved.route, centers: [[2729, 13, 3571]], radius: 4,
+      isReserved: (x, z) => roadReserved(x, z) || plot(x, z) || links.has(x + ',' + z),
+      planBuildingPlacement, reserveApproaches: true,
+    });
+    assert.deepEqual(result.candidate?.plan.origin, [2715, 13, 3556]);
+    assert.equal(result.candidate.plan.turns, 1);
+    return result;
+  };
+}
 const stages = {};
 const replay = await replayVillageRoad({ world, site, plots, route: paved.route, reserved, prepareRoad: prepareTownRoad,
-  doorCrossing: hearthsDoorCrossing, service, capture: records => Object.assign(stages, records) });
+  doorCrossing: hearthsDoorCrossing, service, extendService, capture: records => Object.assign(stages, records) });
 assert.deepEqual(world.save(), original);
 if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({
   builderHead, generator, seed, site: site.id, sources,
   refusedNaturalLink: { positions: natural.route.length, first: natural.route.slice(0, 2), last: natural.route.slice(-2) },
   stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
-    ...(market ? { service: hash(stages.service.record) } : {}) },
+    ...(market ? { service: hash(stages.service.record) } : {}),
+    ...(provisionHouse ? { secondService: hash(stages.secondService.record) } : {}) },
   replay, productionAdmitted: false,
 }, null, 2));
