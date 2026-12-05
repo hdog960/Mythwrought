@@ -25,7 +25,7 @@ const definition = { ...originalDefinition,
 };
 
 export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
-  const { graph, geometry, furnishing, roomAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
+  const { graph, geometry, furnishing, roomAt, routeAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
   const profileId = world.base.generationProfile.generator;
   const scope = { worldId: 'world:' + world.seed, profileId, generation };
   const actorScope = { ...scope, actorId };
@@ -43,6 +43,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const walkwayById = new Map(walkways.map(spec => [spec.id, spec]));
   const sourceRevision = () => graph.digest;
   let projected = null, busy = false, walkwayTick = 0, activeWalkway = null;
+  let lastRoom = null, passage = null, lastRouteSample = -Infinity;
 
   function unpack(raw) {
     const value = JSON.parse(raw);
@@ -80,10 +81,25 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       ...(secretReceipts.length ? { secretReceipts } : {}) });
   }
 
-  function room() {
+  function room(player = readPlayer()) {
     if (!isCurrent()) return null;
-    const presence = roomAt(readPlayer());
+    const presence = roomAt(player);
     return presence && resident(presence.cell) ? presence.id : null;
+  }
+
+  function sampleRoute(now) {
+    if (!isCurrent() || now - lastRouteSample < 90) return;
+    lastRouteSample = now;
+    const player = readPlayer();
+    if (!player) return;
+    const id = room(player);
+    if (id && projected.dungeon.discovered.includes(id)) {
+      lastRoom = id;
+      passage = null;
+      return;
+    }
+    const crossed = routeAt(player, lastRoom);
+    if (crossed && resident(crossed.cell)) passage = crossed;
   }
 
   function plan(request, raw) {
@@ -130,9 +146,15 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
         state: pack({ ...current, dungeon: result.dungeon, secretReceipts: [...current.secretReceipts, result.receipt] }),
         outcome: JSON.stringify({ kind: 'dungeon-concealed-door-revealed', receipt: result.receipt }) };
     }
-    const roomId = request.attemptId;
-    if (request.source !== roomSource || room() !== roomId || current.dungeon.discovered.includes(roomId)) return null;
-    const dungeon = canonical({ ...current.dungeon, discovered: [...current.dungeon.discovered, roomId] });
+    const roomId = request.attemptId, player = readPlayer();
+    if (request.source !== roomSource || passage?.destination !== roomId || !player ||
+        room(player) !== roomId || current.dungeon.discovered.includes(roomId)) return null;
+    const event = { ...binding.identity, kind: lastRoom === null ? 'cave-entry' : 'room-entry',
+      roomId, fromRoom: lastRoom, edgeId: passage.id, revision: graph.digest, body: [player.x, player.feet, player.z] };
+    const observed = navigation.transition(current.dungeon, event, (...cell) => world.get(...cell),
+      sourceRevision, witness => witness === event);
+    if (!observed.discovered) return null;
+    const dungeon = observed.state;
     const result = observeDungeonRoom({ graph, binding, roomId, host: {
       read: () => room() === roomId ? { scope: actorScope, sourceRevision: graph.digest, layoutDigest: graph.digest,
         mode: 'survival', active: true, resident: true, roomId, dungeon } : null,
@@ -149,7 +171,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       quest = advanced.run;
     }
     return { claim: result.observation.semanticId, state: pack({ ...current, dungeon, quest }),
-      outcome: JSON.stringify(result.observation) };
+      outcome: JSON.stringify({ ...result.observation, fromRoom: event.fromRoom, edgeId: event.edgeId }) };
   }
 
   function authenticated(raw) {
@@ -247,6 +269,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       }
     },
     tickWalkway,
+    sampleRoute,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),
     keyInteraction: () => keyOwner.interaction(projected.dungeon, projected.keyReceipts),
@@ -262,7 +285,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     async recordRoom() {
       if (busy) return false;
       const roomId = room();
-      if (!roomId || projected.dungeon.discovered.includes(roomId)) return false;
+      if (!roomId || passage?.destination !== roomId || projected.dungeon.discovered.includes(roomId)) return false;
       return commit(roomSource, roomId);
     },
     dispose: () => owner.close(),

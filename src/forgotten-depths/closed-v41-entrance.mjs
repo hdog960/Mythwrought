@@ -80,6 +80,11 @@ export function mountClosedV41Entrance(world, storage) {
   }
   const entrance = geometry.rooms.find(room => room.id === graph.entrance);
   const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
+  const connected = new Map(geometry.rooms.map(room => [room.id, []]));
+  for (const edge of [...geometry.corridors, ...geometry.stairs]) {
+    connected.get(edge.a).push(edge);
+    connected.get(edge.b).push(edge);
+  }
   const layout = Object.freeze({
     graph, geometry, furnishing,
     readWithDoors(ids) {
@@ -121,6 +126,29 @@ export function mountClosedV41Entrance(world, storage) {
       interior = furnishing.view(ids);
       opened = next;
       return changed.flatMap(gate => gate.cells);
+    },
+    routeAt(position, from) {
+      if (!position) return null;
+      const { x, feet, z, onGround } = position;
+      const cx = Math.floor(x), cy = Math.floor(feet + .001), cz = Math.floor(z);
+      if (from === null) {
+        if (onGround && cx > caveX && cx <= socketX && cz === row && Math.abs(feet - level) < .025 &&
+            !collides(mounted, x, level, z) && collides(mounted, x, level - .025, z))
+          return { id: null, destination: graph.entrance, cell: [cx, level, cz] };
+        return null;
+      }
+      const edge = connected.get(from)?.find(edge => {
+        if (edge.kind === 'stair') {
+          const bounds = edge.outer;
+          return cx >= bounds.x0 && cx <= bounds.x1 && cz >= bounds.z0 && cz <= bounds.z1 &&
+            feet > edge.y + 1.1 && feet < edge.y + 12.9 && mounted.get(cx, cy, cz) === BLOCK.AIR;
+        }
+        const bounds = edge.inner, midX = (bounds.x0 + bounds.x1 + 1) / 2, midZ = (bounds.z0 + bounds.z1 + 1) / 2;
+        return onGround && Math.abs(feet - bounds.y0) < .025 && cx >= bounds.x0 && cx <= bounds.x1 &&
+          cz >= bounds.z0 && cz <= bounds.z1 && Math.abs(edge.axis === 'x' ? x - midX : z - midZ) <= .85 &&
+          mounted.get(cx, cy, cz) === BLOCK.AIR;
+      });
+      return edge ? { id: edge.id, destination: edge.a === from ? edge.b : edge.a, cell: [cx, cy, cz] } : null;
     },
     roomAt(position) {
       if (position?.onGround !== true) return null;

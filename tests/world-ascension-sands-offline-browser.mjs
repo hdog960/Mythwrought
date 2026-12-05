@@ -76,8 +76,10 @@ const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair');
 const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway');
 const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle');
 const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
+const forgottenDepthsRoute = process.argv.includes('--forgotten-depths-route');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
-  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap;
+  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
+  forgottenDepthsRoute;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -957,6 +959,16 @@ try {
         window.__mythwroughtTest?.forgottenDepthsDiscovery()?.revision === revision, revision, { timeout: 25000 });
       await waitForRevision(0);
       assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, []);
+      if (forgottenDepthsRoute) {
+        startPhase('prove an isolated hub presence cannot create the entrance or discover the hub');
+        const before = await readBytes();
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.hub);
+        const frame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
+        await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 35,
+          frame, { timeout: 20000 });
+        assert.equal(await readBytes(), before);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
+      }
       if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle) {
         startPhase('verify the connector creates no room discovery and walk into the original entrance');
         poses.push(await walkTo(source.entrance));
@@ -965,7 +977,8 @@ try {
       }
       if (forgottenDepthsPuzzle) {
         startPhase('walk the original connected rooms to the Sunken Treasury rune puzzle');
-        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.entrance);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
+        poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         for (const [index, point] of [source.hub, [475,-121,94], [475,-121,64]].entries()) {
           poses.push(await walkTo(point));
@@ -1059,7 +1072,8 @@ try {
         const position = point => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), point);
         const useHatch = () => page.getByRole('button', { name: 'Open stair hatch', exact: true }).tap({ timeout: 25000 });
         startPhase('walk the connected original rooms without taking their dungeon key');
-        await position(source.entrance);
+        await position(start);
+        poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         for (const [index, point] of [source.hub, keyStation, [505,-121,94], [535,-121,94], [565,-121,94]].entries()) {
           poses.push(await walkTo(point));
@@ -1138,8 +1152,11 @@ try {
       } else if (forgottenDepthsGate) {
         startPhase('walk to the original concealed Sunken Treasury door');
         const approach = [535, -121, 107], target = [535, -120, 109], nextDoor = [535, -120, 139];
-        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [535, -121, 94]);
-        await waitForRevision(1);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
+        for (const [index, point] of [source.entrance, source.hub, [505,-121,124], [505,-121,94], [535,-121,94]].entries()) {
+          poses.push(await walkTo(point));
+          await waitForRevision(index + 1);
+        }
         poses.push(await walkTo([535, -121, 106]));
         const gateCells = [];
         for (let x = 534; x <= 536; x++)
@@ -1161,32 +1178,32 @@ try {
         await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), target);
         const meshBefore = await page.evaluate(() => window.__mythwroughtTest.snapshot().editMeshBatches);
         await openDoor.tap({ timeout: 25000 });
-        await waitForRevision(2);
+        await waitForRevision(6);
         assert.deepEqual(new Set(await readGateCells()), new Set([0]));
         assert.equal(await readCell(nextDoor), 3);
         const meshAfter = await page.evaluate(() => window.__mythwroughtTest.snapshot().editMeshBatches);
         assert.equal(meshAfter, meshBefore + 1);
         const secret = [535, -121, 124];
         poses.push(await walkTo(secret));
-        await waitForRevision(3);
+        await waitForRevision(7);
         const committed = await readBytes(), record = JSON.parse(committed), dungeon = JSON.parse(record.state).dungeon;
         assert.deepEqual(dungeon.openDoors, ['e24']);
         assert.ok(dungeon.discovered.includes('r0.21'));
         assert.deepEqual(dungeon.claimedRewards, []);
-        const door = JSON.parse(record.receipts[1].outcome);
+        const door = JSON.parse(record.receipts[5].outcome);
         assert.equal(door.kind, 'dungeon-concealed-door-revealed');
-        assert.equal(door.receipt.receiptId, 'gi2:2');
+        assert.equal(door.receipt.receiptId, 'gi2:6');
         assert.equal(door.receipt.edgeId, 'e24');
         assert.equal(door.receipt.scope.at(-1), source.graph);
         assert.equal(door.receipt.settledRevision, source.graph);
         assert.deepEqual(new Set(door.receipt.remove.map(String)), new Set(gateCells.map(String)));
         assert.deepEqual(JSON.parse(record.state).secretReceipts, [door.receipt]);
-        assert.equal(record.receipts[1].claim, source.id + '/' + source.graph + '/gate/e24');
+        assert.equal(record.receipts[5].claim, source.id + '/' + source.graph + '/gate/e24');
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
         startPhase('cold offline recover the original aperture and walk through it again');
         await reload(basinSeed, activeGenerator);
-        await waitForRevision(3);
+        await waitForRevision(7);
         assert.deepEqual(new Set(await readGateCells()), new Set([0]));
         assert.equal(await readCell(nextDoor), 3);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
@@ -1266,6 +1283,7 @@ try {
             scope: { worldId: 'world:' + basinSeed, profileId: activeGenerator, generation: 'fd-v41-relocated-candidate-r2',
               actorId: 'player:forgotten-depths' },
             sourceRevision: source.graph, semanticId, kind: 'dungeon-room-observed', sourceType: 'dungeon-room',
+            fromRoom: index === 0 ? null : 'r0.0', edgeId: index === 0 ? null : 'e0',
           });
         }
         let mapBefore = null, mapAfter = null;
@@ -1317,6 +1335,7 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, observations, dungeon,
           revision: record.revision, ...(forgottenDepthsMap ? { mapBefore, mapAfter } : {}),
+          ...(forgottenDepthsRoute ? { isolatedHubDenied: true } : {}),
           unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
       }
     } else {

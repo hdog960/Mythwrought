@@ -1269,6 +1269,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
 
       }).catch(()=>{if(isCurrent())message('Forgotten Depths records are unavailable');});
     }
+    dungeonDiscovery?.sampleRoute(now);
     dungeonDiscovery?.tickWalkway();
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
