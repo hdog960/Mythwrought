@@ -1,0 +1,80 @@
+import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
+import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
+import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
+import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
+import { Pack2LiveWorld } from '../pack2-world.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { candidateForRegion } from './foundation.mjs';
+import { buildDungeonGeometry, CELLS } from './geometry.mjs';
+import { buildGraph } from './graph.mjs';
+
+const seed = 180;
+const connection = Object.freeze([390, -121, 124]);
+const reviewedSocket = Object.freeze([434, -121, 124]);
+const offset = Object.freeze([2877, -86, -2267]);
+
+class ForgottenDepthsTerrain extends Pack2LiveWorld {
+  #readTerrain;
+  #protectedCell;
+
+  constructor(world, readTerrain, protectedCell, source) {
+    super(world.base, world.pack2Snapshot().cells);
+    this.#readTerrain = readTerrain;
+    this.#protectedCell = protectedCell;
+    this.forgottenDepthsSource = source;
+  }
+
+  get(x, y, z) {
+    return this.#readTerrain(x, y, z) ?? super.get(x, y, z);
+  }
+
+  ownsForgottenDepthsCell(x, y, z) {
+    return this.#protectedCell(x, y, z);
+  }
+
+  set(x, y, z, id, rotation = 0) {
+    if (this.ownsForgottenDepthsCell(x, y, z)) return false;
+    return super.set(x, y, z, id, rotation);
+  }
+}
+
+export function mountClosedV41Entrance(world, storage) {
+  if (world?.seed !== seed || world.base?.generationProfile?.generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR ||
+      [MANUAL14_STORAGE_PREFIX + seed, pack3OverlayKey(seed), pack5SidecarKey(seed)].some(key => storage.getItem(key) !== null))
+    return world;
+
+  const candidate = candidateForRegion(seed, -1, 0);
+  const graph = buildGraph(candidate);
+  const [dx, dy, dz] = offset;
+  const { minX, minY, minZ, maxX, maxY, maxZ } = candidate.bounds;
+  const relocated = { ...candidate, x: candidate.x + dx, z: candidate.z + dz,
+    bounds: { minX: minX + dx, minY: minY + dy, minZ: minZ + dz, maxX: maxX + dx, maxY: maxY + dy, maxZ: maxZ + dz } };
+  const geometry = buildDungeonGeometry(relocated, graph);
+  const socket = geometry.entrySocket.cell;
+  if (graph.digest !== 'fd1:ea34827bc9b99ae0' || socket.some((cell, axis) => cell !== reviewedSocket[axis]) ||
+      !world.base.naturalUnderworldCutAt(...connection)) return world;
+
+  const [caveX, level, row] = connection;
+  const socketX = socket[0];
+  function terrain(x, y, z) {
+    if (x > caveX && x <= socketX && y >= level && y <= level + 2 &&
+        Math.abs(z - row) <= (x >= socketX - 3 ? 1 : 0)) return BLOCK.AIR;
+    const cell = geometry.cell(x, y, z);
+    return cell === CELLS.air ? BLOCK.AIR : cell === CELLS.masonry ? BLOCK.DEEPSTONE : undefined;
+  }
+  function protectedCell(x, y, z) {
+    // The original rock remains the connective tunnel's floor, roof and walls.
+    // Preserve that support along with the mounted room shell and cavity.
+    return x > caveX && x <= socketX && y >= level - 1 && y <= level + 3 &&
+      Math.abs(z - row) <= (x >= socketX - 3 ? 2 : 1) || terrain(x, y, z) !== undefined;
+  }
+  for (const edits of [world.edits, world.pack2Cells]) {
+    for (const key of edits.keys()) if (protectedCell(...key.split(',').map(Number))) return world;
+  }
+  const entrance = geometry.rooms.find(room => room.id === graph.entrance);
+  const hub = geometry.rooms.find(room => room.floor === 0 && room.role === 'hub');
+  return new ForgottenDepthsTerrain(world, terrain, protectedCell, Object.freeze({
+    id: candidate.id, graph: graph.digest, entrance: Object.freeze([entrance.x, entrance.y + 1, entrance.z]),
+    hub: Object.freeze([hub.x, hub.y + 1, hub.z]), socket,
+  }));
+}

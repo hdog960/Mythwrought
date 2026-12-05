@@ -70,7 +70,8 @@ const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const firstDescentQuest = process.argv.includes('--first-descent-quest');
-const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest;
+const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance');
+const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
@@ -661,7 +662,7 @@ startPhase('profile preparation');
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const context = await browser.newContext({ viewport: firstDescentQuest ? { width: 480, height: 272 } : { width: 956, height: 440 },
+  const context = await browser.newContext({ viewport: firstDescentQuest || forgottenDepthsEntrance ? { width: 480, height: 272 } : { width: 956, height: 440 },
     isMobile: true, hasTouch: true });
   if (aetherwildsOre || aetherwildsCrossing) await context.addInitScript(() => {
     const put = IDBObjectStore.prototype.put;
@@ -832,7 +833,8 @@ try {
 
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1') +
-    (firstDescentQuest ? '&first-descent-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
+    (firstDescentQuest ? '&first-descent-fixture=1' : '') +
+    (forgottenDepthsEntrance ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
@@ -905,7 +907,62 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (firstDescentQuest) {
+  if (forgottenDepthsEntrance) {
+    startPhase('walk the original stair into the mounted Forgotten Depths entrance and hub');
+    const expected = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+      'forgotten-depths-v41-entrance-native.json'), 'utf8'));
+    const original = await saved(basinSeed);
+    const source = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+    assert.deepEqual(source, { id: expected.candidate, graph: expected.graph, entrance: expected.stations.at(-2),
+      hub: expected.stations.at(-1), socket: expected.socket });
+    let poses = [];
+    const start = expected.stations[0];
+    await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
+    async function walkTo([x, feet, z]) {
+      await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
+      await page.keyboard.down('w');
+      try {
+        return await page.waitForFunction(([x, feet, z]) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          if (!pose.onGround || Math.abs(pose.feet - feet) > .035 ||
+              Math.hypot(pose.x - x - .5, pose.z - z - .5) > .24) return null;
+          return pose;
+        }, [x, feet, z], { timeout: 80000 }).then(handle => handle.jsonValue());
+      } finally { await page.keyboard.up('w'); }
+    }
+    for (const point of [...expected.stations.slice(1, 3), [420, -121, 124]]) poses.push(await walkTo(point));
+    const protectedWall = [420, -120, 123];
+    await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), protectedWall);
+    await page.waitForFunction(expected => document.querySelector('#scene').dataset.targetBlock === expected,
+      protectedWall.join(','), { timeout: 20000 });
+    assert.equal(await readCell(protectedWall), 8);
+    await page.locator('#dig').tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent ===
+      'Forgotten Depths source stone preserved', undefined, { timeout: 20000 });
+    assert.equal(await readCell(protectedWall), 8);
+    for (const point of expected.stations.slice(3)) poses.push(await walkTo(point));
+    const rendered = await page.evaluate(() => {
+      const scene = document.querySelector('#scene'), gl = scene.getContext('webgl2');
+      return { chunks: Number(scene.dataset.loadedChunks), vertices: Number(scene.dataset.renderedMeshVertices),
+        contextLost: gl.isContextLost(), glError: gl.getError() };
+    });
+    assert.equal(rendered.contextLost, false);
+    assert.equal(rendered.glError, 0);
+    assert.ok(rendered.chunks >= 18 && rendered.vertices > 0);
+    await saveWithMenu();
+    assert.deepEqual(await saved(basinSeed), original);
+    startPhase('cold offline mount and return to the original deep stair');
+    await reload(basinSeed, activeGenerator);
+    assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), source);
+    assert.equal(await readCell(source.socket), 0);
+    assert.equal(await readCell(protectedWall), 8);
+    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), source.entrance);
+    poses = [...poses, await walkTo(expected.stations[2])];
+    assert.deepEqual(await saved(basinSeed), original);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, generator: activeGenerator,
+      offlineAssets: assets.length, source, poses, rendered, protectedWall, unchangedWorld: true }, null, 2));
+  } else if (firstDescentQuest) {
     startPhase('accept the original quest through the touch journal');
     const original = await saved(basinSeed);
     const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'alpha-first-descent']);

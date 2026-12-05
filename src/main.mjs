@@ -128,6 +128,9 @@ const developerWorldFixtures=loopback&&!civGameFixture&&
   !new URLSearchParams(location.search).has('production-ui');
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
+else if(loopback&&new URLSearchParams(location.search).has('forgotten-depths-fixture'))
+  void import('./forgotten-depths/closed-v41-entrance.mjs').then(({mountClosedV41Entrance})=>start(null,null,mountClosedV41Entrance))
+    .catch(error=>fatal('Forgotten Depths candidate unavailable. '+error.message));
 else if(loopback&&
     new URLSearchParams(location.search).has('nonblock-stage')){
   const url=new URL(location.href);
@@ -191,7 +194,7 @@ async function startLatestProductionWorld(){
   }
 }
 
-function start(nonblockStage=null,developmentHost=null){
+function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null){
   const rawStorage=developmentHost?.rawStorage??window.localStorage;
   // Combined production profile uses internal storage isolation, not a player opt-in.
   const mountainEnabled=!nonblockStage;
@@ -223,7 +226,7 @@ function start(nonblockStage=null,developmentHost=null){
       const result=openM2World(localStorage,planM2WorldChoice(String(seed)));
       if(result.recovered)recoveryNote=result.warning||
         'Recovered a verified four-biome profile; export a backup';
-      return result.world;
+      return mountForgottenDepths?.(result.world,localStorage)??result.world;
     }
     if(isolatedMountain)throw Error('No isolated Mountain V8 world for this seed');
     const result=loadWorldSafe(localStorage,seed);
@@ -2593,6 +2596,12 @@ function start(nonblockStage=null,developmentHost=null){
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
     if(crossingBusy)return;
+    if(world.forgottenDepthsSource){
+      const target=raycast(world,eye(),facing(),6), cell=mode==='mine'?target?.hit:target?.adjacent;
+      if(cell&&world.ownsForgottenDepthsCell(...cell)){
+        message('Forgotten Depths source stone preserved');return;
+      }
+    }
     if(nativeDimension){
       if(mode==='mine')void relicRuntime?.nativeMine();
       if(mode==='place')void relicRuntime?.nativePlant();
@@ -5365,6 +5374,7 @@ function start(nonblockStage=null,developmentHost=null){
         developmentHost?.connectRedwashCommerce?{
           openRedwashCommerce:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess)
         }:{}),
+      ...(world.forgottenDepthsSource?{forgottenDepthsSource:()=>world.forgottenDepthsSource??null}:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},

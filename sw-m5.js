@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-adv-first-descent-rc1';
-const ASSET_RELEASE='20261204-adv-first-descent-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-entrance-rc1';
+const ASSET_RELEASE='20261204-fd-v41-entrance-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -28,6 +28,10 @@ const SOURCE_ASSETS=[
   "./src/mining-trace.mjs",
   "./src/nonblock/staged-habitats.mjs",
   "./src/environment-ground.mjs",
+  "./src/forgotten-depths/foundation.mjs",
+  "./src/forgotten-depths/graph.mjs",
+  "./src/forgotten-depths/geometry.mjs",
+  "./src/forgotten-depths/closed-v41-entrance.mjs",
   "./src/world-ascension/desert-ground.mjs",
   "./src/world-ascension/dry-basin.mjs",
   "./src/world-ascension/sandstone-arch.mjs",
