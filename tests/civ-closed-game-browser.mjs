@@ -436,7 +436,7 @@ try {
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement, destinationSeed }) => {
     const load = path => import(scope + 'src/' + path);
-    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureService } =
+    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureExtension, commitCivFixtureService } =
       await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
@@ -790,14 +790,39 @@ try {
         const evidence = villagePlacementReceiptReference(identity, digest, 'extension', extension);
         const { source, claim } = villagePlacementReceiptRoute(evidence);
         const request = { ...placement, source, attemptId: claim, expectedRevision: original.revision, evidence };
-        window.extension = { recovered, request, history, options, openOwner, originalState: original.state };
+        window.extension = { recovered, request, history, options, openOwner, originalState: original.state,
+          record, retainPlacement: extension === 'town-commerce-hall' };
         return { digest, stageBytes: bytes.length, extension, doors: builds.map(build => build.door), access };
       },
       extensionRecovered() {
         return window.extension.recovered();
       },
       async commitExtension() {
-        const { request, history, options, openOwner, originalState } = window.extension;
+        const { request, history, options, openOwner, originalState, record, retainPlacement } = window.extension;
+        if (retainPlacement) {
+          const reader = await openOwner(() => null);
+          try {
+            window.extension.originalReceipts = await Promise.all(history.map(entry => reader.recover(entry)));
+            if (window.extension.originalReceipts.some(entry => !entry.ok || !entry.replayed))
+              throw Error('Original village receipts have changed');
+          } finally { reader.close(); }
+          const host = { storage: localStorage, indexedDB, hostname: location.hostname };
+          const input = { record, predecessors: history };
+          const result = await commitCivFixtureExtension(host, input);
+          const retry = await commitCivFixtureExtension(host, input);
+          if (!result.ok || result.replayed || !retry.ok || !retry.replayed ||
+              JSON.stringify(result.receipt) !== JSON.stringify(retry.receipt) ||
+              JSON.stringify(result.receipt.request) !== JSON.stringify(request)) throw Error('Extension receipt did not replay exactly');
+          await withVillagePlacementOwner(options, async owner => {
+            const changed = JSON.parse(retry.receipt.outcome);
+            changed.placements.at(-1).turns = (changed.placements.at(-1).turns + 1) % 4;
+            const refused = await owner.finalize(() => ({ ...retry,
+              receipt: { ...retry.receipt, outcome: JSON.stringify(changed) } }));
+            if (refused.state !== 'receipt-unverified' || owner.read().state !== 'staged')
+              throw Error('The changed extension pose was accepted');
+          });
+          return;
+        }
         return withVillagePlacementOwner(options, async owner => {
           const tx = await openOwner((candidate, state) => candidate.evidence === request.evidence &&
             owner.read().state === 'staged' && state === originalState && window.fixture.extensionRecovered()
@@ -821,6 +846,15 @@ try {
               JSON.stringify(receipts.slice(0, history.length)) !== JSON.stringify(originalReceipts) ||
               !after.ok || after.state !== originalState) throw Error('Prior village receipts or aggregate bytes changed after extension');
           return receipts.map(entry => entry.receipt.revision);
+        } finally { tx.close(); }
+      },
+      async extensionPlacementOutcome() {
+        const { request, openOwner } = window.extension;
+        const tx = await openOwner(() => null);
+        try {
+          const result = await tx.recover(request);
+          if (!result.ok || !result.replayed) throw Error('Typed extension receipt is unavailable');
+          return JSON.parse(result.receipt.outcome);
         } finally { tx.close(); }
       },
       async adoptRoster(natural, cohort = false, fiberLure = false, rodRoute = null) {
@@ -1539,9 +1573,16 @@ try {
       assert.equal(restored.id, savedShift.id);
       assert.equal(restored.intent, savedShift.intent);
       assert.deepEqual(restored.actor.position, savedShift.actor.position);
+      const placementOutcome = await setup.evaluate(() => window.fixture.extensionPlacementOutcome());
+      const { stage } = openVillagePlacementStage(townJeweler.record, identity);
+      assert.deepEqual(placementOutcome, {
+        reference: villagePlacementReceiptReference(identity, townJewelerEvidence.replay.stage.sha256, 'extension', 'town-commerce-hall'),
+        placements: stage.plots,
+      });
       jewelerAccess = { ...townServiceResults[0], id: townJewelerEvidence.id, buildings: townJewelerEvidence.buildings,
         southEntrances: entrances.map(({ at }) => at), landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true },
-        citizen: { working, restored, exactSavedShift: true } };
+        citizen: { working, restored, exactSavedShift: true }, placementOutcome,
+        changedExtensionPoseRefused: true, exactExtensionRetry: true };
     }
     async function enterTownService(fixture, evidence, result) {
       const { exterior, exteriorWalk } = evidence.replay.buildings[0];
