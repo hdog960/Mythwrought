@@ -127,6 +127,9 @@ const profileEvidence = temperateCity ? 'civ-' + cityProfile + '-temperate-city-
 const villageEvidence = profileEvidence ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', profileEvidence), 'utf8')) : null;
 const placementReceipt = villageEvidence?.startup?.receipt ?? villageEvidence?.durable?.receipt;
+const alphaOasis = oasisVillage && identity.generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-v43-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const districtEvidence = secondTown?.secondService ? 'civ-v39-second-town-four-buildings-native.json' :
   secondTown?.service ? 'civ-v39-second-town-service-native.json' : 'civ-v39-second-town-paved-native.json';
@@ -136,7 +139,8 @@ if (secondTown) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GE
 const currentTown = temperateTown && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
 const townStages = currentTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-service-stages.json'), 'utf8')) : null;
-assert.equal(sha256, placementReceipt?.recordSha256 ?? secondDistrict?.placementSha256 ?? townStages?.placement.sha256 ?? (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
+assert.equal(sha256, placementReceipt?.recordSha256 ?? alphaOasisEvidence?.stageHashes.placement ??
+  secondDistrict?.placementSha256 ?? townStages?.placement.sha256 ?? (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
   oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
   '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1'));
 const reference = villagePlacementReceiptReference(identity, sha256);
@@ -151,7 +155,8 @@ if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serv
     'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'));
 if (secondTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), secondDistrict.serviceSha256);
 if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
-  '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
+  alphaOasisEvidence?.stageHashes.service ?? '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
+if (alphaOasis) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), alphaOasisEvidence.stageHashes.road);
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? null;
@@ -198,6 +203,12 @@ if (cityResidence) {
   assert.equal(JSON.parse(extensionFixture.record).version, residence.residence.stage.format);
 } else if (extensionFixture) {
   assert.equal(JSON.parse(JSON.parse(extensionFixture.record).raw).plots.length, 6);
+  if (alphaOasis) {
+    const { replay: { stage } } = JSON.parse(await readFile(resolve(root,
+      'docs/developer-checkpoints/evidence/2026-12-04/civ-v43-oasis-six-native.json'), 'utf8'));
+    assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), stage.sha256);
+    assert.equal(JSON.parse(extensionFixture.record).version, stage.format);
+  }
 }
 const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
   sourceVersion: serviceFixture.candidate.plan.sourceVersion, canonicalId: serviceFixture.candidate.plan.canonicalId } :
@@ -1356,7 +1367,8 @@ try {
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
       ...(townResidence ? { generator: identity.generator, classification: 'town', compactWitness: true, roadCount: roadResult.count } : {}),
       ...(additionalExtension ? { previousResidence: firstExtension, bothResidenceEntrancesReopened: true } : {}),
-      ...(oasisVillage ? { nativeWaterCell: [2002, 7, -526], pavingCount: roadResult.count } : {}),
+      ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
+        pavingCount: roadResult.count } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
       ...(commerce ? { commerce } : {}),

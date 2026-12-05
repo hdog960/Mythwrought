@@ -12,11 +12,12 @@ import { surveyVillageOases } from './village-oasis-survey.mjs';
 import { privateRedwashPlacementFor } from '../../src/civilization/redwash-counter.mjs';
 
 const [source, mode, servicePath, extensionPath, ...extra] = process.argv.slice(2);
-const oasis = ['--oasis-replay', '--oasis-stage'].includes(mode);
-const staging = ['--stage', '--oasis-stage'].includes(mode);
+const alphaOasis = mode === '--alpha-oasis-stage';
+const oasis = alphaOasis || ['--oasis-replay', '--oasis-stage'].includes(mode);
+const staging = alphaOasis || ['--stage', '--oasis-stage'].includes(mode);
 assert.ok(source && !extra.length && (staging ? servicePath && extensionPath :
   ['--replay', '--oasis-replay'].includes(mode) ? servicePath && !extensionPath : !mode && !servicePath),
-  'Pass the exact detached Builder checkout and optional --replay or --stage with a Redwash fixture. Use --oasis-replay or --oasis-stage with the seed-42 stages bundle.');
+  'Pass pinned Builder and optional --replay or --stage with a Redwash fixture. Use --oasis-replay or --oasis-stage for legacy seed 42, or --alpha-oasis-stage with the v43 seed-42 bundle.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -30,7 +31,8 @@ const catalog = await openUnifiedBuildingCatalog({ readJson: json });
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const evidence = file => json(new URL('../../docs/civilization/' + file, import.meta.url));
 const oasisStages = oasis ? await json(servicePath) : null;
-const archived = oasis ? await json(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-redwash-native.json', import.meta.url)) : null;
+const archived = oasis ? await json(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/civ-' +
+  (alphaOasis ? 'v43-' : '') + 'oasis-redwash-native.json', import.meta.url)) : null;
 const waterVillage = archived?.candidate;
 const bases = oasis ? { sourceHead: archived.sourceHead, seed: 42, generator: archived.generator, witness: oasisStages.road } :
   await evidence('VILLAGE_COHORT_EVIDENCE.json');
@@ -42,9 +44,13 @@ assert.equal(redwash.sourceHead, sourceHead);
 assert.equal(redwash.site, site.id);
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const snapshot = JSON.stringify(world.save());
-const expectedServiceSha256 = privateRedwashPlacementFor(seed, generator)?.digest;
+const expectedServiceSha256 = alphaOasis ? waterVillage.stageHashes.service : privateRedwashPlacementFor(seed, generator)?.digest;
 assert.ok(expectedServiceSha256);
 if (oasis) assert.equal(sha256(oasisStages.service.record), expectedServiceSha256);
+if (alphaOasis) {
+  assert.equal(sha256(oasisStages.placement), waterVillage.stageHashes.placement);
+  assert.equal(sha256(JSON.stringify(oasisStages.road)), waterVillage.stageHashes.road);
+}
 
 async function inspect(id, version) {
   const { blueprint, fixture } = await catalog.inspectPlacementSource(id, version);
@@ -156,7 +162,7 @@ if (mode) {
   let fixture;
   replay = replayVillageExtension({ sourceFixture: serviceFixture, expectedSourceSha256: expectedServiceSha256, seed, site, additions, planBuildingPlacement, waterAccess,
     buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation,
-    captureStage: extensionPath ? result => { fixture = result; } : undefined });
+    captureStage: extensionPath ? result => { fixture = result; } : undefined, measureStage: alphaOasis });
   if (extensionPath) await writeFile(extensionPath, JSON.stringify(fixture) + '\n', { flag: 'wx' });
 }
 console.log(JSON.stringify({ sourceHead, seed, generator, site: site.id, centers, placements,

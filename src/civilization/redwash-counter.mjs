@@ -1,3 +1,4 @@
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
@@ -20,7 +21,12 @@ const oasisRedwashPlacement = Object.freeze({
   digest: '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2',
   point: Object.freeze([2047, 15, -387]),
 });
-const placements = [privateRedwashPlacement, oasisRedwashPlacement];
+const alphaOasisRedwashPlacement = Object.freeze({
+  ...oasisRedwashPlacement,
+  scope: Object.freeze({ ...oasisRedwashPlacement.scope, generator: WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR }),
+  digest: '115d38bbe74337b3399164d5cc378e9dcfc85a70d5b972d59fe723c0a6b735c5',
+});
+const placements = [privateRedwashPlacement, oasisRedwashPlacement, alphaOasisRedwashPlacement];
 
 export function privateRedwashPlacementFor(seed, generator) {
   return placements.find(({ scope }) => scope.seed === seed && scope.generator === generator);

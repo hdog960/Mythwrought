@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
-import { WORLD_ASCENSION_PEAKS_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { privateRedwashPlacement } from '../../src/civilization/redwash-counter.mjs';
@@ -14,11 +14,15 @@ import { findVillageConnection } from '../../src/civilization/village-connection
 import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey.mjs';
 import { replaySavedVillageFishingShore, replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
-const [builder, extensionPath, mode, stageFlag, ...extra] = process.argv.slice(2);
+const [builder, ...options] = process.argv.slice(2);
+const alphaProfile = options[0] === '--alpha-profile';
+const [extensionPath, mode, stageFlag, ...extra] = alphaProfile ? [null, ...options.slice(1)] : options;
 const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
-assert.ok(builder && extensionPath && [undefined, '--cohort', '--cohort-service', '--fishing-source', '--same-world-shore'].includes(mode) &&
-  !extra.length && (!stageFlag || mode === '--cohort-service' && stagePath),
-  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort, --cohort-service, --fishing-source or --same-world-shore');
+assert.ok(builder && !extra.length && (alphaProfile ? mode === '--cohort-service' && stagePath :
+  extensionPath && [undefined, '--cohort', '--cohort-service', '--fishing-source', '--same-world-shore'].includes(mode) &&
+  (!stageFlag || mode === '--cohort-service' && stagePath)),
+  'Pass pinned Builder followed by the original six-building fixture and optional mode, or --alpha-profile --cohort-service --stage=PATH');
+const generator = alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
 const canonicalId = 'r1:house:desert:small:015', sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
@@ -27,11 +31,14 @@ const json = async path => JSON.parse(await readFile(path, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
 assert.equal(git('status', '--porcelain'), '');
-const original = await json(extensionPath);
-assert.equal(hash(original.record), extensionSha256);
-const redwash = surveySavedVillageOases(original, privateRedwashPlacement.point);
-assert.equal(redwash.oases.length, 0);
-assert.ok(redwash.trials.some(trial => trial.state === 'source-refused'));
+const original = alphaProfile ? null : await json(extensionPath);
+let redwash;
+if (original) {
+  assert.equal(hash(original.record), extensionSha256);
+  redwash = surveySavedVillageOases(original, privateRedwashPlacement.point);
+  assert.equal(redwash.oases.length, 0);
+  assert.ok(redwash.trials.some(trial => trial.state === 'source-refused'));
+}
 
 if (mode === '--same-world-shore') {
   const route = [[2596, 8, 509], [2596, 8, 508], [2596, 8, 507], [2596, 8, 506]];
@@ -160,14 +167,16 @@ if (mode === '--cohort' || mode === '--cohort-service') {
     assert.ok(stages.placement && stages.road && stages.service);
   }
   result = { secondPlot: { canonicalId: secondId, sourceVersion: secondVersion, origin: otherPlan.origin,
-    approach: otherApproach, foundationCells: otherPlan.foundationCells }, road, replay };
+    approach: otherApproach, foundationCells: otherPlan.foundationCells }, road, replay,
+    ...(alphaProfile ? { stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
+      service: hash(stages.service.record) } } : {}) };
 } else {
   result = { replay: await replayVillageOasis({ world, ...firstPlot, doorCrossing: hearthsDoorCrossing, route: walk.route, oasis,
     fishingSource: mode === '--fishing-source' }) };
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, originalWorld);
 console.log(JSON.stringify({ sourceHead, generator, canonicalId, sourceVersion,
-  sixBuildingVillage: { site: privateRedwashPlacement.scope.site, point: privateRedwashPlacement.point,
-    extensionSha256, searchDistance: redwash.searchDistance, trials: redwash.trials, naturalOases: 0, saveBytesPreserved: true },
+  ...(redwash ? { sixBuildingVillage: { site: privateRedwashPlacement.scope.site, point: privateRedwashPlacement.point,
+    extensionSha256, searchDistance: redwash.searchDistance, trials: redwash.trials, naturalOases: 0, saveBytesPreserved: true } } : {}),
   candidate: { site, plot: plan.origin, foundationCells: plan.foundationCells, approach, searchDistance, trials, oasis: oasis.center,
     retainedWater: oasis.water.length, route: walk.route, ...result }, productionAdmitted: false }, null, 2));
