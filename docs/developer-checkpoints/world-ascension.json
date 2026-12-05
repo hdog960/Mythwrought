@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c68b815edabdf9b97f1bf98d53c199a8ab76202b",
+  "head": "a83fae46b4629c904662980b4cf85d95cc0729fb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV service placement, strict persistence",
+  "phase": "CIV connected surface streets and service approaches",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v268 writes authenticated native service outcomes through the settlement save-slot lock and canonical UNI transaction owner. Seed-42 browser refused a different stage, a missing road receipt, and a changed pose. Repeated commit recovered the same receipt and cold startup cleaned its journal. Original settlement, road, merchant touch trade and map marker reopened. Foundry's complete v267 static scan covered 780 runtime files and reported 14 advisory import-cycle paths in existing generation modules.",
-  "blocker": "The pinned Redwash Builder contract allows only its reviewed rotation. Production qualification and physical iPhone acceptance remain open. The current Home Screen build is 20261129-veilreach-corrective-v2.",
-  "remaining": "Production catalog receipts, ordinary settlement generation and wider biome coverage, production economy policy, outstanding UNI and World Ascension integration, Floating Fix physical iPhone signoff, Veilreach activation, and creator release authorization. CIV remains at 4% formally closed, 1/18 phases and 0/16 gates, with all 3030 source geometries preserved and zero production admissions.",
-  "next": "Explore bounded alternate mountain town and city locations inside the same regions under unchanged terrain rules, then use an original Builder placement on any viable site. Continue independent Alpha scopes if no natural site qualifies.",
+  "done": "Private v269 stages a whole connected town road under the existing native save owner. Seed 42 now has the residential street and both Redwash branches in one 89-cobble road, with 65 duplicate route cells merged and a detached route refused. Native movement reached all 19, 72 and 69 positions both ways. Chromium recovered an interrupted road save, all three strict receipts, the 89 cobbles and four original supports. The Redwash touch trade and exact map marker cold reopened.",
+  "blocker": "Zero catalog production admissions and no physical iPhone acceptance. Production still serves 20261129-veilreach-corrective-v2. The mountain city first-center scan remains a negative result.",
+  "remaining": "Formal CIV remains at 4%, 1/18 phases and 0/16 gates. All 3030 original geometries are preserved. Production catalog receipts, ordinary settlement generation and broader biome coverage, city walls, production economy, outstanding UNI and World Ascension gates, physical iPhone Floating Fix acceptance, Veilreach activation and creator release approval remain.",
+  "next": "Reproduce seed -2026 mountain town 0:10 at the qualifying alternate center 264,10,7944. A local probe found connected native plots for original Hearth 016 and 013 at 248,11,7928 and 237,11,7967, with a 50-position route. Reuse the original settlement limits, source contracts, supported approaches and owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact v268 Chromium closed service writer retry, refusal and cold trade replay",
-    "17 app-update and atomic cache tests",
-    "761 source-verified cache entries",
-    "Foundry v1.0.0 complete v267 runtime debug scan"
+    "Native v45 seed-42 connected road and Redwash replay",
+    "Chromium v269 interrupted road and closed touch trade with exact cold road network",
+    "6 targeted path and roster unit tests plus 17 update and cache tests",
+    "761 source-verified shell entries"
   ],
   "files": [
-    "src/civilization/service-placement.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v268-service-receipt-writer-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v267-foundry-runtime-diagnostic.json"
+    "src/civilization/village-road.mjs",
+    "src/civilization/road-placement.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed42-town-road-network-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v269-connected-town-roads-browser.json"
   ],
   "recovery": [
-    "Canonical draft PR 564 and branch dev/business/mythwrought-alpha-civilization-20261203",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
-    "Recreate the seed-42 stage using tools/civilization/audit-supported-town-layout.mjs PINNED_BUILDER --provision-house --stage=PATH",
-    "Replay tests/civ-closed-game-browser.mjs --desert-town=PATH --supported-residences --service-placement-outcome --redwash-citizen --redwash-map",
-    "Production main remains 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+    "Draft PR 564 on dev/business/mythwrought-alpha-civilization-20261203",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Run tools/civilization/audit-supported-town-layout.mjs PINNED_BUILDER --provision-house --road-network --stage=PATH",
+    "Run tests/civ-closed-game-browser.mjs --desert-town=PATH --supported-residences --service-placement-outcome --redwash-citizen --redwash-map",
+    "The production main pin remains 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
   ]
 }
