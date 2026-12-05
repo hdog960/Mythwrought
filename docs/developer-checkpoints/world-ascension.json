@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a0893e8658d4d8704fc9df4596375236359537d6",
+  "head": "f023b5dd577a4e5c25d265993609165d8cf0fbb1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV faster exact Pack 2 material resolution",
+  "phase": "CIV reusable native city terrain screening and ordered resume",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Node sampling during the ongoing temperate city survey identified repeated authored timber mesh generation in exact Builder material validation. Candidate v324 reuses triangle counts only for the ten validated original timber configurations. Each request still validates all state and physical geometry. All 18 Builder descriptors and the individual timber rotations matched the baseline. A 4096-lookup comparison measured about 698 ms before and 14 ms after with an identical 512020-triangle count.",
-  "blocker": "The material optimization is a candidate build improvement. The targeted resolver timings measure material lookups and do not establish whole-game or target-device performance.",
-  "remaining": "Continue the running temperate city survey and confirm its native layout, connected streets and exact persistent owners. Production admissions, physical iPhone acceptance and creator release approval remain open.",
-  "next": "Finish the signed seed -88 temperate city native survey, verify its class-size roster and both-way original streets, and preserve a compact ordered exact replay.",
+  "done": "Screened the ten archived temperate cities against natural v45 terrain. Signed seed -88 region [3,1] led with 192 low-relief neighborhoods out of 289 sampled, and the first comprehensive native plot pass accepted 17 original builders' entrances. The durable archive preserves all 17 original coordinates and the initial refusals. A compatibility entry point preserves the original desert workflow. In v324 the ordered desert replay reproduced the exact road and placement records and full native snapshot. The shared auditor now supports resuming an ordered city prefix while searching an expanded exact source roster.",
+  "blocker": "The first temperate survey stopped at 17 plots, three below the original minimum, so it produced no final city stage. The wider original roster and preserved positions are available for the resumed survey.",
+  "remaining": "Finish the expanded temperate survey from the 17 verified plots. Prove at least 20 buildings through native save and both-way city streets before starting the stock browser witness. Continue normal-world generation, creator and mobile gates.",
+  "next": "Finish the widened seeded temperate layout and qualify the first 20 or more sources through the existing physical save and road owners. If remaining exact source doors refuse, preserve the original plots and survey a different eligible layout.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "15 Pack 2 and five-pack Builder tests, 18 descriptors, all ten timber rotations and warmed invalid requests",
-    "4096 before and after resolver lookups with identical outputs",
-    "16 app-update and offline atomic-cache tests",
-    "769 source-verified offline cache assets",
-    "The Foundry strict static diagnostic found no findings in the Pack 2 resolver",
-    "git diff --check"
+    "Ten authentic temperate site screens reproduced the same terrain ranking",
+    "First bounded temperate probe verified 17 exact source plot entrances",
+    "Ordered prefix reprobe verified all 17 original positions",
+    "v324 exact desert placement and road stage comparison against v323",
+    "Static syntax and git diff --check"
   ],
   "files": [
-    "src/builder-assets/pack2.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v324-pack2-builder-material-cache.json",
-    "docs/civilization/CONTINUATION.md",
-    "nonblock-stage-assets.json",
-    "index.html"
+    "tools/civilization/audit-natural-city.mjs",
+    "tools/civilization/audit-natural-desert-city.mjs",
+    "tools/civilization/scout-city-districts.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v324-temperate-city-district-screen.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v324-temperate-city-first-poses.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v324-temperate-city-first-survey.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Candidate release 20261204-city-material-resolution-rc1",
-    "Run node --test tests/pack2-builder-assets.test.mjs tests/manual-five-pack-builder.test.mjs",
-    "Run node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs and node scripts/ci/build-stage-cache-manifest.mjs --check"
+    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "node tools/civilization/scout-city-districts.mjs docs/developer-checkpoints/evidence/2026-12-04/civ-v45-site-distribution.json temperate",
+    "node tools/civilization/audit-natural-city.mjs PINNED_BUILDER -88,3,1 --biome=temperate --expanded --resume-poses=docs/developer-checkpoints/evidence/2026-12-04/v324-temperate-city-first-poses.json --stage=OUTPUT"
   ]
 }
