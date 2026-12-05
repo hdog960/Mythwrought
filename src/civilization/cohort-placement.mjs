@@ -17,7 +17,7 @@ export function prepareHearthCityCohort(options) {
   return prepareHearthCohort(options, 30, prepareHearthCityPlacement);
 }
 
-function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement }, limit, preparePlot) {
+function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, supportApproach = false }, limit, preparePlot) {
   const world = getWorld();
   const { generator } = world.base?.generationProfile ?? {};
   const scope = Object.freeze({ site: site.id, seed: world.seed, generator });
@@ -29,7 +29,7 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement }, l
   const reserves = plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const checks = plots.map(({ contract, candidate }, index) => preparePlot(
     getWorld, site, contract, planBuildingPlacement, candidate,
-    { isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)) }
+    { supportApproach, isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)) }
   ));
   const refused = checks.find(check => !check.ok);
   if (refused) return { ok: false, state: refused.reason };

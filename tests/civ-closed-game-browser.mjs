@@ -84,7 +84,8 @@ if (supportedResidences)
   naturalTownEvidenceName = 'civ-v45-seed42-supported-' + (naturalTown.service ? 'provision' : 'residences') + '-native.json';
 if (networkRoadRecord) naturalTownEvidenceName = 'civ-v45-seed42-town-road-network-native.json';
 if (mountainTownArg) naturalTownEvidenceName = 'civ-v45-mountain-foothill-town-native.json';
-if (temperateJewelerArg) naturalTownEvidenceName = 'civ-v45-temperate-jeweler-town-native.json';
+if (temperateJewelerArg) naturalTownEvidenceName = networkRoadRecord ?
+  'civ-v45-temperate-jeweler-town-network-native.json' : 'civ-v45-temperate-jeweler-town-native.json';
 const naturalTownEvidence = naturalTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', naturalTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
@@ -1959,7 +1960,8 @@ try {
       ...(temperateVillage ? { generator: identity.generator, classification: 'village', districtHouseDoors,
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
       ...(relocatedJeweler ? { generator: identity.generator, classification: 'town', temperateEntrances: townEntrances,
-        supports, jewelerEntrances: entrances, roadCount: roadResult.count, jeweler: relocatedJeweler } : {}),
+        supports, jewelerEntrances: entrances, roadCount: roadResult.count, jeweler: relocatedJeweler,
+        ...(networkRoad ? { exactColdRoadNetwork: true, roadSha256: roadResult.digest } : {}) } : {}),
       ...(naturalTown && !temperateJewelerArg ? { generator: identity.generator, classification: 'town', desertEntrances: townEntrances,
         ...(supports ? { supports, provisionEntrances: entrances } : { marketEntrances: entrances }),
         roadCount: roadResult.count, ...(networkRoad ? { exactColdRoadNetwork: true, roadSha256: roadResult.digest } : {}),

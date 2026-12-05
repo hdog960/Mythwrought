@@ -21,7 +21,7 @@ const provisionHouse = flags.includes('--provision-house');
 const roadNetwork = flags.includes('--road-network');
 const mountainFoothill = flags.includes('--mountain-foothill');
 const temperateJeweler = flags.includes('--temperate-jeweler');
-assert.ok(builder && (!stageFlag || stagePath) && (!roadNetwork || provisionHouse) && new Set(flags).size === flags.length &&
+assert.ok(builder && (!stageFlag || stagePath) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
   [mountainFoothill, provisionHouse, temperateJeweler].filter(Boolean).length <= 1 &&
   flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill', '--temperate-jeweler'].includes(flag)),
   'Pass the pinned Builder checkout and choose at most one of --mountain-foothill, --provision-house or --temperate-jeweler.');
@@ -36,12 +36,13 @@ const pins = mountainFoothill ? [
 ] : temperateJeweler ? [
   ['r1:house:temperate:medium:015', 'a016cb6a9f1da45d9a0cd4880896dffbd9c9f4c9f8fc27908bf5d9d2662682eb'],
   ['r1:house:temperate:small:016', 'f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7'],
+  ...(roadNetwork ? [['r1:house:temperate:small:009', 'e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d']] : []),
 ] : [
   ['r1:house:desert:medium:011', '912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4'],
   ['r1:house:desert:small:015', '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78'],
 ];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const sources = await Promise.all(pins.map(async ([id, version]) => {
+async function openResidence([id, version]) {
   const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
   assert.equal(hash(JSON.stringify(blueprint)), version);
   assert.equal(fixture.qualification, 'provisional');
@@ -51,7 +52,11 @@ const sources = await Promise.all(pins.map(async ([id, version]) => {
   assert.equal(JSON.parse(native).rows.find(row => row.canonicalId === id).replay.snapshotSha256,
     fixture.testedSite.snapshotSha256);
   return { blueprint, contract: createPlacementContract(fixture.placement) };
-}));
+}
+const sources = [];
+for (let index = 0; index < pins.length; index += 2) {
+  sources.push(...await Promise.all(pins.slice(index, index + 2).map(openResidence)));
+}
 
 const seed = mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
@@ -76,7 +81,8 @@ const plots = layout.plots.map((candidate, index) => {
 });
 
 const stages = {};
-const route = layout.links[0].route;
+const residenceRoutes = layout.links.map(({ route }) => route);
+const [route] = residenceRoutes;
 const reserved = (x, z) => reservations.some(check => check(x, z));
 let service, centers;
 if (provisionHouse || temperateJeweler) {
@@ -85,18 +91,20 @@ if (provisionHouse || temperateJeweler) {
     : ['r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'];
   const source = await openTownService({ builder, inherited, createPlacementContract }, ...pin);
   centers = townServiceCenters(site, route);
-  const roadCells = new Set(route.map(([x, , z]) => x + ',' + z));
+  const roadCells = new Set(residenceRoutes.flat().map(([x, , z]) => x + ',' + z));
   service = connectTownService({ terrain: world, site, source, road: route, centers, radius: temperateJeweler ? 20 : 16, stride: 2,
     isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z), planBuildingPlacement,
     reserveApproaches: true, ...(provisionHouse ? { acceptApproaches: hasDescendingApproaches } : {}) });
   assert.ok(service.candidate, JSON.stringify(service.refusals));
 }
+const supportedCohort = temperateJeweler && roadNetwork ? { planBuildingPlacement,
+  plots: layout.plots.map((candidate, i) => ({ candidate, contract: sources[i].contract })) } : undefined;
 const replay = await replayVillageRoad({ world, plots, site, route, reserved, prepareRoad: prepareTownRoad,
-  doorCrossing: hearthsDoorCrossing, service, capture: records => Object.assign(stages, records) });
+  doorCrossing: hearthsDoorCrossing, service, supportedCohort, capture: records => Object.assign(stages, records) });
 const serviceReserved = roadNetwork ? hearthPlotReservation(service.candidate) : null;
 let network;
 if (roadNetwork) {
-  const routes = [route, ...service.connections.map(link => link.route)];
+  const routes = [...residenceRoutes, ...service.connections.map(link => link.route)];
   network = await replayTownRoadNetwork({ sourceRecord: stages.placement, site,
     plots: plots.map(plot => plot.plan), routes, service,
     reserved: (x, z) => reserved(x, z) || serviceReserved(x, z),

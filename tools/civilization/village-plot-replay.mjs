@@ -389,16 +389,21 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, extendService, capture,
+export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, extendService, capture, supportedCohort,
   prepareRoad = prepareVillageRoad }) {
   const prepared = await stageVillagePlots(world, plots);
   const { staged, storage } = prepared;
   const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
   const plans = plots.map(plot => plot.plan);
-  if (capture) {
+  let cohortPlacement;
+  if (capture || supportedCohort) {
     reopenVillage(world, prepared);
-    capture({ placement: encodeVillagePlacementStage({ ...scope, plans, before: prepared.before,
-      staged: readVillagePlacementSave(storage, world.seed) }), road: {
+    const expected = readVillagePlacementSave(storage, world.seed);
+    const record = encodeVillagePlacementStage({ ...scope, plans, before: prepared.before, staged: expected });
+    if (supportedCohort) cohortPlacement = await verifySupportedTownCohort({
+      world, site, prepared, expected, scope, record, ...supportedCohort,
+    });
+    capture?.({ placement: record, road: {
       site, connection: { route }, buildings: plots.map(({ plan, approach, approachFill }) => ({
         plan, approaches: [approach], ...(approachFill?.length ? { approachFill } : {}),
       })),
@@ -462,6 +467,7 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     }
   }
   return { ...snapshot, paving: 'limestone-cobbled-walk',
+    ...(cohortPlacement ? { cohortPlacement } : {}),
     roadCells: cells.length, roadSha256: sha256(cells), roadEnds,
     ...(houses ? { houses } : {}), ...(oasisWalk ? { waterAccess: oasisWalk } : {}),
     ...(serviceReplay ? { service: serviceReplay.report } : {}),
@@ -957,10 +963,26 @@ function startVillagePlacementFixture(raw, scope, prepared) {
     verifyWriteAuthority: who => who.seed === scope.seed && who.isolated } };
 }
 
+async function verifySupportedTownCohort({ world, site, prepared, expected, scope, record, plots, planBuildingPlacement }) {
+  const { seed } = scope;
+  const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, prepared);
+  const params = { getWorld: () => world, site, plots, planBuildingPlacement };
+  assert.equal(prepareHearthTownCohort(params).ok, false);
+  const cohort = prepareHearthTownCohort({ ...params, supportApproach: true });
+  assert.equal(cohort.ok, true);
+  const placed = await cohort.place({ ...options, record, writeNative(writes) {
+    const result = saveNativeVillage(writes, seed, prepared.positioned);
+    assert.equal(result.ok, true, result.reason);
+  } });
+  assert.equal(placed.state, 'staged');
+  assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+  return { plots: plots.length, identicalOwnerBytes: true, missingSupportPreflightRefused: true };
+}
+
 function saveNativeVillage(writes, seed, positioned) {
   const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(world, writes);
-  for (const { overlay, plan, at } of positioned) placeHouse(world, layers, overlay, plan, at);
+  for (const { overlay, plan, at, approachFill } of positioned) placeHouse(world, layers, overlay, plan, at, approachFill);
   return saveM2World(writes, world);
 }
 
