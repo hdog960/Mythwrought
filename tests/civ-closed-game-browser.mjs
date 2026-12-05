@@ -302,6 +302,9 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
+const saffroncupPublican = process.argv.includes('--saffroncup-publican');
+assert.ok(!saffroncupPublican || surveyedNaturalDesertCity && placementIdentities,
+  'The Saffroncup publican requires a typed desert city placement.');
 assert.ok(!surveyedProtectedOasis || placementIdentities, 'The protected oasis requires typed placement identities.');
 assert.ok(!signedSnowOwnerEdits || westernSnowStreets && !signedSnowStable && placementIdentities,
   'Signed Snow owner edits require the full typed western district.');
@@ -3586,11 +3589,12 @@ try {
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
     let northernWard, workplace, workplaceReceipt;
-    if (signedSnowLibrarian || signedSnowInnkeeper) {
-      const readWorkday = signedSnowLibrarian ?
+    if (signedSnowLibrarian || signedSnowInnkeeper || saffroncupPublican) {
+      const readWorkday = saffroncupPublican ? (await import('../src/civilization/saffroncup-publican.mjs')).readSaffroncupWorkday :
+        signedSnowLibrarian ?
         (await import('../src/civilization/snow-library-librarian.mjs')).readSnowLibraryWorkday :
         (await import('../src/civilization/meltglass-innkeeper.mjs')).readMeltglassWorkday;
-      workplaceReceipt = signedSnowReceipts.find(receipt => readWorkday(receipt));
+      workplaceReceipt = saffroncupPublican ? primaryReceipt : signedSnowReceipts.find(receipt => readWorkday(receipt));
       workplace = readWorkday(workplaceReceipt);
       assert.ok(workplace);
       assert.equal(readWorkday({ ...workplaceReceipt, claim: 'foreign:snow-workplace' }), null);
@@ -3640,7 +3644,7 @@ try {
       return fixture?.asset === 'pack4:064' && fixture.supports.some(at => at.every((value, axis) => value === backing[axis])) &&
         game.block(...backing) === wood;
     }, { ...evidence.fixtures, wood: BLOCK.WOOD }));
-    const step = focusedSnowBuilding ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
+    const step = focusedSnowBuilding || saffroncupPublican ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
       stockCityWalkTimeout);
     const streetChecks = signedSnowOwnerEdits ? [] : focalSnowStreets.length ? focalSnowStreets :
       focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
@@ -3679,8 +3683,8 @@ try {
         game.aimAtStagedPoint(destination[0], destination[1] + 1, destination[2]);
       }, { view: course.at(-4).map(Math.floor), destination: course.at(-1) });
       await viewWorkplace(active);
-      const probe = signedSnowLibrarian ? 'snowLibraryLibrarian' : 'meltglassInnkeeper';
-      const intent = signedSnowLibrarian ? 'tend-reading-hall' : 'staff-reception';
+      const probe = saffroncupPublican ? 'saffroncupPublican' : signedSnowLibrarian ? 'snowLibraryLibrarian' : 'meltglassInnkeeper';
+      const intent = saffroncupPublican ? 'serve-in-taproom' : signedSnowLibrarian ? 'tend-reading-hall' : 'staff-reception';
       const serving = await active.waitForFunction(({ intent, probe }) => {
         const game = window.__mythwroughtTest;
         const citizen = game[probe]?.();
@@ -3743,6 +3747,7 @@ try {
           { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId }),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
         schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
+      ...(saffroncupPublican ? { publican: workplaceProof, discoveredInstitutions: discovered } : {}),
       ...(ownerEdits ? { stockPlayerEdits: { table: ownerEdits.table, cobble: ownerEdits.cobble,
         remainingCobble: ownerEdits.remainingCobble.length, nativeSaveSha256: expectedSave } } : {}),
       ...(signedSnowProposals.length ? { originalPlacements: signedSnowPlots.length - signedSnowProposals.length,

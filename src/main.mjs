@@ -630,6 +630,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
   const snowLibraryLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:snow-library:'));
   const meltglassInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:meltglass:'));
+  const saffroncupPublican=civCitizens.find(citizen=>citizen.id.startsWith('citizen:saffroncup:'));
   const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
   const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
   let avalancheHealth=null,mountAvalancheHealth=null;
@@ -5974,6 +5975,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         {snowLibraryLibrarian:()=>mobSession?.citizenStatus?.(snowLibraryLibrarian.id)??null}:{}),
       ...(civGameFixture&&meltglassInnkeeper?
         {meltglassInnkeeper:()=>mobSession?.citizenStatus?.(meltglassInnkeeper.id)??null}:{}),
+      ...(civGameFixture&&saffroncupPublican?
+        {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
       ...(civGameFixture&&avalancheHospitalHealer?
         {avalancheHospitalHealer:()=>mobSession?.citizenStatus?.(avalancheHospitalHealer.id)??null}:{}),
       ...(civGameFixture&&sunshaleAttendant?

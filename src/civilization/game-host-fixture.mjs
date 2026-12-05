@@ -261,6 +261,16 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (librarian) citizens.push(librarian);
         }
       }
+      if (slot === 42 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && primaryPlacement && saves.isCurrent()) {
+        const { readSaffroncupWorkday, openSaffroncupPublican } = await import('./saffroncup-publican.mjs');
+        const workday = readSaffroncupWorkday(primaryPlacement);
+        if (workday && saves.isCurrent()) {
+          observedInstitutions.push(workday.landmark);
+          const publican = await openSaffroncupPublican({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, workday).catch(() => null);
+          if (publican) citizens.push(publican);
+        }
+      }
       if ((slot === -743 || slot === 19777) && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && saves.isCurrent()) {
         const { readAvalancheHospitalWorkday, openAvalancheHospitalHealer,
           readAvalancheTreatment } = await import('./avalanche-hospital.mjs');
