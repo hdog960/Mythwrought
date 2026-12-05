@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f0ad04ef045d0d38f1714cc38e4990566a851bcf",
+  "head": "ded1b90e09a5313bfb0ceef7e9c22b56a1151142",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV paved Rimeglass and Avalanche hospital streets",
+  "phase": "CIV Avalanche Field Hospital canonical treatment and offline dependency repair",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The existing city-road owner adds 11 hospital and 105 manor cobbles while preserving the natural step below the hospital's final rise. The native controller traversed all four district links both ways and preserved all five placement identities and construction sidecars. Chromium recovered the last interrupted extension, walked both new street surfaces and both original south doors, and restored the exact district and all eight receipts through the stock Save and cold reopen. Candidate remains v329.",
-  "blocker": "Snowreach and Icereach rejected all 3,744 corridor poses on surface, protected footprint or foundation depth. The follow-up west-side 224 by 288 screen found zero complete dry rectangles for either compact large residence. Avoid repeating these two terrain windows. The closed civic fixture has a distinct save authority from the private relic game.",
-  "remaining": "Complete the city roster, hospital health interaction, production building admission, other mandatory Alpha gates, Home Screen deployment and physical iPhone verification.",
-  "next": "Advance the canonical civic health boundary and the hospital interaction, or use an unsearched signed terrain band or independently qualified native snow site for additional city buildings. Preserve the authored source and production gate.",
+  "done": "Candidate v330 adds the grounded field-healer interaction. The original live Goblin hit reduced 100 health to 93 and the stock treatment button restored seven points at verified ward [2811,13,3445]. The exact receipt at revision 10 kept the damage cooldown. Stock Save and cold Chromium startup preserved the full civic aggregate, hospital workday, marker and district. The civic and Aetherwilds hosts share the existing guarded lifecycle, and the civic fixture commits to its current aggregate. Foundry caught a missing historical Hearth import, which v330 now pins alongside both new health modules. The audited 753 modules have zero missing relative imports.",
+  "blocker": "Provisional snow geometry and broader production catalog admissions remain outstanding. Two compact residence terrain windows rejected all candidate placements. The public Home Screen still opens the current production release.",
+  "remaining": "Qualify the snow city building roster and other mandatory Alpha gates, integrate civic institutions through production world ownership, qualify the physical iPhone and promote the final update to the Home Screen URL.",
+  "next": "Continue exact original snow-city plots using the signed 19777 terrain shortlist. Keep the broader production and physical device gates explicit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native four connected routes in both directions after both paving owners",
-    "Chromium two stock doors, two cobble steps, last native journal recovery and all eight exact receipt retries",
-    "git diff --check"
+    "Chromium exact signed hospital stock entry, live Goblin hit, stock aid, cold health aggregate and unchanged placement receipts",
+    "Five focused combat and treatment tests",
+    "16 focused update and atomic cache tests",
+    "774 pinned offline assets and 2,102 relative imports verified",
+    "Foundry strict hospital treatment module scan and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-snow-district-streets.mjs",
-    "tests/civ-closed-game-browser.mjs",
+    "src/civilization/avalanche-hospital-health.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/age-of-integration/world-health-owner.mjs",
+    "src/age-of-integration/player-health-lifecycle.mjs",
+    "src/main.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v329-snow-district-streets-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v329-snow-district-streets-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v330-avalanche-hospital-treatment-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v330-foundry-offline-imports.json"
   ],
   "recovery": [
-    "Rebuild the signed Rimeglass manor at checkpoint 532",
-    "Run audit-snow-district-streets.mjs RIMEGLASS_STAGE WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=PATH",
-    "Append --snow-district-streets=PATH to the Rimeglass browser fixture"
+    "Rebuild the original hospital placement chain from checkpoints 528–531",
+    "Append --avalanche-treatment to the hospital browser fixture",
+    "Candidate 20261204-avalanche-hospital-treatment-rc1 with 774 pinned assets"
   ]
 }
