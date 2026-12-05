@@ -11,12 +11,16 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../.
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { connectTownService, openTownService } from './town-service-survey.mjs';
 import { replayVillageRoad } from './village-plot-replay.mjs';
 
-const [builder, stageFlag, ...extra] = process.argv.slice(2);
+const [builder, ...flags] = process.argv.slice(2);
+const market = flags.includes('--market');
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
-assert.ok(builder && !extra.length && (!stageFlag || stageFlag.startsWith('--stage=') && stagePath),
-  'Pass the pinned Builder checkout and optionally --stage=PATH.');
+assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length &&
+  flags.every(flag => flag === stageFlag || flag === '--market'),
+  'Pass the pinned Builder checkout and optionally --market and --stage=PATH.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
@@ -74,14 +78,28 @@ const avoidsExcessiveStep = (x, z) => {
 };
 const paved = findVillageConnection(world, site, start, end, avoidsExcessiveStep);
 assert.ok(paved?.forward.ok && paved.reverse.ok, 'The alternate connection must retain both natural approaches.');
+let service;
+if (market) {
+  const source = await openTownService({ builder, inherited, createPlacementContract },
+    'r2:market-square:desert:medium:04', '24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38');
+  const roadCells = new Set(paved.route.map(([x, , z]) => x + ',' + z));
+  service = connectTownService({
+    terrain: world, site, source, road: paved.route, centers: [[2690, 12, 3413]], radius: 4,
+    isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z),
+    planBuildingPlacement, reserveApproaches: true,
+  });
+  assert.deepEqual(service.candidate?.plan.origin, [2671, 12, 3396]);
+  assert.equal(service.candidate.plan.turns, 2);
+}
 const stages = {};
 const replay = await replayVillageRoad({ world, site, plots, route: paved.route, reserved, prepareRoad: prepareTownRoad,
-  doorCrossing: hearthsDoorCrossing, capture: records => Object.assign(stages, records) });
+  doorCrossing: hearthsDoorCrossing, service, capture: records => Object.assign(stages, records) });
 assert.deepEqual(world.save(), original);
 if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({
   builderHead, generator, seed, site: site.id, sources,
   refusedNaturalLink: { positions: natural.route.length, first: natural.route.slice(0, 2), last: natural.route.slice(-2) },
-  stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)) },
+  stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
+    ...(market ? { service: hash(stages.service.record) } : {}) },
   replay, productionAdmitted: false,
 }, null, 2));

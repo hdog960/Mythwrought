@@ -56,7 +56,8 @@ const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice('--desert-town='.length), 'utf8')) : null;
 const desertTownEvidence = desertTown ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-native.json'), 'utf8')) : null;
+  'docs/developer-checkpoints/evidence/2026-12-04', desertTown.service ?
+    'civ-v45-seed19-desert-town-market-native.json' : 'civ-v45-seed19-desert-town-native.json'), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
 const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-village='.length), 'utf8')) : null;
 const temperateVillageArg = process.argv.find(arg => arg.startsWith('--temperate-village='));
@@ -175,7 +176,8 @@ const roadWitness = cityRoadEvidence?.witness ?? stagedSettlement?.road ??
 const serviceFixture = stagedSettlement?.service ??
   (serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null);
 if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
-  temperateVillageEvidence?.road.service?.sourceVersion ?? secondDistrict?.replay.service.sourceVersion ??
+  desertTownEvidence?.replay.service?.sourceVersion ?? temperateVillageEvidence?.road.service?.sourceVersion ??
+  secondDistrict?.replay.service.sourceVersion ??
   (temperateTown ? '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b' :
     'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'));
 if (secondTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), secondDistrict.serviceSha256);
@@ -185,6 +187,7 @@ if (alphaOasis) assert.equal(createHash('sha256').update(JSON.stringify(roadWitn
 if (alphaTown) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), townStages.road.sha256);
 if (temperateVillage) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), temperateVillageEvidence.stageHashes.road);
 if (desertTown) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), desertTownEvidence.stageHashes.road);
+if (desertTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), desertTownEvidence.stageHashes.service);
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 if (temperateVillage?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
@@ -1042,6 +1045,18 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
+  async function enterDesertTownHouses(page) {
+    const entrances = [];
+    for (const [index, { plan }] of roadWitness.buildings.entries()) {
+      const { at, facing } = plan.entrances[0];
+      const { exteriorWalk: { from: [x, feet, z] } } = desertTownEvidence.replay.houses[index];
+      const cross = facing === 'east' || facing === 'west' ? 2 : 0;
+      await enterService(page, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+      entrances.push({ canonicalId: plan.canonicalId, at, facing });
+    }
+    return entrances;
+  }
+
   async function walkRoadStep(page) {
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];
     await page.evaluate(({ start, next }) => {
@@ -1557,7 +1572,8 @@ try {
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    const entrances = temperateTown || secondTown || temperateVillage ? serviceResult.entrances : serviceResult.entrances.slice(0, 1);
+    const entrances = temperateTown || secondTown || temperateVillage || desertTown ?
+      serviceResult.entrances : serviceResult.entrances.slice(0, 1);
     for (const entrance of entrances) await enterService(reopened, entrance);
     let redwash;
     if (oasisVillage) {
@@ -1586,6 +1602,7 @@ try {
     }
     if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
+    const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
             chromium: browser.version(), seed, ...serviceResult, receipts: secondServiceResult ? [1, 2, 3, 4] : [1, 2, 3],
@@ -1597,7 +1614,9 @@ try {
       ...(secondTown ? { generator: identity.generator, classification: 'town', serviceEntrances: entrances,
         districtHouseDoors, roadCount: roadResult.count } : {}),
       ...(temperateVillage ? { generator: identity.generator, classification: 'village', districtHouseDoors,
-        villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}) }, null, 2));
+        villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
+      ...(desertTown ? { generator: identity.generator, classification: 'town', desertEntrances,
+        marketEntrances: entrances, roadCount: roadResult.count } : {}) }, null, 2));
   } else if (settlementRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const roadWalk = await walkRoadStep(first);
@@ -1627,14 +1646,7 @@ try {
       } finally { await reopened.keyboard.up('w'); }
       northEntrances.push({ canonicalId: plan.canonicalId, approach, door: door.at });
     }
-    const desertEntrances = [];
-    if (desertTown) for (const [index, { plan }] of roadWitness.buildings.entries()) {
-      const { at, facing } = plan.entrances[0];
-      const { exteriorWalk: { from: [x, feet, z] } } = desertTownEvidence.replay.houses[index];
-      const cross = facing === 'east' || facing === 'west' ? 2 : 0;
-      await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
-      desertEntrances.push({ canonicalId: plan.canonicalId, at, facing });
-    }
+    const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
