@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8a54cf94cf228e7f0f514c9274b822bfb270c4f2",
+  "head": "69d01e15b0f894c563a991159f781e5ca7375be3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Native six-building oasis village and Redwash trade on v43",
+  "phase": "Alpha 1.0 | Five-buildings in the original v43 temperate town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v251 brings the original seed-42 oasis village forward with six provisional buildings, 58 limestone cobbles, the original 90-position walking approach and all 49 natural water cells. Four new v43 placement receipts and exact native save recovery qualify the closed site. At the authentic Redwash counter, quote review keeps the map untouched. A confirmed purchase using the existing fixture terms reveals Redwash, and the trade and landmark cold reopen exactly. Separate v2 and v43 source references refuse one another.",
-  "blocker": "Physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Production catalog, authored balance and broader live settlement admission remain open. Advance native connections between Civilization and other inherited gameplay systems.",
-  "next": "Use the signed v43 oasis geometry to qualify another inherited interaction that can share the native owner, with any required station or original resource authorization kept intact.",
+  "done": "The signed seed-180 v43 terrain supports the original two residences, 59 cobbles, Playhouse, Pearvesper Shrine and Willowspan in a new exact town scope. Native terrain replays keep the original routes and construction. Willowspan retains 478 authored walk positions, eight paired doors and its traversable 59-position link. The compact 1,177,837-byte stage repairs exactly. Chromium waited for all five receipts, cold entered Willowspan with stock movement and preserved all previous receipts and the ordinary slot.",
+  "blocker": "Production catalog approval, physical installed iPhone and creator production acceptance remain pending.",
+  "remaining": "The town is a provisional five-building candidate toward the original 12–16 requirement. Keep the physical Inn survey and the authored fishing catch and prepared-water prerequisites open.",
+  "next": "Bind both original v43 starter town residences to one revision-checked placement lease and strict receipt, extending the same development authority already proved for villages and cities.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native v43 oasis/service and six-building audits passed with original water, routes and exact interrupted save repair",
-    "Closed Chromium --redwash-map passed four physical receipts, real v43 counter purchase, exact cold trade/map and same-seed ordinary slot preservation",
-    "16 focused atomic cache/update tests, 757 exact stage hashes and both directions of cross-generator Redwash refusal passed",
-    "Foundry strict deep committed Civilization runtime and tools returned zero findings"
+    "Native v43 signed-seed service chain and Willowspan compact recovery passed",
+    "Closed Chromium --temperate-town and --village-extension passed cold movement and strict receipts 1–5",
+    "Foundry strict deep committed Civilization tools returned zero findings"
   ],
   "files": [
-    "src/civilization/redwash-counter.mjs",
-    "tools/civilization/audit-village-oasis.mjs",
-    "tools/civilization/audit-village-extension.mjs",
+    "tools/civilization/audit-temperate-town.mjs",
+    "tools/civilization/audit-temperate-town-residence.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-redwash-map-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-five-browser.json"
   ],
   "recovery": [
-    "Produce BUNDLE with audit-village-oasis.mjs BUILDER --alpha-profile --cohort-service --stage=BUNDLE, then EXT via audit-village-extension.mjs BUILDER --alpha-oasis-stage BUNDLE EXT. Run the closed browser with --oasis-village=BUNDLE --village-extension=EXT --redwash-map."
+    "Use audit-temperate-town.mjs BUILDER --alpha-profile --temple --stage=BUNDLE and audit-temperate-town-residence.mjs BUILDER BUNDLE --alpha-profile --small --stage=RESIDENCE_PATH. Run the closed browser with both files. Runtime remains the v251 shell."
   ]
 }
