@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "58bf7039cdbdcf30491d1bc087c2964f7467a71c",
+  "head": "41d0ebba53c08bf3766a7b62d281bd90f82dfa50",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 original Duneflute staffed tavern",
+  "phase": "Alpha 1.0 CIV2/CIV3 authenticated Larkhollow Forest placement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The exact typed Duneflute cohort now registers the innkeeper under the original placement. The native save keeps the original Pack 5 ledger-service desk, and all twelve stations from the taproom to the counter walk both ways. Chromium drew the grounded innkeeper and cold-recovered the same shift, position and registration. The underlying Clayarch stage still compares byte for byte. Package v287 built. An independent natural Forest source, Larkhollow Lantern House, also passed full native replay.",
-  "blocker": "Current town and Forest receipts are isolated gameplay fixtures. Production building admission, creator acceptance and physical iPhone remain open.",
-  "remaining": "Extend provisional Enchanted Forest and Snow coverage, then continue ordinary settlement and full Alpha release gates.",
-  "next": "Publish the exact Larkhollow native stage in v45 Enchanted Forest on seed 180 at [-323,9,2655] in village region [-1,3]. Its native original material replay reached 404 walkable positions and eight paired doors. Verify the supported approach and exact source receipt in the closed game.",
+  "done": "The original small Larkhollow Lantern House was authenticated against Builder adcdef7351e4c18a0129c50624cad4f7889e828b and accepted on natural Enchanted Forest in v45 seed 180. Native replay covered 404 authored walking positions and eight paired doors with the original south entrance step-up. Chromium repaired the interrupted base write, committed the exact typed placement receipt at revision 1, cold-reopened the world and walked through the original entrance. Candidate remains v287 with 764 verified game assets.",
+  "blocker": "This is bounded closed development evidence. Ordinary generation and production catalog admission are still gated. Homescreen production remains on Veilreach corrective v2.",
+  "remaining": "Continue ordinary settlement protection and production qualification. CIV0 accounts for 4 percent of the CIV roadmap. Catalog, integrated generation, physical iPhone acceptance and creator-controlled production release remain open.",
+  "next": "Verify that CIV site, clearance and road planners respect native Enchanted Wilds approach reservations, including an AIR cell on the exact original seed-42 Starfall or Observatory path. Reuse the source terrain reservation owner and check an existing confirmed unaffected placement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native restored Pack 5 ledger desk and staff route in both directions",
-    "Chromium innkeeper render, verified standard save and exact cold shift",
-    "Byte-identical qualified Clayarch stage",
-    "16 atomic update tests and 764 v287 cache assets",
-    "git diff --check"
+    "Authenticated Builder native Larkhollow survey and exact staged bytes",
+    "Chromium stock movement, interrupted repair, exact typed receipt and cold world",
+    "Source manifest checks 764 v287 assets"
   ],
   "files": [
-    "src/civilization/duneflute-citizen.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "tools/civilization/audit-duneflute-town.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v287-duneflute-innkeeper-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v287-duneflute-innkeeper-browser.json"
+    "tools/civilization/audit-larkhollow-village.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-browser.json"
   ],
   "recovery": [
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b and documented Duneflute stages",
-    "Approved production Home Screen release remains 20261129-veilreach-corrective-v2"
+    "Read docs/CROSS_CODEX_CONTINUITY.md and run continuity status before writing.",
+    "Run node tools/civilization/audit-larkhollow-village.mjs PINNED_BUILDER --stage=LARKHOLLOW_STAGE. Replay with Chromium node tests/civ-closed-game-browser.mjs --larkhollow-village=LARKHOLLOW_STAGE."
   ]
 }
