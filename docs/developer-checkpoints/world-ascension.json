@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2c810f7198e4a20ff1469190901371a885469063",
+  "head": "540f5b90e750e0a78b86aafb9f3dcb90dc119ad3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Forgotten Passages installed Adventure Journal",
+  "phase": "Forgotten Depths concealed door and secret passage",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The installed Sunken Treasury uses the exact UNI five-room Forgotten Passages objective and shared Adventure Journal. Touch acceptance sets a canonical quest cursor, each new verified physical room advances the original quest engine atomically with dungeon discovery, and old rooms are excluded. Five genuine discoveries reached ready and returned offline without repeating or modifying any old save.",
-  "blocker": "Original reward settlement was outside this slice. Candidate remains limited to the reviewed v41 source and separate from the current approved Home Screen release.",
-  "remaining": "Connect original gates, traps, encounter settlement and authenticated rewards to the installed candidate, then qualify the full Alpha release on required devices.",
-  "next": "Mount the original first concealed Sunken Treasury door as a physical interaction driven by canonical openDoors state, then prove its secret corridor traversal and cold recovery.",
+  "done": "The real Place control can open the original Sunken Treasury concealed door e24 from its resident physical corridor. One canonical GI2 receipt opens only its twelve authored cells in native collision and meshes. The player walked into the original secret room, then reopened offline and crossed the same durable aperture again.",
+  "blocker": "The installer remains a closed candidate. Physical release acceptance and the creator-approved Home Screen update remain separate.",
+  "remaining": "Bind original recorded key rooms to their matching stair hatches, then mount authenticated traps, encounters, defeat and rewards before Alpha release qualification.",
+  "next": "Use the original graph's key-room ownership to unlock the matching first stair hatch e55 with canonical state, and prove real traversal from the upper descent into the second floor and cold recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native movement verified every furnished route segment including the two revisits.",
-    "Installed Chromium exercised touch acceptance, five fresh rooms, ignored prior discoveries, ready 5/5, and byte-exact offline recovery. All 690 cached public assets matched sources.",
-    "Sixteen focused release and offline cache tests passed."
+    "Installed Chromium walked from the original sanctuary through the first concealed gate. The compact touch button visibly changed to Open, one mesh batch cleared all 12 gate cells, the next gate remained closed and the player reached r0.21. All 690 public cache hashes, offline recovery, GL status and legacy save bytes matched.",
+    "Native swept-physics route verified the approach to the actual closed gate.",
+    "Sixteen focused update and offline cache tests passed."
   ],
   "files": [
+    "src/forgotten-depths/closed-v41-entrance.mjs",
     "src/age-of-integration/forgotten-depths-discovery.mjs",
-    "src/age-of-discovery/first-descent-journal.mjs",
-    "src/age-of-discovery/dungeon-exploration.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-passages-browser.json"
+    "src/main.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-gate-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-forgotten-passages-rc1, stage 20261204-v186. Existing bare canonical dungeon snapshots remain valid. Quest and dungeon state are written together in the already published GI2 identity when the player accepts.",
-    "Development only under forgotten-depths-fixture=1 and exact signed seed180/v41, as previous checkpoints."
+    "Candidate 20261204-fd-v41-concealed-door-rc1, stage 20261204-v187, signed source seed180/v41. Native terrain and loaded mesh batches project original furnishing.view from canonical openDoors without editing the underlying legacy save."
   ]
 }
