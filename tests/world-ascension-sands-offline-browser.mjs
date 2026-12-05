@@ -123,6 +123,14 @@ const wildlifeHabitatCases = [
       { species: 'aw:dune-hammer', point: [-2180, 38, -2454], motion: 'walk', vertices: 180 },
     ],
   },
+  {
+    flag: '--aetherwilds-complete-wildlife', previous: 'aetherwilds-batches-four-five-browser.json', capacity: 124,
+    sites: [
+      { species: 'aw:sap-jaw', point: [-2199, 33, -1692], motion: 'walk', vertices: 216 },
+      { species: 'aw:sun-vulture', point: [-2384, 28, -2343], motion: 'fly', vertices: 180 },
+      { species: 'aw:aurora-wyrm', point: [-2113, 45, -2624], motion: 'fly', vertices: 216 },
+    ],
+  },
 ];
 const wildlifeHabitatCase = wildlifeHabitatCases.find(scenario => process.argv.includes(scenario.flag));
 const aetherwildsSkyStructures = process.argv.includes('--aetherwilds-sky-structures');

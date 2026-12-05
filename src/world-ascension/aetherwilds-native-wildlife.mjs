@@ -1,8 +1,5 @@
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
-import { batch3Intent } from '../aetherwilds/native-batch-three.mjs';
-import { batch4Intent } from '../aetherwilds/native-batch-four.mjs';
-import { batch5Intent } from '../aetherwilds/native-batch-five.mjs';
 import { NATIVE_CREATURES, nativeIntent } from '../aetherwilds/native-creatures.mjs';
 import { aimedCreature } from '../mobs/behavior.mjs';
 import { MobCombat } from '../mobs/combat.mjs';
@@ -11,6 +8,7 @@ import { createLiveMobRenderer } from '../mobs/live-render.mjs';
 import { getSpecies } from '../mobs/species.mjs';
 import { createWorldQuery, DEFAULT_MOB_QUERY_RADIUS } from '../mobs/world-query.mjs';
 import { advanceWorkplaceActor, ELDERWOOD_WORKERS, workerPositionIsValid } from './aetherwilds-workplace-actors.mjs';
+import { NATIVE_HABITAT_GROUPS } from './aetherwilds-wildlife-sites.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
 import { BLOCK } from '../voxel.mjs';
@@ -55,7 +53,7 @@ function nativeAnimal(id, displayName, template, home, flying, {
   }));
   const style = original.kind ?? original.style;
   const warning = style ? 'prepare-' + style : original.behavior;
-  return Object.freeze({ id, biome: original.biome, hostile: original.hostile, style, warning,
+  return Object.freeze({ id, biome: original.biome, hostile: original.hostile, style, warning, condition: original.flag,
     home: Object.freeze(home), species, mesh, intent, flying,
     habitat: model ? habitatWitnesses(home, body) : null, range: original.range ?? 8 });
 }
@@ -70,60 +68,6 @@ const petal = nativeAnimal('aw:petal-runner', 'Petal Runner', 'rabbit', [-1972.5
   { model: nativeModel17('aw:petal-runner'), intent: batch2Intent });
 const thorn = nativeAnimal('aw:thorn-maw', 'Thorn Maw', 'ashfang', [-2022.5, 32, -2089.5], false,
   { model: nativeModel17('aw:thorn-maw'), intent: batch2Intent });
-const batchTwoSites = [
-  ['aw:root-tortoise', 'rabbit', [-2146.5, 41, -1747.5]],
-  ['aw:hollow-bough', 'thornwraith', [-2299.5, 34, -1825.5]],
-  ['aw:cap-waddler', 'chicken', [-1918.5, 38, -1564.5]],
-  ['aw:mycelial-lurker', 'giant-spider', [-1914.5, 38, -1625.5]],
-  ['aw:veil-moth', 'cloudfinch', [-864.5, 35, -652.5]],
-  ['aw:bog-sentinel', 'thornwraith', [-748.5, 32, -747.5]],
-  ['aw:glass-grazer', 'sheep', [-2007.5, 30, -2463.5]],
-  ['aw:facet-stinger', 'giant-spider', [-1919.5, 27, -2423.5]],
-  ['aw:sand-sailer', 'fox', [-2329.5, 23, -2305.5]],
-  ['aw:suncrest-hunter', 'ashfang', [-2226.5, 36, -2417.5]],
-];
-const batchThreeSites = [
-  ['aw:dewback', 'rabbit', [-2010.5, 32, -2004.5]],
-  ['aw:bramble-kite', 'harpy', [-1969.5, 38, -2092.5], [1, 2]],
-  ['aw:acorn-burrower', 'fox', [-2300.5, 35, -1755.5]],
-  ['aw:branch-scythe', 'thornwraith', [-2319.5, 37, -1869.5]],
-  ['aw:puff-shepherd', 'sheep', [-1992.5, 42, -1538.5]],
-  ['aw:gill-ripper', 'giant-spider', [-2042.5, 43, -1638.5]],
-  ['aw:mist-crawler', 'fox', [-857.5, 19, -602.5]],
-  ['aw:lament-owl', 'harpy', [-751.5, 21, -618.5], [2, 3]],
-  ['aw:opal-skipper', 'rabbit', [-1956.5, 36, -2535.5]],
-  ['aw:quartz-bastion', 'hollowbound', [-1895.5, 32, -2516.5]],
-  ['aw:dune-piper', 'rabbit', [-2359.5, 23, -2269.5]],
-  ['aw:sable-jackal', 'sandstalker', [-2290.5, 25, -2433.5]],
-];
-const batchFourSites = [
-  ['aw:clover-doe', 'deer', [-2014.5, 29, -2050.5]],
-  ['aw:gale-mantis', 'thornwraith', [-2022.5, 29, -1964.5]],
-  ['aw:bark-marmot', 'fox', [-2225.5, 46, -1791.5]],
-  ['aw:root-hook', 'thornwraith', [-2267.5, 45, -1931.5]],
-  ['aw:spore-tender', 'chicken', [-2022.5, 33, -1564.5]],
-  ['aw:cap-ram', 'ashfang', [-1886.5, 41, -1590.5]],
-  ['aw:lantern-slug', 'mossback', [-728.5, 26, -653.5]],
-  ['aw:fen-hook', 'hollowbound', [-896.5, 35, -602.5]],
-  ['aw:mirror-finch', 'cloudfinch', [-2027.5, 39, -2543.5], [1, 2]],
-  ['aw:prism-drill', 'shardmaw', [-1883.5, 31, -2447.5]],
-  ['aw:sand-tumbler', 'rabbit', [-2376.5, 36, -2438.5]],
-  ['aw:sun-claw', 'sandstalker', [-2376.5, 29, -2312.5]],
-];
-const batchFiveSites = [
-  ['aw:wind-hare', 'rabbit', [-1898.5, 32, -2034.5]],
-  ['aw:meadow-stalker', 'briarlurker', [-1885.5, 29, -2104.5]],
-  ['aw:canopy-vole', 'fox', [-2203.5, 42, -1735.5]],
-  ['aw:bough-breaker', 'troll', [-2323.5, 34, -1786.5]],
-  ['aw:cap-beetle', 'chicken', [-1996.5, 44, -1498.5]],
-  ['aw:spore-warden', 'thornwraith', [-2058.5, 35, -1549.5]],
-  ['aw:fog-moth', 'cloudfinch', [-720.5, 19, -691.5], [1, 2]],
-  ['aw:grave-hound', 'sandstalker', [-716.5, 29, -770.5]],
-  ['aw:opal-crab', 'mossback', [-1871.5, 36, -2567.5]],
-  ['aw:shard-kestrel', 'harpy', [-2043.5, 41, -2502.5], [1, 2]],
-  ['aw:amber-gecko', 'fox', [-2247.5, 32, -2453.5]],
-  ['aw:dune-hammer', 'ashfang', [-2196.5, 36, -2453.5]],
-];
 const petalCover = Object.freeze([{ cell: [-1971, 28, -1978], material: 'aw:sun-grass' }]);
 const cover = Object.freeze([
   { cell: [-2222, 42, -1836], material: 'aw:amber-frond' },
@@ -147,11 +91,8 @@ let seed19Actors;
 function sourceAnimals(seed) {
   if (seed !== 19) return [meadow];
   return seed19Actors ??= [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn,
-    ...batchTwoSites.map(([id, template, home]) =>
-      surveyedAnimal(id, template, home, batch2Intent, id === 'aw:veil-moth' ? [1, 2] : [])),
-    ...batchThreeSites.map(([id, template, home, wings]) => surveyedAnimal(id, template, home, batch3Intent, wings)),
-    ...batchFourSites.map(([id, template, home, wings]) => surveyedAnimal(id, template, home, batch4Intent, wings)),
-    ...batchFiveSites.map(([id, template, home, wings]) => surveyedAnimal(id, template, home, batch5Intent, wings)),
+    ...NATIVE_HABITAT_GROUPS.flatMap(({ sites, intent }) =>
+      sites.map(([id, template, home, wings]) => surveyedAnimal(id, template, home, intent, wings))),
   ];
 }
 const activeCapacity = capacity => Math.min(capacity, DEFAULT_ACTIVE_MOBS);
@@ -170,7 +111,7 @@ function validCreatureHealth(row, animal) {
 
 export function validAetherwildsWildlife(checkpoint, seed) {
   const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
-  const legacyCapacity = seed === 19 && [2, 3, 4, 6, 10, 12, 22, 34].includes(capacity);
+  const legacyCapacity = seed === 19 && [2, 3, 4, 6, 10, 12, 22, 34, 58].includes(capacity);
   if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) ||
       !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== activeCapacity(capacity) || !Array.isArray(checkpoint.entities) ||
       checkpoint.entities.length < 1 || checkpoint.entities.length > capacity ||
@@ -258,14 +199,16 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     const observation = { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
       distance, tick: state.tick, threat: target.alive, pathClear };
     if (animal.style && !returning && distance <= 3 && target.alive) {
-      if (animal.style === 'slam') observation.grounded = actor.grounded;
+      if (animal.style === 'slam' || animal.condition === 'grounded') observation.grounded = actor.grounded;
       if (animal.style === 'cloud') observation.targetInCloudRange = inReach;
-      if (animal.style === 'charge') {
+      if (animal.condition === 'targetInReach') observation.targetInReach = inReach;
+      if (animal.condition === 'lineOfSight') observation.lineOfSight = inReach;
+      if (animal.style === 'charge' || animal.condition === 'straightPath') {
         const playerDistance = Math.hypot(player.x - x, player.z - z);
         observation.straightPath = inReach && [.25, .5, .75, 1].every(fraction =>
           query.grounded([x + dx * playerDistance * fraction, y, z + dz * playerDistance * fraction], actor.species.body));
       }
-      if (animal.style === 'leap' || animal.style === 'dive') {
+      if (animal.style === 'leap' || animal.style === 'dive' || animal.condition === 'airClear') {
         observation.airClear = query.volume([step[0], step[1] + .65, step[2]], actor.species.body) === 'clear';
       }
       if (animal.style === 'tail-sweep') {
@@ -349,7 +292,8 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     const pathClear = hides ? query.grounded(step, species.body) : query.volume(step, species.body) === 'clear';
     const observation = { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
       distance, tick, threat: fleeing, pathClear };
-    if (fleeing && animal.style === 'dash') observation.escapeClear = query.grounded(step, species.body);
+    if (fleeing && (animal.style === 'dash' || animal.condition === 'escapeClear'))
+      observation.escapeClear = query.grounded(step, species.body);
     if (fleeing && flying && animal.style) observation.airClear = pathClear;
     const command = animal.intent(animal.id, observation);
     const intent = command?.kind ?? 'hold';
@@ -358,7 +302,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     if (!flying) {
       const jump = canHop && intent === 'hop-away' && tick % 24 === 0 ? .68 : 0;
       const pace = intent === 'seek-shelter' || intent === 'flee-cover' ? .65 :
-        intent === 'hop-away' ? .76 : intent === 'sprint-retreat' || intent === 'dash' ? 1.1 : .24;
+        intent === 'hop-away' ? .76 : ['sprint-retreat', 'dash', 'herd-sprint'].includes(intent) ? 1.1 : .24;
       return { direction: stopped ? [0, 0] : direction, mode: 'walk', pace, jump };
     }
     return stopped ? hold :
