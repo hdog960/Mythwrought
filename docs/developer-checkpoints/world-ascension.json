@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5043e5d5a74182aa69d58c20f45eef9a3a6bc837",
+  "head": "0f0a94d8d31893c8ae39ce5d4a49af7fe59ec9e4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Original temperate city foundation on v43",
+  "phase": "Alpha 1.0 | Connected Hillwood and Willowchoir district on v43",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original Bramblebend Hearth plot qualified on the current v43 terrain at the seed-2026 city site with 2,133 foundation cells, 669 native walkable positions and ten paired door replays. It has a fresh v43 placement witness and a new scoped receipt. An interrupted primary repaired across processes. Closed Chromium waited for receipt one, reopened cold, entered the original door with native movement and kept both exact city and ordinary save bytes.",
-  "blocker": "Procedural city counts and production admission are open. Physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Qualify the original Hillwood residence, road and Willowchoir institution on new v43 placement scope before admitting any associated live citizen or quest.",
-  "next": "Advance the same authentic v43 city through the second original Hillwood residence and its connected street, then verify both strict receipts and both original entrances in the closed game.",
+  "done": "The exact Hillwood Scholar house, 43 cobbles and original Willowchoir temple now qualify alongside Bramblebend on native v43 seed 2026. The temple kept 775 original positions and its 91- and 94-position walking connections. Strict receipts one through four used new v43 stage digests. Closed Chromium cold reopened both houses and both temple entrances using ordinary movement, walked the street and preserved exact previous construction and the ordinary slot.",
+  "blocker": "Production procedural admission, physical installed iPhone and creator production acceptance are still open.",
+  "remaining": "Mount the registered citizens, Willowchoir inscription and the existing quest using the new v43 witnesses. The site's three provisional buildings are below the original procedural city minimum.",
+  "next": "Wire the signed v43 placement receipts into existing scholar, guard, temple and quest owners while retaining the exact historical v41 scope, then verify the native closed gameplay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact pinned Builder Bramblebend native replay and strict v43 durable interrupted-write recovery passed",
-    "Chromium --alpha-city cold native entrance and ordinary slot preservation passed on the unchanged v248 shell",
-    "Foundry strict deep scan of the committed Alpha city audit returned zero findings"
+    "Exact v43 terrain planner, district routes, original Temple authored positions and interrupted-stage recovery passed",
+    "Closed Chromium --alpha-city with Hillwood, street and temple passed strict receipts 1–4 and cold native access",
+    "Foundry strict deep scan of committed Civilization audit tooling returned zero findings"
   ],
   "files": [
     "tools/civilization/audit-temperate-city-district.mjs",
+    "tools/civilization/audit-temperate-city-service.mjs",
     "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-temperate-city-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-temperate-city-durable.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-temperate-city-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-district-browser.json"
   ],
   "recovery": [
-    "Run audit-temperate-city-district.mjs BUILDER --alpha-profile --durable UNI in new disposable Node Web Storage. Use only the v43 receipt scope and a copy of the witness in the browser --alpha-city. The v41 evidence is retained independently."
+    "Use --alpha-profile in both native audit tools and the fresh v43 Bramblebend durable witness from checkpoint 353. The private v248 release stayed byte-identical."
   ]
 }
