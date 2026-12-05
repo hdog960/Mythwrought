@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-trail-ration-handcraft-rc1';
-const ASSET_RELEASE='20261204-trail-ration-handcraft-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-native-endurance-trail-ration-rc1';
+const ASSET_RELEASE='20261204-native-endurance-trail-ration-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -202,10 +202,14 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/private-temple-landmark.mjs",
   "./src/age-of-integration/private-inventory-ports.mjs",
   "./src/age-of-integration/private-button-mushroom-foraging.mjs",
+  "./src/age-of-integration/private-field-endurance.mjs",
+  "./src/age-of-integration/survival-consumption.mjs",
   "./src/age-of-harvest/button-mushroom-sites.mjs",
   "./src/age-of-harvest/item-catalog.mjs",
   "./src/age-of-harvest/starter-recipes.mjs",
   "./src/age-of-endurance/approved-starter-recipes.mjs",
+  "./src/age-of-endurance/actions.mjs",
+  "./src/age-of-endurance/state.mjs",
   "./src/age-of-endurance/starter-acquisition.mjs",
   "./src/age-of-endurance/starter-consumables.mjs",
   "./assets/age-of-artifice/rm/harvest-button-mushroom.svg",

@@ -1227,7 +1227,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const crafted=await owner.craft(recipe);
           if(buttonForage===owner)buttonForageView?.(owner.inventory());
           return crafted;
-        },null,{...forage.buttonMushroomCrafts,id:'fieldHarvestInventory',titleText:'Foraging inventory'});
+        },null,{...forage.buttonMushroomCrafts,id:'fieldHarvestInventory',titleText:'Foraging inventory',
+          consumable:{...forage.trailRationSupply,read:owner.endurance,eat:async()=>{
+            const eaten=await owner.eat();
+            if(buttonForage===owner)buttonForageView?.(owner.inventory());
+            return eaten;
+          }}});
       }).catch(()=>{if(isCurrent())message('Foraging records unavailable');});
     }
     const owner=buttonForage;
@@ -3329,7 +3334,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
-      frame++;if(help.hidden&&!exploration.isOpen())move(dt);
+      frame++;
+      if(help.hidden&&!exploration.isOpen()){
+        const x=player.x,z=player.z;
+        move(dt);
+        const forage=buttonForageWorld===world?buttonForage:null;
+        if(forage&&!g2CreativeEnabled&&player.onGround&&mobSession?.status().health>0&&
+           forage.recordActivity(Math.round(dt*1000),Math.hypot(player.x-x,player.z-z)>.0001))
+          void forage.flushActivity().catch(()=>{});
+      }
       updateButtonForaging();
       updateFirstDescent(now);
       if(mountForgottenDepths)updateDungeonDiscovery(now);
@@ -4553,6 +4566,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     document.getElementById('advancedMenu').open=false;
     miningTrace?.resetContinuity();
     help.querySelector('.helpbody').scrollTop=0;help.hidden=false;
+    buttonForageView?.refreshActions();
   };
   document.getElementById('closeHelp').onclick=()=>{
     cancelAllPointers();document.getElementById('advancedMenu').open=false;help.hidden=true;
@@ -4565,6 +4579,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(save()){
       const citizenSaved=mobSession?.saveCitizen?.();
       message(citizenSaved===false?'World edits saved. The citizen work shift could not be saved.':'World edits verified and saved');
+      const forage=buttonForageWorld===world?buttonForage:null;
+      if(forage)void forage.flushActivity().then(ok=>{
+        if(!ok&&buttonForage===forage)message('World edits saved. Food and water could not be saved.');
+      }).catch(()=>{if(buttonForage===forage)message('World edits saved. Food and water could not be saved.');});
     }
   };
   // User-initiated diagnostics only; no world write, migration, auto-repair or

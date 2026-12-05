@@ -1,0 +1,55 @@
+{
+  "release": "20261204-native-endurance-trail-ration-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 753,
+  "generator": "mythwrought-world-ascension-v43",
+  "seed": 180,
+  "inventory": {
+    "revision": 4,
+    "stock": {},
+    "capacity": {
+      "artifice:material:button-mushroom": 32,
+      "artifice:consumable:trail-ration": 16
+    }
+  },
+  "survival": {
+    "version": 1,
+    "sessionId": "world:180:field-endurance",
+    "revision": 12,
+    "food": 100000,
+    "water": 99844,
+    "foodCarry": 0,
+    "waterCarry": 270,
+    "lastEndMs": 10138
+  },
+  "active": {
+    "revision": 4,
+    "request": {
+      "actorId": "player:field-harvest",
+      "source": "survival:active-metabolism",
+      "attemptId": "field:metabolism:0",
+      "expectedRevision": 3,
+      "sourceRevision": "0",
+      "evidence": "{\"idleMs\":9858,\"walkMs\":280}"
+    },
+    "claim": "field:metabolism:0",
+    "outcome": "{\"kind\":\"survival-active-metabolism\",\"idleMs\":9858,\"walkMs\":280,\"food\":99896,\"water\":99844,\"survivalRevision\":11}"
+  },
+  "meal": {
+    "revision": 5,
+    "request": {
+      "actorId": "player:field-harvest",
+      "source": "artifice:consumable:trail-ration",
+      "attemptId": "field:eat-trail-ration:1",
+      "expectedRevision": 4,
+      "sourceRevision": "3",
+      "evidence": "{\"survivalRevision\":11,\"inventoryRevision\":3,\"activeMs\":10138}"
+    },
+    "claim": "field:eat-trail-ration:1",
+    "outcome": "{\"version\":1,\"kind\":\"survival-item-consumption\",\"itemId\":\"artifice:consumable:trail-ration\",\"units\":1,\"sessionId\":\"world:180:field-endurance\",\"sourceRevision\":\"3\",\"descriptorRevision\":\"endurance-starter-v1\",\"survivalRevision\":12,\"inventoryRevision\":\"4\",\"delta\":{\"food\":104,\"water\":0}}"
+  },
+  "exactColdRecovery": true,
+  "originalReceiptsPreserved": true,
+  "duplicateUnavailable": true,
+  "unmodifiedWorldAndLegacyScenery": true
+}

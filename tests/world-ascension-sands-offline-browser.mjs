@@ -280,7 +280,8 @@ const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-r
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
 const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave');
 const trailRationHandcraft = process.argv.includes('--trail-ration-handcraft');
-const buttonMushroomForage = process.argv.includes('--button-mushroom-forage') || trailRationHandcraft;
+const trailRationConsumption = process.argv.includes('--trail-ration-consumption');
+const buttonMushroomForage = process.argv.includes('--button-mushroom-forage') || trailRationHandcraft || trailRationConsumption;
 const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway') || aetherwildsConclave;
 const aetherwildsRelic = aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
   process.argv.includes('--aetherwilds-relic');
@@ -475,8 +476,9 @@ const portableProfile = forgottenDepthsSecondWorld ? null :
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
 const gatheredMushrooms = trailRationHandcraft ? JSON.parse(await readPortable('button-mushroom-forage-browser.json')) : null;
+const craftedRation = trailRationConsumption ? JSON.parse(await readPortable('trail-ration-handcraft-browser.json')) : null;
 const fieldScope = JSON.stringify(['world:' + basinSeed, activeGenerator, buttonMushroomGeneration]);
-const fieldCraftPredecessor = gatheredMushrooms ? { version: 1, scope: fieldScope, revision: 2,
+const fieldCraftPredecessor = craftedRation ? JSON.parse(craftedRation.raw) : gatheredMushrooms ? { version: 1, scope: fieldScope, revision: 2,
   state: JSON.stringify({ collected: gatheredMushrooms.receipts.map(row => row.claim), inventory: gatheredMushrooms.inventory }),
   receipts: gatheredMushrooms.receipts } : null;
 const signedRosebellFixture = aetherwildsSignedRosebell ?
@@ -6171,16 +6173,70 @@ try {
           dataset.nonblockSaveState === 'ready' && (dataset.nonblockTarget === specimen.key) === visible;
       }, { specimen, visible }, { timeout: 60000 });
     };
-    if (trailRationHandcraft) {
-      const rationId = 'artifice:consumable:trail-ration';
-      const inventoryPanel = page.getByRole('region', { name: 'Foraging inventory' });
+    const rationId = 'artifice:consumable:trail-ration';
+    const inventoryPanel = page.getByRole('region', { name: 'Foraging inventory' });
+    const advanced = page.locator('#advancedMenu');
+    const openInventory = async () => {
+      await page.locator('#menu').tap();
+      await advanced.locator(':scope > summary').tap();
+      await inventoryPanel.waitFor();
+    };
+    if (trailRationConsumption) {
+      startPhase('walk on native terrain with the exact original crafted ration');
+      await aimSpecimen(specimens[0], false);
+      assert.equal(await readRaw(), craftedRation.raw);
+      const walkStart = await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.setOrientation(Math.PI / 2, 0);
+        return game.m5ObservedPose().x;
+      });
+      await page.locator('#scene').focus();
+      await page.keyboard.down('w');
+      try {
+        await page.waitForFunction(start => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && pose.x - start >= .68;
+        }, walkStart, { timeout: 20000 });
+      } finally { await page.keyboard.up('w'); }
+      await openInventory();
+      await inventoryPanel.getByText('1 × Trail Ration', { exact: true }).waitFor();
+      const eat = inventoryPanel.getByRole('button', { name: 'Eat Trail Ration' });
+      assert.equal(await eat.isEnabled(), true);
+      assert.equal(await readRaw(), craftedRation.raw);
+      startPhase('eat the original Trail Ration through the stock touch inventory');
+      await eat.tap();
+      await inventoryPanel.getByText('Ate Trail Ration.', { exact: true }).waitFor();
+      await inventoryPanel.getByText(/Food 100\.00% · Water /).waitFor();
+      assert.equal(await eat.isVisible(), false);
+      const raw = await readRaw(), aggregate = JSON.parse(raw), { inventory, survival } = JSON.parse(aggregate.state);
+      assert.deepEqual(aggregate.receipts.slice(0, 3), fieldCraftPredecessor.receipts);
+      assert.equal(aggregate.revision, 5);
+      assert.deepEqual(inventory.stock, {});
+      const [active, meal] = aggregate.receipts.slice(3);
+      const expenditure = JSON.parse(active.outcome), consumption = JSON.parse(meal.outcome);
+      assert.equal(expenditure.kind, 'survival-active-metabolism');
+      assert.ok(expenditure.walkMs > 0 && expenditure.food < 100000 && expenditure.water < 100000);
+      assert.equal(consumption.kind, 'survival-item-consumption');
+      assert.equal(consumption.itemId, rationId);
+      assert.equal(consumption.units, 1);
+      assert.deepEqual(consumption.delta, { food: 100000 - expenditure.food, water: 0 });
+      assert.equal(survival.food, 100000);
+      assert.equal(survival.water, expenditure.water);
+      await page.locator('#closeHelp').tap();
+      startPhase('recover the exact consumed ration and survival state offline');
+      await reload(basinSeed, activeGenerator);
+      for (const specimen of specimens) await aimSpecimen(specimen, false);
+      await openInventory();
+      assert.equal(await readRaw(), raw);
+      assert.equal(await eat.isVisible(), false);
+      assert.deepEqual(await sceneryBytes(), earlierScenery);
+      assert.deepEqual(await saved(basinSeed), original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+        generator: activeGenerator, seed: basinSeed, inventory, survival, active, meal, exactColdRecovery: true,
+        originalReceiptsPreserved: true, duplicateUnavailable: true, unmodifiedWorldAndLegacyScenery: true }, null, 2));
+    } else if (trailRationHandcraft) {
       const craft = inventoryPanel.getByRole('button', { name: 'Craft Trail Ration' });
-      const advanced = page.locator('#advancedMenu');
-      const openInventory = async () => {
-        await page.locator('#menu').tap();
-        await advanced.locator(':scope > summary').tap();
-        await inventoryPanel.waitFor();
-      };
       startPhase('restore the exact gathered mushroom receipts in the handcraft inventory');
       await aimSpecimen(specimens[0], false);
       const before = await readRaw();
