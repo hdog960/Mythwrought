@@ -3,7 +3,7 @@ import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { inspectVillagePlacementStage, repairVillagePlacementStage,
-  villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension,
+  villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension, villageServicePlacementOutcome,
   villagePlacementStageScope } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
@@ -124,9 +124,11 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
           const result = await readCommittedReceipt(reference);
           const { receipt } = result ?? {};
           const request = receipt?.request;
+          const outcomeMatches = receipt?.outcome === reference || (kind === 'service' &&
+            typeof receipt?.outcome === 'string' && receipt.outcome === villageServicePlacementOutcome(reference, record));
           if (result?.ok !== true || result.replayed !== true || receipt?.claim !== claim ||
               request?.source !== source || request?.attemptId !== claim ||
-              request?.evidence !== reference || receipt.outcome !== reference ||
+              request?.evidence !== reference || !outcomeMatches ||
               !Number.isSafeInteger(receipt.revision) || receipt.revision < 1 ||
               !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0 ||
               receipt.revision !== request.expectedRevision + 1) return { ok: false, state: 'receipt-unverified' };

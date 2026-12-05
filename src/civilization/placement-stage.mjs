@@ -20,6 +20,13 @@ const cohortPlotLimits = { village: legacyPlotLimit, town: 16, city: 30 };
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
 const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
 
+function validPlacementIdentity({ canonicalId, sourceVersion, origin, turns }) {
+  return typeof canonicalId === 'string' && /^[a-z0-9:-]{1,128}$/.test(canonicalId) &&
+    typeof sourceVersion === 'string' && /^[a-f0-9]{64}$/.test(sourceVersion) &&
+    Array.isArray(origin) && origin.length === 3 && origin.every(Number.isSafeInteger) &&
+    [0, 1, 2, 3].includes(turns);
+}
+
 export const villagePlacementReceiptReference = ({ site, seed, generator }, digest, kind, detail) =>
   JSON.stringify({ site, seed, generator, digest, ...(kind === 'road' ? { kind } : {}),
     ...(kind === 'service' ? { kind, service: detail } : {}),
@@ -32,6 +39,32 @@ export function villagePlacementReceiptRoute(reference) {
   if (kind === 'extension') return { source: 'civ:extension', claim: site + ':extension:' + extension };
   return { source: 'civ:placement', claim: site };
 }
+
+export function villageServicePlacementOutcome(reference, record) {
+  try {
+    const scope = JSON.parse(reference);
+    if (scope.kind !== 'service' || !/^[a-f0-9]{64}$/.test(scope.digest)) return null;
+    const { stage } = openVillagePlacementStage(record, scope);
+    if (!stage || stage.service !== scope.service) return null;
+    const placement = placementIdentity(stage.plots.find(plot => plot.canonicalId === stage.service));
+    return JSON.stringify({ reference, placement });
+  } catch { return null; }
+}
+
+export function readVillageServicePlacement(reference, outcome) {
+  try {
+    const { kind, service, digest } = JSON.parse(reference);
+    const record = JSON.parse(outcome);
+    const { placement } = record;
+    if (kind !== 'service' || !/^[a-f0-9]{64}$/.test(digest) || Object.keys(record).length !== 2 ||
+        record.reference !== reference || !placement || Object.keys(placement).length !== 4 ||
+        placement.canonicalId !== service || !validPlacementIdentity(placement)) return null;
+    return placementIdentity(placement);
+  } catch { return null; }
+}
+
+export const validVillagePlacementReceiptOutcome = (reference, outcome) =>
+  typeof reference === 'string' && (outcome === reference || readVillageServicePlacement(reference, outcome) !== null);
 
 function hasScope(stage, scope) {
   return stage.site === scope.site && stage.seed === scope.seed && stage.generator === scope.generator;
@@ -54,12 +87,9 @@ function validateStage(stage, version, cohort = false) {
       !Array.isArray(plots) || plots.length < 1 || plots.length > (cohort ? cohortPlotLimit(site, seed) : legacyPlotLimit))
     throw Error('Invalid village stage scope');
   const ids = new Set();
-  for (const { canonicalId, sourceVersion, origin, turns } of plots) {
-    if (typeof canonicalId !== 'string' || !/^[a-z0-9:-]{1,128}$/.test(canonicalId) || ids.has(canonicalId) ||
-        typeof sourceVersion !== 'string' || !/^[a-f0-9]{64}$/.test(sourceVersion) ||
-        !Array.isArray(origin) || origin.length !== 3 || !origin.every(Number.isSafeInteger) ||
-        ![0, 1, 2, 3].includes(turns)) throw Error('Invalid staged building identity');
-    ids.add(canonicalId);
+  for (const plot of plots) {
+    if (!validPlacementIdentity(plot) || ids.has(plot.canonicalId)) throw Error('Invalid staged building identity');
+    ids.add(plot.canonicalId);
   }
   if (version === roadStageVersion) {
     const { road } = stage;

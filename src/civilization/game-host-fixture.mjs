@@ -11,7 +11,7 @@ import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
-import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacementsFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
@@ -61,7 +61,8 @@ async function readCommittedReceipt(indexedDB, seed, generator, reference) {
     const snapshot = await owner.snapshot();
     if (!snapshot.ok) return snapshot;
     const receipt = JSON.parse(snapshot.raw).receipts.find(entry => entry.claim === claim &&
-      entry.request.source === source && entry.request.evidence === reference && entry.outcome === reference);
+      entry.request.source === source && entry.request.evidence === reference &&
+      validVillagePlacementReceiptOutcome(reference, entry.outcome));
     return receipt ? await owner.recover(receipt.request) : { ok: false, state: 'receipt-unverified' };
   }
   finally { owner.close(); }

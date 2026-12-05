@@ -4,7 +4,7 @@ import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHand
   readPrivateInventory, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
-import { villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 
@@ -53,12 +53,13 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       case 'civ:road':
       case 'civ:service':
       case 'civ:extension': {
-        const reference = JSON.parse(receipt.outcome);
-        const route = villagePlacementReceiptRoute(receipt.outcome);
+        const { evidence } = receipt.request;
+        const reference = JSON.parse(evidence);
+        const route = villagePlacementReceiptRoute(evidence);
         if (reference.site !== settlement || reference.seed !== seed || reference.generator !== generator ||
             typeof reference.digest !== 'string' || !/^[a-f0-9]{64}$/.test(reference.digest) ||
             receipt.claim !== route.claim || receipt.request.attemptId !== route.claim || receipt.request.source !== route.source ||
-            receipt.request.evidence !== receipt.outcome) return false;
+            !validVillagePlacementReceiptOutcome(evidence, receipt.outcome)) return false;
         break;
       }
       case 'mob:starter-nonlethal-hit': {

@@ -60,10 +60,13 @@ const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='))
 const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice('--desert-town='.length), 'utf8')) : null;
 const generatedResidences = process.argv.includes('--generated-residences');
 const supportedResidences = process.argv.includes('--supported-residences');
+const retainServicePlacement = process.argv.includes('--service-placement-outcome');
 assert.ok(!generatedResidences || desertTown,
   'Generated town layout requires the seed-19 residence and road witness');
 assert.ok(!supportedResidences || (desertTown && !desertTown.secondService && !generatedResidences),
   'Supported town entrances require the seed-42 residence and road witness');
+assert.ok(!retainServicePlacement || (supportedResidences && desertTown.service),
+  'Service placement metadata requires the supported seed-42 provision fixture');
 const desertTownVariant = desertTown?.service ? (desertTown.secondService ? '-provision' : '-market') : '';
 let desertTownEvidenceName = 'civ-v45-seed19-desert-town' + desertTownVariant + '-native.json';
 if (generatedResidences) desertTownEvidenceName = 'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json';
@@ -416,7 +419,7 @@ try {
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
-    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset }) => {
+    cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -572,7 +575,8 @@ try {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
         const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
-        const { inspectVillagePlacementStage, villagePlacementReceiptReference, villagePlacementStageExtension } =
+        const { inspectVillagePlacementStage, villagePlacementReceiptReference, villagePlacementStageExtension,
+          villageServicePlacementOutcome } =
           await load('civilization/placement-stage.mjs');
         const { blueprint, candidate, record: stagedRecord } = followup ? secondServiceFixture : serviceFixture;
         const { service } = villagePlacementStageExtension(stagedRecord);
@@ -610,6 +614,8 @@ try {
         const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
           .map(byte => byte.toString(16).padStart(2, '0')).join('');
         const evidence = villagePlacementReceiptReference(identity, digest, 'service', service);
+        const outcome = retainServicePlacement ? villageServicePlacementOutcome(evidence, stagedRecord) : evidence;
+        if (!outcome) throw Error('Verified service placement outcome unavailable');
         const request = { ...placement, source: 'civ:service', attemptId: site + ':service:' + service,
           expectedRevision: predecessor.expectedRevision + 1, evidence };
         const door = candidate.plan.entrances[0].at, approach = candidate.approaches[0].at(-1);
@@ -622,7 +628,7 @@ try {
             approach: candidate.approaches[index].at(-1) };
         });
         const recovered = () => inspectVillagePlacementStage(worldStorage, stagedRecord, identity).state === 'staged';
-        window.service = { recovered, request, road, placement, requests: [...earlier, request] };
+        window.service = { recovered, request, outcome, road, placement, requests: [...earlier, request] };
         return { digest, service, door, approach, entrances,
           ...(service === 'r2:butcher:desert:small:01' ? {
             counterApproach: entrances[1].approach, counterLane: entrances[1].lane,
@@ -632,7 +638,7 @@ try {
         return window.service.recovered();
       },
       async commitService() {
-        const { request, requests } = window.service;
+        const { request, outcome, requests } = window.service;
         const scope = civFixtureReceiptScope(seed, generator);
         return withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
           verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
@@ -640,7 +646,7 @@ try {
             readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
             canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }),
             plan: (candidate, state) => candidate.evidence === request.evidence && owner.read().state === 'staged' && window.fixture.serviceRecovered()
-              ? { claim: request.attemptId, state, outcome: request.evidence } : null,
+              ? { claim: request.attemptId, state, outcome } : null,
           });
           try {
             const earlier = await Promise.all(requests.slice(0, -1).map(entry => tx.recover(entry)));
@@ -650,6 +656,16 @@ try {
             if (!result.ok || receipts.some(entry => !entry.ok || !entry.replayed) ||
                 JSON.stringify(receipts.slice(0, -1)) !== JSON.stringify(earlier))
               throw Error('Service receipts did not recover with their predecessors');
+            if (retainServicePlacement) {
+              const rejected = await owner.finalize(async () => {
+                const proof = await tx.recover(request);
+                const wrong = JSON.parse(proof.receipt.outcome);
+                wrong.placement.origin[0] += 1;
+                return { ...proof, receipt: { ...proof.receipt, outcome: JSON.stringify(wrong) } };
+              });
+              if (rejected.state !== 'receipt-unverified' || owner.read().state !== 'staged')
+                throw Error('Changed placement accepted during finalization');
+            }
             return receipts.map(entry => entry.receipt.revision);
           } finally { tx.close(); }
         });
@@ -993,7 +1009,8 @@ try {
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
-    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse });
+    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse,
+    retainServicePlacement });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1791,6 +1808,14 @@ try {
       ({ reopened, commerce } = await verifyRedwashMap(reopened, point, redwashTouchTools(redwash)));
     }
     if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
+    let placementOutcome;
+    if (retainServicePlacement) {
+      const receipt = priorReceipts.at(-1);
+      placementOutcome = JSON.parse(receipt.outcome);
+      const { canonicalId, sourceVersion, origin, turns } = serviceFixture.candidate.plan;
+      assert.deepEqual(placementOutcome, { reference: receipt.request.evidence,
+        placement: { canonicalId, sourceVersion, origin, turns } });
+    }
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
     const supports = supportedResidences ? await verifyApproachSupports(reopened) : null;
@@ -1802,6 +1827,7 @@ try {
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
       ...(redwash && oasisVillage ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
       ...(generatedRedwashTrade ? { redwash, commerce, citizen } : {}),
+      ...(placementOutcome ? { placementOutcome, changedPoseRefused: true, exactColdPlacementOutcome: true } : {}),
       ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}),
       ...(secondTown ? { generator: identity.generator, classification: 'town', serviceEntrances: entrances,
         districtHouseDoors, roadCount: roadResult.count } : {}),
