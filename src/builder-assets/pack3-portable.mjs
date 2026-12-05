@@ -54,6 +54,10 @@ export function inspectPack3Portable(raw,world){
   const prospective=createPack3RuntimeStage(world,{worldId:'seed-'+world.seed});
   // Full geometry, symbol, height, overlap, orientation and world-edit checks.
   prospective.restore(overlay);
+  for(const {supports} of world.manual14Layer?.entries?.()??[]){
+    if(supports.some(cell=>world.pack3Runtime?.get(cell)&&!prospective.get(cell)))
+      throw Error('A replaced Pack 3 block supports mounted Pack 1/4 objects. Remove attachments first.');
+  }
   return Object.freeze({seed:world.seed,count:prospective.size(),overlay});
 }
 export function restorePack3Portable(raw,bridge,world,storage,{approved=false}={}){

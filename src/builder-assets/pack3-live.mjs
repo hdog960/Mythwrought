@@ -97,6 +97,8 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       return {ok:false,reason:'Invalid Pack 3 construction action'};
     if(mode==='place'&&!isPack3BlockId(id))
       return {ok:false,reason:'Unknown physical building block'};
+    if(mode==='mine'&&world.manual14Layer?.supportsLegacyCell?.(cell))
+      return {ok:false,reason:'This Pack 3 block supports mounted Pack 1/4 objects. Remove attachments first.'};
     let oldRaw,prior=null,changed=false;
     try{
       oldRaw=storage.getItem(key);

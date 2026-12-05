@@ -122,6 +122,7 @@ try{
   assert.ok(priorFiles.length>320);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+  assert.deepEqual(await oldSave(),saved,'Historical save after online reload of the previous app');
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
   // An incomplete atlas package must preserve the previous-good shell.
@@ -140,10 +141,11 @@ try{
   assert.ok(withheldRequests>0,'the incomplete renderer package was requested');
   assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
+  assert.deepEqual(await oldSave(),saved,'Historical save after refusing the incomplete install');
   await setOffline(true);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
-  assert.deepEqual(await oldSave(),saved);
+  assert.deepEqual(await oldSave(),saved,'Historical save after offline fallback to the previous app');
   console.log('PASS missing renderer dependency preserves the previous offline installation');
 
   // An ordinary online reopen checks for the complete package on this install.
@@ -206,9 +208,10 @@ try{
   try{
     console.error('Home Screen failure state',await page.evaluate(()=>{
       const scene=document.querySelector('#scene')?.dataset;
+      const saveKeys=Object.keys(localStorage).filter(key=>key.includes('mythwrought')&&key.includes('2026')).sort();
       return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
         distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
-        notice:document.querySelector('#notice:not([hidden])')?.textContent };
+        notice:document.querySelector('#notice:not([hidden])')?.textContent, saveKeys };
     }),errors);
   }catch{}
   throw error;
