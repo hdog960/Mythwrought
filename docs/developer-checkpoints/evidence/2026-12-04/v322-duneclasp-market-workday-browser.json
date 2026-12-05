@@ -1,0 +1,80 @@
+{
+  "release": "20261204-duneclasp-market-workday-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:-88:-9:10",
+  "seed": -88,
+  "generator": "mythwrought-world-ascension-v45",
+  "tradeReceiptRevision": 4,
+  "exactColdTradeSave": true,
+  "repeatReceipt": true,
+  "workday": {
+    "serving": {
+      "attendant": {
+        "id": "citizen:cinnabar:-88:-9:10:market-worker",
+        "registrationRevision": 1,
+        "placementRevision": 4,
+        "intent": "staff-market-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-1z141wo-1",
+          "position": [
+            -6584.596120013798,
+            13,
+            8083.500000000044
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "glError": 0,
+      "contextLost": false
+    },
+    "saved": {
+      "id": "citizen:cinnabar:-88:-9:10:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "staff-market-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z141wo-1",
+        "position": [
+          -6584.596120013798,
+          13,
+          8083.500000000044
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:cinnabar:-88:-9:10:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "staff-market-court",
+      "restored": true,
+      "actor": {
+        "id": "mob-1z141wo-2",
+        "position": [
+          -6584.596120013798,
+          13,
+          8083.500000000044
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdShift": true,
+    "landmark": {
+      "marker": {
+        "id": "cinnabar-market--88--9-10",
+        "label": "Cinnabar Split Yard Exchange",
+        "kind": "institution",
+        "x": -6584.5,
+        "y": 13,
+        "z": 8083.5
+      },
+      "discoveredByWalkingIntoCourt": true,
+      "coldExact": true
+    }
+  }
+}

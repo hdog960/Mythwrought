@@ -1976,16 +1976,34 @@ try {
     return marker;
   }
 
-  async function verifyCourtWorkday(page, { course, id, label, probe, restIntent, citizenId, placementRevision }) {
+  async function verifyCourtWorkday(page, { course, id, label, probe, restIntent, citizenId, placementRevision, faceFromCourt }) {
     const standing = course.at(-1).map(Math.floor);
-    const approach = active => active.evaluate(point => window.__mythwroughtTest.teleportCave(...point), standing);
+    const view = faceFromCourt ? course.at(-4).map(Math.floor) : standing;
+    const approach = active => active.evaluate(({ view, target, face }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...view);
+      if (face) game.aimAtStagedPoint(target[0], target[1] + 1, target[2]);
+    }, { view, target: course.at(-1), face: faceFromCourt });
     const marker = await discoverGroundedLandmark(page, { id, label, point: standing }, course.at(-2).map(Math.floor));
-    const serving = await page.waitForFunction(({ probe, restIntent }) => {
-      const game = window.__mythwroughtTest, attendant = game[probe]?.();
-      if (attendant?.intent !== restIntent || !attendant.actor?.grounded) return null;
-      const vision = game.mobAcceptanceSnapshot(attendant.actor.id);
-      return vision.tracked && vision.drawn ? { attendant, glError: vision.glError, contextLost: vision.contextLost } : null;
-    }, { probe, restIntent }, { timeout: 75000 }).then(handle => handle.jsonValue());
+    if (faceFromCourt) {
+      assert.ok(await page.evaluate(name => window.__mythwroughtTest[name]?.() ?? null, probe), 'Expected a registered market worker');
+      await approach(page);
+    }
+    let serving;
+    try {
+      serving = await page.waitForFunction(({ probe, restIntent }) => {
+        const game = window.__mythwroughtTest, attendant = game[probe]?.();
+        if (attendant?.intent !== restIntent || !attendant.actor?.grounded) return null;
+        const vision = game.mobAcceptanceSnapshot(attendant.actor.id);
+        return vision.tracked && vision.drawn ? { attendant, glError: vision.glError, contextLost: vision.contextLost } : null;
+      }, { probe, restIntent }, { timeout: faceFromCourt ? 110000 : 75000 }).then(handle => handle.jsonValue());
+    } catch (error) {
+      const observed = await page.evaluate(name => {
+        const game = window.__mythwroughtTest, attendant = game[name]?.() ?? null;
+        return { attendant, visual: game.mobAcceptanceSnapshot(attendant?.actor?.id), pose: game.m5ObservedPose() };
+      }, probe);
+      throw Error('Market workday witness ' + JSON.stringify(observed), { cause: error });
+    }
     assert.equal(serving.attendant.id, citizenId);
     assert.equal(serving.attendant.placementRevision, placementRevision);
     assert.equal(serving.attendant.registrationRevision, 1);
@@ -3198,7 +3216,7 @@ try {
     const active = await openApp();
     await expectHost(active, 'active');
     const result = await verifyCourtWorkday(active, { ...workday, id, label, probe: 'cinnabarWorker',
-      restIntent: 'staff-market-court', placementRevision: duneclaspTradeReceipt.revision });
+      restIntent: 'staff-market-court', placementRevision: duneclaspTradeReceipt.revision, faceFromCourt: true });
     const release = await result.reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await result.reopened.close();
     assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'), duneclaspTradeEvidence.saveSha256);
