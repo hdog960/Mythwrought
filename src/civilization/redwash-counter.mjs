@@ -1,7 +1,7 @@
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
-import { readVillageServicePlacement, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { readVillageCohortPlacements, readVillageServicePlacement, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 
 const redwashId = 'r2:butcher:desert:small:01';
@@ -61,12 +61,15 @@ export function readRedwashPlacement(receipt, { worldId, profileId }) {
     const { actorId, source, evidence, attemptId } = receipt.request;
     const { site, seed, generator, digest, kind, service } = JSON.parse(evidence);
     const route = villagePlacementReceiptRoute(evidence);
-    if (actorId !== 'civ-builder' || source !== 'civ:service' || kind !== 'service' || service !== redwashId ||
+    const primary = source === 'civ:placement' && kind === undefined;
+    const servicePlacement = source === 'civ:service' && kind === 'service' && service === redwashId;
+    if (actorId !== 'civ-builder' || (!primary && !servicePlacement) ||
         worldId !== 'world:' + seed || profileId !== generator || route.claim !== receipt.claim ||
-        attemptId !== receipt.claim) return null;
-    if (receipt.outcome === evidence) return privateRedwashPlacementsFor(seed, generator)
+        route.source !== source || attemptId !== receipt.claim) return null;
+    if (servicePlacement && receipt.outcome === evidence) return privateRedwashPlacementsFor(seed, generator)
       .find(placement => placement.scope.site === site && placement.digest === digest) ?? null;
-    const pose = readVillageServicePlacement(evidence, receipt.outcome);
+    const pose = primary ? readVillageCohortPlacements(evidence, receipt.outcome)?.find(plot => plot.canonicalId === redwashId) :
+      readVillageServicePlacement(evidence, receipt.outcome);
     // The existing merchant shift was qualified in this orientation.
     if (!pose || pose.sourceVersion !== redwashVersion || pose.turns !== 1) return null;
     const point = tradePlacementTransform({ extents: redwashExtents }, pose)(redwashCounterCell);

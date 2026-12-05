@@ -95,6 +95,9 @@ assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt
 const surveyedSunshale = process.argv.includes('--surveyed-sunshale');
 assert.ok(!surveyedSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The surveyed Sunshale shift requires the typed desert village receipt');
+const surveyedRedwash = process.argv.includes('--surveyed-redwash');
+assert.ok(!surveyedRedwash || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
+  'The surveyed Redwash counter requires the typed desert village receipt');
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -506,8 +509,8 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
-const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '') +
-  (redwashCommerceUi ? '&redwash-commerce-ui-fixture=1' : '') +
+const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce || surveyedRedwash ? '&redwash-commerce-fixture=1' : '') +
+  (redwashCommerceUi || surveyedRedwash ? '&redwash-commerce-ui-fixture=1' : '') +
   (fishingSettlement ? '&oasis-fishing-settlement-fixture=1' : '') +
   (productionFunding ? '&production-funding-fixture=1' : '') +
   (templeDiscovery || willowchoirQuest ? '&temple-discovery-fixture=1' : '') +
@@ -1909,7 +1912,7 @@ try {
     await page.locator('#closeExploration').tap();
   }
 
-  async function verifyRedwashStaff(page, point) {
+  async function verifyRedwashStaff(page, point, generated) {
     assert.equal(await page.evaluate(() => window.__mythwroughtTest.redwashCitizen?.()?.registrationRevision), 1);
     let counter;
     try {
@@ -1932,9 +1935,9 @@ try {
       throw Error('Redwash merchant did not staff the counter ' + JSON.stringify(actual), { cause: error });
     }
     const staff = [point[0] - 1.5, point[1], point[2] + .5];
-    assert.equal(counter.id, 'citizen:redwash:' + seed + ':merchant');
+    assert.equal(counter.id, generated?.id ?? 'citizen:redwash:' + seed + ':merchant');
     assert.equal(counter.registrationRevision, 1);
-    assert.equal(counter.placementRevision, desertTownRedwash && secondServiceFixture ? 4 : 3);
+    assert.equal(counter.placementRevision, generated?.revision ?? (desertTownRedwash && secondServiceFixture ? 4 : 3));
     assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
     assert.equal(counter.actor.state, 'idle');
     assert.ok(counter.awake >= 1 && counter.awake <= 8);
@@ -1988,6 +1991,8 @@ try {
     const bought = await read(page);
     assert.equal(bought.revision, 3);
     assert.deepEqual(bought.actions, [2]);
+    assert.deepEqual(bought.state.economy, { wallet: 760, funds: 1240, stock: 6, revision: 1 });
+    assert.equal(bought.state.inventory.stock[itemId], 4);
     const [marker] = await readCivicLandmark(page, 'redwash', true);
     assert.deepEqual(marker, { id: 'redwash', kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5, label });
     await panel(page).getByRole('button', { name: 'Close' }).tap();
@@ -2577,6 +2582,7 @@ try {
     await expectHost(reopened, 'active');
     let entrances = surveyedEvidence.materialized.entrances;
     if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
+    else if (surveyedRedwash) entrances = [];
     else if (placementIdentities) entrances = entrances.slice(0, 1);
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
     let surveyedRoad;
@@ -2602,7 +2608,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale;
+    let sunshale, redwash;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -2615,6 +2621,21 @@ try {
         currentPage = result.reopened;
         sunshale = result.workday;
       }
+      if (surveyedRedwash) {
+        const { readRedwashWorkday } = await import('../src/civilization/redwash-citizen.mjs');
+        const workday = readRedwashWorkday(primaryReceipt, { worldId: 'world:' + seed, profileId: identity.generator });
+        assert.ok(workday);
+        const { service, point } = workday.placement;
+        const { sourceVersion } = recordedPlacements.find(plot => plot.canonicalId === service);
+        const building = surveyedEvidence.materialized.buildings.find(({ id }) => id === service);
+        const [x, feet, z] = building.exterior.at(-1).from;
+        const access = await walkToCounter(currentPage, { service, counterApproach: [Math.floor(x), feet, Math.floor(z)],
+          counterLane: z }, point, sourceVersion);
+        const staff = await verifyRedwashStaff(currentPage, point, { id: workday.id, revision: primaryReceipt.revision });
+        const result = await verifyRedwashMap(currentPage, point, redwashTouchTools(access));
+        currentPage = result.reopened;
+        redwash = { access, staff: staff.counter, commerce: result.commerce };
+      }
       await currentPage.close();
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
         { ok: true, replayed: true, receipt: primaryReceipt });
@@ -2625,7 +2646,7 @@ try {
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
-        exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}) }, null, 2));
+        exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}), ...(redwash ? { redwash } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
