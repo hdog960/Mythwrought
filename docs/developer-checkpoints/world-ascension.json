@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5a9a6f4bc0dbea6e7b405fd6f7cb2a19269ca08b",
+  "head": "52db0b4f5bdb27abc56b4340703dad7ad2c9eecc",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV compact village roof admission and terrain alternatives",
+  "phase": "Alpha 1.0 CIV fifth building in the closed v45 temperate village",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Two distinct original compact houses fit their surveyed natural footprints and path links. The authentic Pack 3 runtime refuses both exact shingle roofs under its existing 12,000-vertex per-owner ceiling. All 256 horizontal chunk alignments at their proposed elevations show best possible peaks of 12,744 for Foxglove and 28,674 for Ashgrove. Admission leaves the source world and the overlay intact. The committed audit reproduces the refusals and gives future work the exact source versions and locations.",
-  "blocker": "The Pack 3 roof geometry exceeds the original owner limits before placement. Moving those roofs horizontally at their surveyed elevations cannot qualify them.",
-  "remaining": "Find original compatible placements for the fifth and sixth buildings or qualify an exact, source-approved roof solution under the same ceiling and save owners. Continue broader Alpha admission and the independent device and production gates.",
-  "next": "Use a bearing and slope shortlist to look for a location for the source-pinned Willowspan residence and eligible non-Pack 3 medium or trade sources. Reuse existing collision, road and placement ownership.",
+  "done": "Willowspan Garden Court House is placed at [3403,11,-1187] with the original Builder source. The native owner verifies 478 authored walk positions, eight door pairs, the 118-position connection in both directions, exactly repaired save bytes and the five predecessor routes. The closed v259 Chromium build holds mounting until the fifth receipt, then reopens and enters Willowspan using native controls with receipts 1–5 and the ordinary save sentinel intact.",
+  "blocker": "The medium village jeweler has no qualified plot in the bounded survey, and the first two compact shingle roofs exceed the original Pack 3 renderer budget. Physical iPhone acceptance and exact production authorization remain open.",
+  "remaining": "Complete a sixth original building for the v45 temperate village and qualify catalog admission, broader CIV gameplay and Alpha release gates.",
+  "next": "Survey the remaining pinned temperate medium house versions on the same v45 village terrain against the five-building predecessor. Preserve the original road topology and qualification limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-temperate-village-roofs.mjs with the pinned Builder source",
-    "Native Pack 3 rejection with zero committed overlay cells and exact source save",
+    "Reproduced the exact native stage SHA-256 cdb522c3817907d8df1d965191304acf038ed35ee28ce3b65fbfa5418055fba4",
+    "Targeted closed Chromium village residence and all five receipts",
+    "Foundry debug strict and deep on tools/civilization",
     "node --check and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-temperate-village-roofs.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-roof-budgets.json"
+    "tools/civilization/audit-temperate-village-residence.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-village-residence-browser.json"
   ],
   "recovery": [
-    "The verified four-building v45 village remains at checkpoint 378",
-    "The original Pack 3 renderer cap and source geometry remain authoritative"
+    "Start with the signed four-building v45 theater bundle from checkpoint 378 and run audit-temperate-village-residence with the pinned Builder checkout and --stage=PATH",
+    "Use Chromium harness --temperate-village=THEATER_STAGE --village-extension=RESIDENCE_STAGE"
   ]
 }
