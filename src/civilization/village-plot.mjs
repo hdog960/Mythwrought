@@ -8,19 +8,22 @@ import {
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 const approachLength = 5;
 const searchStride = 4;
+const builderSurfaceKind = (biome, contract) =>
+  biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
 
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false,
 } = {}) {
   const surfaces = new Map();
   const gradeApproach = tradeApproach || supportApproach;
+  const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;
     const key = x + ',' + z;
     if (!surfaces.has(key)) {
       const column = readSettlementBearingColumn(world, x, z);
       surfaces.set(key, column && !column.water ? {
-        topY: column.topY, bearing: true, kind: settlementBiomeAt(x, z, world.seed),
+        topY: column.topY, bearing: true, kind: builderSurfaceKind(settlementBiomeAt(x, z, world.seed), contract),
       } : null);
     }
     return surfaces.get(key);
@@ -47,7 +50,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     for (let offset = first; offset < first + length; offset++) {
       const px = x + offset * dx, pz = z + offset * dz;
       const surface = surfaceAt(px, pz);
-      if (surface?.kind !== site.biome) break;
+      if (surface?.kind !== surfaceKind) break;
       const fromY = surface.topY + 1;
       const feetY = gradeApproach && offset < 4 ? Math.max(fromY, y - offset + first - 1) : fromY;
       if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
@@ -77,7 +80,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   }
 
   return (x, z, turns) => {
-    if (site.classification !== classification || !contract.surfaceKinds.includes(site.biome) ||
+    if (site.classification !== classification || !contract.surfaceKinds.includes(surfaceKind) ||
         !contract.orientations.includes(turns)) return { ok: false, reason: 'plot-contract' };
     const [width, depth] = orientedFootprint(contract, turns);
     const setback = contract.setbacks;
@@ -88,7 +91,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       for (let px = x - setback; px < x + width + setback; px++) {
         if (isReserved(px, pz)) return { ok: false, reason: 'plot-reserved' };
         const surface = surfaceAt(px, pz);
-        if (surface?.kind !== site.biome) return { ok: false, reason: 'plot-surface' };
+        if (surface?.kind !== surfaceKind) return { ok: false, reason: 'plot-surface' };
         highest = Math.max(highest, surface.topY);
       }
     }
@@ -144,7 +147,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
   if (![2, searchStride].includes(stride) || !Number.isSafeInteger(radius) || radius < stride || radius > 48 ||
       radius % stride !== 0)
     return result;
-  if (site.classification !== classification || !contract.surfaceKinds.includes(site.biome)) return result;
+  if (site.classification !== classification || !contract.surfaceKinds.includes(builderSurfaceKind(site.biome, contract))) return result;
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
