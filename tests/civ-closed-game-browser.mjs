@@ -262,6 +262,23 @@ if (desertTownTheater) {
   assert.equal(createHash('sha256').update(JSON.stringify(desertTownTheater.builds[0].blueprint)).digest('hex'),
     desertTownTheaterEvidence.sourceVersion);
 }
+const desertTownTemplePath = process.argv.find(arg => arg.startsWith('--desert-town-temple='))?.slice('--desert-town-temple='.length);
+assert.ok(!desertTownTemplePath || desertTownTheater, 'The Temple requires the seven-building seed-19 town');
+const desertTownTemple = desertTownTemplePath ? JSON.parse(await readFile(desertTownTemplePath, 'utf8')) : null;
+const desertTownTempleEvidence = desertTownTemple ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-temple-native.json'), 'utf8')) : null;
+if (desertTownTemple) {
+  assert.equal(createHash('sha256').update(desertTownTemple.record).digest('hex'), desertTownTempleEvidence.replay.stage.sha256);
+  assert.equal(createHash('sha256').update(desertTownTheater.record).digest('hex'), desertTownTempleEvidence.predecessor);
+  assert.equal(createHash('sha256').update(JSON.stringify(desertTownTemple.builds[0].blueprint)).digest('hex'),
+    desertTownTempleEvidence.sourceVersion);
+  assert.equal(JSON.parse(desertTownTemple.record).version, desertTownTempleEvidence.replay.stage.format);
+}
+const townServiceStages = [
+  ...(townJeweler ? [{ fixture: townJeweler, type: 'town-commerce-hall' }] : []),
+  ...(desertTownTheater ? [{ fixture: desertTownTheater, type: 'desert-town-third-service' }] : []),
+  ...(desertTownTemple ? [{ fixture: desertTownTemple, type: 'desert-town-fourth-service' }] : []),
+];
 if (cityResidence) {
   const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
     'civ-' + cityProfile + '-city-hillwood-native.json'), 'utf8'));
@@ -351,7 +368,7 @@ try {
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
-    extensionFixture, followupFixture, finalTownServiceFixture, townResidence, temperateVillageResidence, desertTownResidence,
+    extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
@@ -603,7 +620,7 @@ try {
           return receipts.map(result => result.receipt);
         } finally { owner.close(); }
       },
-      async stageExtension({ adopted = false, followup = false, afterStreet = false, finalTownService = false } = {}) {
+      async stageExtension({ adopted = false, followup = false, afterStreet = false, townServiceIndex = null } = {}) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { housePositions, placeHouse } = await load('civilization/hearth-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
@@ -611,13 +628,14 @@ try {
         const { inspectVillagePlacementStage, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension } =
           await load('civilization/placement-stage.mjs');
         const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
-        const { record, builds, access } = finalTownService ? finalTownServiceFixture :
+        const townService = townServiceIndex === null ? null : townServiceStages[townServiceIndex];
+        const { record, builds, access } = townService ? townService.fixture :
           afterStreet ? cityService : followup ? followupFixture : extensionFixture;
         const { extension } = villagePlacementStageExtension(record);
         const { placement, request: service, requests } = window.service ?? {
           placement: civFixtureReceiptRequest(site, reference), requests: [civFixtureReceiptRequest(site, reference)],
         };
-        const prior = followup || finalTownService ? window.extension : null;
+        const prior = followup || townService ? window.extension : null;
         const predecessor = afterStreet ? window.road.request : prior?.request ?? (cityResidence ? placement : service);
         const history = afterStreet ? [...window.road.history, predecessor] : prior ? [...prior.history, predecessor] :
           adopted ? [...requests, window.latestRosterAdoption] : requests;
@@ -629,7 +647,7 @@ try {
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
-        const expected = finalTownService ? (desertTownResidence ? 'desert-town-third-service' : 'town-commerce-hall') :
+        const expected = townService ? townService.type :
           afterStreet ? 'city-service' : followup ?
           (cityTheater ? 'city-theater' : temperateVillageResidence ? 'village-supported-residence' :
             desertTownResidence ? 'desert-town-second-residence' : 'town-residence-followup') :
@@ -917,7 +935,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    finalTownServiceFixture: townJeweler ?? desertTownTheater,
+    townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -992,9 +1010,9 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
   }
-  const finalTownService = townJeweler || desertTownTheater ?
-    await setup.evaluate(() => window.fixture.stageExtension({ finalTownService: true })) : null;
-  if (finalTownService) {
+  const townServiceResults = [];
+  for (const [index] of townServiceStages.entries()) {
+    townServiceResults.push(await setup.evaluate(townServiceIndex => window.fixture.stageExtension({ townServiceIndex }), index));
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
@@ -1224,7 +1242,7 @@ try {
       } finally { await reopened.keyboard.up('w'); }
     }
     let redwash, commerce, citizen;
-    let jewelerAccess, theaterAccess;
+    let jewelerAccess, theaterAccess, templeAccess;
     if (townJeweler) {
       const id = 'willowsetting-jeweler', label = 'Willowsetting Cross Hall Jeweler', point = [3400, 12, 533];
       assert.deepEqual(await readCivicLandmark(reopened, id), []);
@@ -1251,19 +1269,21 @@ try {
       reopened = await openApp();
       await expectHost(reopened, 'active');
       assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
-      jewelerAccess = { ...finalTownService, id: townJewelerEvidence.id, buildings: townJewelerEvidence.buildings,
+      jewelerAccess = { ...townServiceResults[0], id: townJewelerEvidence.id, buildings: townJewelerEvidence.buildings,
         southEntrances: entrances.map(({ at }) => at), landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true } };
     }
-    if (desertTownTheater) {
-      const { exterior } = desertTownTheaterEvidence.replay.buildings[0];
-      const entrances = desertTownTheater.builds[0].candidate.plan.entrances;
+    async function enterTownService(fixture, evidence, result) {
+      const { exterior } = evidence.replay.buildings[0];
+      const entrances = fixture.builds[0].candidate.plan.entrances;
       for (const [index, { at, facing }] of entrances.entries()) {
         const [x, feet, z] = exterior[index].from;
         const cross = facing === 'east' || facing === 'west' ? 2 : 0;
         await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
       }
-      theaterAccess = { ...finalTownService, entrances: entrances.map(({ at }) => at), coldNativeAccess: true };
+      return { ...result, entrances: entrances.map(({ at }) => at), coldNativeAccess: true };
     }
+    if (desertTownTheater) theaterAccess = await enterTownService(desertTownTheater, desertTownTheaterEvidence, townServiceResults[0]);
+    if (desertTownTemple) templeAccess = await enterTownService(desertTownTemple, desertTownTempleEvidence, townServiceResults[1]);
     if (counterWitness) {
       const point = counterWitness.access.point;
       redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
@@ -1580,7 +1600,7 @@ try {
     }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
-    const expectedReceiptCount = finalTownService ? 7 : additionalExtension ? 6 :
+    const expectedReceiptCount = townServiceResults.length ? 6 + townServiceResults.length : additionalExtension ? 6 :
       priorRoster || townResidence || temperateVillageResidence ? 5 : 4;
     assert.deepEqual(receipts, Array.from({ length: expectedReceiptCount }, (_, index) => index + 1));
     let townGuardEvidence;
@@ -1598,6 +1618,7 @@ try {
       ...(desertTownResidence ? { approaches: [extensionFixture, followupFixture].filter(Boolean).map(stage => stage.builds[0].approachFill) } : {}),
       ...(jewelerAccess ? { jeweler: jewelerAccess } : {}),
       ...(theaterAccess ? { theater: theaterAccess } : {}),
+      ...(templeAccess ? { temple: templeAccess } : {}),
       ...(townGuardEvidence ? { townGuard: townGuardEvidence } : {}),
       ...(oasisVillage ? { generator: identity.generator, classification: 'village', nativeWaterCell: [2002, 7, -526],
         pavingCount: roadResult.count } : {}),

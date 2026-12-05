@@ -28,13 +28,14 @@ export const connectCityService = options => connectSettlementService(surveyCity
 export const connectVillageService = options => connectSettlementService(surveyHearthVillagePlot, prepareHearthVillagePlacement, options);
 
 function connectSettlementService(survey, prepare, { terrain, site, source, road, centers, isReserved, planBuildingPlacement,
-  radius = 32, reserveApproaches = false, anchors = road }) {
+  radius = 32, reserveApproaches = false, anchors = road, acceptApproaches = () => true }) {
   const { contract } = source;
   let connections;
   const report = survey(terrain, site, contract, planBuildingPlacement, {
     radius, centers, isReserved, tradeApproach: true,
     acceptPlacement(candidate) {
       const { plan: { bounds: { min, max } }, approaches } = candidate;
+      if (!acceptApproaches(approaches)) return false;
       const ownReservation = reserveApproaches ? hearthPlotReservation(candidate) :
         (x, z) => x >= min[0] && x < max[0] && z >= min[2] && z < max[2];
       const links = [];
