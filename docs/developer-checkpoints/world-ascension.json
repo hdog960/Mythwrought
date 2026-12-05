@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b359efc14c80468689164a2d9d6e469bf4ea3a7d",
+  "head": "52a41297259314da49668dcf6b2dcc3dabaf75e4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV live Cinnabar market and cold four-receipt Duneclasp",
+  "phase": "CIV first native 20-building city and merged streets",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium mounted the exact eight-building Duneclasp save, recovered the interrupted trade journal and verified the fourth typed receipt. Stock movement discovered the Cinnabar market. The original worker registered, rendered and served at the court. The stock Save and cold reopen kept the exact native store, actor shift position, original market marker and receipt replay. The v322 staged shell is the verified development build.",
-  "blocker": "Duneclasp is verified as an isolated eight-building city district. Full city size, ordinary settlement generation, production catalog admission and physical iPhone qualification remain open.",
-  "remaining": "Finish the expanded seed 42 desert city cohort targeting 20–30 exact original buildings. The first two surveys using 31 original provisional sources found 16 and 17 viable plots respectively. The current larger source pool includes additional original compact medium and large geometry.",
-  "next": "Complete the running terrain-led seed 42 region [-9,-10] survey using additional verified original sources and authenticate the native city cohort, streets and save if it reaches the inherited minimum.",
+  "done": "The authentic v45 desert city on seed 42 in region [-9,-10] met the inherited 20-building minimum. Six large and 14 medium original sources reopened with 13,881 authored standing positions. The 19 native street routes walk both directions on 1,884 cobbles. The largest building upper section is 76,464 bytes and terrain used 138,504 edits before paving. The original catalog selections remain provisional. Added a revision-checked natural bearing observation port and independently replayed the same 20 original plots and exact native construction hash from the discovered siting record.",
+  "blocker": "The native class-size city passes. Stock browser replay is active. Duneclasp remains a separately verified fortified city district. Production admission, broader biome coverage, physical iPhone qualification and creator release approval are still open.",
+  "remaining": "Finish the running Chromium closed-game 20-building city save and typed road proof. Complete any gate and institution roles the cohort still needs, then apply the same city qualification to the remaining biomes and ordinary generation.",
+  "next": "Close the stock 20-building city entrance, street and exact cold receipt replay. Continue institution breadth and the inherited city coverage rather than repeating existing native geometry checks.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium typed four-receipt trade journal recovery",
-    "Stock market discovery, actual rendered original worker, Save and exact cold shift and map",
-    "Exact native Cinnabar workday and prior town compatibility already verified at 512",
-    "Two bounded seed-42 natural plot surveys under original source constraints",
+    "20 original native buildings and 13,881 authored standing positions",
+    "19 bidirectional paved routes and 1,884 retained native cobbles",
+    "Independent 20-pose replay preserved every exact source pose and native geometry digest",
+    "11 deterministic roster and atomic cache cases",
+    "769 source-verified cache assets",
     "git diff --check"
   ],
   "files": [
+    "src/civilization/settlement-survey.mjs",
+    "tools/civilization/audit-natural-desert-city.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v322-duneclasp-market-workday-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v322-seed42-city-cohort-initial.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-twenty-building-city-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-twenty-city-poses.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Regenerate Duneclasp per checkpoints 508, 509 and 511",
-    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=DISTRICT --duneclasp-gates=GATES --duneclasp-trade=TRADE --placement-identities",
-    "Exact candidate release 20261204-duneclasp-market-workday-rc1",
-    "In-flight expanded city tool /tmp/mythwrought-large-city-cohort.mjs with input 42 -9 -10"
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Run node tools/civilization/audit-natural-desert-city.mjs BUILDER 42,-9,-10 --poses=ARCHIVED_POSES --stage=PATH",
+    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=PATH --placement-identities",
+    "Candidate release 20261204-desert-city-survey-rc1"
   ]
 }
