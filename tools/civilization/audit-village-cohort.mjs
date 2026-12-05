@@ -12,8 +12,12 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { connectVillageService, openTownService } from './town-service-survey.mjs';
+import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const args = process.argv.slice(2);
+const priorIndex = args.findIndex(flag => flag.startsWith('--after-larkhollow='));
+const priorPath = priorIndex < 0 ? null : args.splice(priorIndex, 1)[0].slice('--after-larkhollow='.length);
+
 const exportPath = args.at(-1)?.startsWith('--stage=') ? args.pop().slice('--stage='.length) : null;
 const profiles = new Map([
   ['--current-profile', WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR],
@@ -30,8 +34,8 @@ const [sourceRoot, mode, uniRoot, ...extra] = args;
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
 assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--road', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
   (usesUni ? uniRoot : uniRoot === undefined) && (exportPath === null || (mode === '--road' && exportPath)) &&
-  (!temple || mode === '--road'),
-  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile for v39, --deep-profile for v40, or --temperate-v45. With --road, --temperate-temple-v45 adds the shrine and --temperate-theater-v45 adds both services. Add --stage=PATH to export a browser fixture.');
+  (!temple || mode === '--road') && (priorIndex < 0 || priorPath && temperate && !temple && exportPath && mode === '--road'),
+  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile for v39, --deep-profile for v40, or --temperate-v45. With --road, --temperate-temple-v45 adds the shrine and --temperate-theater-v45 adds both services. Add --stage=PATH to export a browser fixture. With --temperate-v45 and --road, --after-larkhollow=PATH uses the exact combined Forest and Duneflute save.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -68,7 +72,15 @@ const sources = await Promise.all(pins.map(async ([id, version]) => {
 const contracts = sources.map(source => source.contract);
 
 const seed = 180;
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+let priorSave, priorSha256, world;
+if (priorPath) {
+  const { placement } = JSON.parse(await readFile(priorPath, 'utf8'));
+  priorSha256 = '4a0dc660953f8e41eed32ef1023e0f902701994674a0443b65c42ce9387dc45b';
+  assert.equal(sha(placement), priorSha256);
+  ({ world, priorSave } = await inspectSavedVillageStage(placement, (world, image) => ({ world, priorSave: image })));
+} else {
+  world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+}
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const observed = [];
 let witness, qualification, stageHashes;
@@ -172,10 +184,13 @@ for (const [rx, rz] of villageRegions) {
           }
         }
         qualification = await replayVillageRoad({ world, plots, site, route: connection.route, reserved, service,
-          extendService, doorCrossing: theater ? hearthsDoorCrossing : undefined,
+          extendService, priorSave, doorCrossing: theater || priorSave ? hearthsDoorCrossing : undefined,
           capture: exportPath ? records => Object.assign(stage, records) : undefined });
         if (temperate && exportPath) stageHashes = {
           placement: sha(stage.placement), road: sha(JSON.stringify(stage.road)),
+          ...(priorSave ? { paved: sha(stage.paved), placementBytes: Buffer.byteLength(stage.placement),
+            pavedBytes: Buffer.byteLength(stage.paved), placementFormat: JSON.parse(stage.placement).version,
+            pavedFormat: JSON.parse(stage.paved).version } : {}),
           ...(temple ? { service: sha(stage.service.record) } : {}),
           ...(theater ? { secondService: sha(stage.secondService.record) } : {}),
         };
@@ -193,5 +208,5 @@ assert.ok(witness, 'No two distinct houses passed the bounded site search');
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ sourceHead, seed, generator: world.base.generationProfile.generator,
   contracts: pins, ...(mode ? { site: witness.site.id, [mode.slice(2)]: qualification } : { observed, witness }),
-  ...(stageHashes ? { stageHashes } : {}),
+  ...(stageHashes ? { stageHashes } : {}), ...(priorSha256 ? { priorSha256 } : {}),
   productionAdmitted: false, worldSaveChanged: false }, null, 2));

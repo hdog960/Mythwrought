@@ -44,11 +44,21 @@ const larkhollowVillage = larkhollowPath ? JSON.parse(await readFile(larkhollowP
 const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json'), 'utf8')) : null;
 const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-duneflute='))?.slice('--larkhollow-after-duneflute='.length);
-assert.ok(!dualPath || dunefluteRoad && dunefluteInnkeeper, 'The dual settlement needs both exact Duneflute buildings, road and innkeeper');
+const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
+assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
+assert.ok(!thirdPath || dualPath, 'The temperate settlement needs the exact combined Forest and Duneflute save');
 const dualStage = dualPath ? JSON.parse(await readFile(dualPath, 'utf8')).placement : null;
 const dualEvidence = dualStage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v289-dual-settlement-native.json'), 'utf8')) : null;
 if (dualStage) assert.equal(createHash('sha256').update(dualStage).digest('hex'), dualEvidence.placementSha256);
+const thirdStage = thirdPath ? JSON.parse(await readFile(thirdPath, 'utf8')) : null;
+const thirdEvidence = thirdStage ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v290-three-settlements-native.json'), 'utf8')) : null;
+if (thirdStage) {
+  for (const name of ['placement', 'paved']) {
+    assert.equal(createHash('sha256').update(thirdStage[name]).digest('hex'), thirdEvidence.stageHashes[name]);
+  }
+}
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
@@ -645,20 +655,20 @@ try {
           return snapshot.raw;
         } finally { tx.close(); }
       },
-      async stageForest(record) {
+      async stageFollowing(record, previous) {
         const { openVillagePlacementStage, villagePlacementStageScope } = await load('civilization/placement-stage.mjs');
         const host = { storage: rawStorage, isolated: true, locks: navigator.locks,
           verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
-        // Finalize the already-verified road before preparing the next site's witness.
-        const previous = JSON.parse(await window.fixture.townHistory()).receipts.at(-1);
-        const roadFinalized = await withVillagePlacementOwner({ ...host, scope: identity }, owner =>
+        const { site: previousSite, seed: previousSeed, generator: previousGenerator } = JSON.parse(previous.request.evidence);
+        const finalized = await withVillagePlacementOwner({ ...host,
+          scope: { site: previousSite, seed: previousSeed, generator: previousGenerator } }, owner =>
           owner.finalize(evidence => ({ ok: previous.request.evidence === evidence, replayed: true, receipt: previous })));
-        if (!roadFinalized.ok) throw Error('Duneflute road finalization failed: ' + JSON.stringify(roadFinalized));
-        const forest = villagePlacementStageScope(record);
-        const { stage } = openVillagePlacementStage(record, forest);
-        return withVillagePlacementOwner({ ...host, scope: forest }, async owner => {
+        if (!finalized.ok) throw Error('Prior settlement finalization failed: ' + JSON.stringify(finalized));
+        const next = villagePlacementStageScope(record);
+        const { stage } = openVillagePlacementStage(record, next);
+        return withVillagePlacementOwner({ ...host, scope: next }, async owner => {
           const prepared = owner.prepare(record);
-          if (prepared.state !== 'prior') throw Error('Forest stage differs from the native town save: ' + prepared.state);
+          if (prepared.state !== 'prior') throw Error('New settlement differs from the native save: ' + prepared.state);
           const result = await owner.apply(storage => {
             for (const [name, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [index, key] of keys.entries()) {
               const value = stage.staged[name][index];
@@ -667,12 +677,16 @@ try {
               else storage.setItem(key, value);
             }
           });
-          window.forest = stage.staged;
+          window.secondarySettlement = stage.staged;
           return result.state;
         });
       },
-      forestRecovered() {
-        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.forest);
+      secondaryRecovered() {
+        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.secondarySettlement);
+      },
+      commitSecondaryRoad({ record, predecessor }) {
+        const host = { storage: localStorage, indexedDB, locks: navigator.locks, hostname: location.hostname };
+        return commitCivFixtureRoad(host, { record, predecessors: [predecessor] });
       },
       readPhysicalWorld() {
         const { world } = openM2World(worldStorage, planM2WorldChoice(String(seed)));
@@ -1297,13 +1311,16 @@ try {
     duneflutePaving.receipt = await setup.evaluate(() => window.fixture.commitRoad());
     assert.equal(duneflutePaving.receipt, 3);
   }
-  let priorTownHistory, forestReceipt;
-  if (dualStage) {
-    priorTownHistory = await setup.evaluate(() => window.fixture.townHistory());
-    assert.equal(await setup.evaluate(record => window.fixture.stageForest(record), dualStage), 'journal-recoverable');
+  const recoverFollowing = async (record, previous) => {
+    assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
-    assert.equal(await setup.evaluate(() => window.fixture.forestRecovered()), true);
+    assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
+  };
+  let priorTownHistory, forestReceipt, thirdReceipts;
+  if (dualStage) {
+    priorTownHistory = await setup.evaluate(() => window.fixture.townHistory());
+    await recoverFollowing(dualStage, JSON.parse(priorTownHistory).receipts.at(-1));
     const committed = await setup.evaluate(record => window.fixture.commitPrimary(record), dualStage);
     assert.equal(committed.ok, true, JSON.stringify(committed));
     assert.equal(committed.replayed, false);
@@ -1315,6 +1332,26 @@ try {
     assert.equal(forestReceipt.request.evidence, expectedReference);
     assert.equal(forestReceipt.outcome, expectedReference);
     assert.equal(await setup.evaluate(() => window.fixture.townHistory()), priorTownHistory);
+  }
+  if (thirdStage) {
+    await recoverFollowing(thirdStage.placement, forestReceipt);
+    const first = await setup.evaluate(record => window.fixture.commitPrimary(record), thirdStage.placement);
+    assert.equal(first.ok, true, JSON.stringify(first));
+    assert.equal(first.replayed, false);
+    assert.equal(first.receipt.claim, thirdEvidence.site);
+    assert.equal(first.receipt.revision, 1);
+    const thirdScope = villagePlacementStageScope(thirdStage.placement);
+    assert.equal(first.receipt.outcome, villagePlacementReceiptReference(thirdScope, thirdEvidence.stageHashes.placement));
+    await recoverFollowing(thirdStage.paved, first.receipt);
+    const commitRoad = predecessor => setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+      { record: thirdStage.paved, predecessor });
+    assert.deepEqual(await commitRoad(forestReceipt.request), { ok: false, state: 'missing-predecessor' });
+    const road = await commitRoad(first.receipt.request);
+    assert.equal(road.ok, true, JSON.stringify(road));
+    assert.equal(road.replayed, false);
+    assert.equal(road.receipt.revision, 2);
+    assert.equal(road.receipt.outcome, villagePlacementReceiptReference(thirdScope, thirdEvidence.stageHashes.paved, 'road'));
+    thirdReceipts = [first.receipt, road.receipt];
   }
   let street;
   if (cityRoad) {
@@ -2439,7 +2476,7 @@ try {
       residence = { entrance: secondEntrance, receipts, exactPlacements: true };
     }
     if (duneflutePaving) {
-      assert.equal(await setup.evaluate(() => window.fixture[window.forest ? 'forestRecovered' : 'roadRecovered']()), true);
+      assert.equal(await setup.evaluate(() => window.fixture[window.secondarySettlement ? 'secondaryRecovered' : 'roadRecovered']()), true);
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), duneflutePaving.cell), 71);
       duneflutePaving.walk = await walkRoadStep(reopened);
     }
@@ -2452,17 +2489,32 @@ try {
     assert.ok(await reopened.evaluate(({ supports, stone }) => supports.every(at =>
       window.__mythwroughtTest.block(...at) === stone), { supports, stone: BLOCK.STONE }));
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let forest;
+    let forest, temperate;
     if (dualEvidence) {
       const forestEntrance = entranceWitness(dualEvidence.accepted.entrances[0], dualEvidence.replay.exteriorWalk.from);
       await enterService(reopened, forestEntrance);
-      const nativeCold = await setup.evaluate(() => window.fixture.forestRecovered());
+      if (thirdStage) {
+        const entrances = thirdStage.road.buildings.map(({ plan }, index) =>
+          entranceWitness(plan.entrances[0], thirdEvidence.road.houses[index].exteriorWalk.from));
+        for (const entry of entrances) await enterService(reopened, entry);
+        const { stage } = openVillagePlacementStage(thirdStage.paved, villagePlacementStageScope(thirdStage.paved));
+        assert.equal(await reopened.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
+          stage.road.map(cell => cell.at)), true);
+        temperate = { site: thirdEvidence.site, entrances, pavingCells: stage.road.length,
+          receipts: thirdReceipts.map(receipt => receipt.revision), foreignPredecessorRefused: true };
+      }
+      const nativeCold = await setup.evaluate(() => window.fixture.secondaryRecovered());
       assert.equal(nativeCold, true);
       assert.equal(await setup.evaluate(() => window.fixture.townHistory()), priorTownHistory);
       await reopened.close();
       assert.deepEqual(await setup.evaluate(record => window.fixture.commitPrimary(record), dualStage),
         { ok: true, replayed: true, receipt: forestReceipt });
-      assert.equal(await setup.evaluate(() => window.fixture.forestRecovered()), true);
+      if (thirdStage) {
+        assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+          { record: thirdStage.paved, predecessor: thirdReceipts[0].request }),
+        { ok: true, replayed: true, receipt: thirdReceipts[1] });
+      }
+      assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
       forest = { site: forestReceipt.claim, placementSha256: dualEvidence.placementSha256,
         revision: forestReceipt.revision, entrance: forestEntrance, exactColdWorld: nativeCold,
         priorTownHistoryPreserved: true, finalizedRetry: true };
@@ -2476,7 +2528,7 @@ try {
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
       placementReceiptRevision: 1, exactColdWorld: true, originalDoorReached: true,
       ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}),
-      ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}) }, null, 2));
+      ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}) }, null, 2));
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();

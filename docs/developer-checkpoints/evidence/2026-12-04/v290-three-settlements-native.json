@@ -1,0 +1,112 @@
+{
+  "sourceHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v45",
+  "contracts": [
+    [
+      "r1:house:temperate:small:009",
+      "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d"
+    ],
+    [
+      "r1:house:temperate:small:016",
+      "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7"
+    ]
+  ],
+  "site": "civ:surface-v1:180:4:-2",
+  "road": {
+    "schema": 1,
+    "baseEdits": 32109,
+    "pack2Cells": 277,
+    "manual14Cells": 84,
+    "pack5Instances": 10,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "3503aee9ef9ea8cdba9bc35af157b953c9e2438d433e5124ad4c1f3ddaacbb32",
+    "paving": "limestone-cobbled-walk",
+    "roadCells": 43,
+    "roadSha256": "77df3ab1b85d9d80f3f744930032e1a0e8786a55a13b6e8fec38b009fdda8a01",
+    "roadEnds": [
+      {
+        "at": [
+          3439,
+          6,
+          -1062
+        ],
+        "id": 1
+      },
+      {
+        "at": [
+          3403,
+          5,
+          -1066
+        ],
+        "id": 1
+      }
+    ],
+    "houses": [
+      {
+        "canonicalId": "r1:house:temperate:small:009",
+        "walkableCellsChecked": 435,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            3439.6,
+            7,
+            -1061.5
+          ],
+          "to": [
+            3439.6,
+            8.00063671875,
+            -1054.9854166666662
+          ]
+        }
+      },
+      {
+        "canonicalId": "r1:house:temperate:small:016",
+        "walkableCellsChecked": 616,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            3403.6,
+            6,
+            -1065.5
+          ],
+          "to": [
+            3403.6,
+            8.0007802734375,
+            -1058.9854166666662
+          ]
+        }
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 776,
+      "reached": 45,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 766,
+      "reached": 45,
+      "reason": null
+    },
+    "originalConstructionPreserved": true,
+    "reservedAndStaleRefused": true
+  },
+  "stageHashes": {
+    "placement": "e7d43b99dbd8687dbd30200c980e888d2a14525024b0f91d4ec499624f269b3f",
+    "road": "8da8ab91ad06716bd4027393b640e4cfdf558a5e3709bec1e29bba9035d367e5",
+    "paved": "b210b0223993b5f3631262f6d8dd75573bbb595965d183d6afec2bc0ba54cd10",
+    "placementBytes": 1254739,
+    "pavedBytes": 1587741,
+    "placementFormat": 5,
+    "pavedFormat": 5
+  },
+  "priorSha256": "4a0dc660953f8e41eed32ef1023e0f902701994674a0443b65c42ce9387dc45b",
+  "productionAdmitted": false,
+  "worldSaveChanged": false
+}

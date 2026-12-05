@@ -416,16 +416,17 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
 }
 
 export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, extendService, capture, supportedCohort,
-  prepareRoad = prepareVillageRoad }) {
-  const prepared = await stageVillagePlots(world, plots);
+  prepareRoad = prepareVillageRoad, priorSave }) {
+  const prepared = await stageVillagePlots(world, plots, priorSave);
   const { staged, storage } = prepared;
   const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
   const plans = plots.map(plot => plot.plan);
-  let cohortPlacement;
+  let cohortPlacement, beforeRoad;
   if (capture || supportedCohort) {
     reopenVillage(world, prepared);
     const expected = readVillagePlacementSave(storage, world.seed);
     const record = encodeVillagePlacementStage({ ...scope, plans, before: prepared.before, staged: expected });
+    if (priorSave) beforeRoad = expected;
     if (supportedCohort) cohortPlacement = await verifySupportedTownCohort({
       world, site, prepared, expected, scope, record, ...supportedCohort,
     });
@@ -459,6 +460,11 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
   assert.ok(paveVillageRoad(staged, cells));
 
   const { loaded, reloaded } = reopenVillage(world, prepared);
+  if (prepared.prior) {
+    assertConstructionRetained(prepared.prior, constructionRows(loaded, reloaded));
+    if (capture) capture({ paved: encodeVillagePlacementStage({ ...scope, plans, road: cells,
+      before: beforeRoad, staged: readVillagePlacementSave(storage, world.seed) }) });
+  }
   const roadKeys = new Set(cells.map(({ at }) => at.join(',')));
   const outsideRoad = cell => !roadKeys.has(cell.slice(0, 3).join(','));
   assert.deepEqual(loaded.save().edits.filter(outsideRoad), before.edits);
