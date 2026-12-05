@@ -3,12 +3,14 @@ import { candidateForRegion, assessReservation } from '../../src/forgotten-depth
 import { buildGraph } from '../../src/forgotten-depths/graph.mjs';
 import { buildDungeonGeometry, CELLS, verifyGeometry } from '../../src/forgotten-depths/geometry.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
-import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides, worldKey } from '../../src/voxel.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 
 const useFurnishing = process.argv.includes('--furnished');
+const generator = process.argv.includes('--profile=v43') ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const secondSeed = process.argv.includes('--seed=-743');
 const site = secondSeed ? {
   seed: -743, region: [-1,-1], connection: [-111,-149,375], socket: [-67,-149,375],

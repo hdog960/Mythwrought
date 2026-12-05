@@ -276,7 +276,8 @@ const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || ae
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
-const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway');
+const aetherwildsConclave = process.argv.includes('--aetherwilds-conclave');
+const aetherwildsSecondSigned = process.argv.includes('--aetherwilds-second-signed-gateway') || aetherwildsConclave;
 const aetherwildsRelic = aetherwildsSecondSigned || aetherwildsCrossing || aetherwildsArrival || aetherwildsOre ||
   process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
@@ -912,7 +913,7 @@ try {
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1') +
     (firstDescentQuest ? '&first-descent-fixture=1' : '') +
-    (forgottenDepthsEntrance ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
+    (forgottenDepthsEntrance || aetherwildsConclave ? '&forgotten-depths-fixture=1' : ''), { waitUntil: 'domcontentloaded' });
   if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
@@ -985,6 +986,36 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
+  async function walkTo([x, feet, z], radius = .24) {
+    await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
+    await page.keyboard.down('w');
+    try {
+      return await page.waitForFunction(([x, feet, z, radius]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        if (!pose.onGround || Math.abs(pose.feet - feet) > .035 ||
+            Math.hypot(pose.x - x - .5, pose.z - z - .5) > radius) return null;
+        return pose;
+      }, [x, feet, z, radius], { timeout: 80000 }).then(handle => handle.jsonValue());
+    } finally { await page.keyboard.up('w'); }
+  }
+
+  function readDungeonBytes() {
+    const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'fd-v41-relocated-candidate-r2']);
+    return page.evaluate(async ({ scope, prefix, key }) => {
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      return new Promise((resolve, reject) => {
+        const open = indexedDB.open(prefix + GAMEPLAY_DB);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+          const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+          transaction.oncomplete = () => { db.close(); resolve(request.result); };
+          transaction.onabort = () => { db.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, prefix: V8_STORAGE_PREFIX, key });
+  }
+
   if (forgottenDepthsEntrance) {
     startPhase('walk the original stair into the mounted Forgotten Depths entrance and hub');
     const evidence = forgottenDepthsSecondWorld ? 'forgotten-depths-v41-shattered-conclave-native.json' :
@@ -999,33 +1030,8 @@ try {
     const start = forgottenDepthsDiscovery && !forgottenDepthsSecondWorld ? [432, -121, 124] : expected.stations[0];
     if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition)
       await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
-    async function walkTo([x, feet, z], radius = .24) {
-      await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
-      await page.keyboard.down('w');
-      try {
-        return await page.waitForFunction(([x, feet, z, radius]) => {
-          const pose = window.__mythwroughtTest.m5ObservedPose();
-          if (!pose.onGround || Math.abs(pose.feet - feet) > .035 ||
-              Math.hypot(pose.x - x - .5, pose.z - z - .5) > radius) return null;
-          return pose;
-        }, [x, feet, z, radius], { timeout: 80000 }).then(handle => handle.jsonValue());
-      } finally { await page.keyboard.up('w'); }
-    }
     if (forgottenDepthsDiscovery) {
-      const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'fd-v41-relocated-candidate-r2']);
-      const readBytes = () => page.evaluate(async ({ scope, prefix, key }) => {
-        const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
-        return new Promise((resolve, reject) => {
-          const open = indexedDB.open(prefix + GAMEPLAY_DB);
-          open.onerror = () => reject(open.error);
-          open.onsuccess = () => {
-            const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
-            const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
-            transaction.oncomplete = () => { db.close(); resolve(request.result); };
-            transaction.onabort = () => { db.close(); reject(transaction.error); };
-          };
-        });
-      }, { scope, prefix: V8_STORAGE_PREFIX, key });
+      const readBytes = readDungeonBytes;
       const waitForRevision = revision => page.waitForFunction(revision =>
         window.__mythwroughtTest?.forgottenDepthsDiscovery()?.revision === revision, revision, { timeout: 25000 });
       await waitForRevision(preparedExpedition?.revision ?? 0);
@@ -5648,6 +5654,27 @@ try {
       await aimPedestal();
     }
     const before = await saved(basinSeed);
+    let dungeon = null, dungeonBytes = null;
+    if (aetherwildsConclave) {
+      startPhase('walk into Shattered Conclave on the Aetherwilds world profile');
+      const entrance = JSON.parse(await readPortable('forgotten-depths-v43-shattered-conclave-native.json'));
+      const source = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+      assert.equal(entrance.generator, activeGenerator);
+      assert.equal(source.graph, entrance.graph);
+      assert.deepEqual(source.socket, entrance.socket);
+      await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 0,
+        undefined, { timeout: 25000 });
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entrance.stations[0]);
+      const poses = [];
+      for (const station of entrance.stations.slice(1,-1)) poses.push(await walkTo(station));
+      await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 1,
+        undefined, { timeout: 25000 });
+      dungeonBytes = await readDungeonBytes();
+      const record = JSON.parse(dungeonBytes);
+      assert.deepEqual(JSON.parse(record.state).discovered, ['r0.0']);
+      assert.deepEqual(await saved(basinSeed), before);
+      dungeon = { source, poses, receipt: record.receipts[0] };
+    }
     startPhase('walk to the second signed doorway and claim its original Aetherheart');
     await approachPedestal();
     await tap('Claim Aetherheart');
@@ -5708,13 +5735,20 @@ try {
     await tap('Return through the rod');
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'main');
     const canonical = await readHarvest();
+    if (dungeon) {
+      await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 1,
+        undefined, { timeout: 25000 });
+      assert.equal(await readDungeonBytes(), dungeonBytes);
+      assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), dungeon.source);
+    }
     assert.deepEqual(JSON.parse(canonical.state).crossing.player, { dimension: 'main', x: 143, y: -26, z: 126 });
     assert.deepEqual(canonical.receipts.slice(0, savedPosition.revision), savedPosition.receipts);
     assert.deepEqual(await saved(basinSeed), surfaceBytes);
     for (const [seed, old] of originals) assert.deepEqual(await saved(seed), old);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      site, arrived, canonical, surfaceBytes, returnedThroughRod: true }, null, 2));
+      site, arrived, canonical, surfaceBytes, returnedThroughRod: true,
+      ...(dungeon ? { dungeon, exactDungeonRecovery: true } : {}) }, null, 2));
   } else if (aetherwildsArrival) {
     startPhase('native Aetherwilds landing collision and installed offline WebGL render');
     const origin = await saved(basinSeed);
