@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "40fe6e8f05e2b940e24dddf4e20c980eae008757",
+  "head": "68bd099d81052e48e4ffdec0bd26d2faf9242de4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,36 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact large city terrain storage and stock cold recovery",
+  "phase": "CIV Duneclasp native wall renderer and gate replacement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original Duneclasp city now fits the unchanged 2 MiB placement witness and native isolated browser quota. Version nine encodes the 640,620-byte witness and restores the exact canonical 4 MB native primary and journal. Isolated storage reduces each to about 622 KB. Two stock edits and interrupted-primary recovery peaked at 1,876,605 bytes with exact backup and ordinary slot preserved. Chromium restored the journal, crossed the original open gate under stock control, saved and reopened the exact native layers and typed receipt. Persistent Linux WebKit verified 767 public candidate assets and retained historical offline save bytes through the installed upgrade.",
-  "blocker": "The isolated Duneclasp stock trial passes. CIV production catalog admission and physical iPhone release qualification remain open.",
-  "remaining": "Verify original v45 wall mesh ownership and gate replacement under inherited budgets. Continue exact medium city circuit sites and city cohort evidence.",
-  "next": "Measure the original Duneclasp wall on current v45 terrain with native mesh and stream owners at gate approaches and the wall walk. Verify gate close and reopen replacement keeps the original GPU budgets.",
+  "done": "Measured the exact recovered v45 Duneclasp save with native terrain, water and Manual14 meshes. Checked 300 wall owners and 898 owners across 122 original wall navigation and gate approach positions. Every body owner was selected. The largest wall upper section is 302,184 bytes, sampled upper resident usage peaked at 903,744 bytes and the original 25 total and eight upper owner caps held. Both real gate assemblies replace their surface mesh and reproduce the exact open geometry after reopening. All saved native bytes remained unchanged during this audit.",
+  "blocker": "This wall is qualified on isolated v45 city terrain. Final city cohorts, production admission and physical iPhone qualification remain open.",
+  "remaining": "Advance the 20–30 building city requirement with distinct original medium and large structures and connected roads. Continue exact medium circuit siting and production catalog qualification.",
+  "next": "Survey original medium and large desert buildings on the native Duneclasp city region. Check full-source footprints and exact terrain bearing before materializing the first connected district.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "29 focused Pack3 placement, persistence and atomic offline cases",
-    "Exact compact witness and corrupted envelope refusal",
-    "5 MiB isolated quota and interrupted journal recovery",
-    "Chromium stock Duneclasp gate, Save and cold typed receipt",
-    "Linux WebKit persistent installed upgrade and historical offline bytes",
-    "Optional Foundry offline audit covered 748 modules and 2,082 relative imports",
+    "Native wall and neighboring renderer section geometry across 122 original positions",
+    "Current height-stream body ownership and inherited GPU budget validation",
+    "Both gate assemblies close, replace native mesh and reopen byte-exactly",
     "git diff --check"
   ],
   "files": [
-    "src/terrain-save-runs.mjs",
-    "src/civilization/placement-stage.mjs",
-    "src/manual-biomes/mountain-v8-isolated-storage.mjs",
-    "tools/civilization/audit-city-terrain-quota.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v319-duneclasp-compact-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v319-installed-upgrade-webkit.json"
+    "tools/civilization/audit-duneclasp-city-mesh.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v319-duneclasp-city-mesh.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Regenerate wall with node tools/civilization/audit-duneclasp-city-wall.mjs PINNED_BUILDER --stage=PATH",
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Chromium node tests/civ-closed-game-browser.mjs --surveyed-settlement=PATH --placement-identities"
+    "Generate the exact wall stage with audit-duneclasp-city-wall.mjs PINNED_BUILDER --stage=PATH",
+    "Run audit-duneclasp-city-mesh.mjs PINNED_BUILDER WALL_STAGE",
+    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
