@@ -82,9 +82,11 @@ const forgottenDepthsTrap = process.argv.includes('--forgotten-depths-trap');
 const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
 const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
 const forgottenDepthsRetraction = process.argv.includes('--forgotten-depths-retraction');
+const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
-  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction;
+  forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
+  forgottenDepthsFlood;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -1118,6 +1120,60 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, cell, support,
           ordinaryEdit: [...cell,3], restoredOriginalSave: true, unchangedDungeonReceipts: true }, null, 2));
+      } else if (forgottenDepthsFlood) {
+        startPhase('walk the original first-floor loop to the authored basin trigger');
+        for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {
+          poses.push(await walkTo(point));
+          await waitForRevision(index + 2);
+        }
+        const id = 'flood:r0.15:deep-v1';
+        const cells = await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsFloodCells(id), id);
+        const readBasin = () => page.evaluate(cells =>
+          cells.map(cell => window.__mythwroughtTest.block(...cell)), cells);
+        assert.equal(cells.length, 39);
+        assert.ok((await readBasin()).every(type => type === 0));
+        poses.push(await walkTo([446,-121,66]));
+        await waitForRevision(4);
+        const filled = JSON.parse(await readBytes());
+        const fill = JSON.parse(filled.receipts.at(-1).outcome);
+        assert.equal(fill.kind, 'dungeon-basin-filled');
+        assert.equal(fill.record.id, id);
+        assert.ok((await readBasin()).every(type => type === 76));
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('cold restore the wet basin, swim with original controls and let the original timer drain it');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(4);
+        assert.ok((await readBasin()).every(type => type === 76));
+        await page.evaluate(() => window.__mythwroughtTest.teleportCave(450,-121,69));
+        const wetPose = await page.waitForFunction(() => {
+          const game = window.__mythwroughtTest;
+          const pose = game.m5ObservedPose(), immersion = game.observedWaterImmersion();
+          const waterSections = Number(document.querySelector('#scene').dataset.waterSections);
+          return immersion >= .35 && waterSections > 0 ? { ...pose, immersion, waterSections } : null;
+        }, undefined, { timeout: 25000 }).then(handle => handle.jsonValue());
+        await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(450.5, -117.1, 71.5));
+        await page.keyboard.down('w');
+        let swimming;
+        try {
+          swimming = await page.waitForFunction(z => {
+            const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+            return pose.z > z + .35 && !pose.onGround && game.observedWaterImmersion() >= .35 ? pose : null;
+          }, wetPose.z, { timeout: 20000 }).then(handle => handle.jsonValue());
+        } finally { await page.keyboard.up('w'); }
+        await waitForRevision(5);
+        const drained = JSON.parse(await readBytes()), checked = JSON.parse(drained.receipts.at(-1).outcome);
+        assert.equal(checked.kind, 'dungeon-basin-drained');
+        assert.equal(checked.record.fill.receiptId, fill.receipt.receiptId);
+        assert.equal(checked.record.drain.receiptId, 'gi2:5');
+        assert.ok((await readBasin()).every(type => type === 0));
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, cells, wetPose, swimming,
+          fill, drain: checked, revision: drained.revision, glError, wetColdRestore: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsTrap) {
         startPhase('walk the original loop and reach an untriggered freezing vent');
         for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {

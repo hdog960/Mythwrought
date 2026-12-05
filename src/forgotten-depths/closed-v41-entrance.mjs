@@ -4,12 +4,15 @@ import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mj
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
+import { waterCell } from '../block-packs/pack-2/water.mjs';
+import { markMobSourceMutation } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { candidateForRegion } from './foundation.mjs';
 import { buildDungeonGeometry } from './geometry.mjs';
 import { furnishDungeon } from './interior.mjs';
 import { buildGraph, graphStateBinding } from './graph.mjs';
 import { retractCatalog } from './retracting-stairs.mjs';
+import { floodCatalog } from './final-traps.mjs';
 
 const seed = 180;
 const connection = Object.freeze([390, -121, 124]);
@@ -20,6 +23,7 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
   #readTerrain;
   #protectedCell;
   #constructionCell;
+  #floodWater = new Set();
 
   constructor(world, readTerrain, protectedCell, constructionCell, source, layout) {
     super(world.base, world.pack2Snapshot().cells);
@@ -32,13 +36,51 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
 
   get(x, y, z) {
     const authored = this.#readTerrain(x, y, z);
-    if (authored === undefined || this.edits.has(worldKey(x, y, z)))
-      return super.get(x, y, z);
+    if (authored === undefined) return super.get(x, y, z);
+    const key = worldKey(x, y, z);
+    if (this.#floodWater.has(key) || this.edits.has(key)) return super.get(x, y, z);
     return authored;
   }
 
   ownsForgottenDepthsCell(x, y, z) {
-    return this.#protectedCell(x, y, z);
+    return this.#floodWater.has(worldKey(x, y, z)) || this.#protectedCell(x, y, z);
+  }
+
+  pack2Snapshot() {
+    const snapshot = super.pack2Snapshot();
+    snapshot.cells = snapshot.cells.filter(row => !this.#floodWater.has(worldKey(row[0], row[1], row[2])));
+    return snapshot;
+  }
+
+  floodOwnership(...cell) {
+    const key = worldKey(...cell);
+    if (this.#floodWater.has(key)) return 'generated-flood';
+    return this.get(...cell) === BLOCK.AIR && !this.edits.has(key) && !this.getPack2State(...cell) ? 'unmodified-air' : null;
+  }
+
+  projectFloodCells(cells) {
+    const requested = new Map(cells.map(cell => [worldKey(...cell), cell]));
+    for (const cell of requested.values()) {
+      if (!this.floodOwnership(...cell)) throw Error('Dungeon flood overlaps an existing edit');
+    }
+    const changed = [];
+    for (const key of this.#floodWater) {
+      if (requested.has(key)) continue;
+      const state = this.pack2Cells.get(key);
+      this.pack2Cells.delete(key);
+      this._updateWaterBucket(key, state, null);
+      changed.push(key.split(',').map(Number));
+    }
+    for (const [key, cell] of requested) {
+      if (this.#floodWater.has(key)) continue;
+      const state = waterCell();
+      this.pack2Cells.set(key, state);
+      this._updateWaterBucket(key, null, state);
+      changed.push(cell);
+    }
+    this.#floodWater = new Set(requested.keys());
+    if (changed.length) markMobSourceMutation(this);
+    return changed;
   }
 
   set(x, y, z, id, rotation = 0) {
@@ -74,6 +116,8 @@ export function mountClosedV41Entrance(world, storage) {
     profile: world.base.generationProfile.generator, sourceVersion: 'fd-v41-relocated-candidate-r2',
   });
   const retracts = retractCatalog(geometry, furnishing, binding);
+  const floods = floodCatalog(geometry, furnishing, binding);
+  const floodsById = new Map(floods.map(spec => [spec.id, spec]));
   const retractions = new Map(retracts.map(spec => [spec.id, spec]));
   let interior = furnishing.view(), opened = new Set();
   let collapsed = new Set(), clearedDeck = new Map(), retracted = new Set(), clearedSteps = new Map();
@@ -120,7 +164,15 @@ export function mountClosedV41Entrance(world, storage) {
     connected.get(edge.b).push(edge);
   }
   const layout = Object.freeze({
-    graph, geometry, furnishing, binding, retracts,
+    graph, geometry, furnishing, binding, retracts, floods,
+    projectFloods(ids) {
+      const cells = ids.flatMap(id => {
+        const spec = floodsById.get(id);
+        if (!spec) throw Error('Unknown Forgotten Depths basin');
+        return spec.cells;
+      });
+      return mounted.projectFloodCells(cells);
+    },
     readRetractingCell(spec, x, y, z) {
       if (retractions.get(spec.id) !== spec || mounted.edits.has(worldKey(x, y, z)) ||
           !spec.cells.some(([a,b,c]) => x === a && y === b && z === c)) return null;

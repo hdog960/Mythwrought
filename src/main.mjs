@@ -1231,9 +1231,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const gate=world.forgottenDepthsLayout.gateAt(target.hit);
     return gate?.kind==='concealed-door'?gate:null;
   }
-  function projectDungeonProgress(mounted,doors,walkways,retractions){
+  function projectDungeonProgress(mounted,doors,walkways,retractions,floods){
     const layout=mounted.forgottenDepthsLayout;
-    const cells=[...layout.projectOpenDoors(doors),...layout.projectWalkways(walkways),...layout.projectRetractions(retractions)];
+    const cells=[...layout.projectOpenDoors(doors),...layout.projectWalkways(walkways),...layout.projectRetractions(retractions),
+      ...layout.projectFloods(floods)];
     if(!cells.length)return;
     const [[x,y,z]]=cells;
     try{refreshEditedMeshes(x,z,y,cells);}
@@ -1256,7 +1257,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([dungeon,journal])=>{
         const discovery=await dungeon.openForgottenDepthsDiscovery({
           indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
-          onProgress:(doors,walkways,retractions)=>projectDungeonProgress(next,doors,walkways,retractions),notify:message,
+          onProgress:(doors,walkways,retractions,floods)=>projectDungeonProgress(next,doors,walkways,retractions,floods),notify:message,
           canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
           readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
           resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
@@ -1272,6 +1273,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     dungeonDiscovery?.sampleRoute(now);
     dungeonDiscovery?.tickWalkway();
     dungeonDiscovery?.tickRetractions();
+    dungeonDiscovery?.tickFloods();
     dungeonDiscovery?.tickTraps();
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
@@ -5503,6 +5505,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
         forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,
+        forgottenDepthsFloodCells:id=>world.forgottenDepthsLayout?.floods.find(spec=>spec.id===id)?.cells??[],
       }:{}),
       mobStatus(){return mobSession?.status()??null;},
       ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),
