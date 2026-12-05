@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bb39fab32c1f209a786da593498ac42d471c5edd",
+  "head": "f0ad04ef045d0d38f1714cc38e4990566a851bcf",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV first large connected snow residence",
+  "phase": "CIV paved Rimeglass and Avalanche hospital streets",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Rimeglass Wintercourt Manor faces south at [2799,10,3781] on signed seed −743. The proposal uses 628 timber roof cells at original coordinates, moves one fixture onto authored timber backing and selects scholar-oak-stack. The original roof's observed minimum was 24,564 against the unchanged 12,000-vertex limit. Native checks verified 400 standing positions, six paired doors, the 107-position link to paving and three retained paths both ways. Chromium repaired the exact manor journal, walked the stock entrance, verified its fixture and backing, and restored the exact native save and six receipts. The Foundry verified the entrance image hash and decoded dimensions. Development build remains v329.",
-  "blocker": "The manor's original tile geometry exceeds the unchanged render budget. Five larger original timber-roof sources had no complete original footprint in the 224 by 416 paved corridor. The closed civic fixture uses a different save authority from the relic health owner.",
-  "remaining": "Qualify additional large and medium buildings and streets for the city gate, seek approval for proposed geometry, implement the hospital interaction through the correct health authority, and continue full Alpha release gates and iPhone qualification.",
-  "next": "Extend the paved district along the existing hospital and manor natural routes or qualify another compact large residence. Continue mandatory Alpha gates without treating closed fixture receipts as production admission.",
+  "done": "The existing city-road owner adds 11 hospital and 105 manor cobbles while preserving the natural step below the hospital's final rise. The native controller traversed all four district links both ways and preserved all five placement identities and construction sidecars. Chromium recovered the last interrupted extension, walked both new street surfaces and both original south doors, and restored the exact district and all eight receipts through the stock Save and cold reopen. Candidate remains v329.",
+  "blocker": "Snowreach and Icereach rejected all 3,744 corridor poses on surface, protected footprint or foundation depth. The follow-up west-side 224 by 288 screen found zero complete dry rectangles for either compact large residence. Avoid repeating these two terrain windows. The closed civic fixture has a distinct save authority from the private relic game.",
+  "remaining": "Complete the city roster, hospital health interaction, production building admission, other mandatory Alpha gates, Home Screen deployment and physical iPhone verification.",
+  "next": "Advance the canonical civic health boundary and the hospital interaction, or use an unsearched signed terrain band or independently qualified native snow site for additional city buildings. Preserve the authored source and production gate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native authoring, bidirectional route and exact interrupted-stage proof",
-    "Focused Chromium stock entrance and exact cold repair and six receipt replays",
-    "The Foundry visual inventory for the single PNG",
+    "Native four connected routes in both directions after both paving owners",
+    "Chromium two stock doors, two cobble steps, last native journal recovery and all eight exact receipt retries",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-rimeglass-district.mjs",
-    "tools/civilization/proposed-snow-house-repair.mjs",
+    "tools/civilization/audit-snow-district-streets.mjs",
     "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v329-rimeglass-district-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v329-rimeglass-district-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v329-snow-district-streets-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v329-snow-district-streets-browser.json"
   ],
   "recovery": [
-    "Rebuild milestone 530 paved district and hospital stage from their pinned Builder witnesses",
-    "Run audit-rimeglass-district.mjs PINNED_BUILDER HOSPITAL_STAGE WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=PATH",
-    "Append --rimeglass=RIMEGLASS_STAGE to milestone 531 browser command",
-    "Keep previous v329 release and production Home Screen unchanged"
+    "Rebuild the signed Rimeglass manor at checkpoint 532",
+    "Run audit-snow-district-streets.mjs RIMEGLASS_STAGE WINTERGLASS_STAGE NORTHGLAZE_STAGE --stage=PATH",
+    "Append --snow-district-streets=PATH to the Rimeglass browser fixture"
   ]
 }
