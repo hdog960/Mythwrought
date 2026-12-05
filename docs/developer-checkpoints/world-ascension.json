@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e5273e887b2470e1100f04582d1a6c9a4555aa9a",
+  "head": "cc6f3b9ce6fb8d6f5a175f13c9032f5ac162c420",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV ten-building seed-19 desert town with tavern and stable",
+  "phase": "Alpha 1.0 CIV twelve native seed-19 structures and v261 installed upgrade",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Placed Saffroncup Shade Tavern at [2799,15,3591] and Ochreshade Split-Yard Stable at [2614,12,3564]. The audits preserve 581 and 615 authored walk locations, the original door geometry and 36- and 50-position pedestrian links. Ochreshade uses its exact inherited furnishing repair and stable door overlay. The compact native stage repairs every journal and v261 Chromium cold reopens both new entrances with placement receipts 1–10.",
-  "blocker": "The tenth-building witness remains closed. The public branch and ordinary Home Screen world creation still require the original release and production admission gates.",
-  "remaining": "Reach the original 12–16 building town target, qualify procedural town generation, exact production catalog approval, regional gameplay and economy, physical iPhone acceptance and publication.",
-  "next": "Qualify two more original structures on the same signed seed-19 terrain and protect all current structures and routes. Batch their browser verification if the two authentic layouts fit.",
+  "done": "Coppershade and Marrowdune extend the exact seed-19 desert town to twelve physically qualified structures. Six original houses and six distinct services pass native replay. The last two buildings use successive format-6 witnesses, both under 2 MiB with exact journal repair. The independent v261 Home Screen Chromium rehearsal kept the prior release playable offline when a candidate asset was missing, then verified 757 assets and reopened the original historical save bytes offline after completing the upgrade.",
+  "blocker": "The native town reaches the original count threshold in the closed fixture. Production catalog admission, natural ordinary generation and iPhone device acceptance remain open.",
+  "remaining": "Complete the running twelve-building cold Chromium witness. Continue ordinary procedural settlement admission, the original regional and gameplay gates, physical iPhone play and release acceptance.",
+  "next": "Collect the running twelve-building cold Chromium result, then qualify deterministic catalog selection and natural settlement operation using the preserved original admission contracts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact format-6 native tavern and stable stages and signed original stable overlay",
-    "Cold Chromium v261 all ten placement receipts and both original entrances",
+    "Native exact twelve-building scope, six distinct service types and unchanged formation of all prior paths",
+    "Exact recovery in existing format 6, final witness SHA-256 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e",
+    "Same installed Chromium v261 upgrade from exact production with missing asset rollback and historical save recovery",
     "node --check and git diff --check"
   ],
   "files": [
     "tools/civilization/audit-seed19-desert-town-hearths.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-tavern-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-stable-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-tavern-stable-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-west-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-east-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v261-installed-production-upgrade.json"
   ],
   "recovery": [
-    "Use the signed four-building bundle, both residence stages, Theater stage and Temple stage with audit-seed19-desert-town-hearths.mjs. Pass --after-tavern=PATH for the stable.",
-    "Append --desert-town-tavern and --desert-town-stable to the unchanged browser predecessor arguments."
+    "Run the hearths audit with the signed predecessor stages through the stable using --after-stable and then --after-west, and add --desert-town-west-residence and --desert-town-east-residence to the browser command",
+    "Cold Chromium session pending at publication. The native witnesses and upgrade proof are complete."
   ]
 }
