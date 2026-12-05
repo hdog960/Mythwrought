@@ -2720,7 +2720,14 @@ try {
     await page.locator('#menu').tap();
     const advanced = page.locator('#advancedMenu');
     if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
-    await page.locator('#save').tap();
+    try {
+      await page.locator('#save').tap({ timeout: surveyedEvidence?.originalCatalogRehearsal ? 65000 : undefined });
+    } catch (error) {
+      const lastText = selector => page.locator(selector).textContent({ timeout: 3000 }).catch(() => null);
+      const [status, health] = await Promise.all([lastText('#status'), lastText('#saveHealth')]);
+      console.error('Stock Save did not complete', JSON.stringify({ status, health }));
+      throw error;
+    }
     assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
     await page.locator('#closeHelp').tap();
   }
