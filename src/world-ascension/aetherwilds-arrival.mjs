@@ -64,18 +64,28 @@ export function createAetherwildsArrival(seed) {
     return y < BOUNDS.minY || y > BOUNDS.maxY || (harvested.size && harvested.has(x + ',' + y + ',' + z)) ?
       BLOCK.AIR : reader.get(x, y, z);
   }
+  function isNaturalBloom(x, y, z) {
+    const bloom = 'aw:lantern-lily-bloom';
+    return y > composed.surface(x, z).height && composed.cell(x, y, z) === bloom &&
+      source.cell(x, y, z) === bloom && workplaces?.cell(x, y, z) === undefined;
+  }
   function applyHarvest(records) {
-    const added = [];
+    const added = [], foliage = [], solid = [];
     for (const { cell, plant } of records) {
       const key = cell.join(',');
       if (harvested.has(key)) continue;
       const material = byId.get(reader.get(...cell));
-      if (material?.id !== plant || material.solid) throw Error('Saved harvest does not match the original flora');
+      if (material?.id !== plant || (material.solid && !isNaturalBloom(...cell)))
+        throw Error('Saved harvest does not match the original flora');
       added.push(cell);
+      if (material.solid) {
+        const [x, y, z] = cell;
+        solid.push(cell, ...neighbors.map(([dx, dy, dz]) => [x + dx, y + dy, z + dz]));
+      } else foliage.push(cell);
     }
     for (const cell of added) harvested.add(cell.join(','));
     if (added.length) harvestEpoch++;
-    return added;
+    return { foliage, solid };
   }
   function admitNativeHabitat(id, point, observation) {
     const x = Math.floor(point[0]), y = point[1], z = Math.floor(point[2]);
@@ -178,7 +188,7 @@ export function createAetherwildsArrival(seed) {
   }
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    applyHarvest, isNaturalBloom, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
     undergroundResidentCount: () => undergroundCatalog?.residentCount() ?? 0,
     nearbyLandmark: pose => workplaces?.nameAt(pose) ?? undergroundCatalog?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??

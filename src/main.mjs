@@ -1638,8 +1638,9 @@ function start(nonblockStage=null,developmentHost=null){
       if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
       craftedStatus=privateAetherwildsRodStatus(state);
       if(state.harvestedFlora?.length){
-        const changedCells=arrivalTerrain.applyHarvest(state.harvestedFlora);
-        nativeDimension?.requestRefresh(changedCells);
+        const {foliage,solid}=arrivalTerrain.applyHarvest(state.harvestedFlora);
+        nativeDimension?.requestRefresh(foliage);
+        nativeDimension?.requestRefresh(solid,{blockMotion:true});
       }
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
         const changed=arrivalTerrain.trial.restoreProgress(state.windReliquary,saved.revision);

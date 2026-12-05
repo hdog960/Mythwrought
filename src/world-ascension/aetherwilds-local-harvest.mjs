@@ -1,6 +1,6 @@
 import { ACQUISITION16, harvestCandidate16 } from '../aetherwilds/harvest-sixteen.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { collides } from '../voxel.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 
 const source = 'aetherwilds:natural-harvest';
@@ -19,8 +19,13 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
     terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
   if (!target || !resident(...target.cell) || terrain.harvestRevision() !== revision) return null;
   const material = terrain.material(terrain.getVisual(...target.cell));
-  if (!material || material.solid || !mature.has(material.id)) return null;
+  if (!material || !mature.has(material.id)) return null;
   const [x, y, z] = target.cell;
+  if (material.solid) {
+    if (!terrain.isNaturalBloom(x, y, z)) return null;
+    const afterCut = { get: (X, Y, Z) => X === x && Y === y && Z === z ? BLOCK.AIR : terrain.world.get(X, Y, Z) };
+    if (!collides(afterCut, player.x, player.feet - .05, player.z)) return null;
+  }
   const candidate = harvestCandidate16(material.id, { dimension: DIMENSION, material: material.id,
     natural: true, edited: false, mature: true, resident: true, revision, x, y, z });
   return candidate ? { cell: target.cell, plant: candidate.source, item: candidate.item, revision } : null;

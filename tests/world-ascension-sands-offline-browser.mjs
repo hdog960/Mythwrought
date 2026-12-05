@@ -203,6 +203,7 @@ const aetherwildsHostileRoster = process.argv.includes('--aetherwilds-hostile-ro
 const aetherwildsCreatureStrike = process.argv.includes('--aetherwilds-creature-strike');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
+const aetherwildsLilyHarvest = process.argv.includes('--aetherwilds-lantern-lily-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
@@ -216,7 +217,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   Boolean(civicBuildingCase) || Boolean(wildlifeHabitatCase) ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
-  aetherwildsCreatureStrike || aetherwildsPosition;
+  aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
@@ -587,6 +588,10 @@ if (aetherwildsHostileRoster) {
 }
 if (aetherwildsCreatureStrike) {
   const previous = JSON.parse(await readPortable('aetherwilds-starter-roster-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsLilyHarvest) {
+  const previous = JSON.parse(await readPortable('aetherwilds-complete-underground-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (crossingFixture) {
@@ -3346,6 +3351,47 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       savePos, resumed, record, receipt: state.receipts.at(-1), canonical: state, resident,
       exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsLilyHarvest) {
+    const hint = page.locator('#targetInfo');
+    const expected = { cell: [-1865, 41, -2041], plant: 'aw:lantern-lily-bloom', item: 'lantern-lily-pollen' };
+    const label = 'Lantern Lily Bloom · Gather with Mine';
+    await regionalFeedback('Restored your Aetherwilds position');
+    startPhase('collect pollen from an original solid Lantern Lily bloom through stock Mine');
+    await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-1867, 38, -2043);
+      game.aimAtStagedPoint(-1864.5, 41.5, -2040.5);
+    });
+    await page.waitForFunction(text => document.querySelector('#targetInfo').textContent === text, label);
+    const before = await inspectAetherwilds();
+    await page.locator('#dig').tap();
+    await regionalFeedback('Gathered Lantern Lily Pollen');
+    await page.waitForFunction(count => JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners).refreshed > count,
+      before.owners.refreshed);
+    const after = await inspectAetherwilds();
+    const harvested = await readHarvest();
+    assert.equal(harvested.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(JSON.parse(harvested.state).harvestedFlora.at(-1), expected);
+    assert.equal(JSON.parse(harvested.state).inventory[expected.item], 1);
+    assert.deepEqual(JSON.parse(harvested.receipts.at(-1).outcome), { ...expected, quantity: 1 });
+    assert.ok(after.pose.onGround && after.owners.owners <= 12);
+    assert.equal(after.error, 0);
+    assert.notEqual(await hint.textContent(), label);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest();
+    assert.equal(canonical.revision, harvested.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    startPhase('cold reopen offline with the pollen and the harvested bloom absent');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.notEqual(await hint.textContent(), label);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      expected, before, after, canonical, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsHarvest) {
     startPhase('gather a naturally generated original Rosebell through stock Mine');
     const hint = page.locator('#targetInfo');
