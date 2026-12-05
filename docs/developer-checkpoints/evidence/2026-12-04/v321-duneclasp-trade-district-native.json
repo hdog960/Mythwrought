@@ -1,0 +1,246 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:-88:-9:10",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "source": "93c7b616b1f62667b663a140e35efb26e601270942a1cc8fec907f5590173199",
+  "surveys": [
+    {
+      "id": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "attempts": 49,
+      "refusals": {
+        "foundation-depth": 27,
+        "plot-surface": 20,
+        "plot-reserved": 1
+      },
+      "blockedEntrance": 0,
+      "origin": [
+        -6604,
+        11,
+        8068
+      ],
+      "turns": 2,
+      "foundations": 1456,
+      "linkLengths": [
+        151,
+        152
+      ]
+    },
+    {
+      "id": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "attempts": 467,
+      "refusals": {
+        "plot-reserved": 249,
+        "foundation-depth": 137,
+        "plot-surface": 69,
+        "unconnected-plot": 1,
+        "road": 5,
+        "entrance": 5
+      },
+      "blockedEntrance": 1,
+      "origin": [
+        -6588,
+        13,
+        8162
+      ],
+      "turns": 1,
+      "foundations": 1244,
+      "linkLengths": [
+        169,
+        170
+      ]
+    }
+  ],
+  "replay": {
+    "schema": 1,
+    "baseEdits": 279576,
+    "pack2Cells": 1135,
+    "manual14Cells": 148,
+    "pack5Instances": 22,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "7e63ee500be3333e2bca39a9f10d0df8375b4b9587f25a483ce1c0b8b6785133",
+    "buildings": [
+      {
+        "id": "r2:market-square:desert:medium:04",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 593,
+          "routeEdgesTested": 593,
+          "clearRouteEdges": 592
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -6593.6,
+              9,
+              8105.5
+            ],
+            "to": [
+              -6593.6,
+              13.000574218750002,
+              8099.977083333335
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -6594.6,
+              9,
+              8105.5
+            ],
+            "to": [
+              -6594.6,
+              13.000574218750002,
+              8099.977083333335
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2,
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 2385,
+              "reached": 151,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 2388,
+              "reached": 151,
+              "reason": null
+            }
+          },
+          {
+            "forward": {
+              "ok": true,
+              "frames": 2434,
+              "reached": 152,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 2436,
+              "reached": 152,
+              "reason": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "r2:bookshop:desert:medium:04",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 539,
+          "routeEdgesTested": 539,
+          "clearRouteEdges": 538
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 5,
+            "from": [
+              -6545.5,
+              10,
+              8173.6
+            ],
+            "to": [
+              -6551.022916666665,
+              15.000717773437502,
+              8173.6
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 5,
+            "from": [
+              -6545.5,
+              10,
+              8174.6
+            ],
+            "to": [
+              -6551.022916666665,
+              15.000717773437502,
+              8174.6
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2,
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 2554,
+              "reached": 169,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 2570,
+              "reached": 169,
+              "reason": null
+            }
+          },
+          {
+            "forward": {
+              "ok": true,
+              "frames": 2570,
+              "reached": 170,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 2585,
+              "reached": 170,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "upperSections": 16,
+    "maximumUpperBytes": 66960,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1446199,
+      "sha256": "93c4f8feb82fafecf2b9695737033135985a49715511ec1277d0fdce97ca8862",
+      "format": 11,
+      "exactJournalRepair": true
+    }
+  },
+  "materials": [
+    {
+      "id": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "checked": {
+        "nativeVoxels": 4712,
+        "pack2Voxels": 0,
+        "pack4Voxels": 25,
+        "pack5Instances": 5,
+        "doorPanels": 4,
+        "supportCells": 1468
+      }
+    },
+    {
+      "id": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "checked": {
+        "nativeVoxels": 4465,
+        "pack2Voxels": 0,
+        "pack4Voxels": 25,
+        "pack5Instances": 7,
+        "doorPanels": 4,
+        "supportCells": 1250
+      }
+    }
+  ],
+  "saveSha256": "571e01639e9931daeeeeb243fbc57603c672bb95626fc60c7dba8e59e974e4ac",
+  "productionAdmitted": false
+}

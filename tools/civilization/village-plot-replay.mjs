@@ -125,6 +125,22 @@ export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoo
   }
 }
 
+export function probeNaturalTradeEntrance(world, source, candidate) {
+  const { blueprint, traceTradeNavigation, expectedNavigation } = source;
+  const { plan, approaches } = candidate;
+  const draft = new Pack2LiveWorld(new FourRegionWorld(world.seed, world.base.generationProfile));
+  const layers = mountConstruction(draft, memoryStorage());
+  const orient = tradePlacementTransform(blueprint, plan);
+  const doors = placeVillageTrade(draft, layers, blueprint, candidate, orient);
+  try {
+    verifyTradeTravel(draft, { blueprint, plan, approaches, orient, ...doors }, traceTradeNavigation, expectedNavigation);
+    return true;
+  } catch (error) {
+    if (error.code === 'ERR_ASSERTION' && error.message.startsWith('Native approach ')) return false;
+    throw error;
+  }
+}
+
 export function storageForVillageImage(seed, image, storage = memoryStorage()) {
   storage.setItem(SELECTED_SEED_KEY, String(seed));
   const groups = villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(image, 'pack3') });

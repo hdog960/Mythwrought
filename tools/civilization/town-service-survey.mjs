@@ -38,7 +38,7 @@ export function townServiceCenters(site, road) {
 }
 
 function connectSettlementService(survey, prepare, { terrain, site, source, road, centers, isReserved, planBuildingPlacement,
-  radius = 32, stride, reserveApproaches = false, anchors = road, acceptApproaches = () => true }) {
+  radius = 32, stride, reserveApproaches = false, anchors = road, acceptApproaches = () => true, acceptPlacement = () => true }) {
   const { contract } = source;
   let connections;
   const report = survey(terrain, site, contract, planBuildingPlacement, {
@@ -64,6 +64,7 @@ function connectSettlementService(survey, prepare, { terrain, site, source, road
         if (!link) return false;
         links.push(link);
       }
+      if (!acceptPlacement(candidate)) return false;
       connections = links;
       return true;
     },
