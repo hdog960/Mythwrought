@@ -185,8 +185,8 @@ function replaySnapshot(loaded, reloaded, staged) {
 }
 
 /** Native terrain and sidecar replay in a disposable store. */
-export async function replayVillagePlot({ world, overlay, plan, approach, doorCrossing }) {
-  const prepared = await stageVillagePlots(world, [{ overlay, plan, approach }]);
+export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing }) {
+  const prepared = await stageVillagePlots(world, [{ overlay, plan, approach, approachFill }]);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
   const { snapshotSha256, ...snapshot } = replaySnapshot(loaded, reloaded, prepared.staged);

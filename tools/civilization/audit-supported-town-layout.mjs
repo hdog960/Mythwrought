@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
+import { discoverSettlementSite, surveyMountainSettlementAlternate } from '../../src/civilization/site-discovery.mjs';
 import { surveyTownResidenceLayout } from '../../src/civilization/town-residence-layout.mjs';
 import { hearthPlotReservation, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
 import { prepareTownRoad } from '../../src/civilization/village-road.mjs';
@@ -19,15 +19,20 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const provisionHouse = flags.includes('--provision-house');
 const roadNetwork = flags.includes('--road-network');
+const mountainFoothill = flags.includes('--mountain-foothill');
 assert.ok(builder && (!stageFlag || stagePath) && (!roadNetwork || provisionHouse) && new Set(flags).size === flags.length &&
-  flags.every(flag => [stageFlag, '--provision-house', '--road-network'].includes(flag)),
-  'Pass the pinned Builder checkout. Use --provision-house to include Redwash and --road-network to stage its paved approaches.');
+  (!mountainFoothill || !provisionHouse) &&
+  flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill'].includes(flag)),
+  'Pass the pinned Builder checkout. Use --mountain-foothill for the mountain town or --provision-house to include Redwash.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
   openPinnedBuilderSources(builder), load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs'),
 ]);
-const pins = [
+const pins = mountainFoothill ? [
+  ['r1:house:mountain:small:016', 'e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b'],
+  ['r1:house:mountain:small:013', '198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da'],
+] : [
   ['r1:house:desert:medium:011', '912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4'],
   ['r1:house:desert:small:015', '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78'],
 ];
@@ -44,11 +49,13 @@ const sources = await Promise.all(pins.map(async ([id, version]) => {
   return { blueprint, contract: createPlacementContract(fixture.placement) };
 }));
 
-const seed = 42, world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const seed = mountainFoothill ? -2026 : 42;
+const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
-const site = discoverSettlementSite(world, 4, 4);
+const site = mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) : discoverSettlementSite(world, 4, 4);
 assert.equal(site?.classification, 'town');
-assert.equal(site.biome, 'desert');
+assert.equal(site.biome, mountainFoothill ? 'mountain' : 'desert');
+if (mountainFoothill) assert.deepEqual(site.center, [264, 10, 7944]);
 const layout = surveyTownResidenceLayout(world, site, sources.map(({ contract }) => contract), planBuildingPlacement,
   { supportApproach: true });
 assert.ok(layout.ok, JSON.stringify(layout.surveys));

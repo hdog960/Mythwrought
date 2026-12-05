@@ -10,6 +10,8 @@ import { BLOCK, collides, worldKey } from '../voxel.mjs';
 
 const spacing = 768;
 const jitter = 96;
+const mountainCenterOffsets = [[0, -120], [0, 120], [-120, 0], [120, 0],
+  [-120, -120], [-120, 120], [120, -120], [120, 120], [0, 0]];
 const siteLimits = {
   village: { radius: 16, relief: 6 },
   town: { radius: 30, relief: 7 },
@@ -78,10 +80,33 @@ export function discoverSettlementSite(world, regionX, regionZ) {
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
 
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
-  const { radius, relief } = siteLimits[classification];
   const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
   const x = regionX * spacing + spacing / 2 + offset(9553);
   const z = regionZ * spacing + spacing / 2 + offset(21991);
+  return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
+}
+
+/** Check nearby mountain terrain when the original regional center was refused. */
+export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (base.generationProfile?.generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
+  const classification = settlementClassAtRegion(seed, regionX, regionZ);
+  if (classification === 'village') return null;
+
+  const centerX = regionX * spacing + spacing / 2, centerZ = regionZ * spacing + spacing / 2;
+  for (const [dx, dz] of mountainCenterOffsets) {
+    const x = centerX + dx, z = centerZ + dz;
+    if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
+    const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
+    if (candidate) return discoverSettlementSite(world, regionX, regionZ) ? null : candidate;
+  }
+  return null;
+}
+
+function readSettlementSite(world, seed, regionX, regionZ, classification, x, z) {
+  const { radius, relief } = siteLimits[classification];
   const biome = settlementBiomeAt(x, z, seed);
   const center = readSettlementBearingColumn(world, x, z);
   if (!center || center.water) return null;
