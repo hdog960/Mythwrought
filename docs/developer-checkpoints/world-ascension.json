@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "232407cac85eded8104093f398bc5a6ba1a645cc",
+  "head": "83a0f9d6f87d90e1b20c0131ad3e2e1ecf5ecd12",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV temperate city stock institutions and exact cold recovery",
+  "phase": "CIV original snowy institution material and exact deepstone ownership",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chromium entered the original Healer's House, Library and Schoolhouse in the twenty-building temperate city using stock controls, then walked onto an original paved street. Save and cold reopen retained all twenty exact placements, 2279 cobbles and both original typed receipts. The same focused stock harness continues to serve the signed seed 42 desert city.",
-  "blocker": "Both class-size city witnesses are isolated development saves. Historic unresolved source material remains a separate acquisition issue for ordinary catalog admission.",
-  "remaining": "Finish original snow and other biome city qualification, ordinary generation and eligible catalog admissions. Physical iPhone and creator release acceptance remain open.",
-  "next": "Continue the natural snow city survey in signed seed -743 region [3,4]. Screen original material bindings before terrain poses, then use the same exact native placement and street owners.",
+  "done": "Restored the authoritative branch and the pinned Builder source after the Cloud workspace reset. Candidate v325 routes original live:deepstone construction through the existing BLOCK.DEEPSTONE owner and screens unresolved exact materials before the city survey attempts terrain. The original snow Healer's House at signed seed -743 region [3,4] passed its original doorway and three door pairs. Its exact leased placement reopened all 864 authored deepstone cells and verified 335 authored standing positions. Twenty focused platform and native placement tests passed and the candidate verified all 769 offline cache sources.",
+  "blocker": "Snow deepstone is proved through an exact isolated plot. The first natural district survey found four valid plots, so a wider seeded site screen is running before the next full survey.",
+  "remaining": "Finish the original snow city minimum and bidirectional streets, qualify the remaining biome witnesses, and continue ordinary generation and the original release gates.",
+  "next": "Use the best eligible region from the wider snow city screen and complete a new twenty-building native survey through the existing owners. Keep all original materials and allow unresolved variants to refuse before terrain probing.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium stock movement into all three original temperate institutions",
-    "Stock city street step and all 2279 exact native cobbles",
-    "Stock Save, exact cold owner bytes and both typed receipt replays",
+    "Original snowy Healer's House exact source, natural plot, placement lease and schema-1 cold reopen",
+    "All 864 original deepstone voxels, 335 original standing positions and three door pairs",
+    "20 focused native placement and offline update tests",
+    "769 source-verified offline cache assets",
     "git diff --check"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-natural-city.mjs",
+    "tools/civilization/audit-snow-city-deepstone.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v325-snow-healers-deepstone-native.json",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v324-negative88-temperate-city-browser.json"
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Regenerate TEMPERATE_STAGE using checkpoint 521",
-    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=TEMPERATE_STAGE --placement-identities",
-    "Candidate release 20261204-city-material-resolution-rc1"
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "node tools/civilization/audit-snow-city-deepstone.mjs PINNED_BUILDER",
+    "Candidate release 20261204-snow-city-materials-rc1",
+    "Use audit-natural-city.mjs with --biome=snow --expanded --district-width=704 and --bounded-source=SECOND5_DIRECTORY. The Builder group is src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs export M3_SCHOOLHOUSES_SECOND5."
   ]
 }
