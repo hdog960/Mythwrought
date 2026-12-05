@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "95cfb3c50f117af311b882625f96f3e2e785450d",
+  "head": "84cc31642e693e8b91a865c2c37ca17c085d093d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Forgotten Depths and Aetherwilds share one signed world profile",
+  "phase": "Alpha 1.0 | Discovery and Forgotten Depths shared Adventure Journal",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Requalified both original Forgotten Depths reservations on the exact v43 Aetherwilds world profile and enabled the reviewed sites in the signed development host. The installed seed -743 run visited Shattered Conclave through its actual stair, claimed the Aetherheart, mined the original materials, crafted and paired the original Lightning Rod, entered Aetherwilds, cold-reopened and returned. The exact dungeon and crossing owners remained independent and the physical surface edits matched only the genuine mining actions.",
-  "blocker": "The shared v43 implementation is scoped to signed development worlds. Additional world placements, production acceptance and physical iPhone evidence remain open.",
-  "remaining": "Unify the Adventure Journal experience across qualified quests, continue the remaining original dungeon and Aetherwilds content, and close the other open World Ascension, UNI, Veilreach and CIV gates. Qualify the physical Home Screen release.",
-  "next": "Put First Descent and Forgotten Passages into one native Adventure Journal in the signed seed-180 v41 world while preserving both original quest and save owners. Verify real movement advances each independently and the same journal restores both after an offline restart.",
+  "done": "One native Adventure Journal now handles original First Descent and Forgotten Passages on the same signed seed 180 v41 candidate. The stock journal begins and tracks both quests with their existing independent owners. Native cave travel reached First Descent ready 1/1 and original dungeon travel reached Forgotten Passages active 2/5. Cold offline reopen preserved both full receipt byte streams, both filters and tracking hints, one launcher, and unchanged world bytes. This is private candidate release v230.",
+  "blocker": "Physical installed iPhone and creator production acceptance remain pending. Candidate development can continue.",
+  "remaining": "Further verified Alpha gameplay, original authored content, broad integration, physical iPhone qualification, and creator production acceptance remain.",
+  "next": "Inspect the existing CIV11 merchant stock authority and add a bounded canonical replenishment path if the saved merchant stock and accepted workday can support it.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --aetherwilds-conclave verified the native Shattered Conclave room receipt stayed byte-identical through the real signed Aetherwilds gateway's full cold round trip. 740 public cache hashes matched and the original surface world recorded the exact five mined blocks.",
-    "Sixteen updater and atomic-cache checks passed. Both native v43 terrain audits preserved exact save bytes and all real approach stations. The reserves checked 922,050 Shattered Conclave and 744,432 Sunken Treasury cells."
+    "Installed Chromium --forgotten-depths-shared-journal, 740 public hashes, exact cold recovery, GL error 0",
+    "16 focused app updater and offline cache tests passed",
+    "Foundry strict deep Discovery scan completed with zero findings across 15 modules"
   ],
   "files": [
-    "src/forgotten-depths/closed-v41-entrance.mjs",
-    "tools/forgotten-depths/audit-v41-cave-entrance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v43-shattered-conclave-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v43-sunken-treasury-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/conclave-aetherwilds-v43-browser.json"
+    "src/age-of-discovery/first-descent-journal.mjs",
+    "src/main.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/shared-adventure-journal-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-conclave-aetherwilds-v43-rc1, stage 20261204-v229. Signatures are the exact two existing dungeon graphs and v43 profile; gate aw:gateway:v2:-743:143:-27:128 is the original native gateway.",
-    "Dungeon uses world/profile/source-revision scope under GI2. Crossing uses its original private-aetherwilds generation. Both reuse the source world and storage isolation, without a second terrain writer."
+    "Continue from this exact branch head after continuity status. All original quest owners keep separate namespaces. The native browser flag is --forgotten-depths-shared-journal."
   ]
 }
