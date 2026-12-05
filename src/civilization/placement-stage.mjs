@@ -27,6 +27,8 @@ function validPlacementIdentity({ canonicalId, sourceVersion, origin, turns }) {
     [0, 1, 2, 3].includes(turns);
 }
 
+export const villagePlacementSiteWorldId = ({ seed, site }) => 'world:' + seed + ':' + site;
+
 export const villagePlacementReceiptReference = ({ site, seed, generator }, digest, kind, detail) =>
   JSON.stringify({ site, seed, generator, digest, ...(kind === 'road' ? { kind } : {}),
     ...(kind === 'service' ? { kind, service: detail } : {}),

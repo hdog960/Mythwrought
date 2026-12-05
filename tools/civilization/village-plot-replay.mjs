@@ -99,21 +99,29 @@ function storageForVillageImage(seed, image, storage = memoryStorage()) {
   return storage;
 }
 
-async function stageVillagePlots(world, plots) {
+async function stageVillagePlots(world, plots, priorSave) {
   const { seed, generationProfile: { generator } } = world.base;
-  const raw = memoryStorage();
-  const factory = { databases: async () => [], open: () => assert.fail('Unexpected database access') };
-  const disposable = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator, storage: raw, factory });
-  const storage = mountainV8Storage(raw);
-  const staged = disposable.world;
+  const raw = memoryStorage(), storage = mountainV8Storage(raw);
+  let staged;
+  if (priorSave) {
+    storageForVillageImage(seed, priorSave, storage);
+    const opened = openM2World(storage, planM2WorldChoice(String(seed)));
+    assert.equal(opened.source, 'primary');
+    staged = opened.world;
+  } else {
+    const factory = { databases: async () => [], open: () => assert.fail('Unexpected database access') };
+    const disposable = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator, storage: raw, factory });
+    staged = disposable.world;
+  }
   assert.deepEqual(staged.save(), world.save());
   assert.deepEqual(staged.pack2Snapshot(), world.pack2Snapshot());
   const layers = mountConstruction(staged, storage);
   const before = readVillagePlacementSave(storage, seed);
+  const prior = priorSave && constructionRows(staged, layers);
   const positioned = plots.map(plot => ({ ...plot, ...housePositions(plot.overlay, plot.plan) }));
   for (const { overlay, plan, at, approachFill } of positioned)
     placeHouse(staged, layers, overlay, plan, at, approachFill);
-  return { storage, staged, layers, before, positioned };
+  return { storage, staged, layers, before, positioned, prior };
 }
 
 const stageVillagePlot = ({ world, overlay, plan }) => stageVillagePlots(world, [{ overlay, plan }]);
@@ -186,9 +194,10 @@ function replaySnapshot(loaded, reloaded, staged) {
 
 /** Native terrain and sidecar replay in a disposable store. */
 export async function replayVillagePlot({ world, overlay, plan, approach, approachFill, doorCrossing, site, capture,
-  measureUpper = false }) {
-  const prepared = await stageVillagePlots(world, [{ overlay, plan, approach, approachFill }]);
+  measureUpper = false, priorSave }) {
+  const prepared = await stageVillagePlots(world, [{ overlay, plan, approach, approachFill }], priorSave);
   const { loaded, reloaded } = reopenVillage(world, prepared);
+  if (prepared.prior) assertConstructionRetained(prepared.prior, constructionRows(loaded, reloaded));
   const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
   if (capture) capture(encodeVillagePlacementStage({ site: site.id, seed: world.seed,
     generator: world.base.generationProfile.generator, plans: [plan], before: prepared.before,
@@ -290,17 +299,31 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
     occluder, unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
+export async function inspectSavedVillageStage(record, inspect) {
+  const scope = villagePlacementStageScope(record);
+  const { stage } = openVillagePlacementStage(record, scope);
+  assert.ok(stage, 'Invalid settlement stage');
+  return inspectVillageImage(stage, inspect);
+}
+
 export function inspectSavedVillage(extensionFixture, inspect) {
   const scope = villagePlacementStageScope(extensionFixture.record);
   const { stage } = openVillagePlacementStage(extensionFixture.record, scope);
   assert.ok(stage?.extension, 'Invalid settlement extension');
+  return inspectVillageImage(stage, inspect);
+}
+
+function inspectVillageImage(stage, inspect) {
   const { seed, staged } = stage;
   const storage = storageForVillageImage(seed, staged);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
   mountConstruction(world, storage);
-  const result = inspect(world);
-  assert.deepEqual(readVillagePlacementSave(storage, seed), staged);
-  return result;
+  const result = inspect(world, staged);
+  function verify(value) {
+    assert.deepEqual(readVillagePlacementSave(storage, seed), staged);
+    return value;
+  }
+  return result instanceof Promise ? result.then(verify) : verify(result);
 }
 
 export function auditSavedTradeMaterials(extensionFixture) {

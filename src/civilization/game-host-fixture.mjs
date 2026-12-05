@@ -12,7 +12,7 @@ import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
-  villagePlacementStageScope } from './placement-stage.mjs';
+  villagePlacementSiteWorldId, villagePlacementStageScope } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacementsFor, readRedwashPlacement } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
@@ -54,20 +54,41 @@ async function commitCivFixtureBuilding(kind, { storage, indexedDB, locks, hostn
   const commit = { placement: commitStagedVillageCohort, road: commitStagedVillageRoad, service: commitStagedVillageService,
     extension: commitStagedVillageExtension }[kind];
   return commit({ indexedDB: databaseFactory, storage: rawStorage, locks, isolated: true, scope,
-    transactionScope: civFixtureReceiptScope(seed, generator), record, predecessors,
+    resolveTransactionScope: identity => resolvePlacementScope(databaseFactory, identity), record, predecessors,
     verifyWriteAuthority: () => rawStorage.getItem(V8_ACTIVE_KEY) === '1' &&
       readFourRegionProfile(worldStorage, seed)?.profile.generator === generator });
 }
 
-async function readCommittedReceipt(indexedDB, seed, generator, reference) {
-  const { site } = JSON.parse(reference);
-  const scope = civFixtureReceiptScope(seed, generator);
-  const owner = await openGameplayTransactions({ indexedDB, scope,
+function openPlacementReader(indexedDB, scope, site) {
+  return openGameplayTransactions({ indexedDB, scope, existingOnly: true,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: true, writable: true }),
     canInitialize: () => false, initialState: '{}',
-    validateState: raw => raw === '{}' || (validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site),
+    validateState: raw => raw === '{}' || (validPrivateCivilizationState(raw) &&
+      (site === undefined || JSON.parse(raw).settlement === site)),
     plan: () => null,
   });
+}
+
+async function resolvePlacementScope(indexedDB, { seed, generator, site }) {
+  const legacy = civFixtureReceiptScope(seed, generator);
+  const reader = await openPlacementReader(indexedDB, legacy);
+  if (!reader) return legacy;
+  try {
+    const current = await reader.read();
+    if (!current.ok) return current.reason === 'missing-profile' ? legacy : null;
+    const settlement = JSON.parse(current.state).settlement;
+    // Retain the first site's original scope for legacy receipts and the
+    // world-wide actor and inventory owners. Other sites own placement only.
+    return settlement === undefined || settlement === site ? legacy :
+      { ...legacy, worldId: villagePlacementSiteWorldId({ seed, site }) };
+  } finally { reader.close(); }
+}
+
+async function readCommittedReceipt(indexedDB, seed, generator, reference) {
+  const { site } = JSON.parse(reference);
+  const scope = await resolvePlacementScope(indexedDB, { seed, generator, site });
+  const owner = scope && await openPlacementReader(indexedDB, scope, site);
+  if (!owner) return { ok: false, state: 'receipt-unverified' };
   try {
     const { source, claim } = villagePlacementReceiptRoute(reference);
     if (source === 'civ:placement') return await owner.recover(civFixtureReceiptRequest(site, reference));

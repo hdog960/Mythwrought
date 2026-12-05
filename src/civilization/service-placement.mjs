@@ -3,7 +3,7 @@ import { privateCivilizationActor as actorId } from '../age-of-integration/priva
 import { validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { openVillagePlacementStage, villageExtensionPlacementOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
-  villageServicePlacementOutcome } from './placement-stage.mjs';
+  villagePlacementSiteWorldId, villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const commitStagedVillageCohort = options => commitStagedVillageBuilding('placement', options);
 export const commitStagedVillageRoad = options => commitStagedVillageBuilding('road', options);
@@ -12,12 +12,11 @@ export const commitStagedVillageExtension = options => commitStagedVillageBuildi
 
 // The live save and strict gameplay receipt are separate storage owners. Keep
 // the placement witness until normal startup reconciles both under the lock.
-async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, record, predecessors, ...options }) {
+async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, resolveTransactionScope, record, predecessors, ...options }) {
   const { scope } = options;
   const { stage } = openVillagePlacementStage(record, scope);
   const stageKind = ['extension', 'service', 'road'].find(type => stage?.[type] !== undefined) ?? 'placement';
-  if (!stage || stageKind !== kind || transactionScope?.worldId !== 'world:' + scope.seed ||
-      transactionScope.profileId !== scope.generator) return { ok: false, state: 'unmatched-stage' };
+  if (!stage || stageKind !== kind) return { ok: false, state: 'unmatched-stage' };
   const initialPlacement = kind === 'placement';
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
   const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
@@ -34,8 +33,12 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
     }
     const finalizedRetry = owner.read().state === 'empty';
     if (!finalizedRetry && !matchesStage()) return { ok: false, state: 'unmatched-stage' };
-    const tx = await openGameplayTransactions({ indexedDB, scope: transactionScope, existingOnly: finalizedRetry,
-      readContext: () => ({ ...transactionScope, actorId, mode: 'survival', active: true, writable: true }),
+    const receiptScope = resolveTransactionScope ? await resolveTransactionScope(scope) : transactionScope;
+    if (receiptScope?.profileId !== scope.generator ||
+        !['world:' + scope.seed, villagePlacementSiteWorldId(scope)].includes(receiptScope.worldId))
+      return { ok: false, state: 'unmatched-stage' };
+    const tx = await openGameplayTransactions({ indexedDB, scope: receiptScope, existingOnly: finalizedRetry,
+      readContext: () => ({ ...receiptScope, actorId, mode: 'survival', active: true, writable: true }),
       canInitialize: () => initialPlacement && matchesStage(), initialState: '{}',
       validateState: raw => raw === '{}' ? initialPlacement :
         validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === scope.site,
