@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "33af7b9ab9e71cb23016d051a9b69572e0965ac1",
+  "head": "db5ab22f80f0c857d66c0e9e1b76278e51986403",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV focused stock Save retry and durable handoff",
+  "phase": "CIV verified save performance and stock cold reopen",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The first Chromium touch pass on the freshly generated original-catalog city reached stock Save after the door and street checks. Playwright timed out while performing the tap. The targeted retry adds a longer tap window for this city and preserves status and save-health output if the action stalls. The native twenty-building save and road evidence remains published.",
-  "blocker": "First browser pass stopped at the stock Save tap. The failure conveys no stock save or cold-reopen result. Production catalog admissions and the physical iPhone gate remain open.",
-  "remaining": "The stock cold reopen remains unverified while the retry runs. The catalog export is also still running. Continue only the relevant failing surface rather than repeating unrelated tests.",
-  "next": "Read the focused stock Save result. If it still stalls, use the status and save-health text to isolate the actual handler or browser input issue. Collect and verify the separate full source-package result.",
+  "done": "The v335 Chromium retry crossed the fresh original city's tavern and cobbled step using stock touch input, then preserved all 20 buildings, 2189 cobbles, and both typed receipts across stock Save and cold reopen. Candidate v336 removes the duplicate profile terrain restore from ordinary combined Save. An exact local native run on the 143311-edit city improved from 33.7 to 12.1 seconds, preserving exact terrain and Pack 2 in a separate cold read.",
+  "blocker": "Only scoped development candidates are qualified. The creator's production and physical-device gates remain open.",
+  "remaining": "The v336 Chrome stock touch and cold reopen run and the full Builder index check are still in flight. Original production admissions and physical iPhone acceptance remain open.",
+  "next": "Collect the v336 stock browser result and finish the full Builder catalog and HTTP index verification. Then continue ordinary-world settlement activation using the approved catalog and the canonical placement owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium first stock touch replay reached Save and hit a 30000-ms tap timeout",
-    "Syntax and diff checks for targeted save diagnostics"
+    "Chromium v335 stock touch, tavern, street, exact Save and cold receipt replay",
+    "One native Save per candidate, with exact cold snapshots before and after",
+    "29 focused profile/runtime bridge checks, 16 app update and atomic offline checks, 777 cache asset hashes"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json"
+    "src/manual-biomes/m2-runtime-bridge.mjs",
+    "src/manual-biomes/profile-storage.mjs",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/v336-original-catalog-city-save-timing.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-original-catalog-adaptive-city-touch.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Manual ChatGPT handoff is docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "Use the native original-catalog stage and archived report with --placement-identities --surveyed-touch."
+    "Candidate v336 20261205-verified-save-rc1",
+    "Exact city evidence and stage can be regenerated from the original-catalog workflow in the continuation register."
   ]
 }
