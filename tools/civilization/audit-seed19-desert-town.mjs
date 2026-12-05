@@ -21,9 +21,9 @@ const market = provisionHouse || flags.includes('--market');
 const generated = flags.includes('--generated-residences');
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
-assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length && !(generated && provisionHouse) &&
+assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length &&
   flags.every(flag => [stageFlag, '--market', '--provision-house', '--generated-residences'].includes(flag)),
-  'Pass the pinned Builder checkout. Use --generated-residences with optional --market, or the original --market or --provision-house fixtures. Add --stage=PATH to export.');
+  'Pass the pinned Builder checkout. Add --generated-residences for site-led placement, --market or --provision-house to include services, and --stage=PATH to export.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
@@ -83,7 +83,7 @@ const paved = layout ? natural : findTownPavingRoute(world, site, start, end, re
 assert.ok(paved?.forward.ok && paved.reverse.ok, 'The alternate connection must retain both natural approaches.');
 const roadCells = new Set(paved.route.map(([x, , z]) => x + ',' + z));
 const roadReserved = (x, z) => reserved(x, z) || roadCells.has(x + ',' + z);
-let service, extendService;
+let service, extendService, provisionSurvey;
 if (market) {
   const source = await openTownService({ builder, inherited, createPlacementContract },
     'r2:market-square:desert:medium:04', '24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38');
@@ -105,13 +105,20 @@ if (provisionHouse) {
   extendService = (terrain, prior) => {
     const plot = hearthPlotReservation(prior.candidate);
     const links = new Set(prior.connections.flatMap(({ route }) => route.map(([x, , z]) => x + ',' + z)));
+    const centers = layout ? townServiceCenters(site, paved.route.slice(Math.floor(paved.route.length / 2))) :
+      [[2729, 13, 3571]];
     const result = connectTownService({
-      terrain, site, source, road: paved.route, centers: [[2729, 13, 3571]], radius: 4,
+      terrain, site, source, road: paved.route, centers, radius: layout ? 16 : 4, stride: layout ? 2 : undefined,
       isReserved: (x, z) => roadReserved(x, z) || plot(x, z) || links.has(x + ',' + z),
-      planBuildingPlacement, reserveApproaches: true,
+      planBuildingPlacement, reserveApproaches: true, acceptApproaches: layout ? hasDescendingApproaches : undefined,
     });
-    assert.deepEqual(result.candidate?.plan.origin, [2715, 13, 3556]);
-    assert.equal(result.candidate.plan.turns, 1);
+    if (layout) {
+      assert.ok(result.candidate, JSON.stringify(result.refusals));
+      provisionSurvey = { searchCenters: centers, attempts: result.attempts, refusals: result.refusals };
+    } else {
+      assert.deepEqual(result.candidate?.plan.origin, [2715, 13, 3556]);
+      assert.equal(result.candidate.plan.turns, 1);
+    }
     return result;
   };
 }
@@ -125,7 +132,8 @@ console.log(JSON.stringify({
   ...(layout ? { siteGeneratedLayout: { center: site.center, searchCenters: layout.centers, surveys: layout.surveys,
     walking: { positions: natural.route.length, forward: natural.forward, reverse: natural.reverse },
     ...(service ? { market: { searchCenters: townServiceCenters(site, paved.route),
-      attempts: service.attempts, refusals: service.refusals } } : {}) } } :
+      attempts: service.attempts, refusals: service.refusals } } : {}),
+    ...(provisionSurvey ? { provision: provisionSurvey } : {}) } } :
     { refusedNaturalLink: { positions: natural.route.length, first: natural.route.slice(0, 2), last: natural.route.slice(-2) } }),
   stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(market ? { service: hash(stages.service.record) } : {}),

@@ -58,7 +58,7 @@ const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const desertTown = desertTownArg ? JSON.parse(await readFile(desertTownArg.slice('--desert-town='.length), 'utf8')) : null;
 const generatedResidences = process.argv.includes('--generated-residences');
-assert.ok(!generatedResidences || (desertTown && !desertTown.secondService),
+assert.ok(!generatedResidences || desertTown,
   'Generated town layout requires the seed-19 residence and road witness');
 const desertTownVariant = desertTown?.service ? (desertTown.secondService ? '-provision' : '-market') : '';
 const desertTownEvidenceName = generatedResidences ?
