@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e110356d56a2ce5a56c33758a00b890e5f84ec69",
+  "head": "e2fee0f0ff4c757b21e693956d69607847d8ae33",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 Forgotten Depths original graph and real v41 cave socket qualification",
+  "phase": "Alpha 1.0 Forgotten Depths mounted original v41 cave entrance and hall",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Recovered the byte-identical Forgotten Depths foundation, logical graph and voxel geometry from authoritative UNI HEAD 2416c0584455cd34e0a965134e9048b5d7d56525. All four original west sockets lacked nearby supported native air in the surveyed v41 terrain, so they remain sealed. A separate versioned seed-180 placement retains the entire original 117-room graph and geometry at an exact translation. Its real deep stair leads through a 156-cell connector to the original entrance and hub. All 744,432 affected symbolic cells lie in original deepstone, and the real player controller walked the approach and back with original world bytes untouched.",
-  "blocker": "The original reservation API reports eligible-for-review for the versioned seed-180 native placement. The public v41 world still has no Forgotten Depths mount, and the four original location sockets remain sealed.",
-  "remaining": "Mount the reviewed native entrance and hub in a closed installed candidate, preserve generator save isolation, qualify renderer and physical runtime, then recover original room furnishings and owned encounters.",
-  "next": "Mount the reviewed seed-180 Forgotten Depths native entrance and its original first two rooms in a loopback-only v41 candidate. Use the source deep stair at [390,-121,124], exact reserved socket [434,-121,124], original entrance [445,-121,124] and hub [475,-121,124]. Keep the legacy world bytes and existing deep stair unwritten. Verify actual streaming, player traversal and cold offline recovery.",
+  "done": "The signed seed-180 v41 loopback build now mounts the exact relocated Forgotten Depths symbolic world over the shared native collision, ray and stream owners. Installed Chromium walked the original deep stair, the scoped connector, the original entry and the hub under the inherited terrain budget. Real Mine refused a protected connector stone, stock Save kept the original v41 world and profile exact, and cold offline mounting restored the same socket and allowed the native return. The renderer reported 25 chunks, 62,580 vertices and zero settled graphics errors.",
+  "blocker": "Interior material currently uses the native deepstone representation for the imported original shell. Native preflight with exact authoritative original furnishing version 6 identifies Sunken Treasury, 117 templates, 72 structures, 122 corridor reliefs and 18 gates. Both real walking directions pass with the authored furnishings and closed gates.",
+  "remaining": "Mount the exact authored furnished material view and gate planes over this original graph. Native runtime encounters, actual progression receipts, rewards and broader release/device qualification remain open.",
+  "next": "Recover the immutable original Forgotten Depths furnishing modules from UNI 2416c0584455cd34e0a965134e9048b5d7d56525, mount architecture v6 Sunken Treasury materials through the existing v41 scoped terrain owner, and verify actual furnished native paths and closed gate material through the installed offline candidate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/forgotten-depths/survey-native-socket.mjs checked 84,448 candidate stances and held all four original west sockets with zero supported natural cells.",
-    "node tools/forgotten-depths/audit-v41-cave-entrance.mjs audited exact authored geometry, world provenance and the 156 proposed connector changes, then walked every station out and back with the original native controller.",
-    "Previous installed stage v182 is unaffected by this native-only source and qualification milestone."
+    "16 focused app update and atomic cache tests passed.",
+    "tests/world-ascension-sands-offline-browser.mjs --forgotten-depths-entrance installed and verified 677 public assets. Actual native walk, protected Mine, stock Save and offline cold return passed.",
+    "Native preflight with the exact inherited architecture-v6 furnishing verified all 18 original gate planes and both real travel directions."
   ],
   "files": [
-    "src/forgotten-depths/foundation.mjs",
-    "src/forgotten-depths/graph.mjs",
-    "src/forgotten-depths/geometry.mjs",
-    "tools/forgotten-depths/survey-native-socket.mjs",
-    "tools/forgotten-depths/audit-v41-cave-entrance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-entrance-native.json"
+    "src/forgotten-depths/closed-v41-entrance.mjs",
+    "src/main.mjs",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-entrance-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-furnished-native.json"
   ],
   "recovery": [
-    "Original UNI 2416c0584455cd34e0a965134e9048b5d7d56525. Foundation blob d16d7cb5f932a703910a148cb4224e9827321207, graph 8178f022162ab1cdc2e8b0d3f925bbb162c90224, geometry 6bc620500acb84d0783f920d187c7cef4e090ebc.",
-    "Original dungeon fd:v1:180:-1:0 with graph fd1:ea34827bc9b99ae0, original socket [-2443,-35,2391]. The reviewed development placement uses offset [2877,-86,-2267] and retains original room and corridor semantics.",
-    "Draft PR #564 contains development candidates. Production Home Screen release remains at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
+    "Loopback 20261204-fd-v41-entrance-rc1, stage 20261204-v183, 679 staged files. Manifest SHA-256 e0aa4ed1ed3d32ab50a44f61bed273a6ed382ce165bc4c00605b9994d2463733.",
+    "Original dungeon fd:v1:180:-1:0, graph fd1:ea34827bc9b99ae0. Reviewed socket [434,-121,124], entrance [445,-121,124], hub [475,-121,124], painted connector wall probe [420,-120,123].",
+    "Draft PR #564 holds this candidate. Public Home Screen remains on 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
   ]
 }
