@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a13376f0577f394a0090a2c92e1895cbac2e2c3c",
+  "head": "854214731331f52c5698ddc159f37cb4ef4df16e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV15 explicit Pack 3 ownership in native settlement placement and recovery",
+  "phase": "CIV Snow cottage native settlement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v310 adds a bounded compressed version-eight placement witness carrying the Pack 3 primary and previous-good bytes. The existing placement lease verifies the native roof before repairing an interrupted terrain primary. The live Pack 3 owner can atomically place and verify a draft roof batch and restores both original records and runtime cells if the write fails. Historical stages retain their owner groups and bytes. The full original Snow roof evidence replaces the malformed one-line evidence file from checkpoint 479.",
-  "blocker": "The older Hearth assembly still needs to map its source orientations and route Pack 3 assets to the authorized native batch writer.",
-  "remaining": "Materialize the complete original cottage with the exact authored roof, furniture, foundations, approach and native doors, then qualify it through gameplay.",
-  "next": "Assemble the complete original small Snow cottage at [-1895,14,360] and reopen the resulting exact mixed-owner world and all authored positions.",
+  "done": "Materialized the pinned original Snow cottage on v45 seed 180 at [-1895,14,360]. The exact native lease wrote all five construction owners, including 156 authentic Pack 3 roof blocks. The pinned source's two Pack 5 variants were retained. One Pack 4 wall fixture was turned toward its existing wood wall in the physical successor. All 62 source walk positions and two paired doors passed. Candidate v311 carries 767 verified cache assets.",
+  "blocker": "Physical iPhone qualification, creator review and playtest remain release gates. No blocker on the next closed browser scenario.",
+  "remaining": "Closed stock-game recovery, walking and exact physical roof verification. Keep production catalog and shortcut publication gated.",
+  "next": "Run the existing closed settlement browser host with the exact v311 seed 180 Snow cottage stage, verify Pack 3, Pack 4 and native entry through recovery and cold reopen, then resume the next consolidated Alpha implementation gate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "12 focused Pack 3 runtime, bulk rollback, cold save and settlement witness tests",
-    "Decode exact original v299 building and format-seven road records under the unchanged owner set",
-    "16 focused offline cache and update tests and 767 exact candidate manifest assets"
+    "Exact pinned Builder audit, native materialization and leased write reproducible via audit-snow-cottage-roof.mjs",
+    "16 focused update and cache tests",
+    "767-asset manifest check and git diff --check"
   ],
   "files": [
-    "src/builder-assets/pack3-live.mjs",
-    "src/civilization/placement-stage.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/placement-save-repair.mjs",
-    "tests/civ-pack3-placement-owner.test.mjs"
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "tools/civilization/audit-snow-cottage-roof.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v311-snow-cottage-native.json"
   ],
   "recovery": [
-    "v310 20261204-settlement-pack3-recovery-rc1",
-    "Version-eight scoped witness uses the existing gzip envelope and the native Pack 3 codec",
-    "Retain the original roof source fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da and exact seed-180 site"
+    "node tools/civilization/audit-snow-cottage-roof.mjs PATH_TO_PINNED_BUILDER --cottage-stage=FRESH_OUTPUT_PATH",
+    "Exact raw stage SHA-256 ff1c925d32407ff69680f11755e7524929bf4224b7d60b2734e8323d17ead168",
+    "Local artifact /tmp/mythwrought-v311-snow-cottage-leased.stage.json"
   ]
 }
