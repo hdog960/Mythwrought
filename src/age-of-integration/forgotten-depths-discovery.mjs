@@ -491,6 +491,8 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
     readCamp,
     tickTraps: () => traps.step(projected.dungeon),
     consumeTrapDamage: traps.consumeDamage,
+    settleTrapDamage: traps.settleDamage,
+    authorizesTrapDamage: traps.authorizesDamage,
     trapPicture: traps.picture,
     trapStatus: traps.status,
     alarmPicture: traps.alarmPicture,

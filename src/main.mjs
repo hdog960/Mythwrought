@@ -1654,6 +1654,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       authorizeDamage(event){
         if(!shrinePlayer()||crossingBusy||creatureStrikeBusy||event?.type!=='damage'||event.target!=='player')return false;
         if(nativeDimension)return nativeDimension.authorizesDamage(event,player);
+        if(dungeonDiscovery?.authorizesTrapDamage(event))return true;
         const source=mobSession?.engine.get(event.source);
         return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
           mobSession.query.residentAt(source.position);
@@ -2121,6 +2122,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(shrinePlayer()&&!crossingBusy)healthActiveTime+=dt;
         if(canonicalHealth&&healthSession!==mobSession)void openRelicOwner().then(bindHealth).catch(()=>{});
         recoverPlayerHealth();
+        const health=canonicalHealth;
+        if(health&&healthSession===mobSession&&!nativeDimension&&!crossingBusy&&dungeonDiscovery?.trapStatus()?.exposure.length)
+          void dungeonDiscovery.settleTrapDamage(event=>health.settleDamage(event)).catch(()=>{});
       }
       if(verifyWriter()&&!recovery&&!oreInFlight)void recoverOre().then(result=>{
         if(!result.ok){

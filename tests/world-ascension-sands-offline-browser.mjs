@@ -73,7 +73,8 @@ const deepStair = process.argv.includes('--deep-stair');
 const alphaPreviewJournal = process.argv.includes('--alpha-preview-journal');
 const alphaPreviewRepeat = process.argv.includes('--alpha-preview-passages-repeat');
 const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-complete') || alphaPreviewRepeat;
-const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion;
+const alphaPreviewCanonicalTrap = process.argv.includes('--alpha-preview-canonical-trap');
+const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
 const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
@@ -117,13 +118,13 @@ const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-l
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsSecondEntrance = process.argv.includes('--forgotten-depths-second-entrance');
 const forgottenDepthsConclaveSecret = process.argv.includes('--forgotten-depths-conclave-secret');
-const forgottenDepthsSecondWorld = forgottenDepthsSecondEntrance || forgottenDepthsArchivist || forgottenDepthsConclaveSecret;
+const forgottenDepthsSecondWorld = forgottenDepthsSecondEntrance || forgottenDepthsArchivist || forgottenDepthsConclaveSecret || alphaPreviewCanonicalTrap;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
   forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover ||
-  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance || forgottenDepthsConclaveSecret || forgottenDepthsSharedJournal;
+  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance || forgottenDepthsConclaveSecret || forgottenDepthsSharedJournal || alphaPreviewCanonicalTrap;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -821,9 +822,9 @@ try {
   let preparedExpedition = null;
   if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush ||
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsReward || forgottenDepthsLiveCombat ||
-      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper ||
+      forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsArcDamage || forgottenDepthsKeeper || alphaPreviewCanonicalTrap ||
       forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover || forgottenDepthsConclaveSecret) {
-    const roomId = forgottenDepthsConclaveSecret ? 'r0.25' : forgottenDepthsArchivist ? 'r4.16' :
+    const roomId = alphaPreviewCanonicalTrap ? 'r1.6' : forgottenDepthsConclaveSecret ? 'r0.25' : forgottenDepthsArchivist ? 'r4.16' :
       forgottenDepthsBoss || forgottenDepthsBossLoot ? 'r4.2' : forgottenDepthsReward ? 'r0.8' :
       forgottenDepthsDefeat || forgottenDepthsRender || forgottenDepthsLiveCombat ? 'r0.2' : forgottenDepthsKeeper ? 'r0.7' :
       forgottenDepthsKeeperHall ? 'r0.12' : forgottenDepthsWorkshop ? 'r0.5' : forgottenDepthsHover ? 'r0.4' :
@@ -835,7 +836,8 @@ try {
       return prepareBrowserExpedition(seed, roomId, { qualifyDefeat, qualifyDraw });
     }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat || forgottenDepthsBossLoot || forgottenDepthsKeeperLoot,
       qualifyDraw: forgottenDepthsRender });
-    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsArchivist ? ['e100','e134','e169','e65'] :
+    if (alphaPreviewCanonicalTrap) assert.equal(preparedExpedition.openDoors.length, 1);
+    else assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsArchivist ? ['e100','e134','e169','e65'] :
       forgottenDepthsAmbush || forgottenDepthsDefeat || forgottenDepthsRender ||
       forgottenDepthsReward || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall ||
       forgottenDepthsWorkshop || forgottenDepthsHover || forgottenDepthsConclaveSecret ? [] :
@@ -1043,8 +1045,8 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
-  function readWorldGameplayBytes(generation = 'fd-v41-relocated-candidate-r2') {
-    const key = JSON.stringify(['world:' + basinSeed, activeGenerator, generation]);
+  function readWorldGameplayBytes(generation = 'fd-v41-relocated-candidate-r2', profile = activeGenerator) {
+    const key = JSON.stringify(['world:' + basinSeed, profile, generation]);
     return page.evaluate(async ({ scope, prefix, key }) => {
       const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
       return new Promise((resolve, reject) => {
@@ -2158,6 +2160,67 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, warningVertices, outcome,
           travelled, crossing, standing, revision: aggregate.revision, glError, noColdReplay: true, unchangedWorld: true }, null, 2));
+      } else if (alphaPreviewCanonicalTrap) {
+        startPhase('claim the original Aetherheart and attach its canonical health owner');
+        const committed = await readBytes();
+        const healthBytes = () => readWorldGameplayBytes(activeGenerator, 'private-aetherwilds');
+        const healthAt = amount => page.waitForFunction(expected => {
+          const player = window.__mythwroughtTest.mobStatus();
+          return player?.healthAuthority === 'canonical' && player.health === expected;
+        }, amount, { timeout: 30000 });
+        await page.waitForFunction(() => document.querySelector('#scene').dataset.mobWriter === 'active');
+        await page.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          game.mobAcceptanceFixture('sheep');
+          game.teleportCave(143, -26, 126);
+          game.aimAt(143, -24, 128);
+        });
+        await page.getByRole('button', { name: 'Claim Aetherheart', exact: true }).tap({ timeout: 60000 });
+        await healthAt(100);
+
+        startPhase('activate the original Shattered Conclave projectile strip with canonical health attached');
+        await page.evaluate(() => window.__mythwroughtTest.teleportCave(-26, -161, 370));
+        const trapAt = target => page.waitForFunction(phase => {
+          const trap = window.__mythwroughtTest.forgottenDepthsTrap();
+          if (trap?.id !== 'trap:r1.6' || trap.phase !== phase || phase === 'active' && !trap.exposure.length) return null;
+          return trap;
+        }, target, { timeout: 30000 }).then(handle => handle.jsonValue());
+        await trapAt('ready');
+        const [position, warning] = await Promise.all([walkTo([-26, -161, 375], .11), trapAt('warning')]);
+        assert.equal(warning.cycle, 1);
+        assert.equal(warning.family, 'spectral-projectiles');
+        const exposure = await trapAt('active');
+        assert.equal(exposure.cycle, 1);
+        await healthAt(93);
+        await trapAt('cooldown');
+        const raw = await healthBytes(), aggregate = JSON.parse(raw), state = JSON.parse(aggregate.state);
+        assert.equal(state.claimedSite, 'aw:gateway:v2:-743:143:-27:128');
+        assert.equal(state.inventory.aetherheart, 1);
+        const damage = aggregate.receipts.filter(row => row.request.source === 'health:event');
+        assert.equal(damage.length, 1);
+        const [receipt] = damage;
+        assert.equal(JSON.parse(receipt.request.evidence).source, 'dungeon-trap:trap:r1.6:1');
+        const effect = JSON.parse(receipt.outcome);
+        assert.equal(effect.healthBefore, 100);
+        assert.equal(effect.healthAfter, 93);
+        assert.equal(state.health.health, 93);
+        assert.equal(state.healthPending, null);
+        assert.deepEqual(aggregate.receipts.slice(-3).map(row => row.request.source), ['health:reserve', 'health:event', 'health:clear']);
+        assert.equal(await readBytes(), committed);
+
+        startPhase('recover the original canonical trap hit and dungeon receipts offline');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        await healthAt(93);
+        assert.equal(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsTrap()), null);
+        assert.equal(await healthBytes(), raw);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed, source,
+          generator: activeGenerator, offlineAssets: assets.length, preparedExpedition, position, warning, exposure, receipt,
+          healthBefore: 100, healthAfter: 93, exactColdHealth: true, originalDungeonAndWorldUnchanged: true,
+          controlledCreatureFixture: 'passive-sheep' }, null, 2));
       } else if (forgottenDepthsTrap) {
         startPhase('walk the original loop and reach an untriggered freezing vent');
         for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {

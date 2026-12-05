@@ -41,25 +41,55 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
   const injuredCycles = new Map();
   const revision = () => geometry.layoutDigest;
   let tick = 0, visible = null, status = null;
-  let alarmVisible = null, alarmStatus = null;
+  let alarmVisible = null, alarmStatus = null, pendingDamage = null;
 
   function playerBody({ x, feet, z }) {
     return [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
   }
 
-  function consumeDamage(apply) {
+  function observeDamage() {
     const amount = damage.get(status?.family);
     if (amount === undefined || status.phase !== 'active' || injuredCycles.get(status.id) === status.cycle ||
-        !status.exposure.length || !isCurrent()) return false;
+        !status.exposure.length || !isCurrent()) return null;
     const player = readPlayer(), presence = roomAt(player);
-    if (!presence || traps.get(presence.id)?.id !== status.id || !resident(presence.cell)) return false;
+    if (!presence || traps.get(presence.id)?.id !== status.id || !resident(presence.cell)) return null;
     const body = playerBody(player);
     const exposed = status.exposure.some(cell => resident(cell) && world.get(...cell) === 0 &&
       cell.every((coordinate, axis) => body[axis] < coordinate + 1 && body[axis + 3] > coordinate));
-    if (!exposed || apply(amount) !== true) return false;
-    injuredCycles.set(status.id, status.cycle);
-    notify('The ' + trapLabel(status.family).toLowerCase() + ' hit you');
+    return exposed ? { id: status.id, family: status.family, cycle: status.cycle, amount } : null;
+  }
+
+  function reportDamage(hit) {
+    notify('The ' + trapLabel(hit.family).toLowerCase() + ' hit you');
+  }
+
+  function consumeDamage(apply) {
+    if (pendingDamage) return false;
+    const hit = observeDamage();
+    if (!hit || apply(hit.amount) !== true) return false;
+    injuredCycles.set(hit.id, hit.cycle);
+    reportDamage(hit);
     return true;
+  }
+
+  async function settleDamage(apply) {
+    if (pendingDamage) return false;
+    const hit = observeDamage();
+    if (!hit) return false;
+    const event = Object.freeze({ type: 'damage', target: 'player',
+      source: 'dungeon-trap:' + hit.id + ':' + hit.cycle, amount: hit.amount });
+    pendingDamage = event;
+    try {
+      const result = await apply(event);
+      if (!result || result.reason === 'owner-ineligible') return false;
+      // An unresolved acknowledgment may already have persisted the hit.
+      // Consume the observed cycle so an uncertain reply cannot hit twice.
+      if (result.status === 'committed' || result.status === 'unresolved') injuredCycles.set(hit.id, hit.cycle);
+      if (result.status === 'committed' && result.playEffect && isCurrent()) reportDamage(hit);
+      return result.status === 'committed';
+    } finally {
+      pendingDamage = null;
+    }
   }
 
   function stepAlarm(presence, body, read) {
@@ -112,6 +142,7 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
       .flatMap(cell => Array.from(outlineVertices(cell, color)))) };
   }
 
-  return { step, consumeDamage, picture: () => visible, status: () => status,
+  return { step, consumeDamage, settleDamage, authorizesDamage: event => pendingDamage !== null && event === pendingDamage && isCurrent(),
+    picture: () => visible, status: () => status,
     alarmPicture: () => alarmVisible, alarmStatus: () => alarmStatus };
 }
