@@ -132,6 +132,10 @@ if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v29
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
+const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
+if (surveyedCityWall) surveyedEvidenceName = 'v319-duneclasp-compact-native.json';
+const duneclaspSite = surveyedCityWall ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v318-duneclasp-city-siting.json'), 'utf8')).explored.find(row => row.accepted) : null;
 const surveyedMountainVillage = surveyedVillage?.layout === 'natural-mountain-village';
 if (surveyedMountainVillage) surveyedEvidenceName = 'v318-mountain-foothill-village-native.json';
 const surveyedNaturalWoodland = surveyedVillage?.layout === 'natural-woodland';
@@ -152,7 +156,8 @@ assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && pla
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
   'The relocated innkeeper requires the typed terrain-discovered Snow village');
-assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
+assert.ok(!placementIdentities || surveyedVillage?.paved || surveyedCityWall,
+  'Typed primary receipt replay requires a surveyed settlement or city wall');
 const oasisBridgePath = process.argv.find(arg => arg.startsWith('--surveyed-oasis-bridge='))?.slice('--surveyed-oasis-bridge='.length);
 assert.ok(!oasisBridgePath || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The footbridge requires the original paved and typed oasis village');
@@ -629,7 +634,8 @@ try {
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension,
       commitCivFixtureRoad, commitCivFixtureService, resumeCivFixtureCohort } =
       await load('civilization/game-host-fixture.mjs');
-    const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { mountainV8Storage, setMountainV8Active, V8_STORAGE_PREFIX } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { SAVE_JOURNAL_SUFFIX } = await load('persistence.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
     const { withVillagePlacementOwner, withReconciledVillageWorld, villagePlacementWitnessKey } =
       await load('civilization/placement-owner.mjs');
@@ -668,6 +674,11 @@ try {
         oldPrimary: old.getItem(key), ordinaryPrimary: localStorage.getItem(key),
         privateDestination: worldStorage.getItem(worldSlotKey(destinationSeed)), defaultSeed: worldStorage.getItem(SELECTED_SEED_KEY),
         physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed, placementOwners)) === JSON.stringify(staged) }; },
+      terrainStorageSizes() {
+        const primary = rawStorage.getItem(V8_STORAGE_PREFIX + key);
+        const journal = rawStorage.getItem(V8_STORAGE_PREFIX + key + SAVE_JOURNAL_SUFFIX);
+        return { primary: primary?.length, journal: journal?.length };
+      },
       async sourceDigest(ignorePack2Backup = false) {
         const image = readVillagePlacementSave(worldStorage, seed, placementOwners);
         if (ignorePack2Backup) image.pack2[2] = null;
@@ -1453,13 +1464,15 @@ try {
   if (placementIdentities) {
     recordedPlacements = openVillagePlacementStage(record, identity).stage.plots;
     assert.deepEqual(JSON.parse(primaryReceipt.outcome), { reference, placements: recordedPlacements });
-    const forged = structuredClone(primaryReceipt);
-    const forgedOutcome = JSON.parse(forged.outcome);
-    forgedOutcome.placements[0].origin[0]++;
-    forged.outcome = JSON.stringify(forgedOutcome);
-    await assert.rejects(setup.evaluate(args => window.fixture.stageFollowing(...args), [surveyedVillage.paved, forged]),
-      /receipt-unverified/);
-    assert.equal((await state()).witness, true);
+    if (surveyedVillage.paved) {
+      const forged = structuredClone(primaryReceipt);
+      const forgedOutcome = JSON.parse(forged.outcome);
+      forgedOutcome.placements[0].origin[0]++;
+      forged.outcome = JSON.stringify(forgedOutcome);
+      await assert.rejects(setup.evaluate(args => window.fixture.stageFollowing(...args), [surveyedVillage.paved, forged]),
+        /receipt-unverified/);
+      assert.equal((await state()).witness, true);
+    }
   }
   if (temperateJewelerArg) {
     const exact = await setup.evaluate(() => window.fixture.commitPrimary());
@@ -1806,7 +1819,7 @@ try {
     return { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] };
   }
 
-  async function enterService(page, { at, cross, lane, approach }, arrival, { openPortal = false } = {}) {
+  async function enterService(page, { at, cross, lane, approach }, arrival, { openPortal = false, timeout = 20000 } = {}) {
     const threshold = await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at);
     if (openPortal) assert.equal(threshold, BLOCK.AIR);
     else assert.ok(threshold);
@@ -1829,7 +1842,7 @@ try {
         if (arrival) return Math.floor(pose.x) === arrival[0] && Math.floor(pose.z) === arrival[2] &&
           Math.abs(pose.feet - arrival[1]) < .025;
         return (pose[axis === 0 ? 'x' : 'z'] - at[axis] - Number(direction > 0)) * direction >= 0;
-      }, { at, axis, direction, arrival }, { timeout: 20000 });
+      }, { at, axis, direction, arrival }, { timeout });
     } catch (error) {
       const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
       throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
@@ -3125,6 +3138,41 @@ try {
       ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
+  } else if (surveyedCityWall) {
+    const digest = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
+    assert.equal(await digest(), surveyedEvidence.originalConstructionSha256);
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { threshold, lane } = duneclaspSite.accepted.approaches[0];
+    const { stage } = openVillagePlacementStage(record, identity);
+    const gate = JSON.parse(stage.staged.pack2[0]).cells.filter(([x, y, z, id, options]) =>
+      x === threshold[0] && y === threshold[1] && z < threshold[2] && id === 67 && options.open);
+    assert.equal(gate.length, 1);
+    const panel = gate[0].slice(0, 3);
+    const [x, feet, z] = lane[0];
+    await enterService(active, entranceWitness({ at: panel, facing: 'south' }, [x + .4, feet, z + .5]), undefined,
+      { timeout: 60000 });
+    await saveThroughMenu(active);
+    await active.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.equal(await digest(), surveyedEvidence.originalConstructionSha256);
+    const sizes = await setup.evaluate(() => window.fixture.terrainStorageSizes());
+    assert.deepEqual(sizes, { primary: surveyedEvidence.baseAndJournal[0].storedBytes,
+      journal: surveyedEvidence.baseAndJournal[1].storedBytes });
+    const cold = await state();
+    assert.equal(cold.witness, false);
+    assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
+      { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placement: recordedPlacements[0],
+      placementSha256: sha256, exactNativeConstruction: true, stockGateCrossed: panel,
+      exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, storageSizes: sizes }, null, 2));
   } else if (surveyedEvidence) {
     const saved = await state();
     await first.close();

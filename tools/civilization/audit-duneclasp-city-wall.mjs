@@ -157,7 +157,7 @@ try {
   if (error.message !== 'Village stage exceeds its save budget') throw error;
   witness = { refusal: error.message, stageLimit: MAX_VILLAGE_PLACEMENT_STAGE_LENGTH };
 }
-if (stagePath) await writeFile(stagePath, JSON.stringify({ scope, plans, before, staged: exactSave, placement }), { flag: 'wx' });
+if (stagePath) await writeFile(stagePath, JSON.stringify({ scope, plans, before, staged: exactSave, placement, layout: 'duneclasp-city-wall' }), { flag: 'wx' });
 console.log(JSON.stringify({ builderHead, scope, canonicalId, version, origin, turns, foundationCells: plan.foundationCells,
   foundationLimit, maximumSupport: accepted.maximumSupport, supportCellsAtGates: accepted.approachFill,
   authored, stairsPlaced, fittings: fittings.length, gatePanels: gatePanels.length, routes,

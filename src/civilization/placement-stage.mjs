@@ -7,6 +7,7 @@ import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave } from './placement-save-repair.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+import { expandTerrainRuns, packTerrainRuns } from '../terrain-save-runs.mjs';
 
 const stageVersion = 1;
 const roadStageVersion = 2;
@@ -16,6 +17,7 @@ const compactStageVersion = 5;
 const cohortStageVersion = 6;
 const derivedRoadStageVersion = 7;
 const pack3StageVersion = 8;
+const terrainRunStageVersion = 9;
 const stageFormats = [stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion];
 export const MAX_VILLAGE_PLACEMENT_STAGE_LENGTH = 2 * 1024 * 1024;
 const maxStageLength = MAX_VILLAGE_PLACEMENT_STAGE_LENGTH;
@@ -285,6 +287,31 @@ function unpackStage({ format, ...stage }, cohort = false, derivedRoad = false, 
   return stage;
 }
 
+function terrainRunRecord(stage, format) {
+  const packed = packStage(stage, format);
+  for (const image of [packed.before, packed.staged]) {
+    for (const slot of [0, 2]) image.base[slot] = packTerrainRuns(image.base[slot]) ?? image.base[slot];
+  }
+  const record = stageRecord(terrainRunStageVersion, packed);
+  if (record.length > maxStageLength) throw Error('Village stage exceeds its save budget');
+  return record;
+}
+
+function unpackTerrainRunStage(stage) {
+  for (const image of [stage.before, stage.staged]) {
+    for (const slot of [0, 2]) {
+      const value = image.base[slot];
+      if (value !== null && typeof value === 'object') image.base[slot] = expandTerrainRuns(value);
+    }
+  }
+  const { format, ...fields } = stage;
+  if (!stageFormats.includes(format)) throw Error('Invalid compact terrain stage format');
+  fields.before.base = expandBase(fields.before.base);
+  fields.staged.base = expandBase(fields.staged.base, fields.before.base[0]);
+  validateStage(fields, format, true, Object.hasOwn(fields.before, 'pack3'));
+  return fields;
+}
+
 function stageRecord(version, stage) {
   const raw = JSON.stringify(stage);
   return JSON.stringify({ version, checksum: saveFingerprint(raw), raw });
@@ -306,7 +333,7 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
   if (includePack3) {
     const record = stageRecord(pack3StageVersion, packCohortStage(stage, version));
     if (record.length <= maxStageLength) return record;
-    throw Error('Village stage exceeds its save budget');
+    return terrainRunRecord(stage, version);
   }
   if (!cohort) {
     const record = stageRecord(version, stage);
@@ -318,12 +345,13 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
   const compact = packCohortStage(stage, version);
   const packed = stageRecord(cohortStageVersion, compact);
   if (packed.length <= maxStageLength) return packed;
-  if (version === roadStageVersion && roadPrimaryBytes(before.base[0], road) === staged.base[0]) {
+  if (version === roadStageVersion && staged.base[0].length <= maxStageLength &&
+      roadPrimaryBytes(before.base[0], road) === staged.base[0]) {
     compact.staged.base[0] = false;
     const record = stageRecord(derivedRoadStageVersion, compact);
     if (record.length <= maxStageLength) return record;
   }
-  throw Error('Village stage exceeds its save budget');
+  return terrainRunRecord(stage, version);
 }
 
 export function matchesVillagePlacementPlans(record, scope, plans) {
@@ -337,13 +365,14 @@ function decodeStage(record) {
     if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
     const { version, checksum, raw } = JSON.parse(record);
     if ((!stageFormats.includes(version) && version !== compactStageVersion && version !== cohortStageVersion &&
-        version !== derivedRoadStageVersion && version !== pack3StageVersion) ||
+        version !== derivedRoadStageVersion && version !== pack3StageVersion && version !== terrainRunStageVersion) ||
         typeof raw !== 'string' || saveFingerprint(raw) !== checksum) return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
     if (version === compactStageVersion || version === cohortStageVersion)
       return { state: 'verified', stage: unpackStage(stage, version === cohortStageVersion) };
     if (version === derivedRoadStageVersion) return { state: 'verified', stage: unpackStage(stage, true, true) };
     if (version === pack3StageVersion) return { state: 'verified', stage: unpackStage(stage, true, false, true) };
+    if (version === terrainRunStageVersion) return { state: 'verified', stage: unpackTerrainRunStage(stage) };
     validateStage(stage, version);
     return { state: 'verified', stage };
   } catch {
@@ -356,7 +385,9 @@ export function isDerivedVillageRoadStage(record) {
 }
 
 export function villagePlacementIncludesPack3(record) {
-  return JSON.parse(record).version === pack3StageVersion;
+  const { version } = JSON.parse(record);
+  return version === pack3StageVersion || version === terrainRunStageVersion &&
+    Object.hasOwn(decodeStage(record).stage?.before ?? {}, 'pack3');
 }
 
 export function villagePlacementStageScope(record) {
