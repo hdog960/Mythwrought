@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ffd4f9b17438edec669f925f694825696710f544",
+  "head": "e1f182cc7a7de390d4a9d3af9334bbf63f16b5bf",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 localized architecture 18 and 19 surface buildings",
+  "phase": "Alpha 1.0 MW05 complete surface mounts for original architecture 18 through 21",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Connected the 35 remaining original architecture 18 and 19 surface buildings at their separately surveyed Aetherwilds sites. The fixed terrain directory retains at most four newly mounted civic geometry layers. The original exact structures, foundations, inner paths, services' physical fixtures and regional identities are preserved.",
-  "blocker": "No blocker for continuing content integration. The physical iPhone and creator release decision remain production gates.",
-  "remaining": "Complete more of the original architecture and natural gameplay. Most newly placed workplace fixtures still require their original authorized services. Stock-world and mobile qualification remain open.",
-  "next": "Connect the other original surface groups from architecture 20 and 21 using the same bounded placement directory and exact original blueprints. Keep the four-layer geometry cap and empty-space admission.",
+  "done": "Mounted all 39 remaining original surface buildings from architecture 20 and 21, including forge courts, orchard houses, cookhouses, council chambers, dye courts, instrument halls and memorials. The seed-19 fixture now mounts 102 original surface and special structures and 12 original aerial structures. Original geometry remains unchanged and four civic overlays are resident at once.",
+  "blocker": "No blocker for continuing original content integration. Exact physical iPhone and creator release qualification remain outstanding.",
+  "remaining": "Mount the other 144 original surface layouts, 48 aerial layouts and 48 classified underground geometries. Keep the separate authored 72-room dungeon and established wildlife and sky milestones. Continue the original function and production gates.",
+  "next": "Connect the 54 original architecture 16 and 17 surface geometries. Use physically supported raised placements, maintain four-quadrant foundations and use closer pier spacing for the small original Cloud signal station.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native verified 64,091 original authored voxels and 68,862 total air-only additions across all 35 sites. The stock controller moved through 1,128 stations in each direction. Geometry occupancy stayed at four layers and a cold reopen rebuilt a byte-identical 251,424-byte sampled mesh.",
-    "Installed Chromium verified 651 public assets, walked to the original Mycelial drill hall and Facet record house from their natural approaches, and cold reopened in the record house at revision 178. The previous receipts and main-world save stayed exact.",
-    "Sixteen targeted updater and atomic cache checks passed. The native audit is committed and reproducible without regional test startup.",
-    "Read-only preflight issued 39 later architecture sites and confirmed all 78,312 planned coordinates start as air and are independently reserved."
+    "Native verified all 39 sites, 72,200 exact original cells and 78,312 total air-only additions. The stock controller walked 1,382 stations in both directions. Civic residency held four layers, and the sampled mesh reopened byte-identically at 627,048 bytes.",
+    "Installed Chromium verified 651 cached public hashes, walked the supported normal approaches into the original Wind forge court and Titan memorial, and cold opened inside the memorial at revision 179. Earlier receipts and the original main save remained byte-identical.",
+    "Sixteen updater and cache checks passed. Reused the original native cohort runner with the later-architecture argument."
   ],
   "files": [
     "src/world-ascension/aetherwilds-civic-sites.mjs",
-    "src/world-ascension/aetherwilds-workplaces.mjs",
-    "src/world-ascension/aetherwilds-arrival.mjs",
     "tests/aetherwilds-civic-buildings-native.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-civic-buildings-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-civic-buildings-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-later-civic-building-survey.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-later-civic-buildings-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-later-civic-buildings-browser.json"
   ],
   "recovery": [
-    "Use 20261204-aw-civic-buildings-rc1, stage 20261204-v160, v43 seed 19. Manifest SHA-256 12c26cf197f4fb1ae3f9ddd700cd5a49ecc9d480b4408c18375cc81193f41abe.",
-    "Run node tests/aetherwilds-civic-buildings-native.mjs and the installed tests/world-ascension-sands-offline-browser.mjs --aetherwilds-civic-buildings.",
-    "Preserve the fixed natural placement scope, original source pin 8540637a96455919916bc54a32531982a2790ffb, and the approved production path."
+    "Use 20261204-aw-later-civic-rc1, stage 20261204-v161, v43 seed 19. Manifest SHA-256 e741c4e393d817fc5cf82e855d47e55c5c90e808317d41b9559c968c48372c65.",
+    "Run node tests/aetherwilds-civic-buildings-native.mjs --later-architecture. Run tests/world-ascension-sands-offline-browser.mjs --aetherwilds-later-civic-buildings with Chromium and Playwright.",
+    "Keep original source pin 8540637a96455919916bc54a32531982a2790ffb. Scope is the seed-19 developer candidate. Normal New World and the public Home Screen follow the approved path."
   ]
 }
