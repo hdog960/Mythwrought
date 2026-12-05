@@ -3,20 +3,26 @@ import { boneArchitectProfile } from '../forgotten-depths/bone-architect.mjs';
 import { createDungeonEncounterAuthority } from '../forgotten-depths/encounter-authority.mjs';
 import { compileEncounters } from '../forgotten-depths/encounters.mjs';
 import { spectralArcherProfile } from '../forgotten-depths/spectral-archer.mjs';
+import { vaultKeeperProfile } from '../forgotten-depths/vault-keeper.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 
 export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, readSession, resident, isCurrent }) {
   const { graph, geometry, furnishing, binding, roomAt } = world.forgottenDepthsLayout;
   const encounters = compileEncounters(graph, geometry, furnishing, binding);
-  const row = encounters.rows.find(value => value.roomId === 'r0.2');
-  const member = row?.members.find(value => value.speciesId === spectralArcherProfile.id);
-  if (!member) throw Error('Original signed Spectral Archer socket is unavailable');
+  function findCandidate(roomId, profile) {
+    const row = encounters.rows.find(value => value.roomId === roomId);
+    const member = row?.members.find(value => value.speciesId === profile.id);
+    if (!member) throw Error('Original signed ' + profile.displayName + ' socket is unavailable');
+    return { actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
+      encounterId: row.id, roomId, profile };
+  }
+
+  const archer = findCandidate('r0.2', spectralArcherProfile);
+  const keeper = findCandidate('r0.7', vaultKeeperProfile);
   const arena = bossArena(graph, geometry, furnishing, binding);
-  const archer = { actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id, encounterId: row.id,
-    roomId: row.roomId, profile: spectralArcherProfile };
   const boss = arena.plan.type.id === boneArchitectProfile.id ? { actorId: arena.plan.actorId,
     encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: boneArchitectProfile } : null;
-  const candidates = [archer, boss].filter(Boolean);
+  const candidates = [archer, keeper, boss].filter(Boolean);
   const byRoom = new Map(candidates.map(candidate => [candidate.roomId, candidate]));
   const profiles = new Map(candidates.map(candidate => [candidate.actorId, candidate.profile]));
   const scope = { ...binding.identity, generation: binding.identity.sourceVersion };
@@ -58,5 +64,5 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
       center: proposal.center, revision: proposal.sourceRevision ?? proposal.revision }) : null;
   }
 
-  return { world, authority, readRevision, admit, archer, boss };
+  return { world, authority, readRevision, admit, archer, keeper, boss };
 }

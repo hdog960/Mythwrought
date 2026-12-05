@@ -14,6 +14,7 @@ import {PopulationManager} from './ecology.mjs';
 import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionForY} from '../depth.mjs';
+import {outlineVertices} from '../voxel.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
 import {createStonebackSeaxAction} from '../age-of-integration/stoneback-seax-action.mjs';
@@ -22,6 +23,7 @@ import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs'
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
 import {compileEncounters} from '../forgotten-depths/encounters.mjs';
 import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
+import {intersectsVaultStomp,vaultKeeperProfile,vaultStomp} from '../forgotten-depths/vault-keeper.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -185,7 +187,7 @@ export function createLiveMobSession({
     companions=new CompanionManager(engine,query,combat);
     animals=new AnimalInteractions(engine,query);
   }
-  let drawDungeon=null, bossBattle=null;
+  let drawDungeon=null, bossBattle=null, keeperPicture=null;
   if(typeof encounterAuthority?.readOwnerFrame==='function'){
     const {graph,geometry,furnishing,binding}=world.forgottenDepthsLayout;
     const arena=bossArena(graph,geometry,furnishing,binding);
@@ -304,8 +306,14 @@ export function createLiveMobSession({
     dungeonSound={position:[...position],loudness:1,until:elapsed+.3};
     return true;
   }
+  const holdsEncounterPosition=mob=>mob.species.id===vaultKeeperProfile.id;
+  function stomp(mob){
+    return vaultStomp({world,actor:mob,tick:Math.floor(elapsed*30),
+      readRevision:()=>String(query.revision()),resident:queryResident});
+  }
   function encounterStrike(mob,target){
     if(!drawDungeon?.().some(actor=>actor.id===mob.id))return false;
+    if(holdsEncounterPosition(mob))return queryResident(target.position)&&intersectsVaultStomp(stomp(mob),target.position);
     const readRevision=()=>String(query.revision());
     const result=spectralArcherVolley({world,actor:mob,target:target.position,
       tick:Math.floor(elapsed*30),readRevision,resident:queryResident});
@@ -350,7 +358,7 @@ export function createLiveMobSession({
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
-      ...(drawDungeon?{encounterStrike}:{}),
+      ...(drawDungeon?{encounterStrike,holdsEncounterPosition}:{}),
       ...(bossBattle?{encounterExposure}:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
@@ -389,6 +397,14 @@ export function createLiveMobSession({
       const visual=behavior.state(actor.id);
       return visual==='prepare-attack'||visual==='attack'?{...actor,visual}:actor;
     })??[];
+    const keeper=dungeon.find(actor=>actor.species.id===vaultKeeperProfile.id&&actor.visual==='prepare-attack');
+    const warning=keeper&&stomp(engine.get(keeper.id));
+    if(!warning)keeperPicture=null;
+    else{
+      const key=warning.actorId+'/'+warning.revision+'/'+warning.cells.join(';');
+      if(keeperPicture?.key!==key)keeperPicture={key,vertices:Float32Array.from(warning.cells.flatMap(cell=>
+        Array.from(outlineVertices(cell,[1,.63,.3]))))};
+    }
     return [...creatures,...dungeon,...projectiles];
   }
   function aimedMob(eye,forward){
@@ -621,6 +637,7 @@ export function createLiveMobSession({
       reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
       dungeonBossPicture:()=>bossBattle?.picture()??null,
       dungeonBossStatus:()=>bossBattle?.status()??null,
+      dungeonKeeperPicture:()=>keeperPicture,
       cancelWeaponAction:()=>weapon?.cancel(),
     }:{}),
     ...(canonicalHealth===null?{}:{

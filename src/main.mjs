@@ -3670,20 +3670,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const gravity=showHazards?dungeonDiscovery?.gravityPicture():null;
       const alarm=showHazards?dungeonDiscovery?.alarmPicture():null;
       const boss=showHazards?mobSession?.dungeonBossPicture?.():null;
+      const keeper=showHazards&&!mobAcceptanceHidden?mobSession?.dungeonKeeperPicture?.():null;
       if(mountForgottenDepths){
         canvas.dataset.dungeonTrapVertices=String((trap?.vertices.length??0)/9);
         canvas.dataset.dungeonGravityVertices=String((gravity?.vertices.length??0)/9);
         canvas.dataset.dungeonAlarmVertices=String((alarm?.vertices.length??0)/9);
         canvas.dataset.dungeonBossVertices=String((boss?.vertices.length??0)/9);
+        canvas.dataset.dungeonKeeperVertices=String((keeper?.vertices.length??0)/9);
       }
-      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'')+'|'+(boss?.key??'');
+      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'')+'|'+(boss?.key??'')+'|'+(keeper?.key??'');
       if(nextOutlineKey!==outlineKey){
         outlineKey=nextOutlineKey;
         // Teal indicates the mineable target; amber marks the adjacent
         // valid placement cell. Both are world-space geometry, not HUD.
         const mine=focused?.hit?outlineVertices(focused.hit,[.44,.90,.81]):new Float32Array();
         const preview=placeKey?outlineVertices(focused.adjacent,[.97,.76,.38]):new Float32Array();
-        const layers=[mine,preview,echo.vertices,trap?.vertices,gravity?.vertices,alarm?.vertices,boss?.vertices].filter(Boolean);
+        const layers=[mine,preview,echo.vertices,trap?.vertices,gravity?.vertices,alarm?.vertices,boss?.vertices,keeper?.vertices].filter(Boolean);
         const data=new Float32Array(layers.reduce((length,vertices)=>length+vertices.length,0));
         let offset=0;
         for(const vertices of layers){data.set(vertices,offset);offset+=vertices.length;}
@@ -5661,7 +5663,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
         forgottenDepthsLiveEncounter:(isBoss=false)=>{
           const runtime=dungeonEncounterRuntime;
-          const candidate=isBoss?runtime?.boss:runtime?.archer;
+          const candidate=isBoss==='keeper'?runtime?.keeper:isBoss?runtime?.boss:runtime?.archer;
           if(!candidate||!mobSession?.admitDungeonEncounter)return null;
           const actor=mobSession.engine.get(candidate.actorId);
           return {id:candidate.actorId,encounterId:candidate.encounterId,

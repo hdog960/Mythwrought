@@ -484,7 +484,7 @@ export class BehaviorController {
       const destination = mob.species.classification === 'hostile' ?
         this.#hostile(mob, memory, seen, context,tactic) : this.#passive(mob, memory, seen);
       if (tactic) return this.#movesForHostile(mob,memory,seen,tactic,destination,peers);
-      if (!destination) return [0, 0];
+      if (!destination || mob.encounter === true && context.holdsEncounterPosition?.(mob)) return [0, 0];
       const heading = this.#navigator.steer(mob, destination);
       if (mob.species.classification === 'hostile' && ['pursue', 'investigate'].includes(memory.state) &&
           !heading.some(Boolean)) context.onBlocked?.(mob, seen);
