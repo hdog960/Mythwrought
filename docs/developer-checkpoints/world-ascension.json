@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e8c02fce71a70f4b015b0a9ca34516b5e35b64c7",
+  "head": "e301e8b23a46aae40c00dc8ce7c9827f9361020c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 and CIV15 stock movement and receipt recovery on the original oasis bridge",
+  "phase": "CIV4 native Willowchoir branch joins the existing city street",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v308 Chromium fixture recovers the native oasis bridge journal after the six original building placements and their road. The typed infrastructure extension commits as revision three. Stock movement crosses the seven timber cells in both directions while grounded, with zero graphics errors. Stock Save and cold startup retain the exact terrain and Pack 2 bytes, all 49 natural water cells and the six original building identities. An exact extension retry returns the original receipt.",
-  "blocker": "The actual game verification is in the isolated development village. Production activation and acceptance remain open.",
-  "remaining": "Finish ordinary settlement admission and original infrastructure qualification, then complete the physical device and release gates.",
-  "next": "Let a new street branch start from the actual collision height of authentic existing Pack 2 paving. Verify the original Willowchoir route can join the existing native city street without replacing any original cobbles.",
+  "done": "v309 resolves an existing Pack 2 cobble's real collision height as a valid street branch endpoint. The original paved junction at [-1976, 8, -1094] supports the player at Y8.93018. The original Willowchoir connection adds 89 cobbles under the native extension lease. The complete 91-position branch and 45-position existing street pass both directions after cold reload. The 43 existing cobbles, all other Pack 2 states and the original construction owners remain exact.",
+  "blocker": "The native city district remains an isolated original fixture. Physical iPhone and production qualification are still required.",
+  "remaining": "Continue the existing civil infrastructure, ordinary admission and other Alpha release gates.",
+  "next": "Exercise the real Willowchoir street junction and native extension receipt in the stock game, retaining the original city history and exact cold save.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium 156 typed original paved village and --surveyed-oasis-bridge artifact",
-    "Stock movement in both directions, stock Save, exact cold Pack 2 and terrain, original typed receipt retry"
+    "audit-willowchoir-street.mjs exact v45 Willowcue stage and original street and temple proofs",
+    "Four native movement tests and sixteen focused app update and cache tests",
+    "767 source-verified candidate manifest assets"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v308-oasis-bridge-browser.json"
+    "src/civilization/village-road.mjs",
+    "src/civilization/road-placement.mjs",
+    "tools/civilization/audit-willowchoir-street.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v309-willowchoir-street-native.json"
   ],
   "recovery": [
-    "v308 20261204-oasis-footbridge-rc1, seed 42 region [2,-1]",
-    "Bridge artifact b5d2e1b5c15bae0ee6ede04a44870ec106d04bf7e5ad9c279d894cad3ee8a531",
-    "Original bridge stage b3dae995c81b3acd826f323ec9adf6e6fb8fb37bdbea88e474fa32e861a10c70, extension bridge-1999-8--525"
+    "v309 20261204-native-street-junctions-rc1",
+    "Seed 2026 city region [-3,-2], original Willowcue stage required",
+    "Full extension bundle sha256 a28df8577e03d351a5de30528f53dbbd08ec002f6e6a0d16c635b37e09499c23",
+    "Native witness aaef896faccad7d0e8c7efe3ea3c02012e2626e047ca597ec90c6061cf9a463e"
   ]
 }
