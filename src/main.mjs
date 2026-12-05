@@ -196,13 +196,10 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
     const raw=window.localStorage,scope=mountainV8Storage(raw);
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
-      const seed=unusedCombinedSeed(raw);
-      if(seed===null)throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
-      const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:newWorldGenerator,storage:raw});
-      const stored=saveM2World(scope,loaded.world);
-      if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
-      setMountainV8Active(raw,true);
+      const {initializeFirstMountainV8World}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
+      const initialized=await initializeFirstMountainV8World({generator:newWorldGenerator,chooseSeed:unusedCombinedSeed,storage:raw});
+      if(initialized.reason==='no-seed')
+        throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
     }
     start(null,null,mountForgottenDepths,dungeonModels);
   }catch(error){
