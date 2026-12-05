@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9728348939bf7c2bbc20eabcb575ff489c6a7631",
+  "head": "71b0ccb2fda3de1aab9ba2cf103b7a504ceb06f7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 site-derived provisional town residences and road",
+  "phase": "Alpha 1.0 first road-relative original market in the generated layout",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v45 seed-19 site planner now surveys two original Builder residence contracts around generated center [2776,10,3463], using a finer bounded search and existing native road rules. It found Clayarch at [2781,12,3442] and independently moved Sandglass to [2735,11,3506]. Native save replay walked all 118 positions in both directions after 116 native cobbles. Chromium cold-opened both original entrances and reconciled strict placement and road receipts 1–2 after an interrupted save. The fixed original audit remained byte-exact.",
-  "blocker": "This is a provisional closed layout with two original buildings. The Builder production catalog has no corresponding admissions. Physical iPhone and original release approval remain open.",
-  "remaining": "Use the same site-led placement approach for town services and an original roster. Continue catalogue approvals and ordinary generation, inherited Alpha systems, physical iPhone and authorized production release.",
-  "next": "Place the original Cinnabar market using generated road-relative search centers, then qualify both native access routes and exact cold placement receipt under the existing closed owner.",
+  "done": "Seed-19 v45 derives Cinnabar's search centers from the native road midpoint. An early candidate blocked the native body at a graded doorway, so the generated survey selected descending outward approaches before native validation. Original Cinnabar opened at [2672,11,3402], with 593 authored standing positions and 114- and 115-position connections walked both ways after save replay. Chromium reopened both original entrances, both houses and strict receipts 1–3 with the prior road and placement evidence exact.",
+  "blocker": "This is a closed three-building staging witness. Ordinary catalog admission and production town size requirements remain open. Device and creator gates remain open.",
+  "remaining": "Extend the generated layout to additional original services and a catalog-qualified roster. Continue the inherited Alpha systems, physical iPhone acceptance and exact authorized production release.",
+  "next": "Add the original Redwash provision service to the generated town with a separate, exact service placement report. Keep existing receipts and preserve the existing closed-only merchant authority.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Real native seed-19 generated two-house placement and all 118 paved positions",
-    "Real Chromium cold two-house entrances, road control and strict receipts",
-    "Fixed legacy seed-19 audit remained byte-exact",
-    "3 narrowly scoped road tests and a focused town-radius check",
-    "Stage manifest and Git whitespace verification"
+    "Native service replay, both road links both ways and all 593 original standing positions",
+    "Real Chromium reopened the original houses and Cinnabar entrances with exact receipts 1–3",
+    "Manifest and whitespace checks"
   ],
   "files": [
-    "src/civilization/town-residence-layout.mjs",
-    "src/civilization/village-plot.mjs",
+    "tools/civilization/town-service-survey.mjs",
     "tools/civilization/audit-seed19-desert-town.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-residences-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-residences-browser.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-market-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-market-browser.json"
   ],
   "recovery": [
-    "Use tools/civilization/audit-seed19-desert-town.mjs PINNED_BUILDER --generated-residences --stage=PATH and then tests/civ-closed-game-browser.mjs --desert-town=PATH --generated-residences.",
-    "Placement witness SHA-256 c7bfc567a67d7d83a122a65c7b05e6351bc93272a8dc3151f71bc7289756be66."
+    "Run tools/civilization/audit-seed19-desert-town.mjs PINNED_BUILDER --generated-residences --market --stage=PATH, then tests/civ-closed-game-browser.mjs --desert-town=PATH --generated-residences.",
+    "Generated market witness SHA-256 5a6d6bf4671dcc3bdb75e81133a442cf771a0557590c8d5856d7085752ae0875."
   ]
 }
