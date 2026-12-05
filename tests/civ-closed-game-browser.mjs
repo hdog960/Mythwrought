@@ -929,6 +929,13 @@ try {
           ordinary: copiedRoster ? old.getItem(key) : localStorage.getItem(key),
           ...(copiedRoster ? { ordinaryBackup: old.getItem(key + '.backup') } : {}) };
       },
+      async canonicalDamage() {
+        const { readPrivateCreatureRoster } = await load('age-of-integration/private-roster-adoption.mjs');
+        const roster = await readPrivateCreatureRoster({ indexedDB: databaseFactory,
+          scope: civFixtureReceiptScope(seed, generator), seed, isCurrent: () => true });
+        if (!roster.ok) throw Error('Canonical damage history unavailable');
+        return roster.combatOutcomes;
+      },
       async combatState(id) {
         const scope = civFixtureReceiptScope(seed, generator);
         const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
@@ -1820,7 +1827,7 @@ try {
       return actor.actor;
     }
     const actor = await expectProjected(first);
-    let active = first, hit, interruptions, cohortResult, handcraft;
+    let active = first, hit, interruptions, cohortResult, handcraft, confirmedDamage;
     const combatState = (id = adoption.id) => setup.evaluate(id => window.fixture.combatState(id), id);
     const waitCombat = page => page.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
     const displayedHealth = page => page.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id);
@@ -2032,23 +2039,31 @@ try {
           ...(fishingKit ? { lureReceipt: hit.lureReceipt, unrelatedWraithHealth: wraith.health } : {}),
           ...(fishing ? { fishing } : {}) };
       } else if (recovery) {
+        const damageHistory = () => setup.evaluate(() => window.fixture.canonicalDamage());
         const pending = await interrupt(active, 'mob:starter-nonlethal-hit');
         assert.deepEqual(pending, { ...aggregate, revision: 3, attackPending: pending.attackPending,
           receipts: [...aggregate.receipts, 'mob:attack-reserve'] });
+        assert.deepEqual(await damageHistory(), []);
         active = await reopen(active);
         assert.equal(await displayedHealth(active), 31);
         const cancelled = await combatState();
         assert.deepEqual(cancelled, { ...pending, revision: 4, attackPending: null,
           receipts: [...pending.receipts, 'mob:attack-clear'], clearStatuses: ['cancelled'] });
+        assert.deepEqual(await damageHistory(), []);
 
         const committed = await interrupt(active, 'mob:attack-clear');
         assert.deepEqual(committed, { ...cancelled, revision: 6, attackPending: committed.attackPending, health: 23,
           receipts: [...cancelled.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit'] });
+        assert.deepEqual(await damageHistory(), []);
         active = await reopen(active);
         assert.equal(await displayedHealth(active), 23);
         const reconciled = await combatState();
         assert.deepEqual(reconciled, { ...committed, revision: 7, attackPending: null,
           receipts: [...committed.receipts, 'mob:attack-clear'], clearStatuses: ['cancelled', 'committed'] });
+        const [recoveredDamage] = await damageHistory();
+        const { hitId } = JSON.parse(committed.attackPending.request.evidence);
+        assert.deepEqual(recoveredDamage, { actorId: 'civ-builder', targetId: adoption.id, hitId,
+          healthRevision: 6, appliedDamage: 8, permanentDefeat: false });
 
         await swing(active, 'Hit Goblin · 15 health');
         assert.equal(await displayedHealth(active), 15);
@@ -2056,7 +2071,13 @@ try {
         assert.deepEqual(hit, { ...reconciled, revision: 10, health: 15,
           receipts: [...reconciled.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear'],
           clearStatuses: ['cancelled', 'committed', 'committed'] });
-        interruptions = { pending, cancelled, committed, reconciled };
+        const confirmed = await damageHistory();
+        assert.equal(confirmed.length, 2);
+        const [firstHit, secondHit] = confirmed;
+        assert.deepEqual(firstHit, recoveredDamage);
+        assert.notEqual(secondHit.hitId, firstHit.hitId);
+        assert.deepEqual(secondHit, { ...firstHit, hitId: secondHit.hitId, healthRevision: 9 });
+        interruptions = { pending, cancelled, committed, reconciled, confirmed };
       } else if (terminalCombat) {
         const awardLabel = fiberLure ? '2 × Plant Fiber' : '2 × Dry Twig';
         let inventoryLabels = [awardLabel];
@@ -2087,6 +2108,13 @@ try {
         assert.deepEqual(hit.inventory.stock, Object.fromEntries(loot.awards.map(({ itemId, quantity }) => [itemId, quantity])));
         assert.deepEqual(hit.receipts.slice(-3), ['mob:attack-reserve', 'mob:starter-lethal-hit', 'mob:attack-clear']);
         assert.equal(hit.receipts.filter(source => source === 'mob:starter-lethal-hit').length, 1);
+        const readDamage = () => setup.evaluate(() => window.fixture.canonicalDamage());
+        const confirmed = await readDamage();
+        assert.deepEqual(confirmed.map(entry => entry.healthRevision), [4, 7, 10, 13]);
+        assert.deepEqual(confirmed.map(entry => entry.appliedDamage), [8, 8, 8, aggregate.health - 24]);
+        assert.ok(confirmed.every(entry => entry.targetId === adoption.id));
+        assert.deepEqual(confirmed.map(entry => entry.permanentDefeat), [false, false, false, true]);
+        confirmedDamage = confirmed;
         async function expectInventory(page) {
           await page.locator('#menu').tap();
           await page.locator('#advancedMenu > summary').tap();
@@ -2274,6 +2302,7 @@ try {
       earnings = { fixtureTerms: true, outcome, treasury: 50, wallet: 50, receipt: awarded.receipt.revision,
         coldExactRecovery: true, sameCraftCannotFundTwice: true, nativeInventoryPreserved: true };
     }
+    if (confirmedDamage) assert.deepEqual(await setup.evaluate(() => window.fixture.canonicalDamage()), confirmedDamage);
     assert.deepEqual(await rosterSidecars(), before);
     assert.ok((await state()).physicalRecovered);
     assert.deepEqual(errors, []);
@@ -2292,6 +2321,7 @@ try {
       ...(handcraft ? { handcraft, handcraftReopened: true } : {}),
       ...(earnings ? { earnings } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
+      ...(confirmedDamage ? { confirmedDamage } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else if (temperateCity) {
     const native = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',

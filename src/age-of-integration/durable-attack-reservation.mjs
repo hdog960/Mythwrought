@@ -75,3 +75,47 @@ export async function recoverDurableAttack({world,actorId,makeClearRequest,cance
  }catch{return fail('unavailable');}
 }
 export function attackReservationEvidence(request){return JSON.stringify({version:1,request});}
+
+// The caller supplies an already validated GI2 receipt history. Project the
+// confirmed damage outcomes for Path of Mastery without issuing experience.
+export function readSettledStarterDamage(receipts, scope, actorId) {
+ const damage = [], confirmedHits = new Set();
+ try {
+  for (const receipt of receipts) {
+   const q = receipt.request;
+   if (q.source !== clear) continue;
+   const { pending: attack, status } = JSON.parse(receipt.outcome);
+   if (!attack || !pending(attack, scope) || !['committed', 'cancelled'].includes(status)) return null;
+   const request = attack.request;
+   if (q.actorId !== actorId || request.actorId !== actorId || q.sourceRevision !== request.sourceRevision ||
+       q.evidence !== JSON.stringify({ signature: signature(request), status }) ||
+       receipt.claim !== 'mob:attack-clear:' + q.expectedRevision ||
+       receipt.outcome !== outcome('attack-cleared', attack, status)) return null;
+   const held = receipts[request.expectedRevision - 1];
+   if (held?.request.source !== reserve || held.request.actorId !== actorId ||
+       held.request.sourceRevision !== request.sourceRevision || held.request.evidence !== JSON.stringify(attack) ||
+       held.claim !== 'mob:attack-reserve:' + held.request.expectedRevision ||
+       held.outcome !== outcome('attack-reserved', attack)) return null;
+   if (status === 'cancelled') {
+    if (q.expectedRevision !== request.expectedRevision) return null;
+    continue;
+   }
+   const applied = receipts[request.expectedRevision];
+   if (!applied || q.expectedRevision !== applied.revision || !equal(applied.request, request)) return null;
+   const { rosterChecksum, hitId } = JSON.parse(request.evidence);
+   const hit = JSON.parse(applied.outcome);
+   const permanentDefeat = request.source === attacks[1];
+   const targetId = permanentDefeat ? hit.deathId : hit.mobId;
+   if (!token(targetId) || confirmedHits.has(hitId) || hit.actorId !== actorId || hit.rosterBefore !== rosterChecksum ||
+       !Number.isFinite(hit.healthBefore) || !Number.isFinite(hit.healthAfter) ||
+       hit.healthAfter < 0 || hit.healthBefore <= hit.healthAfter ||
+       (hit.healthAfter === 0) !== permanentDefeat ||
+       hit.kind !== (permanentDefeat ? 'starter-mob-defeat' : 'starter-mob-hit') ||
+       applied.claim !== (permanentDefeat ? 'loot:' + targetId : 'mob:hit:' + hitId)) return null;
+   confirmedHits.add(hitId);
+   damage.push(Object.freeze({ actorId, targetId, hitId, healthRevision: applied.revision,
+      appliedDamage: hit.healthBefore - hit.healthAfter, permanentDefeat }));
+  }
+  return Object.freeze(damage);
+ } catch { return null; }
+}

@@ -6,6 +6,7 @@ import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
 import { villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
+import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
 const fail = state => ({ ok: false, state });
@@ -139,8 +140,10 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           Array.isArray(births) && births.length <= NATIVE_STARTER_WITNESS_LIMIT &&
           (!Object.hasOwn(outcome, 'starterBirths') || births.length > 1 && !Object.hasOwn(outcome, 'starterBirth')) &&
           rosterReceiptMatches(receipts, adoption, births, { original: outcome.checksum, checksum: source.checksum,
-            settlement, seed, generator: scope.profileId, inventory, fishingCatch, payload }))
-        return { ok: true, roster, starterBirths: births, attackPending, inventory };
+            settlement, seed, generator: scope.profileId, inventory, fishingCatch, payload })) {
+        const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
+        if (combatOutcomes) return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes };
+      }
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
   } finally {
