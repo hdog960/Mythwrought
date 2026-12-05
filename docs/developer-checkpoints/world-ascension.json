@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e50345967b3886bf452d89c54cff76afcf628ee8",
+  "head": "f886712374ca1394393566466864aadc976e5fe2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Shared first-launch and Home Screen upgrade compatibility",
+  "phase": "CIV shared native primary settlement receipt",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Linux WebKit 26.5 rehearsed the complete v278 package after the shared first-launch change. The exact installed production baseline retained 371 assets and remained playable offline through an incomplete update. The completed worker verified all 760 public candidate assets and reopened the edited historical schema-1 save with the origin disconnected. GitHub main still matches exact released SHA 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f.",
-  "blocker": "Actual installed iPhone acceptance and creator-approved release remain open.",
-  "remaining": "Desktop WebKit evidence complements the original physical iPhone gate. Alpha remains open across catalog admission, ordinary generation, independent World Ascension and UNI systems, Veilreach activation and the integrated journey. The runtime package is identical to checkpoint 419.",
-  "next": "Move primary settlement receipt initialization to the existing checked native placement writer. Use the v45 signed cohort to verify exact retry, typed-stage refusal and preservation of historical placement receipts, then continue natural settlement integration.",
+  "done": "Private v279 initializes the primary settlement receipt through the existing signed native placement and strict gameplay writer. The writer requires the exact physically staged cohort. Chromium refused an unrecovered native stage and a service record as primary, then initialized receipt 1 and returned its identical bytes on retry. The original signed seed -743 residences, 252 road cells, all three receipts and the relocated jeweler workday reopened correctly.",
+  "blocker": "The exact production build remains unchanged and physical iPhone approval is open.",
+  "remaining": "CIV formally remains 4%, 1/18 phases and 0/16 acceptance gates. The new receipt authority supports the private natural fixtures and preserves the verified historical format. Production catalog admission, biome coverage, ordinary-world activation and the remaining inherited systems are open.",
+  "next": "Move the road receipt to the same checked writer. Exercise the original Mine control on one actual paved cell and verify that a cold reopen keeps both the player's edit and the authenticated settlement history.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Linux WebKit 26.5 same-install missing-dependency rollback and completed offline upgrade",
-    "760 exact public candidate assets and retained prior 371 assets",
-    "Exact historical edited production save preserved offline"
+    "Chromium v279 primary stage authorization, wrong typed-stage refusal and exact commit retry",
+    "Three civil receipts and full native road network on cold reopen",
+    "16 targeted app-update and atomic cache tests",
+    "762 source-verified cache entries"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-04/v278-installed-production-upgrade-webkit.json",
-    "docs/developer-checkpoints/ARCHITECTURE_AND_EVIDENCE.md"
+    "src/civilization/service-placement.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v279-civic-primary-receipt-browser.json"
   ],
   "recovery": [
     "Draft PR 564 on canonical Alpha branch",
-    "Exact previous checkout 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
-    "VEILREACH_PREVIOUS_ROOT=PRIOR node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit",
-    "Current v278 shell 20261204-temperate-town-jeweler-rc1"
+    "Recreate the signed stage using audit-supported-town-layout.mjs BUILDER --temperate-jeweler --road-network --stage=PATH",
+    "Replay tests/civ-closed-game-browser.mjs --temperate-jeweler-town=PATH",
+    "Production remains 20261129-veilreach-corrective-v2"
   ]
 }
