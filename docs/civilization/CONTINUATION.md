@@ -621,6 +621,10 @@ Run `audit-cinnabar-workday.mjs PINNED_BUILDER TOWN_STAGE` for the original Cinn
 
 Use `--surveyed-cinnabar` with the typed town fixture to see the market worker follow the original route. Chromium walked the stock player into the court, discovered and selected the market marker, and drew the grounded worker at the court without WebGL errors. The original Save menu and cold reopen preserve the worker's identity, registration, placement receipt, position and intent. [Closed market workday](../developer-checkpoints/evidence/2026-12-04/v301-cinnabar-workday-browser.json)
 
+The authenticated twelve-building town records Cinnabar Town at the original market arrival arcade `[2742, 14, 3575]`. The original market still has its own marker at the low red court. The native witness checks the source floor and grounded player at both points. A single-building receipt cannot create the town marker. [Native town and market identity](../developer-checkpoints/evidence/2026-12-04/v303-cinnabar-town-identity-native.json)
+
+Use `--surveyed-town-identity` with the typed town fixture. Walking into the arcade discovered Cinnabar Town in the stock Map. Walking into the court separately discovered Cinnabar Split Yard Exchange. The native Save menu and cold startup preserved both points and the original twelve placement identities. The fixture uses its isolated map store. [Closed town and market identity](../developer-checkpoints/evidence/2026-12-04/v303-cinnabar-town-identity-browser.json)
+
 The v264 native views show the Cinnabar Split Yard Exchange and Redwash Provision House in the actual game after a cold reopen and native door crossings. The browser reported zero settled graphics errors and kept both scenes within the existing owner and GPU limits. Foundry checked the captured PNG files. [Replay and captures](../developer-checkpoints/evidence/2026-12-04/v264-town-visuals/replay.json)
 
 Natural road planning now retries within the same survey area when the native body encounters a blocking seam between supported centers. It retains an already walkable shortest route. The exact seed-19 paved road, connection report and replay bytes reproduce unchanged.

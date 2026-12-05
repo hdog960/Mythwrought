@@ -1,6 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { settlementClassAtRegion } from './site-discovery.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -16,7 +17,8 @@ const course = [
 export function readCinnabarWorkday(receipt) {
   const reference = receipt?.request?.evidence;
   if (receipt?.request?.source !== 'civ:placement' || typeof reference !== 'string') return null;
-  const plot = readVillageCohortPlacements(reference, receipt.outcome)?.find(building =>
+  const placements = readVillageCohortPlacements(reference, receipt.outcome);
+  const plot = placements?.find(building =>
     building.canonicalId === market && building.sourceVersion === sourceVersion);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
@@ -24,7 +26,7 @@ export function readCinnabarWorkday(receipt) {
       !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) || !site.startsWith('civ:surface-v1:' + seed + ':')) return null;
   const location = site.slice('civ:surface-v1:'.length);
   const orient = tradePlacementTransform({ extents: { x: 38, z: 34 } }, plot);
-  return { placement: { scope: { site, seed, generator }, digest }, reference, plot,
+  return { placement: { scope: { site, seed, generator }, digest }, reference, plot, placementCount: placements.length,
     course: course.map(([x, z]) => orient([x + .5, 2, z + .5], 0)),
     markerId: 'cinnabar-market-' + location.replaceAll(':', '-'), citizenId: 'citizen:cinnabar:' + location + ':market-worker',
     workplace: 'cinnabar:' + location };
@@ -32,6 +34,14 @@ export function readCinnabarWorkday(receipt) {
 
 export function readCinnabarMarket(workday) {
   return { id: workday.markerId, label, point: workday.course.at(-1).map(Math.floor), floor: BLOCK.WOOD };
+}
+
+export function readCinnabarTown(workday) {
+  const { site, seed } = workday.placement.scope;
+  const [, regionX, regionZ] = site.split(':').slice(2).map(Number);
+  if (workday.placementCount < 12 || settlementClassAtRegion(seed, regionX, regionZ) !== 'town') return null;
+  return { id: 'settlement-' + [seed, regionX, regionZ].join('-'), label: 'Cinnabar Town',
+    point: workday.course[0].map(Math.floor), floor: BLOCK.WOOD };
 }
 
 export function openCinnabarWorker(ports, workday) {

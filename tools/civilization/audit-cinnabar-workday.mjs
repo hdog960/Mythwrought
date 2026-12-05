@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { readCinnabarMarket, readCinnabarWorkday } from '../../src/civilization/cinnabar-citizen.mjs';
+import { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from '../../src/civilization/cinnabar-citizen.mjs';
 import { observeGroundedService } from '../../src/civilization/grounded-service-visit.mjs';
 import { villageCohortPlacementOutcome, villagePlacementReceiptReference, villagePlacementStageScope }
   from '../../src/civilization/placement-stage.mjs';
@@ -41,6 +41,10 @@ assert.deepEqual(course.at(-1), authoredCenter('Low red court'));
 assert.equal(readCinnabarWorkday({ ...receipt, outcome: outcome.replace(plot.sourceVersion, '0'.repeat(64)) }), null);
 
 const market = readCinnabarMarket(workday);
+const town = readCinnabarTown(workday);
+assert.deepEqual(town.point, authoredCenter('Off-center arrival arcade').map(Math.floor));
+const singlePlot = { ...receipt, outcome: JSON.stringify({ reference, placements: [plot] }) };
+assert.equal(readCinnabarTown(readCinnabarWorkday(singlePlot)), null);
 const physical = await inspectSavedVillageStage(paved, world => {
   assert.equal(world.seed, scope.seed);
   assert.equal(world.base.generationProfile.generator, scope.generator);
@@ -50,13 +54,14 @@ const physical = await inspectSavedVillageStage(paved, world => {
   assert.ok(forward.ok && reverse.ok);
   assert.equal(forward.reached, poses.length);
   assert.equal(reverse.reached, poses.length);
-  const [x, feet, z] = course.at(-1);
-  let player = { x, feet, z, onGround: true };
-  const visit = observeGroundedService({ getWorld: () => world, readPlayer: () => player, isCurrent: () => true,
-    point: market.point, floor: market.floor, source: market });
-  assert.deepEqual(visit.read()?.point, market.point);
-  player = { ...player, x: x - 1 };
-  assert.equal(visit.read(), null);
-  return { forward, reverse, groundedCourtWitness: market };
+  for (const [landmark, [x, feet, z]] of [[market, course.at(-1)], [town, course[0]]]) {
+    let player = { x, feet, z, onGround: true };
+    const visit = observeGroundedService({ getWorld: () => world, readPlayer: () => player, isCurrent: () => true,
+      point: landmark.point, floor: landmark.floor, source: landmark });
+    assert.deepEqual(visit.read()?.point, landmark.point);
+    player = { ...player, x: x - 1 };
+    assert.equal(visit.read(), null);
+  }
+  return { forward, reverse, groundedCourtWitness: market, groundedTownWitness: town };
 });
 console.log(JSON.stringify({ builderHead, scope, plot, citizenId, course, ...physical, changedVersionRefused: true }, null, 2));
