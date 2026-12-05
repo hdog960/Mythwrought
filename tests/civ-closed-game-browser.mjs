@@ -350,8 +350,12 @@ assert.ok(!surveyedTownIdentity || placementIdentities && surveyedVillage?.layou
 const surveyedCinnabarQuest = process.argv.includes('--surveyed-cinnabar-quest');
 assert.ok(!surveyedCinnabarQuest || placementIdentities && surveyedVillage?.layout === 'natural-town-paved' &&
   !surveyedTownIdentity && !surveyedCinnabar, 'Cinnabar quest replay requires a fresh typed paved town');
-const generatedRecovery = process.argv.includes('--generated-cohort-recovery');
+const generatedCitySave = process.argv.includes('--generated-city-save');
+const generatedCityReceipts = generatedCitySave || process.argv.includes('--generated-city-receipts');
+const generatedRecovery = generatedCityReceipts || process.argv.includes('--generated-cohort-recovery');
 assert.ok(!generatedRecovery || placementIdentities, 'Generated recovery requires the exact surveyed cohort and typed receipt');
+assert.ok(!generatedCityReceipts || surveyedNaturalDesertCity && surveyedEvidence.originalCatalogRehearsal && !surveyedTouch,
+  'Generated city receipts require the original-catalog desert city evidence.');
 const surveyedTownLife = process.argv.includes('--surveyed-town-life');
 assert.ok(!surveyedTownLife || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
   'The combined town workdays require the typed paved town');
@@ -3606,6 +3610,38 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, building: library.canonicalId,
       stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
+  } else if (generatedCityReceipts) {
+    assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
+    await first.close();
+    let reopened = await openApp();
+    await expectHost(reopened, 'active');
+    let stockSave;
+    if (generatedCitySave) {
+      const start = performance.now();
+      await saveThroughMenu(reopened);
+      stockSave = { millisecondsFromMenuToClose: Math.round(performance.now() - start) };
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+    }
+    assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'),
+      surveyedEvidence.pavedSaveSha256);
+    const cold = await state();
+    assert.equal(cold.witness, false);
+    assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.resumeGenerated()),
+      { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+      { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
+    { ok: true, replayed: true, receipt: surveyedRoadReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
+      placements: recordedPlacements.length, pavingCells: surveyedEvidence.native.paved.pavingCells,
+      ...(stockSave ? { stockSave } : {}),
+      generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
+        exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;
     if (surveyedSnowInstitutions) assert.equal(recordedPlacements.length, 2);
