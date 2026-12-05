@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "24bd306854556f94da6487e886325511281a68c7",
+  "head": "9aafe46d4540b00c9db4d1709b0d0d18ff03856e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV closed-game northern city journal and two residence entrances",
+  "phase": "CIV default natural city district placement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "A single Chromium 156 stock-game test crossed both Winterglass and Northglaze doors, verified both fixtures against their actual timber backing and walked each new spur. Stock Save and cold reopen retained the exact ten native placements, 765 cobbles, and all 18 typed receipts with exact retry. The isolated v333 candidate still distinguishes seven original buildings and three source-pinned proposals.",
-  "blocker": "These three distinct proposals still need admission, and the default city planner currently searches one near-center pocket. An independent bounded district-search experiment is in progress outside this checkpoint.",
-  "remaining": "Finish the original city count and size balance, candidate source admission, remaining Alpha gates and physical iPhone release qualification.",
-  "next": "Compare the default city planner's near-center and district-wide searches on the real signed seed 42 original cohort, then publish the verified result. Continue intake of original sources with native-compatible geometry.",
+  "done": "Default city planning now ranks sampled dry unreserved areas across the district, then uses the original full footprint, foundation, clearance and approach validation. The same signed seed 42 site and 44 provisional original contracts yielded four near-center plots before and 23 plots with 22 bidirectional routes using the default district search, without input poses. It observed 164790 columns and the source save remained exact. The asynchronous planner yields between rows and refused an active world switch before placement.",
+  "blocker": "This checkpoint proves geographic fit and connected natural routes. The provisional original geometry and exact native materialization require independent verification.",
+  "remaining": "Materialize the 23 default chosen plots through the real construction owners and check the exact preferred poses, then verify native recovery and browser stock flow if qualified. Production admission and Alpha gates remain open.",
+  "next": "Complete the in-progress audit-natural-city native replay from the default search's recorded poses. If an original building refuses, correct the earliest concrete mismatch within inherited geometry and owner limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Single stock Chromium run for both doors, fixture backing, cobble steps, exact Save and cold reopen, 18 typed receipt retries",
-    "git diff --check"
+    "One paired pinned Builder seed 42 natural survey",
+    "Focused batched-world revocation check",
+    "The Foundry strict settlement-survey scope at 9aafe46d4540b00c9db4d1709b0d0d18ff03856e: zero findings",
+    "Syntax checks and git diff --check"
   ],
   "files": [
+    "src/civilization/settlement-survey.mjs",
+    "tools/civilization/audit-natural-city.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-signed-snow-three-residences-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-default-desert-city-districts.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Use the pinned northern replay chain through Frostbarrow, Frostpine, Winterglass and Northglaze",
-    "Last paved record 5c59665cbd2199a1398e5e79c297d6b9ae275efb693d9e9484fe9ad27837ebdc."
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Reproduce with audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --compare-city-search. Extract districts.selections from CLI output for --poses; archived districts.selected also records the exact original version and turn."
   ]
 }
