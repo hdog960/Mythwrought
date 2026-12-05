@@ -11,11 +11,12 @@ import { connectCityService, openTownService } from './town-service-survey.mjs';
 import { replayVillageExtension } from './village-plot-replay.mjs';
 
 const [builder, ...options] = process.argv.slice(2);
-const alphaProfile = options[0] === '--alpha-profile';
+const currentAlphaProfile = options[0] === '--current-alpha-profile';
+const alphaProfile = currentAlphaProfile || options[0] === '--alpha-profile';
 const args = alphaProfile ? options.slice(1) : options;
 const templeStage = args[0]?.startsWith('--after-temple=') ? args.shift().slice('--after-temple='.length) : null;
 const [roadStage, stageOutput, ...extra] = args;
-const profile = alphaProfile ? 'v43' : 'v41';
+const profile = currentAlphaProfile ? 'v45' : alphaProfile ? 'v43' : 'v41';
 assert.ok(builder && roadStage && !extra.length && (templeStage === null || alphaProfile && templeStage),
   'Pass the pinned Builder, signed city road stage, and optional output. The Alpha profile also accepts --after-temple=PATH before the road stage');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);

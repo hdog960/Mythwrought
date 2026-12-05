@@ -20,13 +20,14 @@ import { PACK5_GPU_RESIDENT_BYTES } from '../src/pack5-integration/terrain-buffe
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
-const alphaCity = process.argv.includes('--alpha-city');
+const currentAlphaCity = process.argv.includes('--current-alpha-city');
+const alphaCity = currentAlphaCity || process.argv.includes('--alpha-city');
 const temperateCity = alphaCity || process.argv.includes('--temperate-city');
 const mountainCityArg = process.argv.find(arg => arg.startsWith('--mountain-city='));
 const mountainCity = mountainCityArg ? JSON.parse(await readFile(mountainCityArg.slice('--mountain-city='.length), 'utf8')) : null;
 const mountainCityEvidence = mountainCity ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v45-mountain-graded-city-native.json'), 'utf8')) : null;
-const cityProfile = alphaCity ? 'v43' : 'v41';
+const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
 assert.ok(!cityResidence || temperateCity, 'The city residence requires the original temperate city fixture');
@@ -36,7 +37,7 @@ const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
 const cityTheaterArg = process.argv.find(arg => arg.startsWith('--city-theater='));
 const cityTheater = Boolean(cityTheaterArg);
-assert.ok(!cityTheater || alphaCity && cityServiceArg, 'The original Theater requires the signed v43 Willowchoir stage');
+assert.ok(!cityTheater || alphaCity && cityServiceArg, 'The original Theater requires the signed Alpha Willowchoir stage');
 const cityGuardResponse = process.argv.includes('--city-guard-response');
 const cityGuard = process.argv.includes('--city-guard') || cityGuardResponse;
 assert.ok(!cityGuardResponse || cityRoad, 'Guard response requires the authenticated city street');
@@ -178,7 +179,8 @@ assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
 const v39Placement = v39Village || (!stagedSettlement && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const v40Placement = !stagedSettlement && identity.generator === WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
-if (temperateCity) assert.equal(identity.generator, alphaCity ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+if (temperateCity) assert.equal(identity.generator, currentAlphaCity ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
+  alphaCity ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
 const profileEvidence = temperateCity ? 'civ-' + cityProfile + '-temperate-city-durable.json' :
   v39Placement ? 'civ-v39-village-startup-native.json' :
   v40Placement ? 'uni-v40-durable-startup.json' : null;
@@ -271,7 +273,7 @@ assert.ok(!followupArg || temperateVillageResidence || desertTownResidence || ((
 const followupPath = cityTheaterArg?.slice('--city-theater='.length) ?? followupArg?.slice('--village-followup='.length);
 const followupFixture = followupPath !== undefined ? JSON.parse(await readFile(followupPath, 'utf8')) : null;
 const cityTheaterEvidence = cityTheater ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-  'civ-v43-city-theater-native.json'), 'utf8')).service : null;
+  'civ-' + cityProfile + '-city-theater-native.json'), 'utf8')).service : null;
 if (followupFixture) {
   const followupFile = temperateVillageResidence ? 'civ-v45-temperate-village-supported-native.json' :
     desertTownResidence ? 'civ-v45-seed19-desert-town-second-residence-native.json' :
@@ -2827,6 +2829,17 @@ try {
       await expectHost(reopened, 'active');
       assert.deepEqual(await readCivicLandmark(reopened, landmark), [marker]);
       theater.landmark = { marker, discoveredAtFoyer: true, coldExact: true };
+      if (guard && templeCitizen) {
+        // The new tab only projects registered citizens when their home streams.
+        await reopened.evaluate(() => window.__mythwroughtTest.teleportCave(-1961, 9, -1094));
+        const remounted = await reopened.waitForFunction(() => {
+          const citizen = window.__mythwroughtTest.cityGuard?.();
+          return citizen?.actor?.grounded ? citizen : null;
+        }, undefined, { timeout: 30000 }).then(handle => handle.jsonValue());
+        assert.equal(remounted.id, guard.patrolDestination.id);
+        assert.equal(remounted.placementRevision, guard.patrolDestination.placementRevision);
+        guard.remountedAfterTheater = true;
+      }
     }
     const point = [-1957, 10, -1162], altarApproach = [-1957, 10, -1158];
     async function walkToAltar(page) {

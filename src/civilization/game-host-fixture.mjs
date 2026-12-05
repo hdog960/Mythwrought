@@ -21,7 +21,6 @@ import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateTemper
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 const willowcue = Object.freeze({
   extension: 'city-theater',
-  digest: '4e3b72190c18d001576bd9e9087c361f50cfee66ae8f3afcb638420ebe96cff6',
   id: 'willowcue-theater',
   label: 'Willowcue Lantern Playhouse',
   point: Object.freeze([-1919, 13, -1145]),
@@ -225,8 +224,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             }, placement: temple, scholar, readScholar, readVisit, isCurrent: saves.isCurrent });
           };
         }
-        if (generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) {
-          const evidence = villagePlacementReceiptReference(city.scope, willowcue.digest, 'extension', willowcue.extension);
+        if (city.playhouse) {
+          const evidence = villagePlacementReceiptReference(city.scope, city.playhouse, 'extension', willowcue.extension);
           const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
           if (receipt?.ok && receipt.replayed && saves.isCurrent()) observedInstitution = willowcue;
         }

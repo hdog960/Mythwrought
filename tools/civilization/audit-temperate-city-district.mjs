@@ -9,7 +9,7 @@ import { discoverSettlementSite } from '../../src/civilization/site-discovery.mj
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { hearthPlotReservation, prepareHearthCityPlacement, surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
 import { villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
@@ -19,7 +19,8 @@ import { auditVillageCohortStage, replayCityRoad, replayVillageCohort, replayVil
   replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...options] = process.argv.slice(2);
-const alphaProfile = options[0] === '--alpha-profile';
+const currentAlphaProfile = options[0] === '--current-alpha-profile';
+const alphaProfile = currentAlphaProfile || options[0] === '--alpha-profile';
 const [mode, output, roadOutput, ...extra] = alphaProfile ? options.slice(1) : options;
 const roadMode = mode === '--road';
 const cohortMode = mode === '--cohort-preflight';
@@ -28,8 +29,9 @@ const durableMode = mode === '--durable';
 assert.ok(builder && !extra.length && (!roadOutput || roadMode) &&
   (durableMode || roadMode || cohortMode ? output : mode === undefined && !output || compact),
   'Pass pinned Builder, --durable or --cohort-preflight with pinned UNI, --compact with optional output, or --road with the city stage and optional output');
-const generator = alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
-const profile = alphaProfile ? 'v43' : 'v41';
+const generator = currentAlphaProfile ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
+  alphaProfile ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const profile = currentAlphaProfile ? 'v45' : alphaProfile ? 'v43' : 'v41';
 const evidenceRoot = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 if (mode === '--compact' && output) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
   'Pass the verified city predecessor Web Storage file when exporting an extension');
