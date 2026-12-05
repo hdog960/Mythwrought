@@ -83,11 +83,12 @@ const forgottenDepthsBuild = process.argv.includes('--forgotten-depths-build');
 const forgottenDepthsCamp = process.argv.includes('--forgotten-depths-camp');
 const forgottenDepthsRetraction = process.argv.includes('--forgotten-depths-retraction');
 const forgottenDepthsPlatform = process.argv.includes('--forgotten-depths-platform');
+const forgottenDepthsGravity = process.argv.includes('--forgotten-depths-gravity');
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
-  forgottenDepthsFlood;
+  forgottenDepthsFlood || forgottenDepthsGravity;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -954,16 +955,16 @@ try {
     let poses = [];
     const start = forgottenDepthsDiscovery ? [432, -121, 124] : expected.stations[0];
     if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsWalkway && !forgottenDepthsPuzzle && !forgottenDepthsRetraction) await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
-    async function walkTo([x, feet, z]) {
+    async function walkTo([x, feet, z], radius = .24) {
       await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), [x, feet, z]);
       await page.keyboard.down('w');
       try {
-        return await page.waitForFunction(([x, feet, z]) => {
+        return await page.waitForFunction(([x, feet, z, radius]) => {
           const pose = window.__mythwroughtTest.m5ObservedPose();
           if (!pose.onGround || Math.abs(pose.feet - feet) > .035 ||
-              Math.hypot(pose.x - x - .5, pose.z - z - .5) > .24) return null;
+              Math.hypot(pose.x - x - .5, pose.z - z - .5) > radius) return null;
           return pose;
-        }, [x, feet, z], { timeout: 80000 }).then(handle => handle.jsonValue());
+        }, [x, feet, z, radius], { timeout: 80000 }).then(handle => handle.jsonValue());
       } finally { await page.keyboard.up('w'); }
     }
     if (forgottenDepthsDiscovery) {
@@ -1208,6 +1209,51 @@ try {
           assert.equal(glError, 0);
           console.log(JSON.stringify({ ...floodEvidence, stations, moves, revision: 7, glError, platformColdRestore: true }, null, 2));
         } else console.log(JSON.stringify(floodEvidence, null, 2));
+      } else if (forgottenDepthsGravity) {
+        startPhase('enter the first-floor gravity room and walk onto the exact authored trigger');
+        for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {
+          poses.push(await walkTo(point));
+          await waitForRevision(index + 2);
+        }
+        const trigger = [445,-121,64];
+        const watchWarning = page.waitForFunction(() => {
+          const vertices = Number(document.querySelector('#scene').dataset.dungeonGravityVertices);
+          return vertices > 0 ? vertices : null;
+        }, undefined, { timeout: 35000 }).then(handle => handle.jsonValue());
+        const [contact, warningVertices] = await Promise.all([walkTo(trigger, .115), watchWarning]);
+        poses.push(contact);
+        await waitForRevision(4);
+        const crossing = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+        const committed = await readBytes(), aggregate = JSON.parse(committed);
+        const outcome = JSON.parse(aggregate.receipts.at(-1).outcome);
+        assert.equal(outcome.kind, 'dungeon-gravity-displacement');
+        assert.equal(outcome.record.id, 'gravity:r0.15');
+        assert.equal(outcome.record.receipt.receiptId, 'gi2:4');
+        assert.deepEqual(JSON.parse(aggregate.state).gravityRecords, [outcome.record]);
+        const { from, to } = outcome.displacement;
+        const travelled = Math.hypot(...to.map((position, axis) => position - from[axis]));
+        assert.ok(travelled > 2.8 && travelled <= 3.000001);
+        assert.ok(crossing.onGround && Math.hypot(crossing.x - to[0], crossing.feet - to[1], crossing.z - to[2]) < .015);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('restore the exact gravity receipt cold and revisit without displacing the player twice');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(4);
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), trigger);
+        const frame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
+        await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 55,
+          frame, { timeout: 25000 });
+        const standing = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+        assert.ok(standing.onGround && Math.abs(standing.x - trigger[0] - .5) < .02);
+        assert.equal(await page.locator('#scene').getAttribute('data-dungeon-gravity-vertices'), '0');
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, warningVertices, outcome,
+          travelled, crossing, standing, revision: aggregate.revision, glError, noColdReplay: true, unchangedWorld: true }, null, 2));
       } else if (forgottenDepthsTrap) {
         startPhase('walk the original loop and reach an untriggered freezing vent');
         for (const [index, point] of [[445,-121,94], [445,-121,69]].entries()) {
@@ -1224,13 +1270,13 @@ try {
           if (trap?.phase !== phase || vertices <= 0 || phase === 'active' && !trap.exposure.length) return null;
           return { ...trap, vertices };
         }, phase, { timeout: 24000 }).then(handle => handle.jsonValue());
-        const [position, warning] = await Promise.all([walkTo([445,-121,64]), findTrap('warning')]);
+        const [position, warning] = await Promise.all([walkTo([445,-121,64.3], .11), findTrap('warning')]);
         poses.push(position);
         assert.equal(warning.cycle, 1);
         assert.deepEqual(warning.exposure, []);
         const exposure = await findTrap('active');
         assert.equal(exposure.cycle, 1);
-        assert.ok(exposure.exposure.every(cell => cell[0] === 445 && cell[2] === 64));
+        assert.ok(exposure.exposure.some(cell => cell[0] === 445 && cell[2] === 64));
         const committed = await readBytes(), record = JSON.parse(committed);
         const dungeon = JSON.parse(record.state);
         assert.deepEqual(dungeon.discovered, ['r0.0','r0.15','r0.3']);

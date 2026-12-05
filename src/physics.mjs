@@ -174,6 +174,25 @@ function resolveY(world,p,dt){
   p.vY=0;p.onGround=down;
   return {landed:down,ceiling:!down};
 }
+
+export function sweptPlayerDisplacement(world,player,toward,maxDistance){
+  if(!player.onGround||!Array.isArray(toward)||toward.length!==3||!toward.every(Number.isFinite)||
+     ![player.x,player.feet,player.z,maxDistance].every(Number.isFinite)||maxDistance<=0||maxDistance>3||
+     Math.abs(player.feet-toward[1])>=.08||collides(world,player.x,player.feet,player.z))return null;
+  const dx=toward[0]-player.x,dz=toward[2]-player.z,distance=Math.hypot(dx,dz);
+  if(!distance)return null;
+  const ratio=Math.min(1,maxDistance/distance);
+  const count=Math.ceil(distance*ratio/.1);
+  // Reuse the ordinary body sweep while leaving authored steps and jumps to player input.
+  const probe={x:player.x,feet:player.feet,z:player.z,onGround:false};
+  for(let index=0;index<count;index++){
+    if(resolveAxis(world,probe,'x',dx*ratio/count).blocked||
+       resolveAxis(world,probe,'z',dz*ratio/count).blocked)return null;
+  }
+  if(!collides(world,probe.x,probe.feet-GROUND_PROBE,probe.z))return null;
+  return [probe.x,probe.feet,probe.z];
+}
+
 export function stepPlayer(world,p,input,dt){
   if(!Number.isFinite(dt)||dt<0)throw Error('Invalid physics delta');
   if(!Number.isFinite(p.x)||!Number.isFinite(p.z)||!Number.isFinite(p.feet))throw Error('Invalid player position');

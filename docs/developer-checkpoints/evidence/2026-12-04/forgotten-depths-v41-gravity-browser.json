@@ -1,0 +1,116 @@
+{
+  "release": "20261204-fd-v41-gravity-lane-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 709,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": 445.2922484551146,
+      "z": 124.5,
+      "feet": -121.00000994768372,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.49845044882915,
+      "z": 94.72376023854704,
+      "feet": -121.00000994768372,
+      "yaw": 3.1346677127904647,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.50145560976335,
+      "z": 69.59946539203622,
+      "feet": -121.00000994768372,
+      "yaw": 3.1415312213864164,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.5000797569595,
+      "z": 64.52071559066884,
+      "feet": -121.00000994768372,
+      "yaw": -3.141307209996805,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "warningVertices": 192,
+  "outcome": {
+    "kind": "dungeon-gravity-displacement",
+    "record": {
+      "id": "gravity:r0.15",
+      "checkpoint": "{\"binding\":\"[{\\\"seed\\\":180,\\\"profile\\\":\\\"mythwrought-world-ascension-v41\\\",\\\"sourceVersion\\\":\\\"fd-v41-relocated-candidate-r2\\\",\\\"dungeonId\\\":\\\"fd:v1:180:-1:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:ea34827bc9b99ae0\\\"},\\\"gravity:r0.15\\\",[445,-121,64],[448,-121,64],[[445,-121,64],[445,-120,64],[446,-121,64],[446,-120,64],[447,-121,64],[447,-120,64],[448,-121,64],[448,-120,64]],48]\",\"state\":{\"id\":\"gravity:r0.15\",\"phase\":\"spent\",\"until\":0,\"serial\":1,\"proposal\":null,\"tick\":49}}",
+      "receipt": {
+        "id": "[{\"seed\":180,\"profile\":\"mythwrought-world-ascension-v41\",\"sourceVersion\":\"fd-v41-relocated-candidate-r2\",\"dungeonId\":\"fd:v1:180:-1:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:ea34827bc9b99ae0\"},\"gravity:r0.15\",1]",
+        "status": "committed",
+        "receiptId": "gi2:4",
+        "sourceRevision": "fd1:ea34827bc9b99ae0"
+      }
+    },
+    "displacement": {
+      "from": [
+        445.5000797569595,
+        -121.00000994768372,
+        64.52071559066884
+      ],
+      "to": [
+        448.5000000000001,
+        -121.00000994768372,
+        64.50000000000007
+      ]
+    }
+  },
+  "travelled": 2.9999917667056293,
+  "crossing": {
+    "x": 448.5000000000001,
+    "z": 64.50000000000007,
+    "feet": -121.00000994768372,
+    "yaw": -3.141307209996805,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "standing": {
+    "x": 445.5,
+    "z": 64.5,
+    "feet": -120.99900375,
+    "yaw": 3.141592653589793,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "revision": 4,
+  "glError": 0,
+  "noColdReplay": true,
+  "unchangedWorld": true
+}

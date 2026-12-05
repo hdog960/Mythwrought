@@ -26,7 +26,7 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
   #constructionCell;
   #floodWater = new Set();
   #platformBlocks = new Map();
-  #reservedPlatformCells = new Set();
+  #reservedTerrainCells = new Set();
 
   constructor(world, readTerrain, protectedCell, constructionCell, source, layout) {
     super(world.base, world.pack2Snapshot().cells);
@@ -49,7 +49,7 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
   ownsForgottenDepthsCell(x, y, z) {
     const key = worldKey(x, y, z);
     return this.#floodWater.has(key) || this.#platformBlocks.has(key) ||
-      this.#reservedPlatformCells.has(key) || this.#protectedCell(x, y, z);
+      this.#reservedTerrainCells.has(key) || this.#protectedCell(x, y, z);
   }
 
   platformOwnership(...cell) {
@@ -57,10 +57,10 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
     return this.floodOwnership(...cell) === 'unmodified-air' ? 'unmodified-air' : null;
   }
 
-  reservePlatformCells(cells) {
+  reserveTerrainCells(cells) {
     const keys = cells.map(cell => worldKey(...cell));
-    for (const key of keys) this.#reservedPlatformCells.add(key);
-    return () => { for (const key of keys) this.#reservedPlatformCells.delete(key); };
+    for (const key of keys) this.#reservedTerrainCells.add(key);
+    return () => { for (const key of keys) this.#reservedTerrainCells.delete(key); };
   }
 
   projectPlatformCells(cells) {

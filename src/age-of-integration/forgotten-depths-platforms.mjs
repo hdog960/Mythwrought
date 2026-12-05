@@ -121,7 +121,7 @@ export function createForgottenDepthsPlatforms({ world, readPlayer, readBodies, 
     if (result.intent) {
       const pending = active, intent = result.intent;
       Object.assign(pending, { previous: state, state: result.state, intent });
-      const release = world.reservePlatformCells(intent.place);
+      const release = world.reserveTerrainCells(intent.place);
       void submit(source, attemptId(spec, result.state.serial), JSON.stringify(intent)).then(accepted => {
         if (isCurrent()) notify(accepted ? 'Moving platform reached its station' : 'Moving platform did not move');
       }).catch(() => {

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-moving-platform-rc1';
-const ASSET_RELEASE='20261204-fd-v41-moving-platform-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-fd-v41-gravity-lane-rc1';
+const ASSET_RELEASE='20261204-fd-v41-gravity-lane-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -48,6 +48,7 @@ const SOURCE_ASSETS=[
   "./src/forgotten-depths/deceptions.mjs",
   "./src/forgotten-depths/final-traps.mjs",
   "./src/forgotten-depths/platforms-mimic-bridges.mjs",
+  "./src/forgotten-depths/gravity.mjs",
   "./src/forgotten-depths/ceiling-reliefs.mjs",
   "./src/forgotten-depths/corridor-reliefs.mjs",
   "./src/forgotten-depths/bosses.mjs",
@@ -212,6 +213,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/forgotten-depths-retractions.mjs",
   "./src/age-of-integration/forgotten-depths-floods.mjs",
   "./src/age-of-integration/forgotten-depths-platforms.mjs",
+  "./src/age-of-integration/forgotten-depths-gravity.mjs",
   "./src/age-of-integration/first-descent-fixture.mjs",
   "./src/age-of-discovery/adventure-journal.css",
   "./src/age-of-discovery/commerce-settlement.mjs",
