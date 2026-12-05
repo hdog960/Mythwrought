@@ -92,6 +92,7 @@ import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observ
 import {observeAetherwildsSkyRoute,supportedAetherwildsLanding} from './world-ascension/aetherwilds-sky-access.mjs';
 import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
 import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
+import {aetherwildsRenewalRecords} from './world-ascension/aetherwilds-flora-renewal.mjs';
 import {observeAetherwildsSeedPlot} from './world-ascension/aetherwilds-seed-propagation.mjs';
 import {WIND_BELL_NAMES,WIND_BELL_SEQUENCE} from './world-ascension/aetherwilds-wind-reliquary.mjs';
 import {ROOT_MAZE_CUE,ROOT_MAZE_MARKERS} from './world-ascension/aetherwilds-root-maze.mjs';
@@ -1664,8 +1665,7 @@ function start(nonblockStage=null,developmentHost=null){
         nativeDimension?.requestRefresh(foliage);
         nativeDimension?.requestRefresh(solid,{blockMotion:true});
       }
-      for(const growth of [state.willowCuttings,state.rosebellHarvests]){
-        if(!growth)continue;
+      for(const growth of [...aetherwildsRenewalRecords(state.willowCuttings),...aetherwildsRenewalRecords(state.rosebellHarvests)]){
         const changed=arrivalTerrain.applyFloraRenewal(growth,readGrowthTime(),nativeDimension?player:state.aetherwildsPosition?.pose);
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }

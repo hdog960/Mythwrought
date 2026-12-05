@@ -5,7 +5,8 @@ import { BLOCK, collides, raycast } from '../voxel.mjs';
 import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 import { createAetherwildsCrossingOwner } from './aetherwilds-crossing-owner.mjs';
 import { createAetherwildsHarvestOwner } from './aetherwilds-local-harvest.mjs';
-import { AETHERWILDS_FLORA_RENEWALS, createAetherwildsFloraRenewalOwner } from './aetherwilds-flora-renewal.mjs';
+import { AETHERWILDS_FLORA_RENEWALS, aetherwildsRenewalRecords,
+  createAetherwildsFloraRenewalOwner } from './aetherwilds-flora-renewal.mjs';
 import { createAetherwildsSeedPropagationOwner } from './aetherwilds-seed-propagation.mjs';
 import { createAetherwildsPositionOwner } from './aetherwilds-position.mjs';
 import { createAetherwildsFirstPairOwner } from './aetherwilds-first-pair-owner.mjs';
@@ -136,9 +137,13 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       ...(flora ? flora.counts([...(state.harvestedFlora ?? []), ...(state.minedResources ?? [])]) : {}) };
     for (const renewal of AETHERWILDS_FLORA_RENEWALS) {
       if (!Object.hasOwn(state, renewal.field)) continue;
-      const record = state[renewal.field];
-      if (!hasInstallation || !renewalOwners.get(renewal)?.validate(record)) return false;
-      acquired[record.item] = (acquired[record.item] ?? 0) + record.count;
+      const saved = state[renewal.field];
+      if (!hasInstallation || !renewalOwners.get(renewal)?.validate(saved)) return false;
+      for (const record of aetherwildsRenewalRecords(saved)) {
+        const count = (acquired[record.item] ?? 0) + record.count;
+        if (!Number.isSafeInteger(count)) return false;
+        acquired[record.item] = count;
+      }
     }
     if (Object.hasOwn(state, 'seedPropagation')) {
       if (!hasInstallation || !propagation?.validate(state.seedPropagation)) return false;

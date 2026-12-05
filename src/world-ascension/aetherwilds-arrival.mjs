@@ -134,16 +134,17 @@ export function createAetherwildsArrival(seed) {
   }
   function refreshFlora(now, pose) {
     const changed = [];
-    for (const record of floraRenewals.values()) {
-      if (now >= record.readyAt && growing.has(record.cell.join(','))) changed.push(...updateGrowth(record, now, pose));
+    for (const key of growing) {
+      const record = floraRenewals.get(key);
+      if (now >= record.readyAt) changed.push(...updateGrowth(record, now, pose));
     }
     return changed;
   }
   function applyFloraRenewal(record, now, pose) {
-    const previous = floraRenewals.get(record.plant);
+    const key = record.cell.join(','), previous = floraRenewals.get(key);
     if (previous?.count === record.count && previous.readyAt === record.readyAt) return [];
     if (!isNaturalRenewal(...record.cell, record.plant)) throw Error('Saved renewal does not match the original flora');
-    floraRenewals.set(record.plant, record);
+    floraRenewals.set(key, record);
     return updateGrowth(record, now, pose);
   }
   function isNaturalDeposit(x, y, z, material) {

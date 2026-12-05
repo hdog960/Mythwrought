@@ -208,6 +208,7 @@ const aetherwildsNaturalMining = process.argv.includes('--aetherwilds-natural-mi
 const aetherwildsWillow = process.argv.includes('--aetherwilds-willow-cutting');
 const aetherwildsRosebell = process.argv.includes('--aetherwilds-rosebell-regrowth');
 const aetherwildsSeedPropagation = process.argv.includes('--aetherwilds-seed-propagation');
+const aetherwildsSignedRosebell = process.argv.includes('--aetherwilds-signed-rosebell');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
@@ -223,7 +224,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest ||
   aetherwildsNaturalMining || aetherwildsWillow || aetherwildsRosebell || aetherwildsSeedPropagation;
-const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
+const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair || aetherwildsSignedRosebell ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -243,7 +244,7 @@ const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
   brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus || worldscar || nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway;
-const basinSeed = aetherwildsSecondSigned ? -743 : aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+const basinSeed = aetherwildsSecondSigned || aetherwildsSignedRosebell ? -743 : aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -389,7 +390,7 @@ const historical = aetherwildsRelic ? [[historicSeed, WORLD_ASCENSION_AETHERWILD
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = aetherwildsSecondSigned ? 'aetherwilds-second-signed-gateway-portable.json' :
+const portableProfile = aetherwildsSecondSigned || aetherwildsSignedRosebell ? 'aetherwilds-second-signed-gateway-portable.json' :
   aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-site.json' :
   aetherwildsGateway ? 'aetherwilds-v42-device-inputs/gateway.json' :
   lowestStair ? 'underworld-v41-device-inputs/lowest-stair.json' :
@@ -418,7 +419,10 @@ const portableProfile = aetherwildsSecondSigned ? 'aetherwilds-second-signed-gat
   frostfire ? 'frostbound-v7-device-inputs/frostfire-shrine.json' : null;
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
-const crossingFixture = aetherwildsCrossing ? JSON.parse(await readPortable('aetherwilds-paired-rod-browser.json')) : null;
+const signedRosebellFixture = aetherwildsSignedRosebell ?
+  JSON.parse(await readPortable('aetherwilds-second-signed-gateway-browser.json')) : null;
+const crossingFixture = signedRosebellFixture ? { ...signedRosebellFixture, worldBytes: signedRosebellFixture.surfaceBytes } :
+  aetherwildsCrossing ? JSON.parse(await readPortable('aetherwilds-paired-rod-browser.json')) : null;
 if (aetherwildsFirstPair) {
   const { canonical, preservedRecipe } = crossingFixture;
   const state = JSON.parse(canonical.state);
@@ -3375,6 +3379,68 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       savePos, resumed, record, receipt: state.receipts.at(-1), canonical: state, resident,
       exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsSignedRosebell) {
+    const plants = [
+      { cell: [205, 39, -1002], pose: [205, 39, -1004], aim: [205.5, 39.38, -1001.5] },
+      { cell: [201, 39, -1003], pose: [201, 39, -1005], aim: [201.5, 39.38, -1002.5] },
+    ];
+    const prior = crossingFixture.canonical, label = 'Rosebell · Gather with Mine';
+    const item = 'rosebell-petal', source = 'aetherwilds:renewable-harvest';
+    const expectLabel = () => page.waitForFunction(label => document.querySelector('#targetInfo').textContent === label, label);
+    const expectAbsent = () => page.waitForFunction(label => document.querySelector('#targetInfo').textContent !== label, label);
+    const gather = async ({ pose, aim }) => {
+      await page.evaluate(({ pose, aim }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...pose);
+        game.aimAtStagedPoint(...aim);
+      }, { pose, aim });
+      await expectLabel();
+      await page.locator('#dig').tap();
+      await regionalFeedback('Gathered Rosebell Petal');
+      await expectAbsent();
+    };
+    const reopen = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+      await regionalFeedback('Restored your Aetherwilds position');
+    };
+    await page.waitForFunction(() => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.x === 143.5 && pose.z === 126.5 && Math.abs(pose.feet + 26) < .03 && pose.onGround;
+    });
+    assert.deepEqual(await readHarvest(), prior);
+    await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(144.5, -25.3, 127.5));
+    await page.getByRole('button', { name: 'Enter Aetherwilds', exact: true }).tap();
+    await aetherwildsSceneReady();
+    startPhase('harvest two independent original Rosebells on the second signed seed');
+    for (const plant of plants) await gather(plant);
+    const harvested = await readHarvest(), records = JSON.parse(harvested.state).rosebellHarvests;
+    assert.deepEqual(records.map(({ cell, count }) => ({ cell, count })), plants.map(({ cell }) => ({ cell, count: 1 })));
+    assert.equal(JSON.parse(harvested.state).inventory[item], 2);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const savedPosition = await readHarvest();
+    startPhase('cold reopen the signed world before either flower has regrown');
+    await reopen();
+    await expectAbsent();
+    assert.deepEqual(await readHarvest(), savedPosition);
+    startPhase('reopen after both growth periods and harvest each original flower again');
+    await page.clock.setFixedTime(new Date(Math.max(...records.map(row => row.readyAt)) + 1000));
+    await reopen();
+    for (const plant of plants) await gather(plant);
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state);
+    assert.equal(canonical.revision, savedPosition.revision + plants.length);
+    assert.deepEqual(canonical.receipts.slice(0, prior.revision), prior.receipts);
+    assert.deepEqual(state.rosebellHarvests.map(({ cell, count }) => ({ cell, count })),
+      plants.map(({ cell }) => ({ cell, count: 2 })));
+    assert.equal(state.inventory[item], 4);
+    const claims = canonical.receipts.filter(receipt => receipt.request.source === source).map(receipt => receipt.claim);
+    assert.equal(new Set(claims).size, 4);
+    assert.equal((await inspectAetherwilds()).error, 0);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      plants, records: state.rosebellHarvests, canonical, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsSeedPropagation) {
     const { results: sites } = JSON.parse(await readPortable('aetherwilds-seed-propagation-survey.json'));
     const crops = [
@@ -3487,7 +3553,7 @@ try {
       game.aimAtStagedPoint(...aim);
     }, scenario);
     const first = await harvest();
-    const stateAfterFirst = JSON.parse(first.state), record = stateAfterFirst[field];
+    const stateAfterFirst = JSON.parse(first.state), record = aetherwildsRosebell ? stateAfterFirst[field][0] : stateAfterFirst[field];
     assert.deepEqual(record, { cell, plant, item, count: 1, readyAt: record.readyAt });
     assert.equal(stateAfterFirst.inventory[item], priorCount + 1);
     assert.equal(first.revision, prior.revision + 1);
@@ -3506,7 +3572,7 @@ try {
     await reopen();
     const canonical = await harvest();
     assert.equal(canonical.revision, savedFirst.revision + 1);
-    const regrown = JSON.parse(canonical.state), latest = regrown[field];
+    const regrown = JSON.parse(canonical.state), latest = aetherwildsRosebell ? regrown[field][0] : regrown[field];
     assert.deepEqual(latest, { cell, plant, item, count: 2, readyAt: latest.readyAt });
     assert.ok(latest.readyAt > record.readyAt);
     assert.equal(regrown.inventory[item], priorCount + 2);
@@ -3639,7 +3705,7 @@ try {
     assert.ok(after.count < before.count);
     const state = await readHarvest();
     const expected = { cell: [-1966, 34, -2026], plant: 'aw:rosebell', item: 'rosebell-petal' };
-    const rosebell = JSON.parse(state.state).rosebellHarvests;
+    const [rosebell] = JSON.parse(state.state).rosebellHarvests;
     assert.deepEqual(rosebell, { ...expected, count: 1, readyAt: rosebell.readyAt });
     assert.equal(JSON.parse(state.state).inventory['rosebell-petal'], 1);
     assert.deepEqual(JSON.parse(state.receipts.at(-1).outcome), { ...expected, quantity: 1, readyAt: rosebell.readyAt });
