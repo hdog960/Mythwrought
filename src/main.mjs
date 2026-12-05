@@ -89,6 +89,7 @@ import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
+import {observeAetherwildsSkyRoute,supportedAetherwildsLanding} from './world-ascension/aetherwilds-sky-access.mjs';
 import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
 import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
 import {WIND_BELL_NAMES,WIND_BELL_SEQUENCE} from './world-ascension/aetherwilds-wind-reliquary.mjs';
@@ -1277,7 +1278,7 @@ function start(nonblockStage=null,developmentHost=null){
       counterweight:{name:'Sandstone trial',action:'Set %s counterweight',status:'Sun counterweights',
         gallery:'Bone Gallery',sanctum:'Sun Sanctum'},
     };
-    let positionSaveBusy=false,creatureStrikeBusy=false,savedNativeWildlife=null;
+    let positionSaveBusy=false,creatureStrikeBusy=false,skyTransferBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
     let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
     const rodRetry=new GpuUploadRetry();
@@ -1379,9 +1380,30 @@ function start(nonblockStage=null,developmentHost=null){
       const target=readPosition()?nativeDimension.aimedWorkplaceActor(eye(),facing()):null;
       return target?.kind===kind?target:null;
     }
+    function readSkyRoute(admitObservation=false){
+      const pose=readPosition();
+      if(!pose||healthRecovery||!(canonicalHealth?.project()?.health>0))return null;
+      const view=nativeDimension,origin=eye(),direction=facing();
+      const route=observeAetherwildsSkyRoute(view.world,{...pose,onGround:true},origin,direction,view.resident);
+      if(!route&&admitObservation){
+        const candidate=observeAetherwildsSkyRoute(view.world,{...pose,onGround:true},origin,direction,()=>true);
+        if(candidate){
+          const {x,y,z}=candidate.marker;
+          view.requestObservation(player,[[x,y-1,z],[x,y,z],[x,y+1,z]],performance.now());
+        }
+      }
+      return route;
+    }
+    function readPreparedSkyRoute(){
+      const route=skyTransferBusy?readSkyRoute():null;
+      return route&&nativeDimension.contains(route.destination)&&supportedAetherwildsLanding(nativeDimension.world,route.destination)?
+        route:null;
+    }
     function readTrialAction(admitObservation=false){
       const pose=shrinePlayer();
       if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy||!readPosition())return null;
+      const skyRoute=readSkyRoute(admitObservation);
+      if(skyRoute)return {kind:'sky-route',route:skyRoute};
       const origin=eye(), direction=facing();
       const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState)??nativeDimension.aimedWorkplaceActor(origin,direction);
       if(!target&&admitObservation){
@@ -1499,13 +1521,13 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
-            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
+            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readSkyRoute:readPreparedSkyRoute,
             readArchivist:()=>readWorkplaceAction('archivist-lore'),
             readSeedTrader:()=>readWorkplaceAction('seed-exchange'),readLeafWeaver:()=>readWorkplaceAction('leaf-weaving'),
             readCanopyHealer:()=>readWorkplaceAction('canopy-aid'),
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
-              return target&&!target.region&&!regionalBranchActions[target.kind]&&
+              return target&&target.kind!=='sky-route'&&!target.region&&!regionalBranchActions[target.kind]&&
                 !target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
             },trial:arrivalTerrain.trial},
             rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
@@ -1549,7 +1571,9 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.hidden=!trialTarget;
       if(trialTarget){
         const regional=regionalTrialLabels[trialTarget.region];
-        const label=trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
+        const label=trialTarget.kind==='sky-route'?
+          (trialTarget.route.direction==='ascend'?'Ascend to ':'Return to ')+trialTarget.route.name:
+          trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
           trialTarget.kind==='seed-exchange'?'Trade Rootbell Nectar for Moon Burr Seed':
           trialTarget.kind==='leaf-weaving'?'Weave 2 Hush Fibers':
           trialTarget.kind==='canopy-aid'?'Ask Canopy Healer for aid':
@@ -1834,6 +1858,33 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message('Creature attack could not be saved.');}
       finally{view.pauseWildlife(false);positionSaveBusy=false;creatureStrikeBusy=false;}
     };
+    async function travelSkyRoute(route){
+      if(positionSaveBusy||harvestInFlight||healthRecovery||nativeDamagePending)return;
+      const view=nativeDimension;
+      skyTransferBusy=true;
+      positionSaveBusy=true;
+      view.pauseWildlife(true);
+      try{
+        if(!supportedAetherwildsLanding(view.world,route.destination)||
+           !view.prepareTransfer(player,route.destination,route.marker,performance.now())){
+          message('The landing is unavailable. Wait and try again.');
+          return;
+        }
+        const result=await (await openRelicOwner()).transferSkyRoute();
+        if(!result.ok){message('The sky route could not be saved. Try again.');return;}
+        if(nativeDimension!==view||!verifyWriter())return;
+        const {pose}=JSON.parse(result.receipt.outcome);
+        cancelAllPointers();
+        jumpQueued=false;
+        Object.assign(player,pose,{vX:0,vY:0,vZ:0,onGround:true});
+        message(route.direction==='ascend'?'Arrived at '+route.name:'Returned to '+route.name);
+      }catch{message('The sky route could not be saved. Try again.');}
+      finally{
+        view.pauseWildlife(false);
+        skyTransferBusy=false;
+        positionSaveBusy=false;
+      }
+    }
     trialButton.onclick=async event=>{
       const target=windTrialBusy?null:readTrialAction();
       if(!target)return;
@@ -1844,6 +1895,7 @@ function start(nonblockStage=null,developmentHost=null){
       windTrialBusy=true;
       trialButton.disabled=true;
       try{
+        if(target.kind==='sky-route'){await travelSkyRoute(target.route);return;}
         const owner=await openRelicOwner();
         if(target.kind==='archivist-lore'){
           const result=await owner.readArchivistLore();
@@ -1962,7 +2014,7 @@ function start(nonblockStage=null,developmentHost=null){
     };
     return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,nativeMine,savePosition,
       get playerDown(){return canonicalHealth?.project()?.health===0;},
-      get creatureStrikeBusy(){return creatureStrikeBusy;},
+      get creatureStrikeBusy(){return creatureStrikeBusy||skyTransferBusy;},
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
       restoreGraphics(){
         if(!nativeDimension)return;

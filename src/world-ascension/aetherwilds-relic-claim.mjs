@@ -86,7 +86,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const crossing = rodHost?.crossing && createAetherwildsCrossingOwner({ pair: rodHost.pair, actorId, ...rodHost.crossing });
   const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, rodHost.readPlant);
   const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
-    rodHost.readWildlife ?? (() => null), rodHost.readStrike);
+    rodHost.readWildlife ?? (() => null), rodHost.readStrike, rodHost.readSkyRoute);
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
   const windTrial = rodHost?.windTrial && createAetherwildsWindTrialOwner(actorId, rodHost.windTrial);
   const rootMaze = rodHost?.rootMaze && createAetherwildsRootMazeOwner(actorId, rodHost.rootMaze);
@@ -238,7 +238,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       recoverCrossing: () => crossing.recover(owner),
     } : {}),
     ...(flora ? { gather: () => flora.gather(owner) } : {}),
-    ...(position ? { savePosition: () => position.save(owner), strikeCreature: () => position.strike(owner) } : {}),
+    ...(position ? { savePosition: () => position.save(owner), strikeCreature: () => position.strike(owner),
+      transferSkyRoute: () => position.transfer(owner) } : {}),
     ...(firstPair ? { pairRod: () => firstPair.pairRod(owner) } : {}),
     ...(windTrial ? { actOnWindTrial: () => windTrial.act(owner) } : {}),
     ...(rootMaze ? { actOnRootMaze: () => rootMaze.act(owner) } : {}),

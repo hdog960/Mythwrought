@@ -1,9 +1,10 @@
 import { forwardVector } from '../camera.mjs';
 import { stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { aetherwildsRodVertices } from './aetherwilds-rod.mjs';
+import { AETHERWILDS_SKY_ROUTES } from './aetherwilds-sky-access.mjs';
 import { createAetherwildsStream } from './aetherwilds-stream.mjs';
 import { createAetherwildsWildlife } from './aetherwilds-native-wildlife.mjs';
-import { admitUpperGpuBatch } from '../world-height-budget.mjs';
+import { admitUpperGpuBatch, UPPER_SECTION_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 
@@ -20,12 +21,21 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
   parent.vertices = vertices;
   const budget = admitUpperGpuBatch(mainResidents, batch);
   const initialOwners = stageEditedChunkBuffers(gl, batch);
+  const markerVertices = new Map([[key, rodVertices]]);
+  if (world.seed === 19) {
+    for (const { marker } of AETHERWILDS_SKY_ROUTES) {
+      const owner = physicalRegionAt(marker.x, marker.y, marker.z);
+      markerVertices.set(owner.key, aetherwildsRodVertices(marker));
+    }
+  }
   const stream = createAetherwildsStream(gl, (cx, cz, section, ownerKey) => {
-    const output = terrain.meshChunk(cx, cz, section);
-    if (ownerKey !== key) return output;
-    const combined = new Float32Array(output.length + rodVertices.length);
+    const marker = markerVertices.get(ownerKey);
+    const output = marker ? terrain.meshChunk(cx, cz, section, UPPER_SECTION_BYTES - marker.byteLength) :
+      terrain.meshChunk(cx, cz, section);
+    if (!marker) return output;
+    const combined = new Float32Array(output.length + marker.length);
     combined.set(output);
-    combined.set(rodVertices, output.length);
+    combined.set(marker, output.length);
     return combined;
   }, mainResidents, initialOwners, budget, new Set([key]));
   const { owners, contains } = stream;
@@ -99,7 +109,8 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
     return total;
   }
   return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
-    approach: stream.approach, preparePosition: stream.preparePosition, stats: stream.stats,
+    approach: stream.approach, preparePosition: stream.preparePosition, prepareTransfer: stream.prepareTransfer,
+    stats: stream.stats,
     requestRefresh: stream.requestRefresh, requestObservation: stream.requestObservation,
     resident: actorView.resident,
     wildlife: () => ({ meadowGlider: null, barkLantern: null, prismHopper: null, sporeSkitter: null,

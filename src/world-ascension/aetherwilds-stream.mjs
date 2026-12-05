@@ -104,6 +104,17 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       admit(pose, pose, now);
     return contains(pose);
   }
+  function prepareTransfer(current, destination, marker, now) {
+    const source = supportedRegions(current), target = supportedRegions(destination);
+    const witness = [marker.y - 1, marker.y, marker.y + 1].map(y => physicalRegionAt(marker.x, y, marker.z));
+    if (!source || !target || !contains(current) ||
+        witness.some(owner => !owner || !owners.has(owner.key) || blocking.has(owner.key))) return false;
+    const protectedKeys = new Set([...source, ...target, ...witness].map(owner => owner.key));
+    for (const owner of target) {
+      if (!owners.has(owner.key) && !admitRegion(owner, protectedKeys, now)) return false;
+    }
+    return contains(destination);
+  }
   function refresh(now) {
     const key = dirty.values().next().value;
     if (!key || !retry.ready(key, now)) return;
@@ -129,5 +140,5 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       bytes: resident.reduce((total, owner) => total + ownerBytes(owner), 0),
       peakStagedBytes, loaded, retired, refreshed, keys: [...owners.keys()] };
   }
-  return Object.freeze({ contains, approach, preparePosition, owners, stats, requestObservation, requestRefresh, refresh });
+  return Object.freeze({ contains, approach, preparePosition, prepareTransfer, owners, stats, requestObservation, requestRefresh, refresh });
 }
