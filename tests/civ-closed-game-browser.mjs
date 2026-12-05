@@ -132,6 +132,8 @@ if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v29
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
+const surveyedNaturalDesertCity = surveyedVillage?.layout === 'natural-desert-city';
+if (surveyedNaturalDesertCity) surveyedEvidenceName = 'v323-seed42-twenty-building-city-native.json';
 const surveyedCityWall = surveyedVillage?.layout === 'duneclasp-city-wall';
 if (surveyedCityWall) surveyedEvidenceName = 'v319-duneclasp-compact-native.json';
 const duneclaspDistrict = surveyedVillage?.layout === 'duneclasp-city-district';
@@ -161,6 +163,8 @@ if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
+if (surveyedNaturalDesertCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
+  placementSha256: surveyedEvidence.placementSha256 };
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
@@ -3206,6 +3210,40 @@ try {
       ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
+  } else if (surveyedNaturalDesertCity) {
+    assert.equal(recordedPlacements.length, 20);
+    assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
+    const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
+    assert.equal(await hashSave(), surveyedEvidence.pavedSaveSha256);
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const entrance = surveyedEvidence.stockEntrance;
+    await enterService(active, entranceWitness(entrance.anchor, entrance.from));
+    const step = await walkRoadStep(active, surveyedEvidence.native.paved.sample);
+    const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
+    assert.equal(stage.road.length, 1884);
+    assert.ok(await active.evaluate(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 71),
+      stage.road.map(({ at }) => at)));
+    await saveThroughMenu(active);
+    await active.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.equal(await hashSave(), surveyedEvidence.pavedSaveSha256);
+    const cold = await state();
+    assert.equal(cold.witness, false);
+    assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
+      { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
+      { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
+    { ok: true, replayed: true, receipt: surveyedRoadReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placements: recordedPlacements.length,
+      pavingCells: stage.road.length, stockEntrance: entrance.canonicalId, streetStep: step,
+      exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true, roadReceiptRevision: surveyedRoadReceipt.revision }, null, 2));
   } else if (duneclaspTrade) {
     const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
     const workday = readCinnabarWorkday(duneclaspTradeReceipt);

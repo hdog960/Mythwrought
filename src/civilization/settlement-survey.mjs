@@ -86,7 +86,8 @@ function openSettlementHostYield() {
 }
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
-  isReserved = () => false, plotOptions = defaultPlotOptions, candidatesPerPlot = 16 }) {
+  isReserved = () => false, plotOptions = defaultPlotOptions, candidatesPerPlot = 16,
+  observeBearingColumn = readSettlementBearingColumn }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -113,7 +114,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     const key = x + ',' + z;
     if (!bearingColumns.has(key)) {
       if (bearingColumns.size === maxSurveyBearingColumns) bearingColumns.clear();
-      bearingColumns.set(key, readSettlementBearingColumn(world, x, z));
+      bearingColumns.set(key, observeBearingColumn(world, x, z));
     }
     return bearingColumns.get(key);
   };
