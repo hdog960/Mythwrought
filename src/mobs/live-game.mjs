@@ -19,6 +19,7 @@ import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.m
 import {bossArena} from '../forgotten-depths/bosses.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
 import {compileEncounters} from '../forgotten-depths/encounters.mjs';
+import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -298,6 +299,13 @@ export function createLiveMobSession({
     dungeonSound={position:[...position],loudness:1,until:elapsed+.3};
     return true;
   }
+  function encounterStrike(mob,target){
+    if(!drawDungeon?.().some(actor=>actor.id===mob.id))return false;
+    const readRevision=()=>String(query.revision());
+    const result=spectralArcherVolley({world,actor:mob,target:target.position,
+      tick:Math.floor(elapsed*30),readRevision,resident:queryResident});
+    return result?.hit===true;
+  }
   function advance(seconds,regions=[]){
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
@@ -328,6 +336,7 @@ export function createLiveMobSession({
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
+      ...(drawDungeon?{encounterStrike}:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
       override:mob=>animals.directive(mob)??
@@ -360,7 +369,11 @@ export function createLiveMobSession({
       ...shot,species:{id:shot.visual},state:'active',juvenile:false,
       yaw:Math.atan2(shot.velocity[0],shot.velocity[2]),visual:'projectile'
     }));
-    return [...creatures,...(drawDungeon?.()??[]),...projectiles];
+    const dungeon=drawDungeon?.().map(actor=>{
+      const visual=behavior.state(actor.id);
+      return visual==='prepare-attack'||visual==='attack'?{...actor,visual}:actor;
+    })??[];
+    return [...creatures,...dungeon,...projectiles];
   }
   function aimedMob(eye,forward){
     if(disposed||!player.alive)return null;

@@ -217,6 +217,12 @@ export class MobCombat {
       ...context, target,
       onAttack: (mob, candidate) => {
         if (candidate !== target || (typeof target.damage !== 'function' && typeof target.settleDamage !== 'function')) return;
+        if (mob.encounter === true) {
+          const { damage } = mob.species.combat;
+          if (damage > 0 && context.encounterStrike?.(mob, target) === true)
+            this.#applyTargetDamage(target, Object.freeze({ type: 'damage', source: mob.id, target: target.id, amount: damage }));
+          return;
+        }
         if (hostileTactics[mob.species.id]?.attack === 'ranged') this.#launch(mob,target);
         else this.#strike(mob,target,null);
       },
