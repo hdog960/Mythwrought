@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d4ed621277df00657fc27347888e962d9cc4d267",
+  "head": "dff12687ac112f2d197d9466b17355f985caf1e1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact city catalog candidate sheet and manual review handoff",
+  "phase": "CIV terrain-led rehearsal through the original bounded catalog",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Published all 21 seed 42 city placement contracts with their exact source versions, poses, structural, functional, visual and placement receipts. The original catalog rejected submissions with no approval receipt and the isolated native rehearsal still found all 21 poses and 20 two-way links. The regular ChatGPT handoff now links directly to this technical candidate sheet.",
-  "blocker": "The technical sheet deliberately preserves the original approval requirement. It can be reviewed or used for scoped disposable development without any production admission.",
-  "remaining": "Original source approval and ordinary terrain-led generation are open. The full bounded export continues through the large authored walls, independently of the 21-city package.",
-  "next": "Continue the full bounded catalog export and connect the city candidate sheet to a terrain-led rehearsal using the original bounded catalog and no recorded poses. Verify the legal fit, existing eligibility limits, and exact opening-route receipts.",
+  "done": "The adaptive city audit now opens the original Builder catalog using the 21 technical contracts and bounded geometry. It verifies the original refusal for missing approval before introducing disposable in-memory rehearsal receipts. The native run has accepted six fresh plots from the restricted catalog without using stored coordinates.",
+  "blocker": "The disposable catalog rehearsal uses only technically reviewed sources. The exact production admission and physical iPhone release requirements still apply.",
+  "remaining": "The native city survey and the 3030-source catalog export are both running. Confirm the final cohort size, original doors, two-way road links and exact save result before claiming any larger pass. Ordinary game integration and production approval remain open.",
+  "next": "Collect the terrain-led original catalog result and diagnose its first actual failure if it falls below twenty plots. Preserve the full source export pending or verified state and qualify its HTTP index after export.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Original catalog refuses the exact 21 technical candidates without approval, then isolates a read-only rehearsal with 21 placements and 20 links",
-    "Candidate sheet SHA-256 0ce1a413e8a06b08389af2d90c098bc0f554a913530ad3ee8f9de6bacdd3c661 with all approval receipts absent",
-    "Node syntax and git diff --check"
+    "Node syntax, git diff --check and the unchanged v335 cache's 777 exact assets",
+    "Native original catalog startup rejected absent approvals and the adaptive run accepted its first six exact source plots"
   ],
   "files": [
-    "tools/civilization/audit-city-catalog-path.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "tools/civilization/audit-natural-city.mjs",
+    "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/evidence/2026-12-04/v335-seed42-city-technical-candidates.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Use the exact v333 seed42 continued-city report to reconstruct the bounded geometry directory, then run audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY --candidate-sheet=NEW_PATH",
-    "The manual handoff and latest checkpoint are on GitHub."
+    "PINNED_BUILDER at adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --adaptive-city-search --expanded --district-width=704 --bounded-source=EXACT_CITY_COHORT --candidate-sheet=ARCHIVED_SHEET --stage=NEW_PATH"
   ]
 }
