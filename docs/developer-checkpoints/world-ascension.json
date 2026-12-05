@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "32e98a8bf5e172c37c8e18b5080cf48151f2ca3a",
+  "head": "f29dc8f3adaad96bbe5f883437323556543eaac0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV deterministic roster selection from the admitted catalog",
+  "phase": "Alpha 1.0 CIV first fully replayed twelve-building v45 town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Implemented a deterministic scoped roster selector that uses the original village, town and city size ranges and size-selection weights. Only a house category can repeat, and each chosen blueprint keeps its exact source version. A targeted audit queried the actual pinned Builder catalog across thirteen natural v45 biome/class pairs. The pinned catalog supplies zero production-eligible entries for those pairs, so the selector refuses incomplete rosters before any placement work.",
-  "blocker": "The frozen Builder catalog has zero production settlement admissions. Original structural, visual, functional, terrain and approval evidence must carry each admission through the existing authority.",
-  "remaining": "Assemble exact production admission records for original qualified buildings and connect the selected rosters to natural placement. Complete regional coverage, ordinary runtime integration and device/publication gates. The twelve-building cold Chromium witness is still running.",
-  "next": "Record which authoritative exact source evidence supports the twelve original seed-19 structures, and identify missing approvals or qualification before admitting a production selection. Finish the independent cold witness.",
+  "done": "Private v261 Chromium reopened the twelve-building seed-19 town with strict receipts 1–12. Real controls entered Coppershade Side Court House and Marrowdune Split-Court House after reopen. The original journal and earlier receipts were exact. The separate intake authenticates the frozen Builder native evidence for all twelve exact versions and hashes all 90 archived candidate visual captures. The separately verified v261 installed upgrade preserves the historical production save.",
+  "blocker": "The twelve-building witness is qualified in the closed game. The original Builder catalog currently supplies zero production admissions for these versions, and physical iPhone acceptance remains open.",
+  "remaining": "Continue original procedural generation and catalog approvals, regional and inherited gameplay coverage, physical iPhone play and exact authorized production publication.",
+  "next": "Continue independent Alpha system work while settlement production approval remains pending. Use the original Harvest and Artifice fishing request boundaries to build the missing durable catch integration in an authorized development witness.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Three scoped roster tests covering repeatability, original size-weight behavior, category uniqueness and refusal of insufficient catalog",
-    "Authenticated pinned Builder query through thirteen natural v45 biome and class pairs",
-    "Foundry strict deep scan of 29 civilization modules and git diff --check"
+    "Combined closed Chromium cold witness recovers twelve exact receipts",
+    "Twelve original Builder native source and screenshot manifests with 90 verified image hashes",
+    "Real v261 same-install production upgrade retained 371 previous assets and verified 757 candidate assets offline",
+    "node --check and git diff --check"
   ],
   "files": [
-    "src/civilization/settlement-roster.mjs",
-    "tools/civilization/audit-settlement-roster.mjs",
-    "tests/civ-settlement-roster.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-settlement-rosters-native.json"
+    "tools/civilization/audit-seed19-town-admission.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-twelve-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v261-installed-production-upgrade.json"
   ],
   "recovery": [
-    "Use node tools/civilization/audit-settlement-roster.mjs PINNED_BUILDER to reproduce the original catalog fence",
-    "The selector is exercised through the bounded audit and stays independent of the app shell until ordinary placement is integrated."
+    "The last exact town stage SHA-256 is 545edae779545a9ddc8969fcf5a54fafc3edddde35bb78a9c15a6efe8affe72e",
+    "Recreate the signed fixture chain in checkpoints 385–392 and run audit-seed19-town-admission with pinned Builder and the final stage."
   ]
 }
