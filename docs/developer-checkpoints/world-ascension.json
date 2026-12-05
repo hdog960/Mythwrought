@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b793257cf4a64f097965fe4bacebce725d8f07b7",
+  "head": "40179c0b85f66c29b33a6e9ceb14145f0002e465",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV receipt-derived Willowsetting work route",
+  "phase": "Canonical Home Screen first launch selection",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v276 calculates the native Willowsetting map marker and 15 work positions from the canonical extension receipt, original geometry version and reviewed orientation. The actual v43 save kept its existing placement history, map visit and saved exhibition intent. A focused adapter check verified relocation with a distinct signed scope and refused foreign, reference-only, changed source and changed rotation inputs. The original legacy receipt yields identical assignment coordinates.",
-  "blocker": "The native catalog admission and physical iPhone acceptance remain open. The private browser evidence does not certify production readiness.",
-  "remaining": "CIV remains formally 4%, 1/18 phases and 0/16 acceptance gates. Ordinary settlement admission, additional town and biome layouts, and the remaining World Ascension, UNI and Veilreach gates remain. The alternate v45 town probe did not find a connected pair of the selected medium residences.",
-  "next": "Protect ordinary and Alpha Preview first launch against two same-origin windows simultaneously admitting different initial worlds. Hold a startup lock through the existing selection commit and retain native admission and historical save behavior.",
+  "done": "Private v277 serializes simultaneous first launch through the existing checked native admission and keeps the selection lock until the verified saved world is activated. Two Chromium tabs that requested creation before any world had been selected both loaded seed 180 with one creature writer. The other signed candidate seed stayed unclaimed. Verified that a historical ordinary selection made during the audit remains exact. Updated stale compact menu assertions to exercise the current ordinary creation flow and generator.",
+  "blocker": "Production catalog admission and physical iPhone acceptance are still separate open gates.",
+  "remaining": "CIV formally remains 4%, 1/18 phases, 0/16 acceptance gates. Ordinary catalog admission, complete biomes, the integrated journey and remaining World Ascension, UNI and Veilreach stages are open. The native v45 seed -743 temperate town probe already found two original residences, a paved road and a relocated original Willowsetting hall.",
+  "next": "Qualify the relocated Willowsetting hall at v45 seed -743 with its authenticated service receipt, native entrance, saved jeweler and updated map marker. Carry its reproducible site audit forward under the current Builder pin.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium v276 closed game, exact original Willowsetting work shift, institution marker, and seven canonical receipts",
-    "18 targeted route, app-update and atomic cache tests",
+    "Concurrent Chromium first launch with controlled pending audit",
+    "2 focused profile tests including historical selection made during admission",
+    "26 focused menu, update and atomic cache tests",
     "762 source-verified cache entries"
   ],
   "files": [
-    "src/civilization/willowsetting-citizen.mjs",
-    "src/civilization/game-host-fixture.mjs",
-    "src/age-of-integration/private-roster-adoption.mjs",
-    "tests/civ-willowsetting-placement.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v276-receipt-driven-willowsetting-browser.json"
+    "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+    "src/main.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "tests/compact-menu.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v277-concurrent-first-launch-browser.json"
   ],
   "recovery": [
-    "Draft PR 564 on canonical Alpha branch",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Use the v43 temperate town, fifth residence, sixth residence and jeweler witness flags documented in CIV CONTINUATION",
+    "Draft PR 564 on the canonical Alpha branch",
+    "Replay with tests/world-ascension-peaks-offline-browser.mjs --concurrent-first-launch",
     "Production remains 20261129-veilreach-corrective-v2"
   ]
 }
