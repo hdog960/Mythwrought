@@ -31,8 +31,9 @@ const hillwoodScholar = process.argv.includes('--hillwood-scholar');
 assert.ok(!hillwoodScholar || cityResidence && cityServiceArg, 'The scholar requires the original Hillwood city fixture');
 const willowchoirQuest = process.argv.includes('--willowchoir-quest');
 assert.ok(!willowchoirQuest || cityResidence && cityServiceArg, 'The quest requires Hillwood and Willowchoir');
+const willowchoirMap = process.argv.includes('--willowchoir-map');
 const templeCitizen = process.argv.includes('--temple-citizen') || cityGuard && !cityGuardResponse;
-const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen;
+const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen || willowchoirMap;
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
 const templeTouch = process.argv.includes('--temple-touch');
 assert.ok(!templeTouch || templeDiscovery, 'The touch control requires the temple discovery scene');
@@ -1948,7 +1949,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery, allegiance, devotion, attendant, guard, civicQuest;
+    let temple, discovery, allegiance, devotion, attendant, guard, civicQuest, institutionMap;
     if (cityGuard) {
       const home = [-1961, 9, -1094], west = [-1969.5, 8.93, -1093.5];
       await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), home);
@@ -2105,7 +2106,54 @@ try {
       civicQuest = { offer, visit, reported, shrineReceipt, receipts: complete.receipts,
         awayRefused: true, exactColdQuest: true, originalPlacementReceipts: true };
     }
-    if (templeDiscovery) {
+    if (willowchoirMap) {
+      const readMarks = page => page.evaluate(async ({ scope, seed }) => {
+        const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
+        const { worldStorage } = civFixtureStorage(localStorage, indexedDB);
+        const raw = worldStorage.getItem('mythwrought-navigation00-observations-v1-' + seed);
+        return raw ? JSON.parse(raw).marks : [];
+      }, { scope, seed });
+      const ask = page => page.getByRole('button', { name: 'Read inscription', exact: true });
+      const readTemples = page => page.evaluate(async () => (await window.__mythwroughtTest.openTempleDiscovery()).read());
+      const showLandmark = async page => {
+        await page.locator('#miniMapButton').tap();
+        const list = page.locator('#navLandmarkList');
+        const option = list.locator('option[value="willowchoir"]');
+        await option.waitFor({ state: 'attached' });
+        assert.equal(await option.textContent(), 'Willowchoir');
+        await list.selectOption('willowchoir');
+        await page.waitForFunction(() => document.querySelector('#navMarkerStatus').textContent.startsWith('Willowchoir · '));
+        await page.locator('#closeExploration').tap();
+      };
+      const findWillowchoir = async page => (await readMarks(page)).filter(mark => mark.id === 'willowchoir');
+      assert.deepEqual(await findWillowchoir(reopened), []);
+      const visit = await walkToAltar(reopened);
+      assert.deepEqual(visit.point, point);
+      const before = await readTemples(reopened);
+      await armInterruptedWrite(reopened, 'divinity-discovery');
+      await ask(reopened).tap();
+      await reopened.getByText('The inscription could not be recorded. Try again.', { exact: true }).waitFor();
+      assert.deepEqual(await readTemples(reopened), before);
+      assert.deepEqual(await findWillowchoir(reopened), []);
+      await ask(reopened).tap();
+      await reopened.getByText('Discovered The Wandering Light', { exact: true }).waitFor();
+      const savedDiscovery = await readTemples(reopened);
+      assert.equal(savedDiscovery.revision, 1);
+      assert.equal(JSON.parse(savedDiscovery.state).willowchoir.known, true);
+      const [marker] = await findWillowchoir(reopened);
+      assert.deepEqual(marker, { id: 'willowchoir', kind: 'institution', x: point[0] + .5, y: point[1],
+        z: point[2] + .5, label: 'Willowchoir' });
+      await showLandmark(reopened);
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      await showLandmark(reopened);
+      assert.deepEqual(await findWillowchoir(reopened), [marker]);
+      assert.deepEqual(await readTemples(reopened), savedDiscovery);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      institutionMap = { marker, inscriptionRevision: savedDiscovery.revision, abortedInscriptionDidNotReveal: true,
+        exactColdLandmark: true, originalCityReceiptsPreserved: true };
+    } else if (templeDiscovery) {
       async function walkToCourt(page) {
         const turnPoints = [[-1957, 10, -1163], [-1958, 10, -1163], [-1958, 10, -1164],
           [-1966, 10, -1164], [-1966, 10, -1162]];
@@ -2325,6 +2373,7 @@ try {
       ...(allegiance ? { allegiance } : {}),
       ...(devotion ? { devotion: { ...devotion, coldExact: true } } : {}),
       ...(civicQuest ? { civicQuest } : {}),
+      ...(institutionMap ? { institutionMap } : {}),
       coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 

@@ -435,6 +435,13 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       }
       if(now-lastSave>5000){flushAll();lastSave=now;}
     },
+    observeInstitution({id,label,point:[x,y,z]}){
+      syncSeed();
+      const acquired=map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE));
+      if(!acquired||!catalog.observeLandmark({id,label,kind:'institution',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+      needsPaint=true;
+      return flushAll();
+    },
     observeCavePassage(){
       syncSeed();const p=pose();
       if(!overlay.hidden||!canOpen()||!map.has(p.x,p.z))return false;

@@ -1573,7 +1573,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       void openTempleDiscovery().then(showAffiliation).catch(()=>{});
     };
     inscriptionButton.onclick=async event=>{
-      if(!readWillowchoirVisit())return;
+      const visit=readWillowchoirVisit(), templeWorld=world;
+      if(!visit)return;
       inscriptionButton.disabled=true;
       try{
         const owner=await openTempleDiscovery();
@@ -1582,6 +1583,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           message('The inscription must be read at the altar.');
           return;
         }
+        if(world===templeWorld)
+          exploration.observeInstitution({id:'willowchoir',label:'Willowchoir',point:visit.point});
         const questRecorded=willowchoirQuest?.status()==='active'&&await willowchoirQuest.recordVisit(result.receipt,owner.recover);
         message(questRecorded?'Inscription recorded · report to the Hillwood Scholar':
           result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName);
