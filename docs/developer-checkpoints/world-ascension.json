@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "38690ff7e62cb41d2116de623aaf489ab174b908",
+  "head": "e50345967b3886bf452d89c54cff76afcf628ee8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native supported cohorts and connected temperate town streets",
+  "phase": "Shared first-launch and Home Screen upgrade compatibility",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original native cohort owner now preserves supported approaches during final preflight. The seed -743 test used three exact original houses and two protected approach supports. The default preflight refused the supported layouts and the opted-in path wrote exact terrain, construction and journal bytes. All four network routes walked both ways. The 252 paving cells share 51 repeated visits. Chromium cold-reopened all road cells, three original residences and the same Willowsetting hall, marker and work shift. The v278 runtime package is unchanged by this native-cohort and fixture milestone.",
-  "blocker": "The pinned production catalog still has zero of 3,030 versions admitted. The physical iPhone Home Screen acceptance and creator review are open.",
-  "remaining": "CIV formally remains 4%, 1/18 phases and 0/16 acceptance gates. The four-building temperate town is a private fixture. Catalog approval, full natural generation, biome coverage and the remaining inherited systems remain open. The sampled original Snow plots and two separate temple source attempts at this site were refused by the original surface or reservation limits.",
-  "next": "Run one latest same-install WebKit rehearsal against verified production after the shared first-launch changes. Continue the independent Alpha placement and accepted-site work through existing source owners using the current release package.",
+  "done": "Linux WebKit 26.5 rehearsed the complete v278 package after the shared first-launch change. The exact installed production baseline retained 371 assets and remained playable offline through an incomplete update. The completed worker verified all 760 public candidate assets and reopened the edited historical schema-1 save with the origin disconnected. GitHub main still matches exact released SHA 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f.",
+  "blocker": "Actual installed iPhone acceptance and creator-approved release remain open.",
+  "remaining": "Desktop WebKit evidence complements the original physical iPhone gate. Alpha remains open across catalog admission, ordinary generation, independent World Ascension and UNI systems, Veilreach activation and the integrated journey. The runtime package is identical to checkpoint 419.",
+  "next": "Move primary settlement receipt initialization to the existing checked native placement writer. Use the v45 signed cohort to verify exact retry, typed-stage refusal and preservation of historical placement receipts, then continue natural settlement integration.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native cohort preflight and exact signed save bytes, including two bounded approach supports",
-    "Native original controller across 113, 69, 64 and 65 positions in both directions",
-    "Chromium closed v278 network recovery, three residences, relocated receipt-derived jeweler and exact work shift",
-    "762 source-verified cache entries"
+    "Linux WebKit 26.5 same-install missing-dependency rollback and completed offline upgrade",
+    "760 exact public candidate assets and retained prior 371 assets",
+    "Exact historical edited production save preserved offline"
   ],
   "files": [
-    "src/civilization/cohort-placement.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "tools/civilization/audit-supported-town-layout.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-jeweler-town-network-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v278-temperate-jeweler-network-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v278-installed-production-upgrade-webkit.json",
+    "docs/developer-checkpoints/ARCHITECTURE_AND_EVIDENCE.md"
   ],
   "recovery": [
     "Draft PR 564 on canonical Alpha branch",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Native audit-supported-town-layout.mjs BUILDER --temperate-jeweler --road-network --stage=PATH",
-    "Closed Chromium tests/civ-closed-game-browser.mjs --temperate-jeweler-town=PATH",
-    "Production remains 20261129-veilreach-corrective-v2"
+    "Exact previous checkout 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+    "VEILREACH_PREVIOUS_ROOT=PRIOR node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit",
+    "Current v278 shell 20261204-temperate-town-jeweler-rc1"
   ]
 }
