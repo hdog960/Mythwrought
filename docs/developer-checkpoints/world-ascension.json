@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "212d596e0e6d0fe91e8581dfb80fdfaabb9d66df",
+  "head": "f04bf82414baa591ad455b0462885163a6b032b9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV9 and CIV15 exact generated building receipt identities",
+  "phase": "CIV9 CIV10 CIV13 original generated Sunshale workday",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v295 candidate 20261204-settlement-cohort-receipts-rc1 can retain exact identities, source versions, origins and rotations for the initial native cohort under the existing strict GI2 receipt. The desert layout reopens all six records through the original roster reader after finalization. An altered origin is refused against the staged witness, the existing paving receipt accepts the typed predecessor, and the legacy commit port replays the exact already-finalized result without rewriting it. Historical reference-only records remain supported. All 764 cache assets and 16 focused app-update and atomic installer tests verify.",
-  "blocker": "Original production Builder admissions are still zero. Exact generated identities are a closed development witness. Physical iPhone and creator release approval remain open.",
-  "remaining": "Use the generated placement evidence for the actual original Sunshale attendant and court on seed 42. Regional population, production source approvals, ordinary activation and remaining Alpha gates are open.",
-  "next": "Reuse Sunshale’s original 20-position workday from its authenticated primary cohort receipt. Let the existing game actor walk and save at the naturally chosen seed-42 temple pose while preserving the historical seed-19 receipt and chamber.",
+  "done": "The v296 candidate 20261204-surveyed-sunshale-rc1 staff member uses the original Sunshale workday at the naturally chosen seed-42 temple. The strict primary cohort receipt authorizes the exact source version, rotation and origin. Original physics walked the twenty authored chamber-to-court positions in both directions. Chromium observed the grounded and drawn attendant at work, revealed the court by stock player movement, and preserved its map discovery plus the same actor identity, pose and intent across Save and cold reopen. The original historical seed-19 native report reproduces byte for byte. The 764-asset package and 16 focused PWA checks verify.",
+  "blocker": "The actual Builder catalog still has zero production admissions. The staff witness uses the closed game and the development survey. Ordinary-world activation, physical iPhone acceptance and creator release approval remain open.",
+  "remaining": "Extend generated workplace support to the original Redwash merchant and grounded public counter. Keep original gameplay transaction and render owners. Broader natural coverage, catalog approvals and inherited release gates remain open.",
+  "next": "Read Redwash from the same exact primary cohort receipt and exercise the original shift and counter access in the generated village. The exact Redwash layout at [1968,12,-549] turns 1 already verified its wood counter at [1988,14,-539] and both complete native 16-position work routes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "tests/civ-closed-game-browser.mjs --surveyed-village=DESERT_NATURAL_STAGE --placement-identities on Chromium 156",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs; 16 pass",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check; 764 assets"
+    "audit-sunshale-attendant.mjs DESERT_NATURAL_STAGE --surveyed PINNED_BUILDER",
+    "audit-sunshale-attendant.mjs ORIGINAL_SEED19_TEMPLE; exact record compared with v285",
+    "tests/civ-closed-game-browser.mjs --surveyed-village=DESERT_NATURAL_STAGE --placement-identities --surveyed-sunshale",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs; 16 pass"
   ],
   "files": [
-    "src/civilization/placement-stage.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/service-placement.mjs",
-    "src/age-of-integration/private-roster-adoption.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v295-cohort-placement-identities-browser.json"
+    "src/civilization/sunshale-citizen.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v296-surveyed-sunshale-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v296-surveyed-sunshale-browser.json"
   ],
   "recovery": [
-    "Natural desert placement e29cc3c6f3187ba6f58627d3edbbfb3ecd4dd40ef80db8f918b2f128a920fc23",
-    "Original Sunshale exact source d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0; seed-42 origin [2028,10,-584] turn 1",
-    "Native original Sunshale course passes all 20 positions in both directions on the completed desert save"
+    "Natural desert placement e29cc3c6f3187ba6f58627d3edbbfb3ecd4dd40ef80db8f918b2f128a920fc23 and original Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Sunshale exact source d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0; origin [2028,10,-584] turn 1; court [2046,12,-568]"
   ]
 }
