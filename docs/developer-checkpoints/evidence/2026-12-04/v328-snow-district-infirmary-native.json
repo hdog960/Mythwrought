@@ -1,0 +1,291 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:-743:3:4",
+    "seed": -743,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "id": "r4:healers-house:snow:medium:01",
+  "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+  "title": "Avalanche Field Hospital",
+  "origin": [
+    2794,
+    11,
+    3425
+  ],
+  "turns": 2,
+  "link": [
+    [
+      2805,
+      7,
+      3468
+    ],
+    [
+      2805,
+      7,
+      3467
+    ],
+    [
+      2805,
+      7,
+      3466
+    ],
+    [
+      2805,
+      8,
+      3465
+    ],
+    [
+      2805,
+      8,
+      3464
+    ],
+    [
+      2805,
+      8,
+      3463
+    ],
+    [
+      2805,
+      8,
+      3462
+    ],
+    [
+      2805,
+      9,
+      3461
+    ],
+    [
+      2805,
+      9,
+      3460
+    ],
+    [
+      2805,
+      9,
+      3459
+    ],
+    [
+      2805,
+      9,
+      3458
+    ],
+    [
+      2805,
+      9,
+      3457
+    ],
+    [
+      2805,
+      9,
+      3456
+    ],
+    [
+      2805,
+      10,
+      3455
+    ]
+  ],
+  "rooms": [
+    {
+      "kind": "treatment",
+      "entranceToRoom": 13,
+      "forward": 13,
+      "reverse": 13
+    },
+    {
+      "kind": "recovery",
+      "entranceToRoom": 13,
+      "forward": 13,
+      "reverse": 13
+    },
+    {
+      "kind": "waiting",
+      "entranceToRoom": 5,
+      "forward": 5,
+      "reverse": 5
+    },
+    {
+      "kind": "cold-weather-recovery",
+      "entranceToRoom": 26,
+      "forward": 26,
+      "reverse": 26
+    },
+    {
+      "kind": "insulated-stockroom",
+      "entranceToRoom": 26,
+      "forward": 26,
+      "reverse": 26
+    }
+  ],
+  "fixtures": [
+    {
+      "at": [
+        2814,
+        14,
+        3450
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        2812,
+        14,
+        3450
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        2799,
+        14,
+        3450
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        2797,
+        14,
+        3450
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        2816,
+        14,
+        3445
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        2795,
+        14,
+        3445
+      ],
+      "id": 159
+    },
+    {
+      "at": [
+        2806,
+        13,
+        3449
+      ],
+      "id": 171
+    },
+    {
+      "at": [
+        2804,
+        13,
+        3449
+      ],
+      "id": 172
+    }
+  ],
+  "nativeDeepstone": 864,
+  "stockEntrance": {
+    "anchor": {
+      "at": [
+        2805,
+        13,
+        3450
+      ],
+      "facing": "south",
+      "road": true
+    },
+    "from": [
+      2805.4,
+      10,
+      3455.5
+    ]
+  },
+  "sourceSha256": "9c89b846301d8adbdebfac775396eb62a3eade5c52ba3c7270df3cb06b32021d",
+  "productionAdmitted": false,
+  "replay": {
+    "schema": 1,
+    "baseEdits": 12012,
+    "pack2Cells": 364,
+    "manual14Cells": 29,
+    "pack5Instances": 6,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "0103cb79bc155cb2b8c2cde4cb6a643f0733129d14221e53fc06909de48b93dd",
+    "buildings": [
+      {
+        "id": "r4:healers-house:snow:medium:01",
+        "walkableCellsChecked": 335,
+        "doorPairsChecked": 3,
+        "exteriorWalk": {
+          "frames": 81,
+          "stepUps": 3,
+          "from": [
+            2805.4,
+            10,
+            3455.5
+          ],
+          "to": [
+            2805.4,
+            13.000923828125002,
+            3449.977083333328
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 185,
+              "reached": 14,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 246,
+              "reached": 14,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "retainedRoutes": [
+      {
+        "forward": {
+          "ok": true,
+          "frames": 1016,
+          "reached": 65,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1082,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 4331,
+          "reached": 258,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 4360,
+          "reached": 258,
+          "reason": null
+        }
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1131373,
+      "sha256": "a0e7d5eb9f9ced8cfe2e2d32636d4cb2ff12b3e0e050d7972456a45fe36d3173",
+      "format": 4,
+      "exactJournalRepair": true
+    }
+  }
+}
