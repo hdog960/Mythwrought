@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bd7a6e292c95f08fc062dcba302e5bfbe2b3d2b7",
+  "head": "94f542cd36ba56566bbcbcb7164844ce8c30c3f9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Original Willowcue Playhouse in the connected v43 city",
+  "phase": "Alpha 1.0 | Willowcue Playhouse discovery on the native map",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v43 district has four original provisional buildings. Willowcue Lantern Playhouse fits naturally with 1,766 foundation cells, 558 original standing positions, four real stairs and two access paths of 59 and 58 positions. Native save replay preserves the exact cobbled street and earlier Willowchoir paths. Closed Chromium waited for receipt five, cold opened both Playhouse and both Willowchoir entrances using stock movement, and preserved all earlier receipts and the ordinary save.",
+  "done": "Private v250 authorizes the original Willowcue Lantern Playhouse observation from its exact v43 placement receipt. The stock map stays clear through the outside approach and both entrances. The player walks to the original West ticket foyer, then the exact Playhouse landmark appears and is selectable. A cold reopen keeps the one landmark, all five placement receipts, the existing terrain and the ordinary same-seed slot.",
   "blocker": "Production catalog approval, physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Qualify the registered Theater as a discoverable cultural landmark and continue the original procedural city and village rosters. No production catalog admission was issued.",
-  "next": "Use the exact v43 Theater placement to reveal the original Playhouse only when the player physically reaches its authored ticket foyer, with a cold stock-map replay.",
+  "remaining": "Qualify a current profile at the original six-building desert oasis village, then exercise native Redwash trade and map discovery in that scope.",
+  "next": "Complete the fresh v43 seed-42 oasis placement chain, preserve the natural 49-cell source, and bring forward Redwash gameplay with native authority from the new stage receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Pinned Builder v43 Native Theater physical replay and exact interrupted owner recovery passed",
-    "Chromium --alpha-city --city-theater passed with strict receipts 1–5, cold doors and unchanged ordinary bytes",
-    "Foundry strict deep exact city service audit returned zero findings"
+    "Closed v43 Chromium --city-theater passed with original grounded movement to the ticket foyer, hidden before arrival, stock-map selection and exact cold replay",
+    "30 focused navigation and atomic cache/update tests passed; manifest verifies all 757 stage assets",
+    "Foundry v1.0.0 exact committed launcher and Civilization scans had zero findings"
   ],
   "files": [
-    "tools/civilization/audit-temperate-city-service.mjs",
+    "src/main.mjs",
+    "src/civilization/game-host-fixture.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-theater-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-theater-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/willowcue-theater-map-browser.json"
   ],
   "recovery": [
-    "Run audit-temperate-city-service.mjs BUILDER --alpha-profile --after-temple=PATH STREET_STAGE OUT_STAGE. Use the v43 source witnesses from 353–355 and pass OUT_STAGE as --city-theater to the closed-game browser. Private v249 shell stays exact."
+    "Run --alpha-city with the exact v43 Hillwood, street, Willowchoir and Theater witnesses. The original receipt, label and walked point are in checkpoint 357. Production still points at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
   ]
 }
