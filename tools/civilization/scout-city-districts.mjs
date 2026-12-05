@@ -6,7 +6,9 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
 const [distribution, biome, ...extra] = process.argv.slice(2);
-assert.ok(distribution && biome && !extra.length, 'Pass an archived site distribution and the city biome to screen.');
+const rankCompact = extra[0] === '--rank-compact';
+assert.ok(distribution && biome && (extra.length === 0 || extra.length === 1 && rankCompact),
+  'Pass an archived site distribution, city biome and optionally --rank-compact.');
 const { generator, firstWitnesses } = JSON.parse(await readFile(distribution, 'utf8'));
 const candidates = firstWitnesses?.[biome + '/city'];
 assert.ok(isWorldAscensionGenerator(generator) && Array.isArray(candidates) && candidates.length > 0);
@@ -23,6 +25,7 @@ for (const candidate of candidates) {
   assert.deepEqual(site.center, candidate.center);
   const [cx, , cz] = site.center;
   let surveyed = 0, dry = 0, stable = 0, totalRelief = 0;
+  const stableSamples = rankCompact ? new Map() : null;
   const minX = Math.max(rx * regionSize, cx - radius), maxX = Math.min((rx + 1) * regionSize, cx + radius);
   const minZ = Math.max(rz * regionSize, cz - radius), maxZ = Math.min((rz + 1) * regionSize, cz + radius);
   for (let z = minZ; z < maxZ; z += spacing) for (let x = minX; x < maxX; x += spacing) {
@@ -34,9 +37,21 @@ for (const candidate of candidates) {
     const heights = columns.map(({ topY }) => topY);
     const relief = Math.max(...heights) - Math.min(...heights);
     stable += Number(relief <= maxSampledRelief);
+    if (stableSamples && relief <= maxSampledRelief) {
+      const row = stableSamples.get(z) ?? new Set();
+      row.add(x);
+      stableSamples.set(z, row);
+    }
     totalRelief += relief;
   }
-  sites.push({ id: site.id, surveyed, dry, stable, meanHeightSpan: dry ? totalRelief / dry : null });
+  let compactSquares = 0;
+  if (stableSamples) for (const [z, row] of stableSamples) {
+    const next = stableSamples.get(z + spacing);
+    if (!next) continue;
+    for (const x of row) if (row.has(x + spacing) && next.has(x) && next.has(x + spacing)) compactSquares++;
+  }
+  sites.push({ id: site.id, surveyed, dry, stable, meanHeightSpan: dry ? totalRelief / dry : null,
+    ...(rankCompact ? { compactSquares } : {}) });
 }
-sites.sort((a, b) => b.stable / b.surveyed - a.stable / a.surveyed);
+sites.sort((a, b) => (rankCompact ? b.compactSquares - a.compactSquares : 0) || b.stable / b.surveyed - a.stable / a.surveyed);
 console.log(JSON.stringify({ generator, biome, radius, spacing, reach, maxSampledRelief, sites }, null, 2));

@@ -94,6 +94,13 @@ const supplementalHearths = { desert: [
   'r1:stable:snow:medium:002', 'r1:stable:snow:large:003',
 ] };
 const extraHearths = new Set(supplementalHearths[biome]);
+if (biome === 'snow') {
+  for (const [size, count] of [['medium', 9], ['large', 8]]) {
+    for (let variant = 2; variant < count + 2; variant++) {
+      extraHearths.add('r1:house:snow:' + size + ':' + String(variant).padStart(3, '0'));
+    }
+  }
+}
 if (expanded && biome === 'desert') for (const id of [
   'r1:house:desert:medium:006', 'r1:house:desert:medium:007', 'r1:house:desert:medium:008',
   'r1:house:desert:large:006', 'r1:house:desert:large:007', 'r1:house:desert:large:008', 'r1:house:desert:large:009',
@@ -302,7 +309,7 @@ function plotCenters(contract) {
 
 const poseOrder = poses ? [...poses.keys()] : null;
 const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => true,
-  isReserved: outside, candidatesPerPlot: resumeFlag ? entries.size : 24, observeBearingColumn,
+  isReserved: outside, candidatesPerPlot: resumeFlag || biome === 'snow' ? entries.size : 24, observeBearingColumn,
   plotOptions({ canonicalId: id, placement }) {
     // The recorded replay retains the original attachment order of its roads.
     const nextPose = poseOrder?.[selected.length];
