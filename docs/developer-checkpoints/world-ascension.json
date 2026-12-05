@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "72a1068220963cf3a5d188defce79fbcc7328fd2",
+  "head": "e149941afd80c0f680f46d5b1436d04fa1a3e6ca",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV settlement exploration with authenticated map discoveries",
+  "phase": "Alpha 1.0 CIV4 native support at road endpoints",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Three native v45 seed-180 settlement landmarks start hidden. The original typed placement references and a grounded walk onto each intact stone entry authorize the game's existing map writer. Chromium walked through Duneflute Caravan Tavern, Larkhollow Lantern House and Brookmere Forked Eave House, selected Brookmere from the stock map and cold-reopened all three exact markers alongside previous terrain and receipts. Candidate v291 20261204-settlement-map-discovery-rc1 has 764 verified assets. Updated the siting ledger to reflect the already documented bounded v45 mountain town and city successes.",
-  "blocker": "The compact Snow roof still exceeds 12,000 Pack 3 vertices per owner at observed natural sites. The lowest measured eligible natural trial used 15,456 vertices. Existing production remains Veilreach corrective v2.",
-  "remaining": "Ordinary CIV generation and production admission, original city-wall and Snow house qualification, integrated performance, physical iPhone and creator production approval remain open.",
-  "next": "Fix native road endpoint validation. The legitimate seed-42 path across z57 near the Buried Fragment currently admits paving even when floor [686,8,57] is gone or arrival [688,9,57] is blocked. Check grounded body clearance at both ends using the native collision API before allowing the road. Preserve the byte-exact accepted road witnesses.",
+  "done": "Village, town and city roads now verify the native player's standing clearance and support at both endpoints before pacing a route. The exact seed-42 regression demonstrates refusal when one end loses its natural floor or the other is blocked. Restoring both returns the original exact paving. The authenticated Duneflute road and full three-settlement temperate cohort and road reproduce byte for byte. Candidate v292 20261204-road-endpoint-qualification-rc1 keeps 764 source-verified assets.",
+  "blocker": "The existing Home Screen launch remains Veilreach corrective v2. All new CIV evidence is in the isolated development host.",
+  "remaining": "Continue original CIV natural settlement composition, source approval and integrated generation. Snow and city-wall qualification, physical iPhone and creator production approval remain open.",
+  "next": "Rebase the original authenticated temperate Shrine and Theater into the verified three-settlement v45 seed-180 save. Use the existing terrain planners and secondary site's road and service receipt lineage. Measure exact witness size and retain existing world and site histories.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium walked three receipt-authorized markers, selected one with the stock map, and cold-reopened the exact markers and construction",
-    "16 app-update and atomic-cache tests",
-    "764 source-verified cache assets"
+    "21 targeted site, road and update checks",
+    "Standalone authenticated Duneflute road comparison",
+    "Exact temperate three-settlement stage comparison",
+    "764 source-verified assets"
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v291-settlement-map-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/village-road.mjs",
+    "tests/civ-peaks-terrace.test.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Read docs/CROSS_CODEX_CONTINUITY.md and verify the Personal writer before work.",
-    "The exact three-settlement native and closed-host replay recipe is in docs/civilization/CONTINUATION.md. Append --settlement-map-discovery."
+    "Read CROSS_CODEX_CONTINUITY.md and verify current Personal writer.",
+    "Run node --test tests/civ-peaks-terrace.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs.",
+    "The exact native road commands and prior artifact digests are recorded in docs/civilization/CONTINUATION.md."
   ]
 }
