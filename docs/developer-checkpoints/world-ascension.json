@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "652398730c1f1c9e05875fe11405b009dedae881",
+  "head": "bd7a6e292c95f08fc062dcba302e5bfbe2b3d2b7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Revision-bound city residence cohort",
+  "phase": "Alpha 1.0 | Original Willowcue Playhouse in the connected v43 city",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The two authentic v43 Bramblebend and Hillwood plots can now stage together under one native write lease using the original city plot authority. Their 433,187-byte witness retains exact owner bytes and the pinned UNI transition returns the same scoped receipt on replay. Overlap, duplicate buildings, changed versions, a reverted terrain edit, a world switch and mid-placement revocation all fail closed. The existing village cohort still produces its exact source result.",
+  "done": "The v43 district has four original provisional buildings. Willowcue Lantern Playhouse fits naturally with 1,766 foundation cells, 558 original standing positions, four real stairs and two access paths of 59 and 58 positions. Native save replay preserves the exact cobbled street and earlier Willowchoir paths. Closed Chromium waited for receipt five, cold opened both Playhouse and both Willowchoir entrances using stock movement, and preserved all earlier receipts and the ordinary save.",
   "blocker": "Production catalog approval, physical installed iPhone and creator production acceptance remain pending.",
-  "remaining": "Qualify additional original services and broaden connected procedural settlement rosters within current terrain and GPU budgets.",
-  "next": "Qualify a compact original public service as the next connected building at the v43 city site. Keep the existing houses, street, Willowchoir approaches and placement receipts intact.",
+  "remaining": "Qualify the registered Theater as a discoverable cultural landmark and continue the original procedural city and village rosters. No production catalog admission was issued.",
+  "next": "Use the exact v43 Theater placement to reveal the original Playhouse only when the player physically reaches its authored ticket foyer, with a cold stock-map replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native v43 city --cohort-preflight on pinned Builder and UNI passed real plots, multiple write refusals and exact physical and receipt replay",
-    "Existing native desert village --cohort-preflight passed on the shared owner; Foundry exact Civilization tooling scan returned zero findings"
+    "Pinned Builder v43 Native Theater physical replay and exact interrupted owner recovery passed",
+    "Chromium --alpha-city --city-theater passed with strict receipts 1–5, cold doors and unchanged ordinary bytes",
+    "Foundry strict deep exact city service audit returned zero findings"
   ],
   "files": [
-    "src/civilization/cohort-placement.mjs",
-    "tools/civilization/audit-temperate-city-district.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-cohort-preflight.json"
+    "tools/civilization/audit-temperate-city-service.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-theater-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-city-theater-browser.json"
   ],
   "recovery": [
-    "Run audit-temperate-city-district.mjs BUILDER --alpha-profile --cohort-preflight UNI. This exercises the grouped candidate in a fresh slot. The existing four-stage playable v43 fixture is still identified by checkpoints 353–355."
+    "Run audit-temperate-city-service.mjs BUILDER --alpha-profile --after-temple=PATH STREET_STAGE OUT_STAGE. Use the v43 source witnesses from 353–355 and pass OUT_STAGE as --city-theater to the closed-game browser. Private v249 shell stays exact."
   ]
 }
