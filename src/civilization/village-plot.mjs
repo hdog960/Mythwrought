@@ -14,6 +14,7 @@ const builderSurfaceKind = (biome, contract) =>
 
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false,
+  bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
 } = {}) {
   const surfaces = new Map();
   const clearedColumns = new Map();
@@ -25,7 +26,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     if (isReserved(x, z)) return null;
     const key = x + ',' + z;
     if (!surfaces.has(key)) {
-      const column = readSettlementBearingColumn(world, x, z);
+      const column = bearingColumnAt(x, z);
       surfaces.set(key, column && !column.water ? {
         topY: column.topY, bearing: true, kind: builderSurfaceKind(settlementBiomeAt(x, z, world.seed), contract),
       } : null);
@@ -177,7 +178,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false,
-  centers = [site.center], acceptPlacement = () => true,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   if (![2, searchStride].includes(stride) || !Number.isSafeInteger(radius) || radius < stride || radius > 48 ||
@@ -187,7 +188,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
-    { isReserved, tradeApproach, supportApproach });
+    { isReserved, tradeApproach, supportApproach, bearingColumnAt });
   const offsets = [];
   for (let dz = -radius; dz <= radius; dz += stride) {
     for (let dx = -radius; dx <= radius; dx += stride) offsets.push([dx, dz]);

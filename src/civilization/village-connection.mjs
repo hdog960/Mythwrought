@@ -4,7 +4,9 @@ import { STEP_HEIGHT } from '../physics.mjs';
 
 const maxRouteAttempts = 4;
 
-export function findVillageConnection(world, site, start, end, reserved, { canUseStep } = {}) {
+export function findVillageConnection(world, site, start, end, reserved, {
+  canUseStep, bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
+} = {}) {
   const { seed } = world;
   const key = (x, z) => x + ',' + z;
   const edge = (a, b) => a < b ? a + ':' + b : b + ':' + a;
@@ -33,7 +35,7 @@ export function findVillageConnection(world, site, start, end, reserved, { canUs
         if (id !== endKey && reserved(nx, nz)) continue;
         if (blocked.size && blocked.has(edge(here, id))) continue;
         if (!surfaces.has(id)) surfaces.set(id, settlementBiomeAt(nx, nz, seed) === site.biome
-          ? readSettlementBearingColumn(world, nx, nz) : null);
+          ? bearingColumnAt(nx, nz) : null);
         const column = surfaces.get(id);
         if (!column || column.water || Math.abs(column.topY + 1 - feet) > STEP_HEIGHT) continue;
         const next = [nx, column.topY + 1, nz];
