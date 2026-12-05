@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "84cc31642e693e8b91a865c2c37ca17c085d093d",
+  "head": "380db20dc561986a71bb6e15f9022be9da8fc98b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 | Discovery and Forgotten Depths shared Adventure Journal",
+  "phase": "Alpha 1.0 | CIV11 Redwash workday and canonical stock replenishment",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "One native Adventure Journal now handles original First Descent and Forgotten Passages on the same signed seed 180 v41 candidate. The stock journal begins and tracks both quests with their existing independent owners. Native cave travel reached First Descent ready 1/1 and original dungeon travel reached Forgotten Passages active 2/5. Cold offline reopen preserved both full receipt byte streams, both filters and tracking hints, one launcher, and unchanged world bytes. This is private candidate release v230.",
-  "blocker": "Physical installed iPhone and creator production acceptance remain pending. Candidate development can continue.",
-  "remaining": "Further verified Alpha gameplay, original authored content, broad integration, physical iPhone qualification, and creator production acceptance remain.",
-  "next": "Inspect the existing CIV11 merchant stock authority and add a bounded canonical replenishment path if the saved merchant stock and accepted workday can support it.",
+  "done": "Private v231 connects the original Redwash merchant route and packing-bay rest to bounded stock replenishment in the existing GI2 trade owner. At the original seed 42 counter, two stock touch purchases lowered dry-twig stock 8 to 4. One observed complete native workday replenished two units through exact receipt 7. Player inventory and both balances remained exact. Cold reopen restored cycle 1 and the same merchant aggregate, refused out-of-reach supply and produced no duplicate stock or receipt for that workday. Old workday and commerce bytes without a supply cursor remain readable.",
+  "blocker": "The private candidate remains under development. Physical installed iPhone and creator production acceptance are pending separately.",
+  "remaining": "Complete original Harvest, Survival, Adventure, CIV and other Alpha gameplay and release obligations. Real physical iPhone qualification and creator production acceptance remain.",
+  "next": "Advance original Harvest and Endurance acquisition. The pinned Trail Ration recipe requires two exact scene48 Button Mushrooms. Start with a bounded native v43 source survey and canonical depletion and material credit using the real streamed mushroom witness.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --forgotten-depths-shared-journal, 740 public hashes, exact cold recovery, GL error 0",
-    "16 focused app updater and offline cache tests passed",
-    "Foundry strict deep Discovery scan completed with zero findings across 15 modules"
+    "Closed-game Chromium --redwash-restock on seed 42, authenticated six-building oasis and real workday, GI2 revision 7, cold exact and no repeat",
+    "16 focused updater and cache tests passed",
+    "Foundry strict deep Civilization scan completed with zero findings across 27 modules"
   ],
   "files": [
-    "src/age-of-discovery/first-descent-journal.mjs",
-    "src/main.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/shared-adventure-journal-browser.json"
+    "src/age-of-integration/private-merchant-transactions.mjs",
+    "src/civilization/workplace-citizen.mjs",
+    "src/civilization/redwash-citizen.mjs",
+    "src/mobs/live-game.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-workday-restock-browser.json"
   ],
   "recovery": [
-    "Continue from this exact branch head after continuity status. All original quest owners keep separate namespaces. The native browser flag is --forgotten-depths-shared-journal."
+    "Restore exact published branch once continuity status matches. Browser fixture uses --oasis-village=STAGE --village-extension=EXTENSION --redwash-restock. Regenerate the two signed bundles with tools/civilization/audit-village-oasis.mjs --cohort-service --stage=STAGE and tools/civilization/audit-village-extension.mjs --oasis-stage STAGE EXTENSION with the pinned Builder checkout, as documented in docs/civilization/CONTINUATION.md."
   ]
 }
