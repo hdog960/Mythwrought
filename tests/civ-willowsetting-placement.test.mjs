@@ -38,6 +38,10 @@ test('the reviewed Willowsetting route follows the authenticated pose in another
   assert.deepEqual(shifted.point, [221, 13, -276]);
   assert.deepEqual(shifted.walk[0], [218.5, 13, -297.5]);
   assert.deepEqual(shifted.walk.at(-1), [218.5, 13, -285.5]);
+  const service = villagePlacementReceiptReference(other, 'a'.repeat(64), 'service', pose.canonicalId);
+  const serviceReceipt = { ...receipt(service), outcome: JSON.stringify({ reference: service, placement: pose }) };
+  assert.deepEqual(readWillowsettingPlacement(serviceReceipt, world), { ...shifted, reference: service });
+  assert.equal(readWillowsettingPlacement(receipt(service), world), null);
   const otherClaim = villagePlacementReceiptReference(other, 'a'.repeat(64), 'extension', 'unrelated-extension');
   for (const refused of [receipt(reference), receipt(reference, [{ ...pose, turns: 0 }]),
     receipt(reference, [{ ...pose, sourceVersion: 'b'.repeat(64) }]), receipt(otherClaim, [pose]),

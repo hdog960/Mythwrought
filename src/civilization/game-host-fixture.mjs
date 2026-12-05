@@ -128,7 +128,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const citizens = [];
       const originalWillowsetting = slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
       const placements = canonical.placementReceipts ?? [];
-      if (originalWillowsetting || placements.some(receipt => receipt.request.source === 'civ:extension')) {
+      if (originalWillowsetting || placements.length) {
         const { openWillowsettingCitizen, originalWillowsettingReference, readWillowsettingPlacement } =
           await import('./willowsetting-citizen.mjs');
         let jewelerReceipt = placements.findLast(receipt => readWillowsettingPlacement(receipt, scope));

@@ -62,12 +62,13 @@ const secondTownArg = process.argv.find(arg => arg.startsWith('--second-town='))
 const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice('--second-town='.length), 'utf8')) : null;
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const mountainTownArg = process.argv.find(arg => arg.startsWith('--mountain-town='));
-assert.ok(!desertTownArg || !mountainTownArg, 'Choose one natural town fixture');
-const naturalTownArg = desertTownArg ?? mountainTownArg;
+const temperateJewelerArg = process.argv.find(arg => arg.startsWith('--temperate-jeweler-town='));
+assert.ok([desertTownArg, mountainTownArg, temperateJewelerArg].filter(Boolean).length <= 1, 'Choose one natural town fixture');
+const naturalTownArg = desertTownArg ?? mountainTownArg ?? temperateJewelerArg;
 const naturalTown = naturalTownArg ? JSON.parse(await readFile(naturalTownArg.slice(naturalTownArg.indexOf('=') + 1), 'utf8')) : null;
 const generatedResidences = process.argv.includes('--generated-residences');
-const supportedResidences = process.argv.includes('--supported-residences');
-const retainServicePlacement = process.argv.includes('--service-placement-outcome');
+const supportedResidences = Boolean(temperateJewelerArg) || process.argv.includes('--supported-residences');
+const retainServicePlacement = Boolean(temperateJewelerArg) || process.argv.includes('--service-placement-outcome');
 const networkRoadRecord = naturalTown?.roadNetwork;
 assert.ok(!generatedResidences || naturalTown,
   'Generated town layout requires the seed-19 residence and road witness');
@@ -75,7 +76,7 @@ assert.ok(!supportedResidences || (naturalTown && !naturalTown.secondService && 
   'Supported town entrances require a natural residence and road witness');
 assert.ok(!mountainTownArg || supportedResidences && !naturalTown.service, 'Use the supported mountain residence fixture');
 assert.ok(!retainServicePlacement || (supportedResidences && naturalTown.service),
-  'Service placement metadata requires the supported seed-42 provision fixture');
+  'Service placement metadata requires a supported native town service');
 const desertTownVariant = naturalTown?.service ? (naturalTown.secondService ? '-provision' : '-market') : '';
 let naturalTownEvidenceName = 'civ-v45-seed19-desert-town' + desertTownVariant + '-native.json';
 if (generatedResidences) naturalTownEvidenceName = 'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json';
@@ -83,6 +84,7 @@ if (supportedResidences)
   naturalTownEvidenceName = 'civ-v45-seed42-supported-' + (naturalTown.service ? 'provision' : 'residences') + '-native.json';
 if (networkRoadRecord) naturalTownEvidenceName = 'civ-v45-seed42-town-road-network-native.json';
 if (mountainTownArg) naturalTownEvidenceName = 'civ-v45-mountain-foothill-town-native.json';
+if (temperateJewelerArg) naturalTownEvidenceName = 'civ-v45-temperate-jeweler-town-native.json';
 const naturalTownEvidence = naturalTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', naturalTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
@@ -1279,7 +1281,7 @@ try {
 
   async function verifyApproachSupports(page) {
     const supports = [];
-    for (const { approachFill } of roadWitness.buildings) {
+    for (const { approachFill = [] } of roadWitness.buildings) {
       for (const { x, z, fromY, toYExclusive } of approachFill)
         for (let y = fromY; y < toYExclusive; y++) supports.push([x, y, z]);
     }
@@ -1316,6 +1318,54 @@ try {
     };
     const input = { scope, seed, id, wait };
     return wait ? page.waitForFunction(read, input, { timeout: 5000 }).then(handle => handle.jsonValue()) : page.evaluate(read, input);
+  }
+
+  async function verifyWillowsettingWorkday(reopened, { point, exhibition, placementRevision }) {
+    const id = 'willowsetting-jeweler', label = 'Willowsetting Cross Hall Jeweler';
+    assert.deepEqual(await readCivicLandmark(reopened, id), []);
+    await reopened.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.55, z + .5), point);
+    await reopened.keyboard.down('w');
+    try {
+      await reopened.waitForFunction(([x, y, z]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
+      }, point, { timeout: 20000 });
+    } finally { await reopened.keyboard.up('w'); }
+    const [x, y, z] = point;
+    const marker = { id, kind: 'institution', x: x + .5, y, z: z + .5, label };
+    assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
+    await showCivicLandmark(reopened, id, label);
+    await reopened.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1.55, z), exhibition);
+    const working = await reopened.waitForFunction(() => {
+      const game = window.__mythwroughtTest, jeweler = game.willowsettingCitizen?.();
+      if (jeweler?.intent !== 'tend-exhibition' || !jeweler.actor?.grounded) return null;
+      const visual = game.mobAcceptanceSnapshot(jeweler.actor.id);
+      return visual.tracked && visual.drawn ? { ...jeweler, glError: visual.glError } : null;
+    }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
+    assert.equal(working.id, 'citizen:willowsetting:' + seed + ':jeweler');
+    assert.equal(working.registrationRevision, 1);
+    assert.equal(working.placementRevision, placementRevision);
+    assert.equal(working.glError, 0);
+    assert.ok(working.actor.position.every((value, index) => Math.abs(value - exhibition[index]) < .13));
+    await reopened.locator('#menu').click();
+    const savedShift = await reopened.evaluate(() => window.__mythwroughtTest.willowsettingCitizen());
+    await reopened.locator('#advancedMenu summary').click();
+    await reopened.locator('#save').click();
+    assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
+    await reopened.close();
+    reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
+    await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), point);
+    const restored = await reopened.waitForFunction(() => {
+      const jeweler = window.__mythwroughtTest.willowsettingCitizen?.();
+      return jeweler?.restored && jeweler.actor?.grounded ? jeweler : null;
+    }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+    assert.equal(restored.id, savedShift.id);
+    assert.equal(restored.intent, savedShift.intent);
+    assert.deepEqual(restored.actor.position, savedShift.actor.position);
+    return { reopened, landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true },
+      citizen: { working, restored, exactSavedShift: true } };
   }
 
   async function showCivicLandmark(page, id, label) {
@@ -1523,7 +1573,7 @@ try {
     let redwash, commerce, citizen;
     let jewelerAccess, theaterAccess, templeAccess, tavernAccess, stableAccess, westAccess, eastAccess;
     if (townJeweler) {
-      const id = 'willowsetting-jeweler', label = 'Willowsetting Cross Hall Jeweler', point = [3400, 12, 533];
+      const id = 'willowsetting-jeweler', point = [3400, 12, 533];
       assert.deepEqual(await readCivicLandmark(reopened, id), []);
       const entrances = townJeweler.builds[0].candidate.plan.entrances;
       const { exterior } = townJewelerEvidence.replay.buildings[0];
@@ -1531,48 +1581,10 @@ try {
         const [x, feet, z] = exterior[i].from;
         await enterService(reopened, { at, cross: 0, lane: x, approach: [Math.floor(x), feet, Math.floor(z)] });
       }
-      assert.deepEqual(await readCivicLandmark(reopened, id), []);
-      await reopened.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.55, z + .5), point);
-      await reopened.keyboard.down('w');
-      try {
-        await reopened.waitForFunction(([x, y, z]) => {
-          const pose = window.__mythwroughtTest.m5ObservedPose();
-          return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
-        }, point, { timeout: 20000 });
-      } finally { await reopened.keyboard.up('w'); }
-      const [x, y, z] = point;
-      const marker = { id, kind: 'institution', x: x + .5, y, z: z + .5, label };
-      assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
-      await showCivicLandmark(reopened, id, label);
-      await reopened.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(3397.5, 13.55, 523.5));
-      const working = await reopened.waitForFunction(() => {
-        const game = window.__mythwroughtTest, jeweler = game.willowsettingCitizen?.();
-        if (jeweler?.intent !== 'tend-exhibition' || !jeweler.actor?.grounded) return null;
-        const visual = game.mobAcceptanceSnapshot(jeweler.actor.id);
-        return visual.tracked && visual.drawn ? { ...jeweler, glError: visual.glError } : null;
-      }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
-      assert.equal(working.id, 'citizen:willowsetting:180:jeweler');
-      assert.equal(working.registrationRevision, 1);
-      assert.equal(working.placementRevision, townJewelerEvidence.buildings);
-      assert.equal(working.glError, 0);
-      assert.ok(working.actor.position.every((value, index) => Math.abs(value - [3397.5, 12, 523.5][index]) < .13));
-      await reopened.locator('#menu').click();
-      const savedShift = await reopened.evaluate(() => window.__mythwroughtTest.willowsettingCitizen());
-      await reopened.locator('#advancedMenu summary').click();
-      await reopened.locator('#save').click();
-      assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
-      await reopened.close();
-      reopened = await openApp();
-      await expectHost(reopened, 'active');
-      assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
-      await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), point);
-      const restored = await reopened.waitForFunction(() => {
-        const jeweler = window.__mythwroughtTest.willowsettingCitizen?.();
-        return jeweler?.restored && jeweler.actor?.grounded ? jeweler : null;
-      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
-      assert.equal(restored.id, savedShift.id);
-      assert.equal(restored.intent, savedShift.intent);
-      assert.deepEqual(restored.actor.position, savedShift.actor.position);
+      const workday = await verifyWillowsettingWorkday(reopened, {
+        point, exhibition: [3397.5, 12, 523.5], placementRevision: townJewelerEvidence.buildings,
+      });
+      reopened = workday.reopened;
       const placementOutcome = await setup.evaluate(() => window.fixture.extensionPlacementOutcome());
       const { stage } = openVillagePlacementStage(townJeweler.record, identity);
       assert.deepEqual(placementOutcome, {
@@ -1580,8 +1592,8 @@ try {
         placements: stage.plots,
       });
       jewelerAccess = { ...townServiceResults[0], id: townJewelerEvidence.id, buildings: townJewelerEvidence.buildings,
-        southEntrances: entrances.map(({ at }) => at), landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true },
-        citizen: { working, restored, exactSavedShift: true }, placementOutcome,
+        southEntrances: entrances.map(({ at }) => at), landmark: workday.landmark,
+        citizen: workday.citizen, placementOutcome,
         changedExtensionPoseRefused: true, exactExtensionRetry: true };
     }
     async function enterTownService(fixture, evidence, result) {
@@ -1909,6 +1921,14 @@ try {
       citizen = await verifyRedwashStaff(reopened, point);
       ({ reopened, commerce } = await verifyRedwashMap(reopened, point, redwashTouchTools(redwash)));
     }
+    let relocatedJeweler;
+    if (temperateJewelerArg) {
+      assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
+      const workday = await verifyWillowsettingWorkday(reopened,
+        { point: [1907, 11, 310], exhibition: [1904.5, 11, 300.5], placementRevision: 3 });
+      reopened = workday.reopened;
+      relocatedJeweler = { landmark: workday.landmark, citizen: workday.citizen };
+    }
     if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
     let placementOutcome;
     if (retainServicePlacement) {
@@ -1938,7 +1958,9 @@ try {
         districtHouseDoors, roadCount: roadResult.count } : {}),
       ...(temperateVillage ? { generator: identity.generator, classification: 'village', districtHouseDoors,
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
-      ...(naturalTown ? { generator: identity.generator, classification: 'town', desertEntrances: townEntrances,
+      ...(relocatedJeweler ? { generator: identity.generator, classification: 'town', temperateEntrances: townEntrances,
+        supports, jewelerEntrances: entrances, roadCount: roadResult.count, jeweler: relocatedJeweler } : {}),
+      ...(naturalTown && !temperateJewelerArg ? { generator: identity.generator, classification: 'town', desertEntrances: townEntrances,
         ...(supports ? { supports, provisionEntrances: entrances } : { marketEntrances: entrances }),
         roadCount: roadResult.count, ...(networkRoad ? { exactColdRoadNetwork: true, roadSha256: roadResult.digest } : {}),
         ...(nativeVisuals ? { nativeVisuals } : {}),

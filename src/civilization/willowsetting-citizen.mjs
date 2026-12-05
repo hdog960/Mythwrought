@@ -1,6 +1,6 @@
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
-import { readVillageExtensionPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { readVillageExtensionPlacements, readVillageServicePlacement, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -24,12 +24,15 @@ const workFloor = [
 export function readWillowsettingPlacement(receipt, { worldId, profileId }) {
   try {
     const { actorId: actor, source, evidence, attemptId } = receipt.request;
-    const { site, seed, generator, digest, kind, extension: detail } = JSON.parse(evidence);
+    const { site, seed, generator, digest, kind, extension: detail, service } = JSON.parse(evidence);
     const route = villagePlacementReceiptRoute(evidence);
-    if (actor !== actorId || source !== route.source || kind !== 'extension' || detail !== extension ||
+    const hallExtension = kind === 'extension' && detail === extension;
+    const hallService = kind === 'service' && service === canonicalId;
+    if (actor !== actorId || source !== route.source || (!hallExtension && !hallService) ||
         worldId !== 'world:' + seed || profileId !== generator || receipt.claim !== route.claim || attemptId !== route.claim) return null;
-    const pose = evidence === originalWillowsettingReference && receipt.outcome === evidence ? originalPose :
-      readVillageExtensionPlacements(evidence, receipt.outcome)?.find(entry => entry.canonicalId === canonicalId);
+    const pose = hallService ? readVillageServicePlacement(evidence, receipt.outcome) :
+      evidence === originalWillowsettingReference && receipt.outcome === evidence ? originalPose :
+        readVillageExtensionPlacements(evidence, receipt.outcome)?.find(entry => entry.canonicalId === canonicalId);
     if (pose?.sourceVersion !== sourceVersion || pose.turns !== 2) return null;
     const orient = tradePlacementTransform(blueprint, pose);
     const walk = workFloor.map(([x, z]) => {

@@ -20,10 +20,11 @@ const stagePath = stageFlag?.slice('--stage='.length);
 const provisionHouse = flags.includes('--provision-house');
 const roadNetwork = flags.includes('--road-network');
 const mountainFoothill = flags.includes('--mountain-foothill');
+const temperateJeweler = flags.includes('--temperate-jeweler');
 assert.ok(builder && (!stageFlag || stagePath) && (!roadNetwork || provisionHouse) && new Set(flags).size === flags.length &&
-  (!mountainFoothill || !provisionHouse) &&
-  flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill'].includes(flag)),
-  'Pass the pinned Builder checkout. Use --mountain-foothill for the mountain town or --provision-house to include Redwash.');
+  [mountainFoothill, provisionHouse, temperateJeweler].filter(Boolean).length <= 1 &&
+  flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill', '--temperate-jeweler'].includes(flag)),
+  'Pass the pinned Builder checkout and choose at most one of --mountain-foothill, --provision-house or --temperate-jeweler.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -32,6 +33,9 @@ const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacem
 const pins = mountainFoothill ? [
   ['r1:house:mountain:small:016', 'e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b'],
   ['r1:house:mountain:small:013', '198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da'],
+] : temperateJeweler ? [
+  ['r1:house:temperate:medium:015', 'a016cb6a9f1da45d9a0cd4880896dffbd9c9f4c9f8fc27908bf5d9d2662682eb'],
+  ['r1:house:temperate:small:016', 'f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7'],
 ] : [
   ['r1:house:desert:medium:011', '912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4'],
   ['r1:house:desert:small:015', '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78'],
@@ -49,12 +53,13 @@ const sources = await Promise.all(pins.map(async ([id, version]) => {
   return { blueprint, contract: createPlacementContract(fixture.placement) };
 }));
 
-const seed = mountainFoothill ? -2026 : 42;
+const seed = mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
-const site = mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) : discoverSettlementSite(world, 4, 4);
+const site = mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) :
+  temperateJeweler ? discoverSettlementSite(world, 2, 0) : discoverSettlementSite(world, 4, 4);
 assert.equal(site?.classification, 'town');
-assert.equal(site.biome, mountainFoothill ? 'mountain' : 'desert');
+assert.equal(site.biome, mountainFoothill ? 'mountain' : temperateJeweler ? 'temperate' : 'desert');
 if (mountainFoothill) assert.deepEqual(site.center, [264, 10, 7944]);
 const layout = surveyTownResidenceLayout(world, site, sources.map(({ contract }) => contract), planBuildingPlacement,
   { supportApproach: true });
@@ -74,14 +79,16 @@ const stages = {};
 const route = layout.links[0].route;
 const reserved = (x, z) => reservations.some(check => check(x, z));
 let service, centers;
-if (provisionHouse) {
-  const source = await openTownService({ builder, inherited, createPlacementContract },
-    'r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+if (provisionHouse || temperateJeweler) {
+  const pin = temperateJeweler
+    ? ['r2:jeweler:temperate:large:04', '094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed']
+    : ['r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'];
+  const source = await openTownService({ builder, inherited, createPlacementContract }, ...pin);
   centers = townServiceCenters(site, route);
   const roadCells = new Set(route.map(([x, , z]) => x + ',' + z));
-  service = connectTownService({ terrain: world, site, source, road: route, centers, radius: 16, stride: 2,
+  service = connectTownService({ terrain: world, site, source, road: route, centers, radius: temperateJeweler ? 20 : 16, stride: 2,
     isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z), planBuildingPlacement,
-    reserveApproaches: true, acceptApproaches: hasDescendingApproaches });
+    reserveApproaches: true, ...(provisionHouse ? { acceptApproaches: hasDescendingApproaches } : {}) });
   assert.ok(service.candidate, JSON.stringify(service.refusals));
 }
 const replay = await replayVillageRoad({ world, plots, site, route, reserved, prepareRoad: prepareTownRoad,
@@ -104,5 +111,5 @@ console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center
     canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns, approachFill,
   })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(service ? { service: hash(stages.service.record) } : {}) },
-  ...(service ? { provisionSurvey: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
+  ...(service ? { [temperateJeweler ? 'jewelerSurvey' : 'provisionSurvey']: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
   replay, ...(network ? { network } : {}), productionAdmitted: false, originalSavePreserved: true }, null, 2));
