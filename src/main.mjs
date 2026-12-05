@@ -1478,12 +1478,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
-  let willowcueObserved=false,willowcuePresent=false;
-  function updateWillowcueDiscovery(){
-    if(willowcueObserved||g2CreativeEnabled||!developmentHost?.readWillowcueVisit)return;
-    const visit=developmentHost.readWillowcueVisit(()=>world,shrinePlayer);
-    if(visit&&!willowcuePresent)willowcueObserved=exploration.observeInstitution(visit);
-    willowcuePresent=Boolean(visit);
+  let institutionObserved=false,institutionPresent=false;
+  function updateInstitutionDiscovery(){
+    if(institutionObserved||g2CreativeEnabled||!developmentHost?.readInstitutionVisit)return;
+    const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer);
+    if(visit&&!institutionPresent)institutionObserved=exploration.observeInstitution(visit);
+    institutionPresent=Boolean(visit);
   }
   function readWillowchoirVisit(){
     if(willowchoirAltar)return willowchoirAltar.read();
@@ -3403,7 +3403,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsRenderedVertices;
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
-    updateWillowcueDiscovery();
+    updateInstitutionDiscovery();
     updateWillowchoirQuestControls?.();
     if(templeControls){
       updateCourtDiscovery();

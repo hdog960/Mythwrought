@@ -1120,14 +1120,33 @@ try {
     let redwash, commerce, citizen;
     let jewelerAccess;
     if (jewelerExtension) {
+      const id = 'willowsetting-jeweler', label = 'Willowsetting Cross Hall Jeweler', point = [3400, 12, 533];
+      assert.deepEqual(await readCivicLandmark(reopened, id), []);
       const entrances = townJeweler.builds[0].candidate.plan.entrances;
       const { exterior } = townJewelerEvidence.replay.buildings[0];
       for (const [i, { at }] of entrances.entries()) {
         const [x, feet, z] = exterior[i].from;
         await enterService(reopened, { at, cross: 0, lane: x, approach: [Math.floor(x), feet, Math.floor(z)] });
       }
+      assert.deepEqual(await readCivicLandmark(reopened, id), []);
+      await reopened.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.55, z + .5), point);
+      await reopened.keyboard.down('w');
+      try {
+        await reopened.waitForFunction(([x, y, z]) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
+        }, point, { timeout: 20000 });
+      } finally { await reopened.keyboard.up('w'); }
+      const [x, y, z] = point;
+      const marker = { id, kind: 'institution', x: x + .5, y, z: z + .5, label };
+      assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
+      await showCivicLandmark(reopened, id, label);
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      assert.deepEqual(await readCivicLandmark(reopened, id), [marker]);
       jewelerAccess = { ...jewelerExtension, id: townJewelerEvidence.id, buildings: townJewelerEvidence.buildings,
-        southEntrances: entrances.map(({ at }) => at) };
+        southEntrances: entrances.map(({ at }) => at), landmark: { marker, discoveredAtOrdersGallery: true, coldExact: true } };
     }
     if (counterWitness) {
       const point = counterWitness.access.point;

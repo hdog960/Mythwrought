@@ -25,6 +25,13 @@ const willowcue = Object.freeze({
   label: 'Willowcue Lantern Playhouse',
   point: Object.freeze([-1919, 13, -1145]),
 });
+const willowsetting = Object.freeze({
+  extension: 'town-commerce-hall',
+  digest: '150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506',
+  id: 'willowsetting-jeweler',
+  label: 'Willowsetting Cross Hall Jeweler',
+  point: Object.freeze([3400, 12, 533]),
+});
 
 export function civFixtureStorage(raw, indexedDB) {
   const rawStorage = prefixedStorage(raw, namespace);
@@ -105,10 +112,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
       let connectRedwash = null, connectRedwashCommerce = null;
+      let observedInstitution = null;
       const citizens = [];
       if (slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) {
+        const town = { seed: slot, generator, site: 'civ:surface-v1:180:4:0' };
+        const jewelerEvidence = villagePlacementReceiptReference(town, willowsetting.digest, 'extension', willowsetting.extension);
         const { townStreetReceipt, openTownStreetGuard } = await import('./town-street-guard.mjs');
-        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, townStreetReceipt);
+        const [receipt, jewelerReceipt] = await Promise.all(
+          [townStreetReceipt, jewelerEvidence].map(reference => readCommittedReceipt(databaseFactory, slot, generator, reference)));
+        if (jewelerReceipt?.ok && jewelerReceipt.replayed && saves.isCurrent()) observedInstitution = willowsetting;
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           const guard = await openTownStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);
@@ -136,7 +148,6 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         }
       }
       let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
-      let readWillowcueVisit = null;
       const city = privateTemperateCityPlacementFor(slot, generator);
       if (city) {
         const { hillwood, street, temple } = city;
@@ -180,16 +191,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         if (generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) {
           const evidence = villagePlacementReceiptReference(city.scope, willowcue.digest, 'extension', willowcue.extension);
           const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
-          if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
-            readWillowcueVisit = (getWorld, readPlayer) => {
-              const pose = readPlayer(), [x, , z] = willowcue.point;
-              if (pose?.onGround !== true || Math.floor(pose.x) !== x || Math.floor(pose.z) !== z) return null;
-              const world = getWorld();
-              if (world.seed !== slot || world.base?.generationProfile?.generator !== generator) return null;
-              return observeGroundedService({ getWorld, readPlayer, isCurrent: saves.isCurrent, point: willowcue.point,
-                floor: BLOCK.WOOD, source: { id: willowcue.id, label: willowcue.label } })?.read() ?? null;
-            };
-          }
+          if (receipt?.ok && receipt.replayed && saves.isCurrent()) observedInstitution = willowcue;
         }
       }
       const connectStarter = canonical.starterBirths?.length ? async (world, canAttack, observeCraft) => {
@@ -221,9 +223,17 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         } });
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
+      const readInstitutionVisit = observedInstitution && ((getWorld, readPlayer) => {
+        const { id, label, point } = observedInstitution, [x, , z] = point, pose = readPlayer();
+        if (pose?.onGround !== true || Math.floor(pose.x) !== x || Math.floor(pose.z) !== z) return null;
+        const world = getWorld();
+        if (world.seed !== slot || world.base?.generationProfile?.generator !== generator) return null;
+        return observeGroundedService({ getWorld, readPlayer, isCurrent: saves.isCurrent, point,
+          floor: BLOCK.WOOD, source: { id, label } })?.read() ?? null;
+      });
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
-        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readWillowcueVisit });
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, readInstitutionVisit });
     });
   }
 
@@ -248,7 +258,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirQuest: canonical.connectWillowchoirQuest,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
-      readWillowcueVisit: canonical.readWillowcueVisit,
+      readInstitutionVisit: canonical.readInstitutionVisit,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });
