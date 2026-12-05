@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0a2c8b903a73249c653fab2fe19be18cef674b7b",
+  "head": "573df1069f90225aa3f39cc3253da6a2b2dcee5a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 normal preview access to the original Aetherwilds expedition",
+  "phase": "Alpha 1.0 CIV first dedicated commercial building in the signed temperate town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The private v257 Alpha preview creates seed 19 through the existing New World menu after seeds 180 and -743. Installed Chromium created it offline as v45, claimed and cold-reopened the original Aetherheart, refused reuse of all occupied preview seeds, and preserved the preceding gallery edit and the historical v1 save. No gateway rarity, terrain generator or public creation rule changed. The bounded seed 180 alternate cave scan yielded zero suitable gateway poses.",
-  "blocker": "The public iPhone shortcut remains on the current production release. The Builder catalog has no production admission and the v43 town stages are still provisional.",
-  "remaining": "Continue the authentic native CIV placement and other production admissions. Play the full original seed 19 Aetherwilds route through ordinary Alpha controls. Complete physical iPhone and the creator's production acceptance.",
-  "next": "Grow the existing six-building v43 town as a single native placement tranche using exact Builder contracts, existing linked roads, strict UNI receipt recovery and the original save and renderer limits.",
+  "done": "Willowsetting Cross Hall Jeweler is the seventh source-exact provisional building in the signed v43 town. The pinned Builder source at [3379,10,505] uses 1,754 foundation cells and keeps its 702 authored walk positions and two doors. The 122- and 125-position connections walk both ways and all seven predecessor routes still work. Original save and renderer limits hold. Chromium replayed the exact 1,833,271-byte closed fixture, waited for canonical placement receipt 7, walked both original entrances, and preserved receipts 1–6 and the ordinary same-seed slot.",
+  "blocker": "The original catalog withholds production admission. Large residential candidates in the surveyed areas exceeded their original terrain limits or lacked a dry, protected footprint. The jeweler has provisionally qualified physical placement and has no live stock authority.",
+  "remaining": "The town needs additional original buildings toward 12–16, services, ordinary world admission and the later CIV acceptance gates. Production release and physical iPhone acceptance remain open.",
+  "next": "Qualify the fresh v45 seed 19 expedition from stock New World through the native five-block recipe, paired rods, arrival and cold return. Continue town growth using placement sources and roads within the original caps.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "v257 installed Chromium --alpha-preview-creation with all original preview worlds, seed 19 and reservation refusal",
-    "16 focused app update and atomic offline cache tests",
-    "759 source-verified staged assets and 757 installed public cache assets",
-    "git diff --check"
+    "node tools/civilization/audit-temperate-town-jeweler.mjs with three exact predecessor bundles",
+    "Chromium --temperate-town --village-extension --village-followup --town-jeweler",
+    "syntax and git diff --check"
   ],
   "files": [
-    "src/main.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v257-original-aetherwilds-preview-browser.json"
+    "tools/civilization/audit-temperate-town-jeweler.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-jeweler-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-jeweler-browser.json"
   ],
   "recovery": [
-    "Game release 20261204-native-aetherwilds-preview-rc1 on dev only",
-    "Exact public production main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+    "Builder pin adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Exact placement stage 150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506",
+    "v257 private shell remains 20261204-native-aetherwilds-preview-rc1"
   ]
 }
