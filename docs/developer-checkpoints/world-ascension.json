@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9c74b76bd4c235743fed698b8bf0dc8f85c0c73b",
+  "head": "4695d7746e5a7e32f93a415503e76d7e3651db54",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV streamed geometry loading through the original catalog",
+  "phase": "CIV original catalog admission scope and normal planner path",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The bounded source loader now accepts an HTTP directory and verifies the original digest after bounded stream transfer. The original desktop catalog verified all 21 exported source versions via loopback, coalesced duplicate requests, kept its two-load bound, refused truncated and unavailable files and canceled a stream upon receiving the first oversized chunk. Linux WebKit 26.5 verified the largest original in one request, with 1572927 bytes and 10213 authored placements.",
-  "blocker": "The original catalog requires structural, functional, visual, placement and original approval receipts. The tested browser transport preserves payload identity but does not authorize admission.",
-  "remaining": "Prepare the exact original production admission inputs and connect qualified sources to the existing guarded normal-world planner. Physical iPhone and the remaining Alpha gates remain open.",
-  "next": "Assemble a reviewable exact-version cohort from native placement, source visuals and bounded source evidence under the existing catalog contract. Verify approved-scope handling using the original owner interfaces and leave the genuine approval gate explicit.",
+  "done": "Prepared 21 technically evidenced exact original candidates with structural, functional, visual and placement references. The unmodified Builder catalog rejected admission without the original approval receipt. A read-only, in-memory test scope used the true catalog and planner to reproduce all 21 exact poses and 20 bidirectional links, with no read during planning and exactly one geometry read when requested. Fixed lazy fixture metadata overwriting the pinned source index.",
+  "blocker": "The inherited catalog still requires genuine source approval before production admission. The test fixture exercised the original interface only in memory.",
+  "remaining": "Exercise the original catalog and native placement lease together in an isolated store, then continue ordinary-world deployment preparation once production approvals are available. Remaining Alpha gates and actual iPhone qualification are open.",
+  "next": "Use the proven original catalog with the leased native writer in a disposable store. Verify source eligibility revocation, exact bytes, and the existing placement witness without touching the original save.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Real localhost streamed loader for all 21 versioned payloads with source read bounds",
-    "One largest-payload Linux WebKit test against the exact original",
+    "One exact 21-version original catalog rehearsal and bounded read check, plus original rejection of missing approval",
+    "Pinned source index preserved after lazy fixture metadata was loaded",
     "Syntax and git diff --check"
   ],
   "files": [
-    "src/civilization/bounded-building-source.mjs",
-    "tools/civilization/audit-bounded-builder-http.mjs",
+    "tools/civilization/audit-city-catalog-path.mjs",
+    "tools/civilization/pinned-builder-sources.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-bounded-http.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-city-catalog-path.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Regenerate the continued city bounded directory using the checkpoint 561 command, then pass it and the pinned Builder checkout to audit-bounded-builder-http.mjs."
+    "Run audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY from the checkpoint 561 emitted geometry directory."
   ]
 }
