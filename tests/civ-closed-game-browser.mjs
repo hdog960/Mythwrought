@@ -27,6 +27,9 @@ const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
+const cityTheaterArg = process.argv.find(arg => arg.startsWith('--city-theater='));
+const cityTheater = Boolean(cityTheaterArg);
+assert.ok(!cityTheater || alphaCity && cityServiceArg, 'The original Theater requires the signed v43 Willowchoir stage');
 const cityGuardResponse = process.argv.includes('--city-guard-response');
 const cityGuard = process.argv.includes('--city-guard') || cityGuardResponse;
 assert.ok(!cityGuardResponse || cityRoad, 'Guard response requires the authenticated city street');
@@ -173,12 +176,15 @@ if (cityService) {
 const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
 const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
 assert.ok(!followupArg || (secondTown?.secondService && townResidence), 'A follow-up uses the staged second-town residence');
-const followupFixture = followupArg ? JSON.parse(await readFile(followupArg.slice('--village-followup='.length), 'utf8')) : null;
+const followupPath = cityTheaterArg?.slice('--city-theater='.length) ?? followupArg?.slice('--village-followup='.length);
+const followupFixture = followupPath !== undefined ? JSON.parse(await readFile(followupPath, 'utf8')) : null;
+const cityTheaterEvidence = cityTheater ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+  'civ-v43-city-theater-native.json'), 'utf8')).service : null;
 if (followupFixture) {
-  const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
-    'civ-v39-second-town-additional-residence-native.json'), 'utf8'));
-  assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), evidence.residence.stage.sha256);
-  assert.equal(JSON.parse(followupFixture.record).version, evidence.residence.stage.format);
+  const stage = cityTheaterEvidence?.replay.stage ?? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+    'civ-v39-second-town-additional-residence-native.json'), 'utf8')).residence.stage;
+  assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), stage.sha256);
+  assert.equal(JSON.parse(followupFixture.record).version, stage.format);
 }
 if (cityResidence) {
   const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
@@ -249,7 +255,7 @@ try {
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
-    extensionFixture, followupFixture, townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset }) => {
+    extensionFixture, followupFixture, townResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -514,7 +520,7 @@ try {
           placement: civFixtureReceiptRequest(site, reference), requests: [civFixtureReceiptRequest(site, reference)],
         };
         const prior = followup ? window.extension : null;
-        const predecessor = afterStreet ? window.road.request : cityResidence ? placement : prior?.request ?? service;
+        const predecessor = afterStreet ? window.road.request : prior?.request ?? (cityResidence ? placement : service);
         const history = afterStreet ? [...window.road.history, predecessor] : prior ? [...prior.history, predecessor] :
           adopted ? [...requests, window.latestRosterAdoption] : requests;
         const recovered = () => inspectVillagePlacementStage(worldStorage, record, identity).state === 'staged';
@@ -525,10 +531,10 @@ try {
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
-        const expected = afterStreet ? 'city-service' : cityResidence ? 'city-hillwood' : followup ? 'town-residence-followup' :
-          townResidence ? 'town-residence' : 'first-six';
+        const expected = afterStreet ? 'city-service' : followup ? (cityTheater ? 'city-theater' : 'town-residence-followup') :
+          cityResidence ? 'city-hillwood' : townResidence ? 'town-residence' : 'first-six';
         const predecessorRecovered = afterStreet ? window.fixture.roadRecovered() :
-          cityResidence ? window.fixture.state().physicalRecovered : prior ? prior.recovered() : window.fixture.serviceRecovered();
+          prior ? prior.recovered() : cityResidence ? window.fixture.state().physicalRecovered : window.fixture.serviceRecovered();
         if (extension !== expected || builds.length !== (cityResidence || townResidence ? 1 : 3) || !predecessorRecovered)
           throw Error('Extension does not match the qualified predecessor save');
         const previous = await openOwner(() => null);
@@ -807,7 +813,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    townResidence, cityResidence, cityRoad, cityService, copiedRoster,
+    townResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
@@ -880,7 +886,7 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
   }
-  const extensionResult = additionalExtension ?? firstExtension;
+  const extensionResult = cityTheater ? firstExtension : additionalExtension ?? firstExtension;
   const adoption = canonical ? await setup.evaluate(({ natural, starterCohort, fiberLure, rodRoute }) =>
     window.fixture.adoptRoster(natural, starterCohort, fiberLure, rodRoute),
   { natural, starterCohort, fiberLure, rodRoute: reedRod ? rodRoute : null }) : null;
@@ -1953,12 +1959,13 @@ try {
     const at = villageEvidence.door, cross = Math.floor(x) === at[0] ? 0 : 2;
     await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
     let residence, scholar;
+    const expectedCityReceipts = cityTheater ? [1, 2, 3, 4, 5] : firstCityService ? [1, 2, 3, 4] : [1, 2];
     if (cityResidence) {
       const { access: { from: [x, feet, z] }, doors: [at], digest } = extensionResult;
       const cross = Math.floor(x) === at[0] ? 0 : 2;
       await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
       const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
-      assert.deepEqual(receipts, firstCityService ? [1, 2, 3, 4] : [1, 2]);
+      assert.deepEqual(receipts, expectedCityReceipts);
       assert.equal(await setup.evaluate(useRoad => useRoad ? window.fixture.roadRecovered() :
         window.fixture.extensionRecovered(), cityRoad && !firstCityService), true);
       residence = { digest, door: at, receipts: receipts.slice(0, 2), predecessorReceiptExact: true };
@@ -1997,7 +2004,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery, allegiance, devotion, attendant, guard, civicQuest, institutionMap;
+    let temple, theater, discovery, allegiance, devotion, attendant, guard, civicQuest, institutionMap;
     if (cityGuard) {
       const home = [-1961, 9, -1094], west = [-1969.5, 8.93, -1093.5];
       await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), home);
@@ -2047,16 +2054,24 @@ try {
         guard.response = { hostile, alert, residentPassive, rejoinedPatrol, heldOriginalPost: true, ignoredPassive: true };
       }
     }
-    if (firstCityService) {
-      const entrances = cityService.builds[0].candidate.plan.entrances;
-      const exterior = cityServiceEvidence.replay.buildings[0].exterior;
+    async function enterCityService(fixture, evidence) {
+      const entrances = fixture.builds[0].candidate.plan.entrances;
+      const exterior = evidence.replay.buildings[0].exterior;
       for (const [i, { at, facing }] of entrances.entries()) {
         const [x, feet, z] = exterior[i].from;
         const cross = facing === 'east' || facing === 'west' ? 2 : 0;
         await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
       }
-      temple = { id: cityServiceEvidence.id, digest: firstCityService.digest, doors: entrances.map(({ at }) => at),
-        receipts: [1, 2, 3, 4], exactEarlierReceipts: true };
+      return entrances.map(({ at }) => at);
+    }
+    if (firstCityService) {
+      temple = { id: cityServiceEvidence.id, digest: firstCityService.digest,
+        doors: await enterCityService(cityService, cityServiceEvidence), receipts: [1, 2, 3, 4], exactEarlierReceipts: true };
+    }
+    if (cityTheater) {
+      theater = { id: cityTheaterEvidence.id, digest: additionalExtension.digest,
+        doors: await enterCityService(followupFixture, cityTheaterEvidence), receipts: expectedCityReceipts,
+        coldNativeAccess: true, exactEarlierReceipts: true };
     }
     const point = [-1957, 10, -1162], altarApproach = [-1957, 10, -1158];
     async function walkToAltar(page) {
@@ -2173,7 +2188,7 @@ try {
       assert.equal(await ask(reopened).isVisible(), false);
       assert.equal(await report(reopened).isVisible(), false);
       assert.deepEqual(await readCivicLandmark(reopened, studyLandmark), [studyMarker]);
-      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), expectedCityReceipts);
       civicQuest = { offer, visit, reported, shrineReceipt, receipts: complete.receipts,
         studyMarker, activeTrackKeptAltarHidden: true, returnTrackOpenedStudy: true, exactColdStudyMarker: true,
         awayRefused: true, exactColdQuest: true, originalPlacementReceipts: true };
@@ -2206,7 +2221,7 @@ try {
       await showCivicLandmark(reopened, 'willowchoir', 'Willowchoir');
       assert.deepEqual(await findWillowchoir(reopened), [marker]);
       assert.deepEqual(await readTemples(reopened), savedDiscovery);
-      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), expectedCityReceipts);
       institutionMap = { marker, inscriptionRevision: savedDiscovery.revision, abortedInscriptionDidNotReveal: true,
         exactColdLandmark: true, originalCityReceiptsPreserved: true };
     } else if (templeDiscovery) {
@@ -2389,7 +2404,7 @@ try {
         allegiance = { deniedRevision: denied.view.revision, joinedRevision: joined.view.revision, leftRevision: left.view.revision,
           actionAbortCleared: true, exactColdJoin: true, touchJoinAndLeave: true, discoveryReceiptRetained: true };
       }
-      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), expectedCityReceipts);
       discovery = { point, covenant: outcome.covenant, provisionalFixtureMapping: true, revision: claimed.revision,
         awayRefused: true, abortPreservedState: true, canonicalDiscovery: true, exactColdReceipt: true,
         repeatReplayed: true, revertedEditRevokedVisit: true, devotion: record.devotion,
@@ -2411,7 +2426,7 @@ try {
       assert.equal(restored.intent, 'study');
       assert.deepEqual(restored.actor.position, scholar.menuSave.actor.position);
       scholar.cold = restored;
-      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), expectedCityReceipts);
     }
     assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
@@ -2423,6 +2438,7 @@ try {
       ...(scholar ? { scholar } : {}),
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
+      ...(theater ? { theater } : {}),
       ...(attendant ? { attendant } : {}),
       ...(guard ? { guard } : {}),
       ...(discovery ? { discovery } : {}),
