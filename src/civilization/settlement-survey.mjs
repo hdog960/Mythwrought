@@ -43,21 +43,46 @@ export function surveySettlement(options) {
 
 /** Suspend planning between groups of plot attempts and before native route checks. */
 export async function surveySettlementBatched(options, {
-  yieldToHost = () => new Promise(resolve => setTimeout(resolve, 0)), posesPerBatch = 8,
+  yieldToHost, posesPerBatch = 8,
 } = {}) {
-  if (typeof yieldToHost !== 'function' || !Number.isSafeInteger(posesPerBatch) || posesPerBatch < 1 || posesPerBatch > 32)
+  if (yieldToHost !== undefined && typeof yieldToHost !== 'function' ||
+      !Number.isSafeInteger(posesPerBatch) || posesPerBatch < 1 || posesPerBatch > 32)
     throw TypeError('Invalid settlement survey scheduling options');
+  const host = yieldToHost === undefined ? openSettlementHostYield() : null;
+  const yieldNow = yieldToHost ?? host.schedule;
   const survey = scanSettlement(options);
   let poses = 0;
-  let step = survey.next();
-  while (!step.done) {
-    if (step.value || ++poses === posesPerBatch) {
-      await yieldToHost(step.value ?? 'plot');
-      poses = 0;
+  try {
+    let step = survey.next();
+    while (!step.done) {
+      if (step.value || ++poses === posesPerBatch) {
+        await yieldNow(step.value ?? 'plot');
+        poses = 0;
+      }
+      step = survey.next();
     }
-    step = survey.next();
+    return step.value;
+  } finally {
+    survey.return();
+    host?.close?.();
   }
-  return step.value;
+}
+
+function openSettlementHostYield() {
+  const scheduler = globalThis.scheduler;
+  if (typeof scheduler?.yield === 'function') return { schedule: () => scheduler.yield() };
+  if (typeof globalThis.MessageChannel !== 'function')
+    return { schedule: () => new Promise(resolve => setTimeout(resolve, 0)) };
+  // Safari can give rendering and input a task boundary without the
+  // nested timer delay that accumulates over a full district survey.
+  const { port1, port2 } = new MessageChannel();
+  return {
+    schedule: () => new Promise(resolve => {
+      port1.onmessage = () => resolve();
+      port2.postMessage(null);
+    }),
+    close() { port1.close(); port2.close(); },
+  };
 }
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,

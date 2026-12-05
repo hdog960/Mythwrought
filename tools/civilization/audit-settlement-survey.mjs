@@ -18,13 +18,16 @@ const leased = flags.includes('--leased-write');
 const paved = flags.includes('--paved-road');
 const natural = flags.includes('--natural-layout');
 const batched = flags.includes('--batched-search');
+const schedulerFlag = flags.find(flag => flag.startsWith('--host-scheduler='));
+const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
 const oasisSource = flags.includes('--oasis-source');
 const townSource = flags.includes('--town-source');
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!retainNaturalApproaches || paved) &&
   (!(oasisSource || townSource) || natural) && !(oasisSource && townSource) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag ||
+  (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage. Use --oasis-source or --town-source with --natural-layout for the original desert sources');
@@ -100,12 +103,19 @@ const plotOptions = entry => {
 const surveyOptions = { ...options, catalog: fixtureCatalog, ...(natural ? {} : { plotOptions }) };
 let yields = 0;
 let routeSearchYields = 0, routeWalkYields = 0;
-const result = batched ? await surveySettlementBatched(surveyOptions, { async yieldToHost(phase) {
+const timer = () => new Promise(resolve => setTimeout(resolve, 0));
+const immediate = () => new Promise(resolve => setImmediate(resolve));
+const reschedule = scheduler === 'timer' ? timer : immediate;
+const customHost = { async yieldToHost(phase) {
   yields++;
   if (phase === 'route-search') routeSearchYields++;
   if (phase === 'route-walk') routeWalkYields++;
-  await new Promise(resolve => setImmediate(resolve));
-} }) : surveySettlement(surveyOptions);
+  await reschedule();
+} };
+const started = performance.now();
+const result = batched ? await surveySettlementBatched(surveyOptions, scheduler === 'default' ? undefined : customHost) :
+  surveySettlement(surveyOptions);
+const elapsedMs = Math.round(performance.now() - started);
 assert.equal(result.ok, true, JSON.stringify(result));
 assert.equal(result.site.id, scope.site);
 assert.equal(result.plots.length, townSource ? 12 : 6);
@@ -169,7 +179,7 @@ function editAndRestore() {
   assert.ok(world.set(...marker, BLOCK.AIR));
 }
 if (batched) {
-  assert.ok(yields > result.links.length);
+  if (scheduler !== 'default') assert.ok(yields > result.links.length);
   const revoked = await surveySettlementBatched(surveyOptions, { posesPerBatch: 1, async yieldToHost() {
     await new Promise(resolve => setImmediate(resolve));
     editAndRestore();
@@ -186,7 +196,9 @@ if (leased) {
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
-  ...(batched ? { batchedSearch: { hostYields: yields, routeSearchYields, routeWalkYields, sourceEditDuringYieldRefused: true } } : {}),
+  ...(batched ? { batchedSearch: { ...(scheduler ? { scheduler, elapsedMs } : {}),
+    ...(scheduler === 'default' ? {} : { hostYields: yields, routeSearchYields, routeWalkYields }),
+    sourceEditDuringYieldRefused: true } } : {}),
   plotted: result.plots.map(({ candidate }) => ({ id: candidate.plan.canonicalId,
     version: candidate.plan.sourceVersion, origin: candidate.plan.origin, turns: candidate.plan.turns })),
   linkLengths: result.links.map(link => link.length), originalSnapshotPreserved: true,
