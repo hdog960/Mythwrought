@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "40fa43768e41bdeca938e3a08a371ab305c442a0",
+  "head": "54d0abc1b328d19579463f891c4bd4a6ab0c7750",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Three distinct original workshop creatures in native combat",
+  "phase": "Original Rune Wraith hover and Cursed Scholar archive encounter",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Admitted the original Ironbound Construct, Crystal Corruptor and Bone Construct in the signed r0.5 workshop using the original body, model and compiled sockets for each. Their Piston Strike, Crystal Fan and Bone Slam use original source geometry, native windup and one shared warning mesh. Installed Chromium saw all three distinct creatures and a real five-point Crystal Fan hit, with exact cold dungeon and legacy world bytes.",
-  "blocker": "These mappings are provisional Alpha balance derived from the existing Troll and Skeleton. Grounded evidence covers the signed seed-180 workshop. Production and physical iPhone acceptance remain open.",
-  "remaining": "Complete additional original grounded and hovering creatures, the remaining deceptions and rewards, and natural mount and acceptance work. The wider World Ascension, UNI, Veilreach and CIV acceptance and Home Screen qualification remain open.",
-  "next": "Integrate the original Cursed Scholar and hovering Rune Wraith cohort in r0.4. Use the exact original orbit and bolt geometry, authored hover sockets and existing native flight collision. Verify a real hovering body without creating a second movement system.",
+  "done": "Admitted the original r0.4 Rune Wraith and both Cursed Scholars through their distinct original sockets and models. The Wraith uses the existing native volumetric steering and swept MobEngine flight at its authored hover altitude. Cursed Scholar Rune Bolt and the Wraith's elevated Arcane Orbit use their original source geometry and current solid cover. The installed game showed live horizontal flight over air and exact offline recovery.",
+  "blocker": "The appended creature profiles use signed provisional Skeleton and Wraith balance. Native behavior is verified for the r0.4 seed-180 archive. Physical iPhone acceptance and production remain open.",
+  "remaining": "Expand verified terrain mounting beyond seed 180, complete the rest of original encounter and reward integration, and advance all open World Ascension, UNI, Veilreach and CIV acceptance and Home Screen qualification.",
+  "next": "Survey a second genuine Living Underworld connection for original dungeon fd:v1:-743:-1:-1. Reuse the already-qualified native seed -743 stairs, review an exact reservation with no overwritten native content, and walk the real connection before extending any mount.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --forgotten-depths-workshop confirmed all three exact species, a 360-vertex warning, health 100 to 95, no durable transient-room edits, 738 public cache hashes and zero WebGL errors.",
-    "One focused native hazard test verified the three original hit shapes, solid cover, resident targets and authorized encounter actors. Twenty other combat and cache checks passed. Foundry strict deep scanned 37 dungeon modules with zero findings."
+    "Installed Chromium --forgotten-depths-hover saw the exact three archive members, actual Rune Wraith flight 0.45 blocks along Y -120 without support, 120 world-space warning vertices, exact offline receipts, 738 public cache hashes and zero WebGL errors.",
+    "Twenty-two focused creature, combat and cache checks verified Rune Bolt and elevated Arcane Orbit, floor safety and physical cover."
   ],
   "files": [
-    "src/forgotten-depths/ground-creature-combat.mjs",
+    "src/forgotten-depths/dungeon-creature-combat.mjs",
     "src/age-of-integration/forgotten-depths-live-encounter.mjs",
-    "src/mobs/live-game.mjs",
-    "tests/forgotten-depths-ground-combat.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-workshop-browser.json"
+    "src/mobs/behavior.mjs",
+    "tests/forgotten-depths-creature-combat.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-hover-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-workshop-roster-rc1, stage 20261204-v222. Original FD10 creatureHazard and compileEncounters remain byte-preserved.",
-    "The exact original r0.4 member order is Cursed Scholar, Rune Wraith, Cursed Scholar. The first authored Rune Wraith origin is [475.5,-120,70.5], one above the supported room floor."
+    "Candidate 20261204-fd-v41-rune-wraith-rc1, stage 20261204-v223. Original FD10 logic and role geometry remain byte-preserved.",
+    "For the next survey use generator mythwrought-world-ascension-v41, exact seed -743 lowest stair region [-1,1], native middle shape 8, deep shape 8 and lowest shape 0. Original dungeon socket [-2319,-67,-1606] presently has no native approach. The retained lowest route is already qualified with 497 stations."
   ]
 }
