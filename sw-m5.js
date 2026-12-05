@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-civ-hillwood-scholar-rc1';
-const ASSET_RELEASE='20261204-civ-hillwood-scholar-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-civ-redwash-touch-commerce-rc1';
+const ASSET_RELEASE='20261204-civ-redwash-touch-commerce-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -172,6 +172,8 @@ const SOURCE_ASSETS=[
   "./src/age-of-discovery/adventure-commit-guard.mjs",
   "./src/age-of-discovery/atomic-trade-cancellation.mjs",
   "./src/age-of-discovery/commerce-quote.mjs",
+  "./src/age-of-discovery/commerce-interface.mjs",
+  "./src/age-of-discovery/adventure-journal.css",
   "./src/age-of-discovery/commerce-settlement.mjs",
   "./src/age-of-discovery/economic-transfer.mjs",
   "./src/age-of-discovery/pending-trade-plan.mjs",
@@ -212,6 +214,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-harvest/fishing-owner-observer.mjs",
   "./src/civilization/redwash-counter.mjs",
   "./src/civilization/redwash-citizen.mjs",
+  "./src/civilization/private-redwash-commerce-view.mjs",
   "./src/civilization/willowchoir-citizen.mjs",
   "./src/civilization/workplace-citizen.mjs",
   "./src/civilization/grounded-service-visit.mjs",

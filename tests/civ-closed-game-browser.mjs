@@ -47,7 +47,8 @@ const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-villag
 assert.ok([oasisVillage, temperateTown, secondTown, v39Village, serviceArg].filter(Boolean).length <= 1, 'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Village;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
-const redwashCommerce = process.argv.includes('--redwash-commerce');
+const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui');
+const redwashCommerce = process.argv.includes('--redwash-commerce') || redwashCommerceUi;
 const redwashCitizen = process.argv.includes('--redwash-citizen');
 assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage), 'The Redwash citizen uses the original settlement and trade fixture');
 const redwashWorkday = process.argv.includes('--redwash-workday');
@@ -221,6 +222,7 @@ const server = createServer(async (request, response) => {
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
 const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '') +
+  (redwashCommerceUi ? '&redwash-commerce-ui-fixture=1' : '') +
   (productionFunding ? '&production-funding-fixture=1' : '') + (templeDiscovery ? '&temple-discovery-fixture=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
@@ -229,7 +231,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
-    viewport: redwashCitizen || templeCitizen || hillwoodScholar ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
+    viewport: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
@@ -792,7 +794,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset: redwashCitizen || templeCitizen || hillwoodScholar });
+    townResidence, cityResidence, cityRoad, cityService, copiedRoster, economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -1037,7 +1039,81 @@ try {
           citizen.menuSave = paused;
         }
       }
-      if (redwashCommerce) {
+      if (redwashCommerceUi) {
+        const itemId = 'artifice:material:dry-twig';
+        const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,
+          currencyRef: 'fixture:currency', catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:valuation:1',
+          stockPolicyRevision: 'fixture:stock:1', stockCapacity: 10, stock: 8, playerFunds: 1000, merchantFunds: 1000,
+          items: 2, baseUnits: 100, regionBps: 10000, rarityBps: 10000, conditionBps: 10000 };
+        const entry = page => page.getByRole('button', { name: 'Trade at Redwash' });
+        const panel = page => page.getByRole('region', { name: 'Commerce' });
+        const status = page => panel(page).locator('p[aria-live="polite"]');
+        async function feedback(page, text) {
+          await status(page).filter({ hasText: text }).waitFor({ timeout: 20000 });
+        }
+        async function review(page, side, units) {
+          const row = panel(page).locator('article').filter({ hasText: side + ' 2 Dry Twigs' });
+          await row.getByRole('button', { name: 'Review offer' }).tap();
+          await feedback(page, units + ' fixture units — confirm to trade.');
+        }
+        async function read(page) {
+          return page.evaluate(async terms => {
+            const owner = await window.__mythwroughtTest.openRedwashCommerce(terms);
+            try {
+              const saved = await owner.read();
+              if (!saved.ok) throw Error('Trade state unavailable');
+              const log = await owner.receipts();
+              if (!log.ok) throw Error('Trade history unavailable');
+              return { revision: saved.revision, state: JSON.parse(saved.state),
+                actions: log.receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => row.revision) };
+            } finally { owner.close(); }
+          }, terms);
+        }
+        await entry(reopened).tap();
+        await review(reopened, 'Buy', 240);
+        await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+        await feedback(reopened, 'Trade confirmed.');
+        const bought = await read(reopened);
+        assert.equal(bought.revision, 3);
+        assert.equal(bought.state.economy.wallet, 760);
+        assert.equal(bought.state.inventory.stock[itemId], 4);
+        await review(reopened, 'Sell', 160);
+        await armInterruptedWrite(reopened, 'civ:commerce:action');
+        await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+        await feedback(reopened, 'Unresolved trade. Recover before trading.');
+        const pending = await read(reopened);
+        assert.equal(pending.revision, 4);
+        assert.ok(pending.state.adventure.pendingTrade?.quoteId);
+        assert.deepEqual(pending.state.economy, bought.state.economy);
+        assert.deepEqual(pending.state.inventory, bought.state.inventory);
+        await reopened.close();
+        reopened = await openApp();
+        await expectHost(reopened, 'active');
+        assert.equal(await entry(reopened).isVisible(), false);
+        redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+        await entry(reopened).tap();
+        await feedback(reopened, 'Unresolved trade. Recover before trading.');
+        await panel(reopened).getByRole('button', { name: 'Recover trade' }).tap();
+        await feedback(reopened, 'Trade denied.');
+        const cleared = await read(reopened);
+        assert.equal(cleared.revision, 5);
+        assert.equal(cleared.state.adventure.pendingTrade, null);
+        assert.deepEqual(cleared.state.economy, bought.state.economy);
+        assert.deepEqual(cleared.state.inventory, bought.state.inventory);
+        await review(reopened, 'Sell', 160);
+        await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+        await feedback(reopened, 'Trade confirmed.');
+        const sold = await read(reopened);
+        assert.deepEqual(sold.actions, [2, 7]);
+        assert.equal(sold.revision, 8);
+        assert.deepEqual(sold.state.economy, { wallet: 920, funds: 1080, stock: 8, revision: 2 });
+        assert.equal(sold.state.inventory.stock[itemId], 2);
+        assert.equal(sold.state.adventure.pendingTrade, null);
+        await panel(reopened).getByRole('button', { name: 'Close' }).tap();
+        assert.equal(await panel(reopened).isVisible(), false);
+        commerce = { touchUi: true, fixtureTerms: true, itemId, actionReceipts: sold.actions, finalRevision: sold.revision,
+          coldPendingRecovery: true, cancelledWithoutDebits: true, economy: sold.state.economy, stock: sold.state.inventory.stock };
+      } else if (redwashCommerce) {
         const itemId = 'artifice:material:dry-twig';
         const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,
           currencyRef: 'fixture:currency', catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:valuation:1',

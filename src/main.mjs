@@ -1166,6 +1166,24 @@ function start(nonblockStage=null,developmentHost=null){
     if(access)redwashCounter=candidate;
     return access;
   }
+  let redwashCommerceView=null;
+  if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
+     new URLSearchParams(location.search).has('redwash-commerce-ui-fixture')){
+    void import('./civilization/private-redwash-commerce-view.mjs').then(({mountPrivateRedwashCommerce})=>{
+      redwashCommerceView=mountPrivateRedwashCommerce({
+        root:status.parentElement,readAccess:readRedwashAccess,
+        openOwner:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess),
+        pauseWorld(){
+          if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost)return false;
+          cancelAllPointers();help.hidden=false;help.classList.add('mw-inventory-paused');return true;
+        },
+        resumeWorld(){
+          cancelAllPointers();help.classList.remove('mw-inventory-paused');help.hidden=true;
+          canvas.focus({preventScroll:true});
+        }
+      });
+    });
+  }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
   function readWillowchoirVisit(){
@@ -2950,6 +2968,7 @@ function start(nonblockStage=null,developmentHost=null){
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
+    redwashCommerceView?.update(help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost);
     syncRelicRuntime();
     relicRuntime?.refresh(dt);
     if(nativeDimension){
@@ -5017,6 +5036,7 @@ function start(nonblockStage=null,developmentHost=null){
     }
   });
   window.addEventListener('pagehide',()=>{
+    redwashCommerceView?.close();
     veilreachDistance.invalidate(graphicsLost);
     if(usesMobWriterLease())disposeLiveMobSession();
     else mobSession?.save();

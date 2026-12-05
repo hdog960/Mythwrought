@@ -466,3 +466,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   min-height: 44px;
   padding-inline: 14px;
 }
+
+#redwashTrade[hidden]{display:none}
+#redwashTrade{min-height:44px}
+.redwash-commerce-dialog{max-width:min(32rem,calc(100vw - 1rem));padding:0;border:1px solid #c6a95c;border-radius:.4rem;background:#182b2e;color:#f4e6b9}
+.redwash-commerce-dialog::backdrop{background:rgba(10,18,21,.68)}
+.redwash-commerce-dialog>p,.redwash-commerce-dialog>button{margin:.75rem}
