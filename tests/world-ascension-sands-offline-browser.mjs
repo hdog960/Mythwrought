@@ -99,7 +99,8 @@ const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo')
 const skyRegionalSample = process.argv.includes('--aetherwilds-all-sky-routes');
 const aetherwildsSkyTravel = skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
 const aetherwildsSavannahLandmarks = process.argv.includes('--aetherwilds-savannah-landmarks');
-const aetherwildsCivicBuildings = process.argv.includes('--aetherwilds-civic-buildings');
+const aetherwildsLaterCivicBuildings = process.argv.includes('--aetherwilds-later-civic-buildings');
+const aetherwildsCivicBuildings = aetherwildsLaterCivicBuildings || process.argv.includes('--aetherwilds-civic-buildings');
 const wildlifeHabitatCases = [
   {
     flag: '--aetherwilds-batch-two-live', previous: 'aetherwilds-verdant-duo-browser.json', capacity: 22,
@@ -521,7 +522,9 @@ if (aetherwildsSavannahLandmarks) {
   crossingFixture.canonical = previous.canonical;
 }
 if (aetherwildsCivicBuildings) {
-  const previous = JSON.parse(await readPortable('aetherwilds-savannah-special-browser.json'));
+  const profile = aetherwildsLaterCivicBuildings ? 'aetherwilds-civic-buildings-browser.json' :
+    'aetherwilds-savannah-special-browser.json';
+  const previous = JSON.parse(await readPortable(profile));
   crossingFixture.canonical = previous.canonical;
 }
 if (wildlifeHabitatCase) {
@@ -1016,7 +1019,10 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       petal, shelter, thorn, damage, restored, canonical, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsSkyStructures || aetherwildsSavannahLandmarks || aetherwildsCivicBuildings) {
-    const sites = aetherwildsCivicBuildings ? [
+    const sites = aetherwildsLaterCivicBuildings ? [
+      { name: 'Wind forge court', start: [-1840, 30, -2135], z: -2128.8 },
+      { name: 'Titan memorial', start: [-2502, 27, -2715], z: -2701.8 },
+    ] : aetherwildsCivicBuildings ? [
       { name: 'Mycelial drill hall', start: [-1772, 39, -1557], z: -1544.8 },
       { name: 'Facet record house', start: [-1769, 33, -2493], z: -2483.8 },
     ] : aetherwildsSavannahLandmarks ? [
