@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b0643d8553f316bb0f65ab1c135c1a2f366a9644",
+  "head": "1e2fe6550a27ea83f7932d3a86e5bb5f0b5fffed",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV10 exact Redwash work-shift Save and cold recovery",
+  "phase": "Alpha 1.0 CIV9 and CIV10 staff the original v41 Willowchoir temple",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The stock Save button now records a grounded Redwash resident's current work shift, route progress and exact pose under the existing signed fixture lease. On cold reopen the shared creature engine checks the authentic assignment, saved route segment and current physical support before admitting the worker. The seed-42 browser restored the exact staff-side position and ignored a validly checksummed workday owned by the other settlement. The unchanged original registration, oasis water, settlement receipts and fixture trade recovery were exercised in the same run.",
-  "blocker": "Willowchoir's existing authenticated city extension exposes the public court and altar without a working resident. Native preflight on the exact seed-2026 v41 extension walked 12 route nodes each way under the shared UNI engine and kept both player visit cells clear.",
-  "remaining": "Bring the shared citizen lifecycle into the current v41 city and add other authorized roles and daily activity before broad Alpha population, provision funding, commerce rollout and physical device qualification.",
-  "next": "Use the registered citizen lifecycle and saved workday for a v41 Willowchoir attendant. Authorize it only from the original city-service receipt. Walk the verified route from [-1965.5,10,-1159.5] to [-1956.5,10,-1159.5], then preserve public court and altar visit access and the existing city receipt sequence in the closed game.",
+  "done": "The current v41 city fixture now recovers a Willowchoir attendant registration only from its original extension receipt. Redwash and Willowchoir share the same saved-workday and citizen owner implementation, and both use the normal UNI creature engine and renderer. The installed candidate browser observed the grounded attendant at its native altar-side duty tile with one awake actor and no graphics errors. It walked the public altar and court, recovered the same worker registration on a cold reopen, replayed the original Divinity discovery receipt and preserved earlier city saves and receipts.",
+  "blocker": "The existing closed-city citizen engine currently mounts one role. Exact native paved-road preflight identified a slight paving lip that the indoor worker's zero-step profile will not traverse. Qualify the patrol against the original movement engine and native paving under the existing cap.",
+  "remaining": "Extend the v41 city from one worker to a small simultaneous cohort and test the first native public-street patrol. Continue original Alpha population targets, service coverage, release qualification and physical iPhone evidence.",
+  "next": "Mount the first city guard alongside the v41 Willowchoir attendant in the same UNI engine. Bind patrol authority to the original signed road receipt. Use the 14-cell paved run near [-1957,9,-1094] through [-1970,9,-1094] only after confirming real movement crosses the shallow paving lip and terrain-owner seam in both directions. Keep existing worker and city receipt bytes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node original engine lifecycle, app update and atomic cache tests (22 passed).",
-    "tests/civ-closed-game-browser.mjs --oasis-village=OASIS_STAGE --village-extension=OASIS_EXTENSION --redwash-commerce --redwash-citizen --redwash-workday (stock Save, exact staffed pose on cold, foreign saved citizen denied, original trade and terrain).",
-    "Exact original Willowchoir seed-2026 v41 native stage, 177 fixed steps out and 178 back. Original court and altar cells reserved for player interactions."
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs (16 passed).",
+    "tests/civ-closed-game-browser.mjs --temperate-city --city-residence=CITY_RESIDENCE --city-road --city-service=CITY_TEMPLE --temple-citizen (real duty, native court route, public altar, no GL errors, registration and original discovery cold replay).",
+    "Exact prior native Willowchoir report verifies the route each way using original stage ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d."
   ],
   "files": [
+    "src/civilization/workplace-citizen.mjs",
     "src/civilization/redwash-citizen.mjs",
+    "src/civilization/willowchoir-citizen.mjs",
     "src/civilization/game-host-fixture.mjs",
-    "src/mobs/live-game.mjs",
-    "src/main.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/redwash-saved-workday-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/willowchoir-citizen-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/willowchoir-citizen-browser.json"
   ],
   "recovery": [
-    "Loopback release 20261204-civ-redwash-saved-workday-rc1, stage 20261204-v177, manifest e6e3b29085ae441ea5041b421a5c82faa95da974f1598a96916f34e4565c8472, 662 staged files.",
-    "Willowchoir original r2:temple:temperate:medium:03 version 16259cb8eaec4bde7cd79514cdc84834598558cb212c953bc23463051d9aad72. Exact signed City extension digest ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d. Existing city fixture from audit-temperate-city-service.mjs.",
-    "Public Home Screen deployment remains unchanged at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 holds the candidate. Physical iPhone evidence and creator release approval remain pending."
+    "Loopback release 20261204-civ-willowchoir-citizen-rc1, stage 20261204-v178, manifest 8bde6d9a46432b82693be3c614b7062cdbd7467cbd6d3e47af3ae2519ac44f12, 664 staged files.",
+    "Use the original seed-2026 temperate city durable fixture, Hillwood stage, city street stage and Willowchoir extension. The latest Browser output identifies its four preserved receipts and the actual public courtyard approach.",
+    "Public Home Screen deployment remains at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Draft PR #564 still holds the development candidate. Physical iPhone evidence and creator release approval remain pending."
   ]
 }
