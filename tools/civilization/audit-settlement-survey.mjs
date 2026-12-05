@@ -25,32 +25,34 @@ const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
 const oasisSource = flags.includes('--oasis-source');
 const townSource = flags.includes('--town-source');
 const snowSource = flags.includes('--snow-source');
+const woodlandSource = flags.includes('--woodland-source');
 const naturalSnow = snowSource && natural;
 const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
 const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!retainNaturalApproaches || paved) &&
-  (!(oasisSource || townSource) || natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
-  [oasisSource, townSource, snowSource].filter(Boolean).length <= 1 &&
+  (!(oasisSource || townSource) || natural) && (!woodlandSource || !natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
+  [oasisSource, townSource, snowSource, woodlandSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
-      '--retain-natural-approaches', '--snow-source'].includes(flag)),
+      '--retain-natural-approaches', '--snow-source', '--woodland-source'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage. Use --snow-source for the six original Snow sources, ' +
-    'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search');
+    'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
 if (oasisSource) sourceEvidence = 'civ-v45-oasis-six-native.json';
 if (townSource) sourceEvidence = 'civ-v45-seed19-desert-town-east-residence-native.json';
+if (woodlandSource) sourceEvidence = 'v318-woodland-pocket-services-native.json';
 if (snowSource) sourceEvidence = 'v315-snow-greenhouse-native.json';
 const classification = townSource ? 'town' : 'village';
 const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
     '../../docs/developer-checkpoints/evidence/2026-12-04/' + sourceEvidence, import.meta.url)),
   load('src/building-pool/unified/placement.mjs')]);
-const record = snowSource ? fixtureBundle.extension.record : fixtureBundle.record;
+const record = woodlandSource ? fixtureBundle.extensions.at(-1) : snowSource ? fixtureBundle.extension.record : fixtureBundle.record;
 assert.equal(createHash('sha256').update(record).digest('hex'), sourceProof.replay.stage.sha256);
 const scope = villagePlacementStageScope(record);
 const { stage } = openVillagePlacementStage(record, scope);
@@ -71,17 +73,18 @@ assert.equal(gate.preparePlacement, undefined);
 // disposable offers fixture. Catalog production approval remains separate.
 const known = new Map(stage.plots.map(plot => [plot.canonicalId, plot]));
 const offered = [], blueprints = new Map(), expectedTradePositions = new Map();
-const hearthContract = snowSource ? (await load('tools/building-pool/fixture-placement-contracts.mjs')).createHearthFixtureContract : null;
+const hearthContract = snowSource || woodlandSource ? (await load('tools/building-pool/fixture-placement-contracts.mjs')).createHearthFixtureContract : null;
 for (const plot of stage.plots) {
   const { entry, fixture, blueprint } = await inherited.inspectPlacementSource(plot.canonicalId, plot.sourceVersion);
   assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), plot.sourceVersion);
-  if (!snowSource) assert.equal(fixture.qualification, 'provisional');
-  const placement = snowSource ? hearthContract(blueprint, { sourceVersion: plot.sourceVersion, turns: plot.turns,
+  const compactWoodland = woodlandSource && entry.allocation === 'roadmap-1b';
+  if (!snowSource && !compactWoodland) assert.equal(fixture.qualification, 'provisional');
+  const placement = snowSource || compactWoodland ? hearthContract(blueprint, { sourceVersion: plot.sourceVersion, turns: plot.turns,
     maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4 }) :
     createPlacementContract(fixture.placement);
   offered.push({ ...entry, settlements: [classification], placement });
   blueprints.set(plot.canonicalId, blueprint);
-  if (!snowSource && entry.category !== 'house') {
+  if (!snowSource && (!woodlandSource || entry.canonicalId.startsWith('r2:')) && entry.category !== 'house') {
     const bytes = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), fixture.testedSite.evidenceSha256);
     const { replay } = JSON.parse(bytes).rows.find(row => row.canonicalId === plot.canonicalId);
@@ -111,7 +114,9 @@ const plotOptions = entry => {
   const [width, depth] = original.turns % 2 ? [d, w] : [w, d];
   return {
     centers: [[x + Math.floor(width / 2), y, z + Math.floor(depth / 2)]], radius: 2, stride: 2,
-    tradeApproach: !snowSource && entry.category !== 'house', supportApproach: snowSource || entry.canonicalId === sourceProof.canonicalId,
+    tradeApproach: woodlandSource ? entry.canonicalId.startsWith('r2:') : !snowSource && entry.category !== 'house',
+    supportApproach: woodlandSource ? entry.canonicalId.startsWith('r1:') || entry.category === 'theater' :
+      snowSource || entry.canonicalId === sourceProof.canonicalId,
     acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
   };
 };
@@ -135,6 +140,8 @@ if (stagePath || naturalSnow) {
     if (naturalSnow) snowSurvey = createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant);
   } else {
     buildDoorOverlay = blueprint => {
+      if (woodlandSource && !blueprint.placements.some(cell => cell.role === 'door'))
+        return { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
       if (blueprint.id !== 'r1:stable:desert:medium:001') return buildHearthsDoorSuccessor(blueprint);
       const overlay = regionalRepairs.buildOchreshadeFurnishingRepairOverlay();
       assert.deepEqual(overlay.original, blueprint);
@@ -192,6 +199,7 @@ if (stagePath) {
   if (natural) bundle.layout = 'natural-districts';
   if (oasisSource) bundle.layout = 'natural-oasis';
   if (townSource) bundle.layout = retainNaturalApproaches ? 'natural-town-paved' : 'natural-town';
+  if (woodlandSource) bundle.layout = 'woodland-village';
   if (snowSource) bundle.layout = naturalSnow ? 'natural-snow-village' : 'snow-village';
   await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;

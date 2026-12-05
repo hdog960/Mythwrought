@@ -132,8 +132,11 @@ if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v29
 if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 if (surveyedVillage?.layout === 'natural-town') surveyedEvidenceName = 'v298-natural-desert-town-native.json';
 if (surveyedVillage?.layout === 'natural-town-paved') surveyedEvidenceName = 'v299-paved-desert-town-native.json';
+const surveyedWoodland = surveyedVillage?.layout === 'woodland-village';
+if (surveyedWoodland) surveyedEvidenceName = 'v318-woodland-unified-native.json';
 const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
 const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
+const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland;
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
@@ -3130,6 +3133,7 @@ try {
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
     else if (surveyedSnowInnkeeper) entrances = entrances.filter(({ id }) => id === 'r1:tavern:snow:small:001');
+    else if (surveyedWoodland) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:enchanted-forest:small:001');
     else if (surveyedNaturalSnow && !snowVisuals) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
     else if (placementIdentities && !snowVisuals) entrances = entrances.slice(0, 1);
     let snowWorkday;
@@ -3143,7 +3147,7 @@ try {
     const snowCaptures = [];
     for (const { id, anchor, from } of entrances) {
       if (snowVisuals) snowCaptures.push(await captureSnowEntrance(reopened, recordedPlacements.find(plan => plan.canonicalId === id), anchor, from));
-      const openPortal = surveyedSnow && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
+      const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point, { openPortal });
     }
     let surveyedRoad;
@@ -3154,7 +3158,7 @@ try {
         stage.road.map(cell => cell.at)));
       assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
       surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length };
-      if (!placementIdentities || surveyedSnow && !snowWorkday) surveyedRoad.walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
+      if (!placementIdentities || verifySurveyedHearthSave && !snowWorkday) surveyedRoad.walk = await walkRoadStep(reopened, surveyedEvidence.materialized.paved.sample);
       const retainedApproaches = surveyedEvidence.materialized.paved.retainedApproaches;
       if (retainedApproaches?.length) {
         const witnessStorageBytes = await setup.evaluate(() => window.secondaryWitnessLength);
@@ -3178,7 +3182,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge, snowVillage, relocatedInnkeeper;
+    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge, hearthVillage, relocatedInnkeeper;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -3244,7 +3248,7 @@ try {
         await showCivicLandmark(currentPage, marker.id, marker.label);
         assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       }
-      if (surveyedSnow) {
+      if (verifySurveyedHearthSave) {
         const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
         if (snowWorkday) {
           const result = await verifyFrostmugWorkday(currentPage, { ...snowWorkday, placementRevision: primaryReceipt.revision });
@@ -3257,16 +3261,19 @@ try {
           await expectHost(currentPage, 'active');
         }
         const native = await setup.evaluate(() => window.fixture.readNativeSave());
-        for (const owner of ['pack2', 'pack3', 'manual14', 'pack5']) assert.deepEqual(native[owner], stage.staged[owner]);
+        for (const [owner, bytes] of Object.entries(stage.staged)) {
+          if (owner === 'base') assert.equal(native.base[0], bytes[0]);
+          else assert.deepEqual(native[owner], bytes);
+        }
         assert.ok(await currentPage.evaluate(cells => cells.every(({ at }) => window.__mythwroughtTest.block(...at) === 71), stage.road));
-        snowVillage = { exactColdSidecars: true, exactPavingAfterStockSave: true };
+        hearthVillage = { exactColdSidecars: true, exactPavingAfterStockSave: true };
       }
       await currentPage.close();
-      if (surveyedSnow) {
+      if (verifySurveyedHearthSave) {
         assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
           { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
         { ok: true, replayed: true, receipt: surveyedRoadReceipt });
-        snowVillage.exactRoadReceiptRetry = true;
+        hearthVillage.exactRoadReceiptRetry = true;
       }
       if (!destruction) assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
         { ok: true, replayed: true, receipt: primaryReceipt });
@@ -3285,7 +3292,7 @@ try {
       ...(cinnabarQuest ? { cinnabarQuest } : {}),
       ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
-      ...(snowVillage ? { snowVillage } : {}),
+      ...(hearthVillage ? { [surveyedWoodland ? 'woodlandVillage' : 'snowVillage']: hearthVillage } : {}),
       ...(snowVisuals ? { snowCaptures } : {}),
       ...(relocatedInnkeeper ? { relocatedInnkeeper } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
