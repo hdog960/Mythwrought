@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { hearthPlotReservation, prepareHearthTownPlacement, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
-import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
+  WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
@@ -20,11 +21,13 @@ const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage=
 const theater = flags.includes('--theater');
 const temple = flags.includes('--temple');
 const current = flags.includes('--current-profile');
-const knownFlags = [stageFlag, '--theater', '--temple', '--current-profile'];
+const alpha = flags.includes('--alpha-profile');
+const knownFlags = [stageFlag, '--theater', '--temple', '--current-profile', '--alpha-profile'];
 assert.ok(builder && (!stageFlag || stagePath) && (!theater || stagePath) &&
-  new Set(flags).size === flags.length && flags.every(flag => knownFlags.includes(flag)),
-  'Pass the detached Builder checkout, with --stage=PATH and optional --theater, or --temple for the native extension. Append --current-profile for v39.');
-const generator = current ? WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
+  !(current && alpha) && new Set(flags).size === flags.length && flags.every(flag => knownFlags.includes(flag)),
+  'Pass pinned Builder, with --stage=PATH and optional --theater or --temple. Use --current-profile for v39 or --alpha-profile for v43.');
+const generator = alpha ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
+  current ? WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
 const { builderHead, builderTree, inherited } = await openPinnedBuilderSources(builder);
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] =
@@ -83,7 +86,7 @@ assert.ok(prepareHearthTownPlacement(() => world, site, second.contract, planBui
   { isReserved: reserved }).ok);
 const plots = [initial, added].map(({ candidate }, index) => ({ plan: candidate.plan, approach: candidate.approaches[0],
   overlay: sources[index].overlay }));
-let replay;
+let replay, stageHashes;
 if (stagePath || temple) {
   const secondLane = added.candidate.approaches[0];
   const roadReserved = (x, z) => reserved(x, z) || covers(added.candidate.plan.bounds, x, z) ||
@@ -137,7 +140,14 @@ if (stagePath || temple) {
     prepareRoad: prepareTownRoad, service, extendService, capture: stagePath ? records => Object.assign(stages, records) : undefined });
   assert.equal(replay.roadCells, road.length - 2);
   if (temple) replay.templeSearch = templeSearch;
-  if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
+  if (stagePath) {
+    await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
+    if (alpha) {
+      stageHashes = { placement: { sha256: hash(stages.placement) }, road: { sha256: hash(JSON.stringify(stages.road)) },
+        ...(stages.service ? { service: { sha256: hash(stages.service.record) } } : {}),
+        ...(stages.secondService ? { secondService: { sha256: hash(stages.secondService.record) } } : {}) };
+    }
+  }
 } else {
   replay = await replayVillageCohort({ world, site, plots, connection: road, doorCrossing: hearthsDoorCrossing });
 }
@@ -146,4 +156,4 @@ console.log(JSON.stringify({ builderHead, builderTree, generator, site,
   plots: [initial, added].map(({ attempts, refusals, candidate }) => ({ attempts, refusals, orientation: candidate.plan.turns,
     origin: candidate.plan.origin, foundationCells: candidate.plan.foundationCells, approach: candidate.approaches[0],
     canonicalId: candidate.plan.canonicalId, sourceVersion: candidate.plan.sourceVersion })),
-  connection: road, replay, productionAdmitted: false }, null, 2));
+  connection: road, replay, ...(stageHashes ? { stageHashes } : {}), productionAdmitted: false }, null, 2));

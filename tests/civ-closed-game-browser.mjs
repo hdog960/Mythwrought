@@ -136,9 +136,12 @@ const districtEvidence = secondTown?.secondService ? 'civ-v39-second-town-four-b
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', districtEvidence), 'utf8')).surveys.at(-1).district : null;
 if (secondTown) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
-const currentTown = temperateTown && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
-const townStages = currentTown ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-service-stages.json'), 'utf8')) : null;
+const alphaTown = temperateTown && identity.generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+const currentTown = alphaTown || temperateTown && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
+const townStages = alphaTown ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-v43-town-temple-native.json'), 'utf8')).stageHashes :
+  currentTown ? JSON.parse(await readFile(resolve(root,
+    'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-service-stages.json'), 'utf8')) : null;
 assert.equal(sha256, placementReceipt?.recordSha256 ?? alphaOasisEvidence?.stageHashes.placement ??
   secondDistrict?.placementSha256 ?? townStages?.placement.sha256 ?? (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
   oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
@@ -157,6 +160,7 @@ if (secondTown?.service) assert.equal(createHash('sha256').update(serviceFixture
 if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   alphaOasisEvidence?.stageHashes.service ?? '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
 if (alphaOasis) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), alphaOasisEvidence.stageHashes.road);
+if (alphaTown) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), townStages.road.sha256);
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 const secondServiceFixture = temperateTown?.secondService ?? secondTown?.secondService ?? null;
@@ -197,7 +201,8 @@ if (cityResidence) {
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), evidence.district.replay.stage.sha256);
   assert.equal(JSON.parse(extensionFixture.record).version, evidence.district.replay.stage.format);
 } else if (townResidence) {
-  const residenceEvidence = secondTown ? 'civ-v39-second-town-residence-native.json' : 'civ-v39-town-compact-residence.json';
+  const residenceEvidence = secondTown ? 'civ-v39-second-town-residence-native.json' :
+    alphaTown ? 'civ-v43-town-residence-native.json' : 'civ-v39-town-compact-residence.json';
   const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', residenceEvidence), 'utf8'));
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.residence.stage.sha256);
   assert.equal(JSON.parse(extensionFixture.record).version, residence.residence.stage.format);

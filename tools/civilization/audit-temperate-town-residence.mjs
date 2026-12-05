@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
 import { hearthPlotReservation, prepareHearthTownPlacement, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -12,20 +12,22 @@ import { replayVillageExtension } from './village-plot-replay.mjs';
 const [builder, fixturePath, ...flags] = process.argv.slice(2);
 const small = flags.includes('--small');
 const secondTown = flags.includes('--second-town');
+const alpha = flags.includes('--alpha-profile');
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const previousFlag = flags.find(flag => flag.startsWith('--after-residence='));
 const previousPath = previousFlag?.slice('--after-residence='.length);
 assert.ok(builder && fixturePath && (!stageFlag || stagePath) && (!previousFlag || secondTown && previousPath) &&
-  new Set(flags).size === flags.length && flags.every(flag => ['--small', '--second-town', stageFlag, previousFlag].includes(flag)),
-  'Pass the pinned Builder checkout and exact v39 town service bundle. Use --small for the smaller alternative, --second-town for the Theater district and --stage=PATH for its witness. Use --after-residence=PATH for a follow-up residence.');
+  !(alpha && secondTown) && new Set(flags).size === flags.length &&
+  flags.every(flag => ['--small', '--second-town', '--alpha-profile', stageFlag, previousFlag].includes(flag)),
+  'Pass pinned Builder and the exact town service bundle. Use --alpha-profile for v43, --small for the smaller house, and --stage=PATH for its witness.');
 const evidence = file => new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url);
 const parse = async file => JSON.parse(await readFile(file, 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, bundle, qualification, hashes, previous, previousEvidence] = await Promise.all([
   openPinnedBuilderSources(builder), parse(fixturePath), parse(evidence(secondTown ?
-    'civ-v39-second-town-four-buildings-native.json' : 'civ-v39-town-temple-native.json')),
-  secondTown ? null : parse(evidence('civ-v39-town-service-stages.json')),
+    'civ-v39-second-town-four-buildings-native.json' : alpha ? 'civ-v43-town-temple-native.json' : 'civ-v39-town-temple-native.json')),
+  secondTown || alpha ? null : parse(evidence('civ-v39-town-service-stages.json')),
   previousPath ? parse(previousPath) : null,
   previousPath ? parse(evidence('civ-v39-second-town-residence-native.json')) : null,
 ]);
@@ -34,16 +36,18 @@ const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuc
   await Promise.all([load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs')]);
 
 assert.equal(qualification.builderHead, builderHead);
-assert.equal(qualification.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
+assert.equal(qualification.generator, alpha ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const { site, buildings: priorHouses } = bundle.road;
 const seed = secondTown ? -743 : 180;
 const district = secondTown ? qualification.surveys.at(-1).district : null;
 assert.equal(site.id, secondTown ? qualification.surveys.at(-1).site : qualification.site.id);
 const { service, extension } = district?.replay ?? qualification.replay;
 const connection = district?.route ?? qualification.connection;
-const expectedService = district?.secondServiceSha256 ?? hashes?.secondService.sha256;
-assert.equal(hash(bundle.placement), district?.placementSha256 ?? hashes?.placement.sha256);
-assert.equal(hash(bundle.service.record), district?.serviceSha256 ?? hashes?.service.sha256);
+const stageHashes = qualification.stageHashes ?? hashes;
+const expectedService = district?.secondServiceSha256 ?? stageHashes?.secondService.sha256;
+assert.equal(hash(bundle.placement), district?.placementSha256 ?? stageHashes?.placement.sha256);
+assert.equal(hash(bundle.service.record), district?.serviceSha256 ?? stageHashes?.service.sha256);
+if (alpha) assert.equal(hash(JSON.stringify(bundle.road)), stageHashes.road.sha256);
 assert.equal(hash(bundle.secondService.record), expectedService);
 assert.deepEqual(bundle.road.connection.route, connection);
 if (!secondTown) for (const [i, plot] of qualification.plots.entries()) {
