@@ -1637,8 +1637,8 @@ function start(nonblockStage=null,developmentHost=null){
       savedNativeWildlife=state.aetherwildsPosition?.wildlife??null;
       if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
       craftedStatus=privateAetherwildsRodStatus(state);
-      if(state.harvestedFlora?.length){
-        const {foliage,solid}=arrivalTerrain.applyHarvest(state.harvestedFlora);
+      if(state.harvestedFlora?.length||state.minedResources?.length){
+        const {foliage,solid}=arrivalTerrain.applyHarvest(state.harvestedFlora??[],state.minedResources);
         nativeDimension?.requestRefresh(foliage);
         nativeDimension?.requestRefresh(solid,{blockMotion:true});
       }
@@ -1759,7 +1759,8 @@ function start(nonblockStage=null,developmentHost=null){
         if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
            arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
         const target=readStrike(),plant=target?null:readPlant();
-        const label=target?target.species.displayName+' · Attack with Mine':plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
+        const label=target?target.species.displayName+' · Attack with Mine':
+          plant?.resource?aetherwildsItemName(plant.item)+' · Mine':plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
         updateControls(readTrialAction(true));
@@ -1833,10 +1834,10 @@ function start(nonblockStage=null,developmentHost=null){
       try{
         const result=await (await openRelicOwner()).gather();
         if(result.ok){
-          const item=JSON.parse(result.receipt.outcome).item;
+          const {item,resource}=JSON.parse(result.receipt.outcome);
           await syncControls();
-          message('Gathered '+aetherwildsItemName(item));
-        }else message('Aim at a reachable natural plant.');
+          message((resource?'Mined ':'Gathered ')+aetherwildsItemName(item));
+        }else message('Aim at a reachable natural resource.');
       }catch{message('The harvest could not be recorded. Try again.');}
       finally{harvestInFlight=false;}
     };

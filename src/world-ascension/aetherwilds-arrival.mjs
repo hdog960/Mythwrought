@@ -16,6 +16,7 @@ import { createAetherwildsRegionalCrossings } from './aetherwilds-regional-cross
 import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-reservoirs.mjs';
 import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
+import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -69,14 +70,21 @@ export function createAetherwildsArrival(seed) {
     return y > composed.surface(x, z).height && composed.cell(x, y, z) === bloom &&
       source.cell(x, y, z) === bloom && workplaces?.cell(x, y, z) === undefined;
   }
-  function applyHarvest(records) {
+  function isNaturalDeposit(x, y, z, material) {
+    const family = aetherwildsMiningFamily(seed, [x, y, z]);
+    return family?.material === material && family.biome === composed.surface(x, z).biome &&
+      composed.cell(x, y, z) === material && source.cell(x, y, z) === material;
+  }
+  function applyHarvest(plants, mined = []) {
     const added = [], foliage = [], solid = [];
-    for (const { cell, plant } of records) {
+    const records = [...plants, ...mined.map(({ cell, material }) => ({ cell, plant: material, deposit: true }))];
+    for (const { cell, plant, deposit } of records) {
       const key = cell.join(',');
       if (harvested.has(key)) continue;
       const material = byId.get(reader.get(...cell));
-      if (material?.id !== plant || (material.solid && !isNaturalBloom(...cell)))
-        throw Error('Saved harvest does not match the original flora');
+      if (material?.id !== plant ||
+          (deposit ? !isNaturalDeposit(...cell, plant) : material.solid && !isNaturalBloom(...cell)))
+        throw Error('Saved harvest does not match the original flora or mineral source');
       added.push(cell);
       if (material.solid) {
         const [x, y, z] = cell;
@@ -188,7 +196,7 @@ export function createAetherwildsArrival(seed) {
   }
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, isNaturalBloom, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    applyHarvest, isNaturalBloom, isNaturalDeposit, admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
     undergroundResidentCount: () => undergroundCatalog?.residentCount() ?? 0,
     nearbyLandmark: pose => workplaces?.nameAt(pose) ?? undergroundCatalog?.nameAt(pose) ?? regionalReservoirs?.nameAt(pose) ?? regionalCrossings?.nameAt(pose) ??

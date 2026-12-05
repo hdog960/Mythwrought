@@ -204,6 +204,7 @@ const aetherwildsCreatureStrike = process.argv.includes('--aetherwilds-creature-
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsLilyHarvest = process.argv.includes('--aetherwilds-lantern-lily-harvest');
+const aetherwildsNaturalMining = process.argv.includes('--aetherwilds-natural-mining');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
@@ -217,7 +218,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   Boolean(civicBuildingCase) || Boolean(wildlifeHabitatCase) ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
-  aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest;
+  aetherwildsCreatureStrike || aetherwildsPosition || aetherwildsLilyHarvest || aetherwildsNaturalMining;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
@@ -592,6 +593,10 @@ if (aetherwildsCreatureStrike) {
 }
 if (aetherwildsLilyHarvest) {
   const previous = JSON.parse(await readPortable('aetherwilds-complete-underground-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsNaturalMining) {
+  const previous = JSON.parse(await readPortable('aetherwilds-lantern-lily-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (crossingFixture) {
@@ -3351,6 +3356,58 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       savePos, resumed, record, receipt: state.receipts.at(-1), canonical: state, resident,
       exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsNaturalMining) {
+    const { sites } = JSON.parse(await readPortable('aetherwilds-natural-mining-survey.json'));
+    const items = ['dreamwood-log', 'verdant-stone', 'elder-bark', 'fungal-stone', 'mire-mineral', 'prism-mineral', 'sun-stone'];
+    const expected = sites.map(({ cell, material, family }, index) => ({ cell, material, resource: family, item: items[index] }));
+    const title = name => name.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join(' ');
+    const collected = [];
+    await regionalFeedback('Restored your Aetherwilds position');
+    for (const [index, record] of expected.entries()) {
+      const label = title(record.item);
+      startPhase('mine the original natural ' + label);
+      await page.evaluate(({ pose, cell }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...pose);
+        game.aimAtStagedPoint(...cell.map(coordinate => coordinate + .5));
+      }, sites[index]);
+      await page.waitForFunction(text => document.querySelector('#targetInfo').textContent === text, label + ' · Mine');
+      const before = await inspectAetherwilds();
+      await page.locator('#dig').tap();
+      await regionalFeedback('Mined ' + label);
+      await page.waitForFunction(count => JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners).refreshed > count,
+        before.owners.refreshed);
+      const after = await inspectAetherwilds();
+      assert.ok(after.pose.onGround && after.owners.owners <= 12);
+      assert.equal(after.error, 0);
+      assert.notEqual(await page.locator('#targetInfo').textContent(), label + ' · Mine');
+      collected.push({ label, owners: after.owners.owners, refreshes: after.owners.refreshed - before.owners.refreshed });
+    }
+    const mined = await readHarvest(), prior = crossingFixture.canonical;
+    const state = JSON.parse(mined.state);
+    assert.deepEqual(state.minedResources, expected);
+    assert.deepEqual(state.harvestedFlora, JSON.parse(prior.state).harvestedFlora);
+    assert.equal(mined.revision, prior.revision + expected.length);
+    assert.deepEqual(mined.receipts.slice(0, prior.revision), prior.receipts);
+    assert.deepEqual(mined.receipts.slice(prior.revision).map(receipt => {
+      assert.equal(receipt.request.source, 'aetherwilds:natural-mining');
+      return JSON.parse(receipt.outcome);
+    }), expected.map(row => ({ ...row, quantity: 1 })));
+    for (const { item } of expected) assert.equal(state.inventory[item], 1);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest();
+    assert.equal(canonical.revision, mined.revision + 1);
+    startPhase('cold reopen offline with all seven items and physical removals');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.notEqual(await page.locator('#targetInfo').textContent(), 'Sun Stone · Mine');
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      collected, canonical, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsLilyHarvest) {
     const hint = page.locator('#targetInfo');
     const expected = { cell: [-1865, 41, -2041], plant: 'aw:lantern-lily-bloom', item: 'lantern-lily-pollen' };

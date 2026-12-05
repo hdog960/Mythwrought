@@ -1,13 +1,33 @@
 import { ACQUISITION16, harvestCandidate16 } from '../aetherwilds/harvest-sixteen.mjs';
+import { RESOURCE_FAMILIES10, resourceEligibility10 } from '../aetherwilds/content-ten.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 
 const source = 'aetherwilds:natural-harvest';
+const miningSource = 'aetherwilds:natural-mining';
 const exact = (value, keys) => value && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const cellKey = cell => cell.join(':');
 const mature = new Map(ACQUISITION16.filter(entry => /mature.*harvest/.test(entry.method))
   .map(entry => [entry.source, entry.item]));
+const miningFamilies = new Map(RESOURCE_FAMILIES10.filter(family => family.method === 'mining')
+  .map(family => [family.id, Object.freeze({ ...family,
+    item: ACQUISITION16.find(entry => entry.source === family.material)?.item ?? family.id })]));
+// These finite deposits were admitted in the fully progressed seed-19
+// world, away from the protected rooms, ramps and travel landings.
+const miningSites = new Map([
+  ['-1896:36:-1992', 'verdant-timber'],
+  ['-1396:-51:-2264', 'verdant-stone'],
+  ['-2220:40:-1838', 'elder-bark'],
+  ['-1863:-58:-3429', 'fungal-stone'],
+  ['1309:-42:524', 'mire-mineral'],
+  ['-1207:-35:-1952', 'prism-mineral'],
+  ['-478:-37:-2560', 'sun-stone'],
+]);
+
+export function aetherwildsMiningFamily(seed, cell) {
+  return seed === 19 ? miningFamilies.get(miningSites.get(cellKey(cell))) : undefined;
+}
 
 export const aetherwildsItemName = id => id.replace(/^aw:/, '').split('-')
   .map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
@@ -19,25 +39,34 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
     terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
   if (!target || !resident(...target.cell) || terrain.harvestRevision() !== revision) return null;
   const material = terrain.material(terrain.getVisual(...target.cell));
-  if (!material || !mature.has(material.id)) return null;
+  const family = aetherwildsMiningFamily(terrain.world.seed, target.cell);
+  if (!material || (!family && !mature.has(material.id))) return null;
   const [x, y, z] = target.cell;
   if (material.solid) {
-    if (!terrain.isNaturalBloom(x, y, z)) return null;
+    if (!family && !terrain.isNaturalBloom(x, y, z)) return null;
     const afterCut = { get: (X, Y, Z) => X === x && Y === y && Z === z ? BLOCK.AIR : terrain.world.get(X, Y, Z) };
     if (!collides(afterCut, player.x, player.feet - .05, player.z)) return null;
+  }
+  if (family) {
+    const candidate = resourceEligibility10(family.id, { dimension: DIMENSION, biome: terrain.biomeAt(x, z),
+      material: material.id, method: 'mining', resident: true, edited: false, revision,
+      natural: terrain.isNaturalDeposit(x, y, z, family.material) });
+    return candidate ? { cell: target.cell, material: material.id, resource: family.id, item: family.item, revision } : null;
   }
   const candidate = harvestCandidate16(material.id, { dimension: DIMENSION, material: material.id,
     natural: true, edited: false, mature: true, resident: true, revision, x, y, z });
   return candidate ? { cell: target.cell, plant: candidate.source, item: candidate.item, revision } : null;
 }
 
-export function createAetherwildsHarvestOwner(site, actorId, readPlant) {
-  const key = observation => site.id + ':flora:' + cellKey(observation.cell);
+export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant) {
+  const action = observation => observation.resource ? miningSource : source;
+  const key = observation => site.id + (observation.resource ? ':resource:' : ':flora:') + cellKey(observation.cell);
+  const revision = observation => (observation.resource ? 'mining:' : 'flora:') + observation.revision;
   const evidence = observation => JSON.stringify(observation);
   function matches(request) {
     const observation = readPlant();
-    return observation && request.source === source && request.attemptId === key(observation) &&
-      request.sourceRevision === 'flora:' + observation.revision && request.evidence === evidence(observation) ?
+    return observation && request.source === action(observation) && request.attemptId === key(observation) &&
+      request.sourceRevision === revision(observation) && request.evidence === evidence(observation) ?
       observation : null;
   }
   function validate(records) {
@@ -56,14 +85,27 @@ export function createAetherwildsHarvestOwner(site, actorId, readPlant) {
       return inventory;
     }, {});
   }
+  function validateMined(records) {
+    const cells = new Set();
+    return Array.isArray(records) && records.every(record => {
+      if (!exact(record, ['cell', 'material', 'resource', 'item']) || !Array.isArray(record.cell) ||
+          record.cell.length !== 3 || !record.cell.every(Number.isSafeInteger) || cells.has(cellKey(record.cell))) return false;
+      const family = aetherwildsMiningFamily(seed, record.cell);
+      if (!family || record.resource !== family.id || record.material !== family.material || record.item !== family.item) return false;
+      cells.add(cellKey(record.cell));
+      return true;
+    });
+  }
   function plan(request, state) {
     if (state.crossing?.pending || state.crossing?.player.dimension !== DIMENSION) return null;
     const observation = matches(request);
-    if (!observation || state.harvestedFlora?.some(record => cellKey(record.cell) === cellKey(observation.cell))) return null;
-    const { cell, plant, item } = observation;
-    const record = { cell, plant, item };
+    if (!observation) return null;
+    const { cell, plant, material, item, resource } = observation;
+    const field = resource ? 'minedResources' : 'harvestedFlora', previous = state[field] ?? [];
+    if (previous.some(record => cellKey(record.cell) === cellKey(cell))) return null;
+    const record = resource ? { cell, material, resource, item } : { cell, plant, item };
     return { claim: key(observation), state: JSON.stringify({ ...state,
-      harvestedFlora: [...(state.harvestedFlora ?? []), record],
+      [field]: [...previous, record],
       inventory: { ...state.inventory, [item]: (state.inventory[item] ?? 0) + 1 } }),
       outcome: JSON.stringify({ ...record, quantity: 1 }) };
   }
@@ -72,8 +114,9 @@ export function createAetherwildsHarvestOwner(site, actorId, readPlant) {
     if (!observation) return { ok: false, reason: 'plant-unavailable' };
     const saved = await owner.read();
     if (!saved.ok) return saved;
-    return owner.commit({ actorId, source, sourceRevision: 'flora:' + observation.revision,
+    return owner.commit({ actorId, source: action(observation), sourceRevision: revision(observation),
       expectedRevision: saved.revision, attemptId: key(observation), evidence: evidence(observation) });
   }
-  return Object.freeze({ handles: candidate => candidate === source, matches, validate, counts, plan, gather });
+  return Object.freeze({ handles: candidate => candidate === source || candidate === miningSource,
+    matches, validate, validateMined, counts, plan, gather });
 }
