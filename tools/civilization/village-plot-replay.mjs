@@ -282,7 +282,7 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
 }
 
 function inspectSavedVillage(extensionFixture, inspect) {
-  const scope = villagePlacementStageScope(serviceFixture.record);
+  const scope = villagePlacementStageScope(extensionFixture.record);
   const { stage } = openVillagePlacementStage(extensionFixture.record, scope);
   assert.ok(stage?.extension, 'Invalid Redwash extension');
   const { seed, staged } = stage;

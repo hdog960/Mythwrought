@@ -462,6 +462,8 @@ export class BehaviorController {
     for (const id of this.#memory.keys()) if (!alive.has(id)) this.forget(id);
     this.#navigator.beginTick();
     return this.#engine.advance(seconds, (mob, dt) => {
+      const citizen = context.citizenCommand?.(mob, dt);
+      if (citizen) return citizen;
       let memory = this.#memory.get(mob.id);
       if (!memory) {
         memory = { state: 'idle', age: 0, dt, lost: 0, engaged: 0 };

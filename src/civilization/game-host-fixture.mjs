@@ -10,7 +10,7 @@ import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
-import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
+import { openPrivateRedwashCounter, privateRedwashPlacement, privateRedwashPlacementFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateWillowchoirPlacement } from './willowchoir-altar.mjs';
@@ -95,13 +95,19 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
-      let connectRedwash = null, connectRedwashCommerce = null;
+      let connectRedwash = null, connectRedwashCommerce = null, redwashCitizen = null;
       const redwash = privateRedwashPlacementFor(slot, generator);
       if (redwash) {
-        const { scope, digest, service } = redwash;
-        const evidence = villagePlacementReceiptReference(scope, digest, 'service', service);
+        const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          if (redwash === privateRedwashPlacement) {
+            const { openRedwashCitizen } = await import('./redwash-citizen.mjs');
+            // An interrupted registration can retry on reopen. Counter access
+            // remains owned by the already committed placement and trade leases.
+            redwashCitizen = await openRedwashCitizen({ indexedDB: databaseFactory, scope,
+              placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
+          }
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
           connectRedwashCommerce = async (terms, readCounter) => {
             const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
@@ -157,7 +163,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
-        connectStarter, connectRedwash, connectRedwashCommerce, connectProductionFunding, connectFishing,
+        connectStarter, connectRedwash, connectRedwashCommerce, redwashCitizen, connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery });
     });
   }
@@ -179,6 +185,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
       connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
+      redwashCitizen: canonical.redwashCitizen,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,

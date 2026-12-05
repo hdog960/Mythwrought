@@ -90,3 +90,23 @@ test('bounds, lifecycle events, deterministic randomness and disposal leave save
   assert.equal(engine.advance(FIXED_STEP), 0);
   assert.equal(JSON.stringify(world.base.save()), before);
 });
+
+test('a projected citizen can step without moving the committed actors in the same engine', () => {
+  const query = createWorldQuery(arena(), { resident: () => true });
+  const engine = new MobEngine(query, 180, { maxEntities: 3, maxActive: 2 });
+  const resident = engine.spawn('deer', [-1.5, -32, .5]);
+  const citizen = engine.spawn('goblin', [-.5, -34, 1.5]);
+  const sleeping = engine.spawn('glownewt', [.5, -34, 1.5], { dormant: true });
+  const before = engine.get(resident);
+  for (let i = 0; i < 10; i++) {
+    engine.advance(FIXED_STEP, actor => {
+      assert.equal(actor.id, citizen);
+      return [1, 0];
+    }, citizen);
+  }
+  assert.equal(engine.get(citizen).state, 'active');
+  assert.ok(engine.get(citizen).position[0] > 0);
+  assert.deepEqual(engine.get(resident), before);
+  assert.equal(engine.transition(sleeping, 'idle'), false);
+  assert.deepEqual(engine.counts(), { total: 3, awake: 2 });
+});

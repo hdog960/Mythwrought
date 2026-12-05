@@ -44,6 +44,8 @@ assert.ok([oasisVillage, temperateTown, secondTown, v39Village, serviceArg].filt
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Village;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const redwashCommerce = process.argv.includes('--redwash-commerce');
+const redwashCitizen = process.argv.includes('--redwash-citizen');
+assert.ok(!redwashCitizen || redwashCommerce && serviceArg, 'The Redwash citizen uses the original settlement and trade fixture');
 const redwashCounter = process.argv.includes('--redwash-counter') || redwashCommerce;
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
@@ -220,11 +222,13 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
+  const context = await browser.newContext({
+    viewport: redwashCitizen ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
+  });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
   await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
-    extensionFixture, followupFixture, townResidence, cityResidence, cityRoad, cityService, copiedRoster }) => {
+    extensionFixture, followupFixture, townResidence, cityResidence, cityRoad, cityService, copiedRoster, redwashCitizen }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -239,6 +243,10 @@ try {
     const { seed, generator, site } = identity;
     const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(localStorage, indexedDB);
     for (const [key, bytes] of rows) worldStorage.setItem(key, bytes);
+    if (redwashCitizen) {
+      const { RENDER_PREF } = await load('render-budget.mjs');
+      worldStorage.setItem(RENDER_PREF, 'economy');
+    }
     setMountainV8Active(rawStorage, true);
     const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
     const { before, staged } = JSON.parse(JSON.parse(record).raw);
@@ -778,7 +786,7 @@ try {
       },
     };
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
-    townResidence, cityResidence, cityRoad, cityService, copiedRoster });
+    townResidence, cityResidence, cityRoad, cityService, copiedRoster, redwashCitizen });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -971,11 +979,46 @@ try {
         }, extensionResult.doors[0], { timeout: 20000 });
       } finally { await reopened.keyboard.up('w'); }
     }
-    let redwash, commerce;
+    let redwash, commerce, citizen;
     if (counterWitness) {
       const point = counterWitness.access.point;
       redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
       assert.equal(redwash.canonicalId, counterWitness.canonicalId);
+      if (redwashCitizen) {
+        assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen?.()?.registrationRevision), 1);
+        const observe = async intent => {
+          try {
+            const result = await reopened.waitForFunction(intent => {
+              const game = window.__mythwroughtTest;
+              const citizen = game.redwashCitizen?.();
+              if (citizen?.intent !== intent || !citizen.actor?.grounded) return null;
+              const visual = game.mobAcceptanceSnapshot(citizen.actor.id);
+              if (!visual.tracked || !visual.drawn) return null;
+              return { ...citizen, awake: visual.counts.awake, actors: visual.drawn, glError: visual.glError,
+                contextLost: visual.contextLost };
+            }, intent, { timeout: 105000 });
+            return result.jsonValue();
+          } catch (error) {
+            const actual = await reopened.evaluate(() => {
+              const game = window.__mythwroughtTest;
+              const citizen = game.redwashCitizen?.();
+              return { citizen, visual: game.mobAcceptanceSnapshot(citizen?.actor?.id), pose: game.m5ObservedPose() };
+            });
+            throw Error('Redwash merchant did not reach ' + intent + ' ' + JSON.stringify(actual), { cause: error });
+          }
+        };
+        const counter = await observe('staff-counter');
+        const staff = [-2614.5, 13, -1900.5];
+        assert.equal(counter.id, 'citizen:redwash:180:merchant');
+        assert.equal(counter.registrationRevision, 1);
+        assert.equal(counter.placementRevision, 3);
+        assert.ok(counter.actor.position.every((value, index) => Math.abs(value - staff[index]) < .13));
+        assert.equal(counter.actor.state, 'idle');
+        assert.ok(counter.awake >= 1 && counter.awake <= 8);
+        assert.equal(counter.glError, 0);
+        assert.equal(counter.contextLost, false);
+        citizen = { counter };
+      }
       if (redwashCommerce) {
         const itemId = 'artifice:material:dry-twig';
         const terms = { merchantId: redwash.canonicalId, placementVersion: redwash.sourceVersion, itemId,
@@ -1025,6 +1068,13 @@ try {
         assert.deepEqual(cancelled.state.economy, afterBuy.state.economy);
         assert.deepEqual(cancelled.state.inventory, afterBuy.state.inventory);
         redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+        if (citizen) {
+          const restored = await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen());
+          assert.equal(restored.id, citizen.counter.id);
+          assert.equal(restored.registrationRevision, citizen.counter.registrationRevision);
+          assert.equal(restored.placementRevision, citizen.counter.placementRevision);
+          citizen.cold = restored;
+        }
         const retry = await quoteTrade(reopened, 'sell');
         assert.equal(retry.totalUnits, 160);
         const sold = await submitTrade(reopened, retry.quoteId);
@@ -1066,6 +1116,7 @@ try {
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
       ...(commerce ? { commerce } : {}),
+      ...(citizen ? { citizen } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
   } else if (serviceResult) {
     const priorReceipts = stagedSettlement ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;

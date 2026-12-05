@@ -174,7 +174,7 @@ export class MobEngine {
     return true;
   }
 
-  advance(seconds, controller) {
+  advance(seconds, controller, onlyId = null) {
     if (this.#disposed || !Number.isFinite(seconds) || seconds < 0) return 0;
     this.#time += Math.min(seconds, MAX_STEPS * FIXED_STEP);
     let steps = 0;
@@ -182,8 +182,9 @@ export class MobEngine {
       this.#time = Math.max(0, this.#time - FIXED_STEP);
       // An event or controller may alter admission. Snapshot the bounded roster
       // so entities created by a controller do not receive a same-tick step.
-      for (const mob of [...this.#entities.values()]) {
-        if (this.#entities.get(mob.id) !== mob) continue;
+      const actors = onlyId === null ? [...this.#entities.values()] : [this.#entities.get(onlyId)];
+      for (const mob of actors) {
+        if (!mob || this.#entities.get(mob.id) !== mob) continue;
         if (mob.state === 'downed') {
           // Downing stops voluntary movement. A body that was falling still
           // settles on real ground before it can become eligible for rescue.

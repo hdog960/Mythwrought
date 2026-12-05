@@ -605,6 +605,7 @@ function start(nonblockStage=null,developmentHost=null){
     const options={
       world,seed:world.seed,storage:localStorage,
       canonicalRoster:committedMobRoster,
+      protectedCitizen:developmentHost?.redwashCitizen??null,
       sourceRevision:createMobSourceRevision(world),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
@@ -704,7 +705,11 @@ function start(nonblockStage=null,developmentHost=null){
   }
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
-    try{mobRenderer=createLiveMobRenderer(gl);mobRuntimeError=null;}
+    try{
+      const citizen=developmentHost?.redwashCitizen;
+      mobRenderer=createLiveMobRenderer(gl,citizen?new Map([[citizen.species.id,citizen.mesh]]):undefined);
+      mobRuntimeError=null;
+    }
     catch(error){
       mobRuntimeError='WebGL2 creature renderer unavailable';
       console.error('MYTHWROUGHT MOB GPU UNAVAILABLE',error);
@@ -5281,6 +5286,7 @@ function start(nonblockStage=null,developmentHost=null){
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
+      ...(civGameFixture&&developmentHost?.redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.()??null}:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
         developmentHost?.connectTempleDiscovery?{
           willowchoirVisit:readWillowchoirVisit,

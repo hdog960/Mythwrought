@@ -61,7 +61,7 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null
+  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizen=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -75,6 +75,11 @@ export function createLiveMobSession({
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
   const projection=canonicalRoster!==undefined;
+  if(protectedCitizen&&(typeof protectedCitizen.createWorkday!=='function'||
+      typeof protectedCitizen.isCurrent!=='function'))throw TypeError('Invalid projected citizen');
+  const engineOptions=protectedCitizen?{
+    resolveSpecies:id=>id===protectedCitizen.species.id?protectedCitizen.species:getSpecies(id)
+  }:undefined;
   const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
   if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
     throw TypeError('Invalid natural starter witness limit');
@@ -148,7 +153,7 @@ export function createLiveMobSession({
   if(projection&&typeof raw!=='string')throw Error('Missing committed creature roster');
   if(raw!==null){
     try{
-      const restored=restoreRoster(raw,query,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT});
+      const restored=restoreRoster(raw,query,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT},engineOptions);
       ({engine,behavior,combat,companions,animals}=restored);
       for(const id of restored.creativeSpawnIds)creativeSpawnIds.add(id);
       lastStored=raw;
@@ -159,17 +164,44 @@ export function createLiveMobSession({
     }
   }
   if(!engine){
-    engine=new MobEngine(query,seed,{maxEntities:32,maxActive:LIVE_MOB_ACTIVE_LIMIT});
+    engine=new MobEngine(query,seed,{maxEntities:32,maxActive:LIVE_MOB_ACTIVE_LIMIT,...engineOptions});
     behavior=new BehaviorController(engine,query);
     combat=new MobCombat(engine,query,behavior,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT});
     companions=new CompanionManager(engine,query,combat);
     animals=new AnimalInteractions(engine,query);
   }
+  let citizenActor=null;
+  const workday=protectedCitizen?.createWorkday();
+  function prepareCitizen(){
+    if(!protectedCitizen.isCurrent()){
+      if(citizenActor)engine.transition(citizenActor,'removed');
+      citizenActor=null;
+      return;
+    }
+    const {home,species}=protectedCitizen;
+    if(!citizenActor&&queryResident(home)&&query.grounded(home,species.body))
+      citizenActor=engine.spawn(species.id,home,{dormant:true});
+    const actor=engine.get(citizenActor);
+    if(!actor)return;
+    if(!queryResident(actor.position))engine.transition(citizenActor,'dormant');
+    else if(actor.state==='dormant')engine.transition(citizenActor,'idle');
+  }
+  function citizenCommand(mob,dt){
+    if(mob.id!==citizenActor)return null;
+    return workday.command(mob,dt,queryResident)??[0,0];
+  }
+  function citizenStatus(){
+    if(disposed||!protectedCitizen?.isCurrent())return null;
+    const actor=engine.get(citizenActor);
+    return {id:protectedCitizen.id,registrationRevision:protectedCitizen.registrationRevision,
+      placementRevision:protectedCitizen.placementRevision,intent:workday.intent,
+      actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
+  }
   const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,
     // Tame ownership persists in the existing per-seed checksummed sidecar.
     // Protect it from six-second ecology GC without elevating a horse to a
     // bonded-only MobEngine.important checkpoint bit.
-    isProtected:mob=>creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
+    isProtected:mob=>mob.id===citizenActor||creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
   });
   // A healthy checksummed roster does not grant write permission to a
   // protected current world. Suspend unsaved creature simulation and actions
@@ -211,8 +243,16 @@ export function createLiveMobSession({
     }
   };
   function advance(seconds,regions=[]){
-    if(!canAct()||!Number.isFinite(seconds)||seconds<=0)return;
+    if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
+    if(protectedCitizen)prepareCitizen();
+    if(!canAct()){
+      if(citizenActor){
+        engine.advance(dt,citizenCommand,citizenActor);
+        engine.drainEvents();
+      }
+      return;
+    }
     elapsed+=dt;
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     companions.advance(dt);animals.advance(dt);
@@ -230,6 +270,7 @@ export function createLiveMobSession({
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
+      ...(citizenActor?{citizenCommand}:{}),
       override:mob=>animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
         // An owned animal must not run from its own player as though the
@@ -245,8 +286,9 @@ export function createLiveMobSession({
   }
   function drawEntities(){
     if(disposed)return [];
-    const creatures=engine.all().filter(m=>m.state!=='dormant'&&(!projection||queryResident(m.position))).map(m=>({
-      ...m, visual:behavior.state(m.id)
+    const creatures=engine.all().filter(m=>m.state!=='dormant'&&(!projection||queryResident(m.position))&&
+      (m.id!==citizenActor||protectedCitizen.isCurrent()&&queryResident(m.position))).map(m=>({
+      ...m, visual:m.id===citizenActor?(m.state==='active'?'walk':workday.intent):behavior.state(m.id)
     }));
     // Real hostile ranged attacks must not strike an invisible projectile.
     // Use the four original authored preview projectile meshes with real
@@ -259,7 +301,8 @@ export function createLiveMobSession({
   }
   function aimedMob(eye,forward){
     if(disposed||!player.alive)return null;
-    const actors=engine.all().filter(mob=>['active','idle'].includes(mob.state)&&(!projection||queryResident(mob.position)));
+    const actors=engine.all().filter(mob=>mob.id!==citizenActor&&['active','idle'].includes(mob.state)&&
+      (!projection||queryResident(mob.position)));
     return aimedCreature(actors,query,eye,forward);
   }
   function attack(eye,forward){
@@ -273,7 +316,7 @@ export function createLiveMobSession({
   }
   function interact(){
     if(!canAct()||!player.alive)return 'Creature interaction unavailable in protected mode';
-    const near=engine.all().filter(m=>m.state!=='dormant').map(m=>({
+    const near=engine.all().filter(m=>m.id!==citizenActor&&m.state!=='dormant').map(m=>({
       mob:m,d:Math.hypot(...m.position.map((x,i)=>x-player.position[i]))
     })).filter(x=>x.d<=1.8).sort((a,b)=>a.d-b.d);
     if(!near.length)return 'No creature within reach';
@@ -415,7 +458,13 @@ export function createLiveMobSession({
         throw Error('Creature save changed outside this session');
       const live=new Set(engine.all().map(mob=>mob.id));
       for(const id of creativeSpawnIds)if(!live.has(id))creativeSpawnIds.delete(id);
-      value=serializeRoster({engine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
+      // The CIV registration owns this resident. The legacy creature
+      // sidecar continues to serialize its original roster and ownership.
+      const savedEngine=citizenActor?{checkpoint:()=>{
+        const state=engine.checkpoint();
+        return {...state,entities:state.entities.filter(mob=>mob.id!==citizenActor)};
+      }}:engine;
+      value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
       // Revalidate the authoritative source before both early-return and
       // write. This guards observable mutation, not external atomicity.
       if(storage.getItem(key)!==previous)
@@ -458,6 +507,7 @@ export function createLiveMobSession({
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
+    ...(protectedCitizen?{citizenStatus}:{}),
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
