@@ -62,12 +62,13 @@ const generatedResidences = process.argv.includes('--generated-residences');
 const supportedResidences = process.argv.includes('--supported-residences');
 assert.ok(!generatedResidences || desertTown,
   'Generated town layout requires the seed-19 residence and road witness');
-assert.ok(!supportedResidences || (desertTown && !desertTown.service && !generatedResidences),
+assert.ok(!supportedResidences || (desertTown && !desertTown.secondService && !generatedResidences),
   'Supported town entrances require the seed-42 residence and road witness');
 const desertTownVariant = desertTown?.service ? (desertTown.secondService ? '-provision' : '-market') : '';
 let desertTownEvidenceName = 'civ-v45-seed19-desert-town' + desertTownVariant + '-native.json';
 if (generatedResidences) desertTownEvidenceName = 'civ-v45-seed19-generated' + (desertTownVariant || '-residences') + '-native.json';
-if (supportedResidences) desertTownEvidenceName = 'civ-v45-seed42-supported-residences-native.json';
+if (supportedResidences)
+  desertTownEvidenceName = 'civ-v45-seed42-supported-' + (desertTown.service ? 'provision' : 'residences') + '-native.json';
 const desertTownEvidence = desertTown ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', desertTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
@@ -1190,6 +1191,18 @@ try {
     return entrances;
   }
 
+  async function verifyApproachSupports(page) {
+    const supports = [];
+    for (const { approachFill } of roadWitness.buildings) {
+      for (const { x, z, fromY, toYExclusive } of approachFill)
+        for (let y = fromY; y < toYExclusive; y++) supports.push([x, y, z]);
+    }
+    assert.ok(supports.length > 0);
+    assert.ok(await page.evaluate(({ cells, stone }) =>
+      cells.every(cell => window.__mythwroughtTest.block(...cell) === stone), { cells: supports, stone: BLOCK.STONE }));
+    return supports;
+  }
+
   async function walkRoadStep(page) {
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];
     await page.evaluate(({ start, next }) => {
@@ -1780,6 +1793,7 @@ try {
     if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
+    const supports = supportedResidences ? await verifyApproachSupports(reopened) : null;
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
             chromium: browser.version(), seed, ...serviceResult, receipts: secondServiceResult ? [1, 2, 3, 4] : [1, 2, 3],
@@ -1794,7 +1808,8 @@ try {
       ...(temperateVillage ? { generator: identity.generator, classification: 'village', districtHouseDoors,
         villageRoadWalk, roadCount: roadResult.count, nativeRoadReopened: true } : {}),
       ...(desertTown ? { generator: identity.generator, classification: 'town', desertEntrances,
-        marketEntrances: entrances, roadCount: roadResult.count,
+        ...(supports ? { supports, provisionEntrances: entrances } : { marketEntrances: entrances }),
+        roadCount: roadResult.count,
         ...(nativeVisuals ? { nativeVisuals } : {}),
         ...(secondServiceResult ? { provisionEntrances: secondServiceResult.entrances } : {}) } : {}) }, null, 2));
   } else if (settlementRoad) {
@@ -1827,16 +1842,7 @@ try {
       northEntrances.push({ canonicalId: plan.canonicalId, approach, door: door.at });
     }
     const desertEntrances = desertTown ? await enterDesertTownHouses(reopened) : null;
-    const supports = [];
-    if (supportedResidences) {
-      for (const { approachFill } of roadWitness.buildings) {
-        for (const { x, z, fromY, toYExclusive } of approachFill)
-          for (let y = fromY; y < toYExclusive; y++) supports.push([x, y, z]);
-      }
-      assert.ok(supports.length > 0);
-      assert.ok(await reopened.evaluate(({ cells, stone }) =>
-        cells.every(cell => window.__mythwroughtTest.block(...cell) === stone), { cells: supports, stone: BLOCK.STONE }));
-    }
+    const supports = supportedResidences ? await verifyApproachSupports(reopened) : null;
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
@@ -1844,7 +1850,7 @@ try {
       roadReceiptRevision: 2, priorPlacementReceiptPreserved: true, changedStageRefused: true, staleSourceRefused: true,
       interruptedPrimaryRepaired: true, mountHeldForRoadReceipt: true, realForwardControlFrom: roadWalk.from,
       realForwardControlTo: roadWalk.to, nativeRoadReopened: true,
-      ...(supportedResidences ? { supports } : {}),
+      ...(supports ? { supports } : {}),
       ...(desertTown ? { classification: 'town', desertEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
   } else if (canonical) {

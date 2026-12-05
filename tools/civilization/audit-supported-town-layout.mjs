@@ -11,11 +11,16 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../.
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { connectTownService, hasDescendingApproaches, openTownService, townServiceCenters } from './town-service-survey.mjs';
 import { replayVillageRoad } from './village-plot-replay.mjs';
 
-const [builder, stageFlag, ...extra] = process.argv.slice(2);
-const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
-assert.ok(builder && !extra.length && (!stageFlag || stagePath), 'Pass the pinned Builder checkout and optional --stage=PATH.');
+const [builder, ...flags] = process.argv.slice(2);
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
+const stagePath = stageFlag?.slice('--stage='.length);
+const provisionHouse = flags.includes('--provision-house');
+assert.ok(builder && (!stageFlag || stagePath) && new Set(flags).size === flags.length &&
+  flags.every(flag => [stageFlag, '--provision-house'].includes(flag)),
+  'Pass the pinned Builder checkout and optional --provision-house and --stage=PATH.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -58,13 +63,27 @@ const plots = layout.plots.map((candidate, index) => {
 });
 
 const stages = {};
-const replay = await replayVillageRoad({ world, plots, site, route: layout.links[0].route,
-  reserved: (x, z) => reservations.some(check => check(x, z)), prepareRoad: prepareTownRoad,
-  doorCrossing: hearthsDoorCrossing, capture: records => Object.assign(stages, records) });
+const route = layout.links[0].route;
+const reserved = (x, z) => reservations.some(check => check(x, z));
+let service, centers;
+if (provisionHouse) {
+  const source = await openTownService({ builder, inherited, createPlacementContract },
+    'r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+  centers = townServiceCenters(site, route);
+  const roadCells = new Set(route.map(([x, , z]) => x + ',' + z));
+  service = connectTownService({ terrain: world, site, source, road: route, centers, radius: 16, stride: 2,
+    isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z), planBuildingPlacement,
+    reserveApproaches: true, acceptApproaches: hasDescendingApproaches });
+  assert.ok(service.candidate, JSON.stringify(service.refusals));
+}
+const replay = await replayVillageRoad({ world, plots, site, route, reserved, prepareRoad: prepareTownRoad,
+  doorCrossing: hearthsDoorCrossing, service, capture: records => Object.assign(stages, records) });
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center: site.center,
   surveys: layout.surveys, sources: plots.map(({ plan, approachFill }) => ({
     canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns, approachFill,
-  })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)) },
+  })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
+    ...(service ? { service: hash(stages.service.record) } : {}) },
+  ...(service ? { provisionSurvey: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
   replay, productionAdmitted: false, originalSavePreserved: true }, null, 2));
