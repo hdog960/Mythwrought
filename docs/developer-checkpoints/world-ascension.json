@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "73705347df047441fef7ee6b4301328d27eece55",
+  "head": "212d596e0e6d0fe91e8581dfb80fdfaabb9d66df",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV2 through CIV5 natural desert village and oasis route",
+  "phase": "CIV9 and CIV15 exact generated building receipt identities",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The seed-42 v45 natural survey picks six new poses from the original pinned desert contracts and retains 2,551 authored walk positions. Paving lowers one approach block, so a native 31-position detour replaces the 27-position natural link. All five routes walk both directions after 432 distinct cobbles, including 70 merged placements. A 40-position path still reaches the original shore. All 49 water sources match the exact earlier snapshot and the fishing observer finds eight source units. Chromium cold reopens all six buildings and uses stock road and shoreline controls.",
-  "blocker": "The original production catalog still supplies zero admissions. The two complete procedural layouts use exact provisional geometry in development fixtures. Ordinary activation, physical iPhone qualification and creator release approval remain open.",
-  "remaining": "Keep exact durable identities and poses for generated building residents by extending the original strict receipt owner. Continue source approvals, additional biome and settlement coverage, and earlier Alpha release gates.",
-  "next": "Add an exact primary cohort placement outcome under the existing strict GI2 receipt, preserving historical outcomes. Use it to authorize authentic generated jobs and map entries after placement witness finalization.",
+  "done": "The v295 candidate 20261204-settlement-cohort-receipts-rc1 can retain exact identities, source versions, origins and rotations for the initial native cohort under the existing strict GI2 receipt. The desert layout reopens all six records through the original roster reader after finalization. An altered origin is refused against the staged witness, the existing paving receipt accepts the typed predecessor, and the legacy commit port replays the exact already-finalized result without rewriting it. Historical reference-only records remain supported. All 764 cache assets and 16 focused app-update and atomic installer tests verify.",
+  "blocker": "Original production Builder admissions are still zero. Exact generated identities are a closed development witness. Physical iPhone and creator release approval remain open.",
+  "remaining": "Use the generated placement evidence for the actual original Sunshale attendant and court on seed 42. Regional population, production source approvals, ordinary activation and remaining Alpha gates are open.",
+  "next": "Reuse Sunshale’s original 20-position workday from its authenticated primary cohort receipt. Let the existing game actor walk and save at the naturally chosen seed-42 temple pose while preserving the historical seed-19 receipt and chamber.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-settlement-survey.mjs PINNED_BUILDER DESERT_SIX --oasis-source --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road",
-    "tests/civ-closed-game-browser.mjs --surveyed-village=PATH Chromium 156",
-    "node --test tests/civ-village-connection.test.mjs tests/civ-plot-surface-kind.test.mjs; five pass"
+    "tests/civ-closed-game-browser.mjs --surveyed-village=DESERT_NATURAL_STAGE --placement-identities on Chromium 156",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs; 16 pass",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check; 764 assets"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "src/civilization/village-connection.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-oasis-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-natural-oasis-village-browser.json"
+    "src/civilization/placement-stage.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/service-placement.mjs",
+    "src/age-of-integration/private-roster-adoption.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v295-cohort-placement-identities-browser.json"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Seed 42 v45 [2,-1]; six-building source stage bb74b5be036df708fa52a89c5becc3677ce7cd7038c37f30403c94ec3ca0aa27",
-    "Placement e29cc3c6f3187ba6f58627d3edbbfb3ecd4dd40ef80db8f918b2f128a920fc23; paving c52e2728c100c53d9038bb1d5c8cd9c5e5755fa63418ebc1ff98b7c805a7e4ed",
-    "Reproduction in docs/civilization/CONTINUATION.md"
+    "Natural desert placement e29cc3c6f3187ba6f58627d3edbbfb3ecd4dd40ef80db8f918b2f128a920fc23",
+    "Original Sunshale exact source d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0; seed-42 origin [2028,10,-584] turn 1",
+    "Native original Sunshale course passes all 20 positions in both directions on the completed desert save"
   ]
 }
