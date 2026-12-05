@@ -1,4 +1,4 @@
-import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR} from './environment-ground.mjs';
+import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -128,7 +128,7 @@ const launchOptions=new URLSearchParams(location.search);
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
-const newWorldGenerator=alphaPreview?WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 function unusedPreviewSeed(storage,currentSeed){
   // These two seeds have the existing v43 dungeon, Aetherwilds and forage witnesses.

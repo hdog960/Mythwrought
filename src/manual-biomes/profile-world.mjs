@@ -31,7 +31,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
-  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,isAetherwildsGatewayGenerator,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isAetherwildsGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
@@ -122,7 +122,7 @@ export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
-  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -335,10 +335,11 @@ export class FourRegionWorld extends VoxelWorld{
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
       if(nearbyUnderworld)this.#ascensionNearbyEntrance=nearbyAscensionEntrance(this,this._snowSource.raw);
-      const lowestGallery=identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
+      const southGallery=identity.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+      const lowestGallery=southGallery||identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
       if(middleUnderworld)this.#ascensionMiddleEntrance=middleAscensionEntrance(
         this,this._snowSource.raw,[this.#ascensionEntrance,this.#ascensionNearbyEntrance].filter(Boolean),
-        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery});
+        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,includeSouthGallery:southGallery});
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});

@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
-import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -19,7 +19,7 @@ const historicSeed = 2026, peaksSeed = 180;
 const alphaPreview = process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const createdSeed = alphaPreview ? -743 : peaksSeed;
-const createdGenerator = alphaPreview ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const stairCell = [404, -177, 124];
 const viewport = { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -83,6 +83,43 @@ async function verifyFirstPreview(page) {
   await journal.getByRole('heading', { name: 'Forgotten Passages', exact: true }).waitFor();
   await journal.getByRole('button', { name: 'Close', exact: true }).tap();
   return { galleryThreshold, firstDescent: true, forgottenPassages: true };
+}
+
+async function walkSecondGallery(page, readCell, reload) {
+  const { results } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-04/v45-connected-galleries-native.json', import.meta.url)));
+  const { stairJunction, bridge, threshold, wall, material, support, floorMaterial, exactOfflineSavePayload } =
+    results.find(row => row.seed === createdSeed && row.galleryMounted);
+  await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), stairJunction);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  const elbow = bridge.findLast(point => point[0] === stairJunction[0]);
+  for (const point of [elbow, threshold]) {
+    await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.55, z + .5), point);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(([x, y, z]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.abs(pose.feet - y) < .035 && Math.hypot(pose.x - x - .5, pose.z - z - .5) < .34;
+      }, point, { timeout: 40000 });
+    } finally { await page.keyboard.up('w'); }
+  }
+  assert.equal(await readCell(wall), material);
+  assert.equal(await readCell(support), floorMaterial);
+  await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), wall);
+  await page.waitForFunction(target => document.querySelector('#scene').dataset.targetBlock === target, wall.join(','));
+  await page.locator('#dig').tap();
+  assert.equal(await readCell(wall), 0);
+  await page.locator('#menu').tap();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  const mined = await save(createdSeed);
+  assert.deepEqual(JSON.parse(mined[0]), exactOfflineSavePayload);
+  await reload(createdSeed, createdGenerator);
+  assert.equal(await readCell(wall), 0);
+  assert.equal(await readCell(support), floorMaterial);
+  assert.deepEqual(await save(createdSeed), mined);
+  return { stairJunction, elbow, threshold, wall, support, nativeMine: true, exactColdRecovery: true };
 }
 
 try {
@@ -212,8 +249,11 @@ try {
       await page.getByText(/Both signed Alpha preview seeds are reserved/).waitFor();
       assert.deepEqual(await save(peaksSeed), firstPreview);
       assert.deepEqual(await save(createdSeed), newWorld);
+      await page.locator('#closeHelp').tap();
+      startPhase('walk and mine the original south gallery in the newly created offline world');
+      const gallery = await walkSecondGallery(page, cell, reload);
       previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom, firstJournal,
-        aetherheartCollected: true, occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
+        gallery, aetherheartCollected: true, occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
     }
     await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
       seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,

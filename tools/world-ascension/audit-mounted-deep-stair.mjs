@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,
+  WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR as baseGenerator } from '../../src/environment-ground.mjs';
 import { planGeneratedMiddleStairs } from '../../src/living-underworld/generated-middle-stair.mjs';
@@ -16,18 +17,19 @@ import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { baseBlock, BLOCK } from '../../src/voxel.mjs';
 
-const galleryFlag = process.argv.indexOf('--gallery');
+const connectedGalleries = process.argv.includes('--connected-galleries');
+const galleryFlag = process.argv.indexOf(connectedGalleries ? '--connected-galleries' : '--gallery');
 const gallery = galleryFlag >= 0;
 const lowest = gallery || process.argv.includes('--lowest');
-const generator = gallery ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR :
+const generator = connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : gallery ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR :
   lowest ? WORLD_ASCENSION_LOWEST_STAIR_GENERATOR : WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
-const priorGenerator = gallery ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
+const priorGenerator = connectedGalleries ? WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR : gallery ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
   lowest ? WORLD_ASCENSION_DEEP_STAIR_GENERATOR : WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
 const originalGalleryHead = '42856f74008f1004566b5cfedff42bbefa7f6a06';
 let constructOriginalGallery;
 if (gallery) {
   const root = process.argv[galleryFlag + 1];
-  assert.ok(root, 'Pass the pinned Living Underworld checkout after --gallery');
+  assert.ok(root, 'Pass the pinned Living Underworld checkout after the gallery option');
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
   assert.equal(git('rev-parse', 'HEAD'), originalGalleryHead);
   assert.equal(git('status', '--porcelain', '--untracked-files=no'), '');
@@ -76,8 +78,10 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
     assert.deepEqual(prior.lowestUnderworldLanding, landing);
     for (const key of stair.supports) assert.equal(world.get(...coordinates(key)), prior.get(...coordinates(key)));
     for (const key of stair.cuts) assert.equal(world.get(...coordinates(key)), BLOCK.AIR);
-    const admitted = planGeneratedLowestGallery(composed, rx, rz, stair, source, () => false);
+    const first = planGeneratedLowestGallery(composed, rx, rz, stair, source, () => false);
+    const admitted = first ?? (connectedGalleries ? planGeneratedLowestGallery(composed, rx, rz, stair, source, () => false, true) : null);
     if (!admitted) {
+      assert.equal(connectedGalleries, false);
       assert.equal(seed, -743);
       const station = [-116, -175, 360];
       assert.notEqual(prior.get(...station), BLOCK.AIR);
@@ -86,9 +90,10 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
       results.push({ seed, region: [rx, rz], galleryMounted: false, landing, existingLowestRetained: true });
       continue;
     }
-    assert.equal(seed, 180);
+    assert.equal(admitted.pair, seed === 180 ? 28 : 30);
+    const preserved = connectedGalleries && seed === 180;
     let original;
-    const authored = constructOriginalGallery(seed, [{ rx, rz, index: 28 }], {
+    const authored = constructOriginalGallery(seed, [{ rx, rz, index: admitted.pair }], {
       clearance: 'swept-body', inspectCandidate: value => { original = value; },
     });
     assert.ok(authored.completeCohort);
@@ -97,7 +102,8 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
     for (const key of original.support) assert.equal(world.get(...coordinates(key)), prior.get(...coordinates(key)));
     for (const key of admitted.galleryCuts) {
       const point = coordinates(key);
-      assert.notEqual(prior.get(...point), BLOCK.AIR);
+      if (preserved) assert.equal(prior.get(...point), BLOCK.AIR);
+      else assert.notEqual(prior.get(...point), BLOCK.AIR);
       assert.equal(world.get(...point), BLOCK.AIR);
     }
     const up = traverseRetainedDescent(world, admitted.route), down = traverseRetainedDescent(world, admitted.route.toReversed());
@@ -105,8 +111,9 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
     assert.equal(down.reached, admitted.route.length);
     assert.deepEqual(world.save(), prior.save());
     const { x, feet: y, z } = admitted.galleryStations[0];
-    assert.equal(y, -181);
-    const wall = [x, y + 1, z - 1], support = [x, y - 1, z];
+    assert.equal(y, seed === 180 ? -181 : -175);
+    const wall = seed === 180 ? [x, y + 1, z - 1] : [x + 1, y + 1, z];
+    const support = [x, y - 1, z];
     const material = world.get(...wall), floorMaterial = world.get(...support);
     assert.equal(material, BLOCK.DEEPSTONE);
     assert.equal(floorMaterial, BLOCK.DEEPSTONE);
@@ -116,7 +123,9 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
     assert.deepEqual(reopened.save(), saved);
     assert.equal(reopened.get(...support), floorMaterial);
     assert.equal(prior.get(...wall), material);
-    results.push({ seed, region: [rx, rz], galleryMounted: true, originalIndex: 28, landing,
+    const { x: sx, feet: sy, z: sz } = stair.route[admitted.join];
+    results.push({ seed, region: [rx, rz], galleryMounted: true, originalIndex: admitted.pair, landing,
+      ...(connectedGalleries ? { stairJunction: [sx, sy, sz], previousGalleryRetained: preserved } : {}),
       bridge: admitted.bridge.toReversed().map(({ x, feet, z }) => [x, feet, z]).slice(1),
       threshold: [x, y, z], originalGalleryStations: admitted.galleryStations.length,
       originalCuts: original.cuts.size, newCuts: admitted.galleryCuts.size, jointCuts: admitted.cuts.size,

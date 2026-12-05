@@ -93,7 +93,9 @@ function composedEntranceSource(world, rawAt) {
 
 // Use at most one new staircase per profile. Its depth owner windows must
 // remain separate from any already generated entrance.
-export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeDeep = false, includeLowest = false, includeGallery = false } = {}) {
+export function middleAscensionEntrance(world, rawAt, priorEntrances, {
+  includeDeep = false, includeLowest = false, includeGallery = false, includeSouthGallery = false,
+} = {}) {
   const { seed } = world;
   const key = world.generationProfile.generator + ':' + seed;
   if (middleEntries.has(key)) return middleEntries.get(key);
@@ -121,7 +123,8 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeD
     const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
     const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, best.candidate, source, conflicts) : null;
     const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts) : null;
-    const gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
+    let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
+    if (!gallery && includeSouthGallery && lowest) gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
     entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts,
       best.candidate.openings, lowest?.route[0]);
     break;

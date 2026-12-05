@@ -35,10 +35,12 @@ function walkBothWays(world, route) {
   return forward.ok && reverse.ok ? [forward.frames, reverse.frames] : null;
 }
 
-export function planGeneratedLowestGallery(world, rx, rz, stair, source, conflicts) {
+export function planGeneratedLowestGallery(world, rx, rz, stair, source, conflicts, south = false) {
   const { seed } = world;
   const { capsules } = planUnderworldRegion(seed, rx, rz);
-  const segments = [capsules[28], capsules[29]];
+  // The south gallery joins the second existing tread above the landing.
+  const pair = south ? 30 : 28, join = south ? 1 : 0;
+  const segments = capsules.slice(pair, pair + 2);
   const footprint = compileGalleryConstructionFootprint({ ok: true, segments });
   if (!footprint.ok) return null;
   const route = galleryStations(segments);
@@ -79,7 +81,7 @@ export function planGeneratedLowestGallery(world, rx, rz, stair, source, conflic
     if (!actual || actual.some((frames, i) => frames !== expected[i])) return null;
 
     const supports = new Set([...stair.supports, ...footprint.support]);
-    const bridge = connectSupportedStair(asStairPoint(route[0]), asStairPoint(stair.route[0]), key => {
+    const bridge = connectSupportedStair(asStairPoint(route[0]), asStairPoint(stair.route[join]), key => {
       if (supports.has(key)) return false;
       if (stair.cuts.has(key) || galleryCuts.has(key) || material(key) === BLOCK.AIR) return true;
       return sourceSolid(key) && networkAirAt(seed, ...coordinates(key));
@@ -95,10 +97,10 @@ export function planGeneratedLowestGallery(world, rx, rz, stair, source, conflic
     const galleryFaces = actualGallerySectionCosts(galleryCuts, read).reduce((sum, row) => sum + row.faces, 0);
     if (galleryFaces > limits.faceGrowth) return null;
 
-    const connected = [...route.toReversed(), ...bridge.route.map(asWalkingPoint), ...stair.route.slice(1)];
+    const connected = [...route.toReversed(), ...bridge.route.map(asWalkingPoint), ...stair.route.slice(join + 1)];
     const view = controllerView(world, (x, y, z) => cuts.has(worldKey(x, y, z)) ? BLOCK.AIR : read(x, y, z));
     if (!walkBothWays(view, connected)) return null;
-    return { cuts, galleryCuts, route: connected, galleryStations: route, bridge: bridge.route.map(asWalkingPoint),
+    return { cuts, galleryCuts, route: connected, galleryStations: route, bridge: bridge.route.map(asWalkingPoint), pair, join,
       sourceReads: cells.size, galleryFaces, ...budget };
   } catch (error) {
     if (error === readLimit) return null;
