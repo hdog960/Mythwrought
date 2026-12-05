@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "54fe83a6ad60d14649b598ac84dbd424cc7d0a73",
+  "head": "ea06e7460ca05602b0190c71bc04c3b06615458f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV2 CIV3 bounded bearing reuse and Enchanted Forest siting diagnosis",
+  "phase": "CIV2 CIV3 native Enchanted Forest clearing census and exact plot shortlist",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Share at most 32,768 native bearing observations across a single revision-checked plot and route survey. In the same Enchanted Forest fixture 270,598 of 422,472 bearing requests were reused, with identical accepted placements and refusal counts. The complete seed-180 temperate building and road bundle is byte-exact and revokes on reverted source edits and new reservations. The enlarged Larkhollow ground inventory finds two separated 27 by 33 clearings and only one 36 by 36 clearing. The broader source set completed two buildings and 154,293 of 164,386 pose attempts refused the surface.",
-  "blocker": "The measured Larkhollow woodland coverage is inadequate for six linked structures. Production Builder admissions, physical iPhone qualification, creator release decision and one-week Alpha playtest remain open.",
-  "remaining": "Qualify a full linked Enchanted Forest village and additional biomes through the original contracts. Continue production catalog, ordinary startup and Alpha qualification.",
-  "next": "Rank neighboring signed Enchanted Forest village sites by disjoint natural clearings before running another full plan. Retain the original forest, catalog and foundation limits.",
+  "done": "Added a read-only whole-envelope census using the original v45 bearing and protected-cell owner. Rank four previously signed Enchanted Forest windows and two whole regions. The best region, seed -743 [3,-1], preserves its save across 589,824 sampled columns and all twelve original oriented envelopes. The best observed compact layout fits four exact originals using scarce civic sites first: the butcher, theater, and two houses. The exact four versions, poses and foundation refusals are published. The served game remains the v300 candidate.",
+  "blocker": "The best Woodland region still refuses two additional structures under original terrain, reservation and foundation rules. Raw clearing counts are a shortlist. The original catalog has zero production admissions and final release qualification remains open.",
+  "remaining": "Complete the six-building Enchanted Forest village with supported paths and native material replay. Continue other biomes and ordinary activation. Qualify production catalog admissions, device, and Alpha release gates.",
+  "next": "Preserve the four validated Woodland plot poses and exact evidence. Advance the independent CIV15 gate by exercising legitimate destructive edits after completing a generated settlement receipt and verifying stock save, restart, and idempotent placement recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact pre-cache and shared-cache Woodland pose and refusal comparison",
-    "Read-only 103,041-column Larkhollow bearing census",
-    "Batched native temperate survey and original placement plus road byte-for-byte, including epoch and reservation refusals",
-    "Five focused plot and route tests",
-    "Sixteen app and offline cache checks with 764 source-verified assets"
+    "node --check tools/civilization/audit-settlement-clearings.mjs",
+    "Exact equality against the previous 103,041-column Larkhollow clearing and count inventory",
+    "Full seed -743 [3,-1] exact-envelope census verifies unchanged original native and Pack 2 saves",
+    "Pinned Builder v45 original four woodland plots with unchanged footprint, rotation and foundation contracts; six-building threshold still enforced"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
-    "src/civilization/village-plot.mjs",
-    "src/civilization/village-connection.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v300-settlement-bearing-cache.json",
+    "tools/civilization/audit-settlement-clearings.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v300-woodland-clearing-reconnaissance.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Woodland seed 180 region [-1,3] v45, exact source IDs and capacities in the archived report",
-    "Temperate bundle 10d3c35613addf9cfdec01812293f42e4d84b6c5c7280463224cfc112613291b. Rebuild with audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road"
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Full exact census CLI in CONTINUATION.md and native positions, source versions, and refusal counts in the archived report",
+    "Current closed paved town seed 19 v45 [3,4], stage sha 11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb, checkpoint 459"
   ]
 }
