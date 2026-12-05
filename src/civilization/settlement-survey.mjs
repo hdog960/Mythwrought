@@ -77,7 +77,7 @@ function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, is
 }
 
 /** Find plots and walkable connections without changing the save.
- * A host can refuse an exact pose through verifyPlot(entry, candidate). */
+ * The host can refuse poses or supply a fallback search after the first stall. */
 export function surveySettlement(options) {
   const survey = scanSettlement(options);
   let step = survey.next();
@@ -130,7 +130,7 @@ function openSettlementHostYield() {
 }
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
-  isReserved = () => false, plotOptions, candidatesPerPlot = 16,
+  isReserved = () => false, plotOptions, fallbackPlotOptions, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -172,10 +172,11 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return bearingColumns.get(key);
   };
 
-  for (let slot = 0; slot < offer.count; slot++) {
+  let searchOptions = plotOptions;
+  for (let slot = 0; slot < offer.count;) {
     let placed = false;
     for (const entry of offer.candidates(slot, selected, candidatesPerPlot)) {
-      const options = plotOptions ? plotOptions(entry, site) : site.classification === 'city'
+      const options = searchOptions ? searchOptions(entry, site) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
@@ -206,7 +207,14 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       placed = true;
       break;
     }
-    if (!placed) break;
+    if (placed) {
+      slot++;
+    } else {
+      if (!fallbackPlotOptions || searchOptions === fallbackPlotOptions) break;
+      searchOptions = fallbackPlotOptions;
+      yield 'fallback-district';
+      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+    }
   }
   if (plots.length < offer.minimum) {
     return { ok: false, state: 'incomplete-settlement', site, plotsFound: plots.length, minimum: offer.minimum };

@@ -27,6 +27,8 @@ const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
 const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
+const adaptiveCitySearch = flags.includes('--adaptive-city-search');
+const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
 const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
@@ -34,13 +36,13 @@ const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFl
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
-  (!compareCitySearch || !defaultCitySearch && !stageFlag) &&
-  (!(compareCitySearch || defaultCitySearch) || !poseFlag && !resumeFlag) &&
+  (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
+  (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search'].includes(flag) ||
+  flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search or --default-city-search.');
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -223,7 +225,7 @@ for (const item of candidates) {
       continue;
     }
     // A missing authored dependency makes every terrain pose equivalent.
-    const missing = (biome !== 'desert' || defaultCitySearch || resumeFlag) && unsupportedHearthMaterial(overlay);
+    const missing = (biome !== 'desert' || startsWithDistricts || resumeFlag) && unsupportedHearthMaterial(overlay);
     if (missing) {
       sourceRefusals.push({ id, ...missing });
       continue;
@@ -273,26 +275,32 @@ if (compareCitySearch) {
 const heights = new Int16Array(size * size), materials = new Uint16Array(heights.length), edge = size + 1;
 const water = new Uint8Array(heights.length);
 const usable = new Int32Array(edge * edge);
-for (let z = 0; !defaultCitySearch && z < size; z++) for (let x = 0; x < size; x++) {
-  const wx = minX + x, wz = minZ + z;
-  const column = !reservedDistrict(wx, wz) && settlementBiomeAt(wx, wz, seed) === site.biome ?
-    readSettlementBearingColumn(world, wx, wz) : null;
-  const dry = column && !column.water;
-  const index = z * size + x;
-  if (dry) {
-    heights[index] = column.topY;
-    materials[index] = column.id;
-  } else if (column?.water) water[index] = 1;
-  const corner = (z + 1) * edge + x + 1;
-  usable[corner] = usable[corner - 1] + usable[corner - edge] - usable[corner - edge - 1] + Number(Boolean(dry));
+let censusReady = false, fallbackAfter;
+function prepareCensus() {
+  if (censusReady) return;
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+    const wx = minX + x, wz = minZ + z;
+    const column = !reservedDistrict(wx, wz) && settlementBiomeAt(wx, wz, seed) === site.biome ?
+      readSettlementBearingColumn(world, wx, wz) : null;
+    const dry = column && !column.water;
+    const index = z * size + x;
+    if (dry) {
+      heights[index] = column.topY;
+      materials[index] = column.id;
+    } else if (column?.water) water[index] = 1;
+    const corner = (z + 1) * edge + x + 1;
+    usable[corner] = usable[corner - 1] + usable[corner - edge] - usable[corner - edge - 1] + Number(Boolean(dry));
+  }
+  censusReady = true;
 }
+if (!startsWithDistricts) prepareCensus();
 
 
 // Use only the natural columns captured at the start of this survey. The
 // native cohort preflight independently reads the live owner at each pose.
 function observeBearingColumn(observed, x, z) {
   assert.equal(observed, world);
-  if (outside(x, z)) return readSettlementBearingColumn(world, x, z);
+  if (!censusReady || outside(x, z)) return readSettlementBearingColumn(world, x, z);
   const index = (z - minZ) * size + x - minX;
   if (water[index]) return { water: true };
   return materials[index] ? { topY: heights[index], id: materials[index] } : null;
@@ -363,25 +371,34 @@ function plotCenters(contract) {
 }
 
 const poseOrder = poses ? [...poses.keys()] : null;
+function exactPlotOptions({ canonicalId: id, placement }) {
+  // The recorded replay retains the original attachment order of its roads.
+  const nextPose = poseOrder?.[selected.length];
+  if (nextPose && id !== nextPose) return { centers: [] };
+  const { trade, institution } = geometry.get(id);
+  const pose = poses?.get(id);
+  const exactTurn = poseTurns.get(id);
+  const centers = pose ? placement.orientations.map(turn => {
+    const [w, , d] = placement.dimensions;
+    return [pose[0] + Math.floor((turn % 2 ? d : w) / 2), pose[1], pose[2] + Math.floor((turn % 2 ? w : d) / 2)];
+  }) : plotCenters(placement);
+  return { centers, radius: pose ? 2 : 6, stride: 2, supportApproach: !trade && !institution,
+    tradeApproach: Boolean(trade || institution),
+    acceptPlacement: ({ plan }) => (!pose || plan.origin.every((value, axis) => value === pose[axis])) &&
+      (exactTurn === undefined || plan.turns === exactTurn) };
+}
+
 const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => true,
   isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || biome === 'snow' ? entries.size : 24,
-  observeBearingColumn: defaultCitySearch ? undefined : observeBearingColumn,
-  plotOptions: defaultCitySearch ? undefined : function ({ canonicalId: id, placement }) {
-    // The recorded replay retains the original attachment order of its roads.
-    const nextPose = poseOrder?.[selected.length];
-    if (nextPose && id !== nextPose) return { centers: [] };
-    const { trade, institution } = geometry.get(id);
-    const pose = poses?.get(id);
-    const exactTurn = poseTurns.get(id);
-    const centers = pose ? placement.orientations.map(turn => {
-      const [w, , d] = placement.dimensions;
-      return [pose[0] + Math.floor((turn % 2 ? d : w) / 2), pose[1], pose[2] + Math.floor((turn % 2 ? w : d) / 2)];
-    }) : plotCenters(placement);
-    return { centers, radius: pose ? 2 : 6, stride: 2, supportApproach: !trade && !institution,
-      tradeApproach: Boolean(trade || institution),
-      acceptPlacement: ({ plan }) => (!pose || plan.origin.every((value, axis) => value === pose[axis])) &&
-        (exactTurn === undefined || plan.turns === exactTurn) };
-  },
+  observeBearingColumn,
+  plotOptions: startsWithDistricts ? undefined : exactPlotOptions,
+  fallbackPlotOptions: adaptiveCitySearch ? entry => {
+    if (!censusReady) {
+      fallbackAfter = selected.length;
+      prepareCensus();
+    }
+    return exactPlotOptions(entry);
+  } : undefined,
   verifyPlot({ canonicalId: id, size, category }, candidate) {
     const { blueprint, trade, overlay } = geometry.get(id);
     let walks;
@@ -405,8 +422,9 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
   },
 });
 assert.deepEqual(world.save(), before);
-const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defaultCitySearch } :
-  { census: { minX, minZ, size, columns: size ** 2, usable: usable.at(-1) } }),
+const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defaultCitySearch } : {}),
+  ...(adaptiveCitySearch ? { adaptiveCitySearch: { fallbackAfter: fallbackAfter ?? null } } : {}),
+  ...(censusReady ? { census: { minX, minZ, size, columns: size ** 2, usable: usable.at(-1) } } : {}),
   ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots: Math.min(poses.size, selected.length) } : {}),
