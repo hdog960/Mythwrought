@@ -53,7 +53,8 @@ assert.ok([oasisVillage, temperateTown, secondTown, v39Village, serviceArg].filt
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? v39Village;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const redwashRestock = process.argv.includes('--redwash-restock');
-const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui') || redwashRestock;
+const redwashMap = process.argv.includes('--redwash-map');
+const redwashCommerceUi = process.argv.includes('--redwash-commerce-ui') || redwashRestock || redwashMap;
 const redwashCommerce = process.argv.includes('--redwash-commerce') || redwashCommerceUi;
 const redwashCitizen = process.argv.includes('--redwash-citizen') || redwashRestock;
 assert.ok(!redwashCitizen || redwashCommerce && (serviceArg || oasisVillage), 'The Redwash citizen uses the original settlement and trade fixture');
@@ -965,6 +966,25 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
+  function readCivicLandmark(page, id) {
+    return page.evaluate(async ({ scope, seed, id }) => {
+      const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
+      const { worldStorage } = civFixtureStorage(localStorage, indexedDB);
+      const raw = worldStorage.getItem('mythwrought-navigation00-observations-v1-' + seed);
+      return raw ? JSON.parse(raw).marks.filter(mark => mark.id === id) : [];
+    }, { scope, seed, id });
+  }
+
+  async function showCivicLandmark(page, id, label) {
+    await page.locator('#miniMapButton').tap();
+    const list = page.locator('#navLandmarkList'), option = list.locator('option[value="' + id + '"]');
+    await option.waitFor({ state: 'attached' });
+    assert.equal(await option.textContent(), label);
+    await list.selectOption(id);
+    await page.waitForFunction(name => document.querySelector('#navMarkerStatus').textContent.startsWith(name + ' · '), label);
+    await page.locator('#closeExploration').tap();
+  }
+
   if (extensionResult && !cityResidence) {
     await first.close();
     let reopened = await openApp();
@@ -1081,7 +1101,30 @@ try {
             } finally { owner.close(); }
           }, { terms, tryRestock, redwashRestock });
         }
-        if (redwashRestock) {
+        if (redwashMap) {
+          const label = 'Redwash Provision House';
+          assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), []);
+          await entry(reopened).tap();
+          await review(reopened, 'Buy', 240);
+          assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), []);
+          await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
+          await feedback(reopened, 'Trade confirmed.');
+          const bought = await read(reopened);
+          assert.equal(bought.revision, 3);
+          assert.deepEqual(bought.actions, [2]);
+          const [marker] = await readCivicLandmark(reopened, 'redwash');
+          assert.deepEqual(marker, { id: 'redwash', kind: 'institution', x: point[0] + .5, y: point[1], z: point[2] + .5, label });
+          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
+          await showCivicLandmark(reopened, 'redwash', label);
+          await reopened.close();
+          reopened = await openApp();
+          await expectHost(reopened, 'active');
+          await showCivicLandmark(reopened, 'redwash', label);
+          assert.deepEqual(await readCivicLandmark(reopened, 'redwash'), [marker]);
+          assert.deepEqual(await read(reopened), bought);
+          commerce = { touchUi: true, itemId, actionReceipts: bought.actions, finalRevision: bought.revision,
+            marker, quoteDidNotReveal: true, exactColdLandmarkAndTrade: true };
+        } else if (redwashRestock) {
           await entry(reopened).tap();
           for (let i = 0; i < 2; i++) {
             await review(reopened, 'Buy', 240);
@@ -1257,14 +1300,16 @@ try {
         commerce = { fixtureTerms: true, itemId, actionReceipts: [2, 7], finalRevision: afterSell.revision,
           coldPendingRecovery: true, cancelledWithoutDebits: true, economy: afterSell.state.economy, stock: afterSell.state.inventory.stock };
       }
-      const edit = [point[0], 31, point[2]];
-      const revoked = await reopened.evaluate(edit => {
-        const game = window.__mythwroughtTest;
-        if (!game.redwashAccess() || game.block(...edit) !== 0 || !game.editBiomeCell(...edit, 3) || !game.editBiomeCell(...edit, 0))
-          throw Error('Could not exercise counter terrain revision');
-        return game.redwashAccess();
-      }, edit);
-      assert.equal(revoked, null);
+      if (!redwashMap) {
+        const edit = [point[0], 31, point[2]];
+        const revoked = await reopened.evaluate(edit => {
+          const game = window.__mythwroughtTest;
+          if (!game.redwashAccess() || game.block(...edit) !== 0 || !game.editBiomeCell(...edit, 3) || !game.editBiomeCell(...edit, 0))
+            throw Error('Could not exercise counter terrain revision');
+          return game.redwashAccess();
+        }, edit);
+        assert.equal(revoked, null);
+      }
       if (redwashWorkday) {
         await reopened.close();
         await setup.evaluate(async ({ scope, seed }) => {
@@ -2107,25 +2152,9 @@ try {
         awayRefused: true, exactColdQuest: true, originalPlacementReceipts: true };
     }
     if (willowchoirMap) {
-      const readMarks = page => page.evaluate(async ({ scope, seed }) => {
-        const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
-        const { worldStorage } = civFixtureStorage(localStorage, indexedDB);
-        const raw = worldStorage.getItem('mythwrought-navigation00-observations-v1-' + seed);
-        return raw ? JSON.parse(raw).marks : [];
-      }, { scope, seed });
       const ask = page => page.getByRole('button', { name: 'Read inscription', exact: true });
       const readTemples = page => page.evaluate(async () => (await window.__mythwroughtTest.openTempleDiscovery()).read());
-      const showLandmark = async page => {
-        await page.locator('#miniMapButton').tap();
-        const list = page.locator('#navLandmarkList');
-        const option = list.locator('option[value="willowchoir"]');
-        await option.waitFor({ state: 'attached' });
-        assert.equal(await option.textContent(), 'Willowchoir');
-        await list.selectOption('willowchoir');
-        await page.waitForFunction(() => document.querySelector('#navMarkerStatus').textContent.startsWith('Willowchoir · '));
-        await page.locator('#closeExploration').tap();
-      };
-      const findWillowchoir = async page => (await readMarks(page)).filter(mark => mark.id === 'willowchoir');
+      const findWillowchoir = page => readCivicLandmark(page, 'willowchoir');
       assert.deepEqual(await findWillowchoir(reopened), []);
       const visit = await walkToAltar(reopened);
       assert.deepEqual(visit.point, point);
@@ -2143,11 +2172,11 @@ try {
       const [marker] = await findWillowchoir(reopened);
       assert.deepEqual(marker, { id: 'willowchoir', kind: 'institution', x: point[0] + .5, y: point[1],
         z: point[2] + .5, label: 'Willowchoir' });
-      await showLandmark(reopened);
+      await showCivicLandmark(reopened, 'willowchoir', 'Willowchoir');
       await reopened.close();
       reopened = await openApp();
       await expectHost(reopened, 'active');
-      await showLandmark(reopened);
+      await showCivicLandmark(reopened, 'willowchoir', 'Willowchoir');
       assert.deepEqual(await findWillowchoir(reopened), [marker]);
       assert.deepEqual(await readTemples(reopened), savedDiscovery);
       assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);

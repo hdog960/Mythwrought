@@ -1261,10 +1261,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let redwashCommerceView=null;
   if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
      new URLSearchParams(location.search).has('redwash-commerce-ui-fixture')){
+    const marketWorld=world;
     void import('./civilization/private-redwash-commerce-view.mjs').then(({mountPrivateRedwashCommerce})=>{
       redwashCommerceView=mountPrivateRedwashCommerce({
         root:status.parentElement,readAccess:readRedwashAccess,
         openOwner:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess),
+        onTrade:visit=>{
+          if(world===marketWorld)exploration.observeInstitution({id:'redwash',label:'Redwash Provision House',point:visit.point});
+        },
         pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,
       });
     });

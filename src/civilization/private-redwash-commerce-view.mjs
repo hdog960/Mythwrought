@@ -13,7 +13,7 @@ const offer = Object.freeze({
 const rows = Object.freeze([Object.freeze({ offerId: 'buy', label: 'Buy 2 Dry Twigs' }),
   Object.freeze({ offerId: 'sell', label: 'Sell 2 Dry Twigs' })]);
 
-export function mountPrivateRedwashCommerce({ root, readAccess, openOwner, pauseWorld, resumeWorld }) {
+export function mountPrivateRedwashCommerce({ root, readAccess, openOwner, pauseWorld, resumeWorld, onTrade }) {
   const document = root.ownerDocument;
   const style = document.createElement('link');
   style.rel = 'stylesheet';
@@ -99,13 +99,22 @@ export function mountPrivateRedwashCommerce({ root, readAccess, openOwner, pause
           return reviewed.ok ? { ...reviewed, currencyLabel: 'fixture units' } : reviewed;
         },
         async submitTrade({ quoteId }) {
+          const visit = readAccess();
           let result;
           try { result = await owner.submit(quoteId); }
           finally { await refresh(owner); }
+          if (result.status === 'committed' && visit) onTrade?.(visit);
           return { committed: result.status === 'committed', definitiveDenial: result.status === 'denied' ||
             result.ok === false && snapshot?.adventure.pendingTrade === null };
         },
-        readPending, recoverTrade: attempt => recover(owner, attempt), onClose: close,
+        readPending,
+        async recoverTrade(attempt) {
+          const visit = readAccess();
+          const result = await recover(owner, attempt);
+          if (result?.status === 'committed' && visit) onTrade?.(visit);
+          return result;
+        },
+        onClose: close,
       });
     } catch {
       if (opened !== epoch) return;
