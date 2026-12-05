@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5c1b715d61ce06ba20c472c49baa3010cfbf6cd0",
+  "head": "9c74b76bd4c235743fed698b8bf0dc8f85c0c73b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV bounded source loading for the 21-building city cohort",
+  "phase": "CIV streamed geometry loading through the original catalog",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The exact city cohort now exports through the existing Builder bounded loader, including source factory versions and original producer blob provenance. An unchanged catalog starts with all 3030 identities and verified all 21 candidate geometry files on demand. Total geometry is 16249514 bytes, with a largest single read of 1572927. The manifest matches all original exact versions and the previous General Stores command reproduced its original manifest SHA.",
-  "blocker": "Production original catalog admissions remain empty for the 21 versioned sources. The content is available for bounded qualification and existing review.",
-  "remaining": "Exercise the bounded payload path over a browser-compatible stream and connect the source-approved catalog into ordinary-world placement once the existing original admission receipts are ready. Complete remaining Alpha gates.",
-  "next": "Add the missing streamed HTTP transport for the bounded geometry loader and verify an exact payload plus truncated, oversized and failed inputs without reading them unbounded into memory.",
+  "done": "The bounded source loader now accepts an HTTP directory and verifies the original digest after bounded stream transfer. The original desktop catalog verified all 21 exported source versions via loopback, coalesced duplicate requests, kept its two-load bound, refused truncated and unavailable files and canceled a stream upon receiving the first oversized chunk. Linux WebKit 26.5 verified the largest original in one request, with 1572927 bytes and 10213 authored placements.",
+  "blocker": "The original catalog requires structural, functional, visual, placement and original approval receipts. The tested browser transport preserves payload identity but does not authorize admission.",
+  "remaining": "Prepare the exact original production admission inputs and connect qualified sources to the existing guarded normal-world planner. Physical iPhone and the remaining Alpha gates remain open.",
+  "next": "Assemble a reviewable exact-version cohort from native placement, source visuals and bounded source evidence under the existing catalog contract. Verify approved-scope handling using the original owner interfaces and leave the genuine approval gate explicit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "All 21 exact originals reopened through the two-load bounded Builder catalog, with duplicate, stale, corrupt and oversize input checks",
-    "15-version legacy General Stores manifest matched 4f0acb79052e7a77ab1a60cc9a4b162ae2702ef299099d919017a7f4786cc175",
+    "Real localhost streamed loader for all 21 versioned payloads with source read bounds",
+    "One largest-payload Linux WebKit test against the exact original",
     "Syntax and git diff --check"
   ],
   "files": [
-    "tools/civilization/build-bounded-builder-source.mjs",
-    "tools/civilization/pinned-builder-sources.mjs",
+    "src/civilization/bounded-building-source.mjs",
+    "tools/civilization/audit-bounded-builder-http.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-bounded-cohort.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-bounded-http.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Original Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Run build-bounded-builder-source.mjs with --cohort=docs/developer-checkpoints/evidence/2026-12-04/v333-seed42-continued-city-native.json. Manifest SHA fcd64958d7b668107f5f31cea702b6d8cb2ebb7198428224b0cfa14ed5bbba1a."
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Regenerate the continued city bounded directory using the checkpoint 561 command, then pass it and the pinned Builder checkout to audit-bounded-builder-http.mjs."
   ]
 }
