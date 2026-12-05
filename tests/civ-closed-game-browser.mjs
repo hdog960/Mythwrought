@@ -2074,6 +2074,8 @@ try {
       const report = page => page.getByRole('button', { name: 'Report to Hillwood Scholar', exact: true });
       const journal = page => page.getByRole('region', { name: 'Adventure journal' });
       const openJournal = page => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+      const track = page => journal(page).getByRole('button', { name: 'Track quest', exact: true }).tap();
+      const studyLandmark = 'hillwood-study';
       const readBytes = page => page.evaluate(async ({ scope, seed, generator }) => {
         const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
         const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
@@ -2106,13 +2108,20 @@ try {
         return source;
       }
       assert.equal(await ask(reopened).isVisible(), false);
+      assert.deepEqual(await readCivicLandmark(reopened, studyLandmark), []);
       const offer = await speakAtStudy(reopened, ask);
       await reopened.waitForFunction(() => document.querySelector('#status').textContent === 'A Visit to Willowchoir started');
       const initial = JSON.parse(await readBytes(reopened));
       assert.equal(initial.revision, 1);
       assert.equal(JSON.parse(initial.receipts[0].outcome).providerId, offer.id);
+      const [studyMarker] = await readCivicLandmark(reopened, studyLandmark);
+      assert.deepEqual(studyMarker, { id: studyLandmark, kind: 'institution', x: -1974.5, y: 9, z: -1070.5, label: 'Hillwood Study' });
       await openJournal(reopened);
       await journal(reopened).getByText('Read the original altar inscription at Willowchoir. — 0/1', { exact: true }).waitFor();
+      await track(reopened);
+      await reopened.getByText('Read the altar inscription at Willowchoir, then report to the Hillwood Scholar.', { exact: true }).waitFor();
+      assert.equal(await reopened.locator('#explorationOverlay').isVisible(), false);
+      assert.deepEqual(await readCivicLandmark(reopened, 'willowchoir'), []);
       await journal(reopened).getByRole('button', { name: 'Close' }).tap();
       const visit = await walkToAltar(reopened);
       assert.deepEqual(visit.point, point);
@@ -2129,6 +2138,13 @@ try {
       }, shrineReceipt.request);
       assert.deepEqual(verified, { ok: true, replayed: true, receipt: shrineReceipt });
       assert.equal(await report(reopened).isVisible(), false);
+      await openJournal(reopened);
+      await track(reopened);
+      await reopened.locator('#explorationOverlay').waitFor();
+      assert.equal(await journal(reopened).isVisible(), false);
+      assert.equal(await reopened.locator('#navLandmarkList').inputValue(), studyLandmark);
+      assert.equal(await reopened.locator('#navMarkerStatus').textContent(), 'Hillwood Study · X -1974.5 Y 9.0 Z -1070.5');
+      await reopened.locator('#closeExploration').tap();
       const reported = await speakAtStudy(reopened, report);
       await reopened.waitForFunction(() => document.querySelector('#status').textContent === 'A Visit to Willowchoir completed');
       const raw = await readBytes(reopened), complete = JSON.parse(raw);
@@ -2147,8 +2163,10 @@ try {
       await journal(reopened).getByRole('button', { name: 'Close' }).tap();
       assert.equal(await ask(reopened).isVisible(), false);
       assert.equal(await report(reopened).isVisible(), false);
+      assert.deepEqual(await readCivicLandmark(reopened, studyLandmark), [studyMarker]);
       assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
       civicQuest = { offer, visit, reported, shrineReceipt, receipts: complete.receipts,
+        studyMarker, activeTrackKeptAltarHidden: true, returnTrackOpenedStudy: true, exactColdStudyMarker: true,
         awayRefused: true, exactColdQuest: true, originalPlacementReceipts: true };
     }
     if (willowchoirMap) {

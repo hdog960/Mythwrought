@@ -74,8 +74,10 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
     dialog.showModal();
     feedback = document.createElement('p');
     feedback.setAttribute('role', 'status');
-    panel = mountAdventureJournal(dialog, { readJournal, onClose: close,
-      onTrack: ({ questId }) => { feedback.textContent = quests.get(questId)?.trackingHint ?? ''; } });
+    panel = mountAdventureJournal(dialog, { readJournal, onClose: close, onTrack: ({ questId }) => {
+      const quest = quests.get(questId);
+      if (!quest?.trackLandmark?.(close) && dialog.open) feedback.textContent = quest?.trackingHint ?? '';
+    } });
     dialog.append(feedback);
     refresh();
   });

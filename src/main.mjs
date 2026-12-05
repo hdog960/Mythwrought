@@ -1507,11 +1507,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       import('./age-of-discovery/first-descent-journal.mjs')]).then(([owner,journal])=>{
       willowchoirQuest=owner;
       let questJournal=null;
+      const studyLandmark='hillwood-study';
       const showJournal=()=>{
-        if(owner.status()==='available')return;
-        questJournal??=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
+        if(questJournal||!hillwoodScholar.isCurrent()||owner.status()==='available')return;
+        // Acceptance is recorded only after speaking to this registered scholar at the study.
+        exploration.observeInstitution({id:studyLandmark,label:'Hillwood Study',point:hillwoodScholar.study.map(Math.floor)});
+        questJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
           resumeWorld:resumeAdventure,questId:'discovery:quest:willowchoir-visit',questName:'A Visit to Willowchoir',
-          trackingHint:'Read the altar inscription at Willowchoir, then report to the Hillwood Scholar.'});
+          trackingHint:'Read the altar inscription at Willowchoir, then report to the Hillwood Scholar.',
+          trackLandmark:close=>hillwoodScholar.isCurrent()&&owner.status()==='ready'&&exploration.openLandmark(studyLandmark,close)});
       };
       showJournal();
       updateWillowchoirQuestControls=()=>{

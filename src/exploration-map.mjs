@@ -286,22 +286,25 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     if(paintRequest!==null){cancelAnimationFrame(paintRequest);paintRequest=null;}
     flushAll();render();document.getElementById('scene').focus({preventScroll:true});
   }
-  openButton.addEventListener('click',()=>{
-    if(!overlay.hidden||!canOpen())return;
+  function open(){
+    if(!overlay.hidden||!canOpen())return false;
     syncSeed();onOpen();
     nav.viewport.reset();selected=null;markerName.value='';flushAll();
     overlay.hidden=false;gestures.open();render();closeButton.focus({preventScroll:true});
-  });
+    return true;
+  }
+  openButton.addEventListener('click',open);
   closeButton.addEventListener('click',close);
   hereMarker.addEventListener('click',()=>{const p=pose();selectTarget({x:p.x,z:p.z});});
   markerList.addEventListener('change',()=>selectTarget(nav.navigator.visiblePins().find(p=>p.id===markerList.value)||null));
   function selectLandmark(id){const p=catalog.visible().find(m=>m.id===id);selectTarget(p?{...p,id:undefined,landmarkId:p.id}:null);}
   landmarkList.addEventListener('change',()=>selectLandmark(landmarkList.value));
-  focusMarker.addEventListener('click',()=>{
+  function focusSelection(){
     if(!selected)return;
     resetPointers();nav.viewport.reset();const player=pose(),zoom=nav.viewport.snapshot().zoom;
     nav.viewport.panPixels({dx:(player.x-selected.x)*zoom/4,dy:(player.z-selected.z)*zoom/4});renderExpanded();
-  });
+  }
+  focusMarker.addEventListener('click',focusSelection);
   for(const [button,action] of [[addMarker,'add'],[renameMarker,'rename'],[removeMarker,'remove'],[undoMarker,'undo']])
     button.addEventListener('click',()=>editMarker(action));
   overlay.addEventListener('pointerdown',e=>{if(e.target===overlay)close();});
@@ -434,6 +437,14 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
         lastPaint=now;
       }
       if(now-lastSave>5000){flushAll();lastSave=now;}
+    },
+    openLandmark(id,closeSource){
+      syncSeed();
+      if(!overlay.hidden||!catalog.visible().some(marker=>marker.id===id))return false;
+      closeSource();
+      if(!open())return false;
+      selectLandmark(id);focusSelection();
+      return true;
     },
     observeInstitution({id,label,point:[x,y,z]}){
       syncSeed();

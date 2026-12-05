@@ -23,12 +23,14 @@ const shifts = [
   ],
 ].map(path => Object.freeze(path.map(point => Object.freeze(point))));
 
-export function openHillwoodScholar(ports) {
-  return openWorkplaceCitizen({ ...ports, placement, reference: hillwoodReceipt, shifts,
+export async function openHillwoodScholar(ports) {
+  const study = shifts[0].at(-1);
+  const scholar = await openWorkplaceCitizen({ ...ports, placement, reference: hillwoodReceipt, shifts,
     displayName: 'Hillwood Scholar', appearance: 'aw:canopy-healer', biome: 'meadow', workplace: 'hillwood',
     registryGeneration: 'civ-host-fixture-hillwood-scholar',
     assignment: { id: 'citizen:hillwood:2026:scholar', occupation: 'resident-scholar', home,
-      study: shifts[0].at(-1), placement: placement.digest },
+      study, placement: placement.digest },
     intents: { travel: ['walk-to-study', 'walk-to-sleeping-wing'], rest: ['study', 'rest-at-home'] },
   });
+  return scholar && Object.freeze({ ...scholar, study });
 }
