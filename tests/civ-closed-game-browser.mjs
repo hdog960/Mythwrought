@@ -141,6 +141,11 @@ assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed cit
 const cityTheaterArg = process.argv.find(arg => arg.startsWith('--city-theater='));
 const cityTheater = Boolean(cityTheaterArg);
 assert.ok(!cityTheater || alphaCity && cityServiceArg, 'The original Theater requires the signed Alpha Willowchoir stage');
+const willowchoirStreetPath = process.argv.find(arg => arg.startsWith('--city-willowchoir-street='))?.slice('--city-willowchoir-street='.length);
+assert.ok(!willowchoirStreetPath || currentAlphaCity && cityTheater, 'The branch requires the exact current city and Willowcue');
+const willowchoirStreet = willowchoirStreetPath ? JSON.parse(await readFile(willowchoirStreetPath, 'utf8')) : null;
+const willowchoirStreetEvidence = willowchoirStreet ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v309-willowchoir-street-native.json'), 'utf8')) : null;
 const cityGuardResponse = process.argv.includes('--city-guard-response');
 const cityGuard = process.argv.includes('--city-guard') || cityGuardResponse;
 assert.ok(!cityGuardResponse || cityRoad, 'Guard response requires the authenticated city street');
@@ -1568,6 +1573,34 @@ try {
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
+  }
+  let willowchoirPredecessors, willowchoirStreetReceipt;
+  const commitWillowchoirStreet = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+    { record: willowchoirStreet.witness, predecessors: willowchoirPredecessors.map(receipt => receipt.request) });
+  if (willowchoirStreet) {
+    const digest = createHash('sha256').update(willowchoirStreet.witness).digest('hex');
+    assert.equal(willowchoirStreet.sourceSha256, additionalExtension.digest);
+    assert.equal(digest, willowchoirStreetEvidence.stageSha256);
+    assert.deepEqual(willowchoirStreet.scope, identity);
+    willowchoirPredecessors = await setup.evaluate(async () => {
+      const { request, history, openOwner } = window.extension;
+      const owner = await openOwner(() => null);
+      try {
+        const results = await Promise.all([...history, request].map(entry => owner.recover(entry)));
+        if (results.some(row => !row.ok || !row.replayed)) throw Error('Original city receipt history is unavailable');
+        return results.map(row => row.receipt);
+      } finally { owner.close(); }
+    });
+    assert.deepEqual(willowchoirPredecessors.map(receipt => receipt.revision), [1, 2, 3, 4, 5]);
+    await recoverFollowing(willowchoirStreet.witness, willowchoirPredecessors.at(-1));
+    const committed = await commitWillowchoirStreet();
+    assert.equal(committed.ok, true, JSON.stringify(committed));
+    assert.equal(committed.replayed, false);
+    assert.equal(committed.receipt.revision, 6);
+    const { stage } = openVillagePlacementStage(willowchoirStreet.witness, identity);
+    const reference = villagePlacementReceiptReference(identity, digest, 'extension', stage.extension);
+    assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: stage.plots });
+    willowchoirStreetReceipt = committed.receipt;
   }
   const townServiceResults = [];
   for (const [index] of townServiceStages.entries()) {
@@ -3710,6 +3743,60 @@ try {
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       ...(confirmedDamage ? { confirmedDamage } : {}),
       physicalPlacementUnchanged: true }, null, 2));
+  } else if (willowchoirStreet) {
+    const { junction, firstBranchCobble } = willowchoirStreetEvidence;
+    const sourceRoad = cityRoadEvidence.witness.connection.route;
+    const near = sourceRoad[sourceRoad.findIndex(([x, , z]) => x === junction.x && z === junction.z) - 1];
+    assert.ok(near);
+    const oldCell = [junction.x, Math.floor(junction.feet), junction.z];
+    const cells = [oldCell, firstBranchCobble];
+    const readCobbles = page => page.evaluate(points => points.map(at => window.__mythwroughtTest.block(...at)), cells);
+    assert.deepEqual(await readCobbles(first), [71, 71]);
+    await first.bringToFront();
+    await first.evaluate(at => window.__mythwroughtTest.teleportCave(...at), near);
+    await first.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    async function walkCenter([x, y, z]) {
+      const expected = [x + .5, y, z + .5];
+      await first.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1.55, z), expected);
+      await first.keyboard.down('w');
+      try {
+        return await first.waitForFunction(([x, y, z]) => {
+          const game = window.__mythwroughtTest;
+          const pose = game.m5ObservedPose();
+          if (pose.onGround && Math.hypot(pose.x - x, pose.z - z) <= .2 && Math.abs(pose.feet - y) <= .04) return pose;
+          game.aimAtStagedPoint(x, y + 1.55, z);
+          return null;
+        }, expected, { timeout: 20000 }).then(handle => handle.jsonValue());
+      } catch (error) {
+        const pose = await first.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+        throw Error('Stock movement missed the street junction at ' + JSON.stringify({ expected, pose }), { cause: error });
+      } finally { await first.keyboard.up('w'); }
+    }
+    const splice = [junction.x, junction.feet, junction.z];
+    const arrived = await walkCenter(splice);
+    const branch = await walkCenter([firstBranchCobble[0], junction.feet, firstBranchCobble[2]]);
+    const returned = await walkCenter(splice);
+    const { glError, contextLost } = await first.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.equal(glError, 0);
+    assert.equal(contextLost, false);
+    const expected = await setup.evaluate(() => window.fixture.readNativeSave());
+    await saveThroughMenu(first);
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const cold = await setup.evaluate(() => window.fixture.readNativeSave());
+    assert.equal(cold.base[0], expected.base[0]);
+    assert.deepEqual(cold.pack2, expected.pack2);
+    assert.deepEqual(await readCobbles(reopened), [71, 71]);
+    assert.equal((await state()).witness, false);
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await commitWillowchoirStreet(), { ok: true, replayed: true, receipt: willowchoirStreetReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, oldCell, newCell: firstBranchCobble,
+      arrived, branch, returned, glError, contextLost, exactColdTerrainAndPack2: true,
+      priorReceiptRevisions: willowchoirPredecessors.map(receipt => receipt.revision), receipt: willowchoirStreetReceipt,
+      exactReceiptRetry: true }, null, 2));
   } else if (temperateCity) {
     const native = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
       'civ-' + cityProfile + '-temperate-city-native.json'), 'utf8'));
