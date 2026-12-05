@@ -130,7 +130,7 @@ function openSettlementHostYield() {
 }
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
-  isReserved = () => false, plotOptions, fallbackPlotOptions, candidatesPerPlot = 16,
+  isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -175,7 +175,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   let searchOptions = plotOptions;
   for (let slot = 0; slot < offer.count;) {
     let placed = false;
-    for (const entry of offer.candidates(slot, selected, candidatesPerPlot)) {
+    const candidates = offer.candidates(slot, selected, candidatesPerPlot);
+    if (plotPriority) candidates.sort((a, b) => plotPriority(b) - plotPriority(a));
+    for (const entry of candidates) {
       const options = searchOptions ? searchOptions(entry, site) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);

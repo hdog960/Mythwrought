@@ -27,6 +27,7 @@ const biomeFlag = flags.find(flag => flag.startsWith('--biome='));
 const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
 const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
+const housingFlag = flags.find(flag => flag.startsWith('--housing-target='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
 const adaptiveCitySearch = flags.includes('--adaptive-city-search');
@@ -34,6 +35,7 @@ const writeLease = flags.includes('--lease');
 const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
+const housingTarget = housingFlag ? Number(housingFlag.slice('--housing-target='.length)) : 0;
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
 const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
 const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFlag?.slice('--resume-poses='.length);
@@ -43,12 +45,13 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
+  (!housingFlag || adaptiveCitySearch && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
   flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease'].includes(flag) ||
-    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease with that rehearsal and a stage path to exercise the native writer.');
+    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease with that rehearsal and a stage path to exercise the native writer, or --housing-target=COUNT to prioritize residential beds.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -279,6 +282,21 @@ if (sheet) {
   assert.equal(catalog.query({ biome: site.biome, settlement: 'city' }).length, entries.size);
 }
 
+const housingById = new Map();
+let offeredBeds = 0, selectedBeds = 0;
+if (housingTarget) {
+  for (const { canonicalId: id, category } of entries.values()) {
+    if (category !== 'house') continue;
+    const count = geometry.get(id).overlay?.staticPlacements.filter(cell => cell.asset === 'pack5:082').length ?? 0;
+    housingById.set(id, count);
+    offeredBeds += count;
+  }
+  if (offeredBeds < housingTarget) {
+    console.log(JSON.stringify({ builderHead, site, state: 'insufficient-authored-beds', housingTarget, offeredBeds }, null, 2));
+    process.exit(1);
+  }
+}
+
 if (compareCitySearch) {
   const compare = options => {
     const columns = new Set();
@@ -418,7 +436,9 @@ function exactPlotOptions({ canonicalId: id, placement }) {
 
 let eligibilityWithdrawn = false;
 const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => !eligibilityWithdrawn,
-  isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || biome === 'snow' ? entries.size : 24,
+  isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || housingTarget || biome === 'snow' ? entries.size : 24,
+  plotPriority: housingTarget ? ({ canonicalId, placement: { dimensions: [width, , depth] } }) =>
+    selectedBeds < housingTarget ? (housingById.get(canonicalId) ?? 0) / (width * depth) : 0 : undefined,
   observeBearingColumn,
   plotOptions: startsWithDistricts ? undefined : exactPlotOptions,
   fallbackPlotOptions: adaptiveCitySearch ? entry => {
@@ -444,6 +464,7 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
       return false;
     }
     if (!defaultCitySearch) reserveCandidate(candidate);
+    if (housingTarget) selectedBeds += housingById.get(id) ?? 0;
     const { origin, turns, sourceVersion, foundationCells } = candidate.plan;
     selected.push({ id, sourceVersion, origin, turns, foundationCells, size, category });
     console.error('Surveyed native city plot', selected.length, id);
@@ -453,14 +474,15 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
 assert.deepEqual(world.save(), before);
 const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defaultCitySearch } : {}),
   ...(adaptiveCitySearch ? { adaptiveCitySearch: { fallbackAfter: fallbackAfter ?? null } } : {}),
+  ...(housingTarget ? { housing: { target: housingTarget, offeredBeds, selectedBeds } } : {}),
   ...(sheet ? { originalCatalogRehearsal: { technicalSheetSha256: sha(sheetBytes), missingApprovalRefused: true } } : {}),
   ...(censusReady ? { census: { minX, minZ, size, columns: size ** 2, usable: usable.at(-1) } } : {}),
   ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots: Math.min(poses.size, selected.length) } : {}),
   selected, refused, sourceRefusals, productionAdmitted: false };
-if (!survey.ok || surveyOnly) {
-  console.log(JSON.stringify({ ...evidence, state: survey.ok ? 'reserved-default-seed' : survey.state,
+if (!survey.ok || surveyOnly || selectedBeds < housingTarget) {
+  console.log(JSON.stringify({ ...evidence, state: !survey.ok ? survey.state : surveyOnly ? 'reserved-default-seed' : 'insufficient-housing',
     minimum: survey.minimum, ...(surveyOnly ? { surveyOnly } : {}) }, null, 2));
   process.exitCode = 1;
 } else {
