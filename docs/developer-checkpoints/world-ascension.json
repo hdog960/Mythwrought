@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0d2f310e2d830bfa95e968056443c5b102a8a369",
+  "head": "03245cff43855d415fe7c05a9758cc589867d4d9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW08 map storage compatibility with the installed production build",
+  "phase": "CIV9-CIV13 shared shrine and merchant workdays in the generated desert town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v304 saves new grounded civic and Underworld landmarks in a per-world companion while preserving the legacy cave, alpine and terrain observation record. The exact pinned production parser can open, edit and save the legacy record after the upgrade. v304 retains those changes and both original Cinnabar landmarks when reopened. Migration recovers two verified copies after interrupted cleanup and refuses stale writes to either key. The actual Chromium Map and Save path confirms both town markers land in the companion and reopen exactly.",
-  "blocker": "The generated town still needs ordinary placement and catalog activation. Physical iPhone, creator approval and the one-week Alpha playtest remain required for release.",
-  "remaining": "Continue original Alpha integration and release qualification. Current CIV buildings remain part of the isolated development proof and production catalog approval remains open.",
-  "next": "Use the exact paved twelve-building desert town to join the original Redwash counter and Sunshale attendant in the same native save. Prove ordinary controls can reach, trade and reopen both without changing the authenticated placement receipt.",
+  "done": "The original paved twelve-building Cinnabar town now reproduces the exact original Redwash and Sunshale workdays through their typed native workplace owners. Redwash's stocked counter and Sunshale's original Five Lamps court share the same v45 seed and placement receipt. Native collision confirms 16 merchant positions and 20 attendant positions in both directions. In the closed game, the player uses the original entrance, court discovery and Redwash touch commerce controls. The shrine landmark, grounded attendant save, trade receipt and twelve building identities persist through the final cold reopen.",
+  "blocker": "This development fixture uses isolated commerce terms. Production catalog approval, natural ordinary placement and physical iPhone acceptance remain open.",
+  "remaining": "Broaden the original ordinary generation path, regional roster and production economy. Continue existing Alpha, physical iPhone and final release gates.",
+  "next": "Feed genuine exploration of Cinnabar Town and the original market court through the existing Adventure quest, receipt and Journal owners. Verify both map-linked points and preserve all existing town placement and save bytes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "31 focused navigation, app update and atomic cache tests",
-    "audit-navigation-rollback.mjs pinned production checkout at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
-    "Chromium 156 exact typed town map landmarks in companion after cold reopen",
-    "765 exact candidate assets manifest"
+    "Native audit-surveyed-redwash.mjs TOWN_STAGE, both workday directions and stock counter access",
+    "Native audit-sunshale-attendant.mjs TOWN_STAGE --surveyed PINNED_BUILDER, both workday directions and exact grounded temple floor",
+    "Chromium 156 --surveyed-settlement=TOWN_STAGE --placement-identities --surveyed-town-life"
   ],
   "files": [
-    "src/navigation00/navigation-observation-catalog.mjs",
-    "src/manual-biomes/profile-storage.mjs",
-    "tools/civilization/audit-navigation-rollback.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v304-map-production-rollback.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v304-cinnabar-map-companion-browser.json"
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-surveyed-redwash.mjs",
+    "tools/civilization/audit-sunshale-attendant.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v304-town-life-browser.json"
   ],
   "recovery": [
-    "v304 20261204-map-rollback-compatibility-rc1",
-    "Paved seed-19 town full bundle sha256 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc",
-    "Original key mythwrought-navigation00-observations-v1-SEED and new mythwrought-navigation00-landmarks-v1-SEED"
+    "v304 development release 20261204-map-rollback-compatibility-rc1",
+    "Seed 19 region [3,4], full v299 stage sha256 393c1b418852d29e9e3fbccd52475926076f64115364a8cc95b4a6e1ef4915cc",
+    "The companion map store and original town placement and road receipts remain authoritative"
   ]
 }
