@@ -1206,7 +1206,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       });
     });
   }
-  const firstDescentEnabled=loopback&&!civGameFixture&&!mountForgottenDepths&&new URLSearchParams(location.search).has('first-descent-fixture');
+  const firstDescentEnabled=loopback&&!civGameFixture&&new URLSearchParams(location.search).has('first-descent-fixture');
   let firstDescent=null, questWorld=null, firstDescentLocation=null, lastDescentAttempt=-Infinity;
   function updateFirstDescent(now){
     if(!firstDescentEnabled)return;
@@ -1350,7 +1350,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           readPlayer,readSession:()=>mobSession,resident,isCurrent});
         resetLiveMobSession();
         dungeonJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner:discovery,
-          pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,questName:'Forgotten Passages',
+          pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,questId:'discovery:quest:forgotten-passages',questName:'Forgotten Passages',
           trackingHint:'Explore rooms you have not already recorded.'});
         dungeonPlatformButton=document.createElement('button');
         dungeonPlatformButton.type='button';

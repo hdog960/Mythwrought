@@ -69,7 +69,8 @@ const sleepingColossus = process.argv.includes('--sleeping-colossus');
 const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
-const firstDescentQuest = process.argv.includes('--first-descent-quest');
+const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal');
+const firstDescentQuest = process.argv.includes('--first-descent-quest') || forgottenDepthsSharedJournal;
 const forgottenPassages = process.argv.includes('--forgotten-passages');
 const forgottenDepthsLoot = process.argv.includes('--forgotten-depths-loot');
 const forgottenDepthsReward = process.argv.includes('--forgotten-depths-reward') || forgottenDepthsLoot;
@@ -114,7 +115,7 @@ const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-disco
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsArcDamage || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
   forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat ||
   forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover ||
-  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance || forgottenDepthsConclaveSecret;
+  forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance || forgottenDepthsConclaveSecret || forgottenDepthsSharedJournal;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -999,8 +1000,8 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
-  function readDungeonBytes() {
-    const key = JSON.stringify(['world:' + basinSeed, activeGenerator, 'fd-v41-relocated-candidate-r2']);
+  function readWorldGameplayBytes(generation = 'fd-v41-relocated-candidate-r2') {
+    const key = JSON.stringify(['world:' + basinSeed, activeGenerator, generation]);
     return page.evaluate(async ({ scope, prefix, key }) => {
       const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
       return new Promise((resolve, reject) => {
@@ -1031,7 +1032,7 @@ try {
     if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition)
       await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
     if (forgottenDepthsDiscovery) {
-      const readBytes = readDungeonBytes;
+      const readBytes = readWorldGameplayBytes;
       const waitForRevision = revision => page.waitForFunction(revision =>
         window.__mythwroughtTest?.forgottenDepthsDiscovery()?.revision === revision, revision, { timeout: 25000 });
       await waitForRevision(preparedExpedition?.revision ?? 0);
@@ -1046,13 +1047,76 @@ try {
         assert.equal(await readBytes(), before);
         await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
       }
-      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition && !forgottenDepthsSecondEntrance) {
+      if (!forgottenDepthsGate && !forgottenDepthsStair && !forgottenDepthsPuzzle && !preparedExpedition &&
+          !forgottenDepthsSecondEntrance && !forgottenDepthsSharedJournal) {
         startPhase('verify the connector creates no room discovery and walk into the original entrance');
         poses.push(await walkTo(source.entrance));
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsSecondEntrance) {
+      if (forgottenDepthsSharedJournal) {
+        startPhase('accept both original quests from the single Adventure Journal');
+        const entry = page.getByRole('button', { name: 'Adventure Journal', exact: true });
+        const dialog = page.getByRole('dialog', { name: 'Adventure Journal', exact: true });
+        const journal = dialog.getByRole('region', { name: 'Adventure journal' });
+        const card = name => journal.locator('article').filter({ has: page.getByRole('heading', { name, exact: true }) });
+        const first = card('First Descent'), passages = card('Forgotten Passages');
+        const readFirstBytes = () => readWorldGameplayBytes('alpha-first-descent');
+        const close = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
+        await entry.tap({ timeout: 25000 });
+        await dialog.getByRole('button', { name: 'Begin First Descent', exact: true }).tap();
+        await dialog.getByRole('button', { name: 'Begin Forgotten Passages', exact: true }).tap();
+        await first.getByText(/0\/1/).waitFor();
+        await passages.getByText(/0\/5/).waitFor();
+        await close();
+        assert.equal(await entry.count(), 1);
+        await waitForRevision(1);
+
+        startPhase('advance First Descent and Forgotten Passages through their original physical routes');
+        await page.evaluate(() => window.__mythwroughtTest.teleportCave(-104,-29,154));
+        poses.push(await walkTo([-106,-30,154], .4));
+        await regionalFeedback('First Descent objective recorded');
+        await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
+        poses.push(await walkTo(source.entrance));
+        await waitForRevision(2);
+        poses.push(await walkTo(source.hub));
+        await waitForRevision(3);
+        const firstBytes = await readFirstBytes(), passageBytes = await readBytes();
+        const firstRecord = JSON.parse(firstBytes), passageRecord = JSON.parse(passageBytes);
+        const firstRun = JSON.parse(firstRecord.state).run, passageRun = JSON.parse(passageRecord.state).quest;
+        assert.equal(firstRecord.revision, 2);
+        assert.equal(firstRun.status, 'ready');
+        assert.equal(passageRun.status, 'active');
+        assert.equal(passageRun.counts['discovery:objective:forgotten-passages'], 2);
+
+        startPhase('cold reopen one journal and inspect both independent quest receipts');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(3);
+        assert.equal(await readFirstBytes(), firstBytes);
+        assert.equal(await readBytes(), passageBytes);
+        await entry.tap({ timeout: 25000 });
+        await first.getByText(/1\/1/).waitFor();
+        await passages.getByText(/2\/5/).waitFor();
+        await journal.getByRole('button', { name: 'Ready', exact: true }).tap();
+        assert.equal(await first.isVisible(), true);
+        assert.equal(await passages.count(), 0);
+        await first.getByRole('button', { name: 'Track quest', exact: true }).tap();
+        await dialog.getByText('Follow a natural passage beneath the surface.', { exact: true }).waitFor();
+        await journal.getByRole('button', { name: 'Active', exact: true }).tap();
+        assert.equal(await passages.isVisible(), true);
+        assert.equal(await first.count(), 0);
+        await passages.getByRole('button', { name: 'Track quest', exact: true }).tap();
+        await dialog.getByText('Explore rooms you have not already recorded.', { exact: true }).waitFor();
+        await close();
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, firstRun, passageRun,
+          firstReceipts: firstRecord.receipts, passageReceipts: passageRecord.receipts,
+          oneJournal: true, exactColdRecovery: true, unchangedWorld: true, glError }, null, 2));
+      } else if (forgottenDepthsSecondEntrance) {
         startPhase('walk the reviewed second native stair and discover its original entrance and hub');
         const untouched = await readBytes();
         for (const point of expected.stations.slice(1,-2)) poses.push(await walkTo(point));
@@ -5669,7 +5733,7 @@ try {
       for (const station of entrance.stations.slice(1,-1)) poses.push(await walkTo(station));
       await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 1,
         undefined, { timeout: 25000 });
-      dungeonBytes = await readDungeonBytes();
+      dungeonBytes = await readWorldGameplayBytes();
       const record = JSON.parse(dungeonBytes);
       assert.deepEqual(JSON.parse(record.state).discovered, ['r0.0']);
       assert.deepEqual(await saved(basinSeed), before);
@@ -5738,7 +5802,7 @@ try {
     if (dungeon) {
       await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 1,
         undefined, { timeout: 25000 });
-      assert.equal(await readDungeonBytes(), dungeonBytes);
+      assert.equal(await readWorldGameplayBytes(), dungeonBytes);
       assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()), dungeon.source);
     }
     assert.deepEqual(JSON.parse(canonical.state).crossing.player, { dimension: 'main', x: 143, y: -26, z: 126 });
