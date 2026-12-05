@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
@@ -78,29 +79,55 @@ if (existingManifest) {
 }
 const records = [];
 let reusedPayloads = 0;
-for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId = canonicalId,
-  versionBasis, signature } of effective) {
-  const name = version + '.json', compiled = versionBasis === 'compiled-cells-and-source';
-  const existing = await readExisting(name);
-  const reused = !compiled && existing && sha256(existing) === version;
-  const blueprint = reused ? JSON.parse(existing) : await inherited.inspectBlueprint(canonicalId, version);
-  assert.equal(blueprint?.id, producerId);
-  const encoded = reused ? existing : Buffer.from(JSON.stringify(blueprint));
-  const payloadSha256 = reused ? version : sha256(encoded);
-  if (compiled) {
-    const geometry = blueprint.cells ?? blueprint.voxels ?? blueprint.placements;
-    assert.ok(Array.isArray(geometry));
-    assert.equal(sha256(JSON.stringify(geometry)), signature, canonicalId);
-    assert.equal(sha256(sourceBlob + '\n' + signature), version, canonicalId);
-  } else {
-    assert.equal(payloadSha256, version, canonicalId);
-  }
-  if (reused) reusedPayloads++;
-  else await publishFile(name, encoded, existing);
-  records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length,
-    ...(compiled ? { payloadSha256 } : {}) });
-  if (fullCatalog && records.length % 250 === 0) console.error(`Built ${records.length} of ${effective.length} geometry files`);
+const batches = new Map();
+for (const source of effective) {
+  const key = source.sourceSelection === 'cohort' ? source.sourcePath + '#' + source.sourceExport : source.canonicalId;
+  const batch = batches.get(key) ?? [];
+  batch.push(source);
+  batches.set(key, batch);
 }
+for (const batch of batches.values()) {
+  let cohort;
+  for (const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId = canonicalId,
+    versionBasis, signature } of batch) {
+    const name = version + '.json', compiled = versionBasis === 'compiled-cells-and-source';
+    const existing = await readExisting(name);
+    const reused = !compiled && existing && sha256(existing) === version;
+    let blueprint;
+    if (reused) {
+      blueprint = JSON.parse(existing);
+    } else if (batch.length === 1) {
+      blueprint = await inherited.inspectBlueprint(canonicalId, version);
+    } else {
+      // The original catalog selects each row from the same authored cohort.
+      // Generate that cohort once and retain only the current producer's rows.
+      if (!cohort) {
+        const module = await import(pathToFileURL(resolve(builder, sourcePath)));
+        const originals = module[sourceExport]();
+        assert.ok(Array.isArray(originals), 'Expected the pinned Builder cohort array');
+        cohort = new Map(originals.map(original => [original.id, original]));
+      }
+      blueprint = cohort.get(canonicalId);
+    }
+    assert.equal(blueprint?.id, producerId);
+    const encoded = reused ? existing : Buffer.from(JSON.stringify(blueprint));
+    const payloadSha256 = reused ? version : sha256(encoded);
+    if (compiled) {
+      const geometry = blueprint.cells ?? blueprint.voxels ?? blueprint.placements;
+      assert.ok(Array.isArray(geometry));
+      assert.equal(sha256(JSON.stringify(geometry)), signature, canonicalId);
+      assert.equal(sha256(sourceBlob + '\n' + signature), version, canonicalId);
+    } else {
+      assert.equal(payloadSha256, version, canonicalId);
+    }
+    if (reused) reusedPayloads++;
+    else await publishFile(name, encoded, existing);
+    records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length,
+      ...(compiled ? { payloadSha256 } : {}) });
+    if (fullCatalog && records.length % 250 === 0) console.error(`Built ${records.length} of ${effective.length} geometry files`);
+  }
+}
+records.sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'));
 
 // Never read more than the declared size plus the one byte needed to detect overflow.
 async function readBoundedFile(name, expectedBytes) {

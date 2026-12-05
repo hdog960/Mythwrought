@@ -3,15 +3,17 @@ import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createBoundedBuildingSource, openBoundedBuildingCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, directory, mode, ...extra] = process.argv.slice(2);
-const readIndex = mode === '--index';
+const browserIndex = mode === '--browser-index';
+const readIndex = mode === '--index' || browserIndex;
 assert.ok(builder && directory && (!mode || readIndex) && !extra.length,
-  'Pass pinned Builder and a bounded geometry directory. Add --index to check the HTTP catalog and representative geometry.');
+  'Pass pinned Builder and a bounded geometry directory. Add --index for the HTTP catalog or --browser-index to verify it in Chromium too.');
 const [{ builderHead, builderTree, createBuildingCatalog, ledger, sources }, manifestBytes] = await Promise.all([
   openPinnedBuilderSources(builder), readFile(join(directory, 'manifest.json'), 'utf8'),
 ]);
@@ -38,7 +40,27 @@ const expectedIndexSha256 = index && createHash('sha256').update(index).digest('
 let truncated = false, unavailable = false;
 let indexRequests = 0;
 const requests = [];
+const browserEntry = '/bounded-building-source.mjs';
+const builderModules = new Set([
+  'src/building-pool/unified/catalog.mjs', 'src/building-pool/unified/placement.mjs',
+  'src/building-pool/unified/placement-source.mjs', 'src/building-pool/unified/source-loader.mjs',
+  'src/depth.mjs', 'src/world-height.mjs', 'src/floating-islands/sky-runtime-adapter.mjs',
+]);
 const server = createServer(async (request, response) => {
+  if (browserIndex) {
+    if (request.url === '/') {
+      response.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>Bounded Builder catalog audit</title>');
+      return;
+    }
+    const module = request.url.slice('/builder/'.length);
+    const path = request.url === browserEntry ? new URL('../../src/civilization/bounded-building-source.mjs', import.meta.url) :
+      request.url.startsWith('/builder/') && builderModules.has(module) ? join(builder, module) : null;
+    if (path) {
+      response.setHeader('content-type', 'text/javascript');
+      await pipeline(createReadStream(path), response).catch(() => {});
+      return;
+    }
+  }
   const prefix = '/geometry/';
   const name = request.url.startsWith(prefix) ? request.url.slice(prefix.length) : '';
   if (index && name === 'catalog.json') {
@@ -83,6 +105,36 @@ try {
   assert.deepEqual(new Set(requests), new Set(sample.map(record => record.version + '.json')));
   assert.equal(requests.length, sample.length);
 
+  let browserProof;
+  if (browserIndex) {
+    const { chromium } = createRequire(import.meta.url)('playwright');
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, args: ['--no-sandbox'] });
+    try {
+      const page = await browser.newPage();
+      await page.goto(new URL(geometryDirectory).origin);
+      const beforeBrowserRead = requests.length;
+      const browserIndexIdentity = { expectedBuilderHead: builderHead, expectedIndexSha256, expectedIndexBytes: index.length };
+      const { available, secureContext } = await page.evaluate(async ({ browserEntry, pins }) => {
+        const [{ openBoundedBuildingCatalog }, { createBuildingCatalog }] = await Promise.all([
+          import(browserEntry), import('/builder/src/building-pool/unified/catalog.mjs'),
+        ]);
+        globalThis.catalog = await openBoundedBuildingCatalog(location.origin + '/geometry', { ...pins, createBuildingCatalog });
+        return { available: catalog.query().filter(entry => entry.sourceVersion).length, secureContext: isSecureContext };
+      }, { browserEntry, pins: browserIndexIdentity });
+      assert.equal(available, manifest.records.length);
+      assert.ok(secureContext);
+      assert.equal(requests.length, beforeBrowserRead);
+      const { canonicalId, producerId, version, bytes } = sample.reduce((largest, row) => row.bytes > largest.bytes ? row : largest);
+      const id = await page.evaluate(async ({ canonicalId, version }) => (await catalog.inspectBlueprint(canonicalId, version)).id,
+        { canonicalId, version });
+      assert.equal(id, producerId);
+      assert.deepEqual(requests.slice(beforeBrowserRead), [version + '.json']);
+      browserProof = { chromium: browser.version(), available, secureContext, geometryReadsDuringOpen: 0, canonicalId, producerId, version, bytes };
+    } finally {
+      await browser.close();
+    }
+  }
+
   truncated = true;
   await assert.rejects(read(first), /size mismatch/);
   unavailable = true;
@@ -103,6 +155,7 @@ try {
     ...(readIndex ? { expectedIndexSha256, indexBytes: index.length, indexRequests, wrongIndexRefused: true,
       geometryReadsDuringOpen: 0, streamedIdentities: sample.map(({ canonicalId, producerId, version, payloadSha256 }) =>
         ({ canonicalId, producerId, version, ...(payloadSha256 ? { payloadSha256 } : {}) })) } : {}),
+    ...(browserProof ? { browserProof } : {}),
     exactStreamedVersions: sample.length, largestPayload: Math.max(...sample.map(row => row.bytes)),
     sameSourceCoalesced: true, twoLoadBound: true, truncatedRefused: true, unavailableRefused: true,
     oversizedStreamCanceled: canceled }, null, 2));
