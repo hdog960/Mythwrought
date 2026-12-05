@@ -27,6 +27,8 @@ assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed cit
 const cityGuard = process.argv.includes('--city-guard');
 const hillwoodScholar = process.argv.includes('--hillwood-scholar');
 assert.ok(!hillwoodScholar || cityResidence && cityServiceArg, 'The scholar requires the original Hillwood city fixture');
+const willowchoirQuest = process.argv.includes('--willowchoir-quest');
+assert.ok(!willowchoirQuest || cityResidence && cityServiceArg, 'The quest requires Hillwood and Willowchoir');
 const templeCitizen = process.argv.includes('--temple-citizen') || cityGuard;
 const templeDiscovery = process.argv.includes('--temple-discovery') || templeCitizen;
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
@@ -224,7 +226,9 @@ await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
 const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '') +
   (redwashCommerceUi ? '&redwash-commerce-ui-fixture=1' : '') +
-  (productionFunding ? '&production-funding-fixture=1' : '') + (templeDiscovery ? '&temple-discovery-fixture=1' : '');
+  (productionFunding ? '&production-funding-fixture=1' : '') +
+  (templeDiscovery || willowchoirQuest ? '&temple-discovery-fixture=1' : '') +
+  (willowchoirQuest ? '&civ-willowchoir-quest=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
 let browser;
@@ -232,7 +236,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
-    viewport: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi ? { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
+    viewport: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest ?
+      { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
@@ -1940,7 +1945,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple, discovery, allegiance, devotion, attendant, guard;
+    let temple, discovery, allegiance, devotion, attendant, guard, civicQuest;
     if (cityGuard) {
       const home = [-1961, 9, -1094], west = [-1969.5, 8.93, -1093.5];
       await reopened.evaluate(point => window.__mythwroughtTest.teleportCave(...point), home);
@@ -1972,21 +1977,103 @@ try {
       temple = { id: cityServiceEvidence.id, digest: firstCityService.digest, doors: entrances.map(({ at }) => at),
         receipts: [1, 2, 3, 4], exactEarlierReceipts: true };
     }
-    if (templeDiscovery) {
-      const point = [-1957, 10, -1162], start = [-1957, 10, -1158];
-      async function walkToAltar(page) {
-        await page.evaluate(({ start, point }) => {
+    const point = [-1957, 10, -1162], altarApproach = [-1957, 10, -1158];
+    async function walkToAltar(page) {
+      await page.evaluate(({ start, point }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...start);
+        game.aimAt(...point);
+      }, { start: altarApproach, point });
+      await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await page.keyboard.down('w');
+      try {
+        return await (await page.waitForFunction(() => window.__mythwroughtTest.willowchoirVisit(),
+          undefined, { timeout: 20000 })).jsonValue();
+      } finally { await page.keyboard.up('w'); }
+    }
+    if (willowchoirQuest) {
+      const ask = page => page.getByRole('button', { name: 'Ask Hillwood Scholar about Willowchoir', exact: true });
+      const report = page => page.getByRole('button', { name: 'Report to Hillwood Scholar', exact: true });
+      const journal = page => page.getByRole('region', { name: 'Adventure journal' });
+      const openJournal = page => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+      const readBytes = page => page.evaluate(async ({ scope, seed, generator }) => {
+        const { civFixtureStorage } = await import(scope + 'src/civilization/game-host-fixture.mjs');
+        const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+        const { databaseFactory } = civFixtureStorage(localStorage, indexedDB);
+        return new Promise((resolve, reject) => {
+          const open = databaseFactory.open(GAMEPLAY_DB);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+            const request = transaction.objectStore(GAMEPLAY_STORE).get(
+              JSON.stringify(['world:' + seed, generator, 'civ-host-fixture-willowchoir-quest']));
+            transaction.oncomplete = () => { db.close(); resolve(request.result); };
+            transaction.onabort = () => { db.close(); reject(transaction.error); };
+          };
+        });
+      }, { scope, seed, generator: identity.generator });
+      async function speakAtStudy(page, action) {
+        await page.evaluate(() => {
           const game = window.__mythwroughtTest;
-          game.teleportCave(...start);
-          game.aimAt(...point);
-        }, { start, point });
-        await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-        await page.keyboard.down('w');
-        try {
-          return await (await page.waitForFunction(() => window.__mythwroughtTest.willowchoirVisit(),
-            undefined, { timeout: 20000 })).jsonValue();
-        } finally { await page.keyboard.up('w'); }
+          game.teleportCave(-1975, 9, -1072, { offsetX: .63 });
+          game.aimAtStagedPoint(-1974.5, 9.9744, -1070.5);
+        });
+        await action(page).waitFor({ timeout: 105000 });
+        const source = await page.evaluate(() => window.__mythwroughtTest.hillwoodScholar());
+        assert.equal(source.id, 'citizen:hillwood:2026:scholar');
+        assert.equal(source.intent, 'study');
+        assert.equal(source.registrationRevision, 1);
+        assert.equal(source.placementRevision, 2);
+        await action(page).tap();
+        return source;
       }
+      assert.equal(await ask(reopened).isVisible(), false);
+      const offer = await speakAtStudy(reopened, ask);
+      await reopened.waitForFunction(() => document.querySelector('#status').textContent === 'A Visit to Willowchoir started');
+      const initial = JSON.parse(await readBytes(reopened));
+      assert.equal(initial.revision, 1);
+      assert.equal(JSON.parse(initial.receipts[0].outcome).providerId, offer.id);
+      await openJournal(reopened);
+      await journal(reopened).getByText('Read the original altar inscription at Willowchoir. — 0/1', { exact: true }).waitFor();
+      await journal(reopened).getByRole('button', { name: 'Close' }).tap();
+      const visit = await walkToAltar(reopened);
+      assert.deepEqual(visit.point, point);
+      await reopened.getByRole('button', { name: 'Read inscription', exact: true }).tap();
+      await reopened.waitForFunction(() => document.querySelector('#status').textContent ===
+        'Inscription recorded · report to the Hillwood Scholar');
+      const observed = JSON.parse(await readBytes(reopened));
+      assert.equal(observed.revision, 2);
+      const shrineReceipt = JSON.parse(observed.state).observed.templeReceipt;
+      assert.equal(shrineReceipt.claim, 'civ:willowchoir-altar-visit');
+      const verified = await reopened.evaluate(async request => {
+        const owner = await window.__mythwroughtTest.openTempleDiscovery();
+        return owner.recover(request);
+      }, shrineReceipt.request);
+      assert.deepEqual(verified, { ok: true, replayed: true, receipt: shrineReceipt });
+      assert.equal(await report(reopened).isVisible(), false);
+      const reported = await speakAtStudy(reopened, report);
+      await reopened.waitForFunction(() => document.querySelector('#status').textContent === 'A Visit to Willowchoir completed');
+      const raw = await readBytes(reopened), complete = JSON.parse(raw);
+      assert.equal(complete.revision, 3);
+      assert.equal(JSON.parse(complete.state).run.status, 'completed');
+      assert.deepEqual(complete.receipts.slice(0, 2), observed.receipts);
+      assert.equal(JSON.parse(complete.receipts[2].outcome).providerId, reported.id);
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      await openJournal(reopened);
+      await journal(reopened).getByRole('button', { name: 'Completed', exact: true }).tap();
+      await journal(reopened).getByRole('heading', { name: 'A Visit to Willowchoir', exact: true }).waitFor();
+      await journal(reopened).getByText('Read the original altar inscription at Willowchoir. — 1/1', { exact: true }).waitFor();
+      assert.equal(await readBytes(reopened), raw);
+      await journal(reopened).getByRole('button', { name: 'Close' }).tap();
+      assert.equal(await ask(reopened).isVisible(), false);
+      assert.equal(await report(reopened).isVisible(), false);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      civicQuest = { offer, visit, reported, shrineReceipt, receipts: complete.receipts,
+        awayRefused: true, exactColdQuest: true, originalPlacementReceipts: true };
+    }
+    if (templeDiscovery) {
       async function walkToCourt(page) {
         const turnPoints = [[-1957, 10, -1163], [-1958, 10, -1163], [-1958, 10, -1164],
           [-1966, 10, -1164], [-1966, 10, -1162]];
@@ -2205,6 +2292,7 @@ try {
       ...(discovery ? { discovery } : {}),
       ...(allegiance ? { allegiance } : {}),
       ...(devotion ? { devotion: { ...devotion, coldExact: true } } : {}),
+      ...(civicQuest ? { civicQuest } : {}),
       coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 

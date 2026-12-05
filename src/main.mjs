@@ -1469,6 +1469,48 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(visit)willowchoirCourt=candidate;
     return visit;
   }
+  let willowchoirQuest=null,willowchoirQuestControls=null,updateWillowchoirQuestControls=null;
+  if(civGameFixture&&hillwoodScholar&&developmentHost?.connectWillowchoirQuest&&
+     new URLSearchParams(location.search).has('civ-willowchoir-quest')){
+    const readScholar=()=>!g2CreativeEnabled&&shrinePlayer()?.onGround?
+      mobSession?.aimedCitizen?.(hillwoodScholar.id,eye(),facing())??null:null;
+    willowchoirQuestControls=document.createElement('div');
+    willowchoirQuestControls.className='world-context-actions';
+    willowchoirQuestControls.hidden=true;
+    const speak=document.createElement('button');
+    speak.type='button';
+    speak.className='action';
+    willowchoirQuestControls.append(speak);
+    canvas.parentElement.append(willowchoirQuestControls);
+    void Promise.all([developmentHost.connectWillowchoirQuest(readScholar,()=>g2CreativeEnabled?null:readWillowchoirVisit()),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(([owner,journal])=>{
+      willowchoirQuest=owner;
+      let questJournal=null;
+      const showJournal=()=>{
+        if(owner.status()==='available')return;
+        questJournal??=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
+          resumeWorld:resumeAdventure,questId:'discovery:quest:willowchoir-visit',questName:'A Visit to Willowchoir',
+          trackingHint:'Read the altar inscription at Willowchoir, then report to the Hillwood Scholar.'});
+      };
+      showJournal();
+      updateWillowchoirQuestControls=()=>{
+        const hidden=!owner.canSpeak();
+        if(willowchoirQuestControls.hidden!==hidden)willowchoirQuestControls.hidden=hidden;
+        if(hidden)return;
+        const label=owner.status()==='ready'?'Report to Hillwood Scholar':'Ask Hillwood Scholar about Willowchoir';
+        if(speak.textContent!==label)speak.textContent=label;
+      };
+      speak.onclick=async()=>{
+        speak.disabled=true;
+        try{
+          if(!await owner.speak()){message('The Hillwood Scholar is unavailable.');return;}
+          showJournal();
+          message(owner.status()==='completed'?'A Visit to Willowchoir completed':'A Visit to Willowchoir started');
+        }catch{message('The quest could not be recorded.');}
+        finally{speak.disabled=false;canvas.focus({preventScroll:true});}
+      };
+    }).catch(()=>message('The Hillwood Scholar quest is unavailable.'));
+  }
   let templeOwnerPromise=null;
   function openTempleDiscovery(){
     return templeOwnerPromise??=(developmentHost.connectTempleDiscovery(readWillowchoirVisit,readWillowchoirCourt).catch(error=>{
@@ -1523,7 +1565,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           message('The inscription must be read at the altar.');
           return;
         }
-        message(result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName);
+        const questRecorded=willowchoirQuest?.status()==='active'&&await willowchoirQuest.recordVisit(result.receipt,owner.recover);
+        message(questRecorded?'Inscription recorded · report to the Hillwood Scholar':
+          result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName);
         await showAffiliation(owner);
       }catch{
         message('The inscription could not be recorded. Try again.');
@@ -3317,6 +3361,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsRenderedVertices;
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
+    updateWillowchoirQuestControls?.();
     if(templeControls){
       updateCourtDiscovery();
       const hidden=!readWillowchoirVisit();

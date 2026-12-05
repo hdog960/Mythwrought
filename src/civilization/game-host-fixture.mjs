@@ -117,13 +117,14 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           };
         }
       }
-      let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null;
+      let connectWillowchoir = null, connectWillowchoirCourt = null, connectTempleDiscovery = null, connectWillowchoirQuest = null;
       const temple = privateWillowchoirPlacement;
       if (slot === temple.scope.seed && generator === temple.scope.generator) {
         const { hillwoodReceipt, openHillwoodScholar } = await import('./hillwood-scholar.mjs');
         const homeReceipt = await readCommittedReceipt(databaseFactory, slot, generator, hillwoodReceipt);
+        let scholar = null;
         if (homeReceipt?.ok && homeReceipt.replayed && saves.isCurrent()) {
-          const scholar = await openHillwoodScholar({ indexedDB: databaseFactory, storage: worldStorage, scope,
+          scholar = await openHillwoodScholar({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: homeReceipt.receipt, isCurrent: saves.isCurrent }).catch(() => null);
           if (scholar) citizens.push(scholar);
         }
@@ -148,6 +149,12 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             return openPrivateTempleDiscovery({ indexedDB: databaseFactory, scope: {
               ...scope, generation: 'civ-host-fixture-temple-divinity',
             }, readVisit, readCourtVisit, verifyLease: saves.isCurrent });
+          };
+          if (scholar && roadReceipt?.ok && roadReceipt.replayed) connectWillowchoirQuest = async (readScholar, readVisit) => {
+            const { openWillowchoirQuest } = await import('../age-of-integration/private-willowchoir-quest.mjs');
+            return openWillowchoirQuest({ indexedDB: databaseFactory, scope: {
+              ...scope, generation: 'civ-host-fixture-willowchoir-quest',
+            }, scholar, readScholar, readVisit, isCurrent: saves.isCurrent });
           };
         }
       }
@@ -182,7 +189,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
-        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery });
+        connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest });
     });
   }
 
@@ -205,6 +212,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
       citizens: canonical.citizens,
       connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
+      connectWillowchoirQuest: canonical.connectWillowchoirQuest,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });

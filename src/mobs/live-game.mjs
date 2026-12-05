@@ -259,6 +259,12 @@ export function createLiveMobSession({
       ...(owner.readCompletedCycles?{completedCycles:owner.readCompletedCycles()}:{}),
       actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
   }
+  function aimedCitizen(id,eye,forward){
+    const status=citizenStatus(id), actor=status?.actor&&engine.get(status.actor.id);
+    if(!player.alive||!actor?.grounded||!queryResident(actor.position)||!['active','idle'].includes(actor.state)||
+       !aimedCreature([actor],query,eye,forward))return null;
+    return { ...status, sourceRevision:String(query.revision()) };
+  }
   const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,
     // Tame ownership persists in the existing per-seed checksummed sidecar.
     // Protect it from six-second ecology GC without elevating a horse to a
@@ -648,7 +654,7 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
-    ...(citizens.size?{citizenStatus,saveCitizen}:{}),
+    ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen}:{}),
     ...(encounterAuthority?{
       admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null,
       reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
