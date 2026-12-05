@@ -96,7 +96,8 @@ const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regio
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
 const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
-const aetherwildsSkyTravel = process.argv.includes('--aetherwilds-sky-travel');
+const skyRegionalSample = process.argv.includes('--aetherwilds-all-sky-routes');
+const aetherwildsSkyTravel = skyRegionalSample || process.argv.includes('--aetherwilds-sky-travel');
 const wildlifeHabitatCases = [
   {
     flag: '--aetherwilds-batch-two-live', previous: 'aetherwilds-verdant-duo-browser.json', capacity: 22,
@@ -508,7 +509,8 @@ if (aetherwildsVerdantDuo) {
   crossingFixture.canonical = sky.canonical;
 }
 if (aetherwildsSkyTravel) {
-  const previous = JSON.parse(await readPortable('aetherwilds-complete-roster-browser.json'));
+  const profile = skyRegionalSample ? 'aetherwilds-sky-travel-browser.json' : 'aetherwilds-complete-roster-browser.json';
+  const previous = JSON.parse(await readPortable(profile));
   crossingFixture.canonical = previous.canonical;
 }
 if (wildlifeHabitatCase) {
@@ -812,8 +814,19 @@ try {
   };
 
   if (aetherwildsSkyTravel) {
-    const ascend = page.getByRole('button', { name: 'Ascend to Sky grain locker', exact: true });
-    const descend = page.getByRole('button', { name: 'Return to Verdant Highlands', exact: true });
+    const route = skyRegionalSample ? {
+      id: 'sporewatch-lantern', island: 'Sporewatch lantern', surface: 'Fungal Expanse',
+      approach: [-1827, 39, -1447], surfaceMark: [-1828.5, 39.72, -1450.5],
+      walk: [Math.PI, 'z', -1, -1450.2], ascendFeet: 181, descendFeet: 39,
+      insideZ: -1443.4, backZ: -1447.28, islandMark: [-1825.5, 181.72, -1447.5],
+    } : {
+      id: 'sky-grain-locker', island: 'Sky grain locker', surface: 'Verdant Highlands',
+      approach: [-1821, 38, -1648], surfaceMark: [-1822.5, 38.72, -1643.5],
+      walk: [0, 'z', 1, -1643.9], ascendFeet: 184, descendFeet: 38,
+      insideZ: -1635.4, backZ: -1638.25, islandMark: [-1825.5, 184.72, -1638.5],
+    };
+    const ascend = page.getByRole('button', { name: 'Ascend to ' + route.island, exact: true });
+    const descend = page.getByRole('button', { name: 'Return to ' + route.surface, exact: true });
     const aim = point => page.evaluate(mark => window.__mythwroughtTest.aimAtStagedPoint(...mark), point);
     const assertBudget = ({ owners, error }) => {
       assert.ok(owners.owners <= 12);
@@ -823,23 +836,23 @@ try {
     const baseline = await readHarvest();
     assert.deepEqual(baseline, crossingFixture.canonical);
     startPhase('walk to the surface marker and use the installed sky route');
-    await page.evaluate(() => window.__mythwroughtTest.teleportCave(-1821, 38, -1648));
-    await aim([-1822.5, 38.72, -1643.5]);
+    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), route.approach);
+    await aim(route.surfaceMark);
     assert.equal(await ascend.isVisible(), false);
-    const approach = await walkAetherwilds(0, 'z', 1, -1643.9);
+    const approach = await walkAetherwilds(...route.walk);
     assertBudget(approach);
-    await aim([-1822.5, 38.72, -1643.5]);
+    await aim(route.surfaceMark);
     await ascend.tap();
-    await regionalFeedback('Arrived at Sky grain locker');
+    await regionalFeedback('Arrived at ' + route.island);
     const landing = await inspectAetherwilds();
     assertBudget(landing);
     assert.equal(landing.pose.onGround, true);
-    assert.ok(Math.abs(landing.pose.feet - 184) < .03);
+    assert.ok(Math.abs(landing.pose.feet - route.ascendFeet) < .03);
     const ascent = await readHarvest();
     assert.equal(ascent.revision, baseline.revision + 1);
     assert.deepEqual(ascent.receipts.slice(0, -1), baseline.receipts);
     assert.equal(ascent.receipts.at(-1).request.source, 'aetherwilds:sky-transfer');
-    assert.equal(ascent.receipts.at(-1).request.evidence, 'ascend');
+    assert.equal(ascent.receipts.at(-1).request.evidence, route.id + ':ascend');
 
     startPhase('cold reopen on the original island, enter the locker, and descend offline');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
@@ -849,20 +862,20 @@ try {
     assert.equal(cold.pose.onGround, true);
     assert.ok(Math.abs(cold.pose.feet - landing.pose.feet) < .03);
     assert.deepEqual(await readHarvest(), ascent);
-    const inside = await walkAetherwilds(0, 'z', 1, -1635.4);
+    const inside = await walkAetherwilds(0, 'z', 1, route.insideZ);
     assertBudget(inside);
-    await walkAetherwilds(Math.PI, 'z', -1, -1638.25);
-    await aim([-1825.5, 184.72, -1638.5]);
+    await walkAetherwilds(Math.PI, 'z', -1, route.backZ);
+    await aim(route.islandMark);
     await descend.tap();
-    await regionalFeedback('Returned to Verdant Highlands');
+    await regionalFeedback('Returned to ' + route.surface);
     const returned = await inspectAetherwilds();
     assertBudget(returned);
     assert.equal(returned.pose.onGround, true);
-    assert.ok(Math.abs(returned.pose.feet - 38) < .03);
+    assert.ok(Math.abs(returned.pose.feet - route.descendFeet) < .03);
     const canonical = await readHarvest();
     assert.equal(canonical.revision, ascent.revision + 1);
     assert.deepEqual(canonical.receipts.slice(0, -1), ascent.receipts);
-    assert.equal(canonical.receipts.at(-1).request.evidence, 'descend');
+    assert.equal(canonical.receipts.at(-1).request.evidence, route.id + ':descend');
     const prior = JSON.parse(baseline.state), state = JSON.parse(canonical.state);
     assert.deepEqual(state.crossing, prior.crossing);
     assert.deepEqual(state.inventory, prior.inventory);

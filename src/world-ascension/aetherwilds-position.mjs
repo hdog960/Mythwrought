@@ -1,5 +1,5 @@
 import { BOUNDS, DIMENSION } from '../aetherwilds/provider.mjs';
-import { AETHERWILDS_SKY_ROUTES } from './aetherwilds-sky-access.mjs';
+import { AETHERWILDS_SKY_ROUTES, matchesAetherwildsSkyDeparture } from './aetherwilds-sky-access.mjs';
 import { NATIVE_CREATURE_STRIKE, validAetherwildsWildlife } from './aetherwilds-native-wildlife.mjs';
 
 const source = 'aetherwilds:save-position';
@@ -39,12 +39,13 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
         request.attemptId !== String(request.expectedRevision + 1)) return null;
     if (request.source === skySource) {
       const route = readSkyRoute();
-      if (!AETHERWILDS_SKY_ROUTES.includes(route) || request.evidence !== route.direction) return null;
+      if (!AETHERWILDS_SKY_ROUTES.includes(route) || request.evidence !== route.id ||
+          !matchesAetherwildsSkyDeparture(route, observed.pose)) return null;
       const saved = { crossingId: crossing, ...observed, pose: route.destination };
       if (!validate(saved)) return null;
       return { claim: 'aw:sky-transfer:' + request.attemptId,
         state: JSON.stringify({ ...state, aetherwildsPosition: saved }),
-        outcome: JSON.stringify({ direction: route.direction, pose: saved.pose }) };
+        outcome: JSON.stringify({ id: route.id, direction: route.direction, pose: saved.pose }) };
     }
     if (request.source === strikeSource) {
       const target = readStrike(), row = observed.wildlife?.entities.find(actor => actor.id === target?.id);
@@ -102,7 +103,7 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
     const crossing = crossingId(JSON.parse(snapshot.state));
     if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
     const request = { actorId, source: skySource, sourceRevision: crossing, expectedRevision: snapshot.revision,
-      attemptId: String(snapshot.revision + 1), evidence: route.direction };
+      attemptId: String(snapshot.revision + 1), evidence: route.id };
     const result = await owner.commit(request).catch(() => null);
     return result?.ok ? result : owner.recover(request);
   }
