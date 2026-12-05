@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "40179c0b85f66c29b33a6e9ceb14145f0002e465",
+  "head": "1097423d2011cca1bd0fcc442f0bd63331ff5849",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Canonical Home Screen first launch selection",
+  "phase": "CIV natural v45 temperate town and relocated Willowsetting",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v277 serializes simultaneous first launch through the existing checked native admission and keeps the selection lock until the verified saved world is activated. Two Chromium tabs that requested creation before any world had been selected both loaded seed 180 with one creature writer. The other signed candidate seed stayed unclaimed. Verified that a historical ordinary selection made during the audit remains exact. Updated stale compact menu assertions to exercise the current ordinary creation flow and generator.",
-  "blocker": "Production catalog admission and physical iPhone acceptance are still separate open gates.",
-  "remaining": "CIV formally remains 4%, 1/18 phases, 0/16 acceptance gates. Ordinary catalog admission, complete biomes, the integrated journey and remaining World Ascension, UNI and Veilreach stages are open. The native v45 seed -743 temperate town probe already found two original residences, a paved road and a relocated original Willowsetting hall.",
-  "next": "Qualify the relocated Willowsetting hall at v45 seed -743 with its authenticated service receipt, native entrance, saved jeweler and updated map marker. Carry its reproducible site audit forward under the current Builder pin.",
+  "done": "Private v278 qualifies a new original temperate town site on signed seed -743. Native replay covered 1,390 residential walk positions, 19 house door pairs, all 113 road positions in both directions, 702 hall positions, and both original service links of 64 and 65 positions. The verified Willowsetting service receipt at [1886,9,282] rotation 2 mounts its relocated work route and orders gallery. Chromium entered both original residences and both hall doors, reopened three strict placement receipts and preserved the exact grounded work shift and map mark.",
+  "blocker": "The original catalog still has zero admitted production versions and physical iPhone acceptance is open.",
+  "remaining": "CIV formally remains 4%, 1/18 phases and 0/16 acceptance gates. The new site is a three-building provisional layout. Ordinary catalog admission and settlement activation, remaining biome and layout constraints, and the other Alpha programs are still open.",
+  "next": "Authorize physically supported native town cohorts through the existing cohort placement preflight. Extend the seed -743 site's verified road network to the third original residence while keeping the same Willowsetting doorway and registered work coordinates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Concurrent Chromium first launch with controlled pending audit",
-    "2 focused profile tests including historical selection made during admission",
-    "26 focused menu, update and atomic cache tests",
+    "Native v45 original two residences, 111 paving cells, 702 Willowsetting positions and two source-exact access paths",
+    "Closed Chromium strict service receipt, both south hall entrances, saved work shift, map marker and both residences",
+    "18 focused placement and atomic update/cache tests",
     "762 source-verified cache entries"
   ],
   "files": [
-    "src/manual-biomes/mountain-v8-new-world-admission.mjs",
-    "src/main.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "tests/compact-menu.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v277-concurrent-first-launch-browser.json"
+    "src/civilization/willowsetting-citizen.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "tools/civilization/audit-supported-town-layout.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-temperate-jeweler-town-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v278-temperate-jeweler-town-browser.json"
   ],
   "recovery": [
-    "Draft PR 564 on the canonical Alpha branch",
-    "Replay with tests/world-ascension-peaks-offline-browser.mjs --concurrent-first-launch",
+    "Draft PR 564 on canonical Alpha branch",
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Native audit-supported-town-layout.mjs BUILDER --temperate-jeweler --stage=PATH",
+    "Closed browser tests/civ-closed-game-browser.mjs --temperate-jeweler-town=PATH",
     "Production remains 20261129-veilreach-corrective-v2"
   ]
 }
