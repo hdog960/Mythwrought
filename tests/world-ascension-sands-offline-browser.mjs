@@ -97,6 +97,7 @@ const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
 const aetherwildsVerdantDuo = process.argv.includes('--aetherwilds-verdant-duo');
 const aetherwildsBatchTwoLive = process.argv.includes('--aetherwilds-batch-two-live');
+const aetherwildsBatchThreeLive = process.argv.includes('--aetherwilds-batch-three-live');
 const aetherwildsSkyStructures = process.argv.includes('--aetherwilds-sky-structures');
 const aetherwildsElevatedSites = process.argv.includes('--aetherwilds-elevated-sites');
 const aetherwildsCatchments = process.argv.includes('--aetherwilds-catchments');
@@ -128,7 +129,8 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
   aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
-  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsBatchTwoLive || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsCatchments || aetherwildsElevatedSites || aetherwildsSkyStructures || aetherwildsVerdantDuo || aetherwildsBatchTwoLive ||
+  aetherwildsBatchThreeLive || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -473,6 +475,10 @@ if (aetherwildsBatchTwoLive) {
   const verdant = JSON.parse(await readPortable('aetherwilds-verdant-duo-browser.json'));
   crossingFixture.canonical = verdant.canonical;
 }
+if (aetherwildsBatchThreeLive) {
+  const previous = JSON.parse(await readPortable('aetherwilds-batch-two-live-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -769,11 +775,17 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsBatchTwoLive) {
+  if (aetherwildsBatchTwoLive || aetherwildsBatchThreeLive) {
     const fauna = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
     const position = at => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), at);
-    const sites = [
-      { species: 'aw:root-tortoise', point: [-2130, 42, -1748], motion: 'walk', vertices: 180 },
+    const sites = aetherwildsBatchThreeLive ? [
+      { species: 'aw:dewback', point: [-1994, 31, -2005], motion: 'walk', vertices: 180,
+        defense: { point: [-2010, 32, -2005], intent: 'curl-defend' } },
+      { species: 'aw:bramble-kite', point: [-1953, 33, -2093], motion: 'fly', vertices: 144 },
+      { species: 'aw:lament-owl', point: [-735, 18, -619], motion: 'fly', vertices: 144 },
+    ] : [
+      { species: 'aw:root-tortoise', point: [-2130, 42, -1748], motion: 'walk', vertices: 180,
+        defense: { point: [-2146, 41, -1748], intent: 'withdraw-shell' } },
       { species: 'aw:veil-moth', point: [-848, 37, -653], motion: 'fly', vertices: 144 },
       { species: 'aw:suncrest-hunter', point: [-2210, 36, -2418], motion: 'walk', vertices: 216 },
     ];
@@ -790,13 +802,13 @@ try {
           actor.motion === motion && actor.clearance === 'clear' && actor.modelVertices === vertices);
       }, site, { timeout: 45000 });
       observed.push((await fauna()).surveyedAnimals.find(actor => actor.species === site.species));
-      if (site.species === 'aw:root-tortoise') {
-        await position([-2146, 41, -1748]);
-        await page.waitForFunction(() => {
+      if (site.defense) {
+        await position(site.defense.point);
+        await page.waitForFunction(({ species, defense }) => {
           const report = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
           return report.surveyedAnimals.some(actor =>
-            actor.species === 'aw:root-tortoise' && actor.intent === 'withdraw-shell' && actor.state === 'idle');
-        });
+            actor.species === species && actor.intent === defense.intent && actor.state === 'idle');
+        }, site);
       }
     }
     await saveWithMenu();
@@ -804,7 +816,7 @@ try {
     const canonical = await readHarvest(), state = JSON.parse(canonical.state).aetherwildsPosition;
     assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
     assert.deepEqual(canonical.receipts.slice(0, -1), crossingFixture.canonical.receipts);
-    assert.equal(state.wildlife.maxEntities, 22);
+    assert.equal(state.wildlife.maxEntities, aetherwildsBatchThreeLive ? 34 : 22);
     assert.equal(state.wildlife.maxActive, 8);
     assert.deepEqual(state.wildlife.entities.slice(0, prior.entities.length).map(actor => [actor.id, actor.species]),
       prior.entities.map(actor => [actor.id, actor.species]));
