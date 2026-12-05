@@ -1,4 +1,4 @@
-import {isAetherwildsGatewayGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR} from './environment-ground.mjs';
+import {isAetherwildsGatewayGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -124,15 +124,28 @@ function message(s){status.textContent=s;}
 function fatal(s){notice.hidden=false;notice.textContent=s;message('3D renderer unavailable');}
 // Rule #492: alternate generators exist only in loopback developer fixtures.
 const loopback=['localhost','127.0.0.1'].includes(location.hostname);
-const civGameFixture=loopback&&new URLSearchParams(location.search).has('civ-host-fixture');
-const developerWorldFixtures=loopback&&!civGameFixture&&
-  !new URLSearchParams(location.search).has('production-ui');
+const launchOptions=new URLSearchParams(location.search);
+const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
+const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
+const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
+const newWorldGenerator=alphaPreview?WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
+function unusedPreviewSeed(storage,currentSeed){
+  // These two seeds have the existing v43 dungeon, Aetherwilds and forage witnesses.
+  const isolated=mountainV8Storage(storage);
+  return [180,-743].find(seed=>seed!==currentSeed&&isUnclaimedWorldSeed(storage,seed)&&
+    isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed))??null;
+}
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
-else if(loopback&&new URLSearchParams(location.search).has('forgotten-depths-fixture'))
+else if(loopback&&(alphaPreview||launchOptions.has('forgotten-depths-fixture')))
   void Promise.all([import('./forgotten-depths/closed-v41-entrance.mjs'),import('./forgotten-depths/render-models.mjs')])
-    .then(([{mountClosedV41Entrance},{createDungeonRenderModels}])=>
-      start(null,null,mountClosedV41Entrance,new Map(Object.entries(createDungeonRenderModels()))))
+    .then(([{mountClosedV41Entrance},{createDungeonRenderModels}])=>{
+      const models=new Map(Object.entries(createDungeonRenderModels()));
+      if(!alphaPreview)return start(null,null,mountClosedV41Entrance,models);
+      return startLatestProductionWorld((world,storage)=>world.base.generationProfile.generator===newWorldGenerator?
+        mountClosedV41Entrance(world,storage):world,models);
+    })
     .catch(error=>fatal('Forgotten Depths candidate unavailable. '+error.message));
 else if(loopback&&
     new URLSearchParams(location.search).has('nonblock-stage')){
@@ -170,7 +183,7 @@ async function startCivGameFixture(){
   }catch(error){paused(String(error.message||error));}
 }
 
-async function startLatestProductionWorld(){
+async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModels=null){
   // A completely new installation gets the same combined generator as
   // NEW WORLD. Existing selections and historical saves are never migrated.
   if(developerWorldFixtures){start();return;}
@@ -178,19 +191,19 @@ async function startLatestProductionWorld(){
     const raw=window.localStorage,scope=mountainV8Storage(raw);
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
-      let seed=null;
-      for(let i=0;i<32;i++){
+      let seed=alphaPreview?unusedPreviewSeed(raw):null;
+      for(let i=0;!alphaPreview&&i<32;i++){
         const n=crypto.getRandomValues(new Int32Array(1))[0];
         if(n!==DEFAULT_WORLD_SEED&&isUnclaimedWorldSeed(raw,n)&&isUnclaimedWorldSeed(scope,n)&&canAdmitCombinedRandomSeed(n)){seed=n;break;}
       }
-      if(seed===null)throw Error('No safe unused world seed available');
+      if(seed===null)throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
       const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,storage:raw});
+      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:newWorldGenerator,storage:raw});
       const stored=saveM2World(scope,loaded.world);
       if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
       setMountainV8Active(raw,true);
     }
-    start();
+    start(null,null,mountForgottenDepths,dungeonModels);
   }catch(error){
     notice.hidden=false;notice.textContent='World creation refused: '+String(error.message||error)+'. Existing saves were not replaced.';
     message('World not created');
@@ -214,7 +227,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let gameplayRecorder=null;
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
   const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
-    new URLSearchParams(location.search).has('button-mushroom-fixture');
+    (alphaPreview||launchOptions.has('button-mushroom-fixture'));
   let buttonForage=null,buttonForageWorld=null,buttonForageView=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
@@ -5214,11 +5227,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     requireWorldTransfer();
     if(next===world.seed)throw Error('Choose a different unused seed for a new world');
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
-    if(!window.confirm('CREATE NEW WORLD with all current released systems for unused seed '+next+'? Existing worlds stay intact.'))return false;
+    if(!window.confirm(newWorldLabel+' for unused seed '+next+'? Existing worlds stay intact.'))return false;
     if(storageReadOnly||!save())throw Error('Save current world before creating a new seed');
     const former=world;
     const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,storage:rawStorage});
+    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:newWorldGenerator,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const stored=saveM2World(mountainV8Storage(rawStorage),loaded.world);
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
@@ -5235,14 +5248,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       requireWorldTransfer();
       // A fresh random signed 32-bit seed, checked against the actual existing
       // profile/slot/sidecar gate. No old world is reinterpreted or deleted.
-      let next=null;
-      for(let attempt=0;attempt<32;attempt++){
+      let next=alphaPreview?unusedPreviewSeed(rawStorage,world.seed):null;
+      for(let attempt=0;!alphaPreview&&attempt<32;attempt++){
         const candidate=crypto.getRandomValues(new Int32Array(1))[0];
         if(candidate===DEFAULT_WORLD_SEED||candidate===world.seed||readFourRegionProfile(localStorage,candidate)||
            !isUnclaimedWorldSeed(localStorage,candidate)||!canAdmitCombinedRandomSeed(candidate))continue;
         next=candidate;break;
       }
-      if(next===null)throw Error('Could not find a safe unused seed. Try again.');
+      if(next===null)throw Error(alphaPreview?'Both signed Alpha preview seeds are reserved. Use GO to reopen a saved world.':
+        'Could not find a safe unused seed. Try again.');
       await createLatestMenuWorld(next);
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;}

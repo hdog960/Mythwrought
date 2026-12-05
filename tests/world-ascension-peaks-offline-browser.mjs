@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
-import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -16,7 +16,10 @@ const fixture = '/prepare-test-profiles';
 const crest = [-528, 127, 0];
 const approach = [-560, 12, 0];
 const historicSeed = 2026, peaksSeed = 180;
-const creationOnly = process.argv.includes('--creation-only');
+const alphaPreview = process.argv.includes('--alpha-preview-creation');
+const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
+const createdSeed = alphaPreview ? -743 : peaksSeed;
+const createdGenerator = alphaPreview ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const stairCell = [404, -177, 124];
 const viewport = { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -42,6 +45,7 @@ const url = 'http://127.0.0.1:' + server.address().port;
 let browser, page;
 let phase = 'profile preparation';
 const errors = [];
+const startPhase = message => { phase = message; if (alphaPreview) console.error(message); };
 
 function useFreshSeed(seed) {
   const random = crypto.getRandomValues.bind(crypto);
@@ -62,26 +66,32 @@ function settle(page, seed, generator) {
   }, { seed, generator }, { timeout: 120000 });
 }
 
+const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
+const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(seed));
+
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
-  phase = 'first-run fresh World Ascension creation';
-  const appUrl = url + scope + '?production-ui=1';
+  startPhase('first-run fresh World Ascension creation');
+  const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
   const firstRun = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await firstRun.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(useFreshSeed, peaksSeed);
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
-  await settle(page, peaksSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+  await settle(page, peaksSeed, createdGenerator);
   assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
   assert.equal(await page.evaluate(position => window.__mythwroughtTest.block(...position), stairCell), 0);
-  await firstRun.close();
+  const firstPreview = alphaPreview ? await save(peaksSeed) : null;
+  if (alphaPreview) await page.close();
+  else await firstRun.close();
 
-  phase = 'historical profile preparation';
-  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  startPhase('historical profile preparation');
+  const context = alphaPreview ? firstRun : await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
-  page.on('dialog', dialog => dialog.accept());
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
   await page.addInitScript(useFreshSeed, peaksSeed);
   await page.goto(url + fixture);
   await page.evaluate(async ({ scope, historicSeed, historicGenerator }) => {
@@ -100,9 +110,6 @@ try {
     setMountainV8Active(localStorage, true);
   }, { scope, historicSeed, historicGenerator: WORLD_ASCENSION_GENERATOR });
 
-  const keys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed),
-    V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
-  const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), keys(seed));
   const originalV1 = await save(historicSeed);
   assert.ok(originalV1.every(Boolean));
   const reload = async (seed, generator) => {
@@ -112,52 +119,97 @@ try {
   };
   const cell = position => page.evaluate(position => window.__mythwroughtTest.block(...position), position);
 
-  phase = 'ordinary New World and shell installation';
+  startPhase('ordinary New World and shell installation');
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
   await settle(page, historicSeed, WORLD_ASCENSION_GENERATOR);
   assert.equal(await page.locator('#createFourBiomeWorld').count(), 0);
   assert.equal(await page.locator('#newWorld').count(), 1);
   await page.locator('#menu').click();
   await page.locator('#newWorld').click();
-  await settle(page, peaksSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
-  assert.equal(await cell(stairCell), 0);
+  await settle(page, createdSeed, createdGenerator);
+  if (!alphaPreview) assert.equal(await cell(stairCell), 0);
   assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
   assert.deepEqual(await save(historicSeed), originalV1);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile('nonblock-stage-assets.json', 'utf8'));
   const assets = Object.entries(manifest.assets).filter(([name]) =>
     !['./src/nonblock/stage-offline.mjs', './sw-nonblock-stage.js'].includes(name));
+  startPhase('verify the exact public shell inventory');
   await page.evaluate(async ({ assets, release }) => {
     const cache = await caches.open('mythwrought-m5-shell-' + release);
     if ((await cache.keys()).length !== assets.length) throw Error('Cached asset inventory differs from manifest');
-    for (const [name, digest] of assets) {
+    const verify = async ([name, digest]) => {
       const hit = await cache.match(new URL(name, location.href));
       if (!hit) throw Error('Missing cached ' + name);
       const bytes = await crypto.subtle.digest('SHA-256', await hit.arrayBuffer());
       if (Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('') !== digest)
         throw Error('Cached asset mismatch ' + name);
-    }
+    };
+    for (let offset = 0; offset < assets.length; offset += 12) await Promise.all(assets.slice(offset, offset + 12).map(verify));
   }, { assets, release: GAME_RELEASE });
 
   if (creationOnly) {
-    phase = 'offline new world and historical profile reopening';
-    const newWorld = await save(peaksSeed);
+    startPhase('offline new world and historical profile reopening');
+    const newWorld = await save(createdSeed);
     assert.ok(newWorld.every(Boolean));
     await context.setOffline(true);
-    await reload(peaksSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
-    assert.equal(await cell(stairCell), 0);
-    assert.deepEqual(await save(peaksSeed), newWorld);
+    await reload(createdSeed, createdGenerator);
+    if (!alphaPreview) assert.equal(await cell(stairCell), 0);
+    assert.deepEqual(await save(createdSeed), newWorld);
+    let previewEvidence;
+    if (alphaPreview) {
+      startPhase('signed Alpha preview mounts the original dungeon offline');
+      assert.deepEqual(confirmations, ['CREATE NEW ALPHA PREVIEW WORLD for unused seed -743? Existing worlds stay intact.']);
+      assert.ok(firstPreview.every(Boolean));
+      assert.deepEqual(await save(peaksSeed), firstPreview);
+      const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+      assert.equal(dungeon.graph, 'fd1:5023b94cfabe1726');
+      assert.deepEqual(dungeon.socket, [-67, -149, 375]);
+      await page.waitForFunction(() => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === 0);
+
+      const mushroom = 'nb1:scene48%3Abutton-mushroom:-743:-37,6,-14:1';
+      startPhase('collect an original mushroom through the stock Mine input');
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(-35, 6, -14);
+        game.aimAtStagedPoint(-36.5, 6.2045, -13.5);
+      });
+      await page.waitForFunction(key => document.querySelector('#scene').dataset.nonblockTarget === key, mushroom);
+      await page.locator('#dig').tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Button Mushroom collected · 1');
+
+      startPhase('collect the original Aetherheart through the native pedestal');
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(143, -26, 126);
+        game.aimAt(143, -24, 128);
+      });
+      const pedestal = page.getByRole('button', { name: 'Claim Aetherheart', exact: true });
+      await pedestal.tap({ timeout: 60000 });
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
+      assert.deepEqual(await save(createdSeed), newWorld);
+
+      startPhase('refuse reuse of both signed world seeds');
+      await page.locator('#menu').tap();
+      await page.locator('#newWorld').tap();
+      await page.getByText(/Both signed Alpha preview seeds are reserved/).waitFor();
+      assert.deepEqual(await save(peaksSeed), firstPreview);
+      assert.deepEqual(await save(createdSeed), newWorld);
+      previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom,
+        aetherheartCollected: true, occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
+    }
     await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
       seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
     });
     await reload(historicSeed, WORLD_ASCENSION_GENERATOR);
     assert.equal(await cell([450, 256, 450]), 3);
+    if (alphaPreview) assert.equal(await page.evaluate(() => typeof window.__mythwroughtTest.forgottenDepthsSource), 'undefined');
     assert.deepEqual(await save(historicSeed), originalV1);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      historicSeed, peaksSeed, generator: WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+      historicSeed, peaksSeed: createdSeed, generator: createdGenerator,
       firstRunCreatedCurrent: true, normalNewWorldCreatedCurrent: true, stairCell, creatureWriterLeaseActive: true,
-      offlineCreatedWorldBytesPreserved: true, historicalV1BytesPreserved: true }, null, 2));
+      offlineCreatedWorldBytesPreserved: true, historicalV1BytesPreserved: true, ...(previewEvidence ? { previewEvidence } : {}) }, null, 2));
   } else {
     phase = 'offline foothill streaming';
     await context.setOffline(true);
