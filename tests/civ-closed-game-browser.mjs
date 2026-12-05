@@ -46,10 +46,12 @@ const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve
 const snowCottagePath = process.argv.find(arg => arg.startsWith('--snow-cottage='))?.slice('--snow-cottage='.length);
 const snowTavernPath = process.argv.find(arg => arg.startsWith('--snow-tavern='))?.slice('--snow-tavern='.length);
 const snowRoadPath = process.argv.find(arg => arg.startsWith('--snow-road='))?.slice('--snow-road='.length);
+const snowBathhousePath = process.argv.find(arg => arg.startsWith('--snow-bathhouse='))?.slice('--snow-bathhouse='.length);
 const snowInnkeeper = process.argv.includes('--snow-innkeeper');
+const snowFocused = snowInnkeeper || Boolean(snowBathhousePath);
 const snowFixturePath = snowCottagePath ?? snowTavernPath ?? snowRoadPath;
 assert.ok([snowCottagePath, snowTavernPath, snowRoadPath].filter(Boolean).length <= 1, 'Choose one Snow fixture');
-assert.ok(!snowInnkeeper || snowRoadPath, 'The innkeeper uses the fully linked Frostmug fixture');
+assert.ok(!snowFocused || snowRoadPath, 'Use the paved Snow fixture for the innkeeper or bathhouse');
 const snowCottage = snowFixturePath ? JSON.parse(await readFile(snowFixturePath, 'utf8')) : null;
 const snowTavern = snowTavernPath || snowRoadPath ? snowCottage.extension : null;
 const snowRoad = snowRoadPath ? snowCottage.paved : null;
@@ -59,6 +61,9 @@ const snowCottageEvidence = snowCottage ? JSON.parse(await readFile(resolve(root
 const snowTavernEvidence = snowCottageEvidence?.tavern;
 const snowRoadEvidence = snowRoadPath ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v313-snow-village-road-native.json'), 'utf8')).road : null;
+const snowBathhouse = snowBathhousePath ? JSON.parse(await readFile(snowBathhousePath, 'utf8')) : null;
+const snowBathhouseEvidence = snowBathhouse ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v315-snow-bathhouse-native.json'), 'utf8')) : null;
 const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-duneflute='))?.slice('--larkhollow-after-duneflute='.length);
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
@@ -572,7 +577,7 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({
     viewport: desertTownVisuals ? { width: 844, height: 390 } :
-      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowInnkeeper ?
+      redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || willowchoirQuest || cityGuardResponse || snowFocused ?
       { width: 480, height: 272 } : { width: 640, height: 340 }, hasTouch: true,
   });
   const setup = await context.newPage();
@@ -1365,7 +1370,7 @@ try {
   }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
-    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowInnkeeper,
+    economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused,
     retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -1382,7 +1387,7 @@ try {
     assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
   }
   let first, primaryReceipt;
-  if (generatedRecovery || snowInnkeeper) {
+  if (generatedRecovery || snowFocused) {
     const pending = await state();
     assert.ok(pending.witness && !pending.physicalRecovered);
     if (generatedRecovery) {
@@ -1472,7 +1477,7 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (snowInnkeeper) {
+    if (snowFocused) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -1510,6 +1515,23 @@ try {
     snowRoadReceipt = committed.receipt;
     assert.equal(snowRoadReceipt.revision, 3);
     assert.equal(snowRoadReceipt.outcome, villagePlacementReceiptReference(identity, snowRoadEvidence.stage.sha256, 'road'));
+  }
+  let snowBathhouseReceipt;
+  const commitSnowBathhouse = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+    { record: snowBathhouse.extension.record, predecessors: [primaryReceipt.request, snowTavernReceipt.request, snowRoadReceipt.request] });
+  if (snowBathhouse) {
+    const { extension, predecessor, approach } = snowBathhouse, { sha256 } = snowBathhouseEvidence.replay.stage;
+    assert.equal(predecessor, snowRoad);
+    assert.equal(createHash('sha256').update(extension.record).digest('hex'), sha256);
+    assert.deepEqual(approach, snowBathhouseEvidence.route);
+    await recoverFollowing(extension.record, snowRoadReceipt);
+    const committed = await commitSnowBathhouse();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    snowBathhouseReceipt = committed.receipt;
+    assert.equal(snowBathhouseReceipt.revision, 4);
+    const { stage } = openVillagePlacementStage(extension.record, identity);
+    const reference = villagePlacementReceiptReference(identity, sha256, 'extension', stage.extension);
+    assert.deepEqual(JSON.parse(snowBathhouseReceipt.outcome), { reference, placements: stage.plots });
   }
   let surveyedRoadReceipt;
   if (surveyedVillage?.paved) {
@@ -1724,8 +1746,10 @@ try {
     return { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] };
   }
 
-  async function enterService(page, { at, cross, lane, approach }, arrival) {
-    assert.ok(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at));
+  async function enterService(page, { at, cross, lane, approach }, arrival, { openPortal = false } = {}) {
+    const threshold = await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at);
+    if (openPortal) assert.equal(threshold, BLOCK.AIR);
+    else assert.ok(threshold);
     const axis = cross === 2 ? 0 : 2;
     const direction = Math.sign(at[axis] - approach[axis]);
     await page.evaluate(({ at, cross, lane, approach, axis, direction }) => {
@@ -3115,12 +3139,12 @@ try {
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(snowTavernEvidence?.approachFill ?? []),
-      ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
+      ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : []), ...(snowBathhouseEvidence?.approachFill ?? [])];
     const supports = fills.flatMap(({ x, z, fromY, toYExclusive }) =>
       Array.from({ length: toYExclusive - fromY }, (_, index) => [x, fromY + index, z]));
     const saved = await state();
     let reopened = first;
-    if (!snowInnkeeper) {
+    if (!snowFocused) {
       await first.close();
       reopened = await openApp();
       await expectHost(reopened, 'active');
@@ -3140,13 +3164,14 @@ try {
     }
     let snow;
     if (snowCottage) {
-      const { staged, plots, road } = openVillagePlacementStage(snowRoad ?? snowTavern?.record ?? record, identity).stage;
+      const { staged, plots } = openVillagePlacementStage(snowBathhouse?.extension.record ?? snowRoad ?? snowTavern?.record ?? record, identity).stage;
+      const road = snowRoad && openVillagePlacementStage(snowRoad, identity).stage.road;
       assert.deepEqual(plots.map(plot => plot.canonicalId), [snowCottageEvidence.canonicalId,
-        ...(snowTavernEvidence ? [snowTavernEvidence.id] : [])]);
+        ...(snowTavernEvidence ? [snowTavernEvidence.id] : []), ...(snowBathhouseEvidence ? [snowBathhouseEvidence.id] : [])]);
       const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
       assert.equal(expected.roof.length, snowTavernEvidence?.roofCells ?? snowCottageEvidence.roofCells);
-      if (!snowInnkeeper) await enterService(reopened, entrance);
-      let tavernEntrance;
+      if (!snowFocused) await enterService(reopened, entrance);
+      let tavernEntrance, bathhouseEntrance;
       let frostmugVisit;
       if (snowTavernEvidence) {
         tavernEntrance = entranceWitness(snowTavernEvidence.plan.entrances[0], snowTavernEvidence.native.buildings[0].exteriorWalk.from);
@@ -3161,12 +3186,17 @@ try {
           assert.equal(readFrostmugVisit(changed), null);
           assert.deepEqual(await readCivicLandmark(reopened, frostmugVisit.id), []);
         }
-        await enterService(reopened, tavernEntrance, frostmugVisit?.point);
+        if (!snowBathhouse || snowInnkeeper) await enterService(reopened, tavernEntrance, frostmugVisit?.point);
+      }
+      if (snowBathhouseEvidence) {
+        const { plan, replay } = snowBathhouseEvidence;
+        bathhouseEntrance = entranceWitness(plan.entrances[0], replay.buildings[0].exteriorWalk.from);
+        await enterService(reopened, bathhouseEntrance, undefined, { openPortal: true });
       }
       let roadWalk;
       if (road) {
         assert.equal(road.length, snowRoadEvidence.roadCells);
-        if (!snowInnkeeper) {
+        if (!snowFocused) {
           const { route } = snowCottage;
           roadWalk = { forward: await walkRoadStep(reopened, { from: route[2], to: route[3] }),
             reverse: await walkRoadStep(reopened, { from: route[3], to: route[2] }) };
@@ -3242,7 +3272,9 @@ try {
         assert.deepEqual(coldSave.pack2, staged.pack2);
       }
       snow = { ...physical, exactAfterStockSave: true,
-        ...(tavernEntrance ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
+        ...(tavernEntrance && (!snowBathhouse || snowInnkeeper) ? { tavernEntrance, tavernReceiptRevision: snowTavernReceipt.revision } : {}),
+        ...(bathhouseEntrance ? { bathhouse: { entrance: bathhouseEntrance, openPortalReached: true,
+          receiptRevision: snowBathhouseReceipt.revision } } : {}),
         ...(innkeeper ? { innkeeper } : {}),
         ...(road ? { road: { ...roadWalk, cobbles: road.length, receiptRevision: snowRoadReceipt.revision, exactNativeBytes: true } } : {}) };
     } else {
@@ -3360,12 +3392,14 @@ try {
         { ok: true, replayed: true, receipt: snowTavernReceipt });
       if (snowRoadReceipt) assert.deepEqual(await commitSnowRoad(),
         { ok: true, replayed: true, receipt: snowRoadReceipt });
+      if (snowBathhouseReceipt) assert.deepEqual(await commitSnowBathhouse(),
+        { ok: true, replayed: true, receipt: snowBathhouseReceipt });
       snow.exactReceiptRetry = true;
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release,
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
-      placementReceiptRevision: 1, exactColdWorld: true, ...(snowInnkeeper ? {} : { originalDoorReached: true }),
+      placementReceiptRevision: 1, exactColdWorld: true, ...(snowFocused ? {} : { originalDoorReached: true }),
       ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}),
       ...(snow ? { snow } : {}), ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}),
       ...(mapped.length ? { mapDiscovery: { markers: mapped, coldExact: true } } : {}) }, null, 2));
