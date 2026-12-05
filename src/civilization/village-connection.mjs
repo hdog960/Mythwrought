@@ -3,9 +3,18 @@ import { traverseRetainedDescent } from '../living-underworld/retained-switchbac
 import { STEP_HEIGHT } from '../physics.mjs';
 
 const maxRouteAttempts = 4;
+const routeSearchBatch = 256;
 
-export function findVillageConnection(world, site, start, end, reserved, {
+export function findVillageConnection(...args) {
+  const search = scanVillageConnection(...args);
+  let step = search.next();
+  while (!step.done) step = search.next();
+  return step.value;
+}
+
+export function* scanVillageConnection(world, site, start, end, reserved, {
   canUseStep, bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
+  isCurrent = () => true,
 } = {}) {
   const { seed } = world;
   const key = (x, z) => x + ',' + z;
@@ -17,10 +26,14 @@ export function findVillageConnection(world, site, start, end, reserved, {
   const neighbors = [[1, 0], [0, -1], [-1, 0], [0, 1]];
   const surfaces = new Map();
   const blocked = new Set();
-  function shortestRoute() {
+  function* shortestRoute() {
     const queue = [{ cell: start, prior: null }];
     const visited = new Set([key(start[0], start[2])]);
     for (let index = 0; index < queue.length; index++) {
+      if (index && index % routeSearchBatch === 0) {
+        yield 'route-search';
+        if (!isCurrent()) return null;
+      }
       const current = queue[index];
       const [x, feet, z] = current.cell;
       const here = key(x, z);
@@ -52,10 +65,14 @@ export function findVillageConnection(world, site, start, end, reserved, {
   // to search the same bounded terrain for a walkable alternative.
   let first = null;
   for (let attempt = 0; attempt < maxRouteAttempts; attempt++) {
-    const route = shortestRoute();
+    if (!isCurrent()) return null;
+    const route = yield* shortestRoute();
+    if (!isCurrent()) return null;
     if (!route) break;
     const poses = route.map(([x, feet, z]) => ({ x, feet, z }));
     const forward = traverseRetainedDescent(world, poses);
+    yield 'route-walk';
+    if (!isCurrent()) return null;
     const reverse = traverseRetainedDescent(world, poses.toReversed());
     const candidate = { route, forward, reverse };
     if (forward.ok && reverse.ok) return candidate;

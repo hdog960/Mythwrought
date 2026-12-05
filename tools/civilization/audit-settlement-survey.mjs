@@ -99,8 +99,11 @@ const plotOptions = entry => {
 };
 const surveyOptions = { ...options, catalog: fixtureCatalog, ...(natural ? {} : { plotOptions }) };
 let yields = 0;
-const result = batched ? await surveySettlementBatched(surveyOptions, { async yieldToHost() {
+let routeSearchYields = 0, routeWalkYields = 0;
+const result = batched ? await surveySettlementBatched(surveyOptions, { async yieldToHost(phase) {
   yields++;
+  if (phase === 'route-search') routeSearchYields++;
+  if (phase === 'route-walk') routeWalkYields++;
   await new Promise(resolve => setImmediate(resolve));
 } }) : surveySettlement(surveyOptions);
 assert.equal(result.ok, true, JSON.stringify(result));
@@ -183,7 +186,7 @@ if (leased) {
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
-  ...(batched ? { batchedSearch: { hostYields: yields, sourceEditDuringYieldRefused: true } } : {}),
+  ...(batched ? { batchedSearch: { hostYields: yields, routeSearchYields, routeWalkYields, sourceEditDuringYieldRefused: true } } : {}),
   plotted: result.plots.map(({ candidate }) => ({ id: candidate.plan.canonicalId,
     version: candidate.plan.sourceVersion, origin: candidate.plan.origin, turns: candidate.plan.turns })),
   linkLengths: result.links.map(link => link.length), originalSnapshotPreserved: true,

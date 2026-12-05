@@ -2,7 +2,7 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, surveyMountainSettlementAlternate } from './site-discovery.mjs';
-import { findVillageConnection } from './village-connection.mjs';
+import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
 
@@ -51,8 +51,8 @@ export async function surveySettlementBatched(options, {
   let poses = 0;
   let step = survey.next();
   while (!step.done) {
-    if (step.value === 'route' || ++poses === posesPerBatch) {
-      await yieldToHost();
+    if (step.value || ++poses === posesPerBatch) {
+      await yieldToHost(step.value ?? 'plot');
       poses = 0;
     }
     step = survey.next();
@@ -161,7 +161,8 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
       yield 'route';
       if (!isCurrent()) return null;
       const start = endpoints[i], end = endpoints[j];
-      const found = findVillageConnection(world, site, start, end, reserved, { bearingColumnAt });
+      const found = yield* scanVillageConnection(world, site, start, end, reserved, { bearingColumnAt, isCurrent });
+      if (!isCurrent()) return null;
       if (!found?.forward.ok || !found.reverse.ok) continue;
       let { route } = found;
       if (site.classification !== 'city' &&
@@ -170,12 +171,13 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
         // neither approach can be connected by another supported paving lane.
         yield 'route';
         if (!isCurrent()) return null;
-        const alternate = findVillageConnection(world, site, start, end, reserved, {
-          bearingColumnAt,
+        const alternate = yield* scanVillageConnection(world, site, start, end, reserved, {
+          bearingColumnAt, isCurrent,
           canUseStep: (from, to) =>
             (from !== start || canStepFromPaving(to[1], start[1])) &&
             (to[0] !== end[0] || to[2] !== end[2] || canStepFromPaving(from[1], end[1])),
         });
+        if (!isCurrent()) return null;
         if (alternate?.forward.ok && alternate.reverse.ok) route = alternate.route;
       }
       links.push(route);

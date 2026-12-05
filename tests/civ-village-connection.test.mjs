@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { settlementBiomeAt } from '../src/civilization/site-discovery.mjs';
-import { findVillageConnection } from '../src/civilization/village-connection.mjs';
+import { findVillageConnection, scanVillageConnection } from '../src/civilization/village-connection.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 
 const start = [0, 5, 0];
@@ -37,4 +37,29 @@ test('keeps the failed route diagnostic when reservations prevent a detour', () 
   assert.deepEqual(result.route, direct);
   assert.equal(result.forward.ok, false);
   assert.equal(result.reverse.ok, false);
+});
+
+test('a suspended route preserves native movement and stops reading when its authority changes', () => {
+  const terrain = world(() => false);
+  const target = [40, 5, 0], args = [terrain, site, start, target, () => false];
+  const search = scanVillageConnection(...args);
+  let step = search.next();
+  assert.deepEqual(step, { done: false, value: 'route-search' });
+  const boundaries = [];
+  while (!step.done) {
+    boundaries.push(step.value);
+    step = search.next();
+  }
+  assert.ok(boundaries.includes('route-walk'));
+  assert.ok(step.value.forward.ok && step.value.reverse.ok);
+  assert.deepEqual(step.value, findVillageConnection(...args));
+
+  let reads = 0, authorized = true;
+  const revoked = scanVillageConnection(...args, { isCurrent: () => authorized,
+    bearingColumnAt: () => { reads++; return { topY: 4 }; } });
+  assert.deepEqual(revoked.next(), { done: false, value: 'route-search' });
+  const before = reads;
+  authorized = false;
+  assert.deepEqual(revoked.next(), { done: true, value: null });
+  assert.equal(reads, before);
 });
