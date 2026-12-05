@@ -25,10 +25,11 @@ function defaultPlotOptions(entry, site) {
   const districts = town ? townDistricts : villageDistricts;
   const hearthApproach = entry.category === 'house' ||
     (entry.canonicalId.startsWith('r1:') && ['tavern', 'stable'].includes(entry.category));
+  const woodlandTheater = site.biome === 'enchanted-forest' && entry.category === 'theater';
   return {
     centers: districts.map(([dx, dz]) => [x + dx * spacing, y, z + dz * spacing]),
     radius: town ? 48 : site.radius * 2, stride: 2,
-    supportApproach: hearthApproach, tradeApproach: !hearthApproach,
+    supportApproach: hearthApproach || woodlandTheater, tradeApproach: !hearthApproach,
   };
 }
 
