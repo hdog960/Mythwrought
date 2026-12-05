@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d4bdb302cb0f66b371a32958696221c108a1512e",
+  "head": "a1e2f2f0cc24caa92071cbb95db07b4297b0d252",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact Cinnabar market and Ochreprint bookshop in Duneclasp",
+  "phase": "CIV scoped Duneclasp market worker and original court route",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The native fortified Duneclasp save now has eight original buildings. Added Cinnabar Split Yard Exchange and Ochreprint Dogleg Bookshop in connected city plots. The plot survey rejected one physically blocked bookshop entrance before choosing the final site. The building replay checked 593 and 539 original standing positions, four entrances and four links of 151, 152, 169 and 170 positions. The exact native v11 witness recovered the interrupted journal at 1,446,199 bytes. Existing wall, streets and construction stayed byte-exact, with 279,576 actual base edits.",
-  "blocker": "Both district businesses pass the native owner, material and walk checks. Browser workday integration, a full 20–30 building city, production catalog admission and physical iPhone release qualification remain open.",
-  "remaining": "Bind the original Cinnabar workday to the scoped Duneclasp trade receipt and qualify closed-game market arrival and cold reopen. Continue city-scale composition without exceeding the native edit bound and retain all production gates.",
-  "next": "Use the original Cinnabar workplace route against the exact typed trade extension. Keep the existing primary town quest path and creator-owned release gate. Test native arrival and browser cold workday receipt.",
+  "done": "The isolated city host now reads an exact Cinnabar workday from the committed Duneclasp trade extension. It verifies original source, canonical city scope, typed extension claim and the existing eight-building cohort. The worker uses a city-scoped registration while the original Cinnabar town registry and quest entry remain compatible. The native audit traversed all 21 original rotated route positions both ways, verified grounded arrival at [-6585,13,8083], and refused mismatched receipt source, claim or geometry version.",
+  "blocker": "Native market activity passes on the connected eight-building isolated city. Live Chromium market and physical iPhone release checks are still open. Full production city composition and catalog gates remain open.",
+  "remaining": "Complete the running closed-game Chromium market marker, resident worker and exact cold shift check. Expand city composition. Duneclasp currently has 279,576 native terrain edits, leaving 20,424 before the existing single-save bound.",
+  "next": "Publish stock market workday evidence once Chromium has completed it. Survey a larger native city cohort on an existing desert city region before its fixed terrain edit budget can interfere with composition.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native source contracts and exact material sidecars for both trade structures",
-    "Native doorway probe rejected inaccessible bookshop pose",
-    "1,132 original standing positions and all four bidirectional approach links",
-    "Exact v11 interrupted primary recovery with authority check",
+    "Exact native city Cinnabar route and grounded market",
+    "Original Cinnabar town route and settlement identity regression",
+    "25 focused navigation and existing update/cache cases",
+    "769 source-verified staged cache files",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-duneclasp-trade-district.mjs",
-    "tools/civilization/town-service-survey.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-trade-district-native.json",
+    "src/civilization/cinnabar-citizen.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-duneclasp-market-workday.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v322-duneclasp-market-workday-native.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Regenerate exact connected gate stage per 509",
-    "Run node tools/civilization/audit-duneclasp-trade-district.mjs PINNED_BUILDER GATES --stage=TRADE",
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
+    "Regenerate trade witness per checkpoint 511",
+    "Run node tools/civilization/audit-duneclasp-market-workday.mjs TRADE",
+    "Browser command adds --duneclasp-trade=TRADE to the verified gate command",
+    "Candidate release 20261204-duneclasp-market-workday-rc1"
   ]
 }
