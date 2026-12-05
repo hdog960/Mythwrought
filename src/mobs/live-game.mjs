@@ -558,7 +558,10 @@ export function createLiveMobSession({
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
     ...(citizens.size?{citizenStatus,saveCitizen}:{}),
-    ...(encounterAuthority?{admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null}:{}),
+    ...(encounterAuthority?{
+      admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null,
+      reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0
+    }:{}),
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),

@@ -7,8 +7,13 @@ import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8DatabaseFactory, mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
+import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
+import { createDungeonEncounterAuthority } from '../../src/forgotten-depths/encounter-authority.mjs';
+import { compileEncounters, FD_SPECIES } from '../../src/forgotten-depths/encounters.mjs';
+import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
+import { getSpecies } from '../../src/mobs/species.mjs';
 
-export async function prepareBrowserExpedition(seed, roomId) {
+export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false } = {}) {
   const storage = mountainV8Storage(localStorage);
   const base = openM2World(storage, planM2WorldChoice(String(seed))).world;
   const world = mountClosedV41Entrance(base, storage);
@@ -19,10 +24,11 @@ export async function prepareBrowserExpedition(seed, roomId) {
   const keys = compileKeyProgression(graph, geometry, furnishing, binding);
   const player = { x: 389.5, feet: -121, z: 123.5, yaw: 0, vX: 0, vY: 0, vZ: 0,
     onGround: true, coyote: 0, jumpBuffer: 0 };
-  let active = true, from = null, frames = 0, nativeMs = 0;
+  let active = true, from = null, frames = 0, nativeMs = 0, mobSession = null;
   const owner = await openForgottenDepthsDiscovery({
     indexedDB: mountainV8DatabaseFactory(indexedDB), world, isCurrent: () => active,
     readPlayer: () => player, resident: () => true, canAccept: () => false, readGate: () => null,
+    readEncounterEngine: () => mobSession?.engine,
     onProgress(doors, walkways, retractions, floods, platforms, ambushes) {
       world.forgottenDepthsLayout.projectOpenDoors(doors);
       world.forgottenDepthsLayout.projectWalkways(walkways);
@@ -70,6 +76,45 @@ export async function prepareBrowserExpedition(seed, roomId) {
     }
   }
 
+  async function settleControlledDefeat() {
+    const encounters = compileEncounters(graph, geometry, furnishing, binding);
+    const arena = bossArena(graph, geometry, furnishing, binding);
+    const revision = graph.digest, scope = { ...binding.identity, generation: binding.identity.sourceVersion };
+    const position = () => [player.x, player.feet, player.z];
+    const readCell = (...cell) => world.get(...cell);
+    const dungeon = owner.read().dungeon;
+    const witness = { ...scope, revision, roomId, player: position(), live: 0, awake: 0, existingIds: [], occupied: [] };
+    const [request] = encounters.propose(dungeon, witness, readCell, () => revision).requests;
+    if (!request) throw Error('Original room did not propose an encounter');
+    const authored = FD_SPECIES.find(spec => spec.id === request.speciesId), base = getSpecies('goblin');
+    const profile = { ...base, id: authored.id, displayName: authored.name,
+      body: { ...base.body, radius: authored.radius, height: authored.height },
+      render: { ...base.render, model: authored.id }, interactions: [],
+      lifecycle: { replenishes: false, persistence: 'transient' } };
+    const proposal = { id: request.id, modelId: request.speciesId, center: request.center, revision };
+    const encounterId = encounters.rows.find(row => row.roomId === roomId).id;
+    const authority = createDungeonEncounterAuthority({ scope, encounters, arena,
+      readLease: () => ({ ...scope, revision, player: position(), roomId, active, authorized: true, residentAt: () => true }),
+      readState: () => owner.read().dungeon, readCell, readRevision: () => revision, readEngine: () => mobSession.engine,
+      readApprovedProfile: (id, modelId) => id === proposal.id && modelId === proposal.modelId ? profile : null,
+      readTerminal: owner.isEncounterTerminal, verifyRestore: () => false,
+    });
+    mobSession = createLiveMobSession({ world, seed, storage, resident: () => true,
+      biomeAt: () => 'cave', caveAt: () => ({ underground: true }), skyAt: () => ({ light: .25, dayPhase: 'night' }),
+      playerAt: position, sourceRevision: () => revision, encounterAuthority: authority });
+    if (mobSession.admitDungeonEncounter(proposal) !== proposal.id || await owner.recordEncounterDefeat())
+      throw Error('Defeat owner admitted an alive creature');
+    if (!mobSession.engine.damage(proposal.id, profile.combat.health) ||
+        mobSession.engine.get(proposal.id)?.state !== 'downed' || mobSession.reconcileDungeonEncounters() !== 0)
+      throw Error('Creature was not retained pending its defeat receipt');
+    const priorRevision = owner.read().revision;
+    if (!await owner.recordEncounterDefeat() || owner.isEncounterTerminal(proposal.id, encounterId) !== true ||
+        mobSession.reconcileDungeonEncounters() !== 1 || mobSession.engine.get(proposal.id) ||
+        mobSession.admitDungeonEncounter(proposal) || await owner.recordEncounterDefeat())
+      throw Error('Native defeat was not settled exactly once');
+    return { encounterId, proposal, priorRevision, controlledCombatProfile: true };
+  }
+
   try {
     if (owner.read().revision !== 0) throw Error('Expedition requires a fresh browser test profile');
     const entrance = rooms.get(graph.entrance);
@@ -91,10 +136,13 @@ export async function prepareBrowserExpedition(seed, roomId) {
       await travel(geometry.stairs.find(stair => stair.id === row.gateId).lower);
     }
     await travel(roomId);
+    const defeat = qualifyDefeat ? await settleControlledDefeat() : null;
     const snapshot = owner.read();
-    return { frames, revision: snapshot.revision, rooms: snapshot.dungeon.discovered, openDoors: snapshot.dungeon.openDoors };
+    return { frames, revision: snapshot.revision, rooms: snapshot.dungeon.discovered, openDoors: snapshot.dungeon.openDoors,
+      ...(defeat ? { defeat } : {}) };
   } finally {
     active = false;
+    mobSession?.dispose();
     owner.dispose();
   }
 }

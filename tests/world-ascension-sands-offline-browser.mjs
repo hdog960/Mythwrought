@@ -86,11 +86,12 @@ const forgottenDepthsPlatform = process.argv.includes('--forgotten-depths-platfo
 const forgottenDepthsGravity = process.argv.includes('--forgotten-depths-gravity');
 const forgottenDepthsAlarm = process.argv.includes('--forgotten-depths-alarm');
 const forgottenDepthsAmbush = process.argv.includes('--forgotten-depths-ambush');
+const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat');
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
   forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap ||
   forgottenDepthsRoute || forgottenDepthsTrap || forgottenDepthsBuild || forgottenDepthsCamp || forgottenDepthsRetraction ||
-  forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush;
+  forgottenDepthsFlood || forgottenDepthsGravity || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -749,14 +750,15 @@ try {
     ...(companion ? [[companion.seed, activeGenerator]] : [])], imports });
 
   let preparedExpedition = null;
-  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush) {
-    const roomId = forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' : forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
+  if (forgottenDepthsRetraction || forgottenDepthsWalkway || forgottenDepthsAlarm || forgottenDepthsAmbush || forgottenDepthsDefeat) {
+    const roomId = forgottenDepthsDefeat ? 'r0.2' : forgottenDepthsAmbush ? 'r0.15' : forgottenDepthsAlarm ? 'r2.15' :
+      forgottenDepthsRetraction ? 'r2.8' : 'r4.16';
     startPhase('prepare original deep access using native physics and actual dungeon IndexedDB transactions');
-    preparedExpedition = await page.evaluate(async ({ scope, seed, roomId }) => {
+    preparedExpedition = await page.evaluate(async ({ scope, seed, roomId, qualifyDefeat }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
-      return prepareBrowserExpedition(seed, roomId);
-    }, { scope, seed: basinSeed, roomId });
-    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush ? [] :
+      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat });
+    }, { scope, seed: basinSeed, roomId, qualifyDefeat: forgottenDepthsDefeat });
+    assert.deepEqual(preparedExpedition.openDoors, forgottenDepthsAmbush || forgottenDepthsDefeat ? [] :
       forgottenDepthsWalkway ? ['e110','e139','e55','e84'] : ['e55','e84']);
     assert.ok(preparedExpedition.rooms.includes(roomId));
   }
@@ -1006,7 +1008,35 @@ try {
         await waitForRevision(1);
         assert.deepEqual(JSON.parse(JSON.parse(await readBytes()).state).discovered, ['r0.0']);
       }
-      if (forgottenDepthsAlarm) {
+      if (forgottenDepthsDefeat) {
+        startPhase('verify the native defeat receipt in the installed ordinary game shell');
+        const { proposal, encounterId, priorRevision } = preparedExpedition.defeat;
+        const terminal = () => page.evaluate(({ id, encounterId }) =>
+          window.__mythwroughtTest.forgottenDepthsEncounterTerminal(id, encounterId), { id: proposal.id, encounterId });
+        assert.equal(await terminal(), true);
+        const committed = await readBytes(), aggregate = JSON.parse(committed);
+        const outcome = JSON.parse(aggregate.receipts.at(-1).outcome);
+        assert.equal(outcome.kind, 'dungeon-defeat');
+        assert.equal(outcome.receipt.receiptId, 'gi2:' + (priorRevision + 1));
+        assert.deepEqual(outcome.receipt.actorIds, [proposal.id]);
+        assert.equal(outcome.receipt.encounterId, encounterId);
+        assert.equal(JSON.parse(aggregate.state).encounterDefeats, 1);
+        assert.equal(aggregate.receipts.filter(entry => entry.request.source === 'fd:defeat').length, 1);
+        await saveWithMenu();
+        assert.deepEqual(await saved(basinSeed), original);
+        startPhase('cold offline restore the exact terminal identity and original save');
+        await reload(basinSeed, activeGenerator);
+        await waitForRevision(preparedExpedition.revision);
+        assert.equal(await terminal(), true);
+        assert.equal(await readBytes(), committed);
+        assert.deepEqual(await saved(basinSeed), original);
+        assert.deepEqual(errors, []);
+        const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
+        assert.equal(glError, 0);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+          generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, outcome,
+          glError, exactTerminalRecovery: true, unchangedWorld: true }, null, 2));
+      } else if (forgottenDepthsAlarm) {
         startPhase('walk onto the authentic third-floor alarm plate in the installed game');
         const approach = [505,-145,185], plate = [505,-145,187];
         const readAlarm = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsAlarm());

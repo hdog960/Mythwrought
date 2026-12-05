@@ -1267,6 +1267,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           readPlayer,
           readGravityPlayer:()=>mobSession?.riderPosition()?null:readPlayer(),
           readAmbush:()=>next.forgottenDepthsLayout.ambushAt(readDungeonFocus()),
+          readEncounterEngine:()=>mobSession?.admitDungeonEncounter?mobSession.engine:null,
           deliverAlarm:(alert,point)=>isCurrent()&&mobSession?.hearDungeonAlarm(alert,point)===true,
           readBodies:()=>{
             const creatures=mobSession?.physicalBodies();
@@ -1309,6 +1310,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
       lastDungeonAttempt=now;
       const discovery=dungeonDiscovery;
+      if(mobSession?.admitDungeonEncounter){
+        const session=mobSession;
+        const defeat=discovery.recordEncounterDefeat();
+        if(defeat){
+          void defeat.then(committed=>{
+            if(!committed||dungeonDiscovery!==discovery||mobSession!==session)return;
+            session.reconcileDungeonEncounters();
+            message('Dungeon creature defeated');
+          }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        }
+      }
       const camp=discovery.readCamp(), campKey=camp?camp.id+'/'+camp.status:null;
       if(campKey!==lastDungeonCamp){
         lastDungeonCamp=campKey;
@@ -5549,6 +5561,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(world.forgottenDepthsSource?{
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
+        forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
         forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
         forgottenDepthsAlarm:()=>dungeonDiscovery?.alarmStatus()??null,
         forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,
