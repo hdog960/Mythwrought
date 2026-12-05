@@ -94,6 +94,12 @@ const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(roo
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
 assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
+const oasisBridgePath = process.argv.find(arg => arg.startsWith('--surveyed-oasis-bridge='))?.slice('--surveyed-oasis-bridge='.length);
+assert.ok(!oasisBridgePath || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
+  'The footbridge requires the original paved and typed oasis village');
+const oasisBridge = oasisBridgePath ? JSON.parse(await readFile(oasisBridgePath, 'utf8')) : null;
+const oasisBridgeEvidence = oasisBridge ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v308-oasis-bridge-native.json'), 'utf8')) : null;
 const surveyedDestruction = process.argv.includes('--surveyed-destruction');
 assert.ok(!surveyedDestruction || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
   'Surveyed destruction requires the typed paved town');
@@ -1454,6 +1460,23 @@ try {
     assert.equal(road.receipt.outcome, villagePlacementReceiptReference(identity, stageSha256, 'road'));
     surveyedRoadReceipt = road.receipt;
   }
+  let oasisBridgeReceipt;
+  const commitOasisBridge = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
+    { record: oasisBridge.witness, predecessors: [primaryReceipt.request, surveyedRoadReceipt.request] });
+  if (oasisBridge) {
+    assert.equal(oasisBridge.source, surveyedEvidence.materialized.paved.stageSha256);
+    assert.deepEqual(oasisBridge.scope, identity);
+    const digest = createHash('sha256').update(oasisBridge.witness).digest('hex');
+    assert.equal(digest, oasisBridgeEvidence.bridgeStageSha256);
+    await recoverFollowing(oasisBridge.witness, surveyedRoadReceipt);
+    const committed = await commitOasisBridge();
+    assert.equal(committed.ok, true, JSON.stringify(committed));
+    assert.equal(committed.replayed, false);
+    assert.equal(committed.receipt.revision, 3);
+    const reference = villagePlacementReceiptReference(identity, digest, 'extension', oasisBridgeEvidence.bridgeExtension);
+    assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: recordedPlacements });
+    oasisBridgeReceipt = committed.receipt;
+  }
   let priorTownHistory, forestReceipt, thirdReceipts;
   if (dualStage) {
     priorTownHistory = await setup.evaluate(() => window.fixture.townHistory());
@@ -1959,6 +1982,54 @@ try {
       }, next, { timeout: 20000 });
     } finally { await page.keyboard.up('w'); }
     return { from: start, to: next };
+  }
+
+  async function verifyOasisBridge(page) {
+    const { start, end, deck } = oasisBridgeEvidence;
+    const center = surveyedEvidence.materialized.oasis.center;
+    const readWater = active => active.evaluate(([cx, y, cz]) => {
+      const water = [];
+      for (let z = cz - 4; z <= cz + 4; z++) for (let x = cx - 4; x <= cx + 4; x++)
+        if (window.__mythwroughtTest.block(x, y, z) === 76) water.push([x, y, z]);
+      return water;
+    }, center);
+    const readDeck = active => active.evaluate(cells => cells.map(at => window.__mythwroughtTest.block(...at)), deck);
+    const water = await readWater(page);
+    assert.equal(water.length, oasisBridgeEvidence.checkedWaterSources);
+    assert.ok((await readDeck(page)).every(id => id === BLOCK.WOOD));
+    await page.bringToFront();
+    await page.evaluate(at => window.__mythwroughtTest.teleportCave(...at), start);
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    async function crossTo(point) {
+      await page.evaluate(([x, feet, z]) =>
+        window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), point);
+      await page.keyboard.down('w');
+      try {
+        return await page.waitForFunction(([x, feet, z]) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z &&
+            Math.abs(pose.feet - feet) < .025 ? pose : null;
+        }, point, { timeout: 20000 }).then(handle => handle.jsonValue());
+      } finally { await page.keyboard.up('w'); }
+    }
+    const forward = await crossTo(end);
+    const reverse = await crossTo(start);
+    const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.equal(glError, 0);
+    assert.equal(contextLost, false);
+    const expected = await setup.evaluate(() => window.fixture.readNativeSave());
+    await saveThroughMenu(page);
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const cold = await setup.evaluate(() => window.fixture.readNativeSave());
+    assert.equal(cold.base[0], expected.base[0]);
+    assert.deepEqual(cold.pack2, expected.pack2);
+    assert.ok((await readDeck(reopened)).every(id => id === BLOCK.WOOD));
+    assert.deepEqual(await readWater(reopened), water);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    return { reopened, bridge: { forward, reverse, deck, waterSources: water.length, glError, contextLost,
+      receiptRevision: oasisBridgeReceipt.revision, exactColdTerrainAndPack2: true } };
   }
 
   async function readCivicLandmark(page, id, wait = false) {
@@ -2824,7 +2895,7 @@ try {
       ['r2:temple:desert:small:03', 'r2:butcher:desert:small:01'].includes(id));
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
-    else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest) entrances = [];
+    else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
     else if (placementIdentities) entrances = entrances.slice(0, 1);
     for (const { anchor, from } of entrances) await enterService(reopened, entranceWitness(anchor, from));
     let surveyedRoad;
@@ -2859,7 +2930,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest;
+    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -2888,6 +2959,11 @@ try {
         const result = await verifyCinnabarQuest(currentPage, primaryReceipt);
         currentPage = result.reopened;
         cinnabarQuest = result.quest;
+      }
+      if (oasisBridge) {
+        const result = await verifyOasisBridge(currentPage);
+        currentPage = result.reopened;
+        bridge = result.bridge;
       }
       if (surveyedSunshale) {
         const { readSunshaleWorkday } = await import('../src/civilization/sunshale-citizen.mjs');
@@ -2923,6 +2999,10 @@ try {
       await currentPage.close();
       if (!destruction) assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
         { ok: true, replayed: true, receipt: primaryReceipt });
+      if (oasisBridge) {
+        assert.deepEqual(await commitOasisBridge(), { ok: true, replayed: true, receipt: oasisBridgeReceipt });
+        bridge.exactReceiptRetry = true;
+      }
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release,
@@ -2932,6 +3012,7 @@ try {
       ...(destruction ? { destruction } : {}), ...(cinnabar ? { cinnabar } : {}),
       ...(townIdentity ? { townIdentity } : {}),
       ...(cinnabarQuest ? { cinnabarQuest } : {}),
+      ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
