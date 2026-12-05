@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c1c215ebd13180fd9bace5ac57a3ee0a4501b29c",
+  "head": "ff40bbee275e96b6673d015b8f005a388e5c7b62",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 all architecture 16 and 17 original surface layouts",
+  "phase": "Alpha 1.0 MW05 complete original Aetherwilds surface catalog in the seed-19 fixture",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted 54 original Aetherwilds surface buildings, including cloister courts, smithies, signal stations, bridges, assembly courts, conservatories, apothecaries, guildhalls and posthouses. The developer world now mounts 156 original surface or special structures and 12 original aerial structures. The Cloud signal station uses closer pier spacing while retaining the same minimum twelve piers and four supported quadrants.",
-  "blocker": "No blocker for the remaining surface layouts. Physical iPhone and creator production qualification still apply.",
-  "remaining": "Mount the last 90 original surface layouts, 48 aerial layouts and 48 classified underground geometries. Complete the original service functions, special wildlife actions, generalized world entry, other Alpha workstreams and release gates.",
-  "next": "Mount the remaining 90 original surface structures from architecture 8 through 15 after completing their protected surveys. Keep the four-civic-layer cache and exact original model voxels. Use one focused installed test for the assembled surface cohort.",
+  "done": "Mounted the final 90 original surface layouts from architecture 8 through 15 and reconciled the complete 354-entry original source catalog. The candidate now has all 246 original surface and special buildings plus twelve live aerial buildings. Small original structures choose denser piers while keeping twelve piers and all four supported quadrants.",
+  "blocker": "No blocker for the remaining aerial layouts. Physical iPhone and creator release approval remain separate production gates.",
+  "remaining": "Mount 48 original aerial structures and 48 classified underground geometries to finish the architecture ledger. The separate 72 authored dungeons in the developer fixture remain intact. Complete the original occupation, progression, gameplay and production gates.",
+  "next": "Mount the 48 remaining original aerial buildings at their protected surveyed islands and activate their paired surface access. Reuse bounded building geometry and the established sky route authority.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native measured 81,532 exact authored cells, 87,886 additions to natural air, and 1,773 traversable controller stations in each direction across 54 sites. A real traversal failed at the first Wind apothecary approach under natural foliage. Its replacement site passed both directions with original voxel shapes intact.",
-    "Four civic geometries were resident at peak and a cold reconstruction of the first sampled owner matched 215,352 original bytes. Installed Chromium verified 651 public assets, entered Cloud signal station and Dune apothecary, then reopened offline inside the apothecary with revision 180 and the prior main-world save exact.",
-    "Sixteen focused updater/cache checks passed. Reused the durable shared native test and installed scenario.",
-    "Sixty following surface sites passed read-only clear-ground and bidirectional controller preflight using the archived exact source. Live integration remains open."
+    "Native verified all 90 sites with 126,298 exact original cells, 134,377 additions to natural air, and 2,633 stock-controller stations in each direction. The civic cache held four layers, and cold rebuilt a sampled 280,800-byte mesh exactly.",
+    "Installed Chromium verified all 651 public hashes, walked into the original Windward shelter and Spore library, and cold reopened inside the library at revision 181. The prior receipts, world identity and original main-world save remained exact.",
+    "Sixteen targeted updater/cache checks passed. Identity reconciliation matched all 246 original surface layouts with live placements. Independent physical preflight found natural island and supported access geometry for all 48 remaining aerial originals."
   ],
   "files": [
     "src/world-ascension/aetherwilds-civic-sites.mjs",
     "src/world-ascension/aetherwilds-workplaces.mjs",
     "tests/aetherwilds-civic-buildings-native.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-early-civic-building-survey.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-early-civic-buildings-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-early-civic-buildings-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-mid-civic-building-survey.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-complete-surface-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-complete-surface-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-surface-catalog-reconciliation.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-aerial-catalog-survey.json"
   ],
   "recovery": [
-    "Use 20261204-aw-early-civic-rc1, stage 20261204-v162, v43 seed 19. Manifest SHA-256 a489a0154cce3f03efa8020123eb32d5f10101211eda6224e323677ce6102108.",
-    "Run node tests/aetherwilds-civic-buildings-native.mjs --early-architecture and tests/world-ascension-sands-offline-browser.mjs --aetherwilds-early-civic-buildings with Chromium/Playwright.",
-    "Preserve the exact Aetherwilds source pin 8540637a96455919916bc54a32531982a2790ffb. Production New World and Home Screen remain on the established route."
+    "Use 20261204-aw-surface-catalog-rc1, stage 20261204-v163, v43 seed 19. Manifest SHA-256 049f374646de430e49bdcecc639817695408dc9f3bf2f4c62dfc69bb09205d22.",
+    "Run node tests/aetherwilds-civic-buildings-native.mjs --remaining-architecture and tests/world-ascension-sands-offline-browser.mjs --aetherwilds-complete-surface-catalog with Chromium/Playwright.",
+    "Original source remains pinned at 8540637a96455919916bc54a32531982a2790ffb. Stock New World and the production Home Screen remain on the approved path."
   ]
 }
