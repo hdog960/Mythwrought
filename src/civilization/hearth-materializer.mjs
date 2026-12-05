@@ -1,7 +1,7 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { BLOCK } from '../voxel.mjs';
 
-const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL };
+const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL, 'live:dirt': BLOCK.DIRT };
 
 function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
