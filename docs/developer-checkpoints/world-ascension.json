@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "fba75b5a4f284945eb35e72f5791ad369d609246",
+  "head": "9728348939bf7c2bbc20eabcb575ff489c6a7631",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 native settlement approach and visual qualification",
+  "phase": "Alpha 1.0 site-derived provisional town residences and road",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Natural road planning now retries a bounded set of detours when the native player body reports a blocked seam. It preserves an already walkable shortest route and the first failure diagnostic when no detour can pass. The original signed seed-19 road audit reproduced the exact archived report. In v264 Chromium cold-opened Cinnabar and Redwash, walked through both pairs of native entrances, rendered both at 844x390 with 25 owners and zero graphics errors, and recovered all four receipts. Foundry authenticated both PNGs. Linux WebKit strict IndexedDB adoption refused a competing tab and reopened the exact creature roster.",
-  "blocker": "Original catalog production approvals and ordinary generator mounting are still open. The WebKit proof covers Linux browser behavior. Actual iPhone acceptance gates Floating Fix and Veilreach.",
-  "remaining": "Repeat actual visuals and runtime qualification on remaining versions as needed for catalog admission. Continue inherited procedural settlements, skills, regional and mobile scope. Physical iPhone acceptance and exact production authorization remain open.",
-  "next": "Advance the next ordinary-world dependency using existing exact source contracts. Begin with one deterministic provisional layout for generated terrain and retain the original catalog approval requirement before production placement.",
+  "done": "The v45 seed-19 site planner now surveys two original Builder residence contracts around generated center [2776,10,3463], using a finer bounded search and existing native road rules. It found Clayarch at [2781,12,3442] and independently moved Sandglass to [2735,11,3506]. Native save replay walked all 118 positions in both directions after 116 native cobbles. Chromium cold-opened both original entrances and reconciled strict placement and road receipts 1–2 after an interrupted save. The fixed original audit remained byte-exact.",
+  "blocker": "This is a provisional closed layout with two original buildings. The Builder production catalog has no corresponding admissions. Physical iPhone and original release approval remain open.",
+  "remaining": "Use the same site-led placement approach for town services and an original roster. Continue catalogue approvals and ordinary generation, inherited Alpha systems, physical iPhone and authorized production release.",
+  "next": "Place the original Cinnabar market using generated road-relative search centers, then qualify both native access routes and exact cold placement receipt under the existing closed owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "3 targeted road connection tests passed",
-    "Native seed-19 shelter and paved road report matches the archived prior checkpoint exactly",
-    "Real Chromium cold service walks and two inspected 844x390 captures within native limits",
-    "Foundry visual inventory verified both image hashes and dimensions",
-    "Linux WebKit two-tab strict creature owner adoption",
+    "Real native seed-19 generated two-house placement and all 118 paved positions",
+    "Real Chromium cold two-house entrances, road control and strict receipts",
+    "Fixed legacy seed-19 audit remained byte-exact",
+    "3 narrowly scoped road tests and a focused town-radius check",
     "Stage manifest and Git whitespace verification"
   ],
   "files": [
-    "src/civilization/village-connection.mjs",
-    "tests/civ-village-connection.test.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "tests/live-mob-writer-lease-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v264-town-visuals/replay.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v264-webkit-realm-adoption.json"
+    "src/civilization/town-residence-layout.mjs",
+    "src/civilization/village-plot.mjs",
+    "tools/civilization/audit-seed19-desert-town.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-residences-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-generated-residences-browser.json"
   ],
   "recovery": [
-    "Use the exact seed-19 provision fixture from checkpoint 387 and run tests/civ-closed-game-browser.mjs --desert-town=PROVISION --desert-town-visuals=FRESH_DIRECTORY.",
-    "For the browser writer gate use tests/live-mob-writer-lease-browser.mjs --realm-adoption --webkit with Playwright WebKit. For road compatibility run tools/civilization/audit-seed19-desert-town.mjs PINNED_BUILDER and compare to civ-v45-seed19-desert-town-native.json."
+    "Use tools/civilization/audit-seed19-desert-town.mjs PINNED_BUILDER --generated-residences --stage=PATH and then tests/civ-closed-game-browser.mjs --desert-town=PATH --generated-residences.",
+    "Placement witness SHA-256 c7bfc567a67d7d83a122a65c7b05e6351bc93272a8dc3151f71bc7289756be66."
   ]
 }
