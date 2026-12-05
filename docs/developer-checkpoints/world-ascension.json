@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "34ffaf4f22ea4cb330aa92a14ffbbde9f7ef39eb",
+  "head": "95b1552ca37457563c0b55479130161d83982000",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact original catalog to native city write lease",
+  "phase": "CIV Saffroncup street guard and candidate v335",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original approved-shape catalog and actual native construction owner now run together in a disposable test save. Withdrawing geography eligibility before the exclusive lease refused placement with no witness or byte changes. Restoring eligibility wrote all 21 physical buildings and reproduced the original 586790-byte placement journal exactly at cb9ba41c9a350463b74b9821cf6d3b2d1b1f99453e02bd9dcaec98c46dbc2635. All 20 links were verified and the original source world remained exact.",
-  "blocker": "The exact original production admission remains empty. The write rehearsal used the actual normal catalog and owner interfaces with a strictly disposable test receipt and save.",
-  "remaining": "Apply genuine production approval once available and continue CIV city behavior, ordinary generation and the remaining Alpha gates. Production Home Screen and physical iPhone qualification remain open.",
-  "next": "Connect a native street guard to the authentic 21-building desert city's paved road receipt and the proven 14-position patrol across two physical chunk owners, reusing the existing civic guard behavior.",
+  "done": "Candidate v335 mounts a defensive street guard through the exact original Saffroncup road receipt, reusing the existing guard behavior. Its 14-cobble native course crosses the boundary between two live chunk owners, succeeds in both directions and refuses a removed cobble until it is restored. The release manifest verifies 777 source entries.",
+  "blocker": "Stock guard behavior on the 21-building desert city is pending; the original temperate patrol remains an independent published proof.",
+  "remaining": "A focused Chromium patrol and cold Save test is running. Genuine production catalog admission, ordinary-world placement enablement, other Alpha gates and physical iPhone remain open.",
+  "next": "Archive the Chromium patrol and cold-save result, then continue the next original settlement and release requirement from the ledger.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "One actual original catalog city build and leased native write in a disposable store",
-    "Eligibility revocation refused before owner write",
-    "Exact placement digest and all 20 native links",
-    "git diff --check"
+    "Native exact road receipt and 14-position walk across two owners, with temporary removed/restored cobble",
+    "16 focused app/cache tests",
+    "The Foundry strict guard source at 95b1552ca37457563c0b55479130161d83982000: zero findings",
+    "v335 manifest check, syntax and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-city-catalog-path.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v334-seed42-city-catalog-lease.json"
+    "src/civilization/city-street-guard.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-saffroncup-street-guard.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-saffroncup-street-guard-native.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Run audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY --lease. Patrol candidate spans x -6773 through -6760 on the paved y8 cells at z -7456."
+    "Candidate 20261204-saffroncup-guard-rc1, v335",
+    "Reproduce using the continued seed 42 stage and stock command plus --saffroncup-guard. The pinned road SHA is 968d827d272e21f4fd870ddbdd3f0a1333318d95e43fb0556fad32e8b9b2e82c."
   ]
 }
