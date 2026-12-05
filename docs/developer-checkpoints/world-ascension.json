@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f7f9078379570810f4701a4936a728f45d41952e",
+  "head": "78c1971cd5d599efbb295be28969435fc0c7e691",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV shared temperate village shrine and theater",
+  "phase": "Alpha 1.0 CIV six-building temperate village in the shared three-site save",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The two original temperate civic buildings now share the authenticated seed-180 v45 save with the three settlement sites, five prior buildings and both roads. The Shrine passes 416 authored walking positions and the Theater passes 558. Their actual stage records use 1,894,868 and 1,119,433 bytes within the existing 2 MiB limit. Chromium required the secondary site's own road receipt, recovered both interrupted service writes, verified their typed placement identities at revisions 3 and 4, walked through the original doors and proved exact finalized retry. Older town and Forest histories stayed exact. No runtime changes were needed in v292.",
-  "blocker": "These are isolated closed-game proofs. Ordinary generation and production publication remain gated. The installed production release remains Veilreach corrective v2.",
-  "remaining": "Complete the current temperate village's minimum building count and continue original procedural generation and production catalog admission. Snow, city walls, physical iPhone and creator release approval remain open.",
-  "next": "Complete the six-building temperate proof in the shared save by reusing the original small and medium residence audits and that site's extension receipt authority. Both authentic houses passed a scratch native replay and the existing compact stage limit. Publish durable commands, both native placement records and the combined Chromium check.",
+  "done": "Willowspan Garden Court House and Hazelbarrow Split Garden House joined the existing two temperate homes, shrine and theater in the original native v45 seed-180 save. Both existing scale rooms kept 478 and 674 authored positions. Hazelbarrow uses the three original supported approach cells. The two exact new stages are 1,321,789 and 1,383,229 bytes in the existing compact format. Chromium repaired both interrupted writes, verified typed revisions 5 and 6, entered all nine shared buildings on the three sites, cold-reopened exact world bytes and replayed finalized receipts with the town and Forest histories unchanged. Candidate remains v292.",
+  "blocker": "Production Home Screen still uses Veilreach corrective v2. Original production approvals and independent target-device tests remain required.",
+  "remaining": "The original ordinary procedural generator, all biome coverage requirements, production catalog admission, city walls, physical iPhone and creator production approval remain open. This is a six-building closed-world witness.",
+  "next": "Enforce the original one-per-type settlement composition rule for new native placement witnesses. A reproducible exact v292 six-building input currently admits replacing the theater entry with an authenticated second distinct temple ID. Check the ID type grammar against all 3030 original Builder entries, allow distinct house designs, and keep existing historical stage reads.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Authentic Builder feature placements and two native walks between the original houses, roads and service entries",
-    "Chromium recovered and entered both secondary services, refused the missing road dependency and verified exact typed finalization",
-    "764 source-verified assets"
+    "Official shared native replay reproduced both stages and both reports byte for byte",
+    "Chromium stock movement, two repaired residence journals, both typed receipt identities, exact final retry, original approaches and earlier receipts",
+    "764 source-verified cache assets"
   ],
   "files": [
-    "tools/civilization/audit-village-cohort.mjs",
+    "tools/civilization/audit-temperate-village-residence.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v292-three-settlements-services-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v292-three-settlements-services-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v292-shared-first-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v292-shared-second-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v292-shared-six-browser.json"
   ],
   "recovery": [
     "Verify the active Personal writer through docs/CROSS_CODEX_CONTINUITY.md.",
-    "Reproduce the shared seed-180 stages using docs/civilization/CONTINUATION.md. Use --temperate-theater-v45 for the native audit and --temperate-shared-services in Chromium."
+    "Use the shared civic bundle and --shared-world in the native residence audit. The sixth audit adds --after-residence=FIRST_HOME.",
+    "Both browser inputs and all source stage commands are documented in docs/civilization/CONTINUATION.md."
   ]
 }
