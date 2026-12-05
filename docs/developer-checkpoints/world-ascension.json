@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6f74fb6431b59b3e4f44655f4ee248d083ba4ee6",
+  "head": "04eac009dd2104566007b326dffdf728742c65e6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 and CIV5 native paved village network",
+  "phase": "CIV1 through CIV5 bound native settlement placement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v294 candidate 20261204-village-road-network-rc1 stages all five links for the original six-building temperate village as one native network. It retains 346 distinct cobbles, merges six shared placements and passes every route in both directions. Chromium repairs the interrupted road write, commits revision 2, cold enters all six buildings and walks the paving with stock controls. The exact temperate town placement, road and service stages and navigation proof reproduce byte for byte. The 764-asset candidate passes 16 targeted app-update and atomic installer tests.",
-  "blocker": "The actual pinned Builder catalog admits zero production buildings. The v294 six-plot proof is a disposable replay of exact original sources. Physical iPhone, creator release approval and remaining Alpha gates remain open.",
-  "remaining": "Connect the catalog survey to the existing leased native writer, qualify ordinary unseeded settlement generation against genuine production catalog admissions, and preserve earlier World Ascension, UNI, CIV and release requirements.",
-  "next": "Bind each successful catalog survey directly to the tested native cohort placement owner. Revalidate source and geography at placement without duplicating geometry or save owners. Prove the exact existing stage and the legitimate zero-admission refusal.",
+  "done": "A successful catalog survey now prepares its exact frozen plot choices through the existing class-specific native cohort writer. Geometry, geographic eligibility and outside reservations recheck against the same owner. Losing a geography predicate after preflight refuses before witness or save mutation. A new reservation or a reverted terrain edit also refuses. The six original building and 346-cell road witnesses are byte-identical to v294. The no-approval source exposes zero placements and no writer. No served runtime files changed.",
+  "blocker": "The pinned original Builder catalog currently has zero production settlement approvals. The isolated compatibility replay uses six exact provisional sources. Physical iPhone and creator release approval remain open.",
+  "remaining": "Qualify natural plot distribution without anchored fixture positions, authentic original catalog admissions and ordinary startup. All prior Alpha programs and physical release gates remain in force.",
+  "next": "Generate the first complete village layout without known Builder witness poses. Use bounded district searches from the existing signed-v45 region center, original geometry, terrain protection and shared native road owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --native-stage=PATH --paved-road",
-    "tests/civ-closed-game-browser.mjs --surveyed-temperate-village=PATH on Chromium 156",
-    "audit-supported-town-layout.mjs PINNED_BUILDER --temperate-jeweler --road-network; exact stage hashes and route proof",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs; 16 pass"
+    "audit-settlement-survey.mjs PINNED_BUILDER SECOND_HOME --native-stage=PATH --leased-write --paved-road",
+    "Combined placement and road bundle compares byte for byte against checkpoint 448",
+    "Node syntax and git diff --check"
   ],
   "files": [
-    "src/civilization/village-road.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-surveyed-village-paving-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v294-surveyed-village-paving-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/settlement-survey.mjs",
+    "src/civilization/settlement-catalog-offer.mjs",
+    "src/civilization/cohort-placement.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v294-survey-bound-native-lease.json"
   ],
   "recovery": [
     "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Seed 180 region [4,-2], v45, road witness SHA-256 8a8cf7f224615b3300453c8d572f3722acc18ebe3698dcf3fc4ea255a9bf174a",
-    "Original evidence and command flags in docs/civilization/CONTINUATION.md"
+    "Seed 180 [4,-2], v45; original input recipe in docs/civilization/CONTINUATION.md"
   ]
 }
