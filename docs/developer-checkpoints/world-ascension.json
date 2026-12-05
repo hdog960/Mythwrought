@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d3945fe89096929304d119591529d9647b5ba67e",
+  "head": "72a1068220963cf3a5d188defce79fbcc7328fd2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV2/CIV4/CIV15 three native settlement sites and two roads",
+  "phase": "Alpha 1.0 CIV settlement exploration with authenticated map discoveries",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original seed-180 temperate village now shares the exact native v45 save with the Duneflute town and Larkhollow Forest village. Native replay retains all previous construction and adds two authentic houses, 1,051 authored standing positions, 18 paired doors and 43 cobbles. All 45 road positions are walkable both ways. The existing compact format holds the 1,254,739-byte primary and 1,587,741-byte paving stages with no codec or limit change. Chromium repaired both interrupted stages, refused the Forest receipt as a temperate road predecessor, checked all five original entrances and preserved the town and Forest histories byte for byte on exact retries. Candidate remains v290 with 764 verified assets.",
-  "blocker": "The shared save remains under the existing development-only closed host. Production remains Veilreach corrective v2.",
-  "remaining": "Ordinary generation and production approval, original city-wall occupancy, physical Snow house admission, integrated mobile and physical iPhone acceptance remain open. CIV0 accounts for 4 percent of CIV.",
-  "next": "Continue native Snow biome construction qualification. The exact compact r1:house:snow:small:001 Pack 3 roof needs horizontal owner offsets [10,9] or [10,10] at its observed elevation to fit 12,000 vertices. Use the source rotation, existing profile limits and terrain qualification. Check author-supported native alternatives if an acceptable alignment cannot be found.",
+  "done": "Three native v45 seed-180 settlement landmarks start hidden. The original typed placement references and a grounded walk onto each intact stone entry authorize the game's existing map writer. Chromium walked through Duneflute Caravan Tavern, Larkhollow Lantern House and Brookmere Forked Eave House, selected Brookmere from the stock map and cold-reopened all three exact markers alongside previous terrain and receipts. Candidate v291 20261204-settlement-map-discovery-rc1 has 764 verified assets. Updated the siting ledger to reflect the already documented bounded v45 mountain town and city successes.",
+  "blocker": "The compact Snow roof still exceeds 12,000 Pack 3 vertices per owner at observed natural sites. The lowest measured eligible natural trial used 15,456 vertices. Existing production remains Veilreach corrective v2.",
+  "remaining": "Ordinary CIV generation and production admission, original city-wall and Snow house qualification, integrated performance, physical iPhone and creator production approval remain open.",
+  "next": "Fix native road endpoint validation. The legitimate seed-42 path across z57 near the Buried Fragment currently admits paving even when floor [686,8,57] is gone or arrival [688,9,57] is blocked. Check grounded body clearance at both ends using the native collision API before allowing the road. Preserve the byte-exact accepted road witnesses.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Pinned Builder three-settlement native replay with unchanged source and all existing saved construction",
-    "Chromium three-site interrupted primary and road repair, cross-site receipt refusal, exact retry and five stock entrance walks",
-    "v290 source manifest check"
+    "Chromium walked three receipt-authorized markers, selected one with the stock map, and cold-reopened the exact markers and construction",
+    "16 app-update and atomic-cache tests",
+    "764 source-verified cache assets"
   ],
   "files": [
-    "tools/civilization/audit-village-cohort.mjs",
-    "tools/civilization/village-plot-replay.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v290-three-settlements-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v290-three-settlements-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v291-settlement-map-browser.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify active Personal owner with continuity status.",
-    "Generate the exact shared Duneflute and Larkhollow inputs from their pinned Builder commands in docs/civilization/CONTINUATION.md.",
-    "Run the temperate cohort audit with --after-larkhollow=SHARED_STAGE and the browser with --temperate-after-larkhollow=TEMPERATE_STAGE."
+    "Read docs/CROSS_CODEX_CONTINUITY.md and verify the Personal writer before work.",
+    "The exact three-settlement native and closed-host replay recipe is in docs/civilization/CONTINUATION.md. Append --settlement-map-discovery."
   ]
 }
