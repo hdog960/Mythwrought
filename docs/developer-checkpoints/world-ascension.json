@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ec3361ef08d813cfeba7b5915d213547d3cf16e9",
+  "head": "1de003b4781d920925a4168e6c81f1969982e968",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV source-screened default natural city placement",
+  "phase": "CIV native source-screened desert city completion",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The default city planner accepts an exact native verification callback before reserving a candidate. The seed 42 city audit now refuses global source defects before terrain search. It found nine absent original Pack 5 variants and two unsupported original jambs, then offered 35 original sources. Native construction and controller checks verified 12 individual entrances with no source save change or partial write. The earlier 23-plot result remains the terrain-only comparison.",
-  "blocker": "The exact source-screened default search stops at twelve plots. The first terrain-only large house has no source-selected Pack 5 variant, which repeated placement would not fix.",
-  "remaining": "Extend physically qualified district coverage to the 20-building minimum with original approved materials, then place, pave, cold-reopen and qualify the city. Production catalog admission, other Alpha gates and physical iPhone remain open.",
-  "next": "Preserve the twelve physical choices as search evidence and check whether a broader exact terrain shortlist can find compatible alternatives from the remaining original sources. Reuse the existing district and original owner limits.",
+  "done": "The wider seed 42 natural search retained every original source version, position and rotation in the twelve-building screened prefix, then added nine qualified original plots. The real construction owners placed and reopened all 21 buildings (14 medium, 7 large). The 20 paved routes passed both directions and include 2440 cobbles. The exact placement journal is 586790 bytes and the paved journal 1711081 bytes under the existing 2 MiB limit.",
+  "blocker": "The source-screened default search needs the bounded wider continuation for the last nine plots. Pinned Builder admits none of this provisional cohort to normal city generation yet.",
+  "remaining": "The focused stock Chromium city replay is in progress. Production catalog admissions, automatic ordinary-world generation, the remaining Alpha gates and physical iPhone release qualification remain open.",
+  "next": "Archive the stock city receipt and cold-save proof after Chromium completes. Make the exact fallback usable directly from default survey failure without handwritten pose selection where the existing owner limits permit it.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Pinned Builder single-pose refusal for r1:house:desert:large:002",
-    "Source-screened native default city audit with 12 exact individual entrance checks and unchanged source save",
+    "One real pinned Builder 704-column district continuation and combined native construction, reopening and bidirectional paving checks",
+    "Verified exact prefix poses, turns, complete save chain and both journal hashes",
     "Syntax checks and git diff --check"
   ],
   "files": [
-    "src/civilization/settlement-survey.mjs",
     "tools/civilization/audit-natural-city.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v333-default-desert-city-native-screen.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v333-seed42-continued-city-native.json"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
     "Personal alpha-20261204-personal-worldscar-03",
-    "Audit with audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --default-city-search; archived selected rows include exact source versions, poses and turns."
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Export the earlier screen report to pose rows [id, origin, turns] before --resume-poses; full command is in CONTINUATION.md. Paved native SHA 968d827d272e21f4fd870ddbdd3f0a1333318d95e43fb0556fad32e8b9b2e82c."
   ]
 }
