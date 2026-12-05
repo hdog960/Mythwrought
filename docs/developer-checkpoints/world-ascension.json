@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e9577e0f2c7281e066c411702cbf1eafd074b0d8",
+  "head": "a0893e8658d4d8704fc9df4596375236359537d6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock entrance visual evidence for the seed 42 city",
+  "phase": "CIV faster exact Pack 2 material resolution",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Captured the original Bathhouse, Greenhouse, Farm Barn and Schoolhouse entrances while the full 21-building city was mounted in Chromium. Stock movement crossed all four original entrances. Every captured frame rendered with 25 base owners, no graphics error and no lost context. The Foundry independently decoded the four images and verified their SHA-256, dimensions and byte counts against the game report. The entrance views supplement the archived visuals for the other 17 original sources without repeating the completed Save and cold receipt run.",
-  "blocker": "The original production catalog still records zero settlement admissions. The signed closed city is an isolated candidate with stock play, exact construction and complete entrance evidence for the four missing archive versions.",
-  "remaining": "Continue the native temperate city from the best of ten previously surveyed temperate sites, add full original biome coverage and pursue ordinary generated settlements. The current city has entrance-level visual coverage and retains the separate full visual, production and device gates.",
-  "next": "Continue the temperate native city survey at signed seed -88 region [3,1]. Fit the minimum original twenty buildings, prove native bidirectional roads and preserve the original exact source qualification rules.",
+  "done": "Node sampling during the ongoing temperate city survey identified repeated authored timber mesh generation in exact Builder material validation. Candidate v324 reuses triangle counts only for the ten validated original timber configurations. Each request still validates all state and physical geometry. All 18 Builder descriptors and the individual timber rotations matched the baseline. A 4096-lookup comparison measured about 698 ms before and 14 ms after with an identical 512020-triangle count.",
+  "blocker": "The material optimization is a candidate build improvement. The targeted resolver timings measure material lookups and do not establish whole-game or target-device performance.",
+  "remaining": "Continue the running temperate city survey and confirm its native layout, connected streets and exact persistent owners. Production admissions, physical iPhone acceptance and creator release approval remain open.",
+  "next": "Finish the signed seed -88 temperate city native survey, verify its class-size roster and both-way original streets, and preserve a compact ordered exact replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "One stock Chromium run for all four missing city entrances",
-    "Original WebGL2 budgets and exact original entrance source identities",
-    "Foundry visual inventory with four clean decoded PNGs and matching report hashes",
+    "15 Pack 2 and five-pack Builder tests, 18 descriptors, all ten timber rotations and warmed invalid requests",
+    "4096 before and after resolver lookups with identical outputs",
+    "16 app-update and offline atomic-cache tests",
+    "769 source-verified offline cache assets",
+    "The Foundry strict static diagnostic found no findings in the Pack 2 resolver",
     "git diff --check"
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-city-entrance-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-city-entrance-foundry.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-city-entrances/",
-    "docs/civilization/CONTINUATION.md"
+    "src/builder-assets/pack2.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v324-pack2-builder-material-cache.json",
+    "docs/civilization/CONTINUATION.md",
+    "nonblock-stage-assets.json",
+    "index.html"
   ],
   "recovery": [
-    "Regenerate CITY_STAGE and SCHOOLHOUSE_STAGE from checkpoint 516",
-    "Append --seed42-city-visuals=EXISTING_EMPTY_DIRECTORY to the stock Schoolhouse browser command from checkpoint 517",
-    "The Foundry v1.0.0 dabb244a580ad1bd19aa724534d73756734b8663 visual inventory on the capture directory",
-    "Candidate release 20261204-desert-city-survey-rc1"
+    "Candidate release 20261204-city-material-resolution-rc1",
+    "Run node --test tests/pack2-builder-assets.test.mjs tests/manual-five-pack-builder.test.mjs",
+    "Run node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs and node scripts/ci/build-stage-cache-manifest.mjs --check"
   ]
 }
