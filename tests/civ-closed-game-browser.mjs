@@ -133,6 +133,9 @@ if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
 const placementIdentities = process.argv.includes('--placement-identities');
+const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
+assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
+  'Snow visual captures require the terrain-discovered Snow village and typed receipts');
 assert.ok(!placementIdentities || surveyedVillage?.paved, 'Typed primary receipt replay requires a surveyed village and its successor road');
 const oasisBridgePath = process.argv.find(arg => arg.startsWith('--surveyed-oasis-bridge='))?.slice('--surveyed-oasis-bridge='.length);
 assert.ok(!oasisBridgePath || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
@@ -2050,12 +2053,7 @@ try {
     return { reopened, workday: { counter, serving, saved, restored, exactColdShift: true } };
   }
 
-  async function captureTownService(page, fixture, service) {
-    await page.evaluate(async () => {
-      const game = window.__mythwroughtTest;
-      game.setOrientation(game.m5ObservedPose().yaw, 0);
-      await new Promise(ready => requestAnimationFrame(() => requestAnimationFrame(ready)));
-    });
+  async function civicRenderAtCurrentPose(page) {
     await page.waitForFunction(() => {
       const { loadedChunks, pendingChunks, skyDrawn } = document.querySelector('#scene').dataset;
       return Number(loadedChunks) >= 18 && pendingChunks === '0' && skyDrawn === 'true';
@@ -2071,14 +2069,42 @@ try {
     });
     assert.equal(render.glError, 0);
     assert.equal(render.contextLost, false);
-    assert.ok(render.pose.onGround && render.owners <= 25 && render.manual14Instances > 0 && render.pack5Bytes > 0);
+    assert.ok(render.pose.onGround && render.owners <= 25);
     assert.ok(render.upperOwners <= UPPER_GPU_OWNERS && render.upperBytes <= UPPER_RESIDENT_BYTES);
     assert.ok(render.pack5Bytes <= PACK5_GPU_RESIDENT_BYTES);
+    return render;
+  }
+
+  async function captureTownService(page, fixture, service) {
+    await page.evaluate(async () => {
+      const game = window.__mythwroughtTest;
+      game.setOrientation(game.m5ObservedPose().yaw, 0);
+      await new Promise(ready => requestAnimationFrame(() => requestAnimationFrame(ready)));
+    });
+    const render = await civicRenderAtCurrentPose(page);
+    assert.ok(render.manual14Instances > 0 && render.pack5Bytes > 0);
     const png = await page.screenshot();
     const file = service + '-native.png';
     await writeFile(resolve(desertTownVisuals, file), png, { flag: 'wx' });
     return { file, sha256: createHash('sha256').update(png).digest('hex'), viewport: page.viewportSize(),
       canonicalId: fixture.candidate.plan.canonicalId, sourceVersion: fixture.candidate.plan.sourceVersion, render };
+  }
+
+  async function captureSnowEntrance(page, plan, anchor, from) {
+    const [x, feet, z] = from;
+    await page.evaluate(({ player, at }) => {
+      const game = window.__mythwroughtTest;
+      const [x, feet, z] = player;
+      game.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+      game.aimAtStagedPoint(at[0] + .5, at[1] + 3, at[2] + .5);
+    }, { player: [x, feet, z], at: anchor.at });
+    const render = await civicRenderAtCurrentPose(page);
+    assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
+    const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
+    const png = await page.screenshot();
+    await writeFile(resolve(snowVisuals, file), png, { flag: 'wx' });
+    return { file, sha256: createHash('sha256').update(png).digest('hex'), bytes: png.length,
+      viewport: page.viewportSize(), ...plan, render };
   }
 
   async function enterTownHouses(page) {
@@ -3035,9 +3061,11 @@ try {
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
-    else if (surveyedNaturalSnow) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
-    else if (placementIdentities) entrances = entrances.slice(0, 1);
+    else if (surveyedNaturalSnow && !snowVisuals) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
+    else if (placementIdentities && !snowVisuals) entrances = entrances.slice(0, 1);
+    const snowCaptures = [];
     for (const { id, anchor, from } of entrances) {
+      if (snowVisuals) snowCaptures.push(await captureSnowEntrance(reopened, recordedPlacements.find(plan => plan.canonicalId === id), anchor, from));
       const openPortal = surveyedSnow && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), undefined, { openPortal });
     }
@@ -3175,6 +3203,7 @@ try {
       ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
       ...(snowVillage ? { snowVillage } : {}),
+      ...(snowVisuals ? { snowCaptures } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
