@@ -2,6 +2,7 @@ import { dungeonExplorationCatalog, observeDungeonRoom } from '../age-of-discove
 import { buildAdventureJournal } from '../age-of-discovery/discovery-journal.mjs';
 import { applyQuestReceipt, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
 import { graphStateBinding } from '../forgotten-depths/graph.mjs';
+import { compileDiscovery } from '../forgotten-depths/discovery.mjs';
 import { STATE_FIELDS, validateDungeonState } from '../forgotten-depths/state.mjs';
 import { advanceWalkway, breakawayIntent, initialWalkway } from '../forgotten-depths/structural-traps.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../voxel.mjs';
@@ -24,11 +25,13 @@ const definition = { ...originalDefinition,
 };
 
 export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlayer, resident, isCurrent, canAccept, readGate, onProgress, notify }) {
-  const { graph, roomAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
+  const { graph, geometry, furnishing, roomAt, walkways, readWalkwayCell } = world.forgottenDepthsLayout;
   const profileId = world.base.generationProfile.generator;
   const scope = { worldId: 'world:' + world.seed, profileId, generation };
   const actorScope = { ...scope, actorId };
   const binding = graphStateBinding(graph, { profile: profileId, sourceVersion: generation });
+  const navigation = compileDiscovery(graph, geometry, furnishing, binding);
+  const floors = new Map(graph.rooms.map(room => [room.id, room.floor]));
   const canonical = state => validateDungeonState(state, binding.identity, binding.catalog);
   const initialState = JSON.stringify(canonical({ schema: 1, ...binding.identity,
     ...Object.fromEntries(STATE_FIELDS.map(field => [field, []])),
@@ -232,6 +235,17 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
 
   return {
     read: () => projected,
+    readMap(player) {
+      if (!isCurrent()) return null;
+      const presence = roomAt(player);
+      if (!presence || !resident(presence.cell) || !projected.dungeon.discovered.includes(presence.id)) return null;
+      try {
+        return navigation.mapDescriptors(projected.dungeon, floors.get(presence.id));
+      } catch {
+        // Records from disconnected physical rehearsals have no authored map.
+        return null;
+      }
+    },
     tickWalkway,
     status: () => projected.quest?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id),

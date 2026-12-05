@@ -1,6 +1,6 @@
 // Opt-in discovered-only map painter. Consumes navigation-adapter frames, never terrain.
 export const NAV00_PAINT_VERSION=1;
-export function paintNavigationFrame(canvas, frame, {background='#122126',cellColor='#648b80',pinColor='#ffcf78',playerColor='#ffffff',cellInk=null,landmarks=[],target=null,selectedId=null}={}) {
+export function paintNavigationFrame(canvas, frame, {background='#122126',cellColor='#648b80',pinColor='#ffcf78',playerColor='#ffffff',cellInk=null,landmarks=[],target=null,selectedId=null,dungeon=null}={}) {
   if (!canvas || !frame || !frame.frame || !Array.isArray(frame.cells) || !Array.isArray(frame.pins)) throw Error('Invalid navigation frame');
   const ctx=canvas.getContext?.('2d');
   if (!ctx) throw Error('2D canvas unavailable');
@@ -21,6 +21,17 @@ export function paintNavigationFrame(canvas, frame, {background='#122126',cellCo
          cell.screenY+frame.zoom<y || cell.screenY-frame.zoom>y+height)continue;
       ctx.fillStyle=cellInk?cellInk(cell):cellColor;
       ctx.fillRect(Math.floor(cell.screenX-frame.zoom/2),Math.floor(cell.screenY-frame.zoom/2),Math.ceil(frame.zoom),Math.ceil(frame.zoom));
+    }
+    if(dungeon){
+      const positions=new Map(dungeon.rooms.map(room=>[room.id,frame.projection.world(room.x,room.z)]));
+      ctx.strokeStyle='#edbf71';ctx.lineWidth=2;
+      for(const link of dungeon.links){
+        const from=positions.get(link.from),to=positions.get(link.to);
+        if(!from||!to)continue;
+        ctx.beginPath();ctx.moveTo(from.screenX,from.screenY);ctx.lineTo(to.screenX,to.screenY);ctx.stroke();
+      }
+      ctx.fillStyle='#ffe1a6';
+      for(const {screenX,screenY} of positions.values())ctx.fillRect(Math.floor(screenX)-3,Math.floor(screenY)-3,7,7);
     }
     for(const mark of landmarks.slice(0,128)){
       if(![mark.screenX,mark.screenY].every(Number.isFinite)||mark.screenX<x||mark.screenX>x+width||mark.screenY<y||mark.screenY>y+height)continue;

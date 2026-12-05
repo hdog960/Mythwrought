@@ -1017,7 +1017,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     g2Sync();
   });
   // Manual UI-owned feature: distinct from the five autonomous world-content lanes.
+  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,lastDungeonAttempt=-Infinity;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
+    readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
     onOpen:()=>cancelAllPointers(),canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
     upperOccupiedAt:(x,z,s)=>upperOccupancy(world,runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
@@ -1219,7 +1221,6 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       lastDescentAttempt=now;firstDescent.advance();
     }
   }
-  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,lastDungeonAttempt=-Infinity;
   function readDungeonGate(){
     if(!discoveryWorld||world!==discoveryWorld||storageReadOnly||nativeDimension||g2Active()||
        document.hidden||graphicsLost||!help.hidden||exploration.isOpen()||!player.onGround)return null;

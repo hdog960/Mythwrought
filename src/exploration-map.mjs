@@ -155,7 +155,7 @@ export function paintExploration(canvas,map,world,player,{expanded=false,panX=0,
     ctx.font='bold 15px system-ui';ctx.fillStyle='#f7e5b7';ctx.fillText('N',12,22);
   }
 }
-export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1}){
+export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1,readDungeonMap=()=>null}){
   const mini=document.getElementById('miniMap');
   const openButton=document.getElementById('miniMapButton');
   const overlay=document.getElementById('explorationOverlay');
@@ -235,7 +235,8 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     const frame=nav.frame();
     const marks=catalog.visible().map(p=>({...p,...frame.projection.world(p.x,p.z)}));
     const target=selected&&!selected.id?frame.projection.world(selected.x,selected.z):null;
-    paintNavigationFrame(large,frame,{landmarks:marks,target,selectedId:selected?.id,cellInk:cell=>catalog.ink(cell.x,cell.z)});
+    const dungeon=readDungeonMap();
+    paintNavigationFrame(large,frame,{landmarks:marks,target,dungeon,selectedId:selected?.id,cellInk:cell=>catalog.ink(cell.x,cell.z)});
     // Production yaw zero faces +Z; north is -Z, east is +X.
     const currentObservation=observation?.x===Math.floor(player.x)&&observation?.z===Math.floor(player.z)?observation:null;
     const location=createNavigationLocationReadout({...player,yaw:-player.yaw},{headingOffset:180,decimals:1,surfaceY:currentObservation?.surfaceY??null});
@@ -244,6 +245,15 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     if(!map.warning&&!catalog.warning&&currentObservation?.kind==='underground'){
       const priorTop=catalog.height(Math.floor(player.x/4),Math.floor(player.z/4));
       if(priorTop!==null)summary.textContent=map.seen.size+' discovered cells · Underground · '+Math.max(0,priorTop-player.y).toFixed(1)+' below last observed tile top (approx.)';
+    }
+    if(dungeon){
+      summary.textContent='Dungeon floor '+(dungeon.floor+1)+' · '+dungeon.rooms.length+
+        (dungeon.rooms.length===1?' discovered room':' discovered rooms');
+      large.dataset.dungeonRooms=dungeon.rooms.map(room=>room.id).join(',');
+      large.dataset.dungeonLinks=dungeon.links.map(link=>link.id).join(',');
+    }else{
+      delete large.dataset.dungeonRooms;
+      delete large.dataset.dungeonLinks;
     }
     large.dataset.observedTiles=String(catalog.tileCount);
     large.dataset.observedLandmarks=String(marks.length);

@@ -75,8 +75,9 @@ const forgottenDepthsGate = process.argv.includes('--forgotten-depths-gate');
 const forgottenDepthsStair = process.argv.includes('--forgotten-depths-stair');
 const forgottenDepthsWalkway = process.argv.includes('--forgotten-depths-walkway');
 const forgottenDepthsPuzzle = process.argv.includes('--forgotten-depths-puzzle');
+const forgottenDepthsMap = process.argv.includes('--forgotten-depths-map');
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
-  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle;
+  forgottenDepthsGate || forgottenDepthsStair || forgottenDepthsWalkway || forgottenDepthsPuzzle || forgottenDepthsMap;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
 const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
@@ -1267,21 +1268,56 @@ try {
             sourceRevision: source.graph, semanticId, kind: 'dungeon-room-observed', sourceType: 'dungeon-room',
           });
         }
+        let mapBefore = null, mapAfter = null;
+        async function inspectExplorationMap() {
+          await page.getByRole('button', { name: 'Open explored world map', exact: true }).tap();
+          const result = await page.locator('#expandedMap').evaluate(canvas => {
+            const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+            let dungeonPixels = 0;
+            for (let index = 0; index < pixels.length; index += 4)
+              if (pixels[index] === 255 && pixels[index + 1] === 225 && pixels[index + 2] === 166) dungeonPixels++;
+            return { rooms: canvas.dataset.dungeonRooms ?? '', links: canvas.dataset.dungeonLinks ?? '',
+              summary: document.getElementById('explorationSummary').textContent, dungeonPixels };
+          });
+          await page.getByRole('button', { name: 'Close exploration map', exact: true }).tap();
+          return result;
+        }
+        if (forgottenDepthsMap) {
+          startPhase('open the normal Map inside the authored discovered rooms');
+          mapBefore = await inspectExplorationMap();
+          assert.equal(mapBefore.rooms, 'r0.0,r0.1');
+          assert.equal(mapBefore.links, 'e0');
+          assert.equal(mapBefore.summary, 'Dungeon floor 1 · 2 discovered rooms');
+          assert.ok(mapBefore.dungeonPixels >= 55);
+        }
         await saveWithMenu();
         assert.deepEqual(await saved(basinSeed), original);
         startPhase('recover both original observations offline and revisit without duplicate receipts');
         await reload(basinSeed, activeGenerator);
         await waitForRevision(2);
         assert.equal(await readBytes(), committed);
+        if (forgottenDepthsMap) {
+          const surfaceMap = await inspectExplorationMap();
+          assert.equal(surfaceMap.rooms, '');
+          assert.equal(surfaceMap.links, '');
+        }
         await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), start);
         poses.push(await walkTo(source.entrance));
         await waitForRevision(2);
+        if (forgottenDepthsMap) {
+          mapAfter = await inspectExplorationMap();
+          assert.equal(mapAfter.rooms, mapBefore.rooms);
+          assert.equal(mapAfter.links, mapBefore.links);
+          assert.equal(mapAfter.summary, mapBefore.summary);
+          assert.ok(mapAfter.dungeonPixels >= 55);
+        }
         assert.equal(await readBytes(), committed);
         assert.deepEqual(await saved(basinSeed), original);
         assert.deepEqual(errors, []);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, poses, observations, dungeon,
-          revision: record.revision, unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
+          revision: record.revision, ...(forgottenDepthsMap ? { mapBefore, mapAfter } : {}),
+          unchangedAfterOfflineReentry: true, unchangedWorld: true }, null, 2));
       }
     } else {
       for (const point of [...expected.stations.slice(1, 3), [420, -121, 124]]) poses.push(await walkTo(point));
