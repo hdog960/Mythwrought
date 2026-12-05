@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1631faa086b7469d6d286babf55e64fae234514e",
+  "head": "33e33163526d93620dc41f38b329841990835189",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV original Schoolhouse and exact city reproduction",
+  "phase": "CIV stock 21-building seed 42 city and exact Builder evidence intake",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Qualified the original Saffrongate Caravan Astronomy School as the twenty-first building of seed 42 region [-9,-10]. The native service approach preserved the original raised entry without cuts. The Schoolhouse retained 1008 authored standings, two paired doors, 40 exact Pack4 fixtures and five reachable study areas. The 164-position connection meets the existing streets and walks both ways. The interrupted native save recovered the exact 21 placements and kept all previous city construction. Independent ordered replay reproduced the preceding 20-building placement and street records byte for byte.",
-  "blocker": "The source has an isolated exact native qualification receipt. Original creator approval and ordinary production settlement eligibility remain separate gates.",
-  "remaining": "Finish the Schoolhouse stock browser run, then continue ordinary generated settlement qualification and original institutional services. Production catalog admissions and physical iPhone acceptance remain open.",
-  "next": "Verify that Chromium recovers the Schoolhouse extension from its interrupted journal, walks the original entrance in stock controls, exposes the exact fixtures and retains all three receipts after stock Save and cold reopen.",
+  "done": "Chromium recovered the interrupted Schoolhouse extension, entered the original raised doorway under stock controls, verified all 40 original fixtures and walked an existing city street. All 21 exact placement identities, 1884 cobbles and three typed receipts survived stock Save and cold reopen. The city intake verified 17 exact inherited native versions and 108 archived visual captures for 17 versions against the pinned Builder source, allowing those images to be reused.",
+  "blocker": "The original catalog records zero admissions for the twenty-one buildings. Exact native placement and browser evidence are available in the isolated development world.",
+  "remaining": "Gather current native visual evidence for the four city buildings without archived unified visual receipts. Creator approvals, full catalog eligibility, ordinary world generation and physical iPhone work remain open.",
+  "next": "Capture targeted native visual and doorway evidence for the original Bathhouse, Greenhouse, Farm Barn and Schoolhouse together in the qualified seed 42 city. Reuse the existing browser and Foundry image inventory workflow.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Original Schoolhouse R4 schema, exact source digest and native Pack4 owner reads",
-    "Exact original city terrain and 164-position native street route both ways",
-    "Five original rooms both ways and exact interrupted native journal repair",
-    "Ordered twenty-building replay with matching exact digests and native result",
-    "Foundry strict static diagnostics of the pinned Schoolhouse audit",
+    "Chromium original Schoolhouse doorway, forty original Pack4 fixtures and native road step",
+    "Exact cold owner bytes and all three typed receipt replays",
+    "City intake validated all 21 pinned versions, 17 Builder native receipts and 108 visual digests",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed42-schoolhouse.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-ordered-replay.json"
+    "tests/civ-closed-game-browser.mjs",
+    "tools/civilization/audit-seed42-city-admission.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-city-admission.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b",
-    "Bounded producer src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs export M3_SCHOOLHOUSES_SECOND5",
-    "Run audit-natural-desert-city.mjs with the archived seed 42 poses to generate CITY_STAGE, then audit-seed42-schoolhouse.mjs PINNED_BUILDER BOUNDED_SCHOOLHOUSE_DIRECTORY CITY_STAGE OUTPUT",
-    "Exact extension stage sha256 d1b3931cfb9fa0c19891a51e0cff3362d8dfd7f0f9721b29c6aa20e3a36f8b91"
+    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "Generate CITY_STAGE and SCHOOLHOUSE_STAGE using checkpoint 516 commands",
+    "Run node tests/civ-closed-game-browser.mjs --surveyed-settlement=CITY_STAGE --placement-identities --seed42-schoolhouse=SCHOOLHOUSE_STAGE",
+    "Candidate release 20261204-desert-city-survey-rc1"
   ]
 }
