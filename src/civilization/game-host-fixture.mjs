@@ -26,13 +26,6 @@ const willowcue = Object.freeze({
   label: 'Willowcue Lantern Playhouse',
   point: Object.freeze([-1919, 13, -1145]),
 });
-const willowsetting = Object.freeze({
-  extension: 'town-commerce-hall',
-  digest: '150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506',
-  id: 'willowsetting-jeweler',
-  label: 'Willowsetting Cross Hall Jeweler',
-  point: Object.freeze([3400, 12, 533]),
-});
 
 export function civFixtureStorage(raw, indexedDB) {
   const rawStorage = prefixedStorage(raw, namespace);
@@ -133,26 +126,34 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       let connectRedwash = null, connectRedwashCommerce = null;
       let observedInstitution = null;
       const citizens = [];
-      if (slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR) {
-        const town = { seed: slot, generator, site: 'civ:surface-v1:180:4:0' };
-        const jewelerEvidence = villagePlacementReceiptReference(town, willowsetting.digest, 'extension', willowsetting.extension);
-        const { townStreetReceipt, openTownStreetGuard } = await import('./town-street-guard.mjs');
-        const [receipt, jewelerReceipt] = await Promise.all(
-          [townStreetReceipt, jewelerEvidence].map(reference => readCommittedReceipt(databaseFactory, slot, generator, reference)));
-        if (jewelerReceipt?.ok && jewelerReceipt.replayed && saves.isCurrent()) {
-          observedInstitution = willowsetting;
-          const { openWillowsettingCitizen } = await import('./willowsetting-citizen.mjs');
+      const originalWillowsetting = slot === 180 && generator === WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+      const placements = canonical.placementReceipts ?? [];
+      if (originalWillowsetting || placements.some(receipt => receipt.request.source === 'civ:extension')) {
+        const { openWillowsettingCitizen, originalWillowsettingReference, readWillowsettingPlacement } =
+          await import('./willowsetting-citizen.mjs');
+        let jewelerReceipt = placements.findLast(receipt => readWillowsettingPlacement(receipt, scope));
+        if (!jewelerReceipt && originalWillowsetting) {
+          const prior = await readCommittedReceipt(databaseFactory, slot, generator, originalWillowsettingReference);
+          if (prior?.ok && prior.replayed) jewelerReceipt = prior.receipt;
+        }
+        const placement = jewelerReceipt && readWillowsettingPlacement(jewelerReceipt, scope);
+        if (placement && saves.isCurrent()) {
+          observedInstitution = placement;
           const jeweler = await openWillowsettingCitizen({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: jewelerReceipt.receipt, isCurrent: saves.isCurrent }, { ...willowsetting, scope: town }).catch(() => null);
+            placementReceipt: jewelerReceipt, isCurrent: saves.isCurrent }, placement).catch(() => null);
           if (jeweler) citizens.push(jeweler);
         }
+      }
+      if (originalWillowsetting) {
+        const { townStreetReceipt, openTownStreetGuard } = await import('./town-street-guard.mjs');
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, townStreetReceipt);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
           const guard = await openTownStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
             placementReceipt: receipt.receipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);
           if (guard) citizens.push(guard);
         }
       }
-      let placementReceipt = canonical.serviceReceipts?.find(receipt => readRedwashPlacement(receipt, scope));
+      let placementReceipt = placements.find(receipt => readRedwashPlacement(receipt, scope));
       if (!placementReceipt) {
         for (const redwash of privateRedwashPlacementsFor(slot, generator)) {
           const evidence = villagePlacementReceiptReference(redwash.scope, redwash.digest, 'service', redwash.service);

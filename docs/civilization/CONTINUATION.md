@@ -571,6 +571,8 @@ The v274 Willowsetting fixture registers the jeweler from the original seventh p
 
 The v275 shared native extension writer records all seven structure identities and poses from the authenticated stage. An altered rotation was refused while preserving the recovery witness, and an exact retry returned the same receipt. Chromium cold-opened the original jeweler, its saved work shift and map marker, and the entire placement history. [Authenticated civic placement receipts](../developer-checkpoints/evidence/2026-12-04/v275-civic-placement-receipts-browser.json)
 
+The v276 closed host reads the exact Willowsetting source version and reviewed rotation from the current extension receipt. It transforms the source work hall, exhibition and North orders gallery marker into world coordinates. The original reference-only save produces the same actor assignment and shift. Chromium reopened the seventh receipt, its live saved actor position and the original marker. [Receipt-driven work route](../developer-checkpoints/evidence/2026-12-04/v276-receipt-driven-willowsetting-browser.json)
+
 Continue the ordinary settlement placement pipeline through the original catalog and placement owners. The town intake verifies twelve exact native contracts and 90 archived visual captures. The catalog has zero production admissions for those versions. Use the existing renderer and geometry limits in qualifying these buildings and the three city-wall circuits. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest. [Source intake evidence](../developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-admission.json)
 
 ## Copyable continuation prompt
