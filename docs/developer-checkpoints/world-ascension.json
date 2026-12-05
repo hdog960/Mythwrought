@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cd921c8bd608151a64415e96ef4c08e77e55696a",
+  "head": "563c61fc154de76b4638d4b23b41a50da68f1ae3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Forgotten Depths native Sunken Treasury candidate",
+  "phase": "Forgotten Depths native room discovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted the byte-exact UNI architecture 6 Sunken Treasury in the installed v41 seed180 candidate. All 117 original templates use their original furnishing, including 72 structures, 122 corridor reliefs, 18 ceiling reliefs and 18 closed gates. The real player walked through the furnished entrance to the hub, could not Mine a protected wall, saved the unchanged original world and reopened offline for the return.",
-  "blocker": "This is a closed candidate on a reviewed signed source. Production and the Home Screen shortcut remain on the current approved release.",
-  "remaining": "Persist authenticated room visits, then prove native encounter, gate and reward progression and final Alpha release qualification.",
-  "next": "Bind actual entrance and hub visits of the signed Forgotten Depths source to canonical dungeon state and the original Adventure room-observation API.",
+  "done": "The installed signed Sunken Treasury records original room observations through the canonical gameplay transaction store only when a grounded player reaches a resident, physically supported room. Actual walks observed the entrance and hub once each through the exact UNI room observation API. Connector, old world saves and all unrelated progression remained intact.",
+  "blocker": "Candidate remains limited to the reviewed v41 source. Physical iPhone acceptance and creator release approval are separate final gates.",
+  "remaining": "Present the original Forgotten Passages quest in the installed journal, then implement native gates, traps, encounters and rewards for the authenticated dungeon.",
+  "next": "Connect the original Forgotten Passages objective to authenticated room discoveries and prove five new room visits through the in-game Adventure Journal and cold recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native furnished entrance audit passed with all 204 gate cells and 2116 gate plane cells checked.",
-    "Installed and cold-offline Chromium traversal passed with 688 verified public assets, 25 GPU owners, 67932 vertices and zero GL errors.",
-    "Sixteen targeted release and offline cache tests passed."
+    "Installed browser walked real connector to entrance and hub, verified two exact receipts and cold offline reentry without duplicates. All 690 public cache assets matched source and the pre-existing save was byte-exact.",
+    "Sixteen focused update and offline cache tests passed.",
+    "Optional Foundry guard verified all 14 unchanged original Forgotten Depths source blobs at prior checkpoint 284 against UNI 2416c0584455cd34e0a965134e9048b5d7d56525."
   ],
   "files": [
+    "src/age-of-integration/forgotten-depths-discovery.mjs",
+    "src/age-of-discovery/dungeon-exploration.mjs",
     "src/forgotten-depths/closed-v41-entrance.mjs",
-    "src/forgotten-depths/architecture.mjs",
-    "tools/forgotten-depths/audit-v41-cave-entrance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-furnished-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-furnished-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/forgotten-depths-v41-discovery-browser.json"
   ],
   "recovery": [
-    "Candidate 20261204-fd-v41-sunken-treasury-rc1, stage 20261204-v184, is available only on the development branch.",
-    "Original furnishing source verified against UNI 2416c0584455cd34e0a965134e9048b5d7d56525 by Git blob. The signed relocated geometry remains under the existing local forgotten-depths-fixture=1 guard."
+    "Candidate 20261204-fd-v41-room-discovery-rc1, stage 20261204-v185. Persistent GI2 scope uses world:180, the exact current v41 profile and fd-v41-relocated-candidate-r1.",
+    "Original room observer matches the source Git blob at UNI 2416c0584455cd34e0a965134e9048b5d7d56525."
   ]
 }
