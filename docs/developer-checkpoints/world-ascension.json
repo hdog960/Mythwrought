@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e12ee64f2d6932f7ba8de71118de56fdc17126d5",
+  "head": "795b9e9091d799cb491fd998334abda046ff0d61",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 CIV grounded v45 Redwash commerce and cold map discovery",
+  "phase": "Alpha 1.0 CIV seed-19 town road and paved entrance compatibility",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Private v260 binds the exact v45 Redwash placement receipt to the existing merchant, grounded counter lease and trade owner. Closed Chromium walked to the public counter, observed the original merchant working with zero graphics errors, bought two Dry Twigs using touch controls and fixture terms, and reopened the exact commerce receipt and location marker. Leaving the counter or changing and reverting its source terrain revoked access. Placement receipts 1–4 and the ordinary save sentinel survived.",
-  "blocker": "The Redwash economy still uses authorized closed-fixture terms. No ordinary production currency or settlement admission was established.",
-  "remaining": "Qualify native procedural settlements in all regions, exact production catalog admission, real economy terms, the remaining Alpha phases, and physical iPhone acceptance before publishing to Home Screen.",
-  "next": "Finish validating the original medium houses and paved link in the new v45 desert town on signed seed 19, then build toward the first service and town scale.",
+  "done": "Placed original Clayarch Dogleg Terrace House and Sandglass Three Wing House on v45 seed 19. Their direct natural route passed, but the original recessed cobbles made the final rise unwalkable. Road preflight now rejects that step before terrain writes and the alternate route uses 114 cobbles across 116 supported positions in both directions. Private v261 Chromium cold reopened both original entrances and the paved road, recovered both receipts and repaired the interrupted primary.",
+  "blocker": "The settlement is a closed two-building town slice. Natural discovery and source evidence do not establish ordinary generation or production acceptance.",
+  "remaining": "Verify the first original seed-19 marketplace, grow the town toward its original size, finish procedural settlement and catalog admission, and complete the independent Alpha device and release gates.",
+  "next": "Qualify the exact medium desert market at [2671,12,3396] against the existing signed seed-19 house and road witness. Native travel already preserved both house doors and its two marketplace connections.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed v260 Chromium Redwash map and citizen scenario against signed seed-42 placement and extension",
-    "16 targeted app update and atomic cache tests passed",
-    "v260 cache manifest verifies all 759 staged assets",
-    "Foundry strict deep analysis on src/civilization"
+    "Native exact road with refusal of the incompatible 114-position direct path",
+    "Cold Chromium v261 road, both doors, durable recovery and ordinary save sentinel",
+    "Five exact recent road witnesses retain both compatible endpoint grades",
+    "16 targeted PWA tests and 759 verified cache assets",
+    "Foundry strict, deep civilization analysis"
   ],
   "files": [
-    "src/civilization/redwash-counter.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v260-v45-redwash-commerce-browser.json",
-    "src/app-update.mjs",
-    "index.html",
-    "nonblock-stage-assets.json",
-    "sw-m5.js",
-    "sw-nonblock-stage.js"
+    "src/civilization/village-road.mjs",
+    "tools/civilization/audit-seed19-desert-town.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v45-seed19-desert-town-browser.json"
   ],
   "recovery": [
-    "Generate the two v45 oasis Redwash stages with checkpoint 381 tools and pass them to tests/civ-closed-game-browser.mjs with --redwash-map --redwash-citizen",
-    "Closed release 20261204-v45-redwash-commerce-rc1, stage cache 20261204-v260"
+    "Run audit-seed19-desert-town.mjs with the pinned Builder checkout and --stage=PATH, then use tests/civ-closed-game-browser.mjs --desert-town=PATH",
+    "Closed release 20261204-civic-road-approach-rc1, stage cache 20261204-v261"
   ]
 }
