@@ -222,23 +222,28 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
       const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
-      if (primaryPlacement && saves.isCurrent()) {
+      const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');
+      if (cinnabarReceipts.length && saves.isCurrent()) {
         const { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } =
           await import('./cinnabar-citizen.mjs');
-        const workday = readCinnabarWorkday(primaryPlacement);
-        if (workday && saves.isCurrent()) {
+        const stationed = new Set();
+        for (const receipt of cinnabarReceipts) {
+          if (!saves.isCurrent()) break;
+          const workday = readCinnabarWorkday(receipt);
+          if (!workday || stationed.has(workday.citizenId)) continue;
+          stationed.add(workday.citizenId);
           observedInstitutions.push(readCinnabarMarket(workday));
-          const town = readCinnabarTown(workday);
+          const town = receipt === primaryPlacement && readCinnabarTown(workday);
           if (town) {
             observedInstitutions.push(town);
             connectCinnabarQuest = async (readVisit, isCurrent) => {
               const { openCinnabarQuest } = await import('../age-of-integration/private-cinnabar-quest.mjs');
-              return openCinnabarQuest({ indexedDB: databaseFactory, scope, placementReceipt: primaryPlacement,
+              return openCinnabarQuest({ indexedDB: databaseFactory, scope, placementReceipt: receipt,
                 readVisit, isCurrent: () => saves.isCurrent() && isCurrent() });
             };
           }
           const worker = await openCinnabarWorker({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, workday).catch(() => null);
+            placementReceipt: receipt, isCurrent: saves.isCurrent }, workday).catch(() => null);
           if (worker) citizens.push(worker);
         }
       }

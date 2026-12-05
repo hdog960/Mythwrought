@@ -1,6 +1,6 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -16,20 +16,33 @@ const course = [
 
 export function readCinnabarWorkday(receipt) {
   const reference = receipt?.request?.evidence;
-  if (receipt?.request?.source !== 'civ:placement' || typeof reference !== 'string') return null;
-  const placements = readVillageCohortPlacements(reference, receipt.outcome);
+  const source = receipt?.request?.source;
+  if (typeof reference !== 'string' || !['civ:placement', 'civ:extension'].includes(source)) return null;
+  const city = source === 'civ:extension';
+  const placements = city ? readVillageExtensionPlacements(reference, receipt.outcome) :
+    readVillageCohortPlacements(reference, receipt.outcome);
   const plot = placements?.find(building =>
     building.canonicalId === market && building.sourceVersion === sourceVersion);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
   if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR ||
       !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) || !site.startsWith('civ:surface-v1:' + seed + ':')) return null;
+  const scope = { site, seed, generator };
+  if (city) {
+    const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
+    const extension = 'duneclasp-trade-district';
+    if (placements.length < 8 || receipt.claim !== site + ':extension:' + extension ||
+        seed !== siteSeed || seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
+        site !== 'civ:surface-v1:' + [seed, rx, rz].join(':') || settlementClassAtRegion(seed, rx, rz) !== 'city' ||
+        reference !== villagePlacementReceiptReference(scope, digest, 'extension', extension)) return null;
+  }
   const location = site.slice('civ:surface-v1:'.length);
   const orient = tradePlacementTransform({ extents: { x: 38, z: 34 } }, plot);
-  return { placement: { scope: { site, seed, generator }, digest }, reference, plot, placementCount: placements.length,
+  return { placement: { scope, digest }, reference, plot, placementCount: placements.length,
     course: course.map(([x, z]) => orient([x + .5, 2, z + .5], 0)),
     markerId: 'cinnabar-market-' + location.replaceAll(':', '-'), citizenId: 'citizen:cinnabar:' + location + ':market-worker',
-    workplace: 'cinnabar:' + location };
+    workplace: 'cinnabar:' + location,
+    registryGeneration: city ? 'civ-cinnabar-city-worker:' + location : 'civ-host-fixture-cinnabar-worker' };
 }
 
 export function readCinnabarMarket(workday) {
@@ -45,11 +58,11 @@ export function readCinnabarTown(workday) {
 }
 
 export function openCinnabarWorker(ports, workday) {
-  const { placement, reference, course, citizenId, workplace } = workday;
+  const { placement, reference, course, citizenId, workplace, registryGeneration } = workday;
   const shifts = [course.slice(1), course.slice(0, -1).reverse()];
   return openWorkplaceCitizen({ ...ports, placement, reference, shifts,
     displayName: 'Cinnabar Market Worker', appearance: 'aw:seed-trader', biome: 'desert', workplace,
-    registryGeneration: 'civ-host-fixture-cinnabar-worker',
+    registryGeneration,
     assignment: { id: citizenId, occupation: 'market-worker', home: course[0], court: course.at(-1),
       placement: placement.digest },
     intents: { travel: ['walk-to-market-court', 'return-to-arrival-arcade'], rest: ['staff-market-court', 'rest-in-arrival-arcade'] },

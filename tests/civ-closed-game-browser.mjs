@@ -141,6 +141,11 @@ assert.ok(!duneclaspGatesPath || duneclaspDistrict, 'The gates require the origi
 const duneclaspGates = duneclaspGatesPath ? JSON.parse(await readFile(duneclaspGatesPath, 'utf8')) : null;
 const duneclaspGatesEvidence = duneclaspGates ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-connected-gates-native.json'), 'utf8')) : null;
+const duneclaspTradePath = process.argv.find(arg => arg.startsWith('--duneclasp-trade='))?.slice('--duneclasp-trade='.length);
+assert.ok(!duneclaspTradePath || duneclaspGates, 'The original trade district needs the connected gate save.');
+const duneclaspTrade = duneclaspTradePath ? JSON.parse(await readFile(duneclaspTradePath, 'utf8')) : null;
+const duneclaspTradeEvidence = duneclaspTrade ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v321-duneclasp-trade-district-native.json'), 'utf8')) : null;
 const duneclaspSite = surveyedCityWall ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v318-duneclasp-city-siting.json'), 'utf8')).explored.find(row => row.accepted) : null;
 const surveyedMountainVillage = surveyedVillage?.layout === 'natural-mountain-village';
@@ -1539,7 +1544,7 @@ try {
   }
   const recoverFollowing = async (record, previous) => {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
-    if (snowFocused || duneclaspGates && record === surveyedVillage.paved) {
+    if (snowFocused || duneclaspGates && record === surveyedVillage.paved || duneclaspTrade && record === duneclaspGates.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -1646,6 +1651,23 @@ try {
     const reference = villagePlacementReceiptReference(identity, digest, 'extension', stage.extension);
     assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: stage.plots });
     duneclaspGatesReceipt = committed.receipt;
+  }
+  let duneclaspTradeReceipt;
+  const commitDuneclaspTrade = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args), {
+    record: duneclaspTrade.record, predecessors: [primaryReceipt.request, surveyedRoadReceipt.request, duneclaspGatesReceipt.request],
+  });
+  if (duneclaspTrade) {
+    assert.deepEqual(duneclaspTrade.scope, identity);
+    const digest = createHash('sha256').update(duneclaspTrade.record).digest('hex');
+    assert.equal(digest, duneclaspTradeEvidence.replay.stage.sha256);
+    await recoverFollowing(duneclaspTrade.record, duneclaspGatesReceipt);
+    const committed = await commitDuneclaspTrade();
+    assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
+    assert.equal(committed.receipt.revision, 4);
+    const { stage } = openVillagePlacementStage(duneclaspTrade.record, identity);
+    const reference = villagePlacementReceiptReference(identity, digest, 'extension', stage.extension);
+    assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: stage.plots });
+    duneclaspTradeReceipt = committed.receipt;
   }
   let oasisBridgeReceipt;
   const commitOasisBridge = () => setup.evaluate(args => window.fixture.commitSecondaryExtension(args),
@@ -3166,6 +3188,25 @@ try {
       ...(mountainTownArg ? { classification: 'town', mountainEntrances: townEntrances, signedDestinationSeed: destinationSeed } :
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
+  } else if (duneclaspTrade) {
+    const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
+    const workday = readCinnabarWorkday(duneclaspTradeReceipt);
+    assert.ok(workday && workday.placementCount === 8);
+    assert.equal(readCinnabarTown(workday), null);
+    const { id, label } = readCinnabarMarket(workday);
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const result = await verifyCourtWorkday(active, { ...workday, id, label, probe: 'cinnabarWorker',
+      restIntent: 'staff-market-court', placementRevision: duneclaspTradeReceipt.revision });
+    const release = await result.reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await result.reopened.close();
+    assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'), duneclaspTradeEvidence.saveSha256);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    assert.deepEqual(await commitDuneclaspTrade(), { ok: true, replayed: true, receipt: duneclaspTradeReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, tradeReceiptRevision: duneclaspTradeReceipt.revision,
+      exactColdTradeSave: true, repeatReceipt: true, workday: result.workday }, null, 2));
   } else if (duneclaspGates) {
     const hashSave = async () => Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex');
     assert.equal(await hashSave(), duneclaspGatesEvidence.saveSha256);
