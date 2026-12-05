@@ -43,6 +43,10 @@ const larkhollowPath = process.argv.find(arg => arg.startsWith('--larkhollow-vil
 const larkhollowVillage = larkhollowPath ? JSON.parse(await readFile(larkhollowPath, 'utf8')) : null;
 const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json'), 'utf8')) : null;
+const snowCottagePath = process.argv.find(arg => arg.startsWith('--snow-cottage='))?.slice('--snow-cottage='.length);
+const snowCottage = snowCottagePath ? JSON.parse(await readFile(snowCottagePath, 'utf8')) : null;
+const snowCottageEvidence = snowCottage ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v311-snow-cottage-native.json'), 'utf8')) : null;
 const dualPath = process.argv.find(arg => arg.startsWith('--larkhollow-after-duneflute='))?.slice('--larkhollow-after-duneflute='.length);
 const thirdPath = process.argv.find(arg => arg.startsWith('--temperate-after-larkhollow='))?.slice('--temperate-after-larkhollow='.length);
 assert.ok(!dualPath || dunefluteRoad, 'The Forest settlement needs the exact Duneflute buildings and road');
@@ -80,7 +84,7 @@ if (thirdStage) {
     }
   }
 }
-const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
+const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence ?? snowCottageEvidence;
 const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:settlement|(?:temperate-)?village)=/.test(arg));
 const surveyedVillagePath = surveyedVillageArg?.slice(surveyedVillageArg.indexOf('=') + 1);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
@@ -208,11 +212,11 @@ const temperateVillageEvidence = temperateVillage ? JSON.parse(await readFile(re
   'docs/developer-checkpoints/evidence/2026-12-04',
   temperateVillage.secondService ? 'civ-v45-temperate-village-theater-native.json' :
     temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
-assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, mountainCity, dunefluteTown, larkhollowVillage,
+assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, mountainCity, dunefluteTown, larkhollowVillage, snowCottage,
   v39Village, temperateVillage, surveyedVillage, serviceArg].filter(Boolean).length <= 1,
   'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? naturalTown ?? mountainCity ?? dunefluteTown ??
-  larkhollowVillage ?? v39Village ?? temperateVillage ?? surveyedVillage;
+  larkhollowVillage ?? snowCottage ?? v39Village ?? temperateVillage ?? surveyedVillage;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const desertTownVisuals = process.argv.find(arg => arg.startsWith('--desert-town-visuals='))?.slice('--desert-town-visuals='.length);
 assert.ok(!desertTownVisuals || (naturalTown?.secondService && !extensionArg),
@@ -512,7 +516,7 @@ if (stagedSettlement) {
   const { before, staged } = openVillagePlacementStage(record, identity).stage;
   rows = [[SELECTED_SEED_KEY, String(seed)], [villagePlacementWitnessKey(seed), record]];
   // Resume a witnessed interruption just before the base primary write.
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) {
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') }))) {
     for (const [index, key] of keys.entries()) {
       const bytes = owner === 'base' && index === 0 ? before.base[0] : staged[owner][index];
       if (bytes !== null) rows.push([key, bytes]);
@@ -588,6 +592,7 @@ try {
     setMountainV8Active(rawStorage, true);
     const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
     const { before, staged } = openVillagePlacementStage(record, identity).stage;
+    const placementOwners = { includePack3: Object.hasOwn(staged, 'pack3') };
     const destinationCell = [450, 256, 450];
     if (destinationSeed !== seed) {
       const { world: destination } = await createMountainV8IsolatedWorld(String(destinationSeed), {
@@ -598,7 +603,7 @@ try {
     }
     worldStorage.setItem(SELECTED_SEED_KEY, String(seed));
     const old = mountainV8Storage(localStorage);
-    for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [i, key] of keys.entries())
+    for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, placementOwners))) for (const [i, key] of keys.entries())
       if (before[owner][i] !== null) old.setItem(key, before[owner][i]);
     old.setItem(SELECTED_SEED_KEY, String(seed));
     localStorage.setItem(key, 'ordinary-seed sentinel');
@@ -606,9 +611,9 @@ try {
       state() { return { witness: worldStorage.getItem(witnessKey) !== null, privatePrimary: worldStorage.getItem(key),
         oldPrimary: old.getItem(key), ordinaryPrimary: localStorage.getItem(key),
         privateDestination: worldStorage.getItem(worldSlotKey(destinationSeed)), defaultSeed: worldStorage.getItem(SELECTED_SEED_KEY),
-        physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(staged) }; },
+        physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed, placementOwners)) === JSON.stringify(staged) }; },
       async sourceDigest(ignorePack2Backup = false) {
-        const image = readVillagePlacementSave(worldStorage, seed);
+        const image = readVillagePlacementSave(worldStorage, seed, placementOwners);
         if (ignorePack2Backup) image.pack2[2] = null;
         const bytes = new TextEncoder().encode(JSON.stringify(image));
         return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))];
@@ -3073,7 +3078,42 @@ try {
       assert.deepEqual(await readCivicLandmark(reopened, id, true), [marker]);
       mapped.push(marker);
     }
-    await enterObserved(entrance, 'duneflute-tavern', 'Duneflute Caravan Tavern', [2542, 13, 2705]);
+    let snow;
+    if (snowCottage) {
+      const { staged, plots } = openVillagePlacementStage(record, identity).stage;
+      assert.deepEqual(plots.map(plot => plot.canonicalId), [snowCottageEvidence.canonicalId]);
+      const expected = { roof: JSON.parse(staged.pack3[0]).entries, fittings: JSON.parse(staged.manual14[0]).entries };
+      assert.equal(expected.roof.length, 156);
+      await enterService(reopened, entrance);
+      const verifyLayers = page => page.evaluate(({ roof, fittings }) => {
+        const game = window.__mythwroughtTest;
+        const canvas = document.querySelector('#scene').getContext('webgl2');
+        return {
+          roof: roof.filter(({ at, asset, orientation }) => {
+            const live = game.pack3Block(...at);
+            return live?.asset === asset && live.yaw === orientation;
+          }).length,
+          fittings: fittings.filter(({ at, asset, orientation }) => {
+            const live = game.manual14Block(...at);
+            return live?.asset === asset && live.orientation === orientation;
+          }).length,
+          graphicsError: canvas.getError(), contextLost: canvas.isContextLost(),
+        };
+      }, expected);
+      const physical = { roof: expected.roof.length, fittings: expected.fittings.length, graphicsError: 0, contextLost: false };
+      assert.deepEqual(await verifyLayers(reopened), physical);
+      await reopened.locator('#menu').tap();
+      await reopened.locator('#advancedMenu summary').tap();
+      await reopened.locator('#save').tap();
+      assert.equal(await reopened.locator('#status').textContent(), 'World edits verified and saved');
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      assert.deepEqual(await verifyLayers(reopened), physical);
+      snow = { ...physical, exactAfterStockSave: true };
+    } else {
+      await enterObserved(entrance, 'duneflute-tavern', 'Duneflute Caravan Tavern', [2542, 13, 2705]);
+    }
     let residence;
     if (dunefluteResidencePath) {
       const { plan } = extensionFixture.builds[0];
@@ -3178,12 +3218,18 @@ try {
     assert.equal(cold.privatePrimary, saved.privatePrimary);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     assert.equal(cold.witness, false);
+    if (snow) {
+      await reopened.close();
+      assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
+        { ok: true, replayed: true, receipt: primaryReceipt });
+      snow.exactReceiptRetry = true;
+    }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release,
       chromium: browser.version(), seed, ...identity, placementSha256: sha256, entrance, supports,
       placementReceiptRevision: 1, exactColdWorld: true, originalDoorReached: true,
       ...(residence ? { residence } : {}), ...(duneflutePaving ? { road: duneflutePaving } : {}),
-      ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}),
+      ...(snow ? { snow } : {}), ...(innkeeper ? { innkeeper } : {}), ...(forest ? { forest } : {}), ...(temperate ? { temperate } : {}),
       ...(mapped.length ? { mapDiscovery: { markers: mapped, coldExact: true } } : {}) }, null, 2));
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
