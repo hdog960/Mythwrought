@@ -26,7 +26,10 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   const mixedRooms = treasury ? [
     ['r0.4', ['cursed-scholar', 'rune-wraith']],
     ['r0.5', ['ironbound-construct', 'crystal-corruptor', 'bone-construct']],
-  ] : [];
+  ] : [
+    ['r0.2', ['drowned-revenant', 'hollow-beast']],
+    ['r0.3', ['hollow-sentinel']],
+  ];
   const mixed = mixedRooms.flatMap(([roomId, species]) => species.flatMap(id =>
     findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
   const arena = bossArena(graph, geometry, furnishing, binding);

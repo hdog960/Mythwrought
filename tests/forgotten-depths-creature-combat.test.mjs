@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { dungeonCreatureHazard, dungeonCreatureProfile, dungeonHazardHits } from '../src/forgotten-depths/dungeon-creature-combat.mjs';
 
-test('signed workshop and archive creatures use their original occluded hazards', () => {
+test('signed grounded creatures use their original occluded hazards', () => {
   const scenarios = [
     ['ironbound-construct', 'piston-strike', [3.5,-121,.5], [1,-121,0]],
     ['crystal-corruptor', 'crystal-fan', [4.5,-121,.5], [1,-120,0]],
     ['bone-construct', 'bone-slam', [1.5,-121,.5], [1,-121,0]],
     ['cursed-scholar', 'rune-bolt', [3.5,-121,.5], [1,-120,0]],
+    ['hollow-sentinel', 'heavy-sweep', [2.5,-121,.5], [1,-121,0]],
+    ['drowned-revenant', 'dragging-swipe', [2.5,-121,.5], [1,-121,0]],
+    ['hollow-beast', 'straight-charge', [5.5,-121,.5], [1,-121,0]],
   ];
   for (const [id, ability, target, cover] of scenarios) {
     const species = dungeonCreatureProfile('fd-species:' + id);

@@ -10,6 +10,9 @@ const roles = [
   ['bone-construct', 'troll', 1.86],
   ['cursed-scholar', 'skeleton', 4.9],
   ['rune-wraith', 'wraith', 2.85],
+  ['hollow-sentinel', 'troll', 3.15],
+  ['drowned-revenant', 'zombie', 2.9],
+  ['hollow-beast', 'troll', 5],
 ];
 const entries = roles.map(([id, baselineId, reach]) => {
   const source = FD_SPECIES.find(spec => spec.id === 'fd-species:' + id);

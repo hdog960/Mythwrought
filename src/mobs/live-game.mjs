@@ -310,6 +310,7 @@ export function createLiveMobSession({
   function encounterMovement(mob){
     if(mob.species.movement.capabilities.includes('fly'))return 'hover';
     if(mob.species.id===vaultKeeperProfile.id||mob.species.id==='fd-species:ironbound-construct')return 'hold';
+    if(mob.species.id==='fd-species:hollow-beast')return 'lunge';
     return null;
   }
   function encounterHazard(mob,target){

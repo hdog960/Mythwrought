@@ -1056,18 +1056,32 @@ try {
         poses.push(await walkTo(source.entrance));
         poses.push(await walkTo([-56,-149,345]));
         await waitForRevision(3);
-        const prefix = source.id + '/' + source.graph + '/encounter:r0.3:member:';
-        const readGuards = () => page.waitForFunction(prefix => {
+        const memberPrefix = room => source.id + '/' + source.graph + '/encounter:' + room + ':member:';
+        const readMembers = (room, count) => page.waitForFunction(({ prefix, count }) => {
           const actors = window.__mythwroughtTest.mobRoster().filter(actor => actor.id.startsWith(prefix));
-          return actors.length === 2 ? actors.sort((a,b) => a.id.localeCompare(b.id)) : null;
-        }, prefix, { timeout: 40000 }).then(handle => handle.jsonValue());
-        const guards = await readGuards();
+          return actors.length === count ? actors.sort((a,b) => a.id.localeCompare(b.id)) : null;
+        }, { prefix: memberPrefix(room), count }, { timeout: 40000 }).then(handle => handle.jsonValue());
+        const guards = await readMembers('r0.3', 3);
         assert.deepEqual(guards.map(actor => [actor.id, actor.species]),
-          [0,2].map(index => [prefix + index, 'fd-species:vault-keeper']));
+          ['vault-keeper','hollow-sentinel','vault-keeper'].map((species,index) => [memberPrefix('r0.3') + index, 'fd-species:' + species]));
+        startPhase('claim the original first key and walk into the neighboring Conclave gallery');
+        await page.getByRole('button', { name: 'Take dungeon key', exact: true }).tap({ timeout: 25000 });
+        await waitForRevision(4);
+        poses.push(await walkTo([-26,-149,345]));
+        await waitForRevision(5);
+        const gallery = await readMembers('r0.2', 2);
+        assert.deepEqual(gallery.map(actor => [actor.id, actor.species]),
+          ['drowned-revenant','hollow-beast'].map((species,index) => [memberPrefix('r0.2') + index, 'fd-species:' + species]));
         const committed = await readBytes(), record = JSON.parse(committed);
-        assert.deepEqual(JSON.parse(record.state).discovered, ['r0.0','r0.1','r0.3']);
+        const progress = JSON.parse(record.state);
+        assert.deepEqual(progress.dungeon.discovered, ['r0.0','r0.1','r0.2','r0.3']);
+        assert.deepEqual(progress.dungeon.openDoors, []);
+        const key = record.receipts.find(receipt => receipt.request.source === 'dungeon:key:claim');
+        const keyReceipt = JSON.parse(key.outcome).receipt;
+        assert.equal(keyReceipt.keyId, 'k0');
+        assert.equal(keyReceipt.gateId, 'e65');
         await reload(basinSeed, activeGenerator);
-        await waitForRevision(3);
+        await waitForRevision(5);
         assert.equal(await readBytes(), committed);
         assert.deepEqual(await saved(basinSeed), original);
 
@@ -1086,7 +1100,7 @@ try {
         const glError = await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError());
         assert.equal(glError, 0);
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
-          generator: activeGenerator, offlineAssets: assets.length, source, poses, guards, revision: record.revision,
+          generator: activeGenerator, offlineAssets: assets.length, source, poses, guards, gallery, keyReceipt, revision: record.revision,
           firstSource, firstRevision: firstWorld.revision, glError, twoIsolatedWorlds: true, exactColdRecovery: true }, null, 2));
       } else if (forgottenDepthsBossLoot || forgottenDepthsKeeperLoot) {
         startPhase('take the original reward after its native defeat receipt');

@@ -490,6 +490,7 @@ export class BehaviorController {
         return steerInVolume(this.#world, mob, [x,mob.origin[1],z], 'fly');
       }
       if (encounterMode === 'hold') return [0, 0];
+      if (encounterMode === 'lunge') return this.#movesForHostile(mob, memory, seen, { attack: 'lunge' }, destination, peers);
       if (tactic) return this.#movesForHostile(mob,memory,seen,tactic,destination,peers);
       if (!destination) return [0, 0];
       const heading = this.#navigator.steer(mob, destination);
