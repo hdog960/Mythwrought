@@ -131,9 +131,9 @@ const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOp
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 function unusedPreviewSeed(storage,currentSeed){
-  // These two seeds have the existing v43 dungeon, Aetherwilds and forage witnesses.
+  // The two gallery worlds and the original Aetherwilds expedition world.
   const isolated=mountainV8Storage(storage);
-  return [180,-743].find(seed=>seed!==currentSeed&&isUnclaimedWorldSeed(storage,seed)&&
+  return [180,-743,19].find(seed=>seed!==currentSeed&&isUnclaimedWorldSeed(storage,seed)&&
     isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed))??null;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
@@ -5284,7 +5284,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
            !isUnclaimedWorldSeed(localStorage,candidate)||!canAdmitCombinedRandomSeed(candidate))continue;
         next=candidate;break;
       }
-      if(next===null)throw Error(alphaPreview?'Both signed Alpha preview seeds are reserved. Use GO to reopen a saved world.':
+      if(next===null)throw Error(alphaPreview?'All Alpha preview seeds are reserved. Use GO to reopen a saved world.':
         'Could not find a safe unused seed. Try again.');
       await createLatestMenuWorld(next);
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}

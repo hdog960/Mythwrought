@@ -243,17 +243,46 @@ try {
       await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
       assert.deepEqual(await save(createdSeed), newWorld);
 
-      startPhase('refuse reuse of both signed world seeds');
-      await page.locator('#menu').tap();
-      await page.locator('#newWorld').tap();
-      await page.getByText(/Both signed Alpha preview seeds are reserved/).waitFor();
-      assert.deepEqual(await save(peaksSeed), firstPreview);
-      assert.deepEqual(await save(createdSeed), newWorld);
-      await page.locator('#closeHelp').tap();
       startPhase('walk and mine the original north gallery in the newly created offline world');
       const gallery = await walkSecondGallery(page, cell, reload);
+      const minedSecond = await save(createdSeed);
+
+      startPhase('create the original Aetherwilds expedition world offline through New World');
+      const expeditionSeed = 19;
+      assert.deepEqual(await save(expeditionSeed), [null, null]);
+      await page.locator('#menu').tap();
+      await page.locator('#newWorld').tap();
+      await settle(page, expeditionSeed, createdGenerator);
+      assert.equal(confirmations.at(-1), 'CREATE NEW ALPHA PREVIEW WORLD for unused seed 19? Existing worlds stay intact.');
+      const expedition = await save(expeditionSeed);
+      assert.ok(expedition.every(Boolean));
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(122, -26, 143);
+        game.aimAt(122, -24, 146);
+      });
+      await pedestal.tap({ timeout: 60000 });
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
+      await reload(expeditionSeed, createdGenerator);
+      await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(122, -26, 143);
+        game.aimAt(122, -24, 146);
+      });
+      await page.getByRole('button', { name: 'Inspect pedestal', exact: true }).tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
+
+      startPhase('refuse reuse of all three Alpha preview seeds');
+      await page.locator('#menu').tap();
+      await page.locator('#newWorld').tap();
+      await page.getByText(/All Alpha preview seeds are reserved/).waitFor();
+      assert.deepEqual(await save(peaksSeed), firstPreview);
+      assert.deepEqual(await save(createdSeed), minedSecond);
+      assert.deepEqual(await save(expeditionSeed), expedition);
+      await page.locator('#closeHelp').tap();
       previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom, firstJournal,
-        gallery, aetherheartCollected: true, occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
+        gallery, expeditionSeed, expeditionRelicReopened: true, aetherheartCollected: true,
+        occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
     }
     await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
       seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
