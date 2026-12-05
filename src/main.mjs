@@ -1644,9 +1644,9 @@ function start(nonblockStage=null,developmentHost=null){
         nativeDimension?.requestRefresh(foliage);
         nativeDimension?.requestRefresh(solid,{blockMotion:true});
       }
-      if(state.willowCuttings){
-        const changed=arrivalTerrain.applyWillowCutting(state.willowCuttings,readGrowthTime(),
-          nativeDimension?player:state.aetherwildsPosition?.pose);
+      for(const growth of [state.willowCuttings,state.rosebellHarvests]){
+        if(!growth)continue;
+        const changed=arrivalTerrain.applyFloraRenewal(growth,readGrowthTime(),nativeDimension?player:state.aetherwildsPosition?.pose);
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
@@ -1763,7 +1763,7 @@ function start(nonblockStage=null,developmentHost=null){
         }
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
-        nativeDimension.requestRefresh(arrivalTerrain.refreshWillow(readGrowthTime(),player),{blockMotion:true});
+        nativeDimension.requestRefresh(arrivalTerrain.refreshFlora(readGrowthTime(),player),{blockMotion:true});
         if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
            arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
         const target=readStrike(),plant=target?null:readPlant();
@@ -1843,9 +1843,10 @@ function start(nonblockStage=null,developmentHost=null){
       try{
         const result=await (await openRelicOwner()).gather();
         if(result.ok){
-          const {item,resource,readyAt}=JSON.parse(result.receipt.outcome);
+          const {item,resource}=JSON.parse(result.receipt.outcome);
+          const cutting=result.receipt.request.source==='aetherwilds:renewable-cutting';
           await syncControls();
-          message((resource?'Mined ':readyAt?'Cut ':'Gathered ')+aetherwildsItemName(item));
+          message((resource?'Mined ':cutting?'Cut ':'Gathered ')+aetherwildsItemName(item));
         }else message('Aim at a reachable natural resource.');
       }catch{message('The harvest could not be recorded. Try again.');}
       finally{harvestInFlight=false;}

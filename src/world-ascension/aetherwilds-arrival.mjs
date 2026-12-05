@@ -17,7 +17,7 @@ import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-rese
 import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
-import { isAetherwildsWillowCutting } from './aetherwilds-willow-cutting.mjs';
+import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -59,40 +59,52 @@ export function createAetherwildsArrival(seed) {
   const reader = createNumericReader(source, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
   const rendered = new Map();
-  const harvested = new Set();
-  let harvestEpoch = 0, willowCutting = null, willowHidden = false;
+  const harvested = new Set(), growing = new Set(), floraRenewals = new Map();
+  let harvestEpoch = 0;
 
   function getVisual(x, y, z) {
-    const hiddenLeaf = willowHidden && x === willowCutting.cell[0] && y === willowCutting.cell[1] && z === willowCutting.cell[2];
-    return y < BOUNDS.minY || y > BOUNDS.maxY || hiddenLeaf || (harvested.size && harvested.has(x + ',' + y + ',' + z)) ?
-      BLOCK.AIR : reader.get(x, y, z);
+    if (y < BOUNDS.minY || y > BOUNDS.maxY) return BLOCK.AIR;
+    if (harvested.size || growing.size) {
+      const key = x + ',' + y + ',' + z;
+      if (harvested.has(key) || growing.has(key)) return BLOCK.AIR;
+    }
+    return reader.get(x, y, z);
   }
-  function originalTreeMaterial(x, y, z, material) {
+  function originalFlora(x, y, z, material) {
     return y > composed.surface(x, z).height && composed.cell(x, y, z) === material &&
       source.cell(x, y, z) === material && workplaces?.cell(x, y, z) === undefined;
   }
-  const isNaturalBloom = (x, y, z) => originalTreeMaterial(x, y, z, 'aw:lantern-lily-bloom');
-  const isNaturalWillowLeaf = (x, y, z, material) => isAetherwildsWillowCutting(seed, [x, y, z], material) &&
-    originalTreeMaterial(x, y, z, material);
+  const isNaturalBloom = (x, y, z) => originalFlora(x, y, z, 'aw:lantern-lily-bloom');
+  const isNaturalRenewal = (x, y, z, plant) => Boolean(aetherwildsFloraRenewal(seed, [x, y, z], plant)) &&
+    originalFlora(x, y, z, plant);
   function faceOwners([x, y, z]) {
     return [[x, y, z], ...neighbors.map(([dx, dy, dz]) => [x + dx, y + dy, z + dz])];
   }
-  function refreshWillow(now, pose, restore = false) {
-    if (!willowCutting || (!restore && (!willowHidden || now < willowCutting.readyAt))) return [];
-    const [x, y, z] = willowCutting.cell;
-    const overlap = pose && Math.abs(pose.x - x - .5) < .5 + BODY_RADIUS &&
+  function updateGrowth(record, now, pose) {
+    const [x, y, z] = record.cell, key = record.cell.join(',');
+    const solid = bySymbol.get(record.plant).solid;
+    const overlap = solid && pose && Math.abs(pose.x - x - .5) < .5 + BODY_RADIUS &&
       Math.abs(pose.z - z - .5) < .5 + BODY_RADIUS && pose.feet < y + 1 && pose.feet + BODY_HEIGHT > y;
-    const hidden = now < willowCutting.readyAt || Boolean(overlap);
-    if (hidden === willowHidden) return [];
-    willowHidden = hidden;
+    const hidden = now < record.readyAt || Boolean(overlap);
+    if (hidden === growing.has(key)) return [];
+    if (hidden) growing.add(key);
+    else growing.delete(key);
     harvestEpoch++;
-    return faceOwners(willowCutting.cell);
+    return solid ? faceOwners(record.cell) : [record.cell];
   }
-  function applyWillowCutting(record, now, pose) {
-    if (willowCutting?.count === record.count && willowCutting.readyAt === record.readyAt) return [];
-    if (!isNaturalWillowLeaf(...record.cell, record.plant)) throw Error('Saved cutting does not match the original willow');
-    willowCutting = record;
-    return refreshWillow(now, pose, true);
+  function refreshFlora(now, pose) {
+    const changed = [];
+    for (const record of floraRenewals.values()) {
+      if (now >= record.readyAt && growing.has(record.cell.join(','))) changed.push(...updateGrowth(record, now, pose));
+    }
+    return changed;
+  }
+  function applyFloraRenewal(record, now, pose) {
+    const previous = floraRenewals.get(record.plant);
+    if (previous?.count === record.count && previous.readyAt === record.readyAt) return [];
+    if (!isNaturalRenewal(...record.cell, record.plant)) throw Error('Saved renewal does not match the original flora');
+    floraRenewals.set(record.plant, record);
+    return updateGrowth(record, now, pose);
   }
   function isNaturalDeposit(x, y, z, material) {
     const family = aetherwildsMiningFamily(seed, [x, y, z]);
@@ -109,6 +121,9 @@ export function createAetherwildsArrival(seed) {
       if (material?.id !== plant ||
           (deposit ? !isNaturalDeposit(...cell, plant) : material.solid && !isNaturalBloom(...cell)))
         throw Error('Saved harvest does not match the original flora or mineral source');
+      // The legacy harvest supplied a petal without recording a growth date.
+      // Its inventory credit remains, and its original flower can begin a new cycle.
+      if (!deposit && isNaturalRenewal(...cell, plant)) continue;
       added.push(cell);
       if (material.solid) solid.push(...faceOwners(cell));
       else foliage.push(cell);
@@ -218,7 +233,7 @@ export function createAetherwildsArrival(seed) {
   }
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, applyWillowCutting, refreshWillow, isNaturalBloom, isNaturalDeposit, isNaturalWillowLeaf,
+    applyHarvest, applyFloraRenewal, refreshFlora, isNaturalBloom, isNaturalDeposit, isNaturalRenewal,
     admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
     civicResidentCount: () => workplaces?.civicResidentCount() ?? 0,
     undergroundResidentCount: () => undergroundCatalog?.residentCount() ?? 0,

@@ -13,23 +13,23 @@ const observe = () => observeAetherwildsHarvest(terrain, pose, eye, aim, () => t
 
 assert.deepEqual(observe(), { cell, plant, item, cutting: true, revision: 0 });
 const readyAt = 1000 + SKY_DAY_MS, record = { cell, plant, item, count: 1, readyAt };
-assert.equal(terrain.applyWillowCutting(record, 1000, pose).length, 7);
+assert.equal(terrain.applyFloraRenewal(record, 1000, pose).length, 7);
 assert.equal(terrain.world.get(...cell), BLOCK.AIR);
-assert.deepEqual(terrain.refreshWillow(readyAt - 1, pose), []);
+assert.deepEqual(terrain.refreshFlora(readyAt - 1, pose), []);
 assert.equal(observe(), null);
 
 const underLeaf = { x: cell[0] + .5, feet: cell[1] - .7, z: cell[2] + .5 };
-assert.deepEqual(terrain.refreshWillow(readyAt, underLeaf), []);
+assert.deepEqual(terrain.refreshFlora(readyAt, underLeaf), []);
 assert.equal(terrain.world.get(...cell), BLOCK.AIR);
-assert.equal(terrain.refreshWillow(readyAt, pose).length, 7);
+assert.equal(terrain.refreshFlora(readyAt, pose).length, 7);
 assert.equal(terrain.material(terrain.getVisual(...cell)).id, plant);
 assert.equal(observe().item, item);
-assert.deepEqual(terrain.applyWillowCutting(record, readyAt, pose), []);
+assert.deepEqual(terrain.applyFloraRenewal(record, readyAt, pose), []);
 
 const reopened = createAetherwildsArrival(seed);
-assert.equal(reopened.applyWillowCutting(record, readyAt, underLeaf).length, 7);
+assert.equal(reopened.applyFloraRenewal(record, readyAt, underLeaf).length, 7);
 assert.equal(reopened.world.get(...cell), BLOCK.AIR);
-assert.equal(reopened.refreshWillow(readyAt, pose).length, 7);
+assert.equal(reopened.refreshFlora(readyAt, pose).length, 7);
 assert.equal(reopened.material(reopened.getVisual(...cell)).id, plant);
 
 console.log(JSON.stringify({ seed, cell, item, growthMs: SKY_DAY_MS, deferredWhileOccupied: true }, null, 2));
