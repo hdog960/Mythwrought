@@ -3567,6 +3567,7 @@ try {
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, building: library.canonicalId,
       stockEntrance: true, serving, saved, restored, exactCitySaveAndReceipts: true }, null, 2));
   } else if (surveyedNaturalCity) {
+    const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;
     if (surveyedSnowInstitutions) assert.equal(recordedPlacements.length, 2);
     else assert.ok(recordedPlacements.length >= 20 && recordedPlacements.length <= 30);
     assert.deepEqual(recordedPlacements, surveyedEvidence.selection);
@@ -3621,7 +3622,7 @@ try {
       for (const { canonicalId, anchor, from, openPortal = false } of entrances) {
         const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : workplace?.landmark;
         await enterService(active, entranceWitness(anchor, from), landmark?.point,
-          { openPortal, timeout: surveyedSnowInstitutions ? 45000 : 20000 });
+          { openPortal, timeout: stockCityWalkTimeout });
         if (landmark) {
           const { id, label, point: [x, y, z] } = landmark;
           const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
@@ -3640,7 +3641,7 @@ try {
         game.block(...backing) === wood;
     }, { ...evidence.fixtures, wood: BLOCK.WOOD }));
     const step = focusedSnowBuilding ? null : await walkRoadStep(active, surveyedEvidence.native.paved.sample,
-      surveyedSnowInstitutions ? 45000 : 20000);
+      stockCityWalkTimeout);
     const streetChecks = signedSnowOwnerEdits ? [] : focalSnowStreets.length ? focalSnowStreets :
       focusedSnowBuilding ? westernSnowStreetProof?.streets ?? [] : allSignedSnowStreets;
     const branchSteps = [];

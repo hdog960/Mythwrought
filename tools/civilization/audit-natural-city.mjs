@@ -61,14 +61,24 @@ const loadBounded = boundedManifest && createBoundedBuildingSource(boundedManife
   readBytes: path => readFile(resolve(boundedDirectory, path)) });
 const poseBytes = posePath && await readFile(posePath);
 const qualifiedPoses = poseBytes && JSON.parse(poseBytes);
-const poses = qualifiedPoses && new Map(qualifiedPoses.selections);
-const poseTurns = new Map((qualifiedPoses?.selections ?? []).filter(row => row.length === 3)
+const resumedSurvey = resumeFlag && qualifiedPoses?.defaultCitySearch === true ? qualifiedPoses : null;
+const poseRows = resumedSurvey ? resumedSurvey.selected.map(({ id, origin, turns }) => [id, origin, turns]) : qualifiedPoses?.selections;
+if (posePath) assert.ok(Array.isArray(poseRows) && poseRows.every(row => Array.isArray(row) && [2, 3].includes(row.length)),
+  'Expected city pose rows with identities, origins and optional turns');
+const poses = poseRows && new Map(poseRows);
+const poseTurns = new Map((poseRows ?? []).filter(row => row.length === 3)
   .map(([id, , turns]) => [id, turns]));
 if (poses) {
-  assert.equal(qualifiedPoses.site, site.id);
-  assert.ok(poses.size >= (resumeFlag ? 1 : 20) && poses.size <= 30 && poses.size === qualifiedPoses.selections.length);
+  assert.equal(resumedSurvey?.site.id ?? qualifiedPoses.site, site.id);
+  assert.ok(poses.size >= (resumeFlag ? 1 : 20) && poses.size <= 30 && poses.size === poseRows.length);
   assert.ok([...poses.values()].every(row => Array.isArray(row) && row.length === 3 && row.every(Number.isSafeInteger)));
   assert.ok([...poseTurns.values()].every(turns => Number.isInteger(turns) && turns >= 0 && turns <= 3));
+}
+if (resumedSurvey) {
+  assert.equal(resumedSurvey.builderHead, builderHead);
+  assert.equal(resumedSurvey.generator, generator);
+  for (const { id, sourceVersion } of resumedSurvey.selected)
+    assert.equal(inherited.get(id)?.sourceVersion, sourceVersion, 'Resumed city source changed for ' + id);
 }
 const [cx, , cz] = site.center;
 const minX = size > 768 ? cx - size / 2 : Math.max(regionX * 768, Math.min(cx - size / 2, (regionX + 1) * 768 - size));
