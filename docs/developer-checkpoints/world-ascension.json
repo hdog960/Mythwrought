@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4dbf883bd61e50b7ab1115562bc49fc218fab8fa",
+  "head": "133ea0efde039afcffeed80bfe02f60a6fcd39b5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,36 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native civic interiors and stock map discovery",
+  "phase": "CIV native authored Pack 1 and snowy greenhouse siting",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v326 exposes the original Garden-Court Infirmary, Twin-Wing Athenaeum and Cloverbridge Two-Wing Commons School through the stock grounded map discovery system on the exact signed temperate city receipt. Chromium discovered all three during original entrance walks and restored the same markers after Save and a cold launch. It also selected the Infirmary on the stock map. All twenty original placements, 2279 cobbles and both typed receipts survived. The native audit traversed fourteen authored room routes in both directions and verified all 46 exact original Pack4 fixtures.",
-  "blocker": "Seed 10301 produced one eligible snow plot. Widening seed 179 recovered its six earlier placements, protected five neighboring settlement cores and reached seven plots. These native surveys remain below the twenty-building minimum.",
-  "remaining": "Continue snow and the remaining biomes, original production catalog eligibility and ordinary settlement generation. Physical iPhone and creator release acceptance remain open.",
-  "next": "Qualify the original unresolved Pack1 material for the native snowy Greenhouse through the existing Manual 1 and 4 owner, then continue exact natural snow city fitting or advance another independent Alpha gate.",
+  "done": "Candidate v327 binds authored Pack 1 construction to the existing Manual 1/4 owner, retains the exact material and variant, transforms explicit support with the building, and verifies the native cold reopen. A missing explicit wall support fails the whole manual batch. The original Snowglen Greenhouse roof fits the existing 12000-vertex owner cap at four of 4864 audited poses. All require Y9, X alignment 1 or 2 and Z alignment 10 or 11 within a chunk. The full city CLI also rejects the reserved default seed before scanning for a native write.",
+  "blocker": "A first terrain-only search found walkable-sized foundations, but all 113 accepted terrain plans exceeded the original roof budget. The seed 179 surveys never wrote a city stage and belong to the protected default save seed.",
+  "remaining": "Find authentic terrain for a roof-qualified greenhouse pose or continue the original snow city with other authentic sources. The source cornice still explicitly lacks source geometry and creator approval, so this branch stages no production admission. Ordinary generation, physical iPhone qualification and final release approvals remain open.",
+  "next": "Finish the roof-aligned terrain check and signed seed 19777 snow district survey. Continue the Alpha catalog and ordinary-world eligibility gates with the original admission contract and exact evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Rebuilt exact temperate placement and road SHA-256 plus the complete native snapshot after the Cloud reset",
-    "Grounded stock field discovery of all three original institution markers and exact cold replay",
-    "Foreign receipt declined, stock map selected original Infirmary",
-    "14 original native room routes both ways and 46 original fixtures",
-    "16 focused app-update and offline-cache tests, 769 source-verified cache assets",
-    "git diff --check"
+    "10 focused native construction and mixed placement owner tests",
+    "Original Greenhouse source SHA-256 and 4864 exact alignment measurements",
+    "Early default-seed refusal",
+    "16 app update and offline atomic cache tests",
+    "769 pinned cache assets and git diff --check"
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-city-institutions.mjs",
-    "tools/civilization/original-institution-placement.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/v326-negative88-institution-discovery-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v326-negative88-institution-rooms.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v325-seed179-snow-city-neighbor-survey.json",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-natural-city.mjs",
+    "tools/civilization/audit-snow-greenhouse-roof.mjs",
+    "tests/civ-pack3-placement-owner.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v327-snow-greenhouse-roof.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Regenerate the exact signed -88 temperate stage using checkpoint 521, or use --poses=docs/developer-checkpoints/evidence/2026-12-04/v324-negative88-temperate-city-poses.json with the same bounded source and district width",
-    "Browser node tests/civ-closed-game-browser.mjs --surveyed-settlement=TEMPERATE_STAGE --placement-identities",
-    "Room audit tools/civilization/audit-city-institutions.mjs PINNED_BUILDER TEMPERATE_EVIDENCE TEMPERATE_STAGE FIRST5_DIRECTORY",
-    "Candidate release 20261204-civic-institutions-rc1"
+    "Run tools/civilization/audit-snow-greenhouse-roof.mjs PINNED_BUILDER to recompute exact roof alignments",
+    "Run tools/civilization/audit-natural-city.mjs PINNED_BUILDER 19777,7,5 --biome=snow --district-width=1024 --expanded --bounded-source=FIRST5_DIRECTORY",
+    "Candidate release 20261204-authored-pack1-construction-rc1"
   ]
 }
