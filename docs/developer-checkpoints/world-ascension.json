@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "77019d7fa938d33c79ce295f7df279b2c7ebee23",
+  "head": "d6630655f1bedceba7da888239af83100b29c4a8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV unified Enchanted Forest placement and paved road",
+  "phase": "CIV second woodland village from native clearings",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v318 native survey loaded all six exact Enchanted Forest source versions and placed them through one mixed native lease. It reproduced five links of 76, 130, 101, 75 and 26 positions and staged a separate 388-cobble successor. A second native run reproduced both witness byte strings exactly. Chromium recovered the typed placement and road, refused unknown or foreign stages, entered Glowglass, walked a cobble and cold reopened the exact base and construction sidecars after stock Save. Both receipts replayed.",
-  "blocker": "This proof uses six known woodland poses in a private typed development save. The production catalog still offers none, and the installed production build remains on its prior release.",
-  "remaining": "Terrain-discovered forest plots across the exact source catalog, ordinary production admissions, mountain cohort coverage, and all physical device and release gates.",
-  "next": "Advance the woodland survey to find six original sources from natural clearings without reading archived plot coordinates. Use the existing clearance census and compact Moonfern Bath Grove, Glowglass Conservatory, Moonfern-region farm barn and stable variant 004 alongside the original supported houses. Keep the old caps and exact building IDs. If dense woodland refuses the first bounded window, measure the cause before adjusting placement or surveying another site.",
+  "done": "The v318 read-only census inspected 147,456 woodland columns. Reserving scarce house clearings before smaller plots allowed six exact original buildings to fit without an archived position list. The native lease verified five routes of 41,143,93,41,163 positions and a 461-cobble successor. Chromium stock controls entered Fernshade Stable and walked a new cobble. Stock Save and cold reopen retained exact sidecars, terrain and both typed receipts. The original catalog still refused production offers.",
+  "blocker": "The natural woodland layout is qualified in a disposable closed world. A separate mountain scratch run found six native plots on seed 180 region [2,3], but the chosen high and low clearings could not form a continuous route. The original catalog has no production offers.",
+  "remaining": "Connected mountain village, broader production catalog admission, ordinary overworld generator activation and all physical/mobile/Alpha gates.",
+  "next": "Use the native mountain clearing census on seed 180 region [2,3]. The first six compatible buildings include three exact houses plus original bathhouse, barn and stable. Prefer connected lower foothill clearings or an existing native route between them. Keep the original grade, material and renderer limits. The seed-42 alternate has fewer low-relief clearings.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact six-source lease and 388-cell paving with stale and reservation refusals",
-    "Byte-identical second native replay",
-    "Closed Chromium typed placement, generated journal recovery, Glowglass entry, stock cobble step and exact cold native receipts",
+    "Native terrain-only survey with large-envelope reservation, exact same witness on repeated planning",
+    "Leased cohort refuses withdrawn catalog, new reservation and reverted edit",
+    "Stock Chromium Fernshade doorway, cobble walk, physical save and exact receipt replay",
     "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-settlement-survey.mjs",
+    "tools/civilization/audit-woodland-clearings-village.mjs",
     "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-unified-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-unified-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-compact-clearings.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-clearings-village-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/v318-woodland-clearings-village-browser.json"
   ],
   "recovery": [
-    "Exact woodland input /tmp/mythwrought-v318-woodland-complete.stage.json; reproduce with audit-woodland-pocket-services.mjs",
-    "Unified output /tmp/mythwrought-v318-woodland-unified.stage.json",
+    "Exact woodland stage /tmp/mythwrought-v318-woodland-natural-final.stage.json",
+    "Mountain census /tmp/mythwrought-v318-mountain-180-clearings.json and candidate /tmp/mythwrought-v318-mountain-clearings-scratch.mjs",
     "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b"
   ]
 }
