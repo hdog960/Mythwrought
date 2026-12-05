@@ -39,7 +39,11 @@ const dunefluteRoad = process.argv.includes('--duneflute-road');
 assert.ok(!dunefluteRoad || dunefluteResidencePath, 'The Duneflute road needs both original buildings');
 const dunefluteRoadEvidence = dunefluteRoad ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v286-duneflute-road-native.json'), 'utf8')).residence.road : null;
-const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence;
+const larkhollowPath = process.argv.find(arg => arg.startsWith('--larkhollow-village='))?.slice('--larkhollow-village='.length);
+const larkhollowVillage = larkhollowPath ? JSON.parse(await readFile(larkhollowPath, 'utf8')) : null;
+const larkhollowEvidence = larkhollowVillage ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/v287-larkhollow-native.json'), 'utf8')) : null;
+const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -118,11 +122,11 @@ const temperateVillageEvidence = temperateVillage ? JSON.parse(await readFile(re
   'docs/developer-checkpoints/evidence/2026-12-04',
   temperateVillage.secondService ? 'civ-v45-temperate-village-theater-native.json' :
     temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
-assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, mountainCity, dunefluteTown,
+assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, mountainCity, dunefluteTown, larkhollowVillage,
   v39Village, temperateVillage, serviceArg].filter(Boolean).length <= 1,
   'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? naturalTown ?? mountainCity ?? dunefluteTown ??
-  v39Village ?? temperateVillage;
+  larkhollowVillage ?? v39Village ?? temperateVillage;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const desertTownVisuals = process.argv.find(arg => arg.startsWith('--desert-town-visuals='))?.slice('--desert-town-visuals='.length);
 assert.ok(!desertTownVisuals || (naturalTown?.secondService && !extensionArg),
