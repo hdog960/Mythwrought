@@ -4,6 +4,7 @@ import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { discoverSettlementSite, surveyMountainSettlementAlternate } from './site-discovery.mjs';
 import { findVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
+import { canStepFromPaving } from './village-road.mjs';
 
 const prepareCohort = {
   village: prepareHearthVillageCohort,
@@ -141,9 +142,24 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent) {
       checked.add(pair);
       yield 'route';
       if (!isCurrent()) return null;
-      const found = findVillageConnection(world, site, endpoints[i], endpoints[j], reserved);
+      const start = endpoints[i], end = endpoints[j];
+      const found = findVillageConnection(world, site, start, end, reserved);
       if (!found?.forward.ok || !found.reverse.ok) continue;
-      links.push(found.route);
+      let { route } = found;
+      if (site.classification === 'village' &&
+          (!canStepFromPaving(route[1][1], start[1]) || !canStepFromPaving(route.at(-2)[1], end[1]))) {
+        // Cobble slightly lowers the lower step. Keep a native footpath if
+        // neither approach can be connected by another supported paving lane.
+        yield 'route';
+        if (!isCurrent()) return null;
+        const alternate = findVillageConnection(world, site, start, end, reserved, {
+          canUseStep: (from, to) =>
+            (from !== start || canStepFromPaving(to[1], start[1])) &&
+            (to[0] !== end[0] || to[2] !== end[2] || canStepFromPaving(from[1], end[1])),
+        });
+        if (alternate?.forward.ok && alternate.reverse.ok) route = alternate.route;
+      }
+      links.push(route);
       connected.add(i);
       connected.add(j);
       joined = true;

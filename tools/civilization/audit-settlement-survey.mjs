@@ -9,7 +9,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replaySurveyedVillage } from './village-plot-replay.mjs';
+import { replaySurveyedOasisAccess, replaySurveyedVillage } from './village-plot-replay.mjs';
 
 const [builder, completedFixture, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
@@ -18,23 +18,27 @@ const leased = flags.includes('--leased-write');
 const paved = flags.includes('--paved-road');
 const natural = flags.includes('--natural-layout');
 const batched = flags.includes('--batched-search');
+const oasisSource = flags.includes('--oasis-source');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
+  (!oasisSource || natural) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag ||
-    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search'].includes(flag)),
-  'Pass pinned Builder and the shared six-building stage. Optional flags are --native-stage=PATH, --leased-write, --paved-road, --natural-layout and --batched-search');
+    ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source'].includes(flag)),
+  'Pass pinned Builder and a six-building stage. Use --oasis-source with --natural-layout for the original desert source');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
+const sourceEvidence = oasisSource ? 'civ-v45-oasis-six-native.json' : 'v292-shared-second-residence-native.json';
 const [{ builderHead, inherited }, { record }, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(completedFixture), parse(new URL(
-    '../../docs/developer-checkpoints/evidence/2026-12-04/v292-shared-second-residence-native.json', import.meta.url)),
+    '../../docs/developer-checkpoints/evidence/2026-12-04/' + sourceEvidence, import.meta.url)),
   import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs')))]);
 assert.equal(createHash('sha256').update(record).digest('hex'), sourceProof.replay.stage.sha256);
 const scope = villagePlacementStageScope(record);
 const { stage } = openVillagePlacementStage(record, scope);
 const { seed, generator } = scope;
+const [regionX, regionZ] = scope.site.split(':').slice(-2).map(Number);
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 let unavailableId, siteReserved = false;
-const options = { getWorld: () => world, regionX: 4, regionZ: -2,
+const options = { getWorld: () => world, regionX, regionZ,
   isGeographicallyEligible: entry => entry.canonicalId !== unavailableId, isReserved: () => siteReserved };
 const gate = surveySettlement({ ...options, catalog: inherited });
 assert.equal(gate.state, 'insufficient-eligible-buildings');
@@ -120,8 +124,14 @@ if (stagePath) {
     id: building.id, anchor: result.plots[index].candidate.plan.entrances[0],
     from: building.exteriorWalk?.from ?? building.exterior[0].from,
   }));
+  if (oasisSource) {
+    const expectedWater = sourceProof.replay.water;
+    materialized.oasis = await replaySurveyedOasisAccess({ placement: packed, paved: pavedRecord }, result,
+      expectedWater.fishingSource.source.cell);
+    assert.equal(materialized.oasis.waterSha256, expectedWater.waterSha256);
+  }
   const bundle = { placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}),
-    ...(natural ? { layout: 'natural-districts' } : {}) };
+    ...(natural ? { layout: oasisSource ? 'natural-oasis' : 'natural-districts' } : {}) };
   await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');

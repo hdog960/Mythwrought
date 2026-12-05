@@ -38,7 +38,7 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK, chunkCoord, collides, meshChunk, raycast } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
-import { readNaturalOasisWater, surveyVillageOases } from './village-oasis-survey.mjs';
+import { findVillageOasisWalk, readNaturalOasisWater, surveyVillageOases } from './village-oasis-survey.mjs';
 
 const sha256 = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -404,6 +404,39 @@ export function replaySavedVillageFishingShore(extensionFixture, route, center) 
     assert.deepEqual(readNaturalOasisWater(world, oasis.water.map(({ at }) => at)), oasis.water);
     assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
     return { center, retainedWater: oasis.water.length, route, ...walk };
+  });
+}
+
+export async function replaySurveyedOasisAccess({ placement, paved }, { site, plots }, originalFishableCell) {
+  const { oasis, routes } = await inspectSavedVillageStage(placement, world => {
+    const { oases } = surveyVillageOases(world, site.center);
+    const oasis = oases.find(candidate => candidate.water.some(({ at }) =>
+      at.every((coordinate, axis) => coordinate === originalFishableCell[axis])));
+    assert.ok(oasis, 'The original natural oasis must remain intact');
+    const reservations = plots.map(({ candidate }) => hearthPlotReservation(candidate));
+    const reserved = (x, z) => reservations.some(check => check(x, z));
+    const [cx, , cz] = oasis.center;
+    const distance = ([x, , z]) => Math.abs(x - cx) + Math.abs(z - cz);
+    const starts = plots.map(({ candidate }) => candidate.approaches[0].at(-1));
+    starts.sort((a, b) => distance(a) - distance(b));
+    const routes = starts.map(start => findVillageOasisWalk(world, site, start, oasis, reserved)?.route).filter(Boolean);
+    return { oasis, routes };
+  });
+  const scope = villagePlacementStageScope(placement);
+  const cells = paved ? openVillagePlacementStage(paved, scope).stage.road : [];
+  const paving = new Set(cells.map(cell => cell.at.join(',')));
+  return inspectSavedVillageStage(paved ?? placement, world => {
+    for (const natural of routes) {
+      const route = natural.map(([x, feet, z]) => {
+        if (!paving.has([x, feet - 1, z].join(','))) return [x, feet, z];
+        return [x, pavedRoadPosition(world, x, feet, z).feet, z];
+      });
+      const points = route.map(([x, feet, z]) => ({ x, feet, z }));
+      if (!traverseRetainedDescent(world, points).ok || !traverseRetainedDescent(world, points.toReversed()).ok) continue;
+      return { center: oasis.center, waterSources: oasis.water.length, route,
+        ...replayOasisWalk(world, route, oasis, null, true) };
+    }
+    assert.fail('No native walk from the village to the original oasis');
   });
 }
 

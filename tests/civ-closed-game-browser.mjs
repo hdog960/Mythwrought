@@ -81,11 +81,13 @@ if (thirdStage) {
   }
 }
 const singlePlotEvidence = mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence;
-const surveyedVillagePath = process.argv.find(arg => arg.startsWith('--surveyed-temperate-village='))?.slice('--surveyed-temperate-village='.length);
+const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:temperate-)?village=/.test(arg));
+const surveyedVillagePath = surveyedVillageArg?.slice(surveyedVillageArg.indexOf('=') + 1);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
 let surveyedEvidenceName = 'v293-surveyed-village-native.json';
 if (surveyedVillage?.paved) surveyedEvidenceName = 'v294-surveyed-village-paving-native.json';
 if (surveyedVillage?.layout === 'natural-districts') surveyedEvidenceName = 'v294-natural-district-village-native.json';
+if (surveyedVillage?.layout === 'natural-oasis') surveyedEvidenceName = 'v294-natural-oasis-village-native.json';
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
   surveyedEvidenceName), 'utf8')) : null;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
@@ -2558,6 +2560,13 @@ try {
       assert.equal(await setup.evaluate(() => window.fixture.secondaryRecovered()), true);
       surveyedRoad = { receiptRevision: surveyedRoadReceipt.revision, pavingCells: stage.road.length, walk };
     }
+    let surveyedOasis;
+    const oasis = surveyedEvidence.materialized.oasis;
+    if (oasis) {
+      const { cell } = oasis.fishingSource.source;
+      assert.equal(await reopened.evaluate(at => window.__mythwroughtTest.block(...at), cell), 76);
+      surveyedOasis = { cell, shoreWalk: await walkRoadStep(reopened, { from: oasis.route.at(-2), to: oasis.route.at(-1) }) };
+    }
     const cold = await state();
     if (!surveyedRoadReceipt) assert.equal(cold.physicalRecovered, true);
     assert.equal(cold.privatePrimary, saved.privatePrimary);
@@ -2567,7 +2576,7 @@ try {
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
-      ...(surveyedRoad ? { road: surveyedRoad } : {}) }, null, 2));
+      ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}) }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(dunefluteResidencePath ? dunefluteEvidence.residence.approachFill : [])];
