@@ -92,7 +92,8 @@ const forgottenDepthsDefeat = process.argv.includes('--forgotten-depths-defeat')
 const forgottenDepthsRender = process.argv.includes('--forgotten-depths-render');
 const forgottenDepthsLiveCombat = process.argv.includes('--forgotten-depths-live-combat');
 const forgottenDepthsBoss = process.argv.includes('--forgotten-depths-boss');
-const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip');
+const forgottenDepthsWeapon = process.argv.includes('--forgotten-depths-weapon');
+const forgottenDepthsBossEquip = process.argv.includes('--forgotten-depths-boss-equip') || forgottenDepthsWeapon;
 const forgottenDepthsBossLoot = process.argv.includes('--forgotten-depths-boss-loot') || forgottenDepthsBossEquip;
 const forgottenDepthsFlood = process.argv.includes('--forgotten-depths-flood') || forgottenDepthsPlatform;
 const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-discovery') || forgottenPassages ||
@@ -1053,7 +1054,7 @@ try {
         assert.deepEqual(await saved(basinSeed), original);
         const inventory = page.getByRole('region', { name: 'Dungeon inventory' });
         assert.equal(await inventory.locator('.dungeon-inventory-item').textContent(), '1 × Stoneback Seax');
-        let equippedBytes = committed, equippedRevision = revision, equipment;
+        let equippedBytes = committed, equippedRevision = revision, equipment, weapon;
         if (forgottenDepthsBossEquip) {
           startPhase('equip the original Stoneback Seax through its main-hand control');
           await inventory.getByRole('button', { name: 'Equip Stoneback Seax', exact: true }).tap();
@@ -1071,6 +1072,42 @@ try {
           const state = JSON.parse(equipped.state);
           assert.equal(state.equipment, equipment.itemId);
           assert.deepEqual(state.inventory, progress.inventory);
+          if (forgottenDepthsWeapon) {
+            startPhase('use the equipped Stoneback Seax against the living first-floor Spectral Archer');
+            await page.locator('#closeHelp').click();
+            await page.evaluate(() => window.__mythwroughtTest.teleportCave(475,-121,124));
+            poses.push(await walkTo([475,-121,94]));
+            equippedRevision++;
+            await waitForRevision(equippedRevision);
+            const actor = await page.waitForFunction(() => {
+              const contact = window.__mythwroughtTest.forgottenDepthsLiveEncounter();
+              return contact?.visible && contact.actor?.health === 24 ? contact : null;
+            }, undefined, { timeout: 35000 }).then(handle => handle.jsonValue());
+            poses.push(await walkTo([472,-121,93]));
+            const swing = async () => {
+              await page.evaluate(() => {
+                const game = window.__mythwroughtTest;
+                const { position, height } = game.forgottenDepthsLiveEncounter().actor;
+                game.aimAtStagedPoint(position[0], position[1] + height * .58, position[2]);
+              });
+              await page.locator('#dig').tap();
+            };
+            await swing();
+            await page.getByText('Stoneback Seax hit Spectral Archer · 10 health', { exact: true }).waitFor({ timeout: 25000 });
+            // Let the original weapon's recovery elapse in game frames before queuing another swing.
+            const frame = await page.locator('#scene').evaluate(scene => Number(scene.dataset.renderedFrames));
+            await page.waitForFunction(frame => Number(document.querySelector('#scene').dataset.renderedFrames) > frame + 35,
+              frame, { timeout: 25000 });
+            await swing();
+            equippedRevision++;
+            await waitForRevision(equippedRevision);
+            equippedBytes = await readBytes();
+            const terminal = JSON.parse(JSON.parse(equippedBytes).receipts.at(-1).outcome);
+            assert.equal(terminal.kind, 'dungeon-defeat');
+            assert.deepEqual(terminal.receipt.actorIds, [actor.id]);
+            assert.equal(JSON.parse(JSON.parse(equippedBytes).state).equipment, equipment.itemId);
+            weapon = { actor: actor.id, healthBefore: 24, healthAfterFirst: 10, terminal };
+          }
         }
         startPhase('recover the boss award offline and deny another claim');
         await reload(basinSeed, activeGenerator);
@@ -1097,7 +1134,7 @@ try {
         console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
           generator: activeGenerator, offlineAssets: assets.length, source, preparedExpedition, poses, defeat, claim,
           stock: progress.inventory.stock, exactColdRecovery: true, duplicateDenied: true, glError, unchangedWorld: true,
-          ...(equipment ? { equipment, equippedCold: true, unequipped: true } : {}) }, null, 2));
+          ...(equipment ? { equipment, equippedCold: true, unequipped: true } : {}), ...(weapon ? { weapon } : {}) }, null, 2));
       } else if (forgottenDepthsBoss) {
         startPhase('enter the original fifth-floor Bone Architect arena after all four native hatches');
         const entry = [512,-169,184], fightingCell = [506,-169,185];

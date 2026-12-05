@@ -16,6 +16,7 @@ import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionForY} from '../depth.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
+import {createStonebackSeaxAction} from '../age-of-integration/stoneback-seax-action.mjs';
 import {bossArena} from '../forgotten-depths/bosses.mjs';
 import {createBoneArchitectBattle} from '../forgotten-depths/bone-architect.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
@@ -67,7 +68,7 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null,persistEncounterActors=true
+  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{}
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -79,6 +80,7 @@ export function createLiveMobSession({
     throw TypeError('Invalid canonical health lease');
   if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
     throw TypeError('Missing dungeon world for creature encounter authority');
+  const weapon=encounterAuthority&&typeof readEquipment==='function'?createStonebackSeaxAction(readEquipment):null;
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
@@ -319,6 +321,7 @@ export function createLiveMobSession({
     const dt=Math.min(seconds,.1);
     for(const citizen of citizens.values())prepareCitizen(citizen);
     if(!canAct()){
+      weapon?.cancel();
       if(citizenActors.size){
         engine.advance(dt,citizenCommand,[...citizenActors.keys()]);
         engine.drainEvents();
@@ -327,6 +330,8 @@ export function createLiveMobSession({
     }
     elapsed+=dt;
     encounterAuthority?.reconcile?.();
+    if(weapon&&player.alive)weapon.advance(dt,player.position,applyWeaponImpact);
+    else weapon?.cancel();
     if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     companions.advance(dt);animals.advance(dt);
@@ -397,10 +402,21 @@ export function createLiveMobSession({
     if(!canAct())return null;
     const best=aimedMob(eye,forward);
     if(!best)return null;
+    if(best.encounter===true&&weapon?.equipped()){
+      weapon.begin(best.id,eye,forward,player.position);
+      return {name:best.species.displayName,weapon:weapon.item.name,pending:true};
+    }
     const amount=best.species.classification==='hostile'?8:4;
     if(!engine.damage(best.id,amount))return null;
     return {name:best.species.displayName,health:engine.get(best.id)?.health??0,
       downed:engine.get(best.id)?.state==='downed'};
+  }
+  function applyWeaponImpact(id,eye,forward,amount,name){
+    const best=aimedMob(eye,forward);
+    if(best?.id!==id||best.encounter!==true||!engine.damage(id,amount))return;
+    const actor=engine.get(id);
+    save();
+    onWeaponImpact({weapon:name,name:best.species.displayName,health:actor?.health??0,downed:actor?.state==='downed'});
   }
   function interact(){
     if(!canAct()||!player.alive)return 'Creature interaction unavailable in protected mode';
@@ -589,6 +605,7 @@ export function createLiveMobSession({
   function dispose(){
     if(disposed)return;
     disposed=true; // Revoke old-world authority before engine removal events.
+    weapon?.cancel();
     if(ownsCanonicalHealth)canonicalHealth?.retire();
     combat.clearProjectiles();
     engine.dispose();
@@ -603,6 +620,7 @@ export function createLiveMobSession({
       reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
       dungeonBossPicture:()=>bossBattle?.picture()??null,
       dungeonBossStatus:()=>bossBattle?.status()??null,
+      cancelWeaponAction:()=>weapon?.cancel(),
     }:{}),
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),

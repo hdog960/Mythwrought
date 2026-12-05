@@ -623,7 +623,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
       sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
-      ...(dungeonEncounter?{encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false}:{}),
+      ...(dungeonEncounter?{
+        encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false,
+        readEquipment:()=>dungeonDiscovery?.read().equipment??null,
+        onWeaponImpact:hit=>message(hit.weapon+' hit '+hit.name+' · '+(hit.downed?'downed':Math.ceil(hit.health)+' health')),
+      }:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
       resident:(cx,cz,section)=>chunks.has(depthMeshKey(cx,cz,section)),
@@ -2856,6 +2860,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(target){void commitStarterHit(target,origin,direction);return;}
       }
       const hit=mobSession?.attack(origin,direction);
+      if(hit?.pending){message('Swinging '+hit.weapon);return;}
       if(hit){mobSession.save();message('Hit '+hit.name+' · '+
         (hit.downed?'downed':Math.ceil(hit.health)+' health'));return;}
     }
@@ -3895,6 +3900,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       .some(t=>t.identifier===precisionTouchId))releasePrecision();
   },true);
   function cancelAllPointers(){
+    mobSession?.cancelWeaponAction?.();
     for(const stop of [...heldPointers.values()])stop();
     lookStick.x=lookStick.y=0;
     precisionPointer=null;precisionTouchId=null;precisionHeld=false;
