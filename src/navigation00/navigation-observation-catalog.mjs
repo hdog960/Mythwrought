@@ -4,7 +4,8 @@ const OBSERVATION_BYTE_LIMIT=2500000;
 const keyOf=(x,z)=>x+','+z;
 const coord=n=>Number.isSafeInteger(n)&&Math.abs(n)<=10000000;
 const tile=t=>Array.isArray(t)&&t.length===4&&coord(t[0])&&coord(t[1])&&/^#[0-9a-f]{6}$/i.test(t[2])&&Number.isInteger(t[3])&&t[3]>=-210&&t[3]<=257;
-const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock'});
+const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock',
+ 'underworld-lowest':'Lowest Underworld Landing'});
 const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
 const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&
  (Object.hasOwn(landmarkTitles,p.kind)||p.kind==='institution'&&institutionLabel(p.label))&&

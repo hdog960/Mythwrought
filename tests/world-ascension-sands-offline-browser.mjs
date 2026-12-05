@@ -74,7 +74,8 @@ const alphaPreviewJournal = process.argv.includes('--alpha-preview-journal');
 const alphaPreviewRepeat = process.argv.includes('--alpha-preview-passages-repeat');
 const alphaPreviewCompletion = process.argv.includes('--alpha-preview-passages-complete') || alphaPreviewRepeat;
 const alphaPreviewCanonicalTrap = process.argv.includes('--alpha-preview-canonical-trap');
-const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap;
+const alphaPreviewLanding = process.argv.includes('--alpha-preview-underworld-landing');
+const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap || alphaPreviewLanding;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
 const caveSurveyorUnlock = process.argv.includes('--cave-surveyor-unlock');
 const caveSurveyorRepeat = process.argv.includes('--cave-surveyor-repeat');
@@ -126,7 +127,7 @@ const forgottenDepthsDiscovery = process.argv.includes('--forgotten-depths-disco
   forgottenDepthsRender || forgottenDepthsLiveCombat || forgottenDepthsKeeper || forgottenDepthsKeeperHall || forgottenDepthsWorkshop || forgottenDepthsHover ||
   forgottenDepthsBoss || forgottenDepthsBossLoot || forgottenDepthsSecondEntrance || forgottenDepthsConclaveSecret || forgottenDepthsSharedJournal || alphaPreviewCanonicalTrap;
 const forgottenDepthsEntrance = process.argv.includes('--forgotten-depths-entrance') || forgottenDepthsDiscovery;
-const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance;
+const lowestStair = process.argv.includes('--lowest-stair') || firstDescentQuest || forgottenDepthsEntrance || alphaPreviewLanding;
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
@@ -301,6 +302,9 @@ const deepEvidence = lowestStair ? 'underworld-mounted-lowest-stair-native.json'
 const deepWitness = deepRoute ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/' + deepEvidence, import.meta.url), 'utf8'))
   .results.find(row => row.seed === (forgottenDepthsSecondWorld ? -743 : 180)).mining : null;
+const lowestLandingWitness = alphaPreviewLanding ? JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-04/v43-lowest-landing-native.json', import.meta.url), 'utf8'))
+  .observed.find(row => row.seed === 180) : null;
 const nearbyUnderworld = process.argv.includes('--nearby-underworld');
 const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster;
 const wildsMonument = wildsObservatory || wildsStarfall;
@@ -6740,6 +6744,46 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       seed: basinSeed, generator: activeGenerator, removed: observations, tombstones: removed.toSorted(),
       historicalGenerator: historical[0][1], exactTerrainBytesPreserved: true, offlineReopened: true }, null, 2));
+  } else if (alphaPreviewLanding) {
+    startPhase('walk onto the original lowest landing in the offline signed v43 world');
+    const original = await saved(basinSeed);
+    const markerId = 'underworld-lowest';
+    const label = 'Lowest Underworld Landing';
+    const key = V8_STORAGE_PREFIX + 'mythwrought-navigation00-observations-v1-' + basinSeed;
+    const readMarker = ({ key, markerId }) => {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw).marks.find(mark => mark.id === markerId) ?? null : null;
+    };
+    const input = { key, markerId };
+    assert.equal(await page.evaluate(readMarker, input), null);
+    const { approach, landing } = lowestLandingWitness;
+    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), approach);
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    assert.equal(await page.evaluate(readMarker, input), null);
+    const [x, y, z] = landing;
+    const arrived = await walkTo(landing);
+    const observed = await page.waitForFunction(readMarker, input, { timeout: 15000 }).then(handle => handle.jsonValue());
+    assert.deepEqual(observed, { id: markerId, kind: markerId, x: x + .5, y, z: z + .5 });
+    async function showLanding() {
+      await page.locator('#miniMapButton').tap();
+      const list = page.locator('#navLandmarkList');
+      await list.selectOption(markerId);
+      await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), label);
+      await page.locator('#closeExploration').tap();
+    }
+    await showLanding();
+    await saveWithMenu();
+    assert.deepEqual(await saved(basinSeed), original);
+    startPhase('reopen the exact lowest landing marker and original terrain offline');
+    await reload(basinSeed, activeGenerator);
+    assert.deepEqual(await page.evaluate(readMarker, input), observed);
+    await showLanding();
+    assert.deepEqual(await saved(basinSeed), original);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed: basinSeed,
+      generator: activeGenerator, offlineAssets: assets.length, approach, arrived,
+      marker: observed, observedOnNativeLanding: true, stockMapSelection: true, unchangedWorld: true,
+      exactColdRecovery: true }, null, 2));
   } else if (landmark) {
     startPhase('offline ' + landmark.name + ' Mine and cold replay');
     const originalProfile = (await saved(basinSeed))[1];

@@ -3435,6 +3435,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       exploration.tick(now);
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
+        if(!g2CreativeEnabled)exploration.observeUnderworldLanding();
         caveDiscovery=updateCaveDiscovery(caveDiscovery,naturalCaveCorridor(world,player),now);
         if(caveDiscovery.entered){exploration.observeCavePassage();message('Natural cave passage discovered · explore carefully');}
       }

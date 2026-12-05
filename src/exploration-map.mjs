@@ -1,7 +1,7 @@
 // MYTHWROUGHT Gate A — isolated, seed-specific discovery map.
 // A map cell is revealed ONLY by visiting its vicinity; never prefill from a seed.
 // Discovery is stored outside the canonical schema-1 voxel save and never rewrites it.
-import {terrainHeight,BLOCK} from './voxel.mjs';
+import {terrainHeight,BLOCK,worldKey} from './voxel.mjs';
 import {profiledDiscoveredCellInk} from './manual-biomes/exploration-ink.mjs';
 import {createNavigationAdapter} from './navigation00/navigation-adapter.mjs';
 import {createNavigationGestures} from './navigation00/navigation-gestures.mjs';
@@ -459,6 +459,22 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const x=Math.floor(p.x/4),z=Math.floor(p.z/4);
       const id='cave-'+x+'-'+z;
       return catalog.observeLandmark({id,x:p.x,y:p.y,z:p.z,kind:'cave'},{witnessed:true});
+    },
+    observeUnderworldLanding(){
+      const world=getWorld(),base=world.base??world,landing=base.lowestUnderworldLanding,player=getPlayer();
+      if(!landing||!player.onGround)return false;
+      const [x,y,z]=landing;
+      if(Math.floor(player.x)!==x||Math.floor(player.z)!==z||Math.abs(player.feet-y)>.035)return false;
+      if(!residentAt(x,y,z)||!residentAt(x,y-1,z)||base.edits.has(worldKey(x,y-1,z))||
+         base.edits.has(worldKey(x,y,z))||world.get(x,y,z)!==BLOCK.AIR||
+         world.get(x,y-1,z)!==base.naturalAndLandmarkBlock(x,y-1,z))return false;
+      syncSeed();
+      const id='underworld-lowest';
+      if(catalog.visible().some(marker=>marker.id===id))return true;
+      if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE)))return false;
+      if(!catalog.observeLandmark({id,kind:id,x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+      needsPaint=true;
+      return flushAll();
     },
     flush:flushAll,
     close

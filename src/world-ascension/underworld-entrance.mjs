@@ -120,7 +120,7 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeD
     const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
     const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, best.candidate, source, conflicts) : null;
     const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts) : null;
-    entrance = indexedEntrance(lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts, best.candidate.openings);
+    entrance = indexedEntrance(lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts, best.candidate.openings, lowest?.route[0]);
     break;
   }
   middleEntries.set(key, entrance);
@@ -128,7 +128,7 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeD
   return entrance;
 }
 
-function indexedEntrance(cuts, openings) {
+function indexedEntrance(cuts, openings, landing) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   const surfaceColumns = new Set();
   for (const key of cuts) {
@@ -140,6 +140,7 @@ function indexedEntrance(cuts, openings) {
     }
   }
   return Object.freeze({
+    lowestLanding: landing ? Object.freeze([landing.x, landing.feet, landing.z]) : null,
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),
     // A five-owner window can span four chunk steps. The one-cell face
