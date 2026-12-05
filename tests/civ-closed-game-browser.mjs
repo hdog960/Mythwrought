@@ -302,6 +302,9 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
+const surveyedTouch = process.argv.includes('--surveyed-touch');
+assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
+  'The touch movement fixture requires a typed surveyed city.');
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
 assert.ok(!saffroncupPublican || surveyedNaturalDesertCity && placementIdentities,
   'The Saffroncup publican requires a typed desert city placement.');
@@ -2121,6 +2124,30 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
+  async function holdSurveyedForward(page) {
+    if (!surveyedTouch) {
+      await page.keyboard.down('w');
+      return () => page.keyboard.up('w');
+    }
+    await page.bringToFront();
+    const pad = await page.locator('#movePad').boundingBox();
+    assert.ok(pad, 'The stock movement pad must be visible');
+    const connection = await context.newCDPSession(page);
+    const finger = { id: 1, x: pad.x + pad.width / 2, y: pad.y + pad.height / 2 };
+    const release = async () => {
+      try { await connection.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+      finally { await connection.detach(); }
+    };
+    try {
+      await connection.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger] });
+      await connection.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...finger, y: finger.y - 37 }] });
+      return release;
+    } catch (error) {
+      await release().catch(() => {});
+      throw error;
+    }
+  }
+
   function entranceWitness({ at, facing }, [x, feet, z]) {
     const cross = facing === 'east' || facing === 'west' ? 2 : 0;
     return { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] };
@@ -2141,7 +2168,7 @@ try {
       game.aimAtStagedPoint(...aim);
     }, { at, cross, lane, approach, axis, direction });
     await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await page.keyboard.down('w');
+    const releaseForward = await holdSurveyedForward(page);
     try {
       await page.waitForFunction(({ at, axis, direction, arrival, arrivalPlane }) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
@@ -2154,7 +2181,7 @@ try {
     } catch (error) {
       const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
       throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
-    } finally { await page.keyboard.up('w'); }
+    } finally { await releaseForward(); }
   }
 
   async function verifyHillwoodDoor(page, lower) {
@@ -2553,13 +2580,13 @@ try {
       window.__mythwroughtTest.aimAt(...next);
     }, { start, next });
     await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await page.keyboard.down('w');
+    const releaseForward = await holdSurveyedForward(page);
     try {
       await page.waitForFunction(([x, , z]) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z;
       }, next, { timeout });
-    } finally { await page.keyboard.up('w'); }
+    } finally { await releaseForward(); }
     return { from: start, to: next };
   }
 
@@ -3764,6 +3791,7 @@ try {
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       placements: signedSnowPlots.length + Number(Boolean(schoolhouse)),
       pavingCells: stage.road.length + allSignedSnowStreets.reduce((total, branch) => total + branch.count, 0),
+      ...(surveyedTouch && (entrances.length || step) ? { stockInput: 'touch' } : {}),
       ...(step ? { streetStep: step } : {}),
       ...(surveyedNaturalTemperateCity ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered } :
         surveyedSnowInstitutions ? { stockEntrances: entrances.map(({ canonicalId }) => canonicalId), discoveredInstitutions: discovered,
