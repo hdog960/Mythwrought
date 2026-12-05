@@ -105,12 +105,17 @@ assert.ok(!surveyedTownIdentity || placementIdentities && surveyedVillage?.layou
   'Town identity discovery requires a fresh typed paved town without prior market observations');
 const generatedRecovery = process.argv.includes('--generated-cohort-recovery');
 assert.ok(!generatedRecovery || placementIdentities, 'Generated recovery requires the exact surveyed cohort and typed receipt');
-const surveyedSunshale = process.argv.includes('--surveyed-sunshale');
-assert.ok(!surveyedSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
+const surveyedTownLife = process.argv.includes('--surveyed-town-life');
+assert.ok(!surveyedTownLife || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
+  'The combined town workdays require the typed paved town');
+const oasisSunshale = process.argv.includes('--surveyed-sunshale');
+assert.ok(!oasisSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The surveyed Sunshale shift requires the typed desert village receipt');
-const surveyedRedwash = process.argv.includes('--surveyed-redwash');
-assert.ok(!surveyedRedwash || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
+const oasisRedwash = process.argv.includes('--surveyed-redwash');
+assert.ok(!oasisRedwash || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The surveyed Redwash counter requires the typed desert village receipt');
+const surveyedSunshale = surveyedTownLife || oasisSunshale;
+const surveyedRedwash = surveyedTownLife || oasisRedwash;
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -2733,7 +2738,9 @@ try {
     const reopened = await openApp();
     await expectHost(reopened, 'active');
     let entrances = surveyedEvidence.materialized.entrances;
-    if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
+    if (surveyedTownLife) entrances = entrances.filter(({ id }) =>
+      ['r2:temple:desert:small:03', 'r2:butcher:desert:small:01'].includes(id));
+    else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
     else if (surveyedRedwash || surveyedTownIdentity) entrances = [];
     else if (placementIdentities) entrances = entrances.slice(0, 1);
@@ -2799,7 +2806,7 @@ try {
         const { readSunshaleWorkday } = await import('../src/civilization/sunshale-citizen.mjs');
         const workday = readSunshaleWorkday(primaryReceipt);
         assert.ok(workday);
-        const result = await verifySunshaleWorkday(reopened, { ...workday, placementRevision: primaryReceipt.revision });
+        const result = await verifySunshaleWorkday(currentPage, { ...workday, placementRevision: primaryReceipt.revision });
         currentPage = result.reopened;
         sunshale = result.workday;
       }
@@ -2810,13 +2817,21 @@ try {
         const { service, point } = workday.placement;
         const { sourceVersion } = recordedPlacements.find(plot => plot.canonicalId === service);
         const building = surveyedEvidence.materialized.buildings.find(({ id }) => id === service);
-        const [x, feet, z] = building.exterior.at(-1).from;
+        const [x, feet, z] = surveyedTownLife
+          ? [point[0] + 1, point[1], point[2] + .5]
+          : building.exterior.at(-1).from;
         const access = await walkToCounter(currentPage, { service, counterApproach: [Math.floor(x), feet, Math.floor(z)],
           counterLane: z }, point, sourceVersion);
         const staff = await verifyRedwashStaff(currentPage, point, { id: workday.id, revision: primaryReceipt.revision });
         const result = await verifyRedwashMap(currentPage, point, redwashTouchTools(access));
         currentPage = result.reopened;
         redwash = { access, staff: staff.counter, commerce: result.commerce };
+      }
+      if (surveyedTownLife) {
+        const { marker } = sunshale.landmark;
+        assert.deepEqual(await readCivicLandmark(currentPage, marker.id), [marker]);
+        await showCivicLandmark(currentPage, marker.id, marker.label);
+        assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       }
       await currentPage.close();
       if (!destruction) assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)),
@@ -2829,6 +2844,7 @@ try {
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
       ...(destruction ? { destruction } : {}), ...(cinnabar ? { cinnabar } : {}),
       ...(townIdentity ? { townIdentity } : {}),
+      ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,

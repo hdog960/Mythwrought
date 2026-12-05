@@ -20,8 +20,11 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 let reference = sunshaleAttendantReference, outcome, blueprint, plan;
 if (surveyed) {
   const evidenceDir = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
-  const [evidence, native] = await Promise.all(['v295-cohort-placement-identities-browser.json',
-    'v294-natural-oasis-village-native.json'].map(async file => JSON.parse(await readFile(new URL(file, evidenceDir), 'utf8'))));
+  assert.ok(fixture.layout === 'natural-oasis' || fixture.layout === 'natural-town-paved');
+  const files = fixture.layout === 'natural-town-paved'
+    ? ['v299-paved-desert-town-browser.json', 'v299-paved-desert-town-native.json']
+    : ['v295-cohort-placement-identities-browser.json', 'v294-natural-oasis-village-native.json'];
+  const [evidence, native] = await Promise.all(files.map(async file => JSON.parse(await readFile(new URL(file, evidenceDir), 'utf8'))));
   assert.equal(hash(fixture.placement), evidence.placementSha256);
   assert.equal(hash(fixture.paved), native.materialized.paved.stageSha256);
   reference = villagePlacementReceiptReference(villagePlacementStageScope(fixture.placement), evidence.placementSha256);
