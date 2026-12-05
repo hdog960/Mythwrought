@@ -1,10 +1,16 @@
-import { groundCell } from '../block-packs/pack-2/ground.mjs';
+import { groundCell, groundShape } from '../block-packs/pack-2/ground.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
 export const VILLAGE_ROAD_PAVING_ID = 71;
+const highestCobble = Math.max(...groundShape(VILLAGE_ROAD_PAVING_ID).boxes.map(box => box[4]));
+
+export function canStepFromPaving(pavedFeet, approachFeet) {
+  return approachFeet - (pavedFeet - 1 + highestCobble) <= STEP_HEIGHT;
+}
 
 /** Plan a paved connection between the existing, separately protected approaches. */
 export function prepareVillageRoad(world, { site, route, reserved }) {
@@ -29,6 +35,9 @@ function prepareSettlementRoad(world, site, route, reserved, classification) {
   if (new Set(path.map(([x, , z]) => x + ',' + z)).size !== path.length ||
       path.slice(1).some(([x, feet, z], i) => Math.abs(x - path[i][0]) + Math.abs(z - path[i][2]) !== 1 ||
         Math.abs(feet - path[i][1]) > 1)) return null;
+  // A natural one-block step can become too high when the lower block is paved.
+  if (!canStepFromPaving(path[1][1], path[0][1]) ||
+      !canStepFromPaving(path.at(-2)[1], path.at(-1)[1])) return null;
 
   const revision = createMobSourceRevision(world), expectedRevision = revision();
   const sameRevision = () => revision() === expectedRevision;
