@@ -507,9 +507,11 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
   },
 });
 assert.deepEqual(world.save(), before);
+const unplacedHomes = [...housingById].filter(([id, beds]) => beds > 0 && !selected.some(plot => plot.id === id))
+  .map(([id, beds]) => ({ id, beds, sourceVersion: entries.get(id).sourceVersion }));
 const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defaultCitySearch } : {}),
   ...(adaptiveCitySearch ? { adaptiveCitySearch: { fallbackAfter: fallbackAfter ?? null } } : {}),
-  ...(housingTarget ? { housing: { target: housingTarget, offeredBeds, selectedBeds } } : {}),
+  ...(housingTarget ? { housing: { target: housingTarget, offeredBeds, selectedBeds, unplacedHomes } } : {}),
   ...(sheet ? { originalCatalogRehearsal: { technicalSheetSha256: sha(sheetBytes), missingApprovalRefused: true } } : {}),
   ...(censusReady ? { census: { minX, minZ, size, columns: size ** 2, usable: usable.at(-1) } } : {}),
   ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
@@ -518,7 +520,8 @@ const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defau
   selected, refused, sourceRefusals, productionAdmitted: false };
 if (!survey.ok || surveyOnly || selectedBeds < housingTarget) {
   console.log(JSON.stringify({ ...evidence, state: !survey.ok ? survey.state : surveyOnly ? 'reserved-default-seed' : 'insufficient-housing',
-    minimum: survey.minimum, ...(surveyOnly ? { surveyOnly } : {}) }, null, 2));
+    minimum: survey.minimum, ...(survey.ok ? { surveyedTwoWayLinks: survey.links.length } : {}),
+    ...(surveyOnly ? { surveyOnly } : {}) }, null, 2));
   process.exitCode = 1;
 } else {
   let placement, paved;
