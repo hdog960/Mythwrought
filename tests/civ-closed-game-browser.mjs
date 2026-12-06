@@ -5271,6 +5271,14 @@ try {
           assert.deepEqual(JSON.parse(final.lootReceipt.outcome).awards, award.awards);
           assert.equal(final.lootReceipt.revision, 25);
           assert.equal(final.receipts.filter(source => source === 'mob:starter-lethal-hit').length, 2);
+          const cohortDamage = await readDamage();
+          assert.deepEqual(cohortDamage.slice(0, confirmedDamage.length), confirmedDamage);
+          const secondDamage = cohortDamage.slice(confirmedDamage.length);
+          assert.deepEqual(secondDamage.map(entry => entry.healthRevision), [16, 19, 22, 25]);
+          assert.deepEqual(secondDamage.map(entry => entry.appliedDamage), [8, 8, 8, 8]);
+          assert.ok(secondDamage.every(entry => entry.targetId === second.id));
+          assert.deepEqual(secondDamage.map(entry => entry.permanentDefeat), [false, false, false, true]);
+          confirmedDamage = cohortDamage;
           const afterFirst = await combatState();
           assert.deepEqual(afterFirst.lootReceipt, hit.lootReceipt);
           inventoryLabels = Object.entries(stock).map(([id, quantity]) =>
@@ -5378,6 +5386,8 @@ try {
       const prior = await readFunds(active);
       assert.equal(prior.revision, 0);
       assert.equal((await fund(active, { ...sourceRequest, evidence: 'different handcraft witness' })).reason,
+        'unverified-production-receipt');
+      assert.equal((await fund(active, { ...sourceRequest, expectedRevision: sourceRequest.expectedRevision - 1 })).reason,
         'unverified-production-receipt');
       assert.deepEqual(await readFunds(active), prior);
       const awarded = await fund(active, sourceRequest);

@@ -1,6 +1,7 @@
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
-import { privateCivilizationActor as actorId, privateHandcraftRecipe } from '../age-of-integration/private-inventory-ports.mjs';
-import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
+import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
+import { readPrivateCraftFundingReceipt, readPrivateCreatureRoster,
+  validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { PACK3_OVERLAY_STORAGE_PREFIX } from '../builder-assets/pack3-live.mjs';
 import { isWorldAscensionGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
@@ -468,26 +469,12 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       const connectProductionFunding = connectStarter ? async terms => {
         const { openPrivateMerchantTransactions } = await import('../age-of-integration/private-merchant-transactions.mjs');
-        return openPrivateMerchantTransactions({ indexedDB: databaseFactory, scope: {
-          ...scope, generation: 'civ-host-fixture-production-funding',
-        }, terms, readCounter: () => null, verifyLease: saves.isCurrent,
-        async readProductionReceipt(request, recipeId) {
-          const recipe = privateHandcraftRecipe(recipeId);
-          if (!recipe || request?.actorId !== actorId || request.source !== recipe.id || !saves.isCurrent()) return null;
-          if (!(await readRoster()).ok || !saves.isCurrent()) return null;
-          const owner = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
-            readContext: () => ({ ...scope, actorId, mode: 'survival', active: saves.isCurrent(), writable: true }),
-            canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState, plan: () => null,
-          });
-          try {
-            const { ok, replayed, receipt } = await owner.recover(request);
-            if (!ok || !replayed || receipt.claim !== 'craft:' + request.attemptId) return null;
-            const outcome = JSON.parse(receipt.outcome);
-            return outcome.kind === 'private-handcraft' && outcome.recipeId === recipe.id &&
-              JSON.stringify(outcome.ingredients) === JSON.stringify(recipe.ingredients) &&
-              JSON.stringify(outcome.outputs) === JSON.stringify(recipe.outputs) ? receipt : null;
-          } finally { owner.close(); }
-        } });
+        return openPrivateMerchantTransactions({
+          indexedDB: databaseFactory, scope: { ...scope, generation: 'civ-host-fixture-production-funding' },
+          terms, readCounter: () => null, verifyLease: saves.isCurrent,
+          readProductionReceipt: (request, recipeId) => readPrivateCraftFundingReceipt({ indexedDB: databaseFactory,
+            scope, seed: slot, isCurrent: saves.isCurrent, request, recipeId }),
+        });
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       const readInstitutionVisit = observedInstitutions.length ? (getWorld, readPlayer) => {

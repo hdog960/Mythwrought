@@ -134,7 +134,7 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
     verifyStarterInRoster(birth, payload));
 }
 
-export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent }) {
+export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent, productionRequest }) {
   if (!isCurrent()) return fail('write-authority');
   const owner = await openGameplayTransactions({ indexedDB, scope,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
@@ -164,13 +164,31 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           rosterReceiptMatches(receipts, adoption, births, { original: outcome.checksum, checksum: source.checksum,
             settlement, seed, generator: scope.profileId, inventory, fishingCatch, payload })) {
         const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
-        if (combatOutcomes) return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes, ...placementState };
+        if (combatOutcomes) {
+          const productionReceipt = productionRequest && receipts[productionRequest.expectedRevision];
+          const matchedProduction = productionReceipt && productionReceipt.revision > adoption.revision &&
+            productionReceipt.claim === 'craft:' + productionRequest.attemptId &&
+            Object.keys(productionRequest).length === Object.keys(productionReceipt.request).length &&
+            Object.entries(productionReceipt.request).every(([key, value]) => productionRequest[key] === value);
+          return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes, ...placementState,
+            ...(matchedProduction ? { productionReceipt } : {}) };
+        }
       }
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
   } finally {
     owner.close();
   }
+}
+
+export async function readPrivateCraftFundingReceipt({ indexedDB, scope, seed, isCurrent, request, recipeId }) {
+  const recipe = privateHandcraftRecipe(recipeId);
+  if (!recipe || request?.actorId !== actorId || request.source !== recipe.id ||
+      !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0 ||
+      scope?.worldId !== 'world:' + seed) return null;
+  const exactRequest = Object.freeze({ ...request });
+  const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent, productionRequest: exactRequest });
+  return canonical.ok && isCurrent() ? canonical.productionReceipt ?? null : null;
 }
 
 // The caller already holds the private host lease and owns the only legacy

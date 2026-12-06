@@ -1,0 +1,383 @@
+{
+  "release": "20261205-funding-source-rc1",
+  "generator": "mythwrought-world-ascension-v40",
+  "placementSha256": "177912b17e5183e1b2ad56f92aa735da67a847ff0cbd4fee3623a5f737c8edc2",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "recordSha256": "177912b17e5183e1b2ad56f92aa735da67a847ff0cbd4fee3623a5f737c8edc2",
+  "revision": 2,
+  "actor": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "position": [
+      103.5,
+      -61,
+      98.5
+    ],
+    "state": "idle"
+  },
+  "nativeDrawOnColdReopen": false,
+  "canonicalReadOnly": true,
+  "legacyAndOrdinarySidecarsUnchanged": true,
+  "starterBirth": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "origin": [
+      103.5,
+      -61,
+      98.5
+    ],
+    "homeChunk": "6,6,-4",
+    "observer": [
+      96.5,
+      -65,
+      104.5
+    ],
+    "worldRevision": 0
+  },
+  "manualSpawnRefused": true,
+  "staleSourceRevoked": true,
+  "nativeMineCommitted": true,
+  "coldHealth": null,
+  "combat": {
+    "revision": 27,
+    "settlement": "civ:surface-v1:180:-4:-3",
+    "attackPending": null,
+    "inventory": {
+      "revision": 3,
+      "stock": {
+        "artifice:material:dry-twig": 1,
+        "artifice:material:splitwood-slat": 1
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100,
+        "artifice:material:splitwood-slat": 64
+      }
+    },
+    "health": null,
+    "receipts": [
+      "civ:placement",
+      "mob:adopt-legacy-roster",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "artifice:recipe:splitwood-slat"
+    ],
+    "lootReceipt": {
+      "revision": 13,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "mob:starter-lethal-hit",
+        "sourceRevision": "civ-native-1",
+        "attemptId": "d584f3e9-2b4e-4841-b8a8-e1ef4dcae1a7",
+        "expectedRevision": 12,
+        "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v40\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"d584f3e9-2b4e-4841-b8a8-e1ef4dcae1a7\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"f4c65a02\",\"hitId\":\"d584f3e9-2b4e-4841-b8a8-e1ef4dcae1a7\",\"eye\":[104.5,-59.44900375,98.5],\"forward\":[-0.6893121397389309,-0.7244644739450904,4.220819527723474e-17],\"worldRevision\":1}"
+      },
+      "claim": "loot:mob-50-1",
+      "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-1\",\"speciesId\":\"goblin\",\"sourceRevision\":\"civ-native-1\",\"tableId\":\"artifice:loot:goblin-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"inventoryRevision\":1,\"actorId\":\"civ-builder\",\"healthBefore\":7,\"healthAfter\":0,\"rosterBefore\":\"f4c65a02\",\"rosterAfter\":\"f510b882\"}"
+    },
+    "craftReceipt": {
+      "revision": 27,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:splitwood-slat",
+        "attemptId": "071ca28a-ba5a-41ba-9890-b16244894e4f",
+        "expectedRevision": 26,
+        "sourceRevision": "2",
+        "evidence": "{\"elapsedTicks\":9,\"worldRevision\":2,\"pose\":[104.5,-59.99900375,92.5]}"
+      },
+      "claim": "craft:071ca28a-ba5a-41ba-9890-b16244894e4f",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:splitwood-slat\",\"ingredients\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:material:splitwood-slat\",\"quantity\":1}],\"inventoryRevision\":3}"
+    },
+    "priorDigest": "37cd1b2591245f1836bcf16e67d83fc425da74ff68c5f36166a10aa9c2045721",
+    "clearStatuses": [
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed"
+    ]
+  },
+  "coldDefeatAndLootPreserved": true,
+  "visibleInventory": "2 × Dry Twig",
+  "inventoryUpdatedOnAwardAndReopen": true,
+  "cohort": {
+    "births": [
+      {
+        "id": "mob-50-1",
+        "species": "goblin",
+        "origin": [
+          103.5,
+          -61,
+          98.5
+        ],
+        "homeChunk": "6,6,-4",
+        "observer": [
+          96.5,
+          -65,
+          104.5
+        ],
+        "worldRevision": 0
+      },
+      {
+        "id": "mob-50-2",
+        "species": "zombie",
+        "origin": [
+          105.5,
+          -60,
+          93.5
+        ],
+        "homeChunk": "6,5,-4",
+        "observer": [
+          104.5,
+          -59,
+          88.5
+        ],
+        "worldRevision": 0
+      }
+    ],
+    "second": {
+      "revision": 27,
+      "settlement": "civ:surface-v1:180:-4:-3",
+      "attackPending": null,
+      "inventory": {
+        "revision": 3,
+        "stock": {
+          "artifice:material:dry-twig": 1,
+          "artifice:material:splitwood-slat": 1
+        },
+        "capacity": {
+          "artifice:equipment:flint-dirk": 100,
+          "artifice:equipment:flint-knife": 100,
+          "artifice:equipment:splitwood-sword": 100,
+          "artifice:equipment:stoneback-seax": 100,
+          "artifice:material:clay-lump": 100,
+          "artifice:material:dry-twig": 100,
+          "artifice:material:flint-shard": 100,
+          "artifice:material:plant-fiber": 100,
+          "artifice:tool:bound-wedge": 100,
+          "artifice:tool:clay-faced-mallet": 100,
+          "artifice:tool:flint-edge-chisel": 100,
+          "artifice:tool:flint-point-pick": 100,
+          "artifice:material:splitwood-slat": 64
+        }
+      },
+      "health": null,
+      "receipts": [
+        "civ:placement",
+        "mob:adopt-legacy-roster",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-lethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-lethal-hit",
+        "mob:attack-clear",
+        "artifice:recipe:splitwood-slat"
+      ],
+      "lootReceipt": {
+        "revision": 25,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-lethal-hit",
+          "sourceRevision": "civ-native-2",
+          "attemptId": "cf21223b-a4b9-4704-87eb-109983f2ab4a",
+          "expectedRevision": 24,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v40\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"cf21223b-a4b9-4704-87eb-109983f2ab4a\",\"sourceRevision\":\"civ-native-2\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"b2d3689f\",\"hitId\":\"cf21223b-a4b9-4704-87eb-109983f2ab4a\",\"eye\":[104.5,-58.44900375,92.5],\"forward\":[0.6228625772932802,-0.4733755587428917,0.6228625772932803],\"worldRevision\":2}"
+        },
+        "claim": "loot:mob-50-2",
+        "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-2\",\"speciesId\":\"zombie\",\"sourceRevision\":\"civ-native-2\",\"tableId\":\"artifice:loot:zombie-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1}],\"inventoryRevision\":2,\"actorId\":\"civ-builder\",\"healthBefore\":8,\"healthAfter\":0,\"rosterBefore\":\"b2d3689f\",\"rosterAfter\":\"b304d07c\"}"
+      },
+      "craftReceipt": {
+        "revision": 27,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "artifice:recipe:splitwood-slat",
+          "attemptId": "071ca28a-ba5a-41ba-9890-b16244894e4f",
+          "expectedRevision": 26,
+          "sourceRevision": "2",
+          "evidence": "{\"elapsedTicks\":9,\"worldRevision\":2,\"pose\":[104.5,-59.99900375,92.5]}"
+        },
+        "claim": "craft:071ca28a-ba5a-41ba-9890-b16244894e4f",
+        "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:splitwood-slat\",\"ingredients\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:material:splitwood-slat\",\"quantity\":1}],\"inventoryRevision\":3}"
+      },
+      "priorDigest": "37cd1b2591245f1836bcf16e67d83fc425da74ff68c5f36166a10aa9c2045721",
+      "clearStatuses": [
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed"
+      ]
+    },
+    "visibleInventory": [
+      "3 × Dry Twig"
+    ],
+    "earlierLootPreserved": true
+  },
+  "handcraft": {
+    "before": {
+      "artifice:material:dry-twig": 3
+    },
+    "after": {
+      "artifice:material:dry-twig": 1,
+      "artifice:material:splitwood-slat": 1
+    },
+    "receipt": {
+      "revision": 27,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:splitwood-slat",
+        "attemptId": "071ca28a-ba5a-41ba-9890-b16244894e4f",
+        "expectedRevision": 26,
+        "sourceRevision": "2",
+        "evidence": "{\"elapsedTicks\":9,\"worldRevision\":2,\"pose\":[104.5,-59.99900375,92.5]}"
+      },
+      "claim": "craft:071ca28a-ba5a-41ba-9890-b16244894e4f",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:splitwood-slat\",\"ingredients\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:material:splitwood-slat\",\"quantity\":1}],\"inventoryRevision\":3}"
+    },
+    "visibleInventory": [
+      "1 × Dry Twig",
+      "1 × Splitwood Slat"
+    ]
+  },
+  "handcraftReopened": true,
+  "earnings": {
+    "fixtureTerms": true,
+    "outcome": {
+      "kind": "adventure-production-funding",
+      "sourceReceipt": "craft:071ca28a-ba5a-41ba-9890-b16244894e4f",
+      "sourceReceiptRevision": 27,
+      "currencyRef": "fixture:currency",
+      "units": 50
+    },
+    "treasury": 50,
+    "wallet": 50,
+    "receipt": 1,
+    "coldExactRecovery": true,
+    "sameCraftCannotFundTwice": true,
+    "nativeInventoryPreserved": true
+  },
+  "confirmedDamage": [
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-1",
+      "hitId": "547448d4-757b-4604-809e-583c427b89f2",
+      "healthRevision": 4,
+      "appliedDamage": 8,
+      "permanentDefeat": false
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-1",
+      "hitId": "00445e24-f6a1-4fb3-a7de-95143d216b56",
+      "healthRevision": 7,
+      "appliedDamage": 8,
+      "permanentDefeat": false
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-1",
+      "hitId": "0bb771b3-5f08-4a8c-acfd-335fcdf6cb3e",
+      "healthRevision": 10,
+      "appliedDamage": 8,
+      "permanentDefeat": false
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-1",
+      "hitId": "d584f3e9-2b4e-4841-b8a8-e1ef4dcae1a7",
+      "healthRevision": 13,
+      "appliedDamage": 7,
+      "permanentDefeat": true
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-2",
+      "hitId": "8dd1e130-66d0-472f-90c7-f1cec4e0e470",
+      "healthRevision": 16,
+      "appliedDamage": 8,
+      "permanentDefeat": false
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-2",
+      "hitId": "84e95189-a9f6-416d-bf09-d4c902ed9a4f",
+      "healthRevision": 19,
+      "appliedDamage": 8,
+      "permanentDefeat": false
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-2",
+      "hitId": "1dc746d5-2166-48c5-b92f-300fbdf7c017",
+      "healthRevision": 22,
+      "appliedDamage": 8,
+      "permanentDefeat": false
+    },
+    {
+      "actorId": "civ-builder",
+      "targetId": "mob-50-2",
+      "hitId": "cf21223b-a4b9-4704-87eb-109983f2ab4a",
+      "healthRevision": 25,
+      "appliedDamage": 8,
+      "permanentDefeat": true
+    }
+  ],
+  "physicalPlacementUnchanged": true
+}
