@@ -248,6 +248,21 @@ function walkHouse(loaded, { overlay, plan, approach, at, playerAt }, doorCrossi
     doorPairsChecked: overlay.doors.length, exteriorWalk: walking };
 }
 
+export function verifyOpenHearthAccess(world, blueprint, placement, exterior) {
+  assert.ok(!blueprint.placements.some(cell => cell.role === 'door'), 'Expected open authored portals');
+  const opening = blueprint.portals.find(portal => portal.from === 'outside' && portal.passable);
+  assert.ok(opening);
+  const entrance = { facing: ['north', 'east', 'south', 'west'][placement.turns] };
+  const plan = { ...placement, entrances: [entrance] };
+  const overlay = { original: blueprint, doors: [] };
+  const positions = housePositions(overlay, plan);
+  entrance.at = positions.at(opening.at);
+  const approach = [exterior.map(Math.floor)];
+  const result = walkHouse(world, { overlay, plan, approach, ...positions });
+  assert.deepEqual(result.exteriorWalk.from, exterior);
+  return result;
+}
+
 function replaySnapshot(loaded, reloaded, staged) {
   const snapshots = { base: loaded.save(), pack2: loaded.pack2Snapshot(),
     manual14: reloaded.manual14.snapshot(), pack5: reloaded.pack5.snapshot(),
