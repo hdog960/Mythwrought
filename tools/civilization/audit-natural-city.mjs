@@ -29,6 +29,7 @@ const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const housingFlag = flags.find(flag => flag.startsWith('--housing-target='));
 const scoutFlag = flags.find(flag => flag.startsWith('--scout-homes='));
+const scoutCentersFlag = flags.find(flag => flag.startsWith('--scout-centers='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
 const adaptiveCitySearch = flags.includes('--adaptive-city-search');
@@ -38,6 +39,7 @@ const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
 const housingTarget = housingFlag ? Number(housingFlag.slice('--housing-target='.length)) : 0;
 const scoutHomes = scoutFlag?.slice('--scout-homes='.length).split(',');
+const scoutCenters = scoutCentersFlag ? Number(scoutCentersFlag.slice('--scout-centers='.length)) : 8;
 const reserveHomes = flags.includes('--reserve-homes');
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
 const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
@@ -51,13 +53,14 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!housingFlag || (adaptiveCitySearch || resumeFlag) && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
   (!scoutHomes || !startsWithDistricts && !compareCitySearch && !stageFlag && !posePath &&
     new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(medium|large):\d+$/.test(id))) &&
+  (!scoutCentersFlag || scoutHomes && Number.isSafeInteger(scoutCenters) && scoutCenters >= 8 && scoutCenters <= 32) &&
   (!reserveHomes || scoutHomes) &&
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
   flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease', '--reserve-homes'].includes(flag) ||
-    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require those footprints and their approaches to fit together.');
+    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag, scoutCentersFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -406,7 +409,7 @@ function potentialCenters(width, depth) {
   ranked.set(key, points);
   return points;
 }
-function plotCenters(contract) {
+function plotCenters(contract, limit = 8) {
   const [width, , depth] = contract.dimensions, clearance = 2 * contract.setbacks;
   const shapes = new Map(contract.orientations.map(turn => {
     const shape = (turn % 2 ? [depth, width] : [width, depth]).map(size => size + clearance);
@@ -425,7 +428,7 @@ function plotCenters(contract) {
     } else if ([cx - halfWidth, cx, cx + halfWidth - 1].some(x =>
         [cz - halfDepth, cz, cz + halfDepth - 1].some(z => reservations.some(reserves => reserves(x, z))))) continue;
     if (centers.every(prior => separation(prior, center) >= 42)) centers.push(center);
-    if (centers.length === 8) break;
+    if (centers.length === limit) break;
   }
   return centers;
 }
@@ -441,7 +444,7 @@ function exactPlotOptions({ canonicalId: id, placement }) {
   const centers = pose ? placement.orientations.map(turn => {
     const [w, , d] = placement.dimensions;
     return [pose[0] + Math.floor((turn % 2 ? d : w) / 2), pose[1], pose[2] + Math.floor((turn % 2 ? w : d) / 2)];
-  }) : plotCenters(placement);
+  }) : plotCenters(placement, scoutCenters);
   return { centers, radius: pose ? 2 : 6, stride: 2, supportApproach: !trade && !institution,
     tradeApproach: Boolean(trade || institution),
     acceptPlacement: ({ plan }) => (!pose || plan.origin.every((value, axis) => value === pose[axis])) &&
@@ -454,10 +457,19 @@ if (scoutHomes) {
     const entry = entries.get(id);
     if (!entry) return { id, state: 'source-unavailable', sourceRefusal: sourceRefusals.find(row => row.id === id) };
     const options = exactPlotOptions(entry);
-    const { candidate, attempts, refusals } = surveyHearthCityPlot(world, site, entry.placement, planBuildingPlacement, {
-      ...options, isReserved: reserved, bearingColumnAt: (x, z) => observeBearingColumn(world, x, z),
-      acceptPlacement: plot => probeNaturalHearthEntrance(world, geometry.get(id).overlay, plot, hearthsDoorCrossing) === true,
-    });
+    let candidate = null, attempts = 0;
+    const refusals = {};
+    // Submit each ranked batch within the native planner's eight-center limit.
+    for (let offset = 0; offset < options.centers.length && !candidate; offset += 8) {
+      const result = surveyHearthCityPlot(world, site, entry.placement, planBuildingPlacement, {
+        ...options, centers: options.centers.slice(offset, offset + 8),
+        isReserved: reserved, bearingColumnAt: (x, z) => observeBearingColumn(world, x, z),
+        acceptPlacement: plot => probeNaturalHearthEntrance(world, geometry.get(id).overlay, plot, hearthsDoorCrossing) === true,
+      });
+      candidate = result.candidate;
+      attempts += result.attempts;
+      for (const [reason, count] of Object.entries(result.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
+    }
     if (candidate && reserveHomes) reserveCandidate(candidate);
     return { id, sourceVersion: entry.sourceVersion, centers: options.centers.length, attempts, refusals,
       candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns,
@@ -465,7 +477,7 @@ if (scoutHomes) {
   });
   assert.deepEqual(world.save(), before);
   console.log(JSON.stringify({ builderHead, generator, site, district: { minX, minZ, size, usable: usable.at(-1) },
-    reservedTogether: reserveHomes, screened, productionAdmitted: false }, null, 2));
+    reservedTogether: reserveHomes, scoutCenters, screened, productionAdmitted: false }, null, 2));
   process.exit(0);
 }
 
