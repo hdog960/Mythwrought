@@ -625,7 +625,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
-  let desertCityResident=null;
+  let desertCityResidents=[];
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
@@ -4527,11 +4527,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       pack5Builder=candidate;pack5Gpu=renderer;
       world.pack5Collision=box=>candidate.collision(box);
       world.pack5Layer=candidate.layer;
-      if(developmentHost?.connectDesertCityResident&&!desertCityResident){
-        void developmentHost.connectDesertCityResident(requestedWorld).then(resident=>{
-          if(world!==requestedWorld||!resident||desertCityResident)return;
-          desertCityResident=resident;
-          civCitizens.push(resident);
+      if(developmentHost?.connectDesertCityResidents&&!desertCityResidents.length){
+        void developmentHost.connectDesertCityResidents(requestedWorld).then(residents=>{
+          if(world!==requestedWorld||!residents.length||desertCityResidents.length)return;
+          desertCityResidents=residents;
+          civCitizens.push(...residents);
           resetLiveMobSession();
           restartMobRenderer();
         });
@@ -5987,8 +5987,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         {meltglassInnkeeper:()=>mobSession?.citizenStatus?.(meltglassInnkeeper.id)??null}:{}),
       ...(civGameFixture&&saffroncupPublican?
         {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
-      ...(civGameFixture&&developmentHost?.connectDesertCityResident?
-        {desertCityResident:()=>desertCityResident?(mobSession?.citizenStatus?.(desertCityResident.id)??null):null}:{}),
+      ...(civGameFixture&&developmentHost?.connectDesertCityResidents?{
+        desertCityResident:()=>mobSession?.citizenStatus?.(desertCityResidents[0]?.id)??null,
+        desertCityResidents:()=>desertCityResidents.map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean)
+      }:{}),
       ...(civGameFixture&&avalancheHospitalHealer?
         {avalancheHospitalHealer:()=>mobSession?.citizenStatus?.(avalancheHospitalHealer.id)??null}:{}),
       ...(civGameFixture&&sunshaleAttendant?

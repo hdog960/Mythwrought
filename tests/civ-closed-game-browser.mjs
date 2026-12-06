@@ -17,6 +17,7 @@ import { BLOCK } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
 import { PACK5_GPU_RESIDENT_BYTES } from '../src/pack5-integration/terrain-buffer.mjs';
+import { DEFAULT_ACTIVE_MOBS } from '../src/mobs/engine.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
@@ -305,7 +306,8 @@ const placementIdentities = Boolean(frostpine) || process.argv.includes('--place
 const surveyedTouch = process.argv.includes('--surveyed-touch');
 assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
   'The touch movement fixture requires a typed surveyed city.');
-const desertCityResident = process.argv.includes('--desert-city-resident');
+const desertCityNeighbors = process.argv.includes('--desert-city-neighbors');
+const desertCityResident = desertCityNeighbors || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
@@ -3680,57 +3682,72 @@ try {
       game.aimAtStagedPoint(-1913.6, 12, -413.5);
     });
     await visit(active);
-    const probe = 'desertCityResident';
     const intent = 'walk-to-home-door';
-    const home = [-1911.5, 11, -440.5];
-    const inspectResident = () => active.evaluate(probe => {
+    const homes = [{ id: 'citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', home: [-1911.5, 11, -440.5] }];
+    if (desertCityNeighbors) homes.push({ id: 'citizen:desert-city:-88:-3:-1:medium-014-west-bedroom', home: [-1890.5, 12, -438.5] });
+    const inspectResidents = () => active.evaluate(() => {
       const game = window.__mythwroughtTest;
-      return { exposed: typeof game?.[probe] === 'function', resident: game?.[probe]?.(),
+      return { exposed: typeof game?.desertCityResidents === 'function', residents: game?.desertCityResidents?.(),
         position: game?.m5ObservedPose?.(), mob: game?.mobStatus?.(),
         furnishings: document.getElementById('pack5Status')?.textContent };
-    }, probe);
+    });
     const explainResident = async error => {
-      console.error('Resident browser state', JSON.stringify(await inspectResident()), JSON.stringify(errors));
+      console.error('Resident browser state', JSON.stringify(await inspectResidents()), JSON.stringify(errors));
       throw error;
     };
-    const observed = await active.waitForFunction(({ probe, intent, home }) => {
-      const status = window.__mythwroughtTest[probe]?.();
-      const position = status?.actor?.position;
-      return status?.actor?.grounded && status.intent === intent &&
-        Math.hypot(position[0] - home[0], position[2] - home[2]) > 1.5 ? status : null;
-    }, { probe, intent, home }, { timeout: 55000 }).then(handle => handle.jsonValue()).catch(explainResident);
-    assert.equal(observed.registrationRevision, 1);
-    assert.equal(observed.placementRevision, primaryReceipt.revision);
+    const observed = await active.waitForFunction(({ homes, intent }) => {
+      const residents = window.__mythwroughtTest.desertCityResidents?.() ?? [];
+      const selected = homes.map(({ id }) => residents.find(resident => resident.id === id));
+      return selected.every((status, index) => {
+        const home = homes[index].home;
+        const position = status?.actor?.position;
+        return status?.actor?.grounded && status.intent === intent &&
+          Math.hypot(position[0] - home[0], position[2] - home[2]) > 1.5;
+      }) ? selected : null;
+    }, { homes, intent }, { timeout: 55000 }).then(handle => handle.jsonValue()).catch(explainResident);
+    assert.equal(new Set(observed.map(row => row.actor.id)).size, homes.length);
+    assert.ok(observed.every(row => row.registrationRevision === 1 && row.placementRevision === primaryReceipt.revision));
+    const awakeActors = await active.evaluate(() => window.__mythwroughtTest.mobStatus().counts.awake);
+    assert.ok(awakeActors >= homes.length && awakeActors <= DEFAULT_ACTIVE_MOBS);
     await active.locator('#menu').tap();
-    const saved = await active.evaluate(probe => window.__mythwroughtTest[probe](), probe);
-    assert.equal(saved.intent, intent);
+    const saved = await active.evaluate(ids => {
+      const residents = window.__mythwroughtTest.desertCityResidents();
+      return ids.map(id => residents.find(resident => resident.id === id));
+    }, homes.map(({ id }) => id));
+    assert.ok(saved.every(row => row.intent === intent && row.actor?.grounded));
     await active.locator('#advancedMenu summary').tap();
     await active.locator('#save').tap({ timeout: 65000 });
     assert.equal(await active.locator('#status').textContent(), 'World edits verified and saved');
-    const readWorkday = () => setup.evaluate(id => window.fixture.readDesertResidentWorkday(id), saved.id);
-    const savedWorkday = await readWorkday();
-    assert.deepEqual(JSON.parse(JSON.parse(savedWorkday).payload).movement.position, saved.actor.position);
+    const readWorkdays = () => setup.evaluate(ids => ids.map(id => window.fixture.readDesertResidentWorkday(id)), saved.map(({ id }) => id));
+    const savedWorkdays = await readWorkdays();
+    assert.deepEqual(savedWorkdays.map(bytes => JSON.parse(JSON.parse(bytes).payload).movement.position),
+      saved.map(row => row.actor.position));
     await active.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
     await visit(reopened);
-    const restored = await reopened.waitForFunction(probe => {
-      const status = window.__mythwroughtTest[probe]?.();
-      return status?.restored && status.actor?.grounded ? status : null;
-    }, probe, { timeout: 30000 }).then(handle => handle.jsonValue());
-    assert.equal(restored.id, saved.id);
-    assert.equal(restored.intent, saved.intent);
-    assert.equal(restored.registrationRevision, saved.registrationRevision);
-    assert.equal(restored.placementRevision, saved.placementRevision);
-    assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - saved.actor.position[axis])) < 1);
-    assert.equal(await readWorkday(), savedWorkday);
+    const restored = await reopened.waitForFunction(ids => {
+      const residents = window.__mythwroughtTest.desertCityResidents?.() ?? [];
+      const selected = ids.map(id => residents.find(resident => resident.id === id));
+      return selected.every(status => status?.restored && status.actor?.grounded) ? selected : null;
+    }, homes.map(({ id }) => id), { timeout: 30000 }).then(handle => handle.jsonValue());
+    for (const [index, row] of restored.entries()) {
+      assert.equal(row.id, saved[index].id);
+      assert.equal(row.intent, saved[index].intent);
+      assert.equal(row.registrationRevision, saved[index].registrationRevision);
+      assert.equal(row.placementRevision, saved[index].placementRevision);
+      assert.ok(Math.hypot(...row.actor.position.map((value, axis) => value - saved[index].actor.position[axis])) < 1);
+    }
+    assert.deepEqual(await readWorkdays(), savedWorkdays);
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     const digest = await setup.evaluate(() => window.fixture.sourceDigest());
     assert.equal(Buffer.from(digest).toString('hex'), surveyedEvidence.pavedSaveSha256);
     assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), surveyedEvidence.selection);
     await reopened.close();
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, resident: { observed, saved, restored },
+    const residents = observed.map((row, index) => ({ observed: row, saved: saved[index], restored: restored[index] }));
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
+      ...(desertCityNeighbors ? { residents, awakeActors, activeLimit: DEFAULT_ACTIVE_MOBS } : { resident: residents[0] }),
       exactStockCity: true, exactSavedResidentWorkdayBytes: true }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;
