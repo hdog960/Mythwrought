@@ -181,20 +181,30 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
   const publican = residents.find(citizen => citizen.id === publicanId);
   const counter = publican ? openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen }) : null;
   const economyScope = combinedVillagePlacementScope(scope);
-  const commerce = counter ? await import('../age-of-integration/private-roster-adoption.mjs')
-    .then(({ openSharedMerchantCommerce }) => openSharedMerchantCommerce({ indexedDB: ports.indexedDB,
-      scope: economyScope, seed: world.seed, readCounter: counter.read, isCurrent: current }))
-    .catch(() => null) : null;
+  const economy = counter ? await import('../age-of-integration/private-roster-adoption.mjs').catch(() => null) : null;
+  const commerce = economy ? await economy.openSharedMerchantCommerce({ indexedDB: ports.indexedDB,
+    scope: economyScope, seed: world.seed, readCounter: counter.read, isCurrent: current }).catch(() => null) : null;
+  const shared = { indexedDB: ports.indexedDB, scope: economyScope, seed: world.seed, isCurrent: current };
+  // A craft committed before an interrupted payout is paid once here, before the player can craft again.
+  const production = commerce?.craftRecipe ?
+    await economy.reconcileSharedMerchantProduction(shared).catch(() => ({ ok: false, state: 'unavailable' })) : null;
+  if (production?.funded?.length) await commerce.refresh();
   const revision = commerce?.craftRecipe && createMobSourceRevision(world);
   async function craft(recipeId) {
     if (commerce?.craftRecipe?.id !== recipeId || !current() || !observeCraft?.()) return false;
     const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
     const owner = await openPrivateStarterCombat({ scope: economyScope, locks, indexedDB: ports.indexedDB,
       world: { revision }, verifyLease: current, observeCraft, handcraftOnly: true });
-    try { return (await owner.craft(recipeId)).ok; }
+    let crafted;
+    try { crafted = await owner.craft(recipeId); }
     finally { await owner.close(); }
+    if (!crafted.ok) return false;
+    // The craft receipt stands on its own. A refused or interrupted payout leaves the item in place.
+    const payout = await economy.fundSharedMerchantProduction({ ...shared, request: crafted.receipt.request })
+      .catch(() => ({ ok: false, state: 'unavailable' }));
+    return { receipt: crafted.receipt, payout };
   }
-  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce, craft } : null;
+  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce, production, craft } : null;
 }
 
 export async function openDesertCityResidents(ports, world, homes) {

@@ -8,12 +8,13 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
 const population = mode === '--population';
-const stockHandcraft = mode === '--stock-handcraft';
+const stockPayout = mode === '--stock-production-payout';
+const stockHandcraft = stockPayout || mode === '--stock-handcraft';
 const stockCommerce = stockHandcraft || mode === '--stock-commerce';
 const publican = population || retirement || stockCommerce || mode === '--publican';
 const cinnabar = mode === '--cinnabar';
@@ -87,7 +88,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -447,17 +448,81 @@ try {
       'Ordinary recovery affected the unrelated world or left a witness');
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
+    let production;
     if (stockCommerce) {
-      const { readPrivateCreatureRoster } = await import('/src/age-of-integration/private-roster-adoption.mjs');
-      const merchant = await readPrivateCreatureRoster({ indexedDB: database, scope: transactionScope, seed, isCurrent: () => true });
-      const expected = stockHandcraft ? { revision: 10, wallet: 760, funds: 1240, stock: 6, inventoryRevision: 3,
-        items: { 'artifice:material:splitwood-slat': 1 } } :
+      const economy = await import('/src/age-of-integration/private-roster-adoption.mjs');
+      const shared = { indexedDB: database, scope: transactionScope, seed, isCurrent: () => true };
+      const merchant = await economy.readPrivateCreatureRoster(shared);
+      const slat = 'artifice:material:splitwood-slat';
+      // v381: the ordinary city pays each covered craft once from the finite fixture treasury.
+      const expected = stockPayout ? null : stockHandcraft ? { revision: 11, wallet: 810, funds: 1240, stock: 6, inventoryRevision: 3,
+        items: { [slat]: 1 }, treasury: 0 } :
         { revision: 9, wallet: 960, funds: 1040, stock: 8, inventoryRevision: 2, items: {} };
-      require(merchant.ok && merchant.merchantOfferAggregateRevision === expected.revision &&
-        merchant.merchantAccount.wallet === expected.wallet && merchant.merchantAccount.funds === expected.funds &&
-        merchant.merchantAccount.stock === expected.stock && merchant.inventory.revision === expected.inventoryRevision &&
-        same(merchant.inventory.stock, expected.items) && merchant.merchantPending === null,
-        'Stock native commerce failed to recover exact purse, stock and inventory state');
+      if (expected) {
+        require(merchant.ok && merchant.merchantOfferAggregateRevision === expected.revision &&
+          merchant.merchantAccount.wallet === expected.wallet && merchant.merchantAccount.funds === expected.funds &&
+          merchant.merchantAccount.stock === expected.stock && merchant.inventory.revision === expected.inventoryRevision &&
+          same(merchant.inventory.stock, expected.items) && merchant.merchantPending === null &&
+          merchant.merchantAccount.treasury === expected.treasury,
+          'Stock native commerce failed to recover exact purse, stock and inventory state');
+      } else {
+        const { openGameplayTransactions } = await import('/src/age-of-integration/gameplay-transactions.mjs');
+        const readReceipts = async () => {
+          const reader = await openGameplayTransactions({ ...shared, existingOnly: true,
+            readContext: () => ({ ...transactionScope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
+            canInitialize: () => false, initialState: '{}', validateState: economy.validPrivateCivilizationState, plan: () => null });
+          try { return JSON.parse((await reader.snapshot()).raw).receipts; }
+          finally { reader.close(); }
+        };
+        const receipts = await readReceipts();
+        const recipe = 'artifice:recipe:splitwood-slat';
+        const crafts = receipts.filter(row => row.request.source === recipe);
+        const funded = receipts.filter(row => row.request.source === 'civ:commerce:fund');
+        const trades = receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => JSON.parse(row.outcome));
+        const spent = trades.reduce((total, trade) => total + trade.totalUnits, 0);
+        require(crafts.length === 1 && funded.length === 1 && trades.length === 2 && trades.every(trade => trade.side === 'buy') &&
+          funded[0].claim === 'earn:' + crafts[0].claim && funded[0].revision === crafts[0].revision + 1 &&
+          receipts.length === funded[0].revision &&
+          same(JSON.parse(funded[0].outcome), { kind: 'adventure-production-funding', sourceReceipt: crafts[0].claim,
+            sourceReceiptRevision: crafts[0].revision, currencyRef: 'fixture:currency', units: 50 }),
+        'The interrupted payout was not recovered once in its exact place: ' + JSON.stringify(receipts.map(row => [row.revision, row.claim])));
+        require(merchant.ok && merchant.merchantOfferAggregateRevision === receipts.length && merchant.merchantPending === null &&
+          merchant.merchantAccount.wallet === 1000 - spent + 50 && merchant.merchantAccount.funds === 1000 + spent &&
+          merchant.merchantAccount.treasury === 0 && merchant.merchantAccount.stock === 6 &&
+          merchant.inventory.revision === 3 && same(merchant.inventory.stock, { [slat]: 1 }) && !merchant.unpaidProduction,
+        'Stock production failed to recover the exact purse, treasury and crafted item: ' + JSON.stringify(merchant));
+        const repeated = await economy.fundSharedMerchantProduction({ ...shared, request: crafts[0].request });
+        require(repeated.ok && repeated.replayed && same(repeated.receipt, funded[0]) && same(await readReceipts(), receipts),
+          'A repeated payout changed the canonical ledger');
+        // Native-owner rehearsal with the scoped fixture counter: a second covered craft finds the finite treasury empty.
+        const { terms } = merchant.merchantOffer;
+        const readCounter = () => ({ canonicalId: terms.merchantId, sourceVersion: terms.placementVersion, sourceRevision: 1 });
+        const quote = await economy.quoteSharedMerchantOffer({ ...shared, readCounter, side: 'buy', quantity: 2 });
+        require(quote.ok && (await economy.settleSharedMerchantOffer({ ...shared, readCounter, quote })).ok,
+          'The fixture counter could not supply the second craft');
+        const { openPrivateStarterCombat } = await import('/src/age-of-integration/private-starter-combat.mjs');
+        const crafting = await openPrivateStarterCombat({ scope: transactionScope, locks: navigator.locks, indexedDB: database,
+          world: { revision: () => 1 }, verifyLease: () => true, handcraftOnly: true,
+          observeCraft: () => ({ grounded: true, point: [-2018, 11, -262] }) });
+        let second;
+        try { second = await crafting.craft(recipe); }
+        finally { await crafting.close(); }
+        require(second.ok, 'The original handcraft owner refused the second craft: ' + JSON.stringify(second));
+        const beforeRefusal = await readReceipts();
+        const exhausted = await economy.fundSharedMerchantProduction({ ...shared, request: second.receipt.request });
+        const reconciled = await economy.reconcileSharedMerchantProduction(shared);
+        const final = await economy.readPrivateCreatureRoster(shared);
+        require(exhausted.state === 'treasury-exhausted' &&
+          same(reconciled, { ok: true, funded: [], unpaid: 1, refused: 'treasury-exhausted' }) &&
+          same(await readReceipts(), beforeRefusal) && final.ok && final.merchantAccount.treasury === 0 &&
+          final.merchantAccount.wallet === merchant.merchantAccount.wallet - quote.totalUnits &&
+          same(final.inventory.stock, { [slat]: 2 }) && same(final.unpaidProduction?.map(row => row.claim), [second.receipt.claim]),
+        'An exhausted treasury changed the ledger or the crafted item: ' + JSON.stringify({ exhausted, reconciled, final }));
+        production = { tradeUnitsSpent: spent, craftRevision: crafts[0].revision, fundingRevision: funded[0].revision,
+          paidUnits: 50, wallet: merchant.merchantAccount.wallet, merchantFunds: merchant.merchantAccount.funds, treasury: 0,
+          repeatedPayoutReplayed: true, fixtureCounterSecondCraft: second.receipt.revision, exhaustedTreasuryRefused: true,
+          exhaustedCraftKept: final.inventory.stock[slat] === 2, coldReconcileRefusedWithoutWrites: true };
+      }
     }
     if (cohortTransaction && !stockReviewedRegion) {
       const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
@@ -480,9 +545,10 @@ try {
       ...(cohortTransaction && !stockReviewedRegion ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
       ...(stock ? { ...(!stockPaired ? { stockStartupRecoveredCommittedJournal: true } : {}), ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
+      ...(production ? { production } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -728,17 +794,62 @@ try {
         await panel.getByText('Trade confirmed.').waitFor();
         await panel.getByRole('button', { name: 'Close', exact: true }).click();
         await panel.waitFor({ state: 'hidden' });
+        let payout;
         if (stockHandcraft) {
-          await continued.locator('#menu').click();
-          await continued.locator('#advancedMenu summary').click();
-          const inventory = continued.locator('#civInventory');
+          const openInventory = async page => {
+            await page.locator('#menu').click();
+            await page.locator('#advancedMenu summary').click();
+            return page.locator('#civInventory');
+          };
+          const inventory = await openInventory(continued);
           await inventory.getByText('2 × Dry Twig', { exact: true }).waitFor();
+          if (stockPayout) {
+            // Abort only the payout write after the craft receipt commits, as a lost session would.
+            await continued.evaluate(() => {
+              const put = IDBObjectStore.prototype.put;
+              IDBObjectStore.prototype.put = function (value, key) {
+                if (typeof value === 'string' && value.includes('"civ:commerce:fund"')) {
+                  IDBObjectStore.prototype.put = put;
+                  throw Error('Injected payout interruption');
+                }
+                return put.call(this, value, key);
+              };
+            });
+          }
           await inventory.getByRole('button', { name: 'Craft Splitwood Slat', exact: true }).click();
-          await inventory.getByText('Crafted Splitwood Slat.', { exact: true }).waitFor();
+          await inventory.getByText('Crafted Splitwood Slat. ' + (stockPayout ? 'Payment pending.' : 'Paid 50 coins.'),
+            { exact: true }).waitFor();
           await inventory.getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+          if (stockPayout) {
+            await continued.close();
+            const reopen = async () => {
+              const page = await context.newPage();
+              await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+              await page.waitForFunction(() => typeof window.__mythwroughtTest?.stockDesertCityPublican === 'function');
+              await page.bringToFront();
+              await page.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+              const production = await page.waitForFunction(() => window.__mythwroughtTest.stockDesertCityProduction(),
+                undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+              await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround, undefined, { timeout: 45000 });
+              return { page, production };
+            };
+            const resumed = await reopen();
+            assert.equal(resumed.production.ok, true);
+            assert.equal(resumed.production.funded.length, 1);
+            assert.equal(resumed.production.unpaid, 0);
+            await (await openInventory(resumed.page)).getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+            await resumed.page.close();
+            // A further normal startup finds nothing left to pay and writes nothing.
+            const settled = await reopen();
+            assert.deepEqual(settled.production, { ok: true, funded: [], unpaid: 0, refused: null });
+            await settled.page.close();
+            payout = { interruptedPayoutPending: true, coldStartupPaidInterruptedCraft: resumed.production.funded[0],
+              laterStartupFoundNothingToPay: true };
+          }
         }
         workday = { ...serving, secondWriterRefused, fixtureTerms: true,
-          ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true } : { stockCommerceBoughtAndSold: true }) };
+          ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true, stockCraftPaid: !stockPayout, ...(payout ?? {}) } :
+            { stockCommerceBoughtAndSold: true }) };
       } else if (population) {
         const city = await continued.evaluate(() => {
           const game = window.__mythwroughtTest;
@@ -832,7 +943,7 @@ try {
       assert.equal(await option.textContent(), marker.label);
       institution = { enteredThroughOriginalDoor: true, marker };
     }
-    await continued.close();
+    if (!continued.isClosed()) await continued.close();
   }
   await first.close();
   const second = await context.newPage();

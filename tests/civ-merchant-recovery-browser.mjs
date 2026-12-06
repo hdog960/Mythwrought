@@ -121,7 +121,8 @@ try {
                 'The same craft did not recover its exact funding receipt');
               const second = await craftFromPurchasedItems();
               const empty = await fundSharedMerchantProduction({ ...shared, request: second.request });
-              require(!empty.ok && empty.reason === 'owner-denied', 'The finite treasury funded a second craft');
+              // v381 refuses an exhausted treasury before opening a write, with an explicit reason.
+              require(!empty.ok && empty.state === 'treasury-exhausted', 'The finite treasury funded a second craft');
             }
             if (sharedPanel) {
               const { mountCommercePanel } = await import('/age-of-discovery/commerce-interface.mjs');

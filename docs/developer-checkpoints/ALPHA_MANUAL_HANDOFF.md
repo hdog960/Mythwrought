@@ -120,11 +120,20 @@ The v379 shared wallet accepts an original handcraft receipt from the same settl
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/city.stage.json" --shared-funding
 ```
 
-v380 brings the same inventory into the normal city. Chromium bought two Dry Twigs at the grounded Saffroncup publican, used the original Craft Splitwood Slat action in the Advanced menu, and cold-opened the same shared inventory and finance. Continue with automatic and cold recovery of the exact finite payout under the approved policy. [Stock handcraft evidence](evidence/2026-12-05/v380-stock-city-handcraft.json)
+v380 brings the same inventory into the normal city. Chromium bought two Dry Twigs at the grounded Saffroncup publican, used the original Craft Splitwood Slat action in the Advanced menu, and cold-opened the same shared inventory and finance. v381 adds the finite payout and its cold recovery. [Stock handcraft evidence](evidence/2026-12-05/v380-stock-city-handcraft.json)
 
 ```sh
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-handcraft
 ```
+
+v381 pays the normal city's handcraft once from the finite production treasury. The craft keeps its item when the payout is refused or interrupted. Normal city startup pays any committed craft left unpaid, oldest first, and stops at the first refusal, such as `treasury-exhausted`. Crafts at or before the offer, other recipes and other actors are never paid. The `--stock-production-payout` rehearsal aborts only the payout write after a stock craft, then reopens the normal game twice and checks the exact cold ledger. It also makes a second craft through the original owner with the scoped fixture counter and confirms the empty treasury writes nothing. `--stock-handcraft` now expects the paid craft. [Interrupted payout evidence](evidence/2026-12-06/v381-stock-production-payout.json) · [Pure funding tests](../../tests/civ-production-funding.test.mjs)
+
+```sh
+node --test tests/civ-production-funding.test.mjs tests/civ-commerce-inventory.test.mjs
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-production-payout
+```
+
+The publican's counter is staffed only during a short serving rest, and a publican who walks out of loaded terrain stays dormant. A reopened stock session therefore may not see the counter staffed again. Keep each stock rehearsal to one staffed visit and use the scoped fixture counter for later native-owner steps.
 
 ## What to carry forward
 

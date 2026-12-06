@@ -72,7 +72,12 @@ export function mountPrivateInventory(root, inventory, craft, fishing, {
       crafting = true;
       refreshActions();
       feedback.textContent = 'Crafting ' + outputName + '…';
-      try { feedback.textContent = await craft(recipe.id) ? 'Crafted ' + outputName + '.' : 'Crafting could not complete.'; }
+      try {
+        // A host may return a short status string, such as a payout, after a successful craft.
+        const result = await craft(recipe.id);
+        feedback.textContent = result ? 'Crafted ' + outputName + '.' + (typeof result === 'string' ? ' ' + result : '') :
+          'Crafting could not complete.';
+      }
       finally {
         crafting = false;
         refreshActions();

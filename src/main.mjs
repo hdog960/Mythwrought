@@ -1595,13 +1595,20 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {mountPrivateInventory}=await import('./civilization/private-inventory-view.mjs');
       if(stockDesertCity!==city)return;
       const host=city.commerce;
+      const paidUnits=receipt=>JSON.parse(receipt.outcome).units;
+      const recovered=city.production?.funded??[];
+      if(recovered.length)message('Paid '+recovered.reduce((total,receipt)=>total+paidUnits(receipt),0)+' '+host.currencyLabel+
+        ' for earlier crafting.');
       stockCityInventory=mountPrivateInventory(document.getElementById('advancedMenu'),host.readInventory(),async recipe=>{
         if(stockDesertCity!==city)return false;
         try{
           const crafted=await city.craft(recipe);
           await host.refresh();
           if(stockDesertCity===city)stockCityInventory?.(host.readInventory());
-          return crafted;
+          if(!crafted)return false;
+          const {payout}=crafted;
+          if(payout.ok)return 'Paid '+paidUnits(payout.receipt)+' '+host.currencyLabel+'.';
+          return payout.state==='treasury-exhausted'?'The production treasury is empty.':'Payment pending.';
         }catch{return false;}
       },null,{recipes:[host.craftRecipe]});
     }catch{if(stockDesertCity===city)message('City inventory unavailable.');}
@@ -6154,6 +6161,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockDesertCityPublican(){
         const publican=stockDesertCity?.publican;
         return publican?{citizen:mobSession?.citizenStatus?.(publican.id),access:stockDesertCity.counter?.read()??null}:null;
+      },
+      stockDesertCityProduction(){
+        const production=stockDesertCity?.production;
+        return production?{ok:production.ok,funded:(production.funded??[]).map(receipt=>receipt.claim),
+          unpaid:production.unpaid??null,refused:production.refused??production.state??null}:null;
       },
       stockDesertCityResidents(){
         return (stockDesertCity?.residents??[]).map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
