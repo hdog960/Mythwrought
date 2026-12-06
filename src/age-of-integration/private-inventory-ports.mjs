@@ -70,16 +70,39 @@ export function applyPrivateCommerceInventory(inventory, { itemId, playerItemDel
   return { ...inventory, stock, revision: inventory.revision + 1 };
 }
 
-export function replayPrivateCommerceInventory(inventory, receipt, offer) {
+const commerceScopeFields = ['worldId', 'profileId', 'generation'];
+const sameCommerceScope = (observed, scope) => commerceScopeFields.every(key =>
+  typeof scope?.[key] === 'string' && observed?.[key] === scope[key]);
+
+export function readPrivateCommerceReservation(receipt, scope) {
+  try {
+    const { request } = receipt;
+    const { kind, version, pendingRevision, attemptId, pending } = JSON.parse(receipt.outcome);
+    if (kind !== 'trade-pending' || version !== 1 || pending.actionKind !== 'trade' || !sameCommerceScope(pending.scope, scope) ||
+        pendingRevision !== pending.pendingRevision || pending.pendingRevision !== pending.quoteId || attemptId !== pending.request.attemptId ||
+        request.source !== 'civ:commerce:reserve' || request.actorId !== privateCivilizationActor ||
+        request.attemptId !== pending.quoteId + ':reserve' || request.evidence !== pending.quoteId || receipt.claim !== request.attemptId ||
+        request.expectedRevision + 1 !== receipt.revision || pending.request.expectedRevision !== receipt.revision ||
+        pending.request.actorId !== request.actorId || pending.request.source !== 'civ:commerce:action' ||
+        pending.request.sourceRevision !== request.sourceRevision || pending.request.attemptId !== pending.quoteId + ':action') return null;
+    return pending;
+  } catch {
+    return null;
+  }
+}
+
+export function replayPrivateCommerceInventory(inventory, receipt, offer, scope, reservation) {
   try {
     const { request } = receipt;
     if (request.actorId !== privateCivilizationActor || request.source !== 'civ:commerce:action' ||
         request.attemptId !== receipt.claim || request.expectedRevision + 1 !== receipt.revision) return null;
+    const pending = readPrivateCommerceReservation(reservation, scope);
+    if (!pending || !same(pending.request, request)) return null;
     const quote = JSON.parse(request.evidence);
     const outcome = JSON.parse(receipt.outcome);
     if (outcome.kind !== 'adventure-trade' || quote.attemptId !== request.attemptId ||
         typeof outcome.quoteId !== 'string' || outcome.pendingRevision !== outcome.quoteId ||
-        request.attemptId !== outcome.quoteId + ':action' || quote.scope?.actorId !== privateCivilizationActor ||
+        request.attemptId !== outcome.quoteId + ':action' || quote.scope?.actorId !== privateCivilizationActor || !sameCommerceScope(quote.scope, scope) ||
         quote.expectedAggregateRevision !== request.expectedRevision || outcome.merchantId !== offer.merchantId ||
         outcome.itemId !== offer.itemId || outcome.currencyRef !== offer.currencyRef ||
         quote.expectedCurrencyRef !== outcome.currencyRef || quote.expectedTotalUnits !== outcome.totalUnits ||

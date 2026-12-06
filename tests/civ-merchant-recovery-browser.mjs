@@ -100,9 +100,38 @@ try {
             const rejection = await state().then(() => false, error => error.message.includes('receipts do not match'));
             require(rejection && await read() === bytes, 'Replay accepted or replaced an altered ' + field);
           }
+          const foreign = JSON.parse(original);
+          const reservation = foreign.receipts.find(row => row.request.source === 'civ:commerce:reserve');
+          const reserveOutcome = JSON.parse(reservation.outcome);
+          reserveOutcome.pending.scope.worldId = 'world:-42';
+          reservation.outcome = JSON.stringify(reserveOutcome);
+          const foreignBytes = JSON.stringify(foreign);
+          await write(foreignBytes);
+          const denied = await state().then(() => false, error => error.message.includes('receipts do not match'));
+          require(denied && await read() === foreignBytes, 'A different world reservation authorized a trade');
+
+          // Reopen at the first stored reservation, before its item or currency effect.
+          const interrupted = JSON.parse(original);
+          const reserved = interrupted.receipts.find(row => row.request.source === 'civ:commerce:reserve');
+          const pending = JSON.parse(reserved.outcome).pending;
+          const preTrade = JSON.parse(interrupted.state);
+          preTrade.adventure = { pendingTrade: pending };
+          preTrade.economy = { wallet: 1050, funds: 1000, stock: 8, revision: 0, treasury: 50 };
+          preTrade.inventory = { ...preTrade.inventory, revision: 1, stock: { [terms.itemId]: 1 } };
+          interrupted.revision = reserved.revision;
+          interrupted.receipts = interrupted.receipts.slice(0, reserved.revision);
+          interrupted.state = JSON.stringify(preTrade);
+          await write(JSON.stringify(interrupted));
+          const actor = await open();
+          try { require((await actor.recover()).status === 'denied', 'The interruption was not cancelled'); }
+          finally { actor.close(); }
+          const cancelled = await state();
+          require(cancelled.adventure.pendingTrade === null && equal(cancelled.economy, preTrade.economy) &&
+            equal(cancelled.inventory, preTrade.inventory), 'A cancelled reservation moved money, stock or inventory');
+
           await write(original);
           require(equal(await state(), cold), 'The exact original merchant account did not reopen');
-          return { state: cold, rejectedChanges };
+          return { state: cold, rejectedChanges, foreignReservationRefused: true, coldCancellationPreservedBalances: true };
         } finally { db.close(); }
       }, phase);
     } finally { await page.close(); }
@@ -112,6 +141,7 @@ try {
   const cold = await rehearse('cold');
   assert.deepEqual(cold.state, initial);
   console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,
+    foreignReservationRefused: cold.foreignReservationRefused, coldCancellationPreservedBalances: cold.coldCancellationPreservedBalances,
     wallet: cold.state.economy.wallet, merchantFunds: cold.state.economy.funds, stock: cold.state.economy.stock,
     treasury: cold.state.economy.treasury, inventoryItems: cold.state.inventory.stock['artifice:material:dry-twig'] }, null, 2));
 } finally {

@@ -174,7 +174,7 @@ Start with [the CIV11 requirements](../civilization/CIV_ROADMAP.md#civ11--econom
 
 The canonical civilization aggregate owns player inventory and checks its exact receipt history on cold reopen. Its current field allowlist and replay checks live in `private-roster-adoption.mjs`. Add authoritative funding and commerce terms together with their state and receipt validation. Keep the issued funds finite and verify each trade against the live counter before committing. Use `applyPrivateCommerceInventory` for the catalog item delta and replay the same receipt effects during recovery. The current Redwash accounts use fixture terms for narrow verification. [Canonical inventory and receipt replay](../../src/age-of-integration/private-roster-adoption.mjs) · [Inventory effect](../../src/age-of-integration/private-inventory-ports.mjs)
 
-The existing merchant owner now rebuilds its finite treasury, both purses, stock and inventory from strict receipts on cold open. Use the focused Chromium merchant recovery rehearsal when changing those effects. [Merchant economy recovery](evidence/2026-12-05/v370-merchant-economy-replay.json)
+The existing merchant owner now rebuilds its finite treasury, both purses, stock and inventory from strict receipts on cold open. The same replay ties inventory changes to an exact reservation in the same world and verifies a pending or cancelled trade. Use the focused Chromium merchant recovery rehearsal when changing those effects. [Merchant economy recovery](evidence/2026-12-05/v371-merchant-reservation-replay.json)
 
 ```sh
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs

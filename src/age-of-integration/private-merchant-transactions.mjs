@@ -6,7 +6,7 @@ import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { openGameplayTransactions, gameplayTransition } from './gameplay-transactions.mjs';
-import { applyPrivateCommerceInventory, privateCivilizationActor as actorId, readPrivateInventory, replacePrivateInventory,
+import { applyPrivateCommerceInventory, privateCivilizationActor as actorId, readPrivateCommerceReservation, readPrivateInventory, replacePrivateInventory,
   replayPrivateCommerceInventory, validPrivateInventory } from './private-inventory-ports.mjs';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -150,21 +150,38 @@ export async function openPrivateMerchantTransactions({
       sourceReceiptRevision: fundingProof.receipt.revision, currencyRef, units: playerDelta }) };
   }
 
-  function replayEconomyReceipt(raw, receipt) {
+  function replayEconomyReceipt(raw, receipt, prior) {
     const { request: action } = receipt;
     if (action.actorId !== actorId || action.source !== 'civ:commerce:' + route(action)) return null;
     const kind = route(action);
-    if (kind === 'clear' || kind === 'cancel' || kind === 'reserve') return raw;
+    const state = JSON.parse(raw), { economy, adventure } = state;
+    const pending = adventure.pendingTrade;
     const outcome = JSON.parse(receipt.outcome);
-    const state = JSON.parse(raw), { economy } = state;
+    if (kind === 'reserve') {
+      const reserved = readPrivateCommerceReservation(receipt, scope);
+      return pending === null && reserved ? JSON.stringify({ ...state, adventure: { ...adventure, pendingTrade: reserved } }) : null;
+    }
+    if (kind === 'clear' || kind === 'cancel') {
+      const cleared = kind === 'clear';
+      if (!pending || action.attemptId !== pending.quoteId + ':' + kind || action.attemptId !== receipt.claim ||
+          action.sourceRevision !== pending.request.sourceRevision || action.evidence !== JSON.stringify(pending.request) ||
+          (cleared ? !prior || !equal(prior.request, pending.request) : prior?.request.source !== 'civ:commerce:reserve') ||
+          outcome.kind !== 'trade-pending-cleared' || outcome.version !== 1 || outcome.pendingRevision !== pending.pendingRevision ||
+          outcome.attemptId !== pending.request.attemptId || outcome.reservationRevision !== pending.request.expectedRevision ||
+          outcome.status !== (cleared ? 'committed' : 'denied') || outcome.actionRevision !== (cleared ? prior.revision : null) ||
+          (!cleared && outcome.atomicCancellation !== true)) return null;
+      return JSON.stringify({ ...state, adventure: { ...adventure, pendingTrade: null } });
+    }
     if (kind === 'action') {
-      const restored = replayPrivateCommerceInventory(readPrivateInventory(raw, actorId), receipt, offer);
+      if (!pending || !equal(pending.request, action)) return null;
+      const restored = replayPrivateCommerceInventory(readPrivateInventory(raw, actorId), receipt, offer, scope, prior);
       if (!restored) return null;
       const proposed = planCommerceSettlement(JSON.parse(action.evidence), commerceFrame(raw, action, true), () => true);
       if (!proposed.ok || proposed.plan.totalUnits !== outcome.totalUnits) return null;
       const next = host.applyCommerce(raw, proposed.plan);
       return next && equal(restored, readPrivateInventory(next, actorId)) ? next : null;
     }
+    if (pending) return null;
     if (kind === 'restock') {
       const cycle = Number(action.evidence), quantity = restockQuantity(economy);
       const claim = 'supply:' + cycle + ':restock';
@@ -195,11 +212,12 @@ export async function openPrivateMerchantTransactions({
     if (existing.ok) {
       const { state, receipts } = JSON.parse(existing.raw);
       let restored = initialState;
-      for (const receipt of receipts) {
-        restored = replayEconomyReceipt(restored, receipt);
+      for (const [index, receipt] of receipts.entries()) {
+        restored = replayEconomyReceipt(restored, receipt, receipts[index - 1]);
         if (!restored) break;
       }
       if (!restored || !equal(JSON.parse(restored).economy, JSON.parse(state).economy) ||
+          !equal(JSON.parse(restored).adventure.pendingTrade, JSON.parse(state).adventure.pendingTrade) ||
           !equal(readPrivateInventory(restored, actorId), readPrivateInventory(state, actorId)))
         throw Error('Merchant economy or inventory receipts do not match');
     }
