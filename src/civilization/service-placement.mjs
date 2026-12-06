@@ -3,6 +3,7 @@ import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { writeStagedVillagePaving } from './road-placement.mjs';
 import { withReconciledVillageWorld, withVillagePlacementOwner } from './placement-owner.mjs';
 import { openVillagePlacementStage, validVillagePlacementReceiptOutcome, villageCohortPlacementOutcome,
   villageExtensionPlacementOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementSiteWorldId,
@@ -33,10 +34,40 @@ export function placeCombinedVillageCohort({ cohort, indexedDB, record, scope, w
     async settleStaged(owner) {
       const committed = await commit(owner);
       if (!committed.ok) return committed;
-      const finalized = await owner.finalize(reference =>
-        readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: owner.isCurrent }));
-      return finalized.ok ? { ...finalized, receipt: committed.receipt } : finalized;
+      return finalizeCombinedVillageStage(owner, indexedDB, committed.receipt);
     },
+  }));
+}
+
+async function finalizeCombinedVillageStage(owner, indexedDB, receipt) {
+  const finalized = await owner.finalize(reference =>
+    readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: owner.isCurrent }));
+  return finalized.ok ? { ...finalized, receipt } : finalized;
+}
+
+/** Use the original physical road writer and receipt within one slot lease. */
+export function placeCombinedVillagePaving({ indexedDB, record, scope, placementReceipt, ...host }) {
+  const options = { ...host, scope, isolated: true };
+  return commitStagedVillageBuilding('road', { ...options, record, predecessors: [placementReceipt?.request],
+    indexedDB: mountainV8DatabaseFactory(indexedDB), transactionScope: combinedVillagePlacementScope(scope) },
+  commit => withVillagePlacementOwner(options, async owner => {
+    const status = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: owner.isCurrent });
+    if (!status.ok || status.state !== 'placed' || !placementReceipt?.request ||
+        !sameRequest(status.receipt.request, placementReceipt.request))
+      return { ok: false, state: 'missing-predecessor' };
+
+    const pending = owner.read();
+    if (status.revision !== status.receipt.revision) {
+      // A completed retry replays its own exact receipt without rewriting terrain.
+      return pending.state === 'empty' ? commit(owner) : { ok: false, state: 'pending-recovery' };
+    }
+    if (pending.state !== 'empty' && pending.record !== record) return { ok: false, state: 'unmatched-stage' };
+    let staged = pending.state === 'empty' ? await owner.prepare(record) : pending;
+    if (staged.state === 'prior') staged = await owner.apply(storage => writeStagedVillagePaving(storage, scope, record));
+    if (staged.state !== 'staged') return { ok: false, state: staged.state };
+    const committed = await commit(owner);
+    if (!committed.ok) return committed;
+    return finalizeCombinedVillageStage(owner, indexedDB, committed.receipt);
   }));
 }
 
@@ -74,7 +105,7 @@ export async function inspectCombinedVillagePlacement({ indexedDB, identity, isC
       const { digest } = JSON.parse(evidence);
       if (sourceRevision !== '0' || expectedRevision !== 0 || !/^[a-f0-9]{64}$/.test(digest) ||
           evidence !== villagePlacementReceiptReference(identity, digest, 'placement')) return unavailable;
-      return { ok: true, state: 'placed', receipt };
+      return { ok: true, state: 'placed', receipt, revision: snapshot.revision };
     } finally { tx.close(); }
   } catch {
     return unavailable;

@@ -3,7 +3,7 @@ import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage
 import { draftVillagePlacementStorage } from './placement-save-repair.mjs';
 import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
-import { inspectCombinedVillagePlacement, placeCombinedVillageCohort } from './service-placement.mjs';
+import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
@@ -67,5 +67,7 @@ export async function prepareCombinedSettlementRegion({
   if (!road.ok) return road;
   const place = () => placeCombinedVillageCohort({ ...draft, cohort, storage, indexedDB, locks,
     writeNative: materializer.writeNative, verifyWriteAuthority: isCurrent });
-  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place });
+  const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
+    storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });
+  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place, pave });
 }

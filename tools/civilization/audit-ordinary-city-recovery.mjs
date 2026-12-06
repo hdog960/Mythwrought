@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -22,7 +22,8 @@ const editedCobbles = [-2005, 9, -287];
 const stockRecovery = mode === '--stock-recovery';
 const stock = stockRecovery || patrolEdit || workerCourt || roles || cinnabar || publican || mode === '--stock';
 const verifyAbsentReceipt = mode === '--stock' || mode === '--publican';
-const cohortTransaction = mode === '--cohort-transaction';
+const pavingTransaction = mode === '--paving-transaction';
+const cohortTransaction = pavingTransaction || mode === '--cohort-transaction';
 const combined = stock || cohortTransaction || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
@@ -58,7 +59,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -229,6 +230,30 @@ try {
         require(first.ok && first.receipt.revision === 1, JSON.stringify(first));
         require((await reopen(placement, first.receipt.request)).state === 'finalized', 'Placement did not finalize in the ordinary slot');
       }
+      if (pavingTransaction) {
+        const host = { ...options, indexedDB, record: paved };
+        const badPredecessor = { request: { ...first.receipt.request, evidence: first.receipt.request.evidence + ' ' } };
+        const refused = await service.placeCombinedVillagePaving({ ...host, placementReceipt: badPredecessor });
+        require(!refused.ok && refused.state === 'missing-predecessor' && match(placement, worldStorage) &&
+          worldStorage.getItem(witnessKey) === null, 'A foreign preceding receipt changed the native road slot');
+        let roadLock;
+        const checks = [];
+        const indexed = { open(...args) {
+          checks.push(navigator.locks.query().then(({ held }) =>
+            held.some(lock => lock.name === roadLock && lock.mode === 'exclusive')));
+          return indexedDB.open(...args);
+        } };
+        const locks = { request(name, policy, run) {
+          require(roadLock === undefined, 'The paving transaction acquired the slot lock again');
+          roadLock = name;
+          return navigator.locks.request(name, policy, run);
+        } };
+        const road = await service.placeCombinedVillagePaving({ ...host, indexedDB: indexed, locks, placementReceipt: first.receipt });
+        require(road.ok && road.state === 'finalized' && road.receipt.revision === 2 && match(paved, worldStorage) &&
+          worldStorage.getItem(witnessKey) === null && checks.length === 3 && (await Promise.all(checks)).every(Boolean),
+          'Paving and its receipt did not finalize under one exclusive save lock: ' + JSON.stringify(road));
+        return { placement: first.receipt, road: road.receipt, revokedAuthorityRefused: true };
+      }
       await apply(paved);
       const prepared = { placement: first.receipt, revokedAuthorityRefused: true };
       if (stock) {
@@ -246,8 +271,8 @@ try {
       require(same(JSON.parse(coldEdit.pack2[0]), { ...expected, cells }), 'The stock Pack 2 edit changed additional paving');
       require(Object.entries(original).every(([name, bytes]) => name === 'pack2' || same(bytes, coldEdit[name])),
         'The stock paving edit changed another native save');
-    } else if (stock) {
-      require(match(paved, worldStorage), 'Stock failed to restore the exact ordinary city');
+    } else if (stock || pavingTransaction) {
+      require(match(paved, worldStorage), 'Cold startup failed to retain the exact ordinary city');
     } else {
       require(worldStorage.getItem(witnessKey) !== null, 'The cold page must find the interrupted paving witness');
       if (combined) {
@@ -264,7 +289,9 @@ try {
       const reopened = await reopen(paved, predecessor.road.request);
       require(reopened.ok && reopened.state === 'finalized' && reopened.revision === 2, JSON.stringify(reopened));
     }
-    const retry = await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved });
+    const retry = pavingTransaction ? await service.placeCombinedVillagePaving({ ...options, indexedDB, record: paved,
+      placementReceipt: predecessor.placement }) :
+      await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved });
     require(retry.ok && retry.replayed && same(retry.receipt, predecessor.road), 'A repeated road request changed its durable receipt');
     if (coldEdit) require(same(saveRepair.readVillagePlacementSave(worldStorage, seed), coldEdit),
       'Replaying the original road receipt changed the edited city');
@@ -292,10 +319,10 @@ try {
       roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
       ...(cohortTransaction ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
       ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
-        combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
+        combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -606,7 +633,9 @@ try {
   const recovered = await rehearsal(second, 'reopen', prepared);
   const sha = value => createHash('sha256').update(value).digest('hex');
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
-    authoredBuildings: initial.plots.length, ...(cohortTransaction ? { singleExclusiveCohortTransaction: true } : {}), receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
+    authoredBuildings: initial.plots.length, ...(cohortTransaction ? { singleExclusiveCohortTransaction: true } : {}),
+    ...(pavingTransaction ? { singleExclusivePavingTransaction: true, foreignPredecessorRefused: true } : {}),
+    receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
     ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}), ...(workerArrival ? { workerArrival } : {}), ...(patrolChange ? { patrolChange } : {}) }, null, 2));
 } finally {
   await browser?.close();

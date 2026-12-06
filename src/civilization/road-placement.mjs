@@ -2,7 +2,7 @@ import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
-import { encodeVillagePlacementStage } from './placement-stage.mjs';
+import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { prepareVillageBridge } from './village-bridge.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 import { BLOCK } from '../voxel.mjs';
@@ -13,6 +13,12 @@ const writeRoad = (storage, scope, cells) => {
     return { ok: false };
   return saveM2World(storage, world);
 };
+
+export function writeStagedVillagePaving(storage, scope, record) {
+  const { stage } = openVillagePlacementStage(record, scope);
+  if (!stage?.road || !writeRoad(storage, scope, stage.road).ok)
+    throw Error('The exact village paving could not be applied');
+}
 
 export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepareVillageRoad, options);
 export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
