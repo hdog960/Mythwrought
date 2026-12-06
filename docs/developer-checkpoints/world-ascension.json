@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4a10be8991cd0359493166109fe4cc4cf49b2c6c",
+  "head": "3bcf7dfc1f639cb639ad3d95474126e5442ad1e3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact review packet for the freshly generated city",
+  "phase": "CIV grounded home positions for the generated city",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original source evidence audit now accepts an exact seed42 native report. The generated city has archived visuals for all 20 versions and original Builder native evidence for 17. Exported its 20 exact geometry files and a matching technical sheet, and reran the strict catalog and planner. Missing approval was refused and the isolated planner reproduced all twenty placements and nineteen two-way links.",
-  "blocker": "These are the exact technical inputs for approval. Production admission still needs its original approval receipt.",
-  "remaining": "The wider 32-bed terrain trial is running. Production admissions, ordinary-world activation and actual iPhone qualification are still open.",
-  "next": "Read the wider housing-target result. Use the new report flags to assemble exact evidence for additional residential versions if the target is reached. Keep the completed v337 city and publication gates separate.",
+  "done": "The cold residential audit now resolves exact original bedroom walkable coordinates and checks the native body and support rules. The generated city has 20 distinct grounded home positions alongside its 20 exact authored beds in eight residences. The earlier v337 save and receipt proof remains published.",
+  "blocker": "The verified 20-bed city is a development fixture. Production households still need approved geometry and scoped actor registrations.",
+  "remaining": "The wider 32-bed housing survey is still running. The measured home positions can feed the existing citizen owner. Production admissions, ordinary-world generation, and physical iPhone qualification remain open.",
+  "next": "Collect the wider housing placement report, then bind the verified home positions to the existing citizen owner without adding a separate actor simulation. Use the current exact city for a focused host rehearsal.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Generated city native and paved SHA checks bind all 20 exact transformed plans",
-    "Archived original visuals for 20 versions and 108 archived image digests",
-    "Original catalog rejects incomplete approval; isolated planner finds 20 plots and 19 links"
+    "Native cold audit verified the original Pack 5 bed and a unique grounded, collision-free authored position for all 20 bedrooms",
+    "Node syntax and git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed42-city-admission.mjs",
-    "tools/civilization/audit-city-catalog-path.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-admission.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-technical-candidates.json"
+    "tools/civilization/audit-city-housing.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-home-positions.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Use the archived v335 original-catalog native report to regenerate the v337 reviewed 20-building city bundle",
-    "audit-seed42-city-admission.mjs PINNED_BUILDER CITY_STAGE --native-report=NATIVE_REPORT, then audit-city-catalog-path.mjs with both exact reports and --candidate-sheet=NEW_PATH"
+    "audit-city-housing.mjs PINNED_BUILDER EXACT_CITY_STAGE ARCHIVED_NATIVE_REPORT",
+    "The regular ChatGPT handoff remains docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md."
   ]
 }
