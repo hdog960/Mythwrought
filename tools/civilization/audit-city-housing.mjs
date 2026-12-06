@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
@@ -24,6 +25,7 @@ assert.deepEqual(stage.plots, evidence.selection);
 
 const housing = await inspectSavedVillageStage(bundle.paved, async world => {
   const homes = [];
+  const reservedStanding = new Set();
   for (const plot of stage.plots) {
     const entry = inherited.get(plot.canonicalId);
     if (entry?.category !== 'house') continue;
@@ -41,7 +43,14 @@ const housing = await inspectSavedVillageStage(bundle.paved, async world => {
       assert.equal(mounted.variant, variant);
       assert.equal(mounted.rotation, (orientation + plot.turns) % 4);
       assert.deepEqual(mounted.anchor, anchor);
-      return { room: cell.room, anchor, variant };
+      const room = original.rooms.find(({ id }) => id === cell.room);
+      const distance = ([x, y, z]) => Math.abs(x - anchor[0]) + Math.abs(y - anchor[1]) + Math.abs(z - anchor[2]);
+      const standing = room && original.walkable.filter(local => local.every((value, axis) =>
+        value >= room.min[axis] && value < room.max[axis])).map(at).sort((a, b) => distance(a) - distance(b))
+        .find(([x, feet, z]) => !reservedStanding.has([x, feet, z].join(',')) &&
+          traverseRetainedDescent(world, [{ x, feet, z }]).ok);
+      if (standing) reservedStanding.add(standing.join(','));
+      return { room: cell.room, anchor, variant, ...(standing ? { standing } : {}) };
     });
     homes.push({ canonicalId: plot.canonicalId, sourceVersion: plot.sourceVersion, beds });
   }
@@ -51,5 +60,6 @@ const beds = housing.flatMap(home => home.beds);
 assert.equal(new Set(beds.map(({ anchor }) => anchor.join(','))).size, beds.length);
 console.log(JSON.stringify({ builderHead, scope, placementSha256: evidence.placementSha256,
   pavedStageSha256: evidence.native.paved.stageSha256, placedBuildings: stage.plots.length,
-  residences: housing.length, authoredResidentialBeds: beds.length, proposedCityResidentRange: [32, 64],
+  residences: housing.length, authoredResidentialBeds: beds.length,
+  groundedResidentialPositions: beds.filter(({ standing }) => standing).length, proposedCityResidentRange: [32, 64],
   homes: housing, exactColdHousing: true }, null, 2));
