@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "70f86c61a9b04bae785833f5930936709566fea4",
+  "head": "9f3aad1c0149e38adb21cc3293d786264a508509",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Audit follow-up v387: blocked-route saves, streaming-edge hysteresis, Node 24 qualification and measurements",
+  "phase": "CIV10/CIV11 counter service for a present customer; authority for remaining Alpha work clarified",
   "session": "claude-20261206-personal-recovery-01",
   "operator": "personal",
-  "done": "v387 20261206-audit-followup-rc1. The publican stays registered while her route is blocked and her paused place saves; Chromium saved with the route blocked, cold-reopened stood down with unchanged schedule bytes, cleared the stone and saw her restored at the saved place. A citizen walking out at the streaming edge now returns only when her next route point is resident, removing repeated exit/return. Route-edge exits recorded at 41.9 blocks and returns at 42.2, beyond the 32-block creature draw distance. Route check 7 ms median, 29.5 ms max live. Ledger: commerce stops at 747 receipts by the existing 1,000,000-byte headroom guard. Counter staffed 5 s per 207.8 s cycle. No balance change.",
-  "blocker": "Playwright WebKit download is refused by this host's network allowlist (cdn.playwright.dev and playwright.download.prss.microsoft.com), so the installed WebKit gate stays open; desktop Chromium is not a substitute. Production source and finance approvals are outstanding; commerce terms are scoped disposable fixtures. Physical iPhone and creator publication gates remain open.",
-  "remaining": "Installed WebKit upgrade from 20261129-veilreach-corrective-v2 to v387, creator decisions on counter availability and on ledger headroom or receipt compaction, phone timing of the route check, approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, physical iPhone acceptance and creator publication.",
-  "next": "On a host where Playwright WebKit is installed, run tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit from 20261129-veilreach-corrective-v2 to the v387 candidate with an edited historical save, record the installed upgrade, cached asset counts and offline cold reopen, and keep the result with the v387 regression index.",
+  "done": "v388 20261206-counter-service-rc1. While the player stands on the original public counter stance, the publican's serving rest no longer ends her shift; she leaves once the player steps away, so one visit is no longer limited to about two purchases. The authored route and other citizens are unchanged. Docs now state, per the CIV roadmap, that only final release, deployment and the one-week Alpha playtest wait on the creator; production admission is developer qualification without manufactured grants, terms come from the Adventure owners. The CIV15 settlement ledger capacity design is recorded.",
+  "blocker": "Playwright WebKit download is refused by this host's network allowlist, so the installed WebKit gate needs a WebKit-capable host; physical iPhone acceptance needs the device. Neither is a pending decision.",
+  "remaining": "CIV15 settlement ledger capacity (verified replay checkpoint plus immutable receipt archive), CIV1 exact-version production admission through qualification, production terms through the Adventure AD5-AD7 owners, ordinary-world settlement generation, CIV12-CIV17 coverage, phone timing of the route check, installed WebKit upgrade to the current candidate, physical iPhone acceptance; creator approval only for final release, deployment and the one-week Alpha playtest.",
+  "next": "Implement the CIV15 settlement ledger archive in the canonical gameplay transaction owner: a verified replay checkpoint that seals commerce account, inventory and pending state with the digest of the covered receipts, an immutable checksummed archive record that keeps their claims for duplicate refusal, and cold replay from the checkpoint; prove trades continue past the former 747-receipt stop in --economy-scale.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node 24.22.3: all tests/civ-*.test.mjs including the three civ-pack3-placement-owner Web Locks cases, plus app-update, compact-menu, offline cache, live five-system mobs, all mob-ecosystem, mob-final-source-revision and nonblock-environment-profile passed 258/258 on the final v387 source.",
-    "Node 24 with Playwright Chromium 158.0.8127.88 on the final source: --publican-route-save-blocked, --stock-counter-return, --stock-counter-leave, --publican-route-block, --publican-route-edit, --population, --publican-retirement, --economy-scale, --stock-production-payout, --stock-handcraft, --patrol-edit, --stock-commerce and --shared-funding passed.",
-    "--stock-commerce matched v378 and --patrol-edit matched v362 apart from browser version and the later authoredBuildings field. Cache manifest check verified 780 assets for 20261206-v387."
+    "Node 24.22.3: all tests/civ-*.test.mjs (including the three Web Locks cases and the new counter-service test), app-update, compact-menu, offline cache, live five-system mobs, all mob-ecosystem, mob-final-source-revision and nonblock-environment-profile passed 259/259 on the final v388 source.",
+    "Node 24 with Playwright Chromium 158.0.8127.88 on the final source: --stock-counter-return and --stock-counter-leave (publican still serving 8 s past her rest while the player stood at the counter), --publican-retirement, --stock-handcraft, --stock-production-payout, --population, --publican-route-block, --publican-route-save-blocked and --publican-route-edit passed.",
+    "--stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version. Cache manifest check verified 780 assets for 20261206-v388."
   ],
   "files": [
     "src/civilization/workplace-citizen.mjs",
-    "src/civilization/desert-city-resident.mjs",
     "src/mobs/live-game.mjs",
-    "src/main.mjs",
     "tests/civ-unloaded-workday.test.mjs",
     "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-06/v387-regressions.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v387-publican-route-save-blocked.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v388-regressions.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v388-stock-counter-return.json",
     "docs/developer-checkpoints/evidence/2026-12-06/v387-economy-scale.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v387/stock-counter-return.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }
