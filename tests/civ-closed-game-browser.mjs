@@ -308,13 +308,15 @@ assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
   'The touch movement fixture requires a typed surveyed city.');
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
+const desertCityStreetGuard = process.argv.includes('--desert-city-street-guard');
 const desertCityCommute = process.argv.includes('--desert-city-commute');
 const desertCityCinnabarQuest = process.argv.includes('--desert-city-cinnabar-quest');
 const desertCityFreshLedger = process.argv.includes('--desert-city-fresh-ledger');
 const desertCityCounterLandmark = desertCityFreshLedger || process.argv.includes('--desert-city-counter-landmark');
 const desertCityStaffedCounter = desertCityCounterLandmark || process.argv.includes('--desert-city-staffed-counter');
 const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--desert-city-counter');
-const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || process.argv.includes('--desert-city-resident');
+const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || desertCityStreetGuard ||
+  process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
 assert.ok(!(desertCityResident || desertCityCinnabarQuest) || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
@@ -3689,6 +3691,31 @@ try {
       ...(stockSave ? { stockSave } : {}),
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
+  } else if (desertCityStreetGuard) {
+    await first?.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const proof = JSON.parse(await readFile(resolve(root,
+      'docs/developer-checkpoints/evidence/2026-12-05/v351-negative88-guard-native.json'), 'utf8'));
+    assert.equal(proof.pavedStageSha256, createHash('sha256').update(surveyedVillage.paved).digest('hex'));
+    await active.evaluate(({ camera, from }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(camera[0]), Math.ceil(camera[1]), Math.floor(camera[2]));
+      game.aimAtStagedPoint(from[0], from[1] + 1, from[2]);
+    }, { camera: proof.route[4], from: proof.route[0] });
+    const patrol = await active.waitForFunction(start => {
+      const game = window.__mythwroughtTest, guard = game.cityGuard?.();
+      if (guard?.intent !== 'patrol-east' || !guard.actor?.grounded || guard.actor.position[0] - start < 1.5) return null;
+      return { guard, awakeActors: game.mobStatus().counts.awake };
+    }, proof.route[0][0], { timeout: 55000 }).then(handle => handle.jsonValue());
+    assert.equal(patrol.guard.id, 'citizen:saffroncup-street:-88:guard');
+    assert.equal(patrol.guard.registrationRevision, 1);
+    assert.equal(patrol.guard.placementRevision, surveyedRoadReceipt.revision);
+    assert.ok(patrol.awakeActors >= 1 && patrol.awakeActors <= DEFAULT_ACTIVE_MOBS);
+    assert.deepEqual(errors, []);
+    const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, patrol,
+      roadReceiptRevision: surveyedRoadReceipt.revision, activeLimit: DEFAULT_ACTIVE_MOBS }, null, 2));
   } else if (desertCityCinnabarQuest) {
     await first?.close();
     const active = await openApp();

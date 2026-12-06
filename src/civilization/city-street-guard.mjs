@@ -1,6 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { collides } from '../voxel.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { saffroncupCommute } from './saffroncup-city-commute.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -24,13 +25,25 @@ const saffroncupStreet = Object.freeze({
 });
 export const saffroncupStreetReceipt = cityStreetReceipt(saffroncupStreet);
 
+const signedCityStreet = Object.freeze({
+  scope: Object.freeze({ site: 'civ:surface-v1:-88:-3:-1', seed: -88, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR }),
+  digest: saffroncupCommute.pavedStageSha256,
+});
+const saffroncupPatrols = [
+  { placement: saffroncupStreet, start: -6773, end: -6760, z: -7456, y: 9 },
+  { placement: signedCityStreet, start: -2007, end: -1994, z: -287, y: 10 },
+];
+const patrolFor = world => saffroncupPatrols.find(({ placement: { scope } }) =>
+  world.seed === scope.seed && world.base?.generationProfile?.generator === scope.generator);
+
 export function readSaffroncupPatrol(world) {
-  if (world.seed !== saffroncupStreet.scope.seed || world.base?.generationProfile?.generator !== saffroncupStreet.scope.generator) return null;
+  const patrol = patrolFor(world);
+  if (!patrol) return null;
+  const { start, end, z, y } = patrol;
   const route = [];
-  for (let x = -6773; x <= -6760; x++) {
-    const z = -7456;
-    if (world.get(x, 8, z) !== VILLAGE_ROAD_PAVING_ID) return null;
-    const { feet } = pavedRoadPosition(world, x, 9, z);
+  for (let x = start; x <= end; x++) {
+    if (world.get(x, y - 1, z) !== VILLAGE_ROAD_PAVING_ID) return null;
+    const { feet } = pavedRoadPosition(world, x, y, z);
     const point = [x + .5, feet, z + .5];
     if (collides(world, ...point) || !collides(world, point[0], feet - .025, point[2])) return null;
     route.push(Object.freeze(point));
@@ -41,12 +54,13 @@ export function readSaffroncupPatrol(world) {
 export function openSaffroncupStreetGuard(ports, world) {
   const route = readSaffroncupPatrol(world);
   if (!route) return null;
-  return openWorkplaceCitizen({ ...ports, placement: saffroncupStreet, reference: saffroncupStreetReceipt,
+  const { placement } = patrolFor(world);
+  return openWorkplaceCitizen({ ...ports, placement, reference: cityStreetReceipt(placement),
     shifts: [route.slice(1), route.toReversed().slice(1)],
     displayName: 'Saffroncup Street Guard', appearance: 'aw:leaf-weaver', biome: 'desert', workplace: 'saffroncup-street-guard',
     registryGeneration: 'civ-host-fixture-saffroncup-street-guard', stepHeight: .6, watchHostiles: true,
-    assignment: { id: 'citizen:saffroncup-street:42:guard', occupation: 'street-guard', home: route[0],
-      eastStation: route.at(-1), placement: saffroncupStreet.digest },
+    assignment: { id: 'citizen:saffroncup-street:' + placement.scope.seed + ':guard', occupation: 'street-guard', home: route[0],
+      eastStation: route.at(-1), placement: placement.digest },
     intents: { travel: ['patrol-east', 'patrol-west'], rest: ['watch-east', 'watch-west'] },
   });
 }

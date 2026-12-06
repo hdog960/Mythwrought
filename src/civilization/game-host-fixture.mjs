@@ -261,7 +261,13 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (roadReceipt && saves.isCurrent()) {
             const { readSaffroncupWorkday } = await import('./saffroncup-publican.mjs');
             const tavern = readSaffroncupWorkday(primaryPlacement);
-            if (tavern) observedInstitutions.push(tavern.landmark);
+            if (tavern) {
+              observedInstitutions.push(tavern.landmark);
+              const { openSaffroncupStreetGuard } = await import('./city-street-guard.mjs');
+              const guard = await openSaffroncupStreetGuard({ indexedDB: databaseFactory, storage: worldStorage, scope,
+                placementReceipt: roadReceipt, isCurrent: saves.isCurrent }, opened.world)?.catch(() => null);
+              if (guard) citizens.push(guard);
+            }
             connectDesertCityPublicanCounter = ports => openDesertCityPublicanCounter({ ...ports,
               placementReceipt: primaryPlacement, roadReceipt, isCurrent: saves.isCurrent });
           }
