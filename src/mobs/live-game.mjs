@@ -206,6 +206,7 @@ export function createLiveMobSession({
   let residentHostiles=[];
   function prepareCitizen(citizen){
     const {owner}=citizen;
+    if(!citizen.actorId&&!queryResident(citizen.workday.start))return;
     if(!owner.isCurrent()){
       if(citizen.actorId){
         engine.transition(citizen.actorId,'removed');
@@ -217,7 +218,6 @@ export function createLiveMobSession({
     }
     if(!citizen.actorId){
       const {species}=owner, point=citizen.workday.start;
-      if(!queryResident(point))return;
       const space=query.volume(point,species.body);
       if(space==='unknown')return;
       if(space!=='clear'||!query.grounded(point,species.body)){

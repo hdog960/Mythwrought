@@ -306,7 +306,8 @@ const placementIdentities = Boolean(frostpine) || process.argv.includes('--place
 const surveyedTouch = process.argv.includes('--surveyed-touch');
 assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
   'The touch movement fixture requires a typed surveyed city.');
-const desertCityNeighbors = process.argv.includes('--desert-city-neighbors');
+const desertCityPopulation = process.argv.includes('--desert-city-population');
+const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityResident = desertCityNeighbors || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
@@ -3739,6 +3740,32 @@ try {
       assert.ok(Math.hypot(...row.actor.position.map((value, axis) => value - saved[index].actor.position[axis])) < 1);
     }
     assert.deepEqual(await readWorkdays(), savedWorkdays);
+    let population;
+    if (desertCityPopulation) {
+      const remoteId = 'citizen:desert-city:-88:-3:-1:large-001-west-bedroom';
+      const registered = await reopened.evaluate(() => window.__mythwroughtTest.desertCityResidents()
+        .map(({ id, registrationRevision, placementRevision }) => ({ id, registrationRevision, placementRevision })));
+      assert.equal(registered.length, 32);
+      assert.equal(new Set(registered.map(row => row.id)).size, 32);
+      assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === primaryReceipt.revision));
+      assert.ok(registered.some(row => row.id === remoteId));
+      await reopened.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(-2192, 13, -655);
+        game.aimAtStagedPoint(-2196.5, 14, -654.5);
+      });
+      const remote = await reopened.waitForFunction(({ remoteId, earlierIds }) => {
+        const game = window.__mythwroughtTest;
+        const statuses = game.desertCityResidents?.() ?? [];
+        const resident = statuses.find(row => row.id === remoteId);
+        const previouslyNearby = earlierIds.map(id => statuses.find(row => row.id === id));
+        if (!resident?.actor?.grounded || !['idle', 'active'].includes(resident.actor.state) ||
+            !previouslyNearby.every(row => row?.actor?.state === 'dormant')) return null;
+        return { resident, previouslyNearby, awakeActors: game.mobStatus().counts.awake };
+      }, { remoteId, earlierIds: homes.map(({ id }) => id) }, { timeout: 55000 }).then(handle => handle.jsonValue());
+      assert.ok(remote.awakeActors >= 1 && remote.awakeActors <= DEFAULT_ACTIVE_MOBS);
+      population = { registered, remote, nativeActiveLimit: DEFAULT_ACTIVE_MOBS };
+    }
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     const digest = await setup.evaluate(() => window.fixture.sourceDigest());
     assert.equal(Buffer.from(digest).toString('hex'), surveyedEvidence.pavedSaveSha256);
@@ -3748,6 +3775,7 @@ try {
     const residents = observed.map((row, index) => ({ observed: row, saved: saved[index], restored: restored[index] }));
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       ...(desertCityNeighbors ? { residents, awakeActors, activeLimit: DEFAULT_ACTIVE_MOBS } : { resident: residents[0] }),
+      ...(population ? { population } : {}),
       exactStockCity: true, exactSavedResidentWorkdayBytes: true }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;
