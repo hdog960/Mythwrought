@@ -1,12 +1,16 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { collides } from '../voxel.mjs';
 import { desertCityHomes } from './desert-city-homes.mjs';
-import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
+  villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { saffroncupCommute } from './saffroncup-city-commute.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const scope = Object.freeze({ site: 'civ:surface-v1:-88:-3:-1', seed: -88, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
 const digest = '753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3';
 const reference = villagePlacementReceiptReference(scope, digest);
+export const saffroncupCommuteReference = villagePlacementReceiptReference(scope, saffroncupCommute.pavedStageSha256, 'road');
+const workRoad = villagePlacementReceiptRoute(saffroncupCommuteReference);
 const existingGenerations = new Map([
   ['citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', 'civ-desert-city-resident-bedroom-west'],
   ['citizen:desert-city:-88:-3:-1:medium-014-west-bedroom', 'civ-desert-city-resident-medium-014-west-bedroom'],
@@ -28,27 +32,49 @@ export function readDesertCityHomes(receipt) {
     if (plot?.sourceVersion !== sourceVersion || plot.turns !== turns ||
         !plot.origin.every((value, axis) => value === origin[axis])) return [];
     const assignment = Object.freeze({ id, occupation: 'resident', home: route.at(-1), bed, room, placement: digest });
-    return [{ assignment, route, placement: { scope, digest }, reference, bedVariant,
+    return [{ assignment, house, route, placement: { scope, digest }, reference, bedVariant,
       registryGeneration: existingGenerations.get(id) ?? id }];
+  });
+}
+
+export function readDesertCityWorkdays(placementReceipt, roadReceipt) {
+  const homes = readDesertCityHomes(placementReceipt);
+  if (saffroncupCommute.placementSha256 !== digest || roadReceipt?.claim !== workRoad.claim ||
+      roadReceipt.request?.source !== workRoad.source || roadReceipt.request.evidence !== saffroncupCommuteReference ||
+      !validVillagePlacementReceiptOutcome(saffroncupCommuteReference, roadReceipt.outcome)) return homes;
+  return homes.map(home => {
+    const { assignment } = home;
+    if (home.house !== saffroncupCommute.houseId || assignment.room !== saffroncupCommute.room ||
+        !assignment.home.every((value, axis) => value === saffroncupCommute.route[0][axis])) return home;
+    return { ...home, commute: saffroncupCommute,
+      assignment: Object.freeze({ ...assignment, occupation: 'publican', counter: saffroncupCommute.counter }),
+      registryGeneration: assignment.id + ':saffroncup-publican' };
   });
 }
 
 export async function openDesertCityResidents(ports, world) {
   if (world.seed !== scope.seed || world.base.generationProfile.generator !== scope.generator) return [];
-  const homes = readDesertCityHomes(ports.placementReceipt);
+  const homes = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
   const residents = await Promise.allSettled(homes.map(async residence => {
-    const { assignment: { home: [x, y, z], bed, id }, route, bedVariant } = residence;
+    const { assignment: { home: [x, y, z], bed, id }, route, bedVariant, commute } = residence;
     const isCurrent = () => {
       if (!ports.isCurrent()) return false;
       const cell = world.pack5Layer?.cell(bed);
+      if (commute) {
+        const [cx, cy, cz] = commute.counter;
+        if (collides(world, cx, cy, cz) || !collides(world, cx, cy - .002, cz)) return false;
+      }
       return cell?.symbolicId === 'pack5:082' && cell.variant === bedVariant &&
         !collides(world, x, y, z) && collides(world, x, y - .002, z);
     };
     if (!isCurrent()) return null;
-    return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: id,
-      displayName: 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
-      shifts: [route.slice(0, -1).reverse(), route.slice(1)],
-      intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] },
+    const away = commute?.route ?? route.toReversed();
+    return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + ':saffroncup-publican' : id,
+      displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
+      shifts: [away.slice(1), away.toReversed().slice(1)],
+      ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true } : {}),
+      intents: { travel: [commute ? 'walk-to-tavern-counter' : 'walk-to-home-door', 'return-to-bedside'],
+        rest: [commute ? 'serve-in-taproom' : 'pause-at-home-door', 'rest-at-bedside'] },
     });
   }));
   return residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);

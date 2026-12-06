@@ -308,7 +308,9 @@ assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
   'The touch movement fixture requires a typed surveyed city.');
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
-const desertCityResident = desertCityNeighbors || process.argv.includes('--desert-city-resident');
+const desertCityCommute = process.argv.includes('--desert-city-commute');
+const desertCityResident = desertCityNeighbors || desertCityCommute || process.argv.includes('--desert-city-resident');
+assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
 assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
@@ -3677,14 +3679,20 @@ try {
     await first?.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const visit = page => page.evaluate(() => {
+    const visit = page => page.evaluate(commute => {
       const game = window.__mythwroughtTest;
-      game.teleportCave(-1914, 11, -426);
-      game.aimAtStagedPoint(-1913.6, 12, -413.5);
-    });
+      if (commute) {
+        game.teleportCave(-2069, 13, -384);
+        game.aimAtStagedPoint(-2073.5, 14, -384.5);
+      } else {
+        game.teleportCave(-1914, 11, -426);
+        game.aimAtStagedPoint(-1913.6, 12, -413.5);
+      }
+    }, desertCityCommute);
     await visit(active);
-    const intent = 'walk-to-home-door';
-    const homes = [{ id: 'citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', home: [-1911.5, 11, -440.5] }];
+    const intent = desertCityCommute ? 'walk-to-tavern-counter' : 'walk-to-home-door';
+    const homes = desertCityCommute ? [{ id: 'citizen:desert-city:-88:-3:-1:large-014-west-bedroom', home: [-2073.5, 13, -384.5] }] :
+      [{ id: 'citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', home: [-1911.5, 11, -440.5] }];
     if (desertCityNeighbors) homes.push({ id: 'citizen:desert-city:-88:-3:-1:medium-014-west-bedroom', home: [-1890.5, 12, -438.5] });
     const inspectResidents = () => active.evaluate(() => {
       const game = window.__mythwroughtTest;
@@ -3719,7 +3727,8 @@ try {
     await active.locator('#advancedMenu summary').tap();
     await active.locator('#save').tap({ timeout: 65000 });
     assert.equal(await active.locator('#status').textContent(), 'World edits verified and saved');
-    const readWorkdays = () => setup.evaluate(ids => ids.map(id => window.fixture.readDesertResidentWorkday(id)), saved.map(({ id }) => id));
+    const readWorkdays = () => setup.evaluate(ids => ids.map(id => window.fixture.readDesertResidentWorkday(id)),
+      saved.map(({ id }) => desertCityCommute ? id + ':saffroncup-publican' : id));
     const savedWorkdays = await readWorkdays();
     assert.deepEqual(savedWorkdays.map(bytes => JSON.parse(JSON.parse(bytes).payload).movement.position),
       saved.map(row => row.actor.position));
@@ -3783,6 +3792,7 @@ try {
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       ...(desertCityNeighbors ? { residents, awakeActors, activeLimit: DEFAULT_ACTIVE_MOBS } : { resident: residents[0] }),
       ...(population ? { population } : {}),
+      ...(desertCityCommute ? { employment: 'saffroncup-publican', wroteThroughStockMenu: true } : {}),
       exactStockCity: true, exactSavedResidentWorkdayBytes: true }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;

@@ -251,11 +251,19 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
       let connectDesertCityResidents = null;
       if (slot === -88 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && primaryPlacement && saves.isCurrent()) {
-        const { openDesertCityResidents, readDesertCityHomes } = await import('./desert-city-resident.mjs');
+        const { openDesertCityResidents, readDesertCityHomes, saffroncupCommuteReference } = await import('./desert-city-resident.mjs');
         const homes = readDesertCityHomes(primaryPlacement);
         if (homes.length) {
+          const road = await readCommittedReceipt(databaseFactory, slot, generator, saffroncupCommuteReference);
+          const roadReceipt = road?.ok && road.replayed ? road.receipt : null;
+          if (roadReceipt && saves.isCurrent()) {
+            const { readSaffroncupWorkday } = await import('./saffroncup-publican.mjs');
+            const tavern = readSaffroncupWorkday(primaryPlacement);
+            if (tavern) observedInstitutions.push(tavern.landmark);
+          }
           connectDesertCityResidents = world => openDesertCityResidents({ indexedDB: databaseFactory,
-            storage: worldStorage, scope, placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, world).catch(() => []);
+            storage: worldStorage, scope, placementReceipt: primaryPlacement, roadReceipt,
+            isCurrent: saves.isCurrent }, world).catch(() => []);
         }
       }
       if (saves.isCurrent()) {

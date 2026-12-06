@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261205-city-population-rc2';
-const ASSET_RELEASE='20261205-city-population-rc2';
+const CACHE_NAME=CACHE_PREFIX+'20261205-city-workplace-rc1';
+const ASSET_RELEASE='20261205-city-workplace-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -318,6 +318,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/snow-library-librarian.mjs",
   "./src/civilization/meltglass-innkeeper.mjs",
   "./src/civilization/saffroncup-publican.mjs",
+  "./src/civilization/saffroncup-city-commute.mjs",
   "./src/civilization/avalanche-hospital.mjs",
   "./src/civilization/avalanche-hospital-health.mjs",
   "./src/civilization/hearth-materializer.mjs",

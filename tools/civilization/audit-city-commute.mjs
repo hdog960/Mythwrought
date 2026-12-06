@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
@@ -18,8 +18,9 @@ import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, stagePath, homePath, streetPath, ...extra] = process.argv.slice(2);
-assert.ok(builder && stagePath && homePath && streetPath && !extra.length,
-  'Pass pinned Builder, exact city bundle, verified home routes and original street approaches.');
+const runtimeSource = extra[0]?.startsWith('--runtime-source=') && extra[0].slice('--runtime-source='.length);
+assert.ok(builder && stagePath && homePath && streetPath && extra.length === Number(Boolean(runtimeSource)),
+  'Pass pinned Builder, exact city bundle, verified home routes and original street approaches. Add --runtime-source=PATH to write a verified runtime commute.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -98,5 +99,18 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
     counter, route, outbound: walkResidentRoute(query, route, scope.seed, actor),
     returning: walkResidentRoute(query, route.toReversed(), scope.seed, actor) };
 });
+if (runtimeSource) {
+  assert.ok(result.outbound.ok && result.returning.ok && result.outbound.grounded && result.returning.grounded);
+  const details = { houseId, room: bed.room, tavernId, placementSha256, pavedStageSha256,
+    counter: result.counter, stepHeight: actor.movement.stepHeight };
+  const fields = Object.entries(details).map(([key, value]) => '  ' + key + ': ' + JSON.stringify(value) + ',');
+  const rows = [];
+  for (let offset = 0; offset < result.route.length; offset += 5) {
+    rows.push('    ' + result.route.slice(offset, offset + 5).map(point => JSON.stringify(point)).join(', ') + ',');
+  }
+  const source = ['// Generated from the exact bidirectional native city commute by tools/civilization/audit-city-commute.mjs.',
+    'export const saffroncupCommute = {', ...fields, '  route: [', ...rows, '  ],', '};', ''].join('\n');
+  await writeFile(runtimeSource, source, { flag: 'wx' });
+}
 console.log(JSON.stringify({ scope, placementSha256, pavedStageSha256, houseId, room: bed.room, tavernId,
   residentBody: actor.body, stepHeight: actor.movement.stepHeight, ...result }, null, 2));

@@ -51,15 +51,16 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
 const restSeconds = 5;
 const arrivalDistance = .12;
 
-function routePosition(movement, home, shifts) {
+export function routePosition(movement, home, shifts) {
   if (!movement || ![0, 1].includes(movement.shift)) return false;
   const { shift, waypoint, wait, position } = movement, path = shifts[shift];
   if (!Number.isSafeInteger(waypoint) || waypoint < 0 || waypoint >= path.length ||
       !Number.isFinite(wait) || wait < 0 || wait >= restSeconds ||
       !Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite)) return false;
   const target = path[waypoint], from = path[waypoint - 1] ?? (shift === 0 ? home : shifts[0].at(-1));
-  if (Math.abs(position[1] - target[1]) >= .08) return false;
+  if (position[1] <= Math.min(from[1], target[1]) - .08 || position[1] >= Math.max(from[1], target[1]) + .08) return false;
   if (wait > 0 && (waypoint !== path.length - 1 ||
+      Math.abs(position[1] - target[1]) >= .08 ||
       Math.hypot(position[0] - target[0], position[2] - target[2]) >= arrivalDistance)) return false;
   return [0, 2].every(axis => position[axis] >= Math.min(from[axis], target[axis]) - .18 &&
     position[axis] <= Math.max(from[axis], target[axis]) + .18);
