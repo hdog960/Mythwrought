@@ -1,4 +1,5 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { collides } from '../voxel.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { saffroncupCommute } from './saffroncup-city-commute.mjs';
@@ -55,7 +56,19 @@ export function openSaffroncupStreetGuard(ports, world) {
   const route = readSaffroncupPatrol(world);
   if (!route) return null;
   const { placement } = patrolFor(world);
-  return openWorkplaceCitizen({ ...ports, placement, reference: cityStreetReceipt(placement),
+  const readRevision = createMobSourceRevision(world);
+  let lastRevision = readRevision(), supported = true;
+  function isCurrent() {
+    if (!ports.isCurrent()) return false;
+    const revision = readRevision();
+    if (revision !== lastRevision) {
+      lastRevision = revision;
+      const current = readSaffroncupPatrol(world);
+      supported = current?.every((point, index) => point.every((value, axis) => value === route[index][axis])) === true;
+    }
+    return supported;
+  }
+  return openWorkplaceCitizen({ ...ports, placement, isCurrent, reference: cityStreetReceipt(placement),
     shifts: [route.slice(1), route.toReversed().slice(1)],
     displayName: 'Saffroncup Street Guard', appearance: 'aw:leaf-weaver', biome: 'desert', workplace: 'saffroncup-street-guard',
     registryGeneration: 'civ-host-fixture-saffroncup-street-guard', stepHeight: .6, watchHostiles: true,

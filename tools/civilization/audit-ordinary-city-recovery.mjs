@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -17,7 +17,9 @@ const publican = population || retirement || mode === '--publican';
 const cinnabar = mode === '--cinnabar';
 const roles = mode === '--roles';
 const workerCourt = mode === '--worker-court';
-const stock = workerCourt || roles || cinnabar || publican || mode === '--stock';
+const patrolEdit = mode === '--patrol-edit';
+const editedCobbles = [-2005, 9, -287];
+const stock = patrolEdit || workerCourt || roles || cinnabar || publican || mode === '--stock';
 const combined = stock || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
@@ -53,7 +55,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar, roles, workerCourt }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar, roles, workerCourt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -176,7 +178,16 @@ try {
       }
       return { ...prepared, road: await commitRoad(first.receipt) };
     }
-    if (stock) {
+    const coldEdit = patrolEdit ? saveRepair.readVillagePlacementSave(worldStorage, seed) : null;
+    if (coldEdit) {
+      const original = stage(paved).staged;
+      const expected = JSON.parse(original.pack2[0]);
+      const cells = expected.cells.filter(record => !editedCobbles.every((value, axis) => record[axis] === value));
+      require(cells.length === expected.cells.length - 1, 'The original paving did not contain the required test cell');
+      require(same(JSON.parse(coldEdit.pack2[0]), { ...expected, cells }), 'The stock Pack 2 edit changed additional paving');
+      require(Object.entries(original).every(([name, bytes]) => name === 'pack2' || same(bytes, coldEdit[name])),
+        'The stock paving edit changed another native save');
+    } else if (stock) {
       require(match(paved, worldStorage), 'Stock failed to restore the exact ordinary city');
     } else {
       require(worldStorage.getItem(witnessKey) !== null, 'The cold page must find the interrupted paving witness');
@@ -196,16 +207,19 @@ try {
     }
     const retry = await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved });
     require(retry.ok && retry.replayed && same(retry.receipt, predecessor.road), 'A repeated road request changed its durable receipt');
+    if (coldEdit) require(same(saveRepair.readVillagePlacementSave(worldStorage, seed), coldEdit),
+      'Replaying the original road receipt changed the edited city');
     require(worldStorage.getItem(witnessKey) === null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
       'Ordinary recovery affected the unrelated world or left a witness');
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
-    return { exactColdOrdinarySave: true, roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population && !cinnabar && !roles && !workerCourt ? { absentReceiptPreservedTornSave: true } : {}) } :
+    return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : { exactColdOrdinarySave: true }),
+      roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
+      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population && !cinnabar && !roles && !workerCourt && !patrolEdit ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar, roles, workerCourt });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar, roles, workerCourt, patrolEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -218,10 +232,10 @@ try {
   const first = await context.newPage();
   await first.goto(url + '/rehearse');
   let prepared = await rehearsal(first, 'stage');
-  let institution, workday, adventure, cityRoles, workerArrival;
+  let institution, workday, adventure, cityRoles, workerArrival, patrolChange;
   if (stock) {
     const appUrl = url + '/?production-ui=1';
-    if (!retirement && !population && !cinnabar && !roles && !workerCourt) {
+    if (!retirement && !population && !cinnabar && !roles && !workerCourt && !patrolEdit) {
       const game = await context.newPage();
       await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
       await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
@@ -251,7 +265,36 @@ try {
       const profile = window.__mythwroughtTest?.fourBiomeProfile();
       return profile?.seed === seed && profile.generator === generator;
     }, scope, { timeout: 120000 });
-    if (workerCourt) {
+    if (patrolEdit) {
+      await continued.bringToFront();
+      await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2005, 10, -286));
+      const patrol = await continued.waitForFunction(() => {
+        const guard = window.__mythwroughtTest.stockDesertCityRoles().guard;
+        return guard?.actor?.grounded && guard.actor.position[0] > -2004.5 ? guard : null;
+      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+      assert.equal(patrol.placementRevision, 2);
+      await continued.evaluate(([x, y, z]) => {
+        const game = window.__mythwroughtTest;
+        if (game.block(x, y, z) !== 71) throw Error('Original cobbles missing');
+        game.aimAtStagedPoint(x + .5, y + .86, z + .5);
+      }, editedCobbles);
+      await continued.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+        editedCobbles.join(','), { timeout: 15000 });
+      await continued.locator('#dig').click();
+      await continued.waitForFunction(cell => window.__mythwroughtTest.block(...cell) !== 71 &&
+        window.__mythwroughtTest.stockDesertCityRoles().guard === null, editedCobbles, { timeout: 25000 });
+      await continued.locator('#menu').click();
+      await continued.locator('#advancedMenu summary').click();
+      await continued.locator('#save').click();
+      assert.equal(await continued.locator('#status').textContent(), 'World edits verified and saved');
+      await continued.reload({ waitUntil: 'domcontentloaded' });
+      await continued.waitForFunction(() => window.__mythwroughtTest?.stockDesertCityResidents().length === 32,
+        undefined, { timeout: 90000 });
+      const cold = await continued.evaluate(cell => ({ changed: window.__mythwroughtTest.block(...cell) !== 71,
+        guard: window.__mythwroughtTest.stockDesertCityRoles().guard }), editedCobbles);
+      assert.deepEqual(cold, { changed: true, guard: null });
+      patrolChange = { removed: editedCobbles, stockMine: true, stockSave: true, retiredGuard: true, coldGuardStayedClosed: true };
+    } else if (workerCourt) {
       await continued.bringToFront();
       const court = nativeWorker.authoredCourse.at(-1);
       await continued.evaluate(point => window.__mythwroughtTest.teleportCave(...point), court.map(Math.floor));
@@ -488,7 +531,7 @@ try {
   const sha = value => createHash('sha256').update(value).digest('hex');
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
-    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}), ...(workerArrival ? { workerArrival } : {}) }, null, 2));
+    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}), ...(workerArrival ? { workerArrival } : {}), ...(patrolChange ? { patrolChange } : {}) }, null, 2));
 } finally {
   await browser?.close();
   server.close();
