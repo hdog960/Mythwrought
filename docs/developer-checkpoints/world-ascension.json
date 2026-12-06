@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "40d287507fc76394fa8c89fbd72abc7fd77c0f7f",
+  "head": "c7fd80f5a8fbf3d616eade24d021f3bc17b546cb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV four original large homes jointly verified",
+  "phase": "CIV exact foundation and entrance for all twelve original homes at one city site",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The competing last three-bed original moved to [-2125,11,-401] after Saltlinden was reserved first. All four original large houses passed their exact foundation, approach and native entrance checks with cumulative reservations. The original world stayed byte exact. The durable joint report supplies a verified prefix for the next city run.",
-  "blocker": "All four rare houses now fit, while the full 32-bed city save is still in progress. The prior exact trial reached 23 plots and 29 beds.",
-  "remaining": "Finish the targeted 32-bed city trial, then cold-reopen to check authored bed anchors, variants, orientation, grounded standing positions and native route budgets. Ordinary and production activation remain open.",
-  "next": "Run or resume the 32-bed seed -88 [-3,-1] city using the committed v337-negative88-four-compatible-homes.json as JOINT_REPORT with the exact command in CONTINUATION.md. If the city stages, run audit-city-housing.mjs against the exact native report and stage. The handoff is ready for regular ChatGPT.",
+  "done": "Reserving the six hardest large homes before six medium homes gave a complete 12-plot original residential cohort on seed -88 [-3,-1]. Across 422 exact oriented probes, all 12 accepted plans cleared their authored native entrances with cumulative footprint and approach reservations. The source save remained byte exact. The regular ChatGPT handoff now contains copy-ready replay and cold verification commands.",
+  "blocker": "The exact residential terrain and entrances are verified, and the full city staging and storage budgets remain under test.",
+  "remaining": "Verify the full residential cohort in a connected, paved and cold-reopened 32-bed city. Citizen registration and natural-world activation remain open, along with production approval and physical iPhone qualification.",
+  "next": "Use the all-compatible-homes evidence directly as --resume-poses for the 32-bed commands in ALPHA_MANUAL_HANDOFF.md. If the city stages, verify the authored beds and grounded standing positions through audit-city-housing.mjs. Preserve the exact native result before changing another source or site.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Initial four-home scout isolated conflict between large:013 and Saltlinden",
-    "Four-home reordering passed 314 native oriented plot probes, all four authored entrances and byte-exact source preservation",
-    "Planner syntax and committed report verification"
+    "422 native oriented probes for 12 original homes with earlier footprint and entrance reservations",
+    "All 12 authored entrance checks and source world byte equality",
+    "Validated complete published joint report"
   ],
   "files": [
-    "tools/civilization/audit-natural-city.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-four-residential-fits.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-four-compatible-homes.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-all-compatible-homes.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Manual ChatGPT handoff at docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "Current temporary city native report /tmp/mythwrought-v337-housing32-negative88.native.json. Stage target /tmp/mythwrought-v337-housing32-negative88.stage.json. A fresh workspace uses the published joint report."
+    "Copy-ready next action in ALPHA_MANUAL_HANDOFF.md",
+    "Current workspace outputs /tmp/mythwrought-v337-full-housing-negative88.native.json, .stage.json and .physical.json. Use the handoff command if the process has stopped or if the workspace is new."
   ]
 }
