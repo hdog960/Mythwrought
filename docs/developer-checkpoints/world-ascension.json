@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "65b3109d2a5852da66c71d4c6641fc81750eb51c",
+  "head": "ff7ac5488c4b7cc762c1bdeb3e2cb285a6315056",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 and CIV7 canonical native paving write",
+  "phase": "CIV4 and CIV7 durable paired placement and paving witness",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The prepared region can pave the exact road stage under one exclusive native save lock from preceding city receipt validation through strict new receipt and stage finalization. The original native road save writes its exact 2,189 cobbles. An altered preceding receipt preserves the city, and retry returns the exact committed paving receipt without rebuilding.",
-  "blocker": "The exact production source approval references, physical iPhone qualification and creator publication remain pending.",
-  "remaining": "Keep both prepared stages durable between separate placement and paving operations. Connect valid approved sources through ordinary combined startup, finish integrated Alpha qualification and verify the physical Home Screen build.",
-  "next": "Persist a scoped paired-stage intention before the first physical write and preserve it across the gap between placement and paving. Recover only the exact original road under its canonical preceding placement receipt. Keep regular gameplay separate until the existing save lock and witnesses clear.",
+  "done": "Building and paving now enter one compressed, exact scoped witness before the original physical write. Once building receipt 1 is verified, the owner switches the witness to paving with one write instead of clearing it. Chromium cold reopened after the first phase, refused normal play between phases, completed paving receipt 2 and retired the exact witness.",
+  "blocker": "Original exact-version production approvals, physical iPhone qualification and creator production publication remain open.",
+  "remaining": "Connect normal stock startup to automatically resume a verified prior paving phase. Admit approved production catalog sources, finish Alpha qualification and verify the physical device and creator release.",
+  "next": "Connect stock startup to recognize the paired witness in its paving phase, verify the original canonical placement receipt from the stored pair, and resume exact paving before opening the normal shared play lease. Keep unknown, mismatched and unauthorized pending bytes protected.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The focused Chromium paving-transaction rehearsal applied and cold-reopened both exact seed 42 stages, held each exclusive lease through strict receipt verification and refused a mismatched preceding receipt.",
-    "All sixteen focused app-update and offline atomic-cache tests passed. The new cache manifest verifies 780 pinned assets."
+    "Focused Chromium paired-stage interruption on the exact seed 42 archive rejected a mismatched stage, switched the durable witness, refused a shared player lease, and cold restored the exact paving stage and receipts.",
+    "Nineteen placement-owner, app-update and offline-cache tests passed. The cache manifest verified 780 pinned assets."
   ],
   "files": [
-    "src/civilization/road-placement.mjs",
-    "src/civilization/service-placement.mjs",
+    "src/civilization/placement-stage.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/cohort-placement.mjs",
     "src/civilization/combined-settlement-region.mjs",
     "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-05/v367-paired-settlement-witness.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v366-combined-paving-transaction.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v365-combined-region-paving.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz"
   ]
 }
