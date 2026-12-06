@@ -70,6 +70,31 @@ export function applyPrivateCommerceInventory(inventory, { itemId, playerItemDel
   return { ...inventory, stock, revision: inventory.revision + 1 };
 }
 
+export function replayPrivateCommerceInventory(inventory, receipt, offer) {
+  try {
+    const { request } = receipt;
+    if (request.actorId !== privateCivilizationActor || request.source !== 'civ:commerce:action' ||
+        request.attemptId !== receipt.claim || request.expectedRevision + 1 !== receipt.revision) return null;
+    const quote = JSON.parse(request.evidence);
+    const outcome = JSON.parse(receipt.outcome);
+    if (outcome.kind !== 'adventure-trade' || quote.attemptId !== request.attemptId ||
+        typeof outcome.quoteId !== 'string' || outcome.pendingRevision !== outcome.quoteId ||
+        request.attemptId !== outcome.quoteId + ':action' || quote.scope?.actorId !== privateCivilizationActor ||
+        quote.expectedAggregateRevision !== request.expectedRevision || outcome.merchantId !== offer.merchantId ||
+        outcome.itemId !== offer.itemId || outcome.currencyRef !== offer.currencyRef ||
+        quote.expectedCurrencyRef !== outcome.currencyRef || quote.expectedTotalUnits !== outcome.totalUnits ||
+        quote.expectedCatalogRevision !== offer.catalogRevision || quote.expectedValuationRevision !== offer.valuationRevision ||
+        quote.expectedStockPolicyRevision !== offer.stockPolicyRevision ||
+        !Number.isSafeInteger(outcome.totalUnits) || outcome.totalUnits < 1 ||
+        !Number.isSafeInteger(outcome.quantity) || outcome.quantity < 1 || !['buy', 'sell'].includes(outcome.side) ||
+        !['itemId', 'merchantId', 'quantity', 'side'].every(field => quote[field] === outcome[field])) return null;
+    const { itemId, quantity, side } = outcome;
+    return applyPrivateCommerceInventory(inventory, { itemId, playerItemDelta: side === 'buy' ? quantity : -quantity });
+  } catch {
+    return null;
+  }
+}
+
 // Reopen from the original Artifice table and receipt, never from unverified quantities.
 export function verifyStarterAward(outcome, claim, seed) {
   const table = lootTables.find(candidate => candidate.sourceRef === outcome.speciesId);

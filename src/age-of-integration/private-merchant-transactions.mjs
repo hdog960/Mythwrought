@@ -6,7 +6,7 @@ import { planPendingClear, planPendingReservation } from '../age-of-discovery/pe
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { openGameplayTransactions, gameplayTransition } from './gameplay-transactions.mjs';
 import { applyPrivateCommerceInventory, privateCivilizationActor as actorId, readPrivateInventory, replacePrivateInventory,
-  validPrivateInventory } from './private-inventory-ports.mjs';
+  replayPrivateCommerceInventory, validPrivateInventory } from './private-inventory-ports.mjs';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const natural = value => Number.isSafeInteger(value) && value >= 0;
@@ -151,9 +151,19 @@ export async function openPrivateMerchantTransactions({
 
   const owner = await openGameplayTransactions({ indexedDB, ...host });
   try {
-    const existing = await owner.read();
+    const existing = await owner.snapshot();
     if (!existing.ok && (existing.reason !== 'missing-profile' || !(await owner.initialize()).ok))
       throw Error('Merchant aggregate is unavailable');
+    if (existing.ok) {
+      const { state, receipts } = JSON.parse(existing.raw);
+      let restored = readPrivateInventory(initialState, actorId);
+      for (const receipt of receipts) {
+        if (route(receipt.request) !== 'action') continue;
+        restored = replayPrivateCommerceInventory(restored, receipt, offer);
+        if (!restored) break;
+      }
+      if (!restored || !equal(restored, readPrivateInventory(state, actorId))) throw Error('Merchant inventory receipts do not match');
+    }
   } catch (error) {
     owner.close();
     throw error;
