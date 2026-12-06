@@ -1,24 +1,11 @@
 import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
-import { SELECTED_SEED_KEY } from '../seeds.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
-import { readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
+import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { prepareVillageBridge } from './village-bridge.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 import { BLOCK } from '../voxel.mjs';
-
-function copySlot(seed, snapshot) {
-  const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(snapshot, 'pack3') }))) {
-    keys.forEach((key, index) => {
-      const value = snapshot[owner][index];
-      if (value !== null) bytes.set(key, value);
-    });
-  }
-  return { getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
-    removeItem: key => bytes.delete(key) };
-}
 
 const writeRoad = (storage, scope, cells) => {
   const { world, base, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
@@ -50,7 +37,7 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
     return saveM2World(writes, candidate);
   }
 
-  const staging = copySlot(seed, before);
+  const staging = draftVillagePlacementStorage(seed, before);
   if (!writeBridge(staging).ok) return { ok: false, state: 'bridge-staging' };
   const staged = readVillagePlacementSave(staging, seed);
   const anchor = plan.deck.toSorted(([x, , z], [a, , b]) => x - a || z - b)[0];
@@ -83,7 +70,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
     return { ok: false, state: 'unsaved-source' };
   if (includePack3 && (!world.pack3Runtime || before.pack3[0] !== world.pack3Runtime.serialize()))
     return { ok: false, state: 'unsaved-source' };
-  const staging = copySlot(seed, before);
+  const staging = draftVillagePlacementStorage(seed, before);
   if (!writeRoad(staging, scope, plan.cells).ok) return { ok: false, state: 'road-staging' };
   const staged = readVillagePlacementSave(staging, seed, saveOwners);
   const extension = extendExistingStreet ? 'street-' + route.at(-1).join('-') : undefined;

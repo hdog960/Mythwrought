@@ -640,6 +640,13 @@ async function verifySurveyedSettlementWrite({ survey, village, scope, record, e
   const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, village);
   const ownedSave = { includePack3: Object.hasOwn(expected, 'pack3') };
   const before = readVillagePlacementSave(storage, scope.seed, ownedSave);
+  const nativeDraft = materializer.stage(storage);
+  assert.ok(nativeDraft.ok, JSON.stringify(nativeDraft));
+  assert.equal(nativeDraft.record, record);
+  assert.deepEqual(readVillagePlacementSave(storage, scope.seed, ownedSave), before);
+  const [primary] = villagePlacementSaveKeys(scope.seed).base;
+  const unreadablePrimary = { getItem: key => key === primary ? null : storage.getItem(key) };
+  assert.deepEqual(materializer.stage(unreadablePrimary), { ok: false, state: 'unsaved-source' });
   const revoked = survey.preparePlacement();
   assert.ok(revoked.ok, JSON.stringify(revoked));
   const restoreEligibility = withdrawEligibility();
@@ -656,7 +663,7 @@ async function verifySurveyedSettlementWrite({ survey, village, scope, record, e
   const placed = await cohort.place({ ...options, record, writeNative: materializer.writeNative });
   assert.equal(placed.state, 'staged');
   assert.deepEqual(readVillagePlacementSave(storage, scope.seed, ownedSave), expected);
-  return { plots: survey.plots.length, exactNativeOwnerBytes: true, changedEligibilityBeforeLeaseRefused: true };
+  return { plots: survey.plots.length, exactNativeOwnerBytes: true, exactSavedSlotDraft: true, unsavedSourceRefused: true, changedEligibilityBeforeLeaseRefused: true };
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {

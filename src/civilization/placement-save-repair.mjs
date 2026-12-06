@@ -5,7 +5,7 @@ import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
 import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
-import { worldSlotKey } from '../seeds.mjs';
+import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
 
 function baseKeys(seed) {
@@ -33,6 +33,18 @@ export function villagePlacementSaveKeys(seed, { includePack3 = false } = {}) {
 export function readVillagePlacementSave(storage, seed, options) {
   return Object.fromEntries(Object.entries(villagePlacementSaveKeys(seed, options)).map(([owner, keys]) =>
     [owner, keys.map(key => storage.getItem(key))]));
+}
+
+export function draftVillagePlacementStorage(seed, snapshot) {
+  const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(snapshot, 'pack3') }))) {
+    keys.forEach((key, index) => {
+      const value = snapshot[owner][index];
+      if (value !== null) bytes.set(key, value);
+    });
+  }
+  return { getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
+    removeItem: key => bytes.delete(key) };
 }
 
 // The durable owner may also complete an interrupted Pack 2 or base journal

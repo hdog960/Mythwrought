@@ -3,6 +3,8 @@ import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
+import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
+import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { placeVillageTrade, tradePlacementTransform } from './trade-materializer.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
@@ -58,16 +60,51 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     });
   }
 
-  // The cohort owner supplies a storage port for the already-verified slot.
-  function writeNative(storage) {
-    requireCurrent();
+  function openSource(storage) {
     const { world: candidate, source } = openM2World(storage, planM2WorldChoice(String(seed)));
     if (source !== 'primary' || candidate.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer could not reopen the source primary');
-    place(candidate, mountSettlementConstruction(candidate, storage, { includePack3 }));
+    return candidate;
+  }
+  function saveNative(storage, candidate, layers) {
+    place(candidate, layers);
     const saved = saveM2World(storage, candidate);
     if (!saved.ok) throw Error('Settlement native save failed: ' + saved.reason);
   }
 
-  return Object.freeze({ includePack3, place, writeNative });
+  // The cohort owner supplies a storage port for the already-verified slot.
+  function writeNative(storage) {
+    requireCurrent();
+    const candidate = openSource(storage);
+    saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3 }));
+  }
+
+  function stage(storage) {
+    requireCurrent();
+    const owners = { includePack3: includePack3 || Boolean(world.pack3Runtime?.size()) ||
+      storage.getItem(pack3OverlayKey(seed)) !== null };
+    const before = readVillagePlacementSave(storage, seed, owners);
+    const pack2 = world.pack2Snapshot();
+    if (before.base[0] !== JSON.stringify(world.save()) ||
+        (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
+      return { ok: false, state: 'unsaved-source' };
+    const draft = draftVillagePlacementStorage(seed, before);
+    const candidate = openSource(draft);
+    const layers = mountSettlementConstruction(candidate, draft, owners);
+    const sameLayer = (snapshot, current) => current ? JSON.stringify(snapshot) === JSON.stringify(current.snapshot()) :
+      snapshot.entries.length === 0;
+    if (!sameLayer(layers.manual14.snapshot(), world.manual14Layer) ||
+        !sameLayer(layers.pack5.snapshot(), world.pack5Layer) ||
+        (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
+          layers.pack3.runtime.size() !== 0)))
+      return { ok: false, state: 'unsaved-source' };
+    saveNative(draft, candidate, layers);
+    requireCurrent();
+    const scope = Object.freeze({ seed, generator, site: site.id });
+    const staged = readVillagePlacementSave(draft, seed, owners);
+    const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
+    return Object.freeze({ ok: true, record, scope });
+  }
+
+  return Object.freeze({ includePack3, place, stage, writeNative });
 }
