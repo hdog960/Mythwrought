@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "61b1ce310fd2557582d862f718a726219d00436e",
+  "head": "deeaf8ad7a1999b387575e86f9341db6edb2f6c5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV11 reconstruct merchant economy and inventory from receipts",
+  "phase": "CIV11 scope canonical commerce receipt replay to its exact reservation",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The existing strict merchant account now replays its finite treasury, both purses, stock and inventory from the original economic settlement rules when it opens. Chromium reopened the exact funded craft, buy, restock and sale with the counter unstaffed and refused a changed wallet, merchant funds, stock or treasury without rewriting the altered stored record.",
-  "blocker": "Production catalog approval references and physical iPhone and creator acceptance remain open. The shared stock commerce interface still needs approved terms.",
-  "remaining": "Extend the shared civilization replay to authenticate the same merchant effects and connect an approved normal service to the existing shared economy. Keep ordinary generation gated by original source review and complete physical iPhone and creator production acceptance.",
-  "next": "Prepare the shared civilization's receipt replay to apply an authenticated merchant inventory effect alongside existing craft and creature awards without adding a separate inventory. Continue using the finite treasury and stock owner.",
+  "done": "The merchant inventory effect now requires its original preceding reservation, correct world and profile and exact action request. Cold account recovery also verifies whether that reservation remains pending or was settled or cancelled. Chromium refused a foreign-world reservation and recovered an interrupted original trade without moving money, stock or inventory.",
+  "blocker": "Exact catalog source approvals, production commerce terms and physical iPhone and creator production acceptance remain open.",
+  "remaining": "Connect reviewed native service terms to the shared civilization owner and reuse the authenticated merchant effects without introducing a second inventory. Complete approved ordinary settlement generation and the physical Home Screen release gates.",
+  "next": "Add the same scoped commerce receipt effect to shared civilization replay while preserving the existing crafting, fishing and creature receipts. Use an authenticated native placement and service policy to adopt one real account through the existing UNI owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused Chromium real IndexedDB merchant recovery replayed funding, buying, restocking and selling and rejected altered wallet, funds, stock and treasury.",
-    "Eighteen merchant inventory, app update and atomic-cache tests passed. The stage manifest verified 780 exact pinned assets."
+    "Scoped Chromium strict IndexedDB replay rejected the altered reservation world, kept the saved bytes and cancelled the interrupted original reservation with identical funds, stock and items.",
+    "Eighteen focused merchant inventory, app-update and atomic-cache tests passed. The candidate manifest verified 780 pinned assets."
   ],
   "files": [
+    "src/age-of-integration/private-inventory-ports.mjs",
     "src/age-of-integration/private-merchant-transactions.mjs",
+    "tests/civ-commerce-inventory.test.mjs",
     "tests/civ-merchant-recovery-browser.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-05/v371-merchant-reservation-replay.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v370-merchant-economy-replay.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v349-same-snapshot-craft-funding-browser.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v369-stock-reviewed-region-rehearsal.json"
   ]
 }
