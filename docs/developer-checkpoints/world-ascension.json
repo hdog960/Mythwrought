@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "deeaf8ad7a1999b387575e86f9341db6edb2f6c5",
+  "head": "972da7364fd65657dfda3cd8b04ce4e5a8408df8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV11 scope canonical commerce receipt replay to its exact reservation",
+  "phase": "CIV11 bind an exact native merchant offer in the shared civilization owner",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The merchant inventory effect now requires its original preceding reservation, correct world and profile and exact action request. Cold account recovery also verifies whether that reservation remains pending or was settled or cancelled. Chromium refused a foreign-world reservation and recovered an interrupted original trade without moving money, stock or inventory.",
-  "blocker": "Exact catalog source approvals, production commerce terms and physical iPhone and creator production acceptance remain open.",
-  "remaining": "Connect reviewed native service terms to the shared civilization owner and reuse the authenticated merchant effects without introducing a second inventory. Complete approved ordinary settlement generation and the physical Home Screen release gates.",
-  "next": "Add the same scoped commerce receipt effect to shared civilization replay while preserving the existing crafting, fishing and creature receipts. Use an authenticated native placement and service policy to adopt one real account through the existing UNI owner.",
+  "done": "The canonical civilization aggregate now accepts a reviewed merchant offer only after it matches the exact recorded placement version and current native counter. Chromium used the authored Saffroncup placement receipt with disposable terms, refused an unstaffed counter, a foreign version and a counter revision that changed during the write, then reopened the original exact offer without changing inventory.",
+  "blocker": "Approved production source and commerce references, physical iPhone qualification and creator publication remain open.",
+  "remaining": "Quote and settle the registered offer under the same canonical world and inventory scope with finite merchant balances. Obtain production source and commerce approval and complete the installed physical iPhone and creator release gates.",
+  "next": "Use the saved canonical merchant offer and the current exact native counter to produce a quote in the same world and revision. Preserve the original inventory and pricing policies and then connect the trade settlement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Scoped Chromium strict IndexedDB replay rejected the altered reservation world, kept the saved bytes and cancelled the interrupted original reservation with identical funds, stock and items.",
-    "Eighteen focused merchant inventory, app-update and atomic-cache tests passed. The candidate manifest verified 780 pinned assets."
+    "Focused Chromium IndexedDB rehearsal used the exact archived Saffroncup placement, verified shared offer receipt revision 2 and refused absent, mismatched and stale counter authority. Eighteen commerce inventory and exact offline asset tests passed."
   ],
   "files": [
-    "src/age-of-integration/private-inventory-ports.mjs",
-    "src/age-of-integration/private-merchant-transactions.mjs",
-    "tests/civ-commerce-inventory.test.mjs",
+    "src/age-of-integration/private-roster-adoption.mjs",
     "tests/civ-merchant-recovery-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/alpha-handoff-files.txt"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-05/v372-shared-merchant-offer.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v371-merchant-reservation-replay.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v370-merchant-economy-replay.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v369-stock-reviewed-region-rehearsal.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz"
   ]
 }
