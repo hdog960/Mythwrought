@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "157ecb33e52fb70a221ce5a5bdec5ed812b79fa7",
+  "head": "32f7f145af0f9b47f31482a0136d7f98e1cbfa2d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV11 shared inventory for Adventure trade",
+  "phase": "CIV11 exact trade inventory receipt recovery",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v345 routes existing Adventure merchant item deltas through the shared inventory port and verifies the entire resulting inventory. A focused Chromium run with the real UNI writer settled the existing fixture buy and sell, reopened exact purchase bytes, refused the repeat, and conserved both balances. The original Adventure source and manual continuation are pinned.",
-  "blocker": "The only current merchant currency terms are private fixture terms. The original Adventure source expects the game owner to supply authoritative shared currency and funding. Production source admission and Home Screen release approvals remain pending.",
-  "remaining": "Verify live staffed service through the stock game. Extend the current civilization aggregate with authoritative funded commerce terms and exact receipt reconstruction before enabling paid service. Ordinary activation, catalog admission, physical iPhone and creator acceptance remain open.",
-  "next": "Verify the stock game opens the staffed Saffroncup counter from the exact archived v344 serving snapshot and denies it after the actor's real workday departure. Then continue the shared CIV aggregate state and replay work with the existing Adventure quote, reserve and settle reducers.",
+  "done": "v346 reconstructs the existing merchant's full inventory from verified UNI action receipts on cold open. Chromium reopened exact purchase and sale bytes under the original fixture terms, including a cold read with the counter unstaffed. It refused a new quote while unstaffed. The handoff also adds the exact staffed stock recipe and identifies the canonical CIV state and receipt verifier to extend.",
+  "blocker": "The existing commerce wallet is private fixture state. Production terms and funding must come from the actual shared owner. The stock staffed check is running after the harness was corrected to hash the exact paving record.",
+  "remaining": "Finish the stock staffed-counter check using the native serving snapshot, then connect authoritative funds and terms to the canonical world aggregate and receipt history. Ordinary activation, source approval and physical iPhone acceptance remain open.",
+  "next": "Collect the focused --desert-city-staffed-counter result and archive it. If the browser refuses or times out, print the actual player, citizen and mounted fixture state and correct the focused harness or owner. Continue canonical commerce from the existing inventory receipt replay without sharing fixture monetary state.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "17 focused commerce inventory and update tests passed with 780 pinned assets",
-    "Isolated Chromium UNI merchant writer verified buy, exact cold recovery, replay refusal and sale under original fixture terms"
+    "18 focused inventory replay and cache checks passed; 780 pinned assets",
+    "Isolated Chromium verified exact cold inventory after buy and sell, and refused an unstaffed quote",
+    "Focused staffed Saffroncup stock check in progress"
   ],
   "files": [
     "src/age-of-integration/private-inventory-ports.mjs",
     "src/age-of-integration/private-merchant-transactions.mjs",
-    "tests/civ-commerce-inventory.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-05/v345-merchant-owner-browser.json",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-05/v346-merchant-replay-browser.json",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
