@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3bb017ede097a75396bb652c3840a7d1a97280c7",
+  "head": "65b3109d2a5852da66c71d4c6641fc81750eb51c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 and CIV7 exact paving draft for an ordinary region",
+  "phase": "CIV4 and CIV7 canonical native paving write",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "A prepared region now computes its original paving from the verified building draft and retained terrain routes before any durable write. The normal region path and native development replay share reservations, road selection and source inspection. The seed 42 rehearsal reproduced both archived stage digests, rejected the unsigned catalog and walked the nineteen exact paved links.",
-  "blocker": "The exact source approval references, physical iPhone qualification and creator production publication remain pending.",
-  "remaining": "Finalize the matching paving receipt and preserve both pending phases across interruption. Connect approved bounded sources to ordinary combined startup and qualify the Alpha release on the installed physical iPhone.",
-  "next": "Connect the prepared paving record to the same exclusive save owner and canonical readback, using the exact preceding placement receipt. Keep the proof of the paired stages available across a crash or transfer between placement and paving.",
+  "done": "The prepared region can pave the exact road stage under one exclusive native save lock from preceding city receipt validation through strict new receipt and stage finalization. The original native road save writes its exact 2,189 cobbles. An altered preceding receipt preserves the city, and retry returns the exact committed paving receipt without rebuilding.",
+  "blocker": "The exact production source approval references, physical iPhone qualification and creator publication remain pending.",
+  "remaining": "Keep both prepared stages durable between separate placement and paving operations. Connect valid approved sources through ordinary combined startup, finish integrated Alpha qualification and verify the physical Home Screen build.",
+  "next": "Persist a scoped paired-stage intention before the first physical write and preserve it across the gap between placement and paving. Recover only the exact original road under its canonical preceding placement receipt. Keep regular gameplay separate until the existing save lock and witnesses clear.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The focused native seed 42 catalog audit reproduced the exact twenty-building stage, original paved digest and nineteen bidirectional controller-verified routes via the shared road planner."
+    "The focused Chromium paving-transaction rehearsal applied and cold-reopened both exact seed 42 stages, held each exclusive lease through strict receipt verification and refused a mismatched preceding receipt.",
+    "All sixteen focused app-update and offline atomic-cache tests passed. The new cache manifest verifies 780 pinned assets."
   ],
   "files": [
+    "src/civilization/road-placement.mjs",
+    "src/civilization/service-placement.mjs",
     "src/civilization/combined-settlement-region.mjs",
-    "tools/civilization/audit-city-catalog-path.mjs",
-    "tools/civilization/village-plot-replay.mjs",
+    "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/alpha-handoff-files.txt"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-05/v366-combined-paving-transaction.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v365-combined-region-paving.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v365-combined-region-preflight.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz"
   ]
 }
