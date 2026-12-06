@@ -8,6 +8,7 @@ import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, stagePath, evidencePath, ...extra] = process.argv.slice(2);
@@ -28,64 +29,6 @@ const { stage } = openVillagePlacementStage(bundle.placement, scope);
 assert.deepEqual(stage.plots, evidence.selection);
 const doors = checkRoutes && await import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs')));
 
-const cardinals = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const walkingPoints = points => points.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
-function verifyHomeRoutes(world, original, { at, playerAt }, beds) {
-  const entry = original.portals.find(portal => portal.from === 'outside' && portal.passable);
-  const { doors: panels } = doors.buildHearthsDoorSuccessor(original);
-  const panelsByCell = new Map(panels.map(panel => [panel.portalAt.join(','), panel]));
-  const byCell = new Map(original.walkable.map(cell => [cell.join(','), cell]));
-  const targets = new Map(beds.filter(bed => bed.standing).map(bed => [bed.standing.join(','), bed]));
-  const center = ([x, y, z]) => [x + .5, y, z + .5];
-  function lane(cell, panel) {
-    const point = center(cell);
-    if (panel) {
-      const lateral = panel.axis[0] ? 2 : 0;
-      point[lateral] += panel.openOffset;
-    }
-    return point;
-  }
-  const queue = [{ cell: entry.at, prior: null, segment: [playerAt(lane(entry.at, panelsByCell.get(entry.at.join(','))))] }];
-  const reached = new Set([entry.at.join(',')]);
-  const tested = new Set();
-  for (let index = 0; index < queue.length && targets.size; index++) {
-    const current = queue[index];
-    const key = current.cell.join(',');
-    const bed = targets.get(at(current.cell).join(','));
-    if (bed) {
-      const segments = [];
-      for (let item = current; item; item = item.prior) segments.push(item.segment);
-      const waypoints = segments.reverse().flat();
-      const points = walkingPoints(waypoints);
-      const forward = traverseRetainedDescent(world, points);
-      const reverse = traverseRetainedDescent(world, points.toReversed());
-      bed.route = { positions: points.length, forward, reverse, ...(forward.ok && reverse.ok ? { waypoints } : {}) };
-      targets.delete(bed.standing.join(','));
-    }
-    if (!targets.size) break;
-    const [x, y, z] = current.cell;
-    for (const [dx, dz] of cardinals) {
-      const nextKey = [x + dx, y, z + dz].join(',');
-      const next = byCell.get(nextKey);
-      if (!next || reached.has(nextKey)) continue;
-      const edge = [key, nextKey].sort().join('|');
-      if (tested.has(edge)) continue;
-      tested.add(edge);
-      const startPanel = panelsByCell.get(key);
-      const endPanel = panelsByCell.get(nextKey);
-      const a = lane(current.cell, startPanel);
-      const b = lane(next, endPanel);
-      const local = [a, b];
-      const panel = startPanel ?? endPanel;
-      if (panel) local.splice(1, 0, startPanel ? lane(next, panel) : lane(current.cell, panel));
-      const segment = local.map(playerAt);
-      const points = walkingPoints(segment);
-      if (!traverseRetainedDescent(world, points).ok || !traverseRetainedDescent(world, points.toReversed()).ok) continue;
-      reached.add(nextKey);
-      queue.push({ cell: next, prior: current, segment: segment.slice(1) });
-    }
-  }
-}
 
 const housing = await inspectSavedVillageStage(bundle.paved, async world => {
   const homes = [];
@@ -117,7 +60,13 @@ const housing = await inspectSavedVillageStage(bundle.paved, async world => {
       if (standing) reservedStanding.add(standing.join(','));
       return { room: cell.room, anchor, variant, ...(standing ? { standing } : {}) };
     });
-    if (checkRoutes && beds.length) verifyHomeRoutes(world, original, positions, beds);
+    if (checkRoutes && beds.length) {
+      const routes = traceOriginalHearthRoutes(world, original, positions, beds.flatMap(bed => bed.standing ? [bed.standing] : []), doors);
+      for (const bed of beds) {
+        const route = routes.get(bed.standing?.join(','));
+        if (route) bed.route = route;
+      }
+    }
     homes.push({ canonicalId: plot.canonicalId, sourceVersion: plot.sourceVersion, beds });
   }
   return homes;

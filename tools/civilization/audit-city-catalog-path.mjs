@@ -182,8 +182,9 @@ if (sheetPath) {
 let streetRoutes;
 if (streetPath) {
   assert.deepEqual(survey.links.map(route => route.length), native.native.linkLengths);
-  const byApproach = new Map(survey.plots.map(({ entry, candidate }) =>
-    [candidate.approaches[0].at(-1).join(','), entry.canonicalId]));
+  const approaches = survey.plots.map(({ entry, candidate }) => ({ canonicalId: entry.canonicalId,
+    sourceVersion: entry.sourceVersion, entrance: candidate.plan.entrances[0], positions: candidate.approaches[0] }));
+  const byApproach = new Map(approaches.map(({ canonicalId, positions }) => [positions.at(-1).join(','), canonicalId]));
   assert.equal(byApproach.size, ordered.length);
   const routes = survey.links.map(positions => {
     const from = byApproach.get(positions[0].join(','));
@@ -192,7 +193,7 @@ if (streetPath) {
     return { from, to, positions };
   });
   const bytes = Buffer.from(JSON.stringify({ scope: native.scope, placementSha256: native.placementSha256,
-    pavedStageSha256: native.native.paved.stageSha256, routes }, null, 2) + '\n');
+    pavedStageSha256: native.native.paved.stageSha256, approaches, routes }, null, 2) + '\n');
   await writeFile(streetPath, bytes, { flag: 'wx' });
   streetRoutes = { sha256: hash(bytes), routes: routes.length };
 }

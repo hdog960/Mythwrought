@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
+import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
+import { openVillagePlacementStage, villagePlacementReceiptReference, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { readSaffroncupWorkday } from '../../src/civilization/saffroncup-publican.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { supportedPosition } from '../../src/mobs/movement.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
+import { walkResidentRoute } from './resident-route-traversal.mjs';
+import { inspectSavedVillageStage } from './village-plot-replay.mjs';
+
+const [builder, stagePath, homePath, streetPath, ...extra] = process.argv.slice(2);
+assert.ok(builder && stagePath && homePath && streetPath && !extra.length,
+  'Pass pinned Builder, exact city bundle, verified home routes and original street approaches.');
+async function readRecord(path) {
+  const bytes = await readFile(path);
+  return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+}
+const sha = value => createHash('sha256').update(value).digest('hex');
+const [bundle, homes, streets, { builderHead, inherited }, doors] = await Promise.all([
+  readRecord(stagePath), readRecord(homePath), readRecord(streetPath), openPinnedBuilderSources(builder),
+  import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
+]);
+const scope = villagePlacementStageScope(bundle.placement);
+const placementSha256 = sha(bundle.placement), pavedStageSha256 = sha(bundle.paved);
+assert.equal(homes.builderHead, builderHead);
+for (const evidence of [homes, streets]) {
+  assert.deepEqual(evidence.scope, scope);
+  assert.equal(evidence.placementSha256, placementSha256);
+  assert.equal(evidence.pavedStageSha256, pavedStageSha256);
+}
+const { stage } = openVillagePlacementStage(bundle.placement, scope);
+const reference = villagePlacementReceiptReference(scope, placementSha256);
+const work = readSaffroncupWorkday({ claim: scope.site, request: { source: 'civ:placement', evidence: reference },
+  outcome: JSON.stringify({ reference, placements: stage.plots }) });
+assert.ok(work, 'Expected the exact original Saffroncup placement');
+
+const houseId = 'r1:house:desert:large:014', tavernId = 'r1:tavern:desert:medium:001';
+const house = homes.homes.find(({ canonicalId }) => canonicalId === houseId);
+const bed = house?.beds.find(({ room }) => room === 'west-bedroom');
+const housePlot = stage.plots.find(({ canonicalId }) => canonicalId === houseId);
+const tavernPlot = stage.plots.find(({ canonicalId }) => canonicalId === tavernId);
+assert.equal(house?.sourceVersion, housePlot?.sourceVersion);
+assert.ok(bed?.route.forward.ok && bed.route.reverse.ok);
+const houseApproach = streets.approaches.find(({ canonicalId }) => canonicalId === houseId);
+const tavernApproach = streets.approaches.find(({ canonicalId }) => canonicalId === tavernId);
+assert.equal(houseApproach?.sourceVersion, housePlot.sourceVersion);
+assert.equal(tavernApproach?.sourceVersion, tavernPlot.sourceVersion);
+const street = streets.routes.find(({ from, to }) => from === houseId && to === tavernId);
+assert.ok(street);
+const tavern = await inherited.inspectBlueprint(tavernId, tavernPlot.sourceVersion);
+assert.equal(sha(JSON.stringify(tavern)), tavernPlot.sourceVersion);
+const tavernPositions = housePositions({ original: tavern }, { ...tavernPlot, entrances: [tavernApproach.entrance] });
+const counter = work.course.at(-1);
+const target = counter.map(Math.floor);
+
+const baseActor = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
+const actor = { ...baseActor, movement: { ...baseActor.movement, stepHeight: 1.01 } };
+const result = await inspectSavedVillageStage(bundle.paved, world => {
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  const indoor = traceOriginalHearthRoutes(world, tavern, tavernPositions, [target], doors).get(target.join(','));
+  assert.ok(indoor?.waypoints, 'The counter must connect to its original exterior portal');
+  function surface([x, feet, z]) {
+    const y = world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ? pavedRoadPosition(world, x, feet, z).feet : feet;
+    return [x + .5, y, z + .5];
+  }
+  function approach(record, portal) {
+    const { entrance: { at, facing }, positions } = record;
+    const cross = facing === 'east' || facing === 'west' ? 2 : 0;
+    const along = cross === 0 ? 2 : 0;
+    const direction = Math.sign(positions[0][along] - at[along]);
+    const first = [...portal];
+    first[along] += direction;
+    const support = supportedPosition(query, first[0], first[2], portal[1] + .02, positions[0][1] - 1, actor.body);
+    assert.ok(support, 'Missing original exterior support for ' + record.canonicalId);
+    const aligned = positions.map(position => {
+      const point = surface(position);
+      point[cross] = portal[cross];
+      return point;
+    });
+    return [support, ...aligned];
+  }
+  const home = bed.route.waypoints.toReversed();
+  const outsideHome = approach(houseApproach, home.at(-1));
+  const paved = street.positions.map(surface);
+  const outsideTavern = approach(tavernApproach, indoor.waypoints[0]).reverse();
+  const route = [...home, ...outsideHome, ...paved, ...outsideTavern, ...indoor.waypoints];
+  return { sections: { home: home.length, homeApproach: outsideHome.length, street: paved.length,
+    tavernApproach: outsideTavern.length, tavern: indoor.waypoints.length },
+    counter, route, outbound: walkResidentRoute(query, route, scope.seed, actor),
+    returning: walkResidentRoute(query, route.toReversed(), scope.seed, actor) };
+});
+console.log(JSON.stringify({ scope, placementSha256, pavedStageSha256, houseId, room: bed.room, tavernId,
+  residentBody: actor.body, stepHeight: actor.movement.stepHeight, ...result }, null, 2));
