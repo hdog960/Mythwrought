@@ -4,9 +4,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { openDesertCityPublicanCounter } from '../../src/civilization/desert-city-resident.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { observeGroundedService } from '../../src/civilization/grounded-service-visit.mjs';
-import { openVillagePlacementStage, villagePlacementReceiptReference, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { openVillagePlacementStage, villagePlacementReceiptReference, villagePlacementReceiptRoute,
+  villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { readSaffroncupWorkday } from '../../src/civilization/saffroncup-publican.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
@@ -43,8 +45,9 @@ for (const evidence of [homes, streets]) {
 }
 const { stage } = openVillagePlacementStage(bundle.placement, scope);
 const reference = villagePlacementReceiptReference(scope, placementSha256);
-const work = readSaffroncupWorkday({ claim: scope.site, request: { source: 'civ:placement', evidence: reference },
-  outcome: JSON.stringify({ reference, placements: stage.plots }) });
+const placementReceipt = { claim: scope.site, request: { source: 'civ:placement', evidence: reference },
+  outcome: JSON.stringify({ reference, placements: stage.plots }) };
+const work = readSaffroncupWorkday(placementReceipt);
 assert.ok(work, 'Expected the exact original Saffroncup placement');
 
 const houseId = 'r1:house:desert:large:014', tavernId = 'r1:tavern:desert:medium:001';
@@ -100,6 +103,8 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
   const paved = street.positions.map(surface);
   const outsideTavern = approach(tavernApproach, indoor.waypoints[0]).reverse();
   const route = [...home, ...outsideHome, ...paved, ...outsideTavern, ...indoor.waypoints];
+  const outbound = walkResidentRoute(query, route, scope.seed, actor);
+  const returning = walkResidentRoute(query, route.toReversed(), scope.seed, actor);
   let serviceCounter;
   if (checkServiceCounter) {
     const publicRoute = routes.get(publicCell.join(','));
@@ -116,20 +121,50 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
     current = false;
     player = { x: x + .5, feet, z: z + .5, onGround: true };
     assert.equal(access.read(), null);
+    current = true;
+    const road = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+    const { claim, source } = villagePlacementReceiptRoute(road);
+    const roadReceipt = { claim, request: { source, evidence: road }, outcome: road };
+    const citizenId = 'citizen:desert-city:-88:-3:-1:large-014-west-bedroom';
+    let citizen = { id: citizenId, intent: 'walk-to-tavern-counter',
+      actor: { position: outbound.position, state: 'active', grounded: outbound.grounded } };
+    const ports = { placementReceipt, roadReceipt, isCurrent: () => current, getWorld: () => world,
+      readPlayer: () => player, readCitizen: id => id === citizenId ? citizen : null };
+    const staffed = openDesertCityPublicanCounter(ports);
+    assert.equal(openDesertCityPublicanCounter({ ...ports, roadReceipt: { ...roadReceipt, claim: 'foreign' } }), null);
+    assert.equal(staffed.read(), null);
+    citizen = { ...citizen, intent: 'serve-in-taproom' };
+    const staffedVisit = staffed.read();
+    assert.deepEqual(staffedVisit?.point, publicCell);
+    assert.equal(staffedVisit.citizenId, citizenId);
+    const arrived = citizen;
+    for (const unsuitable of [
+      { ...arrived, id: 'foreign' },
+      { ...arrived, actor: { ...arrived.actor, position: route[0] } },
+      { ...arrived, actor: { ...arrived.actor, grounded: false } },
+      { ...arrived, actor: { ...arrived.actor, state: 'dormant' } },
+    ]) {
+      citizen = unsuitable;
+      assert.equal(staffed.read(), null);
+    }
+    citizen = arrived;
+    current = false;
+    assert.equal(staffed.read(), null);
     serviceCounter = { publicPosition: publicCell, workerPosition: counter, originalCounterFixture: counterFixture,
       originalCounterAsset: 'pack4:035', stableFloor: BLOCK.STONE, authoredPublicRoute: publicRoute,
-      blockedOutsideOriginalPosition: true, revokedLeaseRefused: true };
+      blockedOutsideOriginalPosition: true, revokedLeaseRefused: true, staffedVisit,
+      foreignRoadRefused: true, travelingOrUnavailableCitizenRefused: true };
   }
   return { sections: { home: home.length, homeApproach: outsideHome.length, street: paved.length,
     tavernApproach: outsideTavern.length, tavern: indoor.waypoints.length },
-    counter, route, outbound: walkResidentRoute(query, route, scope.seed, actor),
-    returning: walkResidentRoute(query, route.toReversed(), scope.seed, actor),
+    counter, route, outbound, returning,
     ...(serviceCounter ? { serviceCounter } : {}) };
 });
 if (runtimeSource) {
   assert.ok(result.outbound.ok && result.returning.ok && result.outbound.grounded && result.returning.grounded);
   const details = { houseId, room: bed.room, tavernId, placementSha256, pavedStageSha256,
-    counter: result.counter, stepHeight: actor.movement.stepHeight };
+    counter: result.counter, publicCounter: { point: publicCell, fixture: counterFixture, asset: 'pack4:035' },
+    stepHeight: actor.movement.stepHeight };
   const fields = Object.entries(details).map(([key, value]) => '  ' + key + ': ' + JSON.stringify(value) + ',');
   const rows = [];
   for (let offset = 0; offset < result.route.length; offset += 5) {

@@ -6,6 +6,7 @@ export const saffroncupCommute = {
   placementSha256: "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3",
   pavedStageSha256: "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18",
   counter: [-2015.5,11,-260.5],
+  publicCounter: {"point":[-2018,11,-261],"fixture":[-2017,11,-261],"asset":"pack4:035"},
   stepHeight: 1.01,
   route: [
     [-2073.5,13,-384.5], [-2072.5,13,-384.5], [-2071.5,13,-384.5], [-2070.5,13,-384.5], [-2069.5,13,-384.5],

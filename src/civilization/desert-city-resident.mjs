@@ -1,6 +1,8 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
-import { collides } from '../voxel.mjs';
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { desertCityHomes } from './desert-city-homes.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
   villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { saffroncupCommute } from './saffroncup-city-commute.mjs';
@@ -50,6 +52,31 @@ export function readDesertCityWorkdays(placementReceipt, roadReceipt) {
       assignment: Object.freeze({ ...assignment, occupation: 'publican', counter: saffroncupCommute.counter }),
       registryGeneration: assignment.id + ':saffroncup-publican' };
   });
+}
+
+export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, isCurrent, getWorld, readPlayer, readCitizen }) {
+  const publican = readDesertCityWorkdays(placementReceipt, roadReceipt).find(home => home.commute);
+  const world = getWorld();
+  if (!publican || !isCurrent() || world?.seed !== scope.seed ||
+      world.base?.generationProfile?.generator !== scope.generator) return null;
+  const { id } = publican.assignment;
+  const { counter, publicCounter: { point, fixture, asset }, tavernId } = publican.commute;
+  const readRevision = createMobSourceRevision(world);
+  function checkCurrent() {
+    return isCurrent() && getWorld() === world && world.manual14Layer?.get(fixture)?.asset === asset;
+  }
+  return Object.freeze({ read() {
+    if (!checkCurrent()) return null;
+    const citizen = readCitizen(id);
+    const actor = citizen?.actor;
+    if (citizen?.id !== id || citizen.intent !== 'serve-in-taproom' || actor?.grounded !== true ||
+        !['active', 'idle'].includes(actor.state)) return null;
+    const [x, y, z] = actor.position;
+    if (!(Math.hypot(x - counter[0], z - counter[2]) <= .2 && Math.abs(y - counter[1]) <= .025)) return null;
+    const visit = observeGroundedService({ getWorld, readPlayer, isCurrent: checkCurrent, point, floor: BLOCK.STONE,
+      source: { canonicalId: tavernId, citizenId: id } })?.read();
+    return visit ? { ...visit, sourceRevision: readRevision() } : null;
+  } });
 }
 
 export async function openDesertCityResidents(ports, world) {

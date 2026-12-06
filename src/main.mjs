@@ -1514,6 +1514,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
+  const desertCityPublicanCounter=developmentHost?.connectDesertCityPublicanCounter?.({
+    getWorld:()=>world,
+    readPlayer:()=>nativeDimension||g2CreativeEnabled||!(mobSession?.status().health>0)?null:shrinePlayer(),
+    readCitizen:id=>mobSession?.citizenStatus?.(id)
+  });
   let hospitalControls=null;
   if(connectAvalancheHospital&&avalancheHospitalHealer){
     hospitalControls=document.createElement('div');
@@ -5989,7 +5994,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
       ...(civGameFixture&&developmentHost?.connectDesertCityResidents?{
         desertCityResident:()=>mobSession?.citizenStatus?.(desertCityResidents[0]?.id)??null,
-        desertCityResidents:()=>desertCityResidents.map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean)
+        desertCityResidents:()=>desertCityResidents.map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean),
+        desertCityPublicanAccess:()=>desertCityPublicanCounter?.read()??null
       }:{}),
       ...(civGameFixture&&avalancheHospitalHealer?
         {avalancheHospitalHealer:()=>mobSession?.citizenStatus?.(avalancheHospitalHealer.id)??null}:{}),

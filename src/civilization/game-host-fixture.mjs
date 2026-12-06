@@ -249,9 +249,10 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
       const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
-      let connectDesertCityResidents = null;
+      let connectDesertCityResidents = null, connectDesertCityPublicanCounter = null;
       if (slot === -88 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && primaryPlacement && saves.isCurrent()) {
-        const { openDesertCityResidents, readDesertCityHomes, saffroncupCommuteReference } = await import('./desert-city-resident.mjs');
+        const { openDesertCityResidents, openDesertCityPublicanCounter, readDesertCityHomes,
+          saffroncupCommuteReference } = await import('./desert-city-resident.mjs');
         const homes = readDesertCityHomes(primaryPlacement);
         if (homes.length) {
           const road = await readCommittedReceipt(databaseFactory, slot, generator, saffroncupCommuteReference);
@@ -260,6 +261,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
             const { readSaffroncupWorkday } = await import('./saffroncup-publican.mjs');
             const tavern = readSaffroncupWorkday(primaryPlacement);
             if (tavern) observedInstitutions.push(tavern.landmark);
+            connectDesertCityPublicanCounter = ports => openDesertCityPublicanCounter({ ...ports,
+              placementReceipt: primaryPlacement, roadReceipt, isCurrent: saves.isCurrent });
           }
           connectDesertCityResidents = world => openDesertCityResidents({ indexedDB: databaseFactory,
             storage: worldStorage, scope, placementReceipt: primaryPlacement, roadReceipt,
@@ -502,7 +505,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, connectCinnabarQuest,
-        readInstitutionVisit, connectAvalancheHospital, connectDesertCityResidents,
+        readInstitutionVisit, connectAvalancheHospital, connectDesertCityResidents, connectDesertCityPublicanCounter,
         readDoorMate });
     });
   }
@@ -530,6 +533,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectCinnabarQuest: canonical.connectCinnabarQuest,
       connectAvalancheHospital: canonical.connectAvalancheHospital,
       connectDesertCityResidents: canonical.connectDesertCityResidents,
+      connectDesertCityPublicanCounter: canonical.connectDesertCityPublicanCounter,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       readInstitutionVisit: canonical.readInstitutionVisit,
       readDoorMate: canonical.readDoorMate,

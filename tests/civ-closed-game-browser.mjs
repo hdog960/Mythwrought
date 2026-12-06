@@ -309,7 +309,8 @@ assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityCommute = process.argv.includes('--desert-city-commute');
-const desertCityResident = desertCityNeighbors || desertCityCommute || process.argv.includes('--desert-city-resident');
+const desertCityCounter = process.argv.includes('--desert-city-counter');
+const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
 assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
@@ -3675,6 +3676,31 @@ try {
       ...(stockSave ? { stockSave } : {}),
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
+  } else if (desertCityCounter) {
+    await first?.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { saffroncupCommute: { publicCounter } } = await import('../src/civilization/saffroncup-city-commute.mjs');
+    await active.evaluate(({ point, fixture }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...point);
+      game.aimAtStagedPoint(fixture[0] + .5, fixture[1] + 1, fixture[2] + .5);
+    }, publicCounter);
+    const status = await active.waitForFunction(({ point, fixture, asset }) => {
+      const game = window.__mythwroughtTest;
+      const pose = game.m5ObservedPose();
+      const worker = game.desertCityResidents().find(({ id }) => id.endsWith('large-014-west-bedroom'));
+      if (document.hidden || pose.creative || !pose.onGround || !worker ||
+          Math.floor(pose.x) !== point[0] || Math.abs(pose.feet - point[1]) > .001 || Math.floor(pose.z) !== point[2] ||
+          game.manual14Block(...fixture)?.asset !== asset) return null;
+      return { pose, worker, canRead: game.desertCityPublicanAccess() !== null };
+    }, publicCounter, { timeout: 55000 }).then(handle => handle.jsonValue());
+    assert.equal(status.worker.intent, 'walk-to-tavern-counter');
+    assert.equal(status.canRead, false);
+    const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, publicCounter,
+      status, refusedUnstaffedCounter: true }, null, 2));
   } else if (desertCityResident) {
     await first?.close();
     const active = await openApp();
