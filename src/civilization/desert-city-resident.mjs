@@ -2,7 +2,8 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-gr
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
-import { readCinnabarCityArcade, readCinnabarMarket, readCinnabarWorkday } from './cinnabar-citizen.mjs';
+import { openCinnabarWorker, readCinnabarCityArcade, readCinnabarMarket, readCinnabarWorkday } from './cinnabar-citizen.mjs';
+import { openSaffroncupStreetGuard } from './city-street-guard.mjs';
 import { desertCityHomes } from './desert-city-homes.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
@@ -167,12 +168,18 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, get
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, isCurrent: current,
     placementReceipt: placement.receipt, roadReceipt: paving.receipt };
   const homes = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
-  const citizens = await openDesertCityResidents(ports, world, homes);
+  const market = readCinnabarWorkday(ports.placementReceipt);
+  const [residents, marketWorker, guard] = await Promise.all([
+    openDesertCityResidents(ports, world, homes),
+    market ? openCinnabarWorker(ports, market).catch(() => null) : null,
+    openSaffroncupStreetGuard({ ...ports, placementReceipt: ports.roadReceipt }, world)?.catch(() => null),
+  ]);
+  const citizens = [...residents, ...[marketWorker, guard].filter(Boolean)];
   if (!citizens.length || !current()) return null;
   const publicanId = homes.find(home => home.commute)?.assignment.id;
-  const publican = citizens.find(citizen => citizen.id === publicanId);
+  const publican = residents.find(citizen => citizen.id === publicanId);
   const counter = publican ? openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen }) : null;
-  return { citizens, publican, counter };
+  return { citizens, residents, publican, counter, marketWorker, guard };
 }
 
 export async function openDesertCityResidents(ports, world, homes) {

@@ -8,13 +8,14 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar'].includes(mode) && process.argv.length <= 4,
-  'Pass CITY_STAGE and one optional mode for combined, stock, publican, retirement, population or Cinnabar recovery.');
+assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles'].includes(mode) && process.argv.length <= 4,
+  'Pass CITY_STAGE and one optional mode for combined, stock, publican, retirement, population, Cinnabar or roles.');
 const retirement = mode === '--publican-retirement';
 const population = mode === '--population';
 const publican = population || retirement || mode === '--publican';
 const cinnabar = mode === '--cinnabar';
-const stock = cinnabar || publican || mode === '--stock';
+const roles = mode === '--roles';
+const stock = roles || cinnabar || publican || mode === '--stock';
 const combined = stock || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
@@ -50,7 +51,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar, roles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -198,11 +199,11 @@ try {
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
     return { exactColdOrdinarySave: true, roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population && !cinnabar ? { absentReceiptPreservedTornSave: true } : {}) } :
+      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population && !cinnabar && !roles ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar, roles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -215,10 +216,10 @@ try {
   const first = await context.newPage();
   await first.goto(url + '/rehearse');
   let prepared = await rehearsal(first, 'stage');
-  let institution, workday, adventure;
+  let institution, workday, adventure, cityRoles;
   if (stock) {
     const appUrl = url + '/?production-ui=1';
-    if (!retirement && !population && !cinnabar) {
+    if (!retirement && !population && !cinnabar && !roles) {
       const game = await context.newPage();
       await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
       await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
@@ -233,7 +234,39 @@ try {
       const profile = window.__mythwroughtTest?.fourBiomeProfile();
       return profile?.seed === seed && profile.generator === generator;
     }, scope, { timeout: 120000 });
-    if (cinnabar) {
+    if (roles) {
+      await continued.bringToFront();
+      const { readCinnabarMarket, readCinnabarWorkday } = await import('../../src/civilization/cinnabar-citizen.mjs');
+      const market = readCinnabarMarket(readCinnabarWorkday(prepared.placement));
+      await continued.evaluate(point => window.__mythwroughtTest.teleportCave(...point), market.point);
+      const home = readCinnabarWorkday(prepared.placement).course[0];
+      const worker = await continued.waitForFunction(([x, , z]) => {
+        const { marketWorker, awake } = window.__mythwroughtTest.stockDesertCityRoles();
+        return marketWorker?.actor?.grounded && ['walk-to-market-court', 'staff-market-court'].includes(marketWorker.intent) &&
+          Math.hypot(marketWorker.actor.position[0] - x, marketWorker.actor.position[2] - z) > .8 ? { marketWorker, awake } : null;
+      }, home, { timeout: 45000 }).then(handle => handle.jsonValue()).catch(async error => {
+        const result = await continued.evaluate(() => ({ roles: window.__mythwroughtTest.stockDesertCityRoles(),
+          writer: document.querySelector('#scene').dataset.mobWriter, pose: window.__mythwroughtTest.m5ObservedPose() }));
+        throw Error('Market worker did not begin its original route: ' + JSON.stringify(result), { cause: error });
+      });
+      assert.equal(worker.marketWorker.registrationRevision, 1);
+      assert.equal(worker.marketWorker.placementRevision, 1);
+      assert.ok(worker.awake >= 1 && worker.awake <= 8);
+      await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2005, 10, -286));
+      const patrol = await continued.waitForFunction(() => {
+        const { guard, awake } = window.__mythwroughtTest.stockDesertCityRoles();
+        return guard?.actor?.grounded && guard.actor.position[0] > -2005.5 && guard.intent.startsWith('patrol-') ? { guard, awake } : null;
+      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue()).catch(async error => {
+        const result = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityRoles());
+        throw Error('Guard did not advance along the original road: ' + JSON.stringify(result), { cause: error });
+      });
+      assert.equal(patrol.guard.registrationRevision, 1);
+      assert.equal(patrol.guard.placementRevision, 2);
+      assert.ok(patrol.awake >= 1 && patrol.awake <= 8);
+      const residents = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityResidents().length);
+      assert.equal(residents, 32);
+      cityRoles = { worker, patrol, residents, awakeLimit: 8 };
+    } else if (cinnabar) {
       const { readCinnabarMarket, readCinnabarWorkday } = await import('../../src/civilization/cinnabar-citizen.mjs');
       const { readCinnabarQuestStart } = await import('../../src/age-of-integration/private-cinnabar-quest.mjs');
       const authored = readCinnabarWorkday(prepared.placement);
@@ -419,7 +452,7 @@ try {
   const sha = value => createHash('sha256').update(value).digest('hex');
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
-    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}) }, null, 2));
+    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}) }, null, 2));
 } finally {
   await browser?.close();
   server.close();
