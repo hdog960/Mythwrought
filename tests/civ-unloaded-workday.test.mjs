@@ -111,3 +111,18 @@ test('the Saffroncup counter is staffed five seconds in each 208-second authored
   assert.ok(Math.abs(staffed / 3 - 5) < .2, `staffed ${(staffed / 3).toFixed(2)}s per cycle`);
   assert.ok(Math.abs(period - 207.8) < 1, `cycle ${period.toFixed(1)}s`);
 });
+
+test('a citizen at work keeps serving while a customer is present and resumes its shift afterwards', () => {
+  const workday = createCitizenWorkday(shifts, home, intents, null, 0, true);
+  const mob = { position: [...away.at(-1)] };
+  const resident = () => true;
+  for (let tick = 0; tick < 200; tick++) assert.equal(workday.command(mob, .1, resident, true), undefined);
+  assert.equal(workday.intent, 'serve');
+  let command;
+  for (let tick = 0; tick < 60 && !command; tick++) command = workday.command(mob, .1, resident, false);
+  assert.equal(workday.intent, 'walk-home');
+  assert.ok(command?.direction, 'the shift ends once the customer leaves');
+  const home2 = createCitizenWorkday(shifts, home, intents, null, 0);
+  const atHome = { position: [...home] };
+  assert.equal(home2.command(atHome, .1, resident, true)?.mode, 'walk', 'serving applies only at the workplace');
+});

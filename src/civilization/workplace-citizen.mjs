@@ -49,7 +49,9 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       ...(active === isCurrent ? {} : { isRegistered: isCurrent }),
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
-      ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
+      ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace,
+        // The same public-stance witness that admits a first visit keeps the counter staffed while used.
+        servesAtWorkplace: observer => isCurrent() && canStartAtWorkplace(observer) === true } : {}),
       ...(watchHostiles ? { watchHostiles: true } : {}),
       // Opt-in: the schedule keeps walking its authored route while the route lies outside resident terrain.
       ...(continueUnloaded ? { continueUnloaded: true, unloadedSpeed: species.movement.speed * citizenWalkPace } : {}),
@@ -170,13 +172,14 @@ export function createCitizenWorkday(shifts, home, { travel, rest }, restored, c
       }
       return distant;
     },
-    command(mob, dt, resident) {
+    command(mob, dt, resident, serving = false) {
       let goal = shifts[shift][waypoint];
       if (Math.hypot(mob.position[0] - goal[0], mob.position[2] - goal[2]) < arrivalDistance &&
           Math.abs(mob.position[1] - goal[1]) < .08) {
         if (waypoint === shifts[shift].length - 1) {
           intent = rest[shift];
-          wait += dt;
+          // A citizen at work does not end the shift while a customer is being served there.
+          wait = shift === 0 && serving ? Math.min(wait + dt, restSeconds * .99) : wait + dt;
           if (wait < restSeconds) return;
           if (shift === 1 && completedCycles !== null) completedCycles++;
           shift = 1 - shift;

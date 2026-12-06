@@ -900,6 +900,23 @@ try {
         const chunkDistance = (a, b) => Math.max(Math.abs(Math.floor(a[0] / 16) - Math.floor(b[0] / 16)),
           Math.abs(Math.floor(a[2] / 16) - Math.floor(b[2] / 16)));
         await buyOnce(continued);
+        // v388: the publican keeps serving while a customer stands at the counter, past her five-second rest.
+        await continued.waitForTimeout(8000);
+        const heldWhileServing = await continued.evaluate(() => {
+          const current = window.__mythwroughtTest.stockDesertCityPublican();
+          return Boolean(current?.access) && current.citizen?.intent === 'serve-in-taproom';
+        });
+        assert.equal(heldWhileServing, true, 'The publican left a customer at the counter');
+        // Step off the counter, as a player who has finished trading would, so her shift can end.
+        const steppedOff = await continued.evaluate(stance => {
+          const game = window.__mythwroughtTest;
+          for (const [dx, dz] of [[-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]]) {
+            try { game.teleportCave(stance[0] + dx, stance[1], stance[2] + dz); return [stance[0] + dx, stance[1], stance[2] + dz]; }
+            catch { /* Try the next customer-side cell. */ }
+          }
+          throw Error('No clear customer-side cell beside the counter');
+        }, stance);
+        await continued.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
         const approach = page => page.waitForFunction(stance => {
           const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
           const point = status?.distant?.position;
@@ -939,7 +956,7 @@ try {
           await buyOnce(continued);
           const transitions = await readTransitions(continued);
           await continued.close();
-          workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, transitions,
+          workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, transitions, heldWhileServing, steppedOff,
             leftWhileWalking: walking.actor.position, offWorldAfterPlayerLeft: leftBehind.distant.position,
             approachedOffWorld: approaching.distant.position, returnSeconds, returnedToCounter: returned.access.point,
             sameSessionCounterBought: true };
@@ -1007,7 +1024,7 @@ try {
           await buyOnce(reopened);
           const transitions = [...firstTransitions, ...await readTransitions(reopened)];
           await reopened.close();
-          workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, leftAfterSeconds,
+          workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, heldWhileServing, steppedOff, leftAfterSeconds,
             leftLoadedTerrain: { intent: away.intent, position: away.distant.position }, savedDistantPosition: savedAway.position,
             savedShift: savedAway.shift, reopenedOffWorld: Boolean(resumedAway.distant),
             approachedOffWorld: approaching.distant.position, returnSeconds,

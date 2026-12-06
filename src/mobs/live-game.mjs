@@ -332,7 +332,7 @@ export function createLiveMobSession({
     }
     citizen.alert=null;
     const before=citizen.workday.completedCycles;
-    const command=citizen.workday.command(mob,dt,queryResident);
+    const command=citizen.workday.command(mob,dt,queryResident,citizen.owner.servesAtWorkplace?.(playerAt())===true);
     if(citizen.workday.completedCycles!==before&&mob.grounded&&queryResident(mob.position))
       citizen.owner.saveWorkday(citizen.workday.snapshot(mob.position));
     return command??[0,0];
