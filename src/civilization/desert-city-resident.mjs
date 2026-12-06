@@ -157,7 +157,8 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
   return Object.freeze({ read, readLandmark: () => read() ? publican.tavernLandmark : null });
 }
 
-export async function openCombinedDesertCityPopulation({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }) {
+export async function openCombinedDesertCityPopulation({ indexedDB, storage, locks, getWorld, readPlayer, readCitizen,
+  observeCraft, isCurrent }) {
   const world = getWorld();
   if (!isOriginalDesertCity(world) || !world.pack5Layer || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
@@ -179,11 +180,21 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, get
   const publicanId = homes.find(home => home.commute)?.assignment.id;
   const publican = residents.find(citizen => citizen.id === publicanId);
   const counter = publican ? openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen }) : null;
+  const economyScope = combinedVillagePlacementScope(scope);
   const commerce = counter ? await import('../age-of-integration/private-roster-adoption.mjs')
     .then(({ openSharedMerchantCommerce }) => openSharedMerchantCommerce({ indexedDB: ports.indexedDB,
-      scope: combinedVillagePlacementScope(scope), seed: world.seed, readCounter: counter.read, isCurrent: current }))
+      scope: economyScope, seed: world.seed, readCounter: counter.read, isCurrent: current }))
     .catch(() => null) : null;
-  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce } : null;
+  const revision = commerce?.craftRecipe && createMobSourceRevision(world);
+  async function craft(recipeId) {
+    if (commerce?.craftRecipe?.id !== recipeId || !current() || !observeCraft?.()) return false;
+    const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
+    const owner = await openPrivateStarterCombat({ scope: economyScope, locks, indexedDB: ports.indexedDB,
+      world: { revision }, verifyLease: current, observeCraft, handcraftOnly: true });
+    try { return (await owner.craft(recipeId)).ok; }
+    finally { await owner.close(); }
+  }
+  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce, craft } : null;
 }
 
 export async function openDesertCityResidents(ports, world, homes) {

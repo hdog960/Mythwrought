@@ -668,7 +668,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null;
-  let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null;
+  let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
@@ -770,7 +770,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
-          population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,...publicanObservation,isCurrent:current})
+          population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
+            ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current})
             .catch(()=>null);
           return population?[...civCitizens,...population.citizens]:civCitizens;
         }
@@ -785,11 +786,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobSession=writer.session;
       stockDesertCity=population;
       if(population)restartMobRenderer();
+      if(population?.commerce?.craftRecipe)void mountStockCityInventory(population);
       canvas.dataset.mobWriter='active';
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
   function releaseLiveMobSession(save){
     closeStockCommerce();
+    stockCityInventory?.dispose();
+    stockCityInventory=null;
     stockDesertCity=null;
     if(mobWriter){
       mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
@@ -1584,6 +1588,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCommercePanel=null;
     if(stockCommerceDialog?.open)stockCommerceDialog.close();
     if(stockCommerceControls)stockCommerceControls.hidden=true;
+    if(stockCityInventory)stockCityInventory(stockDesertCity?.commerce?.readInventory());
+  }
+  async function mountStockCityInventory(city){
+    try{
+      const {mountPrivateInventory}=await import('./civilization/private-inventory-view.mjs');
+      if(stockDesertCity!==city)return;
+      const host=city.commerce;
+      stockCityInventory=mountPrivateInventory(document.getElementById('advancedMenu'),host.readInventory(),async recipe=>{
+        if(stockDesertCity!==city)return false;
+        try{
+          const crafted=await city.craft(recipe);
+          await host.refresh();
+          if(stockDesertCity===city)stockCityInventory?.(host.readInventory());
+          return crafted;
+        }catch{return false;}
+      },null,{recipes:[host.craftRecipe]});
+    }catch{if(stockDesertCity===city)message('City inventory unavailable.');}
   }
   if(!developmentHost){
     stockCommerceControls=document.createElement('div');

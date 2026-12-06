@@ -313,6 +313,8 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readC
   }
   return Object.freeze({
     isAvailable,
+    craftRecipe: privateHandcraftRecipe(terms.productionFunding?.recipeId),
+    readInventory: () => saved.ok && isCurrent() ? saved.inventory : undefined,
     async refresh() {
       saved = await open();
       return isAvailable();

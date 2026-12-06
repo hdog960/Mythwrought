@@ -114,10 +114,16 @@ v378 opens Trade from the grounded publican at the original Saffroncup counter i
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-commerce
 ```
 
-The v379 shared wallet accepts an original handcraft receipt from the same settlement only. The focused funding browser mode makes two Splitwood Slats through the original owner, debits a finite test treasury once, and checks the exact recovered wallet and inventory. Stock handcraft still needs to use this ledger when the player crafts in a normal city. [Funding evidence](evidence/2026-12-05/v379-shared-production-funding.json) · [v378 installed Linux WebKit upgrade](evidence/2026-12-05/v378-installed-webkit.json)
+The v379 shared wallet accepts an original handcraft receipt from the same settlement only. The focused funding browser mode makes two Splitwood Slats through the original owner, debits a finite test treasury once, and checks the exact recovered wallet and inventory. The existing craft and funding test also verified the original guarded handcraft owner after the v380 refactor. [Funding evidence](evidence/2026-12-05/v379-shared-production-funding.json) · [v378 installed Linux WebKit upgrade](evidence/2026-12-05/v378-installed-webkit.json)
 
 ```sh
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/city.stage.json" --shared-funding
+```
+
+v380 brings the same inventory into the normal city. Chromium bought two Dry Twigs at the grounded Saffroncup publican, used the original Craft Splitwood Slat action in the Advanced menu, and cold-opened the same shared inventory and finance. Continue with automatic and cold recovery of the exact finite payout under the approved policy. [Stock handcraft evidence](evidence/2026-12-05/v380-stock-city-handcraft.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-handcraft
 ```
 
 ## What to carry forward

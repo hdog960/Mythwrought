@@ -11,7 +11,8 @@ const unmounted = Object.freeze({ authorize: deny, route: unavailable, headroom:
 const starterWrites = new Set(['mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:starter-lethal-hit', 'mob:attack-clear',
   privateFishingCatchSource, ...privateHandcraftRecipes.map(recipe => recipe.id)]);
 
-export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirths, canAttack, observeCraft, attackPending }) {
+export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirths, canAttack,
+  observeCraft, attackPending, handcraftOnly = false }) {
   let input = null, crafting = false, craftAttempt = null, catchAttempt = null;
   function currentCraft({ pose, worldRevision }) {
     return verifyLease() === true && world.revision() === worldRevision && JSON.stringify(observeCraft()) === JSON.stringify(pose);
@@ -38,32 +39,35 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
     const updated = replacePrivateInventory(raw, actorId, inventory);
     return updated ? { claim, outcome, state: JSON.stringify({ ...JSON.parse(updated), fishingCatch }) } : null;
   } };
-  const capture = createCanonicalDurableStarterCombat({ actorId, readInput: () => input,
+  const ports = {
+    base: { scope, readContext: () => ({ ...scope, actorId, mode: 'survival', active: verifyLease(), writable: verifyLease() }),
+      canInitialize: deny, initialState: '{}', validateState: validPrivateCivilizationState },
+    lease: verifyLease, verifyAllWriters: verifyLease, routes: handcraftOnly ? handcraft : [...handcraft, fishing],
+    health: { authorizeReserve: deny, authorizeClear: deny },
+    adventure: { ...unmounted, authorize: (_before, _after, request) => verifyLease() === true && starterWrites.has(request.source) },
+    divinity: unmounted,
+  };
+  const capture = handcraftOnly ? null : createCanonicalDurableStarterCombat({ actorId, readInput: () => input,
     verifyInput: witness => canAttack() === true && witness.worldRevision === world.revision(),
     authorizeReserve: () => canAttack() === true, authorizeCancel: () => verifyLease() === true,
     makeBookkeeping: fields => ({ ...fields, attemptId: fields.source + ':' + fields.expectedRevision }),
-    ports: {
-      base: { scope, readContext: () => ({ ...scope, actorId, mode: 'survival', active: verifyLease(), writable: verifyLease() }),
-        canInitialize: deny, initialState: '{}', validateState: validPrivateCivilizationState },
-      lease: verifyLease, verifyAllWriters: verifyLease, routes: [...handcraft, fishing], health: { authorizeReserve: deny, authorizeClear: deny },
-      adventure: { ...unmounted, authorize: (before, after, request) => verifyLease() === true && starterWrites.has(request.source) },
-      divinity: unmounted,
-    },
+    ports,
     combat: { world, readLegacy: unavailable, verifyLegacy: deny, readInventory: readPrivateInventory, replaceInventory: replacePrivateInventory,
       verifyNatural: mob => starterBirths.some(birth => mob.id === birth.id && mob.species.id === birth.species &&
         mob.homeChunk === birth.homeChunk && mob.origin.every((coordinate, i) => coordinate === birth.origin[i])) },
   });
-  const owner = await openExclusiveGameplayWorld({ locks, indexedDB, ports: capture.ports });
+  const owner = await openExclusiveGameplayWorld({ locks, indexedDB, ports: capture?.ports ?? ports });
   async function close() {
-    capture.retire();
+    capture?.retire();
     await owner.close();
   }
   try {
-    capture.attach(owner);
-    if (attackPending && !(await capture.recover({ cancel: true })).ok) throw Error('Pending creature attack could not be recovered');
+    capture?.attach(owner);
+    if (capture && attackPending && !(await capture.recover({ cancel: true })).ok)
+      throw Error('Pending creature attack could not be recovered');
     return Object.freeze({ close,
       async attack(eye, forward) {
-        if (input || crafting || catchAttempt || !canAttack()) return { ok: false, reason: 'input-unavailable' };
+        if (!capture || input || crafting || catchAttempt || !canAttack()) return { ok: false, reason: 'input-unavailable' };
         const id = crypto.randomUUID(), worldRevision = world.revision();
         input = Object.freeze({ attemptId: id, hitId: id, sourceRevision: 'civ-native-' + worldRevision,
           eye: Object.freeze([...eye]), forward: Object.freeze([...forward]), worldRevision, playerAlive: true });
@@ -97,7 +101,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
         }
       },
       async settleFishing(harvest, verifySource) {
-        if (input || crafting || catchAttempt || harvest.world !== scope.worldId || harvest.profile !== scope.profileId ||
+        if (!capture || input || crafting || catchAttempt || harvest.world !== scope.worldId || harvest.profile !== scope.profileId ||
             !owner.isCurrent() || !verifySource()) return { ok: false, reason: 'input-unavailable' };
         const attempt = { verifySource, request: null };
         catchAttempt = attempt;
