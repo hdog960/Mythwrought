@@ -114,6 +114,12 @@ v378 opens Trade from the grounded publican at the original Saffroncup counter i
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-commerce
 ```
 
+The v379 shared wallet accepts an original handcraft receipt from the same settlement only. The focused funding browser mode makes two Splitwood Slats through the original owner, debits a finite test treasury once, and checks the exact recovered wallet and inventory. Stock handcraft still needs to use this ledger when the player crafts in a normal city. [Funding evidence](evidence/2026-12-05/v379-shared-production-funding.json) · [v378 installed Linux WebKit upgrade](evidence/2026-12-05/v378-installed-webkit.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/city.stage.json" --shared-funding
+```
+
 ## What to carry forward
 
 - Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)

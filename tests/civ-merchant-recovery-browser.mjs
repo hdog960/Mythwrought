@@ -14,6 +14,7 @@ const fixture = process.argv[2];
 const sharedLedger = process.argv[3] === '--shared-ledger';
 const sharedPanel = process.argv[3] === '--shared-panel';
 const sharedSettlement = process.argv[3] === '--shared-settlement';
+const sharedFunding = process.argv[3] === '--shared-funding';
 let sharedOffer;
 if (fixture) {
   const { placement } = JSON.parse(await readFile(fixture, 'utf8'));
@@ -48,7 +49,7 @@ try {
     const page = await context.newPage();
     await page.goto(url);
     try {
-      return await page.evaluate(async ({ phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel }) => {
+      return await page.evaluate(async ({ phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel, sharedFunding }) => {
         const require = (condition, message) => { if (!condition) throw Error(message); };
         const { openPrivateMerchantTransactions } = await import('/age-of-integration/private-merchant-transactions.mjs');
         const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/age-of-integration/gameplay-transactions.mjs');
@@ -60,12 +61,15 @@ try {
           productionFunding: { treasury: 100, units: 50, revision: 'craft:1', recipeId: 'craft:slat', fundRef: 'market:treasury' } };
         if (sharedOffer) {
           const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
-          const { adoptSharedMerchantOffer, openSharedMerchantCommerce, quoteSharedMerchantOffer, readPrivateCreatureRoster, recoverSharedMerchantOffer, settleSharedMerchantOffer, validPrivateCivilizationState } =
+          const { adoptSharedMerchantOffer, fundSharedMerchantProduction, openSharedMerchantCommerce, quoteSharedMerchantOffer,
+            readPrivateCreatureRoster, recoverSharedMerchantOffer, settleSharedMerchantOffer, validPrivateCivilizationState } =
             await import('/age-of-integration/private-roster-adoption.mjs');
           const { scope, placementScope, original, reference, outcome } = sharedOffer;
           const actorId = 'civ-builder';
           const isCurrent = () => true;
           const policy = { ...terms, merchantId: original.canonicalId, placementVersion: original.sourceVersion };
+          const recipeId = 'artifice:recipe:splitwood-slat';
+          if (sharedFunding) policy.productionFunding = { ...policy.productionFunding, recipeId, treasury: 50 };
           const shared = { indexedDB, scope, seed: placementScope.seed, isCurrent, terms: policy, placementReference: reference };
           if (phase === 'write') {
             const owner = await openGameplayTransactions({ indexedDB, scope,
@@ -73,7 +77,7 @@ try {
               canInitialize: () => true, initialState: '{}',
               validateState: raw => raw === '{}' || validPrivateCivilizationState(raw),
               plan: request => request.evidence === reference ? { claim: placementScope.site,
-                state: JSON.stringify({ settlement: placementScope.site }), outcome } : null });
+                state: JSON.stringify({ settlement: placementScope.site, ...(sharedFunding ? { roster: null } : {}) }), outcome } : null });
             try {
               require((await owner.initialize()).ok, 'Native control profile did not initialize');
               const placed = await owner.commit({ actorId, source: 'civ:placement', sourceRevision: '0',
@@ -91,6 +95,34 @@ try {
             require(!stale.ok, 'A changing counter registered an offer');
             const adopted = await adoptSharedMerchantOffer({ ...shared, readCounter: () => counter(1) });
             require(adopted.ok && adopted.receipt.revision === 2, 'Verified terms were not written into the canonical world');
+            if (sharedFunding) {
+              const { openPrivateStarterCombat } = await import('/age-of-integration/private-starter-combat.mjs');
+              const host = { ...shared, readCounter: () => counter(7) };
+              const craftFromPurchasedItems = async () => {
+                const quote = await quoteSharedMerchantOffer({ ...host, side: 'buy', quantity: 2 });
+                require(quote.ok && (await settleSharedMerchantOffer({ ...host, quote })).ok, 'Craft items could not be purchased');
+                const crafting = await openPrivateStarterCombat({ scope, locks: navigator.locks, indexedDB,
+                  world: { revision: () => 1, lineOfSight: () => false }, verifyLease: isCurrent, starterBirths: [], canAttack: () => false,
+                  observeCraft: () => ({ grounded: true, point: [1, 2, 3] }) });
+                try {
+                  const crafted = await crafting.craft(recipeId);
+                  require(crafted.ok, 'The original handcraft owner did not commit: ' + JSON.stringify(crafted));
+                  return crafted.receipt;
+                } finally { await crafting.close(); }
+              };
+              const craft = await craftFromPurchasedItems();
+              const denied = await fundSharedMerchantProduction({ ...shared, request: { ...craft.request, evidence: '{}' } });
+              require(denied.state === 'unverified-production-receipt', 'Altered craft proof released funds');
+              const funded = await fundSharedMerchantProduction({ ...shared, request: craft.request });
+              require(funded.ok && funded.receipt.revision === 7 && JSON.parse(funded.receipt.outcome).units === 50,
+                'Exact canonical craft could not debit its treasury: ' + JSON.stringify(funded));
+              const repeated = await fundSharedMerchantProduction({ ...shared, request: craft.request });
+              require(repeated.ok && repeated.replayed && JSON.stringify(repeated.receipt) === JSON.stringify(funded.receipt),
+                'The same craft did not recover its exact funding receipt');
+              const second = await craftFromPurchasedItems();
+              const empty = await fundSharedMerchantProduction({ ...shared, request: second.request });
+              require(!empty.ok && empty.reason === 'owner-denied', 'The finite treasury funded a second craft');
+            }
             if (sharedPanel) {
               const { mountCommercePanel } = await import('/age-of-discovery/commerce-interface.mjs');
               let staffed = true;
@@ -207,6 +239,14 @@ try {
           require(saved.ok && saved.merchantOffer?.placementReference === reference &&
             saved.merchantOffer.terms.merchantId === original.canonicalId && saved.placementReceipts.length === 1,
             'Cold offer recovery changed the exact native receipt');
+          if (sharedFunding) {
+            require(saved.merchantOfferAggregateRevision === 11 && saved.inventory.revision === 4 &&
+              Object.keys(saved.inventory.stock).length === 1 && saved.inventory.stock['artifice:material:splitwood-slat'] === 2 &&
+              saved.merchantAccount.wallet === 570 && saved.merchantAccount.funds === 1480 &&
+              saved.merchantAccount.stock === 4 && saved.merchantAccount.treasury === 0 && saved.merchantPending === null,
+              'Shared funding did not cold reopen into the exact account and craft inventory');
+            return saved.merchantOfferReceipt;
+          }
           if (sharedLedger) require(saved.inventory.revision === 2 && saved.inventory.stock['artifice:material:dry-twig'] === undefined &&
             saved.inventory.stock['artifice:material:splitwood-slat'] === 1 && saved.merchantAccount.wallet === 760 &&
             saved.merchantAccount.funds === 1240 && saved.merchantAccount.stock === 6,
@@ -334,7 +374,7 @@ try {
           require(equal(await state(), cold), 'The exact original merchant account did not reopen');
           return { state: cold, rejectedChanges, foreignReservationRefused: true, coldCancellationPreservedBalances: true };
         } finally { db.close(); }
-      }, { phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel });
+      }, { phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel, sharedFunding });
     } finally { await page.close(); }
   }
 
@@ -343,14 +383,18 @@ try {
   if (sharedOffer) {
     assert.deepEqual(cold, initial);
     console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
-      exactOfferReceipt: true, offerRevision: cold.revision, canonicalQuoteVerified: true, unstaffedAndStaleQuotesRefused: true,
+      exactOfferReceipt: true, offerRevision: cold.revision, canonicalQuoteVerified: true,
+      ...(!sharedFunding ? { unstaffedAndStaleQuotesRefused: true } : {}),
       unrelatedInventoryPreserved: true, fixtureTerms: true,
       ...(sharedLedger ? { mixedTradeCraftHistoryReplayed: true, wallet: 760, merchantFunds: 1240, stock: 6 } : {}),
       ...(sharedSettlement ? { atomicSharedBuySell: true, withdrawnTradeLeftNoReservation: true, oldQuoteRefused: true,
         exactConfirmationRecovery: true, alteredQuoteRecoveryRefused: true,
         coldInventoryItems: 1, wallet: 840, merchantFunds: 1160, stock: 7 } : {}),
       ...(sharedPanel ? { existingCommercePanel: true, boughtAndSoldWithOriginalControls: true,
-        unavailableCounterDeniedConfirmation: true, coldWallet: 960, coldMerchantFunds: 1040, coldStock: 8 } : {}) }, null, 2));
+        unavailableCounterDeniedConfirmation: true, coldWallet: 960, coldMerchantFunds: 1040, coldStock: 8 } : {}),
+      ...(sharedFunding ? { originalHandcraftOwner: true, alteredCraftRefused: true, exactFundingReplay: true,
+        exhaustedTreasuryRefused: true, fundingUnits: 50, coldWallet: 570, coldMerchantFunds: 1480,
+        coldStock: 4, coldTreasury: 0, coldCraftedSlats: 2 } : {}) }, null, 2));
   } else {
     assert.deepEqual(cold.state, initial);
     console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,

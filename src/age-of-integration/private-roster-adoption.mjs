@@ -3,6 +3,7 @@ import { planPendingClear, planPendingReservation } from '../age-of-discovery/pe
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
+import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { gameplayTransition, openGameplayTransactions } from './gameplay-transactions.mjs';
 import { applyPrivateCommerceInventory, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe, privateInventoryItems,
@@ -60,8 +61,13 @@ const initialMerchantAccount = terms =>
 function validSharedMerchantAccount(state) {
   const { merchantAccount, adventure, merchantOffer } = state;
   if (merchantAccount === undefined && adventure === undefined) return true;
-  if (!merchantOffer || !merchantAccount || Object.keys(merchantAccount).length !== 4 || !adventure ||
+  if (!merchantOffer || !merchantAccount || !adventure ||
       Object.keys(adventure).length !== 1 || !Object.hasOwn(adventure, 'pendingTrade')) return false;
+  const { treasury } = merchantAccount;
+  const keys = ['wallet', 'funds', 'stock', 'revision', ...(treasury === undefined ? [] : ['treasury'])];
+  if (Object.keys(merchantAccount).length !== keys.length || !keys.every(key => Object.hasOwn(merchantAccount, key)) ||
+      (treasury !== undefined && (!merchantOffer.terms.productionFunding ||
+        !natural(treasury) || treasury > merchantOffer.terms.productionFunding.treasury))) return false;
   return [merchantAccount.wallet, merchantAccount.funds, merchantAccount.stock, merchantAccount.revision].every(natural) &&
     merchantAccount.stock <= merchantOffer.terms.stockCapacity;
 }
@@ -70,7 +76,38 @@ function merchantQuoteInput(terms, account, side, quantity) {
   return { ...terms, side, quantity, revision: account.revision, stock: account.stock };
 }
 
-const sharedCommerceSources = new Set(['civ:commerce:reserve', 'civ:commerce:action', 'civ:commerce:clear', 'civ:commerce:cancel']);
+const sharedFundingSource = 'civ:commerce:fund';
+const sharedCommerceSources = new Set(['civ:commerce:reserve', 'civ:commerce:action', 'civ:commerce:clear',
+  'civ:commerce:cancel', sharedFundingSource]);
+
+const sameRequest = (a, b) => a && b && Object.keys(a).length === Object.keys(b).length &&
+  Object.entries(b).every(([key, value]) => a[key] === value);
+const fundingClaim = craft => 'earn:' + craft.claim;
+const fundingEvidence = craft => JSON.stringify({ claim: craft.claim, revision: craft.revision, recipeId: craft.request.source });
+
+function planSharedCraftFunding({ scope, terms, account, pending, request, craft }) {
+  const policy = terms.productionFunding;
+  if (!policy || pending || !craft || craft.revision > request.expectedRevision ||
+      craft.request.actorId !== actorId || craft.request.source !== policy.recipeId || !privateHandcraftRecipe(policy.recipeId) ||
+      craft.claim !== 'craft:' + craft.request.attemptId || request.actorId !== actorId || request.source !== sharedFundingSource ||
+      request.attemptId !== fundingClaim(craft) || request.sourceRevision !== String(craft.revision) ||
+      request.evidence !== fundingEvidence(craft)) return null;
+  const treasury = account.treasury ?? policy.treasury;
+  const fields = { scope: { ...scope, actorId }, currencyRef: terms.currencyRef, policyRevision: policy.revision,
+    sourceRevision: request.sourceRevision, sourceRef: policy.recipeId, fundRef: policy.fundRef, kind: 'acquisition' };
+  const transfer = planEconomicTransfer({ ...fields, attemptId: request.attemptId,
+    expectedAggregateRevision: request.expectedRevision, expectedUnits: policy.units }, {
+    ...fields, mode: 'survival', active: true, authorized: true, aggregateRevision: request.expectedRevision,
+    playerBalance: account.wallet, fundBalance: treasury, units: policy.units, claimed: false,
+    semanticId: fundingClaim(craft), activity: 'production', sourceCommitted: true, sourceReviewOnly: false,
+    sourceReceiptId: craft.claim,
+  }, (claim, frame) => claim.attemptId === frame.semanticId && frame.sourceReceiptId === craft.claim);
+  if (!transfer.ok) return null;
+  const { playerDelta, fundDelta } = transfer.plan;
+  return { account: { ...account, wallet: account.wallet + playerDelta, treasury: treasury + fundDelta },
+    claim: fundingClaim(craft), outcome: JSON.stringify({ kind: 'adventure-production-funding', sourceReceipt: craft.claim,
+      sourceReceiptRevision: craft.revision, currencyRef: terms.currencyRef, units: playerDelta }) };
+}
 
 function applySharedMerchantEconomy(account, plan) {
   return { ...account, wallet: account.wallet + plan.playerCurrencyDelta, funds: account.funds + plan.merchantCurrencyDelta,
@@ -308,6 +345,38 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readC
   });
 }
 
+export async function fundSharedMerchantProduction({ indexedDB, scope, seed, isCurrent, request }) {
+  if (typeof isCurrent !== 'function' || !isCurrent() || !natural(request?.expectedRevision))
+    return fail('unverified-production-receipt');
+  const sourceRequest = Object.freeze({ ...request });
+  const saved = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent, productionRequest: sourceRequest });
+  const craft = saved.productionReceipt;
+  const terms = saved.merchantOffer?.terms;
+  if (!craft || terms?.productionFunding?.recipeId !== craft.request.source || !isCurrent())
+    return fail('unverified-production-receipt');
+  if (saved.merchantFundingReceipt) return { ok: true, replayed: true, receipt: saved.merchantFundingReceipt };
+  if (saved.merchantPending) return fail('pending-trade');
+  const command = { actorId, source: sharedFundingSource, attemptId: fundingClaim(craft),
+    expectedRevision: saved.merchantOfferAggregateRevision, sourceRevision: String(craft.revision), evidence: fundingEvidence(craft) };
+  const owner = await openGameplayTransactions({ indexedDB, scope, existingOnly: true,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
+    canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState,
+    plan(candidate, raw, snapshot) {
+      const state = JSON.parse(raw);
+      if (!sameRequest(candidate, command) || JSON.stringify(state.merchantOffer) !== JSON.stringify(saved.merchantOffer) ||
+          JSON.stringify(JSON.parse(snapshot).receipts[craft.revision - 1]) !== JSON.stringify(craft)) return null;
+      const adventure = state.adventure ?? { pendingTrade: null };
+      const plan = planSharedCraftFunding({ scope, terms, account: state.merchantAccount ?? initialMerchantAccount(terms),
+        pending: adventure.pendingTrade, request: candidate, craft });
+      return plan && { claim: plan.claim, outcome: plan.outcome,
+        state: JSON.stringify({ ...state, merchantAccount: plan.account, adventure }) };
+    },
+  });
+  if (!owner) return fail('merchant-offer-unavailable');
+  try { return await owner.commit(command); }
+  finally { owner.close(); }
+}
+
 /** Record terms from a reviewed native merchant in the existing civilization aggregate. */
 export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, placementReference, readCounter, isCurrent }) {
   const binding = { terms: structuredClone(terms), placementReference };
@@ -396,6 +465,15 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
     }
     if (sharedCommerceSources.has(receipt.request.source)) {
       if (!offer || receipt.revision <= offer.revision) return false;
+      if (receipt.request.source === sharedFundingSource) {
+        const craft = receipts[Number(receipt.request.sourceRevision) - 1];
+        if (!craft || craft.revision <= adoption.revision) return false;
+        const plan = planSharedCraftFunding({ scope, terms, account: account ?? initialMerchantAccount(terms), pending,
+          request: receipt.request, craft });
+        if (!plan || receipt.claim !== plan.claim || receipt.outcome !== plan.outcome) return false;
+        account = plan.account;
+        continue;
+      }
       const next = replaySharedCommerce({ scope, terms, account: account ?? initialMerchantAccount(terms), pending,
         inventory: expectedInventory, receipt, prior: receipts[receipt.revision - 2] });
       if (!next) return false;
@@ -502,13 +580,21 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
         ...(merchantAccount ? { merchantAccount, merchantPending: adventure?.pendingTrade } : {}),
         ...(trade ? { merchantTradeReceipt: trade } : {}) } : {}) };
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
+    const craft = productionRequest && receipts[productionRequest.expectedRevision];
+    const productionReceipt = craft && craft.revision > (adoption?.revision ?? 0) &&
+      privateHandcraftRecipe(craft.request.source) && craft.claim === 'craft:' + productionRequest.attemptId &&
+      sameRequest(productionRequest, craft.request) ? craft : null;
+    const merchantFundingReceipt = productionReceipt && receipts.find(row => row.request.source === sharedFundingSource &&
+      row.claim === fundingClaim(productionReceipt));
+    const productionState = { ...(productionReceipt ? { productionReceipt } : {}),
+      ...(merchantFundingReceipt ? { merchantFundingReceipt } : {}) };
     const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, offer, merchantAccount, adventure };
     if (roster == null && !adoption && fishingCatch === undefined) {
       if (inventory === undefined && merchantAccount === undefined &&
           !receipts.some(row => sharedCommerceSources.has(row.request.source))) return { ok: true, ...placementState };
       try {
         if (offer && rosterReceiptMatches(receipts, { revision: 0 }, [], replayContext))
-          return { ok: true, inventory, ...placementState };
+          return { ok: true, inventory, ...placementState, ...productionState };
       } catch { /* A malformed ledger cannot authorize a merchant. */ }
       return fail('merchant-commerce-receipt');
     }
@@ -525,13 +611,8 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           rosterReceiptMatches(receipts, adoption, births, { ...replayContext, original: outcome.checksum, checksum: source.checksum, payload })) {
         const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
         if (combatOutcomes) {
-          const productionReceipt = productionRequest && receipts[productionRequest.expectedRevision];
-          const matchedProduction = productionReceipt && productionReceipt.revision > adoption.revision &&
-            productionReceipt.claim === 'craft:' + productionRequest.attemptId &&
-            Object.keys(productionRequest).length === Object.keys(productionReceipt.request).length &&
-            Object.entries(productionReceipt.request).every(([key, value]) => productionRequest[key] === value);
           return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes, ...placementState,
-            ...(matchedProduction ? { productionReceipt } : {}) };
+            ...productionState };
         }
       }
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
