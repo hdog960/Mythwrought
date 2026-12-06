@@ -49,6 +49,11 @@ function readWitnessPair(stored) {
 const writeWitnessPair = pair => pairedWitnessPrefix + JSON.stringify(pair);
 const uncompressWitness = bytes => bytes?.startsWith(packedWitnessPrefix) ? openPackedWitness(bytes) : bytes;
 
+async function stageDigest(record) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
+  return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 async function packWitness(record) {
   const compressed = new Blob([record]).stream().pipeThrough(new CompressionStream('gzip'));
   const bytes = new Uint8Array(await new Response(compressed).arrayBuffer());
@@ -236,10 +241,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         }
         writing = true;
         try {
-          const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
-          const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
           const { kind, service, extension } = villagePlacementStageExtension(record);
-          const reference = villagePlacementReceiptReference(identity, digest, kind, extension ?? service);
+          const reference = villagePlacementReceiptReference(identity, await stageDigest(record), kind, extension ?? service);
           const { source, claim } = villagePlacementReceiptRoute(reference);
           requireCurrent();
           const result = await readCommittedReceipt(reference);
@@ -282,6 +285,20 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         } finally {
           writing = false;
         }
+      },
+      async pairedPaving() {
+        if (pair?.active !== 'paving') return null;
+        const road = read();
+        if (road.state !== 'prior') return null;
+        const witness = stored;
+        const placement = await uncompressWitness(pair.placement);
+        const reference = villagePlacementReceiptReference(identity, await stageDigest(placement), 'placement');
+        if (!current() || storage.getItem(witnessKey) !== witness || read().state !== 'prior')
+          return { ok: false, state: 'stale-finalization' };
+        if (!consecutiveVillageRoadStages(placement, road.record, identity))
+          return { ok: false, state: 'unmatched-paving-stage' };
+        return { ok: true, state: 'paving-pending', record: road.record, scope: { seed, generator, site: activeSite },
+          precedingPlacementReference: reference };
       },
       startLiveWorld(result, start) {
         requireCurrent();
@@ -326,18 +343,25 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
 
 // Run game startup while the host holds the same save-slot lock as placement.
 // Recovering the physical save is sufficient only once UNI returns its receipt.
-export async function withReconciledVillageWorld({ seed, generator, readCommittedReceipt, repairWithReceipt = false, ...options }, start) {
+export async function withReconciledVillageWorld({ seed, generator, readCommittedReceipt, repairWithReceipt = false,
+  resumePairedPaving = false, ...options }, start) {
   if (typeof readCommittedReceipt !== 'function' || typeof start !== 'function')
     throw TypeError('Expected the canonical receipt owner and a world startup callback');
   return withVillagePlacementOwner({ ...options, scope: { seed, generator } }, async owner => {
     const { state } = owner.read();
     if (state === 'empty') return owner.startLiveWorld({ ok: true, state }, start);
+    if (resumePairedPaving && state === 'prior') {
+      const paving = await owner.pairedPaving();
+      if (paving) return paving;
+    }
     if (!repairWithReceipt) {
       const reopened = owner.repair();
       if (!reopened.ok) return reopened;
     }
     const resolved = await owner.finalize(readCommittedReceipt, { repairWithReceipt });
     if (!resolved.ok) return resolved;
+    if (resumePairedPaving && resolved.state === 'paving-pending')
+      return await owner.pairedPaving() ?? { ok: false, state: 'unmatched-paving-stage' };
     return owner.startLiveWorld(resolved, start);
   });
 }

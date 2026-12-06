@@ -128,12 +128,17 @@ export async function readCombinedVillagePlacementReceipt({ indexedDB, reference
   } finally { tx.close(); }
 }
 
-export function recoverCombinedVillagePlacement({ storage, indexedDB, seed, generator, verifyWriteAuthority }) {
-  return withReconciledVillageWorld({ storage, seed, generator, isolated: true, verifyWriteAuthority,
-    readCommittedReceipt: reference => readCombinedVillagePlacementReceipt({ indexedDB, reference,
-      isCurrent: identity => identity.seed === seed && identity.generator === generator &&
-        verifyWriteAuthority({ ...identity, isolated: true }) === true }),
-    repairWithReceipt: true }, result => result);
+export async function recoverCombinedVillagePlacement({ storage, indexedDB, seed, generator, verifyWriteAuthority }) {
+  const readCommittedReceipt = reference => readCombinedVillagePlacementReceipt({ indexedDB, reference,
+    isCurrent: identity => identity.seed === seed && identity.generator === generator &&
+      verifyWriteAuthority({ ...identity, isolated: true }) === true });
+  const recovered = await withReconciledVillageWorld({ storage, seed, generator, isolated: true, verifyWriteAuthority,
+    readCommittedReceipt, repairWithReceipt: true, resumePairedPaving: true }, result => result);
+  if (!recovered.ok || recovered.state !== 'paving-pending') return recovered;
+  const placement = await readCommittedReceipt(recovered.precedingPlacementReference);
+  if (!placement?.ok || placement.replayed !== true) return { ok: false, state: 'receipt-unverified' };
+  return placeCombinedVillagePaving({ storage, indexedDB, record: recovered.record, scope: recovered.scope,
+    placementReceipt: placement.receipt, verifyWriteAuthority });
 }
 
 // The live save and strict gameplay receipt are separate storage owners. Keep
