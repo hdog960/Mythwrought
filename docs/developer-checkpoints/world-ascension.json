@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c7fd80f5a8fbf3d616eade24d021f3bc17b546cb",
+  "head": "7a254a407ae73df7e9bf349fb230320954fa9b31",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact foundation and entrance for all twelve original homes at one city site",
+  "phase": "CIV verified bidirectional residential routes in the cold original city",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Reserving the six hardest large homes before six medium homes gave a complete 12-plot original residential cohort on seed -88 [-3,-1]. Across 422 exact oriented probes, all 12 accepted plans cleared their authored native entrances with cumulative footprint and approach reservations. The source save remained byte exact. The regular ChatGPT handoff now contains copy-ready replay and cold verification commands.",
-  "blocker": "The exact residential terrain and entrances are verified, and the full city staging and storage budgets remain under test.",
-  "remaining": "Verify the full residential cohort in a connected, paved and cold-reopened 32-bed city. Citizen registration and natural-world activation remain open, along with production approval and physical iPhone qualification.",
-  "next": "Use the all-compatible-homes evidence directly as --resume-poses for the 32-bed commands in ALPHA_MANUAL_HANDOFF.md. If the city stages, verify the authored beds and grounded standing positions through audit-city-housing.mjs. Preserve the exact native result before changing another source or site.",
+  "done": "The housing audit now verifies both directions of each route from an original exterior portal to a physical bedside standing position, using pinned authored cells and native door alignment. The cold seed 42 original city passed all 20 routes. The archived four-home-only run found 22 plots, 21 natural links, and the exact large:012 deficit already addressed by the full 12-home reservation.",
+  "blocker": "The full 12-home city is still in native staging. Production catalog admission, ordinary-world activation and physical iPhone qualification remain open.",
+  "remaining": "Finish the full seed -88 native stage, verify 32 fitted beds and individual home routes from the exact cold save, then carry confirmed home routes into the existing citizen lifecycle.",
+  "next": "Continue the copy-ready 32-bed trial in ALPHA_MANUAL_HANDOFF.md using the committed all-compatible-homes report. Run audit-city-housing.mjs with --routes after staging and note any new native budget or route problem. Use the confirmed seed 42 20-home proof for the citizen lifecycle if the new stage pauses.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "422 native oriented probes for 12 original homes with earlier footprint and entrance reservations",
-    "All 12 authored entrance checks and source world byte equality",
-    "Validated complete published joint report"
+    "Cold exact source bed anchors, orientations and 20 grounded positions",
+    "All 20 complete home routes walked in both directions through the native controller",
+    "Focused four-home city trial preserved 21 natural links and correctly refused below 32 beds"
   ],
   "files": [
+    "tools/civilization/audit-city-housing.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-all-compatible-homes.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-home-routes.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-four-home-city-survey.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Copy-ready next action in ALPHA_MANUAL_HANDOFF.md",
-    "Current workspace outputs /tmp/mythwrought-v337-full-housing-negative88.native.json, .stage.json and .physical.json. Use the handoff command if the process has stopped or if the workspace is new."
+    "Regular ChatGPT handoff at docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "Current seed -88 work uses /tmp/mythwrought-v337-full-housing-negative88.native.json and .stage.json. Source seed 42 verified stage in existing workspace at /tmp/mythwrought-seed42-original-catalog-leased.stage.json."
   ]
 }
