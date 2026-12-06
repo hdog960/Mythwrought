@@ -1,8 +1,9 @@
+import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
-  readPrivateInventory, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
+  readPrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, readVillageServicePlacement,
@@ -50,6 +51,51 @@ function validSharedMerchantOffer(binding) {
   return priceQuote({ ...terms, side: 'buy', quantity: 1, revision: 0, stock: Math.max(1, stock) }, () => true).ok;
 }
 
+const initialMerchantAccount = terms =>
+  ({ wallet: terms.playerFunds, funds: terms.merchantFunds, stock: terms.stock, revision: 0 });
+
+function validSharedMerchantAccount(state) {
+  const { merchantAccount, adventure, merchantOffer } = state;
+  if (merchantAccount === undefined && adventure === undefined) return true;
+  if (!merchantOffer || !merchantAccount || Object.keys(merchantAccount).length !== 4 || !adventure ||
+      Object.keys(adventure).length !== 1 || !Object.hasOwn(adventure, 'pendingTrade')) return false;
+  return [merchantAccount.wallet, merchantAccount.funds, merchantAccount.stock, merchantAccount.revision].every(natural) &&
+    merchantAccount.stock <= merchantOffer.terms.stockCapacity;
+}
+
+function merchantQuoteInput(terms, account, side, quantity) {
+  return { ...terms, side, quantity, revision: account.revision, stock: account.stock };
+}
+
+const sharedCommerceSources = new Set(['civ:commerce:reserve', 'civ:commerce:action', 'civ:commerce:clear', 'civ:commerce:cancel']);
+
+function applySharedMerchantEconomy(account, plan) {
+  return { ...account, wallet: account.wallet + plan.playerCurrencyDelta, funds: account.funds + plan.merchantCurrencyDelta,
+    stock: account.stock + plan.merchantStockDelta, revision: account.revision + 1 };
+}
+
+function sharedCommerceFrame(scope, terms, account, inventory, request, accessible) {
+  const { side, quantity } = JSON.parse(request.evidence);
+  return { scope: { ...scope, actorId }, accessId: terms.merchantId, currencyRef: terms.currencyRef,
+    catalogRevision: terms.catalogRevision, valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision,
+    mode: 'survival', active: true, authorized: accessible, inReach: accessible, aggregateRevision: request.expectedRevision,
+    stockCapacity: terms.stockCapacity, balance: account.wallet, merchantFunds: account.funds,
+    inventoryQuantity: inventory.stock[terms.itemId] ?? 0, inventoryCapacity: inventory.capacity[terms.itemId],
+    quoteInput: merchantQuoteInput(terms, account, side, quantity) };
+}
+
+function replaySharedCommerce({ scope, terms, account, pending, inventory, receipt, prior }) {
+  const next = replayPrivateCommercePending(pending, receipt, prior, scope);
+  if (!next) return null;
+  if (receipt.request.source !== 'civ:commerce:action') return { pending: next.pending, inventory, account };
+  const updated = replayPrivateCommerceInventory(inventory, receipt, terms, scope, prior);
+  if (!updated) return null;
+  const request = receipt.request;
+  const proposal = planCommerceSettlement(JSON.parse(request.evidence), sharedCommerceFrame(scope, terms, account, inventory, request, true),
+    () => true);
+  return proposal.ok ? { pending: next.pending, inventory: updated, account: applySharedMerchantEconomy(account, proposal.plan) } : null;
+}
+
 function matchingMerchantPlacement(placements, binding) {
   const placement = placements.find(receipt => receipt.request.evidence === binding.placementReference);
   const recorded = placement && placementReads.get(placement.request.source)(placement.request.evidence, placement.outcome);
@@ -84,10 +130,12 @@ export async function quoteSharedMerchantOffer({ indexedDB, scope, seed, isCurre
   const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
   if (!canonical.ok) return canonical;
   if (!canonical.merchantOffer) return fail('merchant-offer-unavailable');
+  if (canonical.merchantPending) return fail('pending-trade');
   const { terms } = canonical.merchantOffer;
   const counter = readBoundMerchantCounter(terms, readCounter, isCurrent);
   if (!counter) return fail('merchant-unavailable');
-  const quote = priceQuote({ ...terms, side, quantity, revision: 0 }, () =>
+  const account = canonical.merchantAccount ?? initialMerchantAccount(terms);
+  const quote = priceQuote(merchantQuoteInput(terms, account, side, quantity), () =>
     readBoundMerchantCounter(terms, readCounter, isCurrent)?.sourceRevision === counter.sourceRevision);
   return quote.ok ? { ...quote, scope: { ...scope, actorId }, placementReference: canonical.merchantOffer.placementReference,
     offerRevision: canonical.merchantOfferReceipt.revision, aggregateRevision: canonical.merchantOfferAggregateRevision,
@@ -139,11 +187,12 @@ export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, 
 export function validPrivateCivilizationState(raw) {
   try {
     const state = JSON.parse(raw), keys = Object.keys(state);
-    return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory', 'fishingCatch', 'health', 'healthPending', 'merchantOffer'].includes(key)) &&
+    return keys.every(key => ['settlement', 'roster', 'attackPending', 'inventory', 'fishingCatch', 'health', 'healthPending', 'merchantOffer', 'merchantAccount', 'adventure'].includes(key)) &&
       typeof state.settlement === 'string' && /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(state.settlement) &&
       (state.roster === undefined || state.roster === null || typeof state.roster === 'string') &&
       validPrivateInventory(state.inventory) &&
       (state.merchantOffer === undefined || validSharedMerchantOffer(state.merchantOffer)) &&
+      validSharedMerchantAccount(state) &&
       validPrivateOasisCatch(state.fishingCatch) &&
       validWorldHealth(state) &&
       (state.attackPending == null || (typeof state.attackPending === 'object' && !Array.isArray(state.attackPending)));
@@ -164,14 +213,31 @@ function verifyStarterInRoster(birth, payload) {
     ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
 }
 
-function rosterReceiptMatches(receipts, adoption, births, { original, checksum, settlement, seed, generator, inventory, fishingCatch, payload }) {
+function rosterReceiptMatches(receipts, adoption, births, { original, checksum, settlement, seed, scope, inventory, fishingCatch,
+  payload, merchantOffer, offer, merchantAccount, adventure }) {
   let current = original;
   const starters = new Map(births.map(birth => [birth.id, birth]));
   const defeated = new Set();
   let expectedInventory = readPrivateInventory('{}', actorId);
   let expectedCatch;
+  let account, pending = null;
+  const terms = merchantOffer?.terms;
   if (starters.size !== births.length) return false;
-  for (const receipt of receipts.slice(adoption.revision)) {
+  const commerceBeforeAdoption = receipts.slice(0, adoption.revision).some(row => sharedCommerceSources.has(row.request.source));
+  for (const receipt of receipts.slice(commerceBeforeAdoption ? 0 : adoption.revision)) {
+    if (receipt.revision === adoption.revision) {
+      if (pending) return false;
+      continue;
+    }
+    if (sharedCommerceSources.has(receipt.request.source)) {
+      if (!offer || receipt.revision <= offer.revision) return false;
+      const next = replaySharedCommerce({ scope, terms, account: account ?? initialMerchantAccount(terms), pending,
+        inventory: expectedInventory, receipt, prior: receipts[receipt.revision - 2] });
+      if (!next) return false;
+      ({ account, pending, inventory: expectedInventory } = next);
+      continue;
+    }
+    if (pending) return false;
     switch (receipt.request.source) {
       case merchantOfferSource:
         // The canonical placement and exact terms are checked before roster replay.
@@ -180,13 +246,14 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       case 'mob:attack-clear':
         if (!births.length) return false;
         break;
+      case 'civ:placement':
       case 'civ:road':
       case 'civ:service':
       case 'civ:extension': {
         const { evidence } = receipt.request;
         const reference = JSON.parse(evidence);
         const route = villagePlacementReceiptRoute(evidence);
-        if (reference.site !== settlement || reference.seed !== seed || reference.generator !== generator ||
+        if (reference.site !== settlement || reference.seed !== seed || reference.generator !== scope.profileId ||
             typeof reference.digest !== 'string' || !/^[a-f0-9]{64}$/.test(reference.digest) ||
             receipt.claim !== route.claim || receipt.request.attemptId !== route.claim || receipt.request.source !== route.source ||
             !validVillagePlacementReceiptOutcome(evidence, receipt.outcome)) return false;
@@ -218,7 +285,7 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       }
       case privateFishingCatchSource: {
         const plan = planPrivateOasisCatch(receipt.request, expectedInventory, expectedCatch);
-        if (!plan || generator !== JSON.parse(receipt.request.evidence).profile || seed !== 180 ||
+        if (!plan || scope.profileId !== JSON.parse(receipt.request.evidence).profile || seed !== 180 ||
             receipt.claim !== plan.claim || receipt.outcome !== plan.outcome) return false;
         expectedInventory = plan.inventory;
         expectedCatch = plan.fishingCatch;
@@ -237,7 +304,9 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       }
     }
   }
-  if (current !== checksum) return false;
+  if (current !== checksum ||
+      JSON.stringify(merchantAccount) !== JSON.stringify(account) ||
+      JSON.stringify(adventure) !== JSON.stringify(account ? { pendingTrade: pending } : undefined)) return false;
   const recorded = expectedInventory.revision === 0 ? undefined : expectedInventory;
   if (JSON.stringify(inventory) !== JSON.stringify(recorded) ||
       JSON.stringify(fishingCatch) !== JSON.stringify(expectedCatch)) return false;
@@ -257,14 +326,24 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     if (!isCurrent()) return fail('write-authority');
     if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
     const { state: raw, receipts } = JSON.parse(snapshot.raw);
-    const { roster, attackPending, settlement, inventory, fishingCatch, merchantOffer } = JSON.parse(raw);
+    const { roster, attackPending, settlement, inventory, fishingCatch, merchantOffer, merchantAccount, adventure } = JSON.parse(raw);
     const placements = scopedPlacementReceipts(receipts, scope, seed, settlement);
     const offer = readSharedMerchantOffer(receipts, placements, merchantOffer);
     if (offer === null) return fail('merchant-offer-receipt');
     const placementState = { ...(placements.length ? { placementReceipts: placements } : {}),
-      ...(offer ? { merchantOffer, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision } : {}) };
+      ...(offer ? { merchantOffer, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision,
+        ...(merchantAccount ? { merchantAccount, merchantPending: adventure?.pendingTrade } : {}) } : {}) };
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
-    if (roster == null && !adoption && inventory === undefined && fishingCatch === undefined) return { ok: true, ...placementState };
+    const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, offer, merchantAccount, adventure };
+    if (roster == null && !adoption && fishingCatch === undefined) {
+      if (inventory === undefined && merchantAccount === undefined &&
+          !receipts.some(row => sharedCommerceSources.has(row.request.source))) return { ok: true, ...placementState };
+      try {
+        if (offer && rosterReceiptMatches(receipts, { revision: 0 }, [], replayContext))
+          return { ok: true, inventory, ...placementState };
+      } catch { /* A malformed ledger cannot authorize a merchant. */ }
+      return fail('merchant-commerce-receipt');
+    }
     try {
       const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
       const payload = JSON.parse(source.payload);
@@ -275,8 +354,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           outcome.seed === seed && payload.engine.seed === seed &&
           Array.isArray(births) && births.length <= NATIVE_STARTER_WITNESS_LIMIT &&
           (!Object.hasOwn(outcome, 'starterBirths') || births.length > 1 && !Object.hasOwn(outcome, 'starterBirth')) &&
-          rosterReceiptMatches(receipts, adoption, births, { original: outcome.checksum, checksum: source.checksum,
-            settlement, seed, generator: scope.profileId, inventory, fishingCatch, payload })) {
+          rosterReceiptMatches(receipts, adoption, births, { ...replayContext, original: outcome.checksum, checksum: source.checksum, payload })) {
         const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
         if (combatOutcomes) {
           const productionReceipt = productionRequest && receipts[productionRequest.expectedRevision];
@@ -340,6 +418,7 @@ export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, sessi
     const previous = JSON.parse(snapshot.raw), state = JSON.parse(previous.state);
     if (state.roster !== undefined && state.roster !== null) return fail('already-adopted');
     if (state.healthPending != null) return fail('health-recovery');
+    if (state.adventure?.pendingTrade) return fail('trade-recovery');
     const placement = previous.receipts.find(receipt => receipt.claim === state.settlement &&
       receipt.request?.source === 'civ:placement' && validVillagePlacementReceiptOutcome(receipt.request.evidence, receipt.outcome));
     const reference = placement ? JSON.parse(placement.request.evidence) : null;

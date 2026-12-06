@@ -6,8 +6,8 @@ import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { openGameplayTransactions, gameplayTransition } from './gameplay-transactions.mjs';
-import { applyPrivateCommerceInventory, privateCivilizationActor as actorId, readPrivateCommerceReservation, readPrivateInventory, replacePrivateInventory,
-  replayPrivateCommerceInventory, validPrivateInventory } from './private-inventory-ports.mjs';
+import { applyPrivateCommerceInventory, privateCivilizationActor as actorId, readPrivateInventory, replacePrivateInventory,
+  replayPrivateCommerceInventory, replayPrivateCommercePending, validPrivateInventory } from './private-inventory-ports.mjs';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const natural = value => Number.isSafeInteger(value) && value >= 0;
@@ -157,23 +157,12 @@ export async function openPrivateMerchantTransactions({
     const state = JSON.parse(raw), { economy, adventure } = state;
     const pending = adventure.pendingTrade;
     const outcome = JSON.parse(receipt.outcome);
-    if (kind === 'reserve') {
-      const reserved = readPrivateCommerceReservation(receipt, scope);
-      return pending === null && reserved ? JSON.stringify({ ...state, adventure: { ...adventure, pendingTrade: reserved } }) : null;
-    }
-    if (kind === 'clear' || kind === 'cancel') {
-      const cleared = kind === 'clear';
-      if (!pending || action.attemptId !== pending.quoteId + ':' + kind || action.attemptId !== receipt.claim ||
-          action.sourceRevision !== pending.request.sourceRevision || action.evidence !== JSON.stringify(pending.request) ||
-          (cleared ? !prior || !equal(prior.request, pending.request) : prior?.request.source !== 'civ:commerce:reserve') ||
-          outcome.kind !== 'trade-pending-cleared' || outcome.version !== 1 || outcome.pendingRevision !== pending.pendingRevision ||
-          outcome.attemptId !== pending.request.attemptId || outcome.reservationRevision !== pending.request.expectedRevision ||
-          outcome.status !== (cleared ? 'committed' : 'denied') || outcome.actionRevision !== (cleared ? prior.revision : null) ||
-          (!cleared && outcome.atomicCancellation !== true)) return null;
-      return JSON.stringify({ ...state, adventure: { ...adventure, pendingTrade: null } });
+    if (['reserve', 'clear', 'cancel'].includes(kind)) {
+      const next = replayPrivateCommercePending(pending, receipt, prior, scope);
+      return next ? JSON.stringify({ ...state, adventure: { ...adventure, pendingTrade: next.pending } }) : null;
     }
     if (kind === 'action') {
-      if (!pending || !equal(pending.request, action)) return null;
+      if (!replayPrivateCommercePending(pending, receipt, prior, scope)) return null;
       const restored = replayPrivateCommerceInventory(readPrivateInventory(raw, actorId), receipt, offer, scope, prior);
       if (!restored) return null;
       const proposed = planCommerceSettlement(JSON.parse(action.evidence), commerceFrame(raw, action, true), () => true);

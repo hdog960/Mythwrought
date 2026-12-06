@@ -91,6 +91,32 @@ export function readPrivateCommerceReservation(receipt, scope) {
   }
 }
 
+export function replayPrivateCommercePending(pending, receipt, prior, scope) {
+  try {
+    const { request } = receipt;
+    const action = request.source.split(':').at(-1);
+    if (request.actorId !== privateCivilizationActor || request.source !== 'civ:commerce:' + action) return null;
+    if (action === 'reserve') {
+      const reserved = readPrivateCommerceReservation(receipt, scope);
+      return pending === null && reserved ? { pending: reserved } : null;
+    }
+    if (action === 'action') return pending && same(pending.request, request) ? { pending } : null;
+    const cleared = action === 'clear';
+    if (!cleared && action !== 'cancel') return null;
+    const outcome = JSON.parse(receipt.outcome);
+    if (!pending || request.attemptId !== pending.quoteId + ':' + action || request.attemptId !== receipt.claim ||
+        request.sourceRevision !== pending.request.sourceRevision || request.evidence !== JSON.stringify(pending.request) ||
+        (cleared ? !prior || !same(prior.request, pending.request) : prior?.request.source !== 'civ:commerce:reserve') ||
+        outcome.kind !== 'trade-pending-cleared' || outcome.version !== 1 || outcome.pendingRevision !== pending.pendingRevision ||
+        outcome.attemptId !== pending.request.attemptId || outcome.reservationRevision !== pending.request.expectedRevision ||
+        outcome.status !== (cleared ? 'committed' : 'denied') || outcome.actionRevision !== (cleared ? prior.revision : null) ||
+        (!cleared && outcome.atomicCancellation !== true)) return null;
+    return { pending: null };
+  } catch {
+    return null;
+  }
+}
+
 export function replayPrivateCommerceInventory(inventory, receipt, offer, scope, reservation) {
   try {
     const { request } = receipt;
