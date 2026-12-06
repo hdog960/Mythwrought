@@ -8,10 +8,11 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement'].includes(mode) && process.argv.length <= 4,
-  'Pass CITY_STAGE with optional --combined, --stock, --publican or --publican-retirement.');
+assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population'].includes(mode) && process.argv.length <= 4,
+  'Pass CITY_STAGE with optional --combined, --stock, --publican, --publican-retirement or --population.');
 const retirement = mode === '--publican-retirement';
-const publican = retirement || mode === '--publican';
+const population = mode === '--population';
+const publican = population || retirement || mode === '--publican';
 const stock = publican || mode === '--stock';
 const combined = stock || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
@@ -48,7 +49,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -196,11 +197,11 @@ try {
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
     return { exactColdOrdinarySave: true, roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement ? { absentReceiptPreservedTornSave: true } : {}) } :
+      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -216,7 +217,7 @@ try {
   let institution, workday;
   if (stock) {
     const appUrl = url + '/?production-ui=1';
-    if (!retirement) {
+    if (!retirement && !population) {
       const game = await context.newPage();
       await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
       await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
@@ -250,7 +251,33 @@ try {
           isolated: true, seed, worldKind: 'normal' }) === null;
       }, scope.seed);
       assert.equal(secondWriterRefused, true);
-      if (retirement) {
+      if (population) {
+        const city = await continued.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          return { residents: game.stockDesertCityResidents().map(({ id, registrationRevision, placementRevision }) =>
+            ({ id, registrationRevision, placementRevision })), awake: game.mobStatus().counts.awake };
+        });
+        assert.equal(city.residents.length, 32);
+        assert.equal(new Set(city.residents.map(resident => resident.id)).size, 32);
+        assert.ok(city.residents.every(resident => resident.registrationRevision === 1 && resident.placementRevision === 1));
+        assert.ok(city.awake >= 1 && city.awake <= 8);
+        const remoteId = 'citizen:desert-city:-88:-3:-1:large-001-west-bedroom';
+        await continued.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(-2192, 13, -655);
+          game.aimAtStagedPoint(-2196.5, 14, -654.5);
+        });
+        const distant = await continued.waitForFunction(({ remoteId, publicanId }) => {
+          const game = window.__mythwroughtTest;
+          const residents = game.stockDesertCityResidents();
+          const neighbor = residents.find(resident => resident.id === remoteId);
+          const publican = residents.find(resident => resident.id === publicanId);
+          if (!neighbor?.actor?.grounded || !['active', 'idle'].includes(neighbor.actor.state) || publican?.actor?.state !== 'dormant') return null;
+          return { neighbor, publicanState: publican.actor.state, awake: game.mobStatus().counts.awake };
+        }, { remoteId, publicanId: serving.citizen.id }, { timeout: 60000 }).then(handle => handle.jsonValue());
+        assert.ok(distant.awake >= 1 && distant.awake <= 8);
+        workday = { ...serving, secondWriterRefused, cityPopulation: city, distant, awakeLimit: 8 };
+      } else if (retirement) {
         const readWorkday = () => first.evaluate(async ({ id, seed }) => {
           const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
           const { saffroncupLedgerWorkdaySuffix } = await import('/src/civilization/desert-city-resident.mjs');

@@ -667,7 +667,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
-  let desertCityResidents=[],stockDesertCityPublican=null;
+  let desertCityResidents=[],stockDesertCity=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
@@ -754,7 +754,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let publican=null;
+      let population=null;
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -766,12 +766,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const lease=villagePlayLease;
           if(!lease?.isCurrent()||!ownerWorld.pack5Layer||
              ownerWorld.base?.generationProfile?.generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
-          const {openCombinedDesertCityPublican}=await import('./civilization/desert-city-resident.mjs');
+          const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
-          publican=await openCombinedDesertCityPublican({indexedDB:rawDatabase,storage,...publicanObservation,isCurrent:current})
+          population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,...publicanObservation,isCurrent:current})
             .catch(()=>null);
-          return publican?[...civCitizens,publican.citizen]:civCitizens;
+          return population?[...civCitizens,...population.citizens]:civCitizens;
         }
       });
       if(epoch!==mobWriterEpoch){await writer?.close();return;}
@@ -782,13 +782,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       mobWriter=writer;
       mobSession=writer.session;
-      stockDesertCityPublican=publican;
-      if(publican)restartMobRenderer();
+      stockDesertCity=population;
+      if(population)restartMobRenderer();
       canvas.dataset.mobWriter='active';
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
   function releaseLiveMobSession(save){
-    stockDesertCityPublican=null;
+    stockDesertCity=null;
     if(mobWriter){
       mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
       mobWriter=null;
@@ -823,10 +823,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       const scopedModels=new Map(dungeonModels);
       for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
-      if(stockDesertCityPublican){
-        const {citizen}=stockDesertCityPublican;
-        scopedModels.set(citizen.species.id,citizen.mesh);
-      }
+      for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
       mobRenderer=createLiveMobRenderer(gl,scopedModels);
       mobRuntimeError=null;
     }
@@ -1656,7 +1653,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
-      desertCityPublicanCounter?.readLandmark()??stockDesertCityPublican?.counter?.readLandmark()??readStockInstitution?.()??null;
+      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??readStockInstitution?.()??null;
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
@@ -6084,8 +6081,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(civGameFixture&&saffroncupPublican?
         {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
       stockDesertCityPublican(){
-        const publican=stockDesertCityPublican;
-        return publican?{citizen:mobSession?.citizenStatus?.(publican.citizen.id),access:publican.counter?.read()??null}:null;
+        const publican=stockDesertCity?.publican;
+        return publican?{citizen:mobSession?.citizenStatus?.(publican.id),access:stockDesertCity.counter?.read()??null}:null;
+      },
+      stockDesertCityResidents(){
+        return (stockDesertCity?.citizens??[]).map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
       },
       ...(civGameFixture&&developmentHost?.connectDesertCityResidents?{
         desertCityResident:()=>mobSession?.citizenStatus?.(desertCityResidents[0]?.id)??null,

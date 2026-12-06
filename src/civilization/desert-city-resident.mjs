@@ -140,7 +140,7 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
   return Object.freeze({ read, readLandmark: () => read() ? publican.tavernLandmark : null });
 }
 
-export async function openCombinedDesertCityPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }) {
+export async function openCombinedDesertCityPopulation({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }) {
   const world = getWorld();
   if (!isOriginalDesertCity(world) || !world.pack5Layer || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
@@ -150,17 +150,19 @@ export async function openCombinedDesertCityPublican({ indexedDB, storage, getWo
   const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, isCurrent: current,
     placementReceipt: placement.receipt, roadReceipt: paving.receipt };
-  const home = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt).find(residence => residence.commute);
-  const citizen = home && await openDesertCityResident(ports, world, home);
-  if (!citizen || !current()) return null;
-  const counter = openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen });
-  return { citizen, counter };
+  const homes = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
+  const citizens = await openDesertCityResidents(ports, world, homes);
+  if (!citizens.length || !current()) return null;
+  const publicanId = homes.find(home => home.commute)?.assignment.id;
+  const publican = citizens.find(citizen => citizen.id === publicanId);
+  const counter = publican ? openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen }) : null;
+  return { citizens, publican, counter };
 }
 
-export async function openDesertCityResidents(ports, world) {
+export async function openDesertCityResidents(ports, world, homes) {
   if (!isOriginalDesertCity(world)) return [];
-  const homes = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
-  const residents = await Promise.allSettled(homes.map(residence => openDesertCityResident(ports, world, residence)));
+  const authoredHomes = homes ?? readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
+  const residents = await Promise.allSettled(authoredHomes.map(residence => openDesertCityResident(ports, world, residence)));
   return residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
 }
 
