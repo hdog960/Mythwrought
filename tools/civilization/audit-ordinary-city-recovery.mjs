@@ -950,6 +950,8 @@ try {
           };
           const inventory = await openInventory(continued);
           await inventory.getByText('2 × Dry Twig', { exact: true }).waitFor();
+          // v386: the canonical purse after two 120-coin purchases.
+          await inventory.getByText('Purse: 760 coins', { exact: true }).waitFor();
           if (stockPayout) {
             // Abort only the payout write after the craft receipt commits, as a lost session would.
             await continued.evaluate(() => {
@@ -967,6 +969,7 @@ try {
           await inventory.getByText('Crafted Splitwood Slat. ' + (stockPayout ? 'Payment pending.' : 'Paid 50 coins.'),
             { exact: true }).waitFor();
           await inventory.getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+          await inventory.getByText('Purse: ' + (stockPayout ? 760 : 810) + ' coins', { exact: true }).waitFor();
           if (stockPayout) {
             await continued.close();
             const reopen = async () => {
@@ -984,7 +987,9 @@ try {
             assert.equal(resumed.production.ok, true);
             assert.equal(resumed.production.funded.length, 1);
             assert.equal(resumed.production.unpaid, 0);
-            await (await openInventory(resumed.page)).getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+            const resumedInventory = await openInventory(resumed.page);
+            await resumedInventory.getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+            await resumedInventory.getByText('Purse: 810 coins', { exact: true }).waitFor();
             await resumed.page.close();
             // A further normal startup finds nothing left to pay and writes nothing.
             const settled = await reopen();
@@ -995,7 +1000,9 @@ try {
           }
         }
         workday = { ...serving, secondWriterRefused, fixtureTerms: true,
-          ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true, stockCraftPaid: !stockPayout, ...(payout ?? {}) } :
+          ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true, stockCraftPaid: !stockPayout,
+            stockPurseShown: stockPayout ? { afterPurchases: 760, afterInterruptedCraft: 760, afterStartupPayout: 810 } :
+              { afterPurchases: 760, afterPaidCraft: 810 }, ...(payout ?? {}) } :
             { stockCommerceBoughtAndSold: true }) };
       } else if (publicanRouteEdit) {
         const pristine = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityRoute());

@@ -3,7 +3,7 @@ import { hasPrivateFishingKit } from './private-oasis-fishing.mjs';
 
 export function mountPrivateInventory(root, inventory, craft, fishing, {
   id = 'civInventory', titleText = 'Inventory', items: catalog = privateInventoryItems, recipes = privateHandcraftRecipes,
-  consumable,
+  consumable, purse,
 } = {}) {
   const { ownerDocument: doc } = root;
   const itemNames = new Map(catalog.map(({ id, name }) => [id, name]));
@@ -24,7 +24,10 @@ export function mountPrivateInventory(root, inventory, craft, fishing, {
   empty.id = id + 'Empty';
   empty.textContent = 'No items yet.';
   feedback.setAttribute('role', 'status');
-  section.append(title, empty, items, actions, feedback);
+  // Optional purse line: a host supplies the canonical balance and its currency label.
+  const wallet = purse ? doc.createElement('p') : null;
+  if (wallet) wallet.id = id + 'Purse';
+  section.append(...[title, wallet, empty, items, actions, feedback].filter(Boolean));
   root.querySelector(':scope > summary').after(section);
   const equip = doc.createElement('button');
   if (fishing) {
@@ -103,6 +106,11 @@ export function mountPrivateInventory(root, inventory, craft, fishing, {
   }
   function update(inventory) {
     current = inventory;
+    if (wallet) {
+      const units = purse.read();
+      wallet.hidden = !Number.isSafeInteger(units);
+      wallet.textContent = wallet.hidden ? '' : 'Purse: ' + units + ' ' + purse.label;
+    }
     const rows = Object.entries(current?.stock ?? {});
     refreshActions();
     empty.hidden = rows.length !== 0;

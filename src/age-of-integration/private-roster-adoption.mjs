@@ -333,6 +333,8 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readC
     craftRecipe: privateHandcraftRecipe(terms.productionFunding?.recipeId),
     currencyLabel: label,
     readInventory: () => saved.ok && isCurrent() ? saved.inventory : undefined,
+    /** The player's canonical shared purse, from the same aggregate that settles trades and payouts. */
+    readWallet: () => saved.ok && isCurrent() ? (saved.merchantAccount ?? initialMerchantAccount(terms)).wallet : undefined,
     async refresh() {
       saved = await open();
       return isAvailable();
