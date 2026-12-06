@@ -18,35 +18,35 @@ export const commitStagedVillageExtension = options => commitStagedVillageBuildi
 export const combinedVillagePlacementScope = ({ seed, generator, site }) =>
   ({ worldId: villagePlacementSiteWorldId({ seed, site }), profileId: generator, generation: 'combined-civ-placement-v1' });
 
-export function recoverCombinedVillagePlacement({ storage, indexedDB, seed, generator, verifyWriteAuthority }) {
-  const database = mountainV8DatabaseFactory(indexedDB);
-  async function readCommittedReceipt(reference) {
-    const identity = JSON.parse(reference);
-    if (identity.seed !== seed || identity.generator !== generator) return null;
-    const scope = combinedVillagePlacementScope(identity);
-    const current = () => verifyWriteAuthority({ ...identity, isolated: true }) === true;
-    const tx = await openGameplayTransactions({ indexedDB: database, scope, existingOnly: true,
-      readContext: () => ({ ...scope, actorId, mode: 'survival', active: current(), writable: true }),
-      canInitialize: () => false, initialState: '{}',
-      validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === identity.site,
-      plan: () => null,
-    });
-    if (!tx) return null;
-    try {
-      const snapshot = await tx.snapshot();
-      if (!snapshot.ok) return null;
-      const { source, claim } = villagePlacementReceiptRoute(reference);
-      const receipt = JSON.parse(snapshot.raw).receipts.find(entry => entry.claim === claim &&
-        entry.request.source === source && entry.request.actorId === actorId && entry.request.sourceRevision === '0' &&
-        entry.request.attemptId === claim && entry.request.evidence === reference &&
-        validVillagePlacementReceiptOutcome(reference, entry.outcome));
-      return receipt ? await tx.recover(receipt.request) : null;
-    } finally { tx.close(); }
-  }
-  return withReconciledVillageWorld({ storage, seed, generator, isolated: true, verifyWriteAuthority,
-    readCommittedReceipt, repairWithReceipt: true }, result => result);
+export async function readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent }) {
+  const identity = JSON.parse(reference);
+  const scope = combinedVillagePlacementScope(identity);
+  const tx = await openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope, existingOnly: true,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent(identity) === true, writable: true }),
+    canInitialize: () => false, initialState: '{}',
+    validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === identity.site,
+    plan: () => null,
+  });
+  if (!tx) return null;
+  try {
+    const snapshot = await tx.snapshot();
+    if (!snapshot.ok) return null;
+    const { source, claim } = villagePlacementReceiptRoute(reference);
+    const receipt = JSON.parse(snapshot.raw).receipts.find(entry => entry.claim === claim &&
+      entry.request.source === source && entry.request.actorId === actorId && entry.request.sourceRevision === '0' &&
+      entry.request.attemptId === claim && entry.request.evidence === reference &&
+      validVillagePlacementReceiptOutcome(reference, entry.outcome));
+    return receipt ? await tx.recover(receipt.request) : null;
+  } finally { tx.close(); }
 }
 
+export function recoverCombinedVillagePlacement({ storage, indexedDB, seed, generator, verifyWriteAuthority }) {
+  return withReconciledVillageWorld({ storage, seed, generator, isolated: true, verifyWriteAuthority,
+    readCommittedReceipt: reference => readCombinedVillagePlacementReceipt({ indexedDB, reference,
+      isCurrent: identity => identity.seed === seed && identity.generator === generator &&
+        verifyWriteAuthority({ ...identity, isolated: true }) === true }),
+    repairWithReceipt: true }, result => result);
+}
 
 // The live save and strict gameplay receipt are separate storage owners. Keep
 // the placement witness until normal startup reconciles both under the lock.

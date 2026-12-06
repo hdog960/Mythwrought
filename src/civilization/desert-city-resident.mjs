@@ -5,6 +5,7 @@ import { desertCityHomes } from './desert-city-homes.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
   villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { saffroncupCommute } from './saffroncup-city-commute.mjs';
 import { readSaffroncupWorkday } from './saffroncup-publican.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -41,6 +42,21 @@ export function readDesertCityBathhouseLandmark(receipt) {
       !plot.origin.every((value, axis) => value === origin[axis])) return null;
   const point = [13, 1, 2].map((value, axis) => value + plot.origin[axis]);
   return { canonicalId, id: 'qasr-sun-arcade-baths', label: 'Qasr Sun-Arcade Baths', point, floor: BLOCK.STONE };
+}
+
+export async function openCombinedDesertCityBathhouse({ indexedDB, getWorld, readPlayer, isCurrent }) {
+  const world = getWorld();
+  if (world.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
+  const current = () => getWorld() === world && isCurrent();
+  const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current });
+  const landmark = result?.ok && result.replayed && readDesertCityBathhouseLandmark(result.receipt);
+  if (!landmark || !current()) return null;
+  const { id, label, point, floor } = landmark;
+  return () => {
+    const pose = readPlayer();
+    if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
+    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source: { id, label } })?.read() ?? null;
+  };
 }
 
 export function readDesertCityHomes(receipt) {

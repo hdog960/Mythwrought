@@ -1619,10 +1619,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
   }
   const observedInstitutions=new Set();
-  let institutionPresent=null,updateCinnabarQuest=null;
+  let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null;
   function updateInstitutionDiscovery(){
-    if(g2CreativeEnabled||!developmentHost?.readInstitutionVisit)return;
-    const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer)??desertCityPublicanCounter?.readLandmark()??null;
+    if(g2CreativeEnabled||nativeDimension)return;
+    if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
+      const active=world,lease=villagePlayLease;
+      stockInstitutionWorld=active;
+      readStockInstitution=null;
+      institutionPresent=null;
+      observedInstitutions.clear();
+      if(active.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+        const current=()=>world===active&&villagePlayLease===lease&&lease.isCurrent();
+        void import('./civilization/desert-city-resident.mjs').then(({openCombinedDesertCityBathhouse})=>
+          openCombinedDesertCityBathhouse({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
+          .then(observe=>{if(current())readStockInstitution=observe;}).catch(()=>{});
+      }
+    }
+    const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
+      desertCityPublicanCounter?.readLandmark()??readStockInstitution?.()??null;
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
