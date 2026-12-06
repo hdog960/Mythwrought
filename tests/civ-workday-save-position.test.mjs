@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { routePosition } from '../src/civilization/workplace-citizen.mjs';
+import { createCitizenWorkday, routePosition } from '../src/civilization/workplace-citizen.mjs';
 
 test('workday saves retain the actual height along an authored step', () => {
   const home = [.5, 13, .5];
@@ -13,4 +13,22 @@ test('workday saves retain the actual height along an authored step', () => {
   assert.equal(routePosition({ ...outbound, position: [1.1, 12.5, 2] }, home, shifts), false);
   assert.equal(routePosition({ ...outbound, wait: .5, position: [1.45, 12.5, .5] }, home, shifts), false);
   assert.equal(routePosition({ ...outbound, wait: .5, position: counter }, home, shifts), true);
+});
+
+test('a fresh workplace start uses a valid serving position and retains its return route', () => {
+  const home = [.5, 13, .5], counter = [1.5, 13, .5];
+  const shifts = [[counter], [home]];
+  const intents = { travel: ['outbound', 'returning'], rest: ['serving', 'home'] };
+  const onsite = createCitizenWorkday(shifts, home, intents, null, 0, true);
+  assert.equal(onsite.restored, false);
+  assert.deepEqual(onsite.start, counter);
+  assert.equal(onsite.intent, 'serving');
+  const saved = onsite.snapshot(counter);
+  assert.equal(routePosition(saved, home, shifts), true);
+  const reopened = createCitizenWorkday(shifts, home, intents, saved, 0);
+  assert.equal(reopened.restored, true);
+  assert.equal(reopened.intent, 'serving');
+  for (let frame = 0; frame < 51; frame++) reopened.command({ position: counter }, .1, () => true);
+  assert.equal(reopened.intent, 'returning');
+  assert.deepEqual(createCitizenWorkday(shifts, home, intents, null, 0).start, home);
 });

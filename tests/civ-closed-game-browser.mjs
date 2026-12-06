@@ -309,7 +309,8 @@ assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityCommute = process.argv.includes('--desert-city-commute');
-const desertCityCounterLandmark = process.argv.includes('--desert-city-counter-landmark');
+const desertCityFreshLedger = process.argv.includes('--desert-city-fresh-ledger');
+const desertCityCounterLandmark = desertCityFreshLedger || process.argv.includes('--desert-city-counter-landmark');
 const desertCityStaffedCounter = desertCityCounterLandmark || process.argv.includes('--desert-city-staffed-counter');
 const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--desert-city-counter');
 const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || process.argv.includes('--desert-city-resident');
@@ -3694,19 +3695,23 @@ try {
       assert.equal(proof.placementSha256, surveyedEvidence.placementSha256);
       assert.equal(proof.pavedStageSha256, createHash('sha256').update(surveyedVillage.paved).digest('hex'));
       nativeService = proof.serviceCounter.liveWorkday;
-      await setup.evaluate(record => window.fixture.stageDesertPublicanWorkday(record), {
-        id: nativeService.serving.id, workplace: nativeService.serving.id + saffroncupLedgerWorkdaySuffix,
-        placement: proof.placementSha256, movement: nativeService.servingSave,
-      });
-      const oldProof = JSON.parse(await readFile(resolve(root,
-        'docs/developer-checkpoints/evidence/2026-12-05/v344-saffroncup-live-service-native.json'), 'utf8'));
-      legacyWorkplace = nativeService.serving.id + ':saffroncup-publican';
-      await setup.evaluate(record => window.fixture.stageDesertPublicanWorkday(record), {
-        id: nativeService.serving.id, workplace: legacyWorkplace,
-        placement: oldProof.placementSha256, movement: oldProof.serviceCounter.liveWorkday.servingSave,
-      });
-      legacyWorkday = await setup.evaluate(workplace => window.fixture.readDesertResidentWorkday(workplace), legacyWorkplace);
-      assert.ok(legacyWorkday);
+      const workplace = nativeService.serving.id + saffroncupLedgerWorkdaySuffix;
+      if (desertCityFreshLedger) {
+        assert.equal(await setup.evaluate(key => window.fixture.readDesertResidentWorkday(key), workplace), null);
+      } else {
+        await setup.evaluate(record => window.fixture.stageDesertPublicanWorkday(record), {
+          id: nativeService.serving.id, workplace, placement: proof.placementSha256, movement: nativeService.servingSave,
+        });
+        const oldProof = JSON.parse(await readFile(resolve(root,
+          'docs/developer-checkpoints/evidence/2026-12-05/v344-saffroncup-live-service-native.json'), 'utf8'));
+        legacyWorkplace = nativeService.serving.id + ':saffroncup-publican';
+        await setup.evaluate(record => window.fixture.stageDesertPublicanWorkday(record), {
+          id: nativeService.serving.id, workplace: legacyWorkplace,
+          placement: oldProof.placementSha256, movement: oldProof.serviceCounter.liveWorkday.servingSave,
+        });
+        legacyWorkday = await setup.evaluate(key => window.fixture.readDesertResidentWorkday(key), legacyWorkplace);
+        assert.ok(legacyWorkday);
+      }
     }
     const active = await openApp();
     await expectHost(active, 'active');
@@ -3722,7 +3727,7 @@ try {
       game.teleportCave(...point);
       game.aimAtStagedPoint(fixture[0] + .5, fixture[1] + 1, fixture[2] + .5);
     }, publicCounter);
-    const status = await active.waitForFunction(({ point, fixture, asset, variant, rotation, staffed }) => {
+    const status = await active.waitForFunction(({ point, fixture, asset, variant, rotation, staffed, fresh }) => {
       const game = window.__mythwroughtTest;
       const pose = game.m5ObservedPose();
       const worker = game.desertCityResidents().find(({ id }) => id.endsWith('large-014-west-bedroom'));
@@ -3731,9 +3736,10 @@ try {
           Math.floor(pose.x) !== point[0] || Math.abs(pose.feet - point[1]) > .001 || Math.floor(pose.z) !== point[2] ||
           pack5?.symbolicId !== asset || pack5.variant !== variant || pack5.rotation !== rotation) return null;
       const access = game.desertCityPublicanAccess();
-      if (staffed && (!access || !worker.restored)) return null;
+      if (staffed && (!access || worker.restored !== !fresh)) return null;
       return { pose, worker, pack5, access };
-    }, { ...publicCounter, staffed: desertCityStaffedCounter }, { timeout: 55000 }).then(handle => handle.jsonValue());
+    }, { ...publicCounter, staffed: desertCityStaffedCounter, fresh: desertCityFreshLedger },
+    { timeout: 55000 }).then(handle => handle.jsonValue());
     let departed;
     if (desertCityStaffedCounter) {
       assert.equal(status.worker.intent, 'serve-in-taproom');
@@ -3748,8 +3754,10 @@ try {
         }, status.worker.id, { timeout: 55000 }).then(handle => handle.jsonValue());
         assert.equal(departed.access, null);
       }
-      assert.equal(await setup.evaluate(workplace => window.fixture.readDesertResidentWorkday(workplace), legacyWorkplace),
-        legacyWorkday);
+      if (legacyWorkplace) {
+        assert.equal(await setup.evaluate(workplace => window.fixture.readDesertResidentWorkday(workplace), legacyWorkplace),
+          legacyWorkday);
+      }
     } else {
       assert.equal(status.worker.intent, 'walk-to-tavern-counter');
       assert.equal(status.access, null);
@@ -3764,8 +3772,9 @@ try {
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, publicCounter,
-      status, ...(desertCityStaffedCounter ? { restoredNativeServingSnapshot: true, legacyWorkdayPreserved: true } :
-        { refusedUnstaffedCounter: true }), ...(departed ? { departed } : {}),
+      status, ...(desertCityFreshLedger ? { freshWorkplaceStart: true } : {}),
+      ...(legacyWorkplace ? { restoredNativeServingSnapshot: true, legacyWorkdayPreserved: true } : {}),
+      ...(!desertCityStaffedCounter ? { refusedUnstaffedCounter: true } : {}), ...(departed ? { departed } : {}),
       ...(discoveredMarker ? { landmark: discoveredMarker } : {}) }, null, 2));
   } else if (desertCityResident) {
     await first?.close();

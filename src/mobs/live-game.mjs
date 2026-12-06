@@ -206,7 +206,11 @@ export function createLiveMobSession({
   let residentHostiles=[];
   function prepareCitizen(citizen){
     const {owner}=citizen;
-    if(!citizen.actorId&&!queryResident(citizen.workday.start))return;
+    let workday=citizen.workday;
+    if(!citizen.actorId&&!queryResident(workday.start)){
+      workday=owner.firstWorkdayAtWorkplace?.(playerAt(),queryResident);
+      if(!workday)return;
+    }
     if(!owner.isCurrent()){
       if(citizen.actorId){
         engine.transition(citizen.actorId,'removed');
@@ -217,7 +221,7 @@ export function createLiveMobSession({
       return;
     }
     if(!citizen.actorId){
-      const {species}=owner, point=citizen.workday.start;
+      const {species}=owner, point=workday.start;
       const space=query.volume(point,species.body);
       if(space==='unknown')return;
       if(space!=='clear'||!query.grounded(point,species.body)){
@@ -225,7 +229,10 @@ export function createLiveMobSession({
         return;
       }
       citizen.actorId=engine.spawn(species.id,point,{dormant:true});
-      if(citizen.actorId)citizenActors.set(citizen.actorId,citizen);
+      if(citizen.actorId){
+        citizen.workday=workday;
+        citizenActors.set(citizen.actorId,citizen);
+      }
     }
     const actor=engine.get(citizen.actorId);
     if(!actor)return;

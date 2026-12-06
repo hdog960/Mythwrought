@@ -6,7 +6,8 @@ import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } fro
 
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
-  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false }) {
+  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
+  canStartAtWorkplace }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -39,10 +40,12 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     const receipt = initial.revision === 1 ? await owner.recover(request) : await owner.commit(request);
     if (!receipt.ok || receipt.receipt.claim !== id || receipt.receipt.outcome !== assignmentBytes || !isCurrent()) return null;
     const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
-    const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents, isCurrent, trackCycles });
+    const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents,
+      isCurrent, trackCycles, canStartAtWorkplace });
     return Object.freeze({ id, species, mesh: model.mesh, isCurrent,
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
+      ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
       ...(watchHostiles ? { watchHostiles: true } : {}),
       ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });
   } finally { owner.close(); }
@@ -66,7 +69,7 @@ export function routePosition(movement, home, shifts) {
     position[axis] <= Math.max(from[axis], target[axis]) + .18);
 }
 
-function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles }) {
+function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace }) {
   let savedBytes, restored = null;
   const validCycles = movement => !trackCycles || (movement.completedCycles === undefined ||
     Number.isSafeInteger(movement.completedCycles) && movement.completedCycles >= 0);
@@ -84,6 +87,10 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   return {
     open: (restart = false) => createCitizenWorkday(shifts, home, intents, restart ? null : restored,
       trackCycles ? restored?.completedCycles ?? 0 : null),
+    openAtWorkplace(observer, resident) {
+      if (savedBytes !== null || !resident(shifts[0].at(-1)) || !isCurrent() || !canStartAtWorkplace(observer)) return null;
+      return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true);
+    },
     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
     save(movement) {
       if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
@@ -102,11 +109,13 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   };
 }
 
-export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles) {
-  let { shift = 0, waypoint = 0, wait = 0 } = restored ?? {};
+export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles, startAtWorkplace = false) {
+  const start = restored ?? (startAtWorkplace ?
+    { shift: 0, waypoint: shifts[0].length - 1, wait: .001, position: shifts[0].at(-1) } : {});
+  let { shift = 0, waypoint = 0, wait = 0 } = start;
   let intent = wait > 0 ? rest[shift] : travel[shift];
   return {
-    start: restored?.position ?? home,
+    start: start.position ?? home,
     restored: Boolean(restored),
     get intent() { return intent; },
     get completedCycles() { return completedCycles; },

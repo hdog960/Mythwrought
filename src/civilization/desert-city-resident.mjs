@@ -67,19 +67,27 @@ export function desertCityWorkdayMovement({ commute, route }) {
   };
 }
 
+function isOriginalPublicStance(observer, [x, feet, z]) {
+  return observer?.length === 3 && Math.floor(observer[0]) === x &&
+    Math.abs(observer[1] - feet) <= .025 && Math.floor(observer[2]) === z;
+}
+
+function hasOriginalLedger(world, { fixture, asset, variant, rotation }) {
+  const ledger = world.pack5Layer?.cell(fixture);
+  return ledger?.symbolicId === asset && ledger.variant === variant && ledger.rotation === rotation &&
+    ledger.anchor.every((value, axis) => value === fixture[axis]);
+}
+
 export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, isCurrent, getWorld, readPlayer, readCitizen }) {
   const publican = readDesertCityWorkdays(placementReceipt, roadReceipt).find(home => home.commute);
   const world = getWorld();
   if (!publican || !isCurrent() || world?.seed !== scope.seed ||
       world.base?.generationProfile?.generator !== scope.generator) return null;
   const { id } = publican.assignment;
-  const { counter, publicCounter: { point, fixture, asset, variant, rotation }, tavernId } = publican.commute;
+  const { counter, publicCounter, tavernId } = publican.commute;
   const readRevision = createMobSourceRevision(world);
   function checkCurrent() {
-    if (!isCurrent() || getWorld() !== world) return false;
-    const ledger = world.pack5Layer?.cell(fixture);
-    return ledger?.symbolicId === asset && ledger.variant === variant && ledger.rotation === rotation &&
-      ledger.anchor.every((value, axis) => value === fixture[axis]);
+    return isCurrent() && getWorld() === world && hasOriginalLedger(world, publicCounter);
   }
   function read() {
     if (!checkCurrent()) return null;
@@ -90,7 +98,7 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
         !['active', 'idle'].includes(actor.state)) return null;
     const [x, y, z] = actor.position;
     if (!(Math.hypot(x - counter[0], z - counter[2]) <= .2 && Math.abs(y - counter[1]) <= .025)) return null;
-    const visit = observeGroundedService({ getWorld, readPlayer, isCurrent: checkCurrent, point, floor: BLOCK.STONE,
+    const visit = observeGroundedService({ getWorld, readPlayer, isCurrent: checkCurrent, point: publicCounter.point, floor: BLOCK.STONE,
       source: { canonicalId: tavernId, sourceVersion: publican.tavernVersion, citizenId: id } })?.read();
     return visit ? { ...visit, sourceRevision: readRevision() } : null;
   }
@@ -116,7 +124,9 @@ export async function openDesertCityResidents(ports, world) {
     return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + saffroncupLedgerWorkdaySuffix : id,
       displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
       ...desertCityWorkdayMovement(residence),
-      ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true } : {}),
+      ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true,
+        canStartAtWorkplace: observer => isOriginalPublicStance(observer, commute.publicCounter.point) &&
+          hasOriginalLedger(world, commute.publicCounter) } : {}),
     });
   }));
   return residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
