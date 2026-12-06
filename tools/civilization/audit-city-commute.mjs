@@ -4,14 +4,17 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { openDesertCityPublicanCounter } from '../../src/civilization/desert-city-resident.mjs';
+import { desertCityWorkdayMovement, openDesertCityPublicanCounter,
+  readDesertCityWorkdays } from '../../src/civilization/desert-city-resident.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { observeGroundedService } from '../../src/civilization/grounded-service-visit.mjs';
 import { openVillagePlacementStage, villagePlacementReceiptReference, villagePlacementReceiptRoute,
   villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { readSaffroncupWorkday } from '../../src/civilization/saffroncup-publican.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
+import { createCitizenWorkday, routePosition } from '../../src/civilization/workplace-citizen.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
 import { supportedPosition } from '../../src/mobs/movement.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
@@ -23,9 +26,10 @@ import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, stagePath, homePath, streetPath, ...extra] = process.argv.slice(2);
 const runtimeSource = extra.find(flag => flag.startsWith('--runtime-source='))?.slice('--runtime-source='.length);
-const checkServiceCounter = extra.includes('--service-counter');
+const checkLiveService = extra.includes('--live-service');
+const checkServiceCounter = extra.includes('--service-counter') || checkLiveService;
 assert.ok(builder && stagePath && homePath && streetPath && extra.length === Number(Boolean(runtimeSource)) + Number(checkServiceCounter),
-  'Pass pinned Builder, city bundle, home routes and street approaches. Add --runtime-source=PATH or --service-counter for the selected proof.');
+  'Pass pinned Builder, city bundle, home routes and street approaches. Add --runtime-source=PATH, --service-counter or --live-service.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -154,6 +158,59 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
       originalCounterAsset: 'pack4:035', stableFloor: BLOCK.STONE, authoredPublicRoute: publicRoute,
       blockedOutsideOriginalPosition: true, revokedLeaseRefused: true, staffedVisit,
       foreignRoadRefused: true, travelingOrUnavailableCitizenRefused: true };
+    if (checkLiveService) {
+      current = true;
+      const residence = readDesertCityWorkdays(placementReceipt, roadReceipt).find(home => home.commute);
+      assert.equal(residence.assignment.id, citizenId);
+      const { shifts, intents } = desertCityWorkdayMovement(residence);
+      const isCurrent = () => current;
+      let saved;
+      const owner = { id: citizenId, isCurrent, species: { ...actor, id: citizenId },
+        registrationRevision: 1, placementRevision: 1, readCompletedCycles: () => saved?.completedCycles ?? 0,
+        createWorkday: () => createCitizenWorkday(shifts, residence.assignment.home, intents, saved, saved?.completedCycles ?? 0),
+        saveWorkday(movement) {
+          if (!routePosition(movement, residence.assignment.home, shifts)) return false;
+          saved = structuredClone(movement);
+          return true;
+        } };
+      const residentChunks = new Set();
+      for (const [x, , z] of route) {
+        for (const dx of [-1, 0, 1]) for (const dz of [-1, 0, 1])
+          residentChunks.add([Math.floor(x / 16) + dx, Math.floor(z / 16) + dz].join(','));
+      }
+      const options = { world, seed: scope.seed, allowWrites: () => false, biomeAt: () => 'desert',
+        storage: { getItem: () => null },
+        resident: (cx, cz, section) => section === 0 && residentChunks.has([cx, cz].join(',')),
+        skyAt: () => 1, caveAt: () => null, playerAt: () => [player.x, player.feet, player.z],
+        protectedCitizens: [owner] };
+      let live = createLiveMobSession(options);
+      const counterAccess = openDesertCityPublicanCounter({ ...ports, readCitizen: id => live.citizenStatus(id) });
+      const advanceUntil = (predicate, limit) => {
+        for (let frame = 0; frame < limit; frame++) {
+          live.advance(.1);
+          const status = live.citizenStatus(citizenId);
+          if (predicate(status)) return { ...status, simulationSeconds: (frame + 1) / 10 };
+        }
+        assert.fail(JSON.stringify(live.citizenStatus(citizenId)));
+      };
+      try {
+        assert.equal(counterAccess.read(), null);
+        const serving = advanceUntil(status => status.intent === 'serve-in-taproom' && Boolean(counterAccess.read()), 1800);
+        const liveVisit = counterAccess.read();
+        assert.equal(liveVisit.sourceVersion, tavernPlot.sourceVersion);
+        assert.equal(live.saveCitizen(), true);
+        const servingSave = saved;
+        assert.ok(servingSave.wait > 0);
+        live.dispose();
+        live = createLiveMobSession(options);
+        const reopened = advanceUntil(status => status.restored && Boolean(counterAccess.read()), 20);
+        const departing = advanceUntil(status => status.intent === 'return-to-bedside', 100);
+        assert.equal(counterAccess.read(), null);
+        const returned = advanceUntil(status => status.intent === 'rest-at-bedside' && status.actor?.grounded, 1800);
+        serviceCounter.liveWorkday = { serving, liveVisit, servingSave, reopened, departing, returned,
+          reclosedOnDeparture: true, residentTerrainOwners: residentChunks.size };
+      } finally { live.dispose(); }
+    }
   }
   return { sections: { home: home.length, homeApproach: outsideHome.length, street: paved.length,
     tavernApproach: outsideTavern.length, tavern: indoor.waypoints.length },

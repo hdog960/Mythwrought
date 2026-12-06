@@ -82,7 +82,7 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
     }
   } catch { /* A prior workday is optional when the registration reopens. */ }
   return {
-    open: (restart = false) => createWorkday(shifts, home, intents, restart ? null : restored,
+    open: (restart = false) => createCitizenWorkday(shifts, home, intents, restart ? null : restored,
       trackCycles ? restored?.completedCycles ?? 0 : null),
     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
     save(movement) {
@@ -102,7 +102,7 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   };
 }
 
-function createWorkday(shifts, home, { travel, rest }, restored, completedCycles) {
+export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles) {
   let { shift = 0, waypoint = 0, wait = 0 } = restored ?? {};
   let intent = wait > 0 ? rest[shift] : travel[shift];
   return {

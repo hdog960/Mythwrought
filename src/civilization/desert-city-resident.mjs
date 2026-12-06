@@ -6,6 +6,7 @@ import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
   villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { saffroncupCommute } from './saffroncup-city-commute.mjs';
+import { readSaffroncupWorkday } from './saffroncup-publican.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const scope = Object.freeze({ site: 'civ:surface-v1:-88:-3:-1', seed: -88, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
@@ -44,14 +45,25 @@ export function readDesertCityWorkdays(placementReceipt, roadReceipt) {
   if (saffroncupCommute.placementSha256 !== digest || roadReceipt?.claim !== workRoad.claim ||
       roadReceipt.request?.source !== workRoad.source || roadReceipt.request.evidence !== saffroncupCommuteReference ||
       !validVillagePlacementReceiptOutcome(saffroncupCommuteReference, roadReceipt.outcome)) return homes;
+  const tavern = readSaffroncupWorkday(placementReceipt);
+  if (!tavern || !tavern.course.at(-1).every((value, axis) => value === saffroncupCommute.counter[axis])) return homes;
   return homes.map(home => {
     const { assignment } = home;
     if (home.house !== saffroncupCommute.houseId || assignment.room !== saffroncupCommute.room ||
         !assignment.home.every((value, axis) => value === saffroncupCommute.route[0][axis])) return home;
-    return { ...home, commute: saffroncupCommute,
+    return { ...home, commute: saffroncupCommute, tavernVersion: tavern.sourceVersion,
       assignment: Object.freeze({ ...assignment, occupation: 'publican', counter: saffroncupCommute.counter }),
       registryGeneration: assignment.id + ':saffroncup-publican' };
   });
+}
+
+export function desertCityWorkdayMovement({ commute, route }) {
+  const away = commute?.route ?? route.toReversed();
+  return {
+    shifts: [away.slice(1), away.toReversed().slice(1)],
+    intents: { travel: [commute ? 'walk-to-tavern-counter' : 'walk-to-home-door', 'return-to-bedside'],
+      rest: [commute ? 'serve-in-taproom' : 'pause-at-home-door', 'rest-at-bedside'] },
+  };
 }
 
 export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, isCurrent, getWorld, readPlayer, readCitizen }) {
@@ -74,7 +86,7 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
     const [x, y, z] = actor.position;
     if (!(Math.hypot(x - counter[0], z - counter[2]) <= .2 && Math.abs(y - counter[1]) <= .025)) return null;
     const visit = observeGroundedService({ getWorld, readPlayer, isCurrent: checkCurrent, point, floor: BLOCK.STONE,
-      source: { canonicalId: tavernId, citizenId: id } })?.read();
+      source: { canonicalId: tavernId, sourceVersion: publican.tavernVersion, citizenId: id } })?.read();
     return visit ? { ...visit, sourceRevision: readRevision() } : null;
   } });
 }
@@ -83,7 +95,7 @@ export async function openDesertCityResidents(ports, world) {
   if (world.seed !== scope.seed || world.base.generationProfile.generator !== scope.generator) return [];
   const homes = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
   const residents = await Promise.allSettled(homes.map(async residence => {
-    const { assignment: { home: [x, y, z], bed, id }, route, bedVariant, commute } = residence;
+    const { assignment: { home: [x, y, z], bed, id }, bedVariant, commute } = residence;
     const isCurrent = () => {
       if (!ports.isCurrent()) return false;
       const cell = world.pack5Layer?.cell(bed);
@@ -95,13 +107,10 @@ export async function openDesertCityResidents(ports, world) {
         !collides(world, x, y, z) && collides(world, x, y - .002, z);
     };
     if (!isCurrent()) return null;
-    const away = commute?.route ?? route.toReversed();
     return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + ':saffroncup-publican' : id,
       displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
-      shifts: [away.slice(1), away.toReversed().slice(1)],
+      ...desertCityWorkdayMovement(residence),
       ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true } : {}),
-      intents: { travel: [commute ? 'walk-to-tavern-counter' : 'walk-to-home-door', 'return-to-bedside'],
-        rest: [commute ? 'serve-in-taproom' : 'pause-at-home-door', 'rest-at-bedside'] },
     });
   }));
   return residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
