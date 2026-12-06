@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "349c4e761a95d1a217e39a272e416f706c1e2655",
+  "head": "c5c314ceeb2c2a31dfb752050bdf36eaab93b520",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV7 shared terrain-selected settlement materialization",
+  "phase": "CIV7 combined settlement save transaction",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Moved the existing original-catalog hearth and trade materialization into a browser-compatible module. The disposable native draft and exclusive save owner now use the same implementation. The materializer copies the surveyed pose, requests only its exact approved source version and stops if the surveyed world changes during a geometry read. Added the source and its audit to all future handoff ZIPs.",
-  "blocker": "The exact twenty technical sources still lack original production approval. Physical iPhone acceptance and creator release authorization remain open.",
-  "remaining": "Hold the ordinary save-slot lease through the canonical placement receipt and witness finalization, then connect the approved catalog to an ordinary bounded region trigger. Production eligibility and physical iPhone acceptance are pending.",
-  "next": "Implement and verify a single exclusive combined-slot operation for a prepared cohort's native write, canonical placement receipt and witness finalization. Use the existing stock prep scope and actual terrain-selected seed 42 archive, preserve all existing receipt recovery and leave auto-generation off until source approvals arrive.",
+  "done": "A prepared combined cohort can hold one exclusive save-slot lock through the native write, exact strict gameplay receipt, receipt readback and witness finalization. The archived seed 42 Chromium rehearsal refused a competing writer, saved all twenty entries, replayed placement receipt 1 and recovered the exact paved save with receipt 2. Candidate v363 pins the updated save-owner and app assets.",
+  "blocker": "Original production approval references for the source cohort remain pending. Physical iPhone qualification and creator release authorization remain open.",
+  "remaining": "Check whether each ordinary region already has a canonical settlement before geometry is loaded. Connect the shared planner and materializer to an ordinary region trigger using production-admitted source versions. Complete physical iPhone acceptance and creator release.",
+  "next": "Add the ordinary region's read-only canonical placement preflight and use it again under the exclusive lock before writing. A previously committed site must skip generation, including after the player edits it. Continue with the saved-slot stage builder for ordinary generation.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact twenty-building pinned Builder leased rehearsal reproduced the archived stage and nineteen links and refused withdrawn eligibility.",
-    "Three focused Pack 3 placement owner tests passed. A scoped source-change check stopped further bound geometry loads."
+    "Focused Chromium combined cohort transaction on the exact seed 42 20-building archive passed native write, exclusive lock, receipt replay and cold paving recovery.",
+    "All sixteen focused app-update and atomic-cache tests passed. The stage manifest verified 780 pinned assets."
   ],
   "files": [
-    "src/civilization/settlement-materializer.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/alpha-handoff-files.txt",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/cohort-placement.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/service-placement.mjs",
+    "tools/civilization/audit-ordinary-city-recovery.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-admission.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v363-combined-cohort-transaction.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz",
     "docs/developer-checkpoints/evidence/2026-12-05/v362-shared-settlement-materializer.json"
   ]
