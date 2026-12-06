@@ -14,6 +14,9 @@ import { replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, geometry, ...flags] = process.argv.slice(2);
 const writeLease = flags.includes('--lease');
+const admissionOnly = flags.includes('--admission-only');
+const approvedFlag = flags.find(flag => flag.startsWith('--approved-sheet='));
+const approvedPath = approvedFlag?.slice('--approved-sheet='.length);
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
 const streetFlag = flags.find(flag => flag.startsWith('--street-routes='));
@@ -23,9 +26,10 @@ const intakeFlag = flags.find(flag => flag.startsWith('--admission-report='));
 const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
 assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) &&
-  (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) && new Set(flags).size === flags.length &&
-  flags.every(flag => ['--lease', sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH.');
+  (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
+  (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) && new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
+  flags.every(flag => ['--lease', '--admission-only', approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
+  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -48,14 +52,6 @@ assert.equal(intake.cityAdmissions, 0);
 assert.equal(intake.cityStageSha256, native.placementSha256);
 assert.equal(intake.pavedStageSha256, native.native.paved.stageSha256);
 assert.deepEqual(intake.scope, native.scope);
-const { seed, generator, site: siteId } = native.scope;
-const [, , , rx, rz] = siteId.split(':');
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
-const site = discoverSettlementSite(world, Number(rx), Number(rz));
-assert.equal(site?.id, siteId);
-assert.equal(site.classification, 'city');
-const before = world.save();
-
 const byVersion = new Map(manifest.records.map(record => [record.canonicalId, record.version]));
 const projectedSources = [], technicalCandidates = [], tradeIds = new Set();
 const structural = 'sha256:' + hash(manifestBytes), functional = 'sha256:' + hash(nativeBytes);
@@ -105,14 +101,50 @@ const loadSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: 
 assert.throws(() => createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions: technicalCandidates }),
   /Admission evidence is incomplete or stale/);
 
-// Keep the test receipt in memory. The lease rehearsal uses a disposable save.
-const projected = createBuildingCatalog(ledger, { sources: projectedSources, loadSource,
-  admissions: technicalCandidates.map(candidate => ({ ...candidate,
-    receipts: { ...candidate.receipts, approval: 'isolated-planner-rehearsal-only' },
-  })),
-});
+const technicalSheet = { schema: 'mythwrought.city-catalog-technical-candidates.v1',
+  builderHead, scope: native.scope, placementSha256: native.placementSha256,
+  pavedStageSha256: native.native.paved.stageSha256, selection: native.selection, candidates: technicalCandidates };
+const rehearsalReceipt = 'isolated-planner-rehearsal-only';
+let reviewSheetSha256;
+let admissions;
+if (approvedPath) {
+  const reviewBytes = await readFile(approvedPath);
+  const { candidates: reviewed, ...identity } = JSON.parse(reviewBytes);
+  const { candidates: expected, ...expectedIdentity } = technicalSheet;
+  assert.deepEqual(identity, expectedIdentity, 'Reviewed sheet does not match the pinned city and source evidence');
+  assert.ok(Array.isArray(reviewed) && reviewed.length === expected.length, 'Reviewed sheet must cover the exact candidate list');
+  const withoutApprovals = reviewed.map(({ receipts, ...candidate }) => {
+    const { approval, ...evidence } = receipts ?? {};
+    assert.ok(typeof approval === 'string' && approval.trim() && approval.trim() !== rehearsalReceipt,
+      'Missing production approval receipt for ' + candidate.canonicalId);
+    return { ...candidate, receipts: evidence };
+  });
+  assert.deepEqual(withoutApprovals, expected, 'Reviewed candidates changed their source, contract, or qualification evidence');
+  admissions = reviewed;
+  reviewSheetSha256 = hash(reviewBytes);
+} else {
+  // Keep the test receipt in memory for the disposable rehearsal.
+  admissions = technicalCandidates.map(candidate => ({ ...candidate,
+    receipts: { ...candidate.receipts, approval: rehearsalReceipt } }));
+}
+const projected = createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions });
 assert.equal(projected.query().length, 3030);
 assert.equal(projected.query({ biome: 'desert', settlement: 'city' }).length, native.selection.length);
+if (admissionOnly) {
+  assert.equal(reads, 0);
+  const report = { builderHead, scope: native.scope, reviewSheetSha256,
+    versionsValidated: admissions.length, geometryReads: reads, productionActivated: false };
+  await new Promise(resolve => process.stdout.write(JSON.stringify(report, null, 2) + '\n', resolve));
+  process.exit(0);
+}
+const { seed, generator, site: siteId } = native.scope;
+const [, , , rx, rz] = siteId.split(':');
+const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const site = discoverSettlementSite(world, Number(rx), Number(rz));
+assert.equal(site?.id, siteId);
+assert.equal(site.classification, 'city');
+const before = world.save();
+
 const candidates = new Map(native.selection.map(row => [row.canonicalId, row]));
 const ordered = [];
 let withdrawn = false;
@@ -173,9 +205,7 @@ assert.deepEqual(world.save(), before);
 
 let candidateSheet;
 if (sheetPath) {
-  const bytes = Buffer.from(JSON.stringify({ schema: 'mythwrought.city-catalog-technical-candidates.v1',
-    builderHead, scope: native.scope, placementSha256: native.placementSha256,
-    pavedStageSha256: native.native.paved.stageSha256, selection: native.selection, candidates: technicalCandidates }) + '\n');
+  const bytes = Buffer.from(JSON.stringify(technicalSheet) + '\n');
   await writeFile(sheetPath, bytes, { flag: 'wx' });
   candidateSheet = { bytes: bytes.length, sha256: hash(bytes), candidates: technicalCandidates.length };
 }
@@ -203,7 +233,8 @@ console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidat
   })),
   missingApprovalRefused: true, originalCatalogIdentities: projected.query().length,
   exactReadOnlyPlannerPlacements: ordered.length, bidirectionalLinks: survey.links.length,
-  geometryReadsBeforeExplicitRequest: 0, geometryReadsAfterExplicitRequest: 1, isolatedTestReceipt: true,
+  geometryReadsBeforeExplicitRequest: 0, geometryReadsAfterExplicitRequest: 1, isolatedTestReceipt: !approvedPath,
+  ...(reviewSheetSha256 ? { reviewSheetSha256 } : {}),
   ...(leaseProof ? { leaseProof } : {}),
   ...(candidateSheet ? { candidateSheet } : {}),
   ...(streetRoutes ? { streetRoutes } : {}),

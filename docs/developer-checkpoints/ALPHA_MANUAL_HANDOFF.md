@@ -72,7 +72,16 @@ node tools/civilization/build-bounded-builder-source.mjs "$BUILDER" \
 node tools/civilization/audit-seed42-supplemental-native.mjs "$BUILDER" "$trial/bounded" "$trial/seed42.stage.json"
 ```
 
-Use the source review and exact candidate sheet to continue ordinary admission. When the original approval receipts are available, verify the non-mutating catalog admission, then connect the bounded terrain-selected generation path to the stock placement owner with the existing save lock. The actual installed iPhone test and creator’s release decision remain separate required gates. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
+When original approval receipts arrive, make a reviewed copy of the exact candidate sheet and add each approval to its existing `receipts.approval` field. Run the intake audit with the original bounded directory and paired v335 native and v337 admission reports.
+
+```bash
+node tools/civilization/audit-city-catalog-path.mjs "$BUILDER" "$trial/bounded" \
+  --native-report="$evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json" \
+  --admission-report="$evidence/2026-12-05/v337-original-catalog-city-admission.json" \
+  --approved-sheet="$reviewed_sheet" --admission-only
+```
+
+The audit reports the reviewed sheet hash, exact version count and zero bounded geometry reads. Confirm the approval references with the original source owner. Then connect the bounded terrain-selected generation path to the stock placement owner with the existing save lock. The actual installed iPhone test and creator’s release decision remain required. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
 
 ## What to carry forward
 
