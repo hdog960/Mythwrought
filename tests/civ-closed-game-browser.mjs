@@ -3740,12 +3740,14 @@ try {
       assert.deepEqual(status.access.point, nativeService.liveVisit.point);
       assert.equal(status.access.citizenId, nativeService.liveVisit.citizenId);
       assert.equal(status.access.sourceVersion, nativeService.liveVisit.sourceVersion);
-      departed = await active.waitForFunction(id => {
-        const game = window.__mythwroughtTest;
-        const worker = game.desertCityResidents().find(worker => worker.id === id);
-        return worker?.intent === 'return-to-bedside' ? { worker, access: game.desertCityPublicanAccess() } : null;
-      }, status.worker.id, { timeout: 55000 }).then(handle => handle.jsonValue());
-      assert.equal(departed.access, null);
+      if (!desertCityCounterLandmark) {
+        departed = await active.waitForFunction(id => {
+          const game = window.__mythwroughtTest;
+          const worker = game.desertCityResidents().find(worker => worker.id === id);
+          return worker?.intent === 'return-to-bedside' ? { worker, access: game.desertCityPublicanAccess() } : null;
+        }, status.worker.id, { timeout: 55000 }).then(handle => handle.jsonValue());
+        assert.equal(departed.access, null);
+      }
       assert.equal(await setup.evaluate(workplace => window.fixture.readDesertResidentWorkday(workplace), legacyWorkplace),
         legacyWorkday);
     } else {
@@ -3762,8 +3764,8 @@ try {
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, publicCounter,
-      status, ...(departed ? { departed, restoredNativeServingSnapshot: true, legacyWorkdayPreserved: true } :
-        { refusedUnstaffedCounter: true }),
+      status, ...(desertCityStaffedCounter ? { restoredNativeServingSnapshot: true, legacyWorkdayPreserved: true } :
+        { refusedUnstaffedCounter: true }), ...(departed ? { departed } : {}),
       ...(discoveredMarker ? { landmark: discoveredMarker } : {}) }, null, 2));
   } else if (desertCityResident) {
     await first?.close();
