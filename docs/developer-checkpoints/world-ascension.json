@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f224ff308fb8147190ec8c933da0d3079e00f011",
+  "head": "e7bc0e4caea3d46b077d9fea7a93ddee25db53ba",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV7 canonical settlement replay and regeneration guard",
+  "phase": "CIV7 prepare an exact settlement draft from the ordinary save",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Added a read-only canonical placement lookup before a region begins planning and a second check under the exclusive save lock. A finalized city returns its original receipt without writing or restoring old terrain. Chromium committed the exact 20-building city, recovered its road, saved a native player edit and proved regeneration kept that exact edited save.",
-  "blocker": "Exact-version production source approvals, physical iPhone qualification and creator publication remain open.",
-  "remaining": "Build an ordinary draft stage directly from the current persisted slot and batch selection on the ordinary region path. Activate only eligible approved catalog sources. Complete physical iPhone qualification and creator release.",
-  "next": "Make the shared settlement materializer encode its verified draft stage directly from the native combined saved slot. Reproduce the existing exact seed 42 stage and refuse an unsaved or changed source. Then wire the bounded ordinary region operation to the catalog preflight and same-lock placement receipt.",
+  "done": "The native materializer now opens the persisted native save as an in-memory draft, verifies the surveyed terrain and construction owners, and encodes the exact stage without updating storage. The roads and buildings reuse the same saved-slot draft data paths. The pinned seed 42 rehearsal reproduced the exact native stage and refused an unavailable primary.",
+  "blocker": "The production source approval references, physical iPhone qualification and creator publication remain pending.",
+  "remaining": "Connect the ordinary region operation before the shared gameplay lease opens. Bring in approved source cohorts through the bounded catalog, complete Alpha qualification and verify the physical installed iPhone build.",
+  "next": "Compose ordinary regional generation through the known site preflight, batched survey, saved-slot stage and single-lock native placement. Keep the existing normal world flow and complete the paving receipt through the existing road owner. Use the exact seed 42 approvals boundary and archive to continue.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The focused Chromium combined-slot test on the exact seed 42 archive passed duplicate prevention after a native save edit, the single-lock placement receipt, and exact road recovery.",
-    "All sixteen app-update and offline atomic-cache tests passed for 780 pinned candidate assets."
+    "The focused exact seed 42 original catalog audit exercised a byte-identical saved-slot draft, an unavailable primary, withdrawn eligibility and native lease bytes.",
+    "All sixteen app-update and offline atomic-cache tests passed. The candidate manifest verified 780 pinned assets."
   ],
   "files": [
-    "src/civilization/cohort-placement.mjs",
-    "src/civilization/service-placement.mjs",
-    "tools/civilization/audit-ordinary-city-recovery.mjs",
+    "src/civilization/settlement-materializer.mjs",
+    "src/civilization/placement-save-repair.mjs",
+    "src/civilization/road-placement.mjs",
+    "tools/civilization/village-plot-replay.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-05/v364-combined-settlement-replay.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v365-saved-slot-settlement-draft.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v362-shared-settlement-materializer.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v364-combined-settlement-replay.json"
   ]
 }
