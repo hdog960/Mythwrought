@@ -8,12 +8,13 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population'].includes(mode) && process.argv.length <= 4,
-  'Pass CITY_STAGE with optional --combined, --stock, --publican, --publican-retirement or --population.');
+assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar'].includes(mode) && process.argv.length <= 4,
+  'Pass CITY_STAGE and one optional mode for combined, stock, publican, retirement, population or Cinnabar recovery.');
 const retirement = mode === '--publican-retirement';
 const population = mode === '--population';
 const publican = population || retirement || mode === '--publican';
-const stock = publican || mode === '--stock';
+const cinnabar = mode === '--cinnabar';
+const stock = cinnabar || publican || mode === '--stock';
 const combined = stock || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
@@ -49,7 +50,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -197,11 +198,11 @@ try {
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
     return { exactColdOrdinarySave: true, roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population ? { absentReceiptPreservedTornSave: true } : {}) } :
+      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement && !population && !cinnabar ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement, population, cinnabar });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -214,10 +215,10 @@ try {
   const first = await context.newPage();
   await first.goto(url + '/rehearse');
   let prepared = await rehearsal(first, 'stage');
-  let institution, workday;
+  let institution, workday, adventure;
   if (stock) {
     const appUrl = url + '/?production-ui=1';
-    if (!retirement && !population) {
+    if (!retirement && !population && !cinnabar) {
       const game = await context.newPage();
       await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
       await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
@@ -232,7 +233,72 @@ try {
       const profile = window.__mythwroughtTest?.fourBiomeProfile();
       return profile?.seed === seed && profile.generator === generator;
     }, scope, { timeout: 120000 });
-    if (publican) {
+    if (cinnabar) {
+      const { readCinnabarMarket, readCinnabarWorkday } = await import('../../src/civilization/cinnabar-citizen.mjs');
+      const { readCinnabarQuestStart } = await import('../../src/age-of-integration/private-cinnabar-quest.mjs');
+      const authored = readCinnabarWorkday(prepared.placement);
+      const { landmark: arrival, id: questId, name } = readCinnabarQuestStart(authored);
+      const market = readCinnabarMarket(authored);
+      const journal = continued.getByRole('region', { name: 'Adventure journal' });
+      const openJournal = () => continued.getByRole('button', { name: 'Adventure Journal', exact: true }).click();
+      const readQuest = () => first.evaluate(async ({ seed, generator, arrivalId }) => {
+        const { mountainV8DatabaseFactory } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/src/age-of-integration/gameplay-transactions.mjs');
+        const key = JSON.stringify(['world:' + seed, generator, 'civ-adventure:' + arrivalId]);
+        return new Promise((resolve, reject) => {
+          const open = mountainV8DatabaseFactory(indexedDB).open(GAMEPLAY_DB);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+            const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+            transaction.oncomplete = () => { db.close(); resolve(request.result); };
+            transaction.onabort = () => { db.close(); reject(transaction.error); };
+          };
+        });
+      }, { ...scope, arrivalId: arrival.id });
+      const track = async id => {
+        await journal.getByRole('button', { name: 'Track quest', exact: true }).click();
+        assert.equal(await continued.locator('#navLandmarkList').inputValue(), id);
+        await continued.locator('#closeExploration').click();
+      };
+      const step = async ({ point: [x, y, z] }, start, waitForArrival) => {
+        await continued.evaluate(({ start, aim }) => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(...start);
+          game.aimAtStagedPoint(...aim);
+        }, { start: start.map(Math.floor), aim: [x + .5, y + 1.55, z + .5] });
+        await continued.keyboard.down('w');
+        try { await waitForArrival(); } finally { await continued.keyboard.up('w'); }
+      };
+      await continued.bringToFront();
+      const begin = continued.getByRole('button', { name, exact: true });
+      assert.equal(await begin.isVisible(), false);
+      await step(arrival, authored.course[1], () => begin.waitFor({ timeout: 45000 }));
+      await begin.click();
+      await openJournal();
+      await track(arrival.id);
+      await step(market, authored.course.at(-2), () => continued.waitForFunction(() =>
+        document.querySelector('#status').textContent === 'Cinnabar market recorded in the Adventure Journal',
+      undefined, { timeout: 45000 }));
+      await openJournal();
+      await track(market.id);
+      await openJournal();
+      await continued.getByRole('button', { name: 'Complete ' + name, exact: true }).click();
+      await journal.getByRole('button', { name: 'Completed', exact: true }).click();
+      await journal.getByRole('heading', { name, exact: true }).waitFor();
+      const raw = await readQuest();
+      const recorded = JSON.parse(raw);
+      assert.equal(recorded.revision, 3);
+      assert.deepEqual(recorded.receipts.map(receipt => receipt.claim), [questId, market.id, questId + ':complete']);
+      assert.deepEqual(JSON.parse(recorded.receipts[0].request.evidence).point, arrival.point);
+      assert.deepEqual(JSON.parse(recorded.receipts[1].outcome).point, market.point);
+      await continued.reload({ waitUntil: 'domcontentloaded' });
+      await openJournal();
+      await journal.getByRole('button', { name: 'Completed', exact: true }).click();
+      await journal.getByRole('heading', { name, exact: true }).waitFor();
+      assert.equal(await readQuest(), raw);
+      adventure = { receipts: recorded.receipts, trackedArrival: arrival.id, trackedMarket: market.id, exactColdJournal: true };
+    } else if (publican) {
       const stance = [-2018, 11, -262];
       await continued.bringToFront();
       await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
@@ -353,7 +419,7 @@ try {
   const sha = value => createHash('sha256').update(value).digest('hex');
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
-    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}) }, null, 2));
+    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}) }, null, 2));
 } finally {
   await browser?.close();
   server.close();

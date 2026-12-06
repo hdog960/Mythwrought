@@ -2,6 +2,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-gr
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
+import { readCinnabarCityArcade, readCinnabarMarket, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { desertCityHomes } from './desert-city-homes.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
@@ -48,19 +49,34 @@ export function readDesertCityBathhouseLandmark(receipt) {
 export const isOriginalDesertCity = world => world?.seed === scope.seed &&
   world.base?.generationProfile?.generator === scope.generator;
 
-export async function openCombinedDesertCityBathhouse({ indexedDB, getWorld, readPlayer, isCurrent }) {
+export async function openCombinedDesertCityVisits({ indexedDB, getWorld, readPlayer, isCurrent }) {
   const world = getWorld();
   if (!isOriginalDesertCity(world) || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
   const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current });
-  const landmark = result?.ok && result.replayed && readDesertCityBathhouseLandmark(result.receipt);
-  if (!landmark || !current()) return null;
-  const { id, label, point, floor } = landmark;
-  return () => {
+  const receipt = result?.ok && result.replayed ? result.receipt : null;
+  if (!receipt || !current()) return null;
+  const baths = readDesertCityBathhouseLandmark(receipt);
+  const workday = readCinnabarWorkday(receipt);
+  const arrival = workday && readCinnabarCityArcade(workday);
+  const market = arrival && readCinnabarMarket(workday);
+  const institutions = [baths, arrival, market].filter(Boolean);
+  function observe() {
     const pose = readPlayer();
-    if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
+    if (pose?.onGround !== true) return null;
+    const x = Math.floor(pose.x), z = Math.floor(pose.z);
+    const visit = institutions.find(({ point }) => x === point[0] && z === point[2]);
+    if (!visit) return null;
+    const { id, label, point, floor = BLOCK.WOOD } = visit;
     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source: { id, label } })?.read() ?? null;
-  };
+  }
+  const connectCinnabarQuest = arrival && market ? async (readVisit, available) => {
+    const { openCinnabarQuest } = await import('../age-of-integration/private-cinnabar-quest.mjs');
+    return openCinnabarQuest({ indexedDB: mountainV8DatabaseFactory(indexedDB),
+      scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt: receipt, readVisit,
+      isCurrent: () => current() && available() });
+  } : null;
+  return { observe, connectCinnabarQuest };
 }
 
 export function readDesertCityHomes(receipt) {

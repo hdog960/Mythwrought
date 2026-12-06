@@ -1636,20 +1636,25 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
   }
   const observedInstitutions=new Set();
-  let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null;
+  let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null,closeStockCinnabar=null;
   function updateInstitutionDiscovery(){
-    if(g2CreativeEnabled||nativeDimension)return;
+    if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
     if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
       const active=world,lease=villagePlayLease;
       stockInstitutionWorld=active;
       readStockInstitution=null;
+      closeStockCinnabar?.();closeStockCinnabar=null;
       institutionPresent=null;
       observedInstitutions.clear();
       if(active.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
         const current=()=>world===active&&villagePlayLease===lease&&lease.isCurrent();
-        void import('./civilization/desert-city-resident.mjs').then(({openCombinedDesertCityBathhouse})=>
-          openCombinedDesertCityBathhouse({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
-          .then(observe=>{if(current())readStockInstitution=observe;}).catch(()=>{});
+        void import('./civilization/desert-city-resident.mjs').then(({openCombinedDesertCityVisits})=>
+          openCombinedDesertCityVisits({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
+          .then(stock=>{
+            if(!stock||!current())return;
+            readStockInstitution=stock.observe;
+            if(stock.connectCinnabarQuest)closeStockCinnabar=mountCinnabarQuest(stock.connectCinnabarQuest,stock.observe,current);
+          }).catch(()=>{});
       }
     }
     const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
@@ -1659,13 +1664,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     institutionPresent=visit?.id??null;
     updateCinnabarQuest?.(visit);
   }
-  if(civGameFixture&&launchOptions.has('civ-cinnabar-quest')&&developmentHost?.connectCinnabarQuest){
+  function mountCinnabarQuest(connect,observe,isHostCurrent){
     const questWorld=world,readRevision=createMobSourceRevision(questWorld);
     let closed=false,quest=null,questJournal=null;
-    const isCurrent=()=>!closed&&world===questWorld&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&!g2Active();
+    const isCurrent=()=>!closed&&world===questWorld&&isHostCurrent()&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&!g2Active();
     const readVisit=()=>{
       if(!isCurrent())return null;
-      const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer);
+      const visit=observe();
       return visit?{...visit,sourceRevision:readRevision()}:null;
     };
     const controls=document.createElement('div');
@@ -1676,15 +1681,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     begin.className='action';
     controls.append(begin);
     canvas.parentElement.append(controls);
-    window.addEventListener('pagehide',()=>{
+    const close=()=>{
       closed=true;
       updateCinnabarQuest=null;
       questJournal?.dispose();
       quest?.dispose();
       controls.remove();
-    },{once:true});
+      window.removeEventListener('pagehide',close);
+    };
+    window.addEventListener('pagehide',close,{once:true});
     void Promise.all([
-      developmentHost.connectCinnabarQuest(readVisit,isCurrent),
+      connect(readVisit,isCurrent),
       import('./age-of-discovery/first-descent-journal.mjs')
     ]).then(([owner,journal])=>{
       if(!isCurrent()){owner.dispose();return;}
@@ -1722,7 +1729,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(isCurrent())message('The Cinnabar market could not be recorded');});
       };
     }).catch(()=>{if(isCurrent())message('The Cinnabar Adventure Journal is unavailable');});
+    return close;
   }
+  if(civGameFixture&&launchOptions.has('civ-cinnabar-quest')&&developmentHost?.connectCinnabarQuest)
+    mountCinnabarQuest(developmentHost.connectCinnabarQuest,()=>developmentHost.readInstitutionVisit(()=>world,shrinePlayer),()=>true);
   function readWillowchoirVisit(){
     if(willowchoirAltar)return willowchoirAltar.read();
     const candidate=developmentHost?.connectWillowchoir?.(()=>world,shrinePlayer);
