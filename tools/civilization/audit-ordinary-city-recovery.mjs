@@ -114,6 +114,13 @@ try {
         return result;
       });
     }
+    async function prepareRegion(catalog) {
+      const { prepareCombinedSettlementRegion } = await import('/src/civilization/combined-settlement-region.mjs');
+      const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+      const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
+      return prepareCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world, regionX, regionZ, catalog,
+        isGeographicallyEligible: () => true });
+    }
     const interrupt = () => worldStorage.setItem(seeds.worldSlotKey(seed), stage(paved).before.base[0]);
     const provePending = () => {
       const { base } = saveRepair.readVillagePlacementSave(worldStorage, seed);
@@ -190,6 +197,14 @@ try {
           slotLock = name;
           return navigator.locks.request(name, policy, run);
         } };
+        const original = saveRepair.readVillagePlacementSave(worldStorage, seed);
+        let catalogQueries = 0;
+        const unsigned = await prepareRegion({ query() { catalogQueries++; return []; },
+          get() { throw Error('The unsigned catalog has no eligible source'); },
+          planPlacement() { throw Error('Unsigned geometry reached placement'); } });
+        require(!unsigned.ok && unsigned.state === 'insufficient-eligible-buildings' && catalogQueries === 1 &&
+          same(saveRepair.readVillagePlacementSave(worldStorage, seed), original) && worldStorage.getItem(witnessKey) === null,
+          'The ordinary regional survey changed the save without eligible catalog sources');
         const opened = await service.inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: () => current });
         require(opened.ok && opened.state === 'empty', 'The clean combined slot was not eligible for planning');
         first = await service.placeCombinedVillageCohort({ ...options, locks, indexedDB: checkingDatabase, record: placement,
@@ -264,7 +279,7 @@ try {
       require(world.get(...at) === BLOCK.AIR && world.set(...at, BLOCK.STONE) && runtime.saveM2World(worldStorage, world).ok,
         'The ordinary gameplay edit could not be saved');
       const edited = saveRepair.readVillagePlacementSave(worldStorage, seed);
-      const placed = await service.inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: () => current });
+      const placed = await prepareRegion({ query() { throw Error('A finalized city reopened its catalog'); } });
       require(placed.ok && placed.state === 'placed' && same(placed.receipt, predecessor.placement),
         'An existing city should be skipped before planning');
       const alreadyPlaced = await service.placeCombinedVillageCohort({ ...options, indexedDB, record: placement,
@@ -275,7 +290,7 @@ try {
     }
     return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : { exactColdOrdinarySave: true }),
       roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(cohortTransaction ? { committedCitySkippedAfterPlayerEdit: true } : {}),
+      ...(cohortTransaction ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
       ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
