@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "50796704e039cfe44b03370f02d2a99ec0880397",
+  "head": "0932c8e34bd93155c2efbfc8db45d26dc6020557",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact 32-bed city original catalog review and 23-source export",
+  "phase": "CIV resident stock movement narrowed to the browser host",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The source intake now accepts an exact typed native report from a signed city and validates 20 original Builder native reports, 120 Builder captures and two prior stock visuals for this stage. The original bounded catalog independently reopened all 23 exact versions and checked byte limits, alias coalescing and stale or corrupt payload refusal. The remaining visual source is the original large desert Bathhouse.",
-  "blocker": "The large Bathhouse exact visual is the only remaining visual artifact for this 23-version technical city packet. The signed city's stock and native saves have already passed.",
-  "remaining": "Finish the focused resident browser proof and the single missing Bathhouse visual. Then assemble the full exact candidate sheet for owner review. Production activation and physical iPhone remain open.",
-  "next": "Read the focused resident browser result and the isolated Bathhouse capture. Validate the latter through --stock-visual-report with the already verified native city stage. Use the existing bounded cohort and omit broad repeat testing.",
+  "done": "The first v338 resident run timed out waiting for the original doorway. Native cold geometry cleared the actual resident body at all 35 waypoints and 19 intermediate samples per segment. The same MobEngine, body and route steering reached the portal grounded. The narrow browser retry now separates registration and grounding from movement, and the separate Bathhouse visual retry uses the corrected scope guard.",
+  "blocker": "The actor route reproduces in the native engine. The stock browser has not yet verified arrival or saved resident recovery.",
+  "remaining": "Read the diagnostic resident retry, verify owner registration and exact stock Save if it moves, and finish the one-source Bathhouse visual intake. Full Alpha production and physical iPhone remain open.",
+  "next": "Continue the focused browser diagnostics from CONTINUATION.md. If registered but not active, inspect fixture residency and draw ownership. If registration is absent, inspect the claimed placement and live Pack 5 load. Preserve the validated visual and use it for the 23-source bounded candidate sheet.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "23 original versions and 21514461 geometry bytes verified through bounded owner",
-    "20 exact Builder native source reports, 120 Builder captures and two stock captures",
-    "Parser syntax and authenticated exact city scope"
+    "Original native resident body grounded throughout the exact route",
+    "Existing MobEngine drove all 35 waypoints and arrived at the exterior door grounded",
+    "Initial browser doorway timeout and focused diagnostics prepared"
   ],
   "files": [
-    "tools/civilization/audit-seed42-city-admission.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city-intake.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city-bounded-cohort.json"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-05/v338-desert-city-resident-native-motion.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Manual handoff documents exact compressed stage, native report and focused visual command",
-    "Current browser outputs /tmp/mythwrought-v338-desert-city-resident.browser.json and report.json in the directory named in /tmp/mythwrought-negative88-city-visuals-location. Bounded package path is stored in /tmp/mythwrought-negative88-cohort-location."
+    "Manual handoff contains the exact compressed city stage, source intake and routes",
+    "Resident retry stdout /tmp/mythwrought-v338-desert-city-resident-retry.browser.json. Bathhouse report under the directory recorded in /tmp/mythwrought-negative88-city-visuals-location."
   ]
 }
