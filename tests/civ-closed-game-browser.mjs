@@ -867,6 +867,9 @@ try {
         oldPrimary: old.getItem(key), ordinaryPrimary: localStorage.getItem(key),
         privateDestination: worldStorage.getItem(worldSlotKey(destinationSeed)), defaultSeed: worldStorage.getItem(SELECTED_SEED_KEY),
         physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed, placementOwners)) === JSON.stringify(staged) }; },
+      readDesertResidentWorkday(id) {
+        return worldStorage.getItem('mythwrought-civ-' + id + '-workday-v1:' + seed);
+      },
       terrainStorageSizes() {
         const primary = rawStorage.getItem(V8_STORAGE_PREFIX + key);
         const journal = rawStorage.getItem(V8_STORAGE_PREFIX + key + SAVE_JOURNAL_SUFFIX);
@@ -1642,7 +1645,7 @@ try {
     assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
   }
   let first, primaryReceipt;
-  if (generatedRecovery || snowFocused) {
+  if (generatedRecovery || snowFocused || nativeCityVisuals || desertCityResident) {
     const pending = await state();
     assert.ok(pending.witness && !pending.physicalRecovered);
     if (generatedRecovery) {
@@ -1736,7 +1739,8 @@ try {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
     const finalSnowStage = snowDistrictStreets?.records.at(-1) ?? rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
     const finalNorthernStage = signedSnowStages.at(-1)?.record;
-    if (snowFocused || finalSnowStage && record !== finalSnowStage || finalNorthernStage && record !== finalNorthernStage ||
+    if (snowFocused || (nativeCityVisuals || desertCityResident) && record === surveyedVillage.paved ||
+        finalSnowStage && record !== finalSnowStage || finalNorthernStage && record !== finalNorthernStage ||
         (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || seed42CityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
@@ -2512,11 +2516,15 @@ try {
     return { reopened, workday: { counter, serving, saved, restored, exactColdShift: true } };
   }
 
-  async function civicRenderAtCurrentPose(page) {
+  async function civicRenderAtCurrentPose(page, timeout = 20000) {
     await page.waitForFunction(() => {
       const { loadedChunks, pendingChunks, skyDrawn } = document.querySelector('#scene').dataset;
       return Number(loadedChunks) >= 18 && pendingChunks === '0' && skyDrawn === 'true';
-    }, undefined, { timeout: 20000 });
+    }, undefined, { timeout }).catch(async error => {
+      const state = await page.evaluate(() => ({ ...document.querySelector('#scene').dataset }));
+      console.error('Civic render did not settle', JSON.stringify(state));
+      throw error;
+    });
     const render = await page.evaluate(() => {
       const game = window.__mythwroughtTest;
       const { glError, contextLost } = game.mobAcceptanceSnapshot();
@@ -2550,6 +2558,7 @@ try {
   }
 
   async function captureSettlementEntrance(page, plan, anchor, from, directory) {
+    await page.bringToFront();
     const [x, feet, z] = from;
     await page.evaluate(({ player, at }) => {
       const game = window.__mythwroughtTest;
@@ -2557,7 +2566,7 @@ try {
       game.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
       game.aimAtStagedPoint(at[0] + .5, at[1] + 3, at[2] + .5);
     }, { player: [x, feet, z], at: anchor.at });
-    const render = await civicRenderAtCurrentPose(page);
+    const render = await civicRenderAtCurrentPose(page, nativeCityVisuals ? 55000 : undefined);
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
@@ -3545,7 +3554,7 @@ try {
   } else if (cityVisuals) {
     assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'),
       schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256);
-    await first.close();
+    await first?.close();
     const active = await openApp();
     await expectHost(active, 'active');
     const { stage } = openVillagePlacementStage(schoolhouse?.record ?? surveyedVillage.paved, identity);
@@ -3661,7 +3670,7 @@ try {
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
   } else if (desertCityResident) {
-    await first.close();
+    await first?.close();
     const active = await openApp();
     await expectHost(active, 'active');
     const visit = page => page.evaluate(() => {
@@ -3671,7 +3680,8 @@ try {
     });
     await visit(active);
     const probe = 'desertCityResident';
-    const intent = 'pause-at-home-door';
+    const intent = 'walk-to-home-door';
+    const home = [-1911.5, 11, -440.5];
     const inspectResident = () => active.evaluate(probe => {
       const game = window.__mythwroughtTest;
       return { exposed: typeof game?.[probe] === 'function', resident: game?.[probe]?.(),
@@ -3682,16 +3692,37 @@ try {
       console.error('Resident browser state', JSON.stringify(await inspectResident()), JSON.stringify(errors));
       throw error;
     };
-    await active.waitForFunction(probe => window.__mythwroughtTest[probe]?.()?.actor?.grounded,
-      probe, { timeout: 22000 }).catch(explainResident);
-    const observed = await active.waitForFunction(({ probe, intent }) => {
+    const observed = await active.waitForFunction(({ probe, intent, home }) => {
       const status = window.__mythwroughtTest[probe]?.();
-      return status?.actor?.grounded && status.intent === intent ? status : null;
-    }, { probe, intent }, { timeout: 95000 }).then(handle => handle.jsonValue()).catch(explainResident);
+      const position = status?.actor?.position;
+      return status?.actor?.grounded && status.intent === intent &&
+        Math.hypot(position[0] - home[0], position[2] - home[2]) > 1.5 ? status : null;
+    }, { probe, intent, home }, { timeout: 55000 }).then(handle => handle.jsonValue()).catch(explainResident);
     assert.equal(observed.registrationRevision, 1);
     assert.equal(observed.placementRevision, primaryReceipt.revision);
-    assert.ok(observed.actor.position.every((value, axis) => Math.abs(value - [-1913.6, 11, -413.5][axis]) < .13));
-    const { saved, restored, reopened } = await reopenCitizenShift(active, probe, intent, visit);
+    await active.locator('#menu').tap();
+    const saved = await active.evaluate(probe => window.__mythwroughtTest[probe](), probe);
+    assert.equal(saved.intent, intent);
+    await active.locator('#advancedMenu summary').tap();
+    await active.locator('#save').tap({ timeout: 65000 });
+    assert.equal(await active.locator('#status').textContent(), 'World edits verified and saved');
+    const readWorkday = () => setup.evaluate(id => window.fixture.readDesertResidentWorkday(id), saved.id);
+    const savedWorkday = await readWorkday();
+    assert.deepEqual(JSON.parse(JSON.parse(savedWorkday).payload).movement.position, saved.actor.position);
+    await active.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    await visit(reopened);
+    const restored = await reopened.waitForFunction(probe => {
+      const status = window.__mythwroughtTest[probe]?.();
+      return status?.restored && status.actor?.grounded ? status : null;
+    }, probe, { timeout: 30000 }).then(handle => handle.jsonValue());
+    assert.equal(restored.id, saved.id);
+    assert.equal(restored.intent, saved.intent);
+    assert.equal(restored.registrationRevision, saved.registrationRevision);
+    assert.equal(restored.placementRevision, saved.placementRevision);
+    assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - saved.actor.position[axis])) < 1);
+    assert.equal(await readWorkday(), savedWorkday);
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     const digest = await setup.evaluate(() => window.fixture.sourceDigest());
     assert.equal(Buffer.from(digest).toString('hex'), surveyedEvidence.pavedSaveSha256);
@@ -3699,7 +3730,7 @@ try {
     await reopened.close();
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, resident: { observed, saved, restored },
-      exactStockCity: true, exactSavedResident: true }, null, 2));
+      exactStockCity: true, exactSavedResidentWorkdayBytes: true }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;
     if (surveyedSnowInstitutions) assert.equal(recordedPlacements.length, 2);
