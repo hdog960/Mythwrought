@@ -114,14 +114,16 @@ try {
       await page.goto(new URL(geometryDirectory).origin);
       const beforeBrowserRead = requests.length;
       const browserIndexIdentity = { expectedBuilderHead: builderHead, expectedIndexSha256, expectedIndexBytes: index.length };
-      const { available, secureContext } = await page.evaluate(async ({ browserEntry, pins }) => {
+      const { available, productionAdmissions, secureContext } = await page.evaluate(async ({ browserEntry, pins }) => {
         const [{ openBoundedBuildingCatalog }, { createBuildingCatalog }] = await Promise.all([
           import(browserEntry), import('/builder/src/building-pool/unified/catalog.mjs'),
         ]);
         globalThis.catalog = await openBoundedBuildingCatalog(location.origin + '/geometry', { ...pins, createBuildingCatalog });
-        return { available: catalog.query().filter(entry => entry.sourceVersion).length, secureContext: isSecureContext };
+        return { available: catalog.query().filter(entry => entry.sourceVersion).length,
+          productionAdmissions: catalog.query().filter(entry => entry.settlements.length).length, secureContext: isSecureContext };
       }, { browserEntry, pins: browserIndexIdentity });
       assert.equal(available, manifest.records.length);
+      assert.equal(productionAdmissions, 0);
       assert.ok(secureContext);
       assert.equal(requests.length, beforeBrowserRead);
       const { canonicalId, producerId, version, bytes } = sample.reduce((largest, row) => row.bytes > largest.bytes ? row : largest);
@@ -129,7 +131,7 @@ try {
         { canonicalId, version });
       assert.equal(id, producerId);
       assert.deepEqual(requests.slice(beforeBrowserRead), [version + '.json']);
-      browserProof = { chromium: browser.version(), available, secureContext, geometryReadsDuringOpen: 0, canonicalId, producerId, version, bytes };
+      browserProof = { chromium: browser.version(), available, productionAdmissions, secureContext, geometryReadsDuringOpen: 0, canonicalId, producerId, version, bytes };
     } finally {
       await browser.close();
     }

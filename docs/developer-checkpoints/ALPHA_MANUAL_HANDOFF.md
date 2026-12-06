@@ -72,6 +72,16 @@ node tools/civilization/build-bounded-builder-source.mjs "$BUILDER" \
 node tools/civilization/audit-seed42-supplemental-native.mjs "$BUILDER" "$trial/bounded" "$trial/seed42.stage.json"
 ```
 
+Export the browser index with the same source package and original intake files. The archive already includes the exact index in compressed form. The original catalog exposes the 20 immutable source versions for inspection and has zero production admissions until reviewed receipts are supplied.
+
+```sh
+node tools/civilization/audit-city-catalog-path.mjs "$BUILDER" "$trial/bounded" \
+  --native-report="$evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json" \
+  --admission-report="$evidence/2026-12-05/v337-original-catalog-city-admission.json" --browser-index
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-bounded-builder-http.mjs \
+  "$BUILDER" "$trial/bounded" --browser-index
+```
+
 When original approval receipts arrive, make a reviewed copy of the exact candidate sheet and add each approval to its existing `receipts.approval` field. Run the intake audit with the original bounded directory and paired v335 native and v337 admission reports.
 
 ```bash

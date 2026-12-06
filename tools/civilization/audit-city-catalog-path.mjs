@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { open, readFile, writeFile } from 'node:fs/promises';
+import { link, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
@@ -16,6 +16,7 @@ import { replaySurveyedSettlement } from './village-plot-replay.mjs';
 const [builder, geometry, ...flags] = process.argv.slice(2);
 const writeLease = flags.includes('--lease');
 const admissionOnly = flags.includes('--admission-only');
+const browserIndex = flags.includes('--browser-index');
 const approvedFlag = flags.find(flag => flag.startsWith('--approved-sheet='));
 const approvedPath = approvedFlag?.slice('--approved-sheet='.length);
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
@@ -27,10 +28,11 @@ const intakeFlag = flags.find(flag => flag.startsWith('--admission-report='));
 const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
 assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) &&
+  (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
   (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
   (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) && new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
-  flags.every(flag => ['--lease', '--admission-only', approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying.');
+  flags.every(flag => ['--lease', '--admission-only', '--browser-index', approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
+  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index to export the exact unsigned catalog index.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -102,6 +104,30 @@ const loadSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: 
 assert.throws(() => createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions: technicalCandidates }),
   /Admission evidence is incomplete or stale/);
 
+async function reportAndExit(report) {
+  await new Promise(resolve => process.stdout.write(JSON.stringify(report, null, 2) + '\n', resolve));
+  process.exit(0);
+}
+
+if (browserIndex) {
+  const unapproved = createBuildingCatalog(ledger, { sources: projectedSources, loadSource });
+  assert.equal(unapproved.query().length, 3030);
+  assert.equal(unapproved.query().filter(entry => entry.sourceVersion).length, native.selection.length);
+  assert.equal(unapproved.query({ settlement: 'city' }).length, 0);
+  assert.equal(reads, 0);
+  const index = { schema: 'mythwrought.bounded-builder-catalog.v1', geometry: manifest, ledger, sources: projectedSources };
+  const bytes = Buffer.from(JSON.stringify(index) + '\n');
+  const path = join(geometry, 'catalog.json');
+  const temporary = await mkdtemp(join(geometry, '.catalog-index-'));
+  try {
+    const candidate = join(temporary, 'catalog.json');
+    await writeFile(candidate, bytes, { flag: 'wx' });
+    await link(candidate, path);
+  } finally { await rm(temporary, { recursive: true, force: true }); }
+  await reportAndExit({ builderHead, scope: native.scope, versions: native.selection.length, path, indexSha256: hash(bytes),
+    indexBytes: bytes.length, geometryReads: reads, productionAdmitted: false });
+}
+
 const technicalSheet = { schema: 'mythwrought.city-catalog-technical-candidates.v1',
   builderHead, scope: native.scope, placementSha256: native.placementSha256,
   pavedStageSha256: native.native.paved.stageSha256, selection: native.selection, candidates: technicalCandidates };
@@ -133,10 +159,8 @@ assert.equal(projected.query().length, 3030);
 assert.equal(projected.query({ biome: 'desert', settlement: 'city' }).length, native.selection.length);
 if (admissionOnly) {
   assert.equal(reads, 0);
-  const report = { builderHead, scope: native.scope, reviewSheetSha256,
-    versionsValidated: admissions.length, geometryReads: reads, productionActivated: false };
-  await new Promise(resolve => process.stdout.write(JSON.stringify(report, null, 2) + '\n', resolve));
-  process.exit(0);
+  await reportAndExit({ builderHead, scope: native.scope, reviewSheetSha256,
+    versionsValidated: admissions.length, geometryReads: reads, productionActivated: false });
 }
 const { seed, generator, site: siteId } = native.scope;
 const [, , , rx, rz] = siteId.split(':');
