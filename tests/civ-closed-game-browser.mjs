@@ -309,7 +309,8 @@ assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityCommute = process.argv.includes('--desert-city-commute');
-const desertCityStaffedCounter = process.argv.includes('--desert-city-staffed-counter');
+const desertCityCounterLandmark = process.argv.includes('--desert-city-counter-landmark');
+const desertCityStaffedCounter = desertCityCounterLandmark || process.argv.includes('--desert-city-staffed-counter');
 const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--desert-city-counter');
 const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
@@ -877,10 +878,10 @@ try {
       readDesertResidentWorkday(id) {
         return worldStorage.getItem('mythwrought-civ-' + id + '-workday-v1:' + seed);
       },
-      async stageDesertPublicanWorkday({ id, placement, movement }) {
+      async stageDesertPublicanWorkday({ workplace, id, placement, movement }) {
         const { saveFingerprint } = await load('persistence.mjs');
         const payload = JSON.stringify({ version: 1, id, placement, movement });
-        worldStorage.setItem('mythwrought-civ-' + id + ':saffroncup-publican-workday-v1:' + seed,
+        worldStorage.setItem('mythwrought-civ-' + workplace + '-workday-v1:' + seed,
           JSON.stringify({ payload, checksum: saveFingerprint(payload) }));
       },
       terrainStorageSizes() {
@@ -3685,35 +3686,53 @@ try {
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
   } else if (desertCityCounter) {
     await first?.close();
-    let nativeService;
+    let nativeService, legacyWorkplace, legacyWorkday;
     if (desertCityStaffedCounter) {
       const proof = JSON.parse(await readFile(resolve(root,
-        'docs/developer-checkpoints/evidence/2026-12-05/v344-saffroncup-live-service-native.json'), 'utf8'));
+        'docs/developer-checkpoints/evidence/2026-12-05/v347-saffroncup-ledger-native.json'), 'utf8'));
+      const { saffroncupLedgerWorkdaySuffix } = await import('../src/civilization/desert-city-resident.mjs');
       assert.equal(proof.placementSha256, surveyedEvidence.placementSha256);
       assert.equal(proof.pavedStageSha256, createHash('sha256').update(surveyedVillage.paved).digest('hex'));
       nativeService = proof.serviceCounter.liveWorkday;
       await setup.evaluate(record => window.fixture.stageDesertPublicanWorkday(record), {
-        id: nativeService.serving.id, placement: proof.placementSha256, movement: nativeService.servingSave,
+        id: nativeService.serving.id, workplace: nativeService.serving.id + saffroncupLedgerWorkdaySuffix,
+        placement: proof.placementSha256, movement: nativeService.servingSave,
       });
+      const oldProof = JSON.parse(await readFile(resolve(root,
+        'docs/developer-checkpoints/evidence/2026-12-05/v344-saffroncup-live-service-native.json'), 'utf8'));
+      legacyWorkplace = nativeService.serving.id + ':saffroncup-publican';
+      await setup.evaluate(record => window.fixture.stageDesertPublicanWorkday(record), {
+        id: nativeService.serving.id, workplace: legacyWorkplace,
+        placement: oldProof.placementSha256, movement: oldProof.serviceCounter.liveWorkday.servingSave,
+      });
+      legacyWorkday = await setup.evaluate(workplace => window.fixture.readDesertResidentWorkday(workplace), legacyWorkplace);
+      assert.ok(legacyWorkday);
     }
     const active = await openApp();
     await expectHost(active, 'active');
     const { saffroncupCommute: { publicCounter } } = await import('../src/civilization/saffroncup-city-commute.mjs');
+    let landmark;
+    if (desertCityCounterLandmark) {
+      const { readSaffroncupWorkday } = await import('../src/civilization/saffroncup-publican.mjs');
+      landmark = readSaffroncupWorkday(primaryReceipt).landmark;
+      assert.deepEqual(await readCivicLandmark(active, landmark.id), []);
+    }
     await active.evaluate(({ point, fixture }) => {
       const game = window.__mythwroughtTest;
       game.teleportCave(...point);
       game.aimAtStagedPoint(fixture[0] + .5, fixture[1] + 1, fixture[2] + .5);
     }, publicCounter);
-    const status = await active.waitForFunction(({ point, fixture, asset, staffed }) => {
+    const status = await active.waitForFunction(({ point, fixture, asset, variant, rotation, staffed }) => {
       const game = window.__mythwroughtTest;
       const pose = game.m5ObservedPose();
       const worker = game.desertCityResidents().find(({ id }) => id.endsWith('large-014-west-bedroom'));
+      const pack5 = game.pack5Block(...fixture);
       if (document.hidden || pose.creative || !pose.onGround || !worker ||
           Math.floor(pose.x) !== point[0] || Math.abs(pose.feet - point[1]) > .001 || Math.floor(pose.z) !== point[2] ||
-          game.manual14Block(...fixture)?.asset !== asset) return null;
+          pack5?.symbolicId !== asset || pack5.variant !== variant || pack5.rotation !== rotation) return null;
       const access = game.desertCityPublicanAccess();
       if (staffed && (!access || !worker.restored)) return null;
-      return { pose, worker, access };
+      return { pose, worker, pack5, access };
     }, { ...publicCounter, staffed: desertCityStaffedCounter }, { timeout: 55000 }).then(handle => handle.jsonValue());
     let departed;
     if (desertCityStaffedCounter) {
@@ -3727,14 +3746,25 @@ try {
         return worker?.intent === 'return-to-bedside' ? { worker, access: game.desertCityPublicanAccess() } : null;
       }, status.worker.id, { timeout: 55000 }).then(handle => handle.jsonValue());
       assert.equal(departed.access, null);
+      assert.equal(await setup.evaluate(workplace => window.fixture.readDesertResidentWorkday(workplace), legacyWorkplace),
+        legacyWorkday);
     } else {
       assert.equal(status.worker.intent, 'walk-to-tavern-counter');
       assert.equal(status.access, null);
     }
+    let discoveredMarker;
+    if (landmark) {
+      const { id, label, point: [x, y, z] } = landmark;
+      discoveredMarker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
+      assert.deepEqual(await readCivicLandmark(active, id, true), [discoveredMarker]);
+      await showCivicLandmark(active, id, label);
+    }
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, publicCounter,
-      status, ...(departed ? { departed, restoredNativeServingSnapshot: true } : { refusedUnstaffedCounter: true }) }, null, 2));
+      status, ...(departed ? { departed, restoredNativeServingSnapshot: true, legacyWorkdayPreserved: true } :
+        { refusedUnstaffedCounter: true }),
+      ...(discoveredMarker ? { landmark: discoveredMarker } : {}) }, null, 2));
   } else if (desertCityResident) {
     await first?.close();
     const active = await openApp();
@@ -3789,8 +3819,9 @@ try {
     await active.locator('#advancedMenu summary').tap();
     await active.locator('#save').tap({ timeout: 65000 });
     assert.equal(await active.locator('#status').textContent(), 'World edits verified and saved');
+    const { saffroncupLedgerWorkdaySuffix } = await import('../src/civilization/desert-city-resident.mjs');
     const readWorkdays = () => setup.evaluate(ids => ids.map(id => window.fixture.readDesertResidentWorkday(id)),
-      saved.map(({ id }) => desertCityCommute ? id + ':saffroncup-publican' : id));
+      saved.map(({ id }) => desertCityCommute ? id + saffroncupLedgerWorkdaySuffix : id));
     const savedWorkdays = await readWorkdays();
     assert.deepEqual(savedWorkdays.map(bytes => JSON.parse(JSON.parse(bytes).payload).movement.position),
       saved.map(row => row.actor.position));
@@ -3854,7 +3885,7 @@ try {
     console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
       ...(desertCityNeighbors ? { residents, awakeActors, activeLimit: DEFAULT_ACTIVE_MOBS } : { resident: residents[0] }),
       ...(population ? { population } : {}),
-      ...(desertCityCommute ? { employment: 'saffroncup-publican', wroteThroughStockMenu: true } : {}),
+      ...(desertCityCommute ? { employment: saffroncupLedgerWorkdaySuffix.slice(1), wroteThroughStockMenu: true } : {}),
       exactStockCity: true, exactSavedResidentWorkdayBytes: true }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;

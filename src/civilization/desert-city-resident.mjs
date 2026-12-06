@@ -14,6 +14,7 @@ const digest = '753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3
 const reference = villagePlacementReceiptReference(scope, digest);
 export const saffroncupCommuteReference = villagePlacementReceiptReference(scope, saffroncupCommute.pavedStageSha256, 'road');
 const workRoad = villagePlacementReceiptRoute(saffroncupCommuteReference);
+export const saffroncupLedgerWorkdaySuffix = ':saffroncup-ledger-publican';
 const existingGenerations = new Map([
   ['citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', 'civ-desert-city-resident-bedroom-west'],
   ['citizen:desert-city:-88:-3:-1:medium-014-west-bedroom', 'civ-desert-city-resident-medium-014-west-bedroom'],
@@ -46,14 +47,14 @@ export function readDesertCityWorkdays(placementReceipt, roadReceipt) {
       roadReceipt.request?.source !== workRoad.source || roadReceipt.request.evidence !== saffroncupCommuteReference ||
       !validVillagePlacementReceiptOutcome(saffroncupCommuteReference, roadReceipt.outcome)) return homes;
   const tavern = readSaffroncupWorkday(placementReceipt);
-  if (!tavern || !tavern.course.at(-1).every((value, axis) => value === saffroncupCommute.counter[axis])) return homes;
+  if (!tavern || !tavern.ledgerWorker.every((value, axis) => value === saffroncupCommute.counter[axis])) return homes;
   return homes.map(home => {
     const { assignment } = home;
     if (home.house !== saffroncupCommute.houseId || assignment.room !== saffroncupCommute.room ||
         !assignment.home.every((value, axis) => value === saffroncupCommute.route[0][axis])) return home;
-    return { ...home, commute: saffroncupCommute, tavernVersion: tavern.sourceVersion,
+    return { ...home, commute: saffroncupCommute, tavernVersion: tavern.sourceVersion, tavernLandmark: tavern.landmark,
       assignment: Object.freeze({ ...assignment, occupation: 'publican', counter: saffroncupCommute.counter }),
-      registryGeneration: assignment.id + ':saffroncup-publican' };
+      registryGeneration: assignment.id + saffroncupLedgerWorkdaySuffix };
   });
 }
 
@@ -72,23 +73,28 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
   if (!publican || !isCurrent() || world?.seed !== scope.seed ||
       world.base?.generationProfile?.generator !== scope.generator) return null;
   const { id } = publican.assignment;
-  const { counter, publicCounter: { point, fixture, asset }, tavernId } = publican.commute;
+  const { counter, publicCounter: { point, fixture, asset, variant, rotation }, tavernId } = publican.commute;
   const readRevision = createMobSourceRevision(world);
   function checkCurrent() {
-    return isCurrent() && getWorld() === world && world.manual14Layer?.get(fixture)?.asset === asset;
+    if (!isCurrent() || getWorld() !== world) return false;
+    const ledger = world.pack5Layer?.cell(fixture);
+    return ledger?.symbolicId === asset && ledger.variant === variant && ledger.rotation === rotation &&
+      ledger.anchor.every((value, axis) => value === fixture[axis]);
   }
-  return Object.freeze({ read() {
+  function read() {
     if (!checkCurrent()) return null;
     const citizen = readCitizen(id);
     const actor = citizen?.actor;
-    if (citizen?.id !== id || citizen.intent !== 'serve-in-taproom' || actor?.grounded !== true ||
+    if (citizen?.id !== id || citizen.registrationRevision !== 1 || citizen.placementRevision !== placementReceipt.revision ||
+        citizen.intent !== 'serve-in-taproom' || actor?.grounded !== true ||
         !['active', 'idle'].includes(actor.state)) return null;
     const [x, y, z] = actor.position;
     if (!(Math.hypot(x - counter[0], z - counter[2]) <= .2 && Math.abs(y - counter[1]) <= .025)) return null;
     const visit = observeGroundedService({ getWorld, readPlayer, isCurrent: checkCurrent, point, floor: BLOCK.STONE,
       source: { canonicalId: tavernId, sourceVersion: publican.tavernVersion, citizenId: id } })?.read();
     return visit ? { ...visit, sourceRevision: readRevision() } : null;
-  } });
+  }
+  return Object.freeze({ read, readLandmark: () => read() ? publican.tavernLandmark : null });
 }
 
 export async function openDesertCityResidents(ports, world) {
@@ -107,7 +113,7 @@ export async function openDesertCityResidents(ports, world) {
         !collides(world, x, y, z) && collides(world, x, y - .002, z);
     };
     if (!isCurrent()) return null;
-    return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + ':saffroncup-publican' : id,
+    return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + saffroncupLedgerWorkdaySuffix : id,
       displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
       ...desertCityWorkdayMovement(residence),
       ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true } : {}),

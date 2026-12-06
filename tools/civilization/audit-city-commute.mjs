@@ -49,7 +49,7 @@ for (const evidence of [homes, streets]) {
 }
 const { stage } = openVillagePlacementStage(bundle.placement, scope);
 const reference = villagePlacementReceiptReference(scope, placementSha256);
-const placementReceipt = { claim: scope.site, request: { source: 'civ:placement', evidence: reference },
+const placementReceipt = { claim: scope.site, revision: 1, request: { source: 'civ:placement', evidence: reference },
   outcome: JSON.stringify({ reference, placements: stage.plots }) };
 const work = readSaffroncupWorkday(placementReceipt);
 assert.ok(work, 'Expected the exact original Saffroncup placement');
@@ -70,10 +70,17 @@ assert.ok(street);
 const tavern = await inherited.inspectBlueprint(tavernId, tavernPlot.sourceVersion);
 assert.equal(sha(JSON.stringify(tavern)), tavernPlot.sourceVersion);
 const tavernPositions = housePositions({ original: tavern }, { ...tavernPlot, entrances: [tavernApproach.entrance] });
-const counter = work.course.at(-1);
+const ledger = tavern.placements.find(({ room, asset, variant }) =>
+  room === 'taproom' && asset === 'pack5:086' && variant === 'ledger-service');
+assert.equal(ledger?.orientation, 'north');
+const [lx, ly, lz] = ledger.at;
+// The ledger geometry exposes the vendor side at -Z and the public fascia at +Z.
+const counter = tavernPositions.playerAt([lx + .5, ly, lz - .5]);
 const target = counter.map(Math.floor);
-const publicCell = tavernPositions.at([13, 1, 18]);
-const counterFixture = tavernPositions.at([14, 1, 18]);
+const publicCell = tavernPositions.at([lx, ly, lz + 1]);
+const counterFixture = tavernPositions.at(ledger.at);
+const publicCounter = { point: publicCell, fixture: counterFixture, asset: ledger.asset,
+  variant: ledger.variant, rotation: tavernPlot.turns };
 
 const baseActor = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
 const actor = { ...baseActor, movement: { ...baseActor.movement, stepHeight: 1.01 } };
@@ -109,11 +116,12 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
   const route = [...home, ...outsideHome, ...paved, ...outsideTavern, ...indoor.waypoints];
   const outbound = walkResidentRoute(query, route, scope.seed, actor);
   const returning = walkResidentRoute(query, route.toReversed(), scope.seed, actor);
+  assert.deepEqual(world.pack5Layer.cell(counterFixture),
+    { symbolicId: ledger.asset, anchor: counterFixture, rotation: publicCounter.rotation, variant: ledger.variant });
   let serviceCounter;
   if (checkServiceCounter) {
     const publicRoute = routes.get(publicCell.join(','));
     assert.ok(publicRoute?.forward.ok && publicRoute.reverse.ok);
-    assert.equal(world.manual14Layer.get(counterFixture)?.asset, 'pack4:035');
     const [x, feet, z] = publicCell;
     let player = { x: x + .5, feet, z: z + .5, onGround: true };
     let current = true;
@@ -130,7 +138,8 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
     const { claim, source } = villagePlacementReceiptRoute(road);
     const roadReceipt = { claim, request: { source, evidence: road }, outcome: road };
     const citizenId = 'citizen:desert-city:-88:-3:-1:large-014-west-bedroom';
-    let citizen = { id: citizenId, intent: 'walk-to-tavern-counter',
+    let citizen = { id: citizenId, registrationRevision: 1, placementRevision: placementReceipt.revision,
+      intent: 'walk-to-tavern-counter',
       actor: { position: outbound.position, state: 'active', grounded: outbound.grounded } };
     const ports = { placementReceipt, roadReceipt, isCurrent: () => current, getWorld: () => world,
       readPlayer: () => player, readCitizen: id => id === citizenId ? citizen : null };
@@ -141,21 +150,25 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
     const staffedVisit = staffed.read();
     assert.deepEqual(staffedVisit?.point, publicCell);
     assert.equal(staffedVisit.citizenId, citizenId);
+    assert.deepEqual(staffed.readLandmark(), work.landmark);
     const arrived = citizen;
     for (const unsuitable of [
       { ...arrived, id: 'foreign' },
+      { ...arrived, placementRevision: placementReceipt.revision + 1 },
       { ...arrived, actor: { ...arrived.actor, position: route[0] } },
       { ...arrived, actor: { ...arrived.actor, grounded: false } },
       { ...arrived, actor: { ...arrived.actor, state: 'dormant' } },
     ]) {
       citizen = unsuitable;
       assert.equal(staffed.read(), null);
+      assert.equal(staffed.readLandmark(), null);
     }
     citizen = arrived;
     current = false;
     assert.equal(staffed.read(), null);
     serviceCounter = { publicPosition: publicCell, workerPosition: counter, originalCounterFixture: counterFixture,
-      originalCounterAsset: 'pack4:035', stableFloor: BLOCK.STONE, authoredPublicRoute: publicRoute,
+      originalCounterAsset: ledger.asset, originalCounterVariant: ledger.variant,
+      stableFloor: BLOCK.STONE, authoredPublicRoute: publicRoute,
       blockedOutsideOriginalPosition: true, revokedLeaseRefused: true, staffedVisit,
       foreignRoadRefused: true, travelingOrUnavailableCitizenRefused: true };
     if (checkLiveService) {
@@ -220,7 +233,7 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
 if (runtimeSource) {
   assert.ok(result.outbound.ok && result.returning.ok && result.outbound.grounded && result.returning.grounded);
   const details = { houseId, room: bed.room, tavernId, placementSha256, pavedStageSha256,
-    counter: result.counter, publicCounter: { point: publicCell, fixture: counterFixture, asset: 'pack4:035' },
+    counter: result.counter, publicCounter,
     stepHeight: actor.movement.stepHeight };
   const fields = Object.entries(details).map(([key, value]) => '  ' + key + ': ' + JSON.stringify(value) + ',');
   const rows = [];

@@ -37,6 +37,7 @@ export function readSaffroncupWorkday(receipt) {
     workplace: 'saffroncup:' + [rx, rz].join(':'),
     landmark: Object.freeze({ id: 'saffroncup-shade-tavern-' + region.join('-'), label: title, point: at([13, 1, 2]), floor: BLOCK.STONE }),
     course: Object.freeze(supperHallToTaproom.map(at)),
+    ledgerWorker: at([13.5, 1, 15.5]),
     sourceVersion: tavern.sourceVersion,
     placement: Object.freeze({ scope, digest }),
     reference,

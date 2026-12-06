@@ -1,5 +1,5 @@
 {
-  "version": "20261205-v346",
+  "version": "20261205-v347",
   "assets": {
     "./src/veilreach/generation.mjs": "b41e76c019cfa38fc07115a9b3858fa28f2c3ac30d2e104309c0552c91f6c198",
     "./src/veilreach/source.mjs": "21661792a1b511ca14222354568368137af5925a02a1c39cdbe1db00a1e60d45",
@@ -289,7 +289,7 @@
     "./src/age-of-integration/unified-pending-guard.mjs": "fdf72043a0a4f27d9c26ca65d0dc9caa430dd9a9e4addff567ccda2b26685b7f",
     "./src/age-of-integration/private-starter-combat.mjs": "852ea191bb39bae5209e3e5c51ff0623e20cfd86d1b165fcc20861fc37af0e98",
     "./src/civilization/game-host-fixture.mjs": "a7a8d63a6a8fb9877e81da36e9c2c8535f2f3a36f738b7978dcf8e528042fbb3",
-    "./src/civilization/desert-city-resident.mjs": "98ed387d957f5a3a2cc1a129fb9b6845b9f28779a00d7fc9b3e2f8d53e78fd18",
+    "./src/civilization/desert-city-resident.mjs": "40d20b2ea98a87419f19688954b6622ac0b0cf35e47b2d7103cedcbc4b9dd347",
     "./src/civilization/desert-city-homes.mjs": "586fcccafb42ecdf196d20301c15008cd75981883b074d014f016817e298414d",
     "./src/civilization/service-placement.mjs": "a66ddac7129ead86e747d10860bb52efafa9d037f7912875eafaf59fec30843e",
     "./src/civilization/willowsetting-citizen.mjs": "adbbd9bea64a56429d290cb2b995cbd968d920f64ed3f542d7332428359ccf82",
@@ -312,8 +312,8 @@
     "./src/civilization/athenaeum-librarian.mjs": "e4d726545adbc326cab776b508e2b226667d569136b46cc8ff64675b7b337d81",
     "./src/civilization/snow-library-librarian.mjs": "5c5fc9167f605675326d3e933460046f2162325aad305bacfc52fe47644b017a",
     "./src/civilization/meltglass-innkeeper.mjs": "e27118238b532cad884c771af762a59b2c2b6c688ca899f16eba6c0db5d83802",
-    "./src/civilization/saffroncup-publican.mjs": "888f3642b6d51f499229cba69fa5130a7d2682f328825cfe484f486a9f1229b3",
-    "./src/civilization/saffroncup-city-commute.mjs": "c8fdf3e3200f3f1817f7cad1f3057c2ab72261733e0f3a80e8a90aab4836005f",
+    "./src/civilization/saffroncup-publican.mjs": "5ca033dab4ace91f8fc54043514a4301390a0aef6d4bede051c455c317486b32",
+    "./src/civilization/saffroncup-city-commute.mjs": "7aef8c199cf8b437850ffd9c39d0df3c645b28a41ef722ebbcdbe33ac74323bc",
     "./src/civilization/avalanche-hospital.mjs": "686be56fa20c4c61103e40f9f19defce669e48bbdd70bca0322986cb3221580f",
     "./src/civilization/avalanche-hospital-health.mjs": "ee2b83f6efb8ed5a48b226dda3a9a90149705d4dbcae9ab4591fb70a2d19c67e",
     "./src/civilization/hearth-materializer.mjs": "140a8bec802458f50a7d389feb6b06deb67da58cd3dac93857f9853f05bf7643",
@@ -511,9 +511,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "ceb253d6fae721971c18e2c37272ad08c02e3066c8e3eebf3ef04900630b922d",
+    "./": "5afc6ec49ccd8fbf0a6b0f0fe94689cfb07b10bd535ef7d24d94ecde883e9670",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "ceb253d6fae721971c18e2c37272ad08c02e3066c8e3eebf3ef04900630b922d",
+    "./index.html": "5afc6ec49ccd8fbf0a6b0f0fe94689cfb07b10bd535ef7d24d94ecde883e9670",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -659,9 +659,9 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "1d7ef4bde2effea8dcc17c06fce767b23e4819b1d665e3d5b5489d51ad5f5049",
+    "./src/app-update.mjs": "ae8f6fc2130bb57b604c03b89fd7cd29adeb754c97978e6a7ecacd520826d2ed",
     "./src/gameplay-recorder.mjs": "1c8e3dbc676a18f2f6d9c15f12016592b86f955839cdd6c88ebce9e7d6788656",
-    "./src/main.mjs": "1cac3c54aee38e369135aaf8d0c71d499e0f7876a5315686267f395a00ef9bfd",
+    "./src/main.mjs": "b25efa0adfa4242b10faa14d7238c4203423f41ff090d9a733544d4eeca6fd1c",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
     "./src/manual-biomes/desert-bilateral-rgb.mjs": "7819c6a5ada37da04267dd774e994649c874d891268fd80b71ecd4c7515b6b5e",
     "./src/manual-biomes/desert-seam-vertex-tint.mjs": "4eff1be29be0a18f87050f496d50fb07892b52bf4d69133160ba2a62e9e7ab0f",
@@ -749,7 +749,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "f5757e925a22c36b3f3cd4f2791d371c4f7c2b2c571f7211fbbb78aa0789ccca",
-    "./sw-m5.js": "27c65ea8629a5f200f90c84c86500bae8ad5b6373162aba546a66c0e6d4d76a6",
+    "./sw-m5.js": "9728bafa6183f8df6b39656617632ff6bef588af62ee81b5fcecb2a623b66564",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -780,6 +780,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "be4eb7776f10a2f9a5e9d98e915037558f59f983d39a8f39d6e1832b3f5eebbc"
+    "./sw-nonblock-stage.js": "7e6689671d927bc4c137044769ef766b316aeff74f58b26e5e292d3b8b451e87"
   }
 }

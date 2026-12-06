@@ -1580,7 +1580,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let institutionPresent=null,updateCinnabarQuest=null;
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||!developmentHost?.readInstitutionVisit)return;
-    const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer);
+    const visit=developmentHost.readInstitutionVisit(()=>world,shrinePlayer)??desertCityPublicanCounter?.readLandmark()??null;
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
@@ -5795,6 +5795,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       block(x,y,z){return manual14.layer.get([x,y,z])?.numericId??pack3.getAt(x,y,z)?.id??world.get(x,y,z);},
       manual14Block(x,y,z){return manual14.layer.get([x,y,z])??null;},
+      pack5Block(x,y,z){return pack5Builder?.layer.cell([x,y,z])??null;},
       // Localhost-only building-roadmap acceptance: the actual internal
       // production builder contract, not a separate mock voxel world.
       placeBuilderAsset(row){return fivePackBuilder.place(row);},
