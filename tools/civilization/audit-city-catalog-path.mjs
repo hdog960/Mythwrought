@@ -4,6 +4,7 @@ import { open, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
+import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-settlement-region.mjs';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -178,7 +179,7 @@ let leaseProof;
 if (leasePorts) {
   const [{ createPlacementContract }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = leasePorts;
   const expectedTradePositions = new Map();
-  let traceTradeNavigation, stageSha256;
+  let traceTradeNavigation, stageSha256, roadStage;
   for (const id of tradeIds) {
     const trade = await openTownService({ builder, inherited, createPlacementContract }, id,
       candidates.get(id).sourceVersion, 'city');
@@ -189,7 +190,14 @@ if (leasePorts) {
     buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
       ? buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
     hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
-    capture: record => { stageSha256 = hash(record); },
+    capture: record => {
+      stageSha256 = hash(record);
+      roadStage = prepareCombinedSettlementRoad({ scope: native.scope, record, survey });
+      assert.ok(roadStage.ok, JSON.stringify(roadStage));
+      assert.equal(hash(roadStage.record), native.native.paved.stageSha256);
+    },
+    retainNaturalApproaches: true,
+    captureRoad: record => assert.equal(record, roadStage.record),
     nativeWriter: { withdrawEligibility() {
       withdrawn = true;
       return () => { withdrawn = false; };
@@ -199,6 +207,7 @@ if (leasePorts) {
   assert.equal(nativeReplay.leasedWrite.plots, native.selection.length);
   assert.equal(reads, native.selection.length + 1);
   leaseProof = { stageSha256, ...nativeReplay.leasedWrite, verifiedLinks: nativeReplay.linkLengths.length,
+    pavedStageSha256: nativeReplay.paved.stageSha256, pavedCells: nativeReplay.paved.pavingCells,
     geometryReadsIncludingProbe: reads };
 }
 assert.deepEqual(world.save(), before);

@@ -1,7 +1,44 @@
+import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { draftVillagePlacementStorage } from './placement-save-repair.mjs';
+import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
+import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort } from './service-placement.mjs';
-import { prepareSettlementMaterializer } from './settlement-materializer.mjs';
+import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
+import { hearthPlotReservation } from './village-plot.mjs';
+
+const roadBySettlement = {
+  village: prepareVillageRoadPlacement,
+  town: prepareTownRoadPlacement,
+  city: prepareCityRoadPlacement,
+};
+
+export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, isReserved = () => false }) {
+  const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
+  const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
+  const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
+  const prepare = roadBySettlement[survey.site.classification];
+  const plan = prepare({ getWorld: () => world, storage, site: survey.site,
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches });
+  return { plan, reserved };
+}
+
+/** Verify paving on the proposed construction before persisting either stage. */
+export function prepareCombinedSettlementRoad({ scope, record, survey, isReserved }) {
+  if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
+  const { stage } = openVillagePlacementStage(record, scope);
+  if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
+      !matchesVillagePlacementPlans(record, scope, survey.plots.map(({ candidate }) => candidate.plan)))
+    return { ok: false, state: 'unmatched-stage' };
+  const storage = draftVillagePlacementStorage(scope.seed, stage.staged);
+  const { world, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+  if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
+    return { ok: false, state: 'unsaved-source' };
+  mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
+  const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true, isReserved });
+  return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
+}
 
 // Run before admitting a normal gameplay lease for this slot.
 export async function prepareCombinedSettlementRegion({
@@ -26,7 +63,9 @@ export async function prepareCombinedSettlementRegion({
   const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
   const draft = materializer.stage(mountainV8Storage(storage));
   if (!draft.ok) return draft;
+  const road = prepareCombinedSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved });
+  if (!road.ok) return road;
   const place = () => placeCombinedVillageCohort({ ...draft, cohort, storage, indexedDB, locks,
     writeNative: materializer.writeNative, verifyWriteAuthority: isCurrent });
-  return Object.freeze({ ...draft, state: 'ready', survey, place });
+  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place });
 }

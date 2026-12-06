@@ -12,6 +12,7 @@ import { pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { housePositions, placeHouse, placeHouses } from '../../src/civilization/hearth-materializer.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
+import { prepareSurveyedRoadPlacement } from '../../src/civilization/combined-settlement-region.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
@@ -579,18 +580,8 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
 
 async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches, isReserved }) {
   const { raw, storage } = village;
-  const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
-  const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
-  const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
-  const options = { getWorld: () => loaded, storage, site: survey.site,
-    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches };
-  const { classification } = survey.site;
-  const [preparePlacement, prepareRoad] = {
-    village: [prepareVillageRoadPlacement, prepareVillageRoad],
-    town: [prepareTownRoadPlacement, prepareTownRoad],
-    city: [prepareCityRoadPlacement, prepareCityRoad],
-  }[classification];
-  const plan = preparePlacement(options);
+  const { plan, reserved } = prepareSurveyedRoadPlacement({ survey, world: loaded, storage, retainNaturalApproaches, isReserved });
+  const prepareRoad = { village: prepareVillageRoad, town: prepareTownRoad, city: prepareCityRoad }[survey.site.classification];
   if (!plan.ok) {
     return { state: plan.state, individualRoutes: survey.links.map(route =>
       Boolean(prepareRoad(loaded, { site: survey.site, route, reserved }))) };
