@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "746e81cf6a0ca81935f9d623022b96d70201a479",
+  "head": "c64ee3f3c29956d73ec61ee234bf2e2653c07662",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,22 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV15 stock combined save ownership baseline",
+  "phase": "CIV15 stock combined terrain lease and installed upgrade",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Chrome ran the stock New World button from an edited legacy world, opened the current v41 combined profile in the normal separate namespace, and verified the original primary and journal byte for byte. A second tab obtained the existing settlement owner's same-slot lock while stock gameplay ran. Both focused audit commands and the exact staged city are in the manual handoff.",
-  "blocker": "The normal stock game and the combined settlement writer do not yet share a held terrain lease. The v45 signed city is separate from the stock v41 generator.",
-  "remaining": "Add stock coordination before enabling the signed writer. Cover initial load, same-namespace world transfer and snapshot restoration, with the original legacy save still exact. Approved source admissions, shared production terms and physical iPhone acceptance are open.",
-  "next": "Connect ordinary stock startup and same-slot writes to the placement Web Lock, starting in startLatestProductionWorld. Verify stock New World and cold reopen, then prove a second placement tab is refused while the stock slot is active and can resume on release. Preserve the exact original legacy bytes and current published Home Screen.",
+  "done": "Candidate v353 acquires the shared combined terrain lock before stock startup and holds it through Save and transfer. Stock Chromium refused a competing settlement writer and a busy destination, then transferred under the new lease, released the old slot and kept the legacy save exact. Cold stock startup refused an exclusive owner. Linux WPE WebKit upgraded the installed app, verified 778 candidate assets, retained 371 prior entries and reopened the exact edited legacy save offline.",
+  "blocker": "Stock safely refuses a pending witness until a canonical settlement receipt can be resolved. Production source admissions and device approval are pending.",
+  "remaining": "Connect receipt-authorized stock cold settlement recovery, then qualify the signed combined city through that host. Stock v41 and signed v45 remain separate. Catalog approval, ordinary settlement activation, physical iPhone and Alpha release are open.",
+  "next": "Reuse the strict placement receipt owner and withReconciledVillageWorld for a scoped combined-host recovery audit. Check an exact placement and paving receipt plus absent or foreign receipt refusal. Tie physical promotion to verified source bytes and keep the unrelated legacy save exact. Keep normal generator and catalog admission rules in place.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Stock Chromium New World and two-tab same-slot lock baseline",
-    "git diff --check"
+    "Stock Chromium New World, Save, two-tab owner refusal, busy GO and ownership transfer",
+    "Linux WPE installed upgrade and cold origin-offline historical save passed",
+    "19 focused native checks and 780 pinned staging assets"
   ],
   "files": [
-    "tools/civilization/audit-stock-city-save-owner.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-05/v352-stock-city-save-owner.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "src/main.mjs",
+    "src/civilization/placement-owner.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-05/v353-stock-city-save-lease.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v353-installed-webkit.json"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md#continue-ordinary-city-persistence",
