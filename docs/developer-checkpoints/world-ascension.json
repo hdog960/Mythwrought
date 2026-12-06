@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a2a9ce98c7577b1bc75086e441864d0b93972499",
+  "head": "5e1eba37b2735ae1d39780d9d994c87866adfa84",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV stock 32-household population and first source-bound tavern job",
+  "phase": "CIV original city resident workday and grounded service",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Stock v341 verified all 32 household registrations and the Cinnabar worker. A distant household activated while the nearby pair went dormant, under the eight-active budget. City and workday bytes recovered exactly. The native engine completed the 197-waypoint Saltlinden-to-Saffroncup commute and return. Candidate v342 binds that exact job to the original resident through the typed road and placement owners.",
-  "blocker": "The original population and native commute are verified. The focused stock v342 employment proof is in flight.",
-  "remaining": "Verify v342 stock publican movement, Save and cold workday recovery. Broader role assignment, ordinary settlement rollout, production approvals and physical iPhone remain open.",
-  "next": "Check the --desert-city-commute browser report using the exact archived city and native evidence. Verify the same persistent Saltlinden identity, source road receipt, stock workday bytes and city digest. Then extend the verified workday through the existing economy lane.",
+  "done": "Stock v342 saved the grounded Saltlinden citizen walking to the original Saffroncup counter. The same citizen, registration and placement revisions, intent, exact stored workday bytes, and whole 23-building city reopened cold. The native audit proves all 197 commute waypoints both ways and the separate 27-position public approach to the original Pack 4 counter.",
+  "blocker": "Production catalog approval, ordinary production integration, physical iPhone qualification and creator acceptance are pending. The signed city fixture covers development.",
+  "remaining": "Connect the verified public counter to the live assigned resident and the original Adventure commerce owner. Continue approved catalog admission, ordinary-world integration and physical iPhone qualification.",
+  "next": "Gate Saffroncup counter availability on the current signed city's exact receipt, grounded public stance, original Pack 4 fixture, and the assigned resident actually serving at the authored counter. Reuse the existing grounded-service observer and creature state before connecting canonical commerce.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Stock 32 household identities and market worker, exact two prior saves and distant active cap",
-    "Native 197-waypoint home-to-counter and return reached grounded endpoints",
-    "Runtime route generation matched the native archive and refused foreign road evidence",
-    "17 targeted workday/cache checks passed with 780 pinned cache assets"
+    "Focused Chromium --desert-city-commute passed stock Save, exact cold workday bytes and city",
+    "Native audit-city-commute.mjs --service-counter passed original fixture, public stance and lease refusal"
   ],
   "files": [
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v341-desert-city-population-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v341-negative88-saffroncup-commute.json",
     "src/civilization/desert-city-resident.mjs",
-    "src/civilization/saffroncup-city-commute.mjs",
-    "src/civilization/workplace-citizen.mjs"
+    "tools/civilization/audit-city-commute.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-05/v342-saffroncup-publican-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v342-negative88-saffroncup-service-counter.json"
   ],
   "recovery": [
-    "Personal alpha-20261204-personal-worldscar-03",
-    "Manual handoff has exact staged city, citizen population proof, original commute, and scoped v342 command",
-    "Current v342 browser result /tmp/mythwrought-v342-saffroncup-publican.browser.json. Release 20261205-city-workplace-rc1."
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/CROSS_CODEX_CONTINUITY.md"
   ]
 }
