@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e66f6609a128f06feea116059b0aff879257dab4",
+  "head": "8375d6b6a98a3e8dce5a58efe74b1923ab2a186e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,22 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV15 exact receipt before combined terrain promotion",
+  "phase": "CIV15 stock city startup reads the canonical per-site receipt",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Candidate v354 adds receipt-first recovery to the existing slot owner. Chromium used the actual combined storage and IndexedDB adapters and the full archived signed v45 seed -88 city. An absent receipt and a genuine foreign receipt left the old primary, newer journal and witness exact. Original paving revision 2 then authorized exact native terrain promotion, durable receipt replay and witness removal. The independent legacy save survived unchanged.",
-  "blocker": "Stock startup still defers a pending witness until it can resolve the exact canonical receipt. No production settlement source has been admitted.",
-  "remaining": "Bind the stock boot owner to the canonical combined placement receipt scope and test recovery through the real entry point. Complete natural source acceptance, citizen and economy production, and actual iPhone and release gates.",
-  "next": "Connect stock combined boot to the receipt-first path using a dedicated exact site receipt scope through the existing UNI owner. Check the signed v45 archive on a disposable origin and refuse a missing receipt without changing its pending save. Keep the public generator choice and production source admissions in place.",
+  "done": "Candidate v355 uses the strict per-site UNI owner in the real combined save namespace. Chromium used the normal app entry point and refused an uncommitted paving witness without promoting the journal. After the original writer committed road receipt 2, a cold stock page recovered the exact seed -88 city save, cleared the witness, and preserved the independent legacy slot. The same paving request recovered the original receipt. The normal v41 New World policy remains in place.",
+  "blocker": "Stock can open a verified combined city save. The production catalog still needs qualified admissions, and the integrated city systems must remain bound to original sources and receipt identities.",
+  "remaining": "Connect ordinary read-only institution discovery to authenticated existing settlement receipts, then continue ordinary terrain-led admission and citizen and commerce integration. Catalog qualification, physical iPhone and Alpha release are open.",
+  "next": "Read an authenticated placement from the canonical combined site scope and connect an original institution visit to stock map discovery. Start with the original Qasr Sun-Arcade Baths and existing grounded player observation. Use the archived v45 city in the normal candidate app. Refuse changed source or missing receipt and preserve the stock v41 admission rules.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused Chromium combined namespace, foreign and missing receipt refusal, exact paving journal promotion and replay",
-    "Three inherited Pack 3 placement-owner checks passed; 780 staged assets pinned"
+    "Stock Chromium exact scoped receipt startup, missing receipt preservation, cold native save and durable road replay",
+    "16 focused update tests and 780 pinned staging assets"
   ],
   "files": [
-    "src/civilization/placement-owner.mjs",
+    "src/main.mjs",
+    "src/civilization/service-placement.mjs",
     "tools/civilization/audit-ordinary-city-recovery.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-05/v354-combined-city-receipt-recovery.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v355-stock-city-receipt-recovery.json"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md#continue-ordinary-city-persistence",
