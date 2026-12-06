@@ -305,6 +305,9 @@ const placementIdentities = Boolean(frostpine) || process.argv.includes('--place
 const surveyedTouch = process.argv.includes('--surveyed-touch');
 assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
   'The touch movement fixture requires a typed surveyed city.');
+const desertCityResident = process.argv.includes('--desert-city-resident');
+assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
+  surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
 assert.ok(!saffroncupPublican || surveyedNaturalDesertCity && placementIdentities,
   'The Saffroncup publican requires a typed desert city placement.');
@@ -3642,6 +3645,34 @@ try {
       ...(stockSave ? { stockSave } : {}),
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
+  } else if (desertCityResident) {
+    await first.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const visit = page => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-1914, 11, -426);
+      game.aimAtStagedPoint(-1913.6, 12, -413.5);
+    });
+    await visit(active);
+    const probe = 'desertCityResident';
+    const intent = 'pause-at-home-door';
+    const observed = await active.waitForFunction(({ probe, intent }) => {
+      const status = window.__mythwroughtTest[probe]?.();
+      return status?.actor?.grounded && status.intent === intent ? status : null;
+    }, { probe, intent }, { timeout: 100000 }).then(handle => handle.jsonValue());
+    assert.equal(observed.registrationRevision, 1);
+    assert.equal(observed.placementRevision, primaryReceipt.revision);
+    assert.ok(observed.actor.position.every((value, axis) => Math.abs(value - [-1913.6, 11, -413.5][axis]) < .13));
+    const { saved, restored, reopened } = await reopenCitizenShift(active, probe, intent, visit);
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    const digest = await setup.evaluate(() => window.fixture.sourceDigest());
+    assert.equal(Buffer.from(digest).toString('hex'), surveyedEvidence.pavedSaveSha256);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), surveyedEvidence.selection);
+    await reopened.close();
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, resident: { observed, saved, restored },
+      exactStockCity: true, exactSavedResident: true }, null, 2));
   } else if (surveyedNaturalCity) {
     const stockCityWalkTimeout = surveyedSnowInstitutions || surveyedEvidencePath ? 45000 : 20000;
     if (surveyedSnowInstitutions) assert.equal(recordedPlacements.length, 2);

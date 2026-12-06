@@ -249,6 +249,14 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
       const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
+      let connectDesertCityResident = null;
+      if (slot === -88 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && primaryPlacement && saves.isCurrent()) {
+        const { openDesertCityResident, readDesertCityHome } = await import('./desert-city-resident.mjs');
+        if (readDesertCityHome(primaryPlacement)) {
+          connectDesertCityResident = world => openDesertCityResident({ indexedDB: databaseFactory,
+            storage: worldStorage, scope, placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }, world).catch(() => null);
+        }
+      }
       if (saves.isCurrent()) {
         const cityInstitutions = readTemperateCityInstitutions(primaryPlacement);
         observedInstitutions.push(...cityInstitutions);
@@ -485,7 +493,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
         connectStarter, connectRedwash, connectRedwashCommerce, citizens: Object.freeze(citizens), connectProductionFunding, connectFishing,
         connectWillowchoir, connectWillowchoirCourt, connectTempleDiscovery, connectWillowchoirQuest, connectCinnabarQuest,
-        readInstitutionVisit, connectAvalancheHospital,
+        readInstitutionVisit, connectAvalancheHospital, connectDesertCityResident,
         readDoorMate });
     });
   }
@@ -512,6 +520,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       connectWillowchoirQuest: canonical.connectWillowchoirQuest,
       connectCinnabarQuest: canonical.connectCinnabarQuest,
       connectAvalancheHospital: canonical.connectAvalancheHospital,
+      connectDesertCityResident: canonical.connectDesertCityResident,
       connectWillowchoirCourt: canonical.connectWillowchoirCourt,
       readInstitutionVisit: canonical.readInstitutionVisit,
       readDoorMate: canonical.readDoorMate,

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261205-verified-save-rc2';
-const ASSET_RELEASE='20261205-verified-save-rc2';
+const CACHE_NAME=CACHE_PREFIX+'20261205-desert-resident-rc1';
+const ASSET_RELEASE='20261205-desert-resident-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -294,6 +294,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/unified-pending-guard.mjs",
   "./src/age-of-integration/private-starter-combat.mjs",
   "./src/civilization/game-host-fixture.mjs",
+  "./src/civilization/desert-city-resident.mjs",
   "./src/civilization/service-placement.mjs",
   "./src/civilization/willowsetting-citizen.mjs",
   "./src/civilization/cinnabar-citizen.mjs",
