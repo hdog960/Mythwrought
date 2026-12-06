@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "32f7f145af0f9b47f31482a0136d7f98e1cbfa2d",
+  "head": "b651046d689469d0a2246f07b62ab322736ecde6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV11 exact trade inventory receipt recovery",
+  "phase": "CIV11 stock staffed counter and exact commerce replay",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "v346 reconstructs the existing merchant's full inventory from verified UNI action receipts on cold open. Chromium reopened exact purchase and sale bytes under the original fixture terms, including a cold read with the counter unstaffed. It refused a new quote while unstaffed. The handoff also adds the exact staffed stock recipe and identifies the canonical CIV state and receipt verifier to extend.",
-  "blocker": "The existing commerce wallet is private fixture state. Production terms and funding must come from the actual shared owner. The stock staffed check is running after the harness was corrected to hash the exact paving record.",
-  "remaining": "Finish the stock staffed-counter check using the native serving snapshot, then connect authoritative funds and terms to the canonical world aggregate and receipt history. Ordinary activation, source approval and physical iPhone acceptance remain open.",
-  "next": "Collect the focused --desert-city-staffed-counter result and archive it. If the browser refuses or times out, print the actual player, citizen and mounted fixture state and correct the focused harness or owner. Continue canonical commerce from the existing inventory receipt replay without sharing fixture monetary state.",
+  "done": "Stock Chromium v346 restored the archived native Saffroncup serving snapshot, opened the original grounded public counter under the exact tavern and citizen identities, and closed access on real publican departure. The existing merchant state also replays its exact inventory receipts on cold open under its fixture terms. The manual handoff links the exact native and stock recipes.",
+  "blocker": "The existing monetary terms remain private fixture state. Production source approval and the physical device and release gates are open.",
+  "remaining": "Connect the staffed visit to player-visible discovery and shared world services. Add authoritative funding and commerce terms with exact canonical aggregate and receipt validation. Ordinary generation, source admission, production release and physical iPhone acceptance remain open.",
+  "next": "Use the existing exploration institution owner to let a grounded staffed Saffroncup counter visit discover the original tavern marker, with the same ID and entrance anchor used by an arrival at the door. Then continue the shared CIV aggregate and Adventure receipt work without provisioning another wallet.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "18 focused inventory replay and cache checks passed; 780 pinned assets",
-    "Isolated Chromium verified exact cold inventory after buy and sell, and refused an unstaffed quote",
-    "Focused staffed Saffroncup stock check in progress"
+    "Stock Chromium --desert-city-staffed-counter verified exact serving restore, original version access, and refusal after departure",
+    "18 earlier focused inventory replay and cache checks passed"
   ],
   "files": [
-    "src/age-of-integration/private-inventory-ports.mjs",
-    "src/age-of-integration/private-merchant-transactions.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-05/v346-merchant-replay-browser.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/evidence/2026-12-05/v346-saffroncup-staffed-stock.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "src/civilization/desert-city-resident.mjs",
+    "src/exploration-map.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
