@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e2d504a7d0e217e2505995ce2e0373064dcced60",
+  "head": "5a8f13c28a12c717d9b02c447f875e10cf39d4a5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV11 reconstruct trade and craft in the same civilization inventory",
+  "phase": "CIV11 atomic shared-world buy and sell",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The shared civilization reader rebuilds a scoped merchant ledger from the original reservation, settlement and clear receipts alongside the same canonical craft and creature inventory. A Chromium fixture reopened a trade for two Dry Twigs and the original Splitwood Slat craft from those items. The account restored the exact purses and stock, and its next quote used the reconstructed stock revision.",
-  "blocker": "Approved production catalog and commerce references, the installed physical iPhone proof and creator publication remain open.",
-  "remaining": "Connect normal shared settlement to the existing strict UNI atomic writer and exact stock service authority. Obtain reviewed production source and commerce terms and complete wider Alpha and physical Home Screen qualification.",
-  "next": "Settle one shared buy and sell under one canonical strict write, preserving the original Adventure reserve, action and clear receipts. The exact same scope should cold reopen without a second inventory or staged money changes.",
+  "done": "The canonical settlement owner now settles a live quote through the original Adventure reservation, trade and clear in one strict UNI write. A scoped Chromium fixture bought two Dry Twigs and sold one in the same inventory. Withdrawing access during settlement left no reservation or monetary effect. An old quote was refused and cold replay preserved all balances and stock.",
+  "blocker": "Approved production catalog and commerce terms, physical iPhone qualification and creator publication remain open.",
+  "remaining": "Connect an approved normal native service and existing commerce interface to the shared quote and settlement. Complete original production source approvals, wider Alpha qualification and the installed physical iPhone and creator release gates.",
+  "next": "Expose the shared quote and atomic settlement through the original commerce interface at a verified grounded native counter. Reuse the ordinary world lease, canonical offer and existing UI. Keep fixture terms in the isolated rehearsal.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused Chromium shared-ledger fixture replayed trade and handcraft together in the original world store and preserved the same inventory and funds. Eighteen focused commerce and offline-cache tests passed."
+    "Chromium strict IndexedDB settled a shared buy and sell, refused a withdrawn counter and old quote, and cold-reopened the exact single inventory, purses and stock.",
+    "Eighteen targeted commerce and offline-cache tests passed. The candidate manifest verified 780 exact pinned assets."
   ],
   "files": [
-    "src/age-of-integration/private-inventory-ports.mjs",
-    "src/age-of-integration/private-merchant-transactions.mjs",
+    "src/age-of-integration/gameplay-transactions.mjs",
     "src/age-of-integration/private-roster-adoption.mjs",
     "tests/civ-merchant-recovery-browser.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-05/v375-atomic-shared-merchant.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v374-shared-merchant-ledger.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v373-shared-merchant-quote.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v369-stock-reviewed-region-rehearsal.json"
   ]
 }
