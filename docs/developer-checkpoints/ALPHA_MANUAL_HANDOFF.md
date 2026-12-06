@@ -180,10 +180,10 @@ The existing merchant owner now rebuilds its finite treasury, both purses, stock
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs
 ```
 
-The existing civilization owner can now retain a merchant offer bound to the exact placement receipt and a current native counter. The shared offer can now quote through the original price policy while the exact native counter is current. The stock merchant still needs approved terms and shared settlement. Use the archived seed 42 stage for the focused shared-owner rehearsal. [Shared offer and quote evidence](evidence/2026-12-05/v373-shared-merchant-quote.json)
+The existing civilization owner can now retain a merchant offer bound to the exact placement receipt and a current native counter. The shared offer can now quote through the original price policy while the exact native counter is current. The shared writer now settles the original reservation, buy or sell, and clear in one strict UNI transaction. The stock interface and production terms remain open. Use the archived seed 42 stage for the focused shared-owner rehearsal. [Shared offer and quote evidence](evidence/2026-12-05/v373-shared-merchant-quote.json)
 
 ```sh
-CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/seed42.stage.json"
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/seed42.stage.json" --shared-settlement
 ```
 
 For a small manual patch, start with one verified offer under the shared world scope. Run `node --test tests/civ-commerce-inventory.test.mjs` and add one focused cold replay with an existing inventory record, a repeated trade attempt and a withdrawn service. Preserve the starting world bytes and cite the exact base SHA.

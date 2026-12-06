@@ -12,6 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const source = resolve(import.meta.dirname, '..', 'src');
 const fixture = process.argv[2];
 const sharedLedger = process.argv[3] === '--shared-ledger';
+const sharedSettlement = process.argv[3] === '--shared-settlement';
 let sharedOffer;
 if (fixture) {
   const { placement } = JSON.parse(await readFile(fixture, 'utf8'));
@@ -46,7 +47,7 @@ try {
     const page = await context.newPage();
     await page.goto(url);
     try {
-      return await page.evaluate(async ({ phase, sharedOffer, sharedLedger }) => {
+      return await page.evaluate(async ({ phase, sharedOffer, sharedLedger, sharedSettlement }) => {
         const require = (condition, message) => { if (!condition) throw Error(message); };
         const { openPrivateMerchantTransactions } = await import('/age-of-integration/private-merchant-transactions.mjs');
         const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/age-of-integration/gameplay-transactions.mjs');
@@ -58,7 +59,7 @@ try {
           productionFunding: { treasury: 100, units: 50, revision: 'craft:1', recipeId: 'craft:slat', fundRef: 'market:treasury' } };
         if (sharedOffer) {
           const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
-          const { adoptSharedMerchantOffer, quoteSharedMerchantOffer, readPrivateCreatureRoster, validPrivateCivilizationState } =
+          const { adoptSharedMerchantOffer, quoteSharedMerchantOffer, readPrivateCreatureRoster, settleSharedMerchantOffer, validPrivateCivilizationState } =
             await import('/age-of-integration/private-roster-adoption.mjs');
           const { scope, placementScope, original, reference, outcome } = sharedOffer;
           const actorId = 'civ-builder';
@@ -89,6 +90,24 @@ try {
             require(!stale.ok, 'A changing counter registered an offer');
             const adopted = await adoptSharedMerchantOffer({ ...shared, readCounter: () => counter(1) });
             require(adopted.ok && adopted.receipt.revision === 2, 'Verified terms were not written into the canonical world');
+            if (sharedSettlement) {
+              const host = { ...shared, readCounter: () => counter(7) };
+              const purchase = await quoteSharedMerchantOffer({ ...host, side: 'buy', quantity: 2 });
+              let observations = 0;
+              const interrupted = await settleSharedMerchantOffer({ ...host, quote: purchase,
+                readCounter: () => ++observations <= 4 ? counter(7) : null });
+              require(!interrupted.ok && observations > 4, 'A withdrawn service unexpectedly completed its atomic trade');
+              const pristine = await readPrivateCreatureRoster(shared);
+              require(pristine.ok && pristine.merchantOfferAggregateRevision === 2 &&
+                pristine.inventory === undefined && pristine.merchantAccount === undefined, 'Refused trade left a partial reservation');
+              const bought = await settleSharedMerchantOffer({ ...host, quote: purchase });
+              require(bought.ok && bought.receipt.revision === 4, 'Canonical purchase did not settle: ' + JSON.stringify(bought));
+              const repeated = await settleSharedMerchantOffer({ ...host, quote: purchase });
+              require(!repeated.ok && repeated.state === 'stale-merchant-quote', 'A repeated quote applied a second purchase');
+              const sale = await quoteSharedMerchantOffer({ ...host, side: 'sell', quantity: 1 });
+              const sold = await settleSharedMerchantOffer({ ...host, quote: sale });
+              require(sold.ok && sold.receipt.revision === 7, 'Canonical sale did not settle: ' + JSON.stringify(sold));
+            }
             if (sharedLedger) {
               const inventoryPorts = await import('/age-of-integration/private-inventory-ports.mjs');
               const { applyPrivateCommerceInventory, craftPrivateHandcraft, privateHandcraftOutcome, privateHandcraftRecipe, readPrivateInventory } = inventoryPorts;
@@ -146,12 +165,16 @@ try {
             saved.inventory.stock['artifice:material:splitwood-slat'] === 1 && saved.merchantAccount.wallet === 760 &&
             saved.merchantAccount.funds === 1240 && saved.merchantAccount.stock === 6,
           'The original trade and craft did not replay into one inventory');
+          else if (sharedSettlement) require(saved.merchantOfferAggregateRevision === 8 && saved.inventory.revision === 2 &&
+            saved.inventory.stock['artifice:material:dry-twig'] === 1 && saved.merchantAccount.wallet === 840 &&
+            saved.merchantAccount.funds === 1160 && saved.merchantAccount.stock === 7 && saved.merchantPending === null,
+          'Cold stock did not reopen the canonical purchase and sale');
           else require(saved.inventory === undefined, 'Recording the offer issued inventory');
           const counter = revision => ({ canonicalId: policy.merchantId, sourceVersion: policy.placementVersion, sourceRevision: revision });
           const buy = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'buy', quantity: 2 });
           const sell = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'sell', quantity: 1 });
           require(buy.ok && buy.totalUnits === 240 && sell.ok && sell.totalUnits === 80 &&
-            buy.aggregateRevision === (sharedLedger ? 6 : 2) && buy.revision === (sharedLedger ? 1 : 0) &&
+            buy.aggregateRevision === (sharedSettlement ? 8 : sharedLedger ? 6 : 2) && buy.revision === (sharedSettlement ? 2 : sharedLedger ? 1 : 0) &&
             buy.offerRevision === 2 && buy.sourceRevision === 7 &&
             buy.placementReference === reference && buy.scope.worldId === scope.worldId,
           'The canonical quote was not bound to its exact offer and counter');
@@ -160,7 +183,7 @@ try {
           const changed = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(++moved), side: 'buy', quantity: 2 });
           require(!absent.ok && !changed.ok, 'Missing or moving counter returned a quote');
           const afterQuote = await readPrivateCreatureRoster(shared);
-          require(afterQuote.merchantOfferAggregateRevision === (sharedLedger ? 6 : 2) &&
+          require(afterQuote.merchantOfferAggregateRevision === (sharedSettlement ? 8 : sharedLedger ? 6 : 2) &&
             JSON.stringify(afterQuote.inventory) === JSON.stringify(saved.inventory),
             'Quoting changed the canonical aggregate');
           const recovered = await adoptSharedMerchantOffer({ ...shared, readCounter: () => null });
@@ -261,7 +284,7 @@ try {
           require(equal(await state(), cold), 'The exact original merchant account did not reopen');
           return { state: cold, rejectedChanges, foreignReservationRefused: true, coldCancellationPreservedBalances: true };
         } finally { db.close(); }
-      }, { phase, sharedOffer, sharedLedger });
+      }, { phase, sharedOffer, sharedLedger, sharedSettlement });
     } finally { await page.close(); }
   }
 
@@ -272,7 +295,9 @@ try {
     console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
       exactOfferReceipt: true, offerRevision: cold.revision, canonicalQuoteVerified: true, unstaffedAndStaleQuotesRefused: true,
       unrelatedInventoryPreserved: true, fixtureTerms: true,
-      ...(sharedLedger ? { mixedTradeCraftHistoryReplayed: true, wallet: 760, merchantFunds: 1240, stock: 6 } : {}) }, null, 2));
+      ...(sharedLedger ? { mixedTradeCraftHistoryReplayed: true, wallet: 760, merchantFunds: 1240, stock: 6 } : {}),
+      ...(sharedSettlement ? { atomicSharedBuySell: true, withdrawnTradeLeftNoReservation: true, oldQuoteRefused: true,
+        coldInventoryItems: 1, wallet: 840, merchantFunds: 1160, stock: 7 } : {}) }, null, 2));
   } else {
     assert.deepEqual(cold.state, initial);
     console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,

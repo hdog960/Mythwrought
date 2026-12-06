@@ -121,7 +121,7 @@ export function gameplayTransition(raw,command,host){
   if(r.version===2&&(!policy(host)||JSON.stringify(r.consumers)!==JSON.stringify(host.receiptConsumers)))return unchanged(fail('consumer-policy-changed'));
   if(r.revision===(r.version===2?EXT_RECEIPTS:MAX_RECEIPTS))return unchanged(fail('receipt-capacity'));
   if(r.revision>=MAX_RECEIPTS&&r.acknowledgments.some(a=>a.through<MAX_RECEIPTS))return unchanged(fail('acknowledgment-required'));
-  const plan=host.plan(Object.freeze({...q}),r.state);
+  const plan=host.plan(Object.freeze({...q}),r.state,raw);
   if(!plan||!exact(plan,['claim','state','outcome'])||!id(plan.claim)||!bytes(plan.state)||!bytes(plan.outcome)||host.validateState(plan.state)!==true)
    return unchanged(fail('owner-denied'));
   if(r.receipts.some(e=>e.claim===plan.claim))return unchanged(fail('semantic-duplicate'));
@@ -134,6 +134,23 @@ export function gameplayTransition(raw,command,host){
   return {next,result:{ok:true,replayed:false,receipt}};
  }catch{return unchanged(fail('invalid-or-unavailable'));}
 }
+function gameplayCommitSequence(raw, requests, host) {
+ let next=raw,writes=0;
+ const receipts=[];
+ for (const request of requests) {
+  const step=gameplayTransition(next,{kind:'commit',request},host);
+  if(!step.result.ok)return {result:step.result};
+  receipts.push(step.result.receipt);
+  if(Object.hasOwn(step,'next')){
+   next=step.next;
+   writes++;
+  }
+ }
+ if(writes>0&&writes!==requests.length)return {result:fail('partly-replayed-sequence')};
+ const result={ok:true,replayed:writes===0,receipts};
+ return writes?{next,result}:{result};
+}
+
 export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment,commitGuard,lineage,existingOnly=false}={}){
  if(!indexedDB||typeof indexedDB.open!=='function'||!validScope(scope)||![readContext,canInitialize,validateState,plan].every(f=>typeof f==='function'))
   throw Error('Invalid trusted gameplay host');
@@ -212,7 +229,9 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
     if(lineage&&!marker){result=fail('lineage-unregistered');return;}
     const req=store.get(key);
     req.onsuccess=safe(()=>{
-     const step=gameplayTransition(req.result,command,host);result=step.result;
+     const step=command.kind==='commitSequence'?gameplayCommitSequence(req.result,command.requests,host):
+       gameplayTransition(req.result,command,host);
+     result=step.result;
      if(Object.hasOwn(step,'next')){
       if(!write)throw Error('Unexpected write');
       store.put(step.next,key);
@@ -229,6 +248,11 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
   snapshot:()=>transact({kind:'snapshot'},false),
   acknowledge(ack){return transact({kind:'acknowledge',ack:ack&&Object.freeze({...ack})},true);},
   commit(q){const copy=request(q);return copy?transact({kind:'commit',request:copy},true):Promise.resolve(fail('invalid-request'));},
+  commitSequence(requests){
+   if(!Array.isArray(requests)||requests.length<2||requests.length>3)return Promise.resolve(fail('invalid-sequence'));
+   const copies=Array.from(requests,request);
+   return copies.every(Boolean)?transact({kind:'commitSequence',requests:copies},true):Promise.resolve(fail('invalid-request'));
+  },
   recover(q){const copy=request(q);return copy?transact({kind:'recover',request:copy},false):Promise.resolve(fail('invalid-request'));},
   receiptPage(actorId,afterRevision=0,limit=32){return transact({kind:'receiptPage',actorId,afterRevision,limit},false);},
   close:()=>db.close()

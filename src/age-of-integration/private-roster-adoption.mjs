@@ -1,9 +1,12 @@
+import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
+import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
+import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
-import { openGameplayTransactions } from './gameplay-transactions.mjs';
-import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
-  readPrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
+import { gameplayTransition, openGameplayTransactions } from './gameplay-transactions.mjs';
+import { applyPrivateCommerceInventory, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
+  readPrivateInventory, replacePrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, readVillageServicePlacement,
@@ -128,6 +131,10 @@ function readBoundMerchantCounter(terms, readCounter, isCurrent) {
 export async function quoteSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, side, quantity }) {
   if (typeof isCurrent !== 'function' || typeof readCounter !== 'function') return fail('merchant-unavailable');
   const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
+  return priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side, quantity });
+}
+
+function priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side, quantity }) {
   if (!canonical.ok) return canonical;
   if (!canonical.merchantOffer) return fail('merchant-offer-unavailable');
   if (canonical.merchantPending) return fail('pending-trade');
@@ -141,6 +148,83 @@ export async function quoteSharedMerchantOffer({ indexedDB, scope, seed, isCurre
     offerRevision: canonical.merchantOfferReceipt.revision, aggregateRevision: canonical.merchantOfferAggregateRevision,
     sourceRevision: counter.sourceRevision, currencyRef: terms.currencyRef, catalogRevision: terms.catalogRevision,
     valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision } : quote;
+}
+
+/** Settle an observed quote in one strict write to the civilization aggregate. */
+export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, quote }) {
+  if (!quote?.ok || typeof isCurrent !== 'function' || typeof readCounter !== 'function') return fail('invalid-merchant-quote');
+  const equal = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+  const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
+  const fresh = priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side: quote.side, quantity: quote.quantity });
+  if (!fresh.ok || !equal(quote, fresh)) return fail('stale-merchant-quote');
+  const { terms } = canonical.merchantOffer;
+  const token = crypto.randomUUID();
+  const sourceRevision = String(fresh.sourceRevision);
+  const route = request => request.source.split(':').at(-1);
+  const request = (action, expectedRevision, evidence) => ({ actorId, source: 'civ:commerce:' + action,
+    sourceRevision, attemptId: token + ':' + action, expectedRevision, evidence });
+  const details = { scope: fresh.scope, attemptId: token + ':action', itemId: fresh.itemId, merchantId: fresh.merchantId,
+    side: fresh.side, quantity: fresh.quantity, expectedAggregateRevision: fresh.aggregateRevision + 1,
+    expectedStockRevision: fresh.revision, expectedCatalogRevision: fresh.catalogRevision,
+    expectedValuationRevision: fresh.valuationRevision, expectedStockPolicyRevision: fresh.stockPolicyRevision,
+    expectedCurrencyRef: fresh.currencyRef, expectedTotalUnits: fresh.totalUnits };
+  const reserve = request('reserve', fresh.aggregateRevision, token);
+  const action = request('action', fresh.aggregateRevision + 1, JSON.stringify(details));
+  const clear = request('clear', fresh.aggregateRevision + 2, JSON.stringify(action));
+  const pending = { scope, actionKind: 'trade', quoteId: token, pendingRevision: token, request: action };
+  const observes = () => readBoundMerchantCounter(terms, readCounter, isCurrent)?.sourceRevision === fresh.sourceRevision;
+  function applyCommerce(raw, plan) {
+    const state = JSON.parse(raw);
+    const inventory = applyPrivateCommerceInventory(readPrivateInventory(raw, actorId), plan);
+    return inventory && replacePrivateInventory(JSON.stringify({ ...state,
+      merchantAccount: applySharedMerchantEconomy(state.merchantAccount, plan),
+    }), actorId, inventory);
+  }
+  const host = { scope,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
+    existingOnly: true, canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState,
+    commitGuard: createAdventureCommitGuard({ upstreamGuard: () => true, route, headroom: () => true,
+      authorize: (_before, _after, request) => route(request) === 'clear' || observes() }),
+    verifyReservation: (request, proposed) => equal(request, reserve) && equal(proposed, pending) && observes(),
+    reservationClaim: request => request.attemptId,
+    verifyPending: value => equal(value, pending),
+    resolveCommerceRequest: request => JSON.parse(request.evidence),
+    readCommerceFrame(raw, request) {
+      const state = JSON.parse(raw);
+      return sharedCommerceFrame(scope, terms, state.merchantAccount, readPrivateInventory(raw, actorId), request, observes());
+    },
+    verifyCommerce: (_request, frame) => frame.authorized && observes(),
+    applyCommerce,
+    verifyCommerceEffect: (before, after, plan) => after === applyCommerce(before, plan),
+    tradeClaim: request => request.attemptId,
+    plan(request, raw, snapshot) {
+      const state = JSON.parse(raw);
+      if (!equal(state.merchantOffer, canonical.merchantOffer)) return null;
+      if (route(request) === 'reserve') {
+        const initialized = JSON.stringify({ ...state, merchantAccount: state.merchantAccount ?? initialMerchantAccount(terms),
+          adventure: state.adventure ?? { pendingTrade: null } });
+        return planPendingReservation(request, initialized, pending, host);
+      }
+      if (route(request) === 'action') return planReservedTrade(request, raw, host);
+      if (route(request) !== 'clear') return null;
+      return planPendingClear({ raw: snapshot, host, transition: gameplayTransition, request, rawState: raw, ports: {
+        verifyPending: host.verifyPending,
+        verifySnapshot: observed => observed.raw === snapshot,
+        verifyReservationRow: row => equal(row.request, reserve),
+        verifyOutcome: (row, expected) => equal(row.request, expected.request) && JSON.parse(row.outcome).kind === 'adventure-trade',
+        verifyFinalDenial: () => false,
+        verifyClear: (candidate, expected, result) => result.status === 'committed' && equal(candidate, clear) &&
+          candidate.evidence === JSON.stringify(expected.request),
+        clearClaim: candidate => candidate.attemptId,
+      } });
+    },
+  };
+  const owner = await openGameplayTransactions({ indexedDB, ...host });
+  if (!owner) return fail('merchant-offer-unavailable');
+  try {
+    const result = await owner.commitSequence([reserve, action, clear]);
+    return result.ok ? { ok: true, status: 'committed', receipt: result.receipts[1] } : result;
+  } finally { owner.close(); }
 }
 
 /** Record terms from a reviewed native merchant in the existing civilization aggregate. */
