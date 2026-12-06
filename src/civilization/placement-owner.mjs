@@ -2,7 +2,7 @@ import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
-import { inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, repairVillagePlacementStage,
+import { consecutiveVillageRoadStages, inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, repairVillagePlacementStage,
   villageCohortPlacementOutcome, villageExtensionPlacementOutcome,
   villagePlacementIncludesPack3, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension,
   villagePlacementStageScope, villageServicePlacementOutcome } from './placement-stage.mjs';
@@ -35,6 +35,19 @@ export async function openCombinedVillagePlayLease({ storage, seed, locks = glob
 const stageOutcomes = { cohort: villageCohortPlacementOutcome, service: villageServicePlacementOutcome,
   extension: villageExtensionPlacementOutcome };
 const packedWitnessPrefix = 'mythwrought-civ-witness-gzip-v1:';
+const pairedWitnessPrefix = 'mythwrought-civ-witness-pair-v1:';
+
+function readWitnessPair(stored) {
+  if (!stored?.startsWith(pairedWitnessPrefix)) return null;
+  try {
+    const pair = JSON.parse(stored.slice(pairedWitnessPrefix.length));
+    return Object.keys(pair).length === 3 && ['placement', 'paving'].includes(pair.active) &&
+      typeof pair.placement === 'string' && typeof pair.paving === 'string' ? pair : null;
+  } catch { return null; }
+}
+
+const writeWitnessPair = pair => pairedWitnessPrefix + JSON.stringify(pair);
+const uncompressWitness = bytes => bytes?.startsWith(packedWitnessPrefix) ? openPackedWitness(bytes) : bytes;
 
 async function packWitness(record) {
   const compressed = new Blob([record]).stream().pipeThrough(new CompressionStream('gzip'));
@@ -88,7 +101,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
     if (lock === null) return { ok: false, state: 'busy' };
     if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('Invalid village writer lock');
     let stored = storage.getItem(witnessKey);
-    let decoded = stored?.startsWith(packedWitnessPrefix) ? await openPackedWitness(stored) : stored;
+    let pair = readWitnessPair(stored);
+    let decoded = await uncompressWitness(pair ? pair[pair.active] : stored);
     const readWitness = () => {
       const bytes = storage.getItem(witnessKey);
       return bytes === stored ? decoded : bytes;
@@ -121,22 +135,37 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
     const api = Object.freeze({
       isCurrent: current,
       read,
-      async prepare(record) {
+      async prepare(record, { pavingRecord } = {}) {
         requireCurrent();
         if (live) return { state: 'busy' };
         const existing = readWitness();
-        if (existing !== null) return existing === record ? read() : { state: 'witness-conflict' };
+        const matchExisting = async existing => {
+          if (existing !== record || pavingRecord !== undefined &&
+              (pair?.active !== 'placement' || await uncompressWitness(pair.paving) !== pavingRecord))
+            return { state: 'witness-conflict' };
+          return read();
+        };
+        if (existing !== null) return matchExisting(existing);
+        if (pavingRecord !== undefined && !consecutiveVillageRoadStages(record, pavingRecord, identity))
+          return { state: 'unmatched-paving-stage' };
         const status = inspect(record, { preparing: true });
         if (status.state !== 'prior') return status;
         // Keep headroom for the native primary, backup and journal. The
         // original stage remains the receipt input and recovery authority.
-        const pack = isDerivedVillageRoadStage(record) || villagePlacementIncludesPack3(record);
-        const bytes = pack ? await packWitness(record) : record;
-        if (bytes !== record && await openPackedWitness(bytes) !== record) throw Error('Village witness packing failed');
+        const pack = pavingRecord !== undefined || isDerivedVillageRoadStage(record) || villagePlacementIncludesPack3(record);
+        const packed = pack ? await packWitness(record) : record;
+        if (await uncompressWitness(packed) !== record) throw Error('Village witness packing failed');
+        let candidatePair = null;
+        if (pavingRecord !== undefined) {
+          const packedPaving = await packWitness(pavingRecord);
+          if (await uncompressWitness(packedPaving) !== pavingRecord) throw Error('Village paving witness packing failed');
+          candidatePair = { active: 'placement', placement: packed, paving: packedPaving };
+        }
+        const bytes = candidatePair ? writeWitnessPair(candidatePair) : packed;
         requireCurrent();
         if (live) return { state: 'busy' };
         const latest = readWitness();
-        if (latest !== null) return latest === record ? read() : { state: 'witness-conflict' };
+        if (latest !== null) return matchExisting(latest);
         if (pack) {
           const refreshed = inspect(record, { preparing: true });
           if (refreshed.state !== 'prior') return refreshed;
@@ -145,6 +174,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (storage.getItem(witnessKey) !== bytes) throw Error('Village witness readback failed');
         stored = bytes;
         decoded = record;
+        pair = candidatePair;
         return read();
       },
       async apply(writeNative) {
@@ -231,6 +261,21 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
           const latest = read();
           if (latest.state !== 'staged' || latest.record !== record) return { ok: false, state: 'stale-finalization' };
           requireCurrent();
+          if (pair?.active === 'placement') {
+            const pavingRecord = await uncompressWitness(pair.paving);
+            if (!stageCurrent()) return { ok: false, state: 'stale-finalization' };
+            if (!consecutiveVillageRoadStages(record, pavingRecord, identity) ||
+                inspect(pavingRecord, { preparing: true }).state !== 'prior')
+              return { ok: false, state: 'unmatched-paving-stage' };
+            const nextPair = { ...pair, active: 'paving' };
+            const bytes = writeWitnessPair(nextPair);
+            storage.setItem(witnessKey, bytes);
+            if (storage.getItem(witnessKey) !== bytes) throw Error('Village paving witness readback failed');
+            stored = bytes;
+            decoded = pavingRecord;
+            pair = nextPair;
+            return { ok: true, state: 'paving-pending', revision: receipt.revision };
+          }
           storage.removeItem(witnessKey);
           if (storage.getItem(witnessKey) !== null) throw Error('Village witness finalization could not be verified');
           return { ok: true, state: 'finalized', revision: receipt.revision };

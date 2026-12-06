@@ -454,6 +454,14 @@ export function openVillagePlacementStage(record, expectedScope) {
   return expectedScope && hasScope(result.stage, expectedScope) ? result : { state: 'foreign-stage' };
 }
 
+export function consecutiveVillageRoadStages(record, pavingRecord, expectedScope) {
+  const { stage: placement } = openVillagePlacementStage(record, expectedScope);
+  const { stage: paving } = openVillagePlacementStage(pavingRecord, expectedScope);
+  return Boolean(placement && placement.road === undefined && placement.service === undefined &&
+    placement.extension === undefined && paving?.road && JSON.stringify(placement.staged) === JSON.stringify(paving.before) &&
+    JSON.stringify(placement.plots.map(placementIdentity)) === JSON.stringify(paving.plots.map(placementIdentity)));
+}
+
 export function inspectVillagePlacementStage(storage, record, expectedScope, { preparing = false } = {}) {
   const result = openVillagePlacementStage(record, expectedScope);
   if (!result.stage) return result;

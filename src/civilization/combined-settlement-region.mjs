@@ -65,7 +65,7 @@ export async function prepareCombinedSettlementRegion({
   if (!draft.ok) return draft;
   const road = prepareCombinedSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved });
   if (!road.ok) return road;
-  const place = () => placeCombinedVillageCohort({ ...draft, cohort, storage, indexedDB, locks,
+  const place = () => placeCombinedVillageCohort({ ...draft, cohort, storage, indexedDB, locks, pavingRecord: road.record,
     writeNative: materializer.writeNative, verifyWriteAuthority: isCurrent });
   const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
     storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });

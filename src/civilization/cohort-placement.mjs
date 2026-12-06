@@ -47,7 +47,7 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
     }
     return null;
   };
-  async function place({ record, writeNative, verifyWriteAuthority, checkBeforeWrite, settleStaged, ...options }) {
+  async function place({ record, pavingRecord, writeNative, verifyWriteAuthority, checkBeforeWrite, settleStaged, ...options }) {
     if (checkBeforeWrite !== undefined && typeof checkBeforeWrite !== 'function' ||
         settleStaged !== undefined && typeof settleStaged !== 'function' ||
         typeof writeNative !== 'function' || typeof verifyWriteAuthority !== 'function')
@@ -63,7 +63,7 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
         const latest = check.recheck();
         if (!latest.ok) return { ok: false, state: latest.reason };
       }
-      const prepared = await owner.prepare(record);
+      const prepared = await owner.prepare(record, { pavingRecord });
       if (prepared.state !== 'prior') return prepared;
       const written = await owner.apply(writeNative);
       return written.state === 'staged' && settleStaged ? settleStaged(owner) : written;
