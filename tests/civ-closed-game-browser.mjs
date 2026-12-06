@@ -3679,19 +3679,21 @@ try {
     await first?.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const visit = page => page.evaluate(commute => {
+    const commute = desertCityCommute ? (await import('../src/civilization/saffroncup-city-commute.mjs')).saffroncupCommute : null;
+    const visit = page => page.evaluate(camera => {
       const game = window.__mythwroughtTest;
-      if (commute) {
-        game.teleportCave(-2069, 13, -384);
-        game.aimAtStagedPoint(-2073.5, 14, -384.5);
+      if (camera) {
+        const [x, feet, z] = camera.from;
+        game.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+        game.aimAtStagedPoint(camera.target[0], camera.target[1] + 1, camera.target[2]);
       } else {
         game.teleportCave(-1914, 11, -426);
         game.aimAtStagedPoint(-1913.6, 12, -413.5);
       }
-    }, desertCityCommute);
+    }, commute && { from: commute.route[4], target: commute.route[0] });
     await visit(active);
     const intent = desertCityCommute ? 'walk-to-tavern-counter' : 'walk-to-home-door';
-    const homes = desertCityCommute ? [{ id: 'citizen:desert-city:-88:-3:-1:large-014-west-bedroom', home: [-2073.5, 13, -384.5] }] :
+    const homes = commute ? [{ id: 'citizen:desert-city:-88:-3:-1:large-014-west-bedroom', home: commute.route[0] }] :
       [{ id: 'citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', home: [-1911.5, 11, -440.5] }];
     if (desertCityNeighbors) homes.push({ id: 'citizen:desert-city:-88:-3:-1:medium-014-west-bedroom', home: [-1890.5, 12, -438.5] });
     const inspectResidents = () => active.evaluate(() => {

@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
+import { observeGroundedService } from '../../src/civilization/grounded-service-visit.mjs';
 import { openVillagePlacementStage, villagePlacementReceiptReference, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { readSaffroncupWorkday } from '../../src/civilization/saffroncup-publican.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
@@ -12,15 +13,17 @@ import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geome
 import { supportedPosition } from '../../src/mobs/movement.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, stagePath, homePath, streetPath, ...extra] = process.argv.slice(2);
-const runtimeSource = extra[0]?.startsWith('--runtime-source=') && extra[0].slice('--runtime-source='.length);
-assert.ok(builder && stagePath && homePath && streetPath && extra.length === Number(Boolean(runtimeSource)),
-  'Pass pinned Builder, exact city bundle, verified home routes and original street approaches. Add --runtime-source=PATH to write a verified runtime commute.');
+const runtimeSource = extra.find(flag => flag.startsWith('--runtime-source='))?.slice('--runtime-source='.length);
+const checkServiceCounter = extra.includes('--service-counter');
+assert.ok(builder && stagePath && homePath && streetPath && extra.length === Number(Boolean(runtimeSource)) + Number(checkServiceCounter),
+  'Pass pinned Builder, city bundle, home routes and street approaches. Add --runtime-source=PATH or --service-counter for the selected proof.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -62,12 +65,15 @@ assert.equal(sha(JSON.stringify(tavern)), tavernPlot.sourceVersion);
 const tavernPositions = housePositions({ original: tavern }, { ...tavernPlot, entrances: [tavernApproach.entrance] });
 const counter = work.course.at(-1);
 const target = counter.map(Math.floor);
+const publicCell = tavernPositions.at([13, 1, 18]);
+const counterFixture = tavernPositions.at([14, 1, 18]);
 
 const baseActor = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
 const actor = { ...baseActor, movement: { ...baseActor.movement, stepHeight: 1.01 } };
 const result = await inspectSavedVillageStage(bundle.paved, world => {
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
-  const indoor = traceOriginalHearthRoutes(world, tavern, tavernPositions, [target], doors).get(target.join(','));
+  const routes = traceOriginalHearthRoutes(world, tavern, tavernPositions, checkServiceCounter ? [target, publicCell] : [target], doors);
+  const indoor = routes.get(target.join(','));
   assert.ok(indoor?.waypoints, 'The counter must connect to its original exterior portal');
   function surface([x, feet, z]) {
     const y = world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ? pavedRoadPosition(world, x, feet, z).feet : feet;
@@ -94,10 +100,31 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
   const paved = street.positions.map(surface);
   const outsideTavern = approach(tavernApproach, indoor.waypoints[0]).reverse();
   const route = [...home, ...outsideHome, ...paved, ...outsideTavern, ...indoor.waypoints];
+  let serviceCounter;
+  if (checkServiceCounter) {
+    const publicRoute = routes.get(publicCell.join(','));
+    assert.ok(publicRoute?.forward.ok && publicRoute.reverse.ok);
+    assert.equal(world.manual14Layer.get(counterFixture)?.asset, 'pack4:035');
+    const [x, feet, z] = publicCell;
+    let player = { x: x + .5, feet, z: z + .5, onGround: true };
+    let current = true;
+    const access = observeGroundedService({ getWorld: () => world, readPlayer: () => player, isCurrent: () => current,
+      point: publicCell, floor: BLOCK.STONE, source: { canonicalId: tavernId, sourceVersion: tavernPlot.sourceVersion } });
+    assert.ok(access?.read());
+    player = { ...player, x: player.x + 1 };
+    assert.equal(access.read(), null);
+    current = false;
+    player = { x: x + .5, feet, z: z + .5, onGround: true };
+    assert.equal(access.read(), null);
+    serviceCounter = { publicPosition: publicCell, workerPosition: counter, originalCounterFixture: counterFixture,
+      originalCounterAsset: 'pack4:035', stableFloor: BLOCK.STONE, authoredPublicRoute: publicRoute,
+      blockedOutsideOriginalPosition: true, revokedLeaseRefused: true };
+  }
   return { sections: { home: home.length, homeApproach: outsideHome.length, street: paved.length,
     tavernApproach: outsideTavern.length, tavern: indoor.waypoints.length },
     counter, route, outbound: walkResidentRoute(query, route, scope.seed, actor),
-    returning: walkResidentRoute(query, route.toReversed(), scope.seed, actor) };
+    returning: walkResidentRoute(query, route.toReversed(), scope.seed, actor),
+    ...(serviceCounter ? { serviceCounter } : {}) };
 });
 if (runtimeSource) {
   assert.ok(result.outbound.ok && result.returning.ok && result.outbound.grounded && result.returning.grounded);
