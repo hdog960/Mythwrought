@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3bcf7dfc1f639cb639ad3d95474126e5442ad1e3",
+  "head": "b9207ab8bd86f33117edd942bf169511a9072729",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV grounded home positions for the generated city",
+  "phase": "CIV housing placement refusal and early wide-district retry",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The cold residential audit now resolves exact original bedroom walkable coordinates and checks the native body and support rules. The generated city has 20 distinct grounded home positions alongside its 20 exact authored beds in eight residences. The earlier v337 save and receipt proof remains published.",
-  "blocker": "The verified 20-bed city is a development fixture. Production households still need approved geometry and scoped actor registrations.",
-  "remaining": "The wider 32-bed housing survey is still running. The measured home positions can feed the existing citizen owner. Production admissions, ordinary-world generation, and physical iPhone qualification remain open.",
-  "next": "Collect the wider housing placement report, then bind the verified home positions to the existing citizen owner without adding a separate actor simulation. Use the current exact city for a focused host rehearsal.",
+  "done": "The screened seed42 test offered 32 authored beds but found 21 native plots containing only 23 beds. It refused to stage below the requested housing target. The three unplaced original houses each supply three beds, and the pinned native fixture and all eighteen archived visual captures matched their original evidence. The revised priority search widens before lower-priority services reserve more terrain.",
+  "blocker": "Dunewillow Processional Court House, Saltlinden Deep Terraces House, and Redcistern Split Service House have original source evidence but no accepted plot in the first housing trial.",
+  "remaining": "The focused early-fallback retry is running. Verify placement and concrete beds before counting any toward CIV9. Production admissions, ordinary-world activation and physical iPhone remain open.",
+  "next": "Collect the early-fallback trial. If it reaches 32, cold-check all authored beds and grounded home positions. If it still falls short, isolate each large home's exact footprint constraints before another complete city test.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native cold audit verified the original Pack 5 bed and a unique grounded, collision-free authored position for all 20 bedrooms",
-    "Node syntax and git diff --check"
+    "Native first wider survey refuses a 21-plot city at 23 of 32 required beds",
+    "Pinned original large-house native records and 18 exact archived visual captures verified",
+    "Node syntax and git diff checks for early priority fallback"
   ],
   "files": [
-    "tools/civilization/audit-city-housing.mjs",
+    "src/civilization/settlement-survey.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-home-positions.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-seed42-housing-target-first-survey.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "audit-city-housing.mjs PINNED_BUILDER EXACT_CITY_STAGE ARCHIVED_NATIVE_REPORT",
-    "The regular ChatGPT handoff remains docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md."
+    "Manual ChatGPT handoff docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "audit-natural-city.mjs PINNED_BUILDER 42,-9,-10 --adaptive-city-search --expanded --district-width=704 --housing-target=32 --stage=NEW_PATH"
   ]
 }
