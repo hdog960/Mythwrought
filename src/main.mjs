@@ -188,6 +188,22 @@ async function startCivGameFixture(){
   }catch(error){paused(String(error.message||error));}
 }
 
+async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
+  const {openCombinedVillagePlayLease,villagePlacementWitnessKey}=await import('./civilization/placement-owner.mjs');
+  const storage=mountainV8Storage(raw);
+  if(storage.getItem(villagePlacementWitnessKey(seed))!==null){
+    const generator=readFourRegionProfile(storage,seed)?.profile.generator;
+    if(!isWorldAscensionGenerator(generator))throw Error('Settlement recovery could not verify the world profile');
+    const {recoverCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
+    const result=await recoverCombinedVillagePlacement({storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
+      verifyWriteAuthority: identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()});
+    if(!result.ok)throw Error(result.state==='receipt-unverified'?
+      'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
+  }
+  if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
+  return openCombinedVillagePlayLease({storage:raw,seed});
+}
+
 async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModels=null){
   // A completely new installation gets the same combined generator as
   // NEW WORLD. Existing selections and historical saves are never migrated.
@@ -205,10 +221,9 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
     if(raw.getItem(V8_ACTIVE_KEY)==='1'){
       const selected=scope.getItem(SELECTED_SEED_KEY);
       if(selected===null)throw Error('No combined world selected');
-      const {openCombinedVillagePlayLease}=await import('./civilization/placement-owner.mjs');
-      villagePlayLease=await openCombinedVillagePlayLease({storage:raw,seed:worldSeedFromText(selected)});
-      if(raw.getItem(V8_ACTIVE_KEY)!=='1'||scope.getItem(SELECTED_SEED_KEY)!==selected)
-        throw Error('Selected world changed in another tab. Reload to reopen it.');
+      const current=()=>raw.getItem(V8_ACTIVE_KEY)==='1'&&scope.getItem(SELECTED_SEED_KEY)===selected;
+      villagePlayLease=await openStockCombinedPlayLease(raw,worldSeedFromText(selected),current);
+      if(!current())throw Error('Selected world changed in another tab. Reload to reopen it.');
     }
     start(null,null,mountForgottenDepths,dungeonModels,villagePlayLease);
   }catch(error){
@@ -245,10 +260,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!previous.isCurrent())throw Error('World save lock closed. Reload before changing worlds.');
     if(seed===previous.seed)return enter();
     const active=world;
-    const {openCombinedVillagePlayLease}=await import('./civilization/placement-owner.mjs');
-    const lease=await openCombinedVillagePlayLease({storage:rawStorage,seed});
+    const current=()=>previous.isCurrent()&&villagePlayLease===previous&&world===active&&!changed;
+    const lease=await openStockCombinedPlayLease(rawStorage,seed,current);
     try{
-      if(!previous.isCurrent()||villagePlayLease!==previous||world!==active||changed)
+      if(!current())
         throw Error('Active world changed before the destination opened');
       enter();
     }finally{
