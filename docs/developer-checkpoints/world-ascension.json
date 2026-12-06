@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a82ff219e3f172b654d6e1cffbb1eccd7127b73b",
+  "head": "e886ec077fae8e484b577693660cd88c0ae03749",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 bounded seed 42 source qualification handoff",
+  "phase": "Alpha development handoff automation",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Authenticated the exact medium farm barn, greenhouse and bathhouse against the pinned Builder and bounded geometry. Rechecked the three original grounded approaches, all 1,259 authored walkable cells and the exact archived stock visual hashes. Combined with the original 17 Builder reports, this covers the exact 20-source terrain-planned city. The original catalog refused the technical sheet without source approval. Stock Chromium cold city recovery and current v362 installed Linux WebKit upgrade are published.",
-  "blocker": "The original catalog requires production approval receipts. The actual iPhone installation and final creator release acceptance are pending. Production main still points to 9f4d8607.",
-  "remaining": "Complete production source admission and ordinary terrain-led activation, then live economy, physical iPhone and Alpha release qualification. The latest manual handoff includes copy-ready patch instructions, both original city archives and scoped commands.",
-  "next": "Use the exact 20-source candidate sheet and supplemental native report to verify the original catalog approval receipts once issued. Reuse the current terrain planner and stock save owner for one bounded ordinary rollout. Require the existing installed physical-device gates before release.",
+  "done": "Continuity now prepares a ZIP from the exact checkpoint commit and installs it after publication succeeds. The archive includes tracked files referenced by the checkpoint and can be rebuilt read-only from GitHub on an older checkout. The isolated continuity test covers publication, archive contents, stale-head refusal, recovery and ownership transfer.",
+  "blocker": "The exact production catalog approval receipts and physical iPhone acceptance remain open.",
+  "remaining": "Continue ordinary settlement admission and generation, ordinary economy, device acceptance and release.",
+  "next": "Advance the fail-closed ordinary settlement integration while exact admission approval is pending. Reuse the terrain planner, locked native save owner, and verified seed 42 cohort evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused native replay of all three missing-source approaches and 1,259 walkable cells",
-    "Pinned bounded geometry and original stock visual hashes verified",
-    "Original catalog refused the unapproved 20-source sheet"
+    "node --test tests/cross-codex-continuity.test.mjs",
+    "git diff --check"
   ],
   "files": [
-    "tools/civilization/audit-seed42-supplemental-native.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-supplemental-native.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "tools/devkit/continuity.mjs",
+    "docs/developer-checkpoints/alpha-handoff-files.txt",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "tests/cross-codex-continuity.test.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/CROSS_CODEX_CONTINUITY.md"
+    "docs/CROSS_CODEX_CONTINUITY.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ]
 }
