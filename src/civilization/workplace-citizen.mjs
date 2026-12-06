@@ -7,7 +7,7 @@ import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } fro
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
-  canStartAtWorkplace, continueUnloaded = false }) {
+  canStartAtWorkplace, continueUnloaded = false, participates }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -42,7 +42,11 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
     const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents,
       isCurrent, trackCycles, canStartAtWorkplace });
-    return Object.freeze({ id, species, mesh: model.mesh, isCurrent,
+    // Optional runtime gate: a registered citizen can stand down (for example on a blocked route) and keep
+    // its registration and saved workday, so clearing the obstruction restores the same schedule.
+    const active = typeof participates === 'function' ? () => isCurrent() && participates() : isCurrent;
+    return Object.freeze({ id, species, mesh: model.mesh, isCurrent: active,
+      ...(active === isCurrent ? {} : { isRegistered: isCurrent }),
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
       ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),

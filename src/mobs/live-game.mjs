@@ -214,10 +214,21 @@ export function createLiveMobSession({
     return Math.max(Math.abs(Math.floor(point[0]/16)-Math.floor(observer[0]/16)),
       Math.abs(Math.floor(point[2]/16)-Math.floor(observer[2]/16)))>surfaceWindow;
   }
-  function enterUnloaded(citizen,position){
+  // Bounded per-citizen record of physical/off-world transitions and the player's distance at each one,
+  // for checking that streaming transitions stay outside the creature draw distance.
+  const transitionLog=new Map();
+  function noteTransition(citizen,kind,point){
+    const observer=playerAt(),log=transitionLog.get(citizen.owner.id)??[];
+    const [dx,dy,dz]=[0,1,2].map(axis=>point[axis]-(observer?.[axis]??NaN));
+    log.push({kind,point:[...point],horizontal:Math.hypot(dx,dz),distance:Math.hypot(dx,dy,dz)});
+    if(log.length>16)log.shift();
+    transitionLog.set(citizen.owner.id,log);
+  }
+  function enterUnloaded(citizen,position,kind){
     citizen.workday.enterUnloaded(position);
     citizen.distant=true;
     citizen.alert=null;
+    noteTransition(citizen,kind,position);
   }
   function advanceUnloaded(citizen,dt){
     const {owner,workday}=citizen;
@@ -230,21 +241,23 @@ export function createLiveMobSession({
     const {owner}=citizen;
     let workday=citizen.workday;
     if(citizen.distant){
-      // Return to physical simulation only on a clear, grounded, resident route point.
+      // Return to physical simulation only on a clear, grounded, resident route point whose next route point
+      // is resident too. Otherwise a citizen walking out at the window edge would re-enter and leave every tick.
       const point=workday.position;
-      if(!owner.isCurrent()||!queryResident(point))return;
+      if(!owner.isCurrent()||!queryResident(point)||!queryResident(workday.goal))return;
       const space=query.volume(point,owner.species.body);
       if(space!=='clear'||!query.grounded(point,owner.species.body))return;
       citizen.actorId=engine.spawn(owner.species.id,point,{dormant:true});
       if(!citizen.actorId)return;
       citizen.distant=false;
       citizenActors.set(citizen.actorId,citizen);
+      noteTransition(citizen,'return',point);
     }
     if(!citizen.actorId&&!queryResident(workday.start)){
       workday=owner.firstWorkdayAtWorkplace?.(playerAt(),queryResident);
       if(!workday){
         if(owner.continueUnloaded&&owner.isCurrent()&&beyondStreaming(citizen.workday.start))
-          enterUnloaded(citizen,citizen.workday.start);
+          enterUnloaded(citizen,citizen.workday.start,'restored-far');
         return;
       }
     }
@@ -258,7 +271,7 @@ export function createLiveMobSession({
       citizen.alert=null;
       // An opted-in citizen who stands down keeps her place on the route. Her schedule waits while her
       // owner is not current and resumes from there when it is current again.
-      if(owner.continueUnloaded&&position)enterUnloaded(citizen,[...position]);
+      if(owner.continueUnloaded&&position)enterUnloaded(citizen,[...position],'stood-down');
       return;
     }
     if(!citizen.actorId){
@@ -285,7 +298,7 @@ export function createLiveMobSession({
         engine.transition(actor.id,'removed');
         citizenActors.delete(actor.id);
         citizen.actorId=null;
-        enterUnloaded(citizen,position);
+        enterUnloaded(citizen,position,'left-behind');
       }
       else engine.transition(actor.id,'dormant');
     }
@@ -296,7 +309,7 @@ export function createLiveMobSession({
       engine.transition(actor.id,'removed');
       citizenActors.delete(actor.id);
       citizen.actorId=null;
-      enterUnloaded(citizen,position);
+      enterUnloaded(citizen,position,'route-edge');
     }
     else if(actor.state==='dormant')engine.transition(actor.id,'idle');
   }
@@ -335,7 +348,8 @@ export function createLiveMobSession({
       result=(result??true)&&saved;
     }
     for(const citizen of citizens.values()){
-      if(!citizen.distant||!citizen.owner.isCurrent())continue;
+      // A stood-down citizen's paused route place is still its schedule; a registered owner may save it.
+      if(!citizen.distant||!(citizen.owner.isRegistered??citizen.owner.isCurrent)())continue;
       const saved=citizen.owner.saveWorkday(citizen.workday.snapshot(citizen.workday.position));
       result=(result??true)&&saved;
     }
@@ -751,7 +765,8 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
-    ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen}:{}),
+    ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
+      citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),
     ...(encounterAuthority?{
       admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null,
       reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,

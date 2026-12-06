@@ -87,3 +87,27 @@ test('the Saffroncup route check reads the world again only after a collision so
   assert.notEqual(readSaffroncupRouteBlocked(world), first);
   assert.ok(reads > before);
 });
+
+test('the Saffroncup counter is staffed five seconds in each 208-second authored cycle', () => {
+  // Availability review only: measures the authored schedule, changes no timing or balance.
+  const movement = desertCityWorkdayMovement({ commute: saffroncupCommute });
+  const route = saffroncupCommute.route;
+  const workday = createCitizenWorkday(movement.shifts, route[0], movement.intents, null, 0);
+  workday.enterUnloaded(route[0]);
+  const speed = 2.3 * citizenWalkPace, dt = .05;
+  let elapsed = 0, staffed = 0, cycleStart = null, period = null;
+  while (workday.completedCycles < 3 && elapsed < 2000) {
+    workday.advanceUnloaded(dt, speed);
+    elapsed += dt;
+    if (workday.intent === 'serve-in-taproom') staffed += dt;
+    if (workday.completedCycles === 1 && cycleStart === null) cycleStart = elapsed;
+    if (workday.completedCycles === 2 && period === null) period = elapsed - cycleStart;
+  }
+  const oneWay = route.slice(1).reduce((total, point, i) =>
+    total + Math.hypot(point[0] - route[i][0], point[2] - route[i][2]), 0) / speed;
+  // Each waypoint counts as reached within 0.12 blocks, as in physical walking, so a cycle runs slightly
+  // shorter than the exact route length allows.
+  assert.ok(period <= 2 * oneWay + 10 && period > 2 * oneWay + 10 - 5, `cycle ${period.toFixed(1)}s, route ${oneWay.toFixed(1)}s each way`);
+  assert.ok(Math.abs(staffed / 3 - 5) < .2, `staffed ${(staffed / 3).toFixed(2)}s per cycle`);
+  assert.ok(Math.abs(period - 207.8) < 1, `cycle ${period.toFixed(1)}s`);
+});

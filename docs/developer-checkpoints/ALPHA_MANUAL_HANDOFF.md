@@ -160,6 +160,15 @@ CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinar
 
 v386 adds the canonical purse line to the city inventory panel (`#civInventoryPurse`). `--stock-handcraft` and `--stock-production-payout` now check it after purchases, crafts and the startup payout. [Purse evidence](evidence/2026-12-06/v386-stock-production-payout-purse.json)
 
+v387 follows the second audit. Node 24.22.3 is available on this kind of host at `/opt/node24`; use it with `--test-reporter=tap` for native tests. For browser checks, leave `CHROMIUM_EXECUTABLE_PATH` unset, set `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`, and point `NODE_PATH` at the global Playwright package. Playwright WebKit cannot be downloaded through this host's allowlist, so the installed WebKit upgrade gate stays open. The publican now stays registered while her route is blocked, and her paused place is saved. `--publican-route-save-blocked` saves with the route blocked, cold-reopens, clears it, and checks that the saved schedule is restored. `stockDesertCityTransitions()` and `stockDesertCityRouteCost()` report streaming transitions and route-check cost. `--economy-scale` builds a measurement-only ledger and records where commerce stops: about 747 receipts, because of the existing 1,000,000-byte headroom guard. [Audit follow-up](../civilization/CONTINUATION.md#v387-quality-audit-follow-up)
+
+```sh
+export PATH=/opt/node24/bin:$PATH PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
+node --test --test-reporter=tap tests/civ-*.test.mjs tests/civ-unloaded-workday.test.mjs
+node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --publican-route-save-blocked
+node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --economy-scale
+```
+
 ## What to carry forward
 
 - Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)

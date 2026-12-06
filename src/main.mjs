@@ -6166,6 +6166,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const blocked=stockDesertCity?.readBlockedRoute();
         return blocked?{blocked:[...blocked],publicanCurrent:Boolean(stockDesertCity.publican?.isCurrent())}:null;
       },
+      stockDesertCityRouteCost(repeats=20){
+        if(!stockDesertCity)return null;
+        return {live:stockDesertCity.readRouteCheckCost(),measured:stockDesertCity.measureRouteCheck(repeats)};
+      },
+      stockDesertCityTransitions(){
+        const publican=stockDesertCity?.publican;
+        return publican?mobSession?.citizenTransitions?.(publican.id)??null:null;
+      },
       stockDesertCityProduction(){
         const production=stockDesertCity?.production;
         return production?{ok:production.ok,funded:(production.funded??[]).map(receipt=>receipt.claim),
