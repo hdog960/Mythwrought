@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e66a69f6aaf312d2d6943b69a3c97f550b5b4a5a",
+  "head": "9f1150a4abcaaf09fdeaaf4693856eb9489d856f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV exact residential terrain constraints across two desert sites",
+  "phase": "CIV exact foundation and entrance for the three missing original homes",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The early wider search still found 21 plots with 23 beds of 32 offered. A focused residential auditor sampled 4056 poses for the three unplaced originals on pristine seed42 -9,-10 and another 4056 on seed42 0,-4. All sampled poses failed their original bearing surface, foundation depth, or foundation budget. The alternate site leads the archived coarse low-relief sample, but does not yet have a verified plot for those exact houses.",
-  "blocker": "The scoped residential deficit is tied to natural surface and original foundation contracts before construction. Retain the original source contracts and terrain protections.",
-  "remaining": "Find exact supported land for the additional homes, or use a materially resolved original house cohort with enough capacity. Ordinary worlds, approved production catalog and physical iPhone remain open.",
-  "next": "Use a bounded exact footprint census for the three large original homes on the remaining ranked desert sites. Run individual native entrance checks before another whole-city housing trial. The ready regular ChatGPT path remains in the GitHub manual handoff.",
+  "done": "The exact native footprint census found independent supported poses and verified authored entrances for Dunewillow, Saltlinden, and Redcistern on pristine seed -88 [-3,-1]. The source world remained byte exact. The auditor now supports cumulative footprint and approach reservations to screen the three together.",
+  "blocker": "The older 20-building city has 20 physical beds. The unplaced exact homes are now individually qualified at an alternate site, with joint capacity still in verification.",
+  "remaining": "Confirm the three original homes can share the site, then attempt a 32-bed city and reopen it through the native owners. Ordinary-world activation, production admission and physical iPhone remain open.",
+  "next": "Complete the joint scout at -88,-3,-1 with --district-width=704 --expanded --reserve-homes and all three IDs. If it succeeds, preserve the exact compatible plots in one focused residential city trial and measure the authored physical beds. The manual handoff links the command and evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Housing-priority retry widened after five houses and refused to stage below 32 beds",
-    "8112 focused oriented-pose checks across two pristine desert districts with no world writes",
-    "Pinned four-site native low-relief comparison"
+    "Exact native bearing, original foundation and controller entrance for three independent original versions",
+    "Source world byte equality and parser syntax"
   ],
   "files": [
-    "tools/civilization/audit-city-residential-fit.mjs",
+    "tools/civilization/audit-natural-city.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-seed42-housing-target-priority-retry.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-seed42-missing-residential-fits.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-alternate-desert-residential-fits.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-desert-housing-site-shortlist.json"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-exact-residential-fits.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
     "Manual ChatGPT handoff at docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "Remaining ranked districts include -88,-3,-1 and -88,0,-3. Exact IDs r1:house:desert:large:001, :014 and :018."
+    "Target seed=-88 region=[-3,-1]. Exact IDs r1:house:desert:large:001, :014 and :018."
   ]
 }
