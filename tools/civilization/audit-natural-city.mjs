@@ -48,7 +48,7 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
-  (!housingFlag || adaptiveCitySearch && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
+  (!housingFlag || (adaptiveCitySearch || resumeFlag) && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
   (!scoutHomes || !startsWithDistricts && !compareCitySearch && !stageFlag && !posePath &&
     new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(medium|large):\d+$/.test(id))) &&
   (!reserveHomes || scoutHomes) &&
@@ -89,22 +89,30 @@ if (sheet) {
 const poseBytes = posePath && await readFile(posePath);
 const qualifiedPoses = poseBytes && JSON.parse(poseBytes);
 const resumedSurvey = resumeFlag && qualifiedPoses?.defaultCitySearch === true ? qualifiedPoses : null;
-const poseRows = resumedSurvey ? resumedSurvey.selected.map(({ id, origin, turns }) => [id, origin, turns]) : qualifiedPoses?.selections;
+const resumedHomes = resumeFlag && qualifiedPoses?.reservedTogether === true ? qualifiedPoses : null;
+if (resumedHomes) {
+  assert.ok(housingTarget && Array.isArray(resumedHomes.screened) && resumedHomes.screened.every(row => row.candidate),
+    'Use a complete joint home scout with a housing target');
+  assert.equal(resumedHomes.district.size, size);
+}
+const resumedPlots = resumedSurvey?.selected ?? resumedHomes?.screened.map(({ id, sourceVersion, candidate }) =>
+  ({ id, sourceVersion, origin: candidate.origin, turns: candidate.turns }));
+const poseRows = resumedPlots ? resumedPlots.map(({ id, origin, turns }) => [id, origin, turns]) : qualifiedPoses?.selections;
 if (posePath) assert.ok(Array.isArray(poseRows) && poseRows.every(row => Array.isArray(row) && [2, 3].includes(row.length)),
   'Expected city pose rows with identities, origins and optional turns');
 const poses = poseRows && new Map(poseRows);
 const poseTurns = new Map((poseRows ?? []).filter(row => row.length === 3)
   .map(([id, , turns]) => [id, turns]));
 if (poses) {
-  assert.equal(resumedSurvey?.site.id ?? qualifiedPoses.site, site.id);
+  assert.equal((resumedSurvey ?? resumedHomes)?.site.id ?? qualifiedPoses.site, site.id);
   assert.ok(poses.size >= (resumeFlag ? 1 : 20) && poses.size <= 30 && poses.size === poseRows.length);
   assert.ok([...poses.values()].every(row => Array.isArray(row) && row.length === 3 && row.every(Number.isSafeInteger)));
   assert.ok([...poseTurns.values()].every(turns => Number.isInteger(turns) && turns >= 0 && turns <= 3));
 }
-if (resumedSurvey) {
-  assert.equal(resumedSurvey.builderHead, builderHead);
-  assert.equal(resumedSurvey.generator, generator);
-  for (const { id, sourceVersion } of resumedSurvey.selected)
+if (resumedPlots) {
+  assert.equal((resumedSurvey ?? resumedHomes).builderHead, builderHead);
+  assert.equal((resumedSurvey ?? resumedHomes).generator, generator);
+  for (const { id, sourceVersion } of resumedPlots)
     assert.equal(inherited.get(id)?.sourceVersion, sourceVersion, 'Resumed city source changed for ' + id);
 }
 const [cx, , cz] = site.center;
@@ -293,7 +301,7 @@ let offeredBeds = 0, selectedBeds = 0;
 if (housingTarget) {
   for (const { canonicalId: id, category } of entries.values()) {
     if (category !== 'house') continue;
-    const count = geometry.get(id).overlay?.staticPlacements.filter(cell => cell.asset === 'pack5:082').length ?? 0;
+    const count = geometry.get(id).overlay?.staticPlacements.filter(cell => cell.role === 'furnishing' && cell.asset === 'pack5:082').length ?? 0;
     housingById.set(id, count);
     offeredBeds += count;
   }
