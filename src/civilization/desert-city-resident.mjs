@@ -230,7 +230,7 @@ async function openDesertCityResident(ports, world, residence) {
   return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + saffroncupLedgerWorkdaySuffix : id,
     displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
     ...desertCityWorkdayMovement(residence),
-    ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true,
+    ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true, continueUnloaded: true,
       canStartAtWorkplace: observer => isOriginalPublicStance(observer, commute.publicCounter.point) &&
         hasOriginalLedger(world, commute.publicCounter) } : {}),
   });

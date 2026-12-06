@@ -13,7 +13,7 @@ import {AnimalInteractions} from './animal-interactions.mjs';
 import {PopulationManager} from './ecology.mjs';
 import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
-import {sectionForY} from '../depth.mjs';
+import {sectionChunkRadius,sectionForY} from '../depth.mjs';
 import {outlineVertices} from '../voxel.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
@@ -204,12 +204,49 @@ export function createLiveMobSession({
   }
   const citizenActors=new Map();
   let residentHostiles=[];
+  // An opt-in citizen whose authored route leaves the surface streaming window keeps its schedule there
+  // without a physical actor. Only points that cannot become resident around the player qualify, so terrain
+  // that is still loading is never skipped.
+  const surfaceWindow=sectionChunkRadius(0,0);
+  function beyondStreaming(point){
+    const observer=playerAt();
+    if(!Array.isArray(observer)||!observer.every(Number.isFinite))return false;
+    return Math.max(Math.abs(Math.floor(point[0]/16)-Math.floor(observer[0]/16)),
+      Math.abs(Math.floor(point[2]/16)-Math.floor(observer[2]/16)))>surfaceWindow;
+  }
+  function enterUnloaded(citizen,position){
+    citizen.workday.enterUnloaded(position);
+    citizen.distant=true;
+    citizen.alert=null;
+  }
+  function advanceUnloaded(citizen,dt){
+    const {owner,workday}=citizen;
+    if(!citizen.distant||!owner.isCurrent())return;
+    const before=workday.completedCycles;
+    workday.advanceUnloaded(dt,owner.unloadedSpeed);
+    if(workday.completedCycles!==before)owner.saveWorkday(workday.snapshot(workday.position));
+  }
   function prepareCitizen(citizen){
     const {owner}=citizen;
     let workday=citizen.workday;
+    if(citizen.distant){
+      // Return to physical simulation only on a clear, grounded, resident route point.
+      const point=workday.position;
+      if(!owner.isCurrent()||!queryResident(point))return;
+      const space=query.volume(point,owner.species.body);
+      if(space!=='clear'||!query.grounded(point,owner.species.body))return;
+      citizen.actorId=engine.spawn(owner.species.id,point,{dormant:true});
+      if(!citizen.actorId)return;
+      citizen.distant=false;
+      citizenActors.set(citizen.actorId,citizen);
+    }
     if(!citizen.actorId&&!queryResident(workday.start)){
       workday=owner.firstWorkdayAtWorkplace?.(playerAt(),queryResident);
-      if(!workday)return;
+      if(!workday){
+        if(owner.continueUnloaded&&owner.isCurrent()&&beyondStreaming(citizen.workday.start))
+          enterUnloaded(citizen,citizen.workday.start);
+        return;
+      }
     }
     if(!owner.isCurrent()){
       if(citizen.actorId){
@@ -239,6 +276,15 @@ export function createLiveMobSession({
     if(!queryResident(actor.position)){
       citizen.alert=null;
       engine.transition(actor.id,'dormant');
+    }
+    else if(owner.continueUnloaded&&actor.grounded&&!beyondStreaming(actor.position)&&
+        !queryResident(citizen.workday.goal)&&beyondStreaming(citizen.workday.goal)){
+      // The next route point cannot load while the player stays here. Continue the schedule off-world.
+      const position=[...actor.position];
+      engine.transition(actor.id,'removed');
+      citizenActors.delete(actor.id);
+      citizen.actorId=null;
+      enterUnloaded(citizen,position);
     }
     else if(actor.state==='dormant')engine.transition(actor.id,'idle');
   }
@@ -276,6 +322,11 @@ export function createLiveMobSession({
       const saved=citizen.owner.saveWorkday(citizen.workday.snapshot(actor.position));
       result=(result??true)&&saved;
     }
+    for(const citizen of citizens.values()){
+      if(!citizen.distant||!citizen.owner.isCurrent())continue;
+      const saved=citizen.owner.saveWorkday(citizen.workday.snapshot(citizen.workday.position));
+      result=(result??true)&&saved;
+    }
     return result;
   }
   function citizenStatus(id){
@@ -286,6 +337,7 @@ export function createLiveMobSession({
       placementRevision:owner.placementRevision,intent:citizen.alert?'watch-threat':workday.intent,restored:workday.restored,
       ...(citizen.alert?{alert:{...citizen.alert}}:{}),
       ...(owner.readCompletedCycles?{completedCycles:owner.readCompletedCycles()}:{}),
+      ...(citizen.distant?{distant:{position:[...workday.position]}}:{}),
       actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
   }
   function aimedCitizen(id,eye,forward){
@@ -376,6 +428,7 @@ export function createLiveMobSession({
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
     residentHostiles=[];
+    for(const citizen of citizens.values())advanceUnloaded(citizen,dt);
     for(const citizen of citizens.values())prepareCitizen(citizen);
     if(!canAct()){
       weapon?.cancel();

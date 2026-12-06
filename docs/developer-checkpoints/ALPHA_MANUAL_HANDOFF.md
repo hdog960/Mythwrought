@@ -133,7 +133,12 @@ node --test tests/civ-production-funding.test.mjs tests/civ-commerce-inventory.t
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-production-payout
 ```
 
-The publican's counter is staffed only during a short serving rest, and a publican who walks out of loaded terrain stays dormant. A reopened stock session therefore may not see the counter staffed again. Keep each stock rehearsal to one staffed visit and use the scoped fixture counter for later native-owner steps.
+The publican's counter is staffed only during a five-second serving rest. Since v382 her schedule continues off-world when her next route point lies outside the player's streaming window, and a reopened game resumes it, so she returns to the counter about every three and a half minutes. `--stock-counter-return` buys at the first visit, waits for her to leave loaded terrain, reopens, walks back in as she approaches and buys again. Avoid long idle waits at the counter in rehearsals; walk in as she approaches, using `stockDesertCityPublican().citizen.distant.position`. [Counter return evidence](evidence/2026-12-06/v382-stock-counter-return.json) · [Off-world workday tests](../../tests/civ-unloaded-workday.test.mjs)
+
+```sh
+node --test tests/civ-unloaded-workday.test.mjs
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-counter-return
+```
 
 ## What to carry forward
 

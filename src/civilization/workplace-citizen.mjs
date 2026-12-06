@@ -7,7 +7,7 @@ import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } fro
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
-  canStartAtWorkplace }) {
+  canStartAtWorkplace, continueUnloaded = false }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -47,6 +47,8 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       createWorkday: workday.open, saveWorkday: workday.save,
       ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
       ...(watchHostiles ? { watchHostiles: true } : {}),
+      // Opt-in: the schedule keeps walking its authored route while the route lies outside resident terrain.
+      ...(continueUnloaded ? { continueUnloaded: true, unloadedSpeed: species.movement.speed * citizenWalkPace } : {}),
       ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });
   } finally { owner.close(); }
 }
@@ -109,17 +111,61 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   };
 }
 
+/** Walking pace of a workday citizen, as a fraction of its species speed. */
+export const citizenWalkPace = .8;
+
 export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles, startAtWorkplace = false) {
   const start = restored ?? (startAtWorkplace ?
     { shift: 0, waypoint: shifts[0].length - 1, wait: .001, position: shifts[0].at(-1) } : {});
   let { shift = 0, waypoint = 0, wait = 0 } = start;
   let intent = wait > 0 ? rest[shift] : travel[shift];
+  // Route cursor while the citizen walks its authored route outside resident terrain. No terrain is queried.
+  let distant = null;
   return {
     start: start.position ?? home,
     restored: Boolean(restored),
     get intent() { return intent; },
     get completedCycles() { return completedCycles; },
+    get goal() { return shifts[shift][waypoint]; },
+    get position() { return distant; },
     snapshot: position => ({ shift, waypoint, wait, position, ...(completedCycles === null ? {} : { completedCycles }) }),
+    enterUnloaded(position) {
+      distant = [...position];
+    },
+    /** Advance the same schedule along the authored route at the citizen's walking speed. */
+    advanceUnloaded(dt, speed) {
+      if (!distant || !(dt > 0) || !(speed > 0)) return distant;
+      let time = dt;
+      for (let step = 0; step < 8 && time > 0; step++) {
+        const goal = shifts[shift][waypoint];
+        const remaining = Math.hypot(goal[0] - distant[0], goal[2] - distant[2]);
+        if (remaining < arrivalDistance && Math.abs(distant[1] - goal[1]) < .08) {
+          if (waypoint === shifts[shift].length - 1) {
+            intent = rest[shift];
+            const resting = Math.min(time, restSeconds - wait);
+            wait += resting;
+            time -= resting;
+            if (wait < restSeconds) break;
+            if (shift === 1 && completedCycles !== null) completedCycles++;
+            shift = 1 - shift;
+            waypoint = 0;
+            wait = 0;
+          } else waypoint++;
+          continue;
+        }
+        intent = travel[shift];
+        const reach = speed * time;
+        if (reach >= remaining) {
+          distant = [...goal];
+          time -= remaining / speed;
+        } else {
+          const fraction = reach / remaining;
+          distant = distant.map((value, axis) => value + (goal[axis] - value) * fraction);
+          time = 0;
+        }
+      }
+      return distant;
+    },
     command(mob, dt, resident) {
       let goal = shifts[shift][waypoint];
       if (Math.hypot(mob.position[0] - goal[0], mob.position[2] - goal[2]) < arrivalDistance &&
@@ -140,7 +186,7 @@ export function createCitizenWorkday(shifts, home, { travel, rest }, restored, c
       const dx = goal[0] - mob.position[0], dz = goal[2] - mob.position[2];
       const remaining = Math.hypot(dx, dz);
       if (remaining > 0) return { direction: [dx / remaining, dz / remaining], mode: 'walk',
-        pace: Math.min(.8, remaining * 4) };
+        pace: Math.min(citizenWalkPace, remaining * 4) };
     },
   };
 }
