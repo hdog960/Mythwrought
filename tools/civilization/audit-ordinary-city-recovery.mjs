@@ -8,14 +8,15 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--publican-route-edit', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-leave', '--publican-route-edit', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
 const population = mode === '--population';
 const stockPayout = mode === '--stock-production-payout';
 const stockHandcraft = stockPayout || mode === '--stock-handcraft';
-const stockCounterReturn = mode === '--stock-counter-return';
+const stockCounterLeave = mode === '--stock-counter-leave';
+const stockCounterReturn = stockCounterLeave || mode === '--stock-counter-return';
 const stockCommerce = stockHandcraft || stockCounterReturn || mode === '--stock-commerce';
 const publicanRouteEdit = mode === '--publican-route-edit';
 const publican = population || retirement || stockCommerce || publicanRouteEdit || mode === '--publican';
@@ -798,72 +799,116 @@ try {
         const chunkDistance = (a, b) => Math.max(Math.abs(Math.floor(a[0] / 16) - Math.floor(b[0] / 16)),
           Math.abs(Math.floor(a[2] / 16) - Math.floor(b[2] / 16)));
         await buyOnce(continued);
-        // The player stays at the public stance while the publican's shift takes her out of loaded terrain.
-        const departed = Date.now();
-        const away = await continued.waitForFunction(stance => {
-          const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
-          const point = status?.distant?.position;
-          // Wait until the off-world schedule is beyond the streaming window, as a later visit would find it.
-          return point && !status.actor && Math.max(Math.abs(Math.floor(point[0] / 16) - Math.floor(stance[0] / 16)),
-            Math.abs(Math.floor(point[2] / 16) - Math.floor(stance[2] / 16))) > 2 ? status : null;
-        }, stance, { timeout: 240000 }).then(handle => handle.jsonValue());
-        const leftAfterSeconds = Math.round((Date.now() - departed) / 1000);
-        await continued.close();
-        const readWorkday = () => first.evaluate(async ({ id, seed }) => {
-          const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-          const { saffroncupLedgerWorkdaySuffix } = await import('/src/civilization/desert-city-resident.mjs');
-          const { saveFingerprint } = await import('/src/persistence.mjs');
-          const raw = mountainV8Storage(localStorage).getItem('mythwrought-civ-' + id + saffroncupLedgerWorkdaySuffix + '-workday-v1:' + seed);
-          const { payload, checksum } = JSON.parse(raw);
-          if (checksum !== saveFingerprint(payload)) throw Error('Invalid stock workday checksum');
-          return JSON.parse(payload).movement;
-        }, { id: serving.citizen.id, seed: scope.seed });
-        const savedAway = await readWorkday();
-        assert.ok(chunkDistance(savedAway.position, stance) > 2,
-          'The departure save did not keep the distant route position: ' + JSON.stringify({ savedAway, away }));
-        const reopened = await context.newPage();
-        await reopened.goto(appUrl, { waitUntil: 'domcontentloaded' });
-        await reopened.bringToFront();
-        // The reopened city restores the publican's saved off-world schedule before the player walks back in.
-        const resumedAway = await reopened.waitForFunction(() => {
-          const status = window.__mythwroughtTest?.stockDesertCityPublican?.()?.citizen;
-          return status?.distant ? status : null;
-        }, undefined, { timeout: 120000 }).then(handle => handle.jsonValue());
-        // The off-world schedule continues while the player is elsewhere. Walk back in as she approaches,
-        // so a long idle wait at the counter cannot be ended by an unrelated creature encounter.
-        const opened = Date.now();
-        const approaching = await reopened.waitForFunction(stance => {
+        const approach = page => page.waitForFunction(stance => {
           const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
           const point = status?.distant?.position;
           return point && status.intent === 'walk-to-tavern-counter' &&
             Math.max(Math.abs(Math.floor(point[0] / 16) - Math.floor(stance[0] / 16)),
               Math.abs(Math.floor(point[2] / 16) - Math.floor(stance[2] / 16))) <= 3 ? status : null;
         }, stance, { timeout: 420000 }).then(handle => handle.jsonValue());
-        await reopened.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
-        await reopened.waitForFunction(([x, y, z]) => {
-          const pose = window.__mythwroughtTest.m5ObservedPose();
-          return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
-        }, stance, { timeout: 60000 });
-        const returned = await reopened.waitForFunction(() => {
-          const current = window.__mythwroughtTest.stockDesertCityPublican();
-          return current?.access && current.citizen?.actor?.grounded ? current : null;
-        }, undefined, { timeout: 180000 }).then(handle => handle.jsonValue()).catch(async error => {
-          const state = await reopened.evaluate(() => ({ publican: window.__mythwroughtTest.stockDesertCityPublican(),
-            mobs: window.__mythwroughtTest.mobStatus(), pose: window.__mythwroughtTest.m5ObservedPose(),
-            status: document.querySelector('#status').textContent }));
-          throw Error('The publican did not return to the counter: ' + JSON.stringify(state), { cause: error });
-        });
-        const returnSeconds = Math.round((Date.now() - opened) / 1000);
-        assert.equal(returned.citizen.id, serving.citizen.id);
-        assert.equal(returned.citizen.intent, 'serve-in-taproom');
-        assert.deepEqual(returned.access.point, stance);
-        await buyOnce(reopened);
-        await reopened.close();
-        workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, leftAfterSeconds,
-          leftLoadedTerrain: { intent: away.intent, position: away.distant.position }, savedDistantPosition: savedAway.position,
-          savedShift: savedAway.shift, reopenedOffWorld: Boolean(resumedAway.distant),
-          approachedOffWorld: approaching.distant.position, returnSeconds,
-          returnedToCounter: returned.access.point, reopenedCounterBought: true };
+        const serveAgain = async page => {
+          await page.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+          await page.waitForFunction(([x, y, z]) => {
+            const pose = window.__mythwroughtTest.m5ObservedPose();
+            return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
+          }, stance, { timeout: 60000 });
+          return page.waitForFunction(() => {
+            const current = window.__mythwroughtTest.stockDesertCityPublican();
+            return current?.access && current.citizen?.actor?.grounded ? current : null;
+          }, undefined, { timeout: 180000 }).then(handle => handle.jsonValue());
+        };
+        if (stockCounterLeave) {
+          // The player walks off while the publican is physically on her way home, then comes back later.
+          const walking = await continued.waitForFunction(() => {
+            const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
+            return status?.actor?.grounded && status.intent === 'return-to-bedside' ? status : null;
+          }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+          await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2192, 13, -655));
+          const leftBehind = await continued.waitForFunction(() => {
+            const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
+            return status?.distant && !status.actor ? status : null;
+          }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+          const away = Date.now();
+          const approaching = await approach(continued);
+          const returned = await serveAgain(continued);
+          const returnSeconds = Math.round((Date.now() - away) / 1000);
+          assert.equal(returned.citizen.id, serving.citizen.id);
+          assert.equal(returned.citizen.intent, 'serve-in-taproom');
+          assert.deepEqual(returned.access.point, stance);
+          await buyOnce(continued);
+          await continued.close();
+          workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true,
+            leftWhileWalking: walking.actor.position, offWorldAfterPlayerLeft: leftBehind.distant.position,
+            approachedOffWorld: approaching.distant.position, returnSeconds, returnedToCounter: returned.access.point,
+            sameSessionCounterBought: true };
+        } else {
+          // The player stays at the public stance while the publican's shift takes her out of loaded terrain.
+          const departed = Date.now();
+          const away = await continued.waitForFunction(stance => {
+            const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
+            const point = status?.distant?.position;
+            // Wait until the off-world schedule is beyond the streaming window, as a later visit would find it.
+            return point && !status.actor && Math.max(Math.abs(Math.floor(point[0] / 16) - Math.floor(stance[0] / 16)),
+              Math.abs(Math.floor(point[2] / 16) - Math.floor(stance[2] / 16))) > 2 ? status : null;
+          }, stance, { timeout: 240000 }).then(handle => handle.jsonValue());
+          const leftAfterSeconds = Math.round((Date.now() - departed) / 1000);
+          await continued.close();
+          const readWorkday = () => first.evaluate(async ({ id, seed }) => {
+            const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+            const { saffroncupLedgerWorkdaySuffix } = await import('/src/civilization/desert-city-resident.mjs');
+            const { saveFingerprint } = await import('/src/persistence.mjs');
+            const raw = mountainV8Storage(localStorage).getItem('mythwrought-civ-' + id + saffroncupLedgerWorkdaySuffix + '-workday-v1:' + seed);
+            const { payload, checksum } = JSON.parse(raw);
+            if (checksum !== saveFingerprint(payload)) throw Error('Invalid stock workday checksum');
+            return JSON.parse(payload).movement;
+          }, { id: serving.citizen.id, seed: scope.seed });
+          const savedAway = await readWorkday();
+          assert.ok(chunkDistance(savedAway.position, stance) > 2,
+            'The departure save did not keep the distant route position: ' + JSON.stringify({ savedAway, away }));
+          const reopened = await context.newPage();
+          await reopened.goto(appUrl, { waitUntil: 'domcontentloaded' });
+          await reopened.bringToFront();
+          // The reopened city restores the publican's saved off-world schedule before the player walks back in.
+          const resumedAway = await reopened.waitForFunction(() => {
+            const status = window.__mythwroughtTest?.stockDesertCityPublican?.()?.citizen;
+            return status?.distant ? status : null;
+          }, undefined, { timeout: 120000 }).then(handle => handle.jsonValue());
+          // The off-world schedule continues while the player is elsewhere. Walk back in as she approaches,
+          // so a long idle wait at the counter cannot be ended by an unrelated creature encounter.
+          const opened = Date.now();
+          const approaching = await reopened.waitForFunction(stance => {
+            const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
+            const point = status?.distant?.position;
+            return point && status.intent === 'walk-to-tavern-counter' &&
+              Math.max(Math.abs(Math.floor(point[0] / 16) - Math.floor(stance[0] / 16)),
+                Math.abs(Math.floor(point[2] / 16) - Math.floor(stance[2] / 16))) <= 3 ? status : null;
+          }, stance, { timeout: 420000 }).then(handle => handle.jsonValue());
+          await reopened.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+          await reopened.waitForFunction(([x, y, z]) => {
+            const pose = window.__mythwroughtTest.m5ObservedPose();
+            return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z && Math.abs(pose.feet - y) < .025;
+          }, stance, { timeout: 60000 });
+          const returned = await reopened.waitForFunction(() => {
+            const current = window.__mythwroughtTest.stockDesertCityPublican();
+            return current?.access && current.citizen?.actor?.grounded ? current : null;
+          }, undefined, { timeout: 180000 }).then(handle => handle.jsonValue()).catch(async error => {
+            const state = await reopened.evaluate(() => ({ publican: window.__mythwroughtTest.stockDesertCityPublican(),
+              mobs: window.__mythwroughtTest.mobStatus(), pose: window.__mythwroughtTest.m5ObservedPose(),
+              status: document.querySelector('#status').textContent }));
+            throw Error('The publican did not return to the counter: ' + JSON.stringify(state), { cause: error });
+          });
+          const returnSeconds = Math.round((Date.now() - opened) / 1000);
+          assert.equal(returned.citizen.id, serving.citizen.id);
+          assert.equal(returned.citizen.intent, 'serve-in-taproom');
+          assert.deepEqual(returned.access.point, stance);
+          await buyOnce(reopened);
+          await reopened.close();
+          workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, leftAfterSeconds,
+            leftLoadedTerrain: { intent: away.intent, position: away.distant.position }, savedDistantPosition: savedAway.position,
+            savedShift: savedAway.shift, reopenedOffWorld: Boolean(resumedAway.distant),
+            approachedOffWorld: approaching.distant.position, returnSeconds,
+            returnedToCounter: returned.access.point, reopenedCounterBought: true };
+        }
       } else if (stockCommerce) {
         await continued.getByRole('button', { name: 'Trade', exact: true }).click();
         const panel = continued.getByRole('region', { name: 'Commerce' });
@@ -993,8 +1038,10 @@ try {
           const residents = game.stockDesertCityResidents();
           const neighbor = residents.find(resident => resident.id === remoteId);
           const publican = residents.find(resident => resident.id === publicanId);
-          if (!neighbor?.actor?.grounded || !['active', 'idle'].includes(neighbor.actor.state) || publican?.actor?.state !== 'dormant') return null;
-          return { neighbor, publicanState: publican.actor.state, awake: game.mobStatus().counts.awake };
+          // Since v384 the publican left behind keeps her schedule off-world instead of going dormant.
+          if (!neighbor?.actor?.grounded || !['active', 'idle'].includes(neighbor.actor.state) ||
+              !publican?.distant || publican.actor) return null;
+          return { neighbor, publicanState: 'off-world', awake: game.mobStatus().counts.awake };
         }, { remoteId, publicanId: serving.citizen.id }, { timeout: 60000 }).then(handle => handle.jsonValue());
         assert.ok(distant.awake >= 1 && distant.awake <= 8);
         workday = { ...serving, secondWriterRefused, cityPopulation: city, distant, awakeLimit: 8 };

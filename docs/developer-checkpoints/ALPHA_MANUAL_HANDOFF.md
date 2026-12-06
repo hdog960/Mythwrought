@@ -146,6 +146,12 @@ v383 stands the publican down when any of her 196 authored route points is no lo
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --publican-route-edit
 ```
 
+v384 also moves the publican off-world when the player leaves her behind, instead of freezing her dormant. `--stock-counter-leave` buys, teleports away while she walks home, returns as she approaches, and buys again in the same session. `--population` now expects the distant publican off-world. [Leave and return evidence](evidence/2026-12-06/v384-stock-counter-leave.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-counter-leave
+```
+
 ## What to carry forward
 
 - Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)

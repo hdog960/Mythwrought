@@ -275,7 +275,15 @@ export function createLiveMobSession({
     if(!actor)return;
     if(!queryResident(actor.position)){
       citizen.alert=null;
-      engine.transition(actor.id,'dormant');
+      if(owner.continueUnloaded&&beyondStreaming(actor.position)){
+        // The player left her behind. Keep her schedule instead of freezing her where she stood.
+        const position=[...actor.position];
+        engine.transition(actor.id,'removed');
+        citizenActors.delete(actor.id);
+        citizen.actorId=null;
+        enterUnloaded(citizen,position);
+      }
+      else engine.transition(actor.id,'dormant');
     }
     else if(owner.continueUnloaded&&actor.grounded&&!beyondStreaming(actor.position)&&
         !queryResident(citizen.workday.goal)&&beyondStreaming(citizen.workday.goal)){
