@@ -90,3 +90,32 @@ test('bounds, lifecycle events, deterministic randomness and disposal leave save
   assert.equal(engine.advance(FIXED_STEP), 0);
   assert.equal(JSON.stringify(world.base.save()), before);
 });
+
+test('projected citizens can step without moving the committed actors in the same engine', () => {
+  const query = createWorldQuery(arena(), { resident: () => true });
+  const engine = new MobEngine(query, 180, { maxEntities: 4, maxActive: 3 });
+  const resident = engine.spawn('deer', [-1.5, -32, .5]);
+  const citizen = engine.spawn('goblin', [-.5, -34, 1.5]);
+  const secondCitizen = engine.spawn('goblin', [-.5, -34, -.5]);
+  const sleeping = engine.spawn('glownewt', [.5, -34, 1.5], { dormant: true });
+  const before = engine.get(resident);
+  for (let i = 0; i < 10; i++) {
+    engine.advance(FIXED_STEP, actor => {
+      assert.equal(actor.id, citizen);
+      return [1, 0];
+    }, citizen);
+  }
+  assert.equal(engine.get(citizen).state, 'active');
+  assert.ok(engine.get(citizen).position[0] > 0);
+  const previousSecond = engine.get(secondCitizen);
+  const stepped = [];
+  engine.advance(FIXED_STEP, actor => {
+    stepped.push(actor.id);
+    return [1, 0];
+  }, [citizen, secondCitizen]);
+  assert.deepEqual(stepped, [citizen, secondCitizen]);
+  assert.ok(engine.get(secondCitizen).position[0] > previousSecond.position[0]);
+  assert.deepEqual(engine.get(resident), before);
+  assert.equal(engine.transition(sleeping, 'idle'), false);
+  assert.deepEqual(engine.counts(), { total: 4, awake: 3 });
+});

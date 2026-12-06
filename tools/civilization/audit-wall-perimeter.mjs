@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
+import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
+  settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+
+const [builder, ...extra] = process.argv.slice(2);
+assert.ok(builder && extra.length === 0, 'Pass the pinned Builder checkout');
+const { builderHead, inherited } = await openPinnedBuilderSources(builder);
+const { createWallPlacementContract, planWallPlacement } = await import(pathToFileURL(
+  resolve(builder, 'src/building-pool/unified/wall-placement.mjs')));
+const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+const { rows } = await readJson(resolve(builder,
+  'docs/building-pool/unified/qualification/session58-medium-walls-placement.json'));
+const { firstWitnesses } = await readJson(new URL(
+  '../../docs/developer-checkpoints/evidence/2026-12-04/civ-site-distribution.json', import.meta.url));
+const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
+const offsets = Array.from({ length: 13 }, (_, i) => (i - 6) * 8);
+const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+// Spread early reads around the perimeter, then check every remaining original
+// foundation column before invoking the more expensive clearance planner.
+function orderedContacts(points) {
+  const priority = [0];
+  const nearest = new Float64Array(points.length).fill(Infinity);
+  while (priority.length < Math.min(24, points.length)) {
+    const [x, z] = points[priority.at(-1)];
+    for (const [i, [px, pz]] of points.entries()) {
+      nearest[i] = Math.min(nearest[i], (x - px) ** 2 + (z - pz) ** 2);
+    }
+    let next = 0;
+    for (let i = 1; i < nearest.length; i++) if (nearest[i] > nearest[next]) next = i;
+    priority.push(next);
+  }
+  const prioritized = new Set(priority);
+  return [...priority.map(i => points[i]), ...points.filter((_, i) => !prioritized.has(i))];
+}
+
+function orient(x, z, width, depth, turns) {
+  switch (turns) {
+    case 1: return [depth - z - 1, x];
+    case 2: return [width - x - 1, depth - z - 1];
+    case 3: return [z, width - x - 1];
+    default: return [x, z];
+  }
+}
+
+function survey(world, site, contract, kind) {
+  const [width, , depth] = contract.placement.dimensions;
+  const [cx, , cz] = site.center;
+  const contacts = orderedContacts(contract.placement.foundations);
+  const surfaces = new Map(), refusals = {};
+  let attempted = 0, flat = 0;
+  let candidate;
+  function surfaceAt(x, z) {
+    const key = x + ',' + z;
+    if (!surfaces.has(key)) {
+      const surface = settlementBiomeAt(x, z, world.seed) === site.biome
+        ? readSettlementBearingColumn(world, x, z) : null;
+      surfaces.set(key, surface && !surface.water ? { ...surface, kind, bearing: true } : null);
+    }
+    return surfaces.get(key);
+  }
+  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
+    for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
+      for (let y = y0; y < y1; y++) {
+        if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
+      }
+    }
+    return true;
+  }
+  function canUseEntrance({ at: [x, y, z], facing }) {
+    const [dx, dz] = directions[facing], route = [];
+    let previous = y;
+    for (let step = 1; step <= 10; step++) {
+      const ax = x + step * dx, az = z + step * dz;
+      const surface = surfaceAt(ax, az);
+      if (!surface || Math.abs(surface.topY + 1 - previous) > 1) return false;
+      previous = surface.topY + 1;
+      route.push({ x: ax, feet: previous, z: az });
+    }
+    return traverseRetainedDescent(world, route).ok && traverseRetainedDescent(world, route.toReversed()).ok;
+  }
+
+  search: for (const turns of contract.placement.orientations) {
+    const placed = contacts.map(([x, z]) => orient(x, z, width, depth, turns));
+    const [extentX, extentZ] = turns % 2 ? [depth, width] : [width, depth];
+    for (const dz of offsets) for (const dx of offsets) {
+      const ox = cx + dx - Math.floor(extentX / 2), oz = cz + dz - Math.floor(extentZ / 2);
+      attempted++;
+      let top, reason;
+      for (const [x, z] of placed) {
+        const surface = surfaceAt(ox + x, oz + z);
+        if (!surface) { reason = 'surface'; break; }
+        if (top !== undefined && surface.topY !== top) { reason = 'surface-rise'; break; }
+        top = surface.topY;
+      }
+      if (!reason) {
+        flat++;
+        const origin = [ox, top + 1, oz];
+        const plan = planWallPlacement(contract, { origin, turns }, {
+          surfaceAt, isClear, canUseEntrance, canConnectRoad: canUseEntrance,
+        });
+        if (plan.ok) {
+          candidate = { origin, turns, entrances: plan.entrances.length, fillCells: plan.foundationCells };
+          break search;
+        }
+        reason = plan.reason;
+      }
+      refusals[reason] = (refusals[reason] ?? 0) + 1;
+    }
+  }
+  return { attempted, flat, distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
+}
+
+const results = [];
+for (const { canonicalId, sourceVersion, criteria } of rows) {
+  const { blueprint, entry } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
+  assert.equal(digest(blueprint), sourceVersion);
+  assert.equal(criteria.maxSurfaceRise, 0);
+  assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
+  const contract = createWallPlacementContract(blueprint, criteria);
+  const [kind] = contract.placement.surfaceKinds;
+  const cases = [];
+  for (const { id } of firstWitnesses[entry.biome + '/city']) {
+    const [, , seed, rx, rz] = id.split(':').map(Number);
+    const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+    const prior = world.save();
+    const site = discoverSettlementSite(world, rx, rz);
+    if (!site) cases.push({ id, seed, result: 'city-site-refused-by-current-profile' });
+    else {
+      assert.equal(site.id, id);
+      assert.equal(site.biome, entry.biome);
+      assert.equal(site.classification, 'city');
+      cases.push({ id, seed, center: site.center, ...survey(world, site, contract, kind) });
+    }
+    assert.deepEqual(world.save(), prior);
+  }
+  results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
+    contacts: contract.placement.foundations.length, criteria, cases });
+}
+console.log(JSON.stringify({ builderHead, generator, offsets, results }, null, 2));

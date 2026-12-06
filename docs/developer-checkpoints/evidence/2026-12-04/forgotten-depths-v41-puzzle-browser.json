@@ -1,0 +1,263 @@
+{
+  "release": "20261204-fd-v41-rune-puzzle-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 695,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": 475.3645796634722,
+      "z": 124.5,
+      "feet": -120.99839825699999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.7098053140444,
+      "z": 94.58650054007232,
+      "feet": -120.99839825699999,
+      "yaw": 3.1370786730314375,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.5014663212416,
+      "z": 64.70323327633584,
+      "feet": -120.99839825699999,
+      "yaw": -3.1345603947461567,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.500095155246,
+      "z": 61.71098440176918,
+      "feet": -120.99839825699999,
+      "yaw": -3.141141647537569,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 478.33755457752034,
+      "z": 64.34129104369566,
+      "feet": -120.99839825699999,
+      "yaw": 0.7970321246481586,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.6425315165569,
+      "z": 67.35246411079166,
+      "feet": -120.99839825699999,
+      "yaw": -0.7681474274352328,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 472.6774611837603,
+      "z": 64.66133171560692,
+      "feet": -120.99839825699999,
+      "yaw": -2.308621774018426,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "puzzle:r0.4",
+      "step": 1,
+      "dials": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "solved": false,
+      "revision": 1
+    },
+    {
+      "id": "puzzle:r0.4",
+      "step": 2,
+      "dials": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "solved": false,
+      "revision": 2
+    },
+    {
+      "id": "puzzle:r0.4",
+      "step": 3,
+      "dials": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "solved": false,
+      "revision": 3
+    },
+    {
+      "id": "puzzle:r0.4",
+      "step": 4,
+      "dials": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "solved": true,
+      "revision": 4
+    }
+  ],
+  "outcomes": [
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "s1",
+      "progress": {
+        "id": "puzzle:r0.4",
+        "step": 1,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 1
+      },
+      "receipt": null
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "s2",
+      "progress": {
+        "id": "puzzle:r0.4",
+        "step": 2,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 2
+      },
+      "receipt": null
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "s3",
+      "progress": {
+        "id": "puzzle:r0.4",
+        "step": 3,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 3
+      },
+      "receipt": null
+    },
+    {
+      "kind": "dungeon-puzzle-solved",
+      "station": "s0",
+      "progress": {
+        "id": "puzzle:r0.4",
+        "step": 4,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": true,
+        "revision": 4
+      },
+      "receipt": {
+        "puzzleId": "puzzle:r0.4",
+        "receiptId": "gi2:8",
+        "status": "committed",
+        "identity": {
+          "seed": 180,
+          "profile": "mythwrought-world-ascension-v41",
+          "sourceVersion": "fd-v41-relocated-candidate-r2",
+          "dungeonId": "fd:v1:180:-1:0",
+          "layoutVersion": 1,
+          "layoutDigest": "fd1:ea34827bc9b99ae0"
+        },
+        "progress": {
+          "id": "puzzle:r0.4",
+          "step": 4,
+          "dials": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "solved": true,
+          "revision": 4
+        }
+      }
+    }
+  ],
+  "dungeon": {
+    "schema": 1,
+    "seed": 180,
+    "profile": "mythwrought-world-ascension-v41",
+    "sourceVersion": "fd-v41-relocated-candidate-r2",
+    "dungeonId": "fd:v1:180:-1:0",
+    "layoutVersion": 1,
+    "layoutDigest": "fd1:ea34827bc9b99ae0",
+    "discovered": [
+      "r0.0",
+      "r0.1",
+      "r0.2",
+      "r0.4"
+    ],
+    "openDoors": [],
+    "disarmedTraps": [],
+    "solvedPuzzles": [
+      "puzzle:r0.4"
+    ],
+    "defeatedBosses": [],
+    "claimedRewards": []
+  },
+  "revision": 8,
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true
+}

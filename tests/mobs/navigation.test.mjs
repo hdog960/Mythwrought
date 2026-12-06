@@ -60,6 +60,21 @@ test('navigation never routes into an unloaded chunk or from unknown ground', ()
   assert.equal(findRoute(query, deer, goal, start).status, 'unreachable');
 });
 
+test('scoped larger bodies remain blocked by unknown or occupied owner boundaries', () => {
+  const world = arena();
+  const body = { radius: 1.32, height: 1.33 };
+  const point = [-.5, -34, .5];
+  const ordinary = createWorldQuery(world, { resident: () => true });
+  const scoped = createWorldQuery(world, { resident: () => true, maxBodyRadius: body.radius });
+  const splitOwner = createWorldQuery(world, { resident: cx => cx < 0, maxBodyRadius: body.radius });
+  assert.equal(ordinary.volume(point, body), 'unknown');
+  assert.equal(scoped.grounded(point, body), true);
+  assert.equal(splitOwner.volume(point, body), 'unknown');
+  world.set(0, -34, 0, BLOCK.STONE);
+  assert.equal(scoped.volume(point, body), 'solid');
+  assert.throws(() => createWorldQuery(world, { resident: () => true, maxBodyRadius: 2.01 }), RangeError);
+});
+
 test('sensing distinguishes visible targets, sound behind terrain, light and hazards', () => {
   const world = arena();
   const query = createWorldQuery(world, { resident: () => true, observe: clear });

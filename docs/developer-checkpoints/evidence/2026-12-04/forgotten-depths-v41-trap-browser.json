@@ -1,0 +1,105 @@
+{
+  "release": "20261204-fd-v41-mechanical-traps-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 699,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": 445.26555444825874,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.5019619973594,
+      "z": 94.69852227093159,
+      "feet": -120.99846435799999,
+      "yaw": 3.133948460998625,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.50162582946047,
+      "z": 69.71022843556212,
+      "feet": -120.99846435799999,
+      "yaw": -3.1415147919860718,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.50005689897387,
+      "z": 64.68221017168467,
+      "feet": -120.99846435799999,
+      "yaw": -3.1412803834436063,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "ready": {
+    "id": "trap:r0.15",
+    "family": "freezing-vent",
+    "phase": "ready",
+    "cycle": 0,
+    "exposure": []
+  },
+  "warning": {
+    "id": "trap:r0.15",
+    "family": "freezing-vent",
+    "phase": "warning",
+    "cycle": 1,
+    "exposure": [],
+    "vertices": 360
+  },
+  "exposure": {
+    "id": "trap:r0.15",
+    "family": "freezing-vent",
+    "phase": "active",
+    "cycle": 1,
+    "exposure": [
+      [
+        445,
+        -121,
+        64
+      ],
+      [
+        445,
+        -120,
+        64
+      ]
+    ],
+    "vertices": 504
+  },
+  "revision": 3,
+  "glError": 0,
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true
+}

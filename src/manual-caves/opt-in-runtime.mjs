@@ -2,6 +2,7 @@
 // Staging API ONLY. No main.mjs, HTML, seed selector, PWA, startup, storage
 // schema or main branch registration; explicitly approved *new* cave worlds.
 import {VoxelWorld,worldKey} from '../voxel.mjs';
+import {LEGACY_WORLD_MIN_Y} from '../depth.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {CAVE_PROFILE_KIND,CaveVoxelWorld,sourceCaveCell} from './cave-voxel-world.mjs';
 import {planNewCaveEntrances} from './entrance-preflight.mjs';
@@ -67,12 +68,33 @@ export function restoreStagedCaveRuntime(payload,{approved=false,profile}={}){
 }
 
 const combinedCaves=new Map();
+function surfaceCaveBounds(base){
+  const byHeight=[];
+  // Only these two maps can answer at or above the original surface floor.
+  // They are complete before the combined environment publishes its reader.
+  for(const cells of [base.cavePortalCells,base.caveEastCells])for(const key of cells.keys()){
+    const [x,y,z]=key.split(',').map(Number);
+    if(y<LEGACY_WORLD_MIN_Y)continue;
+    const index=y-LEGACY_WORLD_MIN_Y;
+    const bounds=byHeight[index]??={minX:x,maxX:x,minZ:z,maxZ:z};
+    bounds.minX=Math.min(bounds.minX,x);bounds.maxX=Math.max(bounds.maxX,x);
+    bounds.minZ=Math.min(bounds.minZ,z);bounds.maxZ=Math.max(bounds.maxZ,z);
+  }
+  return byHeight;
+}
 export function combinedEnvironmentCaves(seed){
   if(!combinedCaves.has(seed)){
     const {world,entrancePlan}=attachVerifiedEntrances(new CaveVoxelWorld(seed,{approved:true}));
     const base=world.base;
+    const surface=surfaceCaveBounds(base);
     combinedCaves.set(seed,Object.freeze({
-      get:(x,y,z)=>sourceCaveCell(base,x,y,z),
+      get(x,y,z){
+        if(y>=LEGACY_WORLD_MIN_Y){
+          const bounds=surface[y-LEGACY_WORLD_MIN_Y];
+          if(!bounds||x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ)return undefined;
+        }
+        return sourceCaveCell(base,x,y,z);
+      },
       cavePlanReport:base.cavePlanReport,
       entranceSites:Object.freeze(entrancePlan.entrances.map(({name,mouth})=>Object.freeze({name,mouth})))
     }));

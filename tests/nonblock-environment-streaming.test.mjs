@@ -1,9 +1,47 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BLOCK} from '../src/voxel.mjs';
+import {BLOCK,collides,raycast} from '../src/voxel.mjs';
 import {FourRegionWorld,fourRegionProfile,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR} from '../src/manual-biomes/profile-world.mjs';
+import {WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR} from '../src/environment-ground.mjs';
+import {buttonMushroomSites} from '../src/age-of-harvest/button-mushroom-sites.mjs';
 import {planEnvironmentalScenery} from '../src/nonblock/staged-habitats.mjs';
 import {createCandidateScene,describeCandidateObject} from '../src/nonblock/candidate-scene.mjs';
+
+test('the signed v43 mushroom sources stream naturally and meet the original scenery ray',()=>{
+  const generator=WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+  const stances=new Map([
+    ['-10,8,-21',[-11.5,8,-20.5]], ['29,7,-27',[31.5,7,-26.5]],
+    ['38,8,5',[40.5,8,5.5]], ['19,7,-38',[21.5,7,-37.5]],
+    ['21,9,3',[23.5,10,3.5]], ['-37,6,-14',[-34.5,6,-13.5]],
+    ['-42,6,3',[-39.5,6,3.5]], ['-42,8,59',[-39.5,8,59.5]],
+  ]);
+  for(const seed of [180,-743]){
+    const world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+    const sites=buttonMushroomSites({seed,base:world});
+    assert.equal(sites.length,4);
+    for(const site of sites){
+      const [x,,z]=site.cell, layout=planEnvironmentalScenery(world,Math.floor(x/16),Math.floor(z/16));
+      const plan=layout.find(candidate=>describeCandidateObject(seed,candidate).instanceKey===site.instanceKey);
+      assert.ok(plan);
+      const object=describeCandidateObject(seed,plan);
+      const stance=stances.get(site.cell.join(','));
+      assert.equal(collides(world,...stance),false);
+      assert.equal(collides(world,stance[0],stance[1]-.03,stance[2]),true);
+      let claimed=false;
+      const scene=createCandidateScene(seed,generator,layout,{
+        storage:{getItem:()=>null},blockAt:(...point)=>world.get(...point)!==BLOCK.AIR,
+        voxelPick:(origin,direction,limit)=>raycast(world,origin,direction,limit),
+        ownedRemoval:key=>claimed&&key===site.instanceKey,
+      });
+      const eye=[stance[0],stance[1]+1.55,stance[2]];
+      const direction=object.min.map((min,axis)=>(min+object.max[axis])/2-eye[axis]);
+      assert.equal(scene.pick(eye,direction)?.instanceKey,site.instanceKey);
+      claimed=true;
+      assert.notEqual(scene.pick(eye,direction)?.instanceKey,site.instanceKey);
+    }
+    assert.deepEqual(world.save(),{schema:1,seed,edits:[]});
+  }
+});
 
 test('environment scenery is deterministic, bounded, and agrees across overlapping chunks',()=>{
   const seed=179,profile=fourRegionProfile(seed,M7_ENVIRONMENT_GENERATOR);

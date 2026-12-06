@@ -1,0 +1,164 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v45",
+  "seed": 42,
+  "site": "civ:surface-v1:42:4:4",
+  "center": [
+    3444,
+    8,
+    3528
+  ],
+  "surveys": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "attempts": 153,
+      "refusals": {
+        "plot-surface": 135,
+        "foundation-depth": 17
+      }
+    },
+    {
+      "canonicalId": "r1:house:desert:small:015",
+      "attempts": 472,
+      "refusals": {
+        "plot-reserved": 432,
+        "foundation-depth": 38,
+        "road": 1
+      }
+    }
+  ],
+  "sources": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        3439,
+        10,
+        3499
+      ],
+      "turns": 2,
+      "approachFill": [
+        {
+          "x": 3460,
+          "z": 3538,
+          "fromY": 8,
+          "toYExclusive": 10
+        },
+        {
+          "x": 3460,
+          "z": 3539,
+          "fromY": 8,
+          "toYExclusive": 9
+        }
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:small:015",
+      "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+      "origin": [
+        3478,
+        10,
+        3520
+      ],
+      "turns": 3,
+      "approachFill": [
+        {
+          "x": 3477,
+          "z": 3537,
+          "fromY": 9,
+          "toYExclusive": 10
+        }
+      ]
+    }
+  ],
+  "stageHashes": {
+    "placement": "666ba59e4059934eb31f542fb6c7d0ef86af2e971248ea5965b3bfdb43eaae74",
+    "road": "a278ab313aeba691a553220bb86e8edeb69d9030506c68d005c73adee70a1d27"
+  },
+  "replay": {
+    "schema": 1,
+    "baseEdits": 10532,
+    "pack2Cells": 63,
+    "manual14Cells": 27,
+    "pack5Instances": 5,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "5d4272a5cef55437f0961c424f95a22fc66aab7febe3b77319c103abda61d7c3",
+    "paving": "limestone-cobbled-walk",
+    "roadCells": 17,
+    "roadSha256": "35c1065bba9fbb46df5431374c8adc3cdb8a328ab8ac5cd4e23fd69930638b38",
+    "roadEnds": [
+      {
+        "at": [
+          3460,
+          7,
+          3542
+        ],
+        "id": 258
+      },
+      {
+        "at": [
+          3473,
+          7,
+          3537
+        ],
+        "id": 260
+      }
+    ],
+    "houses": [
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "walkableCellsChecked": 602,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            3460.4,
+            8,
+            3542.5
+          ],
+          "to": [
+            3460.4,
+            11.000923828125002,
+            3535.9854166666655
+          ]
+        }
+      },
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "walkableCellsChecked": 318,
+        "doorPairsChecked": 7,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            3473.5,
+            8,
+            3537.4
+          ],
+          "to": [
+            3480.0145833333345,
+            11.000923828125002,
+            3537.4
+          ]
+        }
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 319,
+      "reached": 19,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 315,
+      "reached": 19,
+      "reason": null
+    },
+    "originalConstructionPreserved": true,
+    "reservedAndStaleRefused": true
+  },
+  "productionAdmitted": false,
+  "originalSavePreserved": true
+}

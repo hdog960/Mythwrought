@@ -1,17 +1,22 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { BLOCK, chunkWindow, raycast } from '../src/voxel.mjs';
+import { BLOCK, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
+import { UPPER_GPU_OWNERS, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
 import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
 import { naturalCaveCorridor } from '../src/exploration-cues.mjs';
-import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
+import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR,
+  WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
+import { surveyDesertBasin } from '../src/world-ascension/dry-basin.mjs';
+import { createAscensionWildsLandmarks } from '../src/world-ascension/wilds-landmarks.mjs';
 
 const ascension = 'mythwrought-world-ascension-v1';
 
@@ -202,4 +207,127 @@ test('ordinary Frostbound scenery uses the existing selection and removal sideca
   const restored = open();
   assert.equal(restored.visible().some(object => object.instanceKey === selection.hit.instanceKey), false);
   assert.deepEqual(world.save().edits, []);
+});
+
+test('the Shattered Peaks profile preserves v1, retained regions and exact peak meshes', () => {
+  const seed = 180, crest = [-528, 127, 0];
+  const [x, y, z] = crest;
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, ascension));
+  const profile = fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  const base = new FourRegionWorld(seed, profile), world = new Pack2LiveWorld(base);
+
+  assert.equal(historic.get(...crest), BLOCK.AIR);
+  assert.equal(historic.set(...crest, BLOCK.WOOD), true);
+  const v1Save = historic.save();
+  const v1Reopened = restoreFourRegionWorld(v1Save, historic.generationProfile);
+  assert.deepEqual(v1Reopened.save(), v1Save);
+  assert.equal(v1Reopened.get(...crest), BLOCK.WOOD);
+  assert.equal(v1Reopened.set(...crest, BLOCK.AIR), true);
+  assert.deepEqual(v1Reopened.save().edits, []);
+  assert.deepEqual(base.upperSourceProfile, historic.upperSourceProfile);
+  assert.equal(world.get(119, 5, 347), 275);
+  assert.equal(world.getPack2State(119, 4, 347)?.source, true);
+  assert.equal(world.get(150, -31, 128), BLOCK.AIR);
+
+  const material = world.get(...crest);
+  assert.equal(material, 505);
+  assert.notEqual(world.get(x, 19, z), BLOCK.AIR);
+  assert.notEqual(world.get(x, 20, z), BLOCK.AIR);
+  assert.equal(world.get(x, y + 1, z), BLOCK.AIR);
+  assert.equal(collides(world, x + .5, y + .99, z + .5), true);
+  assert.equal(collides(world, x + .5, y + 1, z + .5), false);
+  assert.deepEqual(raycast(world, [x + .5, y + 2, z + .5], [0, -1, 0], 3)?.hit, crest);
+
+  const legacy = chunkWindow(x + .5, z + .5, 2).map(chunk => ({ ...chunk, section: 0 }));
+  for (const feet of [9, y + 1]) {
+    const player = { x: x + .5, feet, z: z + .5 };
+    const owners = planHeightStream(world, player, legacy);
+    assert.equal(owners.length, 25);
+    assert.equal(owners.filter(owner => owner.section > 0 && owner.occupied).length, UPPER_GPU_OWNERS);
+    assert.ok(physicalBodyRegions(player).every(body => owners.some(({ cx, cz, section }) =>
+      runtimeMeshKey(cx, cz, section) === body.key)));
+  }
+  const { cx, cz, section } = physicalRegionAt(...crest);
+  const ground = meshChunk(base, cx, cz, 0), summit = meshChunk(base, cx, cz, section + 1);
+  const hash = vertices => createHash('sha256').update(new Uint8Array(vertices.buffer,
+    vertices.byteOffset, vertices.byteLength)).digest('hex');
+  assert.equal(hash(ground), '2d93125264065ecd8bdf40a6b7155d7909e3cc63a458c26eadb6140e7e36c846');
+  assert.equal(hash(summit), 'ce9723e6a5bb90b9ed568b6fa61529b4691968d8307d6de9b201b959f8e5578d');
+  assert.equal(validateUpperSectionGeometry(summit, new Float32Array()), summit.byteLength);
+  assert.equal(world.set(...crest, BLOCK.AIR), true);
+  const saved = world.save();
+  const reopened = restoreFourRegionWorld(saved, profile);
+  assert.equal(reopened.generationProfile.generator, WORLD_ASCENSION_PEAKS_GENERATOR);
+  assert.deepEqual(reopened.save(), { schema: 1, seed, edits: [[...crest, BLOCK.AIR]] });
+  assert.equal(reopened.get(...crest), BLOCK.AIR);
+  assert.equal(reopened.set(...crest, material), true);
+  assert.deepEqual(reopened.save().edits, []);
+});
+
+test('Forgotten Sands v3 mounts the signed Dry Basins while v2 retains its original terrain', () => {
+  const cases = [
+    { seed: -743, x: 619, z: -108, cuts: 746, digest: '3e90c27441f74e0a3204fc81c8178d69fec41c78621acd45d867348a7d8ca27e' },
+    { seed: 10301, x: 454, z: -149, cuts: 721, digest: 'c97071cd93491d8cbdab14f7ed06642d5a76104dd2e6414f2f0d79bea37eeb26' },
+  ];
+  for (const { seed, x, z, cuts, digest } of cases) {
+    const v2 = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR));
+    const profile = fourRegionProfile(seed, WORLD_ASCENSION_SANDS_GENERATOR);
+    const world = new FourRegionWorld(seed, profile);
+    const plan = surveyDesertBasin(v2, { x, z, axis: 'z' });
+    assert.equal(plan.cells.length, cuts);
+    assert.equal(createHash('sha256').update(JSON.stringify(plan)).digest('hex'), digest);
+    for (const cell of plan.cells) {
+      assert.notEqual(v2.get(...cell), BLOCK.AIR);
+      assert.equal(world.get(...cell), BLOCK.AIR);
+    }
+    for (const floor of plan.floors) assert.equal(world.get(...floor), v2.get(...floor));
+    const route = plan.route.map(([x, feet, z]) => ({ x, feet, z }));
+    assert.equal(traverseRetainedDescent(world, route).reached, 29);
+    assert.equal(traverseRetainedDescent(world, route.toReversed()).reached, 29);
+    assert.deepEqual(world.save(), v2.save());
+
+    const cell = plan.cells[0], stock = v2.get(...cell);
+    assert.equal(world.set(...cell, stock), true);
+    const restored = restoreFourRegionWorld(world.save(), profile);
+    assert.deepEqual(restored.save(), { schema: 1, seed, edits: [[...cell, stock]] });
+    assert.equal(restored.get(...cell), stock);
+    assert.equal(restored.set(...cell, BLOCK.AIR), true);
+    assert.deepEqual(restored.save().edits, []);
+    assert.equal(v2.get(...cell), stock);
+    assert.deepEqual(v2.save().edits, []);
+  }
+});
+
+test('Wilds v4 adds the signed Runestone Circle and retains the v3 Dry Basin save baseline', () => {
+  const seed = -743, runestone = [-187, 7, -584], basin = [619, 6, -108];
+  const priorProfile = fourRegionProfile(seed, WORLD_ASCENSION_SANDS_GENERATOR);
+  const profile = fourRegionProfile(seed, WORLD_ASCENSION_WILDS_GENERATOR);
+  const v3 = new FourRegionWorld(seed, priorProfile), v4 = new FourRegionWorld(seed, profile);
+  assert.equal(v3.get(...runestone), BLOCK.AIR);
+  assert.equal(v4.get(...runestone), ENVIRONMENT_GROUND.slate);
+  assert.equal(v3.get(...basin), BLOCK.AIR);
+  assert.equal(v4.get(...basin), BLOCK.AIR);
+  for (const world of [v3, v4]) {
+    assert.equal(world.set(...basin, BLOCK.STONE), true);
+    const reopened = restoreFourRegionWorld(world.save(), world.generationProfile);
+    assert.equal(reopened.get(...basin), BLOCK.STONE);
+    assert.deepEqual(reopened.save().edits, [[...basin, BLOCK.STONE]]);
+  }
+});
+
+test('a high supported Wilds landmark registers only the existing first upper section', () => {
+  const profile = fourRegionProfile(-743, WORLD_ASCENSION_WILDS_GENERATOR);
+  const floor = 18, x = 102, z = -807;
+  const terrain = (x, y, z) => y === floor ? ENVIRONMENT_GROUND.woodlandLoam : y < floor ? BLOCK.STONE : BLOCK.AIR;
+  const world = { seed: profile.seed, _columnPlan: () => new Map([[floor, ENVIRONMENT_GROUND.woodlandLoam]]),
+    environmentCaves: { get: () => undefined }, naturalUnderworldCutAt: () => false };
+  const source = createAscensionWildsLandmarks(world, terrain);
+  const first = runtimeMeshKey(6, -51, 1);
+  assert.equal(source.occupied(first), true);
+  assert.equal(source.occupied(runtimeMeshKey(6, -51, 2)), false);
+  assert.equal(source.get(x, 20, z), ENVIRONMENT_GROUND.gneiss);
+  const view = { seed: profile.seed, generationProfile: profile, get: (x, y, z) => source.get(x, y, z) ?? terrain(x, y, z) };
+  const vertices = meshChunk(view, 6, -51, 1);
+  assert.ok(vertices.length > 0);
+  assert.equal(validateUpperSectionGeometry(vertices, new Float32Array()), vertices.byteLength);
 });

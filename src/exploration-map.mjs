@@ -1,7 +1,7 @@
 // MYTHWROUGHT Gate A — isolated, seed-specific discovery map.
 // A map cell is revealed ONLY by visiting its vicinity; never prefill from a seed.
 // Discovery is stored outside the canonical schema-1 voxel save and never rewrites it.
-import {terrainHeight,BLOCK} from './voxel.mjs';
+import {terrainHeight,BLOCK,worldKey} from './voxel.mjs';
 import {profiledDiscoveredCellInk} from './manual-biomes/exploration-ink.mjs';
 import {createNavigationAdapter} from './navigation00/navigation-adapter.mjs';
 import {createNavigationGestures} from './navigation00/navigation-gestures.mjs';
@@ -155,7 +155,7 @@ export function paintExploration(canvas,map,world,player,{expanded=false,panX=0,
     ctx.font='bold 15px system-ui';ctx.fillStyle='#f7e5b7';ctx.fillText('N',12,22);
   }
 }
-export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1}){
+export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1,readDungeonMap=()=>null}){
   const mini=document.getElementById('miniMap');
   const openButton=document.getElementById('miniMapButton');
   const overlay=document.getElementById('explorationOverlay');
@@ -235,7 +235,8 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     const frame=nav.frame();
     const marks=catalog.visible().map(p=>({...p,...frame.projection.world(p.x,p.z)}));
     const target=selected&&!selected.id?frame.projection.world(selected.x,selected.z):null;
-    paintNavigationFrame(large,frame,{landmarks:marks,target,selectedId:selected?.id,cellInk:cell=>catalog.ink(cell.x,cell.z)});
+    const dungeon=readDungeonMap();
+    paintNavigationFrame(large,frame,{landmarks:marks,target,dungeon,selectedId:selected?.id,cellInk:cell=>catalog.ink(cell.x,cell.z)});
     // Production yaw zero faces +Z; north is -Z, east is +X.
     const currentObservation=observation?.x===Math.floor(player.x)&&observation?.z===Math.floor(player.z)?observation:null;
     const location=createNavigationLocationReadout({...player,yaw:-player.yaw},{headingOffset:180,decimals:1,surfaceY:currentObservation?.surfaceY??null});
@@ -244,6 +245,16 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     if(!map.warning&&!catalog.warning&&currentObservation?.kind==='underground'){
       const priorTop=catalog.height(Math.floor(player.x/4),Math.floor(player.z/4));
       if(priorTop!==null)summary.textContent=map.seen.size+' discovered cells · Underground · '+Math.max(0,priorTop-player.y).toFixed(1)+' below last observed tile top (approx.)';
+    }
+    if(dungeon){
+      summary.textContent='Dungeon floor '+(dungeon.floor+1)+' · '+dungeon.rooms.length+
+        (dungeon.rooms.length===1?' discovered room':' discovered rooms')+
+        (dungeon.camp?.sheltered?' · Sheltered camp':'');
+      large.dataset.dungeonRooms=dungeon.rooms.map(room=>room.id).join(',');
+      large.dataset.dungeonLinks=dungeon.links.map(link=>link.id).join(',');
+    }else{
+      delete large.dataset.dungeonRooms;
+      delete large.dataset.dungeonLinks;
     }
     large.dataset.observedTiles=String(catalog.tileCount);
     large.dataset.observedLandmarks=String(marks.length);
@@ -275,22 +286,25 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     if(paintRequest!==null){cancelAnimationFrame(paintRequest);paintRequest=null;}
     flushAll();render();document.getElementById('scene').focus({preventScroll:true});
   }
-  openButton.addEventListener('click',()=>{
-    if(!overlay.hidden||!canOpen())return;
+  function open(){
+    if(!overlay.hidden||!canOpen())return false;
     syncSeed();onOpen();
     nav.viewport.reset();selected=null;markerName.value='';flushAll();
     overlay.hidden=false;gestures.open();render();closeButton.focus({preventScroll:true});
-  });
+    return true;
+  }
+  openButton.addEventListener('click',open);
   closeButton.addEventListener('click',close);
   hereMarker.addEventListener('click',()=>{const p=pose();selectTarget({x:p.x,z:p.z});});
   markerList.addEventListener('change',()=>selectTarget(nav.navigator.visiblePins().find(p=>p.id===markerList.value)||null));
   function selectLandmark(id){const p=catalog.visible().find(m=>m.id===id);selectTarget(p?{...p,id:undefined,landmarkId:p.id}:null);}
   landmarkList.addEventListener('change',()=>selectLandmark(landmarkList.value));
-  focusMarker.addEventListener('click',()=>{
+  function focusSelection(){
     if(!selected)return;
     resetPointers();nav.viewport.reset();const player=pose(),zoom=nav.viewport.snapshot().zoom;
     nav.viewport.panPixels({dx:(player.x-selected.x)*zoom/4,dy:(player.z-selected.z)*zoom/4});renderExpanded();
-  });
+  }
+  focusMarker.addEventListener('click',focusSelection);
   for(const [button,action] of [[addMarker,'add'],[renameMarker,'rename'],[removeMarker,'remove'],[undoMarker,'undo']])
     button.addEventListener('click',()=>editMarker(action));
   overlay.addEventListener('pointerdown',e=>{if(e.target===overlay)close();});
@@ -424,12 +438,43 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       }
       if(now-lastSave>5000){flushAll();lastSave=now;}
     },
+    openLandmark(id,closeSource){
+      syncSeed();
+      if(!overlay.hidden||!catalog.visible().some(marker=>marker.id===id))return false;
+      closeSource();
+      if(!open())return false;
+      selectLandmark(id);focusSelection();
+      return true;
+    },
+    observeInstitution({id,label,point:[x,y,z]}){
+      syncSeed();
+      const acquired=map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE));
+      if(!acquired||!catalog.observeLandmark({id,label,kind:'institution',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+      needsPaint=true;
+      return flushAll();
+    },
     observeCavePassage(){
       syncSeed();const p=pose();
       if(!overlay.hidden||!canOpen()||!map.has(p.x,p.z))return false;
       const x=Math.floor(p.x/4),z=Math.floor(p.z/4);
       const id='cave-'+x+'-'+z;
       return catalog.observeLandmark({id,x:p.x,y:p.y,z:p.z,kind:'cave'},{witnessed:true});
+    },
+    observeUnderworldLanding(){
+      const world=getWorld(),base=world.base??world,landing=base.lowestUnderworldLanding,player=getPlayer();
+      if(!landing||!player.onGround)return false;
+      const [x,y,z]=landing;
+      if(Math.floor(player.x)!==x||Math.floor(player.z)!==z||Math.abs(player.feet-y)>.035)return false;
+      if(!residentAt(x,y,z)||!residentAt(x,y-1,z)||base.edits.has(worldKey(x,y-1,z))||
+         base.edits.has(worldKey(x,y,z))||world.get(x,y,z)!==BLOCK.AIR||
+         world.get(x,y-1,z)!==base.naturalAndLandmarkBlock(x,y-1,z))return false;
+      syncSeed();
+      const id='underworld-lowest';
+      if(catalog.visible().some(marker=>marker.id===id))return true;
+      if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE)))return false;
+      if(!catalog.observeLandmark({id,kind:id,x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+      needsPaint=true;
+      return flushAll();
     },
     flush:flushAll,
     close

@@ -1,0 +1,163 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "id": "r3:gatehouse:temperate:small:1",
+  "version": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
+  "foundations": 1307,
+  "ownerCounts": {
+    "base": 1307,
+    "manual14": 3839,
+    "pack2": 32,
+    "pack3": 330
+  },
+  "currentManual14Limit": 2048,
+  "authoredApertures": [
+    {
+      "at": [
+        19,
+        2,
+        0
+      ],
+      "facing": "north",
+      "width": 5,
+      "height": 4,
+      "id": "north-gate"
+    },
+    {
+      "at": [
+        19,
+        2,
+        32
+      ],
+      "facing": "south",
+      "width": 5,
+      "height": 4,
+      "id": "south-gate"
+    }
+  ],
+  "nativePassageRoutes": [
+    {
+      "localX": 19,
+      "positions": 33,
+      "sourceCells": 66,
+      "northToSouth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "southToNorth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "exactReopen": true,
+      "snapshotSha256": "38165bedfd09cc4be396b00a0e7970ac0d066ce03631ec092b2201ec72742c03"
+    },
+    {
+      "localX": 20,
+      "positions": 33,
+      "sourceCells": 66,
+      "northToSouth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "southToNorth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "exactReopen": true,
+      "snapshotSha256": "6fcd6b66b3b89ce8957855e5fbc0a8d27bf41b72c9a736f5f402c82635c89aed"
+    },
+    {
+      "localX": 21,
+      "positions": 33,
+      "sourceCells": 66,
+      "northToSouth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "southToNorth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "exactReopen": true,
+      "snapshotSha256": "fec771b6993c0d5d5049407f4bb4df5b1dacb281a61229e5086aa3dafd1b16ce"
+    },
+    {
+      "localX": 22,
+      "positions": 33,
+      "sourceCells": 66,
+      "northToSouth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "southToNorth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "exactReopen": true,
+      "snapshotSha256": "f46df546b1cb21e11177cd6944aee0e5f1ab38e789861e7b2872eb45f581312a"
+    },
+    {
+      "localX": 23,
+      "positions": 33,
+      "sourceCells": 66,
+      "northToSouth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "southToNorth": {
+        "ok": true,
+        "frames": 454,
+        "reached": 33,
+        "reason": null
+      },
+      "exactReopen": true,
+      "snapshotSha256": "87ab728e52dcc62b412d1b1633666c71effcd8c80b86e193b99290ad9a44b177"
+    }
+  ],
+  "staircase": {
+    "sourceCells": 50,
+    "refusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 16,16,4"
+  },
+  "sectionRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 17,16,4",
+  "originalAlternatives": [
+    {
+      "id": "r3:gatehouse:temperate:small:2",
+      "version": "5590539233b02e012a3b837d0f30c5aabdef18937d80006814365f2740ef09ca",
+      "manual14": 4877,
+      "fitsManual14": false,
+      "qualifiedCity": false
+    },
+    {
+      "id": "r3:gatehouse:temperate:small:3",
+      "version": "7f16c30e5c346aaace82d34fb67d74220bc700864f3990fdb34282ee308e86e8",
+      "manual14": 7817,
+      "fitsManual14": false,
+      "qualifiedCity": false
+    },
+    {
+      "id": "r3:gatehouse:temperate:small:4",
+      "version": "bbd46e53f84ecd1cea0bf9949876be302f819f3a8752693eeb8f08f612c6b442",
+      "manual14": 9567,
+      "fitsManual14": false,
+      "qualifiedCity": false
+    }
+  ],
+  "fullPlacement": "manual14-owner-capacity"
+}

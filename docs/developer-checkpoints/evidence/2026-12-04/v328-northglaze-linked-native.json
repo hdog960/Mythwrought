@@ -1,0 +1,122 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:-743:3:4",
+    "seed": -743,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "id": "r1:house:snow:medium:005",
+  "sourceVersion": "3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7",
+  "proposedVersion": "128cbfedc6061bbebd2e14768790e6de1a26f1b07552c4f97cb40954326432ed",
+  "origin": [
+    2801,
+    7,
+    3473
+  ],
+  "originalRoof": {
+    "roofCells": 528,
+    "vertexLimit": 12000,
+    "smallestPeak": 18216,
+    "minFoundationY": 4,
+    "maxFoundationY": 22,
+    "poseCount": 4864,
+    "viable": []
+  },
+  "predecessorSha256": "0f986ba7fefcd64c5fd84336b7925e0da27d829a1a1e8dcf8bd9826cec99d9b5",
+  "junction": [
+    2809,
+    5,
+    3708
+  ],
+  "connection": 258,
+  "restored": {
+    "shelf": [
+      2806,
+      8,
+      3489
+    ],
+    "mount": [
+      2803,
+      8,
+      3478
+    ],
+    "backing": [
+      2802,
+      8,
+      3478
+    ],
+    "timberRoofCells": 528
+  },
+  "productionAdmitted": false,
+  "replay": {
+    "schema": 1,
+    "baseEdits": 8817,
+    "pack2Cells": 40,
+    "manual14Cells": 21,
+    "pack5Instances": 6,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "271327ff687f980bf7b14a396f6fad9f51c1f7a5ab9a64c9815faf809df3c4bf",
+    "buildings": [
+      {
+        "id": "r1:house:snow:medium:005",
+        "walkableCellsChecked": 329,
+        "doorPairsChecked": 3,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            2806.6,
+            7,
+            3468.5
+          ],
+          "to": [
+            2806.6,
+            8.00063671875,
+            3475.0145833333345
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 3975,
+              "reached": 258,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 4015,
+              "reached": 258,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "retainedRoutes": [
+      {
+        "forward": {
+          "ok": true,
+          "frames": 911,
+          "reached": 65,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 985,
+          "reached": 65,
+          "reason": null
+        }
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 619319,
+      "sha256": "60b206d3d103c8b7c82369000824ccdc897892b114acfd5e3ca130071898ab3e",
+      "format": 4,
+      "exactJournalRepair": true
+    }
+  }
+}

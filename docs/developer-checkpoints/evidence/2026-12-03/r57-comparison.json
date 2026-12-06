@@ -1,0 +1,408 @@
+{
+  "revision": "2a50f42b6a57b9d098858dc7ad34afe451c0b3c0",
+  "seed": 180,
+  "crown": {
+    "id": "0,0:0",
+    "x": 57,
+    "z": 39,
+    "y": 118,
+    "family": 0,
+    "rx": 55.16116365314908,
+    "rz": 44.73958241925995,
+    "direction": 0.45,
+    "bulk": 47,
+    "seed": -838543625,
+    "landform": "asymmetric",
+    "reach": 92.63404769129419,
+    "monumental": false
+  },
+  "viewport": {
+    "width": 640,
+    "height": 300
+  },
+  "editReturn": false,
+  "editStance": false,
+  "stripStance": true,
+  "stripResident": true,
+  "stripArtCompare": true,
+  "checks": {
+    "normalNewWorld": {
+      "profile": {
+        "kind": "mythwrought-generation-profile",
+        "version": 1,
+        "generator": "mythwrought-upper-veilreach-v2",
+        "seed": 180
+      },
+      "historicalSaveUnchanged": true
+    },
+    "ground": {
+      "chunks": 25,
+      "distanceVertices": 27738,
+      "upperVertices": 0,
+      "upperBytes": 0,
+      "upperOwners": 0,
+      "daylight": 1,
+      "ambient": "[1,1,1]",
+      "moons": 3
+    },
+    "mountedGround": {
+      "mode": "native-v2",
+      "drawable": true,
+      "pending": false,
+      "baselineBuilds": 1,
+      "baselineSteps": 685,
+      "anchor": {
+        "x": 8,
+        "z": 8,
+        "feet": 8
+      },
+      "revision": 0,
+      "owners": 211,
+      "volumes": 0,
+      "meshOnlyAccepted": 0,
+      "meshPromoted": 0,
+      "meshPromotionVertices": 0,
+      "visibleAttempts": 0,
+      "requestedFocus": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 3,
+        "underside": true
+      },
+      "pendingFocus": null,
+      "queuedFocus": null,
+      "hybridSteps": 4,
+      "hybridReady": false,
+      "fenced": false,
+      "ordinaryAttempts": 0,
+      "visibleVolumes": 0,
+      "maskedCount": 0,
+      "publications": 0,
+      "requests": 4,
+      "allocatedBytes": 761856,
+      "triangleVertices": 31668,
+      "peakCpu": 596200,
+      "viewCacheBytes": 4632,
+      "sourceChecks": 0,
+      "sourceWrongFaces": 0,
+      "sourceExcluded": 33,
+      "drawnFrames": 36,
+      "missingFrames": 55,
+      "prepareMs": 0,
+      "drawMs": 100.5,
+      "meshMs": 0.10000000149011612,
+      "volumeMs": 0,
+      "stateMs": 0.10000000149011612,
+      "upstreamMs": 100.19999999552965,
+      "meshCulled": 30,
+      "meshCulledVertices": 3930,
+      "volumeCulled": 0,
+      "backgroundMs": 1184.5000000149012,
+      "superseded": 0,
+      "upstreamErrors": 0,
+      "lastError": null,
+      "lastFailure": null,
+      "baselineFailures": 0,
+      "retryAt": 0,
+      "baselinePriorityOwners": [],
+      "baselinePriorityAttempts": 0,
+      "baselinePriorityAccepted": 0,
+      "connectedReserveRequested": 0,
+      "connectedReserveBefore": 5196,
+      "connectedReserveRemaining": 5196,
+      "middleUndersideRequested": 0,
+      "middleUndersideAccepted": 0,
+      "middleUndersideErrorReduction": 0,
+      "middleUndersideTiles": [],
+      "middleUndersideCandidates": 0,
+      "middleUndersideRefusals": {},
+      "middleUndersideShellRecovered": 0,
+      "middleUndersideShellCount": 0,
+      "middleUndersideShellCliffGain": 0
+    },
+    "underside": {
+      "position": {
+        "x": 42.5,
+        "y": 49.65424624999996,
+        "z": 28.5
+      },
+      "chunks": 25,
+      "distanceVertices": 23700,
+      "upperVertices": 17262,
+      "upperBytes": 621432,
+      "upperOwners": 8,
+      "daylight": 1,
+      "ambient": "[1,1,1]",
+      "moons": 3,
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": true,
+        "baselineBuilds": 1,
+        "baselineSteps": 1269,
+        "anchor": {
+          "x": 8,
+          "z": 8,
+          "feet": 8
+        },
+        "revision": 0,
+        "owners": 211,
+        "volumes": 0,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "visibleAttempts": 0,
+        "requestedFocus": {
+          "x": 42.5,
+          "z": 28.5,
+          "feet": 6,
+          "underside": true
+        },
+        "pendingFocus": {
+          "x": 42.5,
+          "z": 28.5,
+          "feet": 6,
+          "underside": true
+        },
+        "queuedFocus": null,
+        "hybridSteps": 43,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 0,
+        "visibleVolumes": 0,
+        "maskedCount": 8,
+        "publications": 0,
+        "requests": 5,
+        "allocatedBytes": 761856,
+        "triangleVertices": 31668,
+        "peakCpu": 596200,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 30,
+        "sourceWrongFaces": 12,
+        "sourceExcluded": 26,
+        "drawnFrames": 163,
+        "missingFrames": 55,
+        "prepareMs": 8.599999994039536,
+        "drawMs": 439.80000000447035,
+        "meshMs": 0,
+        "volumeMs": 0,
+        "stateMs": 436.6000000014901,
+        "upstreamMs": 0.30000000447034836,
+        "meshCulled": 55,
+        "meshCulledVertices": 7032,
+        "volumeCulled": 0,
+        "backgroundMs": 1711.7999999970198,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [],
+        "baselinePriorityAttempts": 0,
+        "baselinePriorityAccepted": 0,
+        "connectedReserveRequested": 0,
+        "connectedReserveBefore": 5196,
+        "connectedReserveRemaining": 5196,
+        "middleUndersideRequested": 0,
+        "middleUndersideAccepted": 0,
+        "middleUndersideErrorReduction": 0,
+        "middleUndersideTiles": [],
+        "middleUndersideCandidates": 0,
+        "middleUndersideRefusals": {},
+        "middleUndersideShellRecovered": 0,
+        "middleUndersideShellCount": 0,
+        "middleUndersideShellCliffGain": 0
+      }
+    },
+    "undersideDetail": {
+      "settled": false,
+      "arrivalSample": 103,
+      "endSample": 104,
+      "position": {
+        "x": 42.5,
+        "y": 49.65424624999996,
+        "z": 28.5
+      },
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": true,
+        "baselineBuilds": 1,
+        "baselineSteps": 1316,
+        "anchor": {
+          "x": 8,
+          "z": 8,
+          "feet": 8
+        },
+        "revision": 0,
+        "owners": 211,
+        "volumes": 0,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "visibleAttempts": 0,
+        "requestedFocus": {
+          "x": 42.5,
+          "z": 28.5,
+          "feet": 6,
+          "underside": true
+        },
+        "pendingFocus": {
+          "x": 42.5,
+          "z": 28.5,
+          "feet": 6,
+          "underside": true
+        },
+        "queuedFocus": null,
+        "hybridSteps": 43,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 0,
+        "visibleVolumes": 0,
+        "maskedCount": 8,
+        "publications": 0,
+        "requests": 5,
+        "allocatedBytes": 761856,
+        "triangleVertices": 31668,
+        "peakCpu": 596200,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 30,
+        "sourceWrongFaces": 12,
+        "sourceExcluded": 26,
+        "drawnFrames": 176,
+        "missingFrames": 55,
+        "prepareMs": 8.799999997019768,
+        "drawMs": 291.8999999985099,
+        "meshMs": 0,
+        "volumeMs": 0,
+        "stateMs": 0.3999999985098839,
+        "upstreamMs": 291.19999999552965,
+        "meshCulled": 55,
+        "meshCulledVertices": 7032,
+        "volumeCulled": 0,
+        "backgroundMs": 1783.699999988079,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [],
+        "baselinePriorityAttempts": 0,
+        "baselinePriorityAccepted": 0,
+        "connectedReserveRequested": 0,
+        "connectedReserveBefore": 5196,
+        "connectedReserveRemaining": 5196,
+        "middleUndersideRequested": 0,
+        "middleUndersideAccepted": 0,
+        "middleUndersideErrorReduction": 0,
+        "middleUndersideTiles": [],
+        "middleUndersideCandidates": 0,
+        "middleUndersideRefusals": {},
+        "middleUndersideShellRecovered": 0,
+        "middleUndersideShellCount": 0,
+        "middleUndersideShellCliffGain": 0
+      },
+      "priority": [],
+      "attempt": {
+        "ownersCount": 0,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "connectedReserveRefusals": 0,
+        "bytes": 664864,
+        "ordinaryAttempts": 0,
+        "visibleAttempts": 0,
+        "attempts": 0,
+        "underside": false,
+        "focus": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 3,
+          "underside": true
+        },
+        "request": 4,
+        "outcome": "no-volume"
+      }
+    },
+    "stripDiagnostic": {
+      "captures": [
+        {
+          "mode": 1,
+          "name": "strip-01-ownership.png",
+          "position": {
+            "x": 42.5,
+            "y": 49.65424624999996,
+            "z": 28.5
+          },
+          "publications": 0
+        },
+        {
+          "mode": 2,
+          "name": "strip-02-orientation.png",
+          "position": {
+            "x": 42.5,
+            "y": 49.65424624999996,
+            "z": 28.5
+          },
+          "publications": 0
+        },
+        {
+          "mode": 3,
+          "name": "strip-03-base-color.png",
+          "position": {
+            "x": 42.5,
+            "y": 49.65424624999996,
+            "z": 28.5
+          },
+          "publications": 0
+        },
+        {
+          "mode": 4,
+          "name": "strip-storybook-art.png",
+          "position": {
+            "x": 42.5,
+            "y": 49.65424624999996,
+            "z": 28.5
+          },
+          "publications": 0
+        },
+        {
+          "mode": 0,
+          "name": "strip-04-restored.png",
+          "position": {
+            "x": 42.5,
+            "y": 49.65424624999996,
+            "z": 28.5
+          },
+          "publications": 0
+        }
+      ],
+      "counts": {
+        "terrain": 1,
+        "native": 1,
+        "artComparison": 1
+      },
+      "settled": false,
+      "residentVisibleVolumes": 0,
+      "legend": {
+        "ownership": {
+          "red": "physical",
+          "green": "proxy mesh",
+          "blue": "native volume"
+        },
+        "orientation": {
+          "red": "X",
+          "green": "Y",
+          "blue": "Z"
+        },
+        "baseColor": "material art bypassed, source colors and fog retained"
+      }
+    }
+  },
+  "errors": [],
+  "webglWarnings": [],
+  "pass": true,
+  "screenshotFailures": []
+}

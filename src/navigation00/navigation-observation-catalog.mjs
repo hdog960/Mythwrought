@@ -1,26 +1,55 @@
 // Persistent, bounded observations; painting never invokes world generation.
 export const OBSERVATION_LIMIT=32768, LANDMARK_LIMIT=128, SAMPLE_LIMIT=6;
 const OBSERVATION_BYTE_LIMIT=2500000;
+const LANDMARK_BYTE_LIMIT=65536;
+export const NAVIGATION_LANDMARK_STORAGE_PREFIX='mythwrought-navigation00-landmarks-v1-';
 const keyOf=(x,z)=>x+','+z;
 const coord=n=>Number.isSafeInteger(n)&&Math.abs(n)<=10000000;
 const tile=t=>Array.isArray(t)&&t.length===4&&coord(t[0])&&coord(t[1])&&/^#[0-9a-f]{6}$/i.test(t[2])&&Number.isInteger(t[3])&&t[3]>=-210&&t[3]<=257;
-const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&['cave','alpine'].includes(p.kind)&&[p.x,p.y,p.z].every(Number.isFinite)&&Math.abs(p.x)<=40000000&&Math.abs(p.z)<=40000000&&p.y>=-210&&p.y<=257;
+const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock',
+ 'underworld-lowest':'Lowest Underworld Landing'});
+const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
+const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&
+ (Object.hasOwn(landmarkTitles,p.kind)||p.kind==='institution'&&institutionLabel(p.label))&&
+ [p.x,p.y,p.z].every(Number.isFinite)&&Math.abs(p.x)<=40000000&&Math.abs(p.z)<=40000000&&p.y>=-210&&p.y<=257;
+const landmarkData=({id,kind,x,y,z,label})=>Object.freeze({id,kind,x,y,z,...(kind==='institution'?{label}:{})});
+const legacyLandmark=({kind})=>kind==='cave'||kind==='alpine';
 export function createObservationCatalog({seed,discovery,storage=null}){
  if(!Number.isSafeInteger(seed)||!(discovery?.seen instanceof Set)||typeof discovery.has!=='function')throw Error('Real discovery required');
  const key='mythwrought-navigation00-observations-v1-'+seed;
- let tiles=new Map(),marks=new Map(),rawBefore=null,dirty=false,readOnly=false,warning='';
+ const landmarkKey=NAVIGATION_LANDMARK_STORAGE_PREFIX+seed;
+ let tiles=new Map(),marks=new Map(),rawBefore=null,landmarksBefore=null,dirty=false,readOnly=false,warning='';
  try{
   if(storage&&(rawBefore=storage.getItem(key))!==null){
    if(rawBefore.length>OBSERVATION_BYTE_LIMIT)throw Error('Observation record too large');
    const v=JSON.parse(rawBefore);
    if(v.version!==1||v.seed!==seed||!Array.isArray(v.tiles)||v.tiles.length>OBSERVATION_LIMIT||!v.tiles.every(tile)||!Array.isArray(v.marks)||v.marks.length>LANDMARK_LIMIT||!v.marks.every(mark))throw Error('Invalid observation record');
    tiles=new Map(v.tiles.map(t=>[keyOf(t[0],t[1]),Object.freeze([...t])]));
-   marks=new Map(v.marks.map(p=>[p.id,Object.freeze({id:p.id,kind:p.kind,x:p.x,y:p.y,z:p.z})]));
+   marks=new Map(v.marks.map(p=>[p.id,landmarkData(p)]));
    if(tiles.size!==v.tiles.length||marks.size!==v.marks.length)throw Error('Duplicate observation record');
+   dirty=v.marks.some(p=>!legacyLandmark(p));
+  }
+  if(storage&&(landmarksBefore=storage.getItem(landmarkKey))!==null){
+   if(landmarksBefore.length>LANDMARK_BYTE_LIMIT)throw Error('Landmark record too large');
+   const v=JSON.parse(landmarksBefore);
+   if(v.version!==1||v.seed!==seed||!Array.isArray(v.marks)||v.marks.length>LANDMARK_LIMIT||
+     !v.marks.every(p=>mark(p)&&!legacyLandmark(p))||new Set(v.marks.map(p=>p.id)).size!==v.marks.length)
+    throw Error('Invalid extended landmark record');
+   for(const entry of v.marks){
+    const normalized=landmarkData(entry),previous=marks.get(entry.id);
+    if(previous&&JSON.stringify(previous)!==JSON.stringify(normalized))throw Error('Conflicting landmark record');
+    marks.set(entry.id,normalized);
+   }
+   if(marks.size>LANDMARK_LIMIT)throw Error('Landmark capacity exceeded');
   }
  }catch(e){tiles.clear();marks.clear();readOnly=true;warning=String(e);}
+ function writeRecord(slot,raw,previous){
+  if(raw!==previous)storage.setItem(slot,raw);
+  if(storage.getItem(slot)!==raw){readOnly=true;throw Error('Observation readback mismatch');}
+  return raw;
+ }
  return Object.freeze({
-  key,get warning(){return warning;},get readOnly(){return readOnly;},get tileCount(){return tiles.size;},
+  key,landmarkKey,get warning(){return warning;},get readOnly(){return readOnly;},get tileCount(){return tiles.size;},
   ink(x,z){const k=keyOf(x,z);return discovery.seen.has(k)?tiles.get(k)?.[2]||'#35464a':'#122126';},
   height(x,z){const k=keyOf(x,z);return discovery.seen.has(k)?tiles.get(k)?.[3]??null:null;},
   has(x,z){return tiles.has(keyOf(x,z));},
@@ -36,20 +65,27 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    if(readOnly||!witnessed||!mark(p)||!discovery.has(p.x,p.z))return false;
    if(marks.has(p.id))return true;
    if(marks.size>=LANDMARK_LIMIT){warning='Landmark capacity reached';return false;}
-   marks.set(p.id,Object.freeze({id:p.id,kind:p.kind,x:p.x,y:p.y,z:p.z}));dirty=true;return true;
+   marks.set(p.id,landmarkData(p));dirty=true;return true;
   },
-  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.kind==='cave'?'Observed natural cave passage':'Observed alpine rock'}));},
+  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.label??landmarkTitles[p.kind]}));},
   flush(){
    if(readOnly)return false;
    if(!dirty)return true;
    if(!storage){dirty=false;return true;}
    try{
-    if(storage.getItem(key)!==rawBefore){readOnly=true;throw Error('Observation record changed in another session');}
-    const raw=JSON.stringify({version:1,seed,tiles:[...tiles.values()],marks:[...marks.values()]});
-    if(raw.length>OBSERVATION_BYTE_LIMIT)throw Error('Observation storage budget exceeded');
-    storage.setItem(key,raw);
-    if(storage.getItem(key)!==raw){readOnly=true;throw Error('Observation readback mismatch');}
-    rawBefore=raw;dirty=false;warning='';return true;
+    if(storage.getItem(key)!==rawBefore||storage.getItem(landmarkKey)!==landmarksBefore){
+     readOnly=true;throw Error('Observation record changed in another session');
+    }
+    const legacy=[],extended=[];
+    for(const p of marks.values())(legacyLandmark(p)?legacy:extended).push(p);
+    const raw=JSON.stringify({version:1,seed,tiles:[...tiles.values()],marks:legacy});
+    const extra=JSON.stringify({version:1,seed,marks:extended});
+    if(raw.length>OBSERVATION_BYTE_LIMIT||extra.length>LANDMARK_BYTE_LIMIT)throw Error('Observation storage budget exceeded');
+    // Persist the new kinds before cleaning an older mixed record. An
+    // interrupted cleanup can reopen both exact copies of a landmark safely.
+    if(extended.length||landmarksBefore!==null)landmarksBefore=writeRecord(landmarkKey,extra,landmarksBefore);
+    rawBefore=writeRecord(key,raw,rawBefore);
+    dirty=false;warning='';return true;
    }catch(e){warning=String(e);return false;}
   }
  });

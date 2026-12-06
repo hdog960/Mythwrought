@@ -1,0 +1,102 @@
+import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
+import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { draftVillagePlacementStorage } from './placement-save-repair.mjs';
+import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
+import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
+import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
+import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
+import { surveySettlementBatched } from './settlement-survey.mjs';
+import { hearthPlotReservation } from './village-plot.mjs';
+
+const roadBySettlement = {
+  village: prepareVillageRoadPlacement,
+  town: prepareTownRoadPlacement,
+  city: prepareCityRoadPlacement,
+};
+
+export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, isReserved = () => false }) {
+  const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
+  const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
+  const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
+  const prepare = roadBySettlement[survey.site.classification];
+  const plan = prepare({ getWorld: () => world, storage, site: survey.site,
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches });
+  return { plan, reserved };
+}
+
+/** Verify paving on the proposed construction before persisting either stage. */
+export function prepareCombinedSettlementRoad({ scope, record, survey, isReserved }) {
+  if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
+  const { stage } = openVillagePlacementStage(record, scope);
+  if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
+      !matchesVillagePlacementPlans(record, scope, survey.plots.map(({ candidate }) => candidate.plan)))
+    return { ok: false, state: 'unmatched-stage' };
+  const storage = draftVillagePlacementStorage(scope.seed, stage.staged);
+  const { world, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+  if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
+    return { ok: false, state: 'unsaved-source' };
+  mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
+  const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true, isReserved });
+  return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
+}
+
+function sameScope(first, second) {
+  return first && second && first.seed === second.seed && first.generator === second.generator && first.site === second.site;
+}
+
+async function digestStage(record) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
+  return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export async function matchesReviewedSettlementDraft(reviewed, draft) {
+  if (!sameScope(reviewed?.scope, draft?.scope) || typeof draft.record !== 'string' || typeof draft.roadRecord !== 'string')
+    return false;
+  const [placement, paving] = await Promise.all([digestStage(draft.record), digestStage(draft.roadRecord)]);
+  return placement === reviewed.placementSha256 && paving === reviewed.pavedStageSha256;
+}
+
+/** Open a reviewed region only while both native stages match their original approval. */
+export async function prepareReviewedCombinedSettlementRegion({ reviewed, ...host }, scheduling) {
+  const world = host.getWorld();
+  if (!world) return { ok: false, state: 'world-unavailable' };
+  const scope = { seed: world.seed, generator: world.base?.generationProfile?.generator,
+    site: 'civ:surface-v1:' + [world.seed, host.regionX, host.regionZ].join(':') };
+  if (!reviewed?.catalog || !sameScope(reviewed.scope, scope)) return { ok: false, state: 'unreviewed-settlement-scope' };
+  const ready = await prepareCombinedSettlementRegion({ ...host, catalog: reviewed.catalog }, scheduling);
+  if (ready.state !== 'ready') return ready;
+  if (!await matchesReviewedSettlementDraft(reviewed, ready)) return { ok: false, state: 'reviewed-settlement-stage-changed' };
+  return ready;
+}
+
+// Run before admitting a normal gameplay lease for this slot.
+export async function prepareCombinedSettlementRegion({
+  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, ...surveyOptions
+}, scheduling) {
+  const { getWorld, regionX, regionZ, catalog } = surveyOptions;
+  const world = getWorld();
+  if (!world) return { ok: false, state: 'world-unavailable' };
+  const { seed, base: { generationProfile } } = world;
+  const identity = { seed, generator: generationProfile?.generator,
+    site: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'), isolated: true };
+  const isCurrent = () => getWorld() === world && verifyWriteAuthority(identity) === true;
+  const status = await inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent });
+  if (!status.ok || status.state !== 'empty') return status;
+
+  const getCurrentWorld = () => isCurrent() ? world : null;
+  const survey = await surveySettlementBatched({ ...surveyOptions, getWorld: getCurrentWorld }, scheduling);
+  if (!survey.ok) return survey;
+  const cohort = survey.preparePlacement();
+  if (!cohort.ok) return cohort;
+
+  const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
+  const draft = materializer.stage(mountainV8Storage(storage));
+  if (!draft.ok) return draft;
+  const road = prepareCombinedSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved });
+  if (!road.ok) return road;
+  const place = () => placeCombinedVillageCohort({ ...draft, cohort, storage, indexedDB, locks, pavingRecord: road.record,
+    writeNative: materializer.writeNative, verifyWriteAuthority: isCurrent });
+  const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
+    storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });
+  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place, pave });
+}

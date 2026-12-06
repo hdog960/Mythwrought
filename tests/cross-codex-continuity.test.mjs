@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { execFile, execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { promisify } from 'node:util';
+
+const branch = 'dev/business/mythwrought-alpha-civilization-20261203';
+const tool = 'tools/devkit/continuity.mjs';
+const owner = 'docs/developer-checkpoints/active-development.json';
+const checkpoint = 'docs/developer-checkpoints/world-ascension.json';
+const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: 'pipe' }).trim();
+const run = (cwd, ...args) => JSON.parse(execFileSync(process.execPath, [tool, ...args],
+  { cwd, encoding: 'utf8', stdio: 'pipe' }));
+const json = (path, body) => writeFileSync(path, JSON.stringify(body));
+const expect = head => ['--expected', head];
+const session = id => ['--session', id];
+
+test('independent repositories transfer both ways and recover interrupted ownership', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'mythwrought-continuity-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const remote = join(root, 'origin.git'), personal = join(root, 'personal');
+  const credentials = cwd => {
+    git(cwd, 'config', 'user.name', 'Mythwrought Continuity Fixture');
+    git(cwd, 'config', 'user.email', 'continuity@example.invalid');
+  };
+  git(root, 'init', '--bare', '--initial-branch=' + branch, remote);
+  git(root, 'clone', '--quiet', remote, personal);
+  credentials(personal);
+  mkdirSync(join(personal, 'tools/devkit'), { recursive: true });
+  mkdirSync(join(personal, 'docs/developer-checkpoints'), { recursive: true });
+  writeFileSync(join(personal, tool), readFileSync(new URL('../' + tool, import.meta.url)));
+  json(join(personal, owner), { schema: 1, sequence: 1,
+    active: { operator: 'personal', session: 'personal-01' }, nextOperator: null, lastAction: { type: 'initialize' } });
+  json(join(personal, checkpoint), { schema: 1, branch, done: 'Initial fixture' });
+  writeFileSync(join(personal, 'docs/developer-checkpoints/alpha-handoff-files.txt'), [owner, checkpoint, tool, ''].join('\n'));
+  git(personal, 'add', '.');
+  git(personal, 'commit', '-m', 'Fixture development state');
+  git(personal, 'push', 'origin', branch);
+
+  const business = join(root, 'business'), stale = join(root, 'stale');
+  for (const clone of [business, stale]) {
+    git(root, 'clone', '--quiet', remote, clone);
+    credentials(clone);
+  }
+  const initial = run(business, 'status');
+  assert.equal(initial.state.active.operator, 'personal');
+  assert.throws(() => run(business, 'claim', '--operator', 'business', ...session('business-01'), ...expect(initial.head)));
+  const record = join(root, 'milestone.json');
+  json(record, { phase: 'CIV2 fixture', done: 'Implemented and checked', remaining: 'Next milestone',
+    blocker: '', next: 'Validate terrain', tests: ['Fixture checks passed'], files: ['docs/feature.txt', 'https://example.com/fixture'],
+    recovery: ['Read current ownership'] });
+  writeFileSync(join(personal, 'docs/feature.txt'), 'shared implementation\n');
+  git(personal, 'add', 'docs/feature.txt');
+  git(personal, 'commit', '-m', 'Meaningful implementation');
+  const code = git(personal, 'rev-parse', 'HEAD');
+  const bundle = join(root, 'handoff.zip');
+  const published = run(personal, 'checkpoint', ...session('personal-01'), ...expect(initial.head), '--record', record,
+    '--handoff-zip', bundle);
+  assert.equal(published.handoffZip, bundle);
+  const archive = readFileSync(bundle);
+  assert.equal(archive.subarray(-40).toString(), published.publishedHead);
+  assert.ok(archive.includes(owner) && archive.includes(checkpoint) && archive.includes('docs/feature.txt'));
+  assert.throws(() => run(stale, 'handoff', ...expect(initial.head), '--handoff-zip', bundle));
+  assert.deepEqual(readFileSync(bundle), archive);
+  unlinkSync(bundle);
+  assert.equal(run(stale, 'handoff', '--handoff-zip', bundle).publishedHead, published.publishedHead);
+  assert.deepEqual(readFileSync(bundle), archive);
+  assert.equal(run(business, 'status').checkpoint.head, code);
+  const released = run(personal, 'release', '--to', 'business', ...session('personal-01'), ...expect(published.publishedHead));
+  assert.throws(() => run(stale, 'claim', '--operator', 'business', ...session('business-01'), ...expect(initial.head)));
+  git(business, 'pull', '--ff-only', 'origin', branch);
+  assert.equal(readFileSync(join(business, 'docs/feature.txt'), 'utf8'), 'shared implementation\n');
+  assert.throws(() => run(business, 'claim', '--operator', 'personal', ...session('personal-02'), ...expect(released.publishedHead)));
+  const claim = run(business, 'claim', '--operator', 'business', ...session('business-01'), ...expect(released.publishedHead));
+  assert.throws(() => run(personal, 'release', '--to', 'business', ...session('personal-01'), ...expect(claim.publishedHead)));
+  const back = run(business, 'release', '--to', 'personal', ...session('business-01'), ...expect(claim.publishedHead));
+  git(personal, 'pull', '--ff-only', 'origin', branch);
+  const personalClaim = run(personal, 'claim', '--operator', 'personal', ...session('personal-02'), ...expect(back.publishedHead));
+  git(business, 'pull', '--ff-only', 'origin', branch);
+  assert.throws(() => run(business, 'recover', '--operator', 'business', ...session('business-02'),
+    ...expect(personalClaim.publishedHead)));
+  const recovered = run(business, 'recover', '--operator', 'business', ...session('business-02'),
+    ...expect(personalClaim.publishedHead), '--authorization', 'Fixture creator decision',
+    '--reason', 'Prior simulated writer stopped');
+  assert.equal(recovered.active.session, 'business-02');
+  assert.equal(run(stale, 'status').checkpoint.head, code);
+  assert.equal(run(stale, 'status').state.lastAction.previousHead, personalClaim.publishedHead);
+
+  const raceHead = run(business, 'release', '--to', 'personal', ...session('business-02'),
+    ...expect(recovered.publishedHead)).publishedHead;
+  const contenders = ['contender-a', 'contender-b'].map(name => {
+    const clone = join(root, name);
+    git(root, 'clone', '--quiet', remote, clone);
+    credentials(clone);
+    return { clone, name };
+  });
+  const execute = promisify(execFile);
+  const claims = await Promise.allSettled(contenders.map(({ clone, name }) => execute(process.execPath,
+    [tool, 'claim', '--operator', 'personal', ...session(name), ...expect(raceHead)], { cwd: clone })));
+  assert.equal(claims.filter(result => result.status === 'fulfilled').length, 1);
+  const winner = claims.findIndex(result => result.status === 'fulfilled');
+  assert.equal(run(stale, 'status').state.active.session, contenders[winner].name);
+  const winningHead = run(stale, 'status').head;
+  const { clone, name } = contenders[winner];
+  const vacant = run(clone, 'release', '--to', 'business', ...session(name), ...expect(winningHead));
+  assert.throws(() => run(clone, 'recover', '--operator', 'personal', ...session('personal-03'),
+    ...expect(vacant.publishedHead), '--reason', 'Creator redirected the release'));
+  const redirected = run(clone, 'recover', '--operator', 'personal', ...session('personal-03'),
+    ...expect(vacant.publishedHead), '--authorization', 'Fixture creator decision',
+    '--reason', 'Creator ended the Business assignment before the release was claimed');
+  assert.deepEqual(redirected.active, { operator: 'personal', session: 'personal-03' });
+  assert.equal(redirected.lastAction.releasedTo, 'business');
+  assert.equal(redirected.lastAction.previousHead, vacant.publishedHead);
+  assert.equal(run(stale, 'status').checkpoint.head, code);
+});

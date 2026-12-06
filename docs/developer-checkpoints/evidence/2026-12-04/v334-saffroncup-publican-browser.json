@@ -1,0 +1,64 @@
+{
+  "release": "20261204-saffroncup-publican-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:42:-9:-10",
+  "seed": 42,
+  "generator": "mythwrought-world-ascension-v45",
+  "placements": 21,
+  "pavingCells": 2440,
+  "stockEntrance": "r1:tavern:desert:medium:001",
+  "publican": {
+    "serving": {
+      "id": "citizen:saffroncup:42:-9:-10:publican",
+      "glError": 0,
+      "contextLost": false
+    },
+    "saved": {
+      "id": "citizen:saffroncup:42:-9:-10:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-in-taproom",
+      "restored": false,
+      "actor": {
+        "id": "mob-16-1",
+        "position": [
+          -6801.499999952627,
+          13,
+          -7432.406813384843
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:saffroncup:42:-9:-10:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-in-taproom",
+      "restored": true,
+      "actor": {
+        "id": "mob-16-2",
+        "position": [
+          -6801.499999952627,
+          13,
+          -7432.406813384843
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "discoveredInstitutions": [
+    {
+      "id": "saffroncup-shade-tavern-42--9--10",
+      "label": "Saffroncup Shade Tavern",
+      "kind": "institution",
+      "x": -6803.5,
+      "y": 13,
+      "z": -7448.5
+    }
+  ],
+  "exactStockSaveAndColdReopen": true,
+  "exactTypedReceiptReplay": true,
+  "roadReceiptRevision": 2
+}

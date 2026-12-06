@@ -1,12 +1,24 @@
-import { getSpecies } from './species.mjs';
+import { getSpecies, normalizeSpecies } from './species.mjs';
 import { moveBody } from './movement.mjs';
 import { validPoint } from './world-query.mjs';
 
 export const FIXED_STEP = 1 / 30;
 export const DEFAULT_ACTIVE_MOBS = 8;
+export const DEFAULT_MOB_ROSTER_SIZE = 64;
 const MAX_STEPS = 4;
 const MAX_EVENTS = 256;
 const awake = new Set(['active', 'idle']);
+const encounterIdentity = id => typeof id === 'string' && id.length <= 512 &&
+  /^fd:v1:-?\d+:-?\d+:-?\d+\/fd1:[0-9a-f]+\/encounter:[a-z0-9.:-]+:(?:member:\d+|boss)$/.test(id);
+
+function encounterProfile(authority, id, modelId) {
+  const raw = authority.profile(id, modelId);
+  if (!raw || raw.id !== modelId) return null;
+  const profile = normalizeSpecies(raw, { dungeon: true });
+  return profile.implementation === 'preview' && profile.classification === 'hostile' &&
+    !profile.bonding.eligible && !profile.breeding.eligible && !profile.riding.eligible && !profile.taming.eligible &&
+    !profile.lifecycle.replenishes && profile.lifecycle.persistence === 'transient' ? profile : null;
+}
 const NO_MOVEMENT = Object.freeze([0, 0]);
 const transitions = Object.freeze({
   active: ['idle', 'dormant', 'downed', 'removed'],
@@ -20,7 +32,8 @@ function snapshot(mob) {
     id: mob.id, species: mob.species, position: Object.freeze([...mob.position]),
     velocity: Object.freeze([...mob.velocity]), yaw: mob.yaw, state: mob.state,
     health: mob.health, grounded: mob.grounded, origin: mob.origin,
-    homeChunk: mob.homeChunk, important: mob.important, juvenile: mob.juvenile, motionMode: mob.motionMode
+    homeChunk: mob.homeChunk, important: mob.important, juvenile: mob.juvenile, motionMode: mob.motionMode,
+    ...(mob.encounter === true ? { encounter: true } : {}),
   });
 }
 
@@ -38,13 +51,20 @@ export class MobEngine {
   #time = 0;
   #maxEntities;
   #maxActive;
+  #resolveSpecies;
+  #encounterAuthority;
   #disposed = false;
 
-  constructor(world, seed = 179, { maxEntities = 64, maxActive = DEFAULT_ACTIVE_MOBS } = {}) {
+  constructor(world, seed = 179, { maxEntities = DEFAULT_MOB_ROSTER_SIZE, maxActive = DEFAULT_ACTIVE_MOBS, resolveSpecies = getSpecies,
+    encounterAuthority = null } = {}) {
     if (typeof world?.volume !== 'function' || typeof world?.grounded !== 'function' ||
-        !Number.isSafeInteger(seed) || !limits(maxEntities, 1, 128) ||
+        typeof resolveSpecies !== 'function' || !Number.isSafeInteger(seed) || !limits(maxEntities, 1, 128) ||
         !limits(maxActive, 1, 32)) throw new TypeError('Invalid mob engine options');
     this.#world = world;
+    this.#resolveSpecies = resolveSpecies;
+    if (encounterAuthority !== null && !['profile', 'authorize', 'restore'].every(key => typeof encounterAuthority?.[key] === 'function'))
+      throw TypeError('Invalid encounter authority');
+    this.#encounterAuthority = encounterAuthority;
     this.#seed = seed | 0;
     this.#maxEntities = maxEntities;
     this.#maxActive = Math.min(maxActive, maxEntities);
@@ -58,7 +78,7 @@ export class MobEngine {
   spawn(speciesId, point, { dormant = false, homeChunk = null, juvenile = false } = {}) {
     if (this.#disposed || this.#entities.size >= this.#maxEntities ||
         this.#next >= Number.MAX_SAFE_INTEGER-1 || !validPoint(point)) return null;
-    const species = getSpecies(speciesId);
+    const species = this.#resolveSpecies(speciesId);
     if (!species || species.implementation !== 'preview') return null;
     // Admission is read-only until every physical-world supplier completes.
     // Do not reserve an identity, awake slot or event for a stale sample.
@@ -87,6 +107,33 @@ export class MobEngine {
     this.#entities.set(id, entity);
     this.#emit({ type: 'spawn', id, state });
     return id;
+  }
+
+  admitEncounter(request) {
+    const authority = this.#encounterAuthority, world = this.#world;
+    if (!authority || !encounterIdentity(request?.id) || !validPoint(request.center) || typeof request.modelId !== 'string' ||
+        typeof world.revision !== 'function' || typeof world.residentAt !== 'function') return null;
+    const { id, modelId, revision } = request, center = Object.freeze([...request.center]);
+    const room = () => !this.#disposed && !this.#entities.has(id) && this.#entities.size < this.#maxEntities &&
+      this.#awake < this.#maxActive && this.#next < Number.MAX_SAFE_INTEGER - 1;
+    const proposal = Object.freeze({ id, modelId, center, revision });
+    try {
+      const version = world.revision();
+      if (!room() || !Object.is(version, revision) || authority.authorize(proposal) !== true ||
+          this.#resolveSpecies(modelId) || getSpecies(modelId)) return null;
+      const species = encounterProfile(authority, id, modelId);
+      if (!species || world.residentAt(center) !== true || world.volume(center, species.body) !== 'clear') return null;
+      const grounded = world.grounded(center, species.body);
+      if (grounded !== true && !species.movement.capabilities.includes('fly')) return null;
+      if (authority.authorize(proposal) !== true || !Object.is(world.revision(), version) || !room()) return null;
+      const count = ++this.#next;
+      this.#entities.set(id, { id, species, origin: center, position: [...center], velocity: [0, 0, 0],
+        yaw: 0, health: species.combat.health, state: 'idle', grounded, homeChunk: null, important: false,
+        juvenile: false, motionMode: 'walk', encounter: true, randomState: (this.#seed ^ Math.imul(count, 0x9e3779b9)) >>> 0 });
+      this.#awake++;
+      this.#emit({ type: 'spawn', id, state: 'idle' });
+      return id;
+    } catch { return null; }
   }
 
   get(id) {
@@ -140,7 +187,14 @@ export class MobEngine {
     const mob = this.#entities.get(id);
     if (!mob || !transitions[mob.state].includes(state) ||
         (state === 'removed' && mob.important)) return false;
-    const wasAwake = awake.has(mob.state);
+    const priorState = mob.state;
+    if (mob.encounter === true && (state === 'removed' || priorState === 'dormant' && state === 'idle')) {
+      try {
+        if (this.#encounterAuthority?.lifecycle?.(snapshot(mob), state) !== true ||
+            this.#entities.get(id) !== mob || mob.state !== priorState || this.#disposed) return false;
+      } catch { return false; }
+    }
+    const wasAwake = awake.has(priorState);
     const willBeAwake = awake.has(state);
     if (willBeAwake && !wasAwake && !this.#canWake(mob, false)) return false;
     this.#awake += Number(willBeAwake) - Number(wasAwake);
@@ -156,13 +210,13 @@ export class MobEngine {
     if (!mob || !awake.has(mob.state) || !Number.isFinite(amount) || amount <= 0) return false;
     mob.health = Math.max(0, mob.health - amount);
     this.#emit({ type: 'hurt', id, health: mob.health });
-    if (!mob.health) this.transition(id, recoverable || mob.important ? 'downed' : 'removed');
+    if (!mob.health) this.transition(id, recoverable || mob.important || mob.encounter === true ? 'downed' : 'removed');
     return true;
   }
 
   recover(id, fraction = .5) {
     const mob = this.#entities.get(id);
-    if (mob?.state !== 'downed' || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1 ||
+    if (mob?.encounter === true || mob?.state !== 'downed' || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1 ||
         !this.#canWake(mob, true))
       return false;
     mob.health = mob.species.combat.health * fraction;
@@ -172,7 +226,7 @@ export class MobEngine {
     return true;
   }
 
-  advance(seconds, controller) {
+  advance(seconds, controller, onlyId = null) {
     if (this.#disposed || !Number.isFinite(seconds) || seconds < 0) return 0;
     this.#time += Math.min(seconds, MAX_STEPS * FIXED_STEP);
     let steps = 0;
@@ -180,8 +234,10 @@ export class MobEngine {
       this.#time = Math.max(0, this.#time - FIXED_STEP);
       // An event or controller may alter admission. Snapshot the bounded roster
       // so entities created by a controller do not receive a same-tick step.
-      for (const mob of [...this.#entities.values()]) {
-        if (this.#entities.get(mob.id) !== mob) continue;
+      const actors = onlyId === null ? [...this.#entities.values()] :
+        (Array.isArray(onlyId) ? onlyId : [onlyId]).map(id => this.#entities.get(id));
+      for (const mob of actors) {
+        if (!mob || this.#entities.get(mob.id) !== mob) continue;
         if (mob.state === 'downed') {
           // Downing stops voluntary movement. A body that was falling still
           // settles on real ground before it can become eligible for rescue.
@@ -219,25 +275,33 @@ export class MobEngine {
       entities: Array.from(this.#entities.values(),mob=>({
         id:mob.id,species:mob.species.id,origin:[...mob.origin],position:[...mob.position],
         velocity:[...mob.velocity],yaw:mob.yaw,state:mob.state,health:mob.health,
-        homeChunk:mob.homeChunk,important:mob.important,juvenile:mob.juvenile,randomState:mob.randomState
+        homeChunk:mob.homeChunk,important:mob.important,juvenile:mob.juvenile,randomState:mob.randomState,
+        ...(mob.encounter === true ? { encounter: true } : {}),
       }))
     };
   }
 
-  static fromCheckpoint(world, state) {
+  static fromCheckpoint(world, state, { resolveSpecies = getSpecies, encounterAuthority = null } = {}) {
     if (!state || !limits(state.seed,-2147483648,2147483647) ||
         !limits(state.next,0,Number.MAX_SAFE_INTEGER-1) || !Array.isArray(state.entities) ||
         state.entities.length > state.maxEntities) throw TypeError('Invalid mob engine checkpoint');
-    const engine=new MobEngine(world,state.seed,{maxEntities:state.maxEntities,maxActive:state.maxActive});
+    const engine=new MobEngine(world,state.seed,{maxEntities:state.maxEntities,maxActive:state.maxActive,resolveSpecies,encounterAuthority});
     const identityPrefix='mob-'+(state.seed>>>0).toString(36)+'-';
     engine.#next=state.next;
     for (const row of state.entities) {
       const key=typeof row?.id==='string' && row.id.startsWith(identityPrefix)
         ? row.id.slice(identityPrefix.length) : '';
       const serial=Number.parseInt(key,36);
-      if (!limits(serial,1,state.next) || serial.toString(36)!==key || engine.#entities.has(row.id))
+      if (!row || engine.#entities.has(row.id)) throw TypeError('Invalid or duplicate mob identity');
+      const encounter = row.encounter === true;
+      if (encounter ? !encounterIdentity(row.id) || !encounterAuthority || typeof world.revision !== 'function' :
+          !limits(serial,1,state.next) || serial.toString(36)!==key || Object.hasOwn(row, 'encounter'))
         throw TypeError('Invalid or duplicate mob identity');
-      const species=getSpecies(row.species);
+      const revision = encounter ? world.revision() : null;
+      if (encounter && (resolveSpecies(row.species) || getSpecies(row.species) ||
+          row.important !== false || row.juvenile !== false || row.homeChunk !== null || encounterAuthority.restore(row) !== true))
+        throw TypeError('Invalid encounter lifecycle');
+      const species=encounter ? encounterProfile(encounterAuthority, row.id, row.species) : resolveSpecies(row.species);
       if (species?.implementation!=='preview' || !Object.hasOwn(transitions,row.state) ||
           !validPoint(row.origin) || !validPoint(row.position) || !validPoint(row.velocity) ||
           row.velocity.some(value=>Math.abs(value)>16) || !Number.isFinite(row.yaw) ||
@@ -251,12 +315,14 @@ export class MobEngine {
       let nextState=row.state;
       const resident=world.volume(row.position,species.body)==='clear';
       if (awake.has(nextState) && !resident) nextState='dormant';
+      const grounded=resident && world.grounded(row.position,species.body);
+      if (encounter && !Object.is(world.revision(), revision)) throw TypeError('Encounter changed during recovery');
       if (awake.has(nextState) && ++engine.#awake > engine.#maxActive)
         throw TypeError('Mob checkpoint exceeds active capacity');
       engine.#entities.set(row.id,{
         ...row,species,state:nextState,origin:Object.freeze([...row.origin]),position:[...row.position],
         velocity:nextState===row.state && resident ? [...row.velocity] : [0,0,0],
-        grounded:resident && world.grounded(row.position,species.body),motionMode:'walk'
+        grounded,motionMode:'walk'
       });
     }
     return engine;

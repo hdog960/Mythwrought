@@ -1,0 +1,22 @@
+// AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
+import {priceQuote} from './commerce-quote.mjs';
+export function planCommerceSettlement(request,frame,verify){
+ const fail=reason=>({ok:false,reason});
+ try{
+ const id=v=>typeof v==="string"&&/^[A-Za-z0-9:._/-]{1,128}$/.test(v);
+ const int=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+ const same=(a,b)=>a&&b&&["worldId","profileId","generation","actorId"].every(k=>id(a[k])&&a[k]===b[k]);
+ if(!request||!frame||typeof verify!=="function"||verify(request,frame)!==true||!same(request.scope,frame.scope)||!id(request.attemptId)||!id(frame.accessId)||!id(frame.currencyRef)||!id(frame.catalogRevision)||!id(frame.valuationRevision)||!id(frame.stockPolicyRevision)||frame.mode!=="survival"||frame.active!==true||frame.inReach!==true||frame.authorized!==true||!int(frame.aggregateRevision,0,Number.MAX_SAFE_INTEGER-1)||request.expectedAggregateRevision!==frame.aggregateRevision||!int(frame.stockCapacity,1,999)||!int(frame.balance,0,Number.MAX_SAFE_INTEGER)||!int(frame.inventoryQuantity,0,Number.MAX_SAFE_INTEGER)||!int(frame.inventoryCapacity,0,Number.MAX_SAFE_INTEGER)||frame.inventoryQuantity>frame.inventoryCapacity)return fail("unverified-access-or-state");
+ const q=frame.quoteInput;
+ if(!q||request.itemId!==q.itemId||request.merchantId!==q.merchantId||request.side!==q.side||request.quantity!==q.quantity||request.expectedStockRevision!==q.revision||request.expectedCatalogRevision!==frame.catalogRevision||request.expectedValuationRevision!==frame.valuationRevision||request.expectedStockPolicyRevision!==frame.stockPolicyRevision||request.expectedCurrencyRef!==frame.currencyRef||!int(q.stock,0,frame.stockCapacity)||!int(q.revision,0,Number.MAX_SAFE_INTEGER-1))return fail("stale-quote");
+ const quote=priceQuote(q,value=>value===q);
+ if(!quote.ok)return fail(quote.reason);
+ if(request.expectedTotalUnits!==quote.totalUnits)return fail("price-changed");
+ const buy=q.side==="buy",units=quote.totalUnits,quantity=q.quantity;
+ if(buy&&(frame.balance<units||quantity>frame.inventoryCapacity-frame.inventoryQuantity))return fail("insufficient-funds-or-capacity");
+ if(!buy&&(frame.inventoryQuantity<quantity||quantity>frame.stockCapacity-q.stock||units>Number.MAX_SAFE_INTEGER-frame.balance||!int(frame.merchantFunds,units,Number.MAX_SAFE_INTEGER)))return fail("insufficient-items-funds-or-capacity");
+ if(buy&&(!int(frame.merchantFunds,0,Number.MAX_SAFE_INTEGER)||units>Number.MAX_SAFE_INTEGER-frame.merchantFunds))return fail("merchant-funds-overflow");
+ const sign=buy?1:-1;
+ return {ok:true,plan:{scope:{...frame.scope},attemptId:request.attemptId,accessId:frame.accessId,expectedAggregateRevision:frame.aggregateRevision,expectedStockRevision:q.revision,catalogRevision:frame.catalogRevision,valuationRevision:frame.valuationRevision,stockPolicyRevision:frame.stockPolicyRevision,currencyRef:frame.currencyRef,merchantId:q.merchantId,itemId:q.itemId,side:q.side,quantity,totalUnits:units,playerCurrencyDelta:-sign*units,merchantCurrencyDelta:sign*units,playerItemDelta:sign*quantity,merchantStockDelta:-sign*quantity}};
+ }catch{return fail("unavailable");}
+}

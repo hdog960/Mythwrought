@@ -1,0 +1,78 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "site": "civ:surface-v1:180:4:0",
+  "generator": "mythwrought-world-ascension-v39",
+  "surveys": [
+    {
+      "canonicalId": "r1:house:temperate:small:017",
+      "attempts": 454,
+      "refusals": {
+        "plot-surface": 350,
+        "plot-reserved": 99,
+        "entrance": 4
+      },
+      "origin": [
+        3458,
+        6,
+        501
+      ],
+      "foundationCells": 734
+    }
+  ],
+  "residence": {
+    "schema": 1,
+    "baseEdits": 27431,
+    "pack2Cells": 150,
+    "manual14Cells": 125,
+    "pack5Instances": 7,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "e6bdb1bd8e1e8a0f3cc1eedee0c0be65d6a33ec9b7d81f54ba9336b4d39ff41f",
+    "buildings": [
+      {
+        "id": "r1:house:temperate:small:017",
+        "walkableCellsChecked": 478,
+        "doorPairsChecked": 8,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            3473.6,
+            6,
+            496.5
+          ],
+          "to": [
+            3473.6,
+            7.00063671875,
+            503.0145833333341
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 887,
+              "reached": 59,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 849,
+              "reached": 59,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1177837,
+      "sha256": "d4514db675b48efb76a75f8295f9575e41079a688a98d7befb11cf462197bc35",
+      "format": 5,
+      "exactJournalRepair": true
+    }
+  },
+  "productionAdmitted": false
+}

@@ -1,0 +1,75 @@
+{
+  "release": "20261204-surface-button-mushroom-forage-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 742,
+  "generator": "mythwrought-world-ascension-v43",
+  "seed": 180,
+  "specimens": [
+    {
+      "stance": [
+        -12,
+        8,
+        -21
+      ],
+      "look": [
+        -9.5,
+        8.2355,
+        -20.5
+      ],
+      "key": "nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3"
+    },
+    {
+      "stance": [
+        31,
+        7,
+        -27
+      ],
+      "look": [
+        29.5,
+        7.2355,
+        -26.5
+      ],
+      "key": "nb1:scene48%3Abutton-mushroom:180:29,7,-27:3"
+    }
+  ],
+  "inventory": {
+    "revision": 2,
+    "stock": {
+      "artifice:material:button-mushroom": 2
+    },
+    "capacity": {
+      "artifice:material:button-mushroom": 32
+    }
+  },
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:-10:8:-21:3",
+        "expectedRevision": 0,
+        "sourceRevision": "1",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:-10:8:-21:3\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[-10,8,-21],\"expectedRevision\":1,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:-10:8:-21:3",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:29:7:-27:3",
+        "expectedRevision": 1,
+        "sourceRevision": "2",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:29:7:-27:3\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[29,7,-27],\"expectedRevision\":2,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:29:7:-27:3",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:29,7,-27:3\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    }
+  ],
+  "interruptedGatherUnchanged": true,
+  "exactColdDepletion": true,
+  "legacySceneryAndWorldUnchanged": true
+}

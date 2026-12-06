@@ -1,0 +1,146 @@
+import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
+import { saveFingerprint } from '../persistence.mjs';
+import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } from './placement-stage.mjs';
+
+export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
+  isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
+  registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
+  canStartAtWorkplace }) {
+  if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
+      !isCurrent()) return null;
+  const { source, claim } = villagePlacementReceiptRoute(reference);
+  if (placementReceipt?.claim !== claim ||
+      placementReceipt.request?.source !== source || placementReceipt.request.evidence !== reference ||
+      !validVillagePlacementReceiptOutcome(reference, placementReceipt.outcome)) return null;
+
+  const citizenScope = { ...scope, generation: registryGeneration };
+  const { id, home } = assignment;
+  const assignmentBytes = JSON.stringify(assignment);
+  const model = ELDERWOOD_WORKERS.find(worker => worker.id === appearance);
+  const species = Object.freeze({ ...model.species, id, displayName,
+    habitat: Object.freeze({ biomes: Object.freeze([biome]), depth: Object.freeze([0, 20]),
+      light: model.species.habitat.light }),
+    movement: Object.freeze({ ...model.species.movement, stepHeight }),
+    breeding: Object.freeze({ eligible: false }), render: Object.freeze({ model: id, animation: 'biped' }) });
+  const request = { actorId, source: 'civ:citizen:register', sourceRevision: String(placementReceipt.revision),
+    attemptId: id, expectedRevision: 0, evidence: reference };
+  const owner = await openGameplayTransactions({ indexedDB, scope: citizenScope,
+    readContext: () => ({ ...citizenScope, actorId, mode: 'survival', writable: isCurrent(), active: isCurrent() }),
+    canInitialize: isCurrent, initialState: '{}', validateState: raw => raw === '{}' || raw === assignmentBytes,
+    plan: (candidate, before) => before === '{}' && Object.keys(request).every(key => candidate[key] === request[key]) ?
+      { claim: id, state: assignmentBytes, outcome: assignmentBytes } : null,
+  });
+  try {
+    const initial = await owner.read();
+    if (!initial.ok && (initial.reason !== 'missing-profile' || !(await owner.initialize()).ok)) return null;
+    if (initial.ok && (initial.revision === 0 ? initial.state !== '{}' :
+      initial.revision !== 1 || initial.state !== assignmentBytes)) return null;
+    const receipt = initial.revision === 1 ? await owner.recover(request) : await owner.commit(request);
+    if (!receipt.ok || receipt.receipt.claim !== id || receipt.receipt.outcome !== assignmentBytes || !isCurrent()) return null;
+    const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
+    const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents,
+      isCurrent, trackCycles, canStartAtWorkplace });
+    return Object.freeze({ id, species, mesh: model.mesh, isCurrent,
+      registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
+      createWorkday: workday.open, saveWorkday: workday.save,
+      ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
+      ...(watchHostiles ? { watchHostiles: true } : {}),
+      ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });
+  } finally { owner.close(); }
+}
+
+const restSeconds = 5;
+const arrivalDistance = .12;
+
+export function routePosition(movement, home, shifts) {
+  if (!movement || ![0, 1].includes(movement.shift)) return false;
+  const { shift, waypoint, wait, position } = movement, path = shifts[shift];
+  if (!Number.isSafeInteger(waypoint) || waypoint < 0 || waypoint >= path.length ||
+      !Number.isFinite(wait) || wait < 0 || wait >= restSeconds ||
+      !Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite)) return false;
+  const target = path[waypoint], from = path[waypoint - 1] ?? (shift === 0 ? home : shifts[0].at(-1));
+  if (position[1] <= Math.min(from[1], target[1]) - .08 || position[1] >= Math.max(from[1], target[1]) + .08) return false;
+  if (wait > 0 && (waypoint !== path.length - 1 ||
+      Math.abs(position[1] - target[1]) >= .08 ||
+      Math.hypot(position[0] - target[0], position[2] - target[2]) >= arrivalDistance)) return false;
+  return [0, 2].every(axis => position[axis] >= Math.min(from[axis], target[axis]) - .18 &&
+    position[axis] <= Math.max(from[axis], target[axis]) + .18);
+}
+
+function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace }) {
+  let savedBytes, restored = null;
+  const validCycles = movement => !trackCycles || (movement.completedCycles === undefined ||
+    Number.isSafeInteger(movement.completedCycles) && movement.completedCycles >= 0);
+  try {
+    savedBytes = storage.getItem(key);
+    if (savedBytes && savedBytes.length <= 768) {
+      const { payload, checksum } = JSON.parse(savedBytes);
+      if (saveFingerprint(payload) === checksum) {
+        const record = JSON.parse(payload);
+        if (record.version === 1 && record.id === id && record.placement === placement &&
+            routePosition(record.movement, home, shifts) && validCycles(record.movement)) restored = record.movement;
+      }
+    }
+  } catch { /* A prior workday is optional when the registration reopens. */ }
+  return {
+    open: (restart = false) => createCitizenWorkday(shifts, home, intents, restart ? null : restored,
+      trackCycles ? restored?.completedCycles ?? 0 : null),
+    openAtWorkplace(observer, resident) {
+      if (savedBytes !== null || !resident(shifts[0].at(-1)) || !isCurrent() || !canStartAtWorkplace(observer)) return null;
+      return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true);
+    },
+    readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
+    save(movement) {
+      if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
+          trackCycles && (movement.completedCycles ?? 0) < (restored?.completedCycles ?? 0)) return false;
+      const payload = JSON.stringify({ version: 1, id, placement, movement });
+      const bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
+      try {
+        if (storage.getItem(key) !== savedBytes || !isCurrent()) return false;
+        if (bytes !== savedBytes) storage.setItem(key, bytes);
+        if (storage.getItem(key) !== bytes) return false;
+        savedBytes = bytes;
+        restored = movement;
+        return true;
+      } catch { return false; }
+    },
+  };
+}
+
+export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles, startAtWorkplace = false) {
+  const start = restored ?? (startAtWorkplace ?
+    { shift: 0, waypoint: shifts[0].length - 1, wait: .001, position: shifts[0].at(-1) } : {});
+  let { shift = 0, waypoint = 0, wait = 0 } = start;
+  let intent = wait > 0 ? rest[shift] : travel[shift];
+  return {
+    start: start.position ?? home,
+    restored: Boolean(restored),
+    get intent() { return intent; },
+    get completedCycles() { return completedCycles; },
+    snapshot: position => ({ shift, waypoint, wait, position, ...(completedCycles === null ? {} : { completedCycles }) }),
+    command(mob, dt, resident) {
+      let goal = shifts[shift][waypoint];
+      if (Math.hypot(mob.position[0] - goal[0], mob.position[2] - goal[2]) < arrivalDistance &&
+          Math.abs(mob.position[1] - goal[1]) < .08) {
+        if (waypoint === shifts[shift].length - 1) {
+          intent = rest[shift];
+          wait += dt;
+          if (wait < restSeconds) return;
+          if (shift === 1 && completedCycles !== null) completedCycles++;
+          shift = 1 - shift;
+          waypoint = 0;
+          wait = 0;
+        } else waypoint++;
+        goal = shifts[shift][waypoint];
+      }
+      intent = travel[shift];
+      if (!resident(goal)) return;
+      const dx = goal[0] - mob.position[0], dz = goal[2] - mob.position[2];
+      const remaining = Math.hypot(dx, dz);
+      if (remaining > 0) return { direction: [dx / remaining, dz / remaining], mode: 'walk',
+        pace: Math.min(.8, remaining * 4) };
+    },
+  };
+}

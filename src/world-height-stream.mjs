@@ -1,22 +1,25 @@
 // Renderer-owned bounded selection. No voxel reads or GPU allocation.
 import {runtimeSectionForY,runtimeMeshKey,runtimeSectionBounds,upperOccupancy,UPPER_SECTION_COUNT,physicalBodyRegions} from './world-height.mjs';
 import {UPPER_GPU_OWNERS} from './world-height-budget.mjs';
-import {WORLD_ASCENSION_GENERATOR} from './environment-ground.mjs';
+import {isWorldAscensionGenerator} from './environment-ground.mjs';
 import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
 export function planHeightStream(world,player,legacy){
  const {x,feet,z}=player;
+ const base=world.base??world;
  const active=runtimeSectionForY(feet)??0,cx=Math.floor(x/16),cz=Math.floor(z/16);
  if(active<0||feet<3){
-  const generator=(world.base??world).generationProfile?.generator;
-  return generator===WORLD_ASCENSION_GENERATOR?limitCompositionDepthWindow(player,legacy):legacy;
+  return isWorldAscensionGenerator(base.generationProfile?.generator)?limitCompositionDepthWindow(player,legacy):legacy;
  }
  const near=feet>=16,natural=feet>=32,upper=[],ground=legacy.filter(c=>c.section===0);
  const body=new Set((physicalBodyRegions({x,feet,z})??[]).map(r=>r.key));
  const distance=(v,lo,hi)=>Math.max(lo-v,0,v-hi);
  for(let s=1;s<=UPPER_SECTION_COUNT;s++)for(let a=cx-2;a<=cx+2;a++)for(let b=cz-2;b<=cz+2;b++){
-  const nearby=near&&Math.max(Math.abs(a-cx),Math.abs(b-cz))<=1&&Math.abs(s-active)<=1;
+  const withinNeighbor=Math.max(Math.abs(a-cx),Math.abs(b-cz))<=1;
+  const nearby=near&&withinNeighbor&&Math.abs(s-active)<=1;
   const key=runtimeMeshKey(a,b,s),required=body.has(key);
-  const occupied=upperOccupancy(world,key,{natural:natural||nearby||required});
+  const mountainApproach=!near&&s===1&&withinNeighbor&&base.surfaceApproachUpperOccupied?.(key)===true;
+  const frostboundCrown=!natural&&s>1&&s<=4&&withinNeighbor&&base.surfaceFrostboundCrownOccupied?.(key)===true;
+  const occupied=mountainApproach||frostboundCrown||upperOccupancy(world,key,{natural:natural||nearby||required});
   if(!required&&!nearby&&!occupied)continue;
   const y=runtimeSectionBounds(s);
   const score=distance(x,a*16,(a+1)*16)**2+distance(z,b*16,(b+1)*16)**2+

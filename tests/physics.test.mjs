@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK,collides,BODY_RADIUS,BODY_HEIGHT} from '../src/voxel.mjs';
-import {newPlayer,findSafeSpawn,stepPlayer} from '../src/physics.mjs';
+import {newPlayer,findSafeSpawn,stepPlayer,sweptPlayerDisplacement} from '../src/physics.mjs';
 
 function fixture(){
   const cells=new Map();
@@ -26,6 +26,21 @@ function progress(w,p,input,frames=60,dt=1/60){
   }
   return {outcomes,positions};
 }
+test('a bounded player displacement cannot cross a wall between clear endpoints',()=>{
+  const {world,areaFloor}=fixture();
+  areaFloor();
+  const player=hero();
+  const destination=sweptPlayerDisplacement(world,player,[4.5,1,.5],3);
+  assert.ok(Math.abs(destination[0]-3.5)<1e-10);
+  assert.deepEqual(destination.slice(1),[1,.5]);
+  assert.deepEqual(player,hero());
+  world.set(2,1,0,BLOCK.STONE);
+  assert.equal(collides(world,3.5,1,.5),false);
+  assert.equal(sweptPlayerDisplacement(world,player,[3.5,1,.5],3),null);
+  world.set(2,1,0,BLOCK.AIR);
+  world.set(3,0,0,BLOCK.AIR);
+  assert.equal(sweptPlayerDisplacement(world,player,[3.5,1,.5],3),null);
+});
 test('full-body AABB rejects corners, head contact and foot contact',()=>{
   const {world}=fixture();
   world.set(1,1,0,BLOCK.STONE);

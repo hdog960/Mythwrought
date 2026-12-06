@@ -121,7 +121,9 @@ function saveM2WorldOriginal(storage,world,{allowReplaceCorrupt=false}={}){
   if(!p2.ok)return Object.freeze({ok:false,stage:'pack2',
     partialCommit:false,reason:p2.reason});
   let base;
-  try{base=profiled?saveFourRegionWorld(storage,world.base,{allowReplaceCorrupt}):
+  // The combined reopen below verifies both profile-aware terrain and Pack 2.
+  // Reuse that verification for the normal save instead of restoring terrain twice.
+  try{base=profiled?saveFourRegionWorld(storage,world.base,{allowReplaceCorrupt,deferReloadVerification:!allowReplaceCorrupt}):
     saveWorldSafe(storage,world,{allowReplaceCorrupt});}
   catch(e){return Object.freeze({ok:false,stage:'base',
     partialCommit:!p2.unchanged,reason:String(e)});}

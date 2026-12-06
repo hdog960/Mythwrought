@@ -1,0 +1,95 @@
+{
+  "recipes": [
+    {
+      "recipe": "artifice:recipe:clay-blank",
+      "ticks": 7,
+      "inputs": {
+        "artifice:material:clay-lump": 2
+      },
+      "outputs": {
+        "artifice:material:clay-blank": 1
+      }
+    },
+    {
+      "recipe": "artifice:recipe:clay-coil",
+      "ticks": 8,
+      "inputs": {
+        "artifice:material:clay-lump": 2
+      },
+      "outputs": {
+        "artifice:material:clay-coil": 1
+      }
+    },
+    {
+      "recipe": "artifice:recipe:cordage",
+      "ticks": 6,
+      "inputs": {
+        "artifice:material:plant-fiber": 3
+      },
+      "outputs": {
+        "artifice:material:cordage": 1
+      }
+    },
+    {
+      "recipe": "artifice:recipe:fiber-mat",
+      "ticks": 12,
+      "inputs": {
+        "artifice:material:plant-fiber": 4
+      },
+      "outputs": {
+        "artifice:material:fiber-mat": 1
+      }
+    },
+    {
+      "recipe": "artifice:recipe:flint-flake",
+      "ticks": 8,
+      "inputs": {
+        "artifice:material:flint-shard": 1
+      },
+      "outputs": {
+        "artifice:material:flint-flake": 2
+      }
+    },
+    {
+      "recipe": "artifice:recipe:splitwood-slat",
+      "ticks": 9,
+      "inputs": {
+        "artifice:material:dry-twig": 2
+      },
+      "outputs": {
+        "artifice:material:splitwood-slat": 1
+      }
+    },
+    {
+      "recipe": "artifice:recipe:stone-grit",
+      "ticks": 7,
+      "inputs": {
+        "artifice:material:flint-shard": 1
+      },
+      "outputs": {
+        "artifice:material:stone-grit": 3
+      }
+    },
+    {
+      "recipe": "artifice:recipe:wooden-peg",
+      "ticks": 5,
+      "inputs": {
+        "artifice:material:dry-twig": 1
+      },
+      "outputs": {
+        "artifice:material:wooden-peg": 2
+      }
+    }
+  ],
+  "equipmentAndToolRecipesRefused": [
+    "artifice:recipe:bound-wedge",
+    "artifice:recipe:clay-faced-mallet",
+    "artifice:recipe:flint-dirk",
+    "artifice:recipe:flint-edge-chisel",
+    "artifice:recipe:flint-point-pick",
+    "artifice:recipe:knapped-flint-knife",
+    "artifice:recipe:splitwood-training-sword",
+    "artifice:recipe:stoneback-seax"
+  ],
+  "historicalSlatReceiptExact": true
+}

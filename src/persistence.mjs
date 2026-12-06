@@ -1,4 +1,5 @@
-import {M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
+import {M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,
+  WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR,WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
 // MYTHWROUGHT v0.09 — recoverable, backwards-compatible edit-delta persistence.
 // The original schema-1 JSON remains at the unchanged v0.02 per-seed key.
 // A verified sidecar journal and a previous-good backup protect those bytes.
@@ -37,13 +38,15 @@ function readCandidate(raw,seed){
   if(raw===null)return null;
   try{return {world:parseWorldData(raw,seed),raw};}catch(error){return {error:String(error)};}
 }
-function readJournal(raw,seed){
+function readJournal(raw,seed,verified){
   if(raw===null)return null;
   try{
     const entry=JSON.parse(raw);
     if(!entry||entry.version!==1||entry.seed!==seed||typeof entry.raw!=='string'||
        entry.checksum!==saveFingerprint(entry.raw))throw Error('Journal checksum mismatch');
-    const world=parseWorldData(entry.raw,seed);
+    // A journal with the exact bytes already restored in this operation
+    // can share that world after its own integrity header is verified.
+    const world=verified?.raw===entry.raw?verified.world:parseWorldData(entry.raw,seed);
     return {world,raw:entry.raw};
   }catch(error){return {error:String(error)};}
 }
@@ -53,7 +56,7 @@ export function loadWorldSafe(storage,seed){
   const journalRaw=storage.getItem(key+SAVE_JOURNAL_SUFFIX);
   const backupRaw=storage.getItem(key+SAVE_BACKUP_SUFFIX);
   const primary=readCandidate(primaryRaw,seed);
-  const journal=readJournal(journalRaw,seed);
+  const journal=readJournal(journalRaw,seed,primary);
   // The verified write-ahead journal may be newer than a still-valid primary
   // when a quota/crash interrupts the final canonical write. Never silently
   // discard those edits: expose recovery without mutating either record.
@@ -91,7 +94,8 @@ export function assertMountainV8WriteIdentity(storage,world){
   const key=worldSlotKey(world.seed)+'-four-biomes-profile-v1';
   const raws=[storage.getItem(key),storage.getItem(key+'-journal')];
   if(!scoped&&!raws.some(raw=>typeof raw==='string'&&
-    [M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR].some(id=>raw.includes(id))))return;
+    [M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,
+      WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR,WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR].some(id=>raw.includes(id))))return;
   if(!scoped||actual.seed!==world.seed)
     throw Error('V8 source identity mismatch; stale legacy writer refused');
   if(raws.some(raw=>raw===null))throw Error('V8 write requires both verified profile records');
@@ -113,12 +117,12 @@ export function saveWorldSafe(storage,world,{select=true,allowReplaceCorrupt=fal
     assertMountainV8WriteIdentity(storage,world);
     key=worldSlotKey(world.seed);
     raw=JSON.stringify(world.save());
-    parseWorldData(raw,world.seed);
+    const verified={world:parseWorldData(raw,world.seed),raw};
     oldPrimary=storage.getItem(key);
     // A verified write-ahead journal may contain edits that failed to reach
     // the canonical key. Refuse an unrelated save until those edits have been
     // explicitly recovered; otherwise the next journal write destroys them.
-    const pendingJournal=readJournal(storage.getItem(key+SAVE_JOURNAL_SUFFIX),world.seed);
+    const pendingJournal=readJournal(storage.getItem(key+SAVE_JOURNAL_SUFFIX),world.seed,verified);
     if(pendingJournal?.world&&pendingJournal.raw!==oldPrimary&&pendingJournal.raw!==raw)
       throw Error('Unreconciled verified journal contains different world edits; export/recover before saving');
     if(oldPrimary!==null&&oldPrimary!==raw){

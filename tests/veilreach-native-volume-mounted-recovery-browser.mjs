@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {WORLD_ASCENSION_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_PEAKS_GENERATOR} from '../src/environment-ground.mjs';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
@@ -145,7 +145,7 @@ try{
   assert.equal(legacy.distanceVertices,0);
   await openMenu();
   await page.locator('#newWorld').click();
-  await wait(g=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===g,WORLD_ASCENSION_GENERATOR);
+  await wait(g=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===g,WORLD_ASCENSION_PEAKS_GENERATOR);
   await start();
   const oldAfterAdmission=await page.evaluate(key=>localStorage.getItem(key),oldKey);
   assert.equal(oldAfterAdmission,oldSave);

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
+import {createManual14SavedBridge} from '../src/builder-assets/manual14-layer.mjs';
 import {createPack3LiveBridge,pack3OverlayKey} from '../src/builder-assets/pack3-live.mjs';
 import {PACK3_PORTABLE_FORMAT,PACK3_PRE_IMPORT_SUFFIX,PACK3_PORTABLE_MAX_BYTES,
  exportPack3Portable,inspectPack3Portable,restorePack3Portable} from '../src/builder-assets/pack3-portable.mjs';
@@ -123,4 +124,29 @@ test('physical backup import fails on a player-edited cell without changing stor
  original.edits.set('5,10,5',BLOCK.STONE);
  assert.throws(()=>restorePack3Portable(archive,bridge,original,storage,{approved:true}),/Occupied/);
  assert.equal(storage.map.size,0);
+});
+
+test('portable restore and live Mine preserve Pack 3 backing for an original Pack 4 chimney',()=>{
+ const seed=180,world=air(seed),storage=store(),bridge=createPack3LiveBridge(world,storage);
+ const roof=[0,10,0],chimney=[0,11,0];
+ assert.ok(bridge.placeMany([{at:roof,asset:'pack3:025',orientation:0}]).ok);
+ const manual=createManual14SavedBridge(world,storage);
+ world.manual14Layer=manual.layer;
+ assert.ok(manual.placeMany([{at:chimney,asset:'pack4:063',numericId:176,orientation:0}]).ok);
+ const sourceWorld=air(seed),sourceStorage=store(),source=createPack3LiveBridge(sourceWorld,sourceStorage);
+ const archive=exportPack3Portable(source,sourceWorld,sourceStorage);
+ const before=new Map(storage.map);
+ assert.throws(()=>inspectPack3Portable(archive,world),/supports mounted Pack 1\/4/);
+ assert.throws(()=>restorePack3Portable(archive,bridge,world,storage,{approved:true}),/supports mounted Pack 1\/4/);
+ assert.match(bridge.mutate({mode:'mine',cell:roof,rebuild:()=>assert.fail('Refused edit rebuilt the mesh')}).reason,
+  /supports mounted Pack 1\/4/);
+ assert.deepEqual(storage.map,before);
+ assert.ok(bridge.runtime.get(roof));
+ assert.ok(manual.layer.get(chimney));
+ const retained=exportPack3Portable(bridge,world,storage);
+ assert.equal(restorePack3Portable(retained,bridge,world,storage,{approved:true}).requiresReload,false);
+
+ assert.ok(manual.remove(chimney).ok);
+ assert.ok(restorePack3Portable(archive,bridge,world,storage,{approved:true}).requiresReload);
+ assert.equal(createPack3LiveBridge(air(seed),storage).runtime.size(),0);
 });

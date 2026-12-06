@@ -1,0 +1,75 @@
+{
+  "release": "20261204-civ-extension-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "digest": "c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673",
+  "stageBytes": 2026910,
+  "extension": "first-six",
+  "doors": [
+    [
+      -2692,
+      10,
+      -1907
+    ],
+    [
+      -2587,
+      14,
+      -1868
+    ],
+    [
+      -2633,
+      12,
+      -2025
+    ]
+  ],
+  "access": {
+    "frames": 81,
+    "stepUps": 2,
+    "from": [
+      -2686.5,
+      9,
+      -1906.4
+    ],
+    "to": [
+      -2692.019317078035,
+      10.000771009657122,
+      -1906.4
+    ]
+  },
+  "receipts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "mountHeldForExtensionReceipt": true,
+  "coldNativeAccess": true,
+  "earlierReceiptsPreserved": true,
+  "nativeSnapshotSha256": "ed06596569bcce4ee1b9fae19d54f761f2e3bff39fe53c99f6669436da1e23a1",
+  "stageLimitBytes": 2097152,
+  "availableStageBytes": 70242,
+  "baseEdits": 27282,
+  "pack2Cells": 163,
+  "manual14Cells": 112,
+  "pack5Instances": 10,
+  "maximumUpperBytes": 47520,
+  "qualification": {
+    "parentHead": "2984aa58a3f9ec62f46389af975c64f6e4de502b",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "redwashWitnessSha256": "f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706",
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v24.22.3",
+    "playwright": "1.62.1",
+    "viewport": {
+      "width": 640,
+      "height": 340,
+      "hasTouch": true
+    },
+    "renderer": "ANGLE SwiftShader",
+    "manifestSha256": "e7cb94575b1c2052e41e387d2e13e9afd5523e351ca925c75dec06c1476b450f",
+    "harnessSha256": "c257845ba196978974189c6e93453d0a423e87126ac616d6ea92530567bd887d",
+    "publicCacheAssets": 450,
+    "stagedAssets": 452
+  }
+}

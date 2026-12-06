@@ -1,6 +1,7 @@
 // MANUAL M1: checked per-seed generator identity. Production startup/export
 // remain unchanged until explicitly approved M2 wiring.
 import {usesMountainV8Terrain} from '../environment-ground.mjs';
+import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../navigation00/navigation-observation-catalog.mjs';
 import {worldSlotKey,SELECTED_SEED_KEY} from '../seeds.mjs';
 import {saveFingerprint,loadWorldSafe,saveWorldSafe,
   SAVE_JOURNAL_SUFFIX,SAVE_BACKUP_SUFFIX} from '../persistence.mjs';
@@ -10,6 +11,20 @@ import {fourRegionProfile,validateFourRegionProfile,FourRegionWorld,
 export const BIOME_PROFILE_SUFFIX='-four-biomes-profile-v1';
 const PROFILE_JOURNAL='-journal';
 const profileKey=seed=>worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
+const worldStoragePrefixes=[worldSlotKey(0).slice(0,-1),'mythwrought-exploration-v1-','mythwrought-navigation00-v1-',
+  'mythwrought-navigation00-observations-v1-',NAVIGATION_LANDMARK_STORAGE_PREFIX,'mythwrought-sky-s1-clock-','mythwrought-sky-s3-lunar-',
+  'mythwrought-mobs-v1-seed-','mythwrought.manual14.seed.','mythwrought-pack3-construction-v1:',
+  'mythwrought.pack5.builder.seed.','mythwrought-caves-v1-seed-'];
+const nonblockStagePrefix='mythwrought:nonblock-stage:v1:';
+
+/** Read a signed world owner only from storage namespaces with known key formats. */
+export function worldStorageKeySeed(key){
+  const prefix=worldStoragePrefixes.find(prefix=>key.startsWith(prefix));
+  const seedText=prefix?key.slice(prefix.length).match(/^(-?\d+)(?:$|[-.:])/)?.[1]:
+    key.startsWith(nonblockStagePrefix)?key.match(/:(-?\d+)(?::previous-good)?$/)?.[1]:undefined;
+  const seed=Number(seedText);
+  return Number.isInteger(seed)&&seed===(seed|0)&&String(seed)===seedText?seed:null;
+}
 const record=(profile)=>{
   const raw=JSON.stringify(validateFourRegionProfile(profile));
   return JSON.stringify({version:1,checksum:saveFingerprint(raw),raw});
@@ -42,19 +57,11 @@ export function readFourRegionProfile(storage,seed){
 }
 export function isUnclaimedWorldSeed(storage,seed,loaded=loadWorldSafe(storage,seed)){
   if(loaded.source!=='new'||storage.getItem(SELECTED_SEED_KEY)===String(seed))return false;
-  const prefixes=[worldSlotKey(seed),'mythwrought-exploration-v1-'+seed,'mythwrought-navigation00-v1-'+seed,'mythwrought-navigation00-observations-v1-'+seed,
-    'mythwrought-sky-s1-clock-'+seed,'mythwrought-sky-s3-lunar-'+seed,
-    'mythwrought-mobs-v1-seed-'+seed,'mythwrought.manual14.seed.'+seed,
-    'mythwrought-pack3-construction-v1:'+seed,'mythwrought.pack5.builder.seed.'+seed,
-    'mythwrought-caves-v1-seed-'+seed];
   if(typeof storage.key!=='function'||!Number.isInteger(storage.length))
     throw Error('Cannot audit existing per-seed storage keys');
   for(let i=0;i<storage.length;i++){
     const key=storage.key(i);
-    if(typeof key==='string'&&(
-      prefixes.some(prefix=>key===prefix||['-', '.', ':'].some(s=>key.startsWith(prefix+s)))||
-      (key.startsWith('mythwrought:nonblock-stage:v1:')&&
-        (key.endsWith(':'+seed)||key.endsWith(':'+seed+':previous-good')))))return false;
+    if(typeof key==='string'&&worldStorageKeySeed(key)===seed)return false;
   }
   return true;
 }
@@ -127,13 +134,13 @@ export function loadFourRegionWorld(storage,seed,{
   return Object.freeze({world,mode:'four-regions',
     source:loaded.source,recovered:Boolean(loaded.recovered||metadata.recovered)});
 }
-export function saveFourRegionWorld(storage,world,{allowReplaceCorrupt=false}={}){
+export function saveFourRegionWorld(storage,world,{allowReplaceCorrupt=false,deferReloadVerification=false}={}){
   if(!(world instanceof FourRegionWorld))throw Error('Not an authoritative biome world');
   const metadata=readFourRegionProfile(storage,world.seed);
   if(!metadata||JSON.stringify(metadata.profile)!==JSON.stringify(world.profile))
     throw Error('Missing/mismatched biome profile; refusing save');
   const status=saveWorldSafe(storage,world,{allowReplaceCorrupt});
-  if(!status.ok)return status;
+  if(!status.ok||deferReloadVerification)return status;
   // Verify through the NEW profile-aware loader. Plain VoxelWorld.restore
   // would discard edits equal to OLD legacy terrain: that is not sufficient.
   const reload=loadFourRegionWorld(storage,world.seed);

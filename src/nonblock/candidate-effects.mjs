@@ -3,7 +3,7 @@ import {WATER_CANDIDATE_ID} from '../block-packs/pack-2/water.mjs';
 
 // Ambient effects are render-only. A parent key makes an effect follow a
 // source-authored scenery instance's actual render and removal lifetime.
-const MAX_EFFECTS=16;
+export const MAX_EFFECTS=16;
 const RANGE=24;
 const TAU=Math.PI*2;
 const wave=Math.sin;

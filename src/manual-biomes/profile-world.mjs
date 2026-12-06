@@ -15,10 +15,40 @@ import {createSnowS17SitePlanner,snowS17ColumnPlan} from './snowy-s17-fresh-sour
 import {EnchantedSiteBiomeCache} from './enchanted-tree-site-biome-cache.mjs';
 import {OASIS_WATER,nearOasisSite,oasisSites,planOasis} from './environment-oasis.mjs';
 import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILREACH_GENERATOR,
-  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,
+  WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,
+  WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR,WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR,
+  WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR,WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR,WORLD_ASCENSION_WILDS_STARFALL_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR,WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,ENVIRONMENT_GROUND,
+  WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR,WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,
+  WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,
+  WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isAetherwildsGatewayGenerator,
+  isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
-import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
+import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
+import {initialAscensionEntrance,nearbyAscensionEntrance,middleAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
+import {createAscensionPeaksDiscoveries} from '../world-ascension/peaks-cathedral-source.mjs';
+import {createAscensionPeaks,createPeaksBaselineReader} from '../world-ascension/shattered-peaks-source.mjs';
+import {createAscensionDryBasins} from '../world-ascension/dry-basin.mjs';
+import {createAscensionDesertDiscoveries} from '../world-ascension/desert-discoveries.mjs';
+import {createAscensionLostOases} from '../world-ascension/lost-oasis.mjs';
+import {createAscensionSandstoneArches} from '../world-ascension/sandstone-arch.mjs';
+import {createAscensionWildsLandmarks} from '../world-ascension/wilds-landmarks.mjs';
+import {createAscensionWildsCanopies} from '../world-ascension/wilds-canopies.mjs';
+import {createAscensionWildsMonuments} from '../world-ascension/wilds-monument-source.mjs';
+import {createFrostboundForest} from '../world-ascension/frostbound-surface-forest.mjs';
+import {createAscensionFrostboundLandmarks} from '../world-ascension/frostbound-landmarks.mjs';
+import {createAscensionFrostboundGroundDetails} from '../world-ascension/frostbound-ground-details.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -91,7 +121,33 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
-  WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
+  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+  WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
+  WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
+  WORLD_ASCENSION_WORLDSCAR_GENERATOR,
+  WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,
+  WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
+  WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR,WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR,
+  WORLD_ASCENSION_WILDS_STARFALL_GENERATOR,WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR,WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR,
+  WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR,WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR,WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,
+  WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
   M3_FOUR_REGION_GENERATOR,M2_FOUR_REGION_GENERATOR
 ]);
 const MAX_EDIT_ROWS=300000;
@@ -120,12 +176,30 @@ export function validateFourRegionProfile(input,seed){
 export class FourRegionWorld extends VoxelWorld{
   #upperSource;
   #ascensionEntrance;
+  #ascensionNearbyEntrance;
+  #ascensionMiddleEntrance;
   #mirrorfrostPond;
+  #ascensionPeaks;
+  #peaksRaw;
+  #dryBasins;
+  #sandstoneArches;
+  #lostOases;
+  #desertDiscoveries;
+  #wildsLandmarks;
+  #wildsUncommonLandmarks;
+  #wildsObservatories;
+  #wildsStarfallAltars;
+  #wildsCanopies;
+  #frostboundLandmarks;
+  #frostboundForest;
+  #peaksDiscoveries;
+  #frostboundDetails;
+  #aetherwildsGateway;
   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
     Object.defineProperty(this,'profile',{value:identity,enumerable:true});
-    const ascension=identity.generator===WORLD_ASCENSION_GENERATOR;
+    const ascension=isWorldAscensionGenerator(identity.generator);
     if(isVeilreachGenerator(identity.generator))this.#upperSource=createVeilreachSource(seed,ascension?VEILREACH_GENERATOR:identity.generator);
     if(!Number.isInteger(maxCachedColumns)||maxCachedColumns<1||
        maxCachedColumns>4096)throw Error('Invalid biome column budget');
@@ -157,9 +231,118 @@ export class FourRegionWorld extends VoxelWorld{
       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
       this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
       this.#mirrorfrostPond=createInitialMirrorfrostPond(this,(x,y,z)=>this.#originalTerrain(x,y,z));
+      if(identity.generator!==WORLD_ASCENSION_GENERATOR){
+        this.#peaksRaw=createPeaksBaselineReader((x,y,z)=>super.naturalAndLandmarkBlock(x,y,z));
+        this.#ascensionPeaks=createAscensionPeaks(this,(x,y,z)=>
+          this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
+          this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
+      }
+      const aetherwildsGateway=isAetherwildsGatewayGenerator(identity.generator);
+      const lowestUnderworld=aetherwildsGateway||identity.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+      const deepUnderworld=lowestUnderworld||identity.generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
+      const middleUnderworld=deepUnderworld||identity.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
+      const nearbyUnderworld=middleUnderworld||identity.generator===WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR;
+      const finalPeaks=nearbyUnderworld||identity.generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
+      const worldscar=finalPeaks||identity.generator===WORLD_ASCENSION_WORLDSCAR_GENERATOR;
+      const sleepingColossus=worldscar||identity.generator===WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR;
+      const peaksVaultRidge=sleepingColossus||identity.generator===WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR;
+      const peaksSanctuaries=peaksVaultRidge||identity.generator===WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR;
+      const echoingHall=peaksSanctuaries||identity.generator===WORLD_ASCENSION_ECHOING_HALL_GENERATOR;
+      const glassCathedral=echoingHall||identity.generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR;
+      const frostboundTallForest=glassCathedral||identity.generator===WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR;
+      const frostboundForest=frostboundTallForest||identity.generator===WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR;
+      const frostboundGrove=frostboundForest||identity.generator===WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR||
+        identity.generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR||
+        identity.generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR||
+        identity.generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR;
+      const frostboundTempleGlacier=frostboundGrove||identity.generator===WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR;
+      const frostboundCathedral=frostboundTempleGlacier||identity.generator===WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR;
+      const frostboundTomb=frostboundCathedral||identity.generator===WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR;
+      const frostboundLabyrinth=frostboundTomb||identity.generator===WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR;
+      const frostboundRelics=frostboundLabyrinth||identity.generator===WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR;
+      const frostboundPasses=frostboundRelics||identity.generator===WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR;
+      const brokenCrown=frostboundPasses||identity.generator===WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR;
+      const starfall=brokenCrown||identity.generator===WORLD_ASCENSION_WILDS_STARFALL_GENERATOR;
+      const observatories=starfall||identity.generator===WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR;
+      const uncommon=observatories||identity.generator===WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR;
+      const canopies=uncommon||identity.generator===WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR;
+      const monuments=canopies||identity.generator===WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR;
+      const celestial=monuments||identity.generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR;
+      const lostTemple=celestial||identity.generator===WORLD_ASCENSION_LOST_TEMPLE_GENERATOR;
+      const desertDiscoveries=lostTemple||identity.generator===WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR;
+      const lostOases=desertDiscoveries||identity.generator===WORLD_ASCENSION_OASIS_GENERATOR;
+      const sandstoneArches=lostOases||identity.generator===WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR;
+      const frostboundAtlas=sandstoneArches||identity.generator===WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR;
+      const frostboundDetails=frostboundAtlas||identity.generator===WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR;
+      const frostbound=frostboundDetails||identity.generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR;
+      const wilds=frostbound||identity.generator===WORLD_ASCENSION_WILDS_GENERATOR;
+      if(wilds||identity.generator===WORLD_ASCENSION_SANDS_GENERATOR){
+        this.#dryBasins=createAscensionDryBasins(this,(x,y,z)=>this.#surfaceWithoutBasin(x,y,z),
+          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z));
+      }
+      if(sandstoneArches){
+        this.#sandstoneArches=createAscensionSandstoneArches(this,(x,y,z)=>this.#surfaceWithoutBasin(x,y,z),
+          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z));
+      }
+      if(lostOases){
+        this.#lostOases=createAscensionLostOases(this,(x,y,z)=>this.#withoutLostOases(x,y,z),
+          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z));
+      }
+      if(desertDiscoveries){
+        this.#desertDiscoveries=createAscensionDesertDiscoveries(this,(x,y,z)=>this.#withoutDesertDiscoveries(x,y,z),
+          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z),
+          {includeLostTemple:lostTemple,includeCelestial:celestial,includeMonuments:monuments});
+      }
+      if(wilds)
+        this.#wildsLandmarks=createAscensionWildsLandmarks(this,(x,y,z)=>this.#withoutWildsLandmarks(x,y,z),{protectApproaches:canopies});
+      if(frostbound){
+        const earlier=(x,y,z)=>this.#wildsLandmarks.get(x,y,z)??this.#withoutWildsLandmarks(x,y,z);
+        const withLandmarks=(x,y,z)=>this.#frostboundLandmarks.get(x,y,z)??earlier(x,y,z);
+        if(frostboundDetails)this.#frostboundDetails=createAscensionFrostboundGroundDetails(this,withLandmarks);
+        this.#frostboundLandmarks=createAscensionFrostboundLandmarks(this,earlier,{
+          readExpansion:frostboundAtlas?(x,y,z)=>this.#frostboundDetails(x,y,z)??withLandmarks(x,y,z):null,
+          readBrokenCrown:brokenCrown?(x,y,z)=>this.#withoutBrokenCrown(x,y,z):null,
+          readPasses:frostboundPasses?(x,y,z)=>this.#withoutFrostboundPasses(x,y,z):null,
+          readRelics:frostboundRelics?(x,y,z)=>this.#withoutFrostboundRelics(x,y,z):null,
+          readLabyrinthAndSpire:frostboundLabyrinth?(x,y,z)=>this.#withoutLabyrinthAndSpire(x,y,z):null,
+          readTombAndLeviathan:frostboundTomb?(x,y,z)=>this.#withoutTombAndLeviathan(x,y,z):null,
+          readFortressAndCathedral:frostboundCathedral?(x,y,z)=>this.#withoutFortressAndCathedral(x,y,z):null,
+          readTempleAndGlacier:frostboundTempleGlacier?(x,y,z)=>this.#withoutTempleAndGlacier(x,y,z):null,
+          readGrove:frostboundGrove?(x,y,z)=>this.#withoutFrostfatherGrove(x,y,z):null,
+        });
+      }
+      if(glassCathedral)this.#peaksDiscoveries=createAscensionPeaksDiscoveries(this,this.#ascensionPeaks,
+        (x,y,z)=>this.#withoutPeaksDiscoveries(x,y,z),{includeEchoingHall:echoingHall,includeCrownAndSanctuary:peaksSanctuaries,
+          includeVaultAndRidge:peaksVaultRidge,includeSleepingColossus:sleepingColossus,includeWorldscar:worldscar,includeFinalPeaks:finalPeaks});
+      if(frostboundForest)this.#frostboundForest=createFrostboundForest(this,
+        (x,y,z)=>this.#withoutFrostboundForest(x,y,z),{includeUpper:frostboundTallForest});
+      if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
+        (x,y,z)=>this.naturalUnderworldCutAt(x,y,z)||this.environmentCaves.get(x,y,z)!==undefined||
+          this.#wildsLandmarks.reserves(x,y,z));
+      if(uncommon)this.#wildsUncommonLandmarks=createAscensionWildsLandmarks(this,(x,y,z)=>this.#withoutUncommonWilds(x,y,z),
+        {uncommon:true,protectApproaches:observatories,reservedAt:(x,y,z)=>this.#wildsLandmarks.reserves(x,y,z)});
+      if(observatories){
+        const reserved=(x,y,z)=>this.#wildsLandmarks.reserves(x,y,z)||this.#wildsUncommonLandmarks.reserves(x,y,z);
+        this.#wildsObservatories=createAscensionWildsMonuments(this,(x,y,z)=>this.#withoutObservatories(x,y,z),reserved,
+          {id:12,sourceVersion:WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR});
+        if(starfall)this.#wildsStarfallAltars=createAscensionWildsMonuments(this,(x,y,z)=>this.#withoutStarfallAltars(x,y,z),
+          (x,y,z)=>reserved(x,y,z)||this.#wildsObservatories.reserves(x,y,z),
+          {id:15,sourceVersion:WORLD_ASCENSION_WILDS_STARFALL_GENERATOR});
+      }
       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
+        this.#ascensionNearbyEntrance?.opensAt(x,z)||
+        this.#ascensionMiddleEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
+      if(nearbyUnderworld)this.#ascensionNearbyEntrance=nearbyAscensionEntrance(this,this._snowSource.raw);
+      const northGallery=identity.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+      const lowestGallery=northGallery||identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
+      if(middleUnderworld)this.#ascensionMiddleEntrance=middleAscensionEntrance(
+        this,this._snowSource.raw,[this.#ascensionEntrance,this.#ascensionNearbyEntrance].filter(Boolean),
+        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,includeNorthGallery:northGallery});
+      if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
+        this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
+        {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});
     }
   }
   _columnPlan(x,z){
@@ -169,7 +352,7 @@ export class FourRegionWorld extends VoxelWorld{
     if(environmentalProfile(this.profile.generator)){
       const region=v6BiomeAt(x,z,this.seed);
       if(usesMountainV8Terrain(this.profile.generator)&&region?.name==='mountain'&&region.weight>=.82){
-        const raw=(a,b,c)=>super.naturalAndLandmarkBlock(a,b,c);
+        const raw=this.#peaksRaw??((a,b,c)=>super.naturalAndLandmarkBlock(a,b,c));
         lookup=planMountainV8RegisteredTerrain(x,z,this.seed,raw,(a,b,c)=>
           this.environmentCaves.get(a,b,c)!==undefined||raw(a,b,c)!==baseBlock(a,b,c,this.seed),
           ()=>planEnvironmentalColumn(x,z,this.seed,(a,b,c)=>this._environmentBaseline(a,b,c),region,{experimentalEnchantedTrees:this.enchantedTreesEnabled}));
@@ -200,11 +383,14 @@ export class FourRegionWorld extends VoxelWorld{
     const site=this._oasisNear(cx*16+8,cz*16+8,8);
     const desert=(site?.water??[]).filter(([x,,z,key])=>chunkCoord(x)===cx&&chunkCoord(z)===cz&&
       !this.edits.has(key)).map(([,,,key])=>[key,OASIS_WATER]);
-    return this.#mirrorfrostPond?[...desert,...this.#mirrorfrostPond.waterEntries(cx,cz)]:desert;
+    const temple=this.#frostboundLandmarks?.templeWaterEntries?.(cx,cz)??[];
+    return [...desert,...(this.#mirrorfrostPond?.waterEntries(cx,cz)??[]),...temple.filter(([key])=>!this.edits.has(key))];
   }
   environmentWaterState(x,y,z){
     const pond=this.#mirrorfrostPond?.waterState(x,y,z);
     if(pond)return pond;
+    const temple=this.#frostboundLandmarks?.templeWaterState?.(x,y,z);
+    if(temple&&!this.edits.has(worldKey(x,y,z)))return temple;
     if(!this._environmentOases||y<2||y>13)return null;
     const cell=this._oasisNear(x,z)?.columns.get(x+','+z);
     return cell?.get(y)===OASIS_WATER.id&&!this.edits.has(worldKey(x,y,z))?OASIS_WATER:null;
@@ -254,7 +440,9 @@ export class FourRegionWorld extends VoxelWorld{
   }
   _environmentBaseline(x,y,z,block=super.naturalAndLandmarkBlock(x,y,z)){
     const cave=this.environmentCaves.get(x,y,z);
-    if(cave!==undefined)return cave;
+    return cave??this.#environmentTreeBaseline(x,y,z,block);
+  }
+  #environmentTreeBaseline(x,y,z,block){
     // Suppress only naturally seeded WOOD/LEAVES from grove trees and authored
     // tree-shaped landmarks that would cross Desert. Non-tree landmarks, caves
     // and player edits retain their independent readers and precedence.
@@ -302,6 +490,17 @@ export class FourRegionWorld extends VoxelWorld{
     }
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
+  frostboundCanopyNeedles(cx,cz){
+    if(!this._environmentTreeChunks)return [];
+    const key=cx+','+cz;
+    this._environmentTreeAt(cx*16+8,14,cz*16+8);
+    const needles=[];
+    for(const [position,id] of this._environmentTreeChunks.get(key)){
+      if(id===ENVIRONMENT_GROUND.coldNeedles||id===ENVIRONMENT_GROUND.snowyNeedles)
+        needles.push(position.split(',').map(Number));
+    }
+    return needles;
+  }
   snowS17NaturalNeedleAt(x,y,z){
     if(!this._snowSource||this.edits.has(worldKey(x,y,z))||
        this.environmentCaves.get(x,y,z)!==undefined||
@@ -312,7 +511,7 @@ export class FourRegionWorld extends VoxelWorld{
     const cx=chunkCoord(x),cz=chunkCoord(z),key=cx+','+cz;
     let cells=this._mountainV8ConiferChunks.get(key);
     if(!cells){
-      const raw=(a,b,c)=>super.naturalAndLandmarkBlock(a,b,c);
+      const raw=this.#peaksRaw??((a,b,c)=>super.naturalAndLandmarkBlock(a,b,c));
       cells=mountainV8ConifersForChunk(cx,cz,this.seed,{
         readOriginal:raw,
         protectedAt:(a,b,c)=>this.environmentCaves.get(a,b,c)!==undefined||raw(a,b,c)!==baseBlock(a,b,c,this.seed),
@@ -325,23 +524,100 @@ export class FourRegionWorld extends VoxelWorld{
     }
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
+  shatteredPeaksTerraceTopY(x,z){
+    return this.#ascensionPeaks?.terraceColumn(x,z)?.topY;
+  }
+  shatteredPeaksDiscoveryReserves(x,y,z){
+    return this.#peaksDiscoveries?.reserves(x,y,z)===true;
+  }
   naturalAndLandmarkBlock(x,y,z){
-    if(y>WORLD_MAX_Y)return this.#upperSource?.get(x,y,z)??BLOCK.AIR;
-    return this.#mirrorfrostPond?.get(x,y,z)??this.#originalTerrain(x,y,z);
+    return this.#aetherwildsGateway?.get(x,y,z)??this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
+  }
+  get aetherwildsGatewayMaterial(){
+    return this.#aetherwildsGateway?.material;
+  }
+  get aetherwildsGatewaySite(){
+    return this.#aetherwildsGateway?.site;
+  }
+  aetherwildsGatewayMaterialName(id){
+    return this.#aetherwildsGateway?.name(id);
+  }
+  #withoutPeaksDiscoveries(x,y,z){
+    return this.#frostboundForest?.get(x,y,z)??this.#withoutFrostboundForest(x,y,z);
+  }
+  #withoutFrostboundForest(x,y,z){
+    return this.#frostboundLandmarks?.getGrove?.(x,y,z)??this.#withoutFrostfatherGrove(x,y,z);
+  }
+  #withoutFrostfatherGrove(x,y,z){
+    return this.#frostboundLandmarks?.getTempleAndGlacier?.(x,y,z)??this.#withoutTempleAndGlacier(x,y,z);
+  }
+  #withoutTempleAndGlacier(x,y,z){
+    return this.#frostboundLandmarks?.getFortressAndCathedral?.(x,y,z)??this.#withoutFortressAndCathedral(x,y,z);
+  }
+  #withoutFortressAndCathedral(x,y,z){
+    return this.#frostboundLandmarks?.getTombAndLeviathan?.(x,y,z)??this.#withoutTombAndLeviathan(x,y,z);
+  }
+  #withoutTombAndLeviathan(x,y,z){
+    return this.#frostboundLandmarks?.getLabyrinthAndSpire?.(x,y,z)??this.#withoutLabyrinthAndSpire(x,y,z);
+  }
+  #withoutLabyrinthAndSpire(x,y,z){
+    return this.#frostboundLandmarks?.getRelics?.(x,y,z)??this.#withoutFrostboundRelics(x,y,z);
+  }
+  #withoutFrostboundRelics(x,y,z){
+    return this.#frostboundLandmarks?.getPasses?.(x,y,z)??this.#withoutFrostboundPasses(x,y,z);
+  }
+  #withoutFrostboundPasses(x,y,z){
+    return this.#frostboundLandmarks?.getBrokenCrown?.(x,y,z)??this.#withoutBrokenCrown(x,y,z);
+  }
+  #withoutBrokenCrown(x,y,z){
+    return this.#wildsStarfallAltars?.get(x,y,z)??this.#withoutStarfallAltars(x,y,z);
+  }
+  #withoutStarfallAltars(x,y,z){
+    return this.#wildsObservatories?.get(x,y,z)??this.#withoutObservatories(x,y,z);
+  }
+  #withoutObservatories(x,y,z){
+    return this.#wildsUncommonLandmarks?.get(x,y,z)??this.#withoutUncommonWilds(x,y,z);
+  }
+  #withoutUncommonWilds(x,y,z){
+    return this.#wildsCanopies?.get(x,y,z)??this.#withoutWildsCanopies(x,y,z);
+  }
+  #withoutWildsCanopies(x,y,z){
+    return this.#frostboundLandmarks?.get(x,y,z)??this.#frostboundDetails?.(x,y,z)??
+      this.#frostboundLandmarks?.getExpansion?.(x,y,z)??
+      this.#wildsLandmarks?.get(x,y,z)??this.#withoutWildsLandmarks(x,y,z);
+  }
+  #withoutWildsLandmarks(x,y,z){
+    if(y>WORLD_MAX_Y){
+      const sky=this.#upperSource?.get(x,y,z)??BLOCK.AIR;
+      return sky!==BLOCK.AIR?sky:this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
+    }
+    return this.#desertDiscoveries?.get(x,y,z)??this.#withoutDesertDiscoveries(x,y,z);
+  }
+  #withoutDesertDiscoveries(x,y,z){
+    return this.#lostOases?.get(x,y,z)??this.#withoutLostOases(x,y,z);
+  }
+  #withoutLostOases(x,y,z){
+    return this.#sandstoneArches?.get(x,y,z)??this.#dryBasins?.get(x,y,z)??this.#surfaceWithoutBasin(x,y,z);
+  }
+  #surfaceWithoutBasin(x,y,z){
+    const pond=this.#mirrorfrostPond?.get(x,y,z);
+    if(pond!==undefined)return pond;
+    const peak=this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
+    return peak!==BLOCK.AIR?peak:this.#originalTerrain(x,y,z);
   }
   #originalTerrain(x,y,z){
-    if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
+    if(this.naturalUnderworldCutAt(x,y,z))return BLOCK.AIR;
     const cave=this.environmentCaves?.get(x,y,z);
     if(cave!==undefined)return cave;
-    const base=super.naturalAndLandmarkBlock(x,y,z);
+    const base=this.#peaksRaw?.(x,y,z)??super.naturalAndLandmarkBlock(x,y,z);
     // Critical collision/mesh fast path: deep sections never scan a surface
     // column. Only natural topsoil and potentially raised shelves are sampled.
-    if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||
-       y>WORLD_MAX_Y||y<terrainHeight(x,z,this.seed)-2)
-      return base;
+    if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||y>WORLD_MAX_Y)return base;
+    const legacyHeight=terrainHeight(x,z,this.seed);
+    if(y<legacyHeight-2)return base;
     const overlay=this._columnPlan(x,z).get(y);
     if(!environmentalProfile(this.profile.generator))return overlay??base;
-    const ground=overlay??this._environmentBaseline(x,y,z,base);
+    const ground=overlay??this.#environmentTreeBaseline(x,y,z,base);
     // Some Desert shoulder columns deliberately fail the full terrain plan
     // because protected underlying cave air or authored geometry would be
     // overwritten. Preserve that entire protected envelope; recolor ONLY
@@ -349,9 +625,9 @@ export class FourRegionWorld extends VoxelWorld{
     // Explicit edits remain authoritative in VoxelWorld.get, and all older
     // generation profiles already returned above.
     if(overlay===undefined&&ground===BLOCK.GRASS&&
-       y===terrainHeight(x,z,this.seed)&&
+       y===legacyHeight&&
        v6BiomeAt(x,z,this.seed)?.name==='desert')return 256;
-    if(ground!==BLOCK.AIR||y<=terrainHeight(x,z,this.seed))return ground;
+    if(ground!==BLOCK.AIR||y<=legacyHeight)return ground;
     const existing=this._environmentTreeAt(x,y,z);
     if(existing!==BLOCK.AIR)return existing;
     if(usesMountainV8Terrain(this.profile.generator)){
@@ -459,10 +735,32 @@ export class FourRegionWorld extends VoxelWorld{
     if(y<=WORLD_MAX_Y||!this.#upperSource||this.edits.has(worldKey(x,y,z)))return [];
     return this.#upperSource.supportedCells(x,y,z).filter(cell=>!this.edits.has(worldKey(...cell)));
   }
-  naturalUnderworldCutAt(x,y,z){return this.#ascensionEntrance?.cutsAt(x,y,z)??false;}
+  naturalUnderworldCutAt(x,y,z){
+    return this.#ascensionEntrance?.cutsAt(x,y,z)||this.#ascensionNearbyEntrance?.cutsAt(x,y,z)||
+      this.#ascensionMiddleEntrance?.cutsAt(x,y,z)||false;
+  }
+  get lowestUnderworldLanding(){return this.#ascensionMiddleEntrance?.lowestLanding??null;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
-  upperNaturalOccupied(key){return this.#upperSource?.occupied(key)??false;}
+  upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
+  surfaceApproachUpperOccupied(key){return this.#peaksDiscoveries?.occupied(key)||this.#frostboundForest?.occupied(key)||this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||
+    this.#frostboundLandmarks?.occupied(key)||this.#wildsCanopies?.occupied(key)||this.#wildsUncommonLandmarks?.occupied(key)||
+    this.#wildsObservatories?.occupied(key)||this.#wildsStarfallAltars?.occupied(key)||false;}
+  surfaceFrostboundCrownOccupied(key){return this.#frostboundForest?.occupied(key)||
+    this.#frostboundLandmarks?.groveCrownOccupied?.(key)||false;}
+  surfaceLandmarkReserved(x,y,z){
+    if(!this.#wildsLandmarks&&!this.#dryBasins)return false;
+    const biome=v6BiomeAt(x,z,this.seed)?.name;
+    if(biome==='snow')return this.frostboundLandmarkReserved(x,y,z);
+    if(biome==='desert'&&y>=2&&y<=WORLD_MAX_Y+2)
+      return this.#desertDiscoveries?.reserves(x,y,z)||this.#lostOases?.reserves(x,y,z)||
+        this.#sandstoneArches?.reserves(x,y,z)||this.#dryBasins?.reserves(x,y,z)||false;
+    return biome==='enchanted'&&(this.#wildsLandmarks?.reserves(x,y,z)||this.#wildsUncommonLandmarks?.reserves(x,y,z)||
+      this.#wildsObservatories?.reserves(x,y,z)||this.#wildsStarfallAltars?.reserves(x,y,z)||false);
+  }
+  frostboundLandmarkReserved(x,y,z){return this.#frostboundLandmarks?.reserves?.(x,y,z)??false;}
+  get hasFrostfireShrines(){return this.#frostboundLandmarks?.frostfireNear!==undefined;}
+  frostfireNear(x,z){return this.#frostboundLandmarks?.frostfireNear?.(x,z)??null;}
   get hasNaturalNonCubeShapes(){return usesMountainV8Terrain(this.profile.generator);}
   get cachedBiomeColumns(){return this._biomeColumns.size;}
   get generationProfile(){return this.profile;}

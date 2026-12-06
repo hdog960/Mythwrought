@@ -1,17 +1,29 @@
 // Serve the current candidate and the exact preceding app in one installation.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
-import {resolve,extname,sep} from 'node:path';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {resolve,extname,join,sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
-import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR} from '../src/environment-ground.mjs';
 
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium,webkit}=createRequire(import.meta.url)('playwright');
 
 assert.ok(process.env.VEILREACH_PREVIOUS_ROOT,'Exact previous app checkout is required');
 const prior=resolve(process.env.VEILREACH_PREVIOUS_ROOT);
 const candidate=process.cwd();
+const upgradeOnly=process.argv.includes('--upgrade-only');
+const webkitUpgrade=process.argv.includes('--webkit');
+const completeOnly=process.argv.includes('--complete-only');
+assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
+const withheldAssetOption=process.argv.find(arg=>arg.startsWith('--withhold-asset='));
+assert.ok(!completeOnly||upgradeOnly&&!withheldAssetOption,'Use --complete-only with --upgrade-only and no withheld asset');
+const withheldAsset=withheldAssetOption?.slice('--withhold-asset='.length) ?? 'src/veilreach/native-volume-mounted.mjs';
+const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
+const entries=Object.entries(manifest.assets).filter(([name])=>
+  !['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(name));
+assert.ok(completeOnly||entries.some(([name])=>name==='./'+withheldAsset),'Withhold an asset from the installed shell');
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
@@ -22,19 +34,21 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
 const scope='/Mythwrought/';
-let source=prior,withholdRenderer=false,withheldRequests=0;
+let source=prior,withholdCandidateAsset=false,withheldRequests=0;
+let originDisconnected=false;
 const retryRequests={ worker:0, assets:0, missing:[] };
 const server=createServer(async(req,res)=>{
+  if(originDisconnected)return req.socket.destroy();
   let retriedAsset=null;
   try{
     const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
     if(!pathname.startsWith(scope))return res.writeHead(404).end();
     const path=decodeURIComponent(pathname.slice(scope.length));
-    if(source===candidate&&withholdRenderer&&path==='src/veilreach/native-volume-mounted.mjs'){
+    if(source===candidate&&withholdCandidateAsset&&path===withheldAsset){
       withheldRequests++;
       return res.writeHead(404).end();
     }
-    if(source===candidate&&!withholdRenderer){
+    if(source===candidate&&!withholdCandidateAsset){
       if(path==='sw-m5.js')retryRequests.worker++;
       if(url.searchParams.has('mw-cache-install')){retryRequests.assets++;retriedAsset=path;}
     }
@@ -50,15 +64,28 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
+const browser=webkitUpgrade?null:await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-const context=await browser.newContext({viewport:{width:956,height:440},isMobile:true,hasTouch:true});
-const page=await context.newPage(),errors=[];
+const screen={viewport:{width:956,height:440},isMobile:true,hasTouch:true};
+const webkitProfile=webkitUpgrade?await mkdtemp(join(tmpdir(),'mythwrought-installed-webkit-')):null;
+const context=webkitProfile?await webkit.launchPersistentContext(webkitProfile,screen):await browser.newContext(screen);
+const page=context.pages()[0]??await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('dialog',dialog=>dialog.accept());
 const state=()=>page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
 const settle=()=>page.waitForFunction(()=>
   Number(document.querySelector('#scene')?.dataset.loadedChunks)>=18,undefined,{timeout:120000});
+async function setOffline(value){
+  if(webkitUpgrade){
+    // WPE automation's offline setting blocks service-worker navigations.
+    // Disconnect the HTTP origin so WebKit still dispatches the fetch event.
+    originDisconnected=value;
+    if(value)assert.equal(await page.evaluate(async()=>{
+      try{await fetch('/offline-origin-probe',{cache:'no-store'});return false;}
+      catch{return true;}
+    }),true);
+  }else await context.setOffline(value);
+}
 const reload=async()=>{
   const response=await page.reload({waitUntil:'domcontentloaded'});
   assert.ok(response.fromServiceWorker());
@@ -106,36 +133,40 @@ try{
   assert.ok(priorFiles.length>320);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+  assert.deepEqual(await oldSave(),saved,'Historical save after online reload of the previous app');
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
-  // An incomplete atlas package must preserve the previous-good shell.
   source=candidate;
-  withholdRenderer=true;
-  await page.reload({waitUntil:'domcontentloaded'});
-  const failureDeadline=Date.now()+120000;
-  while(Date.now()<failureDeadline){
-    const retained=await page.evaluate(async release=>{
-      const worker=await navigator.serviceWorker.getRegistration();
-      return !await caches.has('mythwrought-m5-shell-'+release)&&!worker?.installing&&!worker?.waiting;
-    },GAME_RELEASE);
-    if(withheldRequests&&retained)break;
-    await page.waitForTimeout(450);
+  if(!completeOnly){
+    // An incomplete package must preserve the previous-good shell.
+    withholdCandidateAsset=true;
+    await page.reload({waitUntil:'domcontentloaded'});
+    const failureDeadline=Date.now()+120000;
+    while(Date.now()<failureDeadline){
+      const retained=await page.evaluate(async release=>{
+        const worker=await navigator.serviceWorker.getRegistration();
+        return !await caches.has('mythwrought-m5-shell-'+release)&&!worker?.installing&&!worker?.waiting;
+      },GAME_RELEASE);
+      if(withheldRequests&&retained)break;
+      await page.waitForTimeout(450);
+    }
+    assert.ok(withheldRequests>0,'The deliberately withheld asset was requested: '+withheldAsset);
+    assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
+    assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
+    assert.deepEqual(await oldSave(),saved,'Historical save after refusing the incomplete install');
+    await setOffline(true);
+    await reload();
+    assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+    assert.deepEqual(await oldSave(),saved,'Historical save after offline fallback to the previous app');
+    console.log('PASS missing candidate dependency preserves the previous offline installation',withheldAsset);
+    withholdCandidateAsset=false;
+    await setOffline(false);
   }
-  assert.ok(withheldRequests>0,'the incomplete renderer package was requested');
-  assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
-  assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
-  await context.setOffline(true);
-  await reload();
-  assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
-  assert.deepEqual(await oldSave(),saved);
-  console.log('PASS missing renderer dependency preserves the previous offline installation');
 
   // An ordinary online reopen checks for the complete package on this install.
-  withholdRenderer=false;
-  await context.setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
-  // Request the existing registration's online check after the deliberate
-  // failure. Chromium may suppress a second implicit check after the reload.
+  // Request an online update from the existing registration. Chromium can
+  // suppress a repeated implicit check after reload.
   await page.evaluate(async()=>{
     const worker=await navigator.serviceWorker.getRegistration();
     if(!worker)throw Error('Previous Home Screen registration was lost');
@@ -143,9 +174,6 @@ try{
   });
   // A new script byte starts the install while this launch can still render
   // the previous shell. Wait for the candidate cache, then cold-open it.
-  const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
-  const entries=Object.entries(manifest.assets).filter(([name])=>
-    !['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(name));
   const deadline=Date.now()+120000;
   let verified=0;
   while(Date.now()<deadline){
@@ -172,13 +200,42 @@ try{
   }
   assert.equal(verified,entries.length,JSON.stringify(retryRequests));
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
-  await context.setOffline(true);
+  await setOffline(true);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   assert.deepEqual(await oldSave(),saved);
   assert.equal((await state()).generator,priorGenerator);
   console.log('Upgraded same installation and preserved historical edit bytes offline',verified);
 
+  assert.deepEqual(errors,[]);
+  if(upgradeOnly){
+    const version=(browser??context.browser())?.version()??await page.evaluate(()=>navigator.userAgent);
+    console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:version,
+      ...(webkitProfile?{persistentWebKitProfile:true}:{}),
+      ...(withheldAssetOption?{withheldAsset}:{}),
+      historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
+      ...(!completeOnly?{incompleteCandidateRefused:true,previousColdOfflineBoot:true}:{}),
+      updatedColdOfflineBoot:true,historicalBytesPreserved:true}));
+  }else await verifyNewWorldAndMixedModules(saved);
+}catch(error){
+  try{
+    console.error('Home Screen failure state',await page.evaluate(()=>{
+      const scene=document.querySelector('#scene')?.dataset;
+      const saveKeys=Object.keys(localStorage).filter(key=>key.includes('mythwrought')&&key.includes('2026')).sort();
+      return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
+        distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
+        notice:document.querySelector('#notice:not([hidden])')?.textContent, saveKeys };
+    }),errors);
+  }catch{}
+  throw error;
+}finally{
+  if(browser)await browser.close();
+  else await context.close();
+  if(webkitProfile)await rm(webkitProfile,{recursive:true,force:true});
+  await new Promise(r=>server.close(r));
+}
+
+async function verifyNewWorldAndMixedModules(saved){
   await context.setOffline(false);
   await page.evaluate(()=>{globalThis.__releaseFixtureSeed=180;});
   await page.locator('#menu').click();
@@ -191,7 +248,7 @@ try{
     return profile?.generator===generator&&profile.seed===seed&&
       document.querySelector('meta[data-mw-release]')?.getAttribute('data-mw-release')===release&&
       document.querySelector('#notice')?.hidden;
-  },{generator:WORLD_ASCENSION_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
+  },{generator:WORLD_ASCENSION_PEAKS_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
   // The native renderer culls the sky behind the stock spawn camera.
@@ -207,7 +264,7 @@ try{
   assert.deepEqual(await oldSave(),saved);
   await context.setOffline(true);
   await reload();
-  assert.equal((await state()).generator,WORLD_ASCENSION_GENERATOR);
+  assert.equal((await state()).generator,WORLD_ASCENSION_PEAKS_GENERATOR);
   assert.equal((await state()).seed,180);
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   await page.waitForFunction(()=>{
@@ -276,17 +333,4 @@ try{
   assert.deepEqual(mixedErrors,[]);
   console.log('PASS original startup with an older unpinned module response available',moduleVersions);
   await cacheMix.close();
-}catch(error){
-  try{
-    console.error('Home Screen failure state',await page.evaluate(()=>{
-      const scene=document.querySelector('#scene')?.dataset;
-      return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
-        distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
-        notice:document.querySelector('#notice:not([hidden])')?.textContent };
-    }),errors);
-  }catch{}
-  throw error;
-}finally{
-  await browser.close();
-  await new Promise(r=>server.close(r));
 }

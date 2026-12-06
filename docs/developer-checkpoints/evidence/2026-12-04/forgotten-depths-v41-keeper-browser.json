@@ -1,0 +1,108 @@
+{
+  "release": "20261204-fd-v41-vault-keeper-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 736,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 2088,
+    "revision": 4,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.7"
+    ],
+    "openDoors": []
+  },
+  "admission": {
+    "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.7:member:0",
+    "encounterId": "encounter:r0.7",
+    "actor": {
+      "position": [
+        508.5,
+        -121,
+        91.5
+      ],
+      "health": 74,
+      "state": "idle",
+      "height": 2.6
+    },
+    "visible": true,
+    "battle": null
+  },
+  "poses": [
+    {
+      "x": 505.53040080941344,
+      "z": 91.51520040470663,
+      "feet": -121.00000994768372,
+      "yaw": -2.0344439357957027,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 507.50470910742433,
+      "z": 92.50235455371212,
+      "feet": -121.00000994768372,
+      "yaw": 1.1071487177940487,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "warningVertices": 504,
+  "safeHealth": 100,
+  "hitHealth": 87,
+  "hits": [
+    66,
+    58,
+    50,
+    42,
+    34,
+    26,
+    18,
+    10,
+    2,
+    0
+  ],
+  "defeat": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"defeat\",\"encounter:r0.7\"]",
+      "encounterId": "encounter:r0.7",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.7:member:0"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:5"
+    }
+  },
+  "glError": 0,
+  "terminalColdNoRespawn": true,
+  "unchangedWorld": true
+}

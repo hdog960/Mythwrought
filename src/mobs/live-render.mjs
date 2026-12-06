@@ -80,9 +80,15 @@ function makeProgram(gl){
   }finally{for(const shader of shaders)gl.deleteShader(shader);}
 }
 
-export function createLiveMobRenderer(gl){
+export function createLiveMobRenderer(gl, scopedModels = new Map()){
   if(!gl || typeof gl.drawArraysInstanced!=='function')
     throw TypeError('Real WebGL2 instancing required for live mobs');
+  for(const [id,geometry] of scopedModels){
+    if(typeof id!=='string'||renderIds.has(id)||!(geometry instanceof Float32Array)||
+       !geometry.length||geometry.length%7!==0||geometry.length>7*4096||!geometry.every(Number.isFinite))
+      throw TypeError('Invalid scoped mob geometry');
+  }
+  const scoped=new Map(scopedModels);
   const program=makeProgram(gl),cache=new Map();
   const uniforms=Object.fromEntries(
     ['uEye','uForward','uRight','uUp','uAspect','uTan','uTime','uLight','uFog']
@@ -96,8 +102,8 @@ export function createLiveMobRenderer(gl){
   function geometry(id){
     let item=cache.get(id);
     if(item){item.last=frame;return item;}
-    const data=meshes[id];
-    if(!renderIds.has(id)||!data||data.length%7!==0) return null;
+    const data=scoped.get(id)??(renderIds.has(id)?meshes[id]:null);
+    if(!data||data.length%7!==0) return null;
     if(cache.size===MAX_GPU_MODELS){
       const old=[...cache].sort((a,b)=>a[1].last-b[1].last)[0][0];
       evict(old);
@@ -136,7 +142,7 @@ export function createLiveMobRenderer(gl){
     frame++;
     const groups=new Map(),selected=[];
     for(const e of entities){
-      if(!renderIds.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
+      if(!renderIds.has(e?.species?.id)&&!scoped.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
       const dx=e.position[0]-eye[0],dy=e.position[1]-eye[1],dz=e.position[2]-eye[2];
       if(dx*dx+dy*dy+dz*dz>MAX_DISTANCE*MAX_DISTANCE)continue;
       selected.push({e,d:dx*dx+dy*dy+dz*dz});

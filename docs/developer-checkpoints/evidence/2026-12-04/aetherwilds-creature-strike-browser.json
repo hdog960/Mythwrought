@@ -1,0 +1,1370 @@
+{
+  "release": "20261204-aw-creature-strike-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 608,
+  "target": {
+    "id": "mob-j-6",
+    "species": "aw:dune-hornback",
+    "originalHome": [
+      -2286.5,
+      26,
+      -2351.5
+    ],
+    "position": [
+      -2284.609450276261,
+      26,
+      -2351.799110931962
+    ],
+    "motion": "walk",
+    "intent": "request-owner-attack",
+    "state": "idle",
+    "health": 37,
+    "attack": null,
+    "clearance": "clear",
+    "modelVertices": 252
+  },
+  "refusedStrikePreservedRoster": true,
+  "restored": {
+    "id": "mob-j-6",
+    "species": "aw:dune-hornback",
+    "originalHome": [
+      -2286.5,
+      26,
+      -2351.5
+    ],
+    "position": [
+      -2284.609450276261,
+      26,
+      -2351.799110931962
+    ],
+    "motion": "walk",
+    "intent": "patrol",
+    "state": "downed",
+    "health": 0,
+    "attack": null,
+    "clearance": "clear",
+    "modelVertices": 252
+  },
+  "attackCount": 5,
+  "canonical": {
+    "version": 1,
+    "scope": "[\"world:19\",\"private-aetherwilds\",\"mythwrought-world-ascension-v43\"]",
+    "revision": 101,
+    "state": "{\"claimedSite\":\"aw:gateway:v2:19:122:-27:146\",\"inventory\":{\"aetherheart\":0,\"veil-metal\":0,\"luminal-stone\":0,\"aetherwilds-lightning-rod\":0,\"rosebell-petal\":1},\"ore\":{\"mined\":[\"120,-20,143\",\"124,-20,143\",\"118,-26,145\",\"118,-26,146\",\"120,-20,149\"],\"pending\":null},\"rodInstallation\":{\"id\":\"aw:pair:19:122:-27:146\",\"a\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030}},\"crossing\":{\"player\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030},\"pending\":null,\"lastCrossingId\":\"crossing:13\"},\"harvestedFlora\":[{\"cell\":[-1966,34,-2026],\"plant\":\"aw:rosebell\",\"item\":\"rosebell-petal\"}],\"aetherwildsPosition\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2285.0737739454207,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.1624649746229663,\"pitch\":-0.9318492825613779},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.5744703361927,34.18000223890337,-2023.2885539270512],\"velocity\":[0.18612117978207082,-0.0000010759656877653484,-0.4348423926382665],\"yaw\":2.737166941154069,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0,0,0],\"yaw\":2.4289816339744834,\"state\":\"dormant\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2284.609450276261,26,-2351.799110931962],\"velocity\":[0,0,0],\"yaw\":1.7083994926008044,\"state\":\"downed\",\"health\":0,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}},\"health\":{\"health\":45,\"healthMax\":100,\"healthRevision\":\"health:99\",\"lastActiveMs\":79588,\"cooldownUntilMs\":80288},\"healthPending\":null}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:gateway-relic",
+          "attemptId": "aw:gateway:v2:19:122:-27:146",
+          "expectedRevision": 0,
+          "sourceRevision": "terrain:1",
+          "evidence": "{\"siteId\":\"aw:gateway:v2:19:122:-27:146\",\"pedestal\":{\"x\":122,\"y\":-24,\"z\":146},\"revision\":1}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146",
+        "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 1,
+          "attemptId": "2",
+          "sourceRevision": "terrain:1",
+          "evidence": "{\"cell\":[120,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"08e37f1d\",\"after\":\"beac754b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:2",
+        "outcome": "{\"pending\":true,\"cell\":[120,-20,143]}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 2,
+          "attemptId": "3",
+          "sourceRevision": "world:beac754b",
+          "evidence": "{\"cell\":[120,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"08e37f1d\",\"after\":\"beac754b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:120:-20:143",
+        "outcome": "{\"item\":\"veil-metal\",\"cell\":[120,-20,143],\"quantity\":1}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 3,
+          "attemptId": "4",
+          "sourceRevision": "terrain:1",
+          "evidence": "{\"cell\":[124,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"beac754b\",\"after\":\"2d9f568b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:4",
+        "outcome": "{\"pending\":true,\"cell\":[124,-20,143]}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 4,
+          "attemptId": "5",
+          "sourceRevision": "world:2d9f568b",
+          "evidence": "{\"cell\":[124,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"beac754b\",\"after\":\"2d9f568b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:124:-20:143",
+        "outcome": "{\"item\":\"veil-metal\",\"cell\":[124,-20,143],\"quantity\":1}"
+      },
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 5,
+          "attemptId": "6",
+          "sourceRevision": "terrain:2",
+          "evidence": "{\"cell\":[118,-26,145],\"item\":\"luminal-stone\",\"terrain\":2,\"before\":\"2d9f568b\",\"after\":\"b1717dae\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:6",
+        "outcome": "{\"pending\":true,\"cell\":[118,-26,145]}"
+      },
+      {
+        "revision": 7,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 6,
+          "attemptId": "7",
+          "sourceRevision": "world:b1717dae",
+          "evidence": "{\"cell\":[118,-26,145],\"item\":\"luminal-stone\",\"terrain\":2,\"before\":\"2d9f568b\",\"after\":\"b1717dae\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:118:-26:145",
+        "outcome": "{\"item\":\"luminal-stone\",\"cell\":[118,-26,145],\"quantity\":1}"
+      },
+      {
+        "revision": 8,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 7,
+          "attemptId": "8",
+          "sourceRevision": "terrain:3",
+          "evidence": "{\"cell\":[118,-26,146],\"item\":\"luminal-stone\",\"terrain\":3,\"before\":\"b1717dae\",\"after\":\"436444ec\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:8",
+        "outcome": "{\"pending\":true,\"cell\":[118,-26,146]}"
+      },
+      {
+        "revision": 9,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 8,
+          "attemptId": "9",
+          "sourceRevision": "world:436444ec",
+          "evidence": "{\"cell\":[118,-26,146],\"item\":\"luminal-stone\",\"terrain\":3,\"before\":\"b1717dae\",\"after\":\"436444ec\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:118:-26:146",
+        "outcome": "{\"item\":\"luminal-stone\",\"cell\":[118,-26,146],\"quantity\":1}"
+      },
+      {
+        "revision": 10,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 9,
+          "attemptId": "10",
+          "sourceRevision": "terrain:4",
+          "evidence": "{\"cell\":[120,-20,149],\"item\":\"veil-metal\",\"terrain\":4,\"before\":\"436444ec\",\"after\":\"a13b156e\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:10",
+        "outcome": "{\"pending\":true,\"cell\":[120,-20,149]}"
+      },
+      {
+        "revision": 11,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 10,
+          "attemptId": "11",
+          "sourceRevision": "world:a13b156e",
+          "evidence": "{\"cell\":[120,-20,149],\"item\":\"veil-metal\",\"terrain\":4,\"before\":\"436444ec\",\"after\":\"a13b156e\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:120:-20:149",
+        "outcome": "{\"item\":\"veil-metal\",\"cell\":[120,-20,149],\"quantity\":1}"
+      },
+      {
+        "revision": 12,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:lightning-rod",
+          "attemptId": "aw:gateway:v2:19:122:-27:146:rod",
+          "expectedRevision": 11,
+          "sourceRevision": "terrain:5",
+          "evidence": "{\"siteId\":\"aw:gateway:v2:19:122:-27:146\",\"pedestal\":{\"x\":122,\"y\":-24,\"z\":146},\"revision\":5}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:rod",
+        "outcome": "{\"inputs\":[{\"item\":\"aetherheart\",\"quantity\":1},{\"item\":\"veil-metal\",\"quantity\":3},{\"item\":\"luminal-stone\",\"quantity\":2}],\"output\":{\"item\":\"aetherwilds-lightning-rod\",\"quantity\":1}}"
+      },
+      {
+        "revision": 13,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:rod-installation",
+          "attemptId": "aw:gateway:v2:19:122:-27:146:rod-installed",
+          "expectedRevision": 12,
+          "sourceRevision": "terrain:2",
+          "evidence": "{\"pair\":{\"id\":\"aw:pair:19:122:-27:146\",\"a\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030}},\"revision\":2}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:rod-installed",
+        "outcome": "{\"installed\":{\"id\":\"aw:pair:19:122:-27:146\",\"a\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030}}}"
+      },
+      {
+        "revision": 14,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:crossing-reserved",
+          "attemptId": "crossing:13",
+          "expectedRevision": 13,
+          "sourceRevision": "pair:aw:pair:19:122:-27:146",
+          "evidence": "{\"dimension\":\"main\",\"x\":122,\"y\":-26,\"z\":144}"
+        },
+        "claim": "aw:reserve:crossing:13",
+        "outcome": "{\"id\":\"crossing:13\",\"revision\":13,\"pairId\":\"aw:pair:19:122:-27:146\",\"source\":{\"dimension\":\"main\",\"x\":122,\"y\":-26,\"z\":144},\"sourceRod\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030}}"
+      },
+      {
+        "revision": 15,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:crossing-settled",
+          "attemptId": "crossing:13",
+          "expectedRevision": 14,
+          "sourceRevision": "pair:aw:pair:19:122:-27:146",
+          "evidence": "{\"id\":\"crossing:13\",\"revision\":13,\"pairId\":\"aw:pair:19:122:-27:146\",\"source\":{\"dimension\":\"main\",\"x\":122,\"y\":-26,\"z\":144},\"sourceRod\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030}}"
+        },
+        "claim": "aw:crossed:crossing:13",
+        "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:13\",\"expectedRevision\":14,\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030},\"pairId\":\"aw:pair:19:122:-27:146\"}"
+      },
+      {
+        "revision": 16,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:natural-harvest",
+          "sourceRevision": "flora:0",
+          "expectedRevision": 15,
+          "attemptId": "aw:gateway:v2:19:122:-27:146:flora:-1966:34:-2026",
+          "evidence": "{\"cell\":[-1966,34,-2026],\"plant\":\"aw:rosebell\",\"item\":\"rosebell-petal\",\"revision\":0}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:flora:-1966:34:-2026",
+        "outcome": "{\"cell\":[-1966,34,-2026],\"plant\":\"aw:rosebell\",\"item\":\"rosebell-petal\",\"quantity\":1}"
+      },
+      {
+        "revision": 17,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 16,
+          "attemptId": "17",
+          "evidence": "{\"pose\":{\"x\":-2218.5,\"feet\":42.00099625,\"z\":-1836.5,\"yaw\":-1.892546881191539,\"pitch\":-0.14445159338511887},\"wildlife\":{\"seed\":19,\"next\":2,\"maxEntities\":2,\"maxActive\":2,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.922472980549,34.11071907470785,-2026.1534089853087],\"velocity\":[0.2549322443550526,0.03321133919937874,0.39703344662216994],\"yaw\":0.5707963267948967,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.5,42,-1835.7200833333302],\"velocity\":[0,0,0],\"yaw\":0,\"state\":\"idle\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225}]}}"
+        },
+        "claim": "aw:save-position:17",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2218.5,\"feet\":42.00099625,\"z\":-1836.5,\"yaw\":-1.892546881191539,\"pitch\":-0.14445159338511887},\"wildlife\":{\"seed\":19,\"next\":2,\"maxEntities\":2,\"maxActive\":2,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.922472980549,34.11071907470785,-2026.1534089853087],\"velocity\":[0.2549322443550526,0.03321133919937874,0.39703344662216994],\"yaw\":0.5707963267948967,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.5,42,-1835.7200833333302],\"velocity\":[0,0,0],\"yaw\":0,\"state\":\"idle\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225}]}}"
+      },
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 17,
+          "attemptId": "18",
+          "evidence": "{\"pose\":{\"x\":-1964.5,\"feet\":33.001601742999995,\"z\":-2477.5,\"yaw\":1.5707963267948966,\"pitch\":-0.2791799404678744},\"wildlife\":{\"seed\":19,\"next\":3,\"maxEntities\":3,\"maxActive\":3,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.4796600969528,34.1376369043293,-2025.9790561478596],\"velocity\":[0.34576870889192424,0.020339600766154237,0.3221169051631491],\"yaw\":0.8207963267948967,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0.4653541206037501,0,0.4335222513748405],\"yaw\":0.8207963267948967,\"state\":\"active\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.709599999999,33.00000217013891,-2477.5],\"velocity\":[1.8239999999999998,0,0],\"yaw\":1.5707963267948966,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024}]}}"
+        },
+        "claim": "aw:save-position:18",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1964.5,\"feet\":33.001601742999995,\"z\":-2477.5,\"yaw\":1.5707963267948966,\"pitch\":-0.2791799404678744},\"wildlife\":{\"seed\":19,\"next\":3,\"maxEntities\":3,\"maxActive\":3,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.4796600969528,34.1376369043293,-2025.9790561478596],\"velocity\":[0.34576870889192424,0.020339600766154237,0.3221169051631491],\"yaw\":0.8207963267948967,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0.4653541206037501,0,0.4335222513748405],\"yaw\":0.8207963267948967,\"state\":\"active\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.709599999999,33.00000217013891,-2477.5],\"velocity\":[1.8239999999999998,0,0],\"yaw\":1.5707963267948966,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024}]}}"
+      },
+      {
+        "revision": 19,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:initialize-health",
+          "sourceRevision": "legacy-player-health",
+          "attemptId": "aetherwilds:initialize-health",
+          "expectedRevision": 18,
+          "evidence": "100"
+        },
+        "claim": "aetherwilds-health-initialized",
+        "outcome": "{\"health\":100,\"healthMax\":100,\"healthRevision\":\"health:19\",\"lastActiveMs\":0,\"cooldownUntilMs\":0}"
+      },
+      {
+        "revision": 20,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:19",
+          "attemptId": "health:reserve:19",
+          "expectedRevision": 19,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:19\",\"attemptId\":\"aetherwilds:damage:19\",\"expectedRevision\":20,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":11388}\"}}"
+        },
+        "claim": "health-reserve:19",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:19\",\"attemptId\":\"aetherwilds:damage:19\",\"expectedRevision\":20,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":11388}\"}}}"
+      },
+      {
+        "revision": 21,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:19",
+          "attemptId": "aetherwilds:damage:19",
+          "expectedRevision": 20,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":11388}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:19",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":100,\"healthAfter\":94,\"healthMax\":100,\"healthRevision\":\"health:21\",\"cooldownUntilMs\":12088,\"down\":false}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:19",
+          "attemptId": "health:clear:21",
+          "expectedRevision": 21,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:19\",\"aetherwilds:damage:19\",20,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":11388}\"]"
+        },
+        "claim": "health-clear:21",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:19\",\"attemptId\":\"aetherwilds:damage:19\",\"expectedRevision\":20,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":11388}\"}}}"
+      },
+      {
+        "revision": 23,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:21",
+          "attemptId": "health:reserve:22",
+          "expectedRevision": 22,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:21\",\"attemptId\":\"aetherwilds:damage:22\",\"expectedRevision\":23,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":13453}\"}}"
+        },
+        "claim": "health-reserve:22",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:21\",\"attemptId\":\"aetherwilds:damage:22\",\"expectedRevision\":23,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":13453}\"}}}"
+      },
+      {
+        "revision": 24,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:21",
+          "attemptId": "aetherwilds:damage:22",
+          "expectedRevision": 23,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":13453}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:22",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":94,\"healthAfter\":88,\"healthMax\":100,\"healthRevision\":\"health:24\",\"cooldownUntilMs\":14153,\"down\":false}"
+      },
+      {
+        "revision": 25,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:21",
+          "attemptId": "health:clear:24",
+          "expectedRevision": 24,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:21\",\"aetherwilds:damage:22\",23,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":13453}\"]"
+        },
+        "claim": "health-clear:24",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:21\",\"attemptId\":\"aetherwilds:damage:22\",\"expectedRevision\":23,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":13453}\"}}}"
+      },
+      {
+        "revision": 26,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:24",
+          "attemptId": "health:reserve:25",
+          "expectedRevision": 25,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:24\",\"attemptId\":\"aetherwilds:damage:25\",\"expectedRevision\":26,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":16008}\"}}"
+        },
+        "claim": "health-reserve:25",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:24\",\"attemptId\":\"aetherwilds:damage:25\",\"expectedRevision\":26,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":16008}\"}}}"
+      },
+      {
+        "revision": 27,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:24",
+          "attemptId": "aetherwilds:damage:25",
+          "expectedRevision": 26,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":16008}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:25",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":88,\"healthAfter\":82,\"healthMax\":100,\"healthRevision\":\"health:27\",\"cooldownUntilMs\":16708,\"down\":false}"
+      },
+      {
+        "revision": 28,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:24",
+          "attemptId": "health:clear:27",
+          "expectedRevision": 27,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:24\",\"aetherwilds:damage:25\",26,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":16008}\"]"
+        },
+        "claim": "health-clear:27",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:24\",\"attemptId\":\"aetherwilds:damage:25\",\"expectedRevision\":26,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":16008}\"}}}"
+      },
+      {
+        "revision": 29,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:27",
+          "attemptId": "health:reserve:28",
+          "expectedRevision": 28,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:27\",\"attemptId\":\"aetherwilds:damage:28\",\"expectedRevision\":29,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":18528}\"}}"
+        },
+        "claim": "health-reserve:28",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:27\",\"attemptId\":\"aetherwilds:damage:28\",\"expectedRevision\":29,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":18528}\"}}}"
+      },
+      {
+        "revision": 30,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:27",
+          "attemptId": "aetherwilds:damage:28",
+          "expectedRevision": 29,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":18528}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:28",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":82,\"healthAfter\":76,\"healthMax\":100,\"healthRevision\":\"health:30\",\"cooldownUntilMs\":19228,\"down\":false}"
+      },
+      {
+        "revision": 31,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:27",
+          "attemptId": "health:clear:30",
+          "expectedRevision": 30,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:27\",\"aetherwilds:damage:28\",29,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":18528}\"]"
+        },
+        "claim": "health-clear:30",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:27\",\"attemptId\":\"aetherwilds:damage:28\",\"expectedRevision\":29,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":18528}\"}}}"
+      },
+      {
+        "revision": 32,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:30",
+          "attemptId": "health:reserve:31",
+          "expectedRevision": 31,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:30\",\"attemptId\":\"aetherwilds:damage:31\",\"expectedRevision\":32,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":21048}\"}}"
+        },
+        "claim": "health-reserve:31",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:30\",\"attemptId\":\"aetherwilds:damage:31\",\"expectedRevision\":32,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":21048}\"}}}"
+      },
+      {
+        "revision": 33,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:30",
+          "attemptId": "aetherwilds:damage:31",
+          "expectedRevision": 32,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":21048}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:31",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":76,\"healthAfter\":70,\"healthMax\":100,\"healthRevision\":\"health:33\",\"cooldownUntilMs\":21748,\"down\":false}"
+      },
+      {
+        "revision": 34,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:30",
+          "attemptId": "health:clear:33",
+          "expectedRevision": 33,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:30\",\"aetherwilds:damage:31\",32,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":21048}\"]"
+        },
+        "claim": "health-clear:33",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:30\",\"attemptId\":\"aetherwilds:damage:31\",\"expectedRevision\":32,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":21048}\"}}}"
+      },
+      {
+        "revision": 35,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:33",
+          "attemptId": "health:reserve:34",
+          "expectedRevision": 34,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:33\",\"attemptId\":\"aetherwilds:damage:34\",\"expectedRevision\":35,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":23603}\"}}"
+        },
+        "claim": "health-reserve:34",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:33\",\"attemptId\":\"aetherwilds:damage:34\",\"expectedRevision\":35,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":23603}\"}}}"
+      },
+      {
+        "revision": 36,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:33",
+          "attemptId": "aetherwilds:damage:34",
+          "expectedRevision": 35,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":23603}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:34",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":70,\"healthAfter\":64,\"healthMax\":100,\"healthRevision\":\"health:36\",\"cooldownUntilMs\":24303,\"down\":false}"
+      },
+      {
+        "revision": 37,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:33",
+          "attemptId": "health:clear:36",
+          "expectedRevision": 36,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:33\",\"aetherwilds:damage:34\",35,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":23603}\"]"
+        },
+        "claim": "health-clear:36",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:33\",\"attemptId\":\"aetherwilds:damage:34\",\"expectedRevision\":35,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":23603}\"}}}"
+      },
+      {
+        "revision": 38,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:36",
+          "attemptId": "health:reserve:37",
+          "expectedRevision": 37,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:36\",\"attemptId\":\"aetherwilds:damage:37\",\"expectedRevision\":38,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":26123}\"}}"
+        },
+        "claim": "health-reserve:37",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:36\",\"attemptId\":\"aetherwilds:damage:37\",\"expectedRevision\":38,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":26123}\"}}}"
+      },
+      {
+        "revision": 39,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:36",
+          "attemptId": "aetherwilds:damage:37",
+          "expectedRevision": 38,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":26123}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:37",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":64,\"healthAfter\":58,\"healthMax\":100,\"healthRevision\":\"health:39\",\"cooldownUntilMs\":26823,\"down\":false}"
+      },
+      {
+        "revision": 40,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:36",
+          "attemptId": "health:clear:39",
+          "expectedRevision": 39,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:36\",\"aetherwilds:damage:37\",38,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":26123}\"]"
+        },
+        "claim": "health-clear:39",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:36\",\"attemptId\":\"aetherwilds:damage:37\",\"expectedRevision\":38,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":26123}\"}}}"
+      },
+      {
+        "revision": 41,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:39",
+          "attemptId": "health:reserve:40",
+          "expectedRevision": 40,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:39\",\"attemptId\":\"aetherwilds:damage:40\",\"expectedRevision\":41,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":27418}\"}}"
+        },
+        "claim": "health-reserve:40",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:39\",\"attemptId\":\"aetherwilds:damage:40\",\"expectedRevision\":41,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":27418}\"}}}"
+      },
+      {
+        "revision": 42,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:39",
+          "attemptId": "aetherwilds:damage:40",
+          "expectedRevision": 41,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":27418}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:40",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":58,\"healthAfter\":52,\"healthMax\":100,\"healthRevision\":\"health:42\",\"cooldownUntilMs\":28118,\"down\":false}"
+      },
+      {
+        "revision": 43,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:39",
+          "attemptId": "health:clear:42",
+          "expectedRevision": 42,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:39\",\"aetherwilds:damage:40\",41,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":27418}\"]"
+        },
+        "claim": "health-clear:42",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:39\",\"attemptId\":\"aetherwilds:damage:40\",\"expectedRevision\":41,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":27418}\"}}}"
+      },
+      {
+        "revision": 44,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:42",
+          "attemptId": "health:reserve:43",
+          "expectedRevision": 43,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:42\",\"attemptId\":\"aetherwilds:damage:43\",\"expectedRevision\":44,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":28713}\"}}"
+        },
+        "claim": "health-reserve:43",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:42\",\"attemptId\":\"aetherwilds:damage:43\",\"expectedRevision\":44,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":28713}\"}}}"
+      },
+      {
+        "revision": 45,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:42",
+          "attemptId": "aetherwilds:damage:43",
+          "expectedRevision": 44,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":28713}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:43",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":52,\"healthAfter\":46,\"healthMax\":100,\"healthRevision\":\"health:45\",\"cooldownUntilMs\":29413,\"down\":false}"
+      },
+      {
+        "revision": 46,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:42",
+          "attemptId": "health:clear:45",
+          "expectedRevision": 45,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:42\",\"aetherwilds:damage:43\",44,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":28713}\"]"
+        },
+        "claim": "health-clear:45",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:42\",\"attemptId\":\"aetherwilds:damage:43\",\"expectedRevision\":44,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":28713}\"}}}"
+      },
+      {
+        "revision": 47,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:45",
+          "attemptId": "health:reserve:46",
+          "expectedRevision": 46,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:45\",\"attemptId\":\"aetherwilds:damage:46\",\"expectedRevision\":47,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":31198}\"}}"
+        },
+        "claim": "health-reserve:46",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:45\",\"attemptId\":\"aetherwilds:damage:46\",\"expectedRevision\":47,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":31198}\"}}}"
+      },
+      {
+        "revision": 48,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:45",
+          "attemptId": "aetherwilds:damage:46",
+          "expectedRevision": 47,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":31198}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:46",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":46,\"healthAfter\":40,\"healthMax\":100,\"healthRevision\":\"health:48\",\"cooldownUntilMs\":31898,\"down\":false}"
+      },
+      {
+        "revision": 49,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:45",
+          "attemptId": "health:clear:48",
+          "expectedRevision": 48,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:45\",\"aetherwilds:damage:46\",47,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":31198}\"]"
+        },
+        "claim": "health-clear:48",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:45\",\"attemptId\":\"aetherwilds:damage:46\",\"expectedRevision\":47,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":31198}\"}}}"
+      },
+      {
+        "revision": 50,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:48",
+          "attemptId": "health:reserve:49",
+          "expectedRevision": 49,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:48\",\"attemptId\":\"aetherwilds:damage:49\",\"expectedRevision\":50,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":33718}\"}}"
+        },
+        "claim": "health-reserve:49",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:48\",\"attemptId\":\"aetherwilds:damage:49\",\"expectedRevision\":50,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":33718}\"}}}"
+      },
+      {
+        "revision": 51,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:48",
+          "attemptId": "aetherwilds:damage:49",
+          "expectedRevision": 50,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":33718}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:49",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":40,\"healthAfter\":34,\"healthMax\":100,\"healthRevision\":\"health:51\",\"cooldownUntilMs\":34418,\"down\":false}"
+      },
+      {
+        "revision": 52,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:48",
+          "attemptId": "health:clear:51",
+          "expectedRevision": 51,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:48\",\"aetherwilds:damage:49\",50,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":33718}\"]"
+        },
+        "claim": "health-clear:51",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:48\",\"attemptId\":\"aetherwilds:damage:49\",\"expectedRevision\":50,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":33718}\"}}}"
+      },
+      {
+        "revision": 53,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:51",
+          "attemptId": "health:reserve:52",
+          "expectedRevision": 52,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:51\",\"attemptId\":\"aetherwilds:damage:52\",\"expectedRevision\":53,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":35048}\"}}"
+        },
+        "claim": "health-reserve:52",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:51\",\"attemptId\":\"aetherwilds:damage:52\",\"expectedRevision\":53,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":35048}\"}}}"
+      },
+      {
+        "revision": 54,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:51",
+          "attemptId": "aetherwilds:damage:52",
+          "expectedRevision": 53,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":35048}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:52",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":34,\"healthAfter\":28,\"healthMax\":100,\"healthRevision\":\"health:54\",\"cooldownUntilMs\":35748,\"down\":false}"
+      },
+      {
+        "revision": 55,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:51",
+          "attemptId": "health:clear:54",
+          "expectedRevision": 54,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:51\",\"aetherwilds:damage:52\",53,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":35048}\"]"
+        },
+        "claim": "health-clear:54",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:51\",\"attemptId\":\"aetherwilds:damage:52\",\"expectedRevision\":53,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":35048}\"}}}"
+      },
+      {
+        "revision": 56,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:54",
+          "attemptId": "health:reserve:55",
+          "expectedRevision": 55,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:54\",\"attemptId\":\"aetherwilds:damage:55\",\"expectedRevision\":56,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":36308}\"}}"
+        },
+        "claim": "health-reserve:55",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:54\",\"attemptId\":\"aetherwilds:damage:55\",\"expectedRevision\":56,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":36308}\"}}}"
+      },
+      {
+        "revision": 57,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:54",
+          "attemptId": "aetherwilds:damage:55",
+          "expectedRevision": 56,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":36308}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:55",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":28,\"healthAfter\":22,\"healthMax\":100,\"healthRevision\":\"health:57\",\"cooldownUntilMs\":37008,\"down\":false}"
+      },
+      {
+        "revision": 58,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:54",
+          "attemptId": "health:clear:57",
+          "expectedRevision": 57,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:54\",\"aetherwilds:damage:55\",56,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":36308}\"]"
+        },
+        "claim": "health-clear:57",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:54\",\"attemptId\":\"aetherwilds:damage:55\",\"expectedRevision\":56,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":36308}\"}}}"
+      },
+      {
+        "revision": 59,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:57",
+          "attemptId": "health:reserve:58",
+          "expectedRevision": 58,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:57\",\"attemptId\":\"aetherwilds:damage:58\",\"expectedRevision\":59,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":38828}\"}}"
+        },
+        "claim": "health-reserve:58",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:57\",\"attemptId\":\"aetherwilds:damage:58\",\"expectedRevision\":59,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":38828}\"}}}"
+      },
+      {
+        "revision": 60,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:57",
+          "attemptId": "aetherwilds:damage:58",
+          "expectedRevision": 59,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":38828}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:58",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":22,\"healthAfter\":16,\"healthMax\":100,\"healthRevision\":\"health:60\",\"cooldownUntilMs\":39528,\"down\":false}"
+      },
+      {
+        "revision": 61,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:57",
+          "attemptId": "health:clear:60",
+          "expectedRevision": 60,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:57\",\"aetherwilds:damage:58\",59,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":38828}\"]"
+        },
+        "claim": "health-clear:60",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:57\",\"attemptId\":\"aetherwilds:damage:58\",\"expectedRevision\":59,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":38828}\"}}}"
+      },
+      {
+        "revision": 62,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:60",
+          "attemptId": "health:reserve:61",
+          "expectedRevision": 61,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:60\",\"attemptId\":\"aetherwilds:damage:61\",\"expectedRevision\":62,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":41348}\"}}"
+        },
+        "claim": "health-reserve:61",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:60\",\"attemptId\":\"aetherwilds:damage:61\",\"expectedRevision\":62,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":41348}\"}}}"
+      },
+      {
+        "revision": 63,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:60",
+          "attemptId": "aetherwilds:damage:61",
+          "expectedRevision": 62,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":41348}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:61",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":16,\"healthAfter\":10,\"healthMax\":100,\"healthRevision\":\"health:63\",\"cooldownUntilMs\":42048,\"down\":false}"
+      },
+      {
+        "revision": 64,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:60",
+          "attemptId": "health:clear:63",
+          "expectedRevision": 63,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:60\",\"aetherwilds:damage:61\",62,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":41348}\"]"
+        },
+        "claim": "health-clear:63",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:60\",\"attemptId\":\"aetherwilds:damage:61\",\"expectedRevision\":62,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":41348}\"}}}"
+      },
+      {
+        "revision": 65,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:63",
+          "attemptId": "health:reserve:64",
+          "expectedRevision": 64,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:63\",\"attemptId\":\"aetherwilds:damage:64\",\"expectedRevision\":65,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":42608}\"}}"
+        },
+        "claim": "health-reserve:64",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:63\",\"attemptId\":\"aetherwilds:damage:64\",\"expectedRevision\":65,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":42608}\"}}}"
+      },
+      {
+        "revision": 66,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:63",
+          "attemptId": "aetherwilds:damage:64",
+          "expectedRevision": 65,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":42608}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:64",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":10,\"healthAfter\":4,\"healthMax\":100,\"healthRevision\":\"health:66\",\"cooldownUntilMs\":43308,\"down\":false}"
+      },
+      {
+        "revision": 67,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:63",
+          "attemptId": "health:clear:66",
+          "expectedRevision": 66,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:63\",\"aetherwilds:damage:64\",65,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":42608}\"]"
+        },
+        "claim": "health-clear:66",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:63\",\"attemptId\":\"aetherwilds:damage:64\",\"expectedRevision\":65,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":42608}\"}}}"
+      },
+      {
+        "revision": 68,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:66",
+          "attemptId": "health:reserve:67",
+          "expectedRevision": 67,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:66\",\"attemptId\":\"aetherwilds:damage:67\",\"expectedRevision\":68,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":45144}\"}}"
+        },
+        "claim": "health-reserve:67",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:66\",\"attemptId\":\"aetherwilds:damage:67\",\"expectedRevision\":68,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":45144}\"}}}"
+      },
+      {
+        "revision": 69,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:66",
+          "attemptId": "aetherwilds:damage:67",
+          "expectedRevision": 68,
+          "evidence": "{\"kind\":\"damage\",\"amount\":6,\"source\":\"mob-j-4\",\"activeMs\":45144}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:67",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":4,\"healthAfter\":0,\"healthMax\":100,\"healthRevision\":\"health:69\",\"cooldownUntilMs\":45844,\"down\":true}"
+      },
+      {
+        "revision": 70,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:66",
+          "attemptId": "health:clear:69",
+          "expectedRevision": 69,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:66\",\"aetherwilds:damage:67\",68,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":45144}\"]"
+        },
+        "claim": "health-clear:69",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:66\",\"attemptId\":\"aetherwilds:damage:67\",\"expectedRevision\":68,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":6,\\\"source\\\":\\\"mob-j-4\\\",\\\"activeMs\\\":45144}\"}}}"
+      },
+      {
+        "revision": 71,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 70,
+          "attemptId": "71",
+          "evidence": "{\"pose\":{\"x\":-1964.5,\"feet\":34.001,\"z\":-2029.5,\"yaw\":-2.356194490192345,\"pitch\":0},\"wildlife\":{\"seed\":19,\"next\":4,\"maxEntities\":4,\"maxActive\":4,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.3038239995471,34.17999999998561,-2024.7408078382316],\"velocity\":[-0.45424848128668066,6.913303707278828e-12,0.13186097697478247],\"yaw\":-1.2882771373071695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[-0.5531651696006935,0,0.16057488950840318],\"yaw\":-1.2882771373071695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"idle\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503}]}}"
+        },
+        "claim": "aw:save-position:71",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1964.5,\"feet\":34.001,\"z\":-2029.5,\"yaw\":-2.356194490192345,\"pitch\":0},\"wildlife\":{\"seed\":19,\"next\":4,\"maxEntities\":4,\"maxActive\":4,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.3038239995471,34.17999999998561,-2024.7408078382316],\"velocity\":[-0.45424848128668066,6.913303707278828e-12,0.13186097697478247],\"yaw\":-1.2882771373071695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[-0.5531651696006935,0,0.16057488950840318],\"yaw\":-1.2882771373071695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"idle\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503}]}}"
+      },
+      {
+        "revision": 72,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:69",
+          "attemptId": "health:reserve:71",
+          "expectedRevision": 71,
+          "evidence": "{\"version\":1,\"kind\":\"revive\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:69\",\"attemptId\":\"aetherwilds:revive:71\",\"expectedRevision\":72,\"evidence\":\"{\\\"kind\\\":\\\"revive\\\",\\\"respawnApproved\\\":true,\\\"activeMs\\\":46684}\"}}"
+        },
+        "claim": "health-reserve:71",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"revive\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:69\",\"attemptId\":\"aetherwilds:revive:71\",\"expectedRevision\":72,\"evidence\":\"{\\\"kind\\\":\\\"revive\\\",\\\"respawnApproved\\\":true,\\\"activeMs\\\":46684}\"}}}"
+      },
+      {
+        "revision": 73,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:69",
+          "attemptId": "aetherwilds:revive:71",
+          "expectedRevision": 72,
+          "evidence": "{\"kind\":\"revive\",\"respawnApproved\":true,\"activeMs\":46684}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:revive:71",
+        "outcome": "{\"version\":1,\"kind\":\"revive\",\"healthBefore\":0,\"healthAfter\":100,\"healthMax\":100,\"healthRevision\":\"health:73\",\"cooldownUntilMs\":48684,\"down\":false}"
+      },
+      {
+        "revision": 74,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:69",
+          "attemptId": "health:clear:73",
+          "expectedRevision": 73,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:69\",\"aetherwilds:revive:71\",72,\"{\\\"kind\\\":\\\"revive\\\",\\\"respawnApproved\\\":true,\\\"activeMs\\\":46684}\"]"
+        },
+        "claim": "health-clear:73",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"revive\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:69\",\"attemptId\":\"aetherwilds:revive:71\",\"expectedRevision\":72,\"evidence\":\"{\\\"kind\\\":\\\"revive\\\",\\\"respawnApproved\\\":true,\\\"activeMs\\\":46684}\"}}}"
+      },
+      {
+        "revision": 75,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:73",
+          "attemptId": "health:reserve:74",
+          "expectedRevision": 74,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:73\",\"attemptId\":\"aetherwilds:damage:74\",\"expectedRevision\":75,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-j-5\\\",\\\"activeMs\\\":57377}\"}}"
+        },
+        "claim": "health-reserve:74",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:73\",\"attemptId\":\"aetherwilds:damage:74\",\"expectedRevision\":75,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-j-5\\\",\\\"activeMs\\\":57377}\"}}}"
+      },
+      {
+        "revision": 76,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:73",
+          "attemptId": "aetherwilds:damage:74",
+          "expectedRevision": 75,
+          "evidence": "{\"kind\":\"damage\",\"amount\":7,\"source\":\"mob-j-5\",\"activeMs\":57377}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:74",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":100,\"healthAfter\":93,\"healthMax\":100,\"healthRevision\":\"health:76\",\"cooldownUntilMs\":58077,\"down\":false}"
+      },
+      {
+        "revision": 77,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:73",
+          "attemptId": "health:clear:76",
+          "expectedRevision": 76,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:73\",\"aetherwilds:damage:74\",75,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-j-5\\\",\\\"activeMs\\\":57377}\"]"
+        },
+        "claim": "health-clear:76",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:73\",\"attemptId\":\"aetherwilds:damage:74\",\"expectedRevision\":75,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-j-5\\\",\\\"activeMs\\\":57377}\"}}}"
+      },
+      {
+        "revision": 78,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:76",
+          "attemptId": "health:reserve:77",
+          "expectedRevision": 77,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:76\",\"attemptId\":\"aetherwilds:damage:77\",\"expectedRevision\":78,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":60135}\"}}"
+        },
+        "claim": "health-reserve:77",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:76\",\"attemptId\":\"aetherwilds:damage:77\",\"expectedRevision\":78,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":60135}\"}}}"
+      },
+      {
+        "revision": 79,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:76",
+          "attemptId": "aetherwilds:damage:77",
+          "expectedRevision": 78,
+          "evidence": "{\"kind\":\"damage\",\"amount\":8,\"source\":\"mob-j-6\",\"activeMs\":60135}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:77",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":93,\"healthAfter\":85,\"healthMax\":100,\"healthRevision\":\"health:79\",\"cooldownUntilMs\":60835,\"down\":false}"
+      },
+      {
+        "revision": 80,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:76",
+          "attemptId": "health:clear:79",
+          "expectedRevision": 79,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:76\",\"aetherwilds:damage:77\",78,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":60135}\"]"
+        },
+        "claim": "health-clear:79",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:76\",\"attemptId\":\"aetherwilds:damage:77\",\"expectedRevision\":78,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":60135}\"}}}"
+      },
+      {
+        "revision": 81,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:79",
+          "attemptId": "health:reserve:80",
+          "expectedRevision": 80,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:79\",\"attemptId\":\"aetherwilds:damage:80\",\"expectedRevision\":81,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":61590}\"}}"
+        },
+        "claim": "health-reserve:80",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:79\",\"attemptId\":\"aetherwilds:damage:80\",\"expectedRevision\":81,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":61590}\"}}}"
+      },
+      {
+        "revision": 82,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:79",
+          "attemptId": "aetherwilds:damage:80",
+          "expectedRevision": 81,
+          "evidence": "{\"kind\":\"damage\",\"amount\":8,\"source\":\"mob-j-6\",\"activeMs\":61590}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:80",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":85,\"healthAfter\":77,\"healthMax\":100,\"healthRevision\":\"health:82\",\"cooldownUntilMs\":62290,\"down\":false}"
+      },
+      {
+        "revision": 83,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:79",
+          "attemptId": "health:clear:82",
+          "expectedRevision": 82,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:79\",\"aetherwilds:damage:80\",81,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":61590}\"]"
+        },
+        "claim": "health-clear:82",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:79\",\"attemptId\":\"aetherwilds:damage:80\",\"expectedRevision\":81,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":61590}\"}}}"
+      },
+      {
+        "revision": 84,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 83,
+          "attemptId": "84",
+          "evidence": "{\"pose\":{\"x\":-2281.893490548792,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.0056944273144,34.18319312950838,-2023.6637904964373],\"velocity\":[0.39914082193608047,-0.0015345367105162547,-0.2537976545622008],\"yaw\":2.1371669411540695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0.23537219205356694,0,-0.27239664316562123],\"yaw\":2.4289816339744834,\"state\":\"active\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2285.0861070798187,26,-2351.748510392765],\"velocity\":[0,0,0],\"yaw\":1.6575436958544192,\"state\":\"idle\",\"health\":37,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}"
+        },
+        "claim": "aw:save-position:84",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2281.893490548792,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.0056944273144,34.18319312950838,-2023.6637904964373],\"velocity\":[0.39914082193608047,-0.0015345367105162547,-0.2537976545622008],\"yaw\":2.1371669411540695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0.23537219205356694,0,-0.27239664316562123],\"yaw\":2.4289816339744834,\"state\":\"active\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2285.0861070798187,26,-2351.748510392765],\"velocity\":[0,0,0],\"yaw\":1.6575436958544192,\"state\":\"idle\",\"health\":37,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}"
+      },
+      {
+        "revision": 85,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:82",
+          "attemptId": "health:reserve:84",
+          "expectedRevision": 84,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:82\",\"attemptId\":\"aetherwilds:damage:84\",\"expectedRevision\":85,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":71888}\"}}"
+        },
+        "claim": "health-reserve:84",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:82\",\"attemptId\":\"aetherwilds:damage:84\",\"expectedRevision\":85,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":71888}\"}}}"
+      },
+      {
+        "revision": 86,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:82",
+          "attemptId": "aetherwilds:damage:84",
+          "expectedRevision": 85,
+          "evidence": "{\"kind\":\"damage\",\"amount\":8,\"source\":\"mob-j-6\",\"activeMs\":71888}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:84",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":77,\"healthAfter\":69,\"healthMax\":100,\"healthRevision\":\"health:86\",\"cooldownUntilMs\":72588,\"down\":false}"
+      },
+      {
+        "revision": 87,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:82",
+          "attemptId": "health:clear:86",
+          "expectedRevision": 86,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:82\",\"aetherwilds:damage:84\",85,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":71888}\"]"
+        },
+        "claim": "health-clear:86",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:82\",\"attemptId\":\"aetherwilds:damage:84\",\"expectedRevision\":85,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":71888}\"}}}"
+      },
+      {
+        "revision": 88,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:86",
+          "attemptId": "health:reserve:87",
+          "expectedRevision": 87,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:86\",\"attemptId\":\"aetherwilds:damage:87\",\"expectedRevision\":88,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":74233}\"}}"
+        },
+        "claim": "health-reserve:87",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:86\",\"attemptId\":\"aetherwilds:damage:87\",\"expectedRevision\":88,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":74233}\"}}}"
+      },
+      {
+        "revision": 89,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:86",
+          "attemptId": "aetherwilds:damage:87",
+          "expectedRevision": 88,
+          "evidence": "{\"kind\":\"damage\",\"amount\":8,\"source\":\"mob-j-6\",\"activeMs\":74233}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:87",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":69,\"healthAfter\":61,\"healthMax\":100,\"healthRevision\":\"health:89\",\"cooldownUntilMs\":74933,\"down\":false}"
+      },
+      {
+        "revision": 90,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:86",
+          "attemptId": "health:clear:89",
+          "expectedRevision": 89,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:86\",\"aetherwilds:damage:87\",88,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":74233}\"]"
+        },
+        "claim": "health-clear:89",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:86\",\"attemptId\":\"aetherwilds:damage:87\",\"expectedRevision\":88,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":74233}\"}}}"
+      },
+      {
+        "revision": 91,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:strike-creature",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 90,
+          "attemptId": "91",
+          "evidence": "{\"id\":\"mob-j-6\",\"health\":37}"
+        },
+        "claim": "aw:creature-strike:91",
+        "outcome": "{\"id\":\"mob-j-6\",\"healthBefore\":37,\"healthAfter\":29,\"position\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2285.0737739454207,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.1624649746229663,\"pitch\":-0.9318492825613779},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1958.804049683104,34.18000966079736,-2022.4329770538643],\"velocity\":[-0.4482723177864215,-0.000004642757970128198,0.1509335253839727],\"yaw\":-1.2460183660255166,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0,0,0],\"yaw\":2.4289816339744834,\"state\":\"dormant\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2284.609450276261,26,-2351.799110931962],\"velocity\":[0,0,0],\"yaw\":1.7083994926008044,\"state\":\"idle\",\"health\":29,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}}"
+      },
+      {
+        "revision": 92,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:strike-creature",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 91,
+          "attemptId": "92",
+          "evidence": "{\"id\":\"mob-j-6\",\"health\":29}"
+        },
+        "claim": "aw:creature-strike:92",
+        "outcome": "{\"id\":\"mob-j-6\",\"healthBefore\":29,\"healthAfter\":21,\"position\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2285.0737739454207,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.1624649746229663,\"pitch\":-0.9318492825613779},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.1616074952917,34.180006702989935,-2022.4241156868768],\"velocity\":[-0.4582695806704156,-0.0000032213034586482534,-0.11712382943613403],\"yaw\":-1.8210183660255177,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0,0,0],\"yaw\":2.4289816339744834,\"state\":\"dormant\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2284.609450276261,26,-2351.799110931962],\"velocity\":[0,0,0],\"yaw\":1.7083994926008044,\"state\":\"idle\",\"health\":21,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}}"
+      },
+      {
+        "revision": 93,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:89",
+          "attemptId": "health:reserve:92",
+          "expectedRevision": 92,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:89\",\"attemptId\":\"aetherwilds:damage:92\",\"expectedRevision\":93,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":77103}\"}}"
+        },
+        "claim": "health-reserve:92",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:89\",\"attemptId\":\"aetherwilds:damage:92\",\"expectedRevision\":93,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":77103}\"}}}"
+      },
+      {
+        "revision": 94,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:89",
+          "attemptId": "aetherwilds:damage:92",
+          "expectedRevision": 93,
+          "evidence": "{\"kind\":\"damage\",\"amount\":8,\"source\":\"mob-j-6\",\"activeMs\":77103}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:92",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":61,\"healthAfter\":53,\"healthMax\":100,\"healthRevision\":\"health:94\",\"cooldownUntilMs\":77803,\"down\":false}"
+      },
+      {
+        "revision": 95,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:89",
+          "attemptId": "health:clear:94",
+          "expectedRevision": 94,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:89\",\"aetherwilds:damage:92\",93,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":77103}\"]"
+        },
+        "claim": "health-clear:94",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:89\",\"attemptId\":\"aetherwilds:damage:92\",\"expectedRevision\":93,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":77103}\"}}}"
+      },
+      {
+        "revision": 96,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:strike-creature",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 95,
+          "attemptId": "96",
+          "evidence": "{\"id\":\"mob-j-6\",\"health\":21}"
+        },
+        "claim": "aw:creature-strike:96",
+        "outcome": "{\"id\":\"mob-j-6\",\"healthBefore\":21,\"healthAfter\":13,\"position\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2285.0737739454207,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.1624649746229663,\"pitch\":-0.9318492825613779},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.4664863786163,34.18000465076249,-2022.6111316738636],\"velocity\":[-0.3208802912705464,-0.000002235049945323114,-0.3475123575775885],\"yaw\":-2.3960183660255168,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0,0,0],\"yaw\":2.4289816339744834,\"state\":\"dormant\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2284.609450276261,26,-2351.799110931962],\"velocity\":[0,0,0],\"yaw\":1.7083994926008044,\"state\":\"idle\",\"health\":13,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}}"
+      },
+      {
+        "revision": 97,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:strike-creature",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 96,
+          "attemptId": "97",
+          "evidence": "{\"id\":\"mob-j-6\",\"health\":13}"
+        },
+        "claim": "aw:creature-strike:97",
+        "outcome": "{\"id\":\"mob-j-6\",\"healthBefore\":13,\"healthAfter\":5,\"position\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2285.0737739454207,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.1624649746229663,\"pitch\":-0.9318492825613779},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.6206325905375,34.18000322685728,-2022.933877794272],\"velocity\":[-0.08029096019001816,-0.0000015507537115754174,-0.46613556151548874],\"yaw\":-2.971018366025516,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0,0,0],\"yaw\":2.4289816339744834,\"state\":\"dormant\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2284.609450276261,26,-2351.799110931962],\"velocity\":[0,0,0],\"yaw\":1.7083994926008044,\"state\":\"idle\",\"health\":5,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}}"
+      },
+      {
+        "revision": 98,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:reserve",
+          "sourceRevision": "health:94",
+          "attemptId": "health:reserve:97",
+          "expectedRevision": 97,
+          "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:94\",\"attemptId\":\"aetherwilds:damage:97\",\"expectedRevision\":98,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":79588}\"}}"
+        },
+        "claim": "health-reserve:97",
+        "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:94\",\"attemptId\":\"aetherwilds:damage:97\",\"expectedRevision\":98,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":79588}\"}}}"
+      },
+      {
+        "revision": 99,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:event",
+          "sourceRevision": "health:94",
+          "attemptId": "aetherwilds:damage:97",
+          "expectedRevision": 98,
+          "evidence": "{\"kind\":\"damage\",\"amount\":8,\"source\":\"mob-j-6\",\"activeMs\":79588}"
+        },
+        "claim": "aetherwilds-health:aetherwilds:damage:97",
+        "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":53,\"healthAfter\":45,\"healthMax\":100,\"healthRevision\":\"health:99\",\"cooldownUntilMs\":80288,\"down\":false}"
+      },
+      {
+        "revision": 100,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "health:clear",
+          "sourceRevision": "health:94",
+          "attemptId": "health:clear:99",
+          "expectedRevision": 99,
+          "evidence": "[\"ordinary-player\",\"health:event\",\"health:94\",\"aetherwilds:damage:97\",98,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":79588}\"]"
+        },
+        "claim": "health-clear:99",
+        "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:94\",\"attemptId\":\"aetherwilds:damage:97\",\"expectedRevision\":98,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":8,\\\"source\\\":\\\"mob-j-6\\\",\\\"activeMs\\\":79588}\"}}}"
+      },
+      {
+        "revision": 101,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:strike-creature",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 100,
+          "attemptId": "101",
+          "evidence": "{\"id\":\"mob-j-6\",\"health\":5}"
+        },
+        "claim": "aw:creature-strike:101",
+        "outcome": "{\"id\":\"mob-j-6\",\"healthBefore\":5,\"healthAfter\":0,\"position\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-2285.0737739454207,\"feet\":26.000996250000004,\"z\":-2352,\"yaw\":1.1624649746229663,\"pitch\":-0.9318492825613779},\"wildlife\":{\"seed\":19,\"next\":6,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.5744703361927,34.18000223890337,-2023.2885539270512],\"velocity\":[0.18612117978207082,-0.0000010759656877653484,-0.4348423926382665],\"yaw\":2.737166941154069,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754},{\"id\":\"mob-j-2\",\"species\":\"aw:bark-lantern\",\"origin\":[-2221.5,42,-1837.5],\"position\":[-2221.2735313579788,42,-1835.5651477993883],\"velocity\":[0,0,0],\"yaw\":0.8207963267948967,\"state\":\"dormant\",\"health\":15,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":1013904225},{\"id\":\"mob-j-3\",\"species\":\"aw:prism-hopper\",\"origin\":[-1961.5,33,-2477.5],\"position\":[-1960.0684502247807,33.00000651041674,-2476.5731165634074],\"velocity\":[0,0,0],\"yaw\":-1.2882771373071695,\"state\":\"dormant\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3668340024},{\"id\":\"mob-j-4\",\"species\":\"aw:spore-skitter\",\"origin\":[-1964.5,48,-1584.5],\"position\":[-1964.9626753749435,48,-1584.4227694320937],\"velocity\":[0,0,0],\"yaw\":-1.3666326386102203,\"state\":\"dormant\",\"health\":24,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2027808503},{\"id\":\"mob-j-5\",\"species\":\"aw:mire-wraithling\",\"origin\":[-810.5,39,-688.5],\"position\":[-811.2049594385035,39,-689.1513690567209],\"velocity\":[0,0,0],\"yaw\":2.4289816339744834,\"state\":\"dormant\",\"health\":32,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":387276942},{\"id\":\"mob-j-6\",\"species\":\"aw:dune-hornback\",\"origin\":[-2286.5,26,-2351.5],\"position\":[-2284.609450276261,26,-2351.799110931962],\"velocity\":[0,0,0],\"yaw\":1.7083994926008044,\"state\":\"downed\",\"health\":0,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":3041712709}]}}}"
+      }
+    ]
+  }
+}

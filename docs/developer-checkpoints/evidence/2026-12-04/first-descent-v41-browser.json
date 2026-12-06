@@ -1,0 +1,79 @@
+{
+  "release": "20261204-adv-first-descent-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 673,
+  "nativeWalk": {
+    "from": [
+      -104,
+      -29,
+      154
+    ],
+    "to": [
+      -106,
+      -30,
+      154
+    ],
+    "arrived": {
+      "x": -105.606524721694,
+      "z": 154.5,
+      "feet": -30.000009408501935,
+      "yaw": -1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "receiptRevision": 2,
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "evidence": "discovery:quest:first-descent",
+        "expectedRevision": 0,
+        "attemptId": "discovery:quest:first-descent"
+      },
+      "claim": "discovery:quest:first-descent",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:first-descent\",\"attempt\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "sourceRevision": "1",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154]}",
+        "expectedRevision": 1,
+        "attemptId": "cave:underworld:v41:180:nearby"
+      },
+      "claim": "cave:underworld:v41:180:nearby",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154],\"id\":\"cave:underworld:v41:180:nearby\",\"locationId\":\"cave:underworld:v41:180:nearby\",\"sourceType\":\"legacy-natural-cave\",\"revision\":2}"
+    }
+  ],
+  "coldJournal": {
+    "version": 1,
+    "questId": "discovery:quest:first-descent",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 1,
+    "status": "ready",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:first-descent-caves": 1
+    },
+    "lastRevision": 2,
+    "seen": [
+      "cave:underworld:v41:180:nearby"
+    ]
+  },
+  "unchangedWorld": true
+}

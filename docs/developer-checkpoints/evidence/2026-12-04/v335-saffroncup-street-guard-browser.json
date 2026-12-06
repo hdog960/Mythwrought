@@ -1,0 +1,73 @@
+{
+  "release": "20261204-saffroncup-guard-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:42:-9:-10",
+  "seed": 42,
+  "generator": "mythwrought-world-ascension-v45",
+  "placements": 21,
+  "pavingCells": 2440,
+  "streetGuard": {
+    "serving": {
+      "guard": {
+        "id": "citizen:saffroncup-street:42:guard",
+        "registrationRevision": 1,
+        "placementRevision": 2,
+        "intent": "watch-east",
+        "restored": false,
+        "actor": {
+          "id": "mob-16-1",
+          "position": [
+            -6759.583323639379,
+            8.92999001736111,
+            -7455.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "glError": 0,
+      "contextLost": false
+    },
+    "saved": {
+      "id": "citizen:saffroncup-street:42:guard",
+      "registrationRevision": 1,
+      "placementRevision": 2,
+      "intent": "watch-east",
+      "restored": false,
+      "actor": {
+        "id": "mob-16-1",
+        "position": [
+          -6759.583323639379,
+          8.92999001736111,
+          -7455.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:saffroncup-street:42:guard",
+      "registrationRevision": 1,
+      "placementRevision": 2,
+      "intent": "watch-east",
+      "restored": true,
+      "actor": {
+        "id": "mob-16-3",
+        "position": [
+          -6759.583323639379,
+          8.92999001736111,
+          -7455.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "owners": [
+      "-424,-466",
+      "-423,-466"
+    ]
+  },
+  "exactStockSaveAndColdReopen": true,
+  "exactTypedReceiptReplay": true,
+  "roadReceiptRevision": 2
+}

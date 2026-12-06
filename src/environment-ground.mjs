@@ -9,8 +9,82 @@ export const M8_MOUNTAIN_GENERATOR='mythwrought-five-surface-regions-mountain-v8
 export const VEILREACH_V1_GENERATOR='mythwrought-upper-veilreach-v1';
 export const VEILREACH_GENERATOR='mythwrought-upper-veilreach-v2';
 export const WORLD_ASCENSION_GENERATOR='mythwrought-world-ascension-v1';
+export const WORLD_ASCENSION_PEAKS_GENERATOR='mythwrought-world-ascension-v2';
+export const WORLD_ASCENSION_SANDS_GENERATOR='mythwrought-world-ascension-v3';
+export const WORLD_ASCENSION_WILDS_GENERATOR='mythwrought-world-ascension-v4';
+export const WORLD_ASCENSION_FROSTBOUND_GENERATOR='mythwrought-world-ascension-v5';
+export const WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR='mythwrought-world-ascension-v6';
+export const WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR='mythwrought-world-ascension-v7';
+export const WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR='mythwrought-world-ascension-v8';
+export const WORLD_ASCENSION_OASIS_GENERATOR='mythwrought-world-ascension-v9';
+export const WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR='mythwrought-world-ascension-v10';
+export const WORLD_ASCENSION_LOST_TEMPLE_GENERATOR='mythwrought-world-ascension-v11';
+export const WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR='mythwrought-world-ascension-v12';
+export const WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR='mythwrought-world-ascension-v13';
+export const WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR='mythwrought-world-ascension-v14';
+export const WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR='mythwrought-world-ascension-v15';
+export const WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR='mythwrought-world-ascension-v16';
+export const WORLD_ASCENSION_WILDS_STARFALL_GENERATOR='mythwrought-world-ascension-v17';
+export const WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR='mythwrought-world-ascension-v18';
+export const WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR='mythwrought-world-ascension-v19';
+export const WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR='mythwrought-world-ascension-v20';
+export const WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR='mythwrought-world-ascension-v21';
+export const WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR='mythwrought-world-ascension-v22';
+export const WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR='mythwrought-world-ascension-v23';
+export const WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR='mythwrought-world-ascension-v24';
+export const WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR='mythwrought-world-ascension-v25';
+export const WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR='mythwrought-world-ascension-v26';
+export const WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR='mythwrought-world-ascension-v27';
+export const WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR='mythwrought-world-ascension-v28';
+export const WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR='mythwrought-world-ascension-v29';
+export const WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR='mythwrought-world-ascension-v30';
+export const WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR='mythwrought-world-ascension-v31';
+export const WORLD_ASCENSION_ECHOING_HALL_GENERATOR='mythwrought-world-ascension-v32';
+export const WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR='mythwrought-world-ascension-v33';
+export const WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR='mythwrought-world-ascension-v34';
+export const WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR='mythwrought-world-ascension-v35';
+export const WORLD_ASCENSION_WORLDSCAR_GENERATOR='mythwrought-world-ascension-v36';
+export const WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR='mythwrought-world-ascension-v37';
+export const WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR='mythwrought-world-ascension-v38';
+export const WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR='mythwrought-world-ascension-v39';
+export const WORLD_ASCENSION_DEEP_STAIR_GENERATOR='mythwrought-world-ascension-v40';
+export const WORLD_ASCENSION_LOWEST_STAIR_GENERATOR='mythwrought-world-ascension-v41';
+export const WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR='mythwrought-world-ascension-v42';
+export const WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR='mythwrought-world-ascension-v43';
+export const WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR='mythwrought-world-ascension-v44';
+export const WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR='mythwrought-world-ascension-v45';
+export const isAetherwildsRelicGenerator=generator=>
+  generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR||generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR||
+  generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+export const isAetherwildsGatewayGenerator=generator=>generator===WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR||
+  isAetherwildsRelicGenerator(generator);
+export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
+  generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
+  generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR||
+  generator===WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR||generator===WORLD_ASCENSION_OASIS_GENERATOR||
+  generator===WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR||generator===WORLD_ASCENSION_LOST_TEMPLE_GENERATOR||
+  generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR||generator===WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR||
+  generator===WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR||generator===WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR||
+  generator===WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR||generator===WORLD_ASCENSION_WILDS_STARFALL_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR||
+  generator===WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR||
+  generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR||
+  generator===WORLD_ASCENSION_ECHOING_HALL_GENERATOR||
+  generator===WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR||
+  generator===WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR||
+  generator===WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR||generator===WORLD_ASCENSION_WORLDSCAR_GENERATOR||
+  generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR||generator===WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR||
+  generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||
+  generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||isAetherwildsGatewayGenerator(generator);
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
-  generator===WORLD_ASCENSION_GENERATOR;
+  isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);
 export const SNOW_WIND_RENDER_TAG=44; // Render-only, never a block ID.
 export const isEnvironmentGenerator=generator=>generator===M7_ENVIRONMENT_GENERATOR||generator===ENCHANTED_P2_GENERATOR||generator===SNOW_P1_GENERATOR;

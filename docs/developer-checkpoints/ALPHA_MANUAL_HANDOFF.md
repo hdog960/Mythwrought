@@ -1,0 +1,240 @@
+# Resume Mythwrought Alpha 1.0 in regular ChatGPT
+
+The canonical development branch is `dev/business/mythwrought-alpha-civilization-20261203` in `hdog960/Mythwrought`. Start from the latest GitHub checkpoint and its `next` field. The checkpoint records which outcomes are verified, what is still pending, and how to reproduce the next step. [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564) · [Latest checkpoint](world-ascension.json) · [Writer record](active-development.json)
+
+## Copy into a new chat
+
+> Develop Mythwrought Alpha 1.0 from `hdog960/Mythwrought`, branch `dev/business/mythwrought-alpha-civilization-20261203`. Read `docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md`, `docs/developer-checkpoints/world-ascension.json` and the affected section of `docs/civilization/CONTINUATION.md` at the current GitHub head. Continue one concrete task from the checkpoint's `next` field. Use the existing game owners, pinned Builder sources, and narrow verification. If you cannot write the repository, deliver an applicable unified diff against the exact base SHA, a focused test command, and a short result or reproduction note for the human or Codex to pick up. Report which checks actually ran. Follow the repository's continuity procedure for canonical writes and keep production release approval in place.
+
+## Work with the access available
+
+- With a terminal, run `node tools/devkit/continuity.mjs status` in the canonical checkout and verify the remote HEAD and active writer. Use Node 24 and the existing GitHub login. If you need the pinned Builder source, fetch commit `adcdef7351e4c18a0129c50624cad4f7889e828b` and open it in a detached worktree. Keep the frozen source clean. [Continuity commands](../CROSS_CODEX_CONTINUITY.md)
+- With GitHub read access, open the checkpoint, writer record, and requested source files at the exact same revision. Use the copy-ready prompt and return a patch, its base SHA, the test command, and any evidence. If the chat cannot open GitHub, paste the checkpoint and relevant source files or attach a branch ZIP for that exact revision. The manual developer can build a patch while the canonical branch remains available for continuity.
+- The continuity tool recognizes `personal` and `business`. A browser chat with no authorized Git and terminal access can hand back a patch for a recorded writer to publish. For a new terminal session that will publish, use the recorded release or creator-authorized recovery after the current writer stops. This is also how a later Codex session safely incorporates the manual patch. [Transfer and recovery](../CROSS_CODEX_CONTINUITY.md#transfer-ownership)
+
+The continuity command exports the published checkpoint and the files listed in the handoff manifest. Include `--handoff-zip` when publishing to refresh the same file after each successful checkpoint. To regenerate it from GitHub, run the read-only handoff command.
+
+```sh
+node tools/devkit/continuity.mjs handoff --handoff-zip ../Mythwrought-Alpha-handoff.zip
+```
+
+Send the ZIP and the `publishedHead` reported by the command with the copy-ready prompt. The checkout can remain on an older revision when exporting a published handoff.
+
+## Continue ordinary city persistence
+
+The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
+
+```sh
+trial=$(mktemp -d)
+evidence=docs/developer-checkpoints/evidence/2026-12-05
+gzip -dc "$evidence/v337-negative88-32-bed-city.stage.json.gz" > "$trial/city.stage.json"
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json"
+```
+
+Stock v353 uses the shared settlement lock for normal combined startup and GO. Stock Chromium verified normal Save, refused an exclusive settlement writer while playing and refused GO to a busy destination. It then transferred the lock to the available destination and preserved the edited legacy save byte for byte. Play cannot begin while a settlement witness is pending. [Stock audit](../../tools/civilization/audit-stock-city-save-owner.mjs) · [v353 combined save evidence](evidence/2026-12-05/v353-stock-city-save-lease.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-stock-city-save-owner.mjs
+```
+
+The combined browser audit with `--combined` refuses a genuine receipt from a different operation before promoting the newer paving journal. Stock v355 with `--stock` goes through normal combined startup. It refuses the pending site when its exact road receipt is absent. After the receipt is committed in the canonical site scope, a fresh stock page reopens the exact 23-building city and removes the pending witness. [Combined receipt check](evidence/2026-12-05/v354-combined-city-receipt-recovery.json) · [Stock cold city recovery](evidence/2026-12-05/v355-stock-city-receipt-recovery.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock
+```
+
+Stock v356 extends `--stock` to walk through the original Qasr Sun-Arcade Baths door and discover the exact institution marker after recovery. The normal map displays the original label. The visit reads the canonical placement and uses the existing grounded observation. [Stock Bathhouse and receipt replay](evidence/2026-12-05/v356-stock-bathhouse-map.json)
+
+Stock v357 registers the original Saffroncup publican under the exclusive creature writer. The first visit served the actual authored ledger without loading an old workday. A competing tab could not open the same creature writer, and the original city placement and road stayed exact. Use `--publican` with the same archived stage. [Stock publican visit](evidence/2026-12-05/v357-stock-saffroncup-publican.json)
+
+Stock v358 saves each valid active protected workday while the exclusive creature writer still holds its lease. `--publican-retirement` confirms that leaving the page without using Save creates the original serving workday, and a fresh stock page restores the exact bytes while preserving the city and road receipt. [Stock departure and cold workday recovery](evidence/2026-12-05/v358-stock-workday-recovery.json)
+
+Stock v359 registers all 32 original residents under the exclusive creature writer. `--population` observed the serving publican, moved to the distant authored bed location, and found the distant resident grounded while the publican went dormant. The exact scene had one and two awake actors at the two locations under the existing eight-actor limit. [Stock city population](evidence/2026-12-05/v359-stock-city-population.json)
+
+Stock v360 connects the original Cinnabar Exchange quest to the normal combined host. `--cinnabar` walks into the authored arcade and court, tracks both observed points, completes the quest and cold-reopens the exact three receipts. The original Adventure owner still owns the earlier town quest. [Stock Adventure Journal](evidence/2026-12-05/v360-stock-cinnabar-quest.json) · [Adventure writer](../../src/age-of-integration/private-cinnabar-quest.mjs)
+
+Stock v361 registers the two original civic roles on the same exclusive creature writer. `--roles` verified grounded market-worker movement from the arcade and original guard patrol under the paving receipt. The 32 home registrations and eight-awake cap still hold. [Civic roles under stock gameplay](evidence/2026-12-05/v361-stock-city-roles.json)
+
+The original seed-trader body completed the 21-point course to Cinnabar’s court and returned to the arcade using the native workday and collision owners. Stock Chromium restored the verified approach snapshot and observed the same worker reach and staff the original court. Reproduce with `audit-cinnabar-worker-route.mjs` and `--worker-court` plus its JSON report. The fresh stock test verifies the grounded departure. [Native worker round trip](evidence/2026-12-05/v361-cinnabar-worker-native.json) · [Stock court arrival](evidence/2026-12-05/v361-stock-worker-court.json)
+
+Stock v362 revalidates the original patrol when the terrain source revision changes. `--patrol-edit` uses the normal Mine and Save controls on one authored cobble. Stock cold reopens the same player edit and keeps the patrol unavailable. The original paving receipt still replays and the removal remains exact. [Stock paved road edit and patrol response](evidence/2026-12-05/v362-stock-patrol-edit.json)
+
+v362 stock startup cold-recovered the separate terrain-planned seed 42 city with all 20 original buildings and both canonical receipts. The older test proves the natural plan and 19 road connections. Use the exact compressed stage to reproduce the newest combined recovery with `--stock-recovery`. The source review has 17 original archived Builder native reports and three supplemental exact-placement native reports. [Second stock city](evidence/2026-12-05/v362-stock-naturally-sited-city.json) · [Exact seed 42 archive](evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz) · [Exact source qualification](evidence/2026-12-05/v337-original-catalog-city-admission.json)
+
+The supplemental native audit authenticated the original medium farm barn, greenhouse and bathhouse and their archived stock captures. It verified all 1,259 authored walkable cells and the same three grounded approaches in the archived seed 42 city. The original catalog requires its production approval receipt for the 20-entry candidate sheet. [Supplemental native evidence](evidence/2026-12-05/v362-seed42-supplemental-native.json) · [Exact technical candidate sheet](evidence/2026-12-05/v337-original-catalog-city-technical-candidates.json)
+
+```sh
+trial=$(mktemp -d)
+evidence=docs/developer-checkpoints/evidence
+gzip -dc "$evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz" > "$trial/seed42.stage.json"
+node tools/civilization/build-bounded-builder-source.mjs "$BUILDER" \
+  --cohort="$evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json" "$trial/bounded"
+node tools/civilization/audit-seed42-supplemental-native.mjs "$BUILDER" "$trial/bounded" "$trial/seed42.stage.json"
+```
+
+Export the browser index with the same source package and original intake files. The archive already includes the exact index in compressed form. The original catalog exposes the 20 immutable source versions for inspection and has zero production admissions until reviewed receipts are supplied.
+
+```sh
+node tools/civilization/audit-city-catalog-path.mjs "$BUILDER" "$trial/bounded" \
+  --native-report="$evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json" \
+  --admission-report="$evidence/2026-12-05/v337-original-catalog-city-admission.json" --browser-index
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-bounded-builder-http.mjs \
+  "$BUILDER" "$trial/bounded" --browser-index
+```
+
+When original approval receipts arrive, make a reviewed copy of the exact candidate sheet and add each approval to its existing `receipts.approval` field. Run the intake audit with the original bounded directory and paired v335 native and v337 admission reports.
+
+```bash
+node tools/civilization/audit-city-catalog-path.mjs "$BUILDER" "$trial/bounded" \
+  --native-report="$evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json" \
+  --admission-report="$evidence/2026-12-05/v337-original-catalog-city-admission.json" \
+  --approved-sheet="$reviewed_sheet" --admission-only
+```
+
+The audit reports the reviewed sheet hash, exact version count and zero bounded geometry reads. Add `--browser-approvals` after confirming legitimate review references to export a separate pinned `approvals.json` for the same qualified browser index. Confirm the approval references with the original source owner. Use the shared materializer for the draft and the leased native write. The focused `--lease` rehearsal verifies the exact 20-building journal and refuses withdrawn eligibility. The combined cohort operation takes that prepared write through its exact receipt and witness finalization under one exclusive save lock. Rehearse the storage boundary with the archived seed 42 stage. The canonical placement lookup now lets an ordinary region skip generation before loading geometry. The same lookup under the exclusive save lock preserves a finalized city and its player edits. The materializer can now stage a draft directly from the persisted native slot and refuses a mismatch with the surveyed world. The prepared region operation joins the canonical lookup, batched survey and saved-slot draft. It belongs before the shared gameplay lease opens. The region preparation now keeps the exact paving stage together with the building stage. The paving operation uses the exact placement receipt and holds the save lock through its own receipt. The paired witness keeps paving durable while the first receipt settles. Normal world startup resumes pending paired paving or repairs its interrupted journal after it validates the exact preceding city receipt. Continue with production catalog approval and connect the reviewed catalog to ordinary world generation. [Combined region preparation](../../src/civilization/combined-settlement-region.mjs) [Shared settlement materializer](../../src/civilization/settlement-materializer.mjs) · [Combined cohort operation](../../src/civilization/service-placement.mjs) The actual installed iPhone test and creator’s release decision remain required. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs \
+  "$trial/seed42.stage.json" --stock-paired-torn
+```
+
+For a complete browser rehearsal, point `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` at a disposable bounded package containing the same index and review packet. The audit uses the archived seed 42 stage and replays its verified terrain poses through the actual browser catalog and region operation. The reviewed region operation checks both recomputed stage digests before it exposes the write. The audit then reopens the world through normal game startup.
+
+```sh
+MYTHWROUGHT_BUILDER_CHECKOUT="$BUILDER" MYTHWROUGHT_REVIEWED_FIXTURE_DIR="$trial/bounded" \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs \
+  "$trial/seed42.stage.json" --stock-reviewed-region
+```
+
+## Continue native Commerce
+
+v378 opens Trade from the grounded publican at the original Saffroncup counter in the seed −88 stock game. Run the existing city rehearsal against the same archived stage. It uses disposable terms, clicks the real controls for a buy and sale, and cold-reads the shared portfolio and exact city save. Production requires approved terms and an authenticated funding source. [Native Trade evidence](evidence/2026-12-05/v378-stock-commerce.json) · [Commerce continuation](../civilization/CONTINUATION.md)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-commerce
+```
+
+The v379 shared wallet accepts an original handcraft receipt from the same settlement only. The focused funding browser mode makes two Splitwood Slats through the original owner, debits a finite test treasury once, and checks the exact recovered wallet and inventory. The existing craft and funding test also verified the original guarded handcraft owner after the v380 refactor. [Funding evidence](evidence/2026-12-05/v379-shared-production-funding.json) · [v378 installed Linux WebKit upgrade](evidence/2026-12-05/v378-installed-webkit.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/city.stage.json" --shared-funding
+```
+
+v380 brings the same inventory into the normal city. Chromium bought two Dry Twigs at the grounded Saffroncup publican, used the original Craft Splitwood Slat action in the Advanced menu, and cold-opened the same shared inventory and finance. Continue with automatic and cold recovery of the exact finite payout under the approved policy. [Stock handcraft evidence](evidence/2026-12-05/v380-stock-city-handcraft.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-handcraft
+```
+
+## What to carry forward
+
+- Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)
+- The original seed 42 city has a machine-readable file with all 21 proposed placement contracts and the exact evidence each contract uses. A developer can inspect or use the file to prepare the next approval or ordinary generation change without rebuilding the 21 structures. The approval receipt is still pending. [City technical candidate sheet](evidence/2026-12-04/v335-seed42-city-technical-candidates.json)
+- The original bounded catalog now has a separate terrain-led rehearsal of 20 fresh plots, with 19 two-way native routes and 2,189 cobbles. It used the 21 reviewed contracts and an isolated test receipt. v335 also crossed the original Saffroncup doorway with the stock touch controls and preserved the new city and both receipts through stock Save and cold reopen. [Native original-catalog city](evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json) · [Stock touch and cold reopen](evidence/2026-12-04/v335-original-catalog-adaptive-city-touch.json)
+- Development candidate v336 removes a duplicate terrain restore during regular verified Save. The exact 143,311-edit city saved in 12.1 seconds in the local native check. Chromium confirmed stock touch, Save and cold reopen, and Linux WebKit upgraded the previous installation and reopened its exact historical save offline. [Native save timing](evidence/2026-12-04/v336-original-catalog-city-save-timing.json) · [Chromium stock touch](evidence/2026-12-05/v336-original-catalog-adaptive-city-touch.json) · [Installed WebKit](evidence/2026-12-05/v336-installed-upgrade-webkit.json)
+- The adaptive city's exclusive writer refused withdrawn eligibility and reproduced the full native bundle once eligibility returned. Candidate v337 also reuses already-verified identical journal payloads. Its native Save took 7.0 seconds. Chromium took 12.3 seconds through the stock save menu and cold-reopened the generated city with both exact receipts. [Exclusive writer](evidence/2026-12-05/v336-original-catalog-adaptive-city-lease.json) · [v337 native timing](evidence/2026-12-05/v337-original-catalog-city-save-timing.json) · [v337 stock recovery](evidence/2026-12-05/v337-original-catalog-generated-save.json)
+- The larger seed -88 `[-3,-1]` city staged 23 original buildings, 2,118 cobbles and 32 authored beds. Native replays verified all 22 street connections and all 32 home routes in both directions. Stock Chromium passed the original tavern doorway, a street step and Save and cold reopen with both typed receipts. Use the compressed exact stage and route report for the next citizen lifecycle task. [Native report](evidence/2026-12-05/v337-negative88-32-bed-city-native.json) · [Exact compressed stage](evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz) · [All 32 home paths](evidence/2026-12-05/v337-negative88-32-bed-city-home-routes.json.gz) · [Stock Save and cold reopen](evidence/2026-12-05/v337-negative88-32-bed-city-browser.json)
+- Candidate v338 connects the first resident to the exact west bedroom of `r1:house:desert:medium:011` through the existing game registration and creature owners. The native MobEngine completed the full 35-waypoint route. Stock Save during grounded movement cold-reopened the same citizen identity and revisions with exact workday bytes and city save. Use this witness when adding other home and workplace assignments. [Resident source](../../src/civilization/desert-city-resident.mjs) · [Stock Save and cold recovery](evidence/2026-12-05/v338-desert-city-resident-browser-save.json)
+- All 32 verified homes now have a deterministic logical citizen assignment with the original building version, room, bed, grounded home position and exact route digest. Every home route passed in both directions with the resident's physical body and existing MobEngine. The plan preserves the first resident's identity and records the existing eight-active-actor budget for future projection. [Exact logical resident plan](evidence/2026-12-05/v338-negative88-resident-plan.json) · [32 original creature routes](evidence/2026-12-05/v338-negative88-all-resident-mob-routes.json)
+- Candidate v339 verified two nearby residents moving at once and cold-reopening their independent stock workdays. Two actors were awake under the existing eight-active budget. Both registrations, exact workday bytes and the complete city save recovered. Use this focused witness when expanding the same owner to the full logical household plan. [Two resident registrations](../../src/civilization/desert-city-resident.mjs) · [Two exact stock workdays](evidence/2026-12-05/v339-desert-city-neighbors-browser.json)
+- Candidate v341 verified all 32 household receipts and the existing Cinnabar market worker in the stock game. Both nearby workday bytes and the exact city save recovered. The distant Dunewillow resident activated when visited and the prior pair went dormant, within the engine's eight-active budget. [Stock population verification](evidence/2026-12-05/v341-desert-city-population-browser.json)
+- Candidate v342 proved a grounded workday through stock Save and cold reopen on an earlier Saltlinden route. The former service witnesses through v346 used a Pack 4 lantern as their fixture and preserve movement and access behavior for that earlier location. Candidate v347 uses the original Pack 5 ledger and independent workday storage. [Historical stock workday recovery](evidence/2026-12-05/v342-saffroncup-publican-browser.json) · [Original Builder blueprint](https://github.com/hdog960/Mythwrought/blob/adcdef7351e4c18a0129c50624cad4f7889e828b/src/building-pool/unified/inns-and-taverns.mjs)
+- Native v347 verified the exact Pack 5 `ledger-service` fixture, the 196-waypoint workday in both directions, the public stance, reopening the serving snapshot and refusal on departure. The citizen ID stays the same. The ledger workday uses an independent registration generation and storage key to preserve the earlier route’s bytes. Use this native serving snapshot for the browser recipe and the next Adventure service step. [Corrected native ledger and workday](evidence/2026-12-05/v347-saffroncup-ledger-native.json)
+- Stock Chromium v347 restored the corrected ledger workday, preserved the earlier workday bytes and displayed Saffroncup Shade Tavern once on the stock map at its original entrance anchor. The native witness covers the actual departure and return to bed. [Corrected stock ledger and map](evidence/2026-12-05/v347-saffroncup-ledger-stock.json)
+- Stock v348 opened the actual Saffroncup ledger and discovered the original map marker on a first visit with no saved publican workday. This applies only at the authored public stance when the new citizen’s home is outside resident terrain. Existing workdays continue through the ordinary restore path. Use `--desert-city-fresh-ledger` to reproduce the first visit. [Stock first visit](evidence/2026-12-05/v348-saffroncup-fresh-ledger-stock.json)
+- Candidate v345 applies existing merchant inventory changes through the shared inventory port. A focused Chromium run with the real UNI writer settled a buy and sell, kept exact cold state and refused a repeated quote. The test uses the existing fixture terms. For the shared CIV world, the strict state validator in `private-roster-adoption.mjs` owns the inventory schema and reconstructs it from receipts. Extend that validation and replay together when adding authoritative funding and merchant terms. [Inventory port](../../src/age-of-integration/private-inventory-ports.mjs) · [Existing merchant writer](../../src/age-of-integration/private-merchant-transactions.mjs) · [Scoped receipt evidence](evidence/2026-12-05/v345-merchant-owner-browser.json)
+- Candidate v346 reconstructs the existing merchant’s inventory from its exact action receipts on cold open. Chromium reopened the same purchase and sale bytes with the original fixture terms, even while the counter was unstaffed. The counter still refused a new quote while unstaffed. Reuse the verified receipt effect when adding commerce to the canonical civilization aggregate. [Receipt and inventory replay](../../src/age-of-integration/private-inventory-ports.mjs) · [Chromium cold replay](evidence/2026-12-05/v346-merchant-replay-browser.json)
+- Stock v349 verifies the exact native Splitwood Slat receipt against the same canonical snapshot used for inventory recovery. It refused altered evidence and a wrong revision, funded once from the existing finite fixture treasury and cold-reopened the exact receipt without changing canonical holdings. Use this source reader when composing authoritative shared-world terms. [Stock funding and canonical inventory](evidence/2026-12-05/v349-same-snapshot-craft-funding-browser.json)
+- Candidate v350 uses the existing Adventure Journal for the original Cinnabar Exchange in the signed city. Stock movement discovered the arrival arcade and market court. The existing UNI writer recorded acceptance, discovery and completion, and the stock Save reopened the exact quest, map and city. The historical town acceptance and completion identities still match. Add `--desert-city-cinnabar-quest` to the signed city command. [Original native route](evidence/2026-12-05/v350-cinnabar-city-native.json) · [Stock quest and cold Save](evidence/2026-12-05/v350-cinnabar-city-quest-stock.json)
+- Candidate v351 registers the existing street guard on the signed city’s exact paving receipt. The native creature walked all 14 original cobbles both ways, and stock Chromium observed the grounded patrol with four awake actors within the existing cap of eight. Use `--desert-city-street-guard` with the scoped stock command. [Exact native patrol](evidence/2026-12-05/v351-negative88-guard-native.json) · [Stock guard and original road receipt](evidence/2026-12-05/v351-negative88-guard-stock.json)
+- Linux WebKit v351 upgraded the exact production installation, verified 778 public candidate assets, retained 371 previous cache entries and cold-reopened the edited historical Veilreach save with the origin disconnected. The physical iPhone and production acceptance checks remain open. [Installed WebKit upgrade](evidence/2026-12-05/v351-installed-webkit.json)
+- The native player completed a continuous 231-position trip between the actual Saffroncup ledger and Cinnabar’s market court in both directions. Three original street links connect the staffed ledger and the signed city’s Adventure quest. The route uses the existing open Cinnabar panel’s clear side and preserves the exact city save. Stock Chromium also walked through that entrance from the paved exterior under the normal forward control. [Connected native city journey](evidence/2026-12-05/v351-saffroncup-cinnabar-native-journey.json) · [Stock Cinnabar entrance](evidence/2026-12-05/v351-cinnabar-entrance-stock.json)
+- Stock v352 discovered the original Qasr Sun-Arcade Baths after entering its authored doorway. The game reads the exact signed placement, checks the original stone-supported landing and shows the original label at that map point. The same reader refuses a foreign claim. Use `--desert-city-bathhouse-landmark` with the signed city command. [Original Bathhouse discovery](evidence/2026-12-05/v352-qasr-bathhouse-stock.json)
+- The signed city's review now includes visual evidence for all 23 original versions. The original catalog verified all 23 exact placements and 22 bidirectional links in its read-only rehearsal and requires a production approval receipt. The technical candidate sheet pins the exact source versions and receipts for review. [Complete source intake](evidence/2026-12-05/v338-negative88-32-bed-city-intake-complete.json) · [Technical candidate sheet](evidence/2026-12-05/v338-negative88-32-bed-city-technical-candidates.json) · [Catalog rehearsal](evidence/2026-12-05/v338-negative88-32-bed-city-catalog-path.json)
+- The generated footprint has its own 20-contract review sheet with exact placements and source evidence. Use this sheet for the generated city and the earlier 21-contract sheet to reproduce the wider technically reviewed source cohort. [Generated footprint candidate sheet](evidence/2026-12-05/v337-original-catalog-city-technical-candidates.json) · [Generated footprint evidence](evidence/2026-12-05/v337-original-catalog-city-admission.json)
+- The complete bounded Builder export verified 3,030 original versions. The 2.90 GB geometry directory is generated locally. The compressed manifest and browser proof are on GitHub, so use the 21-source city cohort for the next settlement task and reuse the broad catalog qualification unless that source path changes. [Full Builder export](evidence/2026-12-05/v336-full-bounded-builder.json) · [Exact compressed manifest](evidence/2026-12-05/v336-full-bounded-builder-manifest.json.gz)
+- Production Home Screen remains `20261129-veilreach-corrective-v2` at main `9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f`. Keep the original production catalog admissions, ordinary world activation, Alpha gates, actual iPhone qualification, and approved release as distinct milestones. The official CIV phase ledger currently records 4% weighted completion, 1 of 18 phases and 0 of 16 acceptance gates. The unified roadmap supplies no overall cross-program percentage. [Roadmap and evidence](../civilization/CONTINUATION.md)
+- The Foundry is optional and runs outside the game. Stable v1.0.0 at `dabb244a580ad1bd19aa724534d73756734b8663` helped catch an omitted offline dependency, verify archived captures and run narrow static checks. Reuse relevant evidence and run a focused native or browser check for the actual change. [The Foundry](https://github.com/hdog960/The-Foundry/tree/dabb244a580ad1bd19aa724534d73756734b8663) · [Developer efficiency](../DEVELOPER_EFFICIENCY.md)
+
+Working directories and large generated geometry packages are disposable build outputs. Reproduce the slice relevant to the checkpoint. To continue an interrupted bounded export in place, rerun its original command with the same output directory and `--resume` after that export has stopped. It reuses files that match their original versions and rebuilds an interrupted file. A fresh workspace can regenerate that package from the pinned Builder source. [Architecture and evidence](ARCHITECTURE_AND_EVIDENCE.md)
+
+## Resume from the exact 32-bed city save
+
+The published compressed bundle skips the complete terrain search when the next task needs the same source city. Run from the canonical checkout with `BUILDER` pointing to the pinned Builder worktree.
+
+```sh
+trial=$(mktemp -d)
+evidence=docs/developer-checkpoints/evidence/2026-12-05
+gzip -dc "$evidence/v337-negative88-32-bed-city.stage.json.gz" > "$trial/city.stage.json"
+node tools/civilization/audit-city-housing.mjs "$BUILDER" \
+  "$trial/city.stage.json" "$evidence/v337-negative88-32-bed-city-native.json" --routes > "$trial/city.housing.json"
+```
+
+Use the same unpacked save for the focused population browser witness. Set `CHROMIUM_EXECUTABLE_PATH` to an installed Chromium executable when the browser is supplied by the system.
+
+```sh
+node tests/civ-closed-game-browser.mjs \
+  --surveyed-village="$trial/city.stage.json" \
+  --surveyed-evidence="$evidence/v337-negative88-32-bed-city-native.json" \
+  --placement-identities --desert-city-population
+```
+
+For the staffed counter, use `--desert-city-counter-landmark` in the same command to verify access and the original map marker. The harness validates both city fingerprints and reopens the published native serving snapshot through the current workday owner. Use `--desert-city-staffed-counter` for the separate stock departure check. The native workday proof already covers departure and the return to bed.
+
+Run the connected native city journey from the verified city stage. It walks both original interiors and all three street links with the existing player controller.
+
+```sh
+node tools/civilization/audit-city-journey.mjs "$trial/city.stage.json" \
+  "$evidence/v341-negative88-street-approaches.json.gz" "$evidence/v347-saffroncup-ledger-native.json"
+```
+
+## Continue shared commerce
+
+Start with [the CIV11 requirements](../civilization/CIV_ROADMAP.md#civ11--economy-commerce-and-services), [the exact stock city handoff](#resume-from-the-exact-32-bed-city-save) and [the native Saffroncup visit](evidence/2026-12-05/v347-saffroncup-ledger-native.json). Use the current lease, the original tavern version and the live service revision when reviewing access. Keep the receipt reservation, action and clear sequence through the existing Adventure and UNI owners. [Adventure reservation](../../src/age-of-discovery/pending-trade-plan.mjs) · [Reserved settlement](../../src/age-of-discovery/reserved-commerce.mjs) · [UNI transaction writer](../../src/age-of-integration/gameplay-transactions.mjs)
+
+The canonical civilization aggregate owns player inventory and checks its exact receipt history on cold reopen. Its current field allowlist and replay checks live in `private-roster-adoption.mjs`. Add authoritative funding and commerce terms together with their state and receipt validation. Keep the issued funds finite and verify each trade against the live counter before committing. Use `applyPrivateCommerceInventory` for the catalog item delta and replay the same receipt effects during recovery. The current Redwash accounts use fixture terms for narrow verification. [Canonical inventory and receipt replay](../../src/age-of-integration/private-roster-adoption.mjs) · [Inventory effect](../../src/age-of-integration/private-inventory-ports.mjs)
+
+The existing merchant owner now rebuilds its finite treasury, both purses, stock and inventory from strict receipts on cold open. The same replay ties inventory changes to an exact reservation in the same world and verifies a pending or cancelled trade. Use the focused Chromium merchant recovery rehearsal when changing those effects. [Merchant economy recovery](evidence/2026-12-05/v371-merchant-reservation-replay.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs
+```
+
+The existing civilization owner can now retain a merchant offer bound to the exact placement receipt and a current native counter. The shared offer can now quote through the original price policy while the exact native counter is current. The shared writer now settles the original reservation, buy or sell, and clear in one strict UNI transaction. The stock interface and production terms remain open. Use the archived seed 42 stage for the focused shared-owner rehearsal. [Shared offer and quote evidence](evidence/2026-12-05/v373-shared-merchant-quote.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/seed42.stage.json" --shared-settlement
+```
+
+For a small manual patch, start with one verified offer under the shared world scope. Run `node --test tests/civ-commerce-inventory.test.mjs` and add one focused cold replay with an existing inventory record, a repeated trade attempt and a withdrawn service. Preserve the starting world bytes and cite the exact base SHA.
+
+The existing craft funding check uses the original Adventure transfer policy and a separate fixture treasury. For its focused stock check, set `BUILDER` to the pinned Builder worktree, `UNI` to a detached worktree at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`, and `trial` to an empty temporary directory.
+
+```sh
+node --experimental-webstorage --localstorage-file="$trial/funding.webstorage" \
+  tools/civilization/audit-village-cohort.mjs "$BUILDER" --durable "$UNI" --deep-profile
+node --experimental-webstorage --localstorage-file="$trial/funding.webstorage" \
+  tests/civ-closed-game-browser.mjs --starter-handcraft --production-funding
+```
+
+The full native workday rehearsal uses the terrain owners along the original path. Stock gameplay projects creatures only in resident terrain. The focus commands cover both a verified serving snapshot and a fresh visit. A player who arrives during an existing workday can find the counter closed while the publican is outside the loaded terrain. For distant scheduling, keep the same citizen and native active budget, validate the authorized route, and keep unloaded terrain out of ordinary creature queries. [Live creature projection](../../src/mobs/live-game.mjs)
+
+## Home Screen qualification
+
+Use the v368 installed Linux WebKit witness for the previous production release and exact historical save. The acceptance ledger still requires ordinary-world settlement integration, approved original catalog sources, physical iPhone touch and performance, an offline installed launch with historical save recovery, and creator acceptance to release. Record the tested build, phone and iOS version with the device evidence. [Installed WebKit rehearsal](evidence/2026-12-05/v368-installed-webkit.json) · [Release gate definitions](../civilization/CIV_ROADMAP.md#8-mandatory-alpha-acceptance-gates)
+
+## Reproduce the 32-bed city trial from pristine terrain
+
+Run from the canonical checkout with `BUILDER` pointing to the pinned Builder worktree. The first command uses the published positions and validates each original source version before proceeding. The second command verifies the authored beds and resident standing positions from a cold reopen of the exact save.
+
+```sh
+trial=$(mktemp -d)
+joint=docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-all-compatible-homes.json
+node tools/civilization/audit-natural-city.mjs "$BUILDER" -88,-3,-1 \
+  --district-width=704 --expanded --housing-target=32 \
+  --resume-poses="$joint" --stage="$trial/city.stage.json" > "$trial/city.native.json"
+node tools/civilization/audit-city-housing.mjs "$BUILDER" \
+  "$trial/city.stage.json" "$trial/city.native.json" --routes > "$trial/city.housing.json"
+```
+
+Run the cold housing check after the city command produces the stage. If the stage command refuses the candidate, read its exact state and reason in `city.native.json` and update the checkpoint with that result.

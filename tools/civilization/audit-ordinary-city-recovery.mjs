@@ -1,0 +1,854 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, resolve, sep } from 'node:path';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { storageForVillageImage } from './village-plot-replay.mjs';
+
+const [stagePath, mode, workdayPath] = process.argv.slice(2);
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+  (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
+  'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
+const retirement = mode === '--publican-retirement';
+const population = mode === '--population';
+const stockHandcraft = mode === '--stock-handcraft';
+const stockCommerce = stockHandcraft || mode === '--stock-commerce';
+const publican = population || retirement || stockCommerce || mode === '--publican';
+const cinnabar = mode === '--cinnabar';
+const roles = mode === '--roles';
+const workerCourt = mode === '--worker-court';
+const patrolEdit = mode === '--patrol-edit';
+const editedCobbles = [-2005, 9, -287];
+const stockReviewedRegion = mode === '--stock-reviewed-region';
+const stockPairedTorn = mode === '--stock-paired-torn';
+const stockPaired = stockReviewedRegion || stockPairedTorn || mode === '--stock-paired';
+const stockRecovery = mode === '--stock-recovery' || stockPaired;
+const stock = stockRecovery || patrolEdit || workerCourt || roles || cinnabar || publican || mode === '--stock';
+const verifyAbsentReceipt = mode === '--stock' || mode === '--publican';
+const pairedTransaction = mode === '--paired-transaction' || stockPaired;
+const pavingTransaction = pairedTransaction || mode === '--paving-transaction';
+const cohortTransaction = pavingTransaction || mode === '--cohort-transaction';
+const combined = stock || cohortTransaction || mode === '--combined';
+const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
+const scope = villagePlacementStageScope(placement);
+const initial = openVillagePlacementStage(placement, scope).stage;
+const road = openVillagePlacementStage(paved, scope).stage;
+assert.ok(initial && road?.road);
+assert.deepEqual(initial.staged, road.before);
+const storage = storageForVillageImage(scope.seed, initial.before);
+const entries = Array.from({ length: storage.length }, (_, index) => {
+  const key = storage.key(index);
+  return [key, storage.getItem(key)];
+});
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = resolve(import.meta.dirname, '../..');
+assert.ok(!stockReviewedRegion || process.env.MYTHWROUGHT_BUILDER_CHECKOUT && process.env.MYTHWROUGHT_REVIEWED_FIXTURE_DIR,
+  'Set the pinned Builder checkout and the disposable reviewed catalog package for --stock-reviewed-region');
+const builderRoot = stockReviewedRegion && resolve(process.env.MYTHWROUGHT_BUILDER_CHECKOUT, 'src');
+const packageRoot = stockReviewedRegion && resolve(process.env.MYTHWROUGHT_REVIEWED_FIXTURE_DIR);
+let reviewPins;
+if (stockReviewedRegion) {
+  const [index, approval] = await Promise.all(['catalog.json', 'approvals.json'].map(name => readFile(resolve(packageRoot, name))));
+  const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+  const reviewed = JSON.parse(approval);
+  assert.deepEqual(reviewed.scope, scope);
+  assert.equal(reviewed.placementSha256, sha(placement));
+  assert.equal(reviewed.pavedStageSha256, sha(paved));
+  reviewPins = { expectedBuilderHead: reviewed.builderHead, expectedIndexSha256: sha(index), expectedIndexBytes: index.length,
+    expectedApprovalSha256: sha(approval), expectedApprovalBytes: approval.length, expectedScope: scope };
+}
+const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',
+  '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const server = createServer(async (request, response) => {
+  try {
+    const path = new URL(request.url, 'http://localhost').pathname;
+    if (path === '/rehearse') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Save rehearsal</title>');
+    if (stockReviewedRegion && path.startsWith('/builder/src/')) {
+      const file = resolve(builderRoot, decodeURIComponent(path.slice('/builder/src/'.length)));
+      if (!file.startsWith(builderRoot + sep) || extname(file) !== '.mjs') return response.writeHead(404).end();
+      return response.writeHead(200, { 'Content-Type': mime['.mjs'] }).end(await readFile(file));
+    }
+    if (stockReviewedRegion && /^\/geometry\/(?:[a-f0-9]{64}|catalog|approvals)\.json$/.test(path))
+      return response.writeHead(200, { 'Content-Type': mime['.json'] }).end(await readFile(resolve(packageRoot, path.slice(10))));
+    const file = resolve(root, '.' + (path === '/' && stock ? '/index.html' : path));
+    const contentType = mime[extname(file)];
+    if (!file.startsWith(root + sep) || !contentType) return response.writeHead(404).end();
+    const source = await readFile(file);
+    return response.writeHead(200, { 'Content-Type': contentType }).end(source);
+  } catch {
+    return response.writeHead(404).end();
+  }
+});
+await new Promise(ready => server.listen(0, '127.0.0.1', ready));
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+    args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
+  const url = 'http://127.0.0.1:' + server.address().port;
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+    const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
+      import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
+      import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
+      import('/src/age-of-integration/gameplay-transactions.mjs'), import('/src/manual-biomes/m2-runtime-bridge.mjs'),
+      import('/src/seeds.mjs'), import('/src/age-of-integration/private-roster-adoption.mjs'),
+      import('/src/age-of-integration/private-inventory-ports.mjs'), import('/src/terrain-save-runs.mjs'),
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+    ]);
+    const { seed, generator } = scope;
+    const require = (condition, message) => { if (!condition) throw Error(message); };
+    const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+    const unusedWorld = seeds.worldSlotKey(180);
+    const witnessKey = placementOwner.villagePlacementWitnessKey(seed);
+    const transactionScope = stock || cohortTransaction ? service.combinedVillagePlacementScope(scope) :
+      { worldId: 'world:' + seed, profileId: generator, generation: 'civ-ordinary-rehearsal' };
+    let current = true;
+    const baseKeys = new Set(saveRepair.villagePlacementSaveKeys(seed).base);
+    // Rehearse the codec on just this slot's original key names. This bridge
+    // is local to the disposable browser and is never registered with the game.
+    const compact = {
+      getItem(key) {
+        const raw = localStorage.getItem(key);
+        return baseKeys.has(key) ? terrain.expandTerrainStorage(raw) : raw;
+      },
+      setItem(key, raw) { localStorage.setItem(key, baseKeys.has(key) ? terrain.packTerrainStorage(raw) : raw); },
+      removeItem(key) { localStorage.removeItem(key); },
+    };
+    const worldStorage = combined ? mountain.mountainV8Storage(localStorage) : localStorage;
+    const database = combined ? mountain.mountainV8DatabaseFactory(indexedDB) : indexedDB;
+    const options = { storage: combined || phase === 'raw-quota' ? localStorage : compact, isolated: combined, scope,
+      verifyWriteAuthority: () => current && (!combined || localStorage.getItem(mountain.V8_ACTIVE_KEY) === '1') };
+    const stage = record => placementStage.openVillagePlacementStage(record, scope).stage;
+    const match = (record, saves) => {
+      const { staged } = stage(record);
+      return same(saveRepair.readVillagePlacementSave(saves, seed, { includePack3: Object.hasOwn(staged, 'pack3') }), staged);
+    };
+    async function recover(reference, request) {
+      if (request.evidence !== reference) return null;
+      const reader = await transaction.openGameplayTransactions({ indexedDB: database, scope: transactionScope, existingOnly: true,
+        readContext: () => ({ ...transactionScope, actorId: inventory.privateCivilizationActor, mode: 'survival', active: current, writable: current }),
+        canInitialize: () => false, initialState: '{}', validateState: raw => roster.validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === scope.site,
+        plan: () => null,
+      });
+      try { return await reader?.recover(request); } finally { reader?.close(); }
+    }
+    function reopen(record, request, readCommittedReceipt = reference => recover(reference, request)) {
+      return placementOwner.withReconciledVillageWorld({ ...options, seed, generator, repairWithReceipt: combined,
+        readCommittedReceipt }, (result, saves) => {
+        const opened = runtime.openM2World(saves, runtime.planM2WorldChoice(String(seed)));
+        require(saves.isCurrent() && match(record, saves), 'The ordinary save differs from the exact staged image');
+        require(opened.source === 'primary' && opened.base.generationProfile?.generator === generator,
+          'The original world owner must reopen the exact primary');
+        return result;
+      });
+    }
+    async function prepareRegion(catalog) {
+      const { prepareCombinedSettlementRegion } = await import('/src/civilization/combined-settlement-region.mjs');
+      const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+      const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
+      return prepareCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world, regionX, regionZ, catalog,
+        isGeographicallyEligible: () => true });
+    }
+    const interrupt = () => worldStorage.setItem(seeds.worldSlotKey(seed), stage(paved).before.base[0]);
+    const provePending = () => {
+      const { base } = saveRepair.readVillagePlacementSave(worldStorage, seed);
+      require(base[0] === stage(paved).before.base[0] && base[1] === stage(paved).staged.base[1] &&
+        worldStorage.getItem(witnessKey) !== null, 'Expected older primary, exact newer journal and pending witness');
+    };
+    async function commitRoad(placementReceipt) {
+      const result = await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved,
+        predecessors: [placementReceipt.request] });
+      require(result.ok && result.receipt.revision === 2 && worldStorage.getItem(witnessKey) !== null, JSON.stringify(result));
+      if (combined) interrupt();
+      return result.receipt;
+    }
+    function writeStage(record, writer, leavePriorPrimary = false) {
+      const { staged } = stage(record);
+      const keyGroups = saveRepair.villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') });
+      for (const [name, keys] of Object.entries(keyGroups)) for (const [index, key] of keys.entries()) {
+        const value = staged[name][index];
+        if (leavePriorPrimary && name === 'base' && index === 0 || writer.getItem(key) === value) continue;
+        if (value === null) writer.removeItem(key);
+        else writer.setItem(key, value);
+      }
+    }
+    function apply(record, host = options, writeNative = writer => writeStage(record, writer), settleStaged, checkBeforeWrite, pavingRecord) {
+      return placementOwner.withVillagePlacementOwner(host, async owner => {
+        if (checkBeforeWrite) {
+        const refusal = await checkBeforeWrite(owner);
+        if (refusal) return refusal;
+      }
+      require((await owner.prepare(record, { pavingRecord })).state === 'prior', 'The ordinary save differs from the recorded predecessor');
+        const written = await owner.apply(writeNative);
+        require(written.state === 'staged', 'The original placement writer did not reach the signed stage');
+        return settleStaged?.(owner);
+      });
+    }
+    const archivedCohort = { ok: true, place: ({ record, writeNative, settleStaged, checkBeforeWrite, pavingRecord, ...host }) =>
+      apply(record, host, writeNative, settleStaged, checkBeforeWrite, pavingRecord) };
+    async function writePaving(placementReceipt) {
+      const host = { ...options, indexedDB, record: paved };
+      const pending = worldStorage.getItem(witnessKey);
+      const badPredecessor = { request: { ...placementReceipt.request, evidence: placementReceipt.request.evidence + ' ' } };
+      const refused = await service.placeCombinedVillagePaving({ ...host, placementReceipt: badPredecessor });
+      require(!refused.ok && refused.state === 'missing-predecessor' && match(placement, worldStorage) &&
+        worldStorage.getItem(witnessKey) === pending, 'A foreign preceding receipt changed the native road slot');
+      let roadLock;
+      const checks = [];
+      const indexed = { open(...args) {
+        checks.push(navigator.locks.query().then(({ held }) =>
+          held.some(lock => lock.name === roadLock && lock.mode === 'exclusive')));
+        return indexedDB.open(...args);
+      } };
+      const locks = { request(name, policy, run) {
+        require(roadLock === undefined, 'The paving transaction acquired the slot lock again');
+        roadLock = name;
+        return navigator.locks.request(name, policy, run);
+      } };
+      const road = await service.placeCombinedVillagePaving({ ...host, indexedDB: indexed, locks, placementReceipt: placementReceipt });
+      require(road.ok && road.state === 'finalized' && road.receipt.revision === 2 && match(paved, worldStorage) &&
+        worldStorage.getItem(witnessKey) === null && checks.length === 3 && (await Promise.all(checks)).every(Boolean),
+        'Paving and its receipt did not finalize under one exclusive save lock: ' + JSON.stringify(road));
+      return { placement: placementReceipt, road: road.receipt, revokedAuthorityRefused: true };
+    }
+    if (['paired-paving', 'paired-tamper', 'paired-blocked'].includes(phase)) {
+      require(match(placement, worldStorage) && worldStorage.getItem(witnessKey)?.startsWith('mythwrought-civ-witness-pair-v1:'),
+        'Cold origin lost the saved placement or pending paving stage');
+      try {
+        const lease = await placementOwner.openCombinedVillagePlayLease({ storage: localStorage, seed });
+        lease.close();
+        throw Error('An ordinary reader started between paired writes');
+      } catch (error) {
+        require(error.message.includes('recovery is pending'), String(error));
+      }
+      if (phase === 'paired-paving') return writePaving(predecessor.placement);
+      if (phase === 'paired-blocked') return predecessor;
+      if (stockPairedTorn) {
+        const interrupted = await placementOwner.withVillagePlacementOwner(options, owner =>
+          owner.apply(writer => writeStage(paved, writer, true)));
+        require(interrupted.state === 'journal-recoverable', 'Expected an interruption before the paving primary write');
+        provePending();
+      }
+      const pending = worldStorage.getItem(witnessKey);
+      const prefix = 'mythwrought-civ-witness-pair-v1:';
+      const altered = JSON.parse(pending.slice(prefix.length));
+      const zipped = new Blob([placement + '\n']).stream().pipeThrough(new CompressionStream('gzip'));
+      const bytes = new Uint8Array(await new Response(zipped).arrayBuffer());
+      const encoded = [];
+      for (let offset = 0; offset < bytes.length; offset += 8192) {
+        encoded.push(String.fromCharCode(...bytes.subarray(offset, offset + 8192)));
+      }
+      altered.placement = 'mythwrought-civ-witness-gzip-v1:' + btoa(encoded.join(''));
+      const tampered = prefix + JSON.stringify(altered);
+      worldStorage.setItem(witnessKey, tampered);
+      return { ...predecessor, pending, tampered };
+    }
+    if (phase === 'paired-restore') {
+      if (stockPairedTorn) provePending();
+      else require(match(placement, worldStorage), 'Stock changed the placement without its exact preceding receipt');
+      require(worldStorage.getItem(witnessKey) === predecessor.tampered, 'Stock retired the invalid continuation');
+      worldStorage.setItem(witnessKey, predecessor.pending);
+      return { placement: predecessor.placement };
+    }
+    if (phase === 'read-stock-paving') {
+      require(match(paved, worldStorage) && worldStorage.getItem(witnessKey) === null,
+        'Stock startup failed to finish the exact paired paving');
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(paved));
+      const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+      const reference = placementStage.villagePlacementReceiptReference(scope, digest, 'road');
+      const road = await service.readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
+      require(road?.ok && road.replayed && road.receipt.revision === 2, 'Stock startup missed the exact paving receipt');
+      return { ...predecessor, road: road.receipt, revokedAuthorityRefused: true };
+    }
+    if (phase === 'stock-commit') {
+      provePending();
+      const repaired = await placementOwner.withVillagePlacementOwner(options, owner => owner.repair());
+      require(repaired.ok && repaired.repaired, JSON.stringify(repaired));
+      const roadReceipt = await commitRoad(predecessor.placement);
+      if (stockCommerce) {
+        const { adoptSharedMerchantOffer } = await import('/src/age-of-integration/private-roster-adoption.mjs');
+        const original = stage(placement).plots.find(plot => plot.canonicalId === 'r1:tavern:desert:medium:001');
+        const terms = { merchantId: original.canonicalId, placementVersion: original.sourceVersion,
+          itemId: 'artifice:material:dry-twig', currencyRef: 'fixture:currency', currencyLabel: 'coins',
+          catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:price:1', stockPolicyRevision: 'fixture:stock:1',
+          stockCapacity: 10, stock: 8, items: 0, playerFunds: 1000, merchantFunds: 1000,
+          baseUnits: 100, regionBps: 10000, rarityBps: 10000, conditionBps: 10000,
+          ...(stockHandcraft ? { productionFunding: { treasury: 50, units: 50, revision: 'fixture:production:1',
+            recipeId: 'artifice:recipe:splitwood-slat', fundRef: 'fixture:treasury' } } : {}) };
+        const offer = await adoptSharedMerchantOffer({ indexedDB: database, scope: transactionScope, seed, terms,
+          placementReference: predecessor.placement.request.evidence, isCurrent: options.verifyWriteAuthority,
+          readCounter: () => ({ canonicalId: terms.merchantId, sourceVersion: terms.placementVersion, sourceRevision: 1 }) });
+        require(offer.ok && offer.receipt.revision === 3, 'Scoped stock merchant fixture offer is unavailable');
+      }
+      return { ...predecessor, road: roadReceipt };
+    }
+    if (phase === 'stage' || phase === 'raw-quota') {
+      for (const [key, value] of entries) worldStorage.setItem(key, value);
+      if (combined) mountain.setMountainV8Active(localStorage, true);
+      localStorage.setItem(unusedWorld, 'untouched ordinary world');
+      current = false;
+      const refused = await placementOwner.withVillagePlacementOwner(options, owner => owner.prepare(placement));
+      require(refused.state === 'write-authority' && worldStorage.getItem(witnessKey) === null &&
+        entries.every(([key, value]) => worldStorage.getItem(key) === value), 'A revoked ordinary writer created a witness');
+      current = true;
+      if (phase === 'raw-quota') {
+        try { await apply(placement); }
+        catch (error) {
+          require(error.name === 'QuotaExceededError', String(error));
+          require(worldStorage.getItem(witnessKey) !== null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
+            'The raw quota interruption lost recovery evidence or an unrelated world');
+          return { rawTerrainExceededQuota: true, rawQuotaKeptWitness: true };
+        }
+        throw Error('The raw schema-1 city unexpectedly fit within Chromium localStorage');
+      }
+      if (stockReviewedRegion) {
+        const [source, builder, doors, regional] = await Promise.all([
+          import('/src/civilization/bounded-building-source.mjs'),
+          import('/builder/src/building-pool/unified/catalog.mjs'),
+          import('/builder/src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
+          import('/src/civilization/combined-settlement-region.mjs'),
+        ]);
+        const reviewed = await source.openReviewedBoundedSettlementCatalog(location.origin + '/geometry',
+          { ...reviewPins, createBuildingCatalog: builder.createBuildingCatalog });
+        const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+        const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
+        const plots = stage(placement).plots;
+        const poses = new Map(plots.map(plan => [plan.canonicalId, plan]));
+        let index = 0;
+        const prepared = await regional.prepareReviewedCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world,
+          regionX, regionZ, reviewed, isGeographicallyEligible: entry => poses.has(entry.canonicalId),
+          candidatesPerPlot: plots.length, buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
+            ? doors.buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
+          plotOptions(entry) {
+            if (entry.canonicalId !== plots[index]?.canonicalId) return { centers: [] };
+            const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);
+            const [width, , depth] = entry.placement.dimensions;
+            const trade = entry.canonicalId.startsWith('r2:');
+            return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
+              z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
+              supportApproach: !trade, tradeApproach: trade };
+          },
+          verifyPlot(entry, { plan }) {
+            const expected = poses.get(entry.canonicalId);
+            if (expected.turns !== plan.turns || !same(expected.origin, plan.origin)) return false;
+            index++;
+            return true;
+          },
+        });
+        require(prepared.ok && prepared.state === 'ready' && prepared.record === placement && prepared.roadRecord === paved &&
+          index === plots.length && prepared.survey.links.length === plots.length - 1,
+          'Browser preparation did not reproduce the reviewed native stages: ' + prepared.state);
+        const committed = await prepared.place();
+        require(committed.ok && committed.state === 'paving-pending' && committed.receipt.revision === 1 &&
+          match(placement, worldStorage), 'The regional native placement did not commit its original receipt');
+        return { placement: committed.receipt, revokedAuthorityRefused: true };
+      }
+      let first;
+      if (cohortTransaction) {
+        let slotLock;
+        const databaseChecks = [];
+        const checkingDatabase = { open(...args) {
+          databaseChecks.push(navigator.locks.query().then(({ held }) =>
+            held.some(lock => lock.name === slotLock && lock.mode === 'exclusive')));
+          return indexedDB.open(...args);
+        } };
+        const locks = { request(name, policy, run) {
+          require(slotLock === undefined, 'The transaction acquired the save lock again');
+          slotLock = name;
+          return navigator.locks.request(name, policy, run);
+        } };
+        const original = saveRepair.readVillagePlacementSave(worldStorage, seed);
+        let catalogQueries = 0;
+        const unsigned = await prepareRegion({ query() { catalogQueries++; return []; },
+          get() { throw Error('The unsigned catalog has no eligible source'); },
+          planPlacement() { throw Error('Unsigned geometry reached placement'); } });
+        require(!unsigned.ok && unsigned.state === 'insufficient-eligible-buildings' && catalogQueries === 1 &&
+          same(saveRepair.readVillagePlacementSave(worldStorage, seed), original) && worldStorage.getItem(witnessKey) === null,
+          'The ordinary regional survey changed the save without eligible catalog sources');
+        const opened = await service.inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: () => current });
+        require(opened.ok && opened.state === 'empty', 'The clean combined slot was not eligible for planning');
+        if (pairedTransaction) {
+          const invalid = await placementOwner.withVillagePlacementOwner(options, owner =>
+            owner.prepare(placement, { pavingRecord: placement }));
+          require(invalid.state === 'unmatched-paving-stage' && worldStorage.getItem(witnessKey) === null,
+            'A different continuation reached the durable witness');
+        }
+        first = await service.placeCombinedVillageCohort({ ...options, locks, indexedDB: checkingDatabase, record: placement,
+          cohort: archivedCohort, ...(pairedTransaction ? { pavingRecord: paved } : {}),
+          async writeNative(writer) {
+            const busy = await placementOwner.withVillagePlacementOwner(options, () => { throw Error('Competing writer entered'); });
+            require(busy.state === 'busy', 'A second writer acquired the native slot');
+            writeStage(placement, writer);
+          } });
+        const witness = worldStorage.getItem(witnessKey);
+        require(first.ok && first.state === (pairedTransaction ? 'paving-pending' : 'finalized') &&
+          first.receipt.revision === 1 && match(placement, worldStorage) &&
+          (pairedTransaction ? witness?.startsWith('mythwrought-civ-witness-pair-v1:') : witness === null), JSON.stringify(first));
+        require(databaseChecks.length === 3 && (await Promise.all(databaseChecks)).every(Boolean),
+          'The canonical receipt commit or readback escaped the native save lock');
+        const repeat = pairedTransaction ? await service.readCombinedVillagePlacementReceipt({ indexedDB,
+          reference: first.receipt.request.evidence, isCurrent: () => true }) :
+          await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope,
+            record: placement, includePlacementIdentities: true });
+        require(repeat.ok && repeat.replayed && same(repeat.receipt, first.receipt),
+          'The single-lock placement did not preserve exact receipt replay');
+      } else {
+        await apply(placement);
+        first = await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope, record: placement,
+          includePlacementIdentities: true });
+        require(first.ok && first.receipt.revision === 1, JSON.stringify(first));
+        require((await reopen(placement, first.receipt.request)).state === 'finalized', 'Placement did not finalize in the ordinary slot');
+      }
+      if (pairedTransaction) return { placement: first.receipt };
+      if (pavingTransaction) return writePaving(first.receipt);
+      await apply(paved);
+      const prepared = { placement: first.receipt, revokedAuthorityRefused: true };
+      if (stock) {
+        interrupt();
+        return prepared;
+      }
+      return { ...prepared, road: await commitRoad(first.receipt) };
+    }
+    const coldEdit = patrolEdit ? saveRepair.readVillagePlacementSave(worldStorage, seed) : null;
+    if (coldEdit) {
+      const original = stage(paved).staged;
+      const expected = JSON.parse(original.pack2[0]);
+      const cells = expected.cells.filter(record => !editedCobbles.every((value, axis) => record[axis] === value));
+      require(cells.length === expected.cells.length - 1, 'The original paving did not contain the required test cell');
+      require(same(JSON.parse(coldEdit.pack2[0]), { ...expected, cells }), 'The stock Pack 2 edit changed additional paving');
+      require(Object.entries(original).every(([name, bytes]) => name === 'pack2' || same(bytes, coldEdit[name])),
+        'The stock paving edit changed another native save');
+    } else if (stock || pavingTransaction) {
+      require(match(paved, worldStorage), 'Cold startup failed to retain the exact ordinary city');
+    } else {
+      require(worldStorage.getItem(witnessKey) !== null, 'The cold page must find the interrupted paving witness');
+      if (combined) {
+        provePending();
+        const pending = worldStorage.getItem(witnessKey);
+        const snapshot = () => saveRepair.readVillagePlacementSave(worldStorage, seed);
+        const torn = snapshot();
+        for (const untrusted of [null, { ok: true, replayed: true, receipt: predecessor.placement }]) {
+          const blocked = await reopen(paved, predecessor.road.request, () => untrusted);
+          require(!blocked.ok && blocked.state === 'receipt-unverified' && same(snapshot(), torn) &&
+            worldStorage.getItem(witnessKey) === pending, 'An absent or foreign receipt promoted physical bytes');
+        }
+      }
+      const reopened = await reopen(paved, predecessor.road.request);
+      require(reopened.ok && reopened.state === 'finalized' && reopened.revision === 2, JSON.stringify(reopened));
+    }
+    const retry = pavingTransaction ? await service.placeCombinedVillagePaving({ ...options, indexedDB, record: paved,
+      placementReceipt: predecessor.placement }) :
+      await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved });
+    require(retry.ok && retry.replayed && same(retry.receipt, predecessor.road), 'A repeated road request changed its durable receipt');
+    if (coldEdit) require(same(saveRepair.readVillagePlacementSave(worldStorage, seed), coldEdit),
+      'Replaying the original road receipt changed the edited city');
+    require(worldStorage.getItem(witnessKey) === null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
+      'Ordinary recovery affected the unrelated world or left a witness');
+    const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
+    require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
+    if (stockCommerce) {
+      const { readPrivateCreatureRoster } = await import('/src/age-of-integration/private-roster-adoption.mjs');
+      const merchant = await readPrivateCreatureRoster({ indexedDB: database, scope: transactionScope, seed, isCurrent: () => true });
+      const expected = stockHandcraft ? { revision: 10, wallet: 760, funds: 1240, stock: 6, inventoryRevision: 3,
+        items: { 'artifice:material:splitwood-slat': 1 } } :
+        { revision: 9, wallet: 960, funds: 1040, stock: 8, inventoryRevision: 2, items: {} };
+      require(merchant.ok && merchant.merchantOfferAggregateRevision === expected.revision &&
+        merchant.merchantAccount.wallet === expected.wallet && merchant.merchantAccount.funds === expected.funds &&
+        merchant.merchantAccount.stock === expected.stock && merchant.inventory.revision === expected.inventoryRevision &&
+        same(merchant.inventory.stock, expected.items) && merchant.merchantPending === null,
+        'Stock native commerce failed to recover exact purse, stock and inventory state');
+    }
+    if (cohortTransaction && !stockReviewedRegion) {
+      const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+      const { BLOCK } = await import('/src/voxel.mjs');
+      const at = [0, 40, 0];
+      require(world.get(...at) === BLOCK.AIR && world.set(...at, BLOCK.STONE) && runtime.saveM2World(worldStorage, world).ok,
+        'The ordinary gameplay edit could not be saved');
+      const edited = saveRepair.readVillagePlacementSave(worldStorage, seed);
+      const placed = await prepareRegion({ query() { throw Error('A finalized city reopened its catalog'); } });
+      require(placed.ok && placed.state === 'placed' && same(placed.receipt, predecessor.placement),
+        'An existing city should be skipped before planning');
+      const alreadyPlaced = await service.placeCombinedVillageCohort({ ...options, indexedDB, record: placement,
+        cohort: archivedCohort, writeNative() { throw Error('A finalized city was regenerated'); } });
+      require(alreadyPlaced.ok && alreadyPlaced.state === 'placed' && same(alreadyPlaced.receipt, placed.receipt) &&
+        worldStorage.getItem(witnessKey) === null && same(saveRepair.readVillagePlacementSave(worldStorage, seed), edited),
+        'A repeated generation request changed the player edit or its receipt');
+    }
+    return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : { exactColdOrdinarySave: true }),
+      roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
+      ...(cohortTransaction && !stockReviewedRegion ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
+      ...(stock ? { ...(!stockPaired ? { stockStartupRecoveredCommittedJournal: true } : {}), ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
+        combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
+      nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
+      storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  let quota = {};
+  if (!combined) {
+    const rawContext = await browser.newContext();
+    const rawPage = await rawContext.newPage();
+    await rawPage.goto(url + '/rehearse');
+    quota = await rehearsal(rawPage, 'raw-quota');
+    await rawContext.close();
+  }
+  const context = await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' });
+  const first = await context.newPage();
+  await first.goto(url + '/rehearse');
+  let prepared = await rehearsal(first, 'stage');
+  if (pairedTransaction && !stockPaired) {
+    await first.close();
+    const followup = await context.newPage();
+    await followup.goto(url + '/rehearse');
+    prepared = await rehearsal(followup, 'paired-paving', prepared);
+  }
+  let institution, workday, adventure, cityRoles, workerArrival, patrolChange;
+  if (stock) {
+    const appUrl = url + '/?production-ui=1';
+    if (verifyAbsentReceipt) {
+      const game = await context.newPage();
+      await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
+      await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
+        undefined, { timeout: 90000 });
+      assert.equal(await game.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+      await game.close();
+    }
+    if (stockReviewedRegion) {
+      prepared = await rehearsal(first, 'paired-blocked', prepared);
+      await first.close();
+    } else if (stockPaired) {
+      prepared = await rehearsal(first, 'paired-tamper', prepared);
+      const blockedStock = await context.newPage();
+      await blockedStock.goto(appUrl, { waitUntil: 'domcontentloaded' });
+      await blockedStock.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
+        undefined, { timeout: 90000 });
+      await blockedStock.close();
+      prepared = await rehearsal(first, 'paired-restore', prepared);
+      await first.close();
+    } else {
+      prepared = await rehearsal(first, 'stock-commit', prepared);
+    }
+    const nativeWorker = workerCourt ? JSON.parse(await readFile(workdayPath, 'utf8')) : null;
+    if (nativeWorker) {
+      assert.deepEqual(nativeWorker.scope, scope);
+      assert.equal(nativeWorker.placementSha256, createHash('sha256').update(placement).digest('hex'));
+      assert.equal(nativeWorker.pavedStageSha256, createHash('sha256').update(paved).digest('hex'));
+      await first.evaluate(async ({ scope, citizenId, workplace, placementSha256, beforeCourt }) => {
+        const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { saveFingerprint } = await import('/src/persistence.mjs');
+        const storage = mountainV8Storage(localStorage);
+        const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + scope.seed;
+        if (storage.getItem(key) !== null) throw Error('Unexpected prior market workday');
+        const payload = JSON.stringify({ version: 1, id: citizenId, placement: placementSha256, movement: beforeCourt });
+        storage.setItem(key, JSON.stringify({ payload, checksum: saveFingerprint(payload) }));
+      }, nativeWorker);
+    }
+    const continued = await context.newPage();
+    await continued.goto(appUrl, { waitUntil: 'domcontentloaded' });
+    await continued.waitForFunction(({ seed, generator }) => {
+      const profile = window.__mythwroughtTest?.fourBiomeProfile();
+      return profile?.seed === seed && profile.generator === generator;
+    }, scope, { timeout: 120000 });
+    if (stockPaired) prepared = await rehearsal(continued, 'read-stock-paving', prepared);
+    if (patrolEdit) {
+      await continued.bringToFront();
+      await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2005, 10, -286));
+      const patrol = await continued.waitForFunction(() => {
+        const guard = window.__mythwroughtTest.stockDesertCityRoles().guard;
+        return guard?.actor?.grounded && guard.actor.position[0] > -2004.5 ? guard : null;
+      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue());
+      assert.equal(patrol.placementRevision, 2);
+      await continued.evaluate(([x, y, z]) => {
+        const game = window.__mythwroughtTest;
+        if (game.block(x, y, z) !== 71) throw Error('Original cobbles missing');
+        game.aimAtStagedPoint(x + .5, y + .86, z + .5);
+      }, editedCobbles);
+      await continued.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+        editedCobbles.join(','), { timeout: 15000 });
+      await continued.locator('#dig').click();
+      await continued.waitForFunction(cell => window.__mythwroughtTest.block(...cell) !== 71 &&
+        window.__mythwroughtTest.stockDesertCityRoles().guard === null, editedCobbles, { timeout: 25000 });
+      await continued.locator('#menu').click();
+      await continued.locator('#advancedMenu summary').click();
+      await continued.locator('#save').click();
+      assert.equal(await continued.locator('#status').textContent(), 'World edits verified and saved');
+      await continued.reload({ waitUntil: 'domcontentloaded' });
+      await continued.waitForFunction(() => window.__mythwroughtTest?.stockDesertCityResidents().length === 32,
+        undefined, { timeout: 90000 });
+      const cold = await continued.evaluate(cell => ({ changed: window.__mythwroughtTest.block(...cell) !== 71,
+        guard: window.__mythwroughtTest.stockDesertCityRoles().guard }), editedCobbles);
+      assert.deepEqual(cold, { changed: true, guard: null });
+      patrolChange = { removed: editedCobbles, stockMine: true, stockSave: true, retiredGuard: true, coldGuardStayedClosed: true };
+    } else if (workerCourt) {
+      await continued.bringToFront();
+      const court = nativeWorker.authoredCourse.at(-1);
+      await continued.evaluate(point => window.__mythwroughtTest.teleportCave(...point), court.map(Math.floor));
+      workerArrival = await continued.waitForFunction(([x, y, z]) => {
+        const { marketWorker, awake } = window.__mythwroughtTest.stockDesertCityRoles();
+        const actor = marketWorker?.actor;
+        return marketWorker?.restored && marketWorker.intent === 'staff-market-court' && actor?.grounded &&
+          Math.hypot(actor.position[0] - x, actor.position[2] - z) < .2 && Math.abs(actor.position[1] - y) < .025 ?
+          { marketWorker, awake } : null;
+      }, court, { timeout: 45000 }).then(handle => handle.jsonValue()).catch(async error => {
+        const result = await continued.evaluate(() => ({ roles: window.__mythwroughtTest.stockDesertCityRoles(),
+          pose: window.__mythwroughtTest.m5ObservedPose(), elapsed: window.__mythwroughtTest.mobStatus()?.elapsed }));
+        throw Error('Market worker did not reach the authored court: ' + JSON.stringify(result), { cause: error });
+      });
+      assert.equal(workerArrival.marketWorker.id, nativeWorker.citizenId);
+      assert.equal(workerArrival.marketWorker.registrationRevision, 1);
+      assert.equal(workerArrival.marketWorker.placementRevision, 1);
+      assert.ok(workerArrival.awake >= 1 && workerArrival.awake <= 8);
+    } else if (roles) {
+      await continued.bringToFront();
+      const { readCinnabarMarket, readCinnabarWorkday } = await import('../../src/civilization/cinnabar-citizen.mjs');
+      const market = readCinnabarMarket(readCinnabarWorkday(prepared.placement));
+      await continued.evaluate(point => window.__mythwroughtTest.teleportCave(...point), market.point);
+      const home = readCinnabarWorkday(prepared.placement).course[0];
+      const worker = await continued.waitForFunction(([x, , z]) => {
+        const { marketWorker, awake } = window.__mythwroughtTest.stockDesertCityRoles();
+        return marketWorker?.actor?.grounded && ['walk-to-market-court', 'staff-market-court'].includes(marketWorker.intent) &&
+          Math.hypot(marketWorker.actor.position[0] - x, marketWorker.actor.position[2] - z) > .8 ? { marketWorker, awake } : null;
+      }, home, { timeout: 45000 }).then(handle => handle.jsonValue()).catch(async error => {
+        const result = await continued.evaluate(() => ({ roles: window.__mythwroughtTest.stockDesertCityRoles(),
+          writer: document.querySelector('#scene').dataset.mobWriter, pose: window.__mythwroughtTest.m5ObservedPose() }));
+        throw Error('Market worker did not begin its original route: ' + JSON.stringify(result), { cause: error });
+      });
+      assert.equal(worker.marketWorker.registrationRevision, 1);
+      assert.equal(worker.marketWorker.placementRevision, 1);
+      assert.ok(worker.awake >= 1 && worker.awake <= 8);
+      await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2005, 10, -286));
+      const patrol = await continued.waitForFunction(() => {
+        const { guard, awake } = window.__mythwroughtTest.stockDesertCityRoles();
+        return guard?.actor?.grounded && guard.actor.position[0] > -2005.5 && guard.intent.startsWith('patrol-') ? { guard, awake } : null;
+      }, undefined, { timeout: 60000 }).then(handle => handle.jsonValue()).catch(async error => {
+        const result = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityRoles());
+        throw Error('Guard did not advance along the original road: ' + JSON.stringify(result), { cause: error });
+      });
+      assert.equal(patrol.guard.registrationRevision, 1);
+      assert.equal(patrol.guard.placementRevision, 2);
+      assert.ok(patrol.awake >= 1 && patrol.awake <= 8);
+      const residents = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityResidents().length);
+      assert.equal(residents, 32);
+      cityRoles = { worker, patrol, residents, awakeLimit: 8 };
+    } else if (cinnabar) {
+      const { readCinnabarMarket, readCinnabarWorkday } = await import('../../src/civilization/cinnabar-citizen.mjs');
+      const { readCinnabarQuestStart } = await import('../../src/age-of-integration/private-cinnabar-quest.mjs');
+      const authored = readCinnabarWorkday(prepared.placement);
+      const { landmark: arrival, id: questId, name } = readCinnabarQuestStart(authored);
+      const market = readCinnabarMarket(authored);
+      const journal = continued.getByRole('region', { name: 'Adventure journal' });
+      const openJournal = () => continued.getByRole('button', { name: 'Adventure Journal', exact: true }).click();
+      const readQuest = () => first.evaluate(async ({ seed, generator, arrivalId }) => {
+        const { mountainV8DatabaseFactory } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/src/age-of-integration/gameplay-transactions.mjs');
+        const key = JSON.stringify(['world:' + seed, generator, 'civ-adventure:' + arrivalId]);
+        return new Promise((resolve, reject) => {
+          const open = mountainV8DatabaseFactory(indexedDB).open(GAMEPLAY_DB);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+            const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+            transaction.oncomplete = () => { db.close(); resolve(request.result); };
+            transaction.onabort = () => { db.close(); reject(transaction.error); };
+          };
+        });
+      }, { ...scope, arrivalId: arrival.id });
+      const track = async id => {
+        await journal.getByRole('button', { name: 'Track quest', exact: true }).click();
+        assert.equal(await continued.locator('#navLandmarkList').inputValue(), id);
+        await continued.locator('#closeExploration').click();
+      };
+      const step = async ({ point: [x, y, z] }, start, waitForArrival) => {
+        await continued.evaluate(({ start, aim }) => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(...start);
+          game.aimAtStagedPoint(...aim);
+        }, { start: start.map(Math.floor), aim: [x + .5, y + 1.55, z + .5] });
+        await continued.keyboard.down('w');
+        try { await waitForArrival(); } finally { await continued.keyboard.up('w'); }
+      };
+      await continued.bringToFront();
+      const begin = continued.getByRole('button', { name, exact: true });
+      assert.equal(await begin.isVisible(), false);
+      await step(arrival, authored.course[1], () => begin.waitFor({ timeout: 45000 }));
+      await begin.click();
+      await openJournal();
+      await track(arrival.id);
+      await step(market, authored.course.at(-2), () => continued.waitForFunction(() =>
+        document.querySelector('#status').textContent === 'Cinnabar market recorded in the Adventure Journal',
+      undefined, { timeout: 45000 }));
+      await openJournal();
+      await track(market.id);
+      await openJournal();
+      await continued.getByRole('button', { name: 'Complete ' + name, exact: true }).click();
+      await journal.getByRole('button', { name: 'Completed', exact: true }).click();
+      await journal.getByRole('heading', { name, exact: true }).waitFor();
+      const raw = await readQuest();
+      const recorded = JSON.parse(raw);
+      assert.equal(recorded.revision, 3);
+      assert.deepEqual(recorded.receipts.map(receipt => receipt.claim), [questId, market.id, questId + ':complete']);
+      assert.deepEqual(JSON.parse(recorded.receipts[0].request.evidence).point, arrival.point);
+      assert.deepEqual(JSON.parse(recorded.receipts[1].outcome).point, market.point);
+      await continued.reload({ waitUntil: 'domcontentloaded' });
+      await openJournal();
+      await journal.getByRole('button', { name: 'Completed', exact: true }).click();
+      await journal.getByRole('heading', { name, exact: true }).waitFor();
+      assert.equal(await readQuest(), raw);
+      adventure = { receipts: recorded.receipts, trackedArrival: arrival.id, trackedMarket: market.id, exactColdJournal: true };
+    } else if (publican) {
+      const stance = [-2018, 11, -262];
+      await continued.bringToFront();
+      await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+      const serving = await continued.waitForFunction(() => {
+        const current = window.__mythwroughtTest.stockDesertCityPublican();
+        return current?.access && current.citizen?.actor?.grounded ? current : null;
+      }, undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+      assert.equal(serving.citizen.registrationRevision, 1);
+      assert.equal(serving.citizen.placementRevision, 1);
+      assert.equal(serving.citizen.intent, 'serve-in-taproom');
+      assert.deepEqual(serving.access.point, stance);
+      assert.equal(serving.access.sourceVersion, '7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9');
+      const secondWriterRefused = await first.evaluate(async seed => {
+        const { openLeasedLiveMobSession } = await import('/src/mobs/leased-live-game.mjs');
+        return await openLeasedLiveMobSession({ locks: navigator.locks, storage: localStorage,
+          isolated: true, seed, worldKind: 'normal' }) === null;
+      }, scope.seed);
+      assert.equal(secondWriterRefused, true);
+      if (stockCommerce) {
+        await continued.getByRole('button', { name: 'Trade', exact: true }).click();
+        const panel = continued.getByRole('region', { name: 'Commerce' });
+        await panel.getByRole('heading', { name: 'Buy Dry Twig' }).waitFor();
+        await panel.getByRole('button', { name: 'Review offer', exact: true }).first().click();
+        await panel.getByText('120 coins — confirm to trade.').waitFor();
+        await panel.getByRole('button', { name: 'Confirm trade', exact: true }).click();
+        await panel.getByText('Trade confirmed.').waitFor();
+        const offer = stockHandcraft ? 'Buy Dry Twig' : 'Sell Dry Twig';
+        await panel.locator('article').filter({ hasText: offer }).getByRole('button', { name: 'Review offer', exact: true }).click();
+        await panel.getByText((stockHandcraft ? '120' : '80') + ' coins — confirm to trade.').waitFor();
+        await panel.getByRole('button', { name: 'Confirm trade', exact: true }).click();
+        await panel.getByText('Trade confirmed.').waitFor();
+        await panel.getByRole('button', { name: 'Close', exact: true }).click();
+        await panel.waitFor({ state: 'hidden' });
+        if (stockHandcraft) {
+          await continued.locator('#menu').click();
+          await continued.locator('#advancedMenu summary').click();
+          const inventory = continued.locator('#civInventory');
+          await inventory.getByText('2 × Dry Twig', { exact: true }).waitFor();
+          await inventory.getByRole('button', { name: 'Craft Splitwood Slat', exact: true }).click();
+          await inventory.getByText('Crafted Splitwood Slat.', { exact: true }).waitFor();
+          await inventory.getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+        }
+        workday = { ...serving, secondWriterRefused, fixtureTerms: true,
+          ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true } : { stockCommerceBoughtAndSold: true }) };
+      } else if (population) {
+        const city = await continued.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          return { residents: game.stockDesertCityResidents().map(({ id, registrationRevision, placementRevision }) =>
+            ({ id, registrationRevision, placementRevision })), awake: game.mobStatus().counts.awake };
+        });
+        assert.equal(city.residents.length, 32);
+        assert.equal(new Set(city.residents.map(resident => resident.id)).size, 32);
+        assert.ok(city.residents.every(resident => resident.registrationRevision === 1 && resident.placementRevision === 1));
+        assert.ok(city.awake >= 1 && city.awake <= 8);
+        const remoteId = 'citizen:desert-city:-88:-3:-1:large-001-west-bedroom';
+        await continued.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(-2192, 13, -655);
+          game.aimAtStagedPoint(-2196.5, 14, -654.5);
+        });
+        const distant = await continued.waitForFunction(({ remoteId, publicanId }) => {
+          const game = window.__mythwroughtTest;
+          const residents = game.stockDesertCityResidents();
+          const neighbor = residents.find(resident => resident.id === remoteId);
+          const publican = residents.find(resident => resident.id === publicanId);
+          if (!neighbor?.actor?.grounded || !['active', 'idle'].includes(neighbor.actor.state) || publican?.actor?.state !== 'dormant') return null;
+          return { neighbor, publicanState: publican.actor.state, awake: game.mobStatus().counts.awake };
+        }, { remoteId, publicanId: serving.citizen.id }, { timeout: 60000 }).then(handle => handle.jsonValue());
+        assert.ok(distant.awake >= 1 && distant.awake <= 8);
+        workday = { ...serving, secondWriterRefused, cityPopulation: city, distant, awakeLimit: 8 };
+      } else if (retirement) {
+        const readWorkday = () => first.evaluate(async ({ id, seed }) => {
+          const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+          const { saffroncupLedgerWorkdaySuffix } = await import('/src/civilization/desert-city-resident.mjs');
+          const { saveFingerprint } = await import('/src/persistence.mjs');
+          const key = 'mythwrought-civ-' + id + saffroncupLedgerWorkdaySuffix + '-workday-v1:' + seed;
+          const raw = mountainV8Storage(localStorage).getItem(key);
+          if (raw === null) return null;
+          const { payload, checksum } = JSON.parse(raw);
+          if (checksum !== saveFingerprint(payload)) throw Error('Invalid stock workday checksum');
+          return { raw, payload: JSON.parse(payload) };
+        }, { id: serving.citizen.id, seed: scope.seed });
+        assert.equal(await readWorkday(), null);
+        await continued.goto(url + '/rehearse', { waitUntil: 'domcontentloaded' });
+        const saved = await readWorkday();
+        assert.equal(saved?.payload.id, serving.citizen.id);
+        assert.deepEqual(saved.payload.movement.position, serving.citizen.actor.position);
+        await continued.goto(appUrl, { waitUntil: 'domcontentloaded' });
+        await continued.waitForFunction(() => typeof window.__mythwroughtTest?.stockDesertCityPublican === 'function');
+        await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+        const restored = await continued.waitForFunction(() => {
+          const current = window.__mythwroughtTest.stockDesertCityPublican();
+          return current?.access && current.citizen?.restored ? current : null;
+        }, undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+        assert.deepEqual(restored.citizen.actor.position, serving.citizen.actor.position);
+        assert.equal((await readWorkday()).raw, saved.raw);
+        workday = { ...serving, secondWriterRefused, savedOnPageDeparture: true, exactColdWorkdayRestored: true,
+          workdaySha256: createHash('sha256').update(saved.raw).digest('hex') };
+      } else {
+        await continued.locator('#menu').click();
+        await continued.locator('#advancedMenu summary').click();
+        await continued.locator('#save').click();
+        assert.match(await continued.locator('#saveHealth').textContent(), /^Verified biome-generation profile/);
+        workday = { ...serving, secondWriterRefused, stockSave: true };
+      }
+    } else if (!stockRecovery) {
+      const id = 'qasr-sun-arcade-baths';
+      const marker = { id, label: 'Qasr Sun-Arcade Baths', kind: 'institution', x: -1945.5, y: 11, z: -288.5 };
+      await continued.evaluate(async seed => {
+        const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
+        const storage = mountainV8Storage(localStorage);
+        window.findStockInstitution = id => [NAVIGATION_LANDMARK_STORAGE_PREFIX, 'mythwrought-navigation00-observations-v1-']
+          .flatMap(prefix => JSON.parse(storage.getItem(prefix + seed) ?? '{"marks":[]}').marks).find(mark => mark.id === id);
+      }, scope.seed);
+      assert.equal(await continued.evaluate(id => window.findStockInstitution(id), id), undefined);
+      await continued.bringToFront();
+      await continued.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(-1946, 10, -296);
+        game.aimAtStagedPoint(-1945.5, 12.55, -288.5);
+      });
+      await continued.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await continued.keyboard.down('w');
+      try {
+        await continued.waitForFunction(() => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.floor(pose.x) === -1946 && Math.floor(pose.z) === -289 && Math.abs(pose.feet - 11) < .025;
+        }, undefined, { timeout: 45000 });
+      } finally { await continued.keyboard.up('w'); }
+      const found = await continued.waitForFunction(id => window.findStockInstitution(id), id, { timeout: 15000 });
+      assert.deepEqual(await found.jsonValue(), marker);
+      await continued.locator('#miniMapButton').click();
+      const option = continued.locator('#navLandmarkList').locator('option[value="' + id + '"]');
+      assert.equal(await option.textContent(), marker.label);
+      institution = { enteredThroughOriginalDoor: true, marker };
+    }
+    await continued.close();
+  }
+  await first.close();
+  const second = await context.newPage();
+  await second.goto(url + '/rehearse');
+  const recovered = await rehearsal(second, 'reopen', prepared);
+  const sha = value => createHash('sha256').update(value).digest('hex');
+  console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
+    authoredBuildings: initial.plots.length, ...(cohortTransaction ? { singleExclusiveCohortTransaction: true } : {}),
+    ...(pavingTransaction && !stockPaired ? { singleExclusivePavingTransaction: true, foreignPredecessorRefused: true } : {}),
+    ...(stockPaired ? { stockResumedPairedPaving: true, ...(stockReviewedRegion ? {} : { tamperedPlacementReceiptRefused: true }) } : {}),
+    ...(stockReviewedRegion ? { disposableApprovalFixture: true, browserPreparedExactRegion: true, browserAppliedNativeCohort: true } : {}),
+    ...(stockPairedTorn ? { pairedPavingJournalRepairedBeforeItsReceipt: true } : {}),
+    ...(pairedTransaction ? { pairedPavingColdResumed: true, ordinaryReaderRefusedBetweenStages: true } : {}),
+    receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
+    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}), ...(workerArrival ? { workerArrival } : {}), ...(patrolChange ? { patrolChange } : {}) }, null, 2));
+} finally {
+  await browser?.close();
+  server.close();
+}

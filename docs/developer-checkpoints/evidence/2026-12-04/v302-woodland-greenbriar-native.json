@@ -1,0 +1,140 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "site": "civ:surface-v1:-743:3:-1",
+  "originalPlacement": "17f91221c0aab395ce3018c691d64ebcfd018340c7b3fb6cc27073796ad5c193",
+  "priorExtension": "5da498678daa5f407040c08792ad78d25a788fe86bdf268a5c897923d8aea811",
+  "plot": {
+    "canonicalId": "r1:house:enchanted-forest:small:014",
+    "sourceVersion": "7e9f257bb12228eca3ce1280d77f04c319543f0a8889d1bc3fc9ad94d09c7113",
+    "origin": [
+      2622,
+      10,
+      -276
+    ],
+    "turns": 0
+  },
+  "links": [
+    {
+      "from": [
+        2742,
+        7,
+        -261
+      ],
+      "to": [
+        2783,
+        12,
+        -289
+      ],
+      "positions": 70
+    },
+    {
+      "from": [
+        2742,
+        7,
+        -261
+      ],
+      "to": [
+        2635,
+        11,
+        -281
+      ],
+      "positions": 128
+    },
+    {
+      "from": [
+        2635,
+        11,
+        -281
+      ],
+      "to": [
+        2519,
+        9,
+        -246
+      ],
+      "positions": 152
+    }
+  ],
+  "replay": {
+    "schema": 1,
+    "baseEdits": 20532,
+    "pack2Cells": 51,
+    "manual14Cells": 96,
+    "pack5Instances": 7,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "f4e7419223770030d9edd12606d2a980152599ca2b8acc6204f8fbf6b1b697b7",
+    "buildings": [
+      {
+        "id": "r1:house:enchanted-forest:small:014",
+        "walkableCellsChecked": 350,
+        "doorPairsChecked": 6,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            2635.6,
+            11,
+            -280.5
+          ],
+          "to": [
+            2635.6,
+            11.000627454969619,
+            -273.98541726183873
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 1033,
+              "reached": 70,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 1122,
+              "reached": 70,
+              "reason": null
+            }
+          },
+          {
+            "forward": {
+              "ok": true,
+              "frames": 2060,
+              "reached": 128,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 2129,
+              "reached": 128,
+              "reason": null
+            }
+          },
+          {
+            "forward": {
+              "ok": true,
+              "frames": 2392,
+              "reached": 152,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 2354,
+              "reached": 152,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1650056,
+      "sha256": "c78ff0cd97062f1ce27abad0e82cfde0f936318a77221c3b91286af1b6944d40",
+      "format": 4,
+      "exactJournalRepair": true
+    }
+  }
+}

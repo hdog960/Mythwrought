@@ -5,6 +5,10 @@ import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { MobEngine, FIXED_STEP } from '../../src/mobs/engine.mjs';
 import { BehaviorController } from '../../src/mobs/behavior.mjs';
 import { MobCombat, DemoTarget, ObjectAccess } from '../../src/mobs/combat.mjs';
+import { openCanonicalLiveMobSession } from '../../src/mobs/live-game.mjs';
+import { gameplayTransition } from '../../src/age-of-integration/gameplay-transactions.mjs';
+import { createHealthReservationHost } from '../../src/age-of-integration/health-reservation.mjs';
+import { createPlayerHealthLifecyclePlan, createPlayerTreatment } from '../../src/age-of-integration/player-health-lifecycle.mjs';
 import { arena } from './fixture.mjs';
 
 const clear = () => ({ biome: 'cave', light: .4, hazard: false });
@@ -51,6 +55,93 @@ test('adding a solid wall during a windup prevents the hit and changes no save b
   for (let i = 0; i < 45; i++) combat.advance(FIXED_STEP, target);
   assert.equal(target.health, 100);
   assert.equal(JSON.stringify(world.base.save()), original);
+});
+
+test('live combat projects health only after an original durable damage acknowledgement', async () => {
+  const scope = { worldId: 'world:179', profileId: 'fixture:mob-health', generation: 'g1' };
+  const actorId = 'player', effects = [];
+  let raw, sourceId, witnessed, resumeDamage, lease = true;
+  const health = createPlayerHealthLifecyclePlan({ scope, resolveEvent: request => witnessed && ({
+    ...scope, actorId, sourceId: request.source, attemptId: request.attemptId, healthRevision: request.sourceRevision,
+    authorized: request.evidence === JSON.stringify(witnessed), active: lease, creative: false,
+    claim: 'fixture:' + request.attemptId, activeMs: 1000, kind: 'damage', amount: witnessed.amount,
+  }) });
+  const host = { scope, readContext: () => ({ ...scope, actorId, mode: 'survival', writable: lease, active: lease }),
+    canInitialize: () => lease, validateState: state => Boolean(JSON.parse(state).health),
+    initialState: JSON.stringify({ health: { health: 100, healthMax: 100, healthRevision: 'initial',
+      lastActiveMs: 0, cooldownUntilMs: 0 } }),
+    ...createHealthReservationHost({ plan: health, authorizeReserve: () => lease, authorizeClear: () => lease }),
+  };
+  const run = (kind, request) => {
+    const transition = gameplayTransition(raw, { kind, request }, host);
+    if (Object.hasOwn(transition, 'next')) raw = transition.next;
+    return transition.result;
+  };
+  assert.ok(run('initialize').ok);
+  const transactions = { snapshot: async () => run('snapshot'), async commit(request) {
+    if (request.source === 'health:event') await new Promise(resolve => { resumeDamage = resolve; });
+    return run('commit', request);
+  } };
+  const authority = { transactions, host, reservationMode: true, verifyMount: () => lease, lease: () => lease,
+    makeRequest(event, kind, snapshot, currentHealth) {
+      if (kind !== 'damage' || event.source !== sourceId || event.target !== actorId || event.amount !== 7) return null;
+      witnessed = event;
+      return { actorId, source: 'health:event', sourceRevision: currentHealth.healthRevision,
+        attemptId: 'hit:' + snapshot.revision, expectedRevision: snapshot.revision + 1, evidence: JSON.stringify(event) };
+    },
+    makeBookkeeping: ({ source, pending, revision, evidence }) => ({ actorId, source,
+      sourceRevision: pending.request.sourceRevision, attemptId: source + ':' + revision, expectedRevision: revision, evidence }),
+  };
+  const storage = new Map(), mobWorld = arena();
+  const session = await openCanonicalLiveMobSession({ world: mobWorld, seed: 179,
+    storage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+    resident: () => true, biomeAt: () => 'cave', skyAt: () => .4, caveAt: () => true,
+    playerAt: () => [-1.3, -34, .5], onPlayerDamage: event => effects.push(event),
+  }, authority);
+  try {
+    sourceId = session.engine.spawn('goblin', [-2.5, -34, .5]);
+    assert.ok(sourceId);
+    for (let tick = 0; tick < 120 && !resumeDamage; tick++) {
+      session.advance(FIXED_STEP);
+      await new Promise(resolve => setImmediate(resolve));
+    }
+    assert.equal(typeof resumeDamage, 'function');
+    assert.equal(run('read').revision, 1);
+    assert.equal(session.status().health, 100);
+    assert.deepEqual(effects, []);
+    resumeDamage();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(effects, [{ health: 93, amount: 7, down: false }]);
+    assert.equal(session.status().health, 93);
+    assert.equal(run('read').revision, 3);
+    const state = JSON.parse(run('read').state);
+    assert.equal(state.healthPending, null);
+    assert.equal(state.health.healthRevision, 'health:2');
+    assert.equal(storage.size, 0);
+  } finally {
+    lease = false;
+    session.dispose();
+  }
+});
+
+test('treatment rechecks the visit and keeps the remaining damage cooldown', () => {
+  const scope = { worldId: 'world:-743', profileId: 'fixture:mob-health', generation: 'g1' };
+  const actorId = 'civ-builder', source = 'civ:avalanche-hospital-aid';
+  const health = { health: 93, healthMax: 100, healthRevision: 'health:8', lastActiveMs: 750, cooldownUntilMs: 1450 };
+  const state = { settlement: 'hospital', health, healthPending: null };
+  const ward = { point: [2811, 13, 3445], sourceRevision: '4' };
+  let observation = ward;
+  const { plan } = createPlayerTreatment({ scope, actorId, source, observe: () => observation,
+    isPresent: current => current.settlement === 'hospital' });
+  const request = { actorId, source, sourceRevision: health.healthRevision,
+    attemptId: '10', expectedRevision: 9, evidence: JSON.stringify(ward) };
+  const result = plan(request, JSON.stringify(state));
+  assert.deepEqual(JSON.parse(result.state).health, { ...health, health: 100, healthRevision: 'health:10' });
+  assert.equal(plan(request, JSON.stringify({ ...state, healthPending: {} })), null);
+  assert.equal(plan(request, JSON.stringify({ ...state, settlement: 'other' })), null);
+  assert.equal(plan(request, result.state), null);
+  observation = { ...ward, sourceRevision: '5' };
+  assert.equal(plan(request, JSON.stringify(state)), null);
 });
 
 test('approved nearby doors are requested through a capability gate without mining', () => {

@@ -1,0 +1,1066 @@
+{
+  "source": "8540637a96455919916bc54a32531982a2790ffb",
+  "seed": 19,
+  "results": [
+    {
+      "name": "shadow",
+      "site": "aw:underground25:entry-trial:2082165618:1269:-63:545:3",
+      "mouth": [
+        1047.5,
+        13.001,
+        544.5
+      ],
+      "route": [
+        [
+          1251,
+          -64,
+          544
+        ],
+        [
+          1251,
+          -64,
+          545
+        ],
+        [
+          1252,
+          -64,
+          545
+        ],
+        [
+          1253,
+          -64,
+          545
+        ],
+        [
+          1254,
+          -64,
+          545
+        ],
+        [
+          1255,
+          -63,
+          545
+        ],
+        [
+          1256,
+          -63,
+          545
+        ],
+        [
+          1257,
+          -63,
+          545
+        ],
+        [
+          1258,
+          -63,
+          545
+        ],
+        [
+          1259,
+          -63,
+          545
+        ],
+        [
+          1260,
+          -63,
+          545
+        ],
+        [
+          1261,
+          -63,
+          545
+        ],
+        [
+          1262,
+          -63,
+          545
+        ],
+        [
+          1263,
+          -63,
+          545
+        ],
+        [
+          1264,
+          -63,
+          545
+        ],
+        [
+          1265,
+          -63,
+          545
+        ],
+        [
+          1266,
+          -63,
+          545
+        ],
+        [
+          1267,
+          -63,
+          545
+        ],
+        [
+          1268,
+          -63,
+          545
+        ],
+        [
+          1269,
+          -63,
+          545
+        ]
+      ],
+      "atGate": {
+        "x": 1296.4563878593322,
+        "feet": -63.00000969399343,
+        "z": 545.4999999999998
+      },
+      "nativeCells": [
+        13050,
+        13050
+      ],
+      "gateDelta": [
+        [
+          1298,
+          -63,
+          545
+        ],
+        [
+          1298,
+          -62,
+          545
+        ],
+        [
+          1298,
+          -61,
+          545
+        ]
+      ],
+      "deviceSteps": [
+        {
+          "index": 0,
+          "target": {
+            "kind": "regional-device",
+            "region": "shadow",
+            "ordinal": 0,
+            "position": {
+              "x": 1308,
+              "y": -63,
+              "z": 545
+            },
+            "cell": [
+              1308,
+              -62,
+              544
+            ]
+          },
+          "state": {
+            "kind": "shadow-timing",
+            "room": "aw:dungeon-room:3:trial",
+            "revision": 1,
+            "expectedRevision": 0,
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "progress": 1,
+            "lastTick": 0,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 1,
+          "target": {
+            "kind": "regional-device",
+            "region": "shadow",
+            "ordinal": 1,
+            "position": {
+              "x": 1314,
+              "y": -63,
+              "z": 545
+            },
+            "cell": [
+              1314,
+              -62,
+              544
+            ]
+          },
+          "state": {
+            "kind": "shadow-timing",
+            "room": "aw:dungeon-room:3:trial",
+            "revision": 2,
+            "expectedRevision": 1,
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "progress": 0,
+            "lastTick": 5,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 0,
+          "target": {
+            "kind": "regional-device",
+            "region": "shadow",
+            "ordinal": 0,
+            "position": {
+              "x": 1308,
+              "y": -63,
+              "z": 545
+            },
+            "cell": [
+              1308,
+              -62,
+              544
+            ]
+          },
+          "state": {
+            "kind": "shadow-timing",
+            "room": "aw:dungeon-room:3:trial",
+            "revision": 3,
+            "expectedRevision": 2,
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "progress": 1,
+            "lastTick": 6,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 1,
+          "target": {
+            "kind": "regional-device",
+            "region": "shadow",
+            "ordinal": 1,
+            "position": {
+              "x": 1314,
+              "y": -63,
+              "z": 545
+            },
+            "cell": [
+              1314,
+              -62,
+              544
+            ]
+          },
+          "state": {
+            "kind": "shadow-timing",
+            "room": "aw:dungeon-room:3:trial",
+            "revision": 4,
+            "expectedRevision": 3,
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "progress": 2,
+            "lastTick": 8,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 2,
+          "target": {
+            "kind": "regional-device",
+            "region": "shadow",
+            "ordinal": 2,
+            "position": {
+              "x": 1320,
+              "y": -63,
+              "z": 545
+            },
+            "cell": [
+              1320,
+              -62,
+              544
+            ]
+          },
+          "state": {
+            "kind": "shadow-timing",
+            "room": "aw:dungeon-room:3:trial",
+            "revision": 5,
+            "expectedRevision": 4,
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "progress": 3,
+            "lastTick": 10,
+            "complete": true,
+            "result": "request-owner-puzzle-verification"
+          }
+        }
+      ],
+      "final": {
+        "x": 1320.4537472554866,
+        "feet": -63.00000969399343,
+        "z": 545.4999999999998
+      }
+    },
+    {
+      "name": "facet",
+      "site": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3",
+      "mouth": [
+        -1512.5,
+        24.001,
+        -2015.5
+      ],
+      "route": [
+        [
+          -1309,
+          -57,
+          -2016
+        ],
+        [
+          -1309,
+          -57,
+          -2017
+        ],
+        [
+          -1309,
+          -57,
+          -2018
+        ],
+        [
+          -1309,
+          -60,
+          -2019
+        ],
+        [
+          -1309,
+          -59,
+          -2020
+        ],
+        [
+          -1309,
+          -58,
+          -2021
+        ],
+        [
+          -1309,
+          -58,
+          -2022
+        ],
+        [
+          -1309,
+          -57,
+          -2023
+        ],
+        [
+          -1309,
+          -56,
+          -2024
+        ],
+        [
+          -1309,
+          -56,
+          -2025
+        ],
+        [
+          -1309,
+          -55,
+          -2026
+        ],
+        [
+          -1309,
+          -54,
+          -2027
+        ],
+        [
+          -1309,
+          -54,
+          -2028
+        ],
+        [
+          -1309,
+          -53,
+          -2029
+        ],
+        [
+          -1309,
+          -52,
+          -2030
+        ],
+        [
+          -1309,
+          -52,
+          -2031
+        ],
+        [
+          -1309,
+          -51,
+          -2032
+        ],
+        [
+          -1309,
+          -50,
+          -2033
+        ],
+        [
+          -1309,
+          -50,
+          -2034
+        ],
+        [
+          -1309,
+          -49,
+          -2035
+        ],
+        [
+          -1309,
+          -49,
+          -2036
+        ],
+        [
+          -1309,
+          -49,
+          -2037
+        ],
+        [
+          -1309,
+          -49,
+          -2038
+        ],
+        [
+          -1309,
+          -49,
+          -2039
+        ],
+        [
+          -1309,
+          -49,
+          -2040
+        ],
+        [
+          -1309,
+          -49,
+          -2041
+        ],
+        [
+          -1309,
+          -49,
+          -2042
+        ],
+        [
+          -1309,
+          -49,
+          -2043
+        ],
+        [
+          -1309,
+          -49,
+          -2044
+        ],
+        [
+          -1309,
+          -48,
+          -2045
+        ],
+        [
+          -1309,
+          -48,
+          -2046
+        ],
+        [
+          -1309,
+          -48,
+          -2047
+        ]
+      ],
+      "atGate": {
+        "x": -1285.558553268073,
+        "feet": -48.000009625752696,
+        "z": -2046.499846814301
+      },
+      "nativeCells": [
+        15444,
+        15444
+      ],
+      "gateDelta": [
+        [
+          -1284,
+          -48,
+          -2047
+        ],
+        [
+          -1284,
+          -47,
+          -2047
+        ],
+        [
+          -1284,
+          -46,
+          -2047
+        ]
+      ],
+      "deviceSteps": [
+        {
+          "index": 0,
+          "target": {
+            "kind": "regional-device",
+            "region": "facet",
+            "ordinal": 0,
+            "position": {
+              "x": -1275,
+              "y": -48,
+              "z": -2047
+            },
+            "cell": [
+              -1275,
+              -47,
+              -2048
+            ]
+          },
+          "state": {
+            "kind": "prism-alignment",
+            "room": "aw:dungeon-room:4:trial",
+            "revision": 1,
+            "expectedRevision": 0,
+            "values": [
+              1,
+              0,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 0,
+          "target": {
+            "kind": "regional-device",
+            "region": "facet",
+            "ordinal": 0,
+            "position": {
+              "x": -1275,
+              "y": -48,
+              "z": -2047
+            },
+            "cell": [
+              -1275,
+              -47,
+              -2048
+            ]
+          },
+          "state": {
+            "kind": "prism-alignment",
+            "room": "aw:dungeon-room:4:trial",
+            "revision": 2,
+            "expectedRevision": 1,
+            "values": [
+              2,
+              0,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 1,
+          "target": {
+            "kind": "regional-device",
+            "region": "facet",
+            "ordinal": 1,
+            "position": {
+              "x": -1269,
+              "y": -48,
+              "z": -2047
+            },
+            "cell": [
+              -1269,
+              -47,
+              -2048
+            ]
+          },
+          "state": {
+            "kind": "prism-alignment",
+            "room": "aw:dungeon-room:4:trial",
+            "revision": 3,
+            "expectedRevision": 2,
+            "values": [
+              2,
+              1,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 2,
+          "target": {
+            "kind": "regional-device",
+            "region": "facet",
+            "ordinal": 2,
+            "position": {
+              "x": -1264,
+              "y": -48,
+              "z": -2047
+            },
+            "cell": [
+              -1264,
+              -47,
+              -2048
+            ]
+          },
+          "state": {
+            "kind": "prism-alignment",
+            "room": "aw:dungeon-room:4:trial",
+            "revision": 4,
+            "expectedRevision": 3,
+            "values": [
+              2,
+              1,
+              1
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 2,
+          "target": {
+            "kind": "regional-device",
+            "region": "facet",
+            "ordinal": 2,
+            "position": {
+              "x": -1264,
+              "y": -48,
+              "z": -2047
+            },
+            "cell": [
+              -1264,
+              -47,
+              -2048
+            ]
+          },
+          "state": {
+            "kind": "prism-alignment",
+            "room": "aw:dungeon-room:4:trial",
+            "revision": 5,
+            "expectedRevision": 4,
+            "values": [
+              2,
+              1,
+              2
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": true,
+            "result": "request-owner-puzzle-verification"
+          }
+        }
+      ],
+      "final": {
+        "x": -1263.5467963989468,
+        "feet": -48.000009625752696,
+        "z": -2046.4999999998656
+      }
+    },
+    {
+      "name": "counterweight",
+      "site": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3",
+      "mouth": [
+        -744.5,
+        34.001,
+        -2527.5
+      ],
+      "route": [
+        [
+          -541,
+          -65,
+          -2528
+        ],
+        [
+          -540,
+          -65,
+          -2528
+        ],
+        [
+          -539,
+          -65,
+          -2528
+        ],
+        [
+          -538,
+          -65,
+          -2528
+        ],
+        [
+          -537,
+          -65,
+          -2528
+        ],
+        [
+          -536,
+          -65,
+          -2528
+        ],
+        [
+          -535,
+          -65,
+          -2528
+        ],
+        [
+          -534,
+          -65,
+          -2528
+        ],
+        [
+          -533,
+          -65,
+          -2528
+        ],
+        [
+          -532,
+          -65,
+          -2528
+        ],
+        [
+          -531,
+          -65,
+          -2528
+        ],
+        [
+          -530,
+          -65,
+          -2528
+        ],
+        [
+          -529,
+          -65,
+          -2528
+        ],
+        [
+          -528,
+          -65,
+          -2528
+        ],
+        [
+          -527,
+          -65,
+          -2528
+        ],
+        [
+          -526,
+          -65,
+          -2528
+        ],
+        [
+          -525,
+          -65,
+          -2528
+        ],
+        [
+          -524,
+          -65,
+          -2528
+        ],
+        [
+          -523,
+          -65,
+          -2528
+        ],
+        [
+          -522,
+          -65,
+          -2528
+        ],
+        [
+          -521,
+          -65,
+          -2528
+        ],
+        [
+          -520,
+          -65,
+          -2528
+        ]
+      ],
+      "atGate": {
+        "x": -500.5599676511407,
+        "feet": -65.0000094528198,
+        "z": -2527.5
+      },
+      "nativeCells": [
+        12006,
+        12006
+      ],
+      "gateDelta": [
+        [
+          -499,
+          -65,
+          -2528
+        ],
+        [
+          -499,
+          -64,
+          -2528
+        ],
+        [
+          -499,
+          -63,
+          -2528
+        ]
+      ],
+      "deviceSteps": [
+        {
+          "index": 0,
+          "target": {
+            "kind": "regional-device",
+            "region": "counterweight",
+            "ordinal": 0,
+            "position": {
+              "x": -490,
+              "y": -65,
+              "z": -2528
+            },
+            "cell": [
+              -490,
+              -64,
+              -2529
+            ],
+            "weight": [
+              -491,
+              -64,
+              -2529
+            ]
+          },
+          "state": {
+            "kind": "sun-counterweights",
+            "room": "aw:dungeon-room:5:trial",
+            "revision": 1,
+            "expectedRevision": 0,
+            "values": [
+              1,
+              0,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 0,
+          "target": {
+            "kind": "regional-device",
+            "region": "counterweight",
+            "ordinal": 0,
+            "position": {
+              "x": -490,
+              "y": -65,
+              "z": -2528
+            },
+            "cell": [
+              -490,
+              -64,
+              -2529
+            ],
+            "weight": [
+              -489,
+              -64,
+              -2529
+            ]
+          },
+          "state": {
+            "kind": "sun-counterweights",
+            "room": "aw:dungeon-room:5:trial",
+            "revision": 2,
+            "expectedRevision": 1,
+            "values": [
+              2,
+              0,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 1,
+          "target": {
+            "kind": "regional-device",
+            "region": "counterweight",
+            "ordinal": 1,
+            "position": {
+              "x": -485,
+              "y": -65,
+              "z": -2528
+            },
+            "cell": [
+              -485,
+              -64,
+              -2529
+            ],
+            "weight": [
+              -486,
+              -64,
+              -2529
+            ]
+          },
+          "state": {
+            "kind": "sun-counterweights",
+            "room": "aw:dungeon-room:5:trial",
+            "revision": 3,
+            "expectedRevision": 2,
+            "values": [
+              2,
+              1,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 1,
+          "target": {
+            "kind": "regional-device",
+            "region": "counterweight",
+            "ordinal": 1,
+            "position": {
+              "x": -485,
+              "y": -65,
+              "z": -2528
+            },
+            "cell": [
+              -485,
+              -64,
+              -2529
+            ],
+            "weight": [
+              -484,
+              -64,
+              -2529
+            ]
+          },
+          "state": {
+            "kind": "sun-counterweights",
+            "room": "aw:dungeon-room:5:trial",
+            "revision": 4,
+            "expectedRevision": 3,
+            "values": [
+              2,
+              2,
+              0
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 2,
+          "target": {
+            "kind": "regional-device",
+            "region": "counterweight",
+            "ordinal": 2,
+            "position": {
+              "x": -480,
+              "y": -65,
+              "z": -2528
+            },
+            "cell": [
+              -480,
+              -64,
+              -2529
+            ],
+            "weight": [
+              -481,
+              -64,
+              -2529
+            ]
+          },
+          "state": {
+            "kind": "sun-counterweights",
+            "room": "aw:dungeon-room:5:trial",
+            "revision": 5,
+            "expectedRevision": 4,
+            "values": [
+              2,
+              2,
+              1
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": false,
+            "result": "candidate-puzzle-progress"
+          }
+        },
+        {
+          "index": 2,
+          "target": {
+            "kind": "regional-device",
+            "region": "counterweight",
+            "ordinal": 2,
+            "position": {
+              "x": -480,
+              "y": -65,
+              "z": -2528
+            },
+            "cell": [
+              -480,
+              -64,
+              -2529
+            ],
+            "weight": [
+              -479,
+              -64,
+              -2529
+            ]
+          },
+          "state": {
+            "kind": "sun-counterweights",
+            "room": "aw:dungeon-room:5:trial",
+            "revision": 6,
+            "expectedRevision": 5,
+            "values": [
+              2,
+              2,
+              2
+            ],
+            "progress": 0,
+            "lastTick": null,
+            "complete": true,
+            "result": "request-owner-puzzle-verification"
+          }
+        }
+      ],
+      "final": {
+        "x": -479.5416088189374,
+        "feet": -65.0000094528198,
+        "z": -2527.5
+      }
+    }
+  ]
+}

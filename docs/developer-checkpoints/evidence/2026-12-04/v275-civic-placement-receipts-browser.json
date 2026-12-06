@@ -1,0 +1,239 @@
+{
+  "release": "20261204-civic-placement-receipts-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "digest": "eedb08cd95a1a2c2bdf6f6c0336edd7875972491f8ae599e4ed0a229be2d27ed",
+  "stageBytes": 1481127,
+  "extension": "town-residence-followup",
+  "doors": [
+    [
+      3502,
+      10,
+      379
+    ]
+  ],
+  "access": {
+    "frames": 95,
+    "stepUps": 1,
+    "from": [
+      3502.6,
+      9,
+      373.5
+    ],
+    "to": [
+      3502.6,
+      10.00063671875,
+      380.0145833333341
+    ]
+  },
+  "receipts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "mountHeldForExtensionReceipt": true,
+  "coldNativeAccess": true,
+  "earlierReceiptsPreserved": true,
+  "generator": "mythwrought-world-ascension-v43",
+  "classification": "town",
+  "compactWitness": true,
+  "roadCount": 59,
+  "previousResidence": {
+    "digest": "7386ab1cd98ae63590baf4e0cc72d84ee65eef09cab8e8dcd59372976f329cc5",
+    "stageBytes": 1177837,
+    "extension": "town-residence",
+    "doors": [
+      [
+        3473,
+        7,
+        502
+      ]
+    ],
+    "access": {
+      "frames": 95,
+      "stepUps": 1,
+      "from": [
+        3473.6,
+        6,
+        496.5
+      ],
+      "to": [
+        3473.6,
+        7.00063671875,
+        503.0145833333341
+      ]
+    }
+  },
+  "bothResidenceEntrancesReopened": true,
+  "jeweler": {
+    "digest": "150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506",
+    "stageBytes": 1833271,
+    "extension": "town-commerce-hall",
+    "doors": [
+      [
+        3401,
+        12,
+        541
+      ]
+    ],
+    "access": {
+      "frames": 81,
+      "stepUps": 4,
+      "from": [
+        3401.4,
+        8,
+        546.5
+      ],
+      "to": [
+        3401.4,
+        12.000574218750002,
+        540.9770833333295
+      ]
+    },
+    "id": "r2:jeweler:temperate:large:04",
+    "buildings": 7,
+    "southEntrances": [
+      [
+        3401,
+        12,
+        541
+      ],
+      [
+        3400,
+        12,
+        541
+      ]
+    ],
+    "landmark": {
+      "marker": {
+        "id": "willowsetting-jeweler",
+        "kind": "institution",
+        "x": 3400.5,
+        "y": 12,
+        "z": 533.5,
+        "label": "Willowsetting Cross Hall Jeweler"
+      },
+      "discoveredAtOrdersGallery": true,
+      "coldExact": true
+    },
+    "citizen": {
+      "working": {
+        "id": "citizen:willowsetting:180:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 7,
+        "intent": "tend-exhibition",
+        "restored": false,
+        "actor": {
+          "id": "mob-50-4",
+          "position": [
+            3397.5000084302283,
+            12,
+            523.4045099675712
+          ],
+          "state": "idle",
+          "grounded": true
+        },
+        "glError": 0
+      },
+      "restored": {
+        "id": "citizen:willowsetting:180:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 7,
+        "intent": "tend-exhibition",
+        "restored": true,
+        "actor": {
+          "id": "mob-50-6",
+          "position": [
+            3397.5000084302283,
+            12,
+            523.4045099675712
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "exactSavedShift": true
+    },
+    "placementOutcome": {
+      "reference": "{\"site\":\"civ:surface-v1:180:4:0\",\"seed\":180,\"generator\":\"mythwrought-world-ascension-v43\",\"digest\":\"150ed32320601de830cec739bed1d3c417d7bf2cfa7da40cf8fe24d15f53d506\",\"kind\":\"extension\",\"extension\":\"town-commerce-hall\"}",
+      "placements": [
+        {
+          "canonicalId": "r1:house:temperate:small:009",
+          "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+          "origin": [
+            3516,
+            9,
+            430
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:temperate:small:016",
+          "sourceVersion": "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7",
+          "origin": [
+            3555,
+            8,
+            415
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:theater:temperate:small:02",
+          "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+          "origin": [
+            3558,
+            8,
+            358
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r2:temple:temperate:small:03",
+          "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+          "origin": [
+            3420,
+            10,
+            422
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:temperate:small:017",
+          "sourceVersion": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+          "origin": [
+            3458,
+            6,
+            501
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:temperate:medium:016",
+          "sourceVersion": "d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859",
+          "origin": [
+            3494,
+            9,
+            378
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:jeweler:temperate:large:04",
+          "sourceVersion": "094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed",
+          "origin": [
+            3379,
+            10,
+            505
+          ],
+          "turns": 2
+        }
+      ]
+    },
+    "changedExtensionPoseRefused": true,
+    "exactExtensionRetry": true
+  }
+}

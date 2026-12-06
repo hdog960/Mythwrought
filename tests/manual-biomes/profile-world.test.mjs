@@ -8,7 +8,10 @@ import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
   restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {loadFourRegionWorld,saveFourRegionWorld,readFourRegionProfile,
   exportFourRegionWorld,inspectFourRegionExport,activateFourRegionProfile,
-  BIOME_PROFILE_SUFFIX} from '../../src/manual-biomes/profile-storage.mjs';
+  BIOME_PROFILE_SUFFIX,worldStorageKeySeed} from '../../src/manual-biomes/profile-storage.mjs';
+import {createMountainV8IsolatedWorld,initializeFirstMountainV8World} from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
+import {mountainV8Storage,V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {pack5SidecarKey} from '../../src/pack5-integration/sidecar-storage.mjs';
 import {worldSlotKey,SELECTED_SEED_KEY} from '../../src/seeds.mjs';
 
 class LocalStorage{
@@ -24,6 +27,41 @@ const center=(region,seed=179)=>{
   const x=region.x,z=region.z,oldTop=terrainHeight(x,z,seed);
   return {x,z,oldTop,top:Math.max(oldTop,surfaceBiomeHeight(x,z,seed))};
 };
+
+test('V8 admission distinguishes opposite signed seeds in original storage namespaces',async()=>{
+  const storage=new LocalStorage();
+  const negativeKey=V8_STORAGE_PREFIX+pack5SidecarKey(-2026)+'.backup';
+  storage.setItem(negativeKey,'retained negative Pack 5 backup');
+  storage.setItem('mythwrought:unknown-owner:2027','unclassified ownership');
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const options={confirmed:true,storage,factory};
+  assert.equal(worldStorageKeySeed(worldSlotKey(-2026)+'-backup'),-2026);
+  assert.equal(worldStorageKeySeed(pack5SidecarKey(2026)+'.journal'),2026);
+  const opened=await createMountainV8IsolatedWorld('2026',options);
+  assert.equal(opened.world.seed,2026);
+  assert.equal(storage.getItem(negativeKey),'retained negative Pack 5 backup');
+  await assert.rejects(createMountainV8IsolatedWorld('-2026',options),/Additional local seed ownership/);
+  await assert.rejects(createMountainV8IsolatedWorld('2027',options),/Additional local seed ownership/);
+});
+
+test('initial world admission preserves an ordinary selection made during the audit',async()=>{
+  const storage=new LocalStorage();
+  const historical=new VoxelWorld(7);
+  historical.set(451,9,449,BLOCK.STONE);
+  assert.equal(saveWorldSafe(storage,historical,{select:false}).ok,true);
+  const original=storage.getItem(worldSlotKey(7));
+  const factory={databases:async()=>{
+    storage.setItem(SELECTED_SEED_KEY,'7');
+    return [];
+  },open:()=>assert.fail('Unexpected database open')};
+  const result=await initializeFirstMountainV8World({storage,factory,chooseSeed:()=>2026,
+    generator:'mythwrought-world-ascension-v41'});
+  assert.deepEqual(result,{created:false,reason:'existing-world'});
+  assert.equal(storage.getItem(SELECTED_SEED_KEY),'7');
+  assert.equal(storage.getItem(worldSlotKey(7)),original);
+  assert.equal(storage.getItem(V8_ACTIVE_KEY),null);
+  assert.equal(mountainV8Storage(storage).getItem(SELECTED_SEED_KEY),null);
+});
 
 test('M0: legacy seed 179/7/2201 gets identical voxels and schema-1 bytes without profile',()=>{
   for(const seed of [179,7,2201]){

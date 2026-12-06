@@ -4,8 +4,8 @@
 import {createMobHostView} from './host-view.mjs';
 import {createM7MobCollisionReader} from './ecosystem-world-geometry.mjs';
 import {isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
-import {MobEngine,DEFAULT_ACTIVE_MOBS} from './engine.mjs';
-import {BehaviorController} from './behavior.mjs';
+import {MobEngine,DEFAULT_ACTIVE_MOBS,DEFAULT_MOB_ROSTER_SIZE} from './engine.mjs';
+import {aimedCreature,BehaviorController} from './behavior.mjs';
 import {MobCombat} from './combat.mjs';
 import {LIVE_PROJECTILE_LIMIT} from './live-projectile-budget.mjs';
 import {CompanionManager} from './companion.mjs';
@@ -14,6 +14,17 @@ import {PopulationManager} from './ecology.mjs';
 import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionForY} from '../depth.mjs';
+import {outlineVertices} from '../voxel.mjs';
+import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
+import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
+import {createForgottenDepthsWeaponAction} from '../age-of-integration/forgotten-depths-weapon-action.mjs';
+import {bossArena} from '../forgotten-depths/bosses.mjs';
+import {createDungeonBossBattle} from '../forgotten-depths/dungeon-boss-combat.mjs';
+import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
+import {compileEncounters} from '../forgotten-depths/encounters.mjs';
+import {dungeonCreatureHazard,dungeonHazardHits} from '../forgotten-depths/dungeon-creature-combat.mjs';
+import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
+import {vaultKeeperProfile,vaultStomp} from '../forgotten-depths/vault-keeper.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -25,8 +36,17 @@ const TERRAIN_BIOMES=Object.freeze({
   forest:'forest',meadow:'meadow',cave:'cave'
 });
 const modelIds=new Set(speciesRegistry.map(x=>x.id));
+const starterHostiles=new Set(['goblin','zombie','skeleton','giant-spider']);
+const nativeStarterReaders=new WeakMap();
+export const NATIVE_STARTER_WITNESS_LIMIT=5;
+const validCanonicalHealth=authority=>['isCurrent','project','settleDamage','revive','recover','refresh','cancelPending','retire']
+  .every(key=>typeof authority?.[key]==='function')&&authority.isCurrent()===true&&Boolean(authority.project());
 if(modelIds.size!==LIVE_MOB_COUNT || speciesRegistry.some(s=>s.implementation!=='preview'))
   throw Error('All 40 creature definitions must be gameplay implemented');
+
+export function readNativeStarterBirth(session,id){
+  return nativeStarterReaders.get(session)?.(id)??null;
+}
 
 export function mobSaveKey(seed,worldKind='normal'){
   if(!Number.isSafeInteger(seed)||seed!==(seed|0))
@@ -50,7 +70,8 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision
+  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
+  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -58,10 +79,40 @@ export function createLiveMobSession({
     typeof skyAt!=='function'||typeof caveAt!=='function'||
     typeof playerAt!=='function')
     throw TypeError('Invalid live mob host');
+  if(canonicalHealth!==null&&!validCanonicalHealth(canonicalHealth))
+    throw TypeError('Invalid canonical health lease');
+  if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
+    throw TypeError('Missing dungeon world for creature encounter authority');
+  const weapon=encounterAuthority&&typeof readEquipment==='function'?createForgottenDepthsWeaponAction(readEquipment):null;
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
-  let damaged=false,readOnly=false,disposed=false,damageCooldown=0,health=100,lastStored=null,elapsed=0;
+  const projection=canonicalRoster!==undefined;
+  if(!Array.isArray(protectedCitizens)||protectedCitizens.length>DEFAULT_MOB_ROSTER_SIZE||
+      protectedCitizens.some(citizen=>typeof citizen?.id!=='string'||typeof citizen.createWorkday!=='function'||
+        typeof citizen.isCurrent!=='function'))throw TypeError('Invalid projected citizens');
+  const citizens=new Map(protectedCitizens.map(owner=>[owner.id,{owner,workday:owner.createWorkday(),actorId:null}]));
+  const watchesHostiles=protectedCitizens.some(owner=>owner.watchHostiles);
+  if(citizens.size!==protectedCitizens.length)throw TypeError('Duplicate projected citizen');
+  const engineOptions={
+    ...(citizens.size?{resolveSpecies:id=>citizens.get(id)?.owner.species??getSpecies(id)}:{}),
+    encounterAuthority
+  };
+  const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
+  if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
+    throw TypeError('Invalid natural starter witness limit');
+  const nativeStarterBirths=trackBirth?new Map():null;
+  let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=canonicalHealth===null?100:null,lastStored=null,elapsed=0;
+  let dungeonSound=null;
+  let ownsCanonicalHealth=canonicalHealth!==null;
+  const playerHealth=()=>canonicalHealth===null?health:canonicalHealth.project()?.health??null;
+  function useCanonicalHealth(authority){
+    if(disposed||readOnly||!validCanonicalHealth(authority))return false;
+    if(canonicalHealth===authority)return true;
+    if(canonicalHealth?.isCurrent())return false;
+    canonicalHealth=authority;ownsCanonicalHealth=false;
+    return true;
+  }
   // Original M7 ground IDs 400–410 are physical full cubes, but the generic
   // source mob shape reader treats them as unknown. The current owner approves
   // historical M7, Enchanted P2, Snow P1 and Mountain V8 exact profiles.
@@ -77,7 +128,9 @@ export function createLiveMobSession({
   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
     throw new TypeError('Invalid live mob source revision authority');
   const query=createMobHostView(collisionWorld,{
-    resident,revision:sourceRevision??(()=>world.editRevision||0),
+    // The committed snapshot is restored before GPU chunks exist. Validate it
+    // against physical terrain at startup, then render only resident actors.
+    resident:projection?()=>true:resident,revision:sourceRevision??(()=>world.editRevision||0),
     biomeAt(point){
       const biome=classifyLiveBiome(biomeAt(point),point[1],caveAt(point)?.underground);
       return {id:biome,hazard:false,climbable:biome==='cave'||biome==='alpine'};
@@ -115,30 +168,137 @@ export function createLiveMobSession({
   // and eye ray. No mob can spawn on an unloaded or unknown physical surface.
   let engine,behavior,combat,companions,animals;
   const creativeSpawnIds=new Set();
-  const raw=storage.getItem(key);
+  const raw=projection?canonicalRoster:storage.getItem(key);
+  if(projection&&typeof raw!=='string')throw Error('Missing committed creature roster');
   if(raw!==null){
     try{
-      const restored=restoreRoster(raw,query,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT});
+      const restored=restoreRoster(raw,query,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT},engineOptions);
       ({engine,behavior,combat,companions,animals}=restored);
       for(const id of restored.creativeSpawnIds)creativeSpawnIds.add(id);
       lastStored=raw;
     }catch(error){
+      if(projection)throw error;
       readOnly=true;
       damaged=true; // Preserve corrupt primary and backup; never silently replace.
     }
   }
   if(!engine){
-    engine=new MobEngine(query,seed,{maxEntities:32,maxActive:LIVE_MOB_ACTIVE_LIMIT});
+    engine=new MobEngine(query,seed,{maxEntities:32,maxActive:LIVE_MOB_ACTIVE_LIMIT,...engineOptions});
     behavior=new BehaviorController(engine,query);
     combat=new MobCombat(engine,query,behavior,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT});
     companions=new CompanionManager(engine,query,combat);
     animals=new AnimalInteractions(engine,query);
   }
+  let drawDungeon=null, bossBattle=null, encounterPicture=null;
+  if(typeof encounterAuthority?.readOwnerFrame==='function'){
+    const {graph,geometry,furnishing,binding}=world.forgottenDepthsLayout;
+    const arena=bossArena(graph,geometry,furnishing,binding);
+    drawDungeon=createDungeonDrawProjection({
+      scope:{...binding.identity,generation:binding.identity.sourceVersion},
+      encounters:compileEncounters(graph,geometry,furnishing,binding),
+      bossPlan:arena.plan,
+      readOwnerFrame:()=>canAct()?encounterAuthority.readOwnerFrame():null,
+      readRevision:()=>query.revision(),
+    });
+    bossBattle=createDungeonBossBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
+  }
+  const citizenActors=new Map();
+  let residentHostiles=[];
+  function prepareCitizen(citizen){
+    const {owner}=citizen;
+    let workday=citizen.workday;
+    if(!citizen.actorId&&!queryResident(workday.start)){
+      workday=owner.firstWorkdayAtWorkplace?.(playerAt(),queryResident);
+      if(!workday)return;
+    }
+    if(!owner.isCurrent()){
+      if(citizen.actorId){
+        engine.transition(citizen.actorId,'removed');
+        citizenActors.delete(citizen.actorId);
+      }
+      citizen.actorId=null;
+      citizen.alert=null;
+      return;
+    }
+    if(!citizen.actorId){
+      const {species}=owner, point=workday.start;
+      const space=query.volume(point,species.body);
+      if(space==='unknown')return;
+      if(space!=='clear'||!query.grounded(point,species.body)){
+        if(citizen.workday.restored)citizen.workday=owner.createWorkday(true);
+        return;
+      }
+      citizen.actorId=engine.spawn(species.id,point,{dormant:true});
+      if(citizen.actorId){
+        citizen.workday=workday;
+        citizenActors.set(citizen.actorId,citizen);
+      }
+    }
+    const actor=engine.get(citizen.actorId);
+    if(!actor)return;
+    if(!queryResident(actor.position)){
+      citizen.alert=null;
+      engine.transition(actor.id,'dormant');
+    }
+    else if(actor.state==='dormant')engine.transition(actor.id,'idle');
+  }
+  function citizenCommand(mob,dt){
+    const citizen=citizenActors.get(mob.id);
+    if(!citizen)return null;
+    if(citizen.owner.watchHostiles&&mob.grounded&&['watch-west','watch-east'].includes(citizen.workday.intent)){
+      let nearest=null,reach=7;
+      const eye=[mob.position[0],mob.position[1]+mob.species.body.height*.72,mob.position[2]];
+      for(const actor of residentHostiles){
+        const [x,y,z]=actor.position,center=[x,y+actor.species.body.height*.58,z];
+        const distance=Math.hypot(x-eye[0],center[1]-eye[1],z-eye[2]);
+        if(distance>reach||!query.lineOfSight(eye,center))continue;
+        nearest=actor;reach=distance;
+      }
+      if(nearest){
+        citizen.alert={id:nearest.id,species:nearest.species.id,post:citizen.workday.intent};
+        return [0,0];
+      }
+    }
+    citizen.alert=null;
+    const before=citizen.workday.completedCycles;
+    const command=citizen.workday.command(mob,dt,queryResident);
+    if(citizen.workday.completedCycles!==before&&mob.grounded&&queryResident(mob.position))
+      citizen.owner.saveWorkday(citizen.workday.snapshot(mob.position));
+    return command??[0,0];
+  }
+  function saveCitizen(){
+    if(disposed)return null;
+    let result=null;
+    for(const [id,citizen] of citizenActors){
+      const actor=engine.get(id);
+      if(!citizen.owner.isCurrent()||!actor?.grounded||!['active','idle'].includes(actor.state)||
+         !queryResident(actor.position))continue;
+      const saved=citizen.owner.saveWorkday(citizen.workday.snapshot(actor.position));
+      result=(result??true)&&saved;
+    }
+    return result;
+  }
+  function citizenStatus(id){
+    const citizen=citizens.get(id);
+    if(disposed||!citizen?.owner.isCurrent())return null;
+    const {owner,workday}=citizen, actor=engine.get(citizen.actorId);
+    return {id:owner.id,registrationRevision:owner.registrationRevision,
+      placementRevision:owner.placementRevision,intent:citizen.alert?'watch-threat':workday.intent,restored:workday.restored,
+      ...(citizen.alert?{alert:{...citizen.alert}}:{}),
+      ...(owner.readCompletedCycles?{completedCycles:owner.readCompletedCycles()}:{}),
+      actor:actor&&{id:actor.id,position:actor.position,state:actor.state,grounded:actor.grounded}};
+  }
+  function aimedCitizen(id,eye,forward){
+    const status=citizenStatus(id), actor=status?.actor&&engine.get(status.actor.id);
+    if(!player.alive||!actor?.grounded||!queryResident(actor.position)||!['active','idle'].includes(actor.state)||
+       !aimedCreature([actor],query,eye,forward))return null;
+    return { ...status, sourceRevision:String(query.revision()) };
+  }
   const ecology=new PopulationManager(engine,query,{seed,species:[...modelIds],spawnOnFirstVisit,
     // Tame ownership persists in the existing per-seed checksummed sidecar.
     // Protect it from six-second ecology GC without elevating a horse to a
     // bonded-only MobEngine.important checkpoint bit.
-    isProtected:mob=>creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
+    isProtected:mob=>mob.encounter===true||citizenActors.has(mob.id)||creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
   });
   // A healthy checksummed roster does not grant write permission to a
   // protected current world. Suspend unsaved creature simulation and actions
@@ -151,18 +311,27 @@ export function createLiveMobSession({
     // Creative egg transaction must still propagate an unexpected authority
     // exception to the existing rollback/quarantine handler.
     if(disposed||readOnly)return false;
-    try{return world.seed===seed&&allowWrites()===true;}
+    try{return world.seed===seed&&allowWrites()===true&&(canonicalHealth===null||canonicalHealth.isCurrent()===true);}
     catch(error){
       if(quarantineOnAuthorityError)throw error;
       return false;
     }
   }
+  async function settleDamage(event){
+    if(!canAct()||!canonicalHealth)return null;
+    const authority=canonicalHealth,ack=await authority.settleDamage(event);
+    if(!canAct()||authority!==canonicalHealth)return null;
+    if(ack?.status==='committed'&&ack.playEffect===true)onPlayerDamage({health:ack.health.health,
+      amount:ack.outcome.healthBefore-ack.outcome.healthAfter,down:ack.outcome.down});
+    return ack;
+  }
   const player={
     id:OWNER,height:1.72,threatening:true,
     get position(){return playerAt();},
-    get alive(){return health>0;},
+    get alive(){return playerHealth()>0;},
+    get settleDamage(){return canonicalHealth===null?undefined:settleDamage;},
     damage(amount){
-      if(!canAct()||health<=0||damageCooldown>0||
+      if(canonicalHealth!==null||!canAct()||health<=0||damageCooldown>0||
          !Number.isFinite(amount)||amount<=0)return false;
       health=Math.max(0,health-amount);
       damageCooldown=.7;
@@ -170,18 +339,81 @@ export function createLiveMobSession({
       return true;
     }
   };
+  function hearDungeonAlarm(alert,position){
+    const layout=world.forgottenDepthsLayout;
+    if(!layout||!canAct()||alert?.kind!=='attention-request'||typeof alert.id!=='string'||alert.sourceRevision!==layout.geometry.layoutDigest||
+       !alert.id.startsWith(layout.graph.dungeonId+'/'+alert.sourceRevision+'/alarm:'+alert.roomId+':')||
+       !queryResident(position)||world.get(...position.map(Math.floor))!==0)return false;
+    dungeonSound={position:[...position],loudness:1,until:elapsed+.3};
+    return true;
+  }
+  function encounterMovement(mob){
+    if(mob.species.movement.capabilities.includes('fly'))return 'hover';
+    if(mob.species.id===vaultKeeperProfile.id||mob.species.id==='fd-species:ironbound-construct')return 'hold';
+    if(mob.species.id==='fd-species:hollow-beast')return 'lunge';
+    return null;
+  }
+  function encounterHazard(mob,target){
+    const observation={world,actor:mob,target,tick:Math.floor(elapsed*30),
+      readRevision:()=>String(query.revision()),resident:queryResident};
+    return mob?.species.id===vaultKeeperProfile.id?vaultStomp(observation):dungeonCreatureHazard(observation);
+  }
+  function encounterStrike(mob,target){
+    if(!queryResident(target.position)||!drawDungeon?.().some(actor=>actor.id===mob.id))return false;
+    const hazard=encounterHazard(mob,target.position);
+    if(hazard)return dungeonHazardHits(hazard,target.position);
+    const readRevision=()=>String(query.revision());
+    const result=spectralArcherVolley({world,actor:mob,target:target.position,
+      tick:Math.floor(elapsed*30),readRevision,resident:queryResident});
+    return result?.hit===true;
+  }
+  function encounterExposure(target){
+    const mob=engine.get(bossBattle.actorId);
+    const current=mob&&drawDungeon().some(actor=>actor.id===mob.id);
+    return bossBattle.step(mob,current?target?.position??null:null);
+  }
   function advance(seconds,regions=[]){
-    if(!canAct()||!Number.isFinite(seconds)||seconds<=0)return;
+    if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
+    residentHostiles=[];
+    for(const citizen of citizens.values())prepareCitizen(citizen);
+    if(!canAct()){
+      weapon?.cancel();
+      if(citizenActors.size){
+        engine.advance(dt,citizenCommand,[...citizenActors.keys()]);
+        engine.drainEvents();
+      }
+      return;
+    }
     elapsed+=dt;
-    damageCooldown=Math.max(0,damageCooldown-dt);
+    encounterAuthority?.reconcile?.();
+    if(weapon&&player.alive)weapon.advance(dt,player.position,applyWeaponImpact);
+    else weapon?.cancel();
+    if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
+    if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
+    if(canonicalHealth===null&&encounterAuthority)consumeDungeonTrap?.(amount=>player.damage(amount));
     companions.advance(dt);animals.advance(dt);
-    ecology.advance(dt,player.position,regions);
+    const observer=player.position;
+    const revision=trackBirth?query.revision():null;
+    const {spawned}=ecology.advance(dt,observer,regions);
+    if(nativeStarterBirths&&nativeStarterBirths.size<starterWitnessLimit&&spawned&&revision===query.revision()&&canAct()){
+      const birth=engine.get(spawned);
+      if(birth?.homeChunk&&starterHostiles.has(birth.species.id)){
+        nativeStarterBirths.set(birth.id,Object.freeze({id:birth.id,species:birth.species.id,origin:Object.freeze([...birth.origin]),
+          homeChunk:birth.homeChunk,observer:Object.freeze([...observer]),worldRevision:revision}));
+      }
+    }
     const peers=engine.all();
+    if(watchesHostiles)residentHostiles=peers.filter(mob=>mob.species.classification==='hostile'&&
+      ['active','idle'].includes(mob.state)&&queryResident(mob.position));
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
-      override:mob=>animals.directive(mob)??
+      ...(drawDungeon?{encounterStrike,encounterMovement}:{}),
+      ...(bossBattle?{encounterExposure}:{}),
+      ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
+      ...(citizenActors.size?{citizenCommand}:{}),
+      override:mob=>mob.id===bossBattle?.actorId?{state:'arena',heading:[0,0]}:animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
         // An owned animal must not run from its own player as though the
         // threatening flag represented a stranger. Stay approachable within
@@ -196,9 +428,14 @@ export function createLiveMobSession({
   }
   function drawEntities(){
     if(disposed)return [];
-    const creatures=engine.all().filter(m=>m.state!=='dormant').map(m=>({
-      ...m, visual:behavior.state(m.id)
-    }));
+    const creatures=[];
+    for(const mob of engine.all()){
+      if(mob.encounter===true||mob.state==='dormant'||projection&&!queryResident(mob.position))continue;
+      const citizen=citizenActors.get(mob.id);
+      if(citizen&&(!citizen.owner.isCurrent()||!queryResident(mob.position)))continue;
+      const visual=citizen?(mob.state==='active'?'walk':citizen.workday.intent):behavior.state(mob.id);
+      creatures.push({...mob,visual});
+    }
     // Real hostile ranged attacks must not strike an invisible projectile.
     // Use the four original authored preview projectile meshes with real
     // position/velocity from MobCombat, not synthetic screen-space sprites.
@@ -206,30 +443,56 @@ export function createLiveMobSession({
       ...shot,species:{id:shot.visual},state:'active',juvenile:false,
       yaw:Math.atan2(shot.velocity[0],shot.velocity[2]),visual:'projectile'
     }));
-    return [...creatures,...projectiles];
+    const dungeon=drawDungeon?.().map(actor=>{
+      if(actor.id===bossBattle?.actorId&&bossBattle.status()?.mode==='warning')return {...actor,visual:'prepare-attack'};
+      const visual=behavior.state(actor.id);
+      return visual==='prepare-attack'||visual==='attack'?{...actor,visual}:actor;
+    })??[];
+    const warnings=dungeon.filter(actor=>actor.visual==='prepare-attack')
+      .map(actor=>encounterHazard(engine.get(actor.id),player.position)).filter(Boolean);
+    if(!warnings.length)encounterPicture=null;
+    else{
+      const key=warnings.map(warning=>warning.actorId+'/'+warning.revision+'/'+warning.cells.join(';')).join('|');
+      if(encounterPicture?.key!==key){
+        const cells=new Map(warnings.flatMap(warning=>warning.cells.map(cell=>[String(cell),cell])));
+        encounterPicture={key,vertices:Float32Array.from([...cells.values()].flatMap(cell=>
+          Array.from(outlineVertices(cell,[1,.63,.3]))))};
+      }
+    }
+    return [...creatures,...dungeon,...projectiles];
+  }
+  function aimedMob(eye,forward,dungeonReach){
+    if(disposed||!player.alive)return null;
+    const dungeonIds=drawDungeon?new Set(drawDungeon().map(mob=>mob.id)):null;
+    const actors=engine.all().filter(mob=>(mob.encounter!==true||dungeonIds?.has(mob.id))&&
+      !citizenActors.has(mob.id)&&['active','idle'].includes(mob.state)&&
+      (!projection||queryResident(mob.position)));
+    return aimedCreature(actors,query,eye,forward,dungeonReach);
   }
   function attack(eye,forward){
-    if(!canAct()||!player.alive)return null;
-    let best=null,bestDistance=2.6;
-    for(const mob of engine.all()){
-      if(!['active','idle'].includes(mob.state))continue;
-      const center=[mob.position[0],mob.position[1]+mob.species.body.height*.58,mob.position[2]];
-      const ray=center.map((x,i)=>x-eye[i]);
-      const distance=Math.hypot(...ray);
-      if(distance>bestDistance||distance<.05)continue;
-      const dot=ray.reduce((sum,x,i)=>sum+x*forward[i],0)/distance;
-      if(dot<.965||!query.lineOfSight(eye,center))continue;
-      best=mob;bestDistance=distance;
-    }
+    if(!canAct())return null;
+    const action=weapon?.equipped();
+    const best=aimedMob(eye,forward,action?.reach);
     if(!best)return null;
+    if(best.encounter===true&&action){
+      weapon.begin(best.id,eye,forward,player.position);
+      return {name:best.species.displayName,weapon:action.item.name,pending:true};
+    }
     const amount=best.species.classification==='hostile'?8:4;
     if(!engine.damage(best.id,amount))return null;
     return {name:best.species.displayName,health:engine.get(best.id)?.health??0,
       downed:engine.get(best.id)?.state==='downed'};
   }
+  function applyWeaponImpact(id,eye,forward,amount,name,reach){
+    const best=aimedMob(eye,forward,reach);
+    if(best?.id!==id||best.encounter!==true||!engine.damage(id,amount))return;
+    const actor=engine.get(id);
+    save();
+    onWeaponImpact({weapon:name,name:best.species.displayName,health:actor?.health??0,downed:actor?.state==='downed'});
+  }
   function interact(){
     if(!canAct()||!player.alive)return 'Creature interaction unavailable in protected mode';
-    const near=engine.all().filter(m=>m.state!=='dormant').map(m=>({
+    const near=engine.all().filter(m=>!citizenActors.has(m.id)&&m.state!=='dormant').map(m=>({
       mob:m,d:Math.hypot(...m.position.map((x,i)=>x-player.position[i]))
     })).filter(x=>x.d<=1.8).sort((a,b)=>a.d-b.d);
     if(!near.length)return 'No creature within reach';
@@ -260,8 +523,8 @@ export function createLiveMobSession({
     }
     return 'No nearby tamed rideable creature with safe headroom';
   }
-  function dismount(){return disposed?false:animals.dismount(player);}
-  function riderPosition(){return disposed?null:animals.riderPosition(player);}
+  function dismount(){return disposed||projection?false:animals.dismount(player);}
+  function riderPosition(){return disposed||projection?null:animals.riderPosition(player);}
   function steerMount(strafe,forward,yaw,run=false){
     if(!canAct()||!riderPosition()||![strafe,forward,yaw].every(Number.isFinite))
       return false;
@@ -371,7 +634,13 @@ export function createLiveMobSession({
         throw Error('Creature save changed outside this session');
       const live=new Set(engine.all().map(mob=>mob.id));
       for(const id of creativeSpawnIds)if(!live.has(id))creativeSpawnIds.delete(id);
-      value=serializeRoster({engine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
+      // The CIV registration owns this resident. The legacy creature
+      // sidecar continues to serialize its original roster and ownership.
+      const savedEngine=citizenActors.size||!persistEncounterActors?{checkpoint:()=>{
+        const state=engine.checkpoint();
+        return {...state,entities:state.entities.filter(mob=>!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
+      }}:engine;
+      value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
       // Revalidate the authoritative source before both early-return and
       // write. This guards observable mutation, not external atomicity.
       if(storage.getItem(key)!==previous)
@@ -393,18 +662,58 @@ export function createLiveMobSession({
       lastStored=value;return true;
     }catch(error){readOnly=true;damaged=true;return false;}
   }
-  function revive(){if(disposed)return health;health=100;damageCooldown=2;return health;}
+  function revive(){
+    if(disposed||projection)return playerHealth();
+    if(canonicalHealth!==null)return canAct()?canonicalHealth.revive():Promise.resolve(null);
+    health=100;damageCooldown=2;return health;
+  }
   function status(){return {
     enabled:!disposed,species:LIVE_MOB_COUNT,counts:engine.counts(),
-    health,readonly:readOnly,damaged,companions:companions.slots().length,
-    mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed
+    health:playerHealth(),readonly:readOnly,damaged,companions:companions.slots().length,
+    ...(canonicalHealth?{healthAuthority:'canonical'}:{}),
+    mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed,
+    ...(projection?{projection:'uni-committed'}:{})
   };}
   function dispose(){
     if(disposed)return;
     disposed=true; // Revoke old-world authority before engine removal events.
+    weapon?.cancel();
+    if(ownsCanonicalHealth)canonicalHealth?.retire();
+    combat.clearProjectiles();
     engine.dispose();
   }
-  return {advance,drawEntities,attack,interact,spawnCreative,save,dispose,status,revive,
-    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
-    get query(){return query;}, get engine(){return engine;}};
+  const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
+  const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
+    [x-radius,y,z-radius,x+radius,y+height,z+radius]);
+  const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
+    ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen}:{}),
+    ...(encounterAuthority?{
+      admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null,
+      reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
+      dungeonBossPicture:()=>bossBattle?.picture()??null,
+      dungeonBossStatus:()=>bossBattle?.status()??null,
+      dungeonEncounterPicture:()=>encounterPicture,
+      cancelWeaponAction:()=>weapon?.cancel(),
+    }:{}),
+    ...(canonicalHealth===null?{}:{
+      recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
+      refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
+      cancelPendingHealth:()=>canAct()?canonicalHealth.cancelPending():Promise.resolve(null)
+    }),
+    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,physicalBodies,hearDungeonAlarm,
+    get query(){return query;}, get engine(){return rosterView;}};
+  if(trackBirth)nativeStarterReaders.set(session,id=>{
+    const birth=nativeStarterBirths.get(id);
+    if(!birth||!canAct()||query.revision()!==birth.worldRevision)return null;
+    const actor=engine.get(id);
+    return actor&&['idle','active'].includes(actor.state)&&!actor.important&&!actor.juvenile?
+      birth:null;
+  });
+  return session;
+}
+
+export async function openCanonicalLiveMobSession(options,authority){
+  const canonicalHealth=await (authority?.reservationMode===true?openReservedMobHealth(authority):openCanonicalMobHealth(authority));
+  try{return createLiveMobSession({...options,canonicalHealth});}
+  catch(error){canonicalHealth.retire();throw error;}
 }

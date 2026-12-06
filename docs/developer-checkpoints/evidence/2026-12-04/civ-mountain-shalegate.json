@@ -1,0 +1,63 @@
+{
+  "receiverHead": "d7db5b1b760d19d83c414288cd3508325c4275cd",
+  "sourceHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "basis": "Readonly filter for exact flat authored wall placement. Any shortlist still requires the complete planner and physical replay.",
+  "offsets": [
+    -48,
+    -24,
+    0,
+    24,
+    48
+  ],
+  "results": [
+    {
+      "id": "r3:city-wall:mountain:large:2",
+      "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+      "seed": 10301,
+      "site": "civ:surface-v1:10301:-4:1",
+      "dimensions": [
+        431,
+        19,
+        322
+      ],
+      "authoredCriteria": {
+        "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+        "orientations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "surfaceKinds": [
+          "mountain"
+        ],
+        "maxFoundationDepth": 1,
+        "maxFoundationCells": 11530,
+        "maxSurfaceRise": 0
+      },
+      "attemptedPoses": 100,
+      "contactsPerPose": 17,
+      "distinctColumnReads": 169,
+      "refusals": {
+        "surface": 56,
+        "surface-rise": 44
+      },
+      "shortlisted": [],
+      "firstRefusals": {
+        "surface-rise": {
+          "turns": 0,
+          "origin": [
+            -2930,
+            973
+          ],
+          "contact": [
+            -2608,
+            978
+          ],
+          "firstY": 7,
+          "topY": 13
+        }
+      }
+    }
+  ]
+}

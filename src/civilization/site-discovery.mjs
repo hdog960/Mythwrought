@@ -1,0 +1,136 @@
+import { WORLD_MAX_Y } from '../depth.mjs';
+import { isWorldAscensionGenerator, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
+  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
+import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
+import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
+import { BLOCK, collides, worldKey } from '../voxel.mjs';
+
+const spacing = 768;
+const jitter = 96;
+const mountainCenterOffsets = [[0, -120], [0, 120], [-120, 0], [120, 0],
+  [-120, -120], [-120, 120], [120, -120], [120, 120], [0, 0]];
+const siteLimits = {
+  village: { radius: 16, relief: 6 },
+  town: { radius: 30, relief: 7 },
+  city: { radius: 48, relief: 8 }
+};
+const latestTerraces = new Set([WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
+  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR]);
+const bearingMaterial = id => id !== BLOCK.AIR &&
+  (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
+
+function siteRoll(seed, x, z, salt) {
+  let n = (seed ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b) ^ salt) >>> 0;
+  n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+  n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+  return (n ^ (n >>> 16)) >>> 0;
+}
+
+export function settlementClassAtRegion(seed, regionX, regionZ) {
+  const roll = siteRoll(seed, regionX, regionZ, 71571) % 100;
+  return roll < 7 ? 'city' : roll < 28 ? 'town' : 'village';
+}
+
+export function settlementBiomeAt(x, z, seed) {
+  const name = v6BiomeAt(x, z, seed)?.name;
+  return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
+}
+
+export function settlementCellProtected(world, x, y, z) {
+  const base = world.base ?? world;
+  const at = [x, y, z];
+  return base.edits.has(worldKey(x, y, z)) || base.naturalUnderworldCutAt(x, y, z) ||
+    base.environmentCaves.get(x, y, z) !== undefined ||
+    base.surfaceLandmarkReserved?.(x, y, z) ||
+    (latestTerraces.has(base.generationProfile?.generator) &&
+      base.shatteredPeaksDiscoveryReserves(x, y, z)) ||
+    Boolean(world.manual14Layer?.get?.(at) || world.pack3Runtime?.get?.(at) ||
+      world.pack5Layer?.cell?.(at));
+}
+
+export function readSettlementBearingColumn(world, x, z) {
+  const base = world.base ?? world;
+  const terrace = latestTerraces.has(base.generationProfile?.generator)
+    ? base.shatteredPeaksTerraceTopY(x, z) : undefined;
+  for (let y = Math.max(WORLD_MAX_Y, terrace ?? WORLD_MAX_Y); y >= 2; y--) {
+    const id = world.get(x, y, z);
+    if (id === BLOCK.AIR) continue;
+    if (id === 76 && world.getPack2State?.(x, y, z)?.source)
+      return { water: true };
+    if (!bearingMaterial(id) || !bearingMaterial(world.get(x, y - 1, z))) return null;
+    for (let py = y - 2; py <= y + 2; py++) {
+      if (settlementCellProtected(world, x, py, z)) return null;
+    }
+    if (!collides(world, x + .5, y + .99, z + .5) ||
+        collides(world, x + .5, y + 1, z + .5)) return null;
+    return { topY: y, id };
+  }
+  return null;
+}
+
+/** Read-only surface shortlist. Exact plot, road and ownership admission follow this survey. */
+export function discoverSettlementSite(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (!isWorldAscensionGenerator(base.generationProfile?.generator) ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
+
+  const classification = settlementClassAtRegion(seed, regionX, regionZ);
+  const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
+  const x = regionX * spacing + spacing / 2 + offset(9553);
+  const z = regionZ * spacing + spacing / 2 + offset(21991);
+  return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
+}
+
+/** Check nearby mountain terrain when the original regional center was refused. */
+export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (base.generationProfile?.generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
+  const classification = settlementClassAtRegion(seed, regionX, regionZ);
+  if (classification === 'village') return null;
+
+  const centerX = regionX * spacing + spacing / 2, centerZ = regionZ * spacing + spacing / 2;
+  for (const [dx, dz] of mountainCenterOffsets) {
+    const x = centerX + dx, z = centerZ + dz;
+    if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
+    const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
+    if (candidate) return discoverSettlementSite(world, regionX, regionZ) ? null : candidate;
+  }
+  return null;
+}
+
+function readSettlementSite(world, seed, regionX, regionZ, classification, x, z) {
+  const { radius, relief } = siteLimits[classification];
+  const biome = settlementBiomeAt(x, z, seed);
+  const center = readSettlementBearingColumn(world, x, z);
+  if (!center || center.water) return null;
+
+  const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
+  const samples = [];
+  for (const dz of offsets) for (const dx of offsets) {
+    const sx = x + dx, sz = z + dz;
+    if (settlementBiomeAt(sx, sz, seed) !== biome) return null;
+    const column = dx === 0 && dz === 0 ? center : readSettlementBearingColumn(world, sx, sz);
+    if (column) samples.push({ x: sx, z: sz, ...column });
+  }
+  const bearing = samples.filter(column => !column.water);
+  if (bearing.length < 19) return null;
+  const top = bearing.map(column => column.topY);
+  const minY = Math.min(...top), maxY = Math.max(...top);
+  if (maxY - minY > relief + (biome === 'mountain' ? 2 : 0)) return null;
+
+  return Object.freeze({
+    id: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'),
+    classification, biome, center: Object.freeze([x, center.topY + 1, z]),
+    radius, minY, maxY, bearingSamples: bearing.length,
+    surfaceMaterials: Object.freeze([...new Set(bearing.map(column => column.id))].sort((a, b) => a - b)),
+    waterSamples: samples.length - bearing.length
+  });
+}

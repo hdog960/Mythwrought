@@ -1,0 +1,119 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-88:-9:10",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "sourceSha256": "a5b492aa916bd1b30ca20ca12a2b927a702daaa43df395619265ef7773e56695",
+  "saveSha256": "a0779f9ddc8194f0b73f03454404352fabaf4489867c1715274de26a87f5de52",
+  "supports": 58,
+  "newCobbleCells": 421,
+  "exactPriorSidecars": true,
+  "walking": [
+    {
+      "openingId": "gate-0",
+      "start": [
+        -6313,
+        8,
+        8323
+      ],
+      "inside": [
+        -6314,
+        9,
+        8297
+      ],
+      "points": 28,
+      "forward": 28,
+      "reverse": 28
+    },
+    {
+      "openingId": "gate-0",
+      "start": [
+        -6314,
+        7,
+        8323
+      ],
+      "inside": [
+        -6314,
+        9,
+        8297
+      ],
+      "points": 27,
+      "forward": 27,
+      "reverse": 27
+    },
+    {
+      "openingId": "gate-1",
+      "start": [
+        -6499,
+        11,
+        8323
+      ],
+      "inside": [
+        -6499,
+        11,
+        8299
+      ],
+      "points": 25,
+      "forward": 25,
+      "reverse": 25
+    },
+    {
+      "openingId": "gate-1",
+      "start": [
+        -6500,
+        11,
+        8323
+      ],
+      "inside": [
+        -6500,
+        11,
+        8299
+      ],
+      "points": 25,
+      "forward": 25,
+      "reverse": 25
+    }
+  ],
+  "streets": [
+    {
+      "openingId": "gate-0",
+      "buildingId": "r1:house:desert:medium:018",
+      "from": [
+        -6314,
+        9,
+        8297
+      ],
+      "to": [
+        -6422,
+        6,
+        8254
+      ],
+      "points": 152,
+      "forward": 152,
+      "reverse": 152
+    },
+    {
+      "openingId": "gate-1",
+      "buildingId": "r1:house:desert:large:012",
+      "from": [
+        -6500,
+        11,
+        8299
+      ],
+      "to": [
+        -6503,
+        9,
+        8048
+      ],
+      "points": 273,
+      "forward": 273,
+      "reverse": 273
+    }
+  ],
+  "witness": {
+    "sha256": "93c7b616b1f62667b663a140e35efb26e601270942a1cc8fec907f5590173199",
+    "version": 11,
+    "bytes": 1122784
+  }
+}

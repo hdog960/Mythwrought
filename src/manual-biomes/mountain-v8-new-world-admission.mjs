@@ -3,14 +3,16 @@ import {usesMountainV8Terrain} from '../environment-ground.mjs';
 // creation/upgrade/deletion of optional Vault/Mirror databases. The Web Lock
 // serializes cooperating V8 callers only; legacy tabs do NOT honor it.
 // Do not mount the public creation button until all relevant writers cooperate.
-import {DEFAULT_WORLD_SEED,worldSeedFromText,worldSlotKey} from '../seeds.mjs';
+import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,worldSeedFromText,worldSlotKey} from '../seeds.mjs';
 import {saveFingerprint,saveWorldSafe} from '../persistence.mjs';
 import {VAULT_DB,VAULT_STORE} from '../vault.mjs';
 import {MIRROR_DB,MIRROR_STORE} from '../mirror.mjs';
 import {M8_MOUNTAIN_GENERATOR,FourRegionWorld,fourRegionProfile} from './profile-world.mjs';
-import {BIOME_PROFILE_SUFFIX,isUnclaimedWorldSeed,readFourRegionProfile} from './profile-storage.mjs';
+import {BIOME_PROFILE_SUFFIX,isUnclaimedWorldSeed,readFourRegionProfile,worldStorageKeySeed} from './profile-storage.mjs';
+import {mountainV8Storage,setMountainV8Active,V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from './mountain-v8-isolated-storage.mjs';
 import {openM2World,planM2WorldChoice,saveM2World,inspectM2WorldExport,exportM2World} from './m2-runtime-bridge.mjs';
 export const V8_ADMISSION_LOCK='mythwrought-v8-new-world-admission-v1';
+const firstLaunchLock='mythwrought-v8-first-launch-v1';
 const checkSeed=seed=>{if(!Number.isSafeInteger(seed)||seed!==(seed|0)||seed===DEFAULT_WORLD_SEED)
   throw Error('V8 requires a non-default signed 32-bit unused seed');};
 async function inventory(factory){
@@ -102,7 +104,8 @@ function assertLocalUnused(storage,seed){
   for(let i=0;i<storage.length;i++){
     const key=storage.key(i);
     if(typeof key!=='string')throw Error('Local storage inventory changed');
-    if(key.toLowerCase().startsWith('mythwrought')&&token.test(key))
+    const owner=worldStorageKeySeed(key.startsWith(V8_STORAGE_PREFIX)?key.slice(V8_STORAGE_PREFIX.length):key);
+    if(owner===seed||(owner===null&&key.toLowerCase().startsWith('mythwrought')&&token.test(key)))
       throw Error('Additional local seed ownership: '+key);
   }
 }
@@ -159,6 +162,33 @@ export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,ge
  assertLocalUnused(storage,seed);
  const {mountainV8Storage,mountainV8DatabaseFactory}=await import('./mountain-v8-isolated-storage.mjs');
  return createMountainV8CandidateWorld(String(seed),{confirmed:true,generator,storage:mountainV8Storage(storage),factory:mountainV8DatabaseFactory(factory),locks});
+}
+
+// The first Home Screen launch and an opening browser tab share one
+// selection. Keep the selection lock through the save and activation.
+export async function initializeFirstMountainV8World({
+  generator, chooseSeed, storage=globalThis.localStorage, factory=globalThis.indexedDB,
+  locks=globalThis.navigator?.locks
+}={}){
+  const scope=mountainV8Storage(storage);
+  const isUnselected=()=>storage.getItem(SELECTED_SEED_KEY)===null&&storage.getItem(V8_ACTIVE_KEY)!=='1'&&
+    scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(storage,DEFAULT_WORLD_SEED);
+  if(!isUnselected())return {created:false,reason:'existing-world'};
+  if(typeof locks?.request!=='function')throw Error('Web Locks unavailable; initial world creation refused');
+  return locks.request(firstLaunchLock,{mode:'exclusive'},async lock=>{
+    if(!lock||lock.name!==firstLaunchLock||lock.mode!=='exclusive')
+      throw Error('Initial world selection lock unavailable');
+    if(!isUnselected())return {created:false,reason:'existing-world'};
+    const seed=chooseSeed(storage);
+    if(seed===null)return {created:false,reason:'no-seed'};
+    const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator,storage,factory,locks});
+    // A historical tab can still select an ordinary world during admission.
+    if(!isUnselected())return {created:false,reason:'existing-world'};
+    const stored=saveM2World(scope,world);
+    if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
+    setMountainV8Active(storage,true);
+    return {created:true,seed};
+  });
 }
 
 // Verified portable profile import into the separate Mountain namespace.

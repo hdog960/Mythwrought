@@ -1,0 +1,320 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:19777:7:5",
+    "seed": 19777,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "id": "r1:stable:snow:medium:004",
+  "title": "Frostbarrow Six-Pen Stables",
+  "sourceVersion": "7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81",
+  "origin": [
+    5327,
+    9,
+    4331
+  ],
+  "turns": 0,
+  "link": [
+    [
+      5338,
+      8,
+      4318
+    ],
+    [
+      5338,
+      8,
+      4319
+    ],
+    [
+      5338,
+      8,
+      4320
+    ],
+    [
+      5338,
+      8,
+      4321
+    ],
+    [
+      5338,
+      8,
+      4322
+    ],
+    [
+      5338,
+      8,
+      4323
+    ],
+    [
+      5338,
+      8,
+      4324
+    ],
+    [
+      5338,
+      8,
+      4325
+    ],
+    [
+      5338,
+      8,
+      4326
+    ]
+  ],
+  "stockEntrance": {
+    "canonicalId": "r1:stable:snow:medium:004",
+    "anchor": {
+      "at": [
+        5338,
+        10,
+        4332
+      ],
+      "facing": "north",
+      "road": true
+    },
+    "from": [
+      5338.5,
+      8,
+      4326.5
+    ],
+    "openPortal": true
+  },
+  "native": {
+    "schema": 1,
+    "baseEdits": 31096,
+    "pack2Cells": 738,
+    "manual14Cells": 132,
+    "pack5Instances": 5,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "09eee0cb6ca054def96977cdb0db2e951af8a1ec8153ce9b8b7793bcea2ded5d",
+    "buildings": [
+      {
+        "id": "r1:stable:snow:medium:004",
+        "walkableCellsChecked": 438,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            5338.5,
+            8,
+            4326.5
+          ],
+          "to": [
+            5338.5,
+            10.0007802734375,
+            4333.014583333329
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 115,
+              "reached": 9,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 118,
+              "reached": 9,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "retainedRoutes": [
+      {
+        "forward": {
+          "ok": true,
+          "frames": 1224,
+          "reached": 68,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1158,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 2040,
+          "reached": 118,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1991,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 2490,
+          "reached": 150,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 2481,
+          "reached": 150,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 3234,
+          "reached": 193,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 3273,
+          "reached": 193,
+          "reason": null
+        }
+      },
+      {
+        "forward": {
+          "ok": true,
+          "frames": 2547,
+          "reached": 153,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 2533,
+          "reached": 153,
+          "reason": null
+        }
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1765115,
+      "sha256": "c498482ae6053315ca33df6ae5ea390ce69e7df710c4cf1ae87c9ad5592e7009",
+      "format": 5,
+      "exactJournalRepair": true
+    }
+  },
+  "paving": {
+    "extension": "street-5338-8-4326",
+    "stageBytes": 1823226,
+    "stageSha256": "cd1d00b2582b54ddc2145a811900630d417d883e23f73ed75b8942853ad0df5c",
+    "count": 7,
+    "sample": {
+      "from": [
+        5338,
+        8,
+        4319
+      ],
+      "to": [
+        5338,
+        8,
+        4320
+      ]
+    }
+  },
+  "retainedRoutes": [
+    {
+      "length": 68,
+      "forward": {
+        "ok": true,
+        "frames": 1224,
+        "reached": 68,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 1158,
+        "reached": 68,
+        "reason": null
+      }
+    },
+    {
+      "length": 118,
+      "forward": {
+        "ok": true,
+        "frames": 2040,
+        "reached": 118,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 1991,
+        "reached": 118,
+        "reason": null
+      }
+    },
+    {
+      "length": 150,
+      "forward": {
+        "ok": true,
+        "frames": 2490,
+        "reached": 150,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 2481,
+        "reached": 150,
+        "reason": null
+      }
+    },
+    {
+      "length": 193,
+      "forward": {
+        "ok": true,
+        "frames": 3234,
+        "reached": 193,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 3273,
+        "reached": 193,
+        "reason": null
+      }
+    },
+    {
+      "length": 153,
+      "forward": {
+        "ok": true,
+        "frames": 2547,
+        "reached": 153,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 2533,
+        "reached": 153,
+        "reason": null
+      }
+    },
+    {
+      "length": 9,
+      "forward": {
+        "ok": true,
+        "frames": 125,
+        "reached": 9,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 130,
+        "reached": 9,
+        "reason": null
+      }
+    }
+  ],
+  "productionAdmitted": false
+}

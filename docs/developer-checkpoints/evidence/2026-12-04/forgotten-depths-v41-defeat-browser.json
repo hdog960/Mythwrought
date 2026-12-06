@@ -1,0 +1,71 @@
+{
+  "release": "20261204-fd-v41-defeat-settlement-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 713,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 1663,
+    "revision": 4,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.2"
+    ],
+    "openDoors": [],
+    "defeat": {
+      "encounterId": "encounter:r0.2",
+      "proposal": {
+        "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0",
+        "modelId": "fd-species:spectral-archer",
+        "center": [
+          472.5,
+          -121,
+          91.5
+        ],
+        "revision": "fd1:ea34827bc9b99ae0"
+      },
+      "priorRevision": 3,
+      "controlledCombatProfile": true
+    }
+  },
+  "outcome": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"member-defeat\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0\"]",
+      "encounterId": "encounter:r0.2",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:4"
+    }
+  },
+  "glError": 0,
+  "exactTerminalRecovery": true,
+  "unchangedWorld": true
+}

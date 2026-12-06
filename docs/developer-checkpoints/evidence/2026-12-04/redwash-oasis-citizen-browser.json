@@ -1,0 +1,126 @@
+{
+  "release": "20261204-civ-oasis-redwash-citizen-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 42,
+  "digest": "e13c758c9828fcb7f98e2c7489c87fe13195f9b3da2bc09d409f5f5737f1253a",
+  "stageBytes": 1774353,
+  "extension": "first-six",
+  "doors": [
+    [
+      2133,
+      13,
+      -376
+    ],
+    [
+      2073,
+      8,
+      -413
+    ],
+    [
+      2166,
+      11,
+      -470
+    ]
+  ],
+  "access": {
+    "frames": 81,
+    "stepUps": 4,
+    "from": [
+      2138.5,
+      9,
+      -375.4
+    ],
+    "to": [
+      2132.977083333328,
+      13.000574218750002,
+      -375.4
+    ]
+  },
+  "receipts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "mountHeldForExtensionReceipt": true,
+  "coldNativeAccess": true,
+  "earlierReceiptsPreserved": true,
+  "nativeWaterCell": [
+    2002,
+    7,
+    -526
+  ],
+  "pavingCount": 58,
+  "redwash": {
+    "canonicalId": "r2:butcher:desert:small:01",
+    "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+    "sourceRevision": 0,
+    "point": [
+      2047,
+      15,
+      -387
+    ],
+    "serviceWitnessSha256": "33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2",
+    "nativeCounterWalk": true,
+    "awayRefused": true,
+    "revertedEditRefused": true
+  },
+  "commerce": {
+    "fixtureTerms": true,
+    "itemId": "artifice:material:dry-twig",
+    "actionReceipts": [
+      2,
+      7
+    ],
+    "finalRevision": 8,
+    "coldPendingRecovery": true,
+    "cancelledWithoutDebits": true,
+    "economy": {
+      "wallet": 920,
+      "funds": 1080,
+      "stock": 8,
+      "revision": 2
+    },
+    "stock": {
+      "artifice:material:dry-twig": 2
+    }
+  },
+  "citizen": {
+    "counter": {
+      "id": "citizen:redwash:42:merchant",
+      "registrationRevision": 1,
+      "placementRevision": 3,
+      "intent": "staff-counter",
+      "actor": {
+        "id": "mob-16-1",
+        "position": [
+          2045.3999374652908,
+          15,
+          -386.4916316415843
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "awake": 1,
+      "actors": 1,
+      "glError": 0,
+      "contextLost": false
+    },
+    "cold": {
+      "id": "citizen:redwash:42:merchant",
+      "registrationRevision": 1,
+      "placementRevision": 3,
+      "intent": "walk-to-counter",
+      "actor": {
+        "id": "mob-16-3",
+        "position": [
+          2039.5,
+          15,
+          -380.8145434686786
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    }
+  }
+}
