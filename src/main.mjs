@@ -668,6 +668,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null;
+  let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
@@ -788,6 +789,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
   function releaseLiveMobSession(save){
+    closeStockCommerce();
     stockDesertCity=null;
     if(mobWriter){
       mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
@@ -1577,6 +1579,42 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     readPlayer:()=>nativeDimension||g2CreativeEnabled||!(mobSession?.status().health>0)?null:shrinePlayer(),
     readCitizen:id=>mobSession?.citizenStatus?.(id)
   };
+  function closeStockCommerce(){
+    stockCommercePanel?.dispose();
+    stockCommercePanel=null;
+    if(stockCommerceDialog?.open)stockCommerceDialog.close();
+    if(stockCommerceControls)stockCommerceControls.hidden=true;
+  }
+  if(!developmentHost){
+    stockCommerceControls=document.createElement('div');
+    stockCommerceControls.className='world-context-actions';
+    stockCommerceControls.hidden=true;
+    const trade=document.createElement('button');
+    trade.type='button';
+    trade.className='action';
+    trade.textContent='Trade';
+    stockCommerceControls.append(trade);
+    canvas.parentElement.append(stockCommerceControls);
+    stockCommerceDialog=document.createElement('dialog');
+    stockCommerceDialog.className='adventure-fixture-dialog';
+    stockCommerceDialog.setAttribute('aria-label','Trade at Saffroncup');
+    stockCommerceDialog.addEventListener('close',closeStockCommerce);
+    document.body.append(stockCommerceDialog);
+    trade.addEventListener('click',async()=>{
+      const host=stockDesertCity?.commerce;
+      if(!host?.isAvailable()||stockCommerceDialog.open||trade.disabled)return;
+      trade.disabled=true;
+      try{
+        const [{mountCommercePanel},available]=await Promise.all([
+          import('./age-of-discovery/commerce-interface.mjs'),host.refresh()
+        ]);
+        if(!available||stockDesertCity?.commerce!==host||!host.isAvailable())return;
+        stockCommercePanel=mountCommercePanel(stockCommerceDialog,{...host,onClose:closeStockCommerce});
+        stockCommerceDialog.showModal();
+      }catch{message('Commerce unavailable.');}
+      finally{trade.disabled=false;}
+    });
+  }
   const desertCityPublicanCounter=developmentHost?.connectDesertCityPublicanCounter?.(publicanObservation);
   let hospitalControls=null;
   if(connectAvalancheHospital&&avalancheHospitalHealer){
@@ -3666,6 +3704,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
+    if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockDesertCity?.commerce?.isAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     updateWillowchoirQuestControls?.();
     if(templeControls){

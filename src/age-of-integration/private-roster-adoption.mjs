@@ -276,6 +276,10 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readC
   }
   return Object.freeze({
     isAvailable,
+    async refresh() {
+      saved = await open();
+      return isAvailable();
+    },
     readOffers,
     readPending() {
       return saved.ok && isCurrent() ? { ok: true, attempt: saved.merchantPending ?? null } : { ok: false };

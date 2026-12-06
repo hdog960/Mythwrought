@@ -8,7 +8,7 @@ import { desertCityHomes } from './desert-city-homes.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference,
   villagePlacementReceiptRoute } from './placement-stage.mjs';
-import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
+import { combinedVillagePlacementScope, readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { saffroncupCommute } from './saffroncup-city-commute.mjs';
 import { readSaffroncupWorkday } from './saffroncup-publican.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -179,7 +179,11 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, get
   const publicanId = homes.find(home => home.commute)?.assignment.id;
   const publican = residents.find(citizen => citizen.id === publicanId);
   const counter = publican ? openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen }) : null;
-  return { citizens, residents, publican, counter, marketWorker, guard };
+  const commerce = counter ? await import('../age-of-integration/private-roster-adoption.mjs')
+    .then(({ openSharedMerchantCommerce }) => openSharedMerchantCommerce({ indexedDB: ports.indexedDB,
+      scope: combinedVillagePlacementScope(scope), seed: world.seed, readCounter: counter.read, isCurrent: current }))
+    .catch(() => null) : null;
+  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce } : null;
 }
 
 export async function openDesertCityResidents(ports, world, homes) {

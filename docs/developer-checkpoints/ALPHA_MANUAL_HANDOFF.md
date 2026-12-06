@@ -106,6 +106,14 @@ MYTHWROUGHT_BUILDER_CHECKOUT="$BUILDER" MYTHWROUGHT_REVIEWED_FIXTURE_DIR="$trial
   "$trial/seed42.stage.json" --stock-reviewed-region
 ```
 
+## Continue native Commerce
+
+v378 opens Trade from the grounded publican at the original Saffroncup counter in the seed −88 stock game. Run the existing city rehearsal against the same archived stage. It uses disposable terms, clicks the real controls for a buy and sale, and cold-reads the shared portfolio and exact city save. Production requires approved terms and an authenticated funding source. [Native Trade evidence](evidence/2026-12-05/v378-stock-commerce.json) · [Commerce continuation](../civilization/CONTINUATION.md)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-commerce
+```
+
 ## What to carry forward
 
 - Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)
