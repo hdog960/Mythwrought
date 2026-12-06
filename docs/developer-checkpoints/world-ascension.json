@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8f3557771132e43d93a73d0f238a6c14199fdfd4",
+  "head": "e9a260b98acfe754e928b9a16eda8fe37d2fd3e9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV 32 physical beds in a staged and cold-reopened original city",
+  "phase": "CIV all 32 original bedside routes verified in the cold city",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Seed -88 [-3,-1] replayed all 12 exact house plots and staged 23 original buildings with 22 bidirectional native links and 2118 cobbles. Cold native recovery verified 32 authored bed anchors and 32 distinct grounded bedside positions. The 1,789,488-byte paving journal stayed below 2 MiB. Published the exact compressed save to skip the terrain search for the next developer.",
-  "blocker": "The 32-bed requirement is met in an isolated original-source city. Stock and production gates remain separate.",
-  "remaining": "Complete the focused stock city replay and 32 home routes. Then prove a resident registration through the existing actor lifecycle for a verified home. Production catalog, ordinary-world activation and physical iPhone are still open.",
-  "next": "Use the published exact gzipped city stage and native report. Complete the --routes cold housing proof and the one stock city replay, then use a native-verified home route for the first exact canonical citizen assignment.",
+  "done": "The exact cold seed -88 city verified all 32 complete native routes between authored exterior portals and grounded bedside positions, in both directions. Published their continuous world-space waypoints and native results in a compact archive alongside the exact save. The shortest confirmed route has 35 waypoints in r1:house:desert:medium:011.",
+  "blocker": "Housing and routes are complete for this isolated city. The larger cohort has yet to gain a canonical resident registration and public admission.",
+  "remaining": "Confirm the stock city save and place a resident using the existing citizen registration and actor owner. Production and physical iPhone gates remain open.",
+  "next": "Use the shortest qualified route and the exact primary placement receipt to integrate one resident with the existing workplace citizen registration and live creature owner, then make a focused Save/cold-reopen witness. Read the current stock replay result before changing its serves files.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native 23-building cold stage, 22 two-way links, 2118 cobbles",
-    "Cold verified all 32 exact beds and 32 grounded positions",
-    "Paving journal 1789488 bytes under 2 MiB and compressed stage byte equality"
+    "Exact native cold housing with authentic open-door positions",
+    "All 32 complete routes walked in both directions",
+    "Compressed route report contains complete continuous waypoints for all 32"
   ],
   "files": [
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city-housing.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city-home-routes.json.gz"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Manual ChatGPT handoff with exact decompression and audit command",
-    "Bundle SHA-256 ee6ba118c9ac9e54a0265ea959b3ed8f90c66777ffb724c6adbca3a3719bce8a. Current run outputs /tmp/mythwrought-v337-full-housing-negative88.routes.json and .browser.json."
+    "Copy-ready manual handoff and exact stage at docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "Shortest route: r1:house:desert:medium:011 bedroom-west at bed anchor [-1913,11,-441]. Existing openWorkplaceCitizen and mobSession.citizenStatus are the registration and actor owners."
   ]
 }
