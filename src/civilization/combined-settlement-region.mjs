@@ -40,6 +40,35 @@ export function prepareCombinedSettlementRoad({ scope, record, survey, isReserve
   return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
 }
 
+function sameScope(first, second) {
+  return first && second && first.seed === second.seed && first.generator === second.generator && first.site === second.site;
+}
+
+async function digestStage(record) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
+  return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export async function matchesReviewedSettlementDraft(reviewed, draft) {
+  if (!sameScope(reviewed?.scope, draft?.scope) || typeof draft.record !== 'string' || typeof draft.roadRecord !== 'string')
+    return false;
+  const [placement, paving] = await Promise.all([digestStage(draft.record), digestStage(draft.roadRecord)]);
+  return placement === reviewed.placementSha256 && paving === reviewed.pavedStageSha256;
+}
+
+/** Open a reviewed region only while both native stages match their original approval. */
+export async function prepareReviewedCombinedSettlementRegion({ reviewed, ...host }, scheduling) {
+  const world = host.getWorld();
+  if (!world) return { ok: false, state: 'world-unavailable' };
+  const scope = { seed: world.seed, generator: world.base?.generationProfile?.generator,
+    site: 'civ:surface-v1:' + [world.seed, host.regionX, host.regionZ].join(':') };
+  if (!reviewed?.catalog || !sameScope(reviewed.scope, scope)) return { ok: false, state: 'unreviewed-settlement-scope' };
+  const ready = await prepareCombinedSettlementRegion({ ...host, catalog: reviewed.catalog }, scheduling);
+  if (ready.state !== 'ready') return ready;
+  if (!await matchesReviewedSettlementDraft(reviewed, ready)) return { ok: false, state: 'reviewed-settlement-stage-changed' };
+  return ready;
+}
+
 // Run before admitting a normal gameplay lease for this slot.
 export async function prepareCombinedSettlementRegion({
   storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, ...surveyOptions

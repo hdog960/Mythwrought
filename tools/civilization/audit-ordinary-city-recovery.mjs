@@ -298,8 +298,8 @@ try {
         const plots = stage(placement).plots;
         const poses = new Map(plots.map(plan => [plan.canonicalId, plan]));
         let index = 0;
-        const prepared = await regional.prepareCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world,
-          regionX, regionZ, catalog: reviewed.catalog, isGeographicallyEligible: entry => poses.has(entry.canonicalId),
+        const prepared = await regional.prepareReviewedCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world,
+          regionX, regionZ, reviewed, isGeographicallyEligible: entry => poses.has(entry.canonicalId),
           candidatesPerPlot: plots.length, buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
             ? doors.buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
           plotOptions(entry) {

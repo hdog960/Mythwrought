@@ -98,7 +98,7 @@ CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinar
   "$trial/seed42.stage.json" --stock-paired-torn
 ```
 
-For a complete browser rehearsal, point `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` at a disposable bounded package containing the same index and review packet. The audit uses the archived seed 42 stage and replays its verified terrain poses through the actual browser catalog and region operation. It then reopens the world through normal game startup.
+For a complete browser rehearsal, point `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` at a disposable bounded package containing the same index and review packet. The audit uses the archived seed 42 stage and replays its verified terrain poses through the actual browser catalog and region operation. The reviewed region operation checks both recomputed stage digests before it exposes the write. The audit then reopens the world through normal game startup.
 
 ```sh
 MYTHWROUGHT_BUILDER_CHECKOUT="$BUILDER" MYTHWROUGHT_REVIEWED_FIXTURE_DIR="$trial/bounded" \
