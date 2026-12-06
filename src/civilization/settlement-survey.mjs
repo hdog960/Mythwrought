@@ -177,7 +177,12 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     let placed = false;
     const candidates = offer.candidates(slot, selected, candidatesPerPlot);
     if (plotPriority) candidates.sort((a, b) => plotPriority(b) - plotPriority(a));
+    const retryPriority = fallbackPlotOptions && searchOptions !== fallbackPlotOptions &&
+      plotPriority && candidates.length > 0 && plotPriority(candidates[0]) > 0;
     for (const entry of candidates) {
+      // Exhaust the wider search for a priority plot before lower-priority
+      // infill can reserve the remaining terrain.
+      if (retryPriority && plotPriority(entry) <= 0) break;
       const options = searchOptions ? searchOptions(entry, site) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
