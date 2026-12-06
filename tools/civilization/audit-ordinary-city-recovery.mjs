@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -19,8 +19,9 @@ const roles = mode === '--roles';
 const workerCourt = mode === '--worker-court';
 const patrolEdit = mode === '--patrol-edit';
 const editedCobbles = [-2005, 9, -287];
+const stockReviewedRegion = mode === '--stock-reviewed-region';
 const stockPairedTorn = mode === '--stock-paired-torn';
-const stockPaired = stockPairedTorn || mode === '--stock-paired';
+const stockPaired = stockReviewedRegion || stockPairedTorn || mode === '--stock-paired';
 const stockRecovery = mode === '--stock-recovery' || stockPaired;
 const stock = stockRecovery || patrolEdit || workerCourt || roles || cinnabar || publican || mode === '--stock';
 const verifyAbsentReceipt = mode === '--stock' || mode === '--publican';
@@ -41,12 +42,34 @@ const entries = Array.from({ length: storage.length }, (_, index) => {
 });
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(import.meta.dirname, '../..');
+assert.ok(!stockReviewedRegion || process.env.MYTHWROUGHT_BUILDER_CHECKOUT && process.env.MYTHWROUGHT_REVIEWED_FIXTURE_DIR,
+  'Set the pinned Builder checkout and the disposable reviewed catalog package for --stock-reviewed-region');
+const builderRoot = stockReviewedRegion && resolve(process.env.MYTHWROUGHT_BUILDER_CHECKOUT, 'src');
+const packageRoot = stockReviewedRegion && resolve(process.env.MYTHWROUGHT_REVIEWED_FIXTURE_DIR);
+let reviewPins;
+if (stockReviewedRegion) {
+  const [index, approval] = await Promise.all(['catalog.json', 'approvals.json'].map(name => readFile(resolve(packageRoot, name))));
+  const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+  const reviewed = JSON.parse(approval);
+  assert.deepEqual(reviewed.scope, scope);
+  assert.equal(reviewed.placementSha256, sha(placement));
+  assert.equal(reviewed.pavedStageSha256, sha(paved));
+  reviewPins = { expectedBuilderHead: reviewed.builderHead, expectedIndexSha256: sha(index), expectedIndexBytes: index.length,
+    expectedApprovalSha256: sha(approval), expectedApprovalBytes: approval.length, expectedScope: scope };
+}
 const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (request, response) => {
   try {
     const path = new URL(request.url, 'http://localhost').pathname;
     if (path === '/rehearse') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Save rehearsal</title>');
+    if (stockReviewedRegion && path.startsWith('/builder/src/')) {
+      const file = resolve(builderRoot, decodeURIComponent(path.slice('/builder/src/'.length)));
+      if (!file.startsWith(builderRoot + sep) || extname(file) !== '.mjs') return response.writeHead(404).end();
+      return response.writeHead(200, { 'Content-Type': mime['.mjs'] }).end(await readFile(file));
+    }
+    if (stockReviewedRegion && /^\/geometry\/(?:[a-f0-9]{64}|catalog|approvals)\.json$/.test(path))
+      return response.writeHead(200, { 'Content-Type': mime['.json'] }).end(await readFile(resolve(packageRoot, path.slice(10))));
     const file = resolve(root, '.' + (path === '/' && stock ? '/index.html' : path));
     const contentType = mime[extname(file)];
     if (!file.startsWith(root + sep) || !contentType) return response.writeHead(404).end();
@@ -62,7 +85,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -187,7 +210,7 @@ try {
         'Paving and its receipt did not finalize under one exclusive save lock: ' + JSON.stringify(road));
       return { placement: placementReceipt, road: road.receipt, revokedAuthorityRefused: true };
     }
-    if (phase === 'paired-paving' || phase === 'paired-tamper') {
+    if (['paired-paving', 'paired-tamper', 'paired-blocked'].includes(phase)) {
       require(match(placement, worldStorage) && worldStorage.getItem(witnessKey)?.startsWith('mythwrought-civ-witness-pair-v1:'),
         'Cold origin lost the saved placement or pending paving stage');
       try {
@@ -198,6 +221,7 @@ try {
         require(error.message.includes('recovery is pending'), String(error));
       }
       if (phase === 'paired-paving') return writePaving(predecessor.placement);
+      if (phase === 'paired-blocked') return predecessor;
       if (stockPairedTorn) {
         const interrupted = await placementOwner.withVillagePlacementOwner(options, owner =>
           owner.apply(writer => writeStage(paved, writer, true)));
@@ -259,6 +283,48 @@ try {
           return { rawTerrainExceededQuota: true, rawQuotaKeptWitness: true };
         }
         throw Error('The raw schema-1 city unexpectedly fit within Chromium localStorage');
+      }
+      if (stockReviewedRegion) {
+        const [source, builder, doors, regional] = await Promise.all([
+          import('/src/civilization/bounded-building-source.mjs'),
+          import('/builder/src/building-pool/unified/catalog.mjs'),
+          import('/builder/src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
+          import('/src/civilization/combined-settlement-region.mjs'),
+        ]);
+        const reviewed = await source.openReviewedBoundedSettlementCatalog(location.origin + '/geometry',
+          { ...reviewPins, createBuildingCatalog: builder.createBuildingCatalog });
+        const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+        const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
+        const plots = stage(placement).plots;
+        const poses = new Map(plots.map(plan => [plan.canonicalId, plan]));
+        let index = 0;
+        const prepared = await regional.prepareCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world,
+          regionX, regionZ, catalog: reviewed.catalog, isGeographicallyEligible: entry => poses.has(entry.canonicalId),
+          candidatesPerPlot: plots.length, buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
+            ? doors.buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
+          plotOptions(entry) {
+            if (entry.canonicalId !== plots[index]?.canonicalId) return { centers: [] };
+            const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);
+            const [width, , depth] = entry.placement.dimensions;
+            const trade = entry.canonicalId.startsWith('r2:');
+            return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
+              z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
+              supportApproach: !trade, tradeApproach: trade };
+          },
+          verifyPlot(entry, { plan }) {
+            const expected = poses.get(entry.canonicalId);
+            if (expected.turns !== plan.turns || !same(expected.origin, plan.origin)) return false;
+            index++;
+            return true;
+          },
+        });
+        require(prepared.ok && prepared.state === 'ready' && prepared.record === placement && prepared.roadRecord === paved &&
+          index === plots.length && prepared.survey.links.length === plots.length - 1,
+          'Browser preparation did not reproduce the reviewed native stages: ' + prepared.state);
+        const committed = await prepared.place();
+        require(committed.ok && committed.state === 'paving-pending' && committed.receipt.revision === 1 &&
+          match(placement, worldStorage), 'The regional native placement did not commit its original receipt');
+        return { placement: committed.receipt, revokedAuthorityRefused: true };
       }
       let first;
       if (cohortTransaction) {
@@ -363,7 +429,7 @@ try {
       'Ordinary recovery affected the unrelated world or left a witness');
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
-    if (cohortTransaction) {
+    if (cohortTransaction && !stockReviewedRegion) {
       const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
       const { BLOCK } = await import('/src/voxel.mjs');
       const at = [0, 40, 0];
@@ -381,12 +447,12 @@ try {
     }
     return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : { exactColdOrdinarySave: true }),
       roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(cohortTransaction ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
+      ...(cohortTransaction && !stockReviewedRegion ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
       ...(stock ? { ...(!stockPaired ? { stockStartupRecoveredCommittedJournal: true } : {}), ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -416,7 +482,10 @@ try {
       assert.equal(await game.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
       await game.close();
     }
-    if (stockPaired) {
+    if (stockReviewedRegion) {
+      prepared = await rehearsal(first, 'paired-blocked', prepared);
+      await first.close();
+    } else if (stockPaired) {
       prepared = await rehearsal(first, 'paired-tamper', prepared);
       const blockedStock = await context.newPage();
       await blockedStock.goto(appUrl, { waitUntil: 'domcontentloaded' });
@@ -717,7 +786,8 @@ try {
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
     authoredBuildings: initial.plots.length, ...(cohortTransaction ? { singleExclusiveCohortTransaction: true } : {}),
     ...(pavingTransaction && !stockPaired ? { singleExclusivePavingTransaction: true, foreignPredecessorRefused: true } : {}),
-    ...(stockPaired ? { stockResumedPairedPaving: true, tamperedPlacementReceiptRefused: true } : {}),
+    ...(stockPaired ? { stockResumedPairedPaving: true, ...(stockReviewedRegion ? {} : { tamperedPlacementReceiptRefused: true }) } : {}),
+    ...(stockReviewedRegion ? { disposableApprovalFixture: true, browserPreparedExactRegion: true, browserAppliedNativeCohort: true } : {}),
     ...(stockPairedTorn ? { pairedPavingJournalRepairedBeforeItsReceipt: true } : {}),
     ...(pairedTransaction ? { pairedPavingColdResumed: true, ordinaryReaderRefusedBetweenStages: true } : {}),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
