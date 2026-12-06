@@ -311,12 +311,13 @@ const desertCityNeighbors = desertCityPopulation || process.argv.includes('--des
 const desertCityStreetGuard = process.argv.includes('--desert-city-street-guard');
 const desertCityCommute = process.argv.includes('--desert-city-commute');
 const desertCityCinnabarQuest = process.argv.includes('--desert-city-cinnabar-quest');
+const desertCityCinnabarEntrance = process.argv.includes('--desert-city-cinnabar-entrance');
 const desertCityFreshLedger = process.argv.includes('--desert-city-fresh-ledger');
 const desertCityCounterLandmark = desertCityFreshLedger || process.argv.includes('--desert-city-counter-landmark');
 const desertCityStaffedCounter = desertCityCounterLandmark || process.argv.includes('--desert-city-staffed-counter');
 const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--desert-city-counter');
 const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || desertCityStreetGuard ||
-  process.argv.includes('--desert-city-resident');
+  desertCityCinnabarEntrance || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
 assert.ok(!(desertCityResident || desertCityCinnabarQuest) || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
@@ -3691,6 +3692,40 @@ try {
       ...(stockSave ? { stockSave } : {}),
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
+  } else if (desertCityCinnabarEntrance) {
+    await first?.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const proof = JSON.parse(await readFile(resolve(root,
+      'docs/developer-checkpoints/evidence/2026-12-05/v351-saffroncup-cinnabar-native-journey.json'), 'utf8'));
+    assert.equal(proof.pavedStageSha256, createHash('sha256').update(surveyedVillage.paved).digest('hex'));
+    const [x, y, z] = proof.marketDoor.at;
+    const door = proof.route.findIndex(point => point.feet === y && point.z === z);
+    assert.ok(door > 0);
+    const outside = proof.route[door - 1], inside = proof.route[door + 1];
+    await active.evaluate(({ outside, inside, door }) => {
+      const game = window.__mythwroughtTest, x = Math.floor(outside.x + .5);
+      if (game.block(...door) !== 67) throw Error('The original Cinnabar door is missing');
+      game.teleportCave(x, outside.feet, outside.z, { offsetX: outside.x + .5 - x });
+      game.aimAtStagedPoint(inside.x + .5, inside.feet + 1.55, inside.z + .5);
+    }, { outside, inside, door: [x, y, z] });
+    const started = await active.waitForFunction(({ outside, z }) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && Math.floor(pose.z) > z && Math.abs(pose.feet - outside.feet) < .025 ? pose : null;
+    }, { outside, z }, { timeout: 45000 }).then(handle => handle.jsonValue());
+    await active.keyboard.down('w');
+    let entered;
+    try {
+      entered = await active.waitForFunction(({ inside, y, z }) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && pose.z < z - .15 &&
+          Math.abs(pose.feet - y) < .025 && Math.abs(pose.x - inside.x - .5) < .1 ? pose : null;
+      }, { inside, y, z }, { timeout: 45000 }).then(handle => handle.jsonValue());
+    } finally { await active.keyboard.up('w'); }
+    assert.deepEqual(errors, []);
+    const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
+      originalDoor: proof.marketDoor, started, entered, stockForward: true }, null, 2));
   } else if (desertCityStreetGuard) {
     await first?.close();
     const active = await openApp();
