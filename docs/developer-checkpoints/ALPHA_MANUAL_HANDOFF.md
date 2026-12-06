@@ -152,6 +152,12 @@ v384 also moves the publican off-world when the player leaves her behind, instea
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-counter-leave
 ```
 
+v385 keeps a stood-down publican's route place and re-admits her there when the route clears. `--publican-route-block` places a stone on route point 190 with the normal Place control, sees her stand down, mines it, sees her return at the same place and intent, later finds the counter staffed, and compares the cold city by decoded voxel edits. [Re-admission evidence](evidence/2026-12-06/v385-publican-route-block.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --publican-route-block
+```
+
 ## What to carry forward
 
 - Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)

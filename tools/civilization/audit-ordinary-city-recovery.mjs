@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-leave', '--publican-route-edit', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-leave', '--publican-route-edit', '--publican-route-block', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -19,13 +19,15 @@ const stockCounterLeave = mode === '--stock-counter-leave';
 const stockCounterReturn = stockCounterLeave || mode === '--stock-counter-return';
 const stockCommerce = stockHandcraft || stockCounterReturn || mode === '--stock-commerce';
 const publicanRouteEdit = mode === '--publican-route-edit';
-const publican = population || retirement || stockCommerce || publicanRouteEdit || mode === '--publican';
+const publicanRouteBlock = mode === '--publican-route-block';
+const publican = population || retirement || stockCommerce || publicanRouteEdit || publicanRouteBlock || mode === '--publican';
 const cinnabar = mode === '--cinnabar';
 const roles = mode === '--roles';
 const workerCourt = mode === '--worker-court';
 const patrolEdit = mode === '--patrol-edit';
 // One authored cobble: the street guard's patrol, or the Saffroncup publican's commute.
-const editedCobbles = mode === '--publican-route-edit' ? [-2018, 5, -286] : [-2005, 9, -287];
+const editedCobbles = mode === '--publican-route-edit' ? [-2018, 5, -286] :
+  mode === '--publican-route-block' ? [-2017, 11, -268] : [-2005, 9, -287];
 const stockReviewedRegion = mode === '--stock-reviewed-region';
 const stockPairedTorn = mode === '--stock-paired-torn';
 const stockPaired = stockReviewedRegion || stockPairedTorn || mode === '--stock-paired';
@@ -92,7 +94,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanRouteBlock, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -416,6 +418,7 @@ try {
       return { ...prepared, road: await commitRoad(first.receipt) };
     }
     const coldEdit = patrolEdit ? saveRepair.readVillagePlacementSave(worldStorage, seed) : null;
+    let coldVoxels = null;
     if (coldEdit) {
       const original = stage(paved).staged;
       const expected = JSON.parse(original.pack2[0]);
@@ -424,6 +427,19 @@ try {
       require(same(JSON.parse(coldEdit.pack2[0]), { ...expected, cells }), 'The stock Pack 2 edit changed additional paving');
       require(Object.entries(original).every(([name, bytes]) => name === 'pack2' || same(bytes, coldEdit[name])),
         'The stock paving edit changed another native save');
+    } else if (publicanRouteBlock) {
+      // The stock Place and Mine of one stone leave the same voxels; the edit journal may store them in a new order.
+      const { staged } = stage(paved);
+      const saved = saveRepair.readVillagePlacementSave(worldStorage, seed, { includePack3: Object.hasOwn(staged, 'pack3') });
+      const changed = Object.keys(staged).filter(name => !same(staged[name], saved[name]));
+      const open = storage => runtime.openM2World(storage, runtime.planM2WorldChoice(String(seed))).world;
+      const voxels = world => [world.edits, world.base?.edits].flatMap(edits =>
+        edits ? [[...edits.entries()].map(([key, id]) => key + '=' + id).sort()] : []);
+      const savedWorld = open(worldStorage), stagedWorld = open(saveRepair.draftVillagePlacementStorage(seed, staged));
+      require(changed.every(name => name === 'base') && same(voxels(savedWorld), voxels(stagedWorld)) &&
+        savedWorld.get(...editedCobbles) === 0 && stagedWorld.get(...editedCobbles) === 0,
+        'The placed and mined stone changed the city voxels: ' + JSON.stringify(changed));
+      coldVoxels = { changedSaveOwners: changed, sameVoxelEdits: true };
     } else if (stock || pavingTransaction) {
       require(match(paved, worldStorage), 'Cold startup failed to retain the exact ordinary city');
     } else {
@@ -545,15 +561,16 @@ try {
         worldStorage.getItem(witnessKey) === null && same(saveRepair.readVillagePlacementSave(worldStorage, seed), edited),
         'A repeated generation request changed the player edit or its receipt');
     }
-    return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : { exactColdOrdinarySave: true }),
+    return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : coldVoxels ? {} : { exactColdOrdinarySave: true }),
       roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
       ...(cohortTransaction && !stockReviewedRegion ? { committedCitySkippedAfterPlayerEdit: true, unsignedRegionPreservedSave: true } : {}),
       ...(stock ? { ...(!stockPaired ? { stockStartupRecoveredCommittedJournal: true } : {}), ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       ...(production ? { production } : {}),
+      ...(coldVoxels ? { coldVoxels } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanRouteBlock, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -1017,6 +1034,81 @@ try {
         workday = { ...serving, secondWriterRefused, pristineRoute: pristine, minedCommuteCobble: cell, stockMine: true,
           publicanStoodDown: true, blockedRoutePoints: edited.blocked, stockSave: true,
           coldResidents: cold.residents, coldPublicanStayedClosed: true };
+      } else if (publicanRouteBlock) {
+        const game = () => continued.evaluate(() => {
+          const test = window.__mythwroughtTest;
+          return { route: test.stockDesertCityRoute(), publican: test.stockDesertCityPublican()?.citizen ?? null };
+        });
+        const pristine = await game();
+        assert.deepEqual(pristine.route, { blocked: [], publicanCurrent: true });
+        // Place one stone on the tavern floor where route point 190 stands, then mine it again.
+        const cell = [-2017, 11, -268], floor = [-2017, 10, -268];
+        await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2016, 11, -268));
+        await continued.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+        assert.equal(await continued.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 0);
+        await continued.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + 1.001, z + .5), floor);
+        await continued.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+          floor.join(','), { timeout: 15000 });
+        const beforeBlock = await game();
+        await continued.locator('#place').click();
+        const stoodDown = await continued.waitForFunction(cell => {
+          const test = window.__mythwroughtTest;
+          return test.block(...cell) === 3 && test.stockDesertCityPublican()?.citizen === null ?
+            test.stockDesertCityRoute() : null;
+        }, cell, { timeout: 25000 }).then(handle => handle.jsonValue());
+        assert.equal(stoodDown.publicanCurrent, false);
+        assert.ok(stoodDown.blocked.includes(190), JSON.stringify(stoodDown));
+        const blockedStatus = await continued.locator('#status').textContent();
+        await continued.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + .5, z + .5), cell);
+        await continued.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+          cell.join(','), { timeout: 15000 });
+        await continued.locator('#dig').click();
+        const readmitted = await continued.waitForFunction(cell => {
+          const test = window.__mythwroughtTest;
+          const route = test.stockDesertCityRoute(), citizen = test.stockDesertCityPublican()?.citizen;
+          return test.block(...cell) === 0 && route?.publicanCurrent && route.blocked.length === 0 && citizen ?
+            { route, citizen } : null;
+        }, cell, { timeout: 25000 }).then(handle => handle.jsonValue());
+        const before = beforeBlock.publican?.actor?.position ?? beforeBlock.publican?.distant?.position;
+        const after = readmitted.citizen.actor?.position ?? readmitted.citizen.distant?.position;
+        assert.ok(before && after && Math.hypot(...[0, 1, 2].map(axis => before[axis] - after[axis])) < 1,
+          'The re-admitted publican did not resume where she stood down: ' + JSON.stringify({ before, after }));
+        assert.equal(readmitted.citizen.intent, beforeBlock.publican.intent);
+        // Leave her to her schedule and walk back in as she approaches the counter.
+        await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2192, 13, -655));
+        const away = Date.now();
+        const approaching = await continued.waitForFunction(stance => {
+          const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
+          const point = status?.distant?.position;
+          return point && status.intent === 'walk-to-tavern-counter' &&
+            Math.max(Math.abs(Math.floor(point[0] / 16) - Math.floor(stance[0] / 16)),
+              Math.abs(Math.floor(point[2] / 16) - Math.floor(stance[2] / 16))) <= 3 ? status : null;
+        }, stance, { timeout: 420000 }).then(handle => handle.jsonValue());
+        await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+        const staffed = await continued.waitForFunction(() => {
+          const current = window.__mythwroughtTest.stockDesertCityPublican();
+          return current?.access && current.citizen?.actor?.grounded ? current : null;
+        }, undefined, { timeout: 180000 }).then(handle => handle.jsonValue());
+        const staffedSeconds = Math.round((Date.now() - away) / 1000);
+        assert.deepEqual(staffed.access.point, stance);
+        await continued.locator('#menu').click();
+        await continued.locator('#advancedMenu summary').click();
+        await continued.locator('#save').click();
+        assert.match(await continued.locator('#status').textContent(), /World edits verified and saved/);
+        await continued.reload({ waitUntil: 'domcontentloaded' });
+        const cold = await continued.waitForFunction(() => {
+          const test = window.__mythwroughtTest;
+          const route = test?.stockDesertCityRoute?.();
+          return route ? { route, residents: test.stockDesertCityResidents().length } : null;
+        }, undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+        assert.deepEqual(cold.route, { blocked: [], publicanCurrent: true });
+        assert.equal(cold.residents, 32);
+        assert.equal(await continued.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 0);
+        workday = { ...serving, secondWriterRefused, pristineRoute: pristine.route, placedStone: cell, stockPlace: true,
+          stoodDown: stoodDown.blocked, blockedStatus, stockMine: true, readmittedRoute: readmitted.route,
+          readmittedAt: after, stoodDownAt: before, resumedIntent: readmitted.citizen.intent,
+          approachedOffWorld: approaching.distant.position, staffedSeconds, staffedCounter: staffed.access.point,
+          stockSave: true, coldResidents: cold.residents, coldRoute: cold.route };
       } else if (population) {
         const city = await continued.evaluate(() => {
           const game = window.__mythwroughtTest;

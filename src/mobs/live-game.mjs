@@ -249,12 +249,16 @@ export function createLiveMobSession({
       }
     }
     if(!owner.isCurrent()){
+      const position=citizen.actorId&&engine.get(citizen.actorId)?.position;
       if(citizen.actorId){
         engine.transition(citizen.actorId,'removed');
         citizenActors.delete(citizen.actorId);
       }
       citizen.actorId=null;
       citizen.alert=null;
+      // An opted-in citizen who stands down keeps her place on the route. Her schedule waits while her
+      // owner is not current and resumes from there when it is current again.
+      if(owner.continueUnloaded&&position)enterUnloaded(citizen,[...position]);
       return;
     }
     if(!citizen.actorId){
