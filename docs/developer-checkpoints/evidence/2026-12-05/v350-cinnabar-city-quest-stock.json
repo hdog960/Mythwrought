@@ -1,0 +1,71 @@
+{
+  "release": "20261205-cinnabar-city-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:-88:-3:-1",
+  "seed": -88,
+  "generator": "mythwrought-world-ascension-v45",
+  "quest": {
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:quest:accept",
+          "attemptId": "discovery:quest:cinnabar-city-exchange",
+          "sourceRevision": "1",
+          "evidence": "{\"id\":\"cinnabar-arrival--88--3--1\",\"label\":\"Cinnabar Arrival Arcade\",\"sourceRevision\":1,\"point\":[-1930,13,-310],\"digest\":\"753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3\"}",
+          "expectedRevision": 0
+        },
+        "claim": "discovery:quest:cinnabar-city-exchange",
+        "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-city-exchange\",\"arrivalId\":\"cinnabar-arrival--88--3--1\"}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:cinnabar:market",
+          "attemptId": "cinnabar-market--88--3--1",
+          "sourceRevision": "2",
+          "evidence": "{\"id\":\"cinnabar-market--88--3--1\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-1920,13,-320],\"digest\":\"753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3\"}",
+          "expectedRevision": 1
+        },
+        "claim": "cinnabar-market--88--3--1",
+        "outcome": "{\"id\":\"cinnabar-market--88--3--1\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-1920,13,-320],\"digest\":\"753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3\"}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:quest:complete",
+          "attemptId": "discovery:quest:cinnabar-city-exchange:complete",
+          "sourceRevision": "2",
+          "evidence": "{\"questId\":\"discovery:quest:cinnabar-city-exchange\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:-88\",\"profileId\":\"mythwrought-world-ascension-v45\",\"generation\":\"civ-adventure:cinnabar-arrival--88--3--1\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+          "expectedRevision": 2
+        },
+        "claim": "discovery:quest:cinnabar-city-exchange:complete",
+        "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-city-exchange\",\"marketId\":\"cinnabar-market--88--3--1\"}"
+      }
+    ],
+    "arrivalMarker": {
+      "id": "cinnabar-arrival--88--3--1",
+      "label": "Cinnabar Arrival Arcade",
+      "kind": "institution",
+      "x": -1929.5,
+      "y": 13,
+      "z": -309.5
+    },
+    "marketMarker": {
+      "id": "cinnabar-market--88--3--1",
+      "label": "Cinnabar Split Yard Exchange",
+      "kind": "institution",
+      "x": -1919.5,
+      "y": 13,
+      "z": -319.5
+    },
+    "trackUsesObservedPlaces": true,
+    "exactColdQuest": true,
+    "exactColdMap": true,
+    "originalPlacementReceipt": true
+  },
+  "exactCitySave": true
+}

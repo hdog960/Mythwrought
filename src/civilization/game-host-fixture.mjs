@@ -343,7 +343,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
       const cinnabarReceipts = placements.filter(receipt => receipt === primaryPlacement || receipt.request.source === 'civ:extension');
       if (cinnabarReceipts.length && saves.isCurrent()) {
-        const { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } =
+        const { openCinnabarWorker, readCinnabarCityArcade, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } =
           await import('./cinnabar-citizen.mjs');
         const stationed = new Set();
         for (const receipt of cinnabarReceipts) {
@@ -352,9 +352,9 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           if (!workday || stationed.has(workday.citizenId)) continue;
           stationed.add(workday.citizenId);
           observedInstitutions.push(readCinnabarMarket(workday));
-          const town = receipt === primaryPlacement && readCinnabarTown(workday);
-          if (town) {
-            observedInstitutions.push(town);
+          const arrival = receipt === primaryPlacement && (readCinnabarTown(workday) ?? readCinnabarCityArcade(workday));
+          if (arrival) {
+            observedInstitutions.push(arrival);
             connectCinnabarQuest = async (readVisit, isCurrent) => {
               const { openCinnabarQuest } = await import('../age-of-integration/private-cinnabar-quest.mjs');
               return openCinnabarQuest({ indexedDB: databaseFactory, scope, placementReceipt: receipt,

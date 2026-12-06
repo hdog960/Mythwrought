@@ -309,13 +309,14 @@ assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityCommute = process.argv.includes('--desert-city-commute');
+const desertCityCinnabarQuest = process.argv.includes('--desert-city-cinnabar-quest');
 const desertCityFreshLedger = process.argv.includes('--desert-city-fresh-ledger');
 const desertCityCounterLandmark = desertCityFreshLedger || process.argv.includes('--desert-city-counter-landmark');
 const desertCityStaffedCounter = desertCityCounterLandmark || process.argv.includes('--desert-city-staffed-counter');
 const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--desert-city-counter');
 const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
-assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
+assert.ok(!(desertCityResident || desertCityCinnabarQuest) || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
 assert.ok(!saffroncupPublican || surveyedNaturalDesertCity && placementIdentities,
@@ -813,7 +814,7 @@ const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce || surveyedRe
   (productionFunding ? '&production-funding-fixture=1' : '') +
   (templeDiscovery || willowchoirQuest ? '&temple-discovery-fixture=1' : '') +
   (willowchoirQuest ? '&civ-willowchoir-quest=1' : '') +
-  (surveyedCinnabarQuest ? '&civ-cinnabar-quest=1' : '');
+  (surveyedCinnabarQuest || desertCityCinnabarQuest ? '&civ-cinnabar-quest=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
 let browser;
@@ -1660,7 +1661,7 @@ try {
     assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
   }
   let first, primaryReceipt;
-  if (generatedRecovery || snowFocused || nativeCityVisuals || desertCityResident) {
+  if (generatedRecovery || snowFocused || nativeCityVisuals || desertCityResident || desertCityCinnabarQuest) {
     const pending = await state();
     assert.ok(pending.witness && !pending.physicalRecovered);
     if (generatedRecovery) {
@@ -1754,7 +1755,7 @@ try {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
     const finalSnowStage = snowDistrictStreets?.records.at(-1) ?? rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
     const finalNorthernStage = signedSnowStages.at(-1)?.record;
-    if (snowFocused || (nativeCityVisuals || desertCityResident) && record === surveyedVillage.paved ||
+    if (snowFocused || (nativeCityVisuals || desertCityResident || desertCityCinnabarQuest) && record === surveyedVillage.paved ||
         finalSnowStage && record !== finalSnowStage || finalNorthernStage && record !== finalNorthernStage ||
         (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
         duneclaspTrade && record === duneclaspGates.record || seed42CityVisuals && record === schoolhouse.record) {
@@ -2386,28 +2387,29 @@ try {
   }
 
   async function verifyCinnabarQuest(page, receipt) {
-    const { readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
-    const { cinnabarQuestId, cinnabarQuestName } = await import('../src/age-of-integration/private-cinnabar-quest.mjs');
+    const { readCinnabarMarket, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
+    const { readCinnabarQuestStart } = await import('../src/age-of-integration/private-cinnabar-quest.mjs');
     const workday = readCinnabarWorkday(receipt);
-    const town = readCinnabarTown(workday), market = readCinnabarMarket(workday);
-    assert.ok(town);
+    const start = readCinnabarQuestStart(workday), market = readCinnabarMarket(workday);
+    assert.ok(start);
+    const { landmark: arrival, id: cinnabarQuestId, name: cinnabarQuestName } = start;
     const begin = active => active.getByRole('button', { name: cinnabarQuestName, exact: true });
     const journal = active => active.getByRole('region', { name: 'Adventure journal' });
     const openJournal = active => active.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
-    const read = active => readCivicAdventureBytes(active, 'civ-adventure:' + town.id);
+    const read = active => readCivicAdventureBytes(active, 'civ-adventure:' + arrival.id);
     const objective = 'Follow the arrival arcade to the low red court of Cinnabar Split Yard Exchange.';
     assert.equal(await begin(page).isVisible(), false);
-    const townMarker = await discoverGroundedLandmark(page, town, workday.course[1].map(Math.floor));
+    const arrivalMarker = await discoverGroundedLandmark(page, arrival, workday.course[1].map(Math.floor));
     await begin(page).tap();
     await page.getByRole('button', { name: 'Adventure Journal', exact: true }).waitFor();
     const accepted = JSON.parse(await read(page));
     assert.equal(accepted.revision, 1);
     assert.equal(accepted.receipts[0].claim, cinnabarQuestId);
-    assert.deepEqual(JSON.parse(accepted.receipts[0].request.evidence).point, town.point);
+    assert.deepEqual(JSON.parse(accepted.receipts[0].request.evidence).point, arrival.point);
     await openJournal(page);
     await journal(page).getByText(objective + ' — 0/1', { exact: true }).waitFor();
     await journal(page).getByRole('button', { name: 'Track quest', exact: true }).tap();
-    assert.equal(await page.locator('#navLandmarkList').inputValue(), town.id);
+    assert.equal(await page.locator('#navLandmarkList').inputValue(), arrival.id);
     await page.locator('#closeExploration').tap();
     assert.deepEqual(await readCivicLandmark(page, market.id), []);
     const marketMarker = await discoverGroundedLandmark(page, market, workday.course.at(-2).map(Math.floor));
@@ -2438,10 +2440,12 @@ try {
     await journal(reopened).getByRole('button', { name: 'Completed', exact: true }).tap();
     await journal(reopened).getByText(objective + ' — 1/1', { exact: true }).waitFor();
     assert.equal(await read(reopened), raw);
-    assert.deepEqual(await readCivicLandmark(reopened, town.id), [townMarker]);
+    assert.deepEqual(await readCivicLandmark(reopened, arrival.id), [arrivalMarker]);
     assert.deepEqual(await readCivicLandmark(reopened, market.id), [marketMarker]);
     assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
-    return { reopened, quest: { receipts: recorded.receipts, townMarker, marketMarker, trackUsesObservedPlaces: true,
+    return { reopened, quest: { receipts: recorded.receipts,
+      ...(start.arrivalField === 'townId' ? { townMarker: arrivalMarker } : { arrivalMarker }),
+      marketMarker, trackUsesObservedPlaces: true,
       exactColdQuest: true, exactColdMap: true, originalPlacementReceipt: true } };
   }
 
@@ -3685,6 +3689,17 @@ try {
       ...(stockSave ? { stockSave } : {}),
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
+  } else if (desertCityCinnabarQuest) {
+    await first?.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const result = await verifyCinnabarQuest(active, primaryReceipt);
+    const release = await result.reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'),
+      surveyedEvidence.pavedSaveSha256);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, quest: result.quest,
+      exactCitySave: true }, null, 2));
   } else if (desertCityCounter) {
     await first?.close();
     let nativeService, legacyWorkplace, legacyWorkday;

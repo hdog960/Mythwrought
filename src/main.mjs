@@ -1612,19 +1612,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     },{once:true});
     void Promise.all([
       developmentHost.connectCinnabarQuest(readVisit,isCurrent),
-      import('./age-of-discovery/first-descent-journal.mjs'),
-      import('./age-of-integration/private-cinnabar-quest.mjs')
-    ]).then(([owner,journal,{cinnabarQuestId,cinnabarQuestName}])=>{
+      import('./age-of-discovery/first-descent-journal.mjs')
+    ]).then(([owner,journal])=>{
       if(!isCurrent()){owner.dispose();return;}
       quest=owner;
-      begin.textContent=cinnabarQuestName;
+      begin.textContent=owner.questName;
       function showJournal(){
         if(questJournal||!isCurrent()||owner.status()==='available')return;
         questJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
-          resumeWorld:resumeAdventure,questId:cinnabarQuestId,questName:cinnabarQuestName,
+          resumeWorld:resumeAdventure,questId:owner.questId,questName:owner.questName,
           trackingHint:'Follow the arcade to the low red market court.',
           trackLandmark:close=>isCurrent()&&exploration.openLandmark(
-            owner.status()==='active'?owner.townId:owner.marketId,close)});
+            owner.status()==='active'?owner.arrivalId:owner.marketId,close)});
       }
       showJournal();
       begin.onclick=async()=>{
@@ -1632,14 +1631,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         try{
           if(await owner.begin()){
             showJournal();
-            message('Explore Cinnabar Town started');
+            message(owner.questName+' started');
           }
         }catch{if(isCurrent())message('The Cinnabar quest could not be started');}
         finally{begin.disabled=false;canvas.focus({preventScroll:true});}
       };
       let lastMarketAttempt=-Infinity;
       updateCinnabarQuest=visit=>{
-        const available=visit?.id===owner.townId&&owner.canBegin();
+        const available=visit?.id===owner.arrivalId&&owner.canBegin();
         if(controls.hidden===available)controls.hidden=!available;
         if(visit?.id!==owner.marketId||owner.status()!=='active')return;
         const now=performance.now();

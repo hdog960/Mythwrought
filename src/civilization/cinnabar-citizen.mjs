@@ -57,6 +57,14 @@ export function readCinnabarTown(workday) {
     point: workday.course[0].map(Math.floor), floor: BLOCK.WOOD };
 }
 
+export function readCinnabarCityArcade(workday) {
+  const { site, seed } = workday.placement.scope;
+  const [, regionX, regionZ] = site.split(':').slice(2).map(Number);
+  if (workday.placementCount < 20 || settlementClassAtRegion(seed, regionX, regionZ) !== 'city') return null;
+  return { id: 'cinnabar-arrival-' + [seed, regionX, regionZ].join('-'), label: 'Cinnabar Arrival Arcade',
+    point: workday.course[0].map(Math.floor), floor: BLOCK.WOOD };
+}
+
 export function openCinnabarWorker(ports, workday) {
   const { placement, reference, course, citizenId, workplace, registryGeneration } = workday;
   const shifts = [course.slice(1), course.slice(0, -1).reverse()];
