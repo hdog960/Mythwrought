@@ -289,11 +289,11 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       async pairedPaving() {
         if (pair?.active !== 'paving') return null;
         const road = read();
-        if (road.state !== 'prior') return null;
+        if (!['prior', 'partial', 'journal-recoverable', 'staged'].includes(road.state)) return null;
         const witness = stored;
         const placement = await uncompressWitness(pair.placement);
         const reference = villagePlacementReceiptReference(identity, await stageDigest(placement), 'placement');
-        if (!current() || storage.getItem(witnessKey) !== witness || read().state !== 'prior')
+        if (!current() || storage.getItem(witnessKey) !== witness || read().state !== road.state)
           return { ok: false, state: 'stale-finalization' };
         if (!consecutiveVillageRoadStages(placement, road.record, identity))
           return { ok: false, state: 'unmatched-paving-stage' };
@@ -359,7 +359,10 @@ export async function withReconciledVillageWorld({ seed, generator, readCommitte
       if (!reopened.ok) return reopened;
     }
     const resolved = await owner.finalize(readCommittedReceipt, { repairWithReceipt });
-    if (!resolved.ok) return resolved;
+    if (!resolved.ok) {
+      if (resumePairedPaving && resolved.state === 'receipt-unverified') return await owner.pairedPaving() ?? resolved;
+      return resolved;
+    }
     if (resumePairedPaving && resolved.state === 'paving-pending')
       return await owner.pairedPaving() ?? { ok: false, state: 'unmatched-paving-stage' };
     return owner.startLiveWorld(resolved, start);

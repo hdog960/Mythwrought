@@ -64,6 +64,13 @@ export function placeCombinedVillagePaving({ indexedDB, record, scope, placement
     if (pending.state !== 'empty' && pending.record !== record) return { ok: false, state: 'unmatched-stage' };
     let staged = pending.state === 'empty' ? await owner.prepare(record) : pending;
     if (staged.state === 'prior') staged = await owner.apply(storage => writeStagedVillagePaving(storage, scope, record));
+    if (['partial', 'journal-recoverable'].includes(staged.state)) {
+      const paired = await owner.pairedPaving();
+      if (!paired?.ok || paired.precedingPlacementReference !== status.receipt.request.evidence)
+        return { ok: false, state: 'receipt-unverified' };
+      staged = owner.repair();
+      if (!staged.ok) return staged;
+    }
     if (staged.state !== 'staged') return { ok: false, state: staged.state };
     const committed = await commit(owner);
     if (!committed.ok) return committed;

@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -19,7 +19,8 @@ const roles = mode === '--roles';
 const workerCourt = mode === '--worker-court';
 const patrolEdit = mode === '--patrol-edit';
 const editedCobbles = [-2005, 9, -287];
-const stockPaired = mode === '--stock-paired';
+const stockPairedTorn = mode === '--stock-paired-torn';
+const stockPaired = stockPairedTorn || mode === '--stock-paired';
 const stockRecovery = mode === '--stock-recovery' || stockPaired;
 const stock = stockRecovery || patrolEdit || workerCourt || roles || cinnabar || publican || mode === '--stock';
 const verifyAbsentReceipt = mode === '--stock' || mode === '--publican';
@@ -61,7 +62,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -137,12 +138,12 @@ try {
       if (combined) interrupt();
       return result.receipt;
     }
-    function writeStage(record, writer) {
+    function writeStage(record, writer, leavePriorPrimary = false) {
       const { staged } = stage(record);
       const keyGroups = saveRepair.villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') });
       for (const [name, keys] of Object.entries(keyGroups)) for (const [index, key] of keys.entries()) {
         const value = staged[name][index];
-        if (writer.getItem(key) === value) continue;
+        if (leavePriorPrimary && name === 'base' && index === 0 || writer.getItem(key) === value) continue;
         if (value === null) writer.removeItem(key);
         else writer.setItem(key, value);
       }
@@ -197,6 +198,12 @@ try {
         require(error.message.includes('recovery is pending'), String(error));
       }
       if (phase === 'paired-paving') return writePaving(predecessor.placement);
+      if (stockPairedTorn) {
+        const interrupted = await placementOwner.withVillagePlacementOwner(options, owner =>
+          owner.apply(writer => writeStage(paved, writer, true)));
+        require(interrupted.state === 'journal-recoverable', 'Expected an interruption before the paving primary write');
+        provePending();
+      }
       const pending = worldStorage.getItem(witnessKey);
       const prefix = 'mythwrought-civ-witness-pair-v1:';
       const altered = JSON.parse(pending.slice(prefix.length));
@@ -212,8 +219,9 @@ try {
       return { ...predecessor, pending, tampered };
     }
     if (phase === 'paired-restore') {
-      require(match(placement, worldStorage) && worldStorage.getItem(witnessKey) === predecessor.tampered,
-        'Stock changed the world while its exact preceding receipt was absent');
+      if (stockPairedTorn) provePending();
+      else require(match(placement, worldStorage), 'Stock changed the placement without its exact preceding receipt');
+      require(worldStorage.getItem(witnessKey) === predecessor.tampered, 'Stock retired the invalid continuation');
       worldStorage.setItem(witnessKey, predecessor.pending);
       return { placement: predecessor.placement };
     }
@@ -378,7 +386,7 @@ try {
         combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, verifyAbsentReceipt, patrolEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -710,6 +718,7 @@ try {
     authoredBuildings: initial.plots.length, ...(cohortTransaction ? { singleExclusiveCohortTransaction: true } : {}),
     ...(pavingTransaction && !stockPaired ? { singleExclusivePavingTransaction: true, foreignPredecessorRefused: true } : {}),
     ...(stockPaired ? { stockResumedPairedPaving: true, tamperedPlacementReceiptRefused: true } : {}),
+    ...(stockPairedTorn ? { pairedPavingJournalRepairedBeforeItsReceipt: true } : {}),
     ...(pairedTransaction ? { pairedPavingColdResumed: true, ordinaryReaderRefusedBetweenStages: true } : {}),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
     ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}), ...(workerArrival ? { workerArrival } : {}), ...(patrolChange ? { patrolChange } : {}) }, null, 2));
