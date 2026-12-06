@@ -43,7 +43,10 @@ export async function openLeasedLiveMobSession({ locks, storage, isolated, loadC
     closing = (async () => {
       let saved = null;
       try {
-        if (save === true && held) saved = session.save();
+        if (save === true && held) {
+          saved = session.save();
+          session.saveCitizen();
+        }
       } finally {
         held = false;
         try {

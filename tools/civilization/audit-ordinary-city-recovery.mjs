@@ -8,9 +8,10 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican'].includes(mode) && process.argv.length <= 4,
-  'Pass CITY_STAGE with optional --combined, --stock or --publican for a disposable browser save rehearsal.');
-const publican = mode === '--publican';
+assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement'].includes(mode) && process.argv.length <= 4,
+  'Pass CITY_STAGE with optional --combined, --stock, --publican or --publican-retirement.');
+const retirement = mode === '--publican-retirement';
+const publican = retirement || mode === '--publican';
 const stock = publican || mode === '--stock';
 const combined = stock || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
@@ -47,7 +48,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, retirement }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -195,11 +196,11 @@ try {
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
     return { exactColdOrdinarySave: true, roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
-      ...(stock ? { stockStartupRecoveredCommittedJournal: true, absentReceiptPreservedTornSave: true } :
+      ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(!retirement ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, retirement });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -214,13 +215,15 @@ try {
   let prepared = await rehearsal(first, 'stage');
   let institution, workday;
   if (stock) {
-    const game = await context.newPage();
     const appUrl = url + '/?production-ui=1';
-    await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
-    await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
-      undefined, { timeout: 90000 });
-    assert.equal(await game.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
-    await game.close();
+    if (!retirement) {
+      const game = await context.newPage();
+      await game.goto(appUrl, { waitUntil: 'domcontentloaded' });
+      await game.waitForFunction(() => document.querySelector('#notice').textContent.includes('needs its exact saved receipt'),
+        undefined, { timeout: 90000 });
+      assert.equal(await game.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+      await game.close();
+    }
     prepared = await rehearsal(first, 'stock-commit', prepared);
     const continued = await context.newPage();
     await continued.goto(appUrl, { waitUntil: 'domcontentloaded' });
@@ -247,11 +250,41 @@ try {
           isolated: true, seed, worldKind: 'normal' }) === null;
       }, scope.seed);
       assert.equal(secondWriterRefused, true);
-      await continued.locator('#menu').click();
-      await continued.locator('#advancedMenu summary').click();
-      await continued.locator('#save').click();
-      assert.match(await continued.locator('#saveHealth').textContent(), /^Verified biome-generation profile/);
-      workday = { ...serving, secondWriterRefused, stockSave: true };
+      if (retirement) {
+        const readWorkday = () => first.evaluate(async ({ id, seed }) => {
+          const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+          const { saffroncupLedgerWorkdaySuffix } = await import('/src/civilization/desert-city-resident.mjs');
+          const { saveFingerprint } = await import('/src/persistence.mjs');
+          const key = 'mythwrought-civ-' + id + saffroncupLedgerWorkdaySuffix + '-workday-v1:' + seed;
+          const raw = mountainV8Storage(localStorage).getItem(key);
+          if (raw === null) return null;
+          const { payload, checksum } = JSON.parse(raw);
+          if (checksum !== saveFingerprint(payload)) throw Error('Invalid stock workday checksum');
+          return { raw, payload: JSON.parse(payload) };
+        }, { id: serving.citizen.id, seed: scope.seed });
+        assert.equal(await readWorkday(), null);
+        await continued.goto(url + '/rehearse', { waitUntil: 'domcontentloaded' });
+        const saved = await readWorkday();
+        assert.equal(saved?.payload.id, serving.citizen.id);
+        assert.deepEqual(saved.payload.movement.position, serving.citizen.actor.position);
+        await continued.goto(appUrl, { waitUntil: 'domcontentloaded' });
+        await continued.waitForFunction(() => typeof window.__mythwroughtTest?.stockDesertCityPublican === 'function');
+        await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+        const restored = await continued.waitForFunction(() => {
+          const current = window.__mythwroughtTest.stockDesertCityPublican();
+          return current?.access && current.citizen?.restored ? current : null;
+        }, undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+        assert.deepEqual(restored.citizen.actor.position, serving.citizen.actor.position);
+        assert.equal((await readWorkday()).raw, saved.raw);
+        workday = { ...serving, secondWriterRefused, savedOnPageDeparture: true, exactColdWorkdayRestored: true,
+          workdaySha256: createHash('sha256').update(saved.raw).digest('hex') };
+      } else {
+        await continued.locator('#menu').click();
+        await continued.locator('#advancedMenu summary').click();
+        await continued.locator('#save').click();
+        assert.match(await continued.locator('#saveHealth').textContent(), /^Verified biome-generation profile/);
+        workday = { ...serving, secondWriterRefused, stockSave: true };
+      }
     } else {
       const id = 'qasr-sun-arcade-baths';
       const marker = { id, label: 'Qasr Sun-Arcade Baths', kind: 'institution', x: -1945.5, y: 11, z: -288.5 };
