@@ -1738,7 +1738,7 @@ try {
     const finalNorthernStage = signedSnowStages.at(-1)?.record;
     if (snowFocused || finalSnowStage && record !== finalSnowStage || finalNorthernStage && record !== finalNorthernStage ||
         (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
-        duneclaspTrade && record === duneclaspGates.record || cityVisuals && record === schoolhouse.record) {
+        duneclaspTrade && record === duneclaspGates.record || seed42CityVisuals && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -3672,10 +3672,22 @@ try {
     await visit(active);
     const probe = 'desertCityResident';
     const intent = 'pause-at-home-door';
+    const inspectResident = () => active.evaluate(probe => {
+      const game = window.__mythwroughtTest;
+      return { exposed: typeof game?.[probe] === 'function', resident: game?.[probe]?.(),
+        position: game?.m5ObservedPose?.(), mob: game?.mobStatus?.(),
+        furnishings: document.getElementById('pack5Status')?.textContent };
+    }, probe);
+    const explainResident = async error => {
+      console.error('Resident browser state', JSON.stringify(await inspectResident()), JSON.stringify(errors));
+      throw error;
+    };
+    await active.waitForFunction(probe => window.__mythwroughtTest[probe]?.()?.actor?.grounded,
+      probe, { timeout: 22000 }).catch(explainResident);
     const observed = await active.waitForFunction(({ probe, intent }) => {
       const status = window.__mythwroughtTest[probe]?.();
       return status?.actor?.grounded && status.intent === intent ? status : null;
-    }, { probe, intent }, { timeout: 100000 }).then(handle => handle.jsonValue());
+    }, { probe, intent }, { timeout: 95000 }).then(handle => handle.jsonValue()).catch(explainResident);
     assert.equal(observed.registrationRevision, 1);
     assert.equal(observed.placementRevision, primaryReceipt.revision);
     assert.ok(observed.actor.position.every((value, axis) => Math.abs(value - [-1913.6, 11, -413.5][axis]) < .13));
