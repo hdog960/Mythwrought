@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4b78cf7321cebea8170a47f2a43a3647fad640b5",
+  "head": "15197ea98961258a750c4ffbf56ca51639819f36",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,18 +48,18 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV10 the Saffroncup publican keeps her schedule when the player leaves her behind",
+  "phase": "CIV10/CIV15 the stood-down Saffroncup publican is re-admitted in the same session when her route clears",
   "session": "claude-20261206-personal-recovery-01",
   "operator": "personal",
-  "done": "v384 20261206-publican-left-behind-rc1. When the opted-in publican's own position falls outside the player's streaming window, she moves to the off-world schedule from that position instead of going dormant, so a player who leaves and returns finds the counter staffed. A briefly unloaded position inside the window and all other citizens keep the dormant path. The population rehearsal now expects the far publican off-world. Stock Chromium bought at the first visit, teleported away while she walked home, saw her continue off-world, walked back as she approached, saw her staff the counter 238 s after leaving, and bought again in the same session.",
+  "done": "v385 20261206-publican-readmission-rc1. When the opted-in publican's owner stops being current she keeps her route place as a paused off-world cursor; her schedule waits. When the route check clears she returns to the MobEngine at that place with the same intent on a clear, grounded, resident point. Stock Chromium placed a stone on route point 190 with the normal Place control, saw her stand down at the counter, mined it, saw her return at the identical position with intent serve-in-taproom, left, walked back as she approached and found the counter staffed 232 s later. After Save a cold reopen had 32 residents and a clear route; the base save bytes changed but the decoded voxel edits match the staged city.",
   "blocker": "Production source and finance approvals are outstanding; all commerce terms are scoped disposable fixtures. The installed physical iPhone and creator publication gates remain open.",
-  "remaining": "In-session re-admission after the player clears a blocked route, approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, Node 24 rerun of the three Web Locks cases, installed WebKit upgrade for v381-v384, physical iPhone acceptance and creator publication.",
-  "next": "Re-admit the stood-down publican in the same session once the player clears her route: keep her route place when she stands down, resume her schedule there when her owner is current again, and verify with a stock Place that blocks a tavern route point, then Mine that clears it, ending with a staffed counter and a cold reopen.",
+  "remaining": "A player-visible coin balance for the shared purse, approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, Node 24 rerun of the three Web Locks cases, installed WebKit upgrade for v381-v385, physical iPhone acceptance and creator publication.",
+  "next": "Show the player's shared purse in the normal city: the canonical wallet is never displayed, although trades and crafting payouts change it. Add a purse line to the stock city inventory panel from the same canonical account, refresh it after trades, crafts and startup payouts, and verify it in the stock handcraft and interrupted payout rehearsals.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native on Node 22.23.5: the focused civ, commerce, app-update, compact-menu, offline cache, workday save position, live five-system mobs, all mob-ecosystem, mob-final-source-revision and nonblock-environment-profile set passed 238/238 on the final v384 source.",
-    "Google Chrome 158 on the final source: --stock-counter-leave passed (left while walking, off-world after the player left, returned 238 s later, same-session second purchase). --population passed with the far publican off-world, 2 awake actors and 32 residents (rerun on clean source after a 30-second working-tree edit overlapped the first run).",
-    "Same source regressions: --stock-counter-return, --publican-retirement and --publican-route-edit passed; --stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version. Cache manifest check verified 780 assets."
+    "Native on Node 22.23.5: the focused civ, commerce, app-update, compact-menu, offline cache, workday save position, live five-system mobs, all mob-ecosystem, mob-final-source-revision and nonblock-environment-profile set passed 238/238 on the final v385 source.",
+    "Google Chrome 158 on the final source: --publican-route-block passed (stood down with blocked [190], re-admitted at [-2017.5,11,-263.5] with the same intent, staffed again 232 s after leaving, cold 32 residents, voxel edits identical with only the base save owner changed).",
+    "Same source regressions: --publican-route-edit, --stock-counter-leave, --population and --publican-retirement passed; --stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version. Cache manifest check verified 780 assets."
   ],
   "files": [
     "src/mobs/live-game.mjs",
@@ -68,10 +68,10 @@
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-06/v384-stock-counter-leave.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v384-population-offworld.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v384-stock-counter-return-regression.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v384-publican-route-edit-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v385-publican-route-block.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v385-publican-route-edit-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v385-stock-counter-leave-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v385-population-regression.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }
