@@ -131,7 +131,8 @@ function readBoundMerchantCounter(terms, readCounter, isCurrent) {
 export async function quoteSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, side, quantity }) {
   if (typeof isCurrent !== 'function' || typeof readCounter !== 'function') return fail('merchant-unavailable');
   const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
-  return priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side, quantity });
+  const quote = priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side, quantity });
+  return quote.ok ? { ...quote, quoteId: crypto.randomUUID() } : quote;
 }
 
 function priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side, quantity }) {
@@ -150,24 +151,51 @@ function priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, si
     valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision } : quote;
 }
 
+const isSharedQuoteId = value => typeof value === 'string' &&
+  /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value);
+
+function sharedTradeDetails(terms, quoteId) {
+  return { scope: terms.scope, attemptId: quoteId + ':action', itemId: terms.itemId, merchantId: terms.merchantId,
+    side: terms.side, quantity: terms.quantity, expectedAggregateRevision: terms.aggregateRevision + 1,
+    expectedStockRevision: terms.revision, expectedCatalogRevision: terms.catalogRevision,
+    expectedValuationRevision: terms.valuationRevision, expectedStockPolicyRevision: terms.stockPolicyRevision,
+    expectedCurrencyRef: terms.currencyRef, expectedTotalUnits: terms.totalUnits };
+}
+
+export async function recoverSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, quote }) {
+  if (!quote?.ok || !isSharedQuoteId(quote.quoteId) || typeof isCurrent !== 'function' ||
+      quote.scope?.actorId !== actorId || ['worldId', 'profileId', 'generation'].some(key => quote.scope[key] !== scope?.[key]))
+    return fail('invalid-merchant-quote');
+  const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent, merchantQuoteId: quote.quoteId });
+  if (!canonical.ok) return canonical;
+  if (canonical.merchantOfferReceipt?.revision !== quote.offerRevision ||
+      canonical.merchantOffer?.placementReference !== quote.placementReference ||
+      !Number.isSafeInteger(quote.aggregateRevision) || quote.aggregateRevision < quote.offerRevision ||
+      quote.aggregateRevision > canonical.merchantOfferAggregateRevision)
+    return fail('different-merchant-quote');
+  const receipt = canonical.merchantTradeReceipt;
+  if (!receipt) return { ok: true, verified: true, status: 'denied' };
+  if (receipt.request.evidence !== JSON.stringify(sharedTradeDetails(quote, quote.quoteId)) ||
+      receipt.request.sourceRevision !== String(quote.sourceRevision))
+    return fail('different-merchant-quote');
+  return { ok: true, verified: true, status: 'committed', receipt };
+}
+
 /** Settle an observed quote in one strict write to the civilization aggregate. */
 export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, quote }) {
-  if (!quote?.ok || typeof isCurrent !== 'function' || typeof readCounter !== 'function') return fail('invalid-merchant-quote');
+  if (!quote?.ok || !isSharedQuoteId(quote.quoteId) || typeof isCurrent !== 'function' ||
+      typeof readCounter !== 'function') return fail('invalid-merchant-quote');
+  const { quoteId: token, ...priorQuote } = quote;
   const equal = (left, right) => JSON.stringify(left) === JSON.stringify(right);
   const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
   const fresh = priceSharedMerchantOffer(canonical, { scope, readCounter, isCurrent, side: quote.side, quantity: quote.quantity });
-  if (!fresh.ok || !equal(quote, fresh)) return fail('stale-merchant-quote');
+  if (!fresh.ok || !equal(priorQuote, fresh)) return fail('stale-merchant-quote');
   const { terms } = canonical.merchantOffer;
-  const token = crypto.randomUUID();
   const sourceRevision = String(fresh.sourceRevision);
   const route = request => request.source.split(':').at(-1);
   const request = (action, expectedRevision, evidence) => ({ actorId, source: 'civ:commerce:' + action,
     sourceRevision, attemptId: token + ':' + action, expectedRevision, evidence });
-  const details = { scope: fresh.scope, attemptId: token + ':action', itemId: fresh.itemId, merchantId: fresh.merchantId,
-    side: fresh.side, quantity: fresh.quantity, expectedAggregateRevision: fresh.aggregateRevision + 1,
-    expectedStockRevision: fresh.revision, expectedCatalogRevision: fresh.catalogRevision,
-    expectedValuationRevision: fresh.valuationRevision, expectedStockPolicyRevision: fresh.stockPolicyRevision,
-    expectedCurrencyRef: fresh.currencyRef, expectedTotalUnits: fresh.totalUnits };
+  const details = sharedTradeDetails(fresh, token);
   const reserve = request('reserve', fresh.aggregateRevision, token);
   const action = request('action', fresh.aggregateRevision + 1, JSON.stringify(details));
   const clear = request('clear', fresh.aggregateRevision + 2, JSON.stringify(action));
@@ -398,7 +426,7 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
     verifyStarterInRoster(birth, payload));
 }
 
-export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent, productionRequest }) {
+export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent, productionRequest, merchantQuoteId }) {
   if (!isCurrent()) return fail('write-authority');
   const owner = await openGameplayTransactions({ indexedDB, scope,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
@@ -414,9 +442,12 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     const placements = scopedPlacementReceipts(receipts, scope, seed, settlement);
     const offer = readSharedMerchantOffer(receipts, placements, merchantOffer);
     if (offer === null) return fail('merchant-offer-receipt');
+    const trade = merchantQuoteId && receipts.find(row => row.request.source === 'civ:commerce:action' &&
+      row.request.attemptId === merchantQuoteId + ':action');
     const placementState = { ...(placements.length ? { placementReceipts: placements } : {}),
       ...(offer ? { merchantOffer, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision,
-        ...(merchantAccount ? { merchantAccount, merchantPending: adventure?.pendingTrade } : {}) } : {}) };
+        ...(merchantAccount ? { merchantAccount, merchantPending: adventure?.pendingTrade } : {}),
+        ...(trade ? { merchantTradeReceipt: trade } : {}) } : {}) };
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
     const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, offer, merchantAccount, adventure };
     if (roster == null && !adoption && fishingCatch === undefined) {

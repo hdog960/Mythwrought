@@ -59,7 +59,7 @@ try {
           productionFunding: { treasury: 100, units: 50, revision: 'craft:1', recipeId: 'craft:slat', fundRef: 'market:treasury' } };
         if (sharedOffer) {
           const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
-          const { adoptSharedMerchantOffer, quoteSharedMerchantOffer, readPrivateCreatureRoster, settleSharedMerchantOffer, validPrivateCivilizationState } =
+          const { adoptSharedMerchantOffer, quoteSharedMerchantOffer, readPrivateCreatureRoster, recoverSharedMerchantOffer, settleSharedMerchantOffer, validPrivateCivilizationState } =
             await import('/age-of-integration/private-roster-adoption.mjs');
           const { scope, placementScope, original, reference, outcome } = sharedOffer;
           const actorId = 'civ-builder';
@@ -97,11 +97,19 @@ try {
               const interrupted = await settleSharedMerchantOffer({ ...host, quote: purchase,
                 readCounter: () => ++observations <= 4 ? counter(7) : null });
               require(!interrupted.ok && observations > 4, 'A withdrawn service unexpectedly completed its atomic trade');
+              const denied = await recoverSharedMerchantOffer({ ...shared, quote: purchase });
+              require(denied.ok && denied.verified && denied.status === 'denied', 'The absent atomic receipt could not prove denial');
               const pristine = await readPrivateCreatureRoster(shared);
               require(pristine.ok && pristine.merchantOfferAggregateRevision === 2 &&
                 pristine.inventory === undefined && pristine.merchantAccount === undefined, 'Refused trade left a partial reservation');
               const bought = await settleSharedMerchantOffer({ ...host, quote: purchase });
               require(bought.ok && bought.receipt.revision === 4, 'Canonical purchase did not settle: ' + JSON.stringify(bought));
+              const recovered = await recoverSharedMerchantOffer({ ...shared, quote: purchase });
+              require(recovered.ok && recovered.verified && recovered.status === 'committed' &&
+                JSON.stringify(recovered.receipt) === JSON.stringify(bought.receipt), 'Atomic purchase receipt did not replay exactly');
+              const changedQuote = await recoverSharedMerchantOffer({ ...shared, quote: { ...purchase, totalUnits: purchase.totalUnits - 1 } });
+              require(!changedQuote.ok && changedQuote.state === 'different-merchant-quote',
+                'An altered quote recovered a foreign commitment');
               const repeated = await settleSharedMerchantOffer({ ...host, quote: purchase });
               require(!repeated.ok && repeated.state === 'stale-merchant-quote', 'A repeated quote applied a second purchase');
               const sale = await quoteSharedMerchantOffer({ ...host, side: 'sell', quantity: 1 });
@@ -297,6 +305,7 @@ try {
       unrelatedInventoryPreserved: true, fixtureTerms: true,
       ...(sharedLedger ? { mixedTradeCraftHistoryReplayed: true, wallet: 760, merchantFunds: 1240, stock: 6 } : {}),
       ...(sharedSettlement ? { atomicSharedBuySell: true, withdrawnTradeLeftNoReservation: true, oldQuoteRefused: true,
+        exactConfirmationRecovery: true, alteredQuoteRecoveryRefused: true,
         coldInventoryItems: 1, wallet: 840, merchantFunds: 1160, stock: 7 } : {}) }, null, 2));
   } else {
     assert.deepEqual(cold.state, initial);
