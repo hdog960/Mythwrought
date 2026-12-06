@@ -12,6 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const source = resolve(import.meta.dirname, '..', 'src');
 const fixture = process.argv[2];
 const sharedLedger = process.argv[3] === '--shared-ledger';
+const sharedPanel = process.argv[3] === '--shared-panel';
 const sharedSettlement = process.argv[3] === '--shared-settlement';
 let sharedOffer;
 if (fixture) {
@@ -47,7 +48,7 @@ try {
     const page = await context.newPage();
     await page.goto(url);
     try {
-      return await page.evaluate(async ({ phase, sharedOffer, sharedLedger, sharedSettlement }) => {
+      return await page.evaluate(async ({ phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel }) => {
         const require = (condition, message) => { if (!condition) throw Error(message); };
         const { openPrivateMerchantTransactions } = await import('/age-of-integration/private-merchant-transactions.mjs');
         const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/age-of-integration/gameplay-transactions.mjs');
@@ -59,7 +60,7 @@ try {
           productionFunding: { treasury: 100, units: 50, revision: 'craft:1', recipeId: 'craft:slat', fundRef: 'market:treasury' } };
         if (sharedOffer) {
           const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
-          const { adoptSharedMerchantOffer, quoteSharedMerchantOffer, readPrivateCreatureRoster, recoverSharedMerchantOffer, settleSharedMerchantOffer, validPrivateCivilizationState } =
+          const { adoptSharedMerchantOffer, openSharedMerchantCommerce, quoteSharedMerchantOffer, readPrivateCreatureRoster, recoverSharedMerchantOffer, settleSharedMerchantOffer, validPrivateCivilizationState } =
             await import('/age-of-integration/private-roster-adoption.mjs');
           const { scope, placementScope, original, reference, outcome } = sharedOffer;
           const actorId = 'civ-builder';
@@ -90,6 +91,43 @@ try {
             require(!stale.ok, 'A changing counter registered an offer');
             const adopted = await adoptSharedMerchantOffer({ ...shared, readCounter: () => counter(1) });
             require(adopted.ok && adopted.receipt.revision === 2, 'Verified terms were not written into the canonical world');
+            if (sharedPanel) {
+              const { mountCommercePanel } = await import('/age-of-discovery/commerce-interface.mjs');
+              let staffed = true;
+              const commerce = await openSharedMerchantCommerce({ ...shared, readCounter: () => staffed ? counter(7) : null });
+              require(commerce, 'The canonical offer did not open the Commerce host');
+              const panel = mountCommercePanel(document.body, { ...commerce, onClose: () => panel.dispose() });
+              const section = document.querySelector('section[aria-label="Commerce"]');
+              const status = section.querySelector('[aria-live]');
+              const waitFor = async phrase => {
+                for (let attempt = 0; attempt < 100 && !status.textContent.includes(phrase); attempt++)
+                  await new Promise(resolve => setTimeout(resolve, 10));
+                require(status.textContent.includes(phrase), 'Panel did not report ' + phrase + ': ' + status.textContent);
+              };
+              const click = label => Array.from(section.querySelectorAll('button')).find(button => button.textContent === label).click();
+              const select = side => Array.from(section.querySelectorAll('article'))
+                .find(row => row.querySelector('h3').textContent.startsWith(side)).querySelector('button').click();
+              select('Buy');
+              await waitFor('confirm to trade');
+              staffed = false;
+              click('Confirm trade');
+              await waitFor('Trade denied.');
+              const denied = await readPrivateCreatureRoster(shared);
+              require(denied.merchantOfferAggregateRevision === 2 && denied.inventory === undefined,
+                'Losing the counter during confirmation changed the world');
+              staffed = true;
+              panel.refresh();
+              select('Buy');
+              await waitFor('confirm to trade');
+              click('Confirm trade');
+              await waitFor('Trade confirmed.');
+              select('Sell');
+              await waitFor('confirm to trade');
+              click('Confirm trade');
+              await waitFor('Trade confirmed.');
+              click('Close');
+              require(!section.isConnected, 'Commerce panel did not close');
+            }
             if (sharedSettlement) {
               const host = { ...shared, readCounter: () => counter(7) };
               const purchase = await quoteSharedMerchantOffer({ ...host, side: 'buy', quantity: 2 });
@@ -173,6 +211,10 @@ try {
             saved.inventory.stock['artifice:material:splitwood-slat'] === 1 && saved.merchantAccount.wallet === 760 &&
             saved.merchantAccount.funds === 1240 && saved.merchantAccount.stock === 6,
           'The original trade and craft did not replay into one inventory');
+          else if (sharedPanel) require(saved.merchantOfferAggregateRevision === 8 && saved.inventory.revision === 2 &&
+            Object.keys(saved.inventory.stock).length === 0 && saved.merchantAccount.wallet === 960 &&
+            saved.merchantAccount.funds === 1040 && saved.merchantAccount.stock === 8 && saved.merchantPending === null,
+            'The panel trades did not cold reopen in the same world');
           else if (sharedSettlement) require(saved.merchantOfferAggregateRevision === 8 && saved.inventory.revision === 2 &&
             saved.inventory.stock['artifice:material:dry-twig'] === 1 && saved.merchantAccount.wallet === 840 &&
             saved.merchantAccount.funds === 1160 && saved.merchantAccount.stock === 7 && saved.merchantPending === null,
@@ -182,7 +224,7 @@ try {
           const buy = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'buy', quantity: 2 });
           const sell = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'sell', quantity: 1 });
           require(buy.ok && buy.totalUnits === 240 && sell.ok && sell.totalUnits === 80 &&
-            buy.aggregateRevision === (sharedSettlement ? 8 : sharedLedger ? 6 : 2) && buy.revision === (sharedSettlement ? 2 : sharedLedger ? 1 : 0) &&
+            buy.aggregateRevision === (sharedPanel || sharedSettlement ? 8 : sharedLedger ? 6 : 2) && buy.revision === (sharedPanel || sharedSettlement ? 2 : sharedLedger ? 1 : 0) &&
             buy.offerRevision === 2 && buy.sourceRevision === 7 &&
             buy.placementReference === reference && buy.scope.worldId === scope.worldId,
           'The canonical quote was not bound to its exact offer and counter');
@@ -191,7 +233,7 @@ try {
           const changed = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(++moved), side: 'buy', quantity: 2 });
           require(!absent.ok && !changed.ok, 'Missing or moving counter returned a quote');
           const afterQuote = await readPrivateCreatureRoster(shared);
-          require(afterQuote.merchantOfferAggregateRevision === (sharedSettlement ? 8 : sharedLedger ? 6 : 2) &&
+          require(afterQuote.merchantOfferAggregateRevision === (sharedPanel || sharedSettlement ? 8 : sharedLedger ? 6 : 2) &&
             JSON.stringify(afterQuote.inventory) === JSON.stringify(saved.inventory),
             'Quoting changed the canonical aggregate');
           const recovered = await adoptSharedMerchantOffer({ ...shared, readCounter: () => null });
@@ -292,7 +334,7 @@ try {
           require(equal(await state(), cold), 'The exact original merchant account did not reopen');
           return { state: cold, rejectedChanges, foreignReservationRefused: true, coldCancellationPreservedBalances: true };
         } finally { db.close(); }
-      }, { phase, sharedOffer, sharedLedger, sharedSettlement });
+      }, { phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel });
     } finally { await page.close(); }
   }
 
@@ -306,7 +348,9 @@ try {
       ...(sharedLedger ? { mixedTradeCraftHistoryReplayed: true, wallet: 760, merchantFunds: 1240, stock: 6 } : {}),
       ...(sharedSettlement ? { atomicSharedBuySell: true, withdrawnTradeLeftNoReservation: true, oldQuoteRefused: true,
         exactConfirmationRecovery: true, alteredQuoteRecoveryRefused: true,
-        coldInventoryItems: 1, wallet: 840, merchantFunds: 1160, stock: 7 } : {}) }, null, 2));
+        coldInventoryItems: 1, wallet: 840, merchantFunds: 1160, stock: 7 } : {}),
+      ...(sharedPanel ? { existingCommercePanel: true, boughtAndSoldWithOriginalControls: true,
+        unavailableCounterDeniedConfirmation: true, coldWallet: 960, coldMerchantFunds: 1040, coldStock: 8 } : {}) }, null, 2));
   } else {
     assert.deepEqual(cold.state, initial);
     console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,

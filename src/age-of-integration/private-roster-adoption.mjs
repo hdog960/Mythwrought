@@ -5,7 +5,7 @@ import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { gameplayTransition, openGameplayTransactions } from './gameplay-transactions.mjs';
-import { applyPrivateCommerceInventory, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
+import { applyPrivateCommerceInventory, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe, privateInventoryItems,
   readPrivateInventory, replacePrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
@@ -253,6 +253,55 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
     const result = await owner.commitSequence([reserve, action, clear]);
     return result.ok ? { ok: true, status: 'committed', receipt: result.receipts[1] } : result;
   } finally { owner.close(); }
+}
+
+export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readCounter, isCurrent }) {
+  const host = { indexedDB, scope, seed, readCounter, isCurrent };
+  const open = () => readPrivateCreatureRoster(host);
+  let saved = await open(), selected = null;
+  if (!saved.ok || !saved.merchantOffer) return null;
+  const { terms } = saved.merchantOffer;
+  const item = privateInventoryItems.find(item => item.id === terms.itemId);
+  if (!item) return null;
+  const label = typeof terms.currencyLabel === 'string' && terms.currencyLabel.trim() ? terms.currencyLabel : terms.currencyRef;
+  const isAvailable = () => saved.ok && Boolean(readBoundMerchantCounter(terms, readCounter, isCurrent));
+  function readOffers() {
+    if (!isAvailable()) return { ok: true, rows: [] };
+    const { stock } = saved.merchantAccount ?? initialMerchantAccount(terms);
+    const rows = [];
+    if (stock > 0) rows.push({ offerId: 'buy', label: 'Buy ' + item.name });
+    if (stock < terms.stockCapacity && saved.inventory?.stock[terms.itemId] > 0)
+      rows.push({ offerId: 'sell', label: 'Sell ' + item.name });
+    return { ok: true, rows };
+  }
+  return Object.freeze({
+    isAvailable,
+    readOffers,
+    readPending() {
+      return saved.ok && isCurrent() ? { ok: true, attempt: saved.merchantPending ?? null } : { ok: false };
+    },
+    async requestQuote(side) {
+      selected = null;
+      if (!readOffers().rows.some(offer => offer.offerId === side)) return fail('merchant-unavailable');
+      const quote = await quoteSharedMerchantOffer({ ...host, side, quantity: 1 });
+      if (!quote.ok) return quote;
+      selected = quote;
+      return { ok: true, quoteId: quote.quoteId, totalUnits: quote.totalUnits, currencyLabel: label };
+    },
+    async submitTrade({ quoteId, offerId }) {
+      const quote = selected;
+      if (!quote || quote.quoteId !== quoteId || quote.side !== offerId) return { definitiveDenial: true };
+      const result = await settleSharedMerchantOffer({ ...host, quote });
+      saved = await open();
+      return result.ok ? { committed: true } : { definitiveDenial: true };
+    },
+    async recoverTrade({ quoteId }) {
+      if (!selected || selected.quoteId !== quoteId) return { verified: false };
+      const result = await recoverSharedMerchantOffer({ ...host, quote: selected });
+      if (result.verified) saved = await open();
+      return result;
+    },
+  });
 }
 
 /** Record terms from a reviewed native merchant in the existing civilization aggregate. */
