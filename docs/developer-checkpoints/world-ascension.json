@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "54502ec122a69147540d8dc29b81581393df3c4d",
+  "head": "5cf79ccdc5491813241cbfa425afadd969dfa295",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV10/CIV11 the reopened Saffroncup counter is staffed again through an off-world publican schedule",
+  "phase": "CIV10/CIV15 the Saffroncup publican stands down when a player edit blocks her authored commute",
   "session": "claude-20261206-personal-recovery-01",
   "operator": "personal",
-  "done": "v382 20261206-publican-counter-return-rc1. The Saffroncup publican opts into an off-world schedule: when her next route point cannot become resident around the player, she leaves physical simulation at the window edge and her workday keeps walking the authored route at 2.3 x 0.8 blocks per second, resting and counting cycles, with no terrain queries. She re-enters the MobEngine at the first clear, grounded, resident route point. Departure saves keep that position and a reopened game resumes it. Other citizens and the dormant path are unchanged. Stock Chromium bought, saw her leave after 45 s, reopened, walked in as she approached, saw her staff the counter 197 s after reopen, bought again and cold-read both purchases.",
-  "blocker": "Production source and finance approvals are outstanding; all commerce terms are scoped disposable fixtures. The off-world cursor does not re-validate player edits on unloaded route segments. The installed physical iPhone and creator publication gates remain open.",
-  "remaining": "Approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, route re-validation for terrain edited outside the window, Node 24 rerun of the three Web Locks cases, installed WebKit upgrade for v381-v382, physical iPhone acceptance and creator publication.",
-  "next": "Re-validate the publican's off-world route against the terrain source revision, as the street guard patrol already does: when a saved player edit touches her authored route, keep her off the changed segment (stay at the last valid point or stand down) and verify one stock Mine and Save on a route cell with a cold reopen.",
+  "done": "v383 20261206-publican-route-edit-rc1. The publican's owner re-validates all 196 authored route points with her own body (radius 0.29, height 1.68) through the existing creature world query whenever the collision source revision changes and once on open; each point must be clear and grounded. A blocked point stands her down like an edited patrol retires the street guard, closing the counter and stopping her off-world cursor. stockDesertCityRoute() reports blocked indices. Stock Chromium found the pristine route unblocked, mined the cobble under point 163 with the normal controls, saw her stand down, saved, and cold-reopened with 31 residents and the publican closed; the saved paving differed only at that cell.",
+  "blocker": "Production source and finance approvals are outstanding; all commerce terms are scoped disposable fixtures. The installed physical iPhone and creator publication gates remain open.",
+  "remaining": "In-session re-admission after a repaired route (unexercised; a full block does not restore the 0.93 paving height), approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, Node 24 rerun of the three Web Locks cases, installed WebKit upgrade for v381-v383, physical iPhone acceptance and creator publication.",
+  "next": "Continue the publican's schedule when the player walks away: when her own position leaves the streaming window, move her to the off-world schedule instead of freezing her dormant, so a player who leaves and later returns finds the counter staffed. Update the population rehearsal's dormant expectation for the publican only and verify a stock leave-and-return trade.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native on Node 22.23.5: tests/civ-unloaded-workday.test.mjs (3 new) plus civ funding, commerce, app-update, compact-menu, offline cache, workday save position, live five-system mobs, all mob-ecosystem tests, mob-final-source-revision and nonblock-environment-profile passed 236/236 on the final v382 source; the same creature set also passed 90/90 on untouched base 9eaed0f.",
-    "Google Chrome 158 on the final source: --stock-counter-return passed (left loaded terrain after 45 s, saved shift 1 position over two chunks away, reopened off-world, returned to the counter 197 s after reopen, second purchase, cold revision 9 wallet 760 stock 6 two twigs).",
-    "Same source regressions: --population (publican dormant with 2 awake, 32 residents), --publican-retirement (exact cold workday restored), --stock-production-payout passed; --stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version. Cache manifest check verified 780 assets."
+    "Native on Node 22.23.5: tests/civ-unloaded-workday.test.mjs (5, two new route-check tests) plus civ funding, commerce, app-update, compact-menu, offline cache, workday save position, live five-system mobs, all mob-ecosystem tests, mob-final-source-revision and nonblock-environment-profile passed 238/238 on the final v383 source.",
+    "Google Chrome 158 on the final source: --publican-route-edit passed (pristine blocked [], mined cobble [-2018,5,-286], blocked [163], publican stood down, stock Save, cold 31 residents and publican closed, exact cold paving edit).",
+    "Same source regressions: --patrol-edit reproduced the archived v362 evidence apart from browser version and the later authoredBuildings field; --stock-commerce reproduced v378 byte for byte apart from browser version; --population, --publican-retirement and --stock-counter-return (return after 196 s) passed. Cache manifest check verified 780 assets."
   ],
   "files": [
-    "src/mobs/live-game.mjs",
-    "src/civilization/workplace-citizen.mjs",
     "src/civilization/desert-city-resident.mjs",
+    "src/main.mjs",
     "tests/civ-unloaded-workday.test.mjs",
     "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-06/v382-stock-counter-return.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v382-population-regression.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v382-publican-retirement-regression.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v382-stock-production-payout-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v383-publican-route-edit.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v383-patrol-edit-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v383-stock-counter-return-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v383-population-regression.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }
