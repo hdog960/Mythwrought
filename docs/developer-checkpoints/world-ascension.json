@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "15197ea98961258a750c4ffbf56ca51639819f36",
+  "head": "2b6f5c8ebe421045732666b6242a4e2fc95387f3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV10/CIV15 the stood-down Saffroncup publican is re-admitted in the same session when her route clears",
+  "phase": "CIV11 the normal city shows the player's shared purse",
   "session": "claude-20261206-personal-recovery-01",
   "operator": "personal",
-  "done": "v385 20261206-publican-readmission-rc1. When the opted-in publican's owner stops being current she keeps her route place as a paused off-world cursor; her schedule waits. When the route check clears she returns to the MobEngine at that place with the same intent on a clear, grounded, resident point. Stock Chromium placed a stone on route point 190 with the normal Place control, saw her stand down at the counter, mined it, saw her return at the identical position with intent serve-in-taproom, left, walked back as she approached and found the counter staffed 232 s later. After Save a cold reopen had 32 residents and a clear route; the base save bytes changed but the decoded voxel edits match the staged city.",
-  "blocker": "Production source and finance approvals are outstanding; all commerce terms are scoped disposable fixtures. The installed physical iPhone and creator publication gates remain open.",
-  "remaining": "A player-visible coin balance for the shared purse, approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, Node 24 rerun of the three Web Locks cases, installed WebKit upgrade for v381-v385, physical iPhone acceptance and creator publication.",
-  "next": "Show the player's shared purse in the normal city: the canonical wallet is never displayed, although trades and crafting payouts change it. Add a purse line to the stock city inventory panel from the same canonical account, refresh it after trades, crafts and startup payouts, and verify it in the stock handcraft and interrupted payout rehearsals.",
+  "done": "v386 20261206-city-purse-rc1. The stock city inventory panel shows Purse: N coins from the same canonical account that settles trades and production payouts, refreshed after trades, crafts and startup payouts. The purse line is optional in the shared inventory view, so other hosts are unchanged. Stock Chromium showed 760 coins after two purchases and 810 after the paid craft; in the interrupted payout rehearsal the purse stayed at 760 after the aborted payout and showed 810 after the next startup paid the craft. Session summary: v381-v386 were developed by Claude in recovered personal session claude-20261206-personal-recovery-01 under creator authorization.",
+  "blocker": "Production source and finance approvals are outstanding; all commerce terms are scoped disposable fixtures. This session's host had Node 22 and Google Chrome 158 without WPE WebKit, so the Node 24 Web Locks cases and the installed WebKit upgrade were not rerun. Physical iPhone and creator publication gates remain open.",
+  "remaining": "Node 24 rerun of the three Web Locks cases and the v381-v386 focused gates, installed WebKit upgrade for v381-v386, approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, physical iPhone acceptance and creator publication.",
+  "next": "On a Node 24 host with Chromium and WPE WebKit, rerun tests/civ-pack3-placement-owner.test.mjs and the v381-v386 focused gates (--stock-production-payout, --stock-counter-return, --stock-counter-leave, --publican-route-edit, --publican-route-block, --stock-handcraft), then run the installed Linux WebKit upgrade from the previous production release to v386 and record the result.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native on Node 22.23.5: the focused civ, commerce, app-update, compact-menu, offline cache, workday save position, live five-system mobs, all mob-ecosystem, mob-final-source-revision and nonblock-environment-profile set passed 238/238 on the final v385 source.",
-    "Google Chrome 158 on the final source: --publican-route-block passed (stood down with blocked [190], re-admitted at [-2017.5,11,-263.5] with the same intent, staffed again 232 s after leaving, cold 32 residents, voxel edits identical with only the base save owner changed).",
-    "Same source regressions: --publican-route-edit, --stock-counter-leave, --population and --publican-retirement passed; --stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version. Cache manifest check verified 780 assets."
+    "Native on Node 22.23.5: the focused civ, commerce, app-update, compact-menu, offline cache, workday save position, live five-system mobs, all mob-ecosystem, mob-final-source-revision and nonblock-environment-profile set passed 238/238 on the final v386 source.",
+    "Google Chrome 158 on the final source: --stock-handcraft (purse 760 then 810), --stock-production-payout (purse 760, 760 after the aborted payout, 810 after the startup payout) and tests/civ-merchant-recovery-browser.mjs --shared-funding passed; --stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version.",
+    "Cache manifest check verified 780 assets for 20261206-v386."
   ],
   "files": [
-    "src/mobs/live-game.mjs",
+    "src/civilization/private-inventory-view.mjs",
+    "src/age-of-integration/private-roster-adoption.mjs",
+    "src/main.mjs",
     "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-06/v385-publican-route-block.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v385-publican-route-edit-regression.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v385-stock-counter-leave-regression.json",
-    "docs/developer-checkpoints/evidence/2026-12-06/v385-population-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v386-stock-city-handcraft-purse.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v386-stock-production-payout-purse.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v386-shared-production-funding-regression.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }
