@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e7bc0e4caea3d46b077d9fea7a93ddee25db53ba",
+  "head": "fa4d7398091ba3a1c2ac10cab95ec06393d50098",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV7 prepare an exact settlement draft from the ordinary save",
+  "phase": "CIV7 ordinary combined region preparation",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The native materializer now opens the persisted native save as an in-memory draft, verifies the surveyed terrain and construction owners, and encodes the exact stage without updating storage. The roads and buildings reuse the same saved-slot draft data paths. The pinned seed 42 rehearsal reproduced the exact native stage and refused an unavailable primary.",
-  "blocker": "The production source approval references, physical iPhone qualification and creator publication remain pending.",
-  "remaining": "Connect the ordinary region operation before the shared gameplay lease opens. Bring in approved source cohorts through the bounded catalog, complete Alpha qualification and verify the physical installed iPhone build.",
-  "next": "Compose ordinary regional generation through the known site preflight, batched survey, saved-slot stage and single-lock native placement. Keep the existing normal world flow and complete the paving receipt through the existing road owner. Use the exact seed 42 approvals boundary and archive to continue.",
+  "done": "Composed read-only canonical site lookup, batched terrain survey, exact saved-slot draft and a scoped native placement callback in one region operation. Chromium verified that a catalog with no eligible entries leaves its exact save and that an edited finalized city skips the catalog entirely. The normal world flow can call the operation before starting the shared gameplay lease once the package and paving paths are ready.",
+  "blocker": "The reviewed seed 42 cohort still needs its valid production approval references. Physical iPhone qualification and creator production publication remain open.",
+  "remaining": "Complete exact paving preparation and receipt recovery for the same region, resolve production source approval and connect through ordinary combined startup, then finish Alpha and physical installed device qualification.",
+  "next": "Derive the exact original paving record from the prepared ordinary building draft and the retained original survey links before a durable write. Compare the known seed 42 paving hash and keep both stages available across interruption. Continue the existing normal startup path once approved sources are available.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The focused exact seed 42 original catalog audit exercised a byte-identical saved-slot draft, an unavailable primary, withdrawn eligibility and native lease bytes.",
-    "All sixteen app-update and offline atomic-cache tests passed. The candidate manifest verified 780 pinned assets."
+    "The focused Chromium combined-region rehearsal preserved an exact pristine save with zero eligible entries and skipped its catalog after a genuine player edit of an already committed city.",
+    "The same targeted browser run verified the existing single-lock placement, exact receipt replay and torn road recovery on the archived seed 42 save."
   ],
   "files": [
-    "src/civilization/settlement-materializer.mjs",
-    "src/civilization/placement-save-repair.mjs",
-    "src/civilization/road-placement.mjs",
-    "tools/civilization/village-plot-replay.mjs",
+    "src/civilization/combined-settlement-region.mjs",
+    "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/alpha-handoff-files.txt"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-05/v365-combined-region-preflight.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v365-saved-slot-settlement-draft.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v364-combined-settlement-replay.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz"
   ]
 }
