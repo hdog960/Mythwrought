@@ -47,8 +47,8 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
     }
     return null;
   };
-  async function place({ record, writeNative, verifyWriteAuthority, ...options }) {
-    if (typeof writeNative !== 'function' || typeof verifyWriteAuthority !== 'function')
+  async function place({ record, writeNative, verifyWriteAuthority, settleStaged, ...options }) {
+    if (settleStaged !== undefined && typeof settleStaged !== 'function' || typeof writeNative !== 'function' || typeof verifyWriteAuthority !== 'function')
       throw TypeError('Expected scoped village placement host');
     const result = await withVillagePlacementOwner({ ...options, scope,
       verifyWriteAuthority: identity => !stale() && verifyWriteAuthority(identity) === true }, async owner => {
@@ -58,7 +58,9 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
         if (!latest.ok) return { ok: false, state: latest.reason };
       }
       const prepared = await owner.prepare(record);
-      return prepared.state === 'prior' ? owner.apply(writeNative) : prepared;
+      if (prepared.state !== 'prior') return prepared;
+      const written = await owner.apply(writeNative);
+      return written.state === 'staged' && settleStaged ? settleStaged(owner) : written;
     });
     const failure = result.state === 'write-authority' ? stale() : null;
     return failure ? { ok: false, state: failure } : result;

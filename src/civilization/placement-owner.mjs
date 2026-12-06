@@ -119,6 +119,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       return record === null ? { state: 'empty' } : { ...inspect(record), record };
     };
     const api = Object.freeze({
+      isCurrent: current,
       read,
       async prepare(record) {
         requireCurrent();

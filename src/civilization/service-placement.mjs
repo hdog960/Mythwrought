@@ -18,6 +18,23 @@ export const commitStagedVillageExtension = options => commitStagedVillageBuildi
 export const combinedVillagePlacementScope = ({ seed, generator, site }) =>
   ({ worldId: villagePlacementSiteWorldId({ seed, site }), profileId: generator, generation: 'combined-civ-placement-v1' });
 
+// Keep the native draft and its canonical receipt under one exclusive slot lease.
+export function placeCombinedVillageCohort({ cohort, indexedDB, record, scope, writeNative, ...host }) {
+  if (cohort?.ok !== true || typeof cohort.place !== 'function') throw TypeError('Expected a prepared settlement cohort');
+  const options = { ...host, isolated: true, record, scope };
+  return commitStagedVillageBuilding('placement', { ...options,
+    indexedDB: mountainV8DatabaseFactory(indexedDB), transactionScope: combinedVillagePlacementScope(scope),
+    includePlacementIdentities: true }, commit => cohort.place({ ...options, writeNative,
+    async settleStaged(owner) {
+      const committed = await commit(owner);
+      if (!committed.ok) return committed;
+      const finalized = await owner.finalize(reference =>
+        readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: owner.isCurrent }));
+      return finalized.ok ? { ...finalized, receipt: committed.receipt } : finalized;
+    },
+  }));
+}
+
 export async function readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent }) {
   const identity = JSON.parse(reference);
   const scope = combinedVillagePlacementScope(identity);
@@ -51,7 +68,8 @@ export function recoverCombinedVillagePlacement({ storage, indexedDB, seed, gene
 // The live save and strict gameplay receipt are separate storage owners. Keep
 // the placement witness until normal startup reconciles both under the lock.
 async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, resolveTransactionScope, record, predecessors,
-  includePlacementIdentities = false, recoverPhysical = false, ...options }) {
+  includePlacementIdentities = false, recoverPhysical = false, ...options },
+  withOwner = run => withVillagePlacementOwner(options, run)) {
   const { scope } = options;
   const { stage } = openVillagePlacementStage(record, scope);
   const stageKind = ['extension', 'service', 'road'].find(type => stage?.[type] !== undefined) ?? 'placement';
@@ -67,7 +85,7 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
   if (!outcome) return { ok: false, state: 'unmatched-stage' };
   const { source, claim } = villagePlacementReceiptRoute(evidence);
 
-  return withVillagePlacementOwner(options, async owner => {
+  return withOwner(async owner => {
     function matchesStage() {
       const current = owner.read();
       return current.state === 'staged' && current.record === record;
@@ -85,7 +103,7 @@ async function commitStagedVillageBuilding(kind, { indexedDB, transactionScope, 
         !['world:' + scope.seed, villagePlacementSiteWorldId(scope)].includes(receiptScope.worldId))
       return { ok: false, state: 'unmatched-stage' };
     const tx = await openGameplayTransactions({ indexedDB, scope: receiptScope, existingOnly: finalizedRetry,
-      readContext: () => ({ ...receiptScope, actorId, mode: 'survival', active: true, writable: true }),
+      readContext: () => ({ ...receiptScope, actorId, mode: 'survival', active: owner.isCurrent(), writable: true }),
       canInitialize: () => initialPlacement && matchesStage(), initialState: '{}',
       validateState: raw => raw === '{}' ? initialPlacement :
         validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === scope.site,

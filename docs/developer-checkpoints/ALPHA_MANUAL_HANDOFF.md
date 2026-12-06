@@ -81,7 +81,12 @@ node tools/civilization/audit-city-catalog-path.mjs "$BUILDER" "$trial/bounded" 
   --approved-sheet="$reviewed_sheet" --admission-only
 ```
 
-The audit reports the reviewed sheet hash, exact version count and zero bounded geometry reads. Confirm the approval references with the original source owner. Use the shared materializer for the draft and the leased native write. The focused `--lease` rehearsal verifies the exact 20-building journal and refuses withdrawn eligibility. Continue by coordinating the canonical receipt and finalization within the exclusive save lock. [Shared settlement materializer](../../src/civilization/settlement-materializer.mjs) The actual installed iPhone test and creator’s release decision remain required. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
+The audit reports the reviewed sheet hash, exact version count and zero bounded geometry reads. Confirm the approval references with the original source owner. Use the shared materializer for the draft and the leased native write. The focused `--lease` rehearsal verifies the exact 20-building journal and refuses withdrawn eligibility. The combined cohort operation takes that prepared write through its exact receipt and witness finalization under one exclusive save lock. Rehearse the storage boundary with the archived seed 42 stage. The next task is an ordinary region trigger that checks existing canonical placement before starting geometry work. [Shared settlement materializer](../../src/civilization/settlement-materializer.mjs) · [Combined cohort operation](../../src/civilization/service-placement.mjs) The actual installed iPhone test and creator’s release decision remain required. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs \
+  "$trial/seed42.stage.json" --cohort-transaction
+```
 
 ## What to carry forward
 

@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -22,7 +22,8 @@ const editedCobbles = [-2005, 9, -287];
 const stockRecovery = mode === '--stock-recovery';
 const stock = stockRecovery || patrolEdit || workerCourt || roles || cinnabar || publican || mode === '--stock';
 const verifyAbsentReceipt = mode === '--stock' || mode === '--publican';
-const combined = stock || mode === '--combined';
+const cohortTransaction = mode === '--cohort-transaction';
+const combined = stock || cohortTransaction || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
 const initial = openVillagePlacementStage(placement, scope).stage;
@@ -57,7 +58,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -71,7 +72,7 @@ try {
     const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     const unusedWorld = seeds.worldSlotKey(180);
     const witnessKey = placementOwner.villagePlacementWitnessKey(seed);
-    const transactionScope = stock ? service.combinedVillagePlacementScope(scope) :
+    const transactionScope = stock || cohortTransaction ? service.combinedVillagePlacementScope(scope) :
       { worldId: 'world:' + seed, profileId: generator, generation: 'civ-ordinary-rehearsal' };
     let current = true;
     const baseKeys = new Set(saveRepair.villagePlacementSaveKeys(seed).base);
@@ -141,20 +142,22 @@ try {
       require(refused.state === 'write-authority' && worldStorage.getItem(witnessKey) === null &&
         entries.every(([key, value]) => worldStorage.getItem(key) === value), 'A revoked ordinary writer created a witness');
       current = true;
-      function apply(record) {
+      function writeStage(record, writer) {
         const { staged } = stage(record);
         const keyGroups = saveRepair.villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') });
-        return placementOwner.withVillagePlacementOwner(options, async owner => {
+        for (const [name, keys] of Object.entries(keyGroups)) for (const [index, key] of keys.entries()) {
+          const value = staged[name][index];
+          if (writer.getItem(key) === value) continue;
+          if (value === null) writer.removeItem(key);
+          else writer.setItem(key, value);
+        }
+      }
+      function apply(record, host = options, writeNative = writer => writeStage(record, writer), settleStaged) {
+        return placementOwner.withVillagePlacementOwner(host, async owner => {
           require((await owner.prepare(record)).state === 'prior', 'The ordinary save differs from the recorded predecessor');
-          const written = await owner.apply(writer => {
-            for (const [name, keys] of Object.entries(keyGroups)) for (const [index, key] of keys.entries()) {
-              const value = staged[name][index];
-              if (writer.getItem(key) === value) continue;
-              if (value === null) writer.removeItem(key);
-              else writer.setItem(key, value);
-            }
-          });
+          const written = await owner.apply(writeNative);
           require(written.state === 'staged', 'The original placement writer did not reach the signed stage');
+          return settleStaged?.(owner);
         });
       }
       if (phase === 'raw-quota') {
@@ -167,11 +170,44 @@ try {
         }
         throw Error('The raw schema-1 city unexpectedly fit within Chromium localStorage');
       }
-      await apply(placement);
-      const first = await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope, record: placement,
-        includePlacementIdentities: true });
-      require(first.ok && first.receipt.revision === 1, JSON.stringify(first));
-      require((await reopen(placement, first.receipt.request)).state === 'finalized', 'Placement did not finalize in the ordinary slot');
+      let first;
+      if (cohortTransaction) {
+        let slotLock;
+        const databaseChecks = [];
+        const checkingDatabase = { open(...args) {
+          databaseChecks.push(navigator.locks.query().then(({ held }) =>
+            held.some(lock => lock.name === slotLock && lock.mode === 'exclusive')));
+          return indexedDB.open(...args);
+        } };
+        const locks = { request(name, policy, run) {
+          require(slotLock === undefined, 'The transaction acquired the save lock again');
+          slotLock = name;
+          return navigator.locks.request(name, policy, run);
+        } };
+        // Replay the exact archived native save through the cohort's leased ports.
+        const cohort = { ok: true, place: ({ record, writeNative, settleStaged, ...host }) =>
+          apply(record, host, writeNative, settleStaged) };
+        first = await service.placeCombinedVillageCohort({ ...options, locks, indexedDB: checkingDatabase, record: placement, cohort,
+          async writeNative(writer) {
+            const busy = await placementOwner.withVillagePlacementOwner(options, () => { throw Error('Competing writer entered'); });
+            require(busy.state === 'busy', 'A second writer acquired the native slot');
+            writeStage(placement, writer);
+          } });
+        require(first.ok && first.state === 'finalized' && first.receipt.revision === 1 && match(placement, worldStorage) &&
+          worldStorage.getItem(witnessKey) === null, JSON.stringify(first));
+        require(databaseChecks.length === 2 && (await Promise.all(databaseChecks)).every(Boolean),
+          'The canonical receipt commit or readback escaped the native save lock');
+        const repeat = await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope,
+          record: placement, includePlacementIdentities: true });
+        require(repeat.ok && repeat.replayed && same(repeat.receipt, first.receipt),
+          'The single-lock placement did not preserve exact receipt replay');
+      } else {
+        await apply(placement);
+        first = await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope, record: placement,
+          includePlacementIdentities: true });
+        require(first.ok && first.receipt.revision === 1, JSON.stringify(first));
+        require((await reopen(placement, first.receipt.request)).state === 'finalized', 'Placement did not finalize in the ordinary slot');
+      }
       await apply(paved);
       const prepared = { placement: first.receipt, revokedAuthorityRefused: true };
       if (stock) {
@@ -221,7 +257,7 @@ try {
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, verifyAbsentReceipt, patrolEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -532,7 +568,7 @@ try {
   const recovered = await rehearsal(second, 'reopen', prepared);
   const sha = value => createHash('sha256').update(value).digest('hex');
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
-    authoredBuildings: initial.plots.length, receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
+    authoredBuildings: initial.plots.length, ...(cohortTransaction ? { singleExclusiveCohortTransaction: true } : {}), receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
     ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}), ...(adventure ? { adventure } : {}), ...(cityRoles ? { cityRoles } : {}), ...(workerArrival ? { workerArrival } : {}), ...(patrolChange ? { patrolChange } : {}) }, null, 2));
 } finally {
   await browser?.close();
