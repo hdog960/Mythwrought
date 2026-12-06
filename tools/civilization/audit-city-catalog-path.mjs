@@ -17,6 +17,7 @@ const [builder, geometry, ...flags] = process.argv.slice(2);
 const writeLease = flags.includes('--lease');
 const admissionOnly = flags.includes('--admission-only');
 const browserIndex = flags.includes('--browser-index');
+const browserApprovals = flags.includes('--browser-approvals');
 const approvedFlag = flags.find(flag => flag.startsWith('--approved-sheet='));
 const approvedPath = approvedFlag?.slice('--approved-sheet='.length);
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
@@ -29,10 +30,10 @@ const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
 assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) &&
   (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
-  (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
+  (!browserApprovals || admissionOnly) && (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
   (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) && new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
-  flags.every(flag => ['--lease', '--admission-only', '--browser-index', approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index to export the exact unsigned catalog index.');
+  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
+  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for its exact unsigned index or add --browser-approvals to package a verified review.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -109,23 +110,30 @@ async function reportAndExit(report) {
   process.exit(0);
 }
 
+const browserIndexBytes = () => Buffer.from(JSON.stringify({
+  schema: 'mythwrought.bounded-builder-catalog.v1', geometry: manifest, ledger, sources: projectedSources,
+}) + '\n');
+
+async function publishBrowserFile(name, bytes) {
+  const path = join(geometry, name);
+  const temporary = await mkdtemp(join(geometry, '.catalog-package-'));
+  try {
+    const candidate = join(temporary, name);
+    await writeFile(candidate, bytes, { flag: 'wx' });
+    await link(candidate, path);
+  } finally { await rm(temporary, { recursive: true, force: true }); }
+  return { path, bytes: bytes.length, sha256: hash(bytes) };
+}
+
 if (browserIndex) {
   const unapproved = createBuildingCatalog(ledger, { sources: projectedSources, loadSource });
   assert.equal(unapproved.query().length, 3030);
   assert.equal(unapproved.query().filter(entry => entry.sourceVersion).length, native.selection.length);
   assert.equal(unapproved.query({ settlement: 'city' }).length, 0);
   assert.equal(reads, 0);
-  const index = { schema: 'mythwrought.bounded-builder-catalog.v1', geometry: manifest, ledger, sources: projectedSources };
-  const bytes = Buffer.from(JSON.stringify(index) + '\n');
-  const path = join(geometry, 'catalog.json');
-  const temporary = await mkdtemp(join(geometry, '.catalog-index-'));
-  try {
-    const candidate = join(temporary, 'catalog.json');
-    await writeFile(candidate, bytes, { flag: 'wx' });
-    await link(candidate, path);
-  } finally { await rm(temporary, { recursive: true, force: true }); }
-  await reportAndExit({ builderHead, scope: native.scope, versions: native.selection.length, path, indexSha256: hash(bytes),
-    indexBytes: bytes.length, geometryReads: reads, productionAdmitted: false });
+  const index = await publishBrowserFile('catalog.json', browserIndexBytes());
+  await reportAndExit({ builderHead, scope: native.scope, versions: native.selection.length, path: index.path,
+    indexSha256: index.sha256, indexBytes: index.bytes, geometryReads: reads, productionAdmitted: false });
 }
 
 const technicalSheet = { schema: 'mythwrought.city-catalog-technical-candidates.v1',
@@ -159,8 +167,16 @@ assert.equal(projected.query().length, 3030);
 assert.equal(projected.query({ biome: 'desert', settlement: 'city' }).length, native.selection.length);
 if (admissionOnly) {
   assert.equal(reads, 0);
+  let browserPacket;
+  if (browserApprovals) {
+    const index = await readFile(join(geometry, 'catalog.json'));
+    assert.ok(index.equals(browserIndexBytes()), 'Existing browser catalog index does not match the reviewed sources');
+    const packet = { schema: 'mythwrought.bounded-builder-approvals.v1', builderHead, indexSha256: hash(index),
+      scope: native.scope, placementSha256: native.placementSha256, pavedStageSha256: native.native.paved.stageSha256, admissions };
+    browserPacket = await publishBrowserFile('approvals.json', Buffer.from(JSON.stringify(packet) + '\n'));
+  }
   await reportAndExit({ builderHead, scope: native.scope, reviewSheetSha256,
-    versionsValidated: admissions.length, geometryReads: reads, productionActivated: false });
+    versionsValidated: admissions.length, geometryReads: reads, ...(browserPacket ? { browserPacket } : {}), productionActivated: false });
 }
 const { seed, generator, site: siteId } = native.scope;
 const [, , , rx, rz] = siteId.split(':');
