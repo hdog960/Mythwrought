@@ -8,7 +8,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--publican-route-edit', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -17,12 +17,14 @@ const stockPayout = mode === '--stock-production-payout';
 const stockHandcraft = stockPayout || mode === '--stock-handcraft';
 const stockCounterReturn = mode === '--stock-counter-return';
 const stockCommerce = stockHandcraft || stockCounterReturn || mode === '--stock-commerce';
-const publican = population || retirement || stockCommerce || mode === '--publican';
+const publicanRouteEdit = mode === '--publican-route-edit';
+const publican = population || retirement || stockCommerce || publicanRouteEdit || mode === '--publican';
 const cinnabar = mode === '--cinnabar';
 const roles = mode === '--roles';
 const workerCourt = mode === '--worker-court';
 const patrolEdit = mode === '--patrol-edit';
-const editedCobbles = [-2005, 9, -287];
+// One authored cobble: the street guard's patrol, or the Saffroncup publican's commute.
+const editedCobbles = mode === '--publican-route-edit' ? [-2018, 5, -286] : [-2005, 9, -287];
 const stockReviewedRegion = mode === '--stock-reviewed-region';
 const stockPairedTorn = mode === '--stock-paired-torn';
 const stockPaired = stockReviewedRegion || stockPairedTorn || mode === '--stock-paired';
@@ -550,7 +552,7 @@ try {
       ...(production ? { production } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -933,6 +935,43 @@ try {
         workday = { ...serving, secondWriterRefused, fixtureTerms: true,
           ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true, stockCraftPaid: !stockPayout, ...(payout ?? {}) } :
             { stockCommerceBoughtAndSold: true }) };
+      } else if (publicanRouteEdit) {
+        const pristine = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityRoute());
+        assert.deepEqual(pristine, { blocked: [], publicanCurrent: true });
+        // Mine one authored cobble under the publican's street commute with the normal controls.
+        const cell = editedCobbles;
+        await continued.evaluate(() => window.__mythwroughtTest.teleportCave(-2019, 6, -287));
+        await continued.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+        await continued.evaluate(([x, y, z]) => {
+          const game = window.__mythwroughtTest;
+          if (game.block(x, y, z) !== 71) throw Error('Original commute cobble missing: ' + game.block(x, y, z));
+          game.aimAtStagedPoint(x + .5, y + .86, z + .5);
+        }, cell);
+        await continued.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+          cell.join(','), { timeout: 15000 });
+        await continued.locator('#dig').click();
+        await continued.waitForFunction(cell => window.__mythwroughtTest.block(...cell) !== 71 &&
+          window.__mythwroughtTest.stockDesertCityPublican()?.citizen === null, cell, { timeout: 25000 });
+        const edited = await continued.evaluate(() => window.__mythwroughtTest.stockDesertCityRoute());
+        assert.equal(edited.publicanCurrent, false);
+        assert.ok(edited.blocked.length >= 1 && edited.blocked.includes(163), JSON.stringify(edited));
+        await continued.locator('#menu').click();
+        await continued.locator('#advancedMenu summary').click();
+        await continued.locator('#save').click();
+        assert.equal(await continued.locator('#status').textContent(), 'World edits verified and saved');
+        await continued.reload({ waitUntil: 'domcontentloaded' });
+        const cold = await continued.waitForFunction(() => {
+          const game = window.__mythwroughtTest;
+          const route = game?.stockDesertCityRoute?.();
+          return route ? { route, residents: game.stockDesertCityResidents().length, publican: game.stockDesertCityPublican() } : null;
+        }, undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+        assert.deepEqual(cold.route, edited);
+        assert.equal(cold.residents, 31);
+        assert.equal(cold.publican, null);
+        assert.notEqual(await continued.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 71);
+        workday = { ...serving, secondWriterRefused, pristineRoute: pristine, minedCommuteCobble: cell, stockMine: true,
+          publicanStoodDown: true, blockedRoutePoints: edited.blocked, stockSave: true,
+          coldResidents: cold.residents, coldPublicanStayedClosed: true };
       } else if (population) {
         const city = await continued.evaluate(() => {
           const game = window.__mythwroughtTest;

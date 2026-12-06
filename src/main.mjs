@@ -6162,6 +6162,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const publican=stockDesertCity?.publican;
         return publican?{citizen:mobSession?.citizenStatus?.(publican.id),access:stockDesertCity.counter?.read()??null}:null;
       },
+      stockDesertCityRoute(){
+        const blocked=stockDesertCity?.readBlockedRoute();
+        return blocked?{blocked:[...blocked],publicanCurrent:Boolean(stockDesertCity.publican?.isCurrent())}:null;
+      },
       stockDesertCityProduction(){
         const production=stockDesertCity?.production;
         return production?{ok:production.ok,funded:(production.funded??[]).map(receipt=>receipt.claim),

@@ -140,6 +140,12 @@ node --test tests/civ-unloaded-workday.test.mjs
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-counter-return
 ```
 
+v383 stands the publican down when any of her 196 authored route points is no longer clear and grounded for her body, as an edited patrol retires the street guard. `stockDesertCityRoute()` reports the blocked indices. `--publican-route-edit` mines the cobble under route point 163 with the normal controls, saves, and cold-reopens the city with the publican still closed. [Route edit evidence](evidence/2026-12-06/v383-publican-route-edit.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --publican-route-edit
+```
+
 ## What to carry forward
 
 - Candidate v335 `20261204-saffroncup-guard-rc1` passed stock keyboard and touch traversal of the original Saffroncup doorway and street, and exact Save and reopen of 21 original buildings, 2,440 cobbles, and both receipts. The automatic terrain survey reproduced the same complete city bundle at SHA-256 `13a9f5a99d728d2028defc81d23bd5da7ec9a79cfc6dbc7a5db9e6026d5cd8dc`. The original city passed 20 native routes in both directions. Reuse this scope for changes outside the game, stage, controls and persistence. [Native survey](evidence/2026-12-04/v335-seed42-adaptive-city-native.json) · [Stock touch](evidence/2026-12-04/v335-seed42-city-touch-browser.json)

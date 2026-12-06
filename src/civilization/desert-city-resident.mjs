@@ -1,6 +1,10 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { isEnvironmentGenerator } from '../manual-biomes/profile-world.mjs';
+import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { createWorldQuery } from '../mobs/world-query.mjs';
+import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { openCinnabarWorker, readCinnabarCityArcade, readCinnabarMarket, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { openSaffroncupStreetGuard } from './city-street-guard.mjs';
@@ -119,6 +123,32 @@ export function desertCityWorkdayMovement({ commute, route }) {
   };
 }
 
+/** Indices of authored commute route points where the publican's body cannot stand. */
+export function blockedCommuteRoute(query, route, body) {
+  return route.flatMap((point, index) =>
+    query.volume(point, body) === 'clear' && query.grounded(point, body) ? [] : [index]);
+}
+
+const routeChecks = new WeakMap();
+// Owner validation, like the street guard's patrol: the whole authored route is re-read only when the
+// world's collision source changes, so a saved player edit anywhere on it is found, loaded or not.
+export function readSaffroncupRouteBlocked(world) {
+  let check = routeChecks.get(world);
+  if (!check) {
+    const generator = world.base?.generationProfile?.generator ?? world.generationProfile?.generator;
+    check = { query: createWorldQuery(isEnvironmentGenerator(generator) ? createM7MobCollisionReader(world) : world,
+      { resident: () => true }), readRevision: createMobSourceRevision(world), revision: undefined, blocked: null,
+      body: ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species.body };
+    routeChecks.set(world, check);
+  }
+  const revision = check.readRevision();
+  if (revision !== check.revision) {
+    check.revision = revision;
+    check.blocked = Object.freeze(blockedCommuteRoute(check.query, saffroncupCommute.route, check.body));
+  }
+  return check.blocked;
+}
+
 function isOriginalPublicStance(observer, [x, feet, z]) {
   return observer?.length === 3 && Math.floor(observer[0]) === x &&
     Math.abs(observer[1] - feet) <= .025 && Math.floor(observer[2]) === z;
@@ -204,7 +234,8 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
       .catch(() => ({ ok: false, state: 'unavailable' }));
     return { receipt: crafted.receipt, payout };
   }
-  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce, production, craft } : null;
+  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce, production, craft,
+    readBlockedRoute: () => readSaffroncupRouteBlocked(world) } : null;
 }
 
 export async function openDesertCityResidents(ports, world, homes) {
@@ -222,6 +253,8 @@ async function openDesertCityResident(ports, world, residence) {
     if (commute) {
       const [cx, cy, cz] = commute.counter;
       if (collides(world, cx, cy, cz) || !collides(world, cx, cy - .002, cz)) return false;
+      // A blocked commute stands the publican down, as an edited patrol retires the street guard.
+      if (readSaffroncupRouteBlocked(world).length) return false;
     }
     return cell?.symbolicId === 'pack5:082' && cell.variant === bedVariant &&
       !collides(world, x, y, z) && collides(world, x, y - .002, z);

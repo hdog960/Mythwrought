@@ -59,3 +59,31 @@ test('the Saffroncup publican reaches the counter from home in the time its auth
   assert.ok(Math.abs(elapsed - expected) < 1, `arrived after ${elapsed.toFixed(1)}s, route takes ${expected.toFixed(1)}s`);
   assert.ok(routePosition(workday.snapshot(workday.position), route[0], movement.shifts));
 });
+
+test('a commute point is blocked when the publican body is not clear or not standing', async () => {
+  const { blockedCommuteRoute } = await import('../src/civilization/desert-city-resident.mjs');
+  const route = [[0, 1, 0], [1, 1, 0], [2, 1, 0], [3, 1, 0]];
+  const body = { radius: .29, height: 1.68 };
+  const query = {
+    volume: point => point[0] === 1 ? 'solid' : point[0] === 3 ? 'unknown' : 'clear',
+    grounded: (point, shape) => shape === body && point[0] !== 2,
+  };
+  assert.deepEqual(blockedCommuteRoute(query, route, body), [1, 2, 3]);
+});
+
+test('the Saffroncup route check reads the world again only after a collision source change', async () => {
+  const { readSaffroncupRouteBlocked } = await import('../src/civilization/desert-city-resident.mjs');
+  const { markMobSourceMutation } = await import('../src/mobs/source-edit-epoch.mjs');
+  const { BLOCK } = await import('../src/voxel.mjs');
+  let reads = 0;
+  const world = { get: (_x, y) => { reads++; return y < 0 ? BLOCK.STONE : BLOCK.AIR; } };
+  const first = readSaffroncupRouteBlocked(world);
+  assert.equal(first.length, saffroncupCommute.route.length, 'an unsupported route blocks every point');
+  assert.ok(Object.isFrozen(first) && reads > 0);
+  const before = reads;
+  assert.equal(readSaffroncupRouteBlocked(world), first);
+  assert.equal(reads, before, 'an unchanged source is not read again');
+  markMobSourceMutation(world);
+  assert.notEqual(readSaffroncupRouteBlocked(world), first);
+  assert.ok(reads > before);
+});
