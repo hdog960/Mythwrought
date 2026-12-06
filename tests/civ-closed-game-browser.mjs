@@ -323,10 +323,21 @@ assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
 const schoolhouse = schoolhousePath ? JSON.parse(await readFile(schoolhousePath, 'utf8')) : null;
 const schoolhouseEvidence = schoolhouse ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-native.json'), 'utf8')) : null;
-const cityVisuals = process.argv.find(arg => arg.startsWith('--seed42-city-visuals='))?.slice('--seed42-city-visuals='.length);
-assert.ok(cityVisuals === undefined || cityVisuals && schoolhouse, 'City visual qualification requires the complete Schoolhouse stage');
-const cityIntake = cityVisuals ? JSON.parse(await readFile(resolve(root,
+const seed42CityVisuals = process.argv.find(arg => arg.startsWith('--seed42-city-visuals='))?.slice('--seed42-city-visuals='.length);
+const nativeCityVisuals = process.argv.find(arg => arg.startsWith('--city-native-visuals='))?.slice('--city-native-visuals='.length);
+const nativeCityIntake = process.argv.find(arg => arg.startsWith('--city-native-intake='))?.slice('--city-native-intake='.length);
+assert.ok(seed42CityVisuals === undefined || seed42CityVisuals && schoolhouse, 'City visual qualification requires the complete Schoolhouse stage');
+assert.ok(nativeCityVisuals === undefined && nativeCityIntake === undefined ||
+  nativeCityVisuals && nativeCityIntake && surveyedNaturalCity && surveyedEvidencePath && placementIdentities && !seed42CityVisuals && !schoolhouse,
+  'An exact native city and review are required for focused visual captures.');
+const cityVisuals = seed42CityVisuals ?? nativeCityVisuals;
+const cityIntake = cityVisuals ? JSON.parse(await readFile(nativeCityIntake ?? resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-city-admission.json'), 'utf8')) : null;
+if (nativeCityVisuals) {
+  assert.deepEqual(cityIntake.scope, surveyedEvidence.scope);
+  assert.equal(cityIntake.cityStageSha256, surveyedEvidence.placementSha256);
+  assert.equal(cityIntake.pavedStageSha256, surveyedEvidence.native.paved.stageSha256);
+}
 const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
 assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
   'Snow visual captures require the terrain-discovered Snow village and typed receipts');
@@ -3532,17 +3543,18 @@ try {
         naturalTown ? { classification: 'town', desertEntrances: townEntrances } : {}),
       ...(northEntrances.length ? { classification: temperateVillage ? 'village' : 'town', northEntrances } : {}) }, null, 2));
   } else if (cityVisuals) {
-    assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'), schoolhouseEvidence.saveSha256);
+    assert.equal(Buffer.from(await setup.evaluate(() => window.fixture.sourceDigest())).toString('hex'),
+      schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256);
     await first.close();
     const active = await openApp();
     await expectHost(active, 'active');
-    const { stage } = openVillagePlacementStage(schoolhouse.record, identity);
+    const { stage } = openVillagePlacementStage(schoolhouse?.record ?? surveyedVillage.paved, identity);
     const captures = [];
-    for (const { canonicalId, sourceVersion, builderVisuals } of cityIntake.buildings) {
-      if (builderVisuals.length) continue;
+    for (const { canonicalId, sourceVersion, builderVisuals, stockVisual } of cityIntake.buildings) {
+      if (builderVisuals.length || nativeCityVisuals && stockVisual) continue;
       const plan = stage.plots.find(plot => plot.canonicalId === canonicalId);
       assert.equal(plan.sourceVersion, sourceVersion);
-      const school = canonicalId === schoolhouseEvidence.id;
+      const school = canonicalId === schoolhouseEvidence?.id;
       const native = school ? schoolhouseEvidence.replay.buildings[0] :
         surveyedEvidence.native.buildings.find(building => building.id === canonicalId);
       assert.equal(native.id, canonicalId);
@@ -3563,11 +3575,14 @@ try {
       await enterService(active, entranceWitness(anchor, from), undefined, { openPortal: native.doorPairsChecked === 0 });
       captures.push({ ...capture, entrance: anchor, enteredWithStockControls: true });
     }
-    assert.equal(captures.length, 4);
+    assert.equal(captures.length, nativeCityVisuals ? cityIntake.buildings.filter(({ builderVisuals, stockVisual }) =>
+      !builderVisuals.length && !stockVisual).length : 4);
     assert.deepEqual(errors, []);
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await active.close();
-    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, captures }, null, 2));
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity,
+      ...(nativeCityVisuals ? { placementSha256: cityIntake.cityStageSha256, pavedStageSha256: cityIntake.pavedStageSha256 } : {}),
+      captures }, null, 2));
   } else if (athenaeumLibrarian) {
     const { athenaeumLibrarianId, athenaeumLibrarianRoute } = await import('../src/civilization/athenaeum-librarian.mjs');
     const { readTemperateCityInstitutions } = await import('../src/civilization/game-host-fixture.mjs');

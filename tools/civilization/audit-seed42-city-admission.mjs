@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, cityStage, schoolStageOrContinued, ...extra] = process.argv.slice(2);
 const reportFlag = schoolStageOrContinued?.startsWith('--native-report=');
 const nativeReport = reportFlag ? schoolStageOrContinued.slice('--native-report='.length) : null;
-assert.ok(builder && cityStage && schoolStageOrContinued && (!reportFlag || nativeReport) && !extra.length,
-  'Pass pinned Builder, the seed 42 city stage and a schoolhouse stage, --continued-city, or --native-report=PATH.');
+const stockReport = extra[0]?.startsWith('--stock-visual-report=') && extra[0].slice('--stock-visual-report='.length);
+assert.ok(builder && cityStage && schoolStageOrContinued && (!reportFlag || nativeReport) &&
+  extra.length === Number(Boolean(stockReport)) && (!stockReport || nativeReport),
+  'Pass pinned Builder and a city stage. Use the legacy seed 42 schoolhouse stage or --continued-city, or provide its exact --native-report=PATH and optional --stock-visual-report=PATH.');
 const continued = schoolStageOrContinued === '--continued-city' || Boolean(nativeReport);
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -25,7 +28,14 @@ const [{ builderHead, inherited, git }, { placement, paved }, schoolFixture, cit
 const { scope } = city;
 if (nativeReport) {
   assert.equal(city.builderHead, builderHead);
-  assert.equal(scope.site, 'civ:surface-v1:42:-9:-10');
+  assert.equal(city.site?.id, scope.site);
+  assert.equal(city.generator, scope.generator);
+  const match = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(scope.site);
+  assert.ok(match, 'Expected an original surface city site');
+  const [seed, regionX, regionZ] = match.slice(1).map(Number);
+  assert.equal(scope.site, 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'));
+  assert.ok(seed === (seed | 0) && seed === scope.seed && Math.max(Math.abs(regionX), Math.abs(regionZ)) <= 1000000);
+  assert.equal(settlementClassAtRegion(seed, regionX, regionZ), 'city');
 }
 assert.equal(sha(placement), city.placementSha256);
 assert.equal(sha(paved), city.native.paved.stageSha256);
@@ -80,6 +90,24 @@ if (continued) {
     assert.equal(image.length, bytes);
     assert.equal(sha(image), sha256);
     stockVisuals.set(sourceVersion, { path, sha256, origin, turns, release: visualReport.release });
+  }
+}
+if (stockReport) {
+  const { site, seed, generator, placementSha256, pavedStageSha256, release, captures } = await read(stockReport);
+  assert.deepEqual({ site, seed, generator }, scope);
+  assert.equal(placementSha256, city.placementSha256);
+  assert.equal(pavedStageSha256, city.native.paved.stageSha256);
+  assert.ok(Array.isArray(captures) && captures.length && new Set(captures.map(row => row.canonicalId)).size === captures.length);
+  for (const capture of captures) {
+    const { canonicalId, sourceVersion, origin, turns, file, bytes, sha256 } = capture;
+    assert.deepEqual(primary.plots.find(plan => plan.canonicalId === canonicalId), { canonicalId, sourceVersion, origin, turns });
+    assert.ok(capture.enteredWithStockControls && capture.render.glError === 0 && !capture.render.contextLost);
+    assert.match(file, /^[a-z0-9-]+\.png$/);
+    const absolute = resolve(dirname(stockReport), file);
+    const image = await readFile(absolute);
+    assert.equal(image.length, bytes);
+    assert.equal(sha(image), sha256);
+    stockVisuals.set(sourceVersion, { path: relative(process.cwd(), absolute), sha256, origin, turns, release });
   }
 }
 
