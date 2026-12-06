@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "25f4fe33a9e556ba74b90f201df56c085dbcd129",
+  "head": "e212d790c9ca982c3a812cd03040980102964dd9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV11 stock city crafting uses the native Trade inventory",
-  "session": "alpha-20261204-personal-worldscar-03",
+  "phase": "CIV11 stock city crafting pays its finite production funding and recovers interrupted payouts",
+  "session": "claude-20261206-personal-recovery-01",
   "operator": "personal",
-  "done": "The same approved merchant offer opens the existing inventory in the normal city. Stock handcraft uses the original recipe and grounded player observation under the live save and creature leases. Chromium bought two Dry Twigs at the original Saffroncup counter, crafted a Splitwood Slat through the existing Advanced menu, and cold-opened the exact single inventory and original city.",
-  "blocker": "Production source and finance approvals are outstanding. The stock craft was verified with scoped disposable terms. The installed physical iPhone and creator publication gates remain open.",
-  "remaining": "Connect the completed stock craft to its authorized finite payout and recover an interrupted payout on the next normal open. Original catalog approval, approved production terms, wider natural production integration, physical iPhone acceptance and creator publication remain open.",
-  "next": "Wire the normal grounded handcraft receipt to finite production funding. Reconcile the exact previously committed, unpaid craft receipt after reopening. Refuse crafts before the offer or outside the verified scope, and check duplicate and exhausted treasury behavior while preserving crafted items.",
+  "done": "v381 20261206-stock-production-payout-rc1. A normal Saffroncup city craft is funded once from the finite treasury (Paid 50 coins.). The craft receipt stands alone, so a refused or interrupted payout keeps the item. Normal city startup pays committed crafts left unpaid, oldest first, and stops at the first refusal. Plan, replay and the new unpaid reader refuse crafts at or before the offer, other recipes and other actors. An exhausted treasury returns treasury-exhausted before any write. Operated by Claude (Anthropic) in recovered personal session claude-20261206-personal-recovery-01 under creator authorization.",
+  "blocker": "Production source and finance approvals are outstanding; all v381 terms are scoped disposable fixtures. A reopened stock session may not see the publican staff the counter again because a publican outside loaded terrain stays dormant. The installed physical iPhone and creator publication gates remain open.",
+  "remaining": "Approved production terms and funding source, original catalog approval, ordinary-world settlement generation, CIV12-CIV17 production coverage, Node 24 rerun of the three Web Locks cases, installed WebKit upgrade for v381, physical iPhone acceptance and creator publication.",
+  "next": "Keep the reopened Saffroncup counter staffed for a returning player: schedule the publican's serving visit within the native eight-active budget without querying unloaded terrain, then verify one stock reopen that trades again at the same counter and cold-reads the exact shared purse and city save.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium used the archived seed −88 city, the original grounded Saffroncup publican, two Trade purchases and the stock Craft Splitwood Slat button. It kept a competing creature writer out.",
-    "Cold data verified aggregate revision 10, wallet 760, merchant 1240, merchant stock six, inventory revision three and exactly one Splitwood Slat. All 18 focused tests and the 780-source cache manifest passed."
+    "Native: node --test tests/civ-production-funding.test.mjs tests/civ-commerce-inventory.test.mjs tests/app-update.test.mjs tests/compact-menu.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 32/32 on Node 22.23.5. tests/civ-*.test.mjs passed except three civ-pack3-placement-owner cases that fail identically on untouched base 9eaed0f because Node 22 lacks Web Locks.",
+    "Google Chrome 158 on the final source: --stock-production-payout passed (payout write aborted after a stock craft, Payment pending, fresh startup paid craft revision 10 once at 11, later startup paid nothing, repeated payout replayed, fixture-counter second craft refused treasury-exhausted with both slats kept and no ledger change).",
+    "Same final source: --stock-handcraft passed with the paid craft (revision 11, wallet 810, treasury 0); --stock-commerce reproduced the archived v378 evidence byte for byte apart from browser version; tests/civ-merchant-recovery-browser.mjs --shared-funding passed with the explicit treasury-exhausted state. build-stage-cache-manifest --check verified 780 assets."
   ],
   "files": [
-    "src/main.mjs",
-    "src/civilization/desert-city-resident.mjs",
-    "src/age-of-integration/private-starter-combat.mjs",
     "src/age-of-integration/private-roster-adoption.mjs",
+    "src/civilization/desert-city-resident.mjs",
     "src/civilization/private-inventory-view.mjs",
+    "src/main.mjs",
+    "tests/civ-production-funding.test.mjs",
+    "tests/civ-merchant-recovery-browser.mjs",
     "tools/civilization/audit-ordinary-city-recovery.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-05/v380-stock-city-handcraft.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v379-shared-production-funding.json",
-    "docs/developer-checkpoints/evidence/2026-12-05/v378-installed-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v381-stock-production-payout.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v381-stock-city-handcraft-paid.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v381-shared-production-funding.json",
+    "docs/developer-checkpoints/evidence/2026-12-06/v381-stock-commerce-regression.json",
     "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }

@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "sequence": 666,
+  "sequence": 667,
   "active": {
     "operator": "personal",
     "session": "claude-20261206-personal-recovery-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "recover",
-    "authorization": "Creator decision in Claude chat, 2026-12-06 11:41-11:44 CST: creator confirmed Personal Codex session alpha-20261204-personal-worldscar-03 stopped working and directed Claude to study the project and complete the next checkpoint.",
-    "reason": "Creator verified the prior Personal session stopped. Claude (Anthropic, claude-opus-5-5) operates the personal slot for this recovery session; verify attribution by session ID.",
-    "previousSession": "alpha-20261204-personal-worldscar-03",
-    "previousHead": "9eaed0fde11afbea5a9e9e6d334aa6361e1a3743"
+    "type": "checkpoint",
+    "codeHead": "e212d790c9ca982c3a812cd03040980102964dd9",
+    "previousHead": "106e01cba145420deb8c8fe420a36a731ee29e3e"
   }
 }
