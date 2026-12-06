@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5b6033698fcd8a218a931230f4e4c010c8635057",
+  "head": "f0c7f0d1fb3d7908cb8a5ef8cf054ad6990d51a1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV corrected staffed ledger and stock map discovery",
+  "phase": "CIV first-visit service at the original Saffroncup ledger",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Stock v347 restored the exact serving snapshot at the authored Pack 5 ledger, verified the mounted original variant and preserved the earlier workday bytes. Grounded counter access registered the same original Saffroncup entrance anchor and name in the stock map. The native 196-waypoint workday proves departure and full return. The manual handoff includes the verified stock recipe and a tested small ZIP export.",
-  "blocker": "Current full workdays advance on resident terrain. The stock serving proof uses a verified native snapshot. Production economy terms and the independent approval and device gates remain open.",
-  "remaining": "Verify first-time staffed service through the signed city without preloading a workday, then compose authoritative commerce and receipt history in the shared world. Ordinary generation, source admission, physical iPhone and release remain open.",
-  "next": "Make a first workplace visit available to a newly registered publican at the exact authored ledger when its home has yet to load, while preserving the saved workday and native active budget. Prove the fresh path in the stock city without a serving snapshot. Keep the shared economy work in the existing Adventure and UNI owners.",
+  "done": "Stock Chromium v348 opened the exact original Pack 5 ledger on a first visit with no publican workday supplied. The registered Saltlinden publican was grounded and serving with its original placement revision, and the game discovered the original tavern map marker. The existing fresh world path applies only at the original public stance when home terrain is out of residency. Existing workdays keep their saved start. The exact manual handoff is updated.",
+  "blocker": "The existing merchant wallet is private fixture state. Shared production commerce still needs authoritative terms and funded currency through the existing owner. Physical iPhone and creator release gates remain open.",
+  "remaining": "Bind an authoritative finite commerce offer and receipt replay to the shared civilization aggregate. Preserve the existing inventory, the verified live counter and old saves. Ordinary production source admission, integration, physical iPhone and release remain open.",
+  "next": "Prepare the first shared-world commerce transaction with the original Adventure reducers and current UNI world scope. Reuse the signed Saffroncup service as an access witness and the shared inventory receipt effect. Verify authoritative funding and an exact cold reopen before enabling paid service.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Stock Chromium v347 --desert-city-counter-landmark passed actual Pack 5 access, original stock map marker and earlier workday preservation",
-    "19 focused checks and 780 pinned assets passed in v347",
-    "Small exact handoff ZIP exported and verified"
+    "Stock Chromium --desert-city-fresh-ledger passed with no workday snapshot, exact original ledger and stock map marker",
+    "31 targeted inventory, workday, native creature and PWA checks passed; 780 staged assets"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-05/v347-saffroncup-ledger-stock.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "tests/civ-closed-game-browser.mjs"
+    "src/civilization/desert-city-resident.mjs",
+    "src/civilization/workplace-citizen.mjs",
+    "src/mobs/live-game.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-05/v348-saffroncup-fresh-ledger-stock.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
