@@ -8,6 +8,30 @@ import { inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PL
   villagePlacementStageScope, villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
+const placementLockName = (seed, isolated) =>
+  'mythwrought-village-placement:' + (isolated ? V8_STORAGE_PREFIX : '') + worldSlotKey(seed);
+
+// Keep the normal combined terrain session open under the same slot lock
+// as the exclusive settlement writer. Existing stock tabs may share it.
+export async function openCombinedVillagePlayLease({ storage, seed, locks = globalThis.navigator?.locks }) {
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof locks?.request !== 'function')
+    throw Error('World save lock unavailable');
+  const scope = mountainV8Storage(storage);
+  const name = placementLockName(seed, true);
+  let close, ready, rejectReady, current = false;
+  const opened = new Promise((resolve, reject) => { ready = resolve; rejectReady = reject; });
+  const retired = new Promise(resolve => { close = resolve; });
+  locks.request(name, { mode: 'shared', ifAvailable: true }, async lock => {
+    if (lock === null) throw Error('World placement is busy in another tab. Try again when it finishes.');
+    if (lock.name !== name || lock.mode !== 'shared') throw Error('World save lock unavailable');
+    if (scope.getItem(villagePlacementWitnessKey(seed)) !== null)
+      throw Error('World settlement recovery is pending. Preserve this save until recovery completes.');
+    current = true;
+    ready(Object.freeze({ seed, isCurrent: () => current, close() { current = false; close(); } }));
+    await retired;
+  }).catch(rejectReady);
+  return opened;
+}
 const stageOutcomes = { cohort: villageCohortPlacementOutcome, service: villageServicePlacementOutcome,
   extension: villageExtensionPlacementOutcome };
 const packedWitnessPrefix = 'mythwrought-civ-witness-gzip-v1:';
@@ -55,7 +79,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       typeof locks?.request !== 'function' || typeof verifyWriteAuthority !== 'function' || typeof run !== 'function')
     throw TypeError('Village placement owner requires a scoped host and exclusive writer');
   const storage = isolated ? mountainV8Storage(raw) : raw;
-  const name = 'mythwrought-village-placement:' + (isolated ? V8_STORAGE_PREFIX : '') + worldSlotKey(seed);
+  const name = placementLockName(seed, isolated);
   const witnessKey = villagePlacementWitnessKey(seed);
   const { base, manual14, pack2, pack3, pack5 } = villagePlacementSaveKeys(seed, { includePack3: true });
   const keys = new Set([...base, ...manual14, ...pack2, ...pack5]);

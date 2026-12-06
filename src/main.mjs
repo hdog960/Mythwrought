@@ -192,6 +192,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
   // A completely new installation gets the same combined generator as
   // NEW WORLD. Existing selections and historical saves are never migrated.
   if(developerWorldFixtures){start();return;}
+  let villagePlayLease;
   try{
     const raw=window.localStorage,scope=mountainV8Storage(raw);
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
@@ -201,14 +202,23 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
       if(initialized.reason==='no-seed')
         throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
     }
-    start(null,null,mountForgottenDepths,dungeonModels);
+    if(raw.getItem(V8_ACTIVE_KEY)==='1'){
+      const selected=scope.getItem(SELECTED_SEED_KEY);
+      if(selected===null)throw Error('No combined world selected');
+      const {openCombinedVillagePlayLease}=await import('./civilization/placement-owner.mjs');
+      villagePlayLease=await openCombinedVillagePlayLease({storage:raw,seed:worldSeedFromText(selected)});
+      if(raw.getItem(V8_ACTIVE_KEY)!=='1'||scope.getItem(SELECTED_SEED_KEY)!==selected)
+        throw Error('Selected world changed in another tab. Reload to reopen it.');
+    }
+    start(null,null,mountForgottenDepths,dungeonModels,villagePlayLease);
   }catch(error){
+    villagePlayLease?.close();
     notice.hidden=false;notice.textContent='World creation refused: '+String(error.message||error)+'. Existing saves were not replaced.';
     message('World not created');
   }
 }
 
-function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null){
+function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null,villagePlayLease=null){
   const rawStorage=developmentHost?.rawStorage??window.localStorage;
   // Combined production profile uses internal storage isolation, not a player opt-in.
   const mountainEnabled=!nonblockStage;
@@ -229,6 +239,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let buttonForage=null,buttonForageWorld=null,buttonForageView=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
+  async function enterCombinedVillageSlot(seed, enter){
+    const previous=villagePlayLease;
+    if(!previous)return enter();
+    if(!previous.isCurrent())throw Error('World save lock closed. Reload before changing worlds.');
+    if(seed===previous.seed)return enter();
+    const active=world;
+    const {openCombinedVillagePlayLease}=await import('./civilization/placement-owner.mjs');
+    const lease=await openCombinedVillagePlayLease({storage:rawStorage,seed});
+    try{
+      if(!previous.isCurrent()||villagePlayLease!==previous||world!==active||changed)
+        throw Error('Active world changed before the destination opened');
+      enter();
+    }finally{
+      if(villagePlayLease===previous&&world!==active&&world.seed===seed){villagePlayLease=lease;previous.close();}
+      else lease.close();
+    }
+  }
   function loadWorld(seed){
     // Legacy startup must NEVER silently reuse a seed reserved for the
     // creator's explicitly chosen new cave profile sidecar.
@@ -599,7 +626,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     gl.viewport(0,0,canvas.width,canvas.height);
   }
   try{initializeGpuPipeline();}
-  catch(error){fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
+  catch(error){villagePlayLease?.close();fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
 
   let caveDiscovery={inside:false,last:-Infinity,discoveries:0};
   let selected=BLOCK.STONE,selectedRotation=0,pack3Yaw=0;
@@ -2734,6 +2761,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function save(){return traceMeasure?traceMeasure('saveAndExistingReadback',saveOriginal):saveOriginal();}
   function saveOriginal(){
     if(nativeDimension){message('Gateway crossing saved');return true;}
+    if(villagePlayLease&&(villagePlayLease.seed!==world.seed||!villagePlayLease.isCurrent())){
+      saveHealth.textContent='World save lock closed. Reload before saving.';
+      return false;
+    }
     if(storageReadOnly){
       message('SAVE PROTECTION ACTIVE — damaged original world not overwritten');
       saveHealth.textContent='READ ONLY: original damaged save preserved. Import a verified backup or choose another seed.';
@@ -5034,10 +5065,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     let damaged=false;
     try{loadWorldSafe(localStorage,candidate.seed);}catch(_){damaged=true;}
     if(candidate.base instanceof FourRegionWorld){
-      const status=saveM2World(localStorage,candidate,{allowReplaceCorrupt:damaged});
-      if(!status.ok)throw Error('Profile snapshot restore failed: '+status.reason);
-      enterPreparedM2World(candidate,'Restored device backup for seed '+candidate.seed);
-      vaultStatus.textContent='Verified device snapshot restored with the matching generation profile.';
+      await enterCombinedVillageSlot(candidate.seed,()=>{
+        const status=saveM2World(localStorage,candidate,{allowReplaceCorrupt:damaged});
+        if(!status.ok)throw Error('Profile snapshot restore failed: '+status.reason);
+        enterPreparedM2World(candidate,'Restored device backup for seed '+candidate.seed);
+        vaultStatus.textContent='Verified device snapshot restored with the matching generation profile.';
+      });
       return;
     }
     const result=saveWorldSafe(localStorage,candidate.base,{allowReplaceCorrupt:damaged});
@@ -5506,29 +5539,31 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       rejectLegacyWorldWhereCaveExists(localStorage,next);
       if(!storageReadOnly&&!save())throw Error('Current world is not verified saved. Export before switching.');
-      const candidate=loadWorld(next);
-      const result=candidate.base instanceof FourRegionWorld?
-        saveM2World(localStorage,candidate):
-        saveWorldSafe(localStorage,candidate);
-      if(!result.ok)throw Error(result.reason||result.detail||'World save refused');
-      if(candidate.base instanceof FourRegionWorld){
-        enterPreparedM2World(candidate,'World '+next+' ready to explore.');
-        return;
-      }
-      caveFarGpu.invalidate();
-      for(const c of chunks.values())deleteChunkBuffers(c);
-      chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
-    gpuRetry.clear();
-      outlineKey='';outlineCount=0;lastEditMeshKeys=[];
-      disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();
-      storageReadOnly=false;changed=false;respawnPrototype();
-      reactivateSkyClock();
-      clearMirrorDownload();
-      seedLabel.textContent='WORLD '+world.seed;seedInput.value=String(world.seed);
-      saveHealth.textContent='Verified separate seed '+world.seed+'; other world slots preserved.';
-      seedMessage.textContent='World '+world.seed+' loaded safely. Other seeds remain separate.';
-      message('Loaded seed '+world.seed+' with saved world edits');
-      scheduleMirrorForWorld();
+      await enterCombinedVillageSlot(next,()=>{
+        const candidate=loadWorld(next);
+        const result=candidate.base instanceof FourRegionWorld?
+          saveM2World(localStorage,candidate):
+          saveWorldSafe(localStorage,candidate);
+        if(!result.ok)throw Error(result.reason||result.detail||'World save refused');
+        if(candidate.base instanceof FourRegionWorld){
+          enterPreparedM2World(candidate,'World '+next+' ready to explore.');
+          return;
+        }
+        caveFarGpu.invalidate();
+        for(const c of chunks.values())deleteChunkBuffers(c);
+        chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
+        gpuRetry.clear();
+        outlineKey='';outlineCount=0;lastEditMeshKeys=[];
+        disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();
+        storageReadOnly=false;changed=false;respawnPrototype();
+        reactivateSkyClock();
+        clearMirrorDownload();
+        seedLabel.textContent='WORLD '+world.seed;seedInput.value=String(world.seed);
+        saveHealth.textContent='Verified separate seed '+world.seed+'; other world slots preserved.';
+        seedMessage.textContent='World '+world.seed+' loaded safely. Other seeds remain separate.';
+        message('Loaded seed '+world.seed+' with saved world edits');
+        scheduleMirrorForWorld();
+      });
     }catch(err){seedMessage.textContent='World not changed: '+err.message;}
   };
   document.getElementById('export').onclick=()=>{
@@ -5714,12 +5749,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // Do not rewrite valid/externally damaged saves on an ordinary reload.
     // Actual edits already save synchronously; only retry if still dirty.
     if(changed&&!storageReadOnly)save();
+    villagePlayLease?.close();
     // Best effort only: Safari may terminate pending IndexedDB transactions.
     // Already-verified localStorage remains authoritative on force quit.
     if(mirrorEnabled&&pendingMirrors.size)flushMirror();
   });
   window.addEventListener('pageshow',event=>{
     // iOS Safari BFCache restoration can resume without rerunning this module.
+    if(event.persisted&&villagePlayLease){location.reload();return;}
     if(event.persisted&&usesMobWriterLease())resetLiveMobSession();
     if(!document.hidden&&!graphicsLost){
       lastFrame=performance.now();
