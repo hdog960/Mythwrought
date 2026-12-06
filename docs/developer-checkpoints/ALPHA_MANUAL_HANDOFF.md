@@ -174,6 +174,12 @@ Start with [the CIV11 requirements](../civilization/CIV_ROADMAP.md#civ11--econom
 
 The canonical civilization aggregate owns player inventory and checks its exact receipt history on cold reopen. Its current field allowlist and replay checks live in `private-roster-adoption.mjs`. Add authoritative funding and commerce terms together with their state and receipt validation. Keep the issued funds finite and verify each trade against the live counter before committing. Use `applyPrivateCommerceInventory` for the catalog item delta and replay the same receipt effects during recovery. The current Redwash accounts use fixture terms for narrow verification. [Canonical inventory and receipt replay](../../src/age-of-integration/private-roster-adoption.mjs) · [Inventory effect](../../src/age-of-integration/private-inventory-ports.mjs)
 
+The existing merchant owner now rebuilds its finite treasury, both purses, stock and inventory from strict receipts on cold open. Use the focused Chromium merchant recovery rehearsal when changing those effects. [Merchant economy recovery](evidence/2026-12-05/v370-merchant-economy-replay.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs
+```
+
 For a small manual patch, start with one verified offer under the shared world scope. Run `node --test tests/civ-commerce-inventory.test.mjs` and add one focused cold replay with an existing inventory record, a repeated trade attempt and a withdrawn service. Preserve the starting world bytes and cite the exact base SHA.
 
 The existing craft funding check uses the original Adventure transfer policy and a separate fixture treasury. For its focused stock check, set `BUILDER` to the pinned Builder worktree, `UNI` to a detached worktree at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`, and `trial` to an empty temporary directory.
