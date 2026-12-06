@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "483b97ea6a8c619e7cc02c4cef8698f45280cd16",
+  "head": "a2a9ce98c7577b1bc75086e441864d0b93972499",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV logical roster capacity aligned and first workplace street segment verified",
+  "phase": "CIV stock 32-household population and first source-bound tavern job",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v340 stock diagnostic found that 32 household residents and the existing Cinnabar worker reach 33 logical owners. Candidate v341 uses the native 64-member roster capacity with the existing eight-active budget. All 34 targeted checks passed. Archived all 22 exact original street links. The resident body completed all 93 waypoints between Saltlinden and Saffroncup in both directions over the actual paving.",
-  "blocker": "The v341 stock capacity correction is in verification. The first street section is complete; the workplace commute still needs native continuity through both original entries and the counter.",
-  "remaining": "Finish focused v341 stock registration and distant projection, then qualify the original doorway/interior segments of the first resident commute. Production approval, ordinary rollout and physical iPhone remain open.",
-  "next": "Check --desert-city-population for 32 household receipts plus the existing Cinnabar worker and exact city Save. Use the street route archive and original Saltlinden and Saffroncup approaches to build one real native home-to-work route.",
+  "done": "Stock v341 verified all 32 household registrations and the Cinnabar worker. A distant household activated while the nearby pair went dormant, under the eight-active budget. City and workday bytes recovered exactly. The native engine completed the 197-waypoint Saltlinden-to-Saffroncup commute and return. Candidate v342 binds that exact job to the original resident through the typed road and placement owners.",
+  "blocker": "The original population and native commute are verified. The focused stock v342 employment proof is in flight.",
+  "remaining": "Verify v342 stock publican movement, Save and cold workday recovery. Broader role assignment, ordinary settlement rollout, production approvals and physical iPhone remain open.",
+  "next": "Check the --desert-city-commute browser report using the exact archived city and native evidence. Verify the same persistent Saltlinden identity, source road receipt, stock workday bytes and city digest. Then extend the verified workday through the existing economy lane.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact signed city receipt resolves 32 household identities plus the existing Cinnabar worker",
-    "34 narrow engine/live/cache checks passed, 779 pinned assets",
-    "22 exact street links preserved",
-    "93-waypoint Saltlinden-to-Saffroncup street passed both directions using the native creature body"
+    "Stock 32 household identities and market worker, exact two prior saves and distant active cap",
+    "Native 197-waypoint home-to-counter and return reached grounded endpoints",
+    "Runtime route generation matched the native archive and refused foreign road evidence",
+    "17 targeted workday/cache checks passed with 780 pinned cache assets"
   ],
   "files": [
-    "src/mobs/engine.mjs",
-    "src/mobs/live-game.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-city-catalog-path.mjs",
-    "tools/civilization/audit-city-resident-routes.mjs",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v338-negative88-original-street-routes.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v341-negative88-resident-tavern-street.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v341-desert-city-population-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v341-negative88-saffroncup-commute.json",
+    "src/civilization/desert-city-resident.mjs",
+    "src/civilization/saffroncup-city-commute.mjs",
+    "src/civilization/workplace-citizen.mjs"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Manual handoff contains exact city, source packet, route and first two actor workdays",
-    "Current v341 stock output /tmp/mythwrought-v341-desert-city-population.browser.json. Release 20261205-city-population-rc2."
+    "Manual handoff has exact staged city, citizen population proof, original commute, and scoped v342 command",
+    "Current v342 browser result /tmp/mythwrought-v342-saffroncup-publican.browser.json. Release 20261205-city-workplace-rc1."
   ]
 }
