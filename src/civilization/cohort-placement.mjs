@@ -47,12 +47,18 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
     }
     return null;
   };
-  async function place({ record, writeNative, verifyWriteAuthority, settleStaged, ...options }) {
-    if (settleStaged !== undefined && typeof settleStaged !== 'function' || typeof writeNative !== 'function' || typeof verifyWriteAuthority !== 'function')
+  async function place({ record, writeNative, verifyWriteAuthority, checkBeforeWrite, settleStaged, ...options }) {
+    if (checkBeforeWrite !== undefined && typeof checkBeforeWrite !== 'function' ||
+        settleStaged !== undefined && typeof settleStaged !== 'function' ||
+        typeof writeNative !== 'function' || typeof verifyWriteAuthority !== 'function')
       throw TypeError('Expected scoped village placement host');
     const result = await withVillagePlacementOwner({ ...options, scope,
       verifyWriteAuthority: identity => !stale() && verifyWriteAuthority(identity) === true }, async owner => {
       if (!matchesVillagePlacementPlans(record, scope, plans)) return { ok: false, state: 'unmatched-stage' };
+      if (checkBeforeWrite) {
+        const refusal = await checkBeforeWrite(owner);
+        if (refusal) return refusal;
+      }
       for (const check of checks) {
         const latest = check.recheck();
         if (!latest.ok) return { ok: false, state: latest.reason };

@@ -1,4 +1,5 @@
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -25,6 +26,10 @@ export function placeCombinedVillageCohort({ cohort, indexedDB, record, scope, w
   return commitStagedVillageBuilding('placement', { ...options,
     indexedDB: mountainV8DatabaseFactory(indexedDB), transactionScope: combinedVillagePlacementScope(scope),
     includePlacementIdentities: true }, commit => cohort.place({ ...options, writeNative,
+    async checkBeforeWrite(owner) {
+      const status = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: owner.isCurrent });
+      return status.ok && status.state === 'empty' ? null : status;
+    },
     async settleStaged(owner) {
       const committed = await commit(owner);
       if (!committed.ok) return committed;
@@ -35,15 +40,50 @@ export function placeCombinedVillageCohort({ cohort, indexedDB, record, scope, w
   }));
 }
 
-export async function readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent }) {
-  const identity = JSON.parse(reference);
+function openCombinedPlacementReader({ indexedDB, identity, isCurrent, allowEmpty = false }) {
   const scope = combinedVillagePlacementScope(identity);
-  const tx = await openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope, existingOnly: true,
+  return openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope, existingOnly: true,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent(identity) === true, writable: true }),
     canInitialize: () => false, initialState: '{}',
-    validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === identity.site,
+    validateState: raw => raw === '{}' ? allowEmpty : validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === identity.site,
     plan: () => null,
   });
+}
+
+export async function inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent }) {
+  const unavailable = { ok: false, state: 'placement-status-unavailable' };
+  const empty = { ok: true, state: 'empty' };
+  const { seed, site, generator } = identity ?? {};
+  const coordinates = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(site ?? '')?.slice(1).map(Number);
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || !coordinates || coordinates[0] !== seed ||
+      site !== 'civ:surface-v1:' + coordinates.join(':') || !coordinates.slice(1).every(value => Math.abs(value) <= 1000000) ||
+      !isWorldAscensionGenerator(generator) || typeof isCurrent !== 'function') return unavailable;
+  try {
+    if (isCurrent(identity) !== true) return unavailable;
+    const tx = await openCombinedPlacementReader({ indexedDB, identity, isCurrent, allowEmpty: true });
+    if (!tx) return isCurrent(identity) === true ? empty : unavailable;
+    try {
+      const snapshot = await tx.snapshot();
+      if (isCurrent(identity) !== true) return unavailable;
+      if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? empty : unavailable;
+      const { receipts, state } = JSON.parse(snapshot.raw);
+      if (receipts.length === 0 && state === '{}') return empty;
+      const receipt = receipts.find(entry => entry.claim === site);
+      if (!receipt || receipt.revision !== 1 || !previousPlacement(receipt, site, 'civ:placement')) return unavailable;
+      const { evidence, sourceRevision, expectedRevision } = receipt.request;
+      const { digest } = JSON.parse(evidence);
+      if (sourceRevision !== '0' || expectedRevision !== 0 || !/^[a-f0-9]{64}$/.test(digest) ||
+          evidence !== villagePlacementReceiptReference(identity, digest, 'placement')) return unavailable;
+      return { ok: true, state: 'placed', receipt };
+    } finally { tx.close(); }
+  } catch {
+    return unavailable;
+  }
+}
+
+export async function readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent }) {
+  const identity = JSON.parse(reference);
+  const tx = await openCombinedPlacementReader({ indexedDB, identity, isCurrent });
   if (!tx) return null;
   try {
     const snapshot = await tx.snapshot();

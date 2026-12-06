@@ -127,6 +127,30 @@ try {
       if (combined) interrupt();
       return result.receipt;
     }
+    function writeStage(record, writer) {
+      const { staged } = stage(record);
+      const keyGroups = saveRepair.villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') });
+      for (const [name, keys] of Object.entries(keyGroups)) for (const [index, key] of keys.entries()) {
+        const value = staged[name][index];
+        if (writer.getItem(key) === value) continue;
+        if (value === null) writer.removeItem(key);
+        else writer.setItem(key, value);
+      }
+    }
+    function apply(record, host = options, writeNative = writer => writeStage(record, writer), settleStaged, checkBeforeWrite) {
+      return placementOwner.withVillagePlacementOwner(host, async owner => {
+        if (checkBeforeWrite) {
+        const refusal = await checkBeforeWrite(owner);
+        if (refusal) return refusal;
+      }
+      require((await owner.prepare(record)).state === 'prior', 'The ordinary save differs from the recorded predecessor');
+        const written = await owner.apply(writeNative);
+        require(written.state === 'staged', 'The original placement writer did not reach the signed stage');
+        return settleStaged?.(owner);
+      });
+    }
+    const archivedCohort = { ok: true, place: ({ record, writeNative, settleStaged, checkBeforeWrite, ...host }) =>
+      apply(record, host, writeNative, settleStaged, checkBeforeWrite) };
     if (phase === 'stock-commit') {
       provePending();
       const repaired = await placementOwner.withVillagePlacementOwner(options, owner => owner.repair());
@@ -142,24 +166,6 @@ try {
       require(refused.state === 'write-authority' && worldStorage.getItem(witnessKey) === null &&
         entries.every(([key, value]) => worldStorage.getItem(key) === value), 'A revoked ordinary writer created a witness');
       current = true;
-      function writeStage(record, writer) {
-        const { staged } = stage(record);
-        const keyGroups = saveRepair.villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') });
-        for (const [name, keys] of Object.entries(keyGroups)) for (const [index, key] of keys.entries()) {
-          const value = staged[name][index];
-          if (writer.getItem(key) === value) continue;
-          if (value === null) writer.removeItem(key);
-          else writer.setItem(key, value);
-        }
-      }
-      function apply(record, host = options, writeNative = writer => writeStage(record, writer), settleStaged) {
-        return placementOwner.withVillagePlacementOwner(host, async owner => {
-          require((await owner.prepare(record)).state === 'prior', 'The ordinary save differs from the recorded predecessor');
-          const written = await owner.apply(writeNative);
-          require(written.state === 'staged', 'The original placement writer did not reach the signed stage');
-          return settleStaged?.(owner);
-        });
-      }
       if (phase === 'raw-quota') {
         try { await apply(placement); }
         catch (error) {
@@ -184,10 +190,10 @@ try {
           slotLock = name;
           return navigator.locks.request(name, policy, run);
         } };
-        // Replay the exact archived native save through the cohort's leased ports.
-        const cohort = { ok: true, place: ({ record, writeNative, settleStaged, ...host }) =>
-          apply(record, host, writeNative, settleStaged) };
-        first = await service.placeCombinedVillageCohort({ ...options, locks, indexedDB: checkingDatabase, record: placement, cohort,
+        const opened = await service.inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: () => current });
+        require(opened.ok && opened.state === 'empty', 'The clean combined slot was not eligible for planning');
+        first = await service.placeCombinedVillageCohort({ ...options, locks, indexedDB: checkingDatabase, record: placement,
+          cohort: archivedCohort,
           async writeNative(writer) {
             const busy = await placementOwner.withVillagePlacementOwner(options, () => { throw Error('Competing writer entered'); });
             require(busy.state === 'busy', 'A second writer acquired the native slot');
@@ -195,7 +201,7 @@ try {
           } });
         require(first.ok && first.state === 'finalized' && first.receipt.revision === 1 && match(placement, worldStorage) &&
           worldStorage.getItem(witnessKey) === null, JSON.stringify(first));
-        require(databaseChecks.length === 2 && (await Promise.all(databaseChecks)).every(Boolean),
+        require(databaseChecks.length === 3 && (await Promise.all(databaseChecks)).every(Boolean),
           'The canonical receipt commit or readback escaped the native save lock');
         const repeat = await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope,
           record: placement, includePlacementIdentities: true });
@@ -251,8 +257,25 @@ try {
       'Ordinary recovery affected the unrelated world or left a witness');
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
+    if (cohortTransaction) {
+      const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+      const { BLOCK } = await import('/src/voxel.mjs');
+      const at = [0, 40, 0];
+      require(world.get(...at) === BLOCK.AIR && world.set(...at, BLOCK.STONE) && runtime.saveM2World(worldStorage, world).ok,
+        'The ordinary gameplay edit could not be saved');
+      const edited = saveRepair.readVillagePlacementSave(worldStorage, seed);
+      const placed = await service.inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: () => current });
+      require(placed.ok && placed.state === 'placed' && same(placed.receipt, predecessor.placement),
+        'An existing city should be skipped before planning');
+      const alreadyPlaced = await service.placeCombinedVillageCohort({ ...options, indexedDB, record: placement,
+        cohort: archivedCohort, writeNative() { throw Error('A finalized city was regenerated'); } });
+      require(alreadyPlaced.ok && alreadyPlaced.state === 'placed' && same(alreadyPlaced.receipt, placed.receipt) &&
+        worldStorage.getItem(witnessKey) === null && same(saveRepair.readVillagePlacementSave(worldStorage, seed), edited),
+        'A repeated generation request changed the player edit or its receipt');
+    }
     return { ...(coldEdit ? { exactColdPavingEdit: editedCobbles } : { exactColdOrdinarySave: true }),
       roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
+      ...(cohortTransaction ? { committedCitySkippedAfterPlayerEdit: true } : {}),
       ...(stock ? { stockStartupRecoveredCommittedJournal: true, ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
