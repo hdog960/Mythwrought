@@ -180,6 +180,12 @@ The existing merchant owner now rebuilds its finite treasury, both purses, stock
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs
 ```
 
+The existing civilization owner can now retain a merchant offer bound to the exact placement receipt and a current native counter. The stock merchant still needs approved terms and shared settlement. Use the archived seed 42 stage for the focused shared-owner rehearsal. [Shared offer evidence](evidence/2026-12-05/v372-shared-merchant-offer.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/seed42.stage.json"
+```
+
 For a small manual patch, start with one verified offer under the shared world scope. Run `node --test tests/civ-commerce-inventory.test.mjs` and add one focused cold replay with an existing inventory record, a repeated trade attempt and a withdrawn service. Preserve the starting world bytes and cite the exact base SHA.
 
 The existing craft funding check uses the original Adventure transfer policy and a separate fixture treasury. For its focused stock check, set `BUILDER` to the pinned Builder worktree, `UNI` to a detached worktree at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`, and `trial` to an empty temporary directory.

@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { openVillagePlacementStage, villageCohortPlacementOutcome, villagePlacementReceiptReference,
+  villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { combinedVillagePlacementScope } from '../src/civilization/service-placement.mjs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -6,6 +10,18 @@ import { resolve, sep } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const source = resolve(import.meta.dirname, '..', 'src');
+const fixture = process.argv[2];
+let sharedOffer;
+if (fixture) {
+  const { placement } = JSON.parse(await readFile(fixture, 'utf8'));
+  const placementScope = villagePlacementStageScope(placement);
+  const { stage } = openVillagePlacementStage(placement, placementScope);
+  const original = stage.plots.find(plot => plot.canonicalId === 'r1:tavern:desert:medium:001');
+  assert.ok(original, 'The exact recorded Saffroncup placement must be present');
+  const reference = villagePlacementReceiptReference(placementScope, createHash('sha256').update(placement).digest('hex'), 'placement');
+  sharedOffer = { placementScope, scope: combinedVillagePlacementScope(placementScope), original,
+    reference, outcome: villageCohortPlacementOutcome(reference, placement) };
+}
 const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
@@ -29,7 +45,7 @@ try {
     const page = await context.newPage();
     await page.goto(url);
     try {
-      return await page.evaluate(async phase => {
+      return await page.evaluate(async ({ phase, sharedOffer }) => {
         const require = (condition, message) => { if (!condition) throw Error(message); };
         const { openPrivateMerchantTransactions } = await import('/age-of-integration/private-merchant-transactions.mjs');
         const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/age-of-integration/gameplay-transactions.mjs');
@@ -39,6 +55,49 @@ try {
           stockPolicyRevision: 'stock:1', stockCapacity: 10, stock: 8, playerFunds: 1000, merchantFunds: 1000,
           items: 1, baseUnits: 100, regionBps: 10000, rarityBps: 10000, conditionBps: 10000,
           productionFunding: { treasury: 100, units: 50, revision: 'craft:1', recipeId: 'craft:slat', fundRef: 'market:treasury' } };
+        if (sharedOffer) {
+          const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
+          const { adoptSharedMerchantOffer, readPrivateCreatureRoster, validPrivateCivilizationState } =
+            await import('/age-of-integration/private-roster-adoption.mjs');
+          const { scope, placementScope, original, reference, outcome } = sharedOffer;
+          const actorId = 'civ-builder';
+          const isCurrent = () => true;
+          const policy = { ...terms, merchantId: original.canonicalId, placementVersion: original.sourceVersion };
+          const shared = { indexedDB, scope, seed: placementScope.seed, isCurrent, terms: policy, placementReference: reference };
+          if (phase === 'write') {
+            const owner = await openGameplayTransactions({ indexedDB, scope,
+              readContext: () => ({ ...scope, actorId, mode: 'survival', active: true, writable: true }),
+              canInitialize: () => true, initialState: '{}',
+              validateState: raw => raw === '{}' || validPrivateCivilizationState(raw),
+              plan: request => request.evidence === reference ? { claim: placementScope.site,
+                state: JSON.stringify({ settlement: placementScope.site }), outcome } : null });
+            try {
+              require((await owner.initialize()).ok, 'Native control profile did not initialize');
+              const placed = await owner.commit({ actorId, source: 'civ:placement', sourceRevision: '0',
+                attemptId: placementScope.site, expectedRevision: 0, evidence: reference });
+              require(placed.ok, 'Exact native placement receipt could not be established');
+            } finally { owner.close(); }
+            const counter = revision => ({ canonicalId: policy.merchantId, sourceVersion: policy.placementVersion, sourceRevision: revision });
+            const unavailable = await adoptSharedMerchantOffer({ ...shared, readCounter: () => null });
+            require(unavailable.state === 'merchant-unavailable', 'An unstaffed counter registered an offer');
+            const foreign = await adoptSharedMerchantOffer({ ...shared, readCounter: () => counter(1),
+              terms: { ...policy, placementVersion: '0'.repeat(64) } });
+            require(foreign.state === 'merchant-placement', 'A foreign native source registered an offer');
+            let revision = 0;
+            const stale = await adoptSharedMerchantOffer({ ...shared, readCounter: () => counter(++revision) });
+            require(!stale.ok, 'A changing counter registered an offer');
+            const adopted = await adoptSharedMerchantOffer({ ...shared, readCounter: () => counter(1) });
+            require(adopted.ok && adopted.receipt.revision === 2, 'Verified terms were not written into the canonical world');
+            return adopted.receipt;
+          }
+          const saved = await readPrivateCreatureRoster(shared);
+          require(saved.ok && saved.merchantOffer?.placementReference === reference &&
+            saved.merchantOffer.terms.merchantId === original.canonicalId && saved.placementReceipts.length === 1 &&
+            saved.inventory === undefined, 'Cold offer recovery changed the authoritative inventory or its native receipt');
+          const recovered = await adoptSharedMerchantOffer({ ...shared, readCounter: () => null });
+          require(recovered.ok && recovered.replayed, 'Cold recovery did not retain the exact offer receipt');
+          return saved.merchantOfferReceipt;
+        }
         const sourceReceipt = { claim: 'craft:receipt', revision: 1, request: { sourceRevision: '1' } };
         const expected = { wallet: 890, funds: 1160, stock: 9, revision: 3, treasury: 50, lastSupplyCycle: 1 };
         const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -133,17 +192,23 @@ try {
           require(equal(await state(), cold), 'The exact original merchant account did not reopen');
           return { state: cold, rejectedChanges, foreignReservationRefused: true, coldCancellationPreservedBalances: true };
         } finally { db.close(); }
-      }, phase);
+      }, { phase, sharedOffer });
     } finally { await page.close(); }
   }
 
   const initial = await rehearse('write');
   const cold = await rehearse('cold');
-  assert.deepEqual(cold.state, initial);
-  console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,
+  if (sharedOffer) {
+    assert.deepEqual(cold, initial);
+    console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
+      exactOfferReceipt: true, offerRevision: cold.revision, unrelatedInventoryPreserved: true, fixtureTerms: true }, null, 2));
+  } else {
+    assert.deepEqual(cold.state, initial);
+    console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,
     foreignReservationRefused: cold.foreignReservationRefused, coldCancellationPreservedBalances: cold.coldCancellationPreservedBalances,
     wallet: cold.state.economy.wallet, merchantFunds: cold.state.economy.funds, stock: cold.state.economy.stock,
     treasury: cold.state.economy.treasury, inventoryItems: cold.state.inventory.stock['artifice:material:dry-twig'] }, null, 2));
+  }
 } finally {
   await browser?.close();
   server.close();
