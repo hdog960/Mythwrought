@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e886ec077fae8e484b577693660cd88c0ae03749",
+  "head": "f03b078d2b789876abcefc8bc6885a9a2f57d582",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development handoff automation",
+  "phase": "CIV1 and CIV7 original seed 42 catalog intake",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Continuity now prepares a ZIP from the exact checkpoint commit and installs it after publication succeeds. The archive includes tracked files referenced by the checkpoint and can be rebuilt read-only from GitHub on an older checkout. The isolated continuity test covers publication, archive contents, stale-head refusal, recovery and ownership transfer.",
-  "blocker": "The exact production catalog approval receipts and physical iPhone acceptance remain open.",
-  "remaining": "Continue ordinary settlement admission and generation, ordinary economy, device acceptance and release.",
-  "next": "Advance the fail-closed ordinary settlement integration while exact admission approval is pending. Reuse the terrain planner, locked native save owner, and verified seed 42 cohort evidence.",
+  "done": "Added an admission-only path to the pinned Builder audit. It binds a reviewed copy to the original twenty candidate versions, contracts, placement and functional and visual evidence, reports the supplied sheet hash and opens the catalog with zero bounded geometry reads. The unsigned committed technical sheet and the earlier rehearsal marker remain refused.",
+  "blocker": "The exact twenty sources have technical evidence and no production approvals. Device acceptance and creator publication remain open.",
+  "remaining": "Obtain original source approval receipts, connect the bounded natural plan to ordinary placement, finish Alpha acceptance and verify the platform release on the physical iPhone before creator publication.",
+  "next": "Prepare the ordinary settlement transaction with the existing exclusive save owner, ensuring real eligibility and the terrain revision are checked before crossing the save boundary. Use the pinned seed 42 archive as the targeted recovery witness.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/cross-codex-continuity.test.mjs",
-    "git diff --check"
+    "Syntax and git diff checks passed.",
+    "The exact bounded Builder audit refused the committed unsigned sheet, a retained rehearsal marker and a changed visual digest. A disposable twenty-entry approval-shaped fixture validated all twenty with zero bounded geometry reads and no activation."
   ],
   "files": [
-    "tools/devkit/continuity.mjs",
-    "docs/developer-checkpoints/alpha-handoff-files.txt",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "tests/cross-codex-continuity.test.mjs"
+    "tools/civilization/audit-city-catalog-path.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/CROSS_CODEX_CONTINUITY.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/evidence/2026-12-04/v335-original-catalog-adaptive-city-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-admission.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-original-catalog-city-technical-candidates.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz"
   ]
 }
