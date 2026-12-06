@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const branch = 'dev/business/mythwrought-alpha-civilization-20261203';
 const ref = 'refs/heads/' + branch;
 const ownerPath = 'docs/developer-checkpoints/active-development.json';
 const checkpointPath = 'docs/developer-checkpoints/world-ascension.json';
+const handoffManifest = 'docs/developer-checkpoints/alpha-handoff-files.txt';
 const operators = new Set(['personal', 'business']);
 const sha = value => /^[a-f0-9]{40}$/.test(value ?? '');
 const sessionId = value => /^[a-zA-Z0-9][a-zA-Z0-9._-]{5,95}$/.test(value ?? '');
@@ -54,7 +56,30 @@ function requireCleanCheckout(expected, allowAdvance) {
   return head;
 }
 
-function append(expected, state, action, active, nextOperator, checkpoint = null) {
+function publishHandoff(revision, destination, record, publish) {
+  // Archive exact committed bytes before publishing. Leave the prior ZIP in
+  // place if archive creation or the remote lease fails.
+  const standard = git('show', revision + ':' + handoffManifest).split(/\r?\n/).filter(Boolean);
+  assert.ok(standard.includes(ownerPath) && standard.includes(checkpointPath), 'Handoff must contain ownership and checkpoint records');
+  const requested = [...(record.files ?? []), ...(record.recovery ?? [])].map(path => path.split('#', 1)[0]);
+  const candidates = requested.filter(path => /^(?:docs|src|tests|tools|assets|scripts)\/[\w./ -]+$/.test(path) &&
+    path.split('/').every(part => part && part !== '..' && part !== '.'));
+  const tracked = candidates.length ? git('--literal-pathspecs', 'ls-tree', '--name-only', revision, '--', ...candidates).split('\n').filter(Boolean) : [];
+  const paths = [...new Set([...standard, ...tracked])];
+  const output = resolve(destination);
+  const directory = mkdtempSync(join(dirname(output), '.mythwrought-handoff-'));
+  try {
+    const archive = join(directory, 'handoff.zip');
+    git('--literal-pathspecs', 'archive', '--format=zip', '--output=' + archive, revision, '--', ...paths);
+    publish?.();
+    renameSync(archive, output);
+    return output;
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+function append(expected, state, action, active, nextOperator, checkpoint = null, handoff = null) {
   const next = validateOwner({ schema: 1, sequence: state.sequence + 1, active, nextOperator,
     lastAction: { ...action, previousHead: expected } });
   write(ownerPath, next);
@@ -69,8 +94,13 @@ function append(expected, state, action, active, nextOperator, checkpoint = null
   git('merge-base', '--is-ancestor', expected, publishedHead);
   // Check the known remote head atomically. The ancestry guard above keeps
   // this append-only even though Git uses a lease to enforce the exact head.
-  git('push', '--force-with-lease=' + ref + ':' + expected, 'origin', 'HEAD:' + ref);
-  return { branch, publishedHead, ...next };
+  const push = () => git('push', '--force-with-lease=' + ref + ':' + expected, 'origin', 'HEAD:' + ref);
+  if (!handoff) {
+    push();
+    return { branch, publishedHead, ...next };
+  }
+  const handoffZip = publishHandoff(publishedHead, handoff, checkpoint, push);
+  return { branch, publishedHead, ...next, handoffZip };
 }
 
 function checkpointRecord(head, state, record, prior) {
@@ -92,15 +122,23 @@ function run() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     operator: { type: 'string' }, session: { type: 'string' }, to: { type: 'string' },
     expected: { type: 'string' }, reason: { type: 'string' }, authorization: { type: 'string' },
-    record: { type: 'string' }
+    record: { type: 'string' }, 'handoff-zip': { type: 'string' }
   } });
   const [action] = positionals;
-  if (positionals.length !== 1 || !['status', 'claim', 'checkpoint', 'release', 'recover'].includes(action))
-    throw Error('Usage: node tools/devkit/continuity.mjs status|claim|checkpoint|release|recover');
+  if (positionals.length !== 1 || !['status', 'handoff', 'claim', 'checkpoint', 'release', 'recover'].includes(action))
+    throw Error('Usage: node tools/devkit/continuity.mjs status|handoff|claim|checkpoint|release|recover');
 
+  const handoff = values['handoff-zip'];
+  if (handoff !== undefined) assert.ok(handoff.trim() && ['checkpoint', 'handoff'].includes(action),
+    'Use --handoff-zip with checkpoint or handoff');
   const head = remoteHead(), state = validateOwner(readAt(head, ownerPath));
   const prior = readAt(head, checkpointPath);
   if (action === 'status') return { branch, head, state, checkpoint: prior };
+  if (action === 'handoff') {
+    assert.ok(handoff, 'Supply --handoff-zip to export the published checkpoint');
+    if (values.expected !== undefined) assert.equal(values.expected, head, 'Remote HEAD changed');
+    return { branch, publishedHead: head, sequence: state.sequence, handoffZip: publishHandoff(head, handoff, prior) };
+  }
   assert.equal(values.expected, head, 'Remote HEAD changed or --expected was omitted. Read status again.');
   const codeHead = requireCleanCheckout(head, action === 'checkpoint');
 
@@ -135,7 +173,7 @@ function run() {
   }
   assert.ok(values.record, 'Supply a checkpoint JSON file with --record');
   const record = checkpointRecord(codeHead, state, JSON.parse(readFileSync(values.record, 'utf8')), prior);
-  return append(head, state, { type: action, codeHead }, state.active, null, record);
+  return append(head, state, { type: action, codeHead }, state.active, null, record, handoff);
 }
 
 try {

@@ -23,10 +23,10 @@ The published owner record gives the active session ID. Retain that ID for the s
 At each substantial milestone, commit the tested implementation locally. Prepare a JSON record with `phase`, `done`, `remaining`, `blocker`, and `next` strings, plus `tests`, `files` and `recovery` arrays of strings. Use exact source commits, reproducible commands and committed evidence paths or authenticated permanent URLs. Add critical new reports or reproduction inputs before the implementation commit. Then publish the checkpoint.
 
 ```sh
-node tools/devkit/continuity.mjs checkpoint --session SESSION_ID --expected LAST_REMOTE_HEAD --record milestone.json
+node tools/devkit/continuity.mjs checkpoint --session SESSION_ID --expected LAST_REMOTE_HEAD --record milestone.json --handoff-zip ../Mythwrought-Alpha-handoff.zip
 ```
 
-The command validates the recorded owner, checks that local history advances the known remote commit, writes the checkpoint, and publishes it with an exact Git lease. The next remote writer sees both the implementation and checkpoint in one branch update. A competing or stale update is refused. Use this command for publication on the canonical branch. GitHub write privileges and the shared procedure govern participants who can invoke Git outside the command.
+The command validates the recorded owner, checks that local history advances the known remote commit, writes the checkpoint, and publishes it with an exact Git lease. The next remote writer sees both the implementation and checkpoint in one branch update. A competing or stale update is refused. Use this command for publication on the canonical branch. The ZIP contains the exact published revision. The previous ZIP stays available if publication fails. Run `node tools/devkit/continuity.mjs handoff --handoff-zip PATH` to recreate the ZIP from the current remote checkpoint. GitHub write privileges and the shared procedure govern participants who can invoke Git outside the command.
 
 ## Transfer ownership
 

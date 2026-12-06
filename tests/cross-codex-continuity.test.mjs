@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -34,6 +34,7 @@ test('independent repositories transfer both ways and recover interrupted owners
   json(join(personal, owner), { schema: 1, sequence: 1,
     active: { operator: 'personal', session: 'personal-01' }, nextOperator: null, lastAction: { type: 'initialize' } });
   json(join(personal, checkpoint), { schema: 1, branch, done: 'Initial fixture' });
+  writeFileSync(join(personal, 'docs/developer-checkpoints/alpha-handoff-files.txt'), [owner, checkpoint, tool, ''].join('\n'));
   git(personal, 'add', '.');
   git(personal, 'commit', '-m', 'Fixture development state');
   git(personal, 'push', 'origin', branch);
@@ -48,18 +49,29 @@ test('independent repositories transfer both ways and recover interrupted owners
   assert.throws(() => run(business, 'claim', '--operator', 'business', ...session('business-01'), ...expect(initial.head)));
   const record = join(root, 'milestone.json');
   json(record, { phase: 'CIV2 fixture', done: 'Implemented and checked', remaining: 'Next milestone',
-    blocker: '', next: 'Validate terrain', tests: ['Fixture checks passed'], files: ['feature.txt'],
+    blocker: '', next: 'Validate terrain', tests: ['Fixture checks passed'], files: ['docs/feature.txt', 'https://example.com/fixture'],
     recovery: ['Read current ownership'] });
-  writeFileSync(join(personal, 'feature.txt'), 'shared implementation\n');
-  git(personal, 'add', 'feature.txt');
+  writeFileSync(join(personal, 'docs/feature.txt'), 'shared implementation\n');
+  git(personal, 'add', 'docs/feature.txt');
   git(personal, 'commit', '-m', 'Meaningful implementation');
   const code = git(personal, 'rev-parse', 'HEAD');
-  const published = run(personal, 'checkpoint', ...session('personal-01'), ...expect(initial.head), '--record', record);
+  const bundle = join(root, 'handoff.zip');
+  const published = run(personal, 'checkpoint', ...session('personal-01'), ...expect(initial.head), '--record', record,
+    '--handoff-zip', bundle);
+  assert.equal(published.handoffZip, bundle);
+  const archive = readFileSync(bundle);
+  assert.equal(archive.subarray(-40).toString(), published.publishedHead);
+  assert.ok(archive.includes(owner) && archive.includes(checkpoint) && archive.includes('docs/feature.txt'));
+  assert.throws(() => run(stale, 'handoff', ...expect(initial.head), '--handoff-zip', bundle));
+  assert.deepEqual(readFileSync(bundle), archive);
+  unlinkSync(bundle);
+  assert.equal(run(stale, 'handoff', '--handoff-zip', bundle).publishedHead, published.publishedHead);
+  assert.deepEqual(readFileSync(bundle), archive);
   assert.equal(run(business, 'status').checkpoint.head, code);
   const released = run(personal, 'release', '--to', 'business', ...session('personal-01'), ...expect(published.publishedHead));
   assert.throws(() => run(stale, 'claim', '--operator', 'business', ...session('business-01'), ...expect(initial.head)));
   git(business, 'pull', '--ff-only', 'origin', branch);
-  assert.equal(readFileSync(join(business, 'feature.txt'), 'utf8'), 'shared implementation\n');
+  assert.equal(readFileSync(join(business, 'docs/feature.txt'), 'utf8'), 'shared implementation\n');
   assert.throws(() => run(business, 'claim', '--operator', 'personal', ...session('personal-02'), ...expect(released.publishedHead)));
   const claim = run(business, 'claim', '--operator', 'business', ...session('business-01'), ...expect(released.publishedHead));
   assert.throws(() => run(personal, 'release', '--to', 'business', ...session('personal-01'), ...expect(claim.publishedHead)));
