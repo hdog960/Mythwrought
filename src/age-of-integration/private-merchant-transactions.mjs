@@ -5,7 +5,7 @@ import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { openGameplayTransactions, gameplayTransition } from './gameplay-transactions.mjs';
-import { privateCivilizationActor as actorId, readPrivateInventory, replacePrivateInventory,
+import { applyPrivateCommerceInventory, privateCivilizationActor as actorId, readPrivateInventory, replacePrivateInventory,
   validPrivateInventory } from './private-inventory-ports.mjs';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -79,21 +79,20 @@ export async function openPrivateMerchantTransactions({
     },
     verifyCommerce: (derived, frame, request) => observe(request) && frame.inReach === true,
     applyCommerce(raw, plan) {
-      const state = JSON.parse(raw), inv = readPrivateInventory(raw, actorId);
-      const stock = { ...inv.stock, [itemId]: (inv.stock[itemId] ?? 0) + plan.playerItemDelta };
-      if (!stock[itemId]) delete stock[itemId];
+      const state = JSON.parse(raw);
+      const inventory = applyPrivateCommerceInventory(readPrivateInventory(raw, actorId), plan);
+      if (!inventory) return null;
       const economy = { ...state.economy, wallet: state.economy.wallet + plan.playerCurrencyDelta, funds: state.economy.funds + plan.merchantCurrencyDelta,
         stock: state.economy.stock + plan.merchantStockDelta, revision: state.economy.revision + 1 };
-      return replacePrivateInventory(JSON.stringify({ ...state, economy }), actorId,
-        { ...inv, stock, revision: inv.revision + 1 });
+      return replacePrivateInventory(JSON.stringify({ ...state, economy }), actorId, inventory);
     },
     verifyCommerceEffect(before, after, plan) {
       const old = JSON.parse(before), next = JSON.parse(after);
       return next.economy.wallet - old.economy.wallet === plan.playerCurrencyDelta &&
         next.economy.funds - old.economy.funds === plan.merchantCurrencyDelta &&
         next.economy.stock - old.economy.stock === plan.merchantStockDelta &&
-        (next.inventory.stock[itemId] ?? 0) - (old.inventory.stock[itemId] ?? 0) === plan.playerItemDelta &&
-        next.inventory.revision === old.inventory.revision + 1 && next.economy.revision === old.economy.revision + 1 &&
+        equal(next.inventory, applyPrivateCommerceInventory(readPrivateInventory(before, actorId), plan)) &&
+        next.economy.revision === old.economy.revision + 1 &&
         next.economy.treasury === old.economy.treasury;
     },
     tradeClaim: request => request.attemptId,

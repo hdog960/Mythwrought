@@ -58,6 +58,18 @@ export function replacePrivateInventory(raw, actor, inventory) {
   return validPrivateInventory(inventory) ? JSON.stringify({ ...state, inventory }) : null;
 }
 
+export function applyPrivateCommerceInventory(inventory, { itemId, playerItemDelta }) {
+  if (!inventory || (inventory !== emptyStarterInventory && !validPrivateInventory(inventory)) ||
+      !Object.hasOwn(inventory.capacity, itemId) || !Number.isSafeInteger(playerItemDelta) || playerItemDelta === 0) return null;
+  const quantity = (inventory.stock[itemId] ?? 0) + playerItemDelta;
+  if (!Number.isSafeInteger(quantity) || quantity < 0 || quantity > inventory.capacity[itemId] ||
+      inventory.revision >= Number.MAX_SAFE_INTEGER) return null;
+  const stock = { ...inventory.stock };
+  if (quantity === 0) delete stock[itemId];
+  else stock[itemId] = quantity;
+  return { ...inventory, stock, revision: inventory.revision + 1 };
+}
+
 // Reopen from the original Artifice table and receipt, never from unverified quantities.
 export function verifyStarterAward(outcome, claim, seed) {
   const table = lootTables.find(candidate => candidate.sourceRef === outcome.speciesId);
