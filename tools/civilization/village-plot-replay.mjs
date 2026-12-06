@@ -8,7 +8,7 @@ import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/wate
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
-import { createPack3LiveBridge, pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
+import { pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { housePositions, placeHouse, placeHouses } from '../../src/civilization/hearth-materializer.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
@@ -26,6 +26,8 @@ import { hearthPlotReservation, prepareHearthCityPlacement, prepareHearthTownPla
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
 import { openOasisShoreAccess } from '../../src/civilization/oasis-shore-access.mjs';
+import { hearthUsesPack3 as plotUsesPack3, mountSettlementConstruction as mountConstruction,
+  prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
@@ -46,22 +48,6 @@ import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
 import { findVillageOasisWalk, readNaturalOasisWater, surveyVillageOases } from './village-oasis-survey.mjs';
 
 const sha256 = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-
-function mountConstruction(world, storage, { includePack3 = false } = {}) {
-  const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
-    createPack3LiveBridge(world, storage) : null;
-  if (pack3) assert.equal(pack3.blocked, null);
-  const manual14 = createManual14SavedBridge(world, storage);
-  assert.equal(manual14.blocked, null);
-  world.manual14Layer = manual14.layer;
-  world.manual14Collision = manual14.collision;
-  const pack5 = createPack5LiveAdapter(world, { storage });
-  world.pack5Layer = pack5.layer;
-  world.pack5Collision = pack5.collision;
-  return pack3 ? { manual14, pack5, pack3 } : { manual14, pack5 };
-}
-
-const plotUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
 function placePositionedHouses(world, layers, plots) {
   if (plots.some(plotUsesPack3)) {
@@ -554,27 +540,11 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
   priorSave, isReserved = () => false }) {
   assert.ok(survey.ok && ['village', 'town', 'city'].includes(survey.site.classification) && survey.isCurrent());
   const { site } = survey;
-  const positioned = [];
-  for (const { candidate } of survey.plots) {
-    const { plan, approaches, approachFill } = candidate;
-    const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
-    assert.ok(survey.isCurrent(), 'Source changed while loading settlement geometry');
-    assert.ok(blueprint, 'The original catalog did not admit this blueprint');
-    let place;
-    if (Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable) ||
-        blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1') {
-      const overlay = buildHearthsDoorSuccessor(blueprint);
-      place = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
-    } else {
-      const orient = tradePlacementTransform(blueprint, plan);
-      place = { blueprint, plan, approaches, orient, candidate };
-    }
-    positioned.push(place);
-  }
-  const includePack3 = positioned.some(place => place.overlay && plotUsesPack3(place)) || Boolean(priorSave?.pack3);
+  const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave });
+  const { includePack3 } = materializer;
   const village = await openVillageDraft(world, priorSave, { includePack3 });
   const { storage, staged, layers, before } = village;
-  const places = placeSurveyedBuildings(staged, layers, positioned);
+  const places = materializer.place(staged, layers);
   const { loaded, reloaded } = reopenVillage(world, village);
   if (village.prior) assertConstructionRetained(village.prior, constructionRows(loaded, reloaded));
   const nativeSnapshot = replaySnapshot(loaded, reloaded, staged);
@@ -598,7 +568,7 @@ export async function replaySurveyedSettlement({ world, survey, catalog, buildHe
   const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
   const expected = readVillagePlacementSave(storage, world.seed, { includePack3 });
   const record = encodeVillagePlacementStage({ ...scope, plans: places.map(place => place.plan), before, staged: expected });
-  const leasedWrite = nativeWriter && await verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, ...nativeWriter });
+  const leasedWrite = nativeWriter && await verifySurveyedSettlementWrite({ survey, village, scope, record, expected, materializer, ...nativeWriter });
   capture?.(record);
   const paved = captureRoad && await stageSurveyedSettlementRoad({ survey, village, scope, loaded, captureRoad, retainNaturalApproaches, isReserved });
   const upper = measureUpper ? upperConstruction(loaded, places.flatMap(place => place.overlay ?
@@ -666,18 +636,7 @@ async function stageSurveyedSettlementRoad({ survey, village, scope, loaded, cap
     stageSha256: createHash('sha256').update(record).digest('hex') };
 }
 
-function placeSurveyedBuildings(world, layers, places) {
-  const combined = places.some(place => place.overlay && plotUsesPack3(place));
-  if (combined) placeHouses(world, layers, places.filter(place => place.overlay));
-  return places.map(place => {
-    if (!place.overlay)
-      return { ...place, ...placeVillageTrade(world, layers, place.blueprint, place.candidate, place.orient) };
-    if (!combined) placeHouse(world, layers, place.overlay, place.plan, place.at, place.approachFill);
-    return place;
-  });
-}
-
-async function verifySurveyedSettlementWrite({ survey, village, scope, record, expected, places, withdrawEligibility }) {
+async function verifySurveyedSettlementWrite({ survey, village, scope, record, expected, materializer, withdrawEligibility }) {
   const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, village);
   const ownedSave = { includePack3: Object.hasOwn(expected, 'pack3') };
   const before = readVillagePlacementSave(storage, scope.seed, ownedSave);
@@ -694,19 +653,10 @@ async function verifySurveyedSettlementWrite({ survey, village, scope, record, e
   }
   const cohort = survey.preparePlacement();
   assert.ok(cohort.ok, JSON.stringify(cohort));
-  let wrote = false;
-  const placed = await cohort.place({ ...options, record, writeNative(writes) {
-    const { world: nativeWorld } = openM2World(writes, planM2WorldChoice(String(scope.seed)));
-    const layers = mountConstruction(nativeWorld, writes, ownedSave);
-    placeSurveyedBuildings(nativeWorld, layers, places);
-    const saved = saveM2World(writes, nativeWorld);
-    assert.ok(saved.ok, JSON.stringify(saved));
-    wrote = true;
-  } });
-  assert.ok(wrote);
+  const placed = await cohort.place({ ...options, record, writeNative: materializer.writeNative });
   assert.equal(placed.state, 'staged');
   assert.deepEqual(readVillagePlacementSave(storage, scope.seed, ownedSave), expected);
-  return { plots: places.length, exactNativeOwnerBytes: true, changedEligibilityBeforeLeaseRefused: true };
+  return { plots: survey.plots.length, exactNativeOwnerBytes: true, changedEligibilityBeforeLeaseRefused: true };
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {

@@ -28,7 +28,7 @@ The full seed −88 city cannot fit its raw native terrain and recovery journal 
 trial=$(mktemp -d)
 evidence=docs/developer-checkpoints/evidence/2026-12-05
 gzip -dc "$evidence/v337-negative88-32-bed-city.stage.json.gz" > "$trial/city.stage.json"
-CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs tools/civilization/audit-stock-city-save-owner.mjs src/main.mjs "$trial/city.stage.json"
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json"
 ```
 
 Stock v353 uses the shared settlement lock for normal combined startup and GO. Stock Chromium verified normal Save, refused an exclusive settlement writer while playing and refused GO to a busy destination. It then transferred the lock to the available destination and preserved the edited legacy save byte for byte. Play cannot begin while a settlement witness is pending. [Stock audit](../../tools/civilization/audit-stock-city-save-owner.mjs) · [v353 combined save evidence](evidence/2026-12-05/v353-stock-city-save-lease.json)
@@ -81,7 +81,7 @@ node tools/civilization/audit-city-catalog-path.mjs "$BUILDER" "$trial/bounded" 
   --approved-sheet="$reviewed_sheet" --admission-only
 ```
 
-The audit reports the reviewed sheet hash, exact version count and zero bounded geometry reads. Confirm the approval references with the original source owner. Then connect the bounded terrain-selected generation path to the stock placement owner with the existing save lock. The actual installed iPhone test and creator’s release decision remain required. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
+The audit reports the reviewed sheet hash, exact version count and zero bounded geometry reads. Confirm the approval references with the original source owner. Use the shared materializer for the draft and the leased native write. The focused `--lease` rehearsal verifies the exact 20-building journal and refuses withdrawn eligibility. Continue by coordinating the canonical receipt and finalization within the exclusive save lock. [Shared settlement materializer](../../src/civilization/settlement-materializer.mjs) The actual installed iPhone test and creator’s release decision remain required. [Catalog and terrain continuation](../civilization/CONTINUATION.md)
 
 ## What to carry forward
 
