@@ -1,4 +1,5 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { desertCityHomes } from './desert-city-homes.mjs';
@@ -44,9 +45,12 @@ export function readDesertCityBathhouseLandmark(receipt) {
   return { canonicalId, id: 'qasr-sun-arcade-baths', label: 'Qasr Sun-Arcade Baths', point, floor: BLOCK.STONE };
 }
 
+export const isOriginalDesertCity = world => world?.seed === scope.seed &&
+  world.base?.generationProfile?.generator === scope.generator;
+
 export async function openCombinedDesertCityBathhouse({ indexedDB, getWorld, readPlayer, isCurrent }) {
   const world = getWorld();
-  if (world.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
+  if (!isOriginalDesertCity(world) || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
   const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current });
   const landmark = result?.ok && result.replayed && readDesertCityBathhouseLandmark(result.receipt);
@@ -136,29 +140,48 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
   return Object.freeze({ read, readLandmark: () => read() ? publican.tavernLandmark : null });
 }
 
+export async function openCombinedDesertCityPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }) {
+  const world = getWorld();
+  if (!isOriginalDesertCity(world) || !world.pack5Layer || !isCurrent()) return null;
+  const current = () => getWorld() === world && isCurrent();
+  const [placement, paving] = await Promise.all([reference, saffroncupCommuteReference].map(reference =>
+    readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current })));
+  if (!placement?.ok || !placement.replayed || !paving?.ok || !paving.replayed || !current()) return null;
+  const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
+    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, isCurrent: current,
+    placementReceipt: placement.receipt, roadReceipt: paving.receipt };
+  const home = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt).find(residence => residence.commute);
+  const citizen = home && await openDesertCityResident(ports, world, home);
+  if (!citizen || !current()) return null;
+  const counter = openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen });
+  return { citizen, counter };
+}
+
 export async function openDesertCityResidents(ports, world) {
-  if (world.seed !== scope.seed || world.base.generationProfile.generator !== scope.generator) return [];
+  if (!isOriginalDesertCity(world)) return [];
   const homes = readDesertCityWorkdays(ports.placementReceipt, ports.roadReceipt);
-  const residents = await Promise.allSettled(homes.map(async residence => {
-    const { assignment: { home: [x, y, z], bed, id }, bedVariant, commute } = residence;
-    const isCurrent = () => {
-      if (!ports.isCurrent()) return false;
-      const cell = world.pack5Layer?.cell(bed);
-      if (commute) {
-        const [cx, cy, cz] = commute.counter;
-        if (collides(world, cx, cy, cz) || !collides(world, cx, cy - .002, cz)) return false;
-      }
-      return cell?.symbolicId === 'pack5:082' && cell.variant === bedVariant &&
-        !collides(world, x, y, z) && collides(world, x, y - .002, z);
-    };
-    if (!isCurrent()) return null;
-    return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + saffroncupLedgerWorkdaySuffix : id,
-      displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
-      ...desertCityWorkdayMovement(residence),
-      ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true,
-        canStartAtWorkplace: observer => isOriginalPublicStance(observer, commute.publicCounter.point) &&
-          hasOriginalLedger(world, commute.publicCounter) } : {}),
-    });
-  }));
+  const residents = await Promise.allSettled(homes.map(residence => openDesertCityResident(ports, world, residence)));
   return residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
+}
+
+async function openDesertCityResident(ports, world, residence) {
+  const { assignment: { home: [x, y, z], bed, id }, bedVariant, commute } = residence;
+  const isCurrent = () => {
+    if (!ports.isCurrent()) return false;
+    const cell = world.pack5Layer?.cell(bed);
+    if (commute) {
+      const [cx, cy, cz] = commute.counter;
+      if (collides(world, cx, cy, cz) || !collides(world, cx, cy - .002, cz)) return false;
+    }
+    return cell?.symbolicId === 'pack5:082' && cell.variant === bedVariant &&
+      !collides(world, x, y, z) && collides(world, x, y - .002, z);
+  };
+  if (!isCurrent()) return null;
+  return openWorkplaceCitizen({ ...ports, ...residence, isCurrent, workplace: commute ? id + saffroncupLedgerWorkdaySuffix : id,
+    displayName: commute ? 'Saffroncup Publican' : 'Desert City Resident', appearance: 'aw:seed-trader', biome: 'desert',
+    ...desertCityWorkdayMovement(residence),
+    ...(commute ? { stepHeight: commute.stepHeight, trackCycles: true,
+      canStartAtWorkplace: observer => isOriginalPublicStance(observer, commute.publicCounter.point) &&
+        hasOriginalLedger(world, commute.publicCounter) } : {}),
+  });
 }

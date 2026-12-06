@@ -8,9 +8,10 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--stock'].includes(mode) && process.argv.length <= 4,
-  'Pass CITY_STAGE with optional --combined or --stock for a disposable browser save rehearsal.');
-const stock = mode === '--stock';
+assert.ok(stagePath && [undefined, '--combined', '--stock', '--publican'].includes(mode) && process.argv.length <= 4,
+  'Pass CITY_STAGE with optional --combined, --stock or --publican for a disposable browser save rehearsal.');
+const publican = mode === '--publican';
+const stock = publican || mode === '--stock';
 const combined = stock || mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
@@ -211,7 +212,7 @@ try {
   const first = await context.newPage();
   await first.goto(url + '/rehearse');
   let prepared = await rehearsal(first, 'stage');
-  let institution;
+  let institution, workday;
   if (stock) {
     const game = await context.newPage();
     const appUrl = url + '/?production-ui=1';
@@ -227,36 +228,62 @@ try {
       const profile = window.__mythwroughtTest?.fourBiomeProfile();
       return profile?.seed === seed && profile.generator === generator;
     }, scope, { timeout: 120000 });
-    const id = 'qasr-sun-arcade-baths';
-    const marker = { id, label: 'Qasr Sun-Arcade Baths', kind: 'institution', x: -1945.5, y: 11, z: -288.5 };
-    await continued.evaluate(async seed => {
-      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-      const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
-      const storage = mountainV8Storage(localStorage);
-      window.findStockInstitution = id => [NAVIGATION_LANDMARK_STORAGE_PREFIX, 'mythwrought-navigation00-observations-v1-']
-        .flatMap(prefix => JSON.parse(storage.getItem(prefix + seed) ?? '{"marks":[]}').marks).find(mark => mark.id === id);
-    }, scope.seed);
-    assert.equal(await continued.evaluate(id => window.findStockInstitution(id), id), undefined);
-    await continued.bringToFront();
-    await continued.evaluate(() => {
-      const game = window.__mythwroughtTest;
-      game.teleportCave(-1946, 10, -296);
-      game.aimAtStagedPoint(-1945.5, 12.55, -288.5);
-    });
-    await continued.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await continued.keyboard.down('w');
-    try {
-      await continued.waitForFunction(() => {
-        const pose = window.__mythwroughtTest.m5ObservedPose();
-        return pose.onGround && Math.floor(pose.x) === -1946 && Math.floor(pose.z) === -289 && Math.abs(pose.feet - 11) < .025;
-      }, undefined, { timeout: 45000 });
-    } finally { await continued.keyboard.up('w'); }
-    const found = await continued.waitForFunction(id => window.findStockInstitution(id), id, { timeout: 15000 });
-    assert.deepEqual(await found.jsonValue(), marker);
-    await continued.locator('#miniMapButton').click();
-    const option = continued.locator('#navLandmarkList').locator('option[value="' + id + '"]');
-    assert.equal(await option.textContent(), marker.label);
-    institution = { enteredThroughOriginalDoor: true, marker };
+    if (publican) {
+      const stance = [-2018, 11, -262];
+      await continued.bringToFront();
+      await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), stance);
+      const serving = await continued.waitForFunction(() => {
+        const current = window.__mythwroughtTest.stockDesertCityPublican();
+        return current?.access && current.citizen?.actor?.grounded ? current : null;
+      }, undefined, { timeout: 90000 }).then(handle => handle.jsonValue());
+      assert.equal(serving.citizen.registrationRevision, 1);
+      assert.equal(serving.citizen.placementRevision, 1);
+      assert.equal(serving.citizen.intent, 'serve-in-taproom');
+      assert.deepEqual(serving.access.point, stance);
+      assert.equal(serving.access.sourceVersion, '7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9');
+      const secondWriterRefused = await first.evaluate(async seed => {
+        const { openLeasedLiveMobSession } = await import('/src/mobs/leased-live-game.mjs');
+        return await openLeasedLiveMobSession({ locks: navigator.locks, storage: localStorage,
+          isolated: true, seed, worldKind: 'normal' }) === null;
+      }, scope.seed);
+      assert.equal(secondWriterRefused, true);
+      await continued.locator('#menu').click();
+      await continued.locator('#advancedMenu summary').click();
+      await continued.locator('#save').click();
+      assert.match(await continued.locator('#saveHealth').textContent(), /^Verified biome-generation profile/);
+      workday = { ...serving, secondWriterRefused, stockSave: true };
+    } else {
+      const id = 'qasr-sun-arcade-baths';
+      const marker = { id, label: 'Qasr Sun-Arcade Baths', kind: 'institution', x: -1945.5, y: 11, z: -288.5 };
+      await continued.evaluate(async seed => {
+        const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
+        const storage = mountainV8Storage(localStorage);
+        window.findStockInstitution = id => [NAVIGATION_LANDMARK_STORAGE_PREFIX, 'mythwrought-navigation00-observations-v1-']
+          .flatMap(prefix => JSON.parse(storage.getItem(prefix + seed) ?? '{"marks":[]}').marks).find(mark => mark.id === id);
+      }, scope.seed);
+      assert.equal(await continued.evaluate(id => window.findStockInstitution(id), id), undefined);
+      await continued.bringToFront();
+      await continued.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(-1946, 10, -296);
+        game.aimAtStagedPoint(-1945.5, 12.55, -288.5);
+      });
+      await continued.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await continued.keyboard.down('w');
+      try {
+        await continued.waitForFunction(() => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.floor(pose.x) === -1946 && Math.floor(pose.z) === -289 && Math.abs(pose.feet - 11) < .025;
+        }, undefined, { timeout: 45000 });
+      } finally { await continued.keyboard.up('w'); }
+      const found = await continued.waitForFunction(id => window.findStockInstitution(id), id, { timeout: 15000 });
+      assert.deepEqual(await found.jsonValue(), marker);
+      await continued.locator('#miniMapButton').click();
+      const option = continued.locator('#navLandmarkList').locator('option[value="' + id + '"]');
+      assert.equal(await option.textContent(), marker.label);
+      institution = { enteredThroughOriginalDoor: true, marker };
+    }
     await continued.close();
   }
   await first.close();
@@ -266,7 +293,7 @@ try {
   const sha = value => createHash('sha256').update(value).digest('hex');
   console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
-    ...quota, ...recovered, ...(institution ? { institution } : {}) }, null, 2));
+    ...quota, ...recovered, ...(institution ? { institution } : {}), ...(workday ? { workday } : {}) }, null, 2));
 } finally {
   await browser?.close();
   server.close();

@@ -4,7 +4,7 @@ import { createLiveMobSession, mobSaveKey } from './live-game.mjs';
 // The lock follows the actual save key, including its namespace and world
 // kind. Generator or generation changes cannot open a second lock on it.
 // Older callers that do not acquire this lock still require retirement.
-export async function openLeasedLiveMobSession({ locks, storage, isolated, loadCanonicalRoster, ...options } = {}) {
+export async function openLeasedLiveMobSession({ locks, storage, isolated, loadCanonicalRoster, loadProtectedCitizens, ...options } = {}) {
   if (typeof locks?.request !== 'function' || typeof isolated !== 'boolean')
     throw Error('Creature writer lock is unavailable');
   const key = mobSaveKey(options.seed, options.worldKind);
@@ -23,8 +23,10 @@ export async function openLeasedLiveMobSession({ locks, storage, isolated, loadC
     if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('Invalid creature writer lock');
     held = true;
     try {
-      const canonicalRoster = loadCanonicalRoster ? await loadCanonicalRoster(scope, () => held) : options.canonicalRoster;
-      session = createLiveMobSession({ ...options, storage: scope, canonicalRoster,
+      const isHeld = () => held;
+      const canonicalRoster = loadCanonicalRoster ? await loadCanonicalRoster(scope, isHeld) : options.canonicalRoster;
+      const protectedCitizens = loadProtectedCitizens ? await loadProtectedCitizens(scope, isHeld) : options.protectedCitizens;
+      session = createLiveMobSession({ ...options, storage: scope, canonicalRoster, protectedCitizens,
         allowWrites: () => held && allowWrites() === true });
       admit(Object.freeze({ session, isCurrent: () => held, close }));
       await hold;
