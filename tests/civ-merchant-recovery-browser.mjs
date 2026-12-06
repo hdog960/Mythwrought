@@ -57,7 +57,7 @@ try {
           productionFunding: { treasury: 100, units: 50, revision: 'craft:1', recipeId: 'craft:slat', fundRef: 'market:treasury' } };
         if (sharedOffer) {
           const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
-          const { adoptSharedMerchantOffer, readPrivateCreatureRoster, validPrivateCivilizationState } =
+          const { adoptSharedMerchantOffer, quoteSharedMerchantOffer, readPrivateCreatureRoster, validPrivateCivilizationState } =
             await import('/age-of-integration/private-roster-adoption.mjs');
           const { scope, placementScope, original, reference, outcome } = sharedOffer;
           const actorId = 'civ-builder';
@@ -94,6 +94,20 @@ try {
           require(saved.ok && saved.merchantOffer?.placementReference === reference &&
             saved.merchantOffer.terms.merchantId === original.canonicalId && saved.placementReceipts.length === 1 &&
             saved.inventory === undefined, 'Cold offer recovery changed the authoritative inventory or its native receipt');
+          const counter = revision => ({ canonicalId: policy.merchantId, sourceVersion: policy.placementVersion, sourceRevision: revision });
+          const buy = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'buy', quantity: 2 });
+          const sell = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'sell', quantity: 1 });
+          require(buy.ok && buy.totalUnits === 240 && sell.ok && sell.totalUnits === 80 &&
+            buy.aggregateRevision === 2 && buy.offerRevision === 2 && buy.sourceRevision === 7 &&
+            buy.placementReference === reference && buy.scope.worldId === scope.worldId,
+          'The canonical quote was not bound to its exact offer and counter');
+          const absent = await quoteSharedMerchantOffer({ ...shared, readCounter: () => null, side: 'buy', quantity: 2 });
+          let moved = 0;
+          const changed = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(++moved), side: 'buy', quantity: 2 });
+          require(!absent.ok && !changed.ok, 'Missing or moving counter returned a quote');
+          const afterQuote = await readPrivateCreatureRoster(shared);
+          require(afterQuote.merchantOfferAggregateRevision === 2 && afterQuote.inventory === undefined,
+            'Quoting changed the canonical aggregate');
           const recovered = await adoptSharedMerchantOffer({ ...shared, readCounter: () => null });
           require(recovered.ok && recovered.replayed, 'Cold recovery did not retain the exact offer receipt');
           return saved.merchantOfferReceipt;
@@ -201,7 +215,8 @@ try {
   if (sharedOffer) {
     assert.deepEqual(cold, initial);
     console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
-      exactOfferReceipt: true, offerRevision: cold.revision, unrelatedInventoryPreserved: true, fixtureTerms: true }, null, 2));
+      exactOfferReceipt: true, offerRevision: cold.revision, canonicalQuoteVerified: true, unstaffedAndStaleQuotesRefused: true,
+      unrelatedInventoryPreserved: true, fixtureTerms: true }, null, 2));
   } else {
     assert.deepEqual(cold.state, initial);
     console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,

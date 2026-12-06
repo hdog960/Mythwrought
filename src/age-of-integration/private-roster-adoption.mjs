@@ -72,6 +72,29 @@ function readSharedMerchantOffer(receipts, placements, binding) {
     offer.request.evidence === JSON.stringify(binding) && offer.outcome === merchantOfferOutcome(binding) ? offer : null;
 }
 
+function readBoundMerchantCounter(terms, readCounter, isCurrent) {
+  if (isCurrent() !== true) return null;
+  const counter = readCounter();
+  return counter?.canonicalId === terms.merchantId && counter.sourceVersion === terms.placementVersion &&
+    natural(counter.sourceRevision) ? counter : null;
+}
+
+export async function quoteSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, side, quantity }) {
+  if (typeof isCurrent !== 'function' || typeof readCounter !== 'function') return fail('merchant-unavailable');
+  const canonical = await readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent });
+  if (!canonical.ok) return canonical;
+  if (!canonical.merchantOffer) return fail('merchant-offer-unavailable');
+  const { terms } = canonical.merchantOffer;
+  const counter = readBoundMerchantCounter(terms, readCounter, isCurrent);
+  if (!counter) return fail('merchant-unavailable');
+  const quote = priceQuote({ ...terms, side, quantity, revision: 0 }, () =>
+    readBoundMerchantCounter(terms, readCounter, isCurrent)?.sourceRevision === counter.sourceRevision);
+  return quote.ok ? { ...quote, scope: { ...scope, actorId }, placementReference: canonical.merchantOffer.placementReference,
+    offerRevision: canonical.merchantOfferReceipt.revision, aggregateRevision: canonical.merchantOfferAggregateRevision,
+    sourceRevision: counter.sourceRevision, currencyRef: terms.currencyRef, catalogRevision: terms.catalogRevision,
+    valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision } : quote;
+}
+
 /** Record terms from a reviewed native merchant in the existing civilization aggregate. */
 export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, placementReference, readCounter, isCurrent }) {
   const binding = { terms: structuredClone(terms), placementReference };
@@ -79,12 +102,7 @@ export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, 
       !validSharedMerchantOffer(binding)) return fail('merchant-terms');
   const claim = merchantOfferClaim(binding);
   const evidence = JSON.stringify(binding);
-  const access = () => {
-    if (isCurrent() !== true) return null;
-    const counter = readCounter();
-    return counter?.canonicalId === binding.terms.merchantId && counter.sourceVersion === binding.terms.placementVersion &&
-      natural(counter.sourceRevision) ? counter : null;
-  };
+  const access = () => readBoundMerchantCounter(binding.terms, readCounter, isCurrent);
   let reviewedRevision;
   const owner = await openGameplayTransactions({ indexedDB, scope, existingOnly: true,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
@@ -244,7 +262,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     const offer = readSharedMerchantOffer(receipts, placements, merchantOffer);
     if (offer === null) return fail('merchant-offer-receipt');
     const placementState = { ...(placements.length ? { placementReceipts: placements } : {}),
-      ...(offer ? { merchantOffer, merchantOfferReceipt: offer } : {}) };
+      ...(offer ? { merchantOffer, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision } : {}) };
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
     if (roster == null && !adoption && inventory === undefined && fishingCatch === undefined) return { ok: true, ...placementState };
     try {

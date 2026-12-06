@@ -180,7 +180,7 @@ The existing merchant owner now rebuilds its finite treasury, both purses, stock
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs
 ```
 
-The existing civilization owner can now retain a merchant offer bound to the exact placement receipt and a current native counter. The stock merchant still needs approved terms and shared settlement. Use the archived seed 42 stage for the focused shared-owner rehearsal. [Shared offer evidence](evidence/2026-12-05/v372-shared-merchant-offer.json)
+The existing civilization owner can now retain a merchant offer bound to the exact placement receipt and a current native counter. The shared offer can now quote through the original price policy while the exact native counter is current. The stock merchant still needs approved terms and shared settlement. Use the archived seed 42 stage for the focused shared-owner rehearsal. [Shared offer and quote evidence](evidence/2026-12-05/v373-shared-merchant-quote.json)
 
 ```sh
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-merchant-recovery-browser.mjs "$trial/seed42.stage.json"
