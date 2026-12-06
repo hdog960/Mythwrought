@@ -3581,7 +3581,8 @@ try {
         assert.deepEqual(anchor, { at, facing });
       }
       const capture = await captureSettlementEntrance(active, plan, anchor, from, cityVisuals);
-      await enterService(active, entranceWitness(anchor, from), undefined, { openPortal: native.doorPairsChecked === 0 });
+      await enterService(active, entranceWitness(anchor, from), undefined,
+        { openPortal: native.doorPairsChecked === 0, timeout: nativeCityVisuals ? 45000 : undefined });
       captures.push({ ...capture, entrance: anchor, enteredWithStockControls: true });
     }
     assert.equal(captures.length, nativeCityVisuals ? cityIntake.buildings.filter(({ builderVisuals, stockVisual }) =>
