@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3f564a6f8af4fe9b827fb0ceb12cd3a76d30506c",
+  "head": "e0c08693481e448192afe4099e9bfc01a30358c3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV deterministic logical home assignments for all 32 original beds",
+  "phase": "CIV complete 23-source technical city packet ready for owner review",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The archived city and exact route report now reproducibly yield 32 unique logical citizen identities and home assignments, pinned to original housing versions, bed variants, supported standing positions and route digests. The existing first resident keeps its qualified identity. The plan records the live engine's separate eight-active-actor limit.",
-  "blocker": "The logical roster is verified from the signed exact city. The existing game host currently registers the one verified resident. The exact larger activation and remaining source approval are open.",
-  "remaining": "Finish the one Bathhouse review artifact and exact 23-source sheet. Then project selected logical assignments through the existing registered citizen engine with the inherited mobile budget. Production approval, ordinary rollout and iPhone remain open.",
-  "next": "Read the last narrow Bathhouse stock replay and finalize the exact source packet. Then use the published 32-member plan with the existing first resident's registration and Save evidence to add bounded resident projection.",
+  "done": "Stock v338 captured and entered the remaining large original Bathhouse. The full city now has visual receipts for 23 exact original source versions and a complete technical sheet. The bounded original catalog replayed all 23 exact poses and 22 bidirectional links with zero geometry reads before explicit loading. The strict production path refused the missing approval.",
+  "blocker": "The owner-review packet is complete for this isolated city. Production approval is a separate owner decision. The signed city currently has one fully verified live resident and a 32-member logical plan.",
+  "remaining": "Verify bounded projection of additional logically assigned citizens through the existing live actor owner. Production admission, ordinary world's activation, broader Alpha gates and physical iPhone remain open.",
+  "next": "Use the exact city stage, existing registered resident proof, and 32 logical homes to validate the existing creature body's reusable routes. Add nearby resident projection within the native engine's shared active budget and preserve exact citizen workday recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact native stage and route hashes validated without new terrain runs",
-    "32 distinct deterministic citizen identities, authored beds and grounded homes",
-    "The first successful stock resident retained its exact existing identity",
-    "Regenerated logical plan is byte identical"
+    "Original Bathhouse stock traversal and frame capture with 25 loaded terrain owners and no WebGL errors",
+    "All 23 original visual evidence receipts and exact technical candidate versions",
+    "Original catalog read-only replay of 23 positions and 22 two-way links with reads 0 then 1",
+    "Strict missing production approval refused"
   ],
   "files": [
-    "tools/civilization/plan-city-residents.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v338-negative88-resident-plan.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v338-negative88-bathhouse-visual/report.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v338-negative88-32-bed-city-intake-complete.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v338-negative88-32-bed-city-technical-candidates.json",
+    "docs/developer-checkpoints/evidence/2026-12-05/v338-negative88-32-bed-city-catalog-path.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
-    "Manual handoff includes exact city stage, full route archive and verified first-resident Save",
-    "Current visual report is report.json under the directory recorded in /tmp/mythwrought-negative88-city-visuals-location."
+    "Manual handoff has exact compressed stage, complete technical source sheet and live citizen Save",
+    "Candidate sheet SHA-256 42e9556f91a0679b198f291175cfc896f259ca04364fb22e5ced15c3c19ef8cc"
   ]
 }
