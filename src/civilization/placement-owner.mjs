@@ -191,13 +191,18 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         return repairVillagePlacementStage(storage, record, identity,
           () => current() && storage.getItem(witnessKey) === witnessBytes, { resumePartial: true });
       },
-      async finalize(readCommittedReceipt) {
+      async finalize(readCommittedReceipt, { repairWithReceipt = false } = {}) {
         if (typeof readCommittedReceipt !== 'function') throw TypeError('Expected the canonical UNI receipt owner');
         if (writing || live) return { ok: false, state: 'busy' };
         const { state, record } = read();
-        if (state !== 'staged') return { ok: false, state };
-        const verified = repairVillagePlacementStage(storage, record, identity, current);
-        if (!verified.ok) return verified;
+        const repairPending = repairWithReceipt && ['partial', 'journal-recoverable'].includes(state);
+        if (state !== 'staged' && !repairPending) return { ok: false, state };
+        const witnessBytes = storage.getItem(witnessKey);
+        const stageCurrent = () => current() && storage.getItem(witnessKey) === witnessBytes;
+        if (!repairPending) {
+          const verified = repairVillagePlacementStage(storage, record, identity, stageCurrent);
+          if (!verified.ok) return verified;
+        }
         writing = true;
         try {
           const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
@@ -217,6 +222,11 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
               !Number.isSafeInteger(receipt.revision) || receipt.revision < 1 ||
               !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0 ||
               receipt.revision !== request.expectedRevision + 1) return { ok: false, state: 'receipt-unverified' };
+          if (!stageCurrent()) return { ok: false, state: 'stale-finalization' };
+          if (repairPending) {
+            const repaired = repairVillagePlacementStage(storage, record, identity, stageCurrent, { resumePartial: true });
+            if (!repaired.ok) return repaired;
+          }
           const latest = read();
           if (latest.state !== 'staged' || latest.record !== record) return { ok: false, state: 'stale-finalization' };
           requireCurrent();
@@ -270,15 +280,17 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
 
 // Run game startup while the host holds the same save-slot lock as placement.
 // Recovering the physical save is sufficient only once UNI returns its receipt.
-export async function withReconciledVillageWorld({ seed, generator, readCommittedReceipt, ...options }, start) {
+export async function withReconciledVillageWorld({ seed, generator, readCommittedReceipt, repairWithReceipt = false, ...options }, start) {
   if (typeof readCommittedReceipt !== 'function' || typeof start !== 'function')
     throw TypeError('Expected the canonical receipt owner and a world startup callback');
   return withVillagePlacementOwner({ ...options, scope: { seed, generator } }, async owner => {
     const { state } = owner.read();
     if (state === 'empty') return owner.startLiveWorld({ ok: true, state }, start);
-    const reopened = owner.repair();
-    if (!reopened.ok) return reopened;
-    const resolved = await owner.finalize(readCommittedReceipt);
+    if (!repairWithReceipt) {
+      const reopened = owner.repair();
+      if (!reopened.ok) return reopened;
+    }
+    const resolved = await owner.finalize(readCommittedReceipt, { repairWithReceipt });
     if (!resolved.ok) return resolved;
     return owner.startLiveWorld(resolved, start);
   });

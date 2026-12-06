@@ -7,8 +7,10 @@ import { resolve, sep } from 'node:path';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [stagePath] = process.argv.slice(2);
-assert.ok(stagePath && process.argv.length === 3, 'Pass the signed city stage for a disposable ordinary save rehearsal.');
+const [stagePath, mode] = process.argv.slice(2);
+assert.ok(stagePath && (mode === undefined || mode === '--combined') && process.argv.length <= 4,
+  'Pass CITY_STAGE with optional --combined for a disposable browser save rehearsal.');
+const combined = mode === '--combined';
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
 const initial = openVillagePlacementStage(placement, scope).stage;
@@ -39,13 +41,14 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved }) => {
-    const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain] = await Promise.all([
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined }) => {
+    const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
       import('/src/age-of-integration/gameplay-transactions.mjs'), import('/src/manual-biomes/m2-runtime-bridge.mjs'),
       import('/src/seeds.mjs'), import('/src/age-of-integration/private-roster-adoption.mjs'),
       import('/src/age-of-integration/private-inventory-ports.mjs'), import('/src/terrain-save-runs.mjs'),
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
     ]);
     const { seed, generator } = scope;
     const require = (condition, message) => { if (!condition) throw Error(message); };
@@ -65,8 +68,10 @@ try {
       setItem(key, raw) { localStorage.setItem(key, baseKeys.has(key) ? terrain.packTerrainStorage(raw) : raw); },
       removeItem(key) { localStorage.removeItem(key); },
     };
-    const options = { storage: phase === 'raw-quota' ? localStorage : compact, isolated: false, scope,
-      verifyWriteAuthority: () => current };
+    const worldStorage = combined ? mountain.mountainV8Storage(localStorage) : localStorage;
+    const database = combined ? mountain.mountainV8DatabaseFactory(indexedDB) : indexedDB;
+    const options = { storage: combined || phase === 'raw-quota' ? localStorage : compact, isolated: combined, scope,
+      verifyWriteAuthority: () => current && (!combined || localStorage.getItem(mountain.V8_ACTIVE_KEY) === '1') };
     const stage = record => placementStage.openVillagePlacementStage(record, scope).stage;
     const match = (record, saves) => {
       const { staged } = stage(record);
@@ -74,16 +79,16 @@ try {
     };
     async function recover(reference, request) {
       if (request.evidence !== reference) return null;
-      const reader = await transaction.openGameplayTransactions({ indexedDB, scope: transactionScope,
+      const reader = await transaction.openGameplayTransactions({ indexedDB: database, scope: transactionScope, existingOnly: true,
         readContext: () => ({ ...transactionScope, actorId: inventory.privateCivilizationActor, mode: 'survival', active: current, writable: current }),
         canInitialize: () => false, initialState: '{}', validateState: raw => roster.validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === scope.site,
         plan: () => null,
       });
-      try { return await reader.recover(request); } finally { reader.close(); }
+      try { return await reader?.recover(request); } finally { reader?.close(); }
     }
-    function reopen(record, request) {
-      return placementOwner.withReconciledVillageWorld({ ...options, seed, generator,
-        readCommittedReceipt: reference => recover(reference, request) }, (result, saves) => {
+    function reopen(record, request, readCommittedReceipt = reference => recover(reference, request)) {
+      return placementOwner.withReconciledVillageWorld({ ...options, seed, generator, repairWithReceipt: combined,
+        readCommittedReceipt }, (result, saves) => {
         const opened = runtime.openM2World(saves, runtime.planM2WorldChoice(String(seed)));
         require(saves.isCurrent() && match(record, saves), 'The ordinary save differs from the exact staged image');
         require(opened.source === 'primary' && opened.base.generationProfile?.generator === generator,
@@ -92,12 +97,13 @@ try {
       });
     }
     if (phase !== 'reopen') {
-      for (const [key, value] of entries) localStorage.setItem(key, value);
+      for (const [key, value] of entries) worldStorage.setItem(key, value);
+      if (combined) mountain.setMountainV8Active(localStorage, true);
       localStorage.setItem(unusedWorld, 'untouched ordinary world');
       current = false;
       const refused = await placementOwner.withVillagePlacementOwner(options, owner => owner.prepare(placement));
-      require(refused.state === 'write-authority' && localStorage.getItem(witnessKey) === null &&
-        entries.every(([key, value]) => localStorage.getItem(key) === value), 'A revoked ordinary writer created a witness');
+      require(refused.state === 'write-authority' && worldStorage.getItem(witnessKey) === null &&
+        entries.every(([key, value]) => worldStorage.getItem(key) === value), 'A revoked ordinary writer created a witness');
       current = true;
       function apply(record) {
         const { staged } = stage(record);
@@ -119,41 +125,60 @@ try {
         try { await apply(placement); }
         catch (error) {
           require(error.name === 'QuotaExceededError', String(error));
-          require(localStorage.getItem(witnessKey) !== null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
+          require(worldStorage.getItem(witnessKey) !== null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
             'The raw quota interruption lost recovery evidence or an unrelated world');
           return { rawTerrainExceededQuota: true, rawQuotaKeptWitness: true };
         }
         throw Error('The raw schema-1 city unexpectedly fit within Chromium localStorage');
       }
       await apply(placement);
-      const first = await service.commitStagedVillageCohort({ ...options, indexedDB, transactionScope, record: placement,
+      const first = await service.commitStagedVillageCohort({ ...options, indexedDB: database, transactionScope, record: placement,
         includePlacementIdentities: true });
       require(first.ok && first.receipt.revision === 1, JSON.stringify(first));
       require((await reopen(placement, first.receipt.request)).state === 'finalized', 'Placement did not finalize in the ordinary slot');
       await apply(paved);
-      const road = await service.commitStagedVillageRoad({ ...options, indexedDB, transactionScope, record: paved,
+      const road = await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved,
         predecessors: [first.receipt.request] });
-      require(road.ok && road.receipt.revision === 2 && localStorage.getItem(witnessKey) !== null, JSON.stringify(road));
+      require(road.ok && road.receipt.revision === 2 && worldStorage.getItem(witnessKey) !== null, JSON.stringify(road));
+      // Retain the committed receipt and verified journal, then simulate losing
+      // the final primary write. The next page must prove it before promotion.
+      if (combined) worldStorage.setItem(seeds.worldSlotKey(seed), stage(paved).before.base[0]);
       return { placement: first.receipt, road: road.receipt, revokedAuthorityRefused: true };
     }
-    require(localStorage.getItem(witnessKey) !== null, 'The cold page must find the interrupted paving witness');
+    require(worldStorage.getItem(witnessKey) !== null, 'The cold page must find the interrupted paving witness');
+    if (combined) {
+      const pending = worldStorage.getItem(witnessKey);
+      const snapshot = () => saveRepair.readVillagePlacementSave(worldStorage, seed);
+      const torn = snapshot();
+      require(torn.base[0] === stage(paved).before.base[0] && torn.base[1] === stage(paved).staged.base[1],
+        'The cold test must begin on the previous primary with a newer exact journal');
+      for (const untrusted of [null, { ok: true, replayed: true, receipt: predecessor.placement }]) {
+        const blocked = await reopen(paved, predecessor.road.request, () => untrusted);
+        require(!blocked.ok && blocked.state === 'receipt-unverified' && same(snapshot(), torn) &&
+          worldStorage.getItem(witnessKey) === pending, 'An absent or foreign receipt promoted physical bytes');
+      }
+    }
     const reopened = await reopen(paved, predecessor.road.request);
     require(reopened.ok && reopened.state === 'finalized' && reopened.revision === 2, JSON.stringify(reopened));
-    const retry = await service.commitStagedVillageRoad({ ...options, indexedDB, transactionScope, record: paved });
+    const retry = await service.commitStagedVillageRoad({ ...options, indexedDB: database, transactionScope, record: paved });
     require(retry.ok && retry.replayed && same(retry.receipt, predecessor.road), 'A repeated road request changed its durable receipt');
-    require(localStorage.getItem(witnessKey) === null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
+    require(worldStorage.getItem(witnessKey) === null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
       'Ordinary recovery affected the unrelated world or left a witness');
-    const savedBase = [...baseKeys].map(key => localStorage.getItem(key));
+    const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
     return { exactColdOrdinarySave: true, roadRetryReplayed: true, unrelatedOrdinarySavePreserved: true,
+      ...(combined ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved });
-  const rawContext = await browser.newContext();
-  const rawPage = await rawContext.newPage();
-  await rawPage.goto(url);
-  const quota = await rehearsal(rawPage, 'raw-quota');
-  await rawContext.close();
+  }, { phase, predecessor, scope, entries, placement, paved, combined });
+  let quota = {};
+  if (!combined) {
+    const rawContext = await browser.newContext();
+    const rawPage = await rawContext.newPage();
+    await rawPage.goto(url);
+    quota = await rehearsal(rawPage, 'raw-quota');
+    await rawContext.close();
+  }
   const context = await browser.newContext();
   const first = await context.newPage();
   await first.goto(url);
@@ -163,7 +188,7 @@ try {
   await second.goto(url);
   const recovered = await rehearsal(second, 'reopen', prepared);
   const sha = value => createHash('sha256').update(value).digest('hex');
-  console.log(JSON.stringify({ scope, chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
+  console.log(JSON.stringify({ scope, namespace: combined ? 'combined' : 'ordinary-unprefixed', chromium: browser.version(), placementSha256: sha(placement), pavedStageSha256: sha(paved),
     receiptRevisions: [prepared.placement.revision, prepared.road.revision], revokedAuthorityRefused: prepared.revokedAuthorityRefused,
     ...quota, ...recovered }, null, 2));
 } finally {
