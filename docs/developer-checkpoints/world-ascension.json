@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a2868bb3ad6b38a9045bc48555dbbd75b1eb294c",
+  "head": "a6f5a917363f46191d922a9ac605ce2183f07186",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV three exact original houses fit jointly on seed -88",
+  "phase": "CIV 23 connected desert plots and 29 authored beds",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "All three previously unplaced originals passed foundation, footprint and authored entrance checks with cumulative reservations on pristine seed -88 [-3,-1]. Redcistern used an alternate compatible pose. The source world remained byte exact. A joint report now supplies a validated prefix for the scoped native housing trial.",
-  "blocker": "The joint scout covers nine potential beds. A full staged city and practical native route capacity remain to be measured.",
-  "remaining": "Finish the one targeted 32-bed city trial and verify cold physical beds and standing positions if it stages. Ordinary-world activation, production admission and physical iPhone remain open.",
-  "next": "Run or pick up the trial in CONTINUATION.md with the committed exact joint report, --housing-target=32, --district-width=704 and --expanded. If the run stages, verify housing with audit-city-housing.mjs and record its exact native route and save result. If it refuses, use the exact state to isolate the deficit.",
+  "done": "The seed -88 housing trial preserved the three verified large-house poses and surveyed 23 plots with natural routes. It found 29 of the target 32 authored beds and correctly refused to stage. Comparing the two city surveys isolates large original r1:house:desert:large:013 as the remaining three-bed source. Future reports list each unplaced exact home directly.",
+  "blocker": "Seed -88 has a verified 29-bed survey but only 32 offered beds in this cohort. It must fit all 12 homes for the target. Production catalog and physical iPhone gates are separate.",
+  "remaining": "Place the final original house alongside the three protected ones and retain the other eight homes. If a 32-bed candidate stages, verify the exact native save plus every authored bed and grounded resident position.",
+  "next": "Run the focused --expanded --reserve-homes scout on seed -88 [-3,-1] with r1:house:desert:large:013 first, then the three existing large-home IDs 001, 014 and 018. Continue only when compatible exact poses exist. The manual handoff and previous trial preserve all 23 original selected poses.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Joint exact native foundation and entrance checks for all three original houses, including cumulative footprint and approach reservations",
-    "Source world byte equality and parser syntax"
+    "Joint three-home resume replayed all exact origins and turns and completed the terrain route survey",
+    "29-of-32 result refused stage creation",
+    "A changed original source version was rejected before surveying terrain"
   ],
   "files": [
     "tools/civilization/audit-natural-city.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-joint-residential-fits.json"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-first-housing-survey.json"
   ],
   "recovery": [
     "Personal alpha-20261204-personal-worldscar-03",
     "Manual ChatGPT handoff at docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "In the current workspace the trial writes /tmp/mythwrought-v337-housing-negative88.native.json and /tmp/mythwrought-v337-housing-negative88.stage.json only if successful. Fresh workspaces can use the published exact joint report rather than repeating the scout."
+    "Current workspace focused output is /tmp/mythwrought-v337-house-four-joint-negative88.json. Only repeat the scoped four-home scout in a fresh workspace."
   ]
 }
