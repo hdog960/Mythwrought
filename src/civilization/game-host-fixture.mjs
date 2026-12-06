@@ -252,8 +252,10 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
       let connectDesertCityResidents = null, connectDesertCityPublicanCounter = null;
       if (slot === -88 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && primaryPlacement && saves.isCurrent()) {
-        const { openDesertCityResidents, openDesertCityPublicanCounter, readDesertCityHomes,
+        const { openDesertCityResidents, openDesertCityPublicanCounter, readDesertCityBathhouseLandmark, readDesertCityHomes,
           saffroncupCommuteReference } = await import('./desert-city-resident.mjs');
+        const baths = readDesertCityBathhouseLandmark(primaryPlacement);
+        if (baths && saves.isCurrent()) observedInstitutions.push(baths);
         const homes = readDesertCityHomes(primaryPlacement);
         if (homes.length) {
           const road = await readCommittedReceipt(databaseFactory, slot, generator, saffroncupCommuteReference);

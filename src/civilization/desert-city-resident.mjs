@@ -26,10 +26,25 @@ const residences = [
 ].map(({ route, bed, ...home }) => ({ ...home, bed: Object.freeze(bed),
   route: Object.freeze(route.map(point => Object.freeze(point))) }));
 
-export function readDesertCityHomes(receipt) {
+function readSignedDesertCityPlots(receipt) {
   if (receipt?.claim !== scope.site || receipt.request?.source !== 'civ:placement' ||
-      receipt.request.evidence !== reference) return [];
-  const plots = readVillageCohortPlacements(reference, receipt.outcome);
+      receipt.request.evidence !== reference) return null;
+  return readVillageCohortPlacements(reference, receipt.outcome);
+}
+
+export function readDesertCityBathhouseLandmark(receipt) {
+  const canonicalId = 'r1:bathhouse:desert:large:001';
+  const sourceVersion = '07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e';
+  const origin = [-1959, 10, -291];
+  const plot = readSignedDesertCityPlots(receipt)?.find(building => building.canonicalId === canonicalId);
+  if (plot?.sourceVersion !== sourceVersion || plot.turns !== 0 ||
+      !plot.origin.every((value, axis) => value === origin[axis])) return null;
+  const point = [13, 1, 2].map((value, axis) => value + plot.origin[axis]);
+  return { canonicalId, id: 'qasr-sun-arcade-baths', label: 'Qasr Sun-Arcade Baths', point, floor: BLOCK.STONE };
+}
+
+export function readDesertCityHomes(receipt) {
+  const plots = readSignedDesertCityPlots(receipt);
   if (!plots) return [];
   return residences.flatMap(({ house, sourceVersion, origin, turns, id, bed, room, route, bedVariant }) => {
     const plot = plots.find(({ canonicalId }) => canonicalId === house);

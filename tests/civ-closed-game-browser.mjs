@@ -312,12 +312,13 @@ const desertCityStreetGuard = process.argv.includes('--desert-city-street-guard'
 const desertCityCommute = process.argv.includes('--desert-city-commute');
 const desertCityCinnabarQuest = process.argv.includes('--desert-city-cinnabar-quest');
 const desertCityCinnabarEntrance = process.argv.includes('--desert-city-cinnabar-entrance');
+const desertCityBathhouse = process.argv.includes('--desert-city-bathhouse-landmark');
 const desertCityFreshLedger = process.argv.includes('--desert-city-fresh-ledger');
 const desertCityCounterLandmark = desertCityFreshLedger || process.argv.includes('--desert-city-counter-landmark');
 const desertCityStaffedCounter = desertCityCounterLandmark || process.argv.includes('--desert-city-staffed-counter');
 const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--desert-city-counter');
 const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || desertCityStreetGuard ||
-  desertCityCinnabarEntrance || process.argv.includes('--desert-city-resident');
+  desertCityCinnabarEntrance || desertCityBathhouse || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
 assert.ok(!(desertCityResident || desertCityCinnabarQuest) || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
@@ -3692,6 +3693,27 @@ try {
       ...(stockSave ? { stockSave } : {}),
       generatedRecovery: { originalOwnerResumed: true, unknownSavePreserved: true, foreignStageRefused: true,
         exactColdReopen: true, exactTypedReceiptReplay: true, revisions: [primaryReceipt.revision, surveyedRoadReceipt.revision] } }, null, 2));
+  } else if (desertCityBathhouse) {
+    await first?.close();
+    const active = await openApp();
+    await expectHost(active, 'active');
+    const { readDesertCityBathhouseLandmark } = await import('../src/civilization/desert-city-resident.mjs');
+    const landmark = readDesertCityBathhouseLandmark(primaryReceipt);
+    assert.ok(landmark);
+    assert.equal(readDesertCityBathhouseLandmark({ ...primaryReceipt, claim: 'foreign' }), null);
+    const native = surveyedEvidence.native.buildings.find(({ id }) => id === landmark.canonicalId);
+    const { point: [x, y, z], id, label } = landmark;
+    const entrance = { at: [x, y, z - 1], facing: 'north' };
+    assert.deepEqual(await readCivicLandmark(active, id), []);
+    await enterService(active, entranceWitness(entrance, native.exteriorWalk.from), landmark.point,
+      { openPortal: native.doorPairsChecked === 0, timeout: 45000 });
+    const marker = { id, label, kind: 'institution', x: x + .5, y, z: z + .5 };
+    assert.deepEqual(await readCivicLandmark(active, id, true), [marker]);
+    await showCivicLandmark(active, id, label);
+    assert.deepEqual(errors, []);
+    const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, source: landmark.canonicalId,
+      placementReceiptRevision: primaryReceipt.revision, entrance, marker, discoveredThroughStockEntrance: true }, null, 2));
   } else if (desertCityCinnabarEntrance) {
     await first?.close();
     const active = await openApp();
