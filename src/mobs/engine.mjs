@@ -4,6 +4,7 @@ import { validPoint } from './world-query.mjs';
 
 export const FIXED_STEP = 1 / 30;
 export const DEFAULT_ACTIVE_MOBS = 8;
+export const DEFAULT_MOB_ROSTER_SIZE = 64;
 const MAX_STEPS = 4;
 const MAX_EVENTS = 256;
 const awake = new Set(['active', 'idle']);
@@ -54,7 +55,7 @@ export class MobEngine {
   #encounterAuthority;
   #disposed = false;
 
-  constructor(world, seed = 179, { maxEntities = 64, maxActive = DEFAULT_ACTIVE_MOBS, resolveSpecies = getSpecies,
+  constructor(world, seed = 179, { maxEntities = DEFAULT_MOB_ROSTER_SIZE, maxActive = DEFAULT_ACTIVE_MOBS, resolveSpecies = getSpecies,
     encounterAuthority = null } = {}) {
     if (typeof world?.volume !== 'function' || typeof world?.grounded !== 'function' ||
         typeof resolveSpecies !== 'function' || !Number.isSafeInteger(seed) || !limits(maxEntities, 1, 128) ||

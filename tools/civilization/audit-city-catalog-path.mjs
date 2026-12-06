@@ -16,13 +16,16 @@ const [builder, geometry, ...flags] = process.argv.slice(2);
 const writeLease = flags.includes('--lease');
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
+const streetFlag = flags.find(flag => flag.startsWith('--street-routes='));
+const streetPath = streetFlag?.slice('--street-routes='.length);
 const nativeFlag = flags.find(flag => flag.startsWith('--native-report='));
 const intakeFlag = flags.find(flag => flag.startsWith('--admission-report='));
 const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
-assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) &&
-  new Set(flags).size === flags.length && flags.every(flag => ['--lease', sheetFlag, nativeFlag, intakeFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH and the paired --native-report=PATH and --admission-report=PATH.');
+assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) &&
+  (!(nativeFlag || intakeFlag) || nativeReport && intakeReport) && new Set(flags).size === flags.length &&
+  flags.every(flag => ['--lease', sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
+  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -176,6 +179,23 @@ if (sheetPath) {
   await writeFile(sheetPath, bytes, { flag: 'wx' });
   candidateSheet = { bytes: bytes.length, sha256: hash(bytes), candidates: technicalCandidates.length };
 }
+let streetRoutes;
+if (streetPath) {
+  assert.deepEqual(survey.links.map(route => route.length), native.native.linkLengths);
+  const byApproach = new Map(survey.plots.map(({ entry, candidate }) =>
+    [candidate.approaches[0].at(-1).join(','), entry.canonicalId]));
+  assert.equal(byApproach.size, ordered.length);
+  const routes = survey.links.map(positions => {
+    const from = byApproach.get(positions[0].join(','));
+    const to = byApproach.get(positions.at(-1).join(','));
+    assert.ok(from && to && from !== to);
+    return { from, to, positions };
+  });
+  const bytes = Buffer.from(JSON.stringify({ scope: native.scope, placementSha256: native.placementSha256,
+    pavedStageSha256: native.native.paved.stageSha256, routes }, null, 2) + '\n');
+  await writeFile(streetPath, bytes, { flag: 'wx' });
+  streetRoutes = { sha256: hash(bytes), routes: routes.length };
+}
 console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidates: technicalCandidates.length,
   reviewedVersions: technicalCandidates.map(({ canonicalId, sourceVersion, placement, receipts }) => ({
     canonicalId, sourceVersion, testedTurns: placement.orientations[0], receipts,
@@ -185,4 +205,5 @@ console.log(JSON.stringify({ builderHead, scope: native.scope, technicalCandidat
   geometryReadsBeforeExplicitRequest: 0, geometryReadsAfterExplicitRequest: 1, isolatedTestReceipt: true,
   ...(leaseProof ? { leaseProof } : {}),
   ...(candidateSheet ? { candidateSheet } : {}),
+  ...(streetRoutes ? { streetRoutes } : {}),
   productionAdmitted: false }, null, 2));

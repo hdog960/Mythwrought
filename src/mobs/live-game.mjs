@@ -4,7 +4,7 @@
 import {createMobHostView} from './host-view.mjs';
 import {createM7MobCollisionReader} from './ecosystem-world-geometry.mjs';
 import {isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
-import {MobEngine,DEFAULT_ACTIVE_MOBS} from './engine.mjs';
+import {MobEngine,DEFAULT_ACTIVE_MOBS,DEFAULT_MOB_ROSTER_SIZE} from './engine.mjs';
 import {aimedCreature,BehaviorController} from './behavior.mjs';
 import {MobCombat} from './combat.mjs';
 import {LIVE_PROJECTILE_LIMIT} from './live-projectile-budget.mjs';
@@ -88,7 +88,7 @@ export function createLiveMobSession({
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
   const projection=canonicalRoster!==undefined;
-  if(!Array.isArray(protectedCitizens)||protectedCitizens.length>32||
+  if(!Array.isArray(protectedCitizens)||protectedCitizens.length>DEFAULT_MOB_ROSTER_SIZE||
       protectedCitizens.some(citizen=>typeof citizen?.id!=='string'||typeof citizen.createWorkday!=='function'||
         typeof citizen.isCurrent!=='function'))throw TypeError('Invalid projected citizens');
   const citizens=new Map(protectedCitizens.map(owner=>[owner.id,{owner,workday:owner.createWorkday(),actorId:null}]));

@@ -17,7 +17,7 @@ import { BLOCK } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
 import { PACK5_GPU_RESIDENT_BYTES } from '../src/pack5-integration/terrain-buffer.mjs';
-import { DEFAULT_ACTIVE_MOBS } from '../src/mobs/engine.mjs';
+import { DEFAULT_ACTIVE_MOBS, DEFAULT_MOB_ROSTER_SIZE } from '../src/mobs/engine.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
@@ -3749,6 +3749,12 @@ try {
       assert.equal(new Set(registered.map(row => row.id)).size, 32);
       assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === primaryReceipt.revision));
       assert.ok(registered.some(row => row.id === remoteId));
+      const marketWorker = await reopened.evaluate(() => {
+        const { id, registrationRevision, placementRevision } = window.__mythwroughtTest.cinnabarWorker();
+        return { id, registrationRevision, placementRevision };
+      });
+      assert.deepEqual(marketWorker, { id: 'citizen:cinnabar:-88:-3:-1:market-worker',
+        registrationRevision: 1, placementRevision: primaryReceipt.revision });
       await reopened.evaluate(() => {
         const game = window.__mythwroughtTest;
         game.teleportCave(-2192, 13, -655);
@@ -3764,7 +3770,8 @@ try {
         return { resident, previouslyNearby, awakeActors: game.mobStatus().counts.awake };
       }, { remoteId, earlierIds: homes.map(({ id }) => id) }, { timeout: 55000 }).then(handle => handle.jsonValue());
       assert.ok(remote.awakeActors >= 1 && remote.awakeActors <= DEFAULT_ACTIVE_MOBS);
-      population = { registered, remote, nativeActiveLimit: DEFAULT_ACTIVE_MOBS };
+      population = { registered, marketWorker, remote,
+        nativeRosterLimit: DEFAULT_MOB_ROSTER_SIZE, nativeActiveLimit: DEFAULT_ACTIVE_MOBS };
     }
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
     const digest = await setup.evaluate(() => window.fixture.sourceDigest());
