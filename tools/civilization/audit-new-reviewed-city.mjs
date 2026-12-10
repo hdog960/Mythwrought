@@ -85,7 +85,10 @@ const mountain = mountainReview && await readRegion(mountainReview,
 const larkhollowReview = snow && (await import('../../assets/civilization/seed180-larkhollow/review.mjs')).review;
 const larkhollow = larkhollowReview && await readRegion(larkhollowReview,
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v408-larkhollow-after-snow-mountain.stage.json.gz'));
-const regions = snow ? [first, mountain, larkhollow] : [first];
+const brookmereReview = snow && (await import('../../assets/civilization/seed180-brookmere/review.mjs')).review;
+const brookmere = brookmereReview && await readRegion(brookmereReview,
+  resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz'));
+const regions = snow ? [first, mountain, larkhollow, brookmere] : [first];
 for (let index = 1; index < regions.length; index++)
   assert.deepEqual(regions[index].city.before, regions[index - 1].road.staged);
 const last = regions.at(-1);
@@ -94,7 +97,7 @@ const reservationKey = V8_STORAGE_PREFIX + reviewedSettlementReservationKey(scop
 const revisions = regions.flatMap(() => [1, 2]);
 const buildingCount = regions.reduce((sum, { city }) => sum + city.plots.length, 0);
 const receiptsBeforeLast = revisions.map((revision, index) => index < revisions.length - 2 ? revision : null);
-const catalogRequest = snow ? '**/seed180-larkhollow/catalog.json.gz' : '**/catalog.json.gz';
+const catalogRequest = snow ? '**/seed180-brookmere/catalog.json.gz' : '**/catalog.json.gz';
 const keys = villagePlacementSaveKeys(scope.seed, last.review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
@@ -368,7 +371,9 @@ try {
     ...(mountain ? { mountain: { scope: mountainReview.scope, placementSha256: mountainReview.placementSha256,
       pavedStageSha256: mountainReview.pavedStageSha256 },
       larkhollow: { scope: larkhollowReview.scope, placementSha256: larkhollowReview.placementSha256,
-        pavedStageSha256: larkhollowReview.pavedStageSha256 } } : {}), runs: {} };
+        pavedStageSha256: larkhollowReview.pavedStageSha256 },
+      brookmere: { scope: brookmereReview.scope, placementSha256: brookmereReview.placementSha256,
+        pavedStageSha256: brookmereReview.pavedStageSha256 } } : {}), runs: {} };
   if (earlierSnow) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -439,17 +444,17 @@ try {
       ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
     }) : await browser.newContext(options);
     if (useWebKit) webkitContext = context;
-    if (interrupt) await context.addInitScript(({ interruption, witness, secondRegion }) => {
+    if (interrupt) await context.addInitScript(({ interruption, witness, multipleRegions }) => {
       const write = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
         if (this === localStorage && key === interruption && this.getItem(witness) && !sessionStorage.getItem('permit-recovery') &&
-            (!secondRegion || sessionStorage.getItem('interrupt-last-region'))) {
+            (!multipleRegions || sessionStorage.getItem('interrupt-last-region'))) {
           sessionStorage.setItem('interrupted-placement', 'yes');
           throw new DOMException('Simulated storage interruption', 'QuotaExceededError');
         }
         return write.call(this, key, value);
       };
-    }, { interruption, witness, secondRegion: Boolean(mountain) });
+    }, { interruption, witness, multipleRegions: Boolean(mountain) });
     const page = await context.newPage();
     if (useWebKit) report.browser = context.browser()?.version() ?? await page.evaluate(() => navigator.userAgent);
     if (retrySetup) await page.route(catalogRequest, route => route.abort());
@@ -596,9 +601,9 @@ try {
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
       initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
     report.runs[name] = {
-      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { larkhollowWriteRecoveredAfterSnowAndMountain: true } : {}) } : {}),
+      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { brookmereWriteRecoveredAfterEarlierVillages: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
-      ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeLarkhollowRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
+      ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeBrookmereRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
         completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
       coldReopenExact: true, ...(prior.length ? { priorSeedPreserved: true } : {}) };
     await context.close();

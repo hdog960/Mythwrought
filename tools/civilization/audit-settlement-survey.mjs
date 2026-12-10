@@ -41,7 +41,8 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   (!retainNaturalApproaches || paved) &&
   (!predecessorFlag || predecessorPath && brookmereSource && paved) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
-  (!woodlandSource || !natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
+  (!(woodlandSource || brookmereSource) || !natural) &&
+  (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
   [oasisSource, townSource, snowSource, woodlandSource, brookmereSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag ||

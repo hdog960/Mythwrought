@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-larkhollow-map-rc1';
-const ASSET_RELEASE='20261210-civ-larkhollow-map-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-brookmere-rc1';
+const ASSET_RELEASE='20261210-civ-brookmere-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -335,6 +335,15 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed180-larkhollow/approvals.json.gz",
   "./assets/civilization/seed180-larkhollow/catalog.json.gz",
   "./assets/civilization/seed180-larkhollow/review.mjs",
+  "./assets/civilization/seed180-brookmere/201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b.json.gz",
+  "./assets/civilization/seed180-brookmere/8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1.json.gz",
+  "./assets/civilization/seed180-brookmere/924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708.json.gz",
+  "./assets/civilization/seed180-brookmere/approvals.json.gz",
+  "./assets/civilization/seed180-brookmere/bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e.json.gz",
+  "./assets/civilization/seed180-brookmere/catalog.json.gz",
+  "./assets/civilization/seed180-brookmere/e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d.json.gz",
+  "./assets/civilization/seed180-brookmere/f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7.json.gz",
+  "./assets/civilization/seed180-brookmere/review.mjs",
   "./assets/civilization/seed180-mountain/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
   "./assets/civilization/seed180-mountain/4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e.json.gz",
   "./assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",

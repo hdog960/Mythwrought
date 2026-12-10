@@ -15,6 +15,7 @@ const reviewedSettlements = new Map([
     { directory: 'seed180-snow', read: () => import('../../assets/civilization/seed180-snow/review.mjs') },
     { directory: 'seed180-mountain', read: () => import('../../assets/civilization/seed180-mountain/review.mjs') },
     { directory: 'seed180-larkhollow', read: () => import('../../assets/civilization/seed180-larkhollow/review.mjs') },
+    { directory: 'seed180-brookmere', read: () => import('../../assets/civilization/seed180-brookmere/review.mjs') },
   ]],
   [42, [{ directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }]],
   [-88, [{ directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }]],

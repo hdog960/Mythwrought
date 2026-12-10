@@ -1,0 +1,383 @@
+{
+  "release": "20261210-civ-larkhollow-map-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:180:4:-2",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v45",
+  "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:house:temperate:small:016",
+      "anchor": {
+        "at": [
+          3403,
+          8,
+          -1060
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:temperate:medium:012",
+      "anchor": {
+        "at": [
+          3515,
+          10,
+          -1130
+        ],
+        "facing": "west",
+        "road": true
+      }
+    },
+    {
+      "id": "r2:theater:temperate:small:02",
+      "anchor": {
+        "at": [
+          3405,
+          13,
+          -1121
+        ],
+        "facing": "south",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:temperate:small:009",
+      "anchor": {
+        "at": [
+          3439,
+          8,
+          -1056
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r2:temple:temperate:small:03",
+      "anchor": {
+        "at": [
+          3441,
+          10,
+          -1091
+        ],
+        "facing": "south",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:temperate:small:017",
+      "anchor": {
+        "at": [
+          3418,
+          12,
+          -1186
+        ],
+        "facing": "north",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 346,
+    "walk": {
+      "from": [
+        3405,
+        7,
+        -1066
+      ],
+      "to": [
+        3406,
+        7,
+        -1066
+      ]
+    }
+  },
+  "brookmereVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "brookmereCaptures": [
+    {
+      "file": "house-temperate-small-016.png",
+      "sha256": "2300d3614d3d28f1ae478da16634590deef8125c3b461782dee05b2edb2179bf",
+      "bytes": 256412,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:temperate:small:016",
+      "sourceVersion": "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7",
+      "origin": [
+        3385,
+        7,
+        -1061
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 3403.6,
+          "z": -1065.5,
+          "feet": 6.00099625,
+          "yaw": -0.016665123713925596,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 29,
+        "pack5Bytes": 132192
+      }
+    },
+    {
+      "file": "house-temperate-medium-012.png",
+      "sha256": "31ea42b79d19bd69eb6a7039a9d211dfb702d893032cfe20107274bcdafa8b22",
+      "bytes": 253159,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:temperate:medium:012",
+      "sourceVersion": "bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e",
+      "origin": [
+        3514,
+        9,
+        -1157
+      ],
+      "turns": 3,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 3509.5,
+          "z": -1129.6,
+          "feet": 7.00099625,
+          "yaw": 1.554131203080971,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 18,
+        "pack5Bytes": 132192
+      }
+    },
+    {
+      "file": "theater-temperate-small-02.png",
+      "sha256": "93d9ddba3a9d2a40b06ec1f61360687eac0043c5cc3a0c2843d3638ebcfe96d0",
+      "bytes": 241220,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r2:theater:temperate:small:02",
+      "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+      "origin": [
+        3378,
+        11,
+        -1154
+      ],
+      "turns": 2,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 3405.4,
+          "z": -1115.5,
+          "feet": 9.000996249999998,
+          "yaw": 3.121595319616661,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 6,
+        "upperBytes": 114912,
+        "manual14Instances": 60,
+        "pack5Bytes": 33696
+      }
+    },
+    {
+      "file": "house-temperate-small-009.png",
+      "sha256": "5d04b381875ce12ead0817d575fc3907afe4a888f452d6e5f712b70a697bfa5f",
+      "bytes": 251648,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:temperate:small:009",
+      "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+      "origin": [
+        3427,
+        7,
+        -1057
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 3439.6,
+          "z": -1061.5,
+          "feet": 7.00099625,
+          "yaw": -0.016665123713925596,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 44,
+        "pack5Bytes": 132192
+      }
+    },
+    {
+      "file": "temple-temperate-small-03.png",
+      "sha256": "58bd24e51770dea9a52872d27f64f160af594dad2714480ede9741f1c0f595bd",
+      "bytes": 238836,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r2:temple:temperate:small:03",
+      "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+      "origin": [
+        3418,
+        8,
+        -1116
+      ],
+      "turns": 2,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 3441.4,
+          "z": -1085.5,
+          "feet": 8.000996249999998,
+          "yaw": 3.121595319616661,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 47,
+        "pack5Bytes": 0
+      }
+    },
+    {
+      "file": "house-temperate-small-017.png",
+      "sha256": "08c6cd03504b13b2a233db7f8126ae346896efdceba7f7655ea3dc145faf168d",
+      "bytes": 267460,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:temperate:small:017",
+      "sourceVersion": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+      "origin": [
+        3403,
+        11,
+        -1187
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 3418.6,
+          "z": -1191.5,
+          "feet": 10.000996249999998,
+          "yaw": -0.016665123713925596,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 4,
+        "upperBytes": 37152,
+        "manual14Instances": 20,
+        "pack5Bytes": 88128
+      }
+    }
+  ],
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:house:temperate:small:016",
+        "sourceVersion": "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7",
+        "origin": [
+          3385,
+          7,
+          -1061
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:temperate:medium:012",
+        "sourceVersion": "bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e",
+        "origin": [
+          3514,
+          9,
+          -1157
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r2:theater:temperate:small:02",
+        "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+        "origin": [
+          3378,
+          11,
+          -1154
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:house:temperate:small:009",
+        "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+        "origin": [
+          3427,
+          7,
+          -1057
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r2:temple:temperate:small:03",
+        "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+        "origin": [
+          3418,
+          8,
+          -1116
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:house:temperate:small:017",
+        "sourceVersion": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+        "origin": [
+          3403,
+          11,
+          -1187
+        ],
+        "turns": 0
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}
