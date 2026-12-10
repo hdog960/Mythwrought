@@ -3,19 +3,26 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { hearthPlotReservation, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { probeNaturalHearthEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
+import { probeNaturalHearthEntrance, replaySurveyedSettlement, storageForVillageImage } from './village-plot-replay.mjs';
 
-const [builder, censusFile, stageFlag, ...extra] = process.argv.slice(2);
+const [builder, censusFile, ...flags] = process.argv.slice(2);
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
-assert.ok(builder && censusFile && !extra.length && (stageFlag === undefined || stagePath),
-  'Pass the pinned Builder checkout and a native clearing census, optionally with --stage=PATH.');
+const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
+const priorPath = priorFlag?.slice('--after-paving='.length);
+assert.ok(builder && censusFile && flags.length === [stageFlag, priorFlag].filter(Boolean).length &&
+  (!stageFlag || stagePath) && (!priorFlag || priorPath),
+  'Pass the pinned Builder and a native clearing census. Add --stage=PATH to export and --after-paving=PATH to start from a paved settlement in the same world.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ inherited, builderHead }, { createHearthFixtureContract }, { createPlacementContract, planBuildingPlacement },
@@ -27,7 +34,21 @@ const [{ inherited, builderHead }, { createHearthFixtureContract }, { createPlac
 const census = JSON.parse(censusBytes);
 const { generator } = census;
 const [seed, regionX, regionZ] = census.site.id.split(':').slice(-3).map(Number);
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+let world, priorSave, predecessor;
+if (priorPath) {
+  const { paved } = JSON.parse(await readFile(priorPath, 'utf8'));
+  const scope = villagePlacementStageScope(paved);
+  assert.ok(scope && scope.seed === seed && scope.generator === generator && scope.site !== census.site.id);
+  const { stage } = openVillagePlacementStage(paved, scope);
+  assert.ok(stage?.road?.length > 0);
+  priorSave = stage.staged;
+  const storage = storageForVillageImage(seed, priorSave);
+  const opened = openM2World(storage, planM2WorldChoice(String(seed)));
+  assert.equal(opened.source, 'primary');
+  world = opened.world;
+  mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(priorSave, 'pack3') });
+  predecessor = { scope, pavedStageSha256: hash(paved), nativeSaveSha256: hash(JSON.stringify(priorSave)) };
+} else world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const site = discoverSettlementSite(world, regionX, regionZ);
 assert.deepEqual(site, census.site);
 assert.equal(site.classification, 'village');
@@ -124,7 +145,7 @@ assert.ok(survey.ok, JSON.stringify(survey));
 assert.equal(survey.plots.length, 6);
 assert.deepEqual(snapshot(), before);
 let placement, paved;
-const materialized = await replaySurveyedSettlement({ world, survey, catalog,
+const materialized = await replaySurveyedSettlement({ world, survey, catalog, priorSave,
   buildHearthsDoorSuccessor: blueprint => overlays.get(blueprint.id), hearthsDoorCrossing,
   nativeWriter: { withdrawEligibility() {
     unavailableId = survey.plots[0].entry.canonicalId;
@@ -146,7 +167,8 @@ materialized.entrances = materialized.buildings.map(({ id, exteriorWalk }, index
   ({ id, anchor: survey.plots[index].candidate.plan.entrances[0], from: exteriorWalk.from }));
 const scope = { site: site.id, seed, generator };
 if (stagePath) await writeFile(stagePath, JSON.stringify({ placement, paved, layout: mountain ? 'natural-mountain-village' : 'natural-woodland' }), { flag: 'wx' });
-console.log(JSON.stringify({ builderHead, scope, census: { sha256: hash(censusBytes), bounds: census.bounds, columns: census.columns },
+console.log(JSON.stringify({ builderHead, scope, ...(predecessor ? { predecessor } : {}),
+  census: { sha256: hash(censusBytes), bounds: census.bounds, columns: census.columns },
   productionAdmissionRefused: true, reservedAndStalePlacementRefused: true,
   surveyedWithoutWitnessCoordinates: true,
   plotted: survey.plots.map(({ candidate: { plan } }) =>

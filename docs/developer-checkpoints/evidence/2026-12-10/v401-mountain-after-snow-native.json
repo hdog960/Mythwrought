@@ -1,0 +1,375 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:180:2:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "predecessor": {
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "nativeSaveSha256": "4efd3fb80a781d36a6a2e5cabafe544e0fd136a89222cc0e6410303db6547766"
+  },
+  "census": {
+    "sha256": "9b92aeb8795d380be659218198083e86b83199307ecf837f7682fa829f265056",
+    "bounds": {
+      "x0": 1816,
+      "z0": 2608,
+      "size": 320
+    },
+    "columns": 102400
+  },
+  "productionAdmissionRefused": true,
+  "reservedAndStalePlacementRefused": true,
+  "surveyedWithoutWitnessCoordinates": true,
+  "plotted": [
+    {
+      "id": "r1:farm-barn:mountain:small:001",
+      "version": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+      "origin": [
+        1913,
+        10,
+        2792
+      ],
+      "turns": 0
+    },
+    {
+      "id": "r1:house:mountain:small:013",
+      "version": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        1884,
+        10,
+        2796
+      ],
+      "turns": 0
+    },
+    {
+      "id": "r1:house:mountain:small:015",
+      "version": "99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467",
+      "origin": [
+        2009,
+        9,
+        2786
+      ],
+      "turns": 0
+    },
+    {
+      "id": "r1:house:mountain:small:016",
+      "version": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+      "origin": [
+        1847,
+        9,
+        2812
+      ],
+      "turns": 1
+    },
+    {
+      "id": "r1:stable:mountain:small:004",
+      "version": "4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e",
+      "origin": [
+        1988,
+        9,
+        2796
+      ],
+      "turns": 0
+    },
+    {
+      "id": "r1:bathhouse:mountain:small:001",
+      "version": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+      "origin": [
+        1857,
+        12,
+        2771
+      ],
+      "turns": 0
+    }
+  ],
+  "linkLengths": [
+    32,
+    57,
+    61,
+    80,
+    36
+  ],
+  "originalSnapshotPreserved": true,
+  "materialized": {
+    "buildings": [
+      {
+        "id": "r1:farm-barn:mountain:small:001",
+        "walkableCellsChecked": 335,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            1922.5,
+            8,
+            2787.5
+          ],
+          "to": [
+            1922.5,
+            11.000923828125002,
+            2794.0145833333345
+          ]
+        }
+      },
+      {
+        "id": "r1:house:mountain:small:013",
+        "walkableCellsChecked": 402,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            1897.6,
+            8,
+            2791.5
+          ],
+          "to": [
+            1897.6,
+            11.000923828125002,
+            2798.0145833333345
+          ]
+        }
+      },
+      {
+        "id": "r1:house:mountain:small:015",
+        "walkableCellsChecked": 397,
+        "doorPairsChecked": 8,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            2022.6,
+            9,
+            2781.5
+          ],
+          "to": [
+            2022.6,
+            10.00063671875,
+            2788.0145833333345
+          ]
+        }
+      },
+      {
+        "id": "r1:house:mountain:small:016",
+        "walkableCellsChecked": 351,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            1875.5,
+            8,
+            2825.6
+          ],
+          "to": [
+            1868.9854166666662,
+            10.0007802734375,
+            2825.6
+          ]
+        }
+      },
+      {
+        "id": "r1:stable:mountain:small:004",
+        "walkableCellsChecked": 327,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            1997.5,
+            8,
+            2791.5
+          ],
+          "to": [
+            1997.5,
+            10.0007802734375,
+            2798.0145833333345
+          ]
+        }
+      },
+      {
+        "id": "r1:bathhouse:mountain:small:001",
+        "walkableCellsChecked": 306,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            1866.5,
+            10,
+            2766.5
+          ],
+          "to": [
+            1866.5,
+            13.000923828125002,
+            2773.0145833333345
+          ]
+        }
+      }
+    ],
+    "linkLengths": [
+      32,
+      57,
+      61,
+      80,
+      36
+    ],
+    "snapshot": {
+      "schema": 1,
+      "baseEdits": 31528,
+      "pack2Cells": 463,
+      "manual14Cells": 253,
+      "pack5Instances": 9,
+      "pack5ReplaySource": "journal",
+      "pack3Cells": 324,
+      "snapshotSha256": "8e60b634e7caa2d0528f84b7867a0d42f2c90c260dfc6f592581e36ef1a1ac1c"
+    },
+    "upperSections": 12,
+    "maximumUpperBytes": 98712,
+    "leasedWrite": {
+      "plots": 6,
+      "exactNativeOwnerBytes": true,
+      "exactSavedSlotDraft": true,
+      "unsavedSourceRefused": true,
+      "changedEligibilityBeforeLeaseRefused": true
+    },
+    "paved": {
+      "state": "staged",
+      "pavingCells": 256,
+      "linkLengths": [
+        32,
+        57,
+        61,
+        80,
+        36
+      ],
+      "stageBytes": 1163924,
+      "mergedPavingCells": 0,
+      "retainedApproaches": [],
+      "sample": {
+        "from": [
+          1921,
+          7,
+          2786
+        ],
+        "to": [
+          1920,
+          7,
+          2786
+        ]
+      },
+      "stageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+    "entrances": [
+      {
+        "id": "r1:farm-barn:mountain:small:001",
+        "anchor": {
+          "at": [
+            1922,
+            11,
+            2793
+          ],
+          "facing": "north",
+          "road": true
+        },
+        "from": [
+          1922.5,
+          8,
+          2787.5
+        ]
+      },
+      {
+        "id": "r1:house:mountain:small:013",
+        "anchor": {
+          "at": [
+            1897,
+            11,
+            2797
+          ],
+          "facing": "north",
+          "road": true
+        },
+        "from": [
+          1897.6,
+          8,
+          2791.5
+        ]
+      },
+      {
+        "id": "r1:house:mountain:small:015",
+        "anchor": {
+          "at": [
+            2022,
+            10,
+            2787
+          ],
+          "facing": "north",
+          "road": true
+        },
+        "from": [
+          2022.6,
+          9,
+          2781.5
+        ]
+      },
+      {
+        "id": "r1:house:mountain:small:016",
+        "anchor": {
+          "at": [
+            1869,
+            10,
+            2825
+          ],
+          "facing": "east",
+          "road": true
+        },
+        "from": [
+          1875.5,
+          8,
+          2825.6
+        ]
+      },
+      {
+        "id": "r1:stable:mountain:small:004",
+        "anchor": {
+          "at": [
+            1997,
+            10,
+            2797
+          ],
+          "facing": "north",
+          "road": true
+        },
+        "from": [
+          1997.5,
+          8,
+          2791.5
+        ]
+      },
+      {
+        "id": "r1:bathhouse:mountain:small:001",
+        "anchor": {
+          "at": [
+            1866,
+            13,
+            2772
+          ],
+          "facing": "north",
+          "road": true
+        },
+        "from": [
+          1866.5,
+          10,
+          2766.5
+        ]
+      }
+    ]
+  }
+}

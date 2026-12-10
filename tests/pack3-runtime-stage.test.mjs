@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BLOCK,VoxelWorld} from '../src/voxel.mjs';
+import {BLOCK,VoxelWorld,collides} from '../src/voxel.mjs';
+import {ENVIRONMENT_GROUND} from '../src/environment-ground.mjs';
+import {VEILREACH_GRASS_ID} from '../src/veilreach/flora.mjs';
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_FORMAT,PACK3_RUNTIME_LIVE} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_BUILDER_SYMBOLS} from '../src/builder-assets/pack3.mjs';
 const empty=(seed=179)=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
@@ -49,6 +51,25 @@ test('real shaped collision differs from the full-cube placeholder for an arched
   const pierBody=[.16,10.45,.35,.25,10.70,.65];
   assert.equal(rt.playerFits(voidBody).fits,true,'slit should be empty');
   assert.equal(rt.playerFits(pierBody).fits,false,'stone pier must be solid');
+});
+
+test('distant construction keeps generated slate solid and Veil grass passable',()=>{
+  const world={...empty(),get(x,y,z){
+    if(z!==0)return BLOCK.AIR;
+    if(x===0&&y===6)return ENVIRONMENT_GROUND.slate;
+    if(x===0&&y===7)return VEILREACH_GRASS_ID;
+    if(x===1&&y===7)return 99999;
+    return BLOCK.AIR;
+  }};
+  const runtime=createPack3RuntimeStage(world);
+  world.pack3Runtime=runtime;
+  runtime.placeMany([{at:[16,7,0],asset:'pack3:023'}]);
+  // Grounding intentionally tests fractions of a cell from the native surface.
+  assert.equal(collides(world,.5,7-1e-6,.5),true);
+  assert.equal(collides(world,.5,7,.5),false);
+  assert.deepEqual(runtime.target([.5,6.5,-2],[0,0,1])?.cell,[0,6,0]);
+  assert.deepEqual(runtime.target([.31,7.2,-2],[0,0,1])?.cell,[0,7,0]);
+  assert.throws(()=>runtime.readShape(1,7,0),/Unknown live block identity/);
 });
 
 test('construction plan is atomic and never overwrites existing player saves or world edit cells',()=>{
