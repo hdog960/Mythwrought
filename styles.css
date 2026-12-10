@@ -474,3 +474,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .adventure-fixture-dialog{max-width:min(32rem,calc(100vw - 1rem));padding:0;border:1px solid #c6a95c;border-radius:.4rem;background:#182b2e;color:#f4e6b9}
 .adventure-fixture-dialog::backdrop{background:rgba(10,18,21,.68)}
 .adventure-fixture-dialog>p,.adventure-fixture-dialog>button{margin:.75rem}
+
+.stock-commerce-dialog{width:min(28rem,calc(100dvw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;touch-action:pan-y}
+.stock-commerce-dialog .adventure-commerce{padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.stock-commerce-dialog h2,.stock-commerce-dialog h3,.stock-commerce-dialog p{margin:0}
+.stock-commerce-dialog .adventure-journal-rows,.stock-commerce-dialog p{grid-column:1/-1}
+.stock-commerce-dialog article{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-block-start:1px solid #a38e65}
+.stock-commerce-dialog button{min-height:44px;padding:4px 10px;border:1px solid #af976a;border-radius:8px;background:linear-gradient(#4a615a,#2d4541);font-weight:700}
+.stock-commerce-dialog button:disabled{opacity:.65}

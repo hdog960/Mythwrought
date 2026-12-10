@@ -1624,7 +1624,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCommerceControls.append(trade);
     canvas.parentElement.append(stockCommerceControls);
     stockCommerceDialog=document.createElement('dialog');
-    stockCommerceDialog.className='adventure-fixture-dialog';
+    stockCommerceDialog.className='adventure-fixture-dialog stock-commerce-dialog';
     stockCommerceDialog.setAttribute('aria-label','Trade at Saffroncup');
     stockCommerceDialog.addEventListener('close',closeStockCommerce);
     document.body.append(stockCommerceDialog);
