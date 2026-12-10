@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "29be1bd9baec78bb0cd55e2f088703be7168d901",
+  "head": "24c936648a1201a33cffbe69249593d5e35e4f6e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,38 +48,40 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 ordinary activation of the original Woodland village",
+  "phase": "CIV1 ordinary activation of the original seed-19 desert town and installed WebKit qualification",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v395 activates six original Woodland buildings and their five paths at v45 seed -743 [3,-1]. The native lease reproduces both archived stages and 461 original cobbles. Stock reviewers entered all six buildings, verified exact receipts and qualified six bound source versions. The village is available from first-launch fallback and the stock new-world menu with 136222 compressed bytes.",
-  "blocker": "Both Linux WPE and GTK WebKit build 2248 failed the standalone Cache Storage write and read probe on both loopback aliases. The installed WebKit upgrade and physical iPhone remain open.",
-  "remaining": "Continue the original seed-19 town and other biomes, original wall contact qualification, integrated workstreams, continuous Saffroncup shift and physical device gates. Creator controls release, deployment and the one-week Alpha playtest.",
-  "next": "Reproduce the twelve-building seed-19 desert town native stage from the archived Builder intake. Qualify its original repair overlays, natural links and bounded catalog before testing ordinary activation.",
+  "done": "v396 activates the original twelve-building town at v45 seed 19 [3,4]. It reproduces the archived stage and 1006 cobbles over eleven routes, packages 12 scoped Builder admissions and exports Ochreshade Stable’s eight original repaired doors. First-launch fallback protects seeds 180 and -743. WebKit 26.5 upgraded the exact installed production app and reopened the historical edited Veilreach save offline. The complete Saffroncup browser workday held the counter, saved and cold-restored her distant shift, and preserved both stock purchases after her return.",
+  "blocker": "The exact installed Linux WebKit workflow now passes on WebKit 26.5. A physical iPhone is still needed for device acceptance and accurate frame timing.",
+  "remaining": "Continue Snow and other original settlements, wall contact, remaining integrated roadmap phases and physical iPhone qualification. The one-week playtest, release and deployment require creator acceptance.",
+  "next": "Qualify the exact six-building Snow village on seed 180 at region [-3,0], including the original cottage and tavern fixture variants. Verify the source overlays with the stock writer and measure the first launch with a new Snow cohort.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node 24.22.3 passed 49 focused profile, Civilization, Pack 5, app update and offline tests. Candidate manifest verifies 847 sources including all nine Woodland package files.",
-    "Chromium 156 captured and entered each original Woodland building. Exact native planning and the regional stock writer recovered both typed receipts, retained the unrelated save, and reopened all 461 paving cells. The reviewed six-source catalog opened with zero geometry reads and refused changed approval or site pins.",
-    "Chromium selected new seed -743 as the first-launch fallback after seed 180 was already claimed, and created the same exact native village from the disconnected installed shell using the ordinary menu. An edited preexisting seed -743 save kept exact bytes and wrote no placement receipts.",
-    "A persistent WebKitGTK profile reproduced the standalone Cache Storage failure under Xvfb, independently of the earlier WPE test."
+    "Node 24.22.3 passed 49 targeted profile, Civilization, mixed Pack 5, app update and atomic offline tests. The v396 release manifest verified 862 assets.",
+    "The pinned Builder archived intake reproduced the 12 natural town plots, both stage digests, 11 links and 1006 cobbles. The scoped browser catalog read zero geometry during open and refused changed scope and approval pins. Stock terrain and regional rehearsals recovered typed receipts and rejected unknown foreign bytes.",
+    "Chromium 156 reached seed 19 through the first-launch fallback, reserved before selection and preserved both prior candidate saves. A preexisting edited seed-19 world retained its exact bytes and created no placement receipts.",
+    "Playwright 1.62.0 WebKit 26.5 build 2336 retained Cache Storage in the standalone probe on both loopback aliases, upgraded the exact historical 371-asset installed app, verified all 860 public v396 assets and preserved the exact historical edit on a disconnected cold startup.",
+    "Disconnected Chromium created and cold-reopened the same exact 12-building town through the ordinary Alpha menu. The economy-preset Saffroncup run followed her original shift without fixture repositioning, and both purchases matched the cold native ledger."
   ],
   "files": [
     "src/civilization/reviewed-settlement-startup.mjs",
-    "src/main.mjs",
-    "src/manual-biomes/mountain-v8-new-world-admission.mjs",
-    "assets/civilization/negative743-woodland/review.mjs",
-    "tests/civ-closed-game-browser.mjs",
+    "assets/civilization/seed19-town/review.mjs",
+    "tools/civilization/audit-settlement-survey.mjs",
+    "tools/civilization/audit-seed19-town-admission.mjs",
     "tools/civilization/audit-new-reviewed-city.mjs",
-    "tools/civilization/audit-city-catalog-path.mjs",
-    "tools/civilization/audit-snow-village-admission.mjs",
-    "tools/civilization/pack-reviewed-city.mjs"
+    "tools/civilization/pack-reviewed-city.mjs",
+    "tests/veilreach-home-screen-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "tools/civilization/audit-ordinary-city-recovery.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-new-woodland.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland/native.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland/chromium.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland-reviewed-catalog.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland-stock-reviewed-region.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-webkit-gtk-cache-diagnostic.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-new-seed19-town.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19/native.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19-town.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19-reviewed-catalog.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19-stock-reviewed-region.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-installed-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-installed-upgrade.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-publican-complete-workday.json"
   ]
 }
