@@ -222,10 +222,12 @@ async function prepareVillageVisits(page) {
   await page.locator('#save').click();
   assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
   return async () => {
+    const reopened = {};
     for (const { marker, result } of visits) {
       assert.deepEqual(await readStockInstitutionMarker(page, marker.id), marker);
-      report[result] = { marker, discoveredThroughOriginalEntrance: true, selectedOnStockMap: true, savedMarkerExact: true };
+      reopened[result] = { marker, discoveredThroughOriginalEntrance: true, selectedOnStockMap: true, savedMarkerExact: true };
     }
+    return reopened;
   };
 }
 
@@ -588,7 +590,7 @@ try {
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
-    await readVillageReopen?.();
+    if (readVillageReopen) Object.assign(report, await readVillageReopen());
     if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
