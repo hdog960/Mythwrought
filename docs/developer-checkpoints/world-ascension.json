@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b0ad31e89844bc8e2a2e6873e5a475e74af33642",
+  "head": "951a0c52aa5ccd97ae68719154ff8c32c483c6ef",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha single recorder duration accuracy at original quality",
+  "phase": "CIV original Saffroncup publican in ordinary seed-42 play",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v406 uses the decoded clip duration in the preview when it is available. The fallback clock counts capture through the stop request and excludes encoder finalization. The single provisional 30s REC option retains the original canvas dimensions, 24 FPS capture request, browser-selected encoding and 24 MiB hard cap.",
-  "blocker": "Physical iPhone qualification requires the device. The software-rendered Chromium results establish playable files and accurate displayed length, while the target-device performance and native Share remain open.",
-  "remaining": "Continue stock Civilization content and the inherited Alpha roadmaps. Physical iPhone Home Screen operation, longest reliable duration, original frame rate under sustained motion and native Share still need the final target-device qualification.",
-  "next": "Connect the original Saffroncup publican and tavern map marker to the exact reviewed seed-42 city using its existing indoor workday and both canonical receipts. Keep the independent signed desert workday and existing economic authority intact.",
+  "done": "v407 opens the original Saffroncup Shade Tavern workday and marker in the reviewed seed-42 city. The active stock creature writer verifies the exact placement and paving receipts and retains the original eleven-point route translated to the actual native tavern. Stock play keeps the original actor, role name and entrance. Chromium and disconnected WebKit retain the serving pose, marker and exact city through cold reopen.",
+  "blocker": "Physical iPhone recorder qualification requires the device. The 300000-row save bound remains in force for the separate 43-building dual-city proof.",
+  "remaining": "Continue the inherited Alpha integration and original regional materialization. The physical target iPhone gate still covers the single recorder's longest reliable duration at original quality, performance, early stop and native Share. The creator playtest, production release and deployment remain gated.",
+  "next": "Carry the archived Larkhollow Lantern House and its original entrance into the natural Woodland replay after the paved Snow and Mountain regions on seed 180. Verify the linked houses and services before admitting another region.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "All 35 focused native recorder, compact menu, app update and atomic cache tests passed. The generated 884-asset source manifest verified.",
-    "Chromium 156 produced downloadable H.264 files of 3.027367s and 29.3216s at 596 by 368 with moving decoded frames, exact native save preservation and matching preview labels. The automatic file was 1170680 bytes."
+    "All 53 focused native recorder, save, workday, menu and update tests passed. The stage cache manifest verifies 884 assets.",
+    "The original native Saffroncup workday passed both directions at its exact reviewed pose, with 11 waypoints and the original stone entrance. Foreign receipt and source substitutions were rejected.",
+    "Chromium and WebKit 26.5 discovered and selected the tavern marker using the actual entrance, drew the original grounded publican in the taproom and restored the exact pose and registration after stock Save. The historical edited seed stayed byte-exact with no new placement or citizen.",
+    "Installed Chromium recorded and saved real 2.82s and 28.64s H.264 files after a cold start with networking disabled. Both played at the configured canvas dimensions under the original byte cap."
   ],
   "files": [
-    "src/gameplay-recorder.mjs",
+    "src/civilization/saffroncup-publican.mjs",
+    "src/main.mjs",
+    "tools/civilization/audit-new-reviewed-city.mjs",
     "tests/gameplay-recorder-browser.mjs",
-    "nonblock-stage-assets.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-10/v406-recorder-duration.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v402-alpha-recorder.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v405-dense-mountain-recorder.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v405-stock-temperate-institutions.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v407-stock-saffroncup.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v407-stock-saffroncup-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v390-seed42-stock-reviewed-region.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v407-offline-recorder.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v406-recorder-duration.json"
   ]
 }
