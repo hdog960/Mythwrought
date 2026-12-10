@@ -79,11 +79,15 @@ export async function recoverNewReviewedSettlement(host) {
   } });
 }
 
-export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, verifyCurrent }) {
-  const catalog = reviewedSettlementsFor(seed, generator)?.[0];
-  const resolved = await openReview(catalog, seed, generator);
-  if (!resolved) return null;
-  return readScopedReceipts(indexedDB, resolved.review, verifyCurrent);
+export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent }) {
+  const catalogs = reviewedSettlementsFor(seed, generator);
+  if (!catalogs || !verifyCurrent()) return null;
+  for (const catalog of site ? catalogs : catalogs.slice(0, 1)) {
+    const resolved = await openReview(catalog, seed, generator);
+    if (resolved && (!site || resolved.review.scope.site === site))
+      return readScopedReceipts(indexedDB, resolved.review, verifyCurrent);
+  }
+  return null;
 }
 
 async function readScopedReceipts(indexedDB, review, verifyCurrent) {

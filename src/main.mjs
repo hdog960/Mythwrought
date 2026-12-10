@@ -1752,8 +1752,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       observedInstitutions.clear();
       if(active.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
         const current=()=>world===active&&villagePlayLease===lease&&lease.isCurrent();
-        void import('./civilization/desert-city-resident.mjs').then(({openCombinedDesertCityVisits})=>
-          openCombinedDesertCityVisits({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
+        const openVisits=active.seed===180?
+          import('./civilization/mountain-village-visits.mjs').then(module=>module.openCombinedMountainVillageVisits):
+          import('./civilization/desert-city-resident.mjs').then(module=>module.openCombinedDesertCityVisits);
+        void openVisits.then(open=>open({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
           .then(stock=>{
             if(!stock||!current())return;
             readStockInstitution=stock.observe;

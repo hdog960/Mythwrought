@@ -28,6 +28,7 @@ const useWebKit = process.argv.includes('--webkit');
 const frostmug = process.argv.includes('--frostmug');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
+const mountainVisit = process.argv.includes('--mountain-visit');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
@@ -37,12 +38,13 @@ assert.ok(!redwash || town && (initialFallback || offline || historical),
   'Use --town --redwash with --initial-fallback, --offline or --historical');
 assert.ok(!sunshale || town && (initialFallback || offline || historical),
   'Use --town --sunshale with --initial-fallback, --offline or --historical');
-assert.ok([frostmug, redwash, sunshale].filter(Boolean).length <= 1);
+assert.ok(!mountainVisit || snow && (firstLaunch || offline), 'Use --snow --mountain-visit with --first-launch or --offline');
+assert.ok([frostmug, redwash, sunshale, mountainVisit].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
   sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } : null;
@@ -130,6 +132,61 @@ async function readCity(page) {
   }, expected);
 }
 
+async function readStockInstitutionMarker(page, id, wait = false) {
+  await page.evaluate(async seed => {
+    if (window.readStockInstitutionMarker) return;
+    const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const saved = mountainV8Storage(localStorage);
+    window.readStockInstitutionMarker = id => {
+      for (const prefix of [NAVIGATION_LANDMARK_STORAGE_PREFIX, 'mythwrought-navigation00-observations-v1-']) {
+        const bytes = saved.getItem(prefix + seed);
+        const marker = bytes && JSON.parse(bytes).marks.find(mark => mark.id === id);
+        if (marker) return marker;
+      }
+      return null;
+    };
+  }, scope.seed);
+  if (!wait) return page.evaluate(id => window.readStockInstitutionMarker(id), id);
+  const handle = await page.waitForFunction(id => window.readStockInstitutionMarker(id), id,
+    { timeout: 60000, polling: 200 });
+  return handle.jsonValue();
+}
+
+async function prepareMountainVisit(page) {
+  const marker = { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths',
+    kind: 'institution', x: 1866.5, y: 13, z: 2773.5 };
+  assert.equal(await readStockInstitutionMarker(page, marker.id), null);
+  await page.evaluate(({ x, y, z }) => {
+    const game = window.__mythwroughtTest;
+    game.teleportCave(1866, 10, 2766);
+    game.aimAtStagedPoint(x, y + 1.55, z);
+  }, marker);
+  assert.equal(await readStockInstitutionMarker(page, marker.id), null);
+  let discovered;
+  await page.keyboard.down('w');
+  try { discovered = await readStockInstitutionMarker(page, marker.id, true); }
+  catch (error) {
+    const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    throw Error('The original bathhouse approach did not discover the marker: ' + JSON.stringify(pose), { cause: error });
+  } finally { await page.keyboard.up('w'); }
+  assert.deepEqual(discovered, marker);
+  await page.locator('#miniMapButton').click();
+  const list = page.locator('#navLandmarkList');
+  await list.locator('option[value="' + marker.id + '"]').waitFor({ state: 'attached' });
+  await list.selectOption(marker.id);
+  await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), marker.label);
+  await page.locator('#closeExploration').click();
+  await page.locator('#menu').click();
+  await page.locator('#advancedMenu summary').click();
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+  return async () => {
+    assert.deepEqual(await readStockInstitutionMarker(page, marker.id), marker);
+    return { marker, discoveredThroughOriginalEntrance: true, selectedOnStockMap: true, savedMarkerExact: true };
+  };
+}
+
 async function prepareCitizenReopen(page) {
   const workday = await page.evaluate(async ({ reference, frostmug, sunshale, scope }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
@@ -159,23 +216,7 @@ async function prepareCitizenReopen(page) {
     } else game.teleportCave(...workday.point);
     return workday;
   }, { reference: expected.refs[0], frostmug, sunshale, scope });
-  const readMarker = async () => {
-    await page.evaluate(async ({ seed, id }) => {
-      const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
-      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-      const saved = mountainV8Storage(localStorage);
-      window.readStockCitizenLandmark = () => {
-        for (const prefix of [NAVIGATION_LANDMARK_STORAGE_PREFIX, 'mythwrought-navigation00-observations-v1-']) {
-          const bytes = saved.getItem(prefix + seed);
-          const marker = bytes && JSON.parse(bytes).marks.find(mark => mark.id === id);
-          if (marker) return marker;
-        }
-        return null;
-      };
-    }, { seed: scope.seed, id: workday.landmark.id });
-    const handle = await page.waitForFunction(() => window.readStockCitizenLandmark(), null, { timeout: 60000, polling: 200 });
-    return handle.jsonValue();
-  };
+  const readMarker = () => readStockInstitutionMarker(page, workday.landmark.id, true);
   const readPublicCounter = async () => {
     const handle = await page.waitForFunction(() => window.__mythwroughtTest.stockRedwashCounter(), null,
       { timeout: 60000, polling: 200 });
@@ -461,6 +502,7 @@ try {
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
+    const readMountainReopen = mountainVisit ? await prepareMountainVisit(page) : null;
     const completedRequests = geometryRequests;
     if (retrySetup) await page.evaluate(({ key, value }) => {
       // Rehearse closing the document after all receipts committed, before reservation retirement.
@@ -470,6 +512,7 @@ try {
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
+    if (readMountainReopen) report.bathhouse = await readMountainReopen();
     if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
