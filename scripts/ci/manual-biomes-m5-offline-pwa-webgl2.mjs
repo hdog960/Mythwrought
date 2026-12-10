@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {GAME_RELEASE} from '../../src/app-update.mjs';
 
 const layouts={'667x375':[667,375],'844x390':[844,390],
   '932x430':[932,430]};
@@ -16,8 +17,7 @@ if(!Object.hasOwn(layouts,selected))throw Error('Invalid M5 viewport');
 const [width,height]=layouts[selected],seed=179;
 const root=process.cwd(),out=path.join(root,'artifacts/m5-offline-'+selected);
 await mkdir(out,{recursive:true});
-const release='20261130-veilreach-near-field-v4';
-const expectedBank='mythwrought-m5-shell-'+release;
+const expectedBank='mythwrought-m5-shell-'+GAME_RELEASE;
 const stagedManifest=JSON.parse(await readFile(path.join(root,'nonblock-stage-assets.json'),'utf8'));
 const publicEntries=Object.entries(stagedManifest.assets).filter(([p])=>!['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(p));
 const expectedPublicPaths=publicEntries.map(([p])=>p==='./'?'/':p.slice(1)).sort();
@@ -62,7 +62,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({headless:true,args:[
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
  '--enable-webgl','--use-gl=angle','--use-angle=swiftshader',
  '--disable-gpu-sandbox','--no-sandbox'
 ]});
