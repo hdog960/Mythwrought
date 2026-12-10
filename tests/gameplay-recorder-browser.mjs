@@ -150,6 +150,7 @@ try{
   await page.keyboard.up('ArrowRight');
   const full=await getClip(); // natural thirty-second stop; do not simulate timer
   assert.ok(full.bytes>2048,'30-second recording has no encoded video bytes');
+  assert.ok(full.bytes<=24*1024*1024,'30-second clip exceeded original 24 MiB budget');
   assert.ok(full.width>200&&full.height>100);
   checkVideoSize(full,fullCanvas);
   assert.equal(full.width,short.width,'Unexpected video resolution difference');
