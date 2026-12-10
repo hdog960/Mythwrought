@@ -1,0 +1,27 @@
+{
+  "suite": "Playwright 1.58.2, Linux WPE WebKit build 2248",
+  "installedUpgradePassed": false,
+  "historicalPackage": {
+    "release": "20261129-veilreach-corrective-v2",
+    "loadedHistoricalGenerator": "mythwrought-upper-veilreach-v2",
+    "expectedAssetCount": 371,
+    "requestedAssetCount": 371,
+    "cacheEntryCountAfterWrites": 0,
+    "indexFoundInCache": false,
+    "controllerActivated": false,
+    "candidateWasReached": false,
+    "diagnosticOnlyChange": "A same-origin POST forwarded the historical worker's original catch message. The original install failed separately with the same absent cache and controller."
+  },
+  "standaloneReproduction": {
+    "secureContext": true,
+    "origins": ["127.0.0.1", "localhost"],
+    "workerActivated": true,
+    "ordinaryPageWrites": 1,
+    "ordinaryPageCacheEntries": 0,
+    "fetchedResponseCacheEntries": 0,
+    "fetchedResponseMatched": false,
+    "constructedResponseCacheEntries": 0,
+    "constructedResponseMatched": false,
+    "workerCacheEntriesAfterOneSecond": 0
+  }
+}

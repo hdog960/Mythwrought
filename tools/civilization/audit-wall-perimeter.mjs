@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
@@ -12,18 +12,32 @@ import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
   settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, ...extra] = process.argv.slice(2);
-assert.ok(builder && extra.length === 0, 'Pass the pinned Builder checkout');
+const [builder, profile, ...extra] = process.argv.slice(2);
+const connectedGalleries = profile === '--connected-galleries';
+assert.ok(builder && extra.length === 0 && (profile === undefined || connectedGalleries),
+  'Pass the pinned Builder checkout and optionally --connected-galleries');
+const generator = connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const { createWallPlacementContract, planWallPlacement } = await import(pathToFileURL(
   resolve(builder, 'src/building-pool/unified/wall-placement.mjs')));
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const { rows } = await readJson(resolve(builder,
   'docs/building-pool/unified/qualification/session58-medium-walls-placement.json'));
-const { firstWitnesses } = await readJson(new URL(
-  '../../docs/developer-checkpoints/evidence/2026-12-04/civ-site-distribution.json', import.meta.url));
+const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
+const distribution = await readJson(new URL(connectedGalleries ?
+  '2026-12-04/civ-v45-site-distribution.json' : '2026-12-04/civ-site-distribution.json', evidence));
+const { firstWitnesses } = distribution;
+if (connectedGalleries) assert.equal(distribution.generator, generator);
+const additionalDesertSites = connectedGalleries ? await Promise.all([
+  readJson(new URL('2026-12-04/v318-duneclasp-city-native.json', evidence)),
+  readJson(new URL('2026-12-10/v390-seed42-reviewed-catalog.json', evidence)),
+]) : [];
+for (const { scope } of additionalDesertSites) assert.equal(scope.generator, generator);
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 const offsets = Array.from({ length: 13 }, (_, i) => (i - 6) * 8);
+const coreOffsets = connectedGalleries ? Array.from({ length: 33 }, (_, i) => i - 16) : [];
+const centers = offsets.flatMap(dz => offsets.map(dx => [dx, dz]));
+for (const dz of coreOffsets) for (const dx of coreOffsets) if (dx % 8 || dz % 8) centers.push([dx, dz]);
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 // Spread early reads around the perimeter, then check every remaining original
@@ -93,7 +107,7 @@ function survey(world, site, contract, kind) {
   search: for (const turns of contract.placement.orientations) {
     const placed = contacts.map(([x, z]) => orient(x, z, width, depth, turns));
     const [extentX, extentZ] = turns % 2 ? [depth, width] : [width, depth];
-    for (const dz of offsets) for (const dx of offsets) {
+    for (const [dx, dz] of centers) {
       const ox = cx + dx - Math.floor(extentX / 2), oz = cz + dz - Math.floor(extentZ / 2);
       attempted++;
       let top, reason;
@@ -130,7 +144,9 @@ for (const { canonicalId, sourceVersion, criteria } of rows) {
   const contract = createWallPlacementContract(blueprint, criteria);
   const [kind] = contract.placement.surfaceKinds;
   const cases = [];
-  for (const { id } of firstWitnesses[entry.biome + '/city']) {
+  const sites = firstWitnesses[entry.biome + '/city'].map(({ id }) => id);
+  if (entry.biome === 'desert') sites.push(...additionalDesertSites.map(record => record.scope.site));
+  for (const id of new Set(sites)) {
     const [, , seed, rx, rz] = id.split(':').map(Number);
     const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
     const prior = world.save();
@@ -147,4 +163,5 @@ for (const { canonicalId, sourceVersion, criteria } of rows) {
   results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
     contacts: contract.placement.foundations.length, criteria, cases });
 }
-console.log(JSON.stringify({ builderHead, generator, offsets, results }, null, 2));
+console.log(JSON.stringify({ builderHead, generator, offsets,
+  ...(connectedGalleries ? { coreOffsets, centersPerOrientation: centers.length } : {}), results }, null, 2));
