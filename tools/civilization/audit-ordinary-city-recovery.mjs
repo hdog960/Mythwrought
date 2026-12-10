@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
+import { desertCityWorkdayMovement } from '../../src/civilization/desert-city-resident.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { saffroncupCommute } from '../../src/civilization/saffroncup-city-commute.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
@@ -914,8 +916,12 @@ try {
         const chunkDistance = (a, b) => Math.max(Math.abs(Math.floor(a[0] / 16) - Math.floor(b[0] / 16)),
           Math.abs(Math.floor(a[2] / 16) - Math.floor(b[2] / 16)));
         await buyOnce(continued);
-        // v388: the publican keeps serving while a customer stands at the counter, past her five-second rest.
-        await continued.waitForTimeout(8000);
+        // A slow renderer can advance only a fraction of the wall time in simulation.
+        const { workplaceSeconds } = desertCityWorkdayMovement({ commute: saffroncupCommute });
+        const started = await continued.evaluate(() => window.__mythwroughtTest.mobStatus().elapsed);
+        await continued.waitForFunction(({ started, workplaceSeconds }) =>
+          window.__mythwroughtTest.mobStatus().elapsed - started > workplaceSeconds,
+        { started, workplaceSeconds }, { timeout: 360000 });
         const heldWhileServing = await continued.evaluate(() => {
           const current = window.__mythwroughtTest.stockDesertCityPublican();
           return Boolean(current?.access) && current.citizen?.intent === 'serve-in-taproom';
@@ -975,7 +981,7 @@ try {
             approachedOffWorld: approaching.distant.position, returnSeconds, returnedToCounter: returned.access.point,
             sameSessionCounterBought: true };
         } else {
-          // The player stays at the public stance while the publican's shift takes her out of loaded terrain.
+          // The player stays beside the counter while the publican's shift takes her out of loaded terrain.
           const departed = Date.now();
           const away = await continued.waitForFunction(stance => {
             const status = window.__mythwroughtTest.stockDesertCityPublican()?.citizen;
