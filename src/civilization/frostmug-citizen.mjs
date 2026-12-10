@@ -1,6 +1,9 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -78,4 +81,32 @@ export function openFrostmugInnkeeper(ports) {
     assignment: { id: citizenId, occupation: 'innkeeper', home: course[0], counter: course.at(-1), placement: placement.digest },
     intents: { travel: ['walk-to-counter', 'walk-to-back-table'], rest: ['serve-at-counter', 'rest-at-back-table'] },
   });
+}
+
+export async function openCombinedFrostmugInnkeeper({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+  const world = getWorld();
+  if (world?.seed !== 180 || world.base?.generationProfile?.generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent())
+    return null;
+  const { review } = await import('../../assets/civilization/seed180-snow/review.mjs');
+  const { scope, placementSha256, pavedStageSha256 } = review;
+  const current = () => getWorld() === world && isCurrent();
+  const references = [villagePlacementReceiptReference(scope, placementSha256),
+    villagePlacementReceiptReference(scope, pavedStageSha256, 'road')];
+  const results = await Promise.all(references.map(reference =>
+    readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current })));
+  if (!current() || !results.every((result, index) => result?.ok && result.replayed && result.receipt.revision === index + 1)) return null;
+  const { receipt: placementReceipt } = results[0];
+  const workday = readFrostmugWorkday(placementReceipt);
+  if (!workday) return null;
+
+  const citizen = await openFrostmugInnkeeper({ indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
+    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent: current });
+  if (!citizen || !current()) return null;
+  const { id, label, point, floor } = workday.landmark;
+  function observe() {
+    const pose = readPlayer();
+    if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
+    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source: { id, label } })?.read() ?? null;
+  }
+  return { citizen, observe };
 }
