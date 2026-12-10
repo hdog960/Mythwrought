@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "sequence": 676,
-  "active": null,
-  "nextOperator": "business",
+  "sequence": 677,
+  "active": {
+    "operator": "business",
+    "session": "business-20261210-claude-audit-01"
+  },
+  "nextOperator": null,
   "lastAction": {
-    "type": "release",
-    "previousSession": "claude-20261206-personal-recovery-01",
-    "previousHead": "d8d1aba822999b050517fe4bfeb03cfc0032d3c2"
+    "type": "claim",
+    "previousHead": "f749f229b7a43cc3d14916505027aca18828d18a"
   }
 }
