@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-brookmere-map-rc1';
-const ASSET_RELEASE='20261210-civ-brookmere-map-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-duneflute-rc1';
+const ASSET_RELEASE='20261210-civ-duneflute-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -344,6 +344,21 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed180-brookmere/e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d.json.gz",
   "./assets/civilization/seed180-brookmere/f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7.json.gz",
   "./assets/civilization/seed180-brookmere/review.mjs",
+  "./assets/civilization/seed180-duneflute/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",
+  "./assets/civilization/seed180-duneflute/36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc.json.gz",
+  "./assets/civilization/seed180-duneflute/586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d.json.gz",
+  "./assets/civilization/seed180-duneflute/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+  "./assets/civilization/seed180-duneflute/approvals.json.gz",
+  "./assets/civilization/seed180-duneflute/b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2.json.gz",
+  "./assets/civilization/seed180-duneflute/b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84.json.gz",
+  "./assets/civilization/seed180-duneflute/bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04.json.gz",
+  "./assets/civilization/seed180-duneflute/catalog.json.gz",
+  "./assets/civilization/seed180-duneflute/d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b.json.gz",
+  "./assets/civilization/seed180-duneflute/d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0.json.gz",
+  "./assets/civilization/seed180-duneflute/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz",
+  "./assets/civilization/seed180-duneflute/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
+  "./assets/civilization/seed180-duneflute/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
+  "./assets/civilization/seed180-duneflute/review.mjs",
   "./assets/civilization/seed180-mountain/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
   "./assets/civilization/seed180-mountain/4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e.json.gz",
   "./assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",

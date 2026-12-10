@@ -89,7 +89,10 @@ const larkhollow = larkhollowReview && await readRegion(larkhollowReview,
 const brookmereReview = snow && (await import('../../assets/civilization/seed180-brookmere/review.mjs')).review;
 const brookmere = brookmereReview && await readRegion(brookmereReview,
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz'));
-const regions = snow ? [first, mountain, larkhollow, brookmere] : [first];
+const dunefluteReview = snow && (await import('../../assets/civilization/seed180-duneflute/review.mjs')).review;
+const duneflute = dunefluteReview && await readRegion(dunefluteReview,
+  resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz'));
+const regions = snow ? [first, mountain, larkhollow, brookmere, duneflute] : [first];
 for (let index = 1; index < regions.length; index++)
   assert.deepEqual(regions[index].city.before, regions[index - 1].road.staged);
 const last = regions.at(-1);
@@ -98,7 +101,7 @@ const reservationKey = V8_STORAGE_PREFIX + reviewedSettlementReservationKey(scop
 const revisions = regions.flatMap(() => [1, 2]);
 const buildingCount = regions.reduce((sum, { city }) => sum + city.plots.length, 0);
 const receiptsBeforeLast = revisions.map((revision, index) => index < revisions.length - 2 ? revision : null);
-const catalogRequest = snow ? '**/seed180-brookmere/catalog.json.gz' : '**/catalog.json.gz';
+const catalogRequest = snow ? '**/seed180-duneflute/catalog.json.gz' : '**/catalog.json.gz';
 const keys = villagePlacementSaveKeys(scope.seed, last.review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
@@ -394,7 +397,9 @@ try {
       larkhollow: { scope: larkhollowReview.scope, placementSha256: larkhollowReview.placementSha256,
         pavedStageSha256: larkhollowReview.pavedStageSha256 },
       brookmere: { scope: brookmereReview.scope, placementSha256: brookmereReview.placementSha256,
-        pavedStageSha256: brookmereReview.pavedStageSha256 } } : {}), runs: {} };
+        pavedStageSha256: brookmereReview.pavedStageSha256 },
+      duneflute: { scope: dunefluteReview.scope, placementSha256: dunefluteReview.placementSha256,
+        pavedStageSha256: dunefluteReview.pavedStageSha256 } } : {}), runs: {} };
   if (earlierSnow) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -622,9 +627,9 @@ try {
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
       initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
     report.runs[name] = {
-      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { brookmereWriteRecoveredAfterEarlierVillages: true } : {}) } : {}),
+      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { dunefluteWriteRecoveredAfterEarlierSettlements: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
-      ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeBrookmereRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
+      ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeDunefluteRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
         completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
       coldReopenExact: true, ...(prior.length ? { priorSeedPreserved: true } : {}) };
     await context.close();
