@@ -1,4 +1,4 @@
-name: Gameplay Recorder 10-second genuine WebGL2 acceptance
+name: Gameplay Recorder genuine WebGL2 acceptance
 on:
   pull_request:
     paths:
@@ -39,7 +39,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           ffprobe -version
           ffmpeg -version
-      - name: Real WebGL2 three and ten-second video capture
+      - name: Real WebGL2 manual-stop and automatic-stop video capture
         run: |
           python3 -m http.server 4173 >/tmp/mythwrought-recorder.log 2>&1 &
           node tests/gameplay-recorder-browser.mjs

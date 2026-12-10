@@ -4,8 +4,8 @@ import {
   MAX_CAPTURE_MS,MAX_CAPTURE_BYTES,CAPTURE_FPS,MIME_PREFERENCES,
   recordingMime,recordingFilename
 } from '../src/gameplay-recorder.mjs';
-test('10-second maximum and bounded recording memory',()=>{
-  assert.equal(MAX_CAPTURE_MS,10000);
+test('30-second maximum and bounded recording memory',()=>{
+  assert.equal(MAX_CAPTURE_MS,30000);
   assert.equal(MAX_CAPTURE_BYTES,24*1024*1024);
   assert.equal(CAPTURE_FPS,24);
 });
