@@ -29,6 +29,7 @@ const frostmug = process.argv.includes('--frostmug');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const mountainVisit = process.argv.includes('--mountain-visit');
+const athenaeum = process.argv.includes('--athenaeum');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
@@ -39,15 +40,17 @@ assert.ok(!redwash || town && (initialFallback || offline || historical),
 assert.ok(!sunshale || town && (initialFallback || offline || historical),
   'Use --town --sunshale with --initial-fallback, --offline or --historical');
 assert.ok(!mountainVisit || snow && (firstLaunch || offline), 'Use --snow --mountain-visit with --first-launch or --offline');
-assert.ok([frostmug, redwash, sunshale, mountainVisit].filter(Boolean).length <= 1);
+assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
+assert.ok([frostmug, redwash, sunshale, mountainVisit, athenaeum].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--athenaeum'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
-  sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } : null;
+  sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } :
+  athenaeum ? { probe: 'stockAthenaeumLibrarian', serving: 'tend-reading-hall', result: 'librarian' } : null;
 const directory = snow ? 'seed180-snow' : town ? 'seed19-town' : woodland ? 'negative743-woodland' :
   temperate ? 'negative88-temperate' : 'seed42';
 const { review } = await import('../../assets/civilization/' + directory + '/review.mjs');
@@ -67,6 +70,9 @@ async function readRegion(review, archive) {
     refs: [villagePlacementReceiptReference(scope, placementSha256), villagePlacementReceiptReference(scope, pavedStageSha256, 'road')] };
 }
 const first = await readRegion(review, archive);
+const institutionApproaches = athenaeum ? new Map(JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city-native.json'), 'utf8')).native.buildings
+  .filter(({ id }) => id.startsWith('r4:')).map(({ id, exteriorWalk }) => [id, exteriorWalk.from])) : null;
 const mountainReview = snow && (await import('../../assets/civilization/seed180-mountain/review.mjs')).review;
 const mountain = mountainReview && await readRegion(mountainReview,
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz'));
@@ -93,7 +99,7 @@ let originDisconnected = false, sourceRoot = earlierSnow || root;
 const server = createServer(async (request, response) => {
   if (originDisconnected) return request.socket.destroy();
   const { pathname } = new URL(request.url, 'http://localhost');
-  if ((historical || initialFallback || snow) && pathname === '/rehearse')
+  if ((historical || initialFallback || snow || athenaeum) && pathname === '/rehearse')
     return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>World save rehearsal</title>');
   const file = resolve(sourceRoot, '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(sourceRoot + sep)) return response.writeHead(404).end();
@@ -153,30 +159,41 @@ async function readStockInstitutionMarker(page, id, wait = false) {
   return handle.jsonValue();
 }
 
-async function prepareMountainVisit(page) {
-  const marker = { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths',
-    kind: 'institution', x: 1866.5, y: 13, z: 2773.5 };
+async function discoverStockInstitution(page, marker, from) {
   assert.equal(await readStockInstitutionMarker(page, marker.id), null);
-  await page.evaluate(({ x, y, z }) => {
+  await page.evaluate(({ marker, from: [x, y, z] }) => {
     const game = window.__mythwroughtTest;
-    game.teleportCave(1866, 10, 2766);
-    game.aimAtStagedPoint(x, y + 1.55, z);
-  }, marker);
+    const originX = Math.floor(x), originZ = Math.floor(z);
+    game.teleportCave(originX, y, originZ, { offsetX: x - originX, offsetZ: z - originZ });
+    game.aimAtStagedPoint(x, marker.y + 1.55, marker.z);
+  }, { marker, from });
   assert.equal(await readStockInstitutionMarker(page, marker.id), null);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
   let discovered;
   await page.keyboard.down('w');
   try { discovered = await readStockInstitutionMarker(page, marker.id, true); }
   catch (error) {
     const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
-    throw Error('The original bathhouse approach did not discover the marker: ' + JSON.stringify(pose), { cause: error });
+    throw Error('The original approach did not discover ' + marker.id + ' at ' + JSON.stringify(pose), { cause: error });
   } finally { await page.keyboard.up('w'); }
   assert.deepEqual(discovered, marker);
+  return discovered;
+}
+
+async function showStockInstitution(page, marker) {
   await page.locator('#miniMapButton').click();
   const list = page.locator('#navLandmarkList');
   await list.locator('option[value="' + marker.id + '"]').waitFor({ state: 'attached' });
   await list.selectOption(marker.id);
   await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), marker.label);
   await page.locator('#closeExploration').click();
+}
+
+async function prepareMountainVisit(page) {
+  const marker = { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths',
+    kind: 'institution', x: 1866.5, y: 13, z: 2773.5 };
+  await discoverStockInstitution(page, marker, [1866.5, 10, 2766.5]);
+  await showStockInstitution(page, marker);
   await page.locator('#menu').click();
   await page.locator('#advancedMenu summary').click();
   await page.locator('#save').click();
@@ -188,7 +205,7 @@ async function prepareMountainVisit(page) {
 }
 
 async function prepareCitizenReopen(page) {
-  const workday = await page.evaluate(async ({ reference, frostmug, sunshale, scope }) => {
+  const workday = await page.evaluate(async ({ reference, frostmug, sunshale, athenaeum, scope, libraryOrigin }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
     const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
     let workday;
@@ -201,6 +218,14 @@ async function prepareCitizenReopen(page) {
       const original = readSunshaleWorkday(result?.receipt);
       const landmark = readSunshaleCourt(result?.receipt);
       if (original && landmark) workday = { ...original, landmark, point: landmark.point };
+    } else if (athenaeum) {
+      const [{ athenaeumLibrarianId, athenaeumLibrarianRoute }, { readTemperateCityInstitutions }] = await Promise.all([
+        import('/src/civilization/athenaeum-librarian.mjs'), import('/src/civilization/temperate-city-institutions.mjs'),
+      ]);
+      const institutions = readTemperateCityInstitutions(result?.receipt);
+      const landmark = institutions.find(({ id }) => id === 'twin-wing-athenaeum');
+      if (landmark) workday = { citizenId: athenaeumLibrarianId, landmark, institutions, point: landmark.point,
+        course: athenaeumLibrarianRoute.map(point => point.map((value, axis) => value + libraryOrigin[axis])) };
     } else {
       const { readRedwashWorkday } = await import('/src/civilization/redwash-citizen.mjs');
       const original = readRedwashWorkday(result?.receipt, { worldId: 'world:' + scope.seed, profileId: scope.generator });
@@ -213,9 +238,10 @@ async function prepareCitizenReopen(page) {
       game.teleportCave(...workday.course.at(-2).map(Math.floor));
       const [x, y, z] = workday.point;
       game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
-    } else game.teleportCave(...workday.point);
+    } else if (!athenaeum) game.teleportCave(...workday.point);
     return workday;
-  }, { reference: expected.refs[0], frostmug, sunshale, scope });
+  }, { reference: expected.refs[0], frostmug, sunshale, athenaeum, scope,
+    libraryOrigin: first.city.plots.find(({ canonicalId }) => canonicalId === 'r4:library:temperate:medium:01')?.origin });
   const readMarker = () => readStockInstitutionMarker(page, workday.landmark.id, true);
   const readPublicCounter = async () => {
     const handle = await page.waitForFunction(() => window.__mythwroughtTest.stockRedwashCounter(), null,
@@ -223,8 +249,17 @@ async function prepareCitizenReopen(page) {
     const { canonicalId, sourceVersion, point } = await handle.jsonValue();
     return { canonicalId, sourceVersion, point };
   };
-  let marker, publicCounter;
-  if (workday.landmark) {
+  let marker, publicCounter, institutions;
+  if (athenaeum) {
+    institutions = [];
+    for (const { id, label, point: [x, y, z], canonicalId } of workday.institutions) {
+      const discovered = await discoverStockInstitution(page, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 },
+        institutionApproaches.get(canonicalId));
+      await showStockInstitution(page, discovered);
+      institutions.push(discovered);
+    }
+    marker = institutions.find(({ id }) => id === workday.landmark.id);
+  } else if (workday.landmark) {
     const { id, label, point: [x, y, z] } = workday.landmark;
     if (sunshale) {
       await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround, null, { timeout });
@@ -241,7 +276,7 @@ async function prepareCitizenReopen(page) {
 
   const counter = workday.course.at(-1);
   const viewpoint = frostmug ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
-    sunshale ? workday.course.at(-2).map(Math.floor) : workday.point;
+    sunshale ? workday.course.at(-2).map(Math.floor) : athenaeum ? workday.course.at(-4).map(Math.floor) : workday.point;
   const observeStaff = async restored => {
     await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
       const game = window.__mythwroughtTest;
@@ -281,8 +316,10 @@ async function prepareCitizenReopen(page) {
     const restored = await observeStaff(true);
     assert.deepEqual(restored.staff.actor.position, savedStaff.actor.position);
     if (marker) assert.deepEqual(await readMarker(), marker);
+    if (institutions) for (const record of institutions)
+      assert.deepEqual(await readStockInstitutionMarker(page, record.id), record);
     if (publicCounter) assert.deepEqual(await readPublicCounter(), publicCounter);
-    return { ...(marker ? { marker } : { publicCounter }), activeStaff, restored,
+    return { ...(marker ? { marker } : { publicCounter }), ...(institutions ? { institutions } : {}), activeStaff, restored,
       sameColdRegistration: true, exactColdServingPosition: true };
   };
 }
@@ -355,7 +392,7 @@ try {
       playerEditPreserved: true, cityReceiptsCreated: 0, ...(stockCitizen ? { [stockCitizen.result + 'Absent']: true } : {}) };
     await context.close();
   }
-  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch ? [false] : [false, true]) {
+  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch || athenaeum ? [false] : [false, true]) {
     const options = { viewport: { width: 800, height: 460 }, serviceWorkers: offline ? 'allow' : 'block' };
     const context = useWebKit ? await webkit.launchPersistentContext(webkitProfile, {
       ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
@@ -420,7 +457,7 @@ try {
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
     } else {
       const [priorSeed] = priorSeeds;
-      if (snow) {
+      if (snow || athenaeum) {
         await page.goto(origin + '/rehearse');
         await page.evaluate(async ({ seed, generator }) => {
           const { createMountainV8IsolatedWorld } = await import('/src/manual-biomes/mountain-v8-new-world-admission.mjs');

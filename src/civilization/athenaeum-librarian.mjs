@@ -13,7 +13,7 @@ export function openAthenaeumLibrarian(ports, { origin, placement, reference }) 
   const shifts = [course.slice(1), course.slice(0, -1).reverse()];
   return openWorkplaceCitizen({ ...ports, placement, reference, shifts,
     displayName: 'Twin-Wing Librarian', appearance: 'aw:root-archivist', biome: 'meadow', workplace: 'twin-wing-athenaeum',
-    registryGeneration: 'civ-host-fixture-athenaeum-librarian',
+    registryGeneration: ports.registryGeneration ?? 'civ-host-fixture-athenaeum-librarian',
     assignment: { id: athenaeumLibrarianId, occupation: 'librarian', home: course[0], readingHall: course.at(-1),
       placement: placement.digest },
     intents: { travel: ['walk-to-reading-hall', 'walk-to-catalogue'], rest: ['tend-reading-hall', 'tend-catalogue'] },

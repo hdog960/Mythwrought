@@ -13,12 +13,15 @@ import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
-import { readVillageCohortPlacements, validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute,
   villagePlacementSiteWorldId, villagePlacementStageScope } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacementsFor, readRedwashPlacement } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 import { openPrivateWillowchoirAltar, openPrivateWillowchoirCourt, privateTemperateCityPlacementFor } from './willowchoir-altar.mjs';
+import { openPlacedTemperateLibrarian, readTemperateCityInstitutions } from './temperate-city-institutions.mjs';
+
+export { readTemperateCityInstitutions } from './temperate-city-institutions.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 const willowcue = Object.freeze({
@@ -27,32 +30,6 @@ const willowcue = Object.freeze({
   label: 'Willowcue Lantern Playhouse',
   point: Object.freeze([-1919, 13, -1145]),
 });
-
-const temperateCitySite = 'civ:surface-v1:-88:3:1';
-const temperateCityPlacement = {
-  scope: { site: temperateCitySite, seed: -88, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR },
-  digest: '9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359',
-};
-const temperateCityReference = villagePlacementReceiptReference(temperateCityPlacement.scope, temperateCityPlacement.digest);
-// These points are the original supported interior landing cells after the entrances.
-const temperateCityInstitutions = [
-  { canonicalId: 'r4:healers-house:temperate:medium:01', sourceVersion: '95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e',
-    origin: [2397, 7, 929], id: 'garden-court-infirmary', label: 'Garden-Court Infirmary', point: [2408, 9, 931] },
-  { canonicalId: 'r4:library:temperate:medium:01', sourceVersion: 'f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c',
-    origin: [2788, 10, 1506], id: 'twin-wing-athenaeum', label: 'Twin-Wing Athenaeum', point: [2801, 12, 1508] },
-  { canonicalId: 'r4:schoolhouse:temperate:medium:01', sourceVersion: '0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb',
-    origin: [2913, 8, 1301], id: 'cloverbridge-school', label: 'Cloverbridge Two-Wing Commons School', point: [2933, 10, 1303] },
-];
-
-export function readTemperateCityInstitutions(receipt) {
-  if (receipt?.request?.source !== 'civ:placement' || receipt.claim !== temperateCitySite ||
-      receipt.request.evidence !== temperateCityReference) return [];
-  const plots = readVillageCohortPlacements(temperateCityReference, receipt.outcome);
-  if (plots?.length !== 20 || !temperateCityInstitutions.every(({ canonicalId, sourceVersion, origin }) =>
-    plots.some(plot => plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === 0 &&
-      plot.origin.every((coordinate, axis) => coordinate === origin[axis])))) return [];
-  return temperateCityInstitutions.map(({ canonicalId, id, label, point }) => ({ canonicalId, id, label, point: [...point] }));
-}
 
 const seed180Landmarks = [
   { site: 'civ:surface-v1:180:3:3', id: 'duneflute-tavern', label: 'Duneflute Caravan Tavern', point: [2542, 13, 2705],
@@ -282,11 +259,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         const cityInstitutions = readTemperateCityInstitutions(primaryPlacement);
         observedInstitutions.push(...cityInstitutions);
         if (cityInstitutions.some(({ id }) => id === 'twin-wing-athenaeum')) {
-          const { origin } = temperateCityInstitutions.find(({ id }) => id === 'twin-wing-athenaeum');
-          const { openAthenaeumLibrarian } = await import('./athenaeum-librarian.mjs');
-          const librarian = await openAthenaeumLibrarian({ indexedDB: databaseFactory, storage: worldStorage, scope,
-            placementReceipt: primaryPlacement, isCurrent: saves.isCurrent },
-          { origin, placement: temperateCityPlacement, reference: temperateCityReference }).catch(() => null);
+          const librarian = await openPlacedTemperateLibrarian({ indexedDB: databaseFactory, storage: worldStorage, scope,
+            placementReceipt: primaryPlacement, isCurrent: saves.isCurrent }).catch(() => null);
           if (librarian) citizens.push(librarian);
         }
       }

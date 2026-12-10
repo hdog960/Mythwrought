@@ -796,12 +796,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
              ownerWorld.base?.generationProfile?.generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
+          const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
+          if(ownerWorld.seed===-88){
+            const {openCombinedTemperateCityCitizens}=await import('./civilization/temperate-city-institutions.mjs');
+            settlement=await openCombinedTemperateCityCitizens(ports).catch(()=>null);
+            if(settlement)return [...civCitizens,...settlement.citizens];
+          }
           if(ownerWorld.seed===180||ownerWorld.seed===19){
             const openSettlement=ownerWorld.seed===180?
               (await import('./civilization/frostmug-citizen.mjs')).openCombinedFrostmugInnkeeper:
               (await import('./civilization/town-citizens.mjs')).openCombinedSeed19TownCitizens;
-            settlement=await openSettlement({indexedDB:rawDatabase,storage,getWorld:()=>world,
-              readPlayer:shrinePlayer,isCurrent:current}).catch(()=>null);
+            settlement=await openSettlement(ports).catch(()=>null);
             return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
           }
           const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
@@ -6217,6 +6222,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockRedwashCounter(){return stockSettlement?.readCounter?.()??null;},
       stockSunshaleAttendant(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:sunshale:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockAthenaeumLibrarian(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:twin-wing-athenaeum:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       stockDesertCityPublican(){
