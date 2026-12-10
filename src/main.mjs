@@ -786,7 +786,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobSession=writer.session;
       stockDesertCity=population;
       if(population)restartMobRenderer();
-      if(population?.commerce?.craftRecipe)void mountStockCityInventory(population);
+      if(population?.commerce)void mountStockCityInventory(population);
       canvas.dataset.mobWriter='active';
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
@@ -1610,7 +1610,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(payout.ok)return 'Paid '+paidUnits(payout.receipt)+' '+host.currencyLabel+'.';
           return payout.state==='treasury-exhausted'?'The production treasury is empty.':'Payment pending.';
         }catch{return false;}
-      },null,{recipes:[host.craftRecipe],purse:{read:host.readWallet,label:host.currencyLabel}});
+      },null,{recipes:host.craftRecipe?[host.craftRecipe]:[],purse:{read:host.readWallet,label:host.currencyLabel}});
     }catch{if(stockDesertCity===city)message('City inventory unavailable.');}
   }
   if(!developmentHost){

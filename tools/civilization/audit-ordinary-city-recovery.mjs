@@ -1045,13 +1045,13 @@ try {
         await panel.getByText('Trade confirmed.').waitFor();
         await panel.getByRole('button', { name: 'Close', exact: true }).click();
         await panel.waitFor({ state: 'hidden' });
+        const openInventory = async page => {
+          await page.locator('#menu').click();
+          await page.locator('#advancedMenu summary').click();
+          return page.locator('#civInventory');
+        };
         let payout;
         if (stockHandcraft) {
-          const openInventory = async page => {
-            await page.locator('#menu').click();
-            await page.locator('#advancedMenu summary').click();
-            return page.locator('#civInventory');
-          };
           const inventory = await openInventory(continued);
           await inventory.getByText('2 × Dry Twig', { exact: true }).waitFor();
           // v386: the canonical purse after two 120-coin purchases.
@@ -1102,6 +1102,10 @@ try {
             payout = { interruptedPayoutPending: true, coldStartupPaidInterruptedCraft: resumed.production.funded[0],
               laterStartupFoundNothingToPay: true };
           }
+        } else {
+          const inventory = await openInventory(continued);
+          await inventory.getByText('Purse: 960 coins', { exact: true }).waitFor();
+          assert.equal(await inventory.getByRole('button', { name: /^Craft / }).count(), 0);
         }
         workday = { ...serving, secondWriterRefused, fixtureTerms: true,
           ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true, stockCraftPaid: !stockPayout,

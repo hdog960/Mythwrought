@@ -87,11 +87,11 @@ const fundingEvidence = craft => JSON.stringify({ claim: craft.claim, revision: 
 
 /**
  * Pure plan for one finite treasury payout of an exact committed handcraft receipt.
- * The craft must follow the recorded merchant offer in the same aggregate.
+ * The caller supplies the earliest eligible revision in the same aggregate.
  */
-export function planSharedCraftFunding({ scope, terms, account, pending, request, craft, offerRevision }) {
+export function planSharedCraftFunding({ scope, terms, account, pending, request, craft, afterRevision }) {
   const policy = terms?.productionFunding;
-  if (!policy || pending || !craft || !natural(offerRevision) || craft.revision <= offerRevision ||
+  if (!policy || pending || !craft || !natural(afterRevision) || craft.revision <= afterRevision ||
       craft.revision > request.expectedRevision ||
       craft.request.actorId !== actorId || craft.request.source !== policy.recipeId || !privateHandcraftRecipe(policy.recipeId) ||
       craft.claim !== 'craft:' + craft.request.attemptId || request.actorId !== actorId || request.source !== sharedFundingSource ||
@@ -393,7 +393,7 @@ export async function fundSharedMerchantProduction({ indexedDB, scope, seed, isC
           JSON.stringify(JSON.parse(snapshot).receipts[craft.revision - 1]) !== JSON.stringify(craft)) return null;
       const adventure = state.adventure ?? { pendingTrade: null };
       const plan = planSharedCraftFunding({ scope, terms, account: state.merchantAccount ?? initialMerchantAccount(terms),
-        pending: adventure.pendingTrade, request: candidate, craft, offerRevision });
+        pending: adventure.pendingTrade, request: candidate, craft, afterRevision: offerRevision });
       return plan && { claim: plan.claim, outcome: plan.outcome,
         state: JSON.stringify({ ...state, merchantAccount: plan.account, adventure }) };
     },
@@ -511,9 +511,10 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
       if (!offer || receipt.revision <= offer.revision) return false;
       if (receipt.request.source === sharedFundingSource) {
         const craft = receipts[Number(receipt.request.sourceRevision) - 1];
-        if (!craft || craft.revision <= adoption.revision) return false;
+        // The original writer could pay for a craft before the offer. Its already
+        // committed payout remains valid under the original adoption boundary.
         const plan = planSharedCraftFunding({ scope, terms, account: account ?? initialMerchantAccount(terms), pending,
-          request: receipt.request, craft, offerRevision: offer.revision });
+          request: receipt.request, craft, afterRevision: adoption.revision });
         if (!plan || receipt.claim !== plan.claim || receipt.outcome !== plan.outcome) return false;
         account = plan.account;
         continue;

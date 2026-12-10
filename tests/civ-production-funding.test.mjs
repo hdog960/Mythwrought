@@ -22,7 +22,7 @@ const funding = source => ({ revision: source.revision + 1, request: fundingRequ
 test('a committed craft after the offer receives exactly one finite policy payout', () => {
   const source = craft(10, 'a1');
   const plan = planSharedCraftFunding({ scope, terms, account, pending: null, request: fundingRequest(source), craft: source,
-    offerRevision });
+    afterRevision: offerRevision });
   assert.deepEqual(plan.account, { ...account, wallet: 810, treasury: 0 });
   assert.equal(plan.claim, 'earn:craft:a1');
   assert.deepEqual(JSON.parse(plan.outcome), { kind: 'adventure-production-funding', sourceReceipt: 'craft:a1',
@@ -31,16 +31,26 @@ test('a committed craft after the offer receives exactly one finite policy payou
 
 test('crafts at or before the offer, foreign recipes and altered requests are refused', () => {
   const plan = (source, overrides = {}) => planSharedCraftFunding({ scope, terms, account, pending: null,
-    request: fundingRequest(source), craft: source, offerRevision, ...overrides });
+    request: fundingRequest(source), craft: source, afterRevision: offerRevision, ...overrides });
   assert.equal(plan(craft(offerRevision, 'early')), null);
   assert.equal(plan(craft(offerRevision - 1, 'earlier')), null);
   assert.equal(plan(craft(10, 'peg', 'artifice:recipe:wooden-peg')), null);
   assert.equal(plan(craft(10, 'other', recipeId, 'civ-visitor')), null);
-  assert.equal(plan(craft(10, 'a1'), { offerRevision: undefined }), null);
+  assert.equal(plan(craft(10, 'a1'), { afterRevision: undefined }), null);
   assert.equal(plan(craft(10, 'a1'), { pending: { quoteId: 'q1' } }), null);
   const source = craft(10, 'a1');
   assert.equal(plan(source, { request: { ...fundingRequest(source), evidence: '{}' } }), null);
   assert.equal(plan(source, { request: fundingRequest(source, source.revision - 1) }), null);
+});
+
+test('a previously paid craft between roster adoption and the merchant offer still has its original payout', () => {
+  const source = craft(offerRevision - 1, 'old');
+  const input = { scope, terms, account, pending: null, request: fundingRequest(source, offerRevision), craft: source };
+  assert.equal(planSharedCraftFunding({ ...input, afterRevision: offerRevision }), null);
+  const historical = planSharedCraftFunding({ ...input, afterRevision: 1 });
+  assert.equal(historical.claim, 'earn:craft:old');
+  assert.equal(historical.account.wallet, account.wallet + 50);
+  assert.equal(historical.account.treasury, 0);
 });
 
 test('an exhausted or partly spent treasury refuses the payout without touching the account', () => {
@@ -48,7 +58,7 @@ test('an exhausted or partly spent treasury refuses the payout without touching 
   for (const treasury of [0, 49]) {
     const before = { ...account, treasury };
     assert.equal(planSharedCraftFunding({ scope, terms, account: before, pending: null, request: fundingRequest(source),
-      craft: source, offerRevision }), null);
+      craft: source, afterRevision: offerRevision }), null);
     assert.deepEqual(before, { ...account, treasury });
   }
 });

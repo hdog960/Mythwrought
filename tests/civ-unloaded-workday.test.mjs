@@ -76,7 +76,12 @@ test('the Saffroncup route check reads the world again only after a collision so
   const { markMobSourceMutation } = await import('../src/mobs/source-edit-epoch.mjs');
   const { BLOCK } = await import('../src/voxel.mjs');
   let reads = 0;
-  const world = { get: (_x, y) => { reads++; return y < 0 ? BLOCK.STONE : BLOCK.AIR; } };
+  let unavailable = false;
+  const world = { get(_x, y) {
+    reads++;
+    if (unavailable) throw Error('collision source unavailable');
+    return y < 0 ? BLOCK.STONE : BLOCK.AIR;
+  } };
   const first = readSaffroncupRouteBlocked(world);
   assert.equal(first.length, saffroncupCommute.route.length, 'an unsupported route blocks every point');
   assert.ok(Object.isFrozen(first) && reads > 0);
@@ -84,6 +89,9 @@ test('the Saffroncup route check reads the world again only after a collision so
   assert.equal(readSaffroncupRouteBlocked(world), first);
   assert.equal(reads, before, 'an unchanged source is not read again');
   markMobSourceMutation(world);
+  unavailable = true;
+  assert.throws(() => readSaffroncupRouteBlocked(world), /collision source unavailable/);
+  unavailable = false;
   assert.notEqual(readSaffroncupRouteBlocked(world), first);
   assert.ok(reads > before);
 });

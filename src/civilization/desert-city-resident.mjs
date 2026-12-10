@@ -148,8 +148,8 @@ export function readSaffroncupRouteBlocked(world) {
   const revision = check.readRevision();
   if (revision !== check.revision) {
     const started = performance.now();
-    check.revision = revision;
     check.blocked = Object.freeze(blockedCommuteRoute(check.query, saffroncupCommute.route, check.body));
+    check.revision = revision;
     const elapsed = performance.now() - started;
     check.runs++;
     check.totalMs += elapsed;
