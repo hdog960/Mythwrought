@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "19072686d7d7388b8c98b032af359391315b722f",
+  "head": "29be1bd9baec78bb0cd55e2f088703be7168d901",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,38 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 durable startup for reviewed Alpha settlements",
+  "phase": "CIV1 ordinary activation of the original Woodland village",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v394 verifies the pristine native save and persists a scoped settlement reservation before selecting a newly created seed 42 or -88 world. It withholds its normal play lease while geometry or recovery is pending, resumes from the exact reviewed inputs on reload, and retires the reservation only after confirming both pinned receipts. A completed pair resumes without downloading geometry. The focused Saffroncup rehearsal restored her authored off-window approach, staffed the original counter in 30.39 simulated seconds, and preserved the purchase on cold reopen.",
-  "blocker": "Linux WPE WebKit Cache Storage still returns an empty inventory even for the historical worker. Physical iPhone performance and the continuous Saffroncup shift-return rehearsal remain open.",
-  "remaining": "Continue the scope review and ordinary activation of the six-building Woodland village. Finish full Saffroncup live commute and device qualification. Preserve the historical v39 generator, existing v45 saves, the one-week playtest and creator release gates.",
-  "next": "Complete the six-building Woodland village scope review, stock regional write and ordinary activation at v45 seed -743 region [3,-1]. Continue the continuous Saffroncup circuit and device gates.",
+  "done": "v395 activates six original Woodland buildings and their five paths at v45 seed -743 [3,-1]. The native lease reproduces both archived stages and 461 original cobbles. Stock reviewers entered all six buildings, verified exact receipts and qualified six bound source versions. The village is available from first-launch fallback and the stock new-world menu with 136222 compressed bytes.",
+  "blocker": "Both Linux WPE and GTK WebKit build 2248 failed the standalone Cache Storage write and read probe on both loopback aliases. The installed WebKit upgrade and physical iPhone remain open.",
+  "remaining": "Continue the original seed-19 town and other biomes, original wall contact qualification, integrated workstreams, continuous Saffroncup shift and physical device gates. Creator controls release, deployment and the one-week Alpha playtest.",
+  "next": "Reproduce the twelve-building seed-19 desert town native stage from the archived Builder intake. Qualify its original repair overlays, natural links and bounded catalog before testing ordinary activation.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node 24.22.3 passed 74 focused native tests across existing profile storage, Civilization, mixed construction, app update and offline checks. The exact release manifest verifies 838 source assets.",
-    "Chromium 156 proved reservation before selection, a failed catalog download with pristine bytes and no receipts, a withheld target play lease with an independently open unrelated world, reload to exact native city and both receipts, and receipt-only retirement on cold startup.",
-    "The v394 recovery rehearsal preserved foreign bytes and recovered the exact torn temperate save. The disconnected installed candidate created and cold-opened the exact reviewed seed-42 desert city.",
-    "Chromium restored the original publican from authored route point 138 in the economy preset and recorded a single return at 42.2 horizontal blocks. Stock commerce bought one Dry Twig for 120 coins, and a cold read verified the exact inventory, purse, stock and merchant aggregate revision."
+    "Node 24.22.3 passed 49 focused profile, Civilization, Pack 5, app update and offline tests. Candidate manifest verifies 847 sources including all nine Woodland package files.",
+    "Chromium 156 captured and entered each original Woodland building. Exact native planning and the regional stock writer recovered both typed receipts, retained the unrelated save, and reopened all 461 paving cells. The reviewed six-source catalog opened with zero geometry reads and refused changed approval or site pins.",
+    "Chromium selected new seed -743 as the first-launch fallback after seed 180 was already claimed, and created the same exact native village from the disconnected installed shell using the ordinary menu. An edited preexisting seed -743 save kept exact bytes and wrote no placement receipts.",
+    "A persistent WebKitGTK profile reproduced the standalone Cache Storage failure under Xvfb, independently of the earlier WPE test."
   ],
   "files": [
+    "src/civilization/reviewed-settlement-startup.mjs",
     "src/main.mjs",
-    "src/civilization/reviewed-city-startup.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/manual-biomes/m2-runtime-bridge.mjs",
-    "src/manual-biomes/profile-storage.mjs",
+    "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+    "assets/civilization/negative743-woodland/review.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "tools/civilization/audit-new-reviewed-city.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "tools/civilization/audit-ordinary-city-recovery.mjs"
+    "tools/civilization/audit-city-catalog-path.mjs",
+    "tools/civilization/audit-snow-village-admission.mjs",
+    "tools/civilization/pack-reviewed-city.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-10/v394-temperate-startup-retry.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v394-temperate-write.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v394-seed42-offline.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v393-new-temperate-city.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v394-publican-return.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-new-woodland.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland/native.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland/chromium.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland-reviewed-catalog.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland-stock-reviewed-region.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-woodland.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v395-webkit-gtk-cache-diagnostic.json"
   ]
 }
