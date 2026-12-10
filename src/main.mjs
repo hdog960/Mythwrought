@@ -218,7 +218,7 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
   }
   if(pending!==null){
-    if(!await reviewed.hasCompletedNewReviewedSettlement({indexedDB:globalThis.indexedDB,seed,generator,verifyCurrent}))
+    if(!await reviewed.readReviewedSettlementReceipts({indexedDB:globalThis.indexedDB,seed,generator,verifyCurrent}))
       throw Error('New settlement needs both exact saved receipts. Reload to retry');
     const latest=storage.getItem(reservation);
     if(!verifyCurrent()||latest!==null&&latest!==pending)
@@ -697,7 +697,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
-  let desertCityResidents=[],stockDesertCity=null,stockFrostmug=null;
+  let desertCityResidents=[],stockDesertCity=null,stockSettlementCitizen=null;
   let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
@@ -785,7 +785,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,innkeeper=null;
+      let population=null,settlementCitizen=null;
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -799,11 +799,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
              ownerWorld.base?.generationProfile?.generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
-          if(ownerWorld.seed===180){
-            const {openCombinedFrostmugInnkeeper}=await import('./civilization/frostmug-citizen.mjs');
-            innkeeper=await openCombinedFrostmugInnkeeper({indexedDB:rawDatabase,storage,getWorld:()=>world,
+          if(ownerWorld.seed===180||ownerWorld.seed===19){
+            const openCitizen=ownerWorld.seed===180?
+              (await import('./civilization/frostmug-citizen.mjs')).openCombinedFrostmugInnkeeper:
+              (await import('./civilization/redwash-citizen.mjs')).openCombinedRedwashMerchant;
+            settlementCitizen=await openCitizen({indexedDB:rawDatabase,storage,getWorld:()=>world,
               readPlayer:shrinePlayer,isCurrent:current}).catch(()=>null);
-            return innkeeper?[...civCitizens,innkeeper.citizen]:civCitizens;
+            return settlementCitizen?[...civCitizens,settlementCitizen.citizen]:civCitizens;
           }
           const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
           population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
@@ -821,8 +823,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobWriter=writer;
       mobSession=writer.session;
       stockDesertCity=population;
-      stockFrostmug=innkeeper;
-      if(population||innkeeper)restartMobRenderer();
+      stockSettlementCitizen=settlementCitizen;
+      if(population||settlementCitizen)restartMobRenderer();
       if(population?.commerce)void mountStockCityInventory(population);
       canvas.dataset.mobWriter='active';
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
@@ -832,7 +834,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCityInventory?.dispose();
     stockCityInventory=null;
     stockDesertCity=null;
-    stockFrostmug=null;
+    stockSettlementCitizen=null;
     if(mobWriter){
       mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
       mobWriter=null;
@@ -868,8 +870,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const scopedModels=new Map(dungeonModels);
       for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
       for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
-      if(stockFrostmug){
-        const {species,mesh}=stockFrostmug.citizen;
+      if(stockSettlementCitizen){
+        const {species,mesh}=stockSettlementCitizen.citizen;
         scopedModels.set(species.id,mesh);
       }
       mobRenderer=createLiveMobRenderer(gl,scopedModels);
@@ -1766,7 +1768,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
-      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockFrostmug?.observe()??readStockInstitution?.()??null;
+      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlementCitizen?.observe?.()??readStockInstitution?.()??null;
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
@@ -6209,9 +6211,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ...(civGameFixture&&saffroncupPublican?
         {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
       stockFrostmugInnkeeper(){
-        const citizen=stockFrostmug?.citizen;
-        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+        const citizen=stockSettlementCitizen?.citizen;
+        return citizen?.id.startsWith('citizen:frostmug:')?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockRedwashMerchant(){
+        const citizen=stockSettlementCitizen?.citizen;
+        return citizen?.id.startsWith('citizen:redwash:')?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockRedwashCounter(){return stockSettlementCitizen?.readCounter?.()??null;},
       stockDesertCityPublican(){
         const publican=stockDesertCity?.publican;
         return publican?{citizen:mobSession?.citizenStatus?.(publican.id),access:stockDesertCity.counter?.read()??null}:null;

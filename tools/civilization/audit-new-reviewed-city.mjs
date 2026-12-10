@@ -24,15 +24,20 @@ const initialFallback = process.argv.includes('--initial-fallback');
 const firstLaunch = process.argv.includes('--first-launch');
 const useWebKit = process.argv.includes('--webkit');
 const frostmug = process.argv.includes('--frostmug');
+const redwash = process.argv.includes('--redwash');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
+assert.ok(!redwash || town && (initialFallback || offline || historical),
+  'Use --town --redwash with --initial-fallback, --offline or --historical');
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash'].includes(argument)));
+const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
+  redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } : null;
 const directory = snow ? 'seed180-snow' : town ? 'seed19-town' : woodland ? 'negative743-woodland' :
   temperate ? 'negative88-temperate' : 'seed42';
 const { review } = await import('../../assets/civilization/' + directory + '/review.mjs');
@@ -101,23 +106,31 @@ async function readCity(page) {
   }, expected);
 }
 
-async function prepareFrostmugReopen(page) {
-  const workday = await page.evaluate(async reference => {
+async function prepareCitizenReopen(page) {
+  const workday = await page.evaluate(async ({ reference, frostmug, scope }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
-    const { readFrostmugWorkday } = await import('/src/civilization/frostmug-citizen.mjs');
     const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
-    const workday = readFrostmugWorkday(result?.receipt);
-    if (!workday) throw Error('Missing the exact Frostmug placement');
-    window.__mythwroughtTest.teleportCave(...workday.landmark.point);
+    let workday;
+    if (frostmug) {
+      const { readFrostmugWorkday } = await import('/src/civilization/frostmug-citizen.mjs');
+      const original = readFrostmugWorkday(result?.receipt);
+      if (original) workday = { ...original, point: original.landmark.point };
+    } else {
+      const { readRedwashWorkday } = await import('/src/civilization/redwash-citizen.mjs');
+      const original = readRedwashWorkday(result?.receipt, { worldId: 'world:' + scope.seed, profileId: scope.generator });
+      if (original) workday = { citizenId: original.id, course: original.shifts[0],
+        point: original.placement.point, service: original.placement.service };
+    }
+    if (!workday) throw Error('Missing the reviewed citizen placement');
+    window.__mythwroughtTest.teleportCave(...workday.point);
     return workday;
-  }, expected.refs[0]);
-  const { id, label, point: [x, y, z] } = workday.landmark;
+  }, { reference: expected.refs[0], frostmug, scope });
   const readMarker = async () => {
     await page.evaluate(async ({ seed, id }) => {
       const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
       const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
       const saved = mountainV8Storage(localStorage);
-      window.readFrostmugLandmark = () => {
+      window.readStockCitizenLandmark = () => {
         for (const prefix of [NAVIGATION_LANDMARK_STORAGE_PREFIX, 'mythwrought-navigation00-observations-v1-']) {
           const bytes = saved.getItem(prefix + seed);
           const marker = bytes && JSON.parse(bytes).marks.find(mark => mark.id === id);
@@ -125,27 +138,50 @@ async function prepareFrostmugReopen(page) {
         }
         return null;
       };
-    }, { seed: scope.seed, id });
-    const handle = await page.waitForFunction(() => window.readFrostmugLandmark(), null, { timeout: 60000, polling: 200 });
+    }, { seed: scope.seed, id: workday.landmark.id });
+    const handle = await page.waitForFunction(() => window.readStockCitizenLandmark(), null, { timeout: 60000, polling: 200 });
     return handle.jsonValue();
   };
-  const marker = await readMarker();
-  assert.deepEqual(marker, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 });
+  const readPublicCounter = async () => {
+    const handle = await page.waitForFunction(() => window.__mythwroughtTest.stockRedwashCounter(), null,
+      { timeout: 60000, polling: 200 });
+    const { canonicalId, sourceVersion, point } = await handle.jsonValue();
+    return { canonicalId, sourceVersion, point };
+  };
+  let marker, publicCounter;
+  if (frostmug) {
+    const { id, label, point: [x, y, z] } = workday.landmark;
+    marker = await readMarker();
+    assert.deepEqual(marker, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 });
+  } else {
+    publicCounter = await readPublicCounter();
+    assert.equal(publicCounter.canonicalId, workday.service);
+    assert.deepEqual(publicCounter.point, workday.point);
+  }
 
   const counter = workday.course.at(-1);
+  const viewpoint = frostmug ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] : workday.point;
   const observeStaff = async restored => {
-    await page.evaluate(([x, y, z]) => {
+    await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
       const game = window.__mythwroughtTest;
-      game.teleportCave(Math.floor(x), y, Math.floor(z) + 2);
+      game.teleportCave(...viewpoint);
       game.aimAtStagedPoint(x, y + 1, z);
-    }, counter);
-    const result = await page.waitForFunction(restored => {
+    }, { counter, viewpoint });
+    const result = await page.waitForFunction(({ probe, serving, restored }) => {
       const game = window.__mythwroughtTest;
-      const staff = game.stockFrostmugInnkeeper();
-      if (staff?.intent !== 'serve-at-counter' || staff.actor?.grounded !== true || staff.restored !== restored) return null;
+      const staff = game[probe]();
+      if (staff?.intent !== serving || staff.actor?.grounded !== true || staff.restored !== restored) return null;
       const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff.actor.id);
       return tracked && drawn ? { staff, glError, contextLost } : null;
-    }, restored, { timeout: 85000, polling: 100 }).then(handle => handle.jsonValue());
+    }, { ...stockCitizen, restored }, { timeout: 105000, polling: 100 }).then(handle => handle.jsonValue()).catch(async error => {
+      const actual = await page.evaluate(probe => {
+        const game = window.__mythwroughtTest;
+        const staff = game[probe]();
+        const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff?.actor?.id);
+        return { staff, pose: game.m5ObservedPose(), tracked: Boolean(tracked), drawn, glError, contextLost };
+      }, stockCitizen.probe);
+      throw Error('The reviewed citizen did not staff the counter: ' + JSON.stringify(actual), { cause: error });
+    });
     assert.equal(result.staff.id, workday.citizenId);
     assert.equal(result.staff.registrationRevision, 1);
     assert.equal(result.staff.placementRevision, 1);
@@ -155,16 +191,18 @@ async function prepareFrostmugReopen(page) {
   };
   const activeStaff = await observeStaff(false);
   await page.locator('#menu').click();
-  const savedStaff = await page.evaluate(() => window.__mythwroughtTest.stockFrostmugInnkeeper());
-  assert.equal(savedStaff.intent, 'serve-at-counter');
+  const savedStaff = await page.evaluate(probe => window.__mythwroughtTest[probe](), stockCitizen.probe);
+  assert.equal(savedStaff.intent, stockCitizen.serving);
   await page.locator('#advancedMenu summary').click();
   await page.locator('#save').click();
   assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
   return async () => {
     const restored = await observeStaff(true);
     assert.deepEqual(restored.staff.actor.position, savedStaff.actor.position);
-    assert.deepEqual(await readMarker(), marker);
-    return { marker, activeStaff, restored, sameColdRegistration: true, exactColdServingPosition: true };
+    if (marker) assert.deepEqual(await readMarker(), marker);
+    if (publicCounter) assert.deepEqual(await readPublicCounter(), publicCounter);
+    return { ...(marker ? { marker } : { publicCounter }), activeStaff, restored,
+      sameColdRegistration: true, exactColdServingPosition: true };
   };
 }
 
@@ -198,12 +236,12 @@ try {
     assert.deepEqual(result.receipts, [null, null]);
     assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), material);
     assert.ok(await page.evaluate(saved => Object.entries(saved).every(([key, value]) => localStorage.getItem(key) === value), saved));
-    if (frostmug) {
+    if (stockCitizen) {
       await page.waitForFunction(() => document.querySelector('#scene')?.dataset.mobWriter === 'active', null, { timeout });
-      assert.equal(await page.evaluate(() => window.__mythwroughtTest.stockFrostmugInnkeeper()), null);
+      assert.equal(await page.evaluate(probe => window.__mythwroughtTest[probe](), stockCitizen.probe), null);
     }
     report.runs.historical = { seed: result.seed, generator: result.generator, existingSaveExact: true,
-      playerEditPreserved: true, cityReceiptsCreated: 0, ...(frostmug ? { innkeeperAbsent: true } : {}) };
+      playerEditPreserved: true, cityReceiptsCreated: 0, ...(stockCitizen ? { [stockCitizen.result + 'Absent']: true } : {}) };
     await context.close();
   }
   for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch ? [false] : [false, true]) {
@@ -346,7 +384,7 @@ try {
     const result = await readCity(page);
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: [1, 2], buildings: city.plots.length, witnessRetired: true }, warnings.join('\n'));
-    const readFrostmugReopen = frostmug ? await prepareFrostmugReopen(page) : null;
+    const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
     const completedRequests = geometryRequests;
     if (retrySetup) await page.evaluate(async ({ seed, generator }) => {
       const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -357,7 +395,7 @@ try {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
-    if (readFrostmugReopen) report.innkeeper = await readFrostmugReopen();
+    if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
     if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :

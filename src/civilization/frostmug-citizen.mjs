@@ -3,7 +3,7 @@ import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
-import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
+import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -87,15 +87,11 @@ export async function openCombinedFrostmugInnkeeper({ indexedDB, storage, getWor
   const world = getWorld();
   if (world?.seed !== 180 || world.base?.generationProfile?.generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent())
     return null;
-  const { review } = await import('../../assets/civilization/seed180-snow/review.mjs');
-  const { scope, placementSha256, pavedStageSha256 } = review;
   const current = () => getWorld() === world && isCurrent();
-  const references = [villagePlacementReceiptReference(scope, placementSha256),
-    villagePlacementReceiptReference(scope, pavedStageSha256, 'road')];
-  const results = await Promise.all(references.map(reference =>
-    readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current })));
-  if (!current() || !results.every((result, index) => result?.ok && result.replayed && result.receipt.revision === index + 1)) return null;
-  const { receipt: placementReceipt } = results[0];
+  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed,
+    generator: world.base.generationProfile.generator, verifyCurrent: current });
+  if (!receipts) return null;
+  const { scope, placement: placementReceipt } = receipts;
   const workday = readFrostmugWorkday(placementReceipt);
   if (!workday) return null;
 

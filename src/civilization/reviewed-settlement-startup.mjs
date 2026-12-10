@@ -57,15 +57,17 @@ export async function recoverNewReviewedSettlement(host) {
     matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord }) });
 }
 
-export async function hasCompletedNewReviewedSettlement({ indexedDB, seed, generator, verifyCurrent }) {
+export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, verifyCurrent }) {
   const resolved = await openReview(seed, generator);
-  if (!resolved) return false;
+  if (!resolved || !verifyCurrent()) return null;
   const { scope, placementSha256, pavedStageSha256 } = resolved.review;
   const placement = villagePlacementReceiptReference(scope, placementSha256);
   const paving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
   const read = reference => readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: verifyCurrent });
   const receipts = await Promise.all([read(placement), read(paving)]);
-  return receipts.every((result, index) => result?.ok && result.replayed === true && result.receipt.revision === index + 1);
+  if (!verifyCurrent() || !receipts.every((result, index) => result?.ok && result.replayed === true && result.receipt.revision === index + 1))
+    return null;
+  return { scope, placement: receipts[0].receipt, paving: receipts[1].receipt };
 }
 
 /** Build the reviewed settlement from untouched native terrain before the first play lease. */
