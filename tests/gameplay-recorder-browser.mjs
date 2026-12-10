@@ -8,6 +8,7 @@ import {chromium} from 'playwright';
 import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
+const offline=process.argv.includes('--offline');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
   '--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'
 ]});
@@ -123,6 +124,15 @@ async function preserveVerifiedClip(label,metadata,{manual=false}={}){
 try{
   await mkdir(OUT,{recursive:true});
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
+  if(offline){
+    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000,polling:200});
+    const release=await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
+    await context.setOffline(true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),release);
+    report.installedOffline=true;
+  }
   await page.waitForFunction(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)===25,
     null,{timeout:30000});
   const available=await page.evaluate(()=>({

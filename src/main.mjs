@@ -797,17 +797,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
-          if(ownerWorld.seed===-88){
-            const {openCombinedTemperateCityCitizens}=await import('./civilization/temperate-city-institutions.mjs');
-            settlement=await openCombinedTemperateCityCitizens(ports).catch(()=>null);
-            if(settlement)return [...civCitizens,...settlement.citizens];
+          let openSettlement;
+          switch(ownerWorld.seed){
+            case -88:
+              openSettlement=(await import('./civilization/temperate-city-institutions.mjs')).openCombinedTemperateCityCitizens;
+              break;
+            case 19:
+              openSettlement=(await import('./civilization/town-citizens.mjs')).openCombinedSeed19TownCitizens;
+              break;
+            case 42:
+              openSettlement=(await import('./civilization/saffroncup-publican.mjs')).openCombinedSaffroncupPublican;
+              break;
+            case 180:
+              openSettlement=(await import('./civilization/frostmug-citizen.mjs')).openCombinedFrostmugInnkeeper;
+              break;
           }
-          if(ownerWorld.seed===180||ownerWorld.seed===19){
-            const openSettlement=ownerWorld.seed===180?
-              (await import('./civilization/frostmug-citizen.mjs')).openCombinedFrostmugInnkeeper:
-              (await import('./civilization/town-citizens.mjs')).openCombinedSeed19TownCitizens;
+          if(openSettlement){
             settlement=await openSettlement(ports).catch(()=>null);
-            return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
+            if(settlement||ownerWorld.seed!==-88)return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
           }
           const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
           population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
@@ -6222,6 +6229,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockRedwashCounter(){return stockSettlement?.readCounter?.()??null;},
       stockSunshaleAttendant(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:sunshale:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockSaffroncupPublican(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:saffroncup:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       stockAthenaeumLibrarian(){

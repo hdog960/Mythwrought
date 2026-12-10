@@ -1,6 +1,9 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
@@ -48,8 +51,30 @@ export function openSaffroncupPublican(ports, { citizenId, workplace, course, pl
   return openWorkplaceCitizen({ ...ports, placement, reference,
     shifts: [course.slice(1), course.slice(0, -1).reverse()],
     displayName: 'Saffroncup Publican', appearance: 'aw:seed-trader', biome: 'desert', workplace,
-    registryGeneration: 'civ-' + workplace,
+    registryGeneration: ports.registryGeneration ?? 'civ-' + workplace,
     assignment: { id: citizenId, occupation: 'publican', home: course[0], counter: course.at(-1), placement: placement.digest },
     intents: { travel: ['walk-to-taproom', 'walk-to-supper-hall'], rest: ['serve-in-taproom', 'rest-in-supper-hall'] },
   });
+}
+
+export async function openCombinedSaffroncupPublican({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+  const world = getWorld();
+  const generator = world?.base?.generationProfile?.generator;
+  if (world?.seed !== 42 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
+  const current = () => getWorld() === world && isCurrent();
+  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator, verifyCurrent: current });
+  const workday = readSaffroncupWorkday(receipts?.placement);
+  if (!workday || !current()) return null;
+
+  const citizen = await openSaffroncupPublican({ indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
+    scope: { worldId: 'world:' + world.seed, profileId: generator }, placementReceipt: receipts.placement,
+    isCurrent: current, registryGeneration: 'civ-stock-saffroncup-publican' }, workday).catch(() => null);
+  if (!current()) return null;
+  const { id, label, point, floor } = workday.landmark;
+  return { citizens: citizen ? [citizen] : [], observe() {
+    const pose = readPlayer();
+    if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
+    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor,
+      source: { id, label } })?.read() ?? null;
+  } };
 }

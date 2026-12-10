@@ -30,6 +30,7 @@ const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const mountainVisit = process.argv.includes('--mountain-visit');
 const athenaeum = process.argv.includes('--athenaeum');
+const publican = process.argv.includes('--publican');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
@@ -41,16 +42,19 @@ assert.ok(!sunshale || town && (initialFallback || offline || historical),
   'Use --town --sunshale with --initial-fallback, --offline or --historical');
 assert.ok(!mountainVisit || snow && (firstLaunch || offline), 'Use --snow --mountain-visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
-assert.ok([frostmug, redwash, sunshale, mountainVisit, athenaeum].filter(Boolean).length <= 1);
+assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
+  'Use --publican for ordinary, offline or historical seed-42 play');
+assert.ok([frostmug, redwash, sunshale, mountainVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--athenaeum'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
   sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } :
-  athenaeum ? { probe: 'stockAthenaeumLibrarian', serving: 'tend-reading-hall', result: 'librarian' } : null;
+  athenaeum ? { probe: 'stockAthenaeumLibrarian', serving: 'tend-reading-hall', result: 'librarian' } :
+  publican ? { probe: 'stockSaffroncupPublican', serving: 'serve-in-taproom', result: 'publican' } : null;
 const directory = snow ? 'seed180-snow' : town ? 'seed19-town' : woodland ? 'negative743-woodland' :
   temperate ? 'negative88-temperate' : 'seed42';
 const { review } = await import('../../assets/civilization/' + directory + '/review.mjs');
@@ -99,7 +103,7 @@ let originDisconnected = false, sourceRoot = earlierSnow || root;
 const server = createServer(async (request, response) => {
   if (originDisconnected) return request.socket.destroy();
   const { pathname } = new URL(request.url, 'http://localhost');
-  if ((historical || initialFallback || snow || athenaeum) && pathname === '/rehearse')
+  if ((historical || initialFallback || snow || athenaeum || publican) && pathname === '/rehearse')
     return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>World save rehearsal</title>');
   const file = resolve(sourceRoot, '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(sourceRoot + sep)) return response.writeHead(404).end();
@@ -205,7 +209,7 @@ async function prepareMountainVisit(page) {
 }
 
 async function prepareCitizenReopen(page) {
-  const workday = await page.evaluate(async ({ reference, frostmug, sunshale, athenaeum, scope, libraryOrigin }) => {
+  const workday = await page.evaluate(async ({ reference, frostmug, sunshale, athenaeum, publican, scope, libraryOrigin }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
     const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
     let workday;
@@ -226,6 +230,10 @@ async function prepareCitizenReopen(page) {
       const landmark = institutions.find(({ id }) => id === 'twin-wing-athenaeum');
       if (landmark) workday = { citizenId: athenaeumLibrarianId, landmark, institutions, point: landmark.point,
         course: athenaeumLibrarianRoute.map(point => point.map((value, axis) => value + libraryOrigin[axis])) };
+    } else if (publican) {
+      const { readSaffroncupWorkday } = await import('/src/civilization/saffroncup-publican.mjs');
+      const original = readSaffroncupWorkday(result?.receipt);
+      if (original) workday = { ...original, point: original.landmark.point };
     } else {
       const { readRedwashWorkday } = await import('/src/civilization/redwash-citizen.mjs');
       const original = readRedwashWorkday(result?.receipt, { worldId: 'world:' + scope.seed, profileId: scope.generator });
@@ -238,9 +246,9 @@ async function prepareCitizenReopen(page) {
       game.teleportCave(...workday.course.at(-2).map(Math.floor));
       const [x, y, z] = workday.point;
       game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
-    } else if (!athenaeum) game.teleportCave(...workday.point);
+    } else if (!athenaeum && !publican) game.teleportCave(...workday.point);
     return workday;
-  }, { reference: expected.refs[0], frostmug, sunshale, athenaeum, scope,
+  }, { reference: expected.refs[0], frostmug, sunshale, athenaeum, publican, scope,
     libraryOrigin: first.city.plots.find(({ canonicalId }) => canonicalId === 'r4:library:temperate:medium:01')?.origin });
   const readMarker = () => readStockInstitutionMarker(page, workday.landmark.id, true);
   const readPublicCounter = async () => {
@@ -259,6 +267,11 @@ async function prepareCitizenReopen(page) {
       institutions.push(discovered);
     }
     marker = institutions.find(({ id }) => id === workday.landmark.id);
+  } else if (publican) {
+    const { id, label, point: [x, y, z] } = workday.landmark;
+    marker = await discoverStockInstitution(page, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 },
+      [x + .6, y - 1, z - 6.5]);
+    await showStockInstitution(page, marker);
   } else if (workday.landmark) {
     const { id, label, point: [x, y, z] } = workday.landmark;
     if (sunshale) {
@@ -276,7 +289,7 @@ async function prepareCitizenReopen(page) {
 
   const counter = workday.course.at(-1);
   const viewpoint = frostmug ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
-    sunshale ? workday.course.at(-2).map(Math.floor) : athenaeum ? workday.course.at(-4).map(Math.floor) : workday.point;
+    sunshale ? workday.course.at(-2).map(Math.floor) : (athenaeum || publican) ? workday.course.at(-4).map(Math.floor) : workday.point;
   const observeStaff = async restored => {
     await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
       const game = window.__mythwroughtTest;
@@ -392,7 +405,7 @@ try {
       playerEditPreserved: true, cityReceiptsCreated: 0, ...(stockCitizen ? { [stockCitizen.result + 'Absent']: true } : {}) };
     await context.close();
   }
-  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch || athenaeum ? [false] : [false, true]) {
+  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch || athenaeum || publican ? [false] : [false, true]) {
     const options = { viewport: { width: 800, height: 460 }, serviceWorkers: offline ? 'allow' : 'block' };
     const context = useWebKit ? await webkit.launchPersistentContext(webkitProfile, {
       ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
@@ -457,7 +470,7 @@ try {
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
     } else {
       const [priorSeed] = priorSeeds;
-      if (snow || athenaeum) {
+      if (snow || athenaeum || publican) {
         await page.goto(origin + '/rehearse');
         await page.evaluate(async ({ seed, generator }) => {
           const { createMountainV8IsolatedWorld } = await import('/src/manual-biomes/mountain-v8-new-world-admission.mjs');
