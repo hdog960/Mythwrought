@@ -13,19 +13,21 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { collides } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { inspectSavedVillage, replaySettlementRoad, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
+import { inspectSavedVillage, openPavedSettlementSource, replaySettlementRoad, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const residenceFlag = flags.find(flag => flag.startsWith('--residence-stage='));
 const roadFlag = flags.find(flag => flag.startsWith('--road-stage='));
+const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const residencePath = residenceFlag?.slice('--residence-stage='.length);
 const roadPath = roadFlag?.slice('--road-stage='.length);
+const priorPath = priorFlag?.slice('--after-paving='.length);
 assert.ok(builder && (!stageFlag || stagePath) && (!residenceFlag || residencePath) &&
-  (!roadFlag || roadPath && residencePath) && new Set(flags).size === flags.length &&
-  flags.every(flag => flag === stageFlag || flag === residenceFlag || flag === roadFlag),
-  'Pass pinned Builder and optionally --stage=PATH, --residence-stage=PATH and --road-stage=PATH');
+  (!roadFlag || roadPath && residencePath) && (!priorFlag || priorPath) && new Set(flags).size === flags.length &&
+  flags.every(flag => flag === stageFlag || flag === residenceFlag || flag === roadFlag || flag === priorFlag),
+  'Pass pinned Builder and optionally --stage=PATH, --residence-stage=PATH, --road-stage=PATH and --after-paving=PATH');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = path => import(pathToFileURL(resolve(builder, 'src/building-pool', path)));
 const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
@@ -44,7 +46,10 @@ assert.equal(hash(builderProof), fixture.testedSite.evidenceSha256);
 const { replay: original } = JSON.parse(builderProof).rows.find(row => row.canonicalId === canonicalId);
 assert.equal(original.snapshotSha256, fixture.testedSite.snapshotSha256);
 
-const seed = 180, world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const seed = 180;
+const { world, priorSave, predecessor } = priorPath ? await openPavedSettlementSource(priorPath,
+  { seed, generator, site: 'civ:surface-v1:180:3:3' }) :
+  { world: new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
 const site = discoverSettlementSite(world, 3, 3);
 assert.equal(site.classification, 'town');
 assert.equal(site.biome, 'desert');
@@ -60,7 +65,7 @@ let placement;
 const overlay = buildHearthsDoorSuccessor(blueprint);
 const replay = await replayVillagePlot({ world, overlay, plan: candidate.plan,
   approach: candidate.approaches[0], approachFill: candidate.approachFill, doorCrossing: hearthsDoorCrossing,
-  site, measureUpper: true, capture: record => { placement = record; } });
+  site, priorSave, measureUpper: true, capture: record => { placement = record; } });
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 assert.equal(replay.walkableCellsChecked, blueprint.walkable.length);
 assert.equal(replay.doorPairsChecked, 10);
@@ -144,4 +149,5 @@ if (residencePath) {
 if (stagePath) await writeFile(stagePath, JSON.stringify({ placement }), { flag: 'wx' });
 console.log(JSON.stringify({ builderHead, generator, seed, site, canonicalId, sourceVersion, title: blueprint.title,
   accepted: candidate.plan, attempts, refusals, approachFill: candidate.approachFill, replay, placementSha256,
+  ...(predecessor ? { predecessor } : {}),
   sourceSavePreserved: true, productionAdmitted: false, ...(residence ? { residence } : {}) }, null, 2));
