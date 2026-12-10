@@ -16,7 +16,7 @@ The other eleven commits recorded the recovery, nine checkpoints and the release
 
 ## Corrections
 
-- A prior valid payout crossed the new offer cutoff when its craft preceded the offer. Committed receipts now replay with the original adoption boundary. New payments and interrupted-payment discovery still require a post-offer craft.
+- The new cutoff could reject an older committed payout when its craft preceded the offer. A focused test reproduces the receipt eligibility difference. Committed receipts now replay with the original adoption boundary. New payments and interrupted-payment discovery still require a post-offer craft.
 - A collision read failure left the revision marked checked. The publican route cache records the revision after a complete scan and retries if the previous read failed.
 - The purse was gated by a production recipe. A city merchant with a verified commerce offer now presents its purse and inventory even when crafting is unavailable.
 - The stock Commerce dialog now uses the game's panel and button styling with 44-pixel minimum touch targets and a scrollable layout.
