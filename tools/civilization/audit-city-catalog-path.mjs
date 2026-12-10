@@ -9,6 +9,7 @@ import { discoverSettlementSite } from '../../src/civilization/site-discovery.mj
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openTownService } from './town-service-survey.mjs';
 import { replaySurveyedSettlement } from './village-plot-replay.mjs';
@@ -37,14 +38,13 @@ assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || st
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
-const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { createHearthFixtureContract }, leasePorts,
+const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { createHearthFixtureContract },
+  { createPlacementContract }, leasePorts,
   manifestBytes, nativeBytes, intakeBytes] = await Promise.all([
   openPinnedBuilderSources(builder),
   import(pathToFileURL(resolve(builder, 'tools/building-pool/fixture-placement-contracts.mjs'))),
-  writeLease ? Promise.all([
-    import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs'))),
-    import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
-  ]) : null,
+  import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs'))),
+  writeLease ? import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))) : null,
   readFile(join(geometry, 'manifest.json')), readFile(nativeReport ?? new URL(nativePath, archive)),
   readFile(intakeReport ?? new URL(intakePath, archive)),
 ]);
@@ -57,43 +57,17 @@ assert.equal(intake.cityStageSha256, native.placementSha256);
 assert.equal(intake.pavedStageSha256, native.native.paved.stageSha256);
 assert.deepEqual(intake.scope, native.scope);
 const byVersion = new Map(manifest.records.map(record => [record.canonicalId, record.version]));
-const projectedSources = [], technicalCandidates = [], tradeIds = new Set();
-const structural = 'sha256:' + hash(manifestBytes), functional = 'sha256:' + hash(nativeBytes);
-const visual = 'sha256:' + hash(intakeBytes), placement = 'sha256:' + native.placementSha256;
 assert.deepEqual(byVersion, new Map(native.selection.map(({ canonicalId, sourceVersion }) => [canonicalId, sourceVersion])));
 assert.deepEqual(native.selection, intake.buildings.map(({ canonicalId, sourceVersion, origin, turns }) => ({
   canonicalId, sourceVersion, origin, turns,
 })));
-for (const { canonicalId, sourceVersion, origin, turns, builderVisuals, stockVisual } of intake.buildings) {
-  const { blueprint, fixture } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
-  assert.ok(builderVisuals.length || stockVisual, 'Missing exact visual evidence for ' + canonicalId);
-  if (approvedPath && !builderVisuals.length) {
-    assert.equal(stockVisual.turns, turns, 'Stock visual rotation does not match the reviewed placement for ' + canonicalId);
-    assert.deepEqual(stockVisual.origin, origin, 'Stock visual origin does not match the reviewed placement for ' + canonicalId);
-  }
-  assert.ok(native.native.buildings.some(building => building.id === canonicalId), 'Missing native evidence for ' + canonicalId);
+const projectedSources = native.selection.map(({ canonicalId, sourceVersion }) => {
   const source = sources.get(canonicalId);
   assert.equal(source.version, sourceVersion);
-  projectedSources.push({ ...source, sourceSelection: 'bounded' });
-  if (Array.isArray(blueprint.voxels)) tradeIds.add(canonicalId);
-  const originalPlacement = fixture?.placement ?? createHearthFixtureContract(blueprint, {
-    sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
-  });
-  assert.ok(originalPlacement.orientations.includes(turns));
-  technicalCandidates.push({ canonicalId, sourceVersion, settlements: ['city'],
-    placement: { ...originalPlacement, orientations: [turns] },
-    receipts: {
-      structural: structural + '#' + canonicalId,
-      functional: functional + '#' + canonicalId,
-      visual: visual + '#' + canonicalId,
-      placement,
-    },
-  });
-}
+  return { ...source, sourceSelection: 'bounded' };
+});
 
-let reads = 0;
-const loadSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: builderHead, async readBytes(name, size) {
-  reads++;
+async function readGeometry(name, size) {
   const file = await open(join(geometry, name), 'r');
   try {
     const buffer = Buffer.alloc(size + 1);
@@ -105,10 +79,12 @@ const loadSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: 
     }
     return buffer.subarray(0, length);
   } finally { await file.close(); }
+}
+let reads = 0;
+const loadSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: builderHead, readBytes(name, size) {
+  reads++;
+  return readGeometry(name, size);
 } });
-assert.throws(() => createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions: technicalCandidates }),
-  /Admission evidence is incomplete or stale/);
-
 async function reportAndExit(report) {
   await new Promise(resolve => process.stdout.write(JSON.stringify(report, null, 2) + '\n', resolve));
   process.exit(0);
@@ -140,6 +116,46 @@ if (browserIndex) {
     indexSha256: index.sha256, indexBytes: index.bytes, geometryReads: reads, productionAdmitted: false });
 }
 
+const technicalCandidates = [], tradeIds = new Set(), institutions = new Map();
+const structural = 'sha256:' + hash(manifestBytes), functional = 'sha256:' + hash(nativeBytes);
+const visual = 'sha256:' + hash(intakeBytes), placement = 'sha256:' + native.placementSha256;
+const fixtureIndex = JSON.parse(await readFile(resolve(builder,
+  'docs/building-pool/unified/qualification/fixture-placement-candidates.json'), 'utf8'));
+assert.equal(fixtureIndex.schema, 'mythwrought.unified-fixture-placement-candidates.v1');
+const fixtures = new Map(fixtureIndex.rows.map(entry => [entry.canonicalId, entry]));
+const reviewSources = new Map(projectedSources.map(source => [source.canonicalId, source]));
+const readBoundedSource = createBoundedBuildingSource(manifest, { expectedBuilderHead: builderHead, readBytes: readGeometry });
+for (const { canonicalId, sourceVersion, origin, turns, builderVisuals, stockVisual } of intake.buildings) {
+  assert.ok(builderVisuals.length || stockVisual, 'Missing exact visual evidence for ' + canonicalId);
+  if (approvedPath && !builderVisuals.length) {
+    assert.equal(stockVisual.turns, turns, 'Stock visual rotation does not match the reviewed placement for ' + canonicalId);
+    assert.deepEqual(stockVisual.origin, origin, 'Stock visual origin does not match the reviewed placement for ' + canonicalId);
+  }
+  assert.ok(native.native.buildings.some(building => building.id === canonicalId), 'Missing native evidence for ' + canonicalId);
+  const blueprint = await readBoundedSource(reviewSources.get(canonicalId));
+  const fixture = fixtures.get(canonicalId);
+  if (Array.isArray(blueprint.voxels)) tradeIds.add(canonicalId);
+  if (blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1')
+    institutions.set(canonicalId, prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract));
+  const fixturePlacement = fixture?.sourceVersion === sourceVersion ? fixture.placement : undefined;
+  const originalPlacement = institutions.get(canonicalId)?.contract ?? fixturePlacement ?? createHearthFixtureContract(blueprint, {
+    sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
+  });
+  assert.ok(originalPlacement.orientations.includes(turns));
+  technicalCandidates.push({ canonicalId, sourceVersion, settlements: ['city'],
+    placement: { ...originalPlacement, orientations: [turns] },
+    receipts: {
+      structural: structural + '#' + canonicalId,
+      functional: functional + '#' + canonicalId,
+      visual: visual + '#' + canonicalId,
+      placement,
+    },
+  });
+}
+
+assert.throws(() => createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions: technicalCandidates }),
+  /Admission evidence is incomplete or stale/);
+
 const technicalSheet = { schema: 'mythwrought.city-catalog-technical-candidates.v1',
   builderHead, scope: native.scope, placementSha256: native.placementSha256,
   pavedStageSha256: native.native.paved.stageSha256, selection: native.selection, candidates: technicalCandidates };
@@ -168,7 +184,7 @@ if (approvedPath) {
 }
 const projected = createBuildingCatalog(ledger, { sources: projectedSources, loadSource, admissions });
 assert.equal(projected.query().length, 3030);
-assert.equal(projected.query({ biome: 'desert', settlement: 'city' }).length, native.selection.length);
+assert.equal(projected.query({ biome: native.site.biome, settlement: 'city' }).length, native.selection.length);
 if (admissionOnly) {
   assert.equal(reads, 0);
   let browserPacket;
@@ -188,21 +204,33 @@ const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(see
 const site = discoverSettlementSite(world, Number(rx), Number(rz));
 assert.equal(site?.id, siteId);
 assert.equal(site.classification, 'city');
+assert.equal(site.biome, native.site.biome);
 const before = world.save();
 
 const candidates = new Map(native.selection.map(row => [row.canonicalId, row]));
 const ordered = [];
 let withdrawn = false;
+const district = native.census;
+const neighbors = (native.protectedNeighborSites ?? []).map(id => {
+  const [, , , x, z] = id.split(':');
+  const neighbor = discoverSettlementSite(world, Number(x), Number(z));
+  assert.equal(neighbor?.id, id);
+  return neighbor;
+});
+const isReserved = (x, z) => (district && (x < district.minX || x >= district.minX + district.size ||
+  z < district.minZ || z >= district.minZ + district.size)) || neighbors.some(({ center, radius }) =>
+  (x - center[0]) ** 2 + (z - center[2]) ** 2 <= radius ** 2);
 const survey = surveySettlement({ getWorld: () => world, regionX: Number(rx), regionZ: Number(rz),
-  catalog: projected, isGeographicallyEligible: entry => !withdrawn && candidates.has(entry.canonicalId),
+  catalog: projected, isGeographicallyEligible: entry => !withdrawn && candidates.has(entry.canonicalId), isReserved,
   candidatesPerPlot: native.selection.length,
   plotOptions(entry) {
     if (entry.canonicalId !== native.selection[ordered.length]?.canonicalId) return { centers: [] };
     const { origin: [x, y, z], turns } = candidates.get(entry.canonicalId);
     const [width, , depth] = entry.placement.dimensions;
+    const hearth = !tradeIds.has(entry.canonicalId) && !institutions.has(entry.canonicalId);
     return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
       z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
-    supportApproach: !tradeIds.has(entry.canonicalId), tradeApproach: tradeIds.has(entry.canonicalId) };
+    supportApproach: hearth, tradeApproach: !hearth };
   },
   verifyPlot(entry, { plan }) {
     const { origin, turns } = candidates.get(entry.canonicalId);
@@ -221,7 +249,7 @@ assert.equal(await projected.loadBlueprint(first.canonicalId, { settlement: 'tow
 assert.equal(reads, 1);
 let leaseProof;
 if (leasePorts) {
-  const [{ createPlacementContract }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = leasePorts;
+  const { buildHearthsDoorSuccessor, hearthsDoorCrossing } = leasePorts;
   const expectedTradePositions = new Map();
   let traceTradeNavigation, stageSha256, roadStage;
   for (const id of tradeIds) {
@@ -231,8 +259,12 @@ if (leasePorts) {
     expectedTradePositions.set(id, trade.expectedNavigation);
   }
   const nativeReplay = await replaySurveyedSettlement({ world, survey, catalog: projected,
-    buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
-      ? buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
+    buildHearthsDoorSuccessor(blueprint) {
+      const institution = institutions.get(blueprint.id);
+      if (institution) return institution.overlay;
+      return blueprint.placements.some(cell => cell.role === 'door')
+        ? buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
+    },
     hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
     capture: record => {
       stageSha256 = hash(record);
