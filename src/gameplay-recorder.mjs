@@ -1,8 +1,10 @@
-// Opt-in, local-only ten-second capture of the existing Mythwrought WebGL canvas.
+// Opt-in, local-only thirty-second capture of the existing Mythwrought WebGL canvas.
 // No audio, camera/microphone permission, world edits, persistence, or new renderer.
-export const MAX_CAPTURE_MS=10000;
+export const MAX_CAPTURE_MS=30000;
 export const MAX_CAPTURE_BYTES=24*1024*1024;
 export const CAPTURE_FPS=24;
+// 4 Mbps targets 15 MB over 30 seconds; the existing hard byte cap still applies.
+export const CAPTURE_VIDEO_BITS_PER_SECOND=4_000_000;
 export const MIME_PREFERENCES=Object.freeze([
   'video/mp4;codecs=avc1.42E01E','video/mp4',
   'video/webm;codecs=vp8','video/webm'
@@ -59,7 +61,7 @@ export function installGameplayRecorder({
       button.setAttribute('aria-label','Stop gameplay recording, '+remaining+' seconds remaining');
     }else{
       button.textContent=state==='finalizing'?'SAVING…':'● REC';
-      button.setAttribute('aria-label',state==='finalizing'?'Finishing gameplay clip':'Record 10 seconds of gameplay');
+      button.setAttribute('aria-label',state==='finalizing'?'Finishing gameplay clip':'Record '+(MAX_CAPTURE_MS/1000)+' seconds of gameplay');
     }
     button.disabled=state==='finalizing';
   }
@@ -111,7 +113,7 @@ export function installGameplayRecorder({
     saveLink.hidden=false;
     shareButton.disabled=!(typeof navigator.share==='function'&&typeof File==='function');
     panel.hidden=false;state='ready';buttonState();
-    info.textContent='Recorded '+Math.min(10,(performance.now()-started)/1000).toFixed(1)+
+    info.textContent='Recorded '+Math.min(MAX_CAPTURE_MS/1000,(performance.now()-started)/1000).toFixed(1)+
       ' seconds · '+(clip.size/1048576).toFixed(1)+' MiB. Play the video to confirm moving gameplay frames, then Save or Share.';
     video.onloadedmetadata=()=>{
       if(state!=='ready')return;
@@ -140,7 +142,7 @@ export function installGameplayRecorder({
       initialWidth=canvas.width;initialHeight=canvas.height;
       stream=canvas.captureStream(CAPTURE_FPS);
       if(!stream?.getVideoTracks()?.length)throw Error('No canvas video track available');
-      recorder=new MediaRecorderType(stream,type?{mimeType:type}:undefined);
+      recorder=new MediaRecorderType(stream,{...(type?{mimeType:type}:{}),videoBitsPerSecond:CAPTURE_VIDEO_BITS_PER_SECOND});
       recordedMime=recorder.mimeType||type||'video/mp4';
       chunks=[];bytes=0;started=performance.now();state='recording';
       const token=++generation;
