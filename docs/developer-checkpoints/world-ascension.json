@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c28d5e9f4ccb10776e1ed47fd69b5ed9ff3dff48",
+  "head": "199484698c93d3a230c34be2303b492c9323145a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 Issue 565 single original-quality gameplay recorder",
+  "phase": "CIV two reviewed regions in ordinary new seed-180 worlds",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "Business Alpha integrated the four-path source change from Personal candidate a0268a094665cf05de29e74913ac261f2e111345 on canonical base 8c7576c59e887d16a519ac0b503157b6846e0501. v402 exposes one provisional 30-second REC option at the original canvas resolution, 24 FPS capture request and original browser encoder options. The 24 MiB cap rejects an overflowing chunk before retaining it. The ordered physical gate is part of the existing Alpha roadmap. Intervening Civilization preserves its native and browser work.",
-  "blocker": "Physical iPhone recording, original quality under sustained motion and native Share still require the device. Linux WPE lacks MediaRecorder. Its installed offline upgrade and single REC control passed. No desktop result is device qualification.",
-  "remaining": "Qualify recording in the physical target iPhone Home Screen PWA in descending candidates 30, 25, 20, 15, 10 and 5 seconds as needed with the same quality and existing Alpha gates. Carry the six-building Mountain review into ordinary multi-region seed-180 startup. Creator playtest, production release and deployment remain gated.",
-  "next": "Resume the paved Mountain village on seed 180 after Snow. Finish the scoped Chromium write and use the exact frozen sources to qualify ordinary dual-region startup and recovery.",
+  "done": "v403 opens the original Snow village and the original Mountain foothill village in creator-authorized Alpha Preview startup. The scoped Mountain review verifies the exact paved Snow predecessor and six frozen Builder source versions. The new reservation distinguishes the two-region plan from unfinished earlier Snow-only plans. Both cohorts synchronize four typed receipts and the shared native construction owners. The 30-second original-quality REC candidate remains part of Alpha.",
+  "blocker": "Physical iPhone playtesting and recorder qualification require the target device. No blocker remains for ordinary desktop Snow and Mountain startup.",
+  "remaining": "Connect Screeledge Baths to normal grounded map discovery, continue reviewed content and inherited Alpha integration. The target physical iPhone Home Screen gates include the #565 recorder duration and Share check. Creator playtest, production release and deployment remain gated.",
+  "next": "Use the exact Mountain placement and paving receipts to unlock the original Screeledge Switchback Stone Baths after crossing its intact stone entry. Finish the stock map and dense-settlement recorder rehearsals.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "All 25 focused recorder, app update and atomic offline tests passed, plus the single REC HUD test. The six unrelated NEW WORLD fixture failures also reproduce on exact v401.",
-    "Chromium 156 downloaded and decoded the 3.04s early-stop and 29.58s auto-stop H.264 captures at 596x368 with every sampled frame distinct and 1400417 bytes for the long clip. The original v401 playback used the same coded resolution and encoder. Both software-rendered runs delivered fewer actual frames than the unchanged capture request.",
-    "Installed WebKit 26.5 build 2336 verified 871 public assets, kept the old offline package and exact historical edit and showed the single 30s REC control on cold offline reopen."
+    "All 56 focused native checks passed including the corrected ten-test compact menu fixture, Pack 3, placement recovery, recorder caps, workday persistence and atomic offline updates. 882 stage assets verified with 880 public.",
+    "Chromium 156 entered and captured all six Mountain structures, verified the exact six-version catalog, scoped placement and 256 cobbles, and retained the original paved Snow source. The first-launch and normal menu runs created both regions; the second-region network retry, torn native write and foreign byte refusal recovered the same four receipts. The historical Snow world and old reservation retained the exact save and original two receipts.",
+    "Disconnected WebKit 26.5 built both villages from the installed shell and retained all 12 buildings and the grounded original Frostmug workday and marker after stock Save and cold reopen."
   ],
   "files": [
-    "src/gameplay-recorder.mjs",
-    "index.html",
-    "tests/gameplay-recorder-browser.mjs",
-    "tests/gameplay-recorder.test.mjs",
-    "nonblock-stage-assets.json",
-    "docs/civilization/UNIFIED_ALPHA_ROADMAP.md"
+    "assets/civilization/seed180-mountain/review.mjs",
+    "src/civilization/reviewed-settlement-startup.mjs",
+    "src/main.mjs",
+    "tests/compact-menu.test.mjs",
+    "tools/civilization/audit-new-reviewed-city.mjs",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-10/v402-alpha-recorder.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz"
+    "docs/developer-checkpoints/evidence/2026-12-10/v403-stock-snow-mountain.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v403-mountain-reviewed-catalog.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v403-mountain-stock-reviewed-region.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v402-alpha-recorder.json"
   ]
 }
