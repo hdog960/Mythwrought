@@ -55,10 +55,14 @@ async function getClip(){
     const blob=await(await fetch(a.href)).blob();
     return {bytes:blob.size,type:blob.type,name:a.download,width:v.videoWidth,
       height:v.videoHeight,duration:v.duration,controls:v.controls,
-      sourceMime:document.querySelector('#capturePreview').currentSrc};
+      info:document.querySelector('#captureInfo').textContent,sourceMime:document.querySelector('#capturePreview').currentSrc};
   });
 }
 async function preserveVerifiedClip(label,metadata,{manual=false}={}){
+  if(Number.isFinite(metadata.duration)&&metadata.duration>0){
+    assert.ok(metadata.info.startsWith('Recorded '+metadata.duration.toFixed(1)+' seconds'),
+      'Preview label did not reflect the decoded duration: '+metadata.info);
+  }
   assert.match(metadata.name,/\.((mp4)|(webm))$/);
   const format=metadata.name.endsWith('.mp4')?'mp4':'webm';
   const target=OUT+'/real-original-game-'+label+'-second.'+format;

@@ -27,7 +27,7 @@ export function installGameplayRecorder({
 }){
   if(!canvas||!button||!panel||!video||!info||!saveLink||!shareButton||!closeButton)
     throw Error('Gameplay recorder controls missing');
-  let state='idle',recorder=null,stream=null,chunks=[],bytes=0,started=0;
+  let state='idle',recorder=null,stream=null,chunks=[],bytes=0,started=0,recordedSeconds=0;
   let tickTimer=null,finishTimer=null,watchdog=null,objectUrl=null,output=null;
   let outputName='',recordedMime='',initialWidth=0,initialHeight=0,generation=0;
 
@@ -84,6 +84,7 @@ export function installGameplayRecorder({
   }
   function finish(){
     if(state!=='recording')return;
+    recordedSeconds=Math.min(MAX_CAPTURE_MS,performance.now()-started)/1000;
     state='finalizing';buttonState();timers();
     try{
       if(recorder?.state!=='recording')throw Error('Encoder stopped unexpectedly');
@@ -113,14 +114,17 @@ export function installGameplayRecorder({
     saveLink.hidden=false;
     shareButton.disabled=!(typeof navigator.share==='function'&&typeof File==='function');
     panel.hidden=false;state='ready';buttonState();
-    info.textContent='Recorded '+Math.min(MAX_CAPTURE_MS/1000,(performance.now()-started)/1000).toFixed(1)+
+    const describe=seconds=>'Recorded '+seconds.toFixed(1)+
       ' seconds · '+(clip.size/1048576).toFixed(1)+' MiB. Play the video to confirm moving gameplay frames, then Save or Share.';
+    info.textContent=describe(recordedSeconds);
     video.onloadedmetadata=()=>{
       if(state!=='ready')return;
       if(video.videoWidth<1||video.videoHeight<1){
         info.textContent='Video has no decoded picture. Try native iPhone Screen Recording.';
       }else if(Number.isFinite(video.duration)&&video.duration>MAX_CAPTURE_MS/1000+3){
         info.textContent='Video duration looks incorrect. Preview carefully before sharing.';
+      }else if(Number.isFinite(video.duration)&&video.duration>0){
+        info.textContent=describe(video.duration);
       }
     };
     video.onerror=()=>{
