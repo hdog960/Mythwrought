@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6fab27a1e6bcddf9334a4b91ba3e0125b955c244",
+  "head": "19072686d7d7388b8c98b032af359391315b722f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 ordinary activation of the original temperate city",
+  "phase": "CIV1 durable startup for reviewed Alpha settlements",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v393 activates the exact reviewed 20-building temperate city for newly created connected-galleries seed -88 Alpha Preview worlds. The original institution adapter serves the production materializer and its qualification tools. Both city scopes share the pinned Builder runtime. Stock Chromium created the exact district online and from the installed cache, repaired a partial write, refused foreign bytes, and cold-opened an edited historical seed -88 world with no new placement receipts.",
-  "blocker": "The economy-preset Saffroncup rehearsal verified the full 60-second simulated hold, departure, off-window schedule and approach. It timed out while the player stood at the counter awaiting her final return. Linux WPE WebKit cannot persist Cache Storage in the original worker or an independent two-host reproduction. Physical iPhone timing remains open.",
-  "remaining": "Add durable retry for a new city's failure before its placement witness exists and verify that a suspended setup withholds the affected slot's play lease. Continue other biomes, walls, commerce and integrated Alpha. Current releases, deployment, the one-week playtest, installed WebKit and physical iPhone acceptance remain gated.",
-  "next": "Finish the tested prototype for a durable new-city reservation and recover a pre-witness catalog fetch interruption on the stock entry point. Check the existing slot lease, both activation scopes, offline creation and historical save preservation.",
+  "done": "v394 verifies the pristine native save and persists a scoped settlement reservation before selecting a newly created seed 42 or -88 world. It withholds its normal play lease while geometry or recovery is pending, resumes from the exact reviewed inputs on reload, and retires the reservation only after confirming both pinned receipts. A completed pair resumes without downloading geometry. The focused Saffroncup rehearsal restored her authored off-window approach, staffed the original counter in 30.39 simulated seconds, and preserved the purchase on cold reopen.",
+  "blocker": "Linux WPE WebKit Cache Storage still returns an empty inventory even for the historical worker. Physical iPhone performance and the continuous Saffroncup shift-return rehearsal remain open.",
+  "remaining": "Continue the scope review and ordinary activation of the six-building Woodland village. Finish full Saffroncup live commute and device qualification. Preserve the historical v39 generator, existing v45 saves, the one-week playtest and creator release gates.",
+  "next": "Complete the six-building Woodland village scope review, stock regional write and ordinary activation at v45 seed -743 region [3,-1]. Continue the continuous Saffroncup circuit and device gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node 24.22.3 passed 68 Civilization, GPU batch, app-update and atomic-offline tests. The v393 manifest verified 838 original source assets. Rebuilding the 23 temperate package files reproduced every byte and matched the shared Builder runtime.",
-    "Chromium 156 created the exact 20-building seed -88 city from the ordinary Alpha menu, reopened both typed receipts, refused foreign bytes, recovered a torn save, and created the same city from the disconnected installed shell. An edited prior seed -88 save retained every original byte and zero new city receipts.",
-    "Chromium upgraded from 20261129-veilreach-corrective-v2 to v393 and preserved the edited historical save after a cold offline reopen with 836 verified public assets."
+    "Node 24.22.3 passed 74 focused native tests across existing profile storage, Civilization, mixed construction, app update and offline checks. The exact release manifest verifies 838 source assets.",
+    "Chromium 156 proved reservation before selection, a failed catalog download with pristine bytes and no receipts, a withheld target play lease with an independently open unrelated world, reload to exact native city and both receipts, and receipt-only retirement on cold startup.",
+    "The v394 recovery rehearsal preserved foreign bytes and recovered the exact torn temperate save. The disconnected installed candidate created and cold-opened the exact reviewed seed-42 desert city.",
+    "Chromium restored the original publican from authored route point 138 in the economy preset and recorded a single return at 42.2 horizontal blocks. Stock commerce bought one Dry Twig for 120 coins, and a cold read verified the exact inventory, purse, stock and merchant aggregate revision."
   ],
   "files": [
+    "src/main.mjs",
     "src/civilization/reviewed-city-startup.mjs",
-    "src/civilization/original-institution.mjs",
-    "src/civilization/settlement-materializer.mjs",
-    "assets/civilization/negative88-temperate/review.mjs",
-    "tools/civilization/pack-reviewed-city.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/manual-biomes/m2-runtime-bridge.mjs",
+    "src/manual-biomes/profile-storage.mjs",
     "tools/civilization/audit-new-reviewed-city.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "tools/civilization/audit-ordinary-city-recovery.mjs"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-10/v394-temperate-startup-retry.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v394-temperate-write.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v394-seed42-offline.json",
     "docs/developer-checkpoints/evidence/2026-12-10/v393-new-temperate-city.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v393-negative88-temperate-stock-reviewed-region.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v393-installed-chromium.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v392-publican-economy-return-attempt.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz"
+    "docs/developer-checkpoints/evidence/2026-12-10/v394-publican-return.json"
   ]
 }
