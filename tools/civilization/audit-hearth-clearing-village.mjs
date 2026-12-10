@@ -17,9 +17,11 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
 const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
 const priorPath = priorFlag?.slice('--after-paving='.length);
-assert.ok(builder && censusFile && flags.length === [stageFlag, priorFlag].filter(Boolean).length &&
-  (!stageFlag || stagePath) && (!priorFlag || priorPath),
-  'Pass the pinned Builder and a native clearing census. Add --stage=PATH to export and --after-paving=PATH to start from a paved settlement in the same world.');
+const residenceFlag = flags.find(flag => flag.startsWith('--retain-residence='));
+const residencePath = residenceFlag?.slice('--retain-residence='.length);
+assert.ok(builder && censusFile && flags.length === [stageFlag, priorFlag, residenceFlag].filter(Boolean).length &&
+  (!stageFlag || stagePath) && (!priorFlag || priorPath) && (!residenceFlag || residencePath),
+  'Pass the pinned Builder and a native clearing census. Add --stage=PATH to export and --after-paving=PATH to start from a paved settlement in the same world. Add --retain-residence=REPORT to keep an original home at its verified pose.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ inherited, builderHead }, { createHearthFixtureContract }, { createPlacementContract, planBuildingPlacement },
@@ -38,6 +40,12 @@ assert.deepEqual(site, census.site);
 assert.equal(site.classification, 'village');
 const mountain = site.biome === 'mountain';
 assert.ok(mountain || site.biome === 'enchanted-forest');
+const retainedResidence = residencePath && JSON.parse(await readFile(residencePath, 'utf8'));
+if (retainedResidence) {
+  assert.ok(!mountain && retainedResidence.builderHead === builderHead && retainedResidence.generator === generator);
+  assert.deepEqual(retainedResidence.site, site);
+  assert.deepEqual(retainedResidence.canonicalId.split(':').slice(0, 4), ['r1', 'house', site.biome, 'small']);
+}
 const snapshot = () => ({ terrain: world.save(), pack2: world.pack2Snapshot() });
 const before = snapshot();
 
@@ -45,11 +53,12 @@ const entries = new Map(), overlays = new Map();
 const sources = mountain ? [
   ['house', '013'], ['house', '015'], ['house', '016'], ['bathhouse', '001'], ['farm-barn', '001'], ['stable', '004'],
 ] : [
-  ['house', '014'], ['house', '010'], ['bathhouse', '001'], ['greenhouse', '001'], ['farm-barn', '001'], ['stable', '004'],
+  ['house', '014'], ['house', retainedResidence ? retainedResidence.canonicalId.split(':').at(-1) : '010'], ['bathhouse', '001'], ['greenhouse', '001'], ['farm-barn', '001'], ['stable', '004'],
 ];
 for (const [category, variant] of sources) {
   const id = ['r1', category, site.biome, 'small', variant].join(':');
   const { sourceVersion } = inherited.get(id);
+  if (id === retainedResidence?.canonicalId) assert.equal(sourceVersion, retainedResidence.sourceVersion);
   const { entry, blueprint, fixture } = await inherited.inspectPlacementSource(id, sourceVersion);
   assert.equal(hash(JSON.stringify(blueprint)), sourceVersion);
   const placement = fixture ? createPlacementContract(fixture.placement) : createHearthFixtureContract(blueprint, {
@@ -77,6 +86,11 @@ assert.equal(denied.eligible, 0);
 
 function clearingOptions(entry) {
   const { dimensions: [w, , d], orientations, setbacks } = entry.placement;
+  if (entry.canonicalId === retainedResidence?.canonicalId) {
+    const { origin: [x, y, z], turns } = retainedResidence.accepted;
+    return { centers: [[x + Math.floor((turns % 2 ? d : w) / 2), y, z + Math.floor((turns % 2 ? w : d) / 2)]],
+      radius: 2, stride: 2, supportApproach: true };
+  }
   const inset = setbacks * 2;
   const footprints = census.results.filter(({ width, depth }) => orientations.some(turn => turn % 2 ?
     width === d + inset && depth === w + inset : width === w + inset && depth === d + inset));
@@ -103,10 +117,17 @@ const housePlots = new Map(), houseReservations = [];
 const houseReserved = (x, z) => houseReservations.some(reserves => reserves(x, z));
 const houses = [...entries.values()].filter(entry => entry.category === 'house');
 const footprint = ({ dimensions: [w, , d] }) => w * d;
-houses.sort((a, b) => footprint(b) - footprint(a));
+houses.sort((a, b) => Number(b.canonicalId === retainedResidence?.canonicalId) -
+  Number(a.canonicalId === retainedResidence?.canonicalId) || footprint(b) - footprint(a));
 for (const entry of houses) {
   const { candidate } = surveyHearthVillagePlot(world, site, entry.placement, planBuildingPlacement, {
-    ...clearingOptions(entry), isReserved: houseReserved, acceptPlacement: candidate => nativeEntrance(entry, candidate),
+    ...clearingOptions(entry), isReserved: houseReserved, acceptPlacement: candidate => {
+      if (entry.canonicalId === retainedResidence?.canonicalId) {
+        const { origin, turns } = retainedResidence.accepted;
+        if (candidate.plan.turns !== turns || !candidate.plan.origin.every((value, axis) => value === origin[axis])) return false;
+      }
+      return nativeEntrance(entry, candidate);
+    },
   });
   assert.ok(candidate, 'No natural large-envelope clearing for ' + entry.canonicalId);
   housePlots.set(entry.canonicalId, candidate);
@@ -127,6 +148,11 @@ const survey = await surveySettlementBatched({ ...surveyOptions, catalog,
 });
 assert.ok(survey.ok, JSON.stringify(survey));
 assert.equal(survey.plots.length, 6);
+if (retainedResidence) {
+  const { plan } = survey.plots.find(({ entry }) => entry.canonicalId === retainedResidence.canonicalId).candidate;
+  assert.equal(plan.turns, retainedResidence.accepted.turns);
+  assert.deepEqual(plan.origin, retainedResidence.accepted.origin);
+}
 assert.deepEqual(snapshot(), before);
 let placement, paved;
 const materialized = await replaySurveyedSettlement({ world, survey, catalog, priorSave,
@@ -154,7 +180,9 @@ if (stagePath) await writeFile(stagePath, JSON.stringify({ placement, paved, lay
 console.log(JSON.stringify({ builderHead, scope, ...(predecessor ? { predecessor } : {}),
   census: { sha256: hash(censusBytes), bounds: census.bounds, columns: census.columns },
   productionAdmissionRefused: true, reservedAndStalePlacementRefused: true,
-  surveyedWithoutWitnessCoordinates: true,
+  surveyedWithoutWitnessCoordinates: !retainedResidence,
+  ...(retainedResidence ? { retainedResidence: { canonicalId: retainedResidence.canonicalId, sourceVersion: retainedResidence.sourceVersion,
+    origin: retainedResidence.accepted.origin, turns: retainedResidence.accepted.turns } } : {}),
   plotted: survey.plots.map(({ candidate: { plan } }) =>
     ({ id: plan.canonicalId, version: plan.sourceVersion, origin: plan.origin, turns: plan.turns })),
   linkLengths: survey.links.map(route => route.length), originalSnapshotPreserved: true, materialized }, null, 2));

@@ -14,6 +14,7 @@ const reviewedSettlements = new Map([
   [180, [
     { directory: 'seed180-snow', read: () => import('../../assets/civilization/seed180-snow/review.mjs') },
     { directory: 'seed180-mountain', read: () => import('../../assets/civilization/seed180-mountain/review.mjs') },
+    { directory: 'seed180-larkhollow', read: () => import('../../assets/civilization/seed180-larkhollow/review.mjs') },
   ]],
   [42, [{ directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }]],
   [-88, [{ directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }]],
@@ -25,10 +26,22 @@ function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
 }
 
+function reservationValue(generator, count) {
+  return count > 1 ? generator + ':settlements-v' + count : generator;
+}
+
+function reservedCatalogCount(catalogs, generator, reservation) {
+  return catalogs.findIndex((_, index) => reservation === reservationValue(generator, index + 1)) + 1;
+}
+
 export function reviewedSettlementReservationValue(seed, generator) {
   const catalogs = reviewedSettlementsFor(seed, generator);
-  if (!catalogs) return null;
-  return catalogs.length > 1 ? generator + ':settlements-v2' : generator;
+  return catalogs ? reservationValue(generator, catalogs.length) : null;
+}
+
+export function matchesReviewedSettlementReservation(seed, generator, reservation) {
+  const catalogs = reviewedSettlementsFor(seed, generator);
+  return Boolean(catalogs && reservedCatalogCount(catalogs, generator, reservation));
 }
 
 /** Call only after the original new-world save has been verified. */
@@ -61,11 +74,11 @@ async function fetchCompressedSource(url, options) {
 
 async function openStartupReviews(seed, generator, reservation) {
   const catalogs = reviewedSettlementsFor(seed, generator);
-  if (!catalogs || (reservation !== null && reservation !== generator &&
-      reservation !== reviewedSettlementReservationValue(seed, generator))) return null;
-  // A pending reservation from an earlier app still owns its original cohort.
-  const selected = reservation === generator ? catalogs.slice(0, 1) : catalogs;
-  const reviews = await Promise.all(selected.map(catalog => openReview(catalog, seed, generator)));
+  if (!catalogs) return null;
+  // Earlier reservations still own the original prefix of reviewed regions.
+  const count = reservation === null ? catalogs.length : reservedCatalogCount(catalogs, generator, reservation);
+  if (!count) return null;
+  const reviews = await Promise.all(catalogs.slice(0, count).map(catalog => openReview(catalog, seed, generator)));
   return reviews.every(Boolean) ? reviews : null;
 }
 

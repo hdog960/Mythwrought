@@ -80,14 +80,19 @@ const institutionApproaches = athenaeum ? new Map(JSON.parse(await readFile(reso
 const mountainReview = snow && (await import('../../assets/civilization/seed180-mountain/review.mjs')).review;
 const mountain = mountainReview && await readRegion(mountainReview,
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz'));
-if (mountain) assert.deepEqual(mountain.city.before, first.road.staged);
-const regions = mountain ? [first, mountain] : [first];
+const larkhollowReview = snow && (await import('../../assets/civilization/seed180-larkhollow/review.mjs')).review;
+const larkhollow = larkhollowReview && await readRegion(larkhollowReview,
+  resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v408-larkhollow-after-snow-mountain.stage.json.gz'));
+const regions = snow ? [first, mountain, larkhollow] : [first];
+for (let index = 1; index < regions.length; index++)
+  assert.deepEqual(regions[index].city.before, regions[index - 1].road.staged);
 const last = regions.at(-1);
 const reservationValue = reviewedSettlementReservationValue(scope.seed, scope.generator);
 const reservationKey = V8_STORAGE_PREFIX + reviewedSettlementReservationKey(scope.seed);
 const revisions = regions.flatMap(() => [1, 2]);
 const buildingCount = regions.reduce((sum, { city }) => sum + city.plots.length, 0);
-const catalogRequest = mountain ? '**/seed180-mountain/catalog.json.gz' : '**/catalog.json.gz';
+const receiptsBeforeLast = revisions.map((revision, index) => index < revisions.length - 2 ? revision : null);
+const catalogRequest = snow ? '**/seed180-larkhollow/catalog.json.gz' : '**/catalog.json.gz';
 const keys = villagePlacementSaveKeys(scope.seed, last.review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
@@ -343,7 +348,9 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const report = { browser: browser?.version(), scope, placementSha256, pavedStageSha256,
     ...(mountain ? { mountain: { scope: mountainReview.scope, placementSha256: mountainReview.placementSha256,
-      pavedStageSha256: mountainReview.pavedStageSha256 } } : {}), runs: {} };
+      pavedStageSha256: mountainReview.pavedStageSha256 },
+      larkhollow: { scope: larkhollowReview.scope, placementSha256: larkhollowReview.placementSha256,
+        pavedStageSha256: larkhollowReview.pavedStageSha256 } } : {}), runs: {} };
   if (earlierSnow) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -353,9 +360,11 @@ try {
     const previousRelease = await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
     const before = await readCity(page);
     assert.equal(before.seed, scope.seed);
-    assert.equal(before.digest, last.review.priorSaveSha256);
-    assert.deepEqual(before.receipts, [1, 2, null, null]);
-    assert.equal(before.buildings, first.city.plots.length);
+    const earlierCount = before.receipts.findIndex(revision => revision === null) / 2;
+    assert.ok(Number.isInteger(earlierCount) && earlierCount >= 1 && earlierCount < regions.length);
+    assert.equal(before.digest, regions[earlierCount].review.priorSaveSha256);
+    assert.deepEqual(before.receipts, revisions.map((revision, index) => index < earlierCount * 2 ? revision : null));
+    assert.equal(before.buildings, regions.slice(0, earlierCount).reduce((sum, { city }) => sum + city.plots.length, 0));
     assert.ok(before.witnessRetired);
     sourceRoot = root;
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -363,14 +372,15 @@ try {
     const release = await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
     assert.notEqual(release, previousRelease);
     assert.deepEqual(await readCity(page), before);
-    // Earlier Snow had one cohort. Its exact completed receipts can still retire the old reservation.
-    await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: reservationKey, value: scope.generator });
+    // A release with a shorter reviewed region list can still finish its old reservation.
+    const previousReservation = earlierCount === 1 ? scope.generator : scope.generator + ':settlements-v' + earlierCount;
+    await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: reservationKey, value: previousReservation });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), before);
     assert.equal(await page.evaluate(key => localStorage.getItem(key), reservationKey), null);
-    report.runs.historicalSnow = { previousRelease, release, ...before, bothSnowReceiptsPreserved: true,
-      noMountainReceiptsCreated: true, originalReservationCompleted: true, exactColdPreviouslyPlayedSave: true };
+    report.runs.historicalSnow = { previousRelease, release, ...before, earlierRegionCount: earlierCount,
+      earlierReceiptsPreserved: true, noLaterRegionReceiptsCreated: true, originalReservationCompleted: true, exactColdPreviouslyPlayedSave: true };
     await context.close();
   } else if (historical) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
@@ -415,7 +425,7 @@ try {
       const write = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
         if (this === localStorage && key === interruption && this.getItem(witness) && !sessionStorage.getItem('permit-recovery') &&
-            (!secondRegion || sessionStorage.getItem('interrupt-mountain'))) {
+            (!secondRegion || sessionStorage.getItem('interrupt-last-region'))) {
           sessionStorage.setItem('interrupted-placement', 'yes');
           throw new DOMException('Simulated storage interruption', 'QuotaExceededError');
         }
@@ -426,7 +436,7 @@ try {
     if (useWebKit) report.browser = context.browser()?.version() ?? await page.evaluate(() => navigator.userAgent);
     if (retrySetup) await page.route(catalogRequest, route => route.abort());
     if (interrupt && mountain) await page.route(catalogRequest, async route => {
-      await page.evaluate(() => sessionStorage.setItem('interrupt-mountain', 'yes'));
+      await page.evaluate(() => sessionStorage.setItem('interrupt-last-region', 'yes'));
       await route.continue();
     });
     if (retrySetup || initialFallback || firstLaunch) {
@@ -506,7 +516,7 @@ try {
       const refused = await readCity(page);
       assert.equal(refused.seed, undefined);
       assert.equal(refused.digest, last.review.priorSaveSha256);
-      assert.deepEqual(refused.receipts, mountain ? [1, 2, null, null] : [null, null]);
+      assert.deepEqual(refused.receipts, receiptsBeforeLast);
       assert.ok(refused.witnessRetired);
       const held = await page.evaluate(async ({ seed, priorSeed }) => {
         const { openCombinedVillagePlayLease } = await import('/src/civilization/placement-owner.mjs');
@@ -525,7 +535,7 @@ try {
     }
     let foreignBytesPreserved;
     if (interrupt) {
-      if (mountain) assert.deepEqual((await readCity(page)).receipts, [1, 2, null, null]);
+      if (mountain) assert.deepEqual((await readCity(page)).receipts, receiptsBeforeLast);
       const torn = await page.evaluate(({ interruption, witness, base }) => {
         const previous = localStorage.getItem(interruption);
         sessionStorage.setItem('permit-recovery', 'yes');
@@ -568,9 +578,9 @@ try {
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
       initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
     report.runs[name] = {
-      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { mountainWriteRecoveredAfterSnow: true } : {}) } : {}),
+      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { larkhollowWriteRecoveredAfterSnowAndMountain: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
-      ...(retrySetup ? { ...(mountain ? { pavedSnowPreservedBeforeMountainRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
+      ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeLarkhollowRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
         completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
       coldReopenExact: true, ...(prior.length ? { priorSeedPreserved: true } : {}) };
     await context.close();

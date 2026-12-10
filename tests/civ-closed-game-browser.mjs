@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
@@ -785,10 +786,18 @@ const counterWitness = redwashCounter ? redwashFixture ? { access: { point: redw
   sourceVersion: redwashFixture.candidate.plan.sourceVersion, canonicalId: redwashFixture.candidate.plan.canonicalId } :
   JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
-let rows;
+let rows, unpackedFixtureRecord;
 if (stagedSettlement) {
   const { before, staged } = openVillagePlacementStage(record, identity).stage;
-  rows = [[SELECTED_SEED_KEY, String(seed)], [villagePlacementWitnessKey(seed), record]];
+  let storedWitness = record;
+  if (surveyedEvidence?.predecessor) {
+    const packed = 'mythwrought-civ-witness-gzip-v1:' + gzipSync(record).toString('base64');
+    if (packed.length < record.length) {
+      storedWitness = packed;
+      unpackedFixtureRecord = record;
+    }
+  }
+  rows = [[SELECTED_SEED_KEY, String(seed)], [villagePlacementWitnessKey(seed), storedWitness]];
   // Resume a witnessed interruption just before the base primary write.
   for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(staged, 'pack3') }))) {
     for (const [index, key] of keys.entries()) {
@@ -840,7 +849,7 @@ try {
   });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
+  await setup.evaluate(async ({ scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement,
     destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad, placementIdentities }) => {
@@ -866,7 +875,8 @@ try {
       worldStorage.setItem(RENDER_PREF, 'economy');
     }
     setMountainV8Active(rawStorage, true);
-    const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
+    const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed);
+    const storedWitness = worldStorage.getItem(witnessKey), record = unpackedFixtureRecord ?? storedWitness;
     const { before, staged } = openVillagePlacementStage(record, identity).stage;
     const placementOwners = { includePack3: Object.hasOwn(staged, 'pack3') };
     const destinationCell = [450, 256, 450];
@@ -925,7 +935,7 @@ try {
         worldStorage.setItem(key, unknown);
         try {
           const result = await window.fixture.resumeGenerated();
-          return { result, preserved: worldStorage.getItem(key) === unknown && worldStorage.getItem(witnessKey) === record };
+          return { result, preserved: worldStorage.getItem(key) === unknown && worldStorage.getItem(witnessKey) === storedWitness };
         } finally {
           worldStorage.setItem(key, original);
         }
@@ -1652,7 +1662,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
+  }, { scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-saffroncup-rc1';
-const ASSET_RELEASE='20261210-civ-saffroncup-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-larkhollow-rc1';
+const ASSET_RELEASE='20261210-civ-larkhollow-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -326,6 +326,15 @@ const SOURCE_ASSETS=[
   "./src/civilization/combined-settlement-region.mjs",
   "./src/civilization/reviewed-settlement-startup.mjs",
   "./src/civilization/reviewed-hearth-overlay.mjs",
+  "./assets/civilization/seed180-larkhollow/36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd.json.gz",
+  "./assets/civilization/seed180-larkhollow/4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f.json.gz",
+  "./assets/civilization/seed180-larkhollow/5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91.json.gz",
+  "./assets/civilization/seed180-larkhollow/5ecf7a897b1d8a3c4c30f0848186dbe455324ed35d0c1ce2339559c1f32dafb0.json.gz",
+  "./assets/civilization/seed180-larkhollow/79133b436b479f1b5b7c7da18fa8ffcd0c4d50b289fe2a0028084cbaa54c6b92.json.gz",
+  "./assets/civilization/seed180-larkhollow/7e9f257bb12228eca3ce1280d77f04c319543f0a8889d1bc3fc9ad94d09c7113.json.gz",
+  "./assets/civilization/seed180-larkhollow/approvals.json.gz",
+  "./assets/civilization/seed180-larkhollow/catalog.json.gz",
+  "./assets/civilization/seed180-larkhollow/review.mjs",
   "./assets/civilization/seed180-mountain/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
   "./assets/civilization/seed180-mountain/4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e.json.gz",
   "./assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",

@@ -199,7 +199,7 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     if(!isWorldAscensionGenerator(generator))throw Error('Settlement recovery could not verify the world profile');
   }
   const reviewed=pending!==null?await import('./civilization/reviewed-settlement-startup.mjs'):null;
-  if(reviewed&&pending!==generator&&pending!==reviewed.reviewedSettlementReservationValue(seed,generator))
+  if(reviewed&&!reviewed.matchesReviewedSettlementReservation(seed,generator,pending))
     throw Error('New settlement reservation does not match the world profile');
   if(storage.getItem(witness)!==null){
     const {recoverCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
