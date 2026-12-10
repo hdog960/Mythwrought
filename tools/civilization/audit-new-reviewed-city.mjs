@@ -6,16 +6,18 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
-import { villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
+import { reviewedCityReservationKey, villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { openVillagePlacementStage, villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
+import { SELECTED_SEED_KEY } from '../../src/seeds.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
 const offline = process.argv.includes('--offline');
 const temperate = process.argv.includes('--temperate');
 const historical = process.argv.includes('--historical');
-assert.ok(!historical || !offline);
-assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--historical'].includes(argument)));
+const retrySetup = process.argv.includes('--retry-setup');
+assert.ok([offline, historical, retrySetup].filter(Boolean).length <= 1);
+assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--historical', '--retry-setup'].includes(argument)));
 const { review } = await (temperate ? import('../../assets/civilization/negative88-temperate/review.mjs') :
   import('../../assets/civilization/seed42/review.mjs'));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -110,7 +112,7 @@ try {
       playerEditPreserved: true, cityReceiptsCreated: 0 };
     await context.close();
   }
-  for (const interrupt of historical ? [] : offline ? [false] : [false, true]) {
+  for (const interrupt of historical ? [] : offline || retrySetup ? [false] : [false, true]) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 },
       serviceWorkers: offline ? 'allow' : 'block' });
     if (interrupt) await context.addInitScript(({ interruption, witness }) => {
@@ -124,13 +126,30 @@ try {
       };
     }, { interruption, witness });
     const page = await context.newPage();
+    if (retrySetup) {
+      await page.route('**/catalog.json.gz', route => route.abort());
+      await page.addInitScript(({ selection, reservation, seed, generator }) => {
+        const write = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key, value) {
+          if (this === localStorage && key === selection && value === String(seed)) {
+            if (this.getItem(reservation) === generator) sessionStorage.setItem('reserved-before-select', 'yes');
+          }
+          return write.call(this, key, value);
+        };
+      }, { selection: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
+        reservation: V8_STORAGE_PREFIX + reviewedCityReservationKey(scope.seed), seed: scope.seed, generator: scope.generator });
+    }
     const warnings = [];
     const requestedGeometry = new Set();
+    let geometryRequests = 0;
     page.on('pageerror', error => warnings.push(error.message));
     page.on('console', message => { if (message.type() === 'warning') warnings.push(message.text()); });
     page.on('request', request => {
       const path = new URL(request.url()).pathname;
-      if (path.endsWith('.json.gz')) requestedGeometry.add(path);
+      if (path.endsWith('.json.gz')) {
+        requestedGeometry.add(path);
+        geometryRequests++;
+      }
     });
     page.on('dialog', dialog => dialog.accept());
     await page.goto(origin + '/?alpha-preview=1', { waitUntil: 'domcontentloaded' });
@@ -150,6 +169,28 @@ try {
     });
     await Promise.all([navigation, page.locator('#switchWorld').click()]);
     await enterSeed(page, scope.seed);
+    if (retrySetup) {
+      assert.equal(await page.evaluate(() => sessionStorage.getItem('reserved-before-select')), 'yes');
+      const refused = await readCity(page);
+      assert.equal(refused.seed, undefined);
+      assert.equal(refused.digest, review.priorSaveSha256);
+      assert.deepEqual(refused.receipts, [null, null]);
+      assert.ok(refused.witnessRetired);
+      const held = await page.evaluate(async seed => {
+        const { openCombinedVillagePlayLease } = await import('/src/civilization/placement-owner.mjs');
+        const unrelated = await openCombinedVillagePlayLease({ storage: localStorage, seed: 180 });
+        unrelated.close();
+        try {
+          const premature = await openCombinedVillagePlayLease({ storage: localStorage, seed });
+          premature.close();
+          return false;
+        } catch (error) { return error.message.includes('New settlement preparation is pending'); }
+      }, scope.seed);
+      assert.ok(held, 'The pending slot admitted a competing reader before placement');
+      await page.unroute('**/catalog.json.gz');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await enterSeed(page, scope.seed);
+    }
     let foreignBytesPreserved;
     if (interrupt) {
       const torn = await page.evaluate(({ interruption, witness, base }) => {
@@ -177,12 +218,22 @@ try {
     const result = await readCity(page);
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: [1, 2], buildings: city.plots.length, witnessRetired: true }, warnings.join('\n'));
+    const completedRequests = geometryRequests;
+    if (retrySetup) await page.evaluate(async ({ seed, generator }) => {
+      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const { reviewedCityReservationKey } = await import('/src/civilization/placement-owner.mjs');
+      // Rehearse a document closed after both receipts committed but before reservation retirement.
+      mountainV8Storage(localStorage).setItem(reviewedCityReservationKey(seed), generator);
+    }, scope);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
+    if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
     assert.equal(await page.evaluate(key => localStorage.getItem(key), prior), original);
-    report.runs[interrupt ? 'tornWrite' : offline ? 'installedOffline' : 'normal'] = {
+    report.runs[interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' : 'normal'] = {
       ...result, ...(interrupt ? { foreignBytesPreserved } : {}),
+      ...(retrySetup ? { reservedBeforeSelection: true, unverifiedStartupKeptPristineSave: true, pendingSlotReaderRefused: true,
+        completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
       coldReopenExact: true, priorSeedPreserved: true };
     await context.close();
   }

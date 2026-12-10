@@ -1,24 +1,36 @@
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
-import { SELECTED_SEED_KEY } from '../seeds.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
-import { villagePlacementWitnessKey } from './placement-owner.mjs';
+import { reviewedCityReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
-import { recoverReviewedVillagePlacement } from './service-placement.mjs';
+import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverReviewedVillagePlacement } from './service-placement.mjs';
+
+const reviewedCities = new Map([
+  [42, { directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }],
+  [-88, { directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }],
+]);
+
+function reviewedCityFor(seed, generator) {
+  if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedCities.get(seed);
+}
+
+/** Call only after the original new-world save has been verified. */
+export function reserveNewReviewedCity(storage, seed, generator) {
+  if (!reviewedCityFor(seed, generator)) return;
+  const key = reviewedCityReservationKey(seed);
+  if (storage.getItem(key) !== null) throw Error('New settlement reservation already exists');
+  storage.setItem(key, generator);
+  if (storage.getItem(key) !== generator) throw Error('New settlement reservation could not be saved');
+}
 
 async function openReview(seed, generator) {
-  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return null;
-  let directory, metadata;
-  if (seed === 42) {
-    directory = new URL('../../assets/civilization/seed42/', import.meta.url);
-    metadata = await import('../../assets/civilization/seed42/review.mjs');
-  } else if (seed === -88) {
-    directory = new URL('../../assets/civilization/negative88-temperate/', import.meta.url);
-    metadata = await import('../../assets/civilization/negative88-temperate/review.mjs');
-  }
-  const review = metadata?.review;
+  const catalog = reviewedCityFor(seed, generator);
+  if (!catalog) return null;
+  const directory = new URL('../../assets/civilization/' + catalog.directory + '/', import.meta.url);
+  const { review } = await catalog.read();
   return review?.scope.seed === seed && review.scope.generator === generator ? { directory, review } : null;
 }
 
@@ -41,15 +53,29 @@ export async function recoverNewReviewedCity(host) {
     matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord }) });
 }
 
+export async function hasCompletedNewReviewedCity({ indexedDB, seed, generator, verifyCurrent }) {
+  const resolved = await openReview(seed, generator);
+  if (!resolved) return false;
+  const { scope, placementSha256, pavedStageSha256 } = resolved.review;
+  const placement = villagePlacementReceiptReference(scope, placementSha256);
+  const paving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+  const read = reference => readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: verifyCurrent });
+  const receipts = await Promise.all([read(placement), read(paving)]);
+  return receipts.every((result, index) => result?.ok && result.replayed === true && result.receipt.revision === index + 1);
+}
+
 /** Build the reviewed city from untouched native terrain before the first play lease. */
 export async function placeNewReviewedCity({ storage, indexedDB, seed, generator, verifyCurrent }) {
   const resolved = await openReview(seed, generator);
   if (!resolved) return;
   const { directory, review } = resolved;
   const native = mountainV8Storage(storage);
-  const current = () => verifyCurrent() && native.getItem(SELECTED_SEED_KEY) === String(seed);
-  if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review)) return;
-  if (!current()) return;
+  const current = () => verifyCurrent() === true && native.getItem(reviewedCityReservationKey(seed)) === generator;
+  const state = await inspectCombinedVillagePlacement({ indexedDB, identity: review.scope, isCurrent: current });
+  if (!state.ok || state.state !== 'empty') return state;
+  if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review))
+    return { ok: false, state: 'unverified-prior-save' };
+  if (!current()) return { ok: false, state: 'selection-changed' };
 
   const { world, source } = openM2World(native, planM2WorldChoice(String(seed)));
   if (source !== 'primary' || world.base.generationProfile?.generator !== generator) return;

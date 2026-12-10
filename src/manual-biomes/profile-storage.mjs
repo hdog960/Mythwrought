@@ -134,12 +134,12 @@ export function loadFourRegionWorld(storage,seed,{
   return Object.freeze({world,mode:'four-regions',
     source:loaded.source,recovered:Boolean(loaded.recovered||metadata.recovered)});
 }
-export function saveFourRegionWorld(storage,world,{allowReplaceCorrupt=false,deferReloadVerification=false}={}){
+export function saveFourRegionWorld(storage,world,{select=true,allowReplaceCorrupt=false,deferReloadVerification=false}={}){
   if(!(world instanceof FourRegionWorld))throw Error('Not an authoritative biome world');
   const metadata=readFourRegionProfile(storage,world.seed);
   if(!metadata||JSON.stringify(metadata.profile)!==JSON.stringify(world.profile))
     throw Error('Missing/mismatched biome profile; refusing save');
-  const status=saveWorldSafe(storage,world,{allowReplaceCorrupt});
+  const status=saveWorldSafe(storage,world,{select,allowReplaceCorrupt});
   if(!status.ok||deferReloadVerification)return status;
   // Verify through the NEW profile-aware loader. Plain VoxelWorld.restore
   // would discard edits equal to OLD legacy terrain: that is not sufficient.

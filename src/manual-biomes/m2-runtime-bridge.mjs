@@ -99,14 +99,14 @@ export function openM2World(storage,choice){
  * If either step fails, do not pretend an atomic success: surface a FAILED
  * result including whether a sidecar write may already have completed.
  */
-export function saveM2World(storage,world,{allowReplaceCorrupt=false}={}){
+export function saveM2World(storage,world,{select=true,allowReplaceCorrupt=false}={}){
   // Ordinary current-profile saves only. Explicit recovery/import and all
   // historical generators keep the original cold validation path.
-  const operation=()=>saveM2WorldOriginal(storage,world,{allowReplaceCorrupt});
+  const operation=()=>saveM2WorldOriginal(storage,world,{select,allowReplaceCorrupt});
   return !allowReplaceCorrupt&&Object.getPrototypeOf(world?.base??{})===FourRegionWorld.prototype?
     withM8SaveReplay(world.base,operation):operation();
 }
-function saveM2WorldOriginal(storage,world,{allowReplaceCorrupt=false}={}){
+function saveM2WorldOriginal(storage,world,{select,allowReplaceCorrupt}){
   if(!(world instanceof Pack2LiveWorld)||
      !(world.base instanceof VoxelWorld)||world.seed!==world.base.seed)
     throw Error('Expected real Pack2LiveWorld with VoxelWorld base');
@@ -123,8 +123,8 @@ function saveM2WorldOriginal(storage,world,{allowReplaceCorrupt=false}={}){
   let base;
   // The combined reopen below verifies both profile-aware terrain and Pack 2.
   // Reuse that verification for the normal save instead of restoring terrain twice.
-  try{base=profiled?saveFourRegionWorld(storage,world.base,{allowReplaceCorrupt,deferReloadVerification:!allowReplaceCorrupt}):
-    saveWorldSafe(storage,world,{allowReplaceCorrupt});}
+  try{base=profiled?saveFourRegionWorld(storage,world.base,{select,allowReplaceCorrupt,deferReloadVerification:!allowReplaceCorrupt}):
+    saveWorldSafe(storage,world,{select,allowReplaceCorrupt});}
   catch(e){return Object.freeze({ok:false,stage:'base',
     partialCommit:!p2.unchanged,reason:String(e)});}
   if(!base?.ok)return Object.freeze({ok:false,stage:'base',

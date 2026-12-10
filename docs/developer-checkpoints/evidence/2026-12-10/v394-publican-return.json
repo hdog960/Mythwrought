@@ -1,0 +1,126 @@
+{
+  "release": "20261210-civ-startup-retry-rc1",
+  "scope": {
+    "site": "civ:surface-v1:-88:-3:-1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "namespace": "combined",
+  "chromium": "156.0.8078.79",
+  "placementSha256": "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3",
+  "pavedStageSha256": "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18",
+  "authoredBuildings": 23,
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "revokedAuthorityRefused": true,
+  "exactColdOrdinarySave": true,
+  "roadRetryReplayed": true,
+  "unrelatedOrdinarySavePreserved": true,
+  "stockStartupRecoveredCommittedJournal": true,
+  "exactColdReturnTrade": {
+    "revision": 6,
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 7,
+    "inventoryRevision": 1,
+    "items": {
+      "artifice:material:dry-twig": 1
+    }
+  },
+  "nativeBaseCharacters": 10528282,
+  "storedBaseCharacters": 1331742,
+  "workday": {
+    "restoredApproach": {
+      "id": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "routeIndex": 138,
+      "position": [
+        -2018.5,
+        8.93017578125,
+        -309.5
+      ],
+      "stance": [
+        -2018,
+        11,
+        -262
+      ]
+    },
+    "remote": {
+      "citizen": {
+        "id": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-tavern-counter",
+        "restored": true,
+        "completedCycles": 0,
+        "distant": {
+          "position": [
+            -2018.5,
+            8.93017578125,
+            -309.5
+          ]
+        }
+      },
+      "elapsed": 0.035
+    },
+    "serving": {
+      "citizen": {
+        "id": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "serve-in-taproom",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-1z141wo-4",
+          "position": [
+            -2017.4991323913662,
+            11.000027132277244,
+            -263.5899116804986
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "access": {
+        "canonicalId": "r1:tavern:desert:medium:001",
+        "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+        "citizenId": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+        "sourceRevision": 1,
+        "point": [
+          -2018,
+          11,
+          -262
+        ]
+      },
+      "elapsed": 30.425700000000113
+    },
+    "simulatedReturnSeconds": 30.390700000000113,
+    "transitions": [
+      {
+        "kind": "restored-far",
+        "point": [
+          -2018.5,
+          8.93017578125,
+          -309.5
+        ],
+        "horizontal": 2042.660275229339,
+        "distance": 2042.6611871719076
+      },
+      {
+        "kind": "return",
+        "point": [
+          -2018.5,
+          7.93947504894391,
+          -303.6885440000015
+        ],
+        "horizontal": 42.20039389437098,
+        "distance": 42.31130058157725
+      }
+    ],
+    "stockTradeAfterReturn": true,
+    "renderPreset": "economy"
+  },
+  "rehearsal": "Temporary cold-start fixture on the exact authored route. Stock gameplay completed the loaded return and purchase."
+}

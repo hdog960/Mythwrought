@@ -10,7 +10,7 @@ import { saffroncupCommute } from '../../src/civilization/saffroncup-city-commut
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-leave', '--publican-route-edit', '--publican-route-block', '--publican-route-save-blocked', '--economy-scale', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-leave', '--publican-return-entry', '--publican-route-edit', '--publican-route-block', '--publican-route-save-blocked', '--economy-scale', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -19,8 +19,9 @@ const stockPayout = mode === '--stock-production-payout';
 const stockHandcraft = stockPayout || mode === '--stock-handcraft';
 const stockCounterLeave = mode === '--stock-counter-leave';
 const stockCounterReturn = stockCounterLeave || mode === '--stock-counter-return';
+const publicanReturnEntry = mode === '--publican-return-entry';
 const economyScale = mode === '--economy-scale';
-const stockCommerce = stockHandcraft || stockCounterReturn || economyScale || mode === '--stock-commerce';
+const stockCommerce = stockHandcraft || stockCounterReturn || publicanReturnEntry || economyScale || mode === '--stock-commerce';
 const publicanRouteEdit = mode === '--publican-route-edit';
 const publicanRouteSaveBlocked = mode === '--publican-route-save-blocked';
 const publicanRouteBlock = publicanRouteSaveBlocked || mode === '--publican-route-block';
@@ -42,6 +43,17 @@ const pairedTransaction = mode === '--paired-transaction' || stockPaired;
 const pavingTransaction = pairedTransaction || mode === '--paving-transaction';
 const cohortTransaction = pavingTransaction || mode === '--cohort-transaction';
 const combined = stock || cohortTransaction || mode === '--combined';
+async function buyStockDryTwig(page) {
+  await page.getByRole('button', { name: 'Trade', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Commerce' });
+  await panel.locator('article').filter({ hasText: 'Buy Dry Twig' })
+    .getByRole('button', { name: 'Review offer', exact: true }).click();
+  await panel.getByText('120 coins — confirm to trade.').waitFor();
+  await panel.getByRole('button', { name: 'Confirm trade', exact: true }).click();
+  await panel.getByText('Trade confirmed.').waitFor();
+  await panel.getByRole('button', { name: 'Close', exact: true }).click();
+  await panel.waitFor({ state: 'hidden' });
+}
 const readTransitions = async page => {
   // Streaming transitions (route-edge, left-behind) happen beyond the 32-block creature draw distance.
   const transitions = await page.evaluate(() => window.__mythwroughtTest.stockDesertCityTransitions());
@@ -109,7 +121,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -502,14 +514,15 @@ try {
       'Ordinary recovery affected the unrelated world or left a witness');
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
-    let production;
+    let production, returnTrade;
     if (stockCommerce) {
       const economy = await import('/src/age-of-integration/private-roster-adoption.mjs');
       const shared = { indexedDB: database, scope: transactionScope, seed, isCurrent: () => true };
       const merchant = await economy.readPrivateCreatureRoster(shared);
       const slat = 'artifice:material:splitwood-slat';
       // v381: the ordinary city pays each covered craft once from the finite fixture treasury.
-      const expected = stockPayout || economyScale ? null : stockCounterReturn ? { revision: 9, wallet: 760, funds: 1240, stock: 6,
+      const expected = stockPayout || economyScale ? null : publicanReturnEntry ? { revision: 6, wallet: 880, funds: 1120, stock: 7,
+        inventoryRevision: 1, items: { 'artifice:material:dry-twig': 1 } } : stockCounterReturn ? { revision: 9, wallet: 760, funds: 1240, stock: 6,
         inventoryRevision: 2, items: { 'artifice:material:dry-twig': 2 } } : stockHandcraft ? { revision: 11, wallet: 810, funds: 1240, stock: 6, inventoryRevision: 3,
         items: { [slat]: 1 }, treasury: 0 } :
         { revision: 9, wallet: 960, funds: 1040, stock: 8, inventoryRevision: 2, items: {} };
@@ -519,7 +532,10 @@ try {
           merchant.merchantAccount.stock === expected.stock && merchant.inventory.revision === expected.inventoryRevision &&
           same(merchant.inventory.stock, expected.items) && merchant.merchantPending === null &&
           merchant.merchantAccount.treasury === expected.treasury,
-          'Stock native commerce failed to recover exact purse, stock and inventory state');
+          'Stock native commerce failed to recover exact purse, stock and inventory state: ' + JSON.stringify({ expected,
+            revision: merchant.merchantOfferAggregateRevision, account: merchant.merchantAccount, inventory: merchant.inventory,
+            pending: merchant.merchantPending }));
+        if (publicanReturnEntry) returnTrade = expected;
       } else if (economyScale) {
         const { openGameplayTransactions } = await import('/src/age-of-integration/gameplay-transactions.mjs');
         const { openPrivateStarterCombat } = await import('/src/age-of-integration/private-starter-combat.mjs');
@@ -665,10 +681,11 @@ try {
       ...(stock ? { ...(!stockPaired ? { stockStartupRecoveredCommittedJournal: true } : {}), ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       ...(production ? { production } : {}),
+      ...(returnTrade ? { exactColdReturnTrade: returnTrade } : {}),
       ...(coldVoxels ? { coldVoxels } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -677,7 +694,8 @@ try {
     quota = await rehearsal(rawPage, 'raw-quota');
     await rawContext.close();
   }
-  const context = await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' });
+  const context = await browser.newContext({ viewport: publicanReturnEntry ? { width: 640, height: 300 } :
+    { width: 844, height: 390 }, serviceWorkers: 'block' });
   const first = await context.newPage();
   await first.goto(url + '/rehearse');
   let prepared = await rehearsal(first, 'stage');
@@ -712,6 +730,32 @@ try {
       await first.close();
     } else {
       prepared = await rehearsal(first, 'stock-commit', prepared);
+    }
+    let returnWorkday;
+    if (publicanReturnEntry) {
+      // Begin just outside the game's resident surface window, on the same committed route.
+      returnWorkday = await first.evaluate(async ({ scope, placementReceipt, roadReceipt }) => {
+        const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const { RENDER_PREF } = await import('/src/render-budget.mjs');
+        const { saveFingerprint } = await import('/src/persistence.mjs');
+        const { desertCityWorkdayMovement, readDesertCityWorkdays, saffroncupLedgerWorkdaySuffix } =
+          await import('/src/civilization/desert-city-resident.mjs');
+        const { routePosition } = await import('/src/civilization/workplace-citizen.mjs');
+        const residence = readDesertCityWorkdays(placementReceipt, roadReceipt).find(row => row.commute);
+        if (!residence) throw Error('Original publican assignment not verified');
+        const { assignment: { id, home }, placement: { digest }, commute } = residence;
+        const { shifts } = desertCityWorkdayMovement(residence);
+        const routeIndex = 138, position = commute.route[routeIndex];
+        const movement = { shift: 0, waypoint: routeIndex - 1, wait: 0, position, completedCycles: 0 };
+        if (!routePosition(movement, home, shifts)) throw Error('Starting pose does not belong to the reviewed commute');
+        const storage = mountainV8Storage(localStorage);
+        const key = 'mythwrought-civ-' + id + saffroncupLedgerWorkdaySuffix + '-workday-v1:' + scope.seed;
+        if (storage.getItem(key) !== null) throw Error('Unexpected prior publican workday');
+        const payload = JSON.stringify({ version: 1, id, placement: digest, movement });
+        storage.setItem(key, JSON.stringify({ payload, checksum: saveFingerprint(payload) }));
+        storage.setItem(RENDER_PREF, 'economy');
+        return { id, routeIndex, position, stance: commute.publicCounter.point };
+      }, { scope, placementReceipt: prepared.placement, roadReceipt: prepared.road });
     }
     const nativeWorker = workerCourt ? JSON.parse(await readFile(workdayPath, 'utf8')) : null;
     if (nativeWorker) {
@@ -880,6 +924,36 @@ try {
       await journal.getByRole('heading', { name, exact: true }).waitFor();
       assert.equal(await readQuest(), raw);
       adventure = { receipts: recorded.receipts, trackedArrival: arrival.id, trackedMarket: market.id, exactColdJournal: true };
+    } else if (returnWorkday) {
+      await continued.bringToFront();
+      const remote = await continued.waitForFunction(() => {
+        const game = window.__mythwroughtTest, citizen = game.stockDesertCityPublican()?.citizen;
+        return citizen?.restored && citizen.distant && !citizen.actor && { citizen, elapsed: game.mobStatus().elapsed };
+      }, undefined, { timeout: 60000, polling: 200 }).then(handle => handle.jsonValue());
+      assert.equal(remote.citizen.id, returnWorkday.id);
+      assert.equal(remote.citizen.intent, 'walk-to-tavern-counter');
+      await continued.evaluate(stance => window.__mythwroughtTest.teleportCave(...stance), returnWorkday.stance);
+      const serving = await continued.waitForFunction(() => {
+        const game = window.__mythwroughtTest, state = game.stockDesertCityPublican();
+        return state?.access && state.citizen?.actor?.grounded && { ...state, elapsed: game.mobStatus().elapsed };
+      }, undefined, { timeout: 240000, polling: 200 }).then(handle => handle.jsonValue()).catch(async error => {
+        const diagnostic = await continued.evaluate(() => {
+          const game = window.__mythwroughtTest;
+          return { elapsed: game.mobStatus().elapsed, pose: game.m5ObservedPose(), citizen: game.stockDesertCityPublican(),
+            transitions: game.stockDesertCityTransitions(), route: game.stockDesertCityRoute() };
+        });
+        throw Error('Restored publican did not staff the counter: ' + JSON.stringify(diagnostic), { cause: error });
+      });
+      assert.equal(serving.citizen.id, returnWorkday.id);
+      assert.equal(serving.citizen.intent, 'serve-in-taproom');
+      assert.deepEqual(serving.access.point, returnWorkday.stance);
+      await buyStockDryTwig(continued);
+      const transitions = await readTransitions(continued);
+      const returns = transitions.filter(row => row.kind === 'return');
+      assert.equal(returns.length, 1);
+      assert.ok(returns[0].horizontal >= 31, 'The publican entered inside creature draw distance');
+      workday = { restoredApproach: returnWorkday, remote, serving, simulatedReturnSeconds: serving.elapsed - remote.elapsed,
+        transitions, stockTradeAfterReturn: true, renderPreset: 'economy' };
     } else if (publican) {
       const stance = [-2018, 11, -262];
       await continued.bringToFront();
@@ -902,20 +976,9 @@ try {
       if (economyScale) {
         workday = { ...serving, secondWriterRefused, fixtureTerms: true };
       } else if (stockCounterReturn) {
-        const buyOnce = async page => {
-          await page.getByRole('button', { name: 'Trade', exact: true }).click();
-          const panel = page.getByRole('region', { name: 'Commerce' });
-          await panel.locator('article').filter({ hasText: 'Buy Dry Twig' })
-            .getByRole('button', { name: 'Review offer', exact: true }).click();
-          await panel.getByText('120 coins — confirm to trade.').waitFor();
-          await panel.getByRole('button', { name: 'Confirm trade', exact: true }).click();
-          await panel.getByText('Trade confirmed.').waitFor();
-          await panel.getByRole('button', { name: 'Close', exact: true }).click();
-          await panel.waitFor({ state: 'hidden' });
-        };
         const chunkDistance = (a, b) => Math.max(Math.abs(Math.floor(a[0] / 16) - Math.floor(b[0] / 16)),
           Math.abs(Math.floor(a[2] / 16) - Math.floor(b[2] / 16)));
-        await buyOnce(continued);
+        await buyStockDryTwig(continued);
         // A slow renderer can advance only a fraction of the wall time in simulation.
         const { workplaceSeconds } = desertCityWorkdayMovement({ commute: saffroncupCommute });
         const started = await continued.evaluate(() => window.__mythwroughtTest.mobStatus().elapsed);
@@ -973,7 +1036,7 @@ try {
           assert.equal(returned.citizen.id, serving.citizen.id);
           assert.equal(returned.citizen.intent, 'serve-in-taproom');
           assert.deepEqual(returned.access.point, stance);
-          await buyOnce(continued);
+          await buyStockDryTwig(continued);
           const transitions = await readTransitions(continued);
           await continued.close();
           workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, transitions, heldWhileServing, steppedOff,
@@ -1041,7 +1104,7 @@ try {
           assert.equal(returned.citizen.id, serving.citizen.id);
           assert.equal(returned.citizen.intent, 'serve-in-taproom');
           assert.deepEqual(returned.access.point, stance);
-          await buyOnce(reopened);
+          await buyStockDryTwig(reopened);
           const transitions = [...firstTransitions, ...await readTransitions(reopened)];
           await reopened.close();
           workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, heldWhileServing, steppedOff, leftAfterSeconds,
