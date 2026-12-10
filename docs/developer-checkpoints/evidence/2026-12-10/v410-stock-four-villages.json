@@ -1,0 +1,337 @@
+{
+  "release": "20261210-civ-brookmere-rc1",
+  "runtimeHead": "45668d19bf6f8d1d7e10771dca6718de6d3b375b",
+  "cacheManifestSha256": "17db3739519b0ff1d76398cf741af9e7d148abbd7c1e7464fae837b096859b65",
+  "cacheManifestEntries": 902,
+  "nativeTestsPassed": 24,
+  "reservationVersions": {
+    "current": "mythwrought-world-ascension-v45:settlements-v4",
+    "historicalVersionsAccepted": [
+      1,
+      2,
+      3
+    ],
+    "invalidVersionsRefused": true
+  },
+  "freshChromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "runs": {
+      "firstLaunch": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625",
+        "receipts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 24,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "coldReopenExact": true
+      }
+    },
+    "bathhouse": {
+      "marker": {
+        "id": "screeledge-switchback-stone-baths",
+        "label": "Screeledge Switchback Stone Baths",
+        "kind": "institution",
+        "x": 1866.5,
+        "y": 13,
+        "z": 2773.5
+      },
+      "discoveredThroughOriginalEntrance": true,
+      "selectedOnStockMap": true,
+      "savedMarkerExact": true
+    },
+    "lanternHouse": {
+      "marker": {
+        "id": "larkhollow-house",
+        "label": "Larkhollow Lantern House",
+        "kind": "institution",
+        "x": -310.5,
+        "y": 10,
+        "z": 2688.5
+      },
+      "discoveredThroughOriginalEntrance": true,
+      "selectedOnStockMap": true,
+      "savedMarkerExact": true
+    }
+  },
+  "earlierThreeRegionReservation": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "runs": {
+      "historicalSnow": {
+        "previousRelease": "20261210-civ-larkhollow-map-rc1",
+        "release": "20261210-civ-brookmere-rc1",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "524f682f4fa413adcc8222881056c0b025429c03ea1043bace11584d6ca80633",
+        "receipts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          null,
+          null
+        ],
+        "buildings": 18,
+        "witnessRetired": true,
+        "earlierRegionCount": 3,
+        "earlierReceiptsPreserved": true,
+        "noLaterRegionReceiptsCreated": true,
+        "originalReservationCompleted": true,
+        "exactColdPreviouslyPlayedSave": true
+      }
+    }
+  },
+  "missingBrookmereSourceRetry": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "runs": {
+      "startupRetry": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625",
+        "receipts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 24,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "earlierRegionsPreservedBeforeBrookmereRetry": true,
+        "pendingSlotReaderRefused": true,
+        "completedReceiptsRetiredReservationWithoutGeometry": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    }
+  },
+  "disconnectedWebKit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "runs": {
+      "installedOffline": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625",
+        "receipts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 24,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "innkeeper": {
+      "marker": {
+        "id": "frostmug-hearth-180--3-0",
+        "kind": "institution",
+        "x": -1824.5,
+        "y": 8,
+        "z": 395.5,
+        "label": "Frostmug Hearth"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": false,
+          "actor": {
+            "id": "mob-50-1",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": true,
+          "actor": {
+            "id": "mob-50-4",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  }
+}

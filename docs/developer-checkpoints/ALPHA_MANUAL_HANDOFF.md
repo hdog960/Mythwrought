@@ -20,6 +20,10 @@ node tools/devkit/continuity.mjs handoff --handoff-zip ../Mythwrought-Alpha-hand
 
 Send the ZIP and the `publishedHead` reported by the command with the copy-ready prompt. The checkout can remain on an older revision when exporting a published handoff.
 
+## Physical iPhone recorder qualification
+
+Use the exact final Alpha candidate and the prior installed release when qualifying the landscape Home Screen app on the target physical iPhone. Start the single REC option at its provisional 30-second maximum. If a candidate fails at the original canvas resolution, 24 FPS capture request, browser-selected encoding quality and 24 MiB cap, test 25, 20, 15, 10 and 5 seconds in that order. Stop at the first duration that passes the full motion and responsiveness, early stop, preview, Save Video, native Share and background interruption checks. Record the iPhone model, iOS version, both release identifiers, decoded clip dimensions, duration, observed frame rate, bytes and gameplay comparison. [Final Alpha qualification procedure](../civilization/UNIFIED_ALPHA_ROADMAP.md#mw09--physical-device-and-alpha-readiness) · [Desktop recorder measurements](evidence/2026-12-10/v406-recorder-duration.json)
+
 ## Continue ordinary city persistence
 
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
