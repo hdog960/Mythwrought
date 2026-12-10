@@ -27,13 +27,14 @@ const preserveOasisAccess = flags.includes('--preserve-oasis-access');
 const townSource = flags.includes('--town-source');
 const useTownIntake = completedFixture === '--archived-town-intake';
 const snowSource = flags.includes('--snow-source');
+const useSnowIntake = completedFixture === '--archived-snow-intake';
 const woodlandSource = flags.includes('--woodland-source');
 const naturalSnow = snowSource && natural;
 const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
 const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
-  (!useTownIntake || townSource) &&
+  (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
   (!retainNaturalApproaches || paved) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
   (!woodlandSource || !natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
@@ -42,7 +43,7 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access'].includes(flag)),
-  'Pass pinned Builder and an exact cohort stage or --archived-town-intake with --town-source. Use --snow-source for the six original Snow sources, ' +
+  'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source or --archived-snow-intake with --snow-source. Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -53,9 +54,10 @@ if (woodlandSource) sourceEvidence = 'v318-woodland-pocket-services-native.json'
 if (snowSource) sourceEvidence = 'v315-snow-greenhouse-native.json';
 const classification = townSource ? 'town' : 'village';
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
+const intakeName = useTownIntake ? 'civ-v45-seed19-desert-town-admission.json' : useSnowIntake ? 'v316-snow-village-admission.json' : null;
 const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
-  await Promise.all([openPinnedBuilderSources(builder), parse(useTownIntake ?
-    new URL('civ-v45-seed19-desert-town-admission.json', archive) : completedFixture), parse(new URL(sourceEvidence, archive)),
+  await Promise.all([openPinnedBuilderSources(builder), parse(intakeName ? new URL(intakeName, archive) : completedFixture),
+    parse(new URL(sourceEvidence, archive)),
   load('src/building-pool/unified/placement.mjs')]);
 let scope, originalPlots;
 if (useTownIntake) {
@@ -69,6 +71,18 @@ if (useTownIntake) {
   assert.equal(fixtureBundle.townAdmissions, 0);
   originalPlots = fixtureBundle.buildings;
   assert.equal(new Set(originalPlots.map(plot => plot.canonicalId)).size, 12);
+} else if (useSnowIntake) {
+  const signedNative = await parse(new URL('v316-snow-terrain-corridor-native.json', archive));
+  scope = fixtureBundle.scope;
+  assert.deepEqual(scope, signedNative.scope);
+  assert.equal(fixtureBundle.builderHead, builderHead);
+  assert.equal(fixtureBundle.placementSha256, signedNative.materialized.placementSha256);
+  assert.equal(fixtureBundle.exactTerrainPlacementEvidence, 6);
+  assert.equal(fixtureBundle.exactLiveVisualEvidence, 6);
+  assert.equal(fixtureBundle.existingVillageAdmissions, 0);
+  originalPlots = fixtureBundle.buildings;
+  assert.deepEqual(originalPlots.map(({ canonicalId: id, sourceVersion: version, origin, turns }) => ({ id, version, origin, turns })),
+    signedNative.plotted);
 } else {
   const record = woodlandSource ? fixtureBundle.extensions.at(-1) : snowSource ? fixtureBundle.extension.record : fixtureBundle.record;
   assert.equal(createHash('sha256').update(record).digest('hex'), sourceProof.replay.stage.sha256);

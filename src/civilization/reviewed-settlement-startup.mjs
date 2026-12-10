@@ -6,9 +6,11 @@ import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverReviewedVillagePlacement } from './service-placement.mjs';
 
 const reviewedSettlements = new Map([
+  [180, { directory: 'seed180-snow', read: () => import('../../assets/civilization/seed180-snow/review.mjs') }],
   [42, { directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }],
   [-88, { directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }],
   [-743, { directory: 'negative743-woodland', read: () => import('../../assets/civilization/negative743-woodland/review.mjs') }],
@@ -98,12 +100,8 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
     isGeographicallyEligible: entry => poses.has(entry.canonicalId), candidatesPerPlot: poses.size,
     isReserved: (x, z) => !!district && (x < district.minX || x >= district.minX + district.size ||
       z < district.minZ || z >= district.minZ + district.size),
-    buildHearthsDoorSuccessor(blueprint) {
-      const doors = review.doorOverlays?.[blueprint.id];
-      if (doors || !blueprint.placements.some(cell => cell.role === 'door'))
-        return { original: blueprint, staticPlacements: blueprint.placements, doors: doors ?? [] };
-      return buildHearthsDoorSuccessor(blueprint);
-    },
+    buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
+      poses.get(blueprint.id)?.sourceVersion, review, buildHearthsDoorSuccessor),
     plotOptions(entry) {
       if (entry.canonicalId !== review.selection[index]?.canonicalId) return { centers: [] };
       const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);

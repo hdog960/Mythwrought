@@ -9,6 +9,7 @@ import { discoverSettlementSite } from '../../src/civilization/site-discovery.mj
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openTownService } from './town-service-survey.mjs';
@@ -78,6 +79,7 @@ const projectedSources = native.selection.map(({ canonicalId, sourceVersion }) =
   return { ...source, sourceSelection: 'bounded' };
 });
 const biome = surveyedHearths ? inherited.get(native.selection[0].canonicalId).biome : native.site.biome;
+const snowHearths = hearthVillage && biome === 'snow';
 if (desertTown) {
   assert.equal(biome, 'desert');
   assert.equal(intake.exactBuilderNativeVersions, 12);
@@ -162,7 +164,7 @@ for (const { canonicalId, sourceVersion, origin, turns, builderVisuals = [], sto
   if (Array.isArray(blueprint.voxels)) tradeIds.add(canonicalId);
   if (blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1')
     institutions.set(canonicalId, prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract));
-  const fixturePlacement = fixture?.sourceVersion === sourceVersion ? fixture.placement : undefined;
+  const fixturePlacement = !snowHearths && fixture?.sourceVersion === sourceVersion ? fixture.placement : undefined;
   const originalPlacement = institutions.get(canonicalId)?.contract ?? fixturePlacement ?? createHearthFixtureContract(blueprint, {
     sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
   });
@@ -275,6 +277,10 @@ assert.equal(reads, 1);
 let leaseProof;
 if (leasePorts) {
   const { buildHearthsDoorSuccessor, hearthsDoorCrossing } = leasePorts;
+  const [snowSources, snowCottage] = snowHearths ? await Promise.all([
+    import(pathToFileURL(resolve(builder, 'src/building-pool/roadmap-1a/m1-physical-sources.mjs'))),
+    readFile(new URL('v311-snow-cottage-native.json', archive), 'utf8').then(JSON.parse),
+  ]) : [];
   const ochreshade = desertTown ? (await import(pathToFileURL(resolve(builder,
     'src/building-pool/unified/regional-service-furnishing-repairs.mjs')))).buildOchreshadeFurnishingRepairOverlay() : null;
   const expectedTradePositions = new Map();
@@ -289,6 +295,10 @@ if (leasePorts) {
     buildHearthsDoorSuccessor(blueprint) {
       const institution = institutions.get(blueprint.id);
       if (institution) return institution.overlay;
+      if (snowHearths) return nativeHearthOverlay(blueprint, {
+        buildHearthsDoorSuccessor, auditM1PhysicalSources: snowSources.auditM1PhysicalSources,
+        mount: blueprint.id === snowCottage.canonicalId ? snowCottage.mount : undefined,
+      }).overlay;
       if (blueprint.id === ochreshade?.original.id) {
         assert.deepEqual(blueprint, ochreshade.original);
         return ochreshade;

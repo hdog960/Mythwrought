@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-seed19-town-rc1';
-const ASSET_RELEASE='20261210-civ-seed19-town-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-snow-village-rc1';
+const ASSET_RELEASE='20261210-civ-snow-village-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -325,6 +325,16 @@ const SOURCE_ASSETS=[
   "./src/civilization/cohort-placement.mjs",
   "./src/civilization/combined-settlement-region.mjs",
   "./src/civilization/reviewed-settlement-startup.mjs",
+  "./src/civilization/reviewed-hearth-overlay.mjs",
+  "./assets/civilization/seed180-snow/6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec.json.gz",
+  "./assets/civilization/seed180-snow/7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703.json.gz",
+  "./assets/civilization/seed180-snow/8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd.json.gz",
+  "./assets/civilization/seed180-snow/928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa.json.gz",
+  "./assets/civilization/seed180-snow/approvals.json.gz",
+  "./assets/civilization/seed180-snow/b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224.json.gz",
+  "./assets/civilization/seed180-snow/catalog.json.gz",
+  "./assets/civilization/seed180-snow/fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da.json.gz",
+  "./assets/civilization/seed180-snow/review.mjs",
   "./assets/civilization/negative743-woodland/36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd.json.gz",
   "./assets/civilization/negative743-woodland/4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f.json.gz",
   "./assets/civilization/negative743-woodland/5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91.json.gz",

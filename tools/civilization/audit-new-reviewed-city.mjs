@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { extname, resolve, sep } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -16,21 +17,26 @@ const offline = process.argv.includes('--offline');
 const temperate = process.argv.includes('--temperate');
 const woodland = process.argv.includes('--woodland');
 const town = process.argv.includes('--town');
+const snow = process.argv.includes('--snow');
 const historical = process.argv.includes('--historical');
 const retrySetup = process.argv.includes('--retry-setup');
 const initialFallback = process.argv.includes('--initial-fallback');
-assert.ok([offline, historical, retrySetup, initialFallback].filter(Boolean).length <= 1);
+const firstLaunch = process.argv.includes('--first-launch');
+const useWebKit = process.argv.includes('--webkit');
+assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
+assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!initialFallback || woodland || town);
-assert.ok([temperate, woodland, town].filter(Boolean).length <= 1);
-assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--historical',
-  '--retry-setup', '--initial-fallback'].includes(argument)));
-const { review } = await (town ? import('../../assets/civilization/seed19-town/review.mjs') :
-  woodland ? import('../../assets/civilization/negative743-woodland/review.mjs') :
-  temperate ? import('../../assets/civilization/negative88-temperate/review.mjs') :
-  import('../../assets/civilization/seed42/review.mjs'));
+assert.ok(!firstLaunch || snow);
+assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
+assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit'].includes(argument)));
+const directory = snow ? 'seed180-snow' : town ? 'seed19-town' : woodland ? 'negative743-woodland' :
+  temperate ? 'negative88-temperate' : 'seed42';
+const { review } = await import('../../assets/civilization/' + directory + '/review.mjs');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256 } = review;
-const archive = resolve(root, 'docs/developer-checkpoints/evidence', town ? '2026-12-10/v396-seed19-town.stage.json.gz' :
+const archive = resolve(root, 'docs/developer-checkpoints/evidence', snow ? '2026-12-10/v397-snow.stage.json.gz' :
+  town ? '2026-12-10/v396-seed19-town.stage.json.gz' :
   woodland ? '2026-12-10/v395-woodland.stage.json.gz' :
   temperate ? '2026-12-10/v392-negative88-temperate-city.stage.json.gz' : '2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz');
 const { placement, paved } = JSON.parse(gunzipSync(await readFile(archive)));
@@ -42,7 +48,7 @@ const keys = villagePlacementSaveKeys(scope.seed, review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
 const base = V8_STORAGE_PREFIX + keys.base[0];
-const priorSeeds = initialFallback && town ? [180, -743] : [180];
+const priorSeeds = firstLaunch ? [] : snow ? [42] : initialFallback && town ? [180, -743] : [180];
 const prior = priorSeeds.map(seed => V8_STORAGE_PREFIX + villagePlacementSaveKeys(seed).base[0]);
 const expected = { scope, includePack3: review.includePack3, witness,
   exact: sha256(JSON.stringify(road.staged)), refs: [villagePlacementReceiptReference(scope, placementSha256),
@@ -50,9 +56,11 @@ const expected = { scope, includePack3: review.includePack3, witness,
 
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+let originDisconnected = false;
 const server = createServer(async (request, response) => {
+  if (originDisconnected) return request.socket.destroy();
   const { pathname } = new URL(request.url, 'http://localhost');
-  if ((historical || initialFallback) && pathname === '/rehearse')
+  if ((historical || initialFallback || snow) && pathname === '/rehearse')
     return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>World save rehearsal</title>');
   const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(root + sep)) return response.writeHead(404).end();
@@ -63,8 +71,8 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port;
-const { chromium } = createRequire(import.meta.url)('playwright');
-let browser;
+const { chromium, webkit } = createRequire(import.meta.url)('playwright');
+let browser, webkitContext, webkitProfile;
 const timeout = 240_000;
 
 async function enterSeed(page, seed) {
@@ -91,9 +99,10 @@ async function readCity(page) {
 }
 
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+  if (useWebKit) webkitProfile = await mkdtemp(resolve(tmpdir(), 'mythwrought-webkit-settlement-'));
+  else browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const report = { browser: browser.version(), scope, placementSha256, pavedStageSha256, runs: {} };
+  const report = { browser: browser?.version(), scope, placementSha256, pavedStageSha256, runs: {} };
   if (historical) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -123,9 +132,12 @@ try {
       playerEditPreserved: true, cityReceiptsCreated: 0 };
     await context.close();
   }
-  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback ? [false] : [false, true]) {
-    const context = await browser.newContext({ viewport: { width: 800, height: 460 },
-      serviceWorkers: offline ? 'allow' : 'block' });
+  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch ? [false] : [false, true]) {
+    const options = { viewport: { width: 800, height: 460 }, serviceWorkers: offline ? 'allow' : 'block' };
+    const context = useWebKit ? await webkit.launchPersistentContext(webkitProfile, {
+      ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
+    }) : await browser.newContext(options);
+    if (useWebKit) webkitContext = context;
     if (interrupt) await context.addInitScript(({ interruption, witness }) => {
       const write = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
@@ -137,8 +149,9 @@ try {
       };
     }, { interruption, witness });
     const page = await context.newPage();
+    if (useWebKit) report.browser = context.browser()?.version() ?? await page.evaluate(() => navigator.userAgent);
     if (retrySetup) await page.route('**/catalog.json.gz', route => route.abort());
-    if (retrySetup || initialFallback) {
+    if (retrySetup || initialFallback || firstLaunch) {
       await page.addInitScript(({ selection, reservation, seed, generator }) => {
         const write = Storage.prototype.setItem;
         Storage.prototype.setItem = function (key, value) {
@@ -166,7 +179,10 @@ try {
     const launch = origin + '/?alpha-preview=1';
     const getPriorSave = () => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), prior);
     let original;
-    if (initialFallback) {
+    if (firstLaunch) {
+      original = [];
+      await page.goto(launch, { waitUntil: 'domcontentloaded' });
+    } else if (initialFallback) {
       await page.goto(origin + '/rehearse');
       await page.evaluate(async ({ generator, priorSeeds }) => {
         const { createMountainV8IsolatedWorld } = await import('/src/manual-biomes/mountain-v8-new-world-admission.mjs');
@@ -175,12 +191,25 @@ try {
       original = await getPriorSave();
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
     } else {
+      const [priorSeed] = priorSeeds;
+      if (snow) {
+        await page.goto(origin + '/rehearse');
+        await page.evaluate(async ({ seed, generator }) => {
+          const { createMountainV8IsolatedWorld } = await import('/src/manual-biomes/mountain-v8-new-world-admission.mjs');
+          const { mountainV8Storage, setMountainV8Active } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+          const { saveM2World } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
+          const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
+          if (!saveM2World(mountainV8Storage(localStorage), world).ok) throw Error('Could not select the prior test world');
+          setMountainV8Active(localStorage, true);
+        }, { seed: priorSeed, generator: scope.generator });
+      }
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
-      await enterSeed(page, 180);
-      assert.equal(await page.evaluate(() => window.__mythwroughtTest?.fourBiomeProfile()?.seed), 180, warnings.join('\n'));
+      await enterSeed(page, priorSeed);
+      assert.equal(await page.evaluate(() => window.__mythwroughtTest?.fourBiomeProfile()?.seed), priorSeed, warnings.join('\n'));
       if (offline) {
         await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout, polling: 250 });
-        await context.setOffline(true);
+        if (useWebKit) originDisconnected = true;
+        else await context.setOffline(true);
       }
       original = await getPriorSave();
       await page.locator('#menu').click();
@@ -193,23 +222,24 @@ try {
     }
     assert.ok(original.every(Boolean), 'A prior seed is missing');
     await enterSeed(page, scope.seed);
-    if (retrySetup || initialFallback) assert.equal(await page.evaluate(() => sessionStorage.getItem('reserved-before-select')), 'yes');
+    if (retrySetup || initialFallback || firstLaunch)
+      assert.equal(await page.evaluate(() => sessionStorage.getItem('reserved-before-select')), 'yes');
     if (retrySetup) {
       const refused = await readCity(page);
       assert.equal(refused.seed, undefined);
       assert.equal(refused.digest, review.priorSaveSha256);
       assert.deepEqual(refused.receipts, [null, null]);
       assert.ok(refused.witnessRetired);
-      const held = await page.evaluate(async seed => {
+      const held = await page.evaluate(async ({ seed, priorSeed }) => {
         const { openCombinedVillagePlayLease } = await import('/src/civilization/placement-owner.mjs');
-        const unrelated = await openCombinedVillagePlayLease({ storage: localStorage, seed: 180 });
+        const unrelated = await openCombinedVillagePlayLease({ storage: localStorage, seed: priorSeed });
         unrelated.close();
         try {
           const premature = await openCombinedVillagePlayLease({ storage: localStorage, seed });
           premature.close();
           return false;
         } catch (error) { return error.message.includes('New settlement preparation is pending'); }
-      }, scope.seed);
+      }, { seed: scope.seed, priorSeed: priorSeeds[0] });
       assert.ok(held, 'The pending slot admitted a competing reader before placement');
       await page.unroute('**/catalog.json.gz');
       await page.reload({ waitUntil: 'domcontentloaded' });
@@ -255,17 +285,20 @@ try {
     if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
-      initialFallback ? 'initialFallback' : 'normal';
+      initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
     report.runs[name] = {
       ...result, ...(interrupt ? { foreignBytesPreserved } : {}),
-      ...(initialFallback || retrySetup ? { reservedBeforeSelection: true } : {}),
+      ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
       ...(retrySetup ? { unverifiedStartupKeptPristineSave: true, pendingSlotReaderRefused: true,
         completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
-      coldReopenExact: true, priorSeedPreserved: true };
+      coldReopenExact: true, ...(prior.length ? { priorSeedPreserved: true } : {}) };
     await context.close();
+    if (useWebKit) webkitContext = null;
   }
   console.log(JSON.stringify(report, null, 2));
 } finally {
   await browser?.close();
+  await webkitContext?.close();
+  if (webkitProfile) await rm(webkitProfile, { recursive: true, force: true });
   server.close();
 }

@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { readReviewedSnowFixtureOverlays } from './native-hearth-overlay.mjs';
 
 const [builderPath, geometryPath, mode, ...extra] = process.argv.slice(2);
 const releases = new Map([
@@ -27,10 +28,14 @@ const releases = new Map([
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
   }],
+  ['--snow', {
+    directory: 'seed180-snow', reviewed: 'v397-snow-reviewed-catalog.json', transport: 'v397-snow-approval-transport.json',
+    stock: 'v397-snow-stock-reviewed-region.json', stage: '2026-12-10/v397-snow.stage.json.gz',
+  }],
 ]);
 const release = releases.get(mode);
 assert.ok(builderPath && geometryPath && !extra.length && release,
-  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland or --town');
+  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town or --snow');
 const builder = resolve(builderPath), geometry = resolve(geometryPath);
 const root = new URL('../../', import.meta.url);
 const evidence = new URL('docs/developer-checkpoints/evidence/', root);
@@ -114,6 +119,7 @@ if (mode === '--town') {
   assert.equal(doors.length, 8);
   metadata.doorOverlays = { [original.id]: doors };
 }
+if (mode === '--snow') metadata.fixtureOverlays = await readReviewedSnowFixtureOverlays(builder, geometry, selection);
 const files = [
   ['catalog.json', index], ['approvals.json', packet],
   ...await Promise.all(records.map(async record => {

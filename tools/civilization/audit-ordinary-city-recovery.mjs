@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { desertCityWorkdayMovement } from '../../src/civilization/desert-city-resident.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { saffroncupCommute } from '../../src/civilization/saffroncup-city-commute.mjs';
+import { readReviewedSnowFixtureOverlays } from './native-hearth-overlay.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
@@ -83,7 +84,7 @@ assert.ok(!stockReviewedRegion || process.env.MYTHWROUGHT_BUILDER_CHECKOUT && pr
   'Set the pinned Builder checkout and the disposable reviewed catalog package for --stock-reviewed-region');
 const builderRoot = stockReviewedRegion && resolve(process.env.MYTHWROUGHT_BUILDER_CHECKOUT, 'src');
 const packageRoot = stockReviewedRegion && resolve(process.env.MYTHWROUGHT_REVIEWED_FIXTURE_DIR);
-let reviewPins;
+let reviewPins, fixtureOverlays;
 if (stockReviewedRegion) {
   const [index, approval] = await Promise.all(['catalog.json', 'approvals.json'].map(name => readFile(resolve(packageRoot, name))));
   const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -93,6 +94,9 @@ if (stockReviewedRegion) {
   assert.equal(reviewed.pavedStageSha256, sha(paved));
   reviewPins = { expectedBuilderHead: reviewed.builderHead, expectedIndexSha256: sha(index), expectedIndexBytes: index.length,
     expectedApprovalSha256: sha(approval), expectedApprovalBytes: approval.length, expectedScope: scope };
+  if (scope.site === 'civ:surface-v1:180:-3:0') {
+    fixtureOverlays = await readReviewedSnowFixtureOverlays(process.env.MYTHWROUGHT_BUILDER_CHECKOUT, packageRoot, initial.plots);
+  }
 }
 const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
@@ -122,7 +126,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -358,6 +362,7 @@ try {
         const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
         const plots = stage(placement).plots;
         const poses = new Map(plots.map(plan => [plan.canonicalId, plan]));
+        const snow = fixtureOverlays ? await import('/src/civilization/reviewed-hearth-overlay.mjs') : null;
         const ochreshade = poses.has('r1:stable:desert:medium:001') ? (await import(
           '/builder/src/building-pool/unified/regional-service-furnishing-repairs.mjs')).buildOchreshadeFurnishingRepairOverlay() : null;
         let index = 0;
@@ -365,6 +370,8 @@ try {
           regionX, regionZ, reviewed, isGeographicallyEligible: entry => poses.has(entry.canonicalId),
           candidatesPerPlot: plots.length,
           buildHearthsDoorSuccessor(blueprint) {
+            if (snow) return snow.buildReviewedHearthOverlay(blueprint, poses.get(blueprint.id)?.sourceVersion,
+              { fixtureOverlays }, doors.buildHearthsDoorSuccessor);
             if (blueprint.id === ochreshade?.original.id) {
               require(same(blueprint, ochreshade.original), 'Ochreshade furnishing source differs from the reviewed repair');
               return ochreshade;
@@ -701,7 +708,7 @@ try {
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       compactBaseRecords: savedBase.filter(raw => raw.startsWith('mythwrought-terrain-runs-v1:')).length,
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
