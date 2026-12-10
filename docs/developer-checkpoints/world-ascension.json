@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "24c936648a1201a33cffbe69249593d5e35e4f6e",
+  "head": "58833c33fd5a7ad3846f4697496dc4650d05d102",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,40 +48,38 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 ordinary activation of the original seed-19 desert town and installed WebKit qualification",
+  "phase": "CIV1 original Snow village on first ordinary Alpha Preview launch",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v396 activates the original twelve-building town at v45 seed 19 [3,4]. It reproduces the archived stage and 1006 cobbles over eleven routes, packages 12 scoped Builder admissions and exports Ochreshade Stable’s eight original repaired doors. First-launch fallback protects seeds 180 and -743. WebKit 26.5 upgraded the exact installed production app and reopened the historical edited Veilreach save offline. The complete Saffroncup browser workday held the counter, saved and cold-restored her distant shift, and preserved both stock purchases after her return.",
-  "blocker": "The exact installed Linux WebKit workflow now passes on WebKit 26.5. A physical iPhone is still needed for device acceptance and accurate frame timing.",
-  "remaining": "Continue Snow and other original settlements, wall contact, remaining integrated roadmap phases and physical iPhone qualification. The one-week playtest, release and deployment require creator acceptance.",
-  "next": "Qualify the exact six-building Snow village on seed 180 at region [-3,0], including the original cottage and tavern fixture variants. Verify the source overlays with the stock writer and measure the first launch with a new Snow cohort.",
+  "done": "v397 activates the exact six-building Snow village at v45 seed 180 [-3,0] during the default Alpha Preview launch. The bounded package preserves five original tavern and cottage fixture adjustments, five paths and 303 cobbles. Chromium and WebKit created and cold-opened the same village offline. WebKit upgraded the historical installed app and preserved its edited Veilreach save through offline cold startup.",
+  "blocker": "Physical iPhone acceptance and hardware timing require access to an iPhone. The installed Chromium and WebKit host paths pass.",
+  "remaining": "Connect the authored Frostmug innkeeper to the ordinary Snow world, continue remaining biomes and wall contacts, and finish remaining Alpha integration. Physical iPhone, creator acceptance, production deployment and the one-week playtest remain open.",
+  "next": "Use the original Frostmug receipt and workday owner to mount the innkeeper in ordinary snow play. Verify the grounded stock landmark, drawn actor, one registration and exact cold serving position.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node 24.22.3 passed 49 targeted profile, Civilization, mixed Pack 5, app update and atomic offline tests. The v396 release manifest verified 862 assets.",
-    "The pinned Builder archived intake reproduced the 12 natural town plots, both stage digests, 11 links and 1006 cobbles. The scoped browser catalog read zero geometry during open and refused changed scope and approval pins. Stock terrain and regional rehearsals recovered typed receipts and rejected unknown foreign bytes.",
-    "Chromium 156 reached seed 19 through the first-launch fallback, reserved before selection and preserved both prior candidate saves. A preexisting edited seed-19 world retained its exact bytes and created no placement receipts.",
-    "Playwright 1.62.0 WebKit 26.5 build 2336 retained Cache Storage in the standalone probe on both loopback aliases, upgraded the exact historical 371-asset installed app, verified all 860 public v396 assets and preserved the exact historical edit on a disconnected cold startup.",
-    "Disconnected Chromium created and cold-reopened the same exact 12-building town through the ordinary Alpha menu. The economy-preset Saffroncup run followed her original shift without fixture repositioning, and both purchases matched the cold native ledger."
+    "Node 24.22.3 passed 49 targeted profile, Civilization, mixed Pack 5, app-update and offline tests. Candidate manifest verified 872 sources. The original Snow overlay comparison matched all six sources and refused changed fixture versions.",
+    "Chromium captured and entered all six original buildings under the stock controller. Bounded native and stock regional rehearsals matched both archived digests, all five routes, 303 cobbles and both typed receipts. Browser catalog admission rejected changed approvals and foreign scope without geometry reads during open.",
+    "Chromium first-launch and installed-offline runs and the WebKit installed-offline run created the same exact Snow village. The edited prior seed-180 world retained its exact bytes with zero new placement receipts.",
+    "Playwright 1.62.0 WebKit 26.5 build 2336 verified all 870 v397 public assets on the same installed app and retained the edited historical Veilreach save through a disconnected cold start. A separate v396 installed WebKit run created the entire seed-19 town offline."
   ],
   "files": [
     "src/civilization/reviewed-settlement-startup.mjs",
-    "assets/civilization/seed19-town/review.mjs",
-    "tools/civilization/audit-settlement-survey.mjs",
-    "tools/civilization/audit-seed19-town-admission.mjs",
+    "src/civilization/reviewed-hearth-overlay.mjs",
+    "assets/civilization/seed180-snow/review.mjs",
+    "tools/civilization/native-hearth-overlay.mjs",
     "tools/civilization/audit-new-reviewed-city.mjs",
+    "tools/civilization/audit-ordinary-city-recovery.mjs",
     "tools/civilization/pack-reviewed-city.mjs",
-    "tests/veilreach-home-screen-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "tools/civilization/audit-ordinary-city-recovery.mjs"
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-new-seed19-town.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19/native.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19-town.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19-reviewed-catalog.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-seed19-stock-reviewed-region.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-installed-webkit.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-installed-upgrade.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v395-publican-complete-workday.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-new-snow-village.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow/native.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow/chromium.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow-reviewed-catalog.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow-stock-reviewed-region.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-installed-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v396-webkit-new-town.json"
   ]
 }
