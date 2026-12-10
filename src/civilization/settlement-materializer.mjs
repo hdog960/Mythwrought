@@ -3,6 +3,7 @@ import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
+import { originalInstitutionPlacement } from './original-institution.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { placeVillageTrade, tradePlacementTransform } from './trade-materializer.mjs';
@@ -36,9 +37,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
-    if (Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable) ||
-        blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1') {
-      const overlay = buildHearthsDoorSuccessor(blueprint);
+    const institution = blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1';
+    if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
+      const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
+        buildHearthsDoorSuccessor(blueprint);
       positioned.push({ plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) });
     } else {
       const orient = tradePlacementTransform(blueprint, plan);

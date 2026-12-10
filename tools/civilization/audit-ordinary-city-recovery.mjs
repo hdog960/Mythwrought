@@ -350,10 +350,10 @@ try {
             if (entry.canonicalId !== plots[index]?.canonicalId) return { centers: [] };
             const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);
             const [width, , depth] = entry.placement.dimensions;
-            const trade = entry.canonicalId.startsWith('r2:');
+            const hearth = entry.canonicalId.startsWith('r1:');
             return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
               z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
-              supportApproach: !trade, tradeApproach: trade };
+              supportApproach: hearth, tradeApproach: !hearth };
           },
           verifyPlot(entry, { plan }) {
             const expected = poses.get(entry.canonicalId);

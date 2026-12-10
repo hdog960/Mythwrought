@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-veilreach-focus-rc1';
-const ASSET_RELEASE='20261210-veilreach-focus-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-temperate-rc1';
+const ASSET_RELEASE='20261210-civ-temperate-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -325,6 +325,30 @@ const SOURCE_ASSETS=[
   "./src/civilization/cohort-placement.mjs",
   "./src/civilization/combined-settlement-region.mjs",
   "./src/civilization/reviewed-city-startup.mjs",
+  "./assets/civilization/negative88-temperate/069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915.json.gz",
+  "./assets/civilization/negative88-temperate/0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb.json.gz",
+  "./assets/civilization/negative88-temperate/148e9b90940066addbaae39cf7dd1d340b81d67df78141efe6ec98d466652264.json.gz",
+  "./assets/civilization/negative88-temperate/1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec.json.gz",
+  "./assets/civilization/negative88-temperate/1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8.json.gz",
+  "./assets/civilization/negative88-temperate/350ab2eebfa2c39d664bf4a7f708d595e8009a4abb05a4689679f5509bee57cf.json.gz",
+  "./assets/civilization/negative88-temperate/428dd80a46850418d1f6fabcac93bb4e5f0329fa4edef308701e87c4e48a2723.json.gz",
+  "./assets/civilization/negative88-temperate/7cca532102b693c767bb6ff81ca8e45bcddc6eb00cf44378454214fc728d67c1.json.gz",
+  "./assets/civilization/negative88-temperate/841d225a4010f9808d7ffa0531e68ec1ada2a896fdf5978989a1d4350c4df125.json.gz",
+  "./assets/civilization/negative88-temperate/893a80460b38404c5dd02bd7a0538a0ad4d9cfddd333aacc46dcac8ccde18da5.json.gz",
+  "./assets/civilization/negative88-temperate/91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1.json.gz",
+  "./assets/civilization/negative88-temperate/95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e.json.gz",
+  "./assets/civilization/negative88-temperate/a016cb6a9f1da45d9a0cd4880896dffbd9c9f4c9f8fc27908bf5d9d2662682eb.json.gz",
+  "./assets/civilization/negative88-temperate/approvals.json.gz",
+  "./assets/civilization/negative88-temperate/b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e.json.gz",
+  "./assets/civilization/negative88-temperate/baa129ad11cc77d79c9512f1803cc66c998f64757290a49e18dca697cb6e5127.json.gz",
+  "./assets/civilization/negative88-temperate/bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e.json.gz",
+  "./assets/civilization/negative88-temperate/bb41fcde7b7581216f5b602cd6fce60af2827858e730f4a48b6004a5fdebd850.json.gz",
+  "./assets/civilization/negative88-temperate/catalog.json.gz",
+  "./assets/civilization/negative88-temperate/d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859.json.gz",
+  "./assets/civilization/negative88-temperate/e7b8a749e04d4b8344d59722b3dd0a03d3fc40ba5a746dcc585f4df7270251b8.json.gz",
+  "./assets/civilization/negative88-temperate/f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c.json.gz",
+  "./assets/civilization/negative88-temperate/review.mjs",
+  "./src/civilization/original-institution.mjs",
   "./src/civilization/settlement-catalog-offer.mjs",
   "./src/civilization/settlement-materializer.mjs",
   "./src/civilization/settlement-oasis-access.mjs",

@@ -1,40 +1,13 @@
 import assert from 'node:assert/strict';
-import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { originalInstitutionPlacement } from '../../src/civilization/original-institution.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
-const facings = Object.keys(directions);
 
 export function prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract) {
-  assert.equal(blueprint.schema, 'mythwrought.building-pool.roadmap-4b.v1');
-  const entries = blueprint.openings.filter(row => row.kind === 'entrance');
-  assert.equal(entries.length, 1);
-  assert.equal(entries[0].facing, 'north');
-  const materials = blueprint.dependencies.map(({ ref }) => {
-    const physical = resolveManualFivePackAsset(ref);
-    assert.equal(physical.sourcePack, 4);
-    return { ref, numericId: physical.numericId, support: physical.supportPolicy };
-  });
-  const { id, bounds, biome } = blueprint;
-  const entrances = entries.map(({ at, facing }) => ({ at, facing, road: true }));
-  const foundations = blueprint.cells.filter(cell => cell.role === 'foundation').map(({ at: [x, , z] }) => [x, z]);
-  const contract = createPlacementContract({ canonicalId: id, sourceVersion, dimensions: bounds,
-    orientations: [0, 1, 2, 3], foundations, entrances, surfaceKinds: [biome], setbacks: 1,
-    maxFoundationDepth: 4, maxFoundationCells: foundations.length * 4, maxSurfaceRise: 4 });
-  const [width, height, depth] = bounds;
-  const overlay = {
-    original: { id, footprint: { width, height, depth }, walkable: blueprint.navigation.map(({ at }) => at),
-      portals: entries.map(({ at }) => ({ at, from: 'outside', passable: true })) },
-    staticPlacements: blueprint.cells.map(cell => ({ ...cell, orientation: cell.facing })),
-    doors: blueprint.openings.filter(row => row.plannedClosure).map(({ at, kind, facing, plannedClosure }) => {
-      assert.equal(plannedClosure, 'pack2:020');
-      const [x, y, z] = at, yaw = facings.indexOf(facing);
-      return { portalAt: at, from: kind === 'entrance' ? 'outside' : 'inside',
-        cells: [at, [x, y + 1, z]], axis: directions[facing], yaw, openOffset: yaw < 2 ? .1 : -.1, asset: plannedClosure };
-    }),
-  };
-  return { entries, materials, contract, overlay };
+  const { entries, materials, placement, overlay } = originalInstitutionPlacement(blueprint, sourceVersion);
+  return { entries, materials, contract: createPlacementContract(placement), overlay };
 }
 
 export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay }, plan, doorCrossing) {
