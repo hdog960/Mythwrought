@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-larkhollow-rc1';
-const ASSET_RELEASE='20261210-civ-larkhollow-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-larkhollow-map-rc1';
+const ASSET_RELEASE='20261210-civ-larkhollow-map-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -422,7 +422,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/redwash-counter.mjs",
   "./src/civilization/redwash-citizen.mjs",
   "./src/civilization/town-citizens.mjs",
-  "./src/civilization/mountain-village-visits.mjs",
+  "./src/civilization/seed180-village-visits.mjs",
   "./src/civilization/temperate-city-institutions.mjs",
   "./src/civilization/private-redwash-commerce-view.mjs",
   "./src/civilization/willowchoir-citizen.mjs",

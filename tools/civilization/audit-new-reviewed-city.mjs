@@ -29,6 +29,7 @@ const frostmug = process.argv.includes('--frostmug');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const mountainVisit = process.argv.includes('--mountain-visit');
+const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const athenaeum = process.argv.includes('--athenaeum');
 const publican = process.argv.includes('--publican');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
@@ -40,16 +41,17 @@ assert.ok(!redwash || town && (initialFallback || offline || historical),
   'Use --town --redwash with --initial-fallback, --offline or --historical');
 assert.ok(!sunshale || town && (initialFallback || offline || historical),
   'Use --town --sunshale with --initial-fallback, --offline or --historical');
-assert.ok(!mountainVisit || snow && (firstLaunch || offline), 'Use --snow --mountain-visit with --first-launch or --offline');
+assert.ok(!(mountainVisit || larkhollowVisit) || snow && (firstLaunch || offline),
+  'Use a Snow village visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
-assert.ok([frostmug, redwash, sunshale, mountainVisit, athenaeum, publican].filter(Boolean).length <= 1);
+assert.ok([frostmug, redwash, sunshale, mountainVisit, larkhollowVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--larkhollow-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
   sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } :
@@ -198,18 +200,32 @@ async function showStockInstitution(page, marker) {
   await page.locator('#closeExploration').click();
 }
 
-async function prepareMountainVisit(page) {
-  const marker = { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths',
-    kind: 'institution', x: 1866.5, y: 13, z: 2773.5 };
-  await discoverStockInstitution(page, marker, [1866.5, 10, 2766.5]);
-  await showStockInstitution(page, marker);
+async function prepareVillageVisits(page) {
+  const visits = [{
+    result: 'bathhouse',
+    marker: { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths',
+      kind: 'institution', x: 1866.5, y: 13, z: 2773.5 },
+    from: [1866.5, 10, 2766.5],
+  }];
+  if (larkhollowVisit) visits.push({
+    result: 'lanternHouse',
+    marker: { id: 'larkhollow-house', label: 'Larkhollow Lantern House',
+      kind: 'institution', x: -310.5, y: 10, z: 2688.5 },
+    from: [-310.6, 9, 2695.5],
+  });
+  for (const { marker, from } of visits) {
+    await discoverStockInstitution(page, marker, from);
+    await showStockInstitution(page, marker);
+  }
   await page.locator('#menu').click();
   await page.locator('#advancedMenu summary').click();
   await page.locator('#save').click();
   assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
   return async () => {
-    assert.deepEqual(await readStockInstitutionMarker(page, marker.id), marker);
-    return { marker, discoveredThroughOriginalEntrance: true, selectedOnStockMap: true, savedMarkerExact: true };
+    for (const { marker, result } of visits) {
+      assert.deepEqual(await readStockInstitutionMarker(page, marker.id), marker);
+      report[result] = { marker, discoveredThroughOriginalEntrance: true, selectedOnStockMap: true, savedMarkerExact: true };
+    }
   };
 }
 
@@ -562,7 +578,7 @@ try {
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
-    const readMountainReopen = mountainVisit ? await prepareMountainVisit(page) : null;
+    const readVillageReopen = mountainVisit || larkhollowVisit ? await prepareVillageVisits(page) : null;
     const completedRequests = geometryRequests;
     if (retrySetup) await page.evaluate(({ key, value }) => {
       // Rehearse closing the document after all receipts committed, before reservation retirement.
@@ -572,7 +588,7 @@ try {
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
-    if (readMountainReopen) report.bathhouse = await readMountainReopen();
+    await readVillageReopen?.();
     if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
