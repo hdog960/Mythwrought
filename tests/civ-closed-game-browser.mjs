@@ -3582,8 +3582,10 @@ try {
     await expectHost(active, 'active');
     const { stage } = openVillagePlacementStage(schoolhouse?.record ?? surveyedVillage.paved, identity);
     const captures = [];
-    for (const { canonicalId, sourceVersion, builderVisuals, stockVisual } of cityIntake.buildings) {
-      if (builderVisuals.length || nativeCityVisuals && stockVisual) continue;
+    const hasMatchingVisual = ({ builderVisuals, stockVisual, origin, turns }) => builderVisuals.length ||
+      nativeCityVisuals && stockVisual?.turns === turns && stockVisual.origin.every((value, axis) => value === origin[axis]);
+    const needsVisual = cityIntake.buildings.filter(row => !hasMatchingVisual(row));
+    for (const { canonicalId, sourceVersion } of needsVisual) {
       const plan = stage.plots.find(plot => plot.canonicalId === canonicalId);
       assert.equal(plan.sourceVersion, sourceVersion);
       const school = canonicalId === schoolhouseEvidence?.id;
@@ -3608,8 +3610,7 @@ try {
         { openPortal: native.doorPairsChecked === 0, timeout: nativeCityVisuals ? 45000 : undefined });
       captures.push({ ...capture, entrance: anchor, enteredWithStockControls: true });
     }
-    assert.equal(captures.length, nativeCityVisuals ? cityIntake.buildings.filter(({ builderVisuals, stockVisual }) =>
-      !builderVisuals.length && !stockVisual).length : 4);
+    assert.equal(captures.length, nativeCityVisuals ? needsVisual.length : 4);
     assert.deepEqual(errors, []);
     const release = await active.locator('meta[name="mythwrought-release"]').getAttribute('content');
     await active.close();

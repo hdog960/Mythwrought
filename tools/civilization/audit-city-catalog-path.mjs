@@ -64,9 +64,13 @@ assert.deepEqual(byVersion, new Map(native.selection.map(({ canonicalId, sourceV
 assert.deepEqual(native.selection, intake.buildings.map(({ canonicalId, sourceVersion, origin, turns }) => ({
   canonicalId, sourceVersion, origin, turns,
 })));
-for (const { canonicalId, sourceVersion, turns, builderVisuals, stockVisual } of intake.buildings) {
+for (const { canonicalId, sourceVersion, origin, turns, builderVisuals, stockVisual } of intake.buildings) {
   const { blueprint, fixture } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
   assert.ok(builderVisuals.length || stockVisual, 'Missing exact visual evidence for ' + canonicalId);
+  if (approvedPath && !builderVisuals.length) {
+    assert.equal(stockVisual.turns, turns, 'Stock visual rotation does not match the reviewed placement for ' + canonicalId);
+    assert.deepEqual(stockVisual.origin, origin, 'Stock visual origin does not match the reviewed placement for ' + canonicalId);
+  }
   assert.ok(native.native.buildings.some(building => building.id === canonicalId), 'Missing native evidence for ' + canonicalId);
   const source = sources.get(canonicalId);
   assert.equal(source.version, sourceVersion);
