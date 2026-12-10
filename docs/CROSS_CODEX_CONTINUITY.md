@@ -2,6 +2,8 @@
 
 The authoritative development branch is `dev/business/mythwrought-alpha-civilization-20261203` in `hdog960/Mythwrought`. Draft PR #564 is its scope and continuation record. Personal Codex and Business Codex operate one development assignment. Published evidence branches remain available as pinned sources. [Development draft](https://github.com/hdog960/Mythwrought/pull/564) · [Creator directive](CROSS_CODEX_DIRECTIVE.md) · [Ownership rule](https://github.com/hdog960/Mythwrought/issues/509)
 
+The December 10, 2026 creator directive assigns active Alpha 1.0 development exclusively to Business Codex. The Personal transfer instructions apply when the creator explicitly reassigns development. Claude's release ended its development authority. Only the creator may reinstate it. [Ownership and quality audit](developer-checkpoints/2026-12-10-claude-quality-audit.md)
+
 ## Start a fresh workspace
 
 ```sh
