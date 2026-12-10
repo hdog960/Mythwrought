@@ -4,22 +4,57 @@ import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 
-const landmarks = [
+const villages = [
   {
     site: 'civ:surface-v1:180:2:3',
-    canonicalId: 'r1:bathhouse:mountain:small:001',
-    sourceVersion: '72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954',
-    turns: 0,
-    source: { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths' },
-    entryOffset: [9, 1, 2],
+    landmarks: [{
+      canonicalId: 'r1:bathhouse:mountain:small:001',
+      sourceVersion: '72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954',
+      turns: 0,
+      source: { id: 'screeledge-switchback-stone-baths', label: 'Screeledge Switchback Stone Baths' },
+      entryOffset: [9, 1, 2],
+      floor: BLOCK.STONE,
+    }],
   },
   {
     site: 'civ:surface-v1:180:-1:3',
-    canonicalId: 'r1:house:enchanted-forest:small:020',
-    sourceVersion: '79133b436b479f1b5b7c7da18fa8ffcd0c4d50b289fe2a0028084cbaa54c6b92',
-    turns: 2,
-    source: { id: 'larkhollow-house', label: 'Larkhollow Lantern House' },
-    entryOffset: [12, 1, 33],
+    landmarks: [{
+      canonicalId: 'r1:house:enchanted-forest:small:020',
+      sourceVersion: '79133b436b479f1b5b7c7da18fa8ffcd0c4d50b289fe2a0028084cbaa54c6b92',
+      turns: 2,
+      source: { id: 'larkhollow-house', label: 'Larkhollow Lantern House' },
+      entryOffset: [12, 1, 33],
+      floor: BLOCK.STONE,
+    }],
+  },
+  {
+    site: 'civ:surface-v1:180:4:-2',
+    landmarks: [
+      {
+        canonicalId: 'r1:house:temperate:small:009',
+        sourceVersion: 'e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d',
+        turns: 0,
+        source: { id: 'brookmere-house', label: 'Brookmere Forked Eave House' },
+        entryOffset: [12, 1, 2],
+        floor: BLOCK.STONE,
+      },
+      {
+        canonicalId: 'r2:temple:temperate:small:03',
+        sourceVersion: '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1',
+        turns: 2,
+        source: { id: 'pearvesper-orchard-door-shrine', label: 'Pearvesper Orchard Door Shrine' },
+        entryOffset: [23, 2, 24],
+        floor: BLOCK.WOOD,
+      },
+      {
+        canonicalId: 'r2:theater:temperate:small:02',
+        sourceVersion: '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b',
+        turns: 2,
+        source: { id: 'brookmere-willowcue-theater', label: 'Willowcue Lantern Playhouse' },
+        entryOffset: [27, 2, 32],
+        floor: BLOCK.WOOD,
+      },
+    ],
   },
 ];
 
@@ -28,15 +63,18 @@ export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, re
   const generator = world?.base?.generationProfile?.generator;
   if (world?.seed !== 180 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
-  const available = await Promise.allSettled(landmarks.map(async ({ site, canonicalId, sourceVersion, turns, source, entryOffset }) => {
+  const available = await Promise.allSettled(villages.map(async ({ site, landmarks }) => {
     const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator, site, verifyCurrent: current });
-    if (!receipts) return null;
+    if (!receipts) return [];
     const { placement } = receipts;
     const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
-    const plot = plots?.find(plot => plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
-    return plot ? { source, point: entryOffset.map((value, axis) => value + plot.origin[axis]) } : null;
+    if (!plots) return [];
+    return landmarks.flatMap(({ canonicalId, sourceVersion, turns, source, entryOffset, floor }) => {
+      const plot = plots.find(plot => plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
+      return plot ? [{ source, floor, point: entryOffset.map((value, axis) => value + plot.origin[axis]) }] : [];
+    });
   }));
-  const verified = available.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
+  const verified = available.flatMap(result => result.status === 'fulfilled' ? result.value : []);
   if (!verified.length || !current()) return null;
   return { observe() {
     const pose = readPlayer();
@@ -44,8 +82,7 @@ export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, re
     const x = Math.floor(pose.x), z = Math.floor(pose.z);
     const landmark = verified.find(({ point }) => point[0] === x && point[2] === z);
     if (!landmark) return null;
-    const { point, source } = landmark;
-    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor: BLOCK.STONE,
-      source })?.read() ?? null;
+    const { point, source, floor } = landmark;
+    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source })?.read() ?? null;
   } };
 }

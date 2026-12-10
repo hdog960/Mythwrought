@@ -30,6 +30,7 @@ const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const mountainVisit = process.argv.includes('--mountain-visit');
 const larkhollowVisit = process.argv.includes('--larkhollow-visit');
+const brookmereVisit = process.argv.includes('--brookmere-visit');
 const athenaeum = process.argv.includes('--athenaeum');
 const publican = process.argv.includes('--publican');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
@@ -41,17 +42,17 @@ assert.ok(!redwash || town && (initialFallback || offline || historical),
   'Use --town --redwash with --initial-fallback, --offline or --historical');
 assert.ok(!sunshale || town && (initialFallback || offline || historical),
   'Use --town --sunshale with --initial-fallback, --offline or --historical');
-assert.ok(!(mountainVisit || larkhollowVisit) || snow && (firstLaunch || offline),
+assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
-assert.ok([frostmug, redwash, sunshale, mountainVisit, larkhollowVisit, athenaeum, publican].filter(Boolean).length <= 1);
+assert.ok([frostmug, redwash, sunshale, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--larkhollow-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
   sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } :
@@ -210,12 +211,32 @@ async function prepareVillageVisits(page) {
       kind: 'institution', x: 1866.5, y: 13, z: 2773.5 },
     from: [1866.5, 10, 2766.5],
   }];
-  if (larkhollowVisit) visits.push({
+  if (larkhollowVisit || brookmereVisit) visits.push({
     result: 'lanternHouse',
     marker: { id: 'larkhollow-house', label: 'Larkhollow Lantern House',
       kind: 'institution', x: -310.5, y: 10, z: 2688.5 },
     from: [-310.6, 9, 2695.5],
   });
+  if (brookmereVisit) visits.push(
+    {
+      result: 'brookmereHouse',
+      marker: { id: 'brookmere-house', label: 'Brookmere Forked Eave House',
+        kind: 'institution', x: 3439.5, y: 8, z: -1054.5 },
+      from: [3439.6, 7, -1061.5],
+    },
+    {
+      result: 'pearvesperShrine',
+      marker: { id: 'pearvesper-orchard-door-shrine', label: 'Pearvesper Orchard Door Shrine',
+        kind: 'institution', x: 3441.5, y: 10, z: -1091.5 },
+      from: [3441.4, 8, -1085.5],
+    },
+    {
+      result: 'willowcuePlayhouse',
+      marker: { id: 'brookmere-willowcue-theater', label: 'Willowcue Lantern Playhouse',
+        kind: 'institution', x: 3405.5, y: 13, z: -1121.5 },
+      from: [3405.4, 9, -1115.5],
+    },
+  );
   for (const { marker, from } of visits) {
     await discoverStockInstitution(page, marker, from);
     await showStockInstitution(page, marker);
@@ -585,7 +606,7 @@ try {
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
-    const readVillageReopen = mountainVisit || larkhollowVisit ? await prepareVillageVisits(page) : null;
+    const readVillageReopen = mountainVisit || larkhollowVisit || brookmereVisit ? await prepareVillageVisits(page) : null;
     const completedRequests = geometryRequests;
     if (retrySetup) await page.evaluate(({ key, value }) => {
       // Rehearse closing the document after all receipts committed, before reservation retirement.
