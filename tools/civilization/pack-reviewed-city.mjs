@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+
+const [builderPath, geometryPath] = process.argv.slice(2);
+assert.ok(builderPath && geometryPath && process.argv.length === 4, 'Pass the pinned Builder checkout and reviewed geometry directory');
+const builder = resolve(builderPath), geometry = resolve(geometryPath);
+const root = new URL('../../', import.meta.url);
+const evidence = new URL('docs/developer-checkpoints/evidence/', root);
+const output = new URL('assets/civilization/seed42/', root);
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const readEvidence = async name => JSON.parse(await readFile(new URL(name, evidence), 'utf8'));
+const [review, transport, stock, bundle, index, packet] = await Promise.all([
+  readEvidence('2026-12-10/v390-seed42-reviewed-catalog.json'),
+  readEvidence('2026-12-10/v390-seed42-approval-transport.json'),
+  readEvidence('2026-12-10/v390-seed42-stock-reviewed-region.json'),
+  readFile(new URL('2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz', evidence)),
+  readFile(resolve(geometry, 'catalog.json')),
+  readFile(resolve(geometry, 'approvals.json')),
+]);
+const { builderHead, scope, placementSha256, pavedStageSha256, selection } = review;
+assert.equal(execFileSync('git', ['-C', builder, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), builderHead);
+assert.equal(execFileSync('git', ['-C', builder, 'status', '--porcelain'], { encoding: 'utf8' }), '');
+assert.ok(stock.exactColdOrdinarySave && stock.browserAppliedNativeCohort);
+assert.deepEqual(stock.scope, scope);
+assert.equal(sha256(packet), transport.browserPacket.sha256);
+assert.equal(packet.length, transport.browserPacket.bytes);
+const approval = JSON.parse(packet);
+assert.equal(sha256(index), approval.indexSha256);
+assert.equal(approval.builderHead, builderHead);
+assert.deepEqual(approval.scope, scope);
+assert.equal(approval.placementSha256, placementSha256);
+assert.equal(approval.pavedStageSha256, pavedStageSha256);
+assert.deepEqual(approval.admissions, review.candidates);
+assert.ok(approval.admissions.every(row => row.receipts.approval.startsWith('sha256:')));
+const { placement, paved } = JSON.parse(gunzipSync(bundle));
+assert.equal(sha256(placement), placementSha256);
+assert.equal(sha256(paved), pavedStageSha256);
+const { before, plots } = openVillagePlacementStage(placement, scope).stage;
+assert.deepEqual(selection, plots);
+const { records } = JSON.parse(index).geometry;
+assert.deepEqual(new Map(records.map(({ canonicalId, version }) => [canonicalId, version])),
+  new Map(selection.map(({ canonicalId, sourceVersion }) => [canonicalId, sourceVersion])));
+
+// Compile the original Builder exports and resolve the shared engine imports
+// to the running game's owners. Geometry remains in independently bounded files.
+const { build, version: esbuildVersion } = createRequire(import.meta.url)('esbuild');
+assert.equal(esbuildVersion, '0.27.2');
+const shared = new Map(['world-height.mjs', 'voxel.mjs', 'builder-assets/pack2.mjs']
+  .map(name => [resolve(builder, 'src', name), '../../../src/' + name]));
+const compiled = await build({
+  absWorkingDir: builder,
+  stdin: { resolveDir: builder, sourcefile: 'reviewed-catalog-runtime.mjs', contents: `
+export { createBuildingCatalog } from './src/building-pool/unified/catalog.mjs';
+export { buildHearthsDoorSuccessor } from './src/building-pool/builder-b-hearths/session08-door-successors.mjs';
+` },
+  bundle: true, format: 'esm', target: 'es2022', write: false,
+  banner: { js: `// Generated from Mythwrought Builder ${builderHead} by pack-reviewed-city.mjs.` },
+  plugins: [{ name: 'shared-game-owners', setup(plugin) {
+    plugin.onResolve({ filter: /^\./ }, args => {
+      const target = shared.get(resolve(args.resolveDir, args.path));
+      if (target) return { path: target, external: true };
+    });
+  } }],
+});
+
+const metadata = { scope, builderHead, placementSha256, pavedStageSha256, selection,
+  priorSaveSha256: sha256(JSON.stringify(before)), includePack3: Object.hasOwn(before, 'pack3'),
+  indexBytes: index.length, indexSha256: approval.indexSha256, approvalBytes: packet.length, approvalSha256: sha256(packet) };
+const files = [
+  ['catalog.json', index], ['approvals.json', packet],
+  ...await Promise.all(records.map(async record => {
+    assert.match(record.version, /^[a-f0-9]{64}$/);
+    const name = record.version + '.json';
+    const bytes = await readFile(resolve(geometry, name));
+    assert.equal(bytes.length, record.bytes, name);
+    assert.equal(sha256(bytes), record.payloadSha256 ?? record.version, name);
+    return [name, bytes];
+  })),
+];
+const archives = files.map(([name, bytes]) => [name + '.gz', gzipSync(bytes, { level: 9 })]);
+const packedBytes = archives.reduce((total, [, bytes]) => total + bytes.length, 0);
+await mkdir(output, { recursive: true });
+await Promise.all([...archives, ['catalog-runtime.mjs', compiled.outputFiles[0].contents],
+  ['review.mjs', '// Generated by tools/civilization/pack-reviewed-city.mjs.\n' +
+    'export const review = ' + JSON.stringify(metadata, null, 2) + ';\n'],
+].map(([name, bytes]) => writeFile(new URL(name, output), bytes)));
+console.log(JSON.stringify({ builderHead, scope, buildings: selection.length, packedBytes,
+  runtimeBytes: compiled.outputFiles[0].contents.length, priorSaveSha256: metadata.priorSaveSha256 }));

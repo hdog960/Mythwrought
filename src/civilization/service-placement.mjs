@@ -3,6 +3,7 @@ import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { writeReviewedVillageSave } from './placement-save-repair.mjs';
 import { writeStagedVillagePaving } from './road-placement.mjs';
 import { withReconciledVillageWorld, withVillagePlacementOwner } from './placement-owner.mjs';
 import { openVillagePlacementStage, validVillagePlacementReceiptOutcome, villageCohortPlacementOutcome,
@@ -146,6 +147,27 @@ export async function recoverCombinedVillagePlacement({ storage, indexedDB, seed
   if (!placement?.ok || placement.replayed !== true) return { ok: false, state: 'receipt-unverified' };
   return placeCombinedVillagePaving({ storage, indexedDB, record: recovered.record, scope: recovered.scope,
     placementReceipt: placement.receipt, verifyWriteAuthority });
+}
+
+/** Resume a first placement before receipt commit only with the original two reviewed stages. */
+export async function recoverReviewedVillagePlacement({ storage, indexedDB, seed, generator, verifyWriteAuthority, verifyReview }) {
+  const host = { storage, seed, generator, indexedDB, verifyWriteAuthority };
+  const resumed = await withVillagePlacementOwner({ storage, isolated: true, scope: { seed, generator }, verifyWriteAuthority },
+    async owner => {
+      const pending = await owner.pairedPlacement();
+      if (!pending || !await verifyReview(pending)) return { ok: false, state: 'unreviewed-placement' };
+      const { scope, record } = pending;
+      const status = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: owner.isCurrent });
+      if (!status.ok || status.state !== 'empty') return { ok: false, state: 'placement-already-claimed' };
+      const { stage } = openVillagePlacementStage(record, scope);
+      const written = await owner.apply(port => writeReviewedVillageSave(port, stage), { resumeReviewed: true });
+      if (written.state !== 'staged') return { ok: false, state: written.state };
+      const committed = await commitStagedVillageBuilding('placement', { scope, record, includePlacementIdentities: true,
+        transactionScope: combinedVillagePlacementScope(scope), indexedDB: mountainV8DatabaseFactory(indexedDB) }, run => run(owner));
+      if (!committed.ok) return committed;
+      return finalizeCombinedVillageStage(owner, indexedDB, committed.receipt);
+    });
+  return resumed.ok && resumed.state === 'paving-pending' ? recoverCombinedVillagePlacement(host) : resumed;
 }
 
 // The live save and strict gameplay receipt are separate storage owners. Keep

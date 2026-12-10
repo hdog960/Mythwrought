@@ -47,6 +47,29 @@ export function draftVillagePlacementStorage(seed, snapshot) {
     removeItem: key => bytes.delete(key) };
 }
 
+// Publish a native draft whose complete stage has already been matched to the
+// reviewed source. Every interrupted key must still match one of its two images.
+export function writeReviewedVillageSave(storage, { seed, before, staged }) {
+  const options = { includePack3: Object.hasOwn(staged, 'pack3') };
+  const observed = readVillagePlacementSave(storage, seed, options);
+  if (Object.entries(observed).some(([owner, values]) => values.some((bytes, index) =>
+    bytes !== before[owner][index] && bytes !== staged[owner][index]))) return false;
+  const keys = villagePlacementSaveKeys(seed, options);
+  // Keep the original previous-good and journal ordering before each primary.
+  for (const [owner, group] of Object.entries(keys)) {
+    if (owner === 'profile') continue;
+    for (let index = group.length - 1; index >= 0; index--) {
+      const key = group[index], bytes = staged[owner][index], prior = storage.getItem(key);
+      if (prior === bytes) continue;
+      if (prior !== observed[owner][index]) return false;
+      if (bytes === null) storage.removeItem(key);
+      else storage.setItem(key, bytes);
+      if (storage.getItem(key) !== bytes) throw Error('Reviewed settlement save readback failed');
+    }
+  }
+  return true;
+}
+
 // The durable owner may also complete an interrupted Pack 2 or base journal
 // when all construction sidecars already match the verified staging.
 export function repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority,

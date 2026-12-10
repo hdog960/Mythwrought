@@ -188,6 +188,16 @@ async function startCivGameFixture(){
   }catch(error){paused(String(error.message||error));}
 }
 
+async function prepareNewStockCity(storage,seed,verifyCurrent){
+  if(newWorldGenerator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return;
+  try{
+    const {placeNewReviewedCity}=await import('./civilization/reviewed-city-startup.mjs');
+    const result=await placeNewReviewedCity({storage,seed,generator:newWorldGenerator,
+      indexedDB:globalThis.indexedDB,verifyCurrent});
+    if(result&&!result.ok)console.warn('New settlement preparation paused',result.state);
+  }catch(error){console.warn('New settlement preparation interrupted',error);}
+}
+
 async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   const {openCombinedVillagePlayLease,villagePlacementWitnessKey}=await import('./civilization/placement-owner.mjs');
   const storage=mountainV8Storage(raw);
@@ -195,8 +205,14 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     const generator=readFourRegionProfile(storage,seed)?.profile.generator;
     if(!isWorldAscensionGenerator(generator))throw Error('Settlement recovery could not verify the world profile');
     const {recoverCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
-    const result=await recoverCombinedVillagePlacement({storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
-      verifyWriteAuthority: identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()});
+    const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
+      verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
+    let result=await recoverCombinedVillagePlacement(host);
+    if(!result.ok&&generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+      const {recoverNewReviewedCity}=await import('./civilization/reviewed-city-startup.mjs');
+      const resumed=await recoverNewReviewedCity(host);
+      if(resumed?.ok)result=resumed;
+    }
     if(!result.ok)throw Error(result.state==='receipt-unverified'?
       'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
   }
@@ -211,18 +227,22 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
   let villagePlayLease;
   try{
     const raw=window.localStorage,scope=mountainV8Storage(raw);
+    let createdSeed;
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
       const {initializeFirstMountainV8World}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
       const initialized=await initializeFirstMountainV8World({generator:newWorldGenerator,chooseSeed:unusedCombinedSeed,storage:raw});
       if(initialized.reason==='no-seed')
         throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
+      if(initialized.created)createdSeed=initialized.seed;
     }
     if(raw.getItem(V8_ACTIVE_KEY)==='1'){
       const selected=scope.getItem(SELECTED_SEED_KEY);
       if(selected===null)throw Error('No combined world selected');
       const current=()=>raw.getItem(V8_ACTIVE_KEY)==='1'&&scope.getItem(SELECTED_SEED_KEY)===selected;
-      villagePlayLease=await openStockCombinedPlayLease(raw,worldSeedFromText(selected),current);
+      const seed=worldSeedFromText(selected);
+      if(seed===createdSeed)await prepareNewStockCity(raw,seed,current);
+      villagePlayLease=await openStockCombinedPlayLease(raw,seed,current);
       if(!current())throw Error('Selected world changed in another tab. Reload to reopen it.');
     }
     start(null,null,mountForgottenDepths,dungeonModels,villagePlayLease);
@@ -5610,9 +5630,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
     const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:newWorldGenerator,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
-    const stored=saveM2World(mountainV8Storage(rawStorage),loaded.world);
+    const scoped=mountainV8Storage(rawStorage);
+    const stored=saveM2World(scoped,loaded.world);
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    setMountainV8Active(rawStorage,true);location.reload();
+    setMountainV8Active(rawStorage,true);
+    const current=()=>world===former&&!changed&&rawStorage.getItem(V8_ACTIVE_KEY)==='1'&&
+      scoped.getItem(SELECTED_SEED_KEY)===String(next);
+    await prepareNewStockCity(rawStorage,next,current);
+    if(!current())throw Error('Selected world changed while the new world opened');
+    location.reload();
     return true;
   }
   createEnchantedButton.onclick=async()=>{

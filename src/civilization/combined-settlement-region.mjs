@@ -1,6 +1,6 @@
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
-import { draftVillagePlacementStorage } from './placement-save-repair.mjs';
+import { draftVillagePlacementStorage, writeReviewedVillageSave } from './placement-save-repair.mjs';
 import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
@@ -63,16 +63,20 @@ export async function prepareReviewedCombinedSettlementRegion({ reviewed, ...hos
   const scope = { seed: world.seed, generator: world.base?.generationProfile?.generator,
     site: 'civ:surface-v1:' + [world.seed, host.regionX, host.regionZ].join(':') };
   if (!reviewed?.catalog || !sameScope(reviewed.scope, scope)) return { ok: false, state: 'unreviewed-settlement-scope' };
-  const ready = await prepareCombinedSettlementRegion({ ...host, catalog: reviewed.catalog }, scheduling);
+  const ready = await prepareSettlementRegion({ ...host, catalog: reviewed.catalog }, scheduling, true);
   if (ready.state !== 'ready') return ready;
   if (!await matchesReviewedSettlementDraft(reviewed, ready)) return { ok: false, state: 'reviewed-settlement-stage-changed' };
   return ready;
 }
 
+export function prepareCombinedSettlementRegion(host, scheduling) {
+  return prepareSettlementRegion(host, scheduling, false);
+}
+
 // Run before admitting a normal gameplay lease for this slot.
-export async function prepareCombinedSettlementRegion({
+async function prepareSettlementRegion({
   storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, ...surveyOptions
-}, scheduling) {
+}, scheduling, reviewed) {
   const { getWorld, regionX, regionZ, catalog } = surveyOptions;
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -94,8 +98,12 @@ export async function prepareCombinedSettlementRegion({
   if (!draft.ok) return draft;
   const road = prepareCombinedSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved });
   if (!road.ok) return road;
+  const writeNative = reviewed ? storage => {
+    const { stage } = openVillagePlacementStage(draft.record, draft.scope);
+    if (!stage || !writeReviewedVillageSave(storage, stage)) throw Error('Reviewed settlement source changed');
+  } : materializer.writeNative;
   const place = () => placeCombinedVillageCohort({ ...draft, cohort, storage, indexedDB, locks, pavingRecord: road.record,
-    writeNative: materializer.writeNative, verifyWriteAuthority: isCurrent });
+    writeNative, verifyWriteAuthority: isCurrent });
   const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
     storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });
   return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place, pave });

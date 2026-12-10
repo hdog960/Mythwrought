@@ -182,11 +182,12 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         pair = candidatePair;
         return read();
       },
-      async apply(writeNative) {
+      async apply(writeNative, { resumeReviewed = false } = {}) {
         if (typeof writeNative !== 'function') throw TypeError('Expected native placement writer');
         if (writing || live) return { state: 'busy' };
         const staged = read();
-        if (staged.state !== 'prior') return staged;
+        if (staged.state !== 'prior' && !(resumeReviewed && pair?.active === 'placement' &&
+            ['partial', 'journal-recoverable', 'unknown-bytes'].includes(staged.state))) return staged;
         const writerKeys = villagePlacementIncludesPack3(staged.record) ? liveKeys : keys;
         const witnessBytes = storage.getItem(witnessKey);
         let activeWriter = true;
@@ -285,6 +286,14 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         } finally {
           writing = false;
         }
+      },
+      async pairedPlacement() {
+        if (pair?.active !== 'placement') return null;
+        const witness = stored, { record } = read();
+        const pavingRecord = await uncompressWitness(pair.paving);
+        if (!current() || storage.getItem(witnessKey) !== witness || !record ||
+            !consecutiveVillageRoadStages(record, pavingRecord, identity)) return null;
+        return { scope: { seed, generator, site: activeSite }, record, pavingRecord };
       },
       async pairedPaving() {
         if (pair?.active !== 'paving') return null;

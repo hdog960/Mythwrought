@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-workday-rc1';
-const ASSET_RELEASE='20261210-civ-workday-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-new-world-rc1';
+const ASSET_RELEASE='20261210-civ-new-world-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -297,6 +297,40 @@ const SOURCE_ASSETS=[
   "./src/civilization/desert-city-resident.mjs",
   "./src/civilization/desert-city-homes.mjs",
   "./src/civilization/service-placement.mjs",
+  "./assets/civilization/seed42/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz",
+  "./assets/civilization/seed42/0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639.json.gz",
+  "./assets/civilization/seed42/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",
+  "./assets/civilization/seed42/30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978.json.gz",
+  "./assets/civilization/seed42/36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc.json.gz",
+  "./assets/civilization/seed42/3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513.json.gz",
+  "./assets/civilization/seed42/40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c.json.gz",
+  "./assets/civilization/seed42/586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d.json.gz",
+  "./assets/civilization/seed42/62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be.json.gz",
+  "./assets/civilization/seed42/68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89.json.gz",
+  "./assets/civilization/seed42/730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa.json.gz",
+  "./assets/civilization/seed42/7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9.json.gz",
+  "./assets/civilization/seed42/819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0.json.gz",
+  "./assets/civilization/seed42/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+  "./assets/civilization/seed42/99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b.json.gz",
+  "./assets/civilization/seed42/approvals.json.gz",
+  "./assets/civilization/seed42/b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2.json.gz",
+  "./assets/civilization/seed42/c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0.json.gz",
+  "./assets/civilization/seed42/catalog-runtime.mjs",
+  "./assets/civilization/seed42/catalog.json.gz",
+  "./assets/civilization/seed42/d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b.json.gz",
+  "./assets/civilization/seed42/e3477dacadd0066d64e8d6c7dc6b87ea7fa4b8ea48f96f0e77abd4823e360029.json.gz",
+  "./assets/civilization/seed42/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
+  "./assets/civilization/seed42/review.mjs",
+  "./src/civilization/bounded-building-source.mjs",
+  "./src/civilization/cohort-placement.mjs",
+  "./src/civilization/combined-settlement-region.mjs",
+  "./src/civilization/reviewed-city-startup.mjs",
+  "./src/civilization/settlement-catalog-offer.mjs",
+  "./src/civilization/settlement-materializer.mjs",
+  "./src/civilization/settlement-oasis-access.mjs",
+  "./src/civilization/settlement-survey.mjs",
+  "./src/civilization/village-connection.mjs",
+  "./src/civilization/village-plot.mjs",
   "./src/civilization/willowsetting-citizen.mjs",
   "./src/civilization/cinnabar-citizen.mjs",
   "./src/civilization/city-street-guard.mjs",
