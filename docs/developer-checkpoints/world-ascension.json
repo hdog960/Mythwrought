@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9974c68e3d1cb92240048c54d2c49a6d33a2237e",
+  "head": "bda822241d0727f9a056b96394ff1c1998c20e22",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV original Larkhollow Lantern House in the ordinary map",
+  "phase": "CIV four original villages in ordinary seed-180 startup",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v409 makes Larkhollow Lantern House visible on the ordinary map after walking through the original south entrance and reaching its intact stone floor. Its authentic placement and paving receipt pair governs discovery. Screeledge still uses its original north entrance. Chromium and disconnected WebKit cold-reopened both discovered markers and the exact three-village save.",
-  "blocker": "Physical iPhone operation requires the target device. The separate 43-building desert and temperate combination exceeds the existing lower terrain restore cap.",
-  "remaining": "Continue original settlement regional coexistence and the inherited Alpha development roadmap. The physical target iPhone still needs to establish the longest reliable single REC maximum at original capture settings.",
-  "next": "Continue the exact native seed-180 progression toward the original Brookmere homes and village institutions, while preserving the earlier villages, their routes and Pack 3 construction.",
+  "done": "v410 opens the original Brookmere village after the exact paved Larkhollow save. Four archived homes, the shrine and the playhouse keep their six original poses, five links and 346 new cobbles. Ordinary seed 180 now creates 24 originals across four biomes with eight exact placement and paving receipts. Historical reservations still finish their original scope.",
+  "blocker": "The target physical iPhone is unavailable in the Linux workspace. The separate 43-building desert and temperate city trial exceeds the existing lower terrain restore cap.",
+  "remaining": "Continue grounded discovery and the original five-biome settlement program on the inherited Alpha roadmap. The physical target iPhone still needs to qualify the longest original-quality single REC maximum, with native Save Video and Share.",
+  "next": "Open the original Brookmere house, shrine and playhouse for grounded discovery in ordinary seed-180 play. Preserve the Larkhollow and Screeledge map records. Carry the original Duneflute tavern and Clayarch home into the later desert town sequence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "26 focused native map, settlement and offline qualification checks passed. The regenerated stage manifest verifies 893 source assets.",
-    "Chromium and installed disconnected WebKit discovered both markers at their original grounded entry positions, selected each on the stock map, saved and cold-reopened both markers and all six settlement receipts."
+    "24 focused native settlement, storage and offline tests passed. The regenerated stage manifest verifies 902 sources.",
+    "Two native surveys reproduced the exact Brookmere placement and paving. The scoped bounded catalog authenticated all six versions and Chromium verified the exclusive stock write and exact cold save.",
+    "Chromium entered all six original doorways and recovered the exact paving and sidecars. First launch, retired three-region reservation, missing fourth catalog retry and disconnected WebKit preserved the correct save and typed receipts."
   ],
   "files": [
-    "src/civilization/seed180-village-visits.mjs",
-    "src/main.mjs",
+    "assets/civilization/seed180-brookmere",
+    "src/civilization/reviewed-settlement-startup.mjs",
     "tools/civilization/audit-new-reviewed-city.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-10/v409-stock-larkhollow-map.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v408-stock-three-villages.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v408-larkhollow/native.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v410-stock-four-villages.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere/native.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-stock-reviewed-region.json"
   ]
 }
