@@ -7,7 +7,7 @@ import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } fro
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
-  canStartAtWorkplace, continueUnloaded = false, participates }) {
+  canStartAtWorkplace, continueUnloaded = false, participates, workplaceSeconds = restSeconds }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -41,7 +41,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     if (!receipt.ok || receipt.receipt.claim !== id || receipt.receipt.outcome !== assignmentBytes || !isCurrent()) return null;
     const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
     const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents,
-      isCurrent, trackCycles, canStartAtWorkplace });
+      isCurrent, trackCycles, canStartAtWorkplace, workplaceSeconds });
     // Optional runtime gate: a registered citizen can stand down (for example on a blocked route) and keep
     // its registration and saved workday, so clearing the obstruction restores the same schedule.
     const active = typeof participates === 'function' ? () => isCurrent() && participates() : isCurrent;
@@ -77,7 +77,8 @@ export function routePosition(movement, home, shifts) {
     position[axis] <= Math.max(from[axis], target[axis]) + .18);
 }
 
-function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace }) {
+function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace,
+  workplaceSeconds }) {
   let savedBytes, restored = null;
   const validCycles = movement => !trackCycles || (movement.completedCycles === undefined ||
     Number.isSafeInteger(movement.completedCycles) && movement.completedCycles >= 0);
@@ -94,10 +95,10 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   } catch { /* A prior workday is optional when the registration reopens. */ }
   return {
     open: (restart = false) => createCitizenWorkday(shifts, home, intents, restart ? null : restored,
-      trackCycles ? restored?.completedCycles ?? 0 : null),
+      trackCycles ? restored?.completedCycles ?? 0 : null, false, workplaceSeconds),
     openAtWorkplace(observer, resident) {
       if (savedBytes !== null || !resident(shifts[0].at(-1)) || !isCurrent() || !canStartAtWorkplace(observer)) return null;
-      return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true);
+      return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true, workplaceSeconds);
     },
     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
     save(movement) {
@@ -120,7 +121,10 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
 /** Walking pace of a workday citizen, as a fraction of its species speed. */
 export const citizenWalkPace = .8;
 
-export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles, startAtWorkplace = false) {
+export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles, startAtWorkplace = false,
+  workplaceSeconds = restSeconds) {
+  // The v1 save records progress on the original 0–5 scale in both shifts.
+  const workplaceRestRate = restSeconds / workplaceSeconds;
   const start = restored ?? (startAtWorkplace ?
     { shift: 0, waypoint: shifts[0].length - 1, wait: .001, position: shifts[0].at(-1) } : {});
   let { shift = 0, waypoint = 0, wait = 0 } = start;
@@ -148,8 +152,9 @@ export function createCitizenWorkday(shifts, home, { travel, rest }, restored, c
         if (remaining < arrivalDistance && Math.abs(distant[1] - goal[1]) < .08) {
           if (waypoint === shifts[shift].length - 1) {
             intent = rest[shift];
-            const resting = Math.min(time, restSeconds - wait);
-            wait += resting;
+            const rate = shift === 0 ? workplaceRestRate : 1;
+            const resting = Math.min(time, (restSeconds - wait) / rate);
+            wait += resting * rate;
             time -= resting;
             if (wait < restSeconds) break;
             if (shift === 1 && completedCycles !== null) completedCycles++;
@@ -179,7 +184,8 @@ export function createCitizenWorkday(shifts, home, { travel, rest }, restored, c
         if (waypoint === shifts[shift].length - 1) {
           intent = rest[shift];
           // A citizen at work does not end the shift while a customer is being served there.
-          wait = shift === 0 && serving ? Math.min(wait + dt, restSeconds * .99) : wait + dt;
+          wait += dt * (shift === 0 ? workplaceRestRate : 1);
+          if (shift === 0 && serving) wait = Math.min(wait, restSeconds * .99);
           if (wait < restSeconds) return;
           if (shift === 1 && completedCycles !== null) completedCycles++;
           shift = 1 - shift;

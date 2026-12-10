@@ -120,6 +120,7 @@ export function desertCityWorkdayMovement({ commute, route }) {
     shifts: [away.slice(1), away.toReversed().slice(1)],
     intents: { travel: [commute ? 'walk-to-tavern-counter' : 'walk-to-home-door', 'return-to-bedside'],
       rest: [commute ? 'serve-in-taproom' : 'pause-at-home-door', 'rest-at-bedside'] },
+    ...(commute ? { workplaceSeconds: 60 } : {}),
   };
 }
 

@@ -96,11 +96,11 @@ test('the Saffroncup route check reads the world again only after a collision so
   assert.ok(reads > before);
 });
 
-test('the Saffroncup counter is staffed five seconds in each 208-second authored cycle', () => {
-  // Availability review only: measures the authored schedule, changes no timing or balance.
+test('the Saffroncup counter is staffed for one minute on each authored cycle', () => {
   const movement = desertCityWorkdayMovement({ commute: saffroncupCommute });
   const route = saffroncupCommute.route;
-  const workday = createCitizenWorkday(movement.shifts, route[0], movement.intents, null, 0);
+  const { shifts, intents, workplaceSeconds } = movement;
+  const workday = createCitizenWorkday(shifts, route[0], intents, null, 0, false, workplaceSeconds);
   workday.enterUnloaded(route[0]);
   const speed = 2.3 * citizenWalkPace, dt = .05;
   let elapsed = 0, staffed = 0, cycleStart = null, period = null;
@@ -115,9 +115,24 @@ test('the Saffroncup counter is staffed five seconds in each 208-second authored
     total + Math.hypot(point[0] - route[i][0], point[2] - route[i][2]), 0) / speed;
   // Each waypoint counts as reached within 0.12 blocks, as in physical walking, so a cycle runs slightly
   // shorter than the exact route length allows.
-  assert.ok(period <= 2 * oneWay + 10 && period > 2 * oneWay + 10 - 5, `cycle ${period.toFixed(1)}s, route ${oneWay.toFixed(1)}s each way`);
-  assert.ok(Math.abs(staffed / 3 - 5) < .2, `staffed ${(staffed / 3).toFixed(2)}s per cycle`);
-  assert.ok(Math.abs(period - 207.8) < 1, `cycle ${period.toFixed(1)}s`);
+  assert.ok(period <= 2 * oneWay + workplaceSeconds + 5 && period > 2 * oneWay + workplaceSeconds,
+    `cycle ${period.toFixed(1)}s, route ${oneWay.toFixed(1)}s each way`);
+  assert.ok(Math.abs(staffed / 3 - 60) < .2, `staffed ${(staffed / 3).toFixed(2)}s per cycle`);
+  assert.ok(Math.abs(period - 262.8) < 1, `cycle ${period.toFixed(1)}s`);
+});
+
+test('an older mid-shift save retains its service progress through a longer counter shift', () => {
+  const position = away.at(-1);
+  const restored = { shift: 0, waypoint: away.length - 1, wait: 4.5, position };
+  const workday = createCitizenWorkday(shifts, home, intents, restored, 0, false, 60);
+  const stand = { position };
+  for (let tick = 0; tick < 59; tick++) workday.command(stand, .1, () => true);
+  const saved = workday.snapshot(position);
+  assert.equal(workday.intent, 'serve');
+  assert.ok(routePosition(saved, home, shifts));
+  const reopened = createCitizenWorkday(shifts, home, intents, saved, 0, false, 60);
+  assert.equal(reopened.command(stand, .2, () => true)?.mode, 'walk');
+  assert.equal(reopened.intent, 'walk-home');
 });
 
 test('a citizen at work keeps serving while a customer is present and resumes its shift afterwards', () => {
