@@ -12,10 +12,12 @@ import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
   settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, profile, ...extra] = process.argv.slice(2);
-const connectedGalleries = profile === '--connected-galleries';
-assert.ok(builder && extra.length === 0 && (profile === undefined || connectedGalleries),
-  'Pass the pinned Builder checkout and optionally --connected-galleries');
+const [builder, ...flags] = process.argv.slice(2);
+const connectedGalleries = flags.includes('--connected-galleries');
+const allCenterPositions = flags.includes('--all-center-positions');
+assert.ok(builder && flags.length === new Set(flags).size &&
+  flags.every(flag => ['--connected-galleries', '--all-center-positions'].includes(flag)) &&
+  (!allCenterPositions || connectedGalleries), 'Pass the pinned Builder checkout and optionally --connected-galleries and --all-center-positions');
 const generator = connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const { createWallPlacementContract, planWallPlacement } = await import(pathToFileURL(
@@ -68,6 +70,8 @@ function orient(x, z, width, depth, turns) {
 }
 
 function survey(world, site, contract, kind) {
+  const completeOffsets = allCenterPositions && Array.from({ length: 2 * site.radius + 1 }, (_, index) => index - site.radius);
+  const candidateCenters = completeOffsets ? completeOffsets.flatMap(z => completeOffsets.map(x => [x, z])) : centers;
   const [width, , depth] = contract.placement.dimensions;
   const [cx, , cz] = site.center;
   const contacts = orderedContacts(contract.placement.foundations);
@@ -107,7 +111,7 @@ function survey(world, site, contract, kind) {
   search: for (const turns of contract.placement.orientations) {
     const placed = contacts.map(([x, z]) => orient(x, z, width, depth, turns));
     const [extentX, extentZ] = turns % 2 ? [depth, width] : [width, depth];
-    for (const [dx, dz] of centers) {
+    for (const [dx, dz] of candidateCenters) {
       const ox = cx + dx - Math.floor(extentX / 2), oz = cz + dz - Math.floor(extentZ / 2);
       attempted++;
       let top, reason;
@@ -132,7 +136,7 @@ function survey(world, site, contract, kind) {
       refusals[reason] = (refusals[reason] ?? 0) + 1;
     }
   }
-  return { attempted, flat, distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
+  return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}), distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
 }
 
 const results = [];
@@ -163,5 +167,6 @@ for (const { canonicalId, sourceVersion, criteria } of rows) {
   results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
     contacts: contract.placement.foundations.length, criteria, cases });
 }
-console.log(JSON.stringify({ builderHead, generator, offsets,
-  ...(connectedGalleries ? { coreOffsets, centersPerOrientation: centers.length } : {}), results }, null, 2));
+console.log(JSON.stringify({ builderHead, generator,
+  ...(allCenterPositions ? { allCenterPositions: true } : { offsets,
+    ...(connectedGalleries ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));

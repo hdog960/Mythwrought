@@ -1,0 +1,236 @@
+{
+  "release": "20261210-civ-athenaeum-rc1",
+  "sourceHead": "b2a0edf5e29f137480f70468c0a551730580cf26",
+  "manifestSha256": "41e4a8bbc9c6bff8d72a8d987c28e6da52de96007d3995ba6ed74d9dcd263445",
+  "nativePasses": 55,
+  "chromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:-88:3:1",
+      "seed": -88,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+    "pavedStageSha256": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e",
+    "runs": {
+      "normal": {
+        "seed": -88,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "94aabcb35d2a297f65e6fc4aa6cdd8db51b5b62341078b58a6871f6251f2c31f",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 20,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "librarian": {
+      "marker": {
+        "id": "twin-wing-athenaeum",
+        "kind": "institution",
+        "x": 2801.5,
+        "y": 12,
+        "z": 1508.5,
+        "label": "Twin-Wing Athenaeum"
+      },
+      "institutions": [
+        {
+          "id": "garden-court-infirmary",
+          "kind": "institution",
+          "x": 2408.5,
+          "y": 9,
+          "z": 931.5,
+          "label": "Garden-Court Infirmary"
+        },
+        {
+          "id": "twin-wing-athenaeum",
+          "kind": "institution",
+          "x": 2801.5,
+          "y": 12,
+          "z": 1508.5,
+          "label": "Twin-Wing Athenaeum"
+        },
+        {
+          "id": "cloverbridge-school",
+          "kind": "institution",
+          "x": 2933.5,
+          "y": 10,
+          "z": 1303.5,
+          "label": "Cloverbridge Two-Wing Commons School"
+        }
+      ],
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:twin-wing-athenaeum:-88:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-hall",
+          "restored": false,
+          "actor": {
+            "id": "mob-1z141wo-2",
+            "position": [
+              2808.386154885818,
+              12,
+              1512.5000005701825
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:twin-wing-athenaeum:-88:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-hall",
+          "restored": true,
+          "actor": {
+            "id": "mob-1z141wo-4",
+            "position": [
+              2808.386154885818,
+              12,
+              1512.5000005701825
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:-88:3:1",
+      "seed": -88,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+    "pavedStageSha256": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e",
+    "runs": {
+      "installedOffline": {
+        "seed": -88,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "94aabcb35d2a297f65e6fc4aa6cdd8db51b5b62341078b58a6871f6251f2c31f",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 20,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "librarian": {
+      "marker": {
+        "id": "twin-wing-athenaeum",
+        "kind": "institution",
+        "x": 2801.5,
+        "y": 12,
+        "z": 1508.5,
+        "label": "Twin-Wing Athenaeum"
+      },
+      "institutions": [
+        {
+          "id": "garden-court-infirmary",
+          "kind": "institution",
+          "x": 2408.5,
+          "y": 9,
+          "z": 931.5,
+          "label": "Garden-Court Infirmary"
+        },
+        {
+          "id": "twin-wing-athenaeum",
+          "kind": "institution",
+          "x": 2801.5,
+          "y": 12,
+          "z": 1508.5,
+          "label": "Twin-Wing Athenaeum"
+        },
+        {
+          "id": "cloverbridge-school",
+          "kind": "institution",
+          "x": 2933.5,
+          "y": 10,
+          "z": 1303.5,
+          "label": "Cloverbridge Two-Wing Commons School"
+        }
+      ],
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:twin-wing-athenaeum:-88:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-hall",
+          "restored": false,
+          "actor": {
+            "id": "mob-1z141wo-1",
+            "position": [
+              2808.386154885818,
+              12,
+              1512.5000005701825
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:twin-wing-athenaeum:-88:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-hall",
+          "restored": true,
+          "actor": {
+            "id": "mob-1z141wo-3",
+            "position": [
+              2808.386154885818,
+              12,
+              1512.5000005701825
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "historical": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:-88:3:1",
+      "seed": -88,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+    "pavedStageSha256": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e",
+    "runs": {
+      "historical": {
+        "seed": -88,
+        "generator": "mythwrought-world-ascension-v45",
+        "existingSaveExact": true,
+        "playerEditPreserved": true,
+        "cityReceiptsCreated": 0,
+        "librarianAbsent": true
+      }
+    }
+  }
+}

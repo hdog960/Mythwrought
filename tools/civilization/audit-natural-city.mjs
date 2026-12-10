@@ -16,12 +16,14 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
+import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, region, ...flags] = process.argv.slice(2);
 const [seed, regionX, regionZ] = (region ?? '').split(',').map(Number);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const poseFlag = flags.find(flag => flag.startsWith('--poses='));
+const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
+const priorPath = priorFlag?.slice('--after-paving='.length);
 const resumeFlag = flags.find(flag => flag.startsWith('--resume-poses='));
 const biomeFlag = flags.find(flag => flag.startsWith('--biome='));
 const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
@@ -46,6 +48,7 @@ const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 5
 const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFlag?.slice('--resume-poses='.length);
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
+  (!priorFlag || priorPath && poseFlag && stagePath) &&
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
@@ -59,8 +62,8 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
   flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease', '--reserve-homes'].includes(flag) ||
-    [stageFlag, poseFlag, resumeFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag, scoutCentersFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
+    [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag, scoutCentersFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -72,7 +75,9 @@ const [{ builderHead, inherited, eager, createBuildingCatalog, ledger, sources }
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
   load('src/building-pool/roadmap-4b/schema.mjs'),
 ]);
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const expectedSite = 'civ:surface-v1:' + [seed, regionX, regionZ].join(':');
+const { world, priorSave, predecessor } = priorPath ? await openPavedSettlementSource(priorPath,
+  { seed, generator, site: expectedSite }) : { world: new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
 const site = discoverSettlementSite(world, regionX, regionZ);
 assert.ok(site?.classification === 'city' && site.biome === biome);
 const boundedManifest = boundedDirectory && JSON.parse(await readFile(resolve(boundedDirectory, 'manifest.json'), 'utf8'));
@@ -521,7 +526,7 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
 assert.deepEqual(world.save(), before);
 const unplacedHomes = [...housingById].filter(([id, beds]) => beds > 0 && !selected.some(plot => plot.id === id))
   .map(([id, beds]) => ({ id, beds, sourceVersion: entries.get(id).sourceVersion }));
-const evidence = { builderHead, generator, site, ...(defaultCitySearch ? { defaultCitySearch } : {}),
+const evidence = { builderHead, generator, site, ...(predecessor ? { predecessor } : {}), ...(defaultCitySearch ? { defaultCitySearch } : {}),
   ...(adaptiveCitySearch ? { adaptiveCitySearch: { fallbackAfter: fallbackAfter ?? null } } : {}),
   ...(housingTarget ? { housing: { target: housingTarget, offeredBeds, selectedBeds, unplacedHomes } } : {}),
   ...(sheet ? { originalCatalogRehearsal: { technicalSheetSha256: sha(sheetBytes), missingApprovalRefused: true } } : {}),
@@ -541,7 +546,7 @@ if (!survey.ok || surveyOnly || selectedBeds < housingTarget) {
     eligibilityWithdrawn = true;
     return () => { eligibilityWithdrawn = false; };
   } } : undefined;
-  const native = await replaySurveyedSettlement({ world, survey, catalog,
+  const native = await replaySurveyedSettlement({ world, survey, catalog, priorSave,
     buildHearthsDoorSuccessor: blueprint => geometry.get(blueprint.id).overlay, hearthsDoorCrossing, nativeWriter,
     traceTradeNavigation, expectedTradePositions, retainNaturalApproaches: true, measureUpper: true,
     capture: record => { placement = record; }, captureRoad: record => { paved = record; } });
