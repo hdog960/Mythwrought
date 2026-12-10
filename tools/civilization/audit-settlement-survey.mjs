@@ -11,7 +11,7 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { createNativeHearthSurvey } from './native-hearth-survey.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
+import { openPavedSettlementSource, replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, completedFixture, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
@@ -29,6 +29,9 @@ const useTownIntake = completedFixture === '--archived-town-intake';
 const snowSource = flags.includes('--snow-source');
 const useSnowIntake = completedFixture === '--archived-snow-intake';
 const woodlandSource = flags.includes('--woodland-source');
+const brookmereSource = completedFixture === '--archived-brookmere';
+const predecessorFlag = flags.find(flag => flag.startsWith('--after-paving='));
+const predecessorPath = predecessorFlag?.slice('--after-paving='.length);
 const naturalSnow = snowSource && natural;
 const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
 const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
@@ -36,15 +39,17 @@ const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
   (!retainNaturalApproaches || paved) &&
+  (!predecessorFlag || predecessorPath && brookmereSource && paved) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
   (!woodlandSource || !natural) && (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
-  [oasisSource, townSource, snowSource, woodlandSource].filter(Boolean).length <= 1 &&
+  [oasisSource, townSource, snowSource, woodlandSource, brookmereSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag ||
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source or --archived-snow-intake with --snow-source. Use --snow-source for the six original Snow sources, ' +
-    'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels');
+    'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
+    'Use --archived-brookmere with --paved-road and --after-paving=PATH for the six original Brookmere poses in a paved world.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
@@ -54,7 +59,8 @@ if (woodlandSource) sourceEvidence = 'v318-woodland-pocket-services-native.json'
 if (snowSource) sourceEvidence = 'v315-snow-greenhouse-native.json';
 const classification = townSource ? 'town' : 'village';
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
-const intakeName = useTownIntake ? 'civ-v45-seed19-desert-town-admission.json' : useSnowIntake ? 'v316-snow-village-admission.json' : null;
+const intakeName = useTownIntake ? 'civ-v45-seed19-desert-town-admission.json' : useSnowIntake ? 'v316-snow-village-admission.json' :
+  brookmereSource ? 'v292-three-settlements-services-native.json' : null;
 const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(intakeName ? new URL(intakeName, archive) : completedFixture),
     parse(new URL(sourceEvidence, archive)),
@@ -83,6 +89,23 @@ if (useTownIntake) {
   originalPlots = fixtureBundle.buildings;
   assert.deepEqual(originalPlots.map(({ canonicalId: id, sourceVersion: version, origin, turns }) => ({ id, version, origin, turns })),
     signedNative.plotted);
+} else if (brookmereSource) {
+  const { sourceHead, seed, generator, site, contracts, road } = fixtureBundle;
+  assert.equal(sourceHead, builderHead);
+  scope = { seed, generator, site };
+  const houses = [[3427, 7, -1057], [3385, 7, -1061]];
+  const residences = await Promise.all(['first', 'second'].map(async (order, index) => {
+    const { builderHead: head, site, seed, generator, canonicalId, sourceVersion, origin } =
+      await parse(new URL('v292-shared-' + order + '-residence-native.json', archive));
+    assert.equal(head, builderHead);
+    assert.deepEqual({ site, seed, generator }, scope);
+    return { canonicalId, sourceVersion, origin, turns: index === 0 ? 0 : 3 };
+  }));
+  originalPlots = [
+    ...contracts.map(([canonicalId, sourceVersion], index) => ({ canonicalId, sourceVersion, origin: houses[index], turns: 0 })),
+    ...[road.service, road.extension].map(({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns })),
+    ...residences,
+  ];
 } else {
   const record = woodlandSource ? fixtureBundle.extensions.at(-1) : snowSource ? fixtureBundle.extension.record : fixtureBundle.record;
   assert.equal(createHash('sha256').update(record).digest('hex'), sourceProof.replay.stage.sha256);
@@ -91,7 +114,8 @@ if (useTownIntake) {
 }
 const { seed, generator } = scope;
 const [regionX, regionZ] = scope.site.split(':').slice(-2).map(Number);
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const { world, priorSave, predecessor } = predecessorPath ? await openPavedSettlementSource(predecessorPath, scope) :
+  { world: new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 let unavailableId, siteReserved = false;
 const options = { getWorld: () => world, regionX, regionZ,
@@ -149,7 +173,7 @@ const plotOptions = entry => {
     centers: [[x + Math.floor(width / 2), y, z + Math.floor(depth / 2)]], radius: 2, stride: 2,
     tradeApproach: woodlandSource ? entry.canonicalId.startsWith('r2:') : !snowSource && entry.category !== 'house',
     supportApproach: woodlandSource ? entry.canonicalId.startsWith('r1:') || entry.category === 'theater' :
-      snowSource || entry.canonicalId === sourceProof.canonicalId,
+      snowSource || brookmereSource && entry.category === 'house' || entry.canonicalId === sourceProof.canonicalId,
     acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
   };
 };
@@ -216,7 +240,7 @@ if (stagePath) {
   } } : null;
   materialized = await replaySurveyedSettlement({ world, survey: result, catalog: fixtureCatalog,
     buildHearthsDoorSuccessor: buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, expectedTradePositions,
-    nativeWriter, retainNaturalApproaches, capture: value => { packed = value; },
+    nativeWriter, priorSave, retainNaturalApproaches, measureUpper: brookmereSource, capture: value => { packed = value; },
     captureRoad: paved ? value => { pavedRecord = value; } : null });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   materialized.entrances = materialized.buildings.map((building, index) => ({
@@ -235,6 +259,7 @@ if (stagePath) {
   if (townSource) bundle.layout = retainNaturalApproaches ? 'natural-town-paved' : 'natural-town';
   if (woodlandSource) bundle.layout = 'woodland-village';
   if (snowSource) bundle.layout = naturalSnow ? 'natural-snow-village' : 'snow-village';
+  if (brookmereSource) bundle.layout = 'natural-brookmere';
   await writeFile(stagePath, JSON.stringify(bundle), { flag: 'wx' });
   materialized.disposableSaveOnly = true;
   materialized.placementSha256 = createHash('sha256').update(packed).digest('hex');
@@ -270,7 +295,7 @@ if (leased) {
   materialized.leasedWrite.revertedTerrainEditRefused = true;
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
-console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true,
+console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true, ...(predecessor ? { predecessor } : {}),
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
   ...(naturalSnow ? { snowSurvey: snowSurvey.evidence() } : {}),
   ...(result.oasisAccess ? { oasisSurvey: { sourceCells: result.oasisAccess.sourceCells,
