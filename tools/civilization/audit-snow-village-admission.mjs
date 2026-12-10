@@ -1,29 +1,34 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { basename, resolve } from 'node:path';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, ...extra] = process.argv.slice(2);
-assert.ok(builder && !extra.length, 'Pass the pinned Builder checkout.');
+const [builder, nativePath, browserPath, visualDirectory, ...extra] = process.argv.slice(2);
+assert.ok(builder && !extra.length && (nativePath === undefined || nativePath && browserPath && visualDirectory),
+  'Pass the pinned Builder checkout and optionally a native village report, browser report and visual directory.');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
-const read = name => readFile(new URL(name, archive));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const nativeFile = 'v316-snow-terrain-corridor-native.json';
-const visualFile = 'v316-snow-live-visuals-browser.json';
+const nativeFile = nativePath ? resolve(nativePath) : new URL('v316-snow-terrain-corridor-native.json', archive);
+const visualFile = browserPath ? resolve(browserPath) : new URL('v316-snow-live-visuals-browser.json', archive);
 const [{ builderHead, inherited, eager }, nativeBytes, visualBytes] =
-  await Promise.all([openPinnedBuilderSources(builder), read(nativeFile), read(visualFile)]);
+  await Promise.all([openPinnedBuilderSources(builder), readFile(nativeFile), readFile(visualFile)]);
 const native = JSON.parse(nativeBytes);
 const visual = JSON.parse(visualBytes);
+assert.equal(native.builderHead, builderHead);
+assert.deepEqual({ site: visual.site, seed: visual.seed, generator: visual.generator }, native.scope);
 assert.equal(visual.placementSha256, native.materialized.placementSha256);
 assert.equal(visual.road.pavingCells, native.materialized.paved.pavingCells);
-assert.equal(visual.snowVillage.exactColdSidecars, true);
-assert.equal(visual.snowVillage.exactRoadReceiptRetry, true);
+const village = visual.woodlandVillage ?? visual.snowVillage;
+assert.equal(village.exactColdSidecars, true);
+assert.equal(village.exactRoadReceiptRetry, true);
 const inspected = new Map(native.materialized.buildings.map(building => [building.id, building]));
-const frames = new Map(visual.snowCaptures.map(capture => [capture.canonicalId, capture]));
+const frames = new Map((visual.woodlandCaptures ?? visual.snowCaptures).map(capture => [capture.canonicalId, capture]));
 const visited = new Set(visual.entrances.map(entrance => entrance.id));
-assert.equal(inspected.size, 6);
-assert.equal(frames.size, 6);
-assert.equal(visited.size, 6);
+assert.equal(native.plotted.length, 6);
+assert.equal(inspected.size, native.plotted.length);
+assert.equal(frames.size, native.plotted.length);
+assert.equal(visited.size, native.plotted.length);
 
 const buildings = [];
 for (const { id, version, origin, turns } of native.plotted) {
@@ -35,7 +40,8 @@ for (const { id, version, origin, turns } of native.plotted) {
   assert.equal(sourceVersion, version);
   assert.deepEqual(frames.get(id).origin, origin);
   assert.equal(frames.get(id).turns, turns);
-  const image = await read('v316-snow-live-visuals/' + file);
+  assert.equal(file, basename(file));
+  const image = await readFile(visualDirectory ? resolve(visualDirectory, file) : new URL('v316-snow-live-visuals/' + file, archive));
   assert.equal(image.length, bytes);
   assert.equal(sha256(image), digest);
   assert.equal(render.glError, 0);
@@ -52,7 +58,9 @@ for (const { id, version, origin, turns } of native.plotted) {
   });
 }
 console.log(JSON.stringify({ builderHead, scope: native.scope, placementSha256: visual.placementSha256,
-  evidence: { native: { file: nativeFile, sha256: sha256(nativeBytes) }, browser: { file: visualFile, sha256: sha256(visualBytes) } },
+  pavedStageSha256: native.materialized.paved.stageSha256,
+  evidence: { native: { file: basename(nativeFile.pathname ?? nativeFile), sha256: sha256(nativeBytes) },
+    browser: { file: basename(visualFile.pathname ?? visualFile), sha256: sha256(visualBytes) } },
   buildings, exactTerrainPlacementEvidence: buildings.length, exactLiveVisualEvidence: buildings.length,
   existingVillageAdmissions: buildings.filter(building => building.approvedSettlementClasses.includes('village')).length,
 }, null, 2));

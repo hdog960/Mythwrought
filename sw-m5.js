@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-startup-retry-rc1';
-const ASSET_RELEASE='20261210-civ-startup-retry-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-woodland-rc1';
+const ASSET_RELEASE='20261210-civ-woodland-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -324,7 +324,16 @@ const SOURCE_ASSETS=[
   "./src/civilization/bounded-building-source.mjs",
   "./src/civilization/cohort-placement.mjs",
   "./src/civilization/combined-settlement-region.mjs",
-  "./src/civilization/reviewed-city-startup.mjs",
+  "./src/civilization/reviewed-settlement-startup.mjs",
+  "./assets/civilization/negative743-woodland/36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd.json.gz",
+  "./assets/civilization/negative743-woodland/4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f.json.gz",
+  "./assets/civilization/negative743-woodland/5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91.json.gz",
+  "./assets/civilization/negative743-woodland/5ecf7a897b1d8a3c4c30f0848186dbe455324ed35d0c1ce2339559c1f32dafb0.json.gz",
+  "./assets/civilization/negative743-woodland/7e9f257bb12228eca3ce1280d77f04c319543f0a8889d1bc3fc9ad94d09c7113.json.gz",
+  "./assets/civilization/negative743-woodland/a4b34e8ef4d605d7b714872487ebed839b8b9225f3a03ef73b3604ebe2a4ca63.json.gz",
+  "./assets/civilization/negative743-woodland/approvals.json.gz",
+  "./assets/civilization/negative743-woodland/catalog.json.gz",
+  "./assets/civilization/negative743-woodland/review.mjs",
   "./assets/civilization/negative88-temperate/069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915.json.gz",
   "./assets/civilization/negative88-temperate/0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb.json.gz",
   "./assets/civilization/negative88-temperate/148e9b90940066addbaae39cf7dd1d340b81d67df78141efe6ec98d466652264.json.gz",

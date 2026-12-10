@@ -355,6 +355,10 @@ if (nativeCityVisuals) {
 const snowVisuals = process.argv.find(arg => arg.startsWith('--snow-visuals='))?.slice('--snow-visuals='.length);
 assert.ok(snowVisuals === undefined || snowVisuals && surveyedNaturalSnow && placementIdentities,
   'Snow visual captures require the terrain-discovered Snow village and typed receipts');
+const woodlandVisuals = process.argv.find(arg => arg.startsWith('--woodland-visuals='))?.slice('--woodland-visuals='.length);
+assert.ok(woodlandVisuals === undefined || woodlandVisuals && surveyedNaturalWoodland && placementIdentities,
+  'Woodland visual captures require the terrain-discovered Woodland village and typed receipts');
+const hearthVisuals = snowVisuals ?? woodlandVisuals;
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
   'The relocated innkeeper requires the typed terrain-discovered Snow village');
@@ -2589,7 +2593,7 @@ try {
       game.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
       game.aimAtStagedPoint(at[0] + .5, at[1] + 3, at[2] + .5);
     }, { player: [x, feet, z], at: anchor.at });
-    const render = await civicRenderAtCurrentPose(page, nativeCityVisuals ? 55000 : undefined);
+    const render = await civicRenderAtCurrentPose(page, nativeCityVisuals || woodlandVisuals ? 55000 : undefined);
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
@@ -4323,10 +4327,10 @@ try {
     else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
     else if (surveyedSnowInnkeeper) entrances = entrances.filter(({ id }) => id === 'r1:tavern:snow:small:001');
     else if (surveyedMountainVillage) entrances = entrances.filter(({ id }) => id === 'r1:bathhouse:mountain:small:001');
-    else if (surveyedNaturalWoodland) entrances = entrances.filter(({ id }) => id === 'r1:stable:enchanted-forest:small:004');
-    else if (surveyedWoodland) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:enchanted-forest:small:001');
+    else if (surveyedWoodland && !woodlandVisuals) entrances = entrances.filter(({ id }) => id ===
+      (surveyedNaturalWoodland ? 'r1:stable:enchanted-forest:small:004' : 'r1:greenhouse:enchanted-forest:small:001'));
     else if (surveyedNaturalSnow && !snowVisuals) entrances = entrances.filter(({ id }) => id === 'r1:greenhouse:snow:small:001');
-    else if (placementIdentities && !snowVisuals) entrances = entrances.slice(0, 1);
+    else if (placementIdentities && !hearthVisuals) entrances = entrances.slice(0, 1);
     let snowWorkday;
     if (surveyedSnowInnkeeper) {
       const { readFrostmugWorkday } = await import('../src/civilization/frostmug-citizen.mjs');
@@ -4335,13 +4339,13 @@ try {
       assert.equal(readFrostmugWorkday({ ...primaryReceipt, claim: identity.site + ':foreign' }), null);
       assert.deepEqual(await readCivicLandmark(reopened, snowWorkday.landmark.id), []);
     }
-    const snowCaptures = [];
+    const hearthCaptures = [];
     for (const { id, anchor, from } of entrances) {
-      if (snowVisuals) snowCaptures.push(await captureSettlementEntrance(reopened,
-        recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, snowVisuals));
+      if (hearthVisuals) hearthCaptures.push(await captureSettlementEntrance(reopened,
+        recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, hearthVisuals));
       const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point,
-        { openPortal, ...(surveyedProtectedOasis ? { timeout: 45000 } : {}) });
+        { openPortal, ...(surveyedProtectedOasis || woodlandVisuals ? { timeout: 45000 } : {}) });
     }
     let surveyedRoad;
     if (surveyedRoadReceipt) {
@@ -4493,7 +4497,7 @@ try {
       ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
       ...(hearthVillage ? { [surveyedMountainVillage ? 'mountainVillage' : surveyedWoodland ? 'woodlandVillage' : 'snowVillage']: hearthVillage } : {}),
-      ...(snowVisuals ? { snowCaptures } : {}),
+      ...(hearthVisuals ? { [woodlandVisuals ? 'woodlandCaptures' : 'snowCaptures']: hearthCaptures } : {}),
       ...(relocatedInnkeeper ? { relocatedInnkeeper } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),

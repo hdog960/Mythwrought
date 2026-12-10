@@ -513,7 +513,8 @@ try {
     require(worldStorage.getItem(witnessKey) === null && localStorage.getItem(unusedWorld) === 'untouched ordinary world',
       'Ordinary recovery affected the unrelated world or left a witness');
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
-    require(savedBase.every(raw => raw.startsWith('mythwrought-terrain-runs-v1:')), 'The saved base does not use terrain runs');
+    require(savedBase.every(raw => raw !== null && terrain.packTerrainStorage(terrain.expandTerrainStorage(raw)) === raw),
+      'The saved base differs from its canonical storage encoding');
     let production, returnTrade;
     if (stockCommerce) {
       const economy = await import('/src/age-of-integration/private-roster-adoption.mjs');
@@ -684,6 +685,7 @@ try {
       ...(returnTrade ? { exactColdReturnTrade: returnTrade } : {}),
       ...(coldVoxels ? { coldVoxels } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
+      compactBaseRecords: savedBase.filter(raw => raw.startsWith('mythwrought-terrain-runs-v1:')).length,
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
   }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};

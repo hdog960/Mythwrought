@@ -189,9 +189,9 @@ async function startCivGameFixture(){
 }
 
 async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
-  const {openCombinedVillagePlayLease,reviewedCityReservationKey,villagePlacementWitnessKey}=await import('./civilization/placement-owner.mjs');
+  const {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey}=await import('./civilization/placement-owner.mjs');
   const storage=mountainV8Storage(raw);
-  const witness=villagePlacementWitnessKey(seed),reservation=reviewedCityReservationKey(seed);
+  const witness=villagePlacementWitnessKey(seed),reservation=reviewedSettlementReservationKey(seed);
   const pending=storage.getItem(reservation);
   let generator;
   if(pending!==null||storage.getItem(witness)!==null){
@@ -199,9 +199,9 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     if(!isWorldAscensionGenerator(generator))throw Error('Settlement recovery could not verify the world profile');
     if(pending!==null&&pending!==generator)throw Error('New settlement reservation does not match the world profile');
   }
-  const reviewed=pending!==null?await import('./civilization/reviewed-city-startup.mjs'):null;
+  const reviewed=pending!==null?await import('./civilization/reviewed-settlement-startup.mjs'):null;
   if(pending!==null&&storage.getItem(witness)===null){
-    const city=await reviewed.placeNewReviewedCity({storage:raw,seed,generator,indexedDB:globalThis.indexedDB,verifyCurrent});
+    const city=await reviewed.placeNewReviewedSettlement({storage:raw,seed,generator,indexedDB:globalThis.indexedDB,verifyCurrent});
     if(!city?.ok)throw Error('New settlement preparation paused ('+(city?.state??'world-unavailable')+'). Reload to retry');
   }
   if(storage.getItem(witness)!==null){
@@ -210,15 +210,15 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
     let result=await recoverCombinedVillagePlacement(host);
     if(!result.ok&&generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
-      const {recoverNewReviewedCity}=reviewed??await import('./civilization/reviewed-city-startup.mjs');
-      const resumed=await recoverNewReviewedCity(host);
+      const {recoverNewReviewedSettlement}=reviewed??await import('./civilization/reviewed-settlement-startup.mjs');
+      const resumed=await recoverNewReviewedSettlement(host);
       if(resumed?.ok)result=resumed;
     }
     if(!result.ok)throw Error(result.state==='receipt-unverified'?
       'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
   }
   if(pending!==null){
-    if(!await reviewed.hasCompletedNewReviewedCity({indexedDB:globalThis.indexedDB,seed,generator,verifyCurrent}))
+    if(!await reviewed.hasCompletedNewReviewedSettlement({indexedDB:globalThis.indexedDB,seed,generator,verifyCurrent}))
       throw Error('New settlement needs both exact saved receipts. Reload to retry');
     const latest=storage.getItem(reservation);
     if(!verifyCurrent()||latest!==null&&latest!==pending)
@@ -239,8 +239,12 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
     const raw=window.localStorage,scope=mountainV8Storage(raw);
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
-      const {initializeFirstMountainV8World}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-      const initialized=await initializeFirstMountainV8World({generator:newWorldGenerator,chooseSeed:unusedCombinedSeed,storage:raw});
+      const [{initializeFirstMountainV8World},settlements]=await Promise.all([
+        import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
+        alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
+      ]);
+      const initialized=await initializeFirstMountainV8World({generator:newWorldGenerator,chooseSeed:unusedCombinedSeed,
+        beforeSelection:settlements?.reserveNewReviewedSettlement,storage:raw});
       if(initialized.reason==='no-seed')
         throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
     }
@@ -5635,14 +5639,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const former=world;
     const [{createMountainV8IsolatedWorld},city]=await Promise.all([
       import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
-      alphaPreview?import('./civilization/reviewed-city-startup.mjs'):null
+      alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
     const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:newWorldGenerator,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    city?.reserveNewReviewedCity(scoped,next,newWorldGenerator);
+    city?.reserveNewReviewedSettlement(scoped,next,newWorldGenerator);
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
     setMountainV8Active(rawStorage,true);

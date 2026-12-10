@@ -8,7 +8,7 @@ import { consecutiveVillageRoadStages, inspectVillagePlacementStage, isDerivedVi
   villagePlacementStageScope, villageServicePlacementOutcome } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
-export const reviewedCityReservationKey = seed => worldSlotKey(seed) + '-civ-new-city-v1';
+export const reviewedSettlementReservationKey = seed => worldSlotKey(seed) + '-civ-new-city-v1';
 const placementLockName = (seed, isolated) =>
   'mythwrought-village-placement:' + (isolated ? V8_STORAGE_PREFIX : '') + worldSlotKey(seed);
 
@@ -27,7 +27,7 @@ export async function openCombinedVillagePlayLease({ storage, seed, locks = glob
     if (lock.name !== name || lock.mode !== 'shared') throw Error('World save lock unavailable');
     if (scope.getItem(villagePlacementWitnessKey(seed)) !== null)
       throw Error('World settlement recovery is pending. Preserve this save until recovery completes.');
-    if (scope.getItem(reviewedCityReservationKey(seed)) !== null)
+    if (scope.getItem(reviewedSettlementReservationKey(seed)) !== null)
       throw Error('New settlement preparation is pending. Reload to finish opening this world.');
     current = true;
     ready(Object.freeze({ seed, isCurrent: () => current, close() { current = false; close(); } }));

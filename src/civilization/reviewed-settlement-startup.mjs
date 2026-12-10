@@ -3,31 +3,32 @@ import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
-import { reviewedCityReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
+import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverReviewedVillagePlacement } from './service-placement.mjs';
 
-const reviewedCities = new Map([
+const reviewedSettlements = new Map([
   [42, { directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }],
   [-88, { directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }],
+  [-743, { directory: 'negative743-woodland', read: () => import('../../assets/civilization/negative743-woodland/review.mjs') }],
 ]);
 
-function reviewedCityFor(seed, generator) {
-  if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedCities.get(seed);
+function reviewedSettlementFor(seed, generator) {
+  if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
 }
 
 /** Call only after the original new-world save has been verified. */
-export function reserveNewReviewedCity(storage, seed, generator) {
-  if (!reviewedCityFor(seed, generator)) return;
-  const key = reviewedCityReservationKey(seed);
+export function reserveNewReviewedSettlement(storage, seed, generator) {
+  if (!reviewedSettlementFor(seed, generator)) return;
+  const key = reviewedSettlementReservationKey(seed);
   if (storage.getItem(key) !== null) throw Error('New settlement reservation already exists');
   storage.setItem(key, generator);
   if (storage.getItem(key) !== generator) throw Error('New settlement reservation could not be saved');
 }
 
 async function openReview(seed, generator) {
-  const catalog = reviewedCityFor(seed, generator);
+  const catalog = reviewedSettlementFor(seed, generator);
   if (!catalog) return null;
   const directory = new URL('../../assets/civilization/' + catalog.directory + '/', import.meta.url);
   const { review } = await catalog.read();
@@ -45,7 +46,7 @@ async function fetchCompressedSource(url, options) {
   return response.ok && response.body ? new Response(response.body.pipeThrough(new DecompressionStream('gzip'))) : response;
 }
 
-export async function recoverNewReviewedCity(host) {
+export async function recoverNewReviewedSettlement(host) {
   const resolved = await openReview(host.seed, host.generator);
   if (!resolved) return;
   const { review } = resolved;
@@ -53,7 +54,7 @@ export async function recoverNewReviewedCity(host) {
     matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord }) });
 }
 
-export async function hasCompletedNewReviewedCity({ indexedDB, seed, generator, verifyCurrent }) {
+export async function hasCompletedNewReviewedSettlement({ indexedDB, seed, generator, verifyCurrent }) {
   const resolved = await openReview(seed, generator);
   if (!resolved) return false;
   const { scope, placementSha256, pavedStageSha256 } = resolved.review;
@@ -64,13 +65,13 @@ export async function hasCompletedNewReviewedCity({ indexedDB, seed, generator, 
   return receipts.every((result, index) => result?.ok && result.replayed === true && result.receipt.revision === index + 1);
 }
 
-/** Build the reviewed city from untouched native terrain before the first play lease. */
-export async function placeNewReviewedCity({ storage, indexedDB, seed, generator, verifyCurrent }) {
+/** Build the reviewed settlement from untouched native terrain before the first play lease. */
+export async function placeNewReviewedSettlement({ storage, indexedDB, seed, generator, verifyCurrent }) {
   const resolved = await openReview(seed, generator);
   if (!resolved) return;
   const { directory, review } = resolved;
   const native = mountainV8Storage(storage);
-  const current = () => verifyCurrent() === true && native.getItem(reviewedCityReservationKey(seed)) === generator;
+  const current = () => verifyCurrent() === true && native.getItem(reviewedSettlementReservationKey(seed)) === generator;
   const state = await inspectCombinedVillagePlacement({ indexedDB, identity: review.scope, isCurrent: current });
   if (!state.ok || state.state !== 'empty') return state;
   if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review))

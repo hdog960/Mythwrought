@@ -167,7 +167,7 @@ export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,ge
 // The first Home Screen launch and an opening browser tab share one
 // selection. Keep the selection lock through the save and activation.
 export async function initializeFirstMountainV8World({
-  generator, chooseSeed, storage=globalThis.localStorage, factory=globalThis.indexedDB,
+  generator, chooseSeed, beforeSelection, storage=globalThis.localStorage, factory=globalThis.indexedDB,
   locks=globalThis.navigator?.locks
 }={}){
   const scope=mountainV8Storage(storage);
@@ -184,8 +184,11 @@ export async function initializeFirstMountainV8World({
     const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator,storage,factory,locks});
     // A historical tab can still select an ordinary world during admission.
     if(!isUnselected())return {created:false,reason:'existing-world'};
-    const stored=saveM2World(scope,world);
+    const stored=saveM2World(scope,world,{select:false});
     if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
+    beforeSelection?.(scope,seed,generator);
+    scope.setItem(SELECTED_SEED_KEY,String(seed));
+    if(scope.getItem(SELECTED_SEED_KEY)!==String(seed))throw Error('Initial world selection could not be verified');
     setMountainV8Active(storage,true);
     return {created:true,seed};
   });
