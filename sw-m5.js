@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-alpha-recorder-rc1';
-const ASSET_RELEASE='20261210-alpha-recorder-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-snow-mountain-rc1';
+const ASSET_RELEASE='20261210-civ-snow-mountain-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -326,6 +326,15 @@ const SOURCE_ASSETS=[
   "./src/civilization/combined-settlement-region.mjs",
   "./src/civilization/reviewed-settlement-startup.mjs",
   "./src/civilization/reviewed-hearth-overlay.mjs",
+  "./assets/civilization/seed180-mountain/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
+  "./assets/civilization/seed180-mountain/4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e.json.gz",
+  "./assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",
+  "./assets/civilization/seed180-mountain/99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467.json.gz",
+  "./assets/civilization/seed180-mountain/approvals.json.gz",
+  "./assets/civilization/seed180-mountain/catalog.json.gz",
+  "./assets/civilization/seed180-mountain/e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b.json.gz",
+  "./assets/civilization/seed180-mountain/e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f.json.gz",
+  "./assets/civilization/seed180-mountain/review.mjs",
   "./assets/civilization/seed180-snow/6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec.json.gz",
   "./assets/civilization/seed180-snow/7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703.json.gz",
   "./assets/civilization/seed180-snow/8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd.json.gz",

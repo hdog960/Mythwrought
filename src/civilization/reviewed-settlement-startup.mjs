@@ -6,32 +6,42 @@ import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
-import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverReviewedVillagePlacement } from './service-placement.mjs';
+import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverCombinedVillagePlacement, recoverReviewedVillagePlacement } from './service-placement.mjs';
 
 const reviewedSettlements = new Map([
-  [180, { directory: 'seed180-snow', read: () => import('../../assets/civilization/seed180-snow/review.mjs') }],
-  [42, { directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }],
-  [-88, { directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }],
-  [-743, { directory: 'negative743-woodland', read: () => import('../../assets/civilization/negative743-woodland/review.mjs') }],
-  [19, { directory: 'seed19-town', read: () => import('../../assets/civilization/seed19-town/review.mjs') }],
+  [180, [
+    { directory: 'seed180-snow', read: () => import('../../assets/civilization/seed180-snow/review.mjs') },
+    { directory: 'seed180-mountain', read: () => import('../../assets/civilization/seed180-mountain/review.mjs') },
+  ]],
+  [42, [{ directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }]],
+  [-88, [{ directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }]],
+  [-743, [{ directory: 'negative743-woodland', read: () => import('../../assets/civilization/negative743-woodland/review.mjs') }]],
+  [19, [{ directory: 'seed19-town', read: () => import('../../assets/civilization/seed19-town/review.mjs') }]],
 ]);
 
-function reviewedSettlementFor(seed, generator) {
+function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
+}
+
+export function reviewedSettlementReservationValue(seed, generator) {
+  const catalogs = reviewedSettlementsFor(seed, generator);
+  if (!catalogs) return null;
+  return catalogs.length > 1 ? generator + ':settlements-v2' : generator;
 }
 
 /** Call only after the original new-world save has been verified. */
 export function reserveNewReviewedSettlement(storage, seed, generator) {
-  if (!reviewedSettlementFor(seed, generator)) return;
+  const reservation = reviewedSettlementReservationValue(seed, generator);
+  if (!reservation) return;
   const key = reviewedSettlementReservationKey(seed);
   if (storage.getItem(key) !== null) throw Error('New settlement reservation already exists');
-  storage.setItem(key, generator);
-  if (storage.getItem(key) !== generator) throw Error('New settlement reservation could not be saved');
+  storage.setItem(key, reservation);
+  if (storage.getItem(key) !== reservation) throw Error('New settlement reservation could not be saved');
 }
 
-async function openReview(seed, generator) {
-  const catalog = reviewedSettlementFor(seed, generator);
+async function openReview(catalog, seed, generator) {
   if (!catalog) return null;
   const directory = new URL('../../assets/civilization/' + catalog.directory + '/', import.meta.url);
   const { review } = await catalog.read();
@@ -49,18 +59,36 @@ async function fetchCompressedSource(url, options) {
   return response.ok && response.body ? new Response(response.body.pipeThrough(new DecompressionStream('gzip'))) : response;
 }
 
+async function openStartupReviews(seed, generator, reservation) {
+  const catalogs = reviewedSettlementsFor(seed, generator);
+  if (!catalogs || (reservation !== null && reservation !== generator &&
+      reservation !== reviewedSettlementReservationValue(seed, generator))) return null;
+  // A pending reservation from an earlier app still owns its original cohort.
+  const selected = reservation === generator ? catalogs.slice(0, 1) : catalogs;
+  const reviews = await Promise.all(selected.map(catalog => openReview(catalog, seed, generator)));
+  return reviews.every(Boolean) ? reviews : null;
+}
+
 export async function recoverNewReviewedSettlement(host) {
-  const resolved = await openReview(host.seed, host.generator);
-  if (!resolved) return;
-  const { review } = resolved;
-  return recoverReviewedVillagePlacement({ ...host, verifyReview: ({ scope, record, pavingRecord }) =>
-    matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord }) });
+  const reservation = mountainV8Storage(host.storage).getItem(reviewedSettlementReservationKey(host.seed));
+  const reviews = await openStartupReviews(host.seed, host.generator, reservation);
+  if (!reviews) return;
+  return recoverReviewedVillagePlacement({ ...host, verifyReview: ({ scope, record, pavingRecord }) => {
+    const resolved = reviews.find(({ review }) => review.scope.site === scope.site);
+    return matchesReviewedSettlementDraft(resolved?.review, { scope, record, roadRecord: pavingRecord });
+  } });
 }
 
 export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, verifyCurrent }) {
-  const resolved = await openReview(seed, generator);
-  if (!resolved || !verifyCurrent()) return null;
-  const { scope, placementSha256, pavedStageSha256 } = resolved.review;
+  const catalog = reviewedSettlementsFor(seed, generator)?.[0];
+  const resolved = await openReview(catalog, seed, generator);
+  if (!resolved) return null;
+  return readScopedReceipts(indexedDB, resolved.review, verifyCurrent);
+}
+
+async function readScopedReceipts(indexedDB, review, verifyCurrent) {
+  if (!verifyCurrent()) return null;
+  const { scope, placementSha256, pavedStageSha256 } = review;
   const placement = villagePlacementReceiptReference(scope, placementSha256);
   const paving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
   const read = reference => readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: verifyCurrent });
@@ -70,13 +98,32 @@ export async function readReviewedSettlementReceipts({ indexedDB, seed, generato
   return { scope, placement: receipts[0].receipt, paving: receipts[1].receipt };
 }
 
-/** Build the reviewed settlement from untouched native terrain before the first play lease. */
-export async function placeNewReviewedSettlement({ storage, indexedDB, seed, generator, verifyCurrent }) {
-  const resolved = await openReview(seed, generator);
-  if (!resolved) return;
-  const { directory, review } = resolved;
+/** Finish each reviewed region in order before admitting the first play lease. */
+export async function placeNewReviewedSettlement({ storage, indexedDB, seed, generator, reservation, verifyCurrent }) {
   const native = mountainV8Storage(storage);
-  const current = () => verifyCurrent() === true && native.getItem(reviewedSettlementReservationKey(seed)) === generator;
+  const key = reviewedSettlementReservationKey(seed);
+  const witness = villagePlacementWitnessKey(seed);
+  const current = () => verifyCurrent() === true && native.getItem(key) === reservation;
+  if (typeof reservation !== 'string' || !current()) return { ok: false, state: 'startup-changed' };
+  const reviews = await openStartupReviews(seed, generator, reservation);
+  if (!reviews) return;
+  const host = { storage, indexedDB, seed, generator, verifyWriteAuthority: scope =>
+    scope.seed === seed && scope.generator === generator && current() };
+  for (const { directory, review } of reviews) {
+    if (!current() || native.getItem(witness) !== null) return { ok: false, state: 'startup-changed' };
+    if (await readScopedReceipts(indexedDB, review, current)) continue;
+    const placed = await placeReviewedRegion({ ...host, native, current, directory, review });
+    if (!placed?.ok) return placed;
+    if (native.getItem(witness) !== null) {
+      const recovered = await recoverCombinedVillagePlacement(host);
+      if (!recovered.ok) return recovered;
+    }
+    if (!await readScopedReceipts(indexedDB, review, current)) return { ok: false, state: 'reviewed-receipts-unverified' };
+  }
+  return { ok: true, state: 'complete' };
+}
+
+async function placeReviewedRegion({ storage, native, indexedDB, seed, generator, current, directory, review }) {
   const state = await inspectCombinedVillagePlacement({ indexedDB, identity: review.scope, isCurrent: current });
   if (!state.ok || state.state !== 'empty') return state;
   if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review))
@@ -85,6 +132,7 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
 
   const { world, source } = openM2World(native, planM2WorldChoice(String(seed)));
   if (source !== 'primary' || world.base.generationProfile?.generator !== generator) return;
+  mountSettlementConstruction(world, native, { includePack3: review.includePack3 });
   const { createBuildingCatalog, buildHearthsDoorSuccessor } = await import('../../assets/civilization/seed42/catalog-runtime.mjs');
   const reviewed = await openReviewedBoundedSettlementCatalog(directory, {
     expectedBuilderHead: review.builderHead, expectedScope: review.scope,

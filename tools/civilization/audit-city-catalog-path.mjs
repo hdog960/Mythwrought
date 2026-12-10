@@ -13,7 +13,7 @@ import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openTownService } from './town-service-survey.mjs';
-import { replaySurveyedSettlement } from './village-plot-replay.mjs';
+import { openPavedSettlementSource, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, geometry, ...flags] = process.argv.slice(2);
 const writeLease = flags.includes('--lease');
@@ -32,16 +32,19 @@ const streetFlag = flags.find(flag => flag.startsWith('--street-routes='));
 const streetPath = streetFlag?.slice('--street-routes='.length);
 const nativeFlag = flags.find(flag => flag.startsWith('--native-report='));
 const intakeFlag = flags.find(flag => flag.startsWith('--admission-report='));
+const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
+const priorPath = priorFlag?.slice('--after-paving='.length);
 const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
 assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) && (!desertTown || !hearthVillage) &&
   (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
   (!browserApprovals || admissionOnly) && (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
   (!(nativeFlag || intakeFlag || surveyedHearths) || nativeReport && intakeReport) &&
+  (!priorFlag || priorPath && writeLease && hearthVillage) &&
   new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
   flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town',
-    approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Pair --native-report=PATH and --admission-report=PATH for --hearth-village or --desert-town. Use --lease to verify both native stages, --candidate-sheet=PATH to write the candidates, and --street-routes=PATH to write approach and street positions. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for the unsigned index or add --browser-approvals to package a verified review.');
+    approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag, priorFlag].includes(flag)),
+  'Pass pinned Builder and bounded geometry. Pair --native-report=PATH and --admission-report=PATH for --hearth-village or --desert-town. Use --lease to verify both native stages, --after-paving=PATH to verify a previously paved world, --candidate-sheet=PATH to write the candidates, and --street-routes=PATH to write approach and street positions. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for the unsigned index or add --browser-approvals to package a verified review.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -227,7 +230,10 @@ if (admissionOnly) {
 }
 const { seed, generator, site: siteId } = native.scope;
 const [, , , rx, rz] = siteId.split(':');
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+assert.equal(Boolean(priorPath), Boolean(report.predecessor), 'The native report must match the requested predecessor');
+const { world, priorSave, predecessor } = priorPath ? await openPavedSettlementSource(priorPath, native.scope) :
+  { world: new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
+assert.deepEqual(predecessor, report.predecessor);
 const site = discoverSettlementSite(world, Number(rx), Number(rz));
 assert.equal(site?.id, siteId);
 assert.equal(site.classification, settlement);
@@ -291,7 +297,7 @@ if (leasePorts) {
     traceTradeNavigation = trade.traceTradeNavigation;
     expectedTradePositions.set(id, trade.expectedNavigation);
   }
-  const nativeReplay = await replaySurveyedSettlement({ world, survey, catalog: projected,
+  const nativeReplay = await replaySurveyedSettlement({ world, survey, catalog: projected, priorSave,
     buildHearthsDoorSuccessor(blueprint) {
       const institution = institutions.get(blueprint.id);
       if (institution) return institution.overlay;

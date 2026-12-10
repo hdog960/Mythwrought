@@ -3,17 +3,14 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
-import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { hearthPlotReservation, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
-import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { probeNaturalHearthEntrance, replaySurveyedSettlement, storageForVillageImage } from './village-plot-replay.mjs';
+import { openPavedSettlementSource, probeNaturalHearthEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, censusFile, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
@@ -34,21 +31,8 @@ const [{ inherited, builderHead }, { createHearthFixtureContract }, { createPlac
 const census = JSON.parse(censusBytes);
 const { generator } = census;
 const [seed, regionX, regionZ] = census.site.id.split(':').slice(-3).map(Number);
-let world, priorSave, predecessor;
-if (priorPath) {
-  const { paved } = JSON.parse(await readFile(priorPath, 'utf8'));
-  const scope = villagePlacementStageScope(paved);
-  assert.ok(scope && scope.seed === seed && scope.generator === generator && scope.site !== census.site.id);
-  const { stage } = openVillagePlacementStage(paved, scope);
-  assert.ok(stage?.road?.length > 0);
-  priorSave = stage.staged;
-  const storage = storageForVillageImage(seed, priorSave);
-  const opened = openM2World(storage, planM2WorldChoice(String(seed)));
-  assert.equal(opened.source, 'primary');
-  world = opened.world;
-  mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(priorSave, 'pack3') });
-  predecessor = { scope, pavedStageSha256: hash(paved), nativeSaveSha256: hash(JSON.stringify(priorSave)) };
-} else world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const { world, priorSave, predecessor } = priorPath ? await openPavedSettlementSource(priorPath,
+  { seed, generator, site: census.site.id }) : { world: new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
 const site = discoverSettlementSite(world, regionX, regionZ);
 assert.deepEqual(site, census.site);
 assert.equal(site.classification, 'village');

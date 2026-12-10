@@ -350,15 +350,17 @@ try {
         throw Error('The raw schema-1 city unexpectedly fit within Chromium localStorage');
       }
       if (stockReviewedRegion) {
-        const [source, builder, doors, regional] = await Promise.all([
+        const [source, builder, doors, regional, construction] = await Promise.all([
           import('/src/civilization/bounded-building-source.mjs'),
           import('/builder/src/building-pool/unified/catalog.mjs'),
           import('/builder/src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
           import('/src/civilization/combined-settlement-region.mjs'),
+          import('/src/civilization/settlement-materializer.mjs'),
         ]);
         const reviewed = await source.openReviewedBoundedSettlementCatalog(location.origin + '/geometry',
           { ...reviewPins, createBuildingCatalog: builder.createBuildingCatalog });
         const { world } = runtime.openM2World(worldStorage, runtime.planM2WorldChoice(String(seed)));
+        construction.mountSettlementConstruction(world, worldStorage, { includePack3: Object.hasOwn(stage(placement).before, 'pack3') });
         const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
         const plots = stage(placement).plots;
         const poses = new Map(plots.map(plan => [plan.canonicalId, plan]));

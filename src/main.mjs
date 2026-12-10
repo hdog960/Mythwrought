@@ -197,13 +197,10 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   if(pending!==null||storage.getItem(witness)!==null){
     generator=readFourRegionProfile(storage,seed)?.profile.generator;
     if(!isWorldAscensionGenerator(generator))throw Error('Settlement recovery could not verify the world profile');
-    if(pending!==null&&pending!==generator)throw Error('New settlement reservation does not match the world profile');
   }
   const reviewed=pending!==null?await import('./civilization/reviewed-settlement-startup.mjs'):null;
-  if(pending!==null&&storage.getItem(witness)===null){
-    const city=await reviewed.placeNewReviewedSettlement({storage:raw,seed,generator,indexedDB:globalThis.indexedDB,verifyCurrent});
-    if(!city?.ok)throw Error('New settlement preparation paused ('+(city?.state??'world-unavailable')+'). Reload to retry');
-  }
+  if(reviewed&&pending!==generator&&pending!==reviewed.reviewedSettlementReservationValue(seed,generator))
+    throw Error('New settlement reservation does not match the world profile');
   if(storage.getItem(witness)!==null){
     const {recoverCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
     const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
@@ -218,8 +215,8 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
   }
   if(pending!==null){
-    if(!await reviewed.readReviewedSettlementReceipts({indexedDB:globalThis.indexedDB,seed,generator,verifyCurrent}))
-      throw Error('New settlement needs both exact saved receipts. Reload to retry');
+    const result=await reviewed.placeNewReviewedSettlement({storage:raw,seed,generator,reservation:pending,indexedDB:globalThis.indexedDB,verifyCurrent});
+    if(!result?.ok)throw Error('New settlement preparation paused ('+(result?.state??'world-unavailable')+'). Reload to retry');
     const latest=storage.getItem(reservation);
     if(!verifyCurrent()||latest!==null&&latest!==pending)
       throw Error('New settlement reservation changed while verifying the save');

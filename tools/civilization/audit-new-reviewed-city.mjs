@@ -9,6 +9,7 @@ import { gunzipSync } from 'node:zlib';
 import { V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
+import { reviewedSettlementReservationValue } from '../../src/civilization/reviewed-settlement-startup.mjs';
 import { openVillagePlacementStage, villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
 import { SELECTED_SEED_KEY } from '../../src/seeds.mjs';
 
@@ -19,6 +20,7 @@ const woodland = process.argv.includes('--woodland');
 const town = process.argv.includes('--town');
 const snow = process.argv.includes('--snow');
 const historical = process.argv.includes('--historical');
+const earlierSnow = process.env.MYTHWROUGHT_PRIOR_SNOW_ROOT && resolve(process.env.MYTHWROUGHT_PRIOR_SNOW_ROOT);
 const retrySetup = process.argv.includes('--retry-setup');
 const initialFallback = process.argv.includes('--initial-fallback');
 const firstLaunch = process.argv.includes('--first-launch');
@@ -27,6 +29,7 @@ const frostmug = process.argv.includes('--frostmug');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
+assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
@@ -52,31 +55,46 @@ const archive = resolve(root, 'docs/developer-checkpoints/evidence', snow ? '202
   town ? '2026-12-10/v396-seed19-town.stage.json.gz' :
   woodland ? '2026-12-10/v395-woodland.stage.json.gz' :
   temperate ? '2026-12-10/v392-negative88-temperate-city.stage.json.gz' : '2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz');
-const { placement, paved } = JSON.parse(gunzipSync(await readFile(archive)));
-assert.equal(sha256(placement), placementSha256);
-assert.equal(sha256(paved), pavedStageSha256);
-const city = openVillagePlacementStage(placement, scope).stage;
-const road = openVillagePlacementStage(paved, scope).stage;
-const keys = villagePlacementSaveKeys(scope.seed, review);
+async function readRegion(review, archive) {
+  const { scope, placementSha256, pavedStageSha256 } = review;
+  const { placement, paved } = JSON.parse(gunzipSync(await readFile(archive)));
+  assert.equal(sha256(placement), placementSha256);
+  assert.equal(sha256(paved), pavedStageSha256);
+  return { review, city: openVillagePlacementStage(placement, scope).stage,
+    road: openVillagePlacementStage(paved, scope).stage,
+    refs: [villagePlacementReceiptReference(scope, placementSha256), villagePlacementReceiptReference(scope, pavedStageSha256, 'road')] };
+}
+const first = await readRegion(review, archive);
+const mountainReview = snow && (await import('../../assets/civilization/seed180-mountain/review.mjs')).review;
+const mountain = mountainReview && await readRegion(mountainReview,
+  resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz'));
+if (mountain) assert.deepEqual(mountain.city.before, first.road.staged);
+const regions = mountain ? [first, mountain] : [first];
+const last = regions.at(-1);
+const reservationValue = reviewedSettlementReservationValue(scope.seed, scope.generator);
+const reservationKey = V8_STORAGE_PREFIX + reviewedSettlementReservationKey(scope.seed);
+const revisions = regions.flatMap(() => [1, 2]);
+const buildingCount = regions.reduce((sum, { city }) => sum + city.plots.length, 0);
+const catalogRequest = mountain ? '**/seed180-mountain/catalog.json.gz' : '**/catalog.json.gz';
+const keys = villagePlacementSaveKeys(scope.seed, last.review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
 const base = V8_STORAGE_PREFIX + keys.base[0];
 const priorSeeds = firstLaunch ? [] : snow ? [42] : initialFallback && town ? [180, -743] : [180];
 const prior = priorSeeds.map(seed => V8_STORAGE_PREFIX + villagePlacementSaveKeys(seed).base[0]);
-const expected = { scope, includePack3: review.includePack3, witness,
-  exact: sha256(JSON.stringify(road.staged)), refs: [villagePlacementReceiptReference(scope, placementSha256),
-    villagePlacementReceiptReference(scope, pavedStageSha256, 'road')] };
+const expected = { scope, includePack3: last.review.includePack3, witness,
+  exact: sha256(JSON.stringify(last.road.staged)), refs: regions.flatMap(({ refs }) => refs) };
 
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-let originDisconnected = false;
+let originDisconnected = false, sourceRoot = earlierSnow || root;
 const server = createServer(async (request, response) => {
   if (originDisconnected) return request.socket.destroy();
   const { pathname } = new URL(request.url, 'http://localhost');
   if ((historical || initialFallback || snow) && pathname === '/rehearse')
     return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>World save rehearsal</title>');
-  const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-  if (!file.startsWith(root + sep)) return response.writeHead(404).end();
+  const file = resolve(sourceRoot, '.' + (pathname === '/' ? '/index.html' : pathname));
+  if (!file.startsWith(sourceRoot + sep)) return response.writeHead(404).end();
   try {
     const bytes = await readFile(file);
     response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream' }).end(bytes);
@@ -106,7 +124,8 @@ async function readCity(page) {
       generator: window.__mythwroughtTest?.fourBiomeProfile()?.generator,
       digest: [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join(''),
       receipts: receipts.map(row => row?.replayed ? row.receipt.revision : null),
-      buildings: receipts[0]?.receipt && JSON.parse(receipts[0].receipt.outcome).placements?.length,
+      buildings: receipts.reduce((sum, row, index) => sum + (index % 2 === 0 && row?.receipt ?
+        JSON.parse(row.receipt.outcome).placements?.length ?? 0 : 0), 0),
       witnessRetired: localStorage.getItem(witness) === null };
   }, expected);
 }
@@ -231,8 +250,38 @@ try {
   if (useWebKit) webkitProfile = await mkdtemp(resolve(tmpdir(), 'mythwrought-webkit-settlement-'));
   else browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const report = { browser: browser?.version(), scope, placementSha256, pavedStageSha256, runs: {} };
-  if (historical) {
+  const report = { browser: browser?.version(), scope, placementSha256, pavedStageSha256,
+    ...(mountain ? { mountain: { scope: mountainReview.scope, placementSha256: mountainReview.placementSha256,
+      pavedStageSha256: mountainReview.pavedStageSha256 } } : {}), runs: {} };
+  if (earlierSnow) {
+    const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    const launch = origin + '/?alpha-preview=1';
+    await page.goto(launch, { waitUntil: 'domcontentloaded' });
+    await enterSeed(page, scope.seed);
+    const previousRelease = await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
+    const before = await readCity(page);
+    assert.equal(before.seed, scope.seed);
+    assert.equal(before.digest, last.review.priorSaveSha256);
+    assert.deepEqual(before.receipts, [1, 2, null, null]);
+    assert.equal(before.buildings, first.city.plots.length);
+    assert.ok(before.witnessRetired);
+    sourceRoot = root;
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await enterSeed(page, scope.seed);
+    const release = await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
+    assert.notEqual(release, previousRelease);
+    assert.deepEqual(await readCity(page), before);
+    // Earlier Snow had one cohort. Its exact completed receipts can still retire the old reservation.
+    await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: reservationKey, value: scope.generator });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await enterSeed(page, scope.seed);
+    assert.deepEqual(await readCity(page), before);
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), reservationKey), null);
+    report.runs.historicalSnow = { previousRelease, release, ...before, bothSnowReceiptsPreserved: true,
+      noMountainReceiptsCreated: true, originalReservationCompleted: true, exactColdPreviouslyPlayedSave: true };
+    await context.close();
+  } else if (historical) {
     const context = await browser.newContext({ viewport: { width: 800, height: 460 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     await page.goto(origin + '/rehearse');
@@ -254,7 +303,7 @@ try {
     const result = await readCity(page);
     assert.equal(result.seed, scope.seed);
     assert.equal(result.generator, scope.generator);
-    assert.deepEqual(result.receipts, [null, null]);
+    assert.deepEqual(result.receipts, revisions.map(() => null));
     assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), material);
     assert.ok(await page.evaluate(saved => Object.entries(saved).every(([key, value]) => localStorage.getItem(key) === value), saved));
     if (stockCitizen) {
@@ -271,30 +320,35 @@ try {
       ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
     }) : await browser.newContext(options);
     if (useWebKit) webkitContext = context;
-    if (interrupt) await context.addInitScript(({ interruption, witness }) => {
+    if (interrupt) await context.addInitScript(({ interruption, witness, secondRegion }) => {
       const write = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
-        if (this === localStorage && key === interruption && this.getItem(witness) && !sessionStorage.getItem('permit-recovery')) {
+        if (this === localStorage && key === interruption && this.getItem(witness) && !sessionStorage.getItem('permit-recovery') &&
+            (!secondRegion || sessionStorage.getItem('interrupt-mountain'))) {
           sessionStorage.setItem('interrupted-placement', 'yes');
           throw new DOMException('Simulated storage interruption', 'QuotaExceededError');
         }
         return write.call(this, key, value);
       };
-    }, { interruption, witness });
+    }, { interruption, witness, secondRegion: Boolean(mountain) });
     const page = await context.newPage();
     if (useWebKit) report.browser = context.browser()?.version() ?? await page.evaluate(() => navigator.userAgent);
-    if (retrySetup) await page.route('**/catalog.json.gz', route => route.abort());
+    if (retrySetup) await page.route(catalogRequest, route => route.abort());
+    if (interrupt && mountain) await page.route(catalogRequest, async route => {
+      await page.evaluate(() => sessionStorage.setItem('interrupt-mountain', 'yes'));
+      await route.continue();
+    });
     if (retrySetup || initialFallback || firstLaunch) {
-      await page.addInitScript(({ selection, reservation, seed, generator }) => {
+      await page.addInitScript(({ selection, reservation, seed, reservationValue }) => {
         const write = Storage.prototype.setItem;
         Storage.prototype.setItem = function (key, value) {
           if (this === localStorage && key === selection && value === String(seed)) {
-            if (this.getItem(reservation) === generator) sessionStorage.setItem('reserved-before-select', 'yes');
+            if (this.getItem(reservation) === reservationValue) sessionStorage.setItem('reserved-before-select', 'yes');
           }
           return write.call(this, key, value);
         };
       }, { selection: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
-        reservation: V8_STORAGE_PREFIX + reviewedSettlementReservationKey(scope.seed), seed: scope.seed, generator: scope.generator });
+        reservation: reservationKey, seed: scope.seed, reservationValue });
     }
     const warnings = [];
     const requestedGeometry = new Set();
@@ -360,8 +414,8 @@ try {
     if (retrySetup) {
       const refused = await readCity(page);
       assert.equal(refused.seed, undefined);
-      assert.equal(refused.digest, review.priorSaveSha256);
-      assert.deepEqual(refused.receipts, [null, null]);
+      assert.equal(refused.digest, last.review.priorSaveSha256);
+      assert.deepEqual(refused.receipts, mountain ? [1, 2, null, null] : [null, null]);
       assert.ok(refused.witnessRetired);
       const held = await page.evaluate(async ({ seed, priorSeed }) => {
         const { openCombinedVillagePlayLease } = await import('/src/civilization/placement-owner.mjs');
@@ -374,12 +428,13 @@ try {
         } catch (error) { return error.message.includes('New settlement preparation is pending'); }
       }, { seed: scope.seed, priorSeed: priorSeeds[0] });
       assert.ok(held, 'The pending slot admitted a competing reader before placement');
-      await page.unroute('**/catalog.json.gz');
+      await page.unroute(catalogRequest);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await enterSeed(page, scope.seed);
     }
     let foreignBytesPreserved;
     if (interrupt) {
+      if (mountain) assert.deepEqual((await readCity(page)).receipts, [1, 2, null, null]);
       const torn = await page.evaluate(({ interruption, witness, base }) => {
         const previous = localStorage.getItem(interruption);
         sessionStorage.setItem('permit-recovery', 'yes');
@@ -404,15 +459,13 @@ try {
     }
     const result = await readCity(page);
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
-      receipts: [1, 2], buildings: city.plots.length, witnessRetired: true }, warnings.join('\n'));
+      receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
     const completedRequests = geometryRequests;
-    if (retrySetup) await page.evaluate(async ({ seed, generator }) => {
-      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-      const { reviewedSettlementReservationKey } = await import('/src/civilization/placement-owner.mjs');
-      // Rehearse a document closed after both receipts committed but before reservation retirement.
-      mountainV8Storage(localStorage).setItem(reviewedSettlementReservationKey(seed), generator);
-    }, scope);
+    if (retrySetup) await page.evaluate(({ key, value }) => {
+      // Rehearse closing the document after all receipts committed, before reservation retirement.
+      localStorage.setItem(key, value);
+    }, { key: reservationKey, value: reservationValue });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
@@ -422,9 +475,9 @@ try {
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
       initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
     report.runs[name] = {
-      ...result, ...(interrupt ? { foreignBytesPreserved } : {}),
+      ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { mountainWriteRecoveredAfterSnow: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
-      ...(retrySetup ? { unverifiedStartupKeptPristineSave: true, pendingSlotReaderRefused: true,
+      ...(retrySetup ? { ...(mountain ? { pavedSnowPreservedBeforeMountainRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
         completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
       coldReopenExact: true, ...(prior.length ? { priorSeedPreserved: true } : {}) };
     await context.close();

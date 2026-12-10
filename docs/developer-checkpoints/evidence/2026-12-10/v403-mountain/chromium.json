@@ -1,0 +1,388 @@
+{
+  "release": "20261210-civ-redwash-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:180:2:3",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v45",
+  "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:farm-barn:mountain:small:001",
+      "anchor": {
+        "at": [
+          1922,
+          11,
+          2793
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:mountain:small:013",
+      "anchor": {
+        "at": [
+          1897,
+          11,
+          2797
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:mountain:small:015",
+      "anchor": {
+        "at": [
+          2022,
+          10,
+          2787
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:mountain:small:016",
+      "anchor": {
+        "at": [
+          1869,
+          10,
+          2825
+        ],
+        "facing": "east",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:stable:mountain:small:004",
+      "anchor": {
+        "at": [
+          1997,
+          10,
+          2797
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:bathhouse:mountain:small:001",
+      "anchor": {
+        "at": [
+          1866,
+          13,
+          2772
+        ],
+        "facing": "north",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 256,
+    "walk": {
+      "from": [
+        1921,
+        7,
+        2786
+      ],
+      "to": [
+        1920,
+        7,
+        2786
+      ]
+    }
+  },
+  "mountainVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "mountainCaptures": [
+    {
+      "file": "farm-barn-mountain-small-001.png",
+      "sha256": "1e00d4c31acfd21d97982bb84a16e3df828b33f75c0b9117dba7489784c1cd10",
+      "bytes": 276626,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:farm-barn:mountain:small:001",
+      "sourceVersion": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+      "origin": [
+        1913,
+        10,
+        2792
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 1922.5,
+          "z": 2787.5,
+          "feet": 8.000996249999998,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 4,
+        "upperBytes": 161136,
+        "manual14Instances": 18,
+        "pack5Bytes": 88128
+      }
+    },
+    {
+      "file": "house-mountain-small-013.png",
+      "sha256": "5697d8ae3e7d0aaa2f1833badbeb93017f102dbd52cd587253fa3f860d600a38",
+      "bytes": 252911,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:mountain:small:013",
+      "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        1884,
+        10,
+        2796
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 1897.6,
+          "z": 2791.5,
+          "feet": 8.000996249999998,
+          "yaw": -0.016665123713925596,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 8,
+        "upperBytes": 387288,
+        "manual14Instances": 28,
+        "pack5Bytes": 88128
+      }
+    },
+    {
+      "file": "house-mountain-small-015.png",
+      "sha256": "2953cae6ca62ce769c54736e8a4f288d849c8c821cafc1a32e15657bdeab5f31",
+      "bytes": 265748,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:mountain:small:015",
+      "sourceVersion": "99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467",
+      "origin": [
+        2009,
+        9,
+        2786
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 2022.6,
+          "z": 2781.5,
+          "feet": 9.000996249999998,
+          "yaw": -0.016665123713925596,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 2,
+        "upperBytes": 65880,
+        "manual14Instances": 22,
+        "pack5Bytes": 44064
+      }
+    },
+    {
+      "file": "house-mountain-small-016.png",
+      "sha256": "0a986437d754f95cd400e54f26039b564bd26a7e70239e8f4c9ae487739305d5",
+      "bytes": 280615,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:mountain:small:016",
+      "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+      "origin": [
+        1847,
+        9,
+        2812
+      ],
+      "turns": 1,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 1875.5,
+          "z": 2825.6,
+          "feet": 8.000996249999998,
+          "yaw": -1.5874614505088223,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 4,
+        "upperBytes": 164160,
+        "manual14Instances": 37,
+        "pack5Bytes": 176256
+      }
+    },
+    {
+      "file": "stable-mountain-small-004.png",
+      "sha256": "76181d6bb142b335823bba174664c8dde47f0c631c6cea98b49340dac404133d",
+      "bytes": 288938,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:stable:mountain:small:004",
+      "sourceVersion": "4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e",
+      "origin": [
+        1988,
+        9,
+        2796
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 1997.5,
+          "z": 2791.5,
+          "feet": 8.000996249999998,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 4,
+        "upperBytes": 77328,
+        "manual14Instances": 20,
+        "pack5Bytes": 44064
+      }
+    },
+    {
+      "file": "bathhouse-mountain-small-001.png",
+      "sha256": "7035041d30105c23d0bb294cf2ec7d381051a6941aec597a94526a5777dbb429",
+      "bytes": 279174,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:bathhouse:mountain:small:001",
+      "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+      "origin": [
+        1857,
+        12,
+        2771
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": 1866.5,
+          "z": 2766.5,
+          "feet": 10.000996249999998,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 4,
+        "upperBytes": 226152,
+        "manual14Instances": 8,
+        "pack5Bytes": 0
+      }
+    }
+  ],
+  "generatedRecovery": {
+    "repairedBeforeGameStartup": true,
+    "unknownSavePreserved": true,
+    "foreignStageRefused": true
+  },
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:farm-barn:mountain:small:001",
+        "sourceVersion": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+        "origin": [
+          1913,
+          10,
+          2792
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:013",
+        "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+        "origin": [
+          1884,
+          10,
+          2796
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:015",
+        "sourceVersion": "99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467",
+        "origin": [
+          2009,
+          9,
+          2786
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:016",
+        "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+        "origin": [
+          1847,
+          9,
+          2812
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:stable:mountain:small:004",
+        "sourceVersion": "4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e",
+        "origin": [
+          1988,
+          9,
+          2796
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:bathhouse:mountain:small:001",
+        "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+        "origin": [
+          1857,
+          12,
+          2771
+        ],
+        "turns": 0
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}

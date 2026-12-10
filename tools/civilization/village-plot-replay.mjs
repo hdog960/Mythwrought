@@ -140,6 +140,21 @@ export function storageForVillageImage(seed, image, storage = memoryStorage()) {
   return storage;
 }
 
+export async function openPavedSettlementSource(path, { seed, generator, site }) {
+  const { paved } = JSON.parse(await readFile(path, 'utf8'));
+  const scope = villagePlacementStageScope(paved);
+  assert.ok(scope && scope.seed === seed && scope.generator === generator && scope.site !== site);
+  const { stage } = openVillagePlacementStage(paved, scope);
+  assert.ok(stage?.road?.length > 0);
+  const priorSave = stage.staged;
+  const storage = storageForVillageImage(seed, priorSave);
+  const { source, world } = openM2World(storage, planM2WorldChoice(String(seed)));
+  assert.equal(source, 'primary');
+  mountConstruction(world, storage, { includePack3: Object.hasOwn(priorSave, 'pack3') });
+  const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  return { world, priorSave, predecessor: { scope, pavedStageSha256: hash(paved), nativeSaveSha256: hash(JSON.stringify(priorSave)) } };
+}
+
 export async function openVillageDraft(world, priorSave, options) {
   const { seed, generationProfile: { generator } } = world.base;
   const raw = memoryStorage(), storage = mountainV8Storage(raw);

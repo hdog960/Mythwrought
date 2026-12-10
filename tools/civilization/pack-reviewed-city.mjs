@@ -28,6 +28,10 @@ const releases = new Map([
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
   }],
+  ['--mountain', {
+    directory: 'seed180-mountain', reviewed: 'v403-mountain-reviewed-catalog.json', transport: 'v403-mountain-approval-transport.json',
+    stock: 'v403-mountain-stock-reviewed-region.json', stage: '2026-12-10/v401-mountain-after-snow.stage.json.gz',
+  }],
   ['--snow', {
     directory: 'seed180-snow', reviewed: 'v397-snow-reviewed-catalog.json', transport: 'v397-snow-approval-transport.json',
     stock: 'v397-snow-stock-reviewed-region.json', stage: '2026-12-10/v397-snow.stage.json.gz',
@@ -35,7 +39,7 @@ const releases = new Map([
 ]);
 const release = releases.get(mode);
 assert.ok(builderPath && geometryPath && !extra.length && release,
-  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town or --snow');
+  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town, --snow or --mountain');
 const builder = resolve(builderPath), geometry = resolve(geometryPath);
 const root = new URL('../../', import.meta.url);
 const evidence = new URL('docs/developer-checkpoints/evidence/', root);
