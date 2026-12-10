@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "58833c33fd5a7ad3846f4697496dc4650d05d102",
+  "head": "792ed543cc31910486f444aa594b60282651ff2b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,38 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV1 original Snow village on first ordinary Alpha Preview launch",
+  "phase": "CIV ordinary Frostmug innkeeper and stock landmark recovery",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v397 activates the exact six-building Snow village at v45 seed 180 [-3,0] during the default Alpha Preview launch. The bounded package preserves five original tavern and cottage fixture adjustments, five paths and 303 cobbles. Chromium and WebKit created and cold-opened the same village offline. WebKit upgraded the historical installed app and preserved its edited Veilreach save through offline cold startup.",
-  "blocker": "Physical iPhone acceptance and hardware timing require access to an iPhone. The installed Chromium and WebKit host paths pass.",
-  "remaining": "Connect the authored Frostmug innkeeper to the ordinary Snow world, continue remaining biomes and wall contacts, and finish remaining Alpha integration. Physical iPhone, creator acceptance, production deployment and the one-week playtest remain open.",
-  "next": "Use the original Frostmug receipt and workday owner to mount the innkeeper in ordinary snow play. Verify the grounded stock landmark, drawn actor, one registration and exact cold serving position.",
+  "done": "v398 opens the original Frostmug workday when both reviewed Snow placement and paving receipts are verified. The ordinary creature writer admits the original innkeeper, draws the registered grounded actor and observes Frostmug Hearth at its physical stance. Chromium and disconnected WebKit kept the exact serving position and landmark through the stock save and cold reopen.",
+  "blocker": "Physical device acceptance requires an iPhone. The desktop stock actor, Chromium and installed WebKit proofs are verified.",
+  "remaining": "Connect more authored settlement roles and other original regions. Continue the remaining cross-system Alpha roadmap, wall contact qualification and physical iPhone acceptance. Creator approval remains required for release, deployment and the one-week playtest.",
+  "next": "Connect the original Redwash workday to the reviewed seed-19 town through the exact native placement and paving receipts. Verify the current counter landmark, rendered worker and cold registered shift.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node 24.22.3 passed 49 targeted profile, Civilization, mixed Pack 5, app-update and offline tests. Candidate manifest verified 872 sources. The original Snow overlay comparison matched all six sources and refused changed fixture versions.",
-    "Chromium captured and entered all six original buildings under the stock controller. Bounded native and stock regional rehearsals matched both archived digests, all five routes, 303 cobbles and both typed receipts. Browser catalog admission rejected changed approvals and foreign scope without geometry reads during open.",
-    "Chromium first-launch and installed-offline runs and the WebKit installed-offline run created the same exact Snow village. The edited prior seed-180 world retained its exact bytes with zero new placement receipts.",
-    "Playwright 1.62.0 WebKit 26.5 build 2336 verified all 870 v397 public assets on the same installed app and retained the edited historical Veilreach save through a disconnected cold start. A separate v396 installed WebKit run created the entire seed-19 town offline."
+    "Node 24.22.3 passed 59 profile, Civilization, saved workday, unloaded workday, mixed Pack 5, app update and offline checks. The exact v398 manifest verified 872 sources.",
+    "Chromium 156 and Linux WPE WebKit 26.5 build 2336 drew the same original grounded innkeeper at Frostmug. Both verified placement and registration revision 1, the original marker and exact cold serving position. WebKit completed the new village and actor rehearsal after the origin was disconnected.",
+    "An edited seed-180 save created before the Snow village activation retained its byte-exact source and zero placement receipts, and the active ordinary creature writer exposed no innkeeper."
   ],
   "files": [
-    "src/civilization/reviewed-settlement-startup.mjs",
-    "src/civilization/reviewed-hearth-overlay.mjs",
-    "assets/civilization/seed180-snow/review.mjs",
-    "tools/civilization/native-hearth-overlay.mjs",
+    "src/main.mjs",
+    "src/civilization/frostmug-citizen.mjs",
     "tools/civilization/audit-new-reviewed-city.mjs",
-    "tools/civilization/audit-ordinary-city-recovery.mjs",
-    "tools/civilization/pack-reviewed-city.mjs",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-10/v398-stock-frostmug.json",
     "docs/developer-checkpoints/evidence/2026-12-10/v397-new-snow-village.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow/native.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow/chromium.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow-reviewed-catalog.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow-stock-reviewed-region.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v397-installed-webkit.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v396-webkit-new-town.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v397-snow.stage.json.gz"
   ]
 }
