@@ -291,7 +291,8 @@ if (surveyedWoodland) surveyedEvidenceName = surveyedNaturalWoodland
 const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
 const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
 const surveyedBrookmere = surveyedVillage?.layout === 'natural-brookmere';
-const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland || surveyedMountainVillage || surveyedBrookmere;
+const surveyedDuneflute = surveyedVillage?.layout === 'natural-duneflute-town';
+const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland || surveyedMountainVillage || surveyedBrookmere || surveyedDuneflute;
 const verifySurveyedStockSave = verifySurveyedHearthSave || surveyedProtectedOasis;
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
@@ -366,7 +367,10 @@ assert.ok(mountainVisuals === undefined || mountainVisuals && surveyedMountainVi
 const brookmereVisuals = process.argv.find(arg => arg.startsWith('--brookmere-visuals='))?.slice('--brookmere-visuals='.length);
 assert.ok(brookmereVisuals === undefined || brookmereVisuals && surveyedBrookmere && placementIdentities,
   'Brookmere visual qualification requires the typed original village');
-const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brookmereVisuals;
+const dunefluteVisuals = process.argv.find(arg => arg.startsWith('--duneflute-visuals='))?.slice('--duneflute-visuals='.length);
+assert.ok(dunefluteVisuals === undefined || dunefluteVisuals && surveyedDuneflute && placementIdentities,
+  'Duneflute visual qualification requires the typed original town');
+const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brookmereVisuals ?? dunefluteVisuals;
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
   'The relocated innkeeper requires the typed terrain-discovered Snow village');
@@ -2611,7 +2615,7 @@ try {
       game.aimAtStagedPoint(at[0] + .5, at[1] + 3, at[2] + .5);
     }, { player: [x, feet, z], at: anchor.at });
     const render = await civicRenderAtCurrentPose(page,
-      nativeCityVisuals || woodlandVisuals || mountainVisuals || brookmereVisuals ? 55000 : undefined);
+      nativeCityVisuals || woodlandVisuals || mountainVisuals || brookmereVisuals || dunefluteVisuals ? 55000 : undefined);
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
@@ -4363,7 +4367,7 @@ try {
         recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, hearthVisuals));
       const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point,
-        { openPortal, ...(surveyedProtectedOasis || woodlandVisuals || mountainVisuals || brookmereVisuals ? { timeout: 45000 } : {}) });
+        { openPortal, ...(surveyedProtectedOasis || woodlandVisuals || mountainVisuals || brookmereVisuals || dunefluteVisuals ? { timeout: 45000 } : {}) });
     }
     let surveyedRoad;
     if (surveyedRoadReceipt) {
@@ -4514,9 +4518,9 @@ try {
       ...(cinnabarQuest ? { cinnabarQuest } : {}),
       ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
-      ...(hearthVillage ? { [surveyedBrookmere ? 'brookmereVillage' : surveyedMountainVillage ? 'mountainVillage' :
+      ...(hearthVillage ? { [surveyedDuneflute ? 'dunefluteTown' : surveyedBrookmere ? 'brookmereVillage' : surveyedMountainVillage ? 'mountainVillage' :
         surveyedWoodland ? 'woodlandVillage' : 'snowVillage']: hearthVillage } : {}),
-      ...(hearthVisuals ? { [brookmereVisuals ? 'brookmereCaptures' : mountainVisuals ? 'mountainCaptures' :
+      ...(hearthVisuals ? { [dunefluteVisuals ? 'dunefluteCaptures' : brookmereVisuals ? 'brookmereCaptures' : mountainVisuals ? 'mountainCaptures' :
         woodlandVisuals ? 'woodlandCaptures' : 'snowCaptures']: hearthCaptures } : {}),
       ...(relocatedInnkeeper ? { relocatedInnkeeper } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,

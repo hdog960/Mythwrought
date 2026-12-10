@@ -36,6 +36,10 @@ const releases = new Map([
     directory: 'seed180-brookmere', reviewed: 'v410-brookmere-reviewed-catalog.json', transport: 'v410-brookmere-approval-transport.json',
     stock: 'v410-brookmere-stock-reviewed-region.json', stage: '2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz',
   }],
+  ['--duneflute', {
+    directory: 'seed180-duneflute', reviewed: 'v412-duneflute-reviewed-catalog.json', transport: 'v412-duneflute-approval-transport.json',
+    stock: 'v412-duneflute-stock-reviewed-region.json', stage: '2026-12-10/v412-duneflute-after-brookmere.stage.json.gz',
+  }],
   ['--mountain', {
     directory: 'seed180-mountain', reviewed: 'v403-mountain-reviewed-catalog.json', transport: 'v403-mountain-approval-transport.json',
     stock: 'v403-mountain-stock-reviewed-region.json', stage: '2026-12-10/v401-mountain-after-snow.stage.json.gz',
@@ -47,7 +51,7 @@ const releases = new Map([
 ]);
 const release = releases.get(mode);
 assert.ok(builderPath && geometryPath && !extra.length && release,
-  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town, --snow, --mountain, --larkhollow or --brookmere');
+  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town, --snow, --mountain, --larkhollow, --brookmere or --duneflute');
 const builder = resolve(builderPath), geometry = resolve(geometryPath);
 const root = new URL('../../', import.meta.url);
 const evidence = new URL('docs/developer-checkpoints/evidence/', root);
@@ -121,7 +125,7 @@ if (native) {
   assert.ok([minX, minZ, size].every(Number.isSafeInteger) && size > 0 && !native.protectedNeighborSites?.length);
   metadata.district = { minX, minZ, size };
 }
-if (mode === '--town') {
+if (mode === '--town' || mode === '--duneflute') {
   const { buildOchreshadeFurnishingRepairOverlay } = await import(pathToFileURL(resolve(builder,
     'src/building-pool/unified/regional-service-furnishing-repairs.mjs')));
   const { original, staticPlacements, doors } = buildOchreshadeFurnishingRepairOverlay();

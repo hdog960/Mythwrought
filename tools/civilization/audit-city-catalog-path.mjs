@@ -40,7 +40,7 @@ assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || st
   (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
   (!browserApprovals || admissionOnly) && (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
   (!(nativeFlag || intakeFlag || surveyedHearths) || nativeReport && intakeReport) &&
-  (!priorFlag || priorPath && writeLease && hearthVillage) &&
+  (!priorFlag || priorPath && writeLease && surveyedHearths) &&
   new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
   flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town',
     approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag, priorFlag].includes(flag)),
@@ -85,9 +85,15 @@ const biome = surveyedHearths ? inherited.get(native.selection[0].canonicalId).b
 const snowHearths = hearthVillage && biome === 'snow';
 if (desertTown) {
   assert.equal(biome, 'desert');
-  assert.equal(intake.exactBuilderNativeVersions, 12);
-  assert.equal(intake.exactBuilderVisualVersions, 12);
   assert.equal(native.selection.length, 12);
+  if (intake.exactLiveVisualEvidence === native.selection.length) {
+    assert.equal(intake.exactTerrainPlacementEvidence, native.selection.length);
+    assert.equal(intake.evidence.native.sha256, hash(nativeBytes));
+    assert.ok(intake.buildings.every(building => building.functional.stockEntryVerified && building.stockVisual));
+  } else {
+    assert.equal(intake.exactBuilderNativeVersions, 12);
+    assert.equal(intake.exactBuilderVisualVersions, 12);
+  }
 }
 if (hearthVillage) {
   assert.equal(intake.exactTerrainPlacementEvidence, 6);
