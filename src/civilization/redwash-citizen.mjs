@@ -1,7 +1,4 @@
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
-import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
-import { openPrivateRedwashCounter, privateRedwashPlacement, readRedwashPlacement } from './redwash-counter.mjs';
-import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
+import { privateRedwashPlacement, readRedwashPlacement } from './redwash-counter.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const packingBay = Object.freeze([-2620.5, 13, -1891.5]);
@@ -49,29 +46,4 @@ export async function openRedwashCitizen(ports) {
     assignment: { id, occupation: 'merchant', home, counter: shifts[0].at(-1), placement: placement.digest },
     intents: { travel: ['walk-to-counter', 'walk-to-packing-bay'], rest: ['staff-counter', 'pack-provisions'] },
   });
-}
-
-export async function openCombinedRedwashMerchant({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
-  const world = getWorld();
-  if (world?.seed !== 19 || world.base?.generationProfile?.generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent())
-    return null;
-  const current = () => getWorld() === world && isCurrent();
-  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed,
-    generator: world.base.generationProfile.generator, verifyCurrent: current });
-  if (!receipts) return null;
-  const { scope, placement: placementReceipt } = receipts;
-  const citizenScope = { worldId: 'world:' + scope.seed, profileId: scope.generator };
-  const workday = readRedwashWorkday(placementReceipt, citizenScope);
-  if (!workday) return null;
-
-  const citizen = await openRedwashCitizen({ indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
-    scope: citizenScope, placementReceipt, isCurrent: current, registryGeneration: 'civ-stock-redwash-merchant' });
-  if (!citizen || !current()) return null;
-  const [x, , z] = workday.placement.point;
-  function readCounter() {
-    const pose = readPlayer();
-    if (pose?.onGround !== true || Math.floor(pose.x) !== x || Math.floor(pose.z) !== z) return null;
-    return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: current, placementReceipt })?.read() ?? null;
-  }
-  return { citizen, readCounter };
 }

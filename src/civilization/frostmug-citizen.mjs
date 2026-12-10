@@ -104,5 +104,5 @@ export async function openCombinedFrostmugInnkeeper({ indexedDB, storage, getWor
     if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source: { id, label } })?.read() ?? null;
   }
-  return { citizen, observe };
+  return { citizens: [citizen], observe };
 }

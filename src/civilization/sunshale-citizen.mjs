@@ -65,7 +65,7 @@ export function openSunshaleAttendant(ports) {
   const shifts = Object.freeze([Object.freeze(course.slice(1)), Object.freeze(course.slice(0, -1).reverse())]);
   return openWorkplaceCitizen({ ...ports, placement, reference, shifts,
     displayName: 'Sunshale Attendant', appearance: 'aw:root-archivist', biome: 'desert', workplace,
-    registryGeneration: 'civ-host-fixture-sunshale-attendant',
+    registryGeneration: ports.registryGeneration ?? 'civ-host-fixture-sunshale-attendant',
     assignment: { id: citizenId, occupation: 'temple-attendant', home: course[0], court: course.at(-1),
       placement: placement.digest },
     intents: { travel: ['walk-to-lamp-court', 'walk-to-attendant-chamber'], rest: ['attend-lamp-court', 'rest-in-chamber'] },

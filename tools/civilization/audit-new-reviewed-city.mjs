@@ -25,19 +25,24 @@ const firstLaunch = process.argv.includes('--first-launch');
 const useWebKit = process.argv.includes('--webkit');
 const frostmug = process.argv.includes('--frostmug');
 const redwash = process.argv.includes('--redwash');
+const sunshale = process.argv.includes('--sunshale');
 assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
 assert.ok(!redwash || town && (initialFallback || offline || historical),
   'Use --town --redwash with --initial-fallback, --offline or --historical');
+assert.ok(!sunshale || town && (initialFallback || offline || historical),
+  'Use --town --sunshale with --initial-fallback, --offline or --historical');
+assert.ok([frostmug, redwash, sunshale].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
-  redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } : null;
+  redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
+  sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } : null;
 const directory = snow ? 'seed180-snow' : town ? 'seed19-town' : woodland ? 'negative743-woodland' :
   temperate ? 'negative88-temperate' : 'seed42';
 const { review } = await import('../../assets/civilization/' + directory + '/review.mjs');
@@ -107,7 +112,7 @@ async function readCity(page) {
 }
 
 async function prepareCitizenReopen(page) {
-  const workday = await page.evaluate(async ({ reference, frostmug, scope }) => {
+  const workday = await page.evaluate(async ({ reference, frostmug, sunshale, scope }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
     const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
     let workday;
@@ -115,6 +120,11 @@ async function prepareCitizenReopen(page) {
       const { readFrostmugWorkday } = await import('/src/civilization/frostmug-citizen.mjs');
       const original = readFrostmugWorkday(result?.receipt);
       if (original) workday = { ...original, point: original.landmark.point };
+    } else if (sunshale) {
+      const { readSunshaleWorkday, readSunshaleCourt } = await import('/src/civilization/sunshale-citizen.mjs');
+      const original = readSunshaleWorkday(result?.receipt);
+      const landmark = readSunshaleCourt(result?.receipt);
+      if (original && landmark) workday = { ...original, landmark, point: landmark.point };
     } else {
       const { readRedwashWorkday } = await import('/src/civilization/redwash-citizen.mjs');
       const original = readRedwashWorkday(result?.receipt, { worldId: 'world:' + scope.seed, profileId: scope.generator });
@@ -122,9 +132,14 @@ async function prepareCitizenReopen(page) {
         point: original.placement.point, service: original.placement.service };
     }
     if (!workday) throw Error('Missing the reviewed citizen placement');
-    window.__mythwroughtTest.teleportCave(...workday.point);
+    const game = window.__mythwroughtTest;
+    if (sunshale) {
+      game.teleportCave(...workday.course.at(-2).map(Math.floor));
+      const [x, y, z] = workday.point;
+      game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
+    } else game.teleportCave(...workday.point);
     return workday;
-  }, { reference: expected.refs[0], frostmug, scope });
+  }, { reference: expected.refs[0], frostmug, sunshale, scope });
   const readMarker = async () => {
     await page.evaluate(async ({ seed, id }) => {
       const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
@@ -149,9 +164,14 @@ async function prepareCitizenReopen(page) {
     return { canonicalId, sourceVersion, point };
   };
   let marker, publicCounter;
-  if (frostmug) {
+  if (workday.landmark) {
     const { id, label, point: [x, y, z] } = workday.landmark;
-    marker = await readMarker();
+    if (sunshale) {
+      await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround, null, { timeout });
+      await page.keyboard.down('w');
+    }
+    try { marker = await readMarker(); }
+    finally { if (sunshale) await page.keyboard.up('w'); }
     assert.deepEqual(marker, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 });
   } else {
     publicCounter = await readPublicCounter();
@@ -160,7 +180,8 @@ async function prepareCitizenReopen(page) {
   }
 
   const counter = workday.course.at(-1);
-  const viewpoint = frostmug ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] : workday.point;
+  const viewpoint = frostmug ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
+    sunshale ? workday.course.at(-2).map(Math.floor) : workday.point;
   const observeStaff = async restored => {
     await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
       const game = window.__mythwroughtTest;
