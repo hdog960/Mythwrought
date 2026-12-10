@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyPrivateCommerceInventory, privateCivilizationActor,
-  readPrivateInventory, replayPrivateCommerceInventory } from '../src/age-of-integration/private-inventory-ports.mjs';
+  readPrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending } from '../src/age-of-integration/private-inventory-ports.mjs';
 
 test('commerce applies one catalog item delta to the existing inventory', () => {
   const inventory = readPrivateInventory('{}', privateCivilizationActor);
@@ -50,4 +50,17 @@ test('cold trade replay applies the exact settled receipt to the same inventory'
   assert.equal(replayPrivateCommerceInventory(inventory, receipt, offer, { ...scope, worldId: 'world:-42' }, reservation), null);
   assert.equal(replayPrivateCommerceInventory(inventory, receipt, offer, scope, { ...reservation, revision: 2 }), null);
   assert.equal(replayPrivateCommerceInventory(inventory, receipt, offer, scope, null), null);
+
+  const { pending } = replayPrivateCommercePending(null, reservation, null, scope);
+  const clear = { claim: 'q1:clear', revision: 3, request: { ...receipt.request, source: 'civ:commerce:clear',
+    attemptId: 'q1:clear', expectedRevision: 2, evidence: 'trade-action:2' },
+    outcome: JSON.stringify({ kind: 'trade-pending-cleared', pendingRevision: 'q1', status: 'committed',
+      attemptId: 'q1:action', version: 1, reservationRevision: 1, actionRevision: 2 }) };
+  assert.deepEqual(replayPrivateCommercePending(pending, clear, receipt, scope), { pending: null });
+  assert.deepEqual(replayPrivateCommercePending(pending, { ...clear, request: { ...clear.request,
+    evidence: JSON.stringify(receipt.request) } }, receipt, scope), { pending: null });
+  assert.equal(replayPrivateCommercePending(pending, { ...clear, request: { ...clear.request,
+    evidence: 'trade-action:1' } }, receipt, scope), null);
+  assert.equal(replayPrivateCommercePending(pending, clear, { ...receipt,
+    request: { ...receipt.request, evidence: '{}' } }, scope), null);
 });

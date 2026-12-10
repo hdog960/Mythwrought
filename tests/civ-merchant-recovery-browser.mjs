@@ -233,6 +233,11 @@ try {
               try {
                 for (const request of commands) require((await replay.commit(request)).ok, 'Could not build the mixed canonical replay');
               } finally { replay.close(); }
+              const host = { ...shared, readCounter: () => counter(7) };
+              const purchase = await quoteSharedMerchantOffer({ ...host, side: 'buy', quantity: 1 });
+              require(purchase.ok, 'A legacy clear prevented a new quote');
+              const settled = await settleSharedMerchantOffer({ ...host, quote: purchase });
+              require(settled.ok && settled.receipt.revision === 8, 'Could not add a compact trade to the legacy ledger');
             }
             return adopted.receipt;
           }
@@ -248,10 +253,10 @@ try {
               'Shared funding did not cold reopen into the exact account and craft inventory');
             return saved.merchantOfferReceipt;
           }
-          if (sharedLedger) require(saved.inventory.revision === 2 && saved.inventory.stock['artifice:material:dry-twig'] === undefined &&
-            saved.inventory.stock['artifice:material:splitwood-slat'] === 1 && saved.merchantAccount.wallet === 760 &&
-            saved.merchantAccount.funds === 1240 && saved.merchantAccount.stock === 6,
-          'The original trade and craft did not replay into one inventory');
+          if (sharedLedger) require(saved.merchantOfferAggregateRevision === 9 && saved.inventory.revision === 3 &&
+            saved.inventory.stock['artifice:material:dry-twig'] === 1 && saved.inventory.stock['artifice:material:splitwood-slat'] === 1 &&
+            saved.merchantAccount.wallet === 640 && saved.merchantAccount.funds === 1360 && saved.merchantAccount.stock === 5 &&
+            saved.merchantPending === null, 'Legacy and compact trades did not cold reopen into one inventory');
           else if (sharedPanel) require(saved.merchantOfferAggregateRevision === 8 && saved.inventory.revision === 2 &&
             Object.keys(saved.inventory.stock).length === 0 && saved.merchantAccount.wallet === 960 &&
             saved.merchantAccount.funds === 1040 && saved.merchantAccount.stock === 8 && saved.merchantPending === null,
@@ -265,7 +270,8 @@ try {
           const buy = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'buy', quantity: 2 });
           const sell = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(7), side: 'sell', quantity: 1 });
           require(buy.ok && buy.totalUnits === 240 && sell.ok && sell.totalUnits === 80 &&
-            buy.aggregateRevision === (sharedPanel || sharedSettlement ? 8 : sharedLedger ? 6 : 2) && buy.revision === (sharedPanel || sharedSettlement ? 2 : sharedLedger ? 1 : 0) &&
+            buy.aggregateRevision === (sharedPanel || sharedSettlement ? 8 : sharedLedger ? 9 : 2) &&
+            buy.revision === (sharedPanel || sharedSettlement || sharedLedger ? 2 : 0) &&
             buy.offerRevision === 2 && buy.sourceRevision === 7 &&
             buy.placementReference === reference && buy.scope.worldId === scope.worldId,
           'The canonical quote was not bound to its exact offer and counter');
@@ -274,7 +280,7 @@ try {
           const changed = await quoteSharedMerchantOffer({ ...shared, readCounter: () => counter(++moved), side: 'buy', quantity: 2 });
           require(!absent.ok && !changed.ok, 'Missing or moving counter returned a quote');
           const afterQuote = await readPrivateCreatureRoster(shared);
-          require(afterQuote.merchantOfferAggregateRevision === (sharedPanel || sharedSettlement ? 8 : sharedLedger ? 6 : 2) &&
+          require(afterQuote.merchantOfferAggregateRevision === (sharedPanel || sharedSettlement ? 8 : sharedLedger ? 9 : 2) &&
             JSON.stringify(afterQuote.inventory) === JSON.stringify(saved.inventory),
             'Quoting changed the canonical aggregate');
           const recovered = await adoptSharedMerchantOffer({ ...shared, readCounter: () => null });

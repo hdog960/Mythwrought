@@ -1,5 +1,5 @@
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
-import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
+import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
@@ -252,7 +252,7 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
   const details = sharedTradeDetails(fresh, token);
   const reserve = request('reserve', fresh.aggregateRevision, token);
   const action = request('action', fresh.aggregateRevision + 1, JSON.stringify(details));
-  const clear = request('clear', fresh.aggregateRevision + 2, JSON.stringify(action));
+  const clear = request('clear', action.expectedRevision + 1, tradeActionReference(action.expectedRevision + 1));
   const pending = { scope, actionKind: 'trade', quoteId: token, pendingRevision: token, request: action };
   const observes = () => readBoundMerchantCounter(terms, readCounter, isCurrent)?.sourceRevision === fresh.sourceRevision;
   function applyCommerce(raw, plan) {
@@ -295,8 +295,8 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
         verifyReservationRow: row => equal(row.request, reserve),
         verifyOutcome: (row, expected) => equal(row.request, expected.request) && JSON.parse(row.outcome).kind === 'adventure-trade',
         verifyFinalDenial: () => false,
-        verifyClear: (candidate, expected, result) => result.status === 'committed' && equal(candidate, clear) &&
-          candidate.evidence === JSON.stringify(expected.request),
+        verifyClear: (candidate, _expected, result) => result.status === 'committed' && equal(candidate, clear) &&
+          candidate.evidence === tradeActionReference(result.receiptRevision),
         clearClaim: candidate => candidate.attemptId,
       } });
     },

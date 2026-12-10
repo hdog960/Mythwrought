@@ -1,3 +1,4 @@
+import { tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { craftPreview, known as craftItems, recipes } from '../age-of-artifice/cp/craft.mjs';
 import { known, lootTables, mobIds, resolvePreview } from '../age-of-artifice/lr/loot.mjs';
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
@@ -104,9 +105,12 @@ export function replayPrivateCommercePending(pending, receipt, prior, scope) {
     const cleared = action === 'clear';
     if (!cleared && action !== 'cancel') return null;
     const outcome = JSON.parse(receipt.outcome);
+    const exactEvidence = pending && (request.evidence === JSON.stringify(pending.request) ||
+      cleared && prior && request.evidence === tradeActionReference(prior.revision));
     if (!pending || request.attemptId !== pending.quoteId + ':' + action || request.attemptId !== receipt.claim ||
-        request.sourceRevision !== pending.request.sourceRevision || request.evidence !== JSON.stringify(pending.request) ||
-        (cleared ? !prior || !same(prior.request, pending.request) : prior?.request.source !== 'civ:commerce:reserve') ||
+        request.sourceRevision !== pending.request.sourceRevision || !exactEvidence ||
+        (cleared ? !prior || prior.revision !== request.expectedRevision || !same(prior.request, pending.request) :
+          prior?.request.source !== 'civ:commerce:reserve') ||
         outcome.kind !== 'trade-pending-cleared' || outcome.version !== 1 || outcome.pendingRevision !== pending.pendingRevision ||
         outcome.attemptId !== pending.request.attemptId || outcome.reservationRevision !== pending.request.expectedRevision ||
         outcome.status !== (cleared ? 'committed' : 'denied') || outcome.actionRevision !== (cleared ? prior.revision : null) ||

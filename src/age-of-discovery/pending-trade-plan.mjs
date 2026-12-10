@@ -1,5 +1,9 @@
 // Candidate owner-authorized pending envelope in existing GI2 Adventure substate; not a separate store. Reservation precedes exact trade; clear requires terminal proof.
 import {reviewPendingTrade} from './trade-recovery.mjs';
+
+// A committed clear can refer to the exact action in the same receipt sequence.
+export const tradeActionReference = revision => 'trade-action:' + revision;
+
 export function planPendingReservation(request,rawState,pending,host){
  try{
  const tok=v=>typeof v==="string"&&/^[A-Za-z0-9:._/-]{1,128}$/.test(v);

@@ -523,11 +523,15 @@ try {
         const { openPrivateStarterCombat } = await import('/src/age-of-integration/private-starter-combat.mjs');
         const { terms } = merchant.merchantOffer;
         const readCounter = () => ({ canonicalId: terms.merchantId, sourceVersion: terms.placementVersion, sourceRevision: 1 });
-        const aggregateBytes = async () => {
+        const aggregateSnapshot = async () => {
           const reader = await openGameplayTransactions({ ...shared, existingOnly: true,
             readContext: () => ({ ...transactionScope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
             canInitialize: () => false, initialState: '{}', validateState: economy.validPrivateCivilizationState, plan: () => null });
-          try { return (await reader.snapshot()).raw.length; } finally { reader.close(); }
+          try {
+            const snapshot = await reader.snapshot();
+            require(snapshot.ok, 'Scale ledger snapshot was unavailable');
+            return snapshot.raw;
+          } finally { reader.close(); }
         };
         let refused = null;
         const trade = async (side, quantity) => {
@@ -536,7 +540,8 @@ try {
           const settled = await economy.settleSharedMerchantOffer({ ...shared, readCounter, quote });
           if (!settled.ok) {
             // The existing commerce guard keeps 1,000,000 bytes of headroom below the 2 MiB aggregate.
-            refused = { reason: settled.reason ?? settled.state, receipts: quote.aggregateRevision, aggregateBytes: await aggregateBytes() };
+            refused = { reason: settled.reason ?? settled.state, receipts: quote.aggregateRevision,
+              aggregateBytes: (await aggregateSnapshot()).length };
             return null;
           }
           return settled.receipt.revision + 1;
@@ -564,10 +569,19 @@ try {
           const reconcileMs = performance.now() - started;
           require(reconciled.ok && reconciled.funded.length === 5 && reconciled.unpaid === 0, JSON.stringify(reconciled));
           revision = read.merchantOfferAggregateRevision + 5;
-          samples.push({ receipts: read.merchantOfferAggregateRevision, aggregateBytes: await aggregateBytes(),
+          samples.push({ receipts: read.merchantOfferAggregateRevision, aggregateBytes: (await aggregateSnapshot()).length,
             readMs: Math.round(readMs * 10) / 10, reconcileFiveMs: Math.round(reconcileMs * 10) / 10 });
         }
-        production = { measurementFixture: true, samples, ...(refused ? { tradeRefusedAt: refused } : {}) };
+        const { receipts } = JSON.parse(await aggregateSnapshot());
+        const commerceRows = ['reserve', 'action', 'clear'].map(kind => receipts.filter(row => row.request.source === 'civ:commerce:' + kind));
+        require(commerceRows.every(rows => rows.length === commerceRows[0].length), 'Scale ledger retained an incomplete trade');
+        const tradeRowCharacters = Object.fromEntries(commerceRows.map(rows => {
+          const row = rows.at(-1);
+          return [row.request.source, { receipt: JSON.stringify(row).length,
+            evidence: JSON.stringify(row.request.evidence).length, outcome: JSON.stringify(row.outcome).length }];
+        }));
+        production = { measurementFixture: true, samples, completedTrades: commerceRows[0].length, tradeRowCharacters,
+          ...(refused ? { tradeRefusedAt: refused } : {}) };
       } else {
         const { openGameplayTransactions } = await import('/src/age-of-integration/gameplay-transactions.mjs');
         const readReceipts = async () => {
