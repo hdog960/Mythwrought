@@ -3,8 +3,8 @@
 export const MAX_CAPTURE_MS=30000;
 export const MAX_CAPTURE_BYTES=24*1024*1024;
 export const CAPTURE_FPS=24;
-// 4 Mbps targets 15 MB over 30 seconds; the existing hard byte cap still applies.
-export const CAPTURE_VIDEO_BITS_PER_SECOND=4_000_000;
+// Preserve the original canvas resolution, FPS and browser-selected encoding quality.
+// Qualify the longest safe duration in 5-second steps before release.
 export const MIME_PREFERENCES=Object.freeze([
   'video/mp4;codecs=avc1.42E01E','video/mp4',
   'video/webm;codecs=vp8','video/webm'
@@ -142,7 +142,7 @@ export function installGameplayRecorder({
       initialWidth=canvas.width;initialHeight=canvas.height;
       stream=canvas.captureStream(CAPTURE_FPS);
       if(!stream?.getVideoTracks()?.length)throw Error('No canvas video track available');
-      recorder=new MediaRecorderType(stream,{...(type?{mimeType:type}:{}),videoBitsPerSecond:CAPTURE_VIDEO_BITS_PER_SECOND});
+      recorder=new MediaRecorderType(stream,type?{mimeType:type}:undefined);
       recordedMime=recorder.mimeType||type||'video/mp4';
       chunks=[];bytes=0;started=performance.now();state='recording';
       const token=++generation;
