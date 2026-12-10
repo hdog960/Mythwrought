@@ -15,20 +15,23 @@ const root = resolve(import.meta.dirname, '../..');
 const offline = process.argv.includes('--offline');
 const temperate = process.argv.includes('--temperate');
 const woodland = process.argv.includes('--woodland');
+const town = process.argv.includes('--town');
 const historical = process.argv.includes('--historical');
 const retrySetup = process.argv.includes('--retry-setup');
 const initialFallback = process.argv.includes('--initial-fallback');
 assert.ok([offline, historical, retrySetup, initialFallback].filter(Boolean).length <= 1);
-assert.ok(!initialFallback || woodland);
-assert.ok(!temperate || !woodland);
-assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--historical',
+assert.ok(!initialFallback || woodland || town);
+assert.ok([temperate, woodland, town].filter(Boolean).length <= 1);
+assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--historical',
   '--retry-setup', '--initial-fallback'].includes(argument)));
-const { review } = await (woodland ? import('../../assets/civilization/negative743-woodland/review.mjs') :
+const { review } = await (town ? import('../../assets/civilization/seed19-town/review.mjs') :
+  woodland ? import('../../assets/civilization/negative743-woodland/review.mjs') :
   temperate ? import('../../assets/civilization/negative88-temperate/review.mjs') :
   import('../../assets/civilization/seed42/review.mjs'));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256 } = review;
-const archive = resolve(root, 'docs/developer-checkpoints/evidence', woodland ? '2026-12-10/v395-woodland.stage.json.gz' :
+const archive = resolve(root, 'docs/developer-checkpoints/evidence', town ? '2026-12-10/v396-seed19-town.stage.json.gz' :
+  woodland ? '2026-12-10/v395-woodland.stage.json.gz' :
   temperate ? '2026-12-10/v392-negative88-temperate-city.stage.json.gz' : '2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz');
 const { placement, paved } = JSON.parse(gunzipSync(await readFile(archive)));
 assert.equal(sha256(placement), placementSha256);
@@ -39,7 +42,8 @@ const keys = villagePlacementSaveKeys(scope.seed, review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
 const base = V8_STORAGE_PREFIX + keys.base[0];
-const prior = V8_STORAGE_PREFIX + villagePlacementSaveKeys(180).base[0];
+const priorSeeds = initialFallback && town ? [180, -743] : [180];
+const prior = priorSeeds.map(seed => V8_STORAGE_PREFIX + villagePlacementSaveKeys(seed).base[0]);
 const expected = { scope, includePack3: review.includePack3, witness,
   exact: sha256(JSON.stringify(road.staged)), refs: [villagePlacementReceiptReference(scope, placementSha256),
     villagePlacementReceiptReference(scope, pavedStageSha256, 'road')] };
@@ -160,14 +164,14 @@ try {
     });
     page.on('dialog', dialog => dialog.accept());
     const launch = origin + '/?alpha-preview=1';
-    const getPriorSave = () => page.evaluate(key => localStorage.getItem(key), prior);
+    const getPriorSave = () => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), prior);
     let original;
     if (initialFallback) {
       await page.goto(origin + '/rehearse');
-      await page.evaluate(async generator => {
+      await page.evaluate(async ({ generator, priorSeeds }) => {
         const { createMountainV8IsolatedWorld } = await import('/src/manual-biomes/mountain-v8-new-world-admission.mjs');
-        await createMountainV8IsolatedWorld('180', { confirmed: true, generator });
-      }, scope.generator);
+        for (const seed of priorSeeds) await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
+      }, { generator: scope.generator, priorSeeds });
       original = await getPriorSave();
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
     } else {
@@ -187,7 +191,7 @@ try {
       });
       await Promise.all([navigation, page.locator('#switchWorld').click()]);
     }
-    assert.ok(original, 'The prior seed is missing');
+    assert.ok(original.every(Boolean), 'A prior seed is missing');
     await enterSeed(page, scope.seed);
     if (retrySetup || initialFallback) assert.equal(await page.evaluate(() => sessionStorage.getItem('reserved-before-select')), 'yes');
     if (retrySetup) {
@@ -249,7 +253,7 @@ try {
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
     if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
-    assert.equal(await getPriorSave(), original);
+    assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
       initialFallback ? 'initialFallback' : 'normal';
     report.runs[name] = {

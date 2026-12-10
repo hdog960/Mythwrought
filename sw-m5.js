@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261210-civ-woodland-rc1';
-const ASSET_RELEASE='20261210-civ-woodland-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261210-civ-seed19-town-rc1';
+const ASSET_RELEASE='20261210-civ-seed19-town-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -334,6 +334,21 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative743-woodland/approvals.json.gz",
   "./assets/civilization/negative743-woodland/catalog.json.gz",
   "./assets/civilization/negative743-woodland/review.mjs",
+  "./assets/civilization/seed19-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",
+  "./assets/civilization/seed19-town/36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc.json.gz",
+  "./assets/civilization/seed19-town/586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d.json.gz",
+  "./assets/civilization/seed19-town/7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9.json.gz",
+  "./assets/civilization/seed19-town/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+  "./assets/civilization/seed19-town/approvals.json.gz",
+  "./assets/civilization/seed19-town/b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2.json.gz",
+  "./assets/civilization/seed19-town/b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84.json.gz",
+  "./assets/civilization/seed19-town/catalog.json.gz",
+  "./assets/civilization/seed19-town/d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b.json.gz",
+  "./assets/civilization/seed19-town/d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0.json.gz",
+  "./assets/civilization/seed19-town/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz",
+  "./assets/civilization/seed19-town/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
+  "./assets/civilization/seed19-town/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
+  "./assets/civilization/seed19-town/review.mjs",
   "./assets/civilization/negative88-temperate/069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915.json.gz",
   "./assets/civilization/negative88-temperate/0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb.json.gz",
   "./assets/civilization/negative88-temperate/148e9b90940066addbaae39cf7dd1d340b81d67df78141efe6ec98d466652264.json.gz",

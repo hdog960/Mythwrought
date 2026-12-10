@@ -4,35 +4,46 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 
 const [builderPath, geometryPath, mode, ...extra] = process.argv.slice(2);
-const temperate = mode === '--temperate';
-const woodland = mode === '--woodland';
-assert.ok(builderPath && geometryPath && !extra.length && (mode === undefined || temperate || woodland),
-  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate or --woodland');
+const releases = new Map([
+  [undefined, {
+    directory: 'seed42', reviewed: 'v390-seed42-reviewed-catalog.json', transport: 'v390-seed42-approval-transport.json',
+    stock: 'v390-seed42-stock-reviewed-region.json', stage: '2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz',
+  }],
+  ['--temperate', {
+    directory: 'negative88-temperate', reviewed: 'v392-negative88-temperate-reviewed-catalog.json',
+    transport: 'v392-negative88-temperate-city-approval-transport.json', stock: 'v393-negative88-temperate-stock-reviewed-region.json',
+    stage: '2026-12-10/v392-negative88-temperate-city.stage.json.gz', native: 'v392-negative88-temperate-city-native.json',
+  }],
+  ['--woodland', {
+    directory: 'negative743-woodland', reviewed: 'v395-woodland-reviewed-catalog.json', transport: 'v395-woodland-approval-transport.json',
+    stock: 'v395-woodland-stock-reviewed-region.json', stage: '2026-12-10/v395-woodland.stage.json.gz',
+  }],
+  ['--town', {
+    directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
+    stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
+  }],
+]);
+const release = releases.get(mode);
+assert.ok(builderPath && geometryPath && !extra.length && release,
+  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland or --town');
 const builder = resolve(builderPath), geometry = resolve(geometryPath);
 const root = new URL('../../', import.meta.url);
 const evidence = new URL('docs/developer-checkpoints/evidence/', root);
-const directory = woodland ? 'negative743-woodland' : temperate ? 'negative88-temperate' : 'seed42';
-const output = new URL('assets/civilization/' + directory + '/', root);
+const output = new URL('assets/civilization/' + release.directory + '/', root);
 const sharedRuntime = new URL('assets/civilization/seed42/catalog-runtime.mjs', root);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const readEvidence = async name => JSON.parse(await readFile(new URL(name, evidence), 'utf8'));
+const readEvidence = async name => JSON.parse(await readFile(new URL('2026-12-10/' + name, evidence), 'utf8'));
 const [review, transport, stock, bundle, index, packet, native] = await Promise.all([
-  readEvidence(woodland ? '2026-12-10/v395-woodland-reviewed-catalog.json' :
-    temperate ? '2026-12-10/v392-negative88-temperate-reviewed-catalog.json' : '2026-12-10/v390-seed42-reviewed-catalog.json'),
-  readEvidence(woodland ? '2026-12-10/v395-woodland-approval-transport.json' :
-    temperate ? '2026-12-10/v392-negative88-temperate-city-approval-transport.json' : '2026-12-10/v390-seed42-approval-transport.json'),
-  readEvidence(woodland ? '2026-12-10/v395-woodland-stock-reviewed-region.json' :
-    temperate ? '2026-12-10/v393-negative88-temperate-stock-reviewed-region.json' : '2026-12-10/v390-seed42-stock-reviewed-region.json'),
-  readFile(new URL(woodland ? '2026-12-10/v395-woodland.stage.json.gz' :
-    temperate ? '2026-12-10/v392-negative88-temperate-city.stage.json.gz' :
-    '2026-12-05/v362-seed42-terrain-planned-city.stage.json.gz', evidence)),
+  readEvidence(release.reviewed), readEvidence(release.transport), readEvidence(release.stock),
+  readFile(new URL(release.stage, evidence)),
   readFile(resolve(geometry, 'catalog.json')),
   readFile(resolve(geometry, 'approvals.json')),
-  temperate ? readEvidence('2026-12-10/v392-negative88-temperate-city-native.json') : null,
+  release.native ? readEvidence(release.native) : null,
 ]);
 const { builderHead, scope, placementSha256, pavedStageSha256, selection } = review;
 assert.equal(execFileSync('git', ['-C', builder, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), builderHead);
@@ -93,6 +104,16 @@ if (native) {
   assert.ok([minX, minZ, size].every(Number.isSafeInteger) && size > 0 && !native.protectedNeighborSites?.length);
   metadata.district = { minX, minZ, size };
 }
+if (mode === '--town') {
+  const { buildOchreshadeFurnishingRepairOverlay } = await import(pathToFileURL(resolve(builder,
+    'src/building-pool/unified/regional-service-furnishing-repairs.mjs')));
+  const { original, staticPlacements, doors } = buildOchreshadeFurnishingRepairOverlay();
+  const stable = selection.find(plot => plot.canonicalId === original.id);
+  assert.equal(sha256(JSON.stringify(original)), stable.sourceVersion);
+  assert.deepEqual(staticPlacements, original.placements);
+  assert.equal(doors.length, 8);
+  metadata.doorOverlays = { [original.id]: doors };
+}
 const files = [
   ['catalog.json', index], ['approvals.json', packet],
   ...await Promise.all(records.map(async record => {
@@ -108,7 +129,7 @@ const archives = files.map(([name, bytes]) => [name + '.gz', gzipSync(bytes, { l
 const packedBytes = archives.reduce((total, [, bytes]) => total + bytes.length, 0);
 await mkdir(output, { recursive: true });
 const runtime = compiled.outputFiles[0].contents;
-if (temperate || woodland) assert.deepEqual(Buffer.from(runtime), await readFile(sharedRuntime), 'Shared Builder runtime changed');
+if (mode !== undefined) assert.deepEqual(Buffer.from(runtime), await readFile(sharedRuntime), 'Shared Builder runtime changed');
 else await writeFile(sharedRuntime, runtime);
 await Promise.all([...archives,
   ['review.mjs', '// Generated by tools/civilization/pack-reviewed-city.mjs.\n' +

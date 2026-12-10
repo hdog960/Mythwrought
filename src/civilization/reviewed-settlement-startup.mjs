@@ -12,6 +12,7 @@ const reviewedSettlements = new Map([
   [42, { directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }],
   [-88, { directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }],
   [-743, { directory: 'negative743-woodland', read: () => import('../../assets/civilization/negative743-woodland/review.mjs') }],
+  [19, { directory: 'seed19-town', read: () => import('../../assets/civilization/seed19-town/review.mjs') }],
 ]);
 
 function reviewedSettlementFor(seed, generator) {
@@ -97,8 +98,12 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
     isGeographicallyEligible: entry => poses.has(entry.canonicalId), candidatesPerPlot: poses.size,
     isReserved: (x, z) => !!district && (x < district.minX || x >= district.minX + district.size ||
       z < district.minZ || z >= district.minZ + district.size),
-    buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
-      ? buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
+    buildHearthsDoorSuccessor(blueprint) {
+      const doors = review.doorOverlays?.[blueprint.id];
+      if (doors || !blueprint.placements.some(cell => cell.role === 'door'))
+        return { original: blueprint, staticPlacements: blueprint.placements, doors: doors ?? [] };
+      return buildHearthsDoorSuccessor(blueprint);
+    },
     plotOptions(entry) {
       if (entry.canonicalId !== review.selection[index]?.canonicalId) return { centers: [] };
       const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);

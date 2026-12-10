@@ -68,7 +68,8 @@ const browser=webkitUpgrade?null:await chromium.launch({executablePath:process.e
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const screen={viewport:{width:956,height:440},isMobile:true,hasTouch:true};
 const webkitProfile=webkitUpgrade?await mkdtemp(join(tmpdir(),'mythwrought-installed-webkit-')):null;
-const context=webkitProfile?await webkit.launchPersistentContext(webkitProfile,screen):await browser.newContext(screen);
+const context=webkitProfile?await webkit.launchPersistentContext(webkitProfile,{...screen,
+  executablePath:process.env.WEBKIT_EXECUTABLE_PATH||undefined}):await browser.newContext(screen);
 const page=context.pages()[0]??await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('dialog',dialog=>dialog.accept());

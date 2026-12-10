@@ -10,7 +10,7 @@ import { saffroncupCommute } from '../../src/civilization/saffroncup-city-commut
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-leave', '--publican-return-entry', '--publican-route-edit', '--publican-route-block', '--publican-route-save-blocked', '--economy-scale', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-return-economy', '--stock-counter-leave', '--publican-return-entry', '--publican-route-edit', '--publican-route-block', '--publican-route-save-blocked', '--economy-scale', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
@@ -18,7 +18,8 @@ const population = mode === '--population';
 const stockPayout = mode === '--stock-production-payout';
 const stockHandcraft = stockPayout || mode === '--stock-handcraft';
 const stockCounterLeave = mode === '--stock-counter-leave';
-const stockCounterReturn = stockCounterLeave || mode === '--stock-counter-return';
+const stockCounterEconomy = mode === '--stock-counter-return-economy';
+const stockCounterReturn = stockCounterLeave || stockCounterEconomy || mode === '--stock-counter-return';
 const publicanReturnEntry = mode === '--publican-return-entry';
 const economyScale = mode === '--economy-scale';
 const stockCommerce = stockHandcraft || stockCounterReturn || publicanReturnEntry || economyScale || mode === '--stock-commerce';
@@ -121,7 +122,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -300,6 +301,10 @@ try {
       const repaired = await placementOwner.withVillagePlacementOwner(options, owner => owner.repair());
       require(repaired.ok && repaired.repaired, JSON.stringify(repaired));
       const roadReceipt = await commitRoad(predecessor.placement);
+      if (stockCounterEconomy) {
+        const { RENDER_PREF } = await import('/src/render-budget.mjs');
+        worldStorage.setItem(RENDER_PREF, 'economy');
+      }
       if (stockCommerce) {
         const { adoptSharedMerchantOffer } = await import('/src/age-of-integration/private-roster-adoption.mjs');
         const original = stage(placement).plots.find(plot => plot.canonicalId === 'r1:tavern:desert:medium:001');
@@ -353,11 +358,20 @@ try {
         const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
         const plots = stage(placement).plots;
         const poses = new Map(plots.map(plan => [plan.canonicalId, plan]));
+        const ochreshade = poses.has('r1:stable:desert:medium:001') ? (await import(
+          '/builder/src/building-pool/unified/regional-service-furnishing-repairs.mjs')).buildOchreshadeFurnishingRepairOverlay() : null;
         let index = 0;
         const prepared = await regional.prepareReviewedCombinedSettlementRegion({ ...options, indexedDB, getWorld: () => world,
           regionX, regionZ, reviewed, isGeographicallyEligible: entry => poses.has(entry.canonicalId),
-          candidatesPerPlot: plots.length, buildHearthsDoorSuccessor: blueprint => blueprint.placements.some(cell => cell.role === 'door')
-            ? doors.buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] },
+          candidatesPerPlot: plots.length,
+          buildHearthsDoorSuccessor(blueprint) {
+            if (blueprint.id === ochreshade?.original.id) {
+              require(same(blueprint, ochreshade.original), 'Ochreshade furnishing source differs from the reviewed repair');
+              return ochreshade;
+            }
+            return blueprint.placements.some(cell => cell.role === 'door') ? doors.buildHearthsDoorSuccessor(blueprint) :
+              { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
+          },
           plotOptions(entry) {
             if (entry.canonicalId !== plots[index]?.canonicalId) return { centers: [] };
             const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);
@@ -687,7 +701,7 @@ try {
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       compactBaseRecords: savedBase.filter(raw => raw.startsWith('mythwrought-terrain-runs-v1:')).length,
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -696,7 +710,7 @@ try {
     quota = await rehearsal(rawPage, 'raw-quota');
     await rawContext.close();
   }
-  const context = await browser.newContext({ viewport: publicanReturnEntry ? { width: 640, height: 300 } :
+  const context = await browser.newContext({ viewport: publicanReturnEntry || stockCounterEconomy ? { width: 640, height: 300 } :
     { width: 844, height: 390 }, serviceWorkers: 'block' });
   const first = await context.newPage();
   await first.goto(url + '/rehearse');
@@ -1096,7 +1110,8 @@ try {
           const returned = await reopened.waitForFunction(() => {
             const current = window.__mythwroughtTest.stockDesertCityPublican();
             return current?.access && current.citizen?.actor?.grounded ? current : null;
-          }, undefined, { timeout: 180000 }).then(handle => handle.jsonValue()).catch(async error => {
+          }, undefined, stockCounterEconomy ? { timeout: 360000, polling: 200 } : { timeout: 180000 })
+            .then(handle => handle.jsonValue()).catch(async error => {
             const state = await reopened.evaluate(() => ({ publican: window.__mythwroughtTest.stockDesertCityPublican(),
               mobs: window.__mythwroughtTest.mobStatus(), pose: window.__mythwroughtTest.m5ObservedPose(),
               status: document.querySelector('#status').textContent }));
@@ -1110,6 +1125,7 @@ try {
           const transitions = [...firstTransitions, ...await readTransitions(reopened)];
           await reopened.close();
           workday = { ...serving, secondWriterRefused, fixtureTerms: true, firstVisitBought: true, heldWhileServing, steppedOff, leftAfterSeconds,
+            ...(stockCounterEconomy ? { renderPreset: 'economy' } : {}),
             leftLoadedTerrain: { intent: away.intent, position: away.distant.position }, savedDistantPosition: savedAway.position,
             savedShift: savedAway.shift, reopenedOffWorld: Boolean(resumedAway.distant),
             approachedOffWorld: approaching.distant.position, returnSeconds,

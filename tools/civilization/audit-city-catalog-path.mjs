@@ -20,7 +20,9 @@ const admissionOnly = flags.includes('--admission-only');
 const browserIndex = flags.includes('--browser-index');
 const browserApprovals = flags.includes('--browser-approvals');
 const hearthVillage = flags.includes('--hearth-village');
-const settlement = hearthVillage ? 'village' : 'city';
+const desertTown = flags.includes('--desert-town');
+const surveyedHearths = hearthVillage || desertTown;
+const settlement = hearthVillage ? 'village' : desertTown ? 'town' : 'city';
 const approvedFlag = flags.find(flag => flag.startsWith('--approved-sheet='));
 const approvedPath = approvedFlag?.slice('--approved-sheet='.length);
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
@@ -31,14 +33,14 @@ const nativeFlag = flags.find(flag => flag.startsWith('--native-report='));
 const intakeFlag = flags.find(flag => flag.startsWith('--admission-report='));
 const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
-assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) &&
+assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) && (!desertTown || !hearthVillage) &&
   (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
   (!browserApprovals || admissionOnly) && (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
-  (!(nativeFlag || intakeFlag || hearthVillage) || nativeReport && intakeReport) &&
+  (!(nativeFlag || intakeFlag || surveyedHearths) || nativeReport && intakeReport) &&
   new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
-  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village',
+  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town',
     approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Options include --lease, --candidate-sheet=PATH, --street-routes=PATH and the paired --native-report=PATH and --admission-report=PATH. Use --hearth-village with native and intake reports for the six original buildings. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for its exact unsigned index or add --browser-approvals to package a verified review.');
+  'Pass pinned Builder and bounded geometry. Pair --native-report=PATH and --admission-report=PATH for --hearth-village or --desert-town. Use --lease to verify both native stages, --candidate-sheet=PATH to write the candidates, and --street-routes=PATH to write approach and street positions. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for the unsigned index or add --browser-approvals to package a verified review.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -53,7 +55,7 @@ const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { cre
   readFile(intakeReport ?? new URL(intakePath, archive)),
 ]);
 const manifest = JSON.parse(manifestBytes), report = JSON.parse(nativeBytes), intake = JSON.parse(intakeBytes);
-const native = hearthVillage ? {
+const native = surveyedHearths ? {
   builderHead: report.builderHead, scope: report.scope, placementSha256: report.materialized.placementSha256,
   native: { ...report.materialized, linkLengths: report.linkLengths },
   selection: report.plotted.map(({ id: canonicalId, version: sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns })),
@@ -61,8 +63,8 @@ const native = hearthVillage ? {
 assert.equal(manifest.builderHead, builderHead);
 assert.equal(native.builderHead, builderHead);
 assert.equal(intake.builderHead, builderHead);
-assert.equal(hearthVillage ? intake.existingVillageAdmissions : intake.cityAdmissions, 0);
-assert.equal(hearthVillage ? intake.placementSha256 : intake.cityStageSha256, native.placementSha256);
+assert.equal(hearthVillage ? intake.existingVillageAdmissions : desertTown ? intake.townAdmissions : intake.cityAdmissions, 0);
+assert.equal(surveyedHearths ? intake.placementSha256 : intake.cityStageSha256, native.placementSha256);
 assert.equal(intake.pavedStageSha256, native.native.paved.stageSha256);
 assert.deepEqual(intake.scope, native.scope);
 const byVersion = new Map(manifest.records.map(record => [record.canonicalId, record.version]));
@@ -75,7 +77,13 @@ const projectedSources = native.selection.map(({ canonicalId, sourceVersion }) =
   assert.equal(source.version, sourceVersion);
   return { ...source, sourceSelection: 'bounded' };
 });
-const biome = hearthVillage ? inherited.get(native.selection[0].canonicalId).biome : native.site.biome;
+const biome = surveyedHearths ? inherited.get(native.selection[0].canonicalId).biome : native.site.biome;
+if (desertTown) {
+  assert.equal(biome, 'desert');
+  assert.equal(intake.exactBuilderNativeVersions, 12);
+  assert.equal(intake.exactBuilderVisualVersions, 12);
+  assert.equal(native.selection.length, 12);
+}
 if (hearthVillage) {
   assert.equal(intake.exactTerrainPlacementEvidence, 6);
   assert.equal(intake.exactLiveVisualEvidence, 6);
@@ -262,11 +270,13 @@ assert.equal(survey.links.length, native.native.linkLengths.length);
 assert.equal(reads, 0);
 const first = native.selection[0];
 assert.ok(await projected.loadBlueprint(first.canonicalId, { settlement, version: first.sourceVersion }));
-assert.equal(await projected.loadBlueprint(first.canonicalId, { settlement: 'town', version: first.sourceVersion }), null);
+assert.equal(await projected.loadBlueprint(first.canonicalId, { settlement: desertTown ? 'city' : 'town', version: first.sourceVersion }), null);
 assert.equal(reads, 1);
 let leaseProof;
 if (leasePorts) {
   const { buildHearthsDoorSuccessor, hearthsDoorCrossing } = leasePorts;
+  const ochreshade = desertTown ? (await import(pathToFileURL(resolve(builder,
+    'src/building-pool/unified/regional-service-furnishing-repairs.mjs')))).buildOchreshadeFurnishingRepairOverlay() : null;
   const expectedTradePositions = new Map();
   let traceTradeNavigation, stageSha256, roadStage;
   for (const id of tradeIds) {
@@ -279,6 +289,10 @@ if (leasePorts) {
     buildHearthsDoorSuccessor(blueprint) {
       const institution = institutions.get(blueprint.id);
       if (institution) return institution.overlay;
+      if (blueprint.id === ochreshade?.original.id) {
+        assert.deepEqual(blueprint, ochreshade.original);
+        return ochreshade;
+      }
       return blueprint.placements.some(cell => cell.role === 'door')
         ? buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
     },
