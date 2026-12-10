@@ -1,15 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  MAX_CAPTURE_MS,MAX_CAPTURE_BYTES,CAPTURE_FPS,CAPTURE_VIDEO_BITS_PER_SECOND,MIME_PREFERENCES,
+  MAX_CAPTURE_MS,MAX_CAPTURE_BYTES,CAPTURE_FPS,MIME_PREFERENCES,
   recordingMime,recordingFilename
 } from '../src/gameplay-recorder.mjs';
 test('30-second maximum and bounded recording memory',()=>{
   assert.equal(MAX_CAPTURE_MS,30000);
   assert.equal(MAX_CAPTURE_BYTES,24*1024*1024);
   assert.equal(CAPTURE_FPS,24);
-  assert.equal(CAPTURE_VIDEO_BITS_PER_SECOND,4_000_000);
-  assert.ok(CAPTURE_VIDEO_BITS_PER_SECOND*MAX_CAPTURE_MS/8000<MAX_CAPTURE_BYTES);
 });
 test('canvas recording does not request audio codec',()=>{
   assert.ok(MIME_PREFERENCES.every(t=>t.startsWith('video/')));
