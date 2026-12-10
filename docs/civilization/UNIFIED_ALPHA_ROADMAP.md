@@ -1499,7 +1499,7 @@ G13 — Authenticated performance and resource limits.
 
 G14 — Browser, offline PWA, Home Screen, cache and rollback qualification.
 
-G15 — Actual physical iPhone creator acceptance.
+G15 — Actual physical iPhone creator acceptance, including the single gameplay recorder.
 
 G16 — Exact final integrated candidate and release readiness.
 
@@ -1617,6 +1617,12 @@ Protect:
 Perform actual representative iPhone gameplay.
 
 Qualify performance, cache behavior, persistence, offline operation and mobile controls.
+
+Qualify the existing gameplay recorder in the target physical iPhone's landscape Home Screen PWA. The single REC button keeps the active canvas resolution, the original 24 FPS capture request and browser-selected encoding quality. Preserve the 24 MiB hard cap, early stop, countdown, preview, Save Video, Share and interruption handling. [Creator requirement #565](https://github.com/hdog960/Mythwrought/issues/565)
+
+Start with 30 seconds. If it fails at the original settings, repeat at 25, 20, 15, 10 and 5 seconds in that order, stopping at the first reliable duration. Each candidate has one fixed maximum and matching release metadata. Report a blocker if 5 seconds fails.
+
+Record full-length clips with sustained motion in dense settlement, flight and combat scenes. Verify decoded duration, canvas and output dimensions, moving frames throughout, observed frame rate, encoded bytes and smooth game response compared with the same scene without recording. Verify early stop, preview playback, the saved file, native Share and discard after backgrounding. Record the iPhone model, iOS version, build revision and clip evidence before signing off. Keep the existing offline and historical-save checks.
 
 Publish complete evidence and remaining limitations.
 

@@ -1,0 +1,143 @@
+{
+  "release": "20261210-alpha-recorder-rc1",
+  "creatorIssue": "https://github.com/hdog960/Mythwrought/issues/565",
+  "isolatedSource": "a0268a094665cf05de29e74913ac261f2e111345",
+  "desktopCandidateSeconds": 30,
+  "orderedDeviceCandidates": [
+    30,
+    25,
+    20,
+    15,
+    10,
+    5
+  ],
+  "physicalIphone": "pending",
+  "chromium": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "sourceHead": "6a1a37002cc38c78dad476211de308189caac8ba",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 30,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "recorderSha256": "44265ba78343d43d94dc263ce809ce237560ef13e151686e268cbc83018af7df",
+    "physicalIphone": false,
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": true,
+    "clips": [
+      {
+        "label": "three",
+        "filename": "real-original-game-three-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "81b5ffe2f52ed3d51a87f1d5a191ceabb09a714715276ec1baf35d1881bd328d",
+        "bytes": 168128,
+        "duration": 3.0434,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 31,
+        "averageFramesPerSecond": 10.185976210816849,
+        "encodedRate": "160000/15217",
+        "distinctFrameSamples": 31,
+        "ffmpegDecoded": true
+      },
+      {
+        "label": "30",
+        "filename": "real-original-game-30-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "2fe61b3e8ac68c4e374a034b1b3ab79e00149d838ea71b376274d389e5abc3c3",
+        "bytes": 1400417,
+        "duration": 29.582467,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 250,
+        "averageFramesPerSecond": 8.4509517073069,
+        "encodedRate": "1608000/176489",
+        "distinctFrameSamples": 250,
+        "ffmpegDecoded": true
+      }
+    ],
+    "errors": [],
+    "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC"
+  },
+  "baseline": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "sourceHead": "8c7576c59e887d16a519ac0b503157b6846e0501",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 10,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "recorderSha256": "1c8e3dbc676a18f2f6d9c15f12016592b86f955839cdd6c88ebce9e7d6788656",
+    "physicalIphone": false,
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": true,
+    "clips": [
+      {
+        "label": "three",
+        "filename": "real-original-game-three-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "efdac3744df7a8fb99b5bd6a80965381aa0acd40f9da43d0bac245fff189691e",
+        "bytes": 90554,
+        "duration": 2.925833,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 17,
+        "averageFramesPerSecond": 5.810311114817558,
+        "encodedRate": "20400/3511",
+        "distinctFrameSamples": 17,
+        "ffmpegDecoded": true
+      },
+      {
+        "label": "10",
+        "filename": "real-original-game-10-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "738c81bc1a57df785e2c4867cc9c383fd1c1654ce4d25e165560e7633a11a81b",
+        "bytes": 241808,
+        "duration": 9.081067,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 44,
+        "averageFramesPerSecond": 4.845245608252863,
+        "encodedRate": "86250/17027",
+        "distinctFrameSamples": 44,
+        "ffmpegDecoded": true
+      }
+    ],
+    "errors": [],
+    "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC"
+  },
+  "frameRateNote": "Both software-rendered runs delivered fewer frames than the unchanged 24 FPS capture request. Scene and runner throughput affect delivery and this is not a physical-device measurement.",
+  "installedWebKit": {
+    "priorRelease": "20261129-veilreach-corrective-v2",
+    "release": "20261210-alpha-recorder-rc1",
+    "webkit": "26.5",
+    "persistentWebKitProfile": true,
+    "historicalGenerator": "mythwrought-upper-veilreach-v2",
+    "retainedPreviousAssets": 371,
+    "verifiedCandidateAssets": 871,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": false
+    },
+    "mediaRecorderAvailable": false
+  },
+  "native": {
+    "focusedPassed": 25,
+    "recPlacementPassed": true,
+    "existingBaselineWorldMenuFixtureFailures": 6
+  }
+}
