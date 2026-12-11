@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f0eb8cd62b467feafee5db12fce9703c9f8981a6",
+  "head": "30c991f1e4252b7432020fda01768a1e380b2d69",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — repeatable verification and exact Pages release check",
+  "phase": "Web Alpha 1.0 — verified normal livestock birth and rollback",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The two existing GitHub workflows now prepare all three authenticated Veilreach reference commits and sequence original Pack 2 and Creative flight together before the rest of the root tests. The existing Pages workflow checks the generated cache manifest before upload and compares six public launch/cache files to the candidate bytes afterward. The local HTTP proof accepted the v451 source and refused v450.",
-  "blocker": "Physical iPhone and recorder acceptance are pending. Production serves the previous build. The Pages workflow was not dispatched.",
-  "remaining": "Collect the frozen v450 root and pinned renderer test results, close any actual regressions, and continue integrated creature persistence and the remaining original Alpha requirements.",
-  "next": "Collect the exact v450 root regression, then make the normal Alpha Breed action report success only after the existing creature save verifies the offspring and cooldown. Preserve the prior roster when the primary write is interrupted.",
+  "done": "Candidate v452 20261211-livestock-save-rc1 uses native resident reach and line of sight for both owned parents. A blocked parent was refused. An interrupted primary save removed the provisional calf and cooldowns and kept the exact previous primary and previous-good bytes. A fresh retry committed the calf and both cooldowns in one native write, and the cold reopen kept the calf and cooldown.",
+  "blocker": "Physical iPhone and recorder acceptance pending. The public Home Screen launch still serves the previous release.",
+  "remaining": "Restore four stale root contract assertions and investigate the Pack 2 Chromium timeout which also blocked the Creative flight witness. The three Veilreach reference-dependent checks passed with exact pins. Original livestock feed, gestation, and production and other Alpha work are still open.",
+  "next": "Update the four old structural contracts to check the current movement, map and native sourced save code without weakening their assertions. Rerun only the affected contracts and genuine Pack 2 / Creative flight partition before combining evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Seven existing CI scope checks passed",
-    "Bash syntax, clean diff and v451 manifest exactness",
-    "Workflow verification accepted six exact HTTP files and refused the previous release"
+    "40 focused creature, familiar wildlife, roster, app update and atomic cache checks passed",
+    "951 cache source hashes verified",
+    "Focused native wall, interrupted primary, exact prior bytes, retry and cold reopen"
   ],
   "files": [
-    ".github/workflows/ci.yml",
-    ".github/workflows/pages.yml",
-    "scripts/ci/run-root-regression.sh"
+    "src/main.mjs",
+    "src/mobs/animal-interactions.mjs",
+    "src/mobs/live-game.mjs",
+    "tests/live-five-system-mobs.test.mjs"
   ],
   "recovery": [
     "docs/civilization/CONTINUATION.md",
