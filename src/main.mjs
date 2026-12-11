@@ -887,11 +887,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         },
         async loadProtectedCitizens(storage,isHeld){
           const lease=villagePlayLease;
-          if(!lease?.isCurrent()||!ownerWorld.pack5Layer||
-             ownerWorld.base?.generationProfile?.generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
+          if(!lease?.isCurrent()||!ownerWorld.pack5Layer)return civCitizens;
+          const generator=ownerWorld.base?.generationProfile?.generator;
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
+          if(generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR&&ownerWorld.seed===27051){
+            const {openCombinedGeneratedDesertVillageCitizens}=await import('./civilization/town-citizens.mjs');
+            settlement=await openCombinedGeneratedDesertVillageCitizens(ports).catch(()=>null);
+            return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
+          }
+          if(generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
           let openSettlement;
           switch(ownerWorld.seed){
             case -88:

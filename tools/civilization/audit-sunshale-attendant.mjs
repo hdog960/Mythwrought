@@ -19,11 +19,12 @@ const fixture = JSON.parse(await readFile(stagePath, 'utf8'));
 const hash = value => createHash('sha256').update(value).digest('hex');
 let reference = sunshaleAttendantReference, outcome, blueprint, plan;
 if (surveyed) {
-  const evidenceDir = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
-  assert.ok(fixture.layout === 'natural-oasis' || fixture.layout === 'natural-town-paved');
-  const files = fixture.layout === 'natural-town-paved'
-    ? ['v299-paved-desert-town-browser.json', 'v299-paved-desert-town-native.json']
-    : ['v295-cohort-placement-identities-browser.json', 'v294-natural-oasis-village-native.json'];
+  const generated = fixture.layout === 'generated-desert-village';
+  const evidenceDir = new URL('../../docs/developer-checkpoints/evidence/' + (generated ? '2026-12-11/' : '2026-12-04/'), import.meta.url);
+  assert.ok(generated || fixture.layout === 'natural-oasis' || fixture.layout === 'natural-town-paved');
+  const files = generated ? ['v462-generated-village-browser.json', 'v462-generated-village-cohort-native.json'] :
+    fixture.layout === 'natural-town-paved' ? ['v299-paved-desert-town-browser.json', 'v299-paved-desert-town-native.json'] :
+      ['v295-cohort-placement-identities-browser.json', 'v294-natural-oasis-village-native.json'];
   const [evidence, native] = await Promise.all(files.map(async file => JSON.parse(await readFile(new URL(file, evidenceDir), 'utf8'))));
   assert.equal(hash(fixture.placement), evidence.placementSha256);
   assert.equal(hash(fixture.paved), native.materialized.paved.stageSha256);
@@ -42,6 +43,7 @@ if (surveyed) {
 const receipt = { request: { evidence: reference }, outcome };
 const { site, seed, generator, digest } = JSON.parse(reference);
 const { course, citizenId } = readSunshaleWorkday(receipt);
+assert.equal(readSunshaleWorkday({ ...receipt, outcome: reference }), null);
 assert.equal(blueprint.id, plan.canonicalId);
 assert.equal(hash(JSON.stringify(blueprint)), plan.sourceVersion);
 const orient = tradePlacementTransform(blueprint, plan);

@@ -10,14 +10,17 @@ import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [stagePath, ...extra] = process.argv.slice(2);
 assert.ok(stagePath && !extra.length, 'Pass the exact surveyed desert bundle');
-const evidenceDir = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const { layout, placement, paved } = await parse(stagePath);
-assert.ok(layout === 'natural-oasis' || layout === 'natural-town-paved');
+const generated = layout === 'generated-desert-village';
+const evidenceDir = new URL('../../docs/developer-checkpoints/evidence/' + (generated ? '2026-12-11/' : '2026-12-04/'), import.meta.url);
+assert.ok(generated || layout === 'natural-oasis' || layout === 'natural-town-paved');
 const town = layout === 'natural-town-paved';
 const [native, browser] = await Promise.all([
-  parse(new URL(town ? 'v299-paved-desert-town-native.json' : 'v294-natural-oasis-village-native.json', evidenceDir)),
-  parse(new URL(town ? 'v299-paved-desert-town-browser.json' : 'v295-cohort-placement-identities-browser.json', evidenceDir)),
+  parse(new URL(generated ? 'v462-generated-village-cohort-native.json' :
+    town ? 'v299-paved-desert-town-native.json' : 'v294-natural-oasis-village-native.json', evidenceDir)),
+  parse(new URL(generated ? 'v462-generated-village-browser.json' :
+    town ? 'v299-paved-desert-town-browser.json' : 'v295-cohort-placement-identities-browser.json', evidenceDir)),
 ]);
 const hash = raw => createHash('sha256').update(raw).digest('hex');
 assert.equal(hash(placement), browser.placementSha256);

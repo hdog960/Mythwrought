@@ -1,4 +1,5 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { review as generatedVillage } from '../../assets/civilization/seed27051-desert-village/review.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
@@ -8,17 +9,24 @@ import { openPrivateRedwashCounter } from './redwash-counter.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 
-async function readReviewedSeed19Town({ indexedDB, getWorld, isCurrent }) {
+async function readReviewedServiceAuthority({ indexedDB, getWorld, isCurrent }, { seed, generator, site }) {
   const world = getWorld();
-  const generator = world?.base?.generationProfile?.generator;
-  if (world?.seed !== 19 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
+  if (world?.seed !== seed || world.base?.generationProfile?.generator !== generator || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
-  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator, verifyCurrent: current });
+  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent: current });
   return receipts ? { receipts, current } : null;
 }
 
+const readReviewedSeed19Town = ports => readReviewedServiceAuthority(ports,
+  { seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
+
 export async function openCombinedSeed19TownCitizens(ports) {
   const authority = await readReviewedSeed19Town(ports);
+  return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
+}
+
+export async function openCombinedGeneratedDesertVillageCitizens(ports) {
+  const authority = await readReviewedServiceAuthority(ports, generatedVillage.scope);
   return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
 }
 

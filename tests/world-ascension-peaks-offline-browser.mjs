@@ -26,9 +26,11 @@ const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
 const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
 const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
+const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair;
-const alphaRandomFallback = alphaRandomQuest || alphaRandomDungeonQuest || process.argv.includes('--alpha-random-creation');
+const alphaRandomFallback = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
+  process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaRandomFallback || alphaRandomDungeonStair || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -37,7 +39,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaRandomDungeon ? { width: 720, height: 360 } : { width: 956, height: 440 };
+const viewport = alphaRandomDungeon || alphaGeneratedVillageServices ? { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -165,6 +167,70 @@ async function readGeneratedVillage(identity) {
     const receipts = await readReviewedSettlementReceipts({ ...identity, indexedDB, verifyCurrent: () => true });
     return { bytes, receipts };
   }, { scope, identity });
+}
+
+async function verifyGeneratedVillageServices({ identity, village, dungeonSource }) {
+  const { seed, generator } = identity;
+  const service = await page.evaluate(async ({ scope, placement, seed, generator }) => {
+    const [{ readSunshaleCourt, readSunshaleWorkday }, { readRedwashWorkday }] = await Promise.all([
+      import(scope + 'src/civilization/sunshale-citizen.mjs'), import(scope + 'src/civilization/redwash-citizen.mjs'),
+    ]);
+    const sunshale = readSunshaleWorkday(placement), court = readSunshaleCourt(placement);
+    const redwash = readRedwashWorkday(placement, { worldId: 'world:' + seed, profileId: generator });
+    return { court, attendant: { id: sunshale.citizenId, view: sunshale.course.at(-2).map(Math.floor), at: sunshale.course.at(-1) },
+      merchant: { id: redwash.id, view: redwash.placement.point, at: redwash.shifts[0].at(-1) },
+      counter: { id: redwash.placement.service, point: redwash.placement.point } };
+  }, { scope, placement: village.receipts.placement, seed, generator });
+
+  async function observeWorker(worker, probe, intent, restored = false) {
+    await moveToDungeonStation(worker.view);
+    await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1, z), worker.at);
+    const staff = await page.waitForFunction(({ probe, intent, restored }) => {
+      const game = window.__mythwroughtTest, current = game[probe]();
+      if (current?.intent !== intent || !current.actor?.grounded || restored && !current.restored) return null;
+      const { drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
+      return drawn && glError === 0 && !contextLost ? current : null;
+    }, { probe, intent, restored }, { timeout: startupTimeout, polling: 200 }).then(handle => handle.jsonValue());
+    assert.equal(staff.id, worker.id);
+    assert.equal(staff.registrationRevision, 1);
+    assert.equal(staff.placementRevision, 1);
+    return staff;
+  }
+  async function observeCourtOnMap() {
+    await page.locator('#miniMapButton').tap();
+    const list = page.locator('#navLandmarkList');
+    await list.locator(`option[value="${service.court.id}"]`).waitFor({ state: 'attached' });
+    await list.selectOption(service.court.id);
+    await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), service.court.label);
+    await page.locator('#closeExploration').tap();
+  }
+
+  startPhase('follow the original temple approach and observe the serving attendant');
+  const firstAttendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court');
+  await walkToDungeonPoint(service.court.point);
+  await observeCourtOnMap();
+  startPhase('observe the grounded butcher and save both generated workdays');
+  const firstMerchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter');
+  const readCounter = () => page.evaluate(() => window.__mythwroughtTest.stockRedwashCounter());
+  const counter = await readCounter();
+  assert.equal(counter.canonicalId, service.counter.id);
+  assert.deepEqual(counter.point, service.counter.point);
+  await page.locator('#menu').tap();
+  await page.locator('#advancedMenu summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+
+  startPhase('restore both generated village workdays from the offline slot');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  const merchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter', true);
+  assert.deepEqual(merchant.actor.position, firstMerchant.actor.position);
+  const attendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court', true);
+  assert.deepEqual(attendant.actor.position, firstAttendant.actor.position);
+  await observeCourtOnMap();
+  assert.deepEqual(await readGeneratedVillage(identity), village);
+  assert.equal((await dungeonSource()).graph, 'fd1:45e73d4cd889a3fc');
+  return { court: service.court, counter, attendant, merchant, exactOfflineWorkdays: true };
 }
 
 async function verifyFirstPreview(page) {
@@ -699,6 +765,9 @@ async function verifyAlphaRandomFallback(appUrl) {
   assert.equal(await block(dungeon.socket), 0);
   const options = { seed: randomSeed, generator: randomGenerator, source: dungeon, fresh };
   const dungeonQuest = alphaRandomDungeonQuest ? await verifyGeneratedDungeonQuest(options) : null;
+  const villageServices = alphaGeneratedVillageServices ? await verifyGeneratedVillageServices({
+    identity: villageScope, village, dungeonSource,
+  }) : null;
   assert.deepEqual(await save(randomSeed), fresh);
   const historicalKeys = historical.map(([key]) => key);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historicalKeys),
@@ -710,7 +779,8 @@ async function verifyAlphaRandomFallback(appUrl) {
     ordinaryButton: true, historicalWorldBytesPreserved: true,
     exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest,
     village: { scope: villageScope, authoredPlots: stage.plots.length, pavingCells: stage.road.length, sample: pavingCell,
-      receiptRevisions: [1, 2], exactOfflineColdReopen: true }, startupTimings }, null, 2));
+      receiptRevisions: [1, 2], exactOfflineColdReopen: true },
+    ...(villageServices ? { villageServices } : {}), startupTimings }, null, 2));
   await context.close();
 }
 
