@@ -48,7 +48,7 @@ import {naturalCaveCorridor,updateCaveDiscovery} from './exploration-cues.mjs';
 import {loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
 import {FourRegionWorld,M2_FOUR_REGION_GENERATOR,M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,isEnvironmentGenerator,canAdmitCombinedRandomSeed} from './manual-biomes/profile-world.mjs';
 import {ensureM5OfflineCache} from './manual-biomes/m5-offline-registration.mjs';
-import {isUnclaimedWorldSeed,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
+import {isUnclaimedWorldSeed,loadFourRegionWorld,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
 import {M2_WORLD_MODE,planM2WorldChoice,openM2World,saveM2World,
   exportM2World,inspectM2WorldExport,inspectSnapshotWorld} from './manual-biomes/m2-runtime-bridge.mjs';
 import {FrameHistory,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
@@ -2027,6 +2027,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function mountRelicRuntime(relicWorld,relicSite){
     let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
+    let oreReadback=null;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     let windTrialBusy=false,windBells=null,rootMazeState=null,sporeTrialState=null;
@@ -2081,6 +2082,28 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
     const readPedestal=()=>verifyWriter()&&mobSession?.status().health>0?
       observeAetherwildsPedestal(relicWorld,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    function readOreSave(){
+      const isCurrent=reads=>[...reads].every(([key,bytes])=>rawStorage.getItem(key)===bytes);
+      // The transaction planner rechecks the same image around the native
+      // save. Reopen the profile only when its exact on-disk bytes change.
+      if(oreReadback&&isCurrent(oreReadback.reads))return oreReadback;
+      const reads=new Map();
+      const refuseWrite=()=>{throw Error('Ore verification cannot write save storage');};
+      const view=mountainV8Storage({
+        getItem(key){
+          if(!reads.has(key))reads.set(key,rawStorage.getItem(key));
+          return reads.get(key);
+        },
+        key:index=>rawStorage.key(index),get length(){return rawStorage.length;},
+        setItem:refuseWrite,removeItem:refuseWrite,
+      });
+      const saved=loadFourRegionWorld(view,relicWorld.seed);
+      if((saved.source!=='primary'&&saved.source!=='journal')||
+        saved.world.generationProfile?.generator!==relicWorld.base.generationProfile.generator||!isCurrent(reads))return null;
+      const data=saved.world.save();
+      oreReadback={reads,data,canonical:JSON.stringify(data)};
+      return oreReadback;
+    }
     const oreHost={
       observeOre(cell){
         if(!verifyWriter()||!shrinePlayer()?.onGround||pack5Mode||fishingEquipped||
@@ -2091,10 +2114,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return isAetherwildsRecipeOre(relicSite,cell,symbol)?{symbol,revision:readRevision()}:null;
       },
       readDurableWorld(requireCurrent=false){
-        const saved=loadWorldSafe(localStorage,relicWorld.seed);
-        if(saved.source!=='primary'&&saved.source!=='journal')return null;
-        const data=saved.world.save();
-        return !requireCurrent||JSON.stringify(data)===JSON.stringify(relicWorld.save())?data:null;
+        const saved=readOreSave();
+        return saved&&(!requireCurrent||saved.canonical===JSON.stringify(relicWorld.save()))?saved.data:null;
       },
       currentIsAir:cell=>relicWorld.get(...cell)===BLOCK.AIR,
     };
@@ -2344,7 +2365,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const recoverOre=()=>recovery??=openRelicOwner().then(owner=>owner.recoverOre()).catch(()=>{
       recovery=null;
       return {ok:false,reason:'ore-recovery-unavailable'};
-    });
+    }).finally(()=>{oreReadback=null;});
     const updateControls=(trialTarget=null)=>{
       button.hidden=Boolean(nativeDimension)||!pedestalReachable;
       craftButton.hidden=Boolean(nativeDimension)||!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
@@ -2519,7 +2540,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         oreNeedsRecovery=true;
         message('Gateway ore was not collected. Try again.');
       }
-      finally{oreInFlight=false;}
+      finally{oreReadback=null;oreInFlight=false;}
     };
     const refresh=dt=>{
       if(verifyWriter()){

@@ -82,6 +82,8 @@ const alphaConclaveCrossing = process.argv.includes('--alpha-conclave-crossing')
 const alphaExpeditionCrossing = process.argv.includes('--alpha-expedition-crossing');
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
+const oreTimeout = Number(process.env.MYTHWROUGHT_ORE_PROBE_MS || 30000);
+assert.ok(Number.isSafeInteger(oreTimeout) && oreTimeout > 0, 'Invalid ore probe timeout');
 const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap ||
   alphaPreviewLanding || alphaConclaveCrossing || alphaExpeditionCrossing;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
@@ -6130,11 +6132,14 @@ try {
       { material: 'Luminal Stone', cell: [-4, 1, 0], from: [-2, 1, 0] },
       { material: 'Veil Metal', cell: [-2, 7, 3], from: [-2, 1, 3] },
     ].map(({ material, cell, from }) => ({ material, cell: offset(cell), from: offset(from) }));
+    const oreTimings = [];
     for (const { material, cell, from } of ore) {
       await aim(cell, 'targetBlock', cell, from);
+      const started = performance.now();
       await page.locator('#dig').tap();
       await page.waitForFunction(({ label, cell }) => document.querySelector('#status').textContent === label &&
-        window.__mythwroughtTest.block(...cell) === 0, { label: 'Collected ' + material, cell });
+        window.__mythwroughtTest.block(...cell) === 0, { label: 'Collected ' + material, cell }, { timeout: oreTimeout });
+      oreTimings.push({ cell, elapsedMs: Math.round(performance.now() - started) });
     }
     const mined = await readHarvest();
     assert.deepEqual(JSON.parse(mined.state).inventory, { aetherheart: 1, 'veil-metal': 3, 'luminal-stone': 2 });
@@ -6198,7 +6203,7 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       site, arrived, canonical, returnedThroughRod: true,
       ...(alphaExpeditionCrossing ? { generator: activeGenerator, freshStockPreviewSeed: basinSeed,
-        historicalProfilesRetained: true, originalConstructionPreserved: true, minedEdits,
+        historicalProfilesRetained: true, originalConstructionPreserved: true, minedEdits, oreTimings,
         mainSaveSha256: createHash('sha256').update(JSON.stringify(surfaceBytes)).digest('hex'),
         priorTerrainEdits: beforePayload.edits.length } : { surfaceBytes }),
       ...(alphaConclaveCrossing ? { generator: activeGenerator, nativeGalleryRetained: true, independentProfileScopes: true } : {}),
