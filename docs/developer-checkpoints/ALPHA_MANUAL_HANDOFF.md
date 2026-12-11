@@ -60,6 +60,8 @@ New World passed the disconnected v470 creation and exact compound save checks. 
 
 For the Snow browser replay, decompress `v470-v48-snow-east-stage.json.gz` as the `--surveyed-village` input and pass `v470-v48-snow-east-native.json` to `--surveyed-evidence`. Decompress `v468-v48-desert-village-stage.json.gz` as `--surveyed-predecessor`, keep `--placement-identities` and use `--snow-visuals` with an empty output directory. Keep the exact scope and predecessor for the intake and bounded catalog review. [Snow stage](evidence/2026-12-11/v470-v48-snow-east-stage.json.gz) · [Desert predecessor](evidence/2026-12-11/v468-v48-desert-village-stage.json.gz)
 
+For the bounded Snow export, derive a cohort JSON with `{builderHead, selection}` from the southeast native report. Map `plotted` in its existing order to entries `{canonicalId: id, sourceVersion: version}` and run `node tools/civilization/build-bounded-builder-source.mjs PINNED_BUILDER --cohort=COHORT_JSON NEW_DIRECTORY`. The verified geometry is byte-identical to `assets/civilization/seed180-snow`. Run `node tools/civilization/audit-frostmug-workday.mjs SNOW_STAGE BOUNDED_DIRECTORY` to reproduce the original native route test. The pending packer mode is `--extended-snow`, with the usual scope approval and stock writer evidence required. [Bounded source proof](evidence/2026-12-11/v470-v48-snow-east-bounded.json) · [Native innkeeper route](evidence/2026-12-11/v470-v48-frostmug-native.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

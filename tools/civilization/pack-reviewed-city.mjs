@@ -34,6 +34,11 @@ const releases = new Map([
     reviewed: 'v469-v48-desert-village-reviewed-catalog.json', transport: 'v469-v48-desert-village-approval-transport.json',
     stock: 'v469-v48-desert-village-stock-reviewed.json', stage: '2026-12-11/v468-v48-desert-village-stage.json.gz',
   }],
+  ['--extended-snow', {
+    directory: 'seed27070-snow', date: '2026-12-11', sharedGeometry: 'seed180-snow', snowFixtures: true,
+    reviewed: 'v470-v48-snow-east-reviewed-catalog.json', transport: 'v470-v48-snow-east-approval-transport.json',
+    stock: 'v470-v48-snow-east-stock-reviewed.json', stage: '2026-12-11/v470-v48-snow-east-stage.json.gz',
+  }],
   ['--town', {
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
@@ -56,7 +61,7 @@ const releases = new Map([
   }],
   ['--snow', {
     directory: 'seed180-snow', reviewed: 'v397-snow-reviewed-catalog.json', transport: 'v397-snow-approval-transport.json',
-    stock: 'v397-snow-stock-reviewed-region.json', stage: '2026-12-10/v397-snow.stage.json.gz',
+    stock: 'v397-snow-stock-reviewed-region.json', stage: '2026-12-10/v397-snow.stage.json.gz', snowFixtures: true,
   }],
 ]);
 const release = releases.get(mode);
@@ -145,7 +150,7 @@ if (mode === '--town' || mode === '--duneflute') {
   assert.equal(doors.length, 8);
   metadata.doorOverlays = { [original.id]: doors };
 }
-if (mode === '--snow') metadata.fixtureOverlays = await readReviewedSnowFixtureOverlays(builder, geometry, selection);
+if (release.snowFixtures) metadata.fixtureOverlays = await readReviewedSnowFixtureOverlays(builder, geometry, selection);
 const geometryFiles = await Promise.all(records.map(async record => {
   assert.match(record.version, /^[a-f0-9]{64}$/);
   const name = record.version + '.json';

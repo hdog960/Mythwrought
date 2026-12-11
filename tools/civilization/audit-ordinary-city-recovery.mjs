@@ -94,7 +94,7 @@ if (stockReviewedRegion) {
   assert.equal(reviewed.pavedStageSha256, sha(paved));
   reviewPins = { expectedBuilderHead: reviewed.builderHead, expectedIndexSha256: sha(index), expectedIndexBytes: index.length,
     expectedApprovalSha256: sha(approval), expectedApprovalBytes: approval.length, expectedScope: scope };
-  if (scope.site === 'civ:surface-v1:180:-3:0') {
+  if (scope.site === 'civ:surface-v1:180:-3:0' || scope.site === 'civ:surface-v1:27070:1:-2') {
     fixtureOverlays = await readReviewedSnowFixtureOverlays(process.env.MYTHWROUGHT_BUILDER_CHECKOUT, packageRoot, initial.plots);
   }
 }
