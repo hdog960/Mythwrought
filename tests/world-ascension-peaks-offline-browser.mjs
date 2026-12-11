@@ -51,10 +51,11 @@ const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includ
 const alphaGeneratedBloomSanctum = process.argv.includes('--alpha-generated-bloom-sanctum');
 const alphaGeneratedMycelialGallery = alphaGeneratedBloomSanctum || process.argv.includes('--alpha-generated-mycelial-gallery');
 const alphaGeneratedSporeTrial = alphaGeneratedMycelialGallery || process.argv.includes('--alpha-generated-spore-trial');
+const alphaSporeVillageServices = process.argv.includes('--alpha-spore-village-services');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
   alphaGeneratedWindTrial || alphaGeneratedSporeTrial;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
-const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
+const alphaGeneratedGateway = alphaSporeVillageServices || alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
@@ -925,6 +926,21 @@ async function verifyGeneratedGateway(appUrl) {
   const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
   assert.equal(dungeon.graph, 'fd1:f264a80017c0f541');
   assert.deepEqual(dungeon.socket, [496, -158, 127]);
+  const checkHistoricalSaves = async () => {
+    assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+      historical.map(([, value]) => value));
+    assert.deepEqual(errors, []);
+  };
+  if (alphaSporeVillageServices) {
+    const village = await verifySporeWorldVillage(seed, generator, dungeon);
+    assert.deepEqual(await save(seed), fresh);
+    await checkHistoricalSaves();
+    await context.close();
+    await verifyExistingSporeWorld(appUrl, seed, generator, village.site);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, dungeon, village,
+      ordinaryNewWorldOffline: true, historicalWorldsPreserved: occupied, existingV51SaveUnchanged: true, startupTimings }, null, 2));
+    return;
+  }
 
   const pedestal = page.getByRole('button', { name: /^(Claim Aetherheart|Inspect pedestal)$/ });
   async function approachPedestal() {
@@ -963,13 +979,49 @@ async function verifyGeneratedGateway(appUrl) {
   }
   const expedition = alphaGeneratedGatewayExpedition
     ? await verifyGeneratedGatewayExpedition({ seed, generator, fresh, readRelic, status, approachPedestal }) : null;
-  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
-    historical.map(([, value]) => value));
-  assert.deepEqual(errors, []);
+  await checkHistoricalSaves();
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
     ordinaryNewWorldOffline: true, originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedResource,
     historicalWorldsPreserved: occupied,
     ...(expedition ? { expedition } : {}), startupTimings }, null, 2));
+  await context.close();
+}
+
+async function verifySporeWorldVillage(seed, generator, dungeon) {
+  const identity = { seed, generator, site: `civ:surface-v1:${seed}:0:0` };
+  const archive = await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-stage.json.gz', import.meta.url));
+  const { paved } = JSON.parse(gunzipSync(archive));
+  const { stage } = openVillagePlacementStage(paved, identity);
+  const village = await readGeneratedVillage(identity);
+  assert.deepEqual(village.bytes, stage.staged);
+  assert.deepEqual(village.receipts.scope, identity);
+  assert.deepEqual([village.receipts.placement.revision, village.receipts.paving.revision], [1, 2]);
+  const pavingCell = stage.road[0].at;
+  assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), pavingCell), 71);
+  const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const services = await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  return { site: identity.site, plots: stage.plots.length, pavingCells: stage.road.length,
+    placementRevision: village.receipts.placement.revision, pavingRevision: village.receipts.paving.revision, services };
+}
+
+async function verifyExistingSporeWorld(appUrl, seed, generator, site) {
+  startPhase('cold-open an existing v51 slot without new construction');
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(url + fixture);
+  const created = await page.evaluate(async ({ scope, seed, generator }) => {
+    const { initializeFirstMountainV8World } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
+    return initializeFirstMountainV8World({ chooseSeed: () => seed, generator });
+  }, { scope, seed, generator });
+  assert.deepEqual(created, { created: true, seed });
+  const before = await save(seed);
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await settle(page, seed, generator);
+  assert.deepEqual(await save(seed), before);
+  assert.equal((await readGeneratedVillage({ seed, generator, site })).receipts, null);
+  assert.deepEqual(errors, []);
   await context.close();
 }
 

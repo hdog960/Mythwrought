@@ -34,6 +34,11 @@ const releases = new Map([
     reviewed: 'v469-v48-desert-village-reviewed-catalog.json', transport: 'v469-v48-desert-village-approval-transport.json',
     stock: 'v469-v48-desert-village-stock-reviewed.json', stage: '2026-12-11/v468-v48-desert-village-stage.json.gz',
   }],
+  ['--v51-desert-village', {
+    directory: 'seed27193-desert-village', date: '2026-12-11', sharedGeometry: 'seed27051-desert-village',
+    reviewed: 'v487-v51-desert-village-reviewed-catalog.json', transport: 'v487-v51-desert-village-approval-transport.json',
+    stock: 'v487-v51-desert-village-stock-reviewed.json', stage: '2026-12-11/v487-v51-desert-village-stage.json.gz',
+  }],
   ['--extended-snow', {
     directory: 'seed27070-snow', date: '2026-12-11', sharedGeometry: 'seed180-snow', snowFixtures: true,
     reviewed: 'v470-v48-snow-east-reviewed-catalog.json', transport: 'v470-v48-snow-east-approval-transport.json',
