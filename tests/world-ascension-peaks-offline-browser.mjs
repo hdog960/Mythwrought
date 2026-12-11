@@ -903,7 +903,7 @@ async function verifyAlphaReviewedCreation(appUrl) {
 
 async function verifyGeneratedGateway(appUrl) {
   const seed = GENERATED_AETHERWILDS_GATEWAY_SEED;
-  const generator = alphaGeneratedRootMaze ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR : WORLD_ASCENSION_GENERATED_SPORE_GENERATOR;
+  const generator = WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   const occupied = [180, -743, 19, -88, 27051];
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
@@ -911,39 +911,18 @@ async function verifyGeneratedGateway(appUrl) {
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
   const historical = await occupyOriginalSeeds(occupied);
-  if (alphaGeneratedRootMaze) {
-    startPhase('prepare an isolated v52 slot alongside the five archived worlds');
-    await page.evaluate(async ({ scope, seed, generator }) => {
-      const [{ createMountainV8IsolatedWorld }, { mountainV8Storage, setMountainV8Active }, { saveM2World }] = await Promise.all([
-        import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs'),
-        import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
-        import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs'),
-      ]);
-      const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
-      const saved = saveM2World(mountainV8Storage(localStorage), world);
-      if (!saved.ok) throw Error(saved.reason);
-      setMountainV8Active(localStorage, true);
-    }, { scope, seed, generator });
-  }
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
-  if (alphaGeneratedRootMaze) await settle(page, seed, generator);
-  else await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
-      Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
+    Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
   startPhase('install the candidate cache alongside the historical worlds');
   await installCandidateCache();
   await context.setOffline(true);
 
-  if (alphaGeneratedRootMaze) {
-    startPhase('cold-start the isolated v52 profile from its installed cache');
-    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  } else {
-    startPhase('create the verified gateway seed with stock New World while offline');
-    await page.locator('#menu').tap();
-    await page.locator('#newWorld').tap();
-  }
+  startPhase('create the verified v52 gateway seed with stock New World while offline');
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
   await settle(page, seed, generator);
-  if (!alphaGeneratedRootMaze)
-    assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${seed}? Existing worlds stay intact.`]);
+  assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${seed}? Existing worlds stay intact.`]);
   const writer = () => page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
   await writer();
   const fresh = await save(seed);
@@ -961,7 +940,7 @@ async function verifyGeneratedGateway(appUrl) {
     assert.deepEqual(await save(seed), fresh);
     await checkHistoricalSaves();
     await context.close();
-    await verifyExistingSporeWorld(appUrl, seed, generator, village.site);
+    await verifyExistingSporeWorld(appUrl, seed, village.site);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, dungeon, village,
       ordinaryNewWorldOffline: true, historicalWorldsPreserved: occupied, existingV51SaveUnchanged: true, startupTimings }, null, 2));
     return;
@@ -1006,7 +985,7 @@ async function verifyGeneratedGateway(appUrl) {
     ? await verifyGeneratedGatewayExpedition({ seed, generator, fresh, readRelic, status, approachPedestal }) : null;
   await checkHistoricalSaves();
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
-    ...(alphaGeneratedRootMaze ? { isolatedV52Fixture: true } : { ordinaryNewWorldOffline: true }),
+    ordinaryNewWorldOffline: true,
     originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedResource,
     historicalWorldsPreserved: occupied,
     ...(expedition ? { expedition } : {}), startupTimings }, null, 2));
@@ -1016,7 +995,7 @@ async function verifyGeneratedGateway(appUrl) {
 async function verifySporeWorldVillage(seed, generator, dungeon) {
   const identity = { seed, generator, site: `civ:surface-v1:${seed}:0:0` };
   const archive = await readFile(new URL(
-    '../docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-stage.json.gz', import.meta.url));
+    '../docs/developer-checkpoints/evidence/2026-12-11/v491-v52-desert-village-stage.json.gz', import.meta.url));
   const { paved } = JSON.parse(gunzipSync(archive));
   const { stage } = openVillagePlacementStage(paved, identity);
   const village = await readGeneratedVillage(identity);
@@ -1031,7 +1010,8 @@ async function verifySporeWorldVillage(seed, generator, dungeon) {
     placementRevision: village.receipts.placement.revision, pavingRevision: village.receipts.paving.revision, services };
 }
 
-async function verifyExistingSporeWorld(appUrl, seed, generator, site) {
+async function verifyExistingSporeWorld(appUrl, seed, site) {
+  const generator = WORLD_ASCENSION_GENERATED_SPORE_GENERATOR;
   startPhase('cold-open an existing v51 slot without new construction');
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();

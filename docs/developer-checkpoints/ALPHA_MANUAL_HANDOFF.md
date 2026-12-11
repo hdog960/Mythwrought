@@ -148,6 +148,8 @@ The completed installed v491 replay qualified the original gateway through Heart
 
 The closed v52 village and native lease passed. Decompress the v52 catalog and approvals into a fresh directory with the same six v47 source payloads. Set `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` to that directory and `MYTHWROUGHT_BUILDER_CHECKOUT` to the pinned Builder worktree. Run `node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region` for the normal regional writer and exact cold recovery. [Stock entrance result](evidence/2026-12-11/v491-v52-desert-village-browser.json) · [v52 catalog](evidence/2026-12-11/v491-v52-desert-village-catalog.json.gz) · [v52 approvals](evidence/2026-12-11/v491-v52-desert-village-approvals.json.gz)
 
+The v52 regional writer passed. v493 packages the exact site with `tools/civilization/pack-reviewed-city.mjs PINNED_BUILDER BOUNDED_DIRECTORY --v52-desert-village`. Installed Chromium verified normal offline New World, both original village receipts and both saved workdays. The earlier v51 slot with the same seed remained exact and received no village. Reproduce with `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-spore-village-services`. [v52 regional writer](evidence/2026-12-11/v491-v52-desert-village-stock-reviewed.json) · [Stock New World and workdays](evidence/2026-12-11/v493-stock-v52-desert-village-services.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
@@ -168,6 +170,8 @@ The deployed test package must match `dea5412fc8f22f734e9ab7b3b55a4009c3d74f00` 
 The exact v492 Chromium replay drew all 959 sampled mounted frames, recovered a deliberately lost graphics context, landed at Y121 and generated the stock Device Check report. The extra settled-context screenshot timed out after the recovery frame was captured. The first Linux WebKit offline startup timed out after the shell loaded. The retry on the unchanged package verified all 972 production-cache assets, retained all 371 prior cache assets, and cold-opened the unchanged edited historical save and its generator offline. The initial timeout cause remains unconfirmed. [Mounted replay](evidence/2026-12-11/v492-floating-fix-mounted-browser.json) · [Five captured views](evidence/2026-12-11/v492-floating-fix-views) · [First WebKit attempt](evidence/2026-12-11/v492-floating-fix-webkit-upgrade-attempt.log) · [Passed installed WebKit upgrade](evidence/2026-12-11/v492-floating-fix-webkit-upgrade-pass.log)
 
 The v52 northeast Snow corridor at region `[-4,1]` had five districts with broad natural bearing in the preliminary survey. All 106 poses that reached the exact cottage and tavern roof check were refused. Use original roof-compatible alignments when selecting the next terrain corridor. [v52 Snow terrain refusal](evidence/2026-12-11/v492-v52-snow-northeast-refusal.json)
+
+Run `audit-settlement-survey.mjs PINNED_BUILDER --archived-snow-intake --snow-source --natural-layout --snow-quadrant=ne --generated-root-profile --generated-region=-5,1 --after-paving=V52_DESERT_STAGE --snow-roof-scout` for the read-only roof and bearing pass. The recorded run ruled out that new corridor before attempting any materialization. Choose another natural site and only run the full placement after both original roofs have feasible poses. [Exact roof and bearing report](evidence/2026-12-11/v493-v52-snow-west-roof-scout.json)
 
 ## Physical iPhone recorder qualification
 

@@ -6,16 +6,19 @@ import { villageCohortPlacementOutcome, villagePlacementReceiptReference, villag
   from '../src/civilization/placement-stage.mjs';
 import { readRedwashWorkday } from '../src/civilization/redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from '../src/civilization/redwash-counter.mjs';
+import { readSunshaleWorkday } from '../src/civilization/sunshale-citizen.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
 
-const [stagePath, ...extra] = process.argv.slice(2);
-assert.ok(stagePath && !extra.length, 'Pass the decompressed v51 desert village stage');
+const [stagePath, mode, ...extra] = process.argv.slice(2);
+assert.ok(stagePath && !extra.length && [undefined, '--v52'].includes(mode),
+  'Pass the decompressed village stage, with --v52 for the v52 village');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const evidence = name => parse(new URL('../docs/developer-checkpoints/evidence/2026-12-11/' + name, import.meta.url));
 const [{ placement, paved }, report, original] = await Promise.all([parse(stagePath),
-  evidence('v487-v51-desert-village-native.json'), evidence('v464-generated-sunshale-workday-native.json')]);
+  evidence(mode === '--v52' ? 'v491-v52-desert-village-native.json' : 'v487-v51-desert-village-native.json'),
+  evidence('v464-generated-sunshale-workday-native.json')]);
 const hash = raw => createHash('sha256').update(raw).digest('hex');
 const digest = hash(placement);
 assert.equal(digest, report.materialized.placementSha256);
@@ -31,6 +34,7 @@ assert.equal(plan.sourceVersion, original.sourceVersion);
 assert.equal(plan.turns, original.turns);
 const offset = plan.origin.map((value, axis) => value - original.origin[axis]);
 const sunshale = original.course.map(point => point.map((value, axis) => value + offset[axis]));
+assert.deepEqual(readSunshaleWorkday(receipt)?.course, sunshale);
 const redwash = readRedwashWorkday(receipt, { worldId: 'world:' + scope.seed, profileId: scope.generator });
 assert.ok(redwash);
 

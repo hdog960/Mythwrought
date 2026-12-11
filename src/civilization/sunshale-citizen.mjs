@@ -2,6 +2,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-gr
 import { review as generatedVillage } from '../../assets/civilization/seed27051-desert-village/review.mjs';
 import { review as extendedVillage } from '../../assets/civilization/seed27070-desert-village/review.mjs';
 import { review as sporeWorldVillage } from '../../assets/civilization/seed27193-desert-village/review.mjs';
+import { review as rootMazeWorldVillage } from '../../assets/civilization/seed27193-v52-desert-village/review.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -12,7 +13,7 @@ const placement = Object.freeze({
 });
 const extension = 'desert-town-fourth-service';
 export const sunshaleAttendantReference = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', extension);
-const generatedVillageReferences = new Set([generatedVillage, extendedVillage, sporeWorldVillage].map(review =>
+const generatedVillageReferences = new Set([generatedVillage, extendedVillage, sporeWorldVillage, rootMazeWorldVillage].map(review =>
   villagePlacementReceiptReference(review.scope, review.placementSha256)));
 const temple = Object.freeze({
   canonicalId: 'r2:temple:desert:small:03',
