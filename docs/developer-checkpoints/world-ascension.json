@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b5b1c8d10bf6f1758f5a937521152c90fd3b9aff",
+  "head": "d55121abbcbd3218ae35c1a1ade41f7d655d590b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — stock portable restore and installed WebKit upgrade",
+  "phase": "Web Alpha 1.0 — guard a two-city save with missing terrain provenance",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v444 20261211-authored-import-rc1 verifies a portable v2 file against both exact original authored sites, confirms physical construction supports before claiming an unused seed, then imports terrain and Pack 2 through the native writer. Chromium refused an altered source and a claimed same seed. The stock file chooser opened the complete exact backup with the original four receipts, included terrain and paving edits, and preserved the historical save. Linux WebKit 26.5 upgraded the same installation from the previous production shell, verified 947 public assets, retained 371 prior entries, and reopened the historical edit offline with the current build in Device Check.",
-  "blocker": "Alpha Preview has the software evidence. The existing production Home Screen release still serves the prior app. Physical iPhone qualification is pending.",
-  "remaining": "Continue production readiness, reconcile remaining Unified Alpha systems and approved source admissions, qualify the physical iPhone Home Screen and recorder, and use the established release workflow once accepted.",
-  "next": "Protect selection when a two-city slot has both authentic receipt pairs and loses its single authored terrain reference. Demonstrate refusal without touching physical save bytes, exact recovery after the descriptor is supplied, and compatibility with the older unbound seed -88 path. Then continue the next outstanding stock integration dependency.",
+  "done": "Candidate v445 20261211-authored-save-protection-rc1 recognizes both exact seed -88 city receipt pairs when the saved authored terrain reference is absent. Stock Chromium refused to enter the world, independently matched every physical save byte, and reopened both player edits and all four receipts after the original reference returned. An edited historical seed -88 slot still opened with its exact prior bytes and zero settlement receipts.",
+  "blocker": "The production Home Screen release remains on the previous public app. The physical iPhone test depends on the exact final candidate and target device.",
+  "remaining": "Reduce cold startup cost using exact bounded terrain source data and continue the outstanding Unified Alpha system and release gates. Physical iPhone Home Screen and recording qualification remain required.",
+  "next": "Measure and reduce cold source decoding cost for the authored seed -88 slot. Reuse the existing native terrain-run codec to package the two verified paved stage images as a pinned compact read asset. Require exact parity with all 330,768 original cells and both site receipt pins, and keep original archives available for write, import and verified fallback. Validate exact cold readback.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "18 focused update, cache and portable profile tests",
-    "Browser native exact import and refusal proof",
-    "Chromium 156 stock file chooser and exact reopen",
-    "Linux WebKit 26.5 installed upgrade, full public assets and offline Device Check",
+    "Stock Chromium 156 loss and exact restoration of the authored reference",
+    "Stock Chromium exact compatibility for the edited historical same seed",
+    "16 focused update and offline cache checks",
     "949 source-verified cache entries"
   ],
   "files": [
-    "src/civilization/reviewed-authored-import.mjs",
     "src/main.mjs",
+    "src/civilization/reviewed-authored-source.mjs",
+    "src/civilization/reviewed-authored-startup.mjs",
     "tools/civilization/audit-authored-world-import.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v444-native-authored-import.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v444-stock-authored-import.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v444-installed-webkit.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v445-authored-save-protection.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v445-historical-negative88.json"
   ]
 }
