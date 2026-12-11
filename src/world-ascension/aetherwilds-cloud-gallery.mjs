@@ -62,7 +62,7 @@ export function createAetherwildsCloudGallery(world, trial) {
     }
   }
   for (const [x, y, z] of gate) put(x, y, z, air);
-  return Object.freeze({ changed,
+  return Object.freeze({ changed, center: Object.freeze(center),
     observe({ x, feet, z, onGround }) {
       return onGround && Math.floor(x) === center.x && Math.floor(z) === center.z &&
         Math.abs(feet - center.y - 1) <= .06 ? { x: center.x, y: center.y + 1, z: center.z } : null;

@@ -17,7 +17,7 @@ const { trial, world } = current;
 assert.equal(earlier.trial, null);
 assert.deepEqual(current.arrival, earlier.arrival);
 assert.equal(trial.site, proof.site);
-assert.equal(trial.entryAndGalleryOnly, true);
+assert.equal(trial.optionalBranches, false);
 assert.equal(createAetherwildsArrival(19).trial.site, WIND_RELIQUARY_SITE);
 const previousBase = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR));
 const currentBase = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR));
@@ -62,7 +62,31 @@ const galleryRoute = Array.from({ length: gallery.x - anchor.x + 1 },
   (_, index) => ({ x: anchor.x + index, feet: anchor.feet, z: anchor.z }));
 const room = traverse(galleryRoute);
 assert.equal(current.nearbyLandmark({ x: gallery.x + .5, feet: gallery.y, z: gallery.z + .5, onGround: true }), 'Cloud gallery');
-assert.equal(trial.prepareSanctum(5), false);
+const door = [gallery.x, gallery.y, gallery.z - 12];
+assert.notEqual(world.get(...door), BLOCK.AIR);
+assert.deepEqual(observe(gallery, gallery), { kind: 'gallery', position: gallery });
+assert.equal(trial.prepareSanctum(5), true);
+assert.equal(trial.openSanctum(5).length, 6546);
+assert.equal(world.get(...door), BLOCK.AIR);
+assert.equal(trial.prepareBridge(6), false);
+assert.equal(trial.prepareCistern(bells, 6), false);
+
+const sanctum = { x: gallery.x + 13, feet: gallery.y, z: gallery.z - 34 };
+const poseAt = (x, z) => ({ x, feet: gallery.y, z });
+const sanctumCorners = [poseAt(gallery.x, gallery.z), poseAt(gallery.x + 1, gallery.z),
+  poseAt(gallery.x + 1, gallery.z - 9), poseAt(gallery.x, gallery.z - 9), poseAt(gallery.x, gallery.z - 15),
+  poseAt(sanctum.x, gallery.z - 15), sanctum];
+const sanctumRoute = [sanctumCorners[0]];
+for (const target of sanctumCorners.slice(1)) {
+  const start = sanctumRoute.at(-1), dx = Math.sign(target.x - start.x), dz = Math.sign(target.z - start.z);
+  assert.ok(dx === 0 || dz === 0);
+  const distance = Math.abs(target.x - start.x) + Math.abs(target.z - start.z);
+  for (let step = 1; step <= distance; step++) sanctumRoute.push(poseAt(start.x + dx * step, start.z + dz * step));
+}
+const sanctumWalk = traverse(sanctumRoute);
+assert.equal(current.nearbyLandmark({ x: sanctum.x + .5, feet: sanctum.feet, z: sanctum.z + .5,
+  onGround: true }), 'Gale sanctum');
 assert.equal(earlier.trial, null);
 console.log(JSON.stringify({ seed, site: proof.site, approach, entry, room, gate, bells, gallery,
-  galleryCells: proof.galleryCells, oldProfileUnchanged: true, originalGatewayAndDungeonRetained: true }, null, 2));
+  galleryCells: proof.galleryCells, sanctum, sanctumCorners, sanctumWalk, sanctumCells: 6546,
+  oldProfileUnchanged: true, originalGatewayAndDungeonRetained: true }, null, 2));

@@ -44,7 +44,7 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
       ...(workshop ? ['workshop'] : []), ...(observatory ? ['observatory'] : []), ...(observatoryReturn ? ['observatoryReturn'] : []),
       ...(vault ? ['vault'] : []), ...(retreat ? ['retreat'] : []), ...(retreatReturn ? ['retreatReturn'] : [])]) ||
         record.site !== site || record.gate !== WIND_ENTRY.gate ||
-        trial.entryAndGalleryOnly && (sanctum || cistern) ||
+        trial.optionalBranches === false && (bridge || cistern) ||
         sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true) ||
         bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate) ||
         archive && (!bridge || record.archive !== WIND_ARCHIVE.gate) ||

@@ -1,0 +1,24 @@
+install the candidate cache alongside the historical worlds
+create the verified gateway seed with stock New World while offline
+walk through the native threshold and claim the original relic
+mine all five original recipe cells through stock Mine
+craft, install and pair the original rod, then enter Aetherwilds offline
+walk to the original Wind Reliquary gate and open it offline
+ring the high bell and recover the exact trial during a cold offline reopen
+complete the original melody and walk into Cloud Gallery
+{"phase":"complete the original melody and walk into Cloud Gallery","state":{"notice":"","profile":{"kind":"mythwrought-generation-profile","version":1,"generator":"mythwrought-world-ascension-v50","seed":27193},"status":"Wind-bell trial complete","journal":"Trade at Saffroncup","dungeon":{"id":"fd:v1:27193:0:0","graph":"fd1:f264a80017c0f541","entrance":[507,-158,127],"hub":[537,-158,127],"socket":[496,-158,127],"theme":"drowned-kingdom","architecture":6,"closedGates":16},"mobWriter":"active","discovery":[],"dungeonRevision":0,"pose":{"x":305.59237867833764,"z":-246.5,"feet":-40.99900375,"yaw":1.5707963267948966,"seed":27193,"creative":false,"onGround":true},"loadedChunks":"3","upperGpuBytes":"0","targetBlock":""},"startupTimings":[{"phase":"create the verified gateway seed with stock New World while offline","seed":27193,"elapsedMs":36833}],"errors":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 60000ms exceeded.
+    at walkToDungeonPoint (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:152:16)
+    at async verifyGeneratedWindReliquary (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:1210:3)
+    at async verifyGeneratedGatewayExpedition (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:1042:61)
+    at async verifyGeneratedGateway (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:960:7)
+    at async file:///workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:2010:35 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

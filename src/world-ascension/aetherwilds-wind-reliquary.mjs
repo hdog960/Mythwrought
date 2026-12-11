@@ -97,9 +97,9 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return gallery.changed;
   }
   function prepareSanctum(ownerRevision) {
-    if (generated || !gallery || !dungeonAdvance12(0, { ...WIND_SANCTUM, dimension: DIMENSION, resident: true,
+    if (!gallery || !dungeonAdvance12(0, { ...WIND_SANCTUM, dimension: DIMENSION, resident: true,
       revision: ownerRevision, pending: false, ownerProof: true })) return false;
-    preparedSanctum ??= createAetherwildsGaleSanctum(composed, gallery);
+    preparedSanctum ??= createAetherwildsGaleSanctum(composed, gallery, { north: generated });
     return true;
   }
   function openSanctum(ownerRevision) {
@@ -109,7 +109,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return sanctum.changed;
   }
   function prepareBridge(revision) {
-    if (!sanctum || !optionalTransition13(0, { ...WIND_BRIDGE, dimension: DIMENSION, resident: true,
+    if (generated || !sanctum || !optionalTransition13(0, { ...WIND_BRIDGE, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision })) return false;
     preparedBridge ??= createAetherwildsWhisperBridge(composed, gallery);
     return Boolean(preparedBridge);
@@ -145,7 +145,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return returnPassage.changed;
   }
   function prepareCistern(bells, revision) {
-    if (!view?.open || bells?.complete !== true || !optionalTransition14(0, { ...WIND_CISTERN,
+    if (generated || !view?.open || bells?.complete !== true || !optionalTransition14(0, { ...WIND_CISTERN,
       dimension: DIMENSION, resident: true, pending: false, revision,
       ownerProof: bells.result === 'request-owner-puzzle-verification' })) return false;
     preparedCistern ??= createAetherwildsWindCistern(composed, trialCell, occupied);
@@ -290,7 +290,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
       }
     }
     const portal = archive && !returnPassage ? WIND_RETURN_PORTAL : bridge && !archive ? WIND_ARCHIVE_GATE :
-      sanctum && !bridge ? WHISPER_GATE : null;
+      !generated && sanctum && !bridge ? WHISPER_GATE : null;
     if (portal && player?.onGround && Math.floor(player.x) === portal.x - 1 &&
         Math.floor(player.z) === portal.z && Math.abs(player.feet - anchor.y) <= .06) {
       const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
@@ -299,7 +299,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
           hit.cell[1] >= anchor.y && hit.cell[1] <= anchor.y + 2 && resident(...hit.cell))
         return { kind: archive ? 'return' : bridge ? 'archive' : 'bridge', cell: hit.cell };
     }
-    const galleryPosition = !generated && !sanctum && player && gallery?.observe(player);
+    const galleryPosition = !sanctum && player && gallery?.observe(player);
     if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
       return { kind: 'gallery', position: galleryPosition };
     if (!player?.onGround || player.x < bounds.L || player.x > bounds.R + 1 || player.z < bounds.F ||
@@ -336,7 +336,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
         Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null);
   }
   if (generated) originalView();
-  return Object.freeze({ metadata: composed.metadata, site, entryAndGalleryOnly: generated, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
+  return Object.freeze({ metadata: composed.metadata, site, optionalBranches: !generated, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
     prepareSanctum, openSanctum, prepareBridge, openBridge, prepareArchive, openArchive, prepareReturn, openReturn,
     prepareCistern, openCistern, prepareCouncil, openCouncil, prepareCouncilReturn, openCouncilReturn,
     prepareWorkshop, openWorkshop, prepareObservatory, openObservatory, prepareObservatoryReturn, openObservatoryReturn,

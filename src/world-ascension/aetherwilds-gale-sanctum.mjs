@@ -5,25 +5,27 @@ import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs'
 const room = dungeonRoom12(0, 3);
 const air = 'aw:air';
 const shell = allocation17()[0].ids.at(-1);
-const center = { x: -1727, y: -51, z: -2215 };
-const gate = { x: -1740, z: -2237 };
-const roomBounds = { left: -1736, right: -1718, front: -2231, back: -2199, top: -42 };
 const key = (x, y, z) => [x, y, z].join(',');
 const columnKey = (x, z) => x + ',' + z;
 
-export function createAetherwildsGaleSanctum(world, gallery) {
-  const { left, right, front, back, top } = roomBounds;
+export function createAetherwildsGaleSanctum(world, gallery, { north = false } = {}) {
+  const parent = gallery.center;
+  const center = { x: parent.x + 13, y: parent.y, z: parent.z + 34 };
+  const gate = { x: parent.x, z: parent.z + 12 };
+  const left = center.x - 9, right = center.x + 9, front = center.z - 16, back = center.z + 16, top = center.y + 9;
+  const projectZ = z => north ? 2 * parent.z - z : z;
   const floor = center.y, arrival = world.arrival();
   const authored = new Map(room.cells.map(({ x, y, z, material }) =>
     [key(center.x - x, floor + y, center.z + z), material]));
   const materials = new Map(), changed = [];
   function put(x, y, z, material) {
-    materials.set(key(x, y, z), material);
-    changed.push([x, y, z]);
+    const actualZ = projectZ(z);
+    materials.set(key(x, y, actualZ), material);
+    changed.push([x, y, actualZ]);
   }
   function requireNatural(x, z, ceiling) {
     if (z <= gate.z || protectedAetherwildsRoomColumn(world, arrival,
-      { biome: room.biome, x, z, floor, top: ceiling })) throw Error('Gale Sanctum conflicts with protected terrain');
+      { biome: room.biome, x, z: projectZ(z), floor, top: ceiling })) throw Error('Gale Sanctum conflicts with protected terrain');
   }
   for (let z = front; z <= back; z++) {
     for (let x = left; x <= right; x++) {
@@ -54,18 +56,20 @@ export function createAetherwildsGaleSanctum(world, gallery) {
   }
   for (let z = gate.z - 1; z <= gate.z; z++) {
     for (let y = floor + 1; y <= floor + 3; y++) {
-      const old = gallery.cell(gate.x, y, z);
+      const old = gallery.cell(gate.x, y, projectZ(z));
       if (!old || old === air) throw Error('Gale Sanctum requires the exact authored gallery wall');
       put(gate.x, y, z, air);
     }
   }
   return Object.freeze({ changed,
     cell(x, y, z) {
-      if (x < gate.x - 1 || x > right || y < floor || y > top || z < gate.z - 1 || z > back) return undefined;
+      const sourceZ = projectZ(z);
+      if (x < gate.x - 1 || x > right || y < floor || y > top || sourceZ < gate.z - 1 || sourceZ > back) return undefined;
       return materials.get(key(x, y, z));
     },
     nameAt({ x, feet, z, onGround }) {
-      return onGround && x > left && x < right && z >= front && z <= back &&
+      const sourceZ = north ? projectZ(z) + 1 : z;
+      return onGround && x > left && x < right && sourceZ >= front && sourceZ <= back &&
         Math.abs(feet - floor - 1) <= .1 ? room.name : null;
     },
   });

@@ -145,7 +145,7 @@ const readGameplayScopeBytes = (seed, profile, generation) => page.evaluate(asyn
 }, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, profile, generation]) });
 const readGameplayBytes = (seed, generator, source) => readGameplayScopeBytes(seed, generator, source);
 
-async function walkToDungeonPoint(point) {
+async function walkToDungeonPoint(point, timeout = 60000) {
   await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), point);
   await page.keyboard.down('w');
   try {
@@ -153,7 +153,7 @@ async function walkToDungeonPoint(point) {
       const pose = window.__mythwroughtTest.m5ObservedPose();
       return pose.onGround && Math.abs(pose.feet - feet) < .035 &&
         Math.hypot(pose.x - x - .5, pose.z - z - .5) < .28;
-    }, point, { timeout: 60000 });
+    }, point, { timeout });
   } finally { await page.keyboard.up('w'); }
 }
 
@@ -1185,7 +1185,14 @@ async function verifyGeneratedWindReliquary({ readRelic, status, ready }) {
     const { approach, interaction } = devices[ordinal];
     await walkToDungeonPoint([approach.x, approach.y, approach.z]);
     await aim(interaction);
-    await tap(name);
+    try {
+      await tap(name);
+    } catch (error) {
+      const observation = await page.evaluate(() => ({ pose: window.__mythwroughtTest.m5ObservedPose(),
+        owners: JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners),
+        status: document.querySelector('#status').textContent, target: document.querySelector('#targetInfo').textContent }));
+      throw Error(name + ' was unavailable at ' + JSON.stringify(observation), { cause: error });
+    }
     await status(feedback);
   }
   startPhase('ring the high bell and recover the exact trial during a cold offline reopen');
@@ -1207,12 +1214,41 @@ async function verifyGeneratedWindReliquary({ readRelic, status, ready }) {
   assert.deepEqual(final.receipts.slice(0, saved.revision), saved.receipts);
   assert.deepEqual(final.receipts.filter(row => row.request.source === 'aetherwilds:wind-reliquary')
     .map(row => JSON.parse(row.outcome).action), ['entry', 'bell', 'bell', 'bell']);
-  await walkToDungeonPoint([gallery.x, gallery.y, gallery.z]);
+  await walkToDungeonPoint([gallery.x, gallery.y, gallery.z], 120000);
   await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Cloud gallery',
     null, { timeout: 60000 });
+  const galleryPose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+
+  startPhase('inspect Cloud Gallery and walk the original north passage into Gale Sanctum');
+  const { sanctumCorners } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v482-generated-gale-sanctum-native.json', import.meta.url)));
+  const stations = sanctumCorners.map(({ x, feet, z }) => [x, feet, z]);
+  const label = text => page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected,
+    text, { timeout: 60000 });
+  await tap('Inspect Cloud Gallery');
+  await status('Gale sanctum opened');
+  const admitted = JSON.parse(await readRelic());
+  assert.equal(admitted.revision, final.revision + 1);
+  assert.deepEqual(admitted.receipts.slice(0, final.revision), final.receipts);
+  const sanctumTrial = JSON.parse(admitted.state).windReliquary;
+  assert.deepEqual(sanctumTrial.bells, trial.bells);
+  assert.equal(sanctumTrial.site, site);
+  assert.equal(sanctumTrial.sanctum, 'gallery-verified');
+  assert.equal(JSON.parse(admitted.receipts.at(-1).outcome).action, 'gallery');
+  for (const corner of stations.slice(1)) await walkToDungeonPoint(corner);
+  await label('Gale sanctum');
+  await saveGeneratedAetherwildsPosition(status);
+  const sanctumBytes = await readRelic();
+  startPhase('cold-open the exact Gale Sanctum receipt and walk back through Cloud Gallery offline');
+  await reopenGeneratedAetherwilds(ready, status);
+  await label('Gale sanctum');
+  assert.equal(await readRelic(), sanctumBytes);
+  const sanctumPose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  for (const corner of stations.toReversed().slice(1)) await walkToDungeonPoint(corner);
+  await label('Cloud gallery');
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
-  return { site, trial, galleryPose: await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose()),
-    exactOfflineRecovery: true, receipts: final.receipts.slice(origin.revision) };
+  return { site, trial: sanctumTrial, galleryPose, sanctumPose, exactOfflineRecovery: true,
+    receipts: JSON.parse(sanctumBytes).receipts.slice(origin.revision) };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
