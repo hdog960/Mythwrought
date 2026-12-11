@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { openReviewedAuthoredTerrain } from '../../src/civilization/reviewed-authored-terrain.mjs';
+import { prepareReviewedAuthoredConstruction } from '../../src/civilization/reviewed-authored-construction.mjs';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BIOME_PROFILE_SUFFIX, bindNewAuthoredTerrainSlot } from '../../src/manual-biomes/profile-storage.mjs';
@@ -71,8 +73,8 @@ const combined = { schema: 1, seed: scope.seed, edits: native.flatMap(image => i
 assert.throws(() => restoreFourRegionWorld(combined, profile), /Invalid saved four-region world/);
 assert.throws(() => new FourRegionWorld(88, fourRegionProfile(88, generator), { authoredTerrain }),
   /Authored terrain does not match the world profile/);
-let slot;
-if (process.argv.includes('--slot')) {
+let slot, construction;
+if (process.argv.includes('--slot') || process.argv.includes('--construction')) {
   const entries = new Map(), rawSave = worldSlotKey(scope.seed), foreign = 'Original ordinary save';
   let torn = false;
   const raw = {
@@ -109,6 +111,23 @@ if (process.argv.includes('--slot')) {
   for (const point of samples) assert.ok(game.set(...point, BLOCK.AIR));
   const pack2Cells = stages.flatMap(stage => JSON.parse(stage.staged.pack2[0]).cells);
   for (const cell of pack2Cells) assert.ok(game.placePack2(...cell), 'An exact Pack 2 cell was refused');
+  const verifyConstruction = process.argv.includes('--construction');
+  let physical;
+  if (verifyConstruction) {
+    physical = await prepareReviewedAuthoredConstruction(authoredTerrain, sources);
+    assert.ok(physical, 'The exact original construction could not be composed');
+    assert.equal(await prepareReviewedAuthoredConstruction(authoredTerrain, [
+      sources[0], { ...sources[1], record: sources[1].record + ' ' },
+    ]), null, 'An altered physical archive was accepted');
+    assert.deepEqual(physical.world.save().edits, []);
+    assert.deepEqual(physical.world.pack2Snapshot(), game.pack2Snapshot());
+    assert.equal(physical.manual14.entries.length, 1214);
+    assert.equal(physical.pack5.entries.length, 97);
+    const layers = mountSettlementConstruction(game, storage);
+    assert.equal(layers.manual14.placeMany(physical.manual14.entries).ok, true);
+    layers.pack5.layer.restore(physical.pack5);
+    layers.pack5.save();
+  }
   assert.equal(saveM2World(storage, game, { select: false }).ok, true);
   const preserved = snapshot();
   const portable = exportM2World(game);
@@ -152,7 +171,17 @@ if (process.argv.includes('--slot')) {
   assert.equal(recovered.world.get(...samples[0]), BLOCK.WOOD);
   assert.equal(recovered.world.get(...samples[1]), BLOCK.AIR);
   assert.equal(saveM2World(storage, recovered.world, { select: false }).ok, true);
-  assert.equal(openM2World(storage, choice, { authoredTerrain }).source, 'primary');
+  const final = openM2World(storage, choice, { authoredTerrain });
+  assert.equal(final.source, 'primary');
+  if (verifyConstruction) {
+    const layers = mountSettlementConstruction(final.world, storage);
+    assert.equal(layers.pack5.load.source, 'journal');
+    assert.deepEqual(layers.manual14.snapshot(), physical.manual14);
+    assert.deepEqual(layers.pack5.snapshot(), physical.pack5);
+    assert.deepEqual(final.world.pack2Snapshot(), physical.world.pack2Snapshot());
+    construction = { originalManual14Cells: physical.manual14.entries.length, originalPack5Instances: physical.pack5.entries.length,
+      exactPhysicalArchiveChecked: true, changedArchiveRefused: true, originalSidecarOwnersColdReopened: true };
+  }
   assert.equal(raw.getItem(rawSave), foreign);
 
   const old = storageForVillageImage(scope.seed, stages[0].staged);
@@ -173,4 +202,5 @@ console.log(JSON.stringify({
   historicalProfilePreserved: true, existingRawLimitPreserved: true, nativePlayerOverridesReopened: 2,
   changedPinRefused: true, foreignWorldRefused: true, overlappingSuccessorRefused: true, productionMounted: false,
   ...(slot ? { slot } : {}),
+  ...(construction ? { construction } : {}),
 }, null, 2));
