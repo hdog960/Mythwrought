@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9d9af7e42c0c475d27e11f497ecef0a3857fb169",
+  "head": "c20336153a208a4ba5e0f50edcb44b41c8c6bebb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original opt-in camera motion verified on native installed rendering",
+  "phase": "Verified fixed Photo release and creator-directed Personal Codex handoff",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v435 mounts the exact retained guarded camera. Real installed Chromium drove the touch pad and proved exact default and reduced-motion identity, bounded opt-in pitch, identical authoritative aim cells, fixed field of view, and exact offline world bytes. Installed Chromium retained v434 after a missing camera source and verified all 931 complete assets. The #565 recorder remains byte-identical.",
-  "blocker": "Physical iPhone hardware is unavailable in this Linux workspace. The original 43-building combination exceeds the existing lower terrain restore cap.",
-  "remaining": "Continue original fixed Photo mode and remaining Alpha acceptance. Preserve the physical iPhone recorder, creator playtest and release approval gates.",
-  "next": "Mount the exact retained fixed Photo authority after the successful native draw, validate a real PNG and download, reciprocal REC exclusion and interruption, then qualify installed rollback.",
+  "done": "v436 mounts the original fixed-field Photo mode. Actual installed Chromium encoded and downloaded an exact nonblank PNG, released replaced URLs, recovered from real context loss and resumed video-only REC. Same-install rollback and retry preserved the exact historical offline world and verified 937 public assets. All 162 focused tests passed. The original #565 recorder module remains byte-identical.",
+  "blocker": "Physical iPhone hardware is unavailable in this Linux workspace. The original 43-building combination contains 330768 distinct lower edits and exceeds the existing 300000 restore cap.",
+  "remaining": "Personal Codex owns the remainder of the consolidated Alpha roadmap after claiming. Remaining gates include retained twilight integration and wider Alpha acceptance, the final physical iPhone recorder and native share checks, creator playtest and production approval.",
+  "next": "Claim the new Personal writer release at the exact remote HEAD. Recover the original twilight and stellar appearance module and its existing tests from UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Qualify the existing sky pass while preserving terrain lighting, lunar fallback and old saves. Follow the Unified Alpha acceptance and begin physical iPhone Recorder qualification at 30 seconds before considering shorter tiers.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
     "node scripts/ci/build-stage-cache-manifest.mjs --check",
-    "node --test tests/polish/camera/effects.test.mjs tests/polish/camera-composition.test.mjs tests/polish/particle-{observations,pool,renderer}.test.mjs tests/polish/view-canopy.test.mjs tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs tests/*camera*.test.mjs",
-    "Serve the exact checkout over loopback HTTP and run node tests/polish/camera-browser.mjs with optional MYTHWROUGHT_CAMERA_URL.",
-    "Installed v434 to v435 withheld camera source and complete retry."
+    "node --test tests/polish/*.test.mjs tests/polish/{camera,photo,sound}/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs tests/*camera*.test.mjs",
+    "Serve the exact checkout over loopback HTTP and run node tests/polish/photo-browser.mjs with optional MYTHWROUGHT_PHOTO_URL.",
+    "Verified real installed v435 rollback and v436 retry; eight retained twilight native tests passed in a separate exact source checkout."
   ],
   "files": [
     "src/main.mjs",
-    "src/polish/camera/effects.mjs",
-    "src/polish/camera/view-guard.mjs",
-    "tests/polish/camera-browser.mjs",
-    "nonblock-stage-assets.json"
+    "src/polish/photo/live.mjs",
+    "tests/polish/photo-browser.mjs",
+    "styles.css",
+    "nonblock-stage-assets.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/CROSS_CODEX_CONTINUITY.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v436-original-fixed-photo.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v435-original-guarded-camera.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v434-original-grounded-footsteps.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v428-complete-root-regression.json",
+    "docs/civilization/UNIFIED_ALPHA_ROADMAP.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ]
 }
