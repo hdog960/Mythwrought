@@ -46,6 +46,8 @@ The stock reviewed-region browser passed and v463 packages the exact site throug
 
 Candidate v467 introduces v48 only for fresh random worlds after the five reviewed seeds. Its focused native test is `node --test --test-name-pattern='extended dungeon admission' tests/manual-biomes/profile-world.test.mjs`. The v468 stock run with `--alpha-extended-creation` verified normal New World and cold offline recovery for seed 27070 and all five older save witnesses. Run `--alpha-generated-dungeon-expedition` separately for the original complete six-hatch route and controlled defeat recovery on v47. Use a single Chromium replay at a time on the software-renderer host. [Generated-site qualification](../civilization/CONTINUATION.md#extended-native-underworld-and-dungeon-admission-for-fresh-random-worlds) · [v468 stock result](evidence/2026-12-11/v468-stock-extended-world.json)
 
+The v468 expedition verified all seven floors, the six original key-and-hatch receipt pairs, the controlled native Shattered Oracle defeat, the exact cold terminal state and the unlocked original reward site. Continue the stock combat and original Artifice item-award path separately. [v468 expedition](evidence/2026-12-11/v468-generated-dungeon-expedition.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

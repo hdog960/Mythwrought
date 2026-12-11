@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
@@ -9,11 +9,13 @@ import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs
 const [profile, ...extra] = process.argv.slice(2);
 const connectedGalleries = profile === '--connected-galleries';
 const generatedDungeon = profile === '--generated-dungeon';
-assert.ok(!extra.length && (profile === undefined || connectedGalleries || generatedDungeon),
-  'Use --connected-galleries for the signed v45 cohort or --generated-dungeon for the verified v47 seed.');
-const generator = generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
+const extendedDungeon = profile === '--extended-dungeon';
+assert.ok(!extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon),
+  'Use --connected-galleries for v45, --generated-dungeon for v47 or --extended-dungeon for v48.');
+const generator = extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
+  generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
-const seeds = generatedDungeon ? [27051] :
+const seeds = extendedDungeon ? [27070] : generatedDungeon ? [27051] :
   [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
 const biomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
 const kinds = ['village', 'town', 'city'];
