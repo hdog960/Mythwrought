@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8da0983a07a35cffbbfed89995b103f8c6779e80",
+  "head": "f0eb8cd62b467feafee5db12fce9703c9f8981a6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — stock breeding ownership",
+  "phase": "Web Alpha 1.0 — repeatable verification and exact Pages release check",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v451 20261211-owned-livestock-rc1 applies the Survival and two-owned-adult requirements through the Alpha Preview Breed Nearby Pair control. The real native interaction refused a wild pair, a single owner and Creative, then produced one offspring in Survival and kept both parent cooldowns across a cold roster reopen. Verified 951 manifest assets and all 29 focused tests.",
-  "blocker": "Physical iPhone and recorder acceptance await the exact qualified candidate. Latest public Home Screen build is still the previous release.",
-  "remaining": "Complete original Adventure care and inventory contracts, other unresolved Alpha scope, and actual iPhone PWA qualification. The v450 full root regression is running in its frozen checkout.",
-  "next": "Collect the frozen v450 full root results and restore the three pinned Veilreach comparison prerequisites for the existing release workflow. Resolve actual regressions without repeating the whole run. Continue remaining Alpha development after that.",
+  "done": "The two existing GitHub workflows now prepare all three authenticated Veilreach reference commits and sequence original Pack 2 and Creative flight together before the rest of the root tests. The existing Pages workflow checks the generated cache manifest before upload and compares six public launch/cache files to the candidate bytes afterward. The local HTTP proof accepted the v451 source and refused v450.",
+  "blocker": "Physical iPhone and recorder acceptance are pending. Production serves the previous build. The Pages workflow was not dispatched.",
+  "remaining": "Collect the frozen v450 root and pinned renderer test results, close any actual regressions, and continue integrated creature persistence and the remaining original Alpha requirements.",
+  "next": "Collect the exact v450 root regression, then make the normal Alpha Breed action report success only after the existing creature save verifies the offspring and cooldown. Preserve the prior roster when the primary write is interrupted.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "29 native creature, app update and atomic cache tests",
-    "Exact generated manifest check, 951 verified source assets",
-    "git diff --check"
+    "Seven existing CI scope checks passed",
+    "Bash syntax, clean diff and v451 manifest exactness",
+    "Workflow verification accepted six exact HTTP files and refused the previous release"
   ],
   "files": [
-    "src/main.mjs",
-    "src/mobs/live-game.mjs",
-    "tests/live-five-system-mobs.test.mjs"
+    ".github/workflows/ci.yml",
+    ".github/workflows/pages.yml",
+    "scripts/ci/run-root-regression.sh"
   ],
   "recovery": [
     "docs/civilization/CONTINUATION.md",
