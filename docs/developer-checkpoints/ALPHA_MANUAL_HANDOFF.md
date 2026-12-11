@@ -102,6 +102,8 @@ Installed v480 restored the depleted Willow and exact renewal time offline, then
 
 For v482, run `node dev-recovery/probe-generated-aetherwilds-reliquary.mjs` to verify the full native cave approach, the original gate and melody, the northern Gale Sanctum route from Cloud Gallery and preserved v49 geometry. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-reliquary` for the installed stock actions and cold recovery. The v481 replay qualified all three stock bell actions and is recorded through its 60-second software-rendered walking timeout near the Gallery. [Native Wind Reliquary](evidence/2026-12-11/v481-generated-wind-reliquary-native.json) · [Exact scoped route and devices](evidence/2026-12-11/v481-generated-wind-reliquary-route.json) · [Native Gale Sanctum](evidence/2026-12-11/v482-generated-gale-sanctum-native.json) · [v481 browser trace](evidence/2026-12-11/v481-stock-wind-reliquary-timeout.log)
 
+Installed v482 passed the original stock gate, all three bells and Gale Sanctum at revision 22. The exact position save cold reopened offline at revision 23, and the player walked back into Cloud Gallery. All five historical slots and the five original gateway edits remained exact. [Installed Gale Sanctum receipts](evidence/2026-12-11/v482-stock-generated-gale-sanctum.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
