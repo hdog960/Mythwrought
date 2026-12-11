@@ -2,6 +2,16 @@
 
 The canonical development branch is `dev/business/mythwrought-alpha-civilization-20261203` in `hdog960/Mythwrought`. Start from the latest GitHub checkpoint and its `next` field. The checkpoint records which outcomes are verified, what is still pending, and how to reproduce the next step. [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564) · [Latest checkpoint](world-ascension.json) · [Writer record](active-development.json)
 
+## Personal Codex after the Business session ends
+
+The December 11 creator instruction assigns the rest of Alpha development to Personal Codex after the Business session exhausts its usage. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
+
+- If the owner record names Personal as the recipient of a release, claim that exact release HEAD with a fresh Personal session ID.
+- If a hard cutoff leaves Business recorded as active, verify that the Business session has stopped and use the documented recovery procedure with the creator's handoff authorization and the exact remote HEAD.
+- Follow the current checkpoint's `next` field. The GitHub branch contains the tested implementation, evidence and source pins. The local ZIP is an optional copy of the published checkpoint. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Development and evidence index](../civilization/CONTINUATION.md)
+
+> Continue Mythwrought Alpha 1.0 as Personal Codex on `hdog960/Mythwrought`, branch `dev/business/mythwrought-alpha-civilization-20261203`, after the Business session has stopped. Read the current writer record and checkpoint, reconcile ownership at the exact remote HEAD, and continue the recorded next work. Keep the original runtime and physical acceptance criteria, the approved Builder sources and the creator's production approval.
+
 ## Copy into a new chat
 
 > Develop Mythwrought Alpha 1.0 from `hdog960/Mythwrought`, branch `dev/business/mythwrought-alpha-civilization-20261203`. Read `docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md`, `docs/developer-checkpoints/world-ascension.json` and the affected section of `docs/civilization/CONTINUATION.md` at the current GitHub head. Continue one concrete task from the checkpoint's `next` field. Use the existing game owners, pinned Builder sources, and narrow verification. If you cannot write the repository, deliver an applicable unified diff against the exact base SHA, a focused test command, and a short result or reproduction note for the human or Codex to pick up. Report which checks actually ran. Follow the repository's continuity procedure for canonical writes and keep production release approval in place.

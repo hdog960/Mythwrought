@@ -4,6 +4,8 @@ The authoritative development branch is `dev/business/mythwrought-alpha-civiliza
 
 The December 10, 2026 creator directive assigns active Alpha 1.0 development exclusively to Business Codex. The Personal transfer instructions apply when the creator explicitly reassigns development. Claude's release ended its development authority. Only the creator may reinstate it. [Ownership and quality audit](developer-checkpoints/2026-12-10-claude-quality-audit.md)
 
+On December 11, the creator designated Personal Codex to finish Alpha 1.0 after this Business Codex session exhausts its usage. The recorded Business session holds the writer role until it stops. The Personal session starts from the latest published checkpoint and uses the transfer or interrupted-session recovery procedure below according to the live owner record. [Personal Codex handoff](developer-checkpoints/ALPHA_MANUAL_HANDOFF.md#personal-codex-after-the-business-session-ends)
+
 ## Start a fresh workspace
 
 ```sh
