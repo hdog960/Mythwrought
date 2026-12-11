@@ -619,11 +619,19 @@ export function createLiveMobSession({
       m.species.breeding.eligible&&!m.juvenile&&
       (!requireOwnership||animals.isTamed(m.id,player))&&
       Math.hypot(...m.position.map((v,i)=>v-player.position[i]))<=3);
+    let saveFailed=false;
+    const birthOptions=requireOwnership?{owner:player,saveBirth:()=>{
+      saveFailed=true;
+      if(!save())return false;
+      saveFailed=false;
+      return true;
+    }}:undefined;
     for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){
       const first=eligible[i],second=eligible[j];
       if(first.species.id!==second.species.id||
         Math.hypot(...first.position.map((v,k)=>v-second.position[k]))>2.4)continue;
-      const child=animals.breed(first.id,second.id);
+      const child=animals.breed(first.id,second.id,birthOptions);
+      if(saveFailed)return 'Offspring could not be saved';
       if(child)return 'New '+first.species.displayName+' offspring born';
     }
     return requireOwnership?'Breeding needs two nearby healthy matching adults you own and a clear habitat':

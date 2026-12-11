@@ -31,7 +31,7 @@ function setup(seed=179,storage=memoryStorage()){
   return {world,initial,storage,build};
 }
 
-test('live breeding saves the parent cooldown with the original creature roster',()=>{
+test('live breeding authorizes both parents and verifies the offspring and cooldown together',()=>{
   const seed=381,world=arena({seed,floor:-3}),storage=memoryStorage();
   let player=[.5,-2,1.5];
   const build=()=>createLiveMobSession({world,seed,storage,resident:()=>true,
@@ -47,19 +47,39 @@ test('live breeding saves the parent cooldown with the original creature roster'
   assert.match(first.interact(),/Cow tamed/);
   assert.match(first.breedNearby({requireOwnership:true,survival:false}),/unavailable/);
   assert.equal(first.engine.counts().total,2);
-  assert.match(first.breedNearby({requireOwnership:true}),/offspring born/);
-  const offspring=first.engine.all().find(mob=>mob.juvenile);
-  assert.ok(offspring);
-  assert.equal(first.engine.transition(offspring.id,'removed'),true);
+  player=[1.32,-2,2.12];
+  assert.equal(world.set(0,-2,1,BLOCK.STONE),true);
+  assert.match(first.breedNearby({requireOwnership:true}),/clear habitat/);
+  assert.equal(world.set(0,-2,1,BLOCK.AIR),true);
   assert.equal(first.save(),true);
-  const key=mobSaveKey(seed),saved=storage.getItem(key);
-  assert.equal(JSON.parse(JSON.parse(saved).payload).breedingCooldowns.length,2);
+  const key=mobSaveKey(seed),before=storage.getItem(key),write=storage.setItem;
+  storage.setItem=(name,bytes)=>{
+    if(name===key)throw Error('Interrupted primary roster write');
+    write(name,bytes);
+  };
+  assert.equal(first.breedNearby({requireOwnership:true}),'Offspring could not be saved');
+  assert.equal(first.engine.counts().total,2);
+  assert.equal(storage.getItem(key),before);
+  assert.equal(storage.getItem(key+'.backup'),before);
   first.dispose({save:false});
+  storage.setItem=write;
+
+  const retry=build();
+  assert.equal(retry.status().readonly,false);
+  assert.match(retry.breedNearby({requireOwnership:true}),/offspring born/);
+  const offspring=retry.engine.all().find(mob=>mob.juvenile);
+  assert.ok(offspring);
+  const saved=storage.getItem(key),savedRoster=JSON.parse(JSON.parse(saved).payload);
+  assert.equal(savedRoster.breedingCooldowns.length,2);
+  assert.ok(savedRoster.engine.entities.some(({id,juvenile})=>id===offspring.id&&juvenile));
+  retry.dispose({save:false});
   const resumed=build();
   assert.equal(resumed.status().readonly,false);
+  assert.deepEqual(resumed.engine.get(offspring.id)?.position,offspring.position);
+  // Leave room for another calf so the next refusal must be the saved cooldown.
+  assert.equal(resumed.engine.transition(offspring.id,'removed'),true);
   assert.match(resumed.breedNearby({requireOwnership:true}),/two nearby healthy matching adults/);
   assert.equal(resumed.engine.counts().total,2);
-  assert.equal(resumed.save(),true);
   assert.equal(storage.getItem(key),saved);
   resumed.dispose({save:false});
 });

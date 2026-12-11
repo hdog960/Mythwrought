@@ -178,13 +178,16 @@ export class AnimalInteractions {
     return null;
   }
 
-  breed(firstId, secondId) {
+  breed(firstId, secondId, { owner = null, saveBirth = null } = {}) {
     const first = this.#engine.get(firstId);
     const second = this.#engine.get(secondId);
     if (firstId === secondId || !isAwake(first) || !isAwake(second) || first.species !== second.species ||
         first.juvenile || second.juvenile || !first.species.breeding.eligible ||
         this.#recentParents.has(firstId) || this.#recentParents.has(secondId) ||
         distanceTo(first.position, second.position) > 2.4) return null;
+    if (owner && [first, second].some(parent =>
+      !this.isTamed(parent.id, owner) || !this.#near(parent, owner) ||
+      !this.#world.residentAt(parent.position) || this.#world.environment(parent.position).hazard)) return null;
     const { species } = first;
     const nearby = this.#engine.all().filter(mob =>
       mob.species === species && distanceTo(first.position, mob.position) <= 12);
@@ -203,6 +206,14 @@ export class AnimalInteractions {
       const child = this.#engine.spawn(species.id, point, { juvenile: true });
       if (!child) return null;
       for (const id of [firstId, secondId]) this.#recentParents.set(id, this.#timeMs + BREEDING_COOLDOWN_MS);
+      if (saveBirth) {
+        try { if (saveBirth() === true) return child; }
+        catch { /* Restore the live animals if the roster write fails. */ }
+        this.#recentParents.delete(firstId);
+        this.#recentParents.delete(secondId);
+        this.#engine.transition(child, 'removed');
+        return null;
+      }
       return child;
     }
     return null;

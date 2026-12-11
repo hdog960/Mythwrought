@@ -996,10 +996,6 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   for(const [id,action] of [
     ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
-    ['mobBreed',session=>{
-      const alpha=world.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
-      return session.breedNearby({requireOwnership:alpha,survival:!alpha||!g2CreativeEnabled});
-    }],
     ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled})],
     ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled})]
   ]){
@@ -1011,6 +1007,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message(result);
     };
   }
+  mobActions.querySelector('#mobBreed').onclick=()=>{
+    const alpha=world.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+    const result=mobSession&&!mobRuntimeError&&mobRenderer?
+      mobSession.breedNearby({requireOwnership:alpha,survival:!alpha||!g2CreativeEnabled}):'Creature interaction is unavailable';
+    if(!alpha&&mobSession&&!mobSession.status().readonly)mobSession.save();
+    mobInfo.textContent=result;message(result);
+  };
   mobActions.querySelector('#mobRelease').onclick=()=>{
     const session=mobSession;
     const target=!g2CreativeEnabled&&!mobRuntimeError&&mobRenderer?session?.releaseCandidate():null;
