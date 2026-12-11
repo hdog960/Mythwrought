@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1084b177e42cac88008c42e027fee762c2be3397",
+  "head": "36b845a58ea92cffa0ce6fe2a43867185d0fe471",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — reliable selection of the approved generated world",
+  "phase": "Web Alpha 1.0 — admit more fresh random Underworld and dungeon worlds",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v466 20261211-v47-reviewed-world-selection-rc1 gives the approved v47 village and dungeon a normal New World entry after the four signed worlds are occupied. The native ownership checks and fixed terrain rules still run. Reusing the same immutable successful entrance survey within one app session preserves exact native saves and removes repeated reservation scans. The v464 stock replay reached both grounded staff, the original court map entry, the original counter and Save, and is now recovering the workdays offline.",
+  "done": "Candidate v467 20261211-v48-extended-dungeon-admission-rc1 introduces v48 for fresh random worlds once the five reviewed seeds are occupied. The wider native planning finds two previously refused original dungeons on seeds 27070 and 27193, using verified 124-block connectors. The original Iron Colossus and Drowned Monarch are admitted through the preserved native actor owner. The exact v47 source, portal and save stay intact. Captured v464 partial browser evidence including exact offline Redwash and the Sunshale restore timeout.",
   "blocker": "The current public Home Screen still serves prior production. Actual target iPhone and REC qualification remain open.",
-  "remaining": "Qualify v466 stock selection without forcing randomness and finish the cold staff workday evidence. Improve the ordinary random path after the reviewed world is occupied. Continue the complete stock floor and boss receipt path and remaining Alpha gates.",
-  "next": "Collect the v464 offline workday replay. Then run the serial v466 --alpha-generated-village-services probe with normal reviewed seed selection and exact paired workday saves. Use the native admission sample to target the deeper random terrain acceptance bottleneck.",
+  "remaining": "Complete the serial installed v466 reviewed selection and paired staff save checks. Run v467 normal New World and installed offline with the alternate profile, then qualify the full original v47 expedition and controlled defeat through the canonical owner. Original Oracle reward table, general random admission and the remaining Alpha release gates stay open.",
+  "next": "Collect the v466 --alpha-generated-village-services result, then run --alpha-extended-creation on v467 and --alpha-generated-dungeon-expedition separately. Diagnose any concrete failure and record the exact source and receipt evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused v47 native mount/reopen preserved exact graph, terrain save and prior generator",
-    "The selected eleven-seed native survey admitted the reviewed seed, rejected nine at Underworld and one at the dungeon entrance",
-    "962 source-verified cache assets and 16 focused update and offline-cache tests passed",
-    "Browser harness and runtime syntax plus Git whitespace checks passed"
+    "Three focused native cases passed, covering preserved v47, six original boss profiles, and two new v48 mounts with exact protected terrain and zero storage mutation",
+    "962 verified source assets and all 16 focused update and cache checks passed",
+    "Browser harness syntax and Git whitespace checks passed"
   ],
   "files": [
+    "src/world-ascension/underworld-entrance.mjs",
+    "src/forgotten-depths/generated-site-admission.mjs",
+    "src/forgotten-depths/closed-v41-entrance.mjs",
     "src/main.mjs",
-    "src/manual-biomes/profile-world.mjs",
     "tests/manual-biomes/profile-world.test.mjs",
     "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v465-generated-world-admission-sample.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v464-stock-village-services-partial.json"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
