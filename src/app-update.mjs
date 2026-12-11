@@ -1,6 +1,6 @@
 // Same-install PWA refresh support. No world storage, cache deletion, or worker replacement.
 // Existing M5 registrations are checked across all world profiles; registration remains opt-in.
-export const GAME_RELEASE='20261211-saffroncup-workday-supply-rc1';
+export const GAME_RELEASE='20261211-veilreach-nearby-rec20-rc2';
 export const GAME_REFRESH_PARAM='mw-refresh';
 export const ASSET_RELEASE_PARAM='mw-release';
 
@@ -74,8 +74,9 @@ export function installGameUpdater({
       const response=await fetchLatest(probe.href,{cache:'no-store'});
       if(!response?.ok)throw Error('Current online game could not be reached');
       const html=await response.text();
-      if(!expectedGameShell(html))
-        throw Error('Live release did not match the expected game version');
+      const release=html.match(/data-mw-release="([a-z0-9][a-z0-9-]*)"/)?.[1];
+      if(!release||!expectedGameShell(html,release))
+        throw Error('Live release could not be verified');
       // Existing registration only. Never register a worker for legacy worlds.
       try{
         await checkExistingRegistration({
@@ -84,6 +85,8 @@ export function installGameUpdater({
       }catch(_){/* URL-bypassed navigation still permits an online recovery. */}
       if(hasUnsavedChanges())throw Error('Unsaved game edits; SAVE and try again');
       setStatus('Game verified. Reloading this same app with the fresh release…');
+      // The worker currently controlling this page recognizes this build's
+      // refresh token. A newly activated worker already has the new shell.
       locationObject.assign(versionedGameUrl(locationObject.href));
     }catch(error){
       setStatus('Update not applied: '+String(error?.message||error)+

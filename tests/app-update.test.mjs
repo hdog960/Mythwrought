@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {
   GAME_RELEASE,versionedGameUrl,expectedGameShell,checkExistingRegistration,
   installGameUpdater
 } from '../src/app-update.mjs';
 
-const shell=()=>'<meta data-mw-release="'+GAME_RELEASE+'">'+
+const shell=(release=GAME_RELEASE)=>'<meta data-mw-release="'+release+'">'+
   '<button id="captureToggle">REC</button>'+
-  '<script src="./src/main.mjs?mw-release='+GAME_RELEASE+'"></script>';
+  '<script src="./src/main.mjs?mw-release='+release+'"></script>';
 
 test('current release is explicit and update navigation stays on same app URL',()=>{
-  assert.equal(GAME_RELEASE,'20261211-saffroncup-workday-supply-rc1');
+  assert.ok(expectedGameShell(readFileSync(new URL('../index.html',import.meta.url),'utf8')));
   const old='https://example.test/Mythwrought/?world=179#game';
   const next=new URL(versionedGameUrl(old));
   assert.equal(next.origin,'https://example.test');
@@ -58,7 +59,7 @@ test('same-app update verifies live shell before navigating and leaves saves unm
     navigatorObject,
     fetchLatest:async(url,options)=>{
       fetchOptions={url,options};
-      return {ok:true,text:async()=>shell()};
+      return {ok:true,text:async()=>shell('future-release-rc1')};
     },
     locationObject:{href:'https://example.test/Mythwrought/',assign:v=>{assigned=v;}},
     hasUnsavedChanges:()=>false
@@ -99,7 +100,7 @@ test('invalid online response fails closed, no forced navigation',async()=>{
   const button=fakeButton(),status={textContent:''};let navigations=0;
   installGameUpdater({button,status,baseUrl:'https://x/app/',
     navigatorObject:{onLine:true},serviceWorker:undefined,
-    fetchLatest:async()=>({ok:true,text:async()=>'<html>old site</html>'}),
+    fetchLatest:async()=>({ok:true,text:async()=>shell().replace('data-mw-release="'+GAME_RELEASE,'data-mw-release="mismatched')}),
     locationObject:{href:'https://x/app/',assign:()=>navigations++}
   });
   await button.click();

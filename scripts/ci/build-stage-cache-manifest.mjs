@@ -45,6 +45,16 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
     pinnedIndex=pinnedIndex.replace(pattern,()=>expected);
   }
   if(pinnedIndex!==index)await writeFile(indexPath,pinnedIndex);
+  const updaterPath=resolve(root,'src/app-update.mjs');
+  const updater=await readFile(updaterPath,'utf8');
+  const releasePattern=/^export const GAME_RELEASE='[^']+';$/m;
+  const declaration=updater.match(releasePattern)?.[0];
+  const pinnedDeclaration="export const GAME_RELEASE='"+release+"';";
+  if(!declaration)throw new Error('Missing game updater release');
+  if(declaration!==pinnedDeclaration){
+    if(!updatePins)throw new Error('Stale game updater release');
+    await writeFile(updaterPath,updater.replace(releasePattern,()=>pinnedDeclaration));
+  }
   const assets=await Promise.all(paths.map(async path=>{
     const bytes=await readFile(resolve(root,path==='./'?'index.html':path));
     return [path,createHash('sha256').update(bytes).digest('hex')];
