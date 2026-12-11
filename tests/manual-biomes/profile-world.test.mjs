@@ -8,6 +8,7 @@ import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDER
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
+import {createForgottenDepthsAmbushDoors} from '../../src/age-of-integration/forgotten-depths-ambush-doors.mjs';
 import {bossArena,environmentalCells} from '../../src/forgotten-depths/bosses.mjs';
 import {createDungeonBossBattle,dungeonBossProfile} from '../../src/forgotten-depths/dungeon-boss-combat.mjs';
 import {candidateForRegion} from '../../src/forgotten-depths/foundation.mjs';
@@ -313,6 +314,71 @@ test('generated Shattered Oracle uses the original arena, player damage and enco
     assert.equal(runtime.admit(),null,'A live member cannot admit twice');
     assert.equal(storage.length,0);
   }finally{session.dispose();}
+});
+
+test('generated alcove admits the original Crypt Stalker only after its scoped actor receipt',async()=>{
+  const seed=27070,storage=new LocalStorage(),generator=WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const world=mountClosedV41Entrance(new Pack2LiveWorld(base),storage);
+  const {graph,binding,ambushes,roomAt}=world.forgottenDepthsLayout;
+  const spec=ambushes.find(({socket,approach})=>{
+    const distance=Math.hypot(...socket.center.map((n,i)=>n-approach[i]-(i===1?0:.5)));
+    return distance>=2&&distance<=8;
+  });
+  assert.ok(spec,'The v48 catacombs need an original alcove in working reach');
+  const [x,feet,z]=spec.approach;
+  const player={x:x+.5,feet,z:z+.5,onGround:true};
+  assert.equal(roomAt(player).id,spec.roomId);
+  const dungeon={schema:1,...binding.identity,...Object.fromEntries(Object.keys(binding.catalog).map(field=>[field,[]])),
+    discovered:[spec.roomId]};
+  let session,door,admission,defeated=false,submitted;
+  const owner=createForgottenDepthsAmbushDoors({world,readPlayer:()=>player,readAmbush:()=>spec,
+    readEncounterEngine:()=>session?.engine,resident:()=>true,isCurrent:()=>true,notify:()=>{}});
+  const ports={read:()=>({dungeon}),isEncounterTerminal:()=>defeated,
+    readAdmittedAmbush:id=>owner.readActor(dungeon,door?[door]:[],admission?[admission]:[],id),
+    requestAmbushActor:id=>{owner.requestActor(dungeon,door?[door]:[],admission?[admission]:[],id,
+      async (source,attemptId,evidence)=>{submitted={source,attemptId,evidence,expectedRevision:1};return true;});}};
+  const runtime=createForgottenDepthsLiveEncounter({world,owner:ports,readPlayer:()=>player,
+    readSession:()=>session,resident:()=>true,isCurrent:()=>true});
+  const actorId=`${graph.dungeonId}/${graph.digest}/encounter:${spec.id}:member:0`;
+  session=createLiveMobSession({world,seed,storage,resident:()=>true,biomeAt:()=>null,skyAt:()=>null,
+    caveAt:()=>({underground:true}),playerAt:()=>[player.x,player.feet,player.z],encounterAuthority:runtime.authority,
+    sourceRevision:runtime.readRevision,persistEncounterActors:false});
+  try{
+    assert.equal(runtime.candidate(actorId)?.profile.id,'fd-species:crypt-stalker');
+    runtime.admit();
+    assert.equal(submitted,undefined);
+    assert.equal(session.engine.get(actorId),undefined);
+    owner.begin(dungeon,[]);
+    for(let tick=0;tick<spec.warning;tick++) owner.step(dungeon,async(source,attemptId,evidence)=>{
+      door=owner.settle({source,attemptId,evidence,expectedRevision:0},dungeon,[]);
+      return Boolean(door);
+    });
+    assert.ok(door);
+    world.forgottenDepthsLayout.projectAmbushDoors([spec.id]);
+    runtime.admit();
+    assert.equal(submitted?.source,owner.actorSource);
+    assert.equal(session.engine.get(actorId),undefined,'An offered admission cannot spawn before commit');
+    assert.equal(owner.settleActor({...submitted,evidence:'foreign'},dungeon,[door],[]),null);
+    admission=owner.settleActor(submitted,dungeon,[door],[]);
+    assert.ok(admission);
+    assert.ok(owner.validateAdmissions([door],[admission]));
+    assert.equal(owner.validateAdmissions([door],[admission,admission]),false);
+    assert.equal(owner.verifiedAdmissions([admission],{receipts:[]}),false);
+    const actorEntry={request:{...submitted,sourceRevision:graph.digest},claim:`${graph.dungeonId}/${graph.digest}/${spec.id}:actor`,
+      outcome:JSON.stringify({kind:'dungeon-ambush-actor-admitted',record:admission})};
+    const doorEntry={request:{source:owner.source}};
+    assert.equal(owner.verifiedAdmissions([admission],{receipts:[doorEntry,actorEntry]}),true);
+    assert.equal(owner.verifiedAdmissions([admission],{receipts:[doorEntry,{...actorEntry,claim:actorEntry.claim+':foreign'}]}),false);
+    assert.equal(owner.settleActor(submitted,dungeon,[door],[admission]),null);
+    assert.equal(runtime.admit(),actorId);
+    assert.ok(session.drawEntities().some(actor=>actor.id===actorId&&actor.species.id==='fd-species:crypt-stalker'));
+    assert.equal(runtime.admit(),null);
+    defeated=true;
+    assert.equal(runtime.authority.authorize({id:actorId,modelId:spec.speciesId,center:spec.socket.center,
+      revision:runtime.readRevision()}),false);
+  }finally{session.dispose();}
+  assert.deepEqual(world.save(),base.save());
 });
 
 test('generated dungeon admits all six original native boss profiles and keeps historical scope',()=>{

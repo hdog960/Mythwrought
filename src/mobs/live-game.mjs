@@ -22,7 +22,7 @@ import {createForgottenDepthsWeaponAction} from '../age-of-integration/forgotten
 import {bossArena} from '../forgotten-depths/bosses.mjs';
 import {createDungeonBossBattle} from '../forgotten-depths/dungeon-boss-combat.mjs';
 import {createDungeonDrawProjection} from '../forgotten-depths/draw-projection.mjs';
-import {compileEncounters} from '../forgotten-depths/encounters.mjs';
+import {compileLiveDungeonEncounters} from '../forgotten-depths/encounters.mjs';
 import {dungeonCreatureHazard,dungeonHazardHits} from '../forgotten-depths/dungeon-creature-combat.mjs';
 import {spectralArcherVolley} from '../forgotten-depths/spectral-archer.mjs';
 import {vaultKeeperProfile,vaultStomp} from '../forgotten-depths/vault-keeper.mjs';
@@ -196,7 +196,7 @@ export function createLiveMobSession({
     const arena=bossArena(graph,geometry,furnishing,binding);
     drawDungeon=createDungeonDrawProjection({
       scope:{...binding.identity,generation:binding.identity.sourceVersion},
-      encounters:compileEncounters(graph,geometry,furnishing,binding),
+      encounters:compileLiveDungeonEncounters(world.forgottenDepthsLayout),
       bossPlan:arena.plan,
       readOwnerFrame:()=>canAct()?encounterAuthority.readOwnerFrame():null,
       readRevision:()=>query.revision(),

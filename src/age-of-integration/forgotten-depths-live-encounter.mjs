@@ -1,7 +1,7 @@
 import { bossArena } from '../forgotten-depths/bosses.mjs';
 import { dungeonBossProfile } from '../forgotten-depths/dungeon-boss-combat.mjs';
 import { createDungeonEncounterAuthority } from '../forgotten-depths/encounter-authority.mjs';
-import { compileEncounters } from '../forgotten-depths/encounters.mjs';
+import { compileLiveDungeonEncounters } from '../forgotten-depths/encounters.mjs';
 import { dungeonCreatureProfile } from '../forgotten-depths/dungeon-creature-combat.mjs';
 import { spectralArcherProfile } from '../forgotten-depths/spectral-archer.mjs';
 import { vaultKeeperProfile } from '../forgotten-depths/vault-keeper.mjs';
@@ -13,9 +13,9 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   const generated = isGeneratedDungeonGenerator(binding.identity.profile);
   const treasury = graph.digest === 'fd1:ea34827bc9b99ae0';
   if (!generated && !treasury && graph.digest !== 'fd1:5023b94cfabe1726') return null;
-  const encounters = compileEncounters(graph, geometry, furnishing, binding);
+  const encounters = compileLiveDungeonEncounters(world.forgottenDepthsLayout);
   const candidateFor = (row, member, profile) => ({ actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
-    encounterId: row.id, roomId: row.roomId, profile });
+    encounterId: row.id, roomId: row.roomId, profile, ...(row.ambushId ? { ambushId: row.ambushId } : {}) });
   let regular, archer, keeper;
   if (generated) {
     regular = encounters.rows.flatMap(row => row.members.flatMap(member => {
@@ -77,6 +77,7 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     readLease, readState: () => owner.read().dungeon, readCell, readRevision, readEngine,
     readApprovedProfile: (id, modelId) => profiles.get(id)?.id === modelId ? profiles.get(id) : null,
     readTerminal: owner.isEncounterTerminal,
+    readAdmittedAmbush: id => owner.readAdmittedAmbush?.(id),
     verifyRestore: () => false,
   });
 
@@ -100,6 +101,17 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
       if (!proposal || !eligible.some(candidate => candidate.actorId === proposal.id)) continue;
       const admitted = session.admitDungeonEncounter({ id: proposal.id, modelId: proposal.speciesId ?? proposal.archetype,
         center: proposal.center, revision: proposal.sourceRevision ?? proposal.revision });
+      first ??= admitted;
+    }
+    for (const candidate of eligible) {
+      if (!candidate.ambushId) continue;
+      const proposal = owner.readAdmittedAmbush?.(candidate.ambushId);
+      if (!proposal) {
+        owner.requestAmbushActor?.(candidate.ambushId);
+        continue;
+      }
+      const admitted = session.admitDungeonEncounter({ id: candidate.actorId, modelId: proposal.speciesId,
+        center: proposal.center, revision: lease.revision });
       first ??= admitted;
     }
     return first;

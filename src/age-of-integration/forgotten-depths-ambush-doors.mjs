@@ -1,12 +1,16 @@
 import { advanceDeception, encodeDeceptionCheckpoint, initialDeception, restoreAmbushWithReceipts, restoreDeception } from '../forgotten-depths/deceptions.mjs';
+import { isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 
 const source = 'dungeon:ambush:open-alcove';
+const actorSource = 'dungeon:ambush:admit-actor';
 
-export function createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, resident, isCurrent, notify }) {
+export function createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, readEncounterEngine = () => null,
+  resident, isCurrent, notify }) {
   const { ambushes, roomAt, readAmbushDoor, binding } = world.forgottenDepthsLayout;
   const specs = new Map(ambushes.map(spec => [spec.id, spec]));
   const revision = () => binding.identity.layoutDigest;
+  const generated = isGeneratedDungeonGenerator(binding.identity.profile);
   const read = (...cell) => resident(cell) ? world.get(...cell) : null;
   let active = null;
 
@@ -49,6 +53,89 @@ export function createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush
     const floor = presence.cell[1];
     const feet = Math.abs(player.feet - floor) < .001 ? floor : player.feet;
     return { ...spec.identity, id: spec.id, revision: revision(), tick, body: [player.x, feet, player.z] };
+  }
+
+  function actorProposal(spec, dungeon, door) {
+    const engine = readEncounterEngine();
+    if (!engine || !spec.door.every(cell => readAmbushDoor(spec, ...cell) === 'unmodified-air')) return null;
+    const state = restoreDeception(spec, door.checkpoint);
+    const observation = observe(spec, dungeon, state.tick + 1);
+    if (!observation) return null;
+    const { total: live, awake } = engine.counts();
+    const actors = engine.all();
+    const occupied = actors.map(({ position: [x, y, z], species: { body: { radius, height } } }) =>
+      [x - radius, y, z - radius, x + radius, y + height, z + radius]);
+    const event = { ...observation, budget: { live, awake, occupied, ids: actors.map(({ id }) => id) } };
+    const result = advanceDeception(spec, state, event, read,
+      (...cell) => readAmbushDoor(spec, ...cell), revision, witness => witness === event);
+    return result.actor ? { result, event } : null;
+  }
+
+  function requestActor(dungeon, doors, admissions, id, submit) {
+    if (!generated || admissions.some(record => record.id === id)) return false;
+    const door = doors.find(record => record.id === id);
+    const spec = specs.get(id);
+    const proposal = door && spec && actorProposal(spec, dungeon, door);
+    return proposal ? submit(actorSource, id, JSON.stringify(proposal.result.actor)) : false;
+  }
+
+  function readActor(dungeon, doors, admissions, id) {
+    if (!generated || !admissions.some(record => record.id === id)) return null;
+    const door = doors.find(record => record.id === id);
+    const spec = specs.get(id);
+    return door && spec ? actorProposal(spec, dungeon, door)?.result.actor ?? null : null;
+  }
+
+  function settleActor(request, dungeon, doors, admissions) {
+    const id = request.attemptId;
+    if (!generated || admissions.some(record => record.id === id)) return null;
+    const door = doors.find(record => record.id === id);
+    const spec = specs.get(id);
+    const proposal = door && spec && actorProposal(spec, dungeon, door);
+    if (!proposal || request.evidence !== JSON.stringify(proposal.result.actor)) return null;
+    const { result, event } = proposal;
+    const receipt = { id: result.actor.id, actorId: result.actor.actorId, speciesId: spec.speciesId,
+      status: 'committed', receiptId: 'gi2:' + (request.expectedRevision + 1) };
+    const committed = { ...event, tick: event.tick + 1, receipt };
+    const settled = advanceDeception(spec, result.state, committed, read,
+      (...cell) => readAmbushDoor(spec, ...cell), revision, witness => witness === committed, proof => proof === receipt);
+    return settled.state.phase === 'spent' ? { id, checkpoint: encodeDeceptionCheckpoint(spec, settled.state), receipt } : null;
+  }
+
+  function validateAdmissions(doors, admissions) {
+    if (!Array.isArray(admissions) || admissions.length > (generated ? doors.length : 0)) return false;
+    const seen = new Set();
+    return admissions.every(({ id, checkpoint, receipt }) => {
+      const door = doors.find(record => record.id === id);
+      const spec = specs.get(id);
+      if (!door || !spec || seen.has(id) || !/^gi2:[1-9][0-9]{0,6}$/.test(receipt?.receiptId) ||
+          Number(receipt.receiptId.slice(4)) <= Number(door.receipt.receiptId.slice(4))) return false;
+      const before = restoreDeception(spec, door.checkpoint);
+      const after = restoreDeception(spec, checkpoint);
+      if (after.phase !== 'spent' || after.tick !== before.tick + 2 || after.serial !== before.serial) return false;
+      const cells = new Set(spec.door.map(String));
+      restoreAmbushWithReceipts(spec, checkpoint, () => door.receipt, () => receipt,
+        (...cell) => cells.has(String(cell)) ? BLOCK.AIR : world.get(...cell),
+        (...cell) => cells.has(String(cell)) ? 'unmodified-air' : null, revision,
+        proof => proof === door.receipt || proof === receipt);
+      seen.add(id);
+      return true;
+    });
+  }
+
+  function verifiedAdmissions(admissions, aggregate) {
+    if (aggregate.receipts.filter(entry => entry.request.source === actorSource).length !== admissions.length) return false;
+    return admissions.every(record => {
+      const entry = aggregate.receipts[Number(record.receipt.receiptId.slice(4)) - 1];
+      const spec = specs.get(record.id);
+      const state = restoreDeception(spec, record.checkpoint);
+      const intent = { id: record.receipt.id, actorId: record.receipt.actorId, speciesId: spec.speciesId,
+        roomId: spec.roomId, center: spec.socket.center, body: spec.socket.body, sourceRevision: revision(), tick: state.tick - 1 };
+      return entry?.request.source === actorSource && entry.request.attemptId === record.id &&
+        entry.request.sourceRevision === revision() && entry.request.evidence === JSON.stringify(intent) &&
+        entry.claim === binding.identity.dungeonId + '/' + revision() + '/' + record.id + ':actor' &&
+        entry.outcome === JSON.stringify({ kind: 'dungeon-ambush-actor-admitted', record });
+    });
   }
 
   function inspect(dungeon, records) {
@@ -107,6 +194,7 @@ export function createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush
     else active = null;
   }
 
-  return { source, validate, verifiedSnapshot, settle, step, begin,
+  return { source, actorSource, validate, verifiedSnapshot, settle, step, begin,
+    requestActor, readActor, settleActor, validateAdmissions, verifiedAdmissions,
     interaction: (dungeon, records) => active && active.spec === readAmbush() ? active.spec : inspect(dungeon, records)?.spec ?? null };
 }

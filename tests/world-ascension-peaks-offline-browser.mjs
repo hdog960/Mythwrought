@@ -27,6 +27,7 @@ const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-ran
 const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
 const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat');
+const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
@@ -34,7 +35,7 @@ const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-s
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
-const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition;
+const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush;
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon ||
@@ -1121,6 +1122,67 @@ async function fightGeneratedOracle() {
   return { id: admission.id, encounterId: admission.encounterId, hits, warnings };
 }
 
+async function verifyGeneratedAmbush(appUrl) {
+  const seed = 27070, generator = WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const generation = 'fd-v48-generated-site-r1';
+  const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () => {
+    startPhase('walk the native route to the original alcove');
+    return page.evaluate(async ({ scope, seed }) => {
+      const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
+      return prepareBrowserExpedition(seed, null, { selectAmbush: true });
+    }, { scope, seed });
+  });
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const { ambush } = prepared;
+  const encounterId = 'encounter:' + ambush.id;
+  const actorId = `${dungeon.id}/${dungeon.graph}/${encounterId}:member:0`;
+  const visibleActor = () => page.waitForFunction(id => {
+    const actor = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+    return actor?.visible && actor.actor?.grounded ? actor : null;
+  }, actorId, { timeout: startupTimeout }).then(handle => handle.jsonValue());
+  const readDoor = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), ambush.door);
+  await waitForDungeonRevision(prepared.revision);
+  assert.ok((await readDoor()).every(type => [3, 4, 5, 6, 8].includes(type)));
+  startPhase('inspect the original sealed alcove using the stock control');
+  await moveToDungeonStation(ambush.approach);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  const doorCenter = ambush.door.reduce((sum, cell) => sum.map((value, axis) => value + cell[axis] / ambush.door.length), [0, 0, 0]);
+  await page.evaluate(center => window.__mythwroughtTest.aimAtStagedPoint(...center.map(coordinate => coordinate + .5)), doorCenter);
+  const inspect = page.getByRole('button', { name: 'Inspect stone alcove', exact: true });
+  await inspect.waitFor({ timeout: 45000 });
+  assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor, actorId), null);
+  await inspect.tap();
+  const revision = prepared.revision + 2;
+  await waitForDungeonRevision(revision);
+  const actor = await visibleActor();
+  assert.equal(actor.encounterId, encounterId);
+  assert.deepEqual(await readDoor(), ambush.door.map(() => 0));
+  const committed = await readBytes();
+  const [door, admission] = JSON.parse(committed).receipts.slice(-2).map(row => JSON.parse(row.outcome));
+  assert.equal(door.kind, 'dungeon-ambush-alcove-opened');
+  assert.equal(door.record.id, ambush.id);
+  assert.equal(admission.kind, 'dungeon-ambush-actor-admitted');
+  assert.equal(admission.record.id, ambush.id);
+  assert.equal(admission.record.receipt.speciesId, 'fd-species:crypt-stalker');
+  assert.equal(JSON.parse(admission.record.checkpoint).state.phase, 'spent');
+
+  startPhase('reopen the admitted Crypt Stalker from the exact offline receipt');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForDungeonRevision(revision);
+  await moveToDungeonStation(ambush.approach);
+  const restored = await visibleActor();
+  assert.equal(restored.id, actorId);
+  assert.equal(await readBytes(), committed);
+  assert.deepEqual(await readDoor(), ambush.door.map(() => 0));
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, dungeon, prepared,
+    actor, restored, door, admission, exactOfflineAdmission: true, unchangedTerrain: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 async function verifyGeneratedDungeonExpedition(appUrl) {
   const seed = 27051, generator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const generation = 'fd-v47-generated-site-r1', roomId = 'r6.7';
@@ -1305,6 +1367,7 @@ try {
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
   if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
+  else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);
   else if (alphaGeneratedExpedition) await verifyGeneratedDungeonExpedition(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);
   else if (alphaReviewedCreation) await verifyAlphaReviewedCreation(appUrl);

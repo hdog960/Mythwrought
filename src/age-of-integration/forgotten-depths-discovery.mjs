@@ -60,7 +60,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
   const floods = createForgottenDepthsFloods({ world, readPlayer, resident, isCurrent, notify });
   const platforms = createForgottenDepthsPlatforms({ world, readPlayer, readBodies, resident, isCurrent, notify });
   const gravity = createForgottenDepthsGravity({ world, readPlayer: readGravityPlayer, resident, isCurrent, notify });
-  const ambushes = createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, resident, isCurrent, notify });
+  const ambushes = createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, readEncounterEngine, resident, isCurrent, notify });
   const defeats = createForgottenDepthsDefeats({ world, scope, actorId, readPlayer, readEngine: readEncounterEngine, resident, isCurrent });
   const rewards = createForgottenDepthsRewardSites({ world, readPlayer, resident, isCurrent });
   const equipmentOwner = createForgottenDepthsEquipment({ canEquip, rewardSource: rewards.source });
@@ -139,16 +139,18 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       if (!keyOwner.validate(dungeon, []) || !puzzleOwner.validate(dungeon, []))
         throw Error('Missing Forgotten Depths owner receipts');
       return { dungeon, quest: null, priorQuests: [], collapsedWalkways: [], keyReceipts: [], puzzleProgress: [], secretReceipts: [],
-        retractedStairs: [], floodRecords: [], platformRecords: [], gravityRecords: [], ambushRecords: [], encounterDefeats: 0 };
+        retractedStairs: [], floodRecords: [], platformRecords: [], gravityRecords: [], ambushRecords: [],
+        ambushAdmissions: [], encounterDefeats: 0 };
     }
     const { quest = null, priorQuests = [], collapsedWalkways = [], keyReceipts = [], puzzleProgress = [], secretReceipts = [],
-      retractedStairs = [], floodRecords = [], platformRecords = [], gravityRecords = [], ambushRecords = [],
+      retractedStairs = [], floodRecords = [], platformRecords = [], gravityRecords = [], ambushRecords = [], ambushAdmissions = [],
       encounterDefeats = 0, inventory, equipment } = value;
     const dungeon = canonical(value.dungeon);
     if (!keyOwner.validate(dungeon, keyReceipts) || !puzzleOwner.validate(dungeon, puzzleProgress) ||
         !secretOwner.validate(dungeon, secretReceipts) || !stairs.validate(dungeon, retractedStairs) ||
         !floods.validate(dungeon, floodRecords) || !platforms.validate(dungeon, platformRecords, floodRecords) ||
         !gravity.validate(dungeon, gravityRecords) || !ambushes.validate(dungeon, ambushRecords) ||
+        !ambushes.validateAdmissions(ambushRecords, ambushAdmissions) ||
         !Number.isSafeInteger(encounterDefeats) || encounterDefeats < 0)
       throw Error('Invalid Forgotten Depths owner receipts');
     if (!Array.isArray(priorQuests) || priorQuests.length + Number(Boolean(quest)) > maxQuestRuns || (!quest && priorQuests.length))
@@ -168,21 +170,22 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
           !dungeon.discovered.includes(walkwayById.get(id).roomId) ||
           (index > 0 && collapsedWalkways[index - 1] >= id))) throw Error('Invalid Forgotten Depths walkway state');
     return { dungeon, quest, priorQuests, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts, retractedStairs, floodRecords,
-      platformRecords, gravityRecords, ambushRecords, encounterDefeats, inventory, equipment };
+      platformRecords, gravityRecords, ambushRecords, ambushAdmissions, encounterDefeats, inventory, equipment };
   }
 
   // Keep the original on-disk shape until the player adds quest or trap state.
   function pack({ dungeon, quest, priorQuests, collapsedWalkways, keyReceipts, puzzleProgress, secretReceipts,
-    retractedStairs, floodRecords, platformRecords, gravityRecords, ambushRecords, encounterDefeats, inventory, equipment }) {
+    retractedStairs, floodRecords, platformRecords, gravityRecords, ambushRecords, ambushAdmissions, encounterDefeats, inventory, equipment }) {
     if (!quest && !collapsedWalkways.length && !keyReceipts.length && !puzzleProgress.length && !secretReceipts.length &&
         !retractedStairs.length && !floodRecords.length && !platformRecords.length && !gravityRecords.length &&
-        !ambushRecords.length && !encounterDefeats && !inventory && !equipment) return JSON.stringify(dungeon);
+        !ambushRecords.length && !ambushAdmissions.length && !encounterDefeats && !inventory && !equipment) return JSON.stringify(dungeon);
     return JSON.stringify({ dungeon, ...(quest ? { quest } : {}), ...(priorQuests.length ? { priorQuests } : {}),
       ...(collapsedWalkways.length ? { collapsedWalkways } : {}),
       ...(keyReceipts.length ? { keyReceipts } : {}), ...(puzzleProgress.length ? { puzzleProgress } : {}),
       ...(secretReceipts.length ? { secretReceipts } : {}), ...(retractedStairs.length ? { retractedStairs } : {}),
       ...(floodRecords.length ? { floodRecords } : {}), ...(platformRecords.length ? { platformRecords } : {}),
       ...(gravityRecords.length ? { gravityRecords } : {}), ...(ambushRecords.length ? { ambushRecords } : {}),
+      ...(ambushAdmissions.length ? { ambushAdmissions } : {}),
       ...(encounterDefeats ? { encounterDefeats } : {}), ...(inventory ? { inventory } : {}), ...(equipment ? { equipment } : {}) });
   }
 
@@ -243,6 +246,13 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       return { claim: claimPrefix + request.attemptId,
         state: pack({ ...current, ambushRecords: [...current.ambushRecords, record] }),
         outcome: JSON.stringify({ kind: 'dungeon-ambush-alcove-opened', record }) };
+    }
+    if (request.source === ambushes.actorSource) {
+      const record = ambushes.settleActor(request, current.dungeon, current.ambushRecords, current.ambushAdmissions);
+      if (!record) return null;
+      return { claim: claimPrefix + record.id + ':actor',
+        state: pack({ ...current, ambushAdmissions: [...current.ambushAdmissions, record] }),
+        outcome: JSON.stringify({ kind: 'dungeon-ambush-actor-admitted', record }) };
     }
     if (request.source === gravity.source) {
       const settled = gravity.settle(request, current.dungeon, current.gravityRecords);
@@ -354,7 +364,7 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       secretOwner.verifiedSnapshot(state.dungeon, state.secretReceipts, aggregate) &&
       stairs.verifiedSnapshot(state.retractedStairs, aggregate) && floods.verifiedSnapshot(state.floodRecords, aggregate) &&
       platforms.verifiedSnapshot(state.platformRecords, aggregate) && gravity.verifiedSnapshot(state.gravityRecords, aggregate) &&
-      ambushes.verifiedSnapshot(state.ambushRecords, aggregate) &&
+      ambushes.verifiedSnapshot(state.ambushRecords, aggregate) && ambushes.verifiedAdmissions(state.ambushAdmissions, aggregate) &&
       rewards.verifiedSnapshot(state.dungeon, state.inventory, aggregate) &&
       equipmentOwner.verifiedSnapshot(state.equipment, aggregate);
     const terminal = verified && defeats.terminalSnapshot(aggregate, raw, host, state.dungeon, state.encounterDefeats);
@@ -478,6 +488,13 @@ export async function openForgottenDepthsDiscovery({ indexedDB, world, readPlaye
       if (!busy) ambushes.step(projected.dungeon, commit);
     },
     ambushInteraction: () => ambushes.interaction(projected.dungeon, projected.ambushRecords),
+    readAdmittedAmbush: id => ambushes.readActor(projected.dungeon, projected.ambushRecords, projected.ambushAdmissions, id),
+    requestAmbushActor(id) {
+      if (!busy) void Promise.resolve(ambushes.requestActor(projected.dungeon, projected.ambushRecords,
+        projected.ambushAdmissions, id, commit)).catch(() => {
+        if (isCurrent()) notify('Forgotten Depths records are unavailable');
+      });
+    },
     inspectAmbush() {
       if (!busy) ambushes.begin(projected.dungeon, projected.ambushRecords);
     },

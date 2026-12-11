@@ -18,11 +18,19 @@ import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
 import { createLiveMobRenderer } from '../../src/mobs/live-render.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
 
-export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false, qualifyDraw = false } = {}) {
+export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false, qualifyDraw = false, selectAmbush = false } = {}) {
   const storage = mountainV8Storage(localStorage);
   const base = openM2World(storage, planM2WorldChoice(String(seed))).world;
   const world = mountClosedV41Entrance(base, storage);
-  const { graph, geometry, furnishing, binding, nativeApproach } = world.forgottenDepthsLayout;
+  const { graph, geometry, furnishing, binding, nativeApproach, ambushes } = world.forgottenDepthsLayout;
+  const ambush = selectAmbush && ambushes.find(spec => {
+    const distance = Math.hypot(...spec.socket.center.map((value, axis) => value - spec.approach[axis] - (axis === 1 ? 0 : .5)));
+    return distance >= 2 && distance <= 8;
+  });
+  if (selectAmbush) {
+    if (!ambush) throw Error('No original alcove admits an actor from its approach');
+    roomId = ambush.roomId;
+  }
   const rooms = new Map(geometry.rooms.map(room => [room.id, room]));
   const destination = rooms.get(roomId);
   if (!destination) throw Error('Unknown original expedition room ' + roomId);
@@ -188,6 +196,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     const qualification = qualifyDefeat || qualifyDraw ? await qualifyControlledEncounter() : null;
     const snapshot = owner.read();
     return { frames, revision: snapshot.revision, rooms: snapshot.dungeon.discovered, openDoors: snapshot.dungeon.openDoors,
+      ...(ambush ? { ambush: { id: ambush.id, roomId, approach: ambush.approach, door: ambush.door, socket: ambush.socket.center } } : {}),
       ...(qualification ? { [qualifyDraw ? 'draw' : 'defeat']: qualification } : {}) };
   } finally {
     active = false;

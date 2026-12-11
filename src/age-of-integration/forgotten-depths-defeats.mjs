@@ -1,11 +1,11 @@
 import { compileDefeatProgression } from '../forgotten-depths/bosses.mjs';
-import { compileEncounters } from '../forgotten-depths/encounters.mjs';
+import { compileLiveDungeonEncounters } from '../forgotten-depths/encounters.mjs';
 import { MobEngine } from '../mobs/engine.mjs';
 import { createDungeonDefeatSettlement, DUNGEON_DEFEAT_SOURCE } from './dungeon-defeat-settlement.mjs';
 
 export function createForgottenDepthsDefeats({ world, scope, actorId, readPlayer, readEngine, resident, isCurrent }) {
   const { graph, geometry, furnishing, binding, roomAt } = world.forgottenDepthsLayout;
-  const encounters = compileEncounters(graph, geometry, furnishing, binding);
+  const encounters = compileLiveDungeonEncounters(world.forgottenDepthsLayout);
   const progression = compileDefeatProgression(graph, geometry, furnishing, binding);
   const rows = new Map(progression.rows.flatMap(row => row.actorIds.map(id => [id, row])));
   const prefix = graph.dungeonId + '/' + graph.digest + '/';
