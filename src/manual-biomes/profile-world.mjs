@@ -33,8 +33,8 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
-  isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+  isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
@@ -150,7 +150,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -381,7 +381,7 @@ export class FourRegionWorld extends VoxelWorld{
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});
-      if(identity.generator===WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR&&!this.#aetherwildsGateway)
+      if(isGeneratedGatewayGenerator(identity.generator)&&!this.#aetherwildsGateway)
         throw new MissingNativeGatewayError();
       if(isGeneratedDungeonGenerator(identity.generator)){
         const entrance=this.#ascensionMiddleEntrance;

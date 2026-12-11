@@ -17,8 +17,10 @@ import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-rese
 import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
+import { WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR } from '../environment-ground.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -37,12 +39,13 @@ const vertexWidth = 9;
 const neighbors = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 const empty = new Float32Array();
 
-export function createAetherwildsArrival(seed) {
+export function createAetherwildsArrival(seed, { generator } = {}) {
   if (bySymbol.size !== SYMBOLS.length - 1 || !SYMBOLS.slice(1).every(symbol => bySymbol.has(symbol)))
     throw Error('Original Aetherwilds material scope is incomplete');
   const provider = createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true });
   const composed = createComposedWorld(provider, { expandedMorphology: true });
-  const reliquary = seed === 19 ? createAetherwildsWindReliquary(composed) : null;
+  const generatedTrial = seed === GENERATED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR;
+  const reliquary = seed === 19 || generatedTrial ? createAetherwildsWindReliquary(composed, { generated: generatedTrial }) : null;
   const rootMaze = seed === 19 ? createAetherwildsRootMaze(composed) : null;
   const sporeTrial = seed === 19 ? createAetherwildsSporeTrial(composed) : null;
   const regionalTrials = seed === 19 ? createAetherwildsRegionalTrials(composed) : null;
@@ -54,8 +57,8 @@ export function createAetherwildsArrival(seed) {
   const previousCell = (x, y, z) => workplaces.cell(x, y, z) ?? regionalReservoirs.cell(x, y, z) ??
     regionalRoomCells(x, y, z) ?? reliquary.cell(x, y, z);
   const undergroundCatalog = seed === 19 ? createAetherwildsUndergroundCatalog(composed, previousCell) : null;
-  const source = reliquary ? { ...reliquary,
-    cell: (x, y, z) => undergroundCatalog.cell(x, y, z) ?? previousCell(x, y, z) } : composed;
+  const source = undergroundCatalog ? { ...reliquary,
+    cell: (x, y, z) => undergroundCatalog.cell(x, y, z) ?? previousCell(x, y, z) } : reliquary ?? composed;
   const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
   const reader = createNumericReader(source, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));

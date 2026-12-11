@@ -2,7 +2,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   isGeneratedDungeonGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR} from './environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
@@ -171,7 +171,7 @@ async function unusedCombinedSeed(storage,currentSeed){
 }
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
-  if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR;
+  if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR;
   return seed===alphaReviewedVillageSeed?WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
@@ -2505,7 +2505,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const openRelicOwner=()=>ownerPromise??=import('./world-ascension/aetherwilds-arrival.mjs')
       .then(({createAetherwildsArrival})=>{
-        arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
+        arrivalTerrain=createAetherwildsArrival(relicWorld.seed,{generator:relicWorld.base.generationProfile.generator});
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,generation:relicWorld.base.generationProfile.generator,

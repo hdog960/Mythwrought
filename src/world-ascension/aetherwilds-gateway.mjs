@@ -1,5 +1,5 @@
 import { planBoundGateway } from '../aetherwilds/gateway.mjs';
-import { WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR } from '../environment-ground.mjs';
+import { isGeneratedGatewayGenerator } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { networkAirAt } from '../living-underworld/worldwide-network.mjs';
 import { BLOCK, worldKey } from '../voxel.mjs';
@@ -32,7 +32,7 @@ const names = Object.freeze({
 
 export function createAscensionAetherwildsGateway(world, readPrior, { includeRelicSite = false } = {}) {
   const { seed } = world;
-  const admission = world.generationProfile?.generator === WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR
+  const admission = isGeneratedGatewayGenerator(world.generationProfile?.generator)
     ? seed === GENERATED_AETHERWILDS_GATEWAY_SEED && !world.authoredTerrain && generatedSite
     : sourcesBySeed.get(seed);
   if (!admission || admission.artifactEligible && !includeRelicSite || world.edits.size !== 0) return null;

@@ -23,6 +23,7 @@ export function validSequentialTrial(puzzle, initial, room) {
 }
 
 export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
+  const site = trial.site ?? WIND_RELIQUARY_SITE;
   function validate(record) {
     const sanctum = record && Object.hasOwn(record, 'sanctum');
     const bridge = record && Object.hasOwn(record, 'bridge');
@@ -42,7 +43,8 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
       ...(cistern ? ['cistern'] : []), ...(council ? ['council'] : []), ...(councilReturn ? ['councilReturn'] : []),
       ...(workshop ? ['workshop'] : []), ...(observatory ? ['observatory'] : []), ...(observatoryReturn ? ['observatoryReturn'] : []),
       ...(vault ? ['vault'] : []), ...(retreat ? ['retreat'] : []), ...(retreatReturn ? ['retreatReturn'] : [])]) ||
-        record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate ||
+        record.site !== site || record.gate !== WIND_ENTRY.gate ||
+        trial.entryAndGalleryOnly && (sanctum || cistern) ||
         sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true) ||
         bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate) ||
         archive && (!bridge || record.archive !== WIND_ARCHIVE.gate) ||
@@ -112,9 +114,9 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
       const bells = target.kind === 'entry' ? (!prior && trial.prepareTrial() ? initialBells : null) :
         prior && trial.ring(prior.bells, target);
       if (!bells) return null;
-      record = { site: WIND_RELIQUARY_SITE, gate: WIND_ENTRY.gate, bells };
+      record = { site, gate: WIND_ENTRY.gate, bells };
     }
-    return { claim: WIND_RELIQUARY_SITE + ':' + request.attemptId,
+    return { claim: site + ':' + request.attemptId,
       state: JSON.stringify({ ...state, windReliquary: record }),
       outcome: JSON.stringify({ action: target.kind, ...record }) };
   }

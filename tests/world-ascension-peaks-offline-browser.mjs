@@ -8,7 +8,7 @@ import { GAME_RELEASE } from '../src/app-update.mjs';
 import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -45,7 +45,9 @@ const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-pl
 const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
 const alphaGeneratedStone = process.argv.includes('--alpha-generated-verdant-stone');
 const alphaGeneratedWillow = process.argv.includes('--alpha-generated-silver-willow');
-const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow;
+const alphaGeneratedWindTrial = process.argv.includes('--alpha-generated-wind-reliquary');
+const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
+  alphaGeneratedWindTrial;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
 const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
@@ -891,7 +893,7 @@ async function verifyAlphaReviewedCreation(appUrl) {
 }
 
 async function verifyGeneratedGateway(appUrl) {
-  const seed = GENERATED_AETHERWILDS_GATEWAY_SEED, generator = WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR;
+  const seed = GENERATED_AETHERWILDS_GATEWAY_SEED, generator = WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR;
   const occupied = [180, -743, 19, -88, 27051];
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
@@ -955,7 +957,7 @@ async function verifyGeneratedGateway(appUrl) {
     startPhase('verified the identical offline relic receipt after the stock retry');
   }
   const expedition = alphaGeneratedGatewayExpedition
-    ? await verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status, approachPedestal }) : null;
+    ? await verifyGeneratedGatewayExpedition({ seed, generator, fresh, readRelic, status, approachPedestal }) : null;
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, value]) => value));
   assert.deepEqual(errors, []);
@@ -966,7 +968,7 @@ async function verifyGeneratedGateway(appUrl) {
   await context.close();
 }
 
-async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status, approachPedestal }) {
+async function verifyGeneratedGatewayExpedition({ seed, generator, fresh, readRelic, status, approachPedestal }) {
   const ore = [
     { material: 'Veil Metal', cell: [137, -24, 120], from: [137, -30, 120] },
     { material: 'Veil Metal', cell: [137, -24, 126], from: [137, -30, 126] },
@@ -1007,10 +1009,10 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
     const { dataset } = document.querySelector('#scene');
     return dataset.activeDimension === 'aetherwilds_v1' && Number(dataset.aetherwildsRenderedVertices) > 0;
   }, null, { timeout: 90000 });
-  const expected = await page.evaluate(async ({ scope, seed }) => {
+  const expected = await page.evaluate(async ({ scope, seed, generator }) => {
     const { createAetherwildsArrival } = await import(scope + 'src/world-ascension/aetherwilds-arrival.mjs');
-    return createAetherwildsArrival(seed).arrival;
-  }, { scope, seed });
+    return createAetherwildsArrival(seed, { generator }).arrival;
+  }, { scope, seed, generator });
   startPhase('craft, install and pair the original rod, then enter Aetherwilds offline');
   await approachPedestal();
   await tap('Craft Lightning Rod');
@@ -1037,6 +1039,7 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
     let result;
     if (alphaGeneratedSeedPlots) result = { crops: await verifyGeneratedSeedPlots(ports) };
     else if (alphaGeneratedWillow) result = { willow: await verifyGeneratedSilverWillow(ports) };
+    else if (alphaGeneratedWindTrial) result = { reliquary: await verifyGeneratedWindReliquary(ports) };
     else {
       const { id, name, material, item } = alphaGeneratedStone
         ? { id: 'stone', name: 'Verdant Stone', material: 'aw:verdant-stone', item: 'verdant-stone' }
@@ -1158,6 +1161,58 @@ async function verifyGeneratedSilverWillow({ readRelic, status, ready }) {
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
   return { cell, nativeCoursePositions: witness.route.length, first: first.receipt, second: second.receipt,
     exactOfflineRecovery: true, originalGrowthMs: second.readyAt - JSON.parse(second.receipt.request.evidence).time };
+}
+
+async function verifyGeneratedWindReliquary({ readRelic, status, ready }) {
+  const witness = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v481-generated-wind-reliquary-route.json', import.meta.url)));
+  const { gate, devices, gallery, site } = witness;
+  const origin = JSON.parse(await readRelic());
+  const tap = name => page.getByRole('button', { name, exact: true }).tap({ timeout: 60000 });
+  const aim = ({ x, y, z }) => page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), [x, y, z]);
+  const [threshold] = gate;
+  startPhase('walk to the original Wind Reliquary gate and open it offline');
+  await moveToDungeonStation([threshold.x - 4, threshold.y, threshold.z]);
+  await walkToDungeonPoint([threshold.x - 1, threshold.y, threshold.z]);
+  await aim(gate[1]);
+  await tap('Open trial gate');
+  await status('Trial open · High bell · Low bell · Middle bell');
+  const opened = JSON.parse(await readRelic());
+  assert.equal(opened.revision, origin.revision + 1);
+  assert.equal(JSON.parse(opened.state).windReliquary.site, site);
+
+  async function ring(ordinal, name, feedback) {
+    const { approach, interaction } = devices[ordinal];
+    await walkToDungeonPoint([approach.x, approach.y, approach.z]);
+    await aim(interaction);
+    await tap(name);
+    await status(feedback);
+  }
+  startPhase('ring the high bell and recover the exact trial during a cold offline reopen');
+  await ring(2, 'Ring high bell', 'Wind bells · 1/3');
+  await saveGeneratedAetherwildsPosition(status);
+  const persisted = await readRelic();
+  await reopenGeneratedAetherwilds(ready, status);
+  assert.equal(await readRelic(), persisted);
+
+  startPhase('complete the original melody and walk into Cloud Gallery');
+  await ring(0, 'Ring low bell', 'Wind bells · 2/3');
+  await ring(1, 'Ring middle bell', 'Wind-bell trial complete');
+  const final = JSON.parse(await readRelic()), saved = JSON.parse(persisted);
+  const trial = JSON.parse(final.state).windReliquary;
+  assert.equal(trial.site, site);
+  assert.equal(trial.bells.complete, true);
+  assert.equal(trial.bells.progress, 3);
+  assert.equal(final.revision, saved.revision + 2);
+  assert.deepEqual(final.receipts.slice(0, saved.revision), saved.receipts);
+  assert.deepEqual(final.receipts.filter(row => row.request.source === 'aetherwilds:wind-reliquary')
+    .map(row => JSON.parse(row.outcome).action), ['entry', 'bell', 'bell', 'bell']);
+  await walkToDungeonPoint([gallery.x, gallery.y, gallery.z]);
+  await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Cloud gallery',
+    null, { timeout: 60000 });
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { site, trial, galleryPose: await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose()),
+    exactOfflineRecovery: true, receipts: final.receipts.slice(origin.revision) };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {

@@ -4,9 +4,6 @@ import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
 const room = dungeonRoom12(0, 2);
 const air = 'aw:air';
 const shell = allocation17()[0].ids.at(-1);
-const center = { x: -1740, y: -51, z: -2249 };
-const bounds = { first: -1754, last: -1726, front: -2261, back: -2237, top: -43 };
-const exit = -1769;
 const key = (x, y, z) => [x, y, z].join(',');
 
 export function protectedAetherwildsRoomColumn(world, arrival, { biome, x, z, floor, top }) {
@@ -34,9 +31,12 @@ export function protectedAetherwildsRoomColumn(world, arrival, { biome, x, z, fl
 }
 
 export function createAetherwildsCloudGallery(world, trial) {
-  const { first, last, front, back, top } = bounds;
+  const exit = trial.plan.bounds.R;
+  const center = { x: exit + 29, y: trial.plan.bounds.minY, z: trial.plan.anchors[1].z };
+  const { first, last, front, back, top } = { first: center.x - 14, last: center.x + 14,
+    front: center.z - 12, back: center.z + 12, top: center.y + 8 };
   const gate = [1, 2, 3].map(dy => [exit, center.y + dy, center.z]);
-  if (!trial.open || trial.plan.bounds.R !== exit || trial.plan.anchors[1].z !== center.z ||
+  if (!trial.open || trial.plan.rotation !== 3 ||
       gate.some(cell => trial.cell(...cell) !== shell || trial.cell(cell[0] - 1, cell[1], cell[2]) !== air))
     throw Error('Cloud Gallery requires the original supported trial exit');
   const arrival = world.arrival();
