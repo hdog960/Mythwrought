@@ -62,6 +62,8 @@ For the Snow browser replay, decompress `v470-v48-snow-east-stage.json.gz` as th
 
 For the bounded Snow export, derive a cohort JSON with `{builderHead, selection}` from the southeast native report. Map `plotted` in its existing order to entries `{canonicalId: id, sourceVersion: version}` and run `node tools/civilization/build-bounded-builder-source.mjs PINNED_BUILDER --cohort=COHORT_JSON NEW_DIRECTORY`. The verified geometry is byte-identical to `assets/civilization/seed180-snow`. Run `node tools/civilization/audit-frostmug-workday.mjs SNOW_STAGE BOUNDED_DIRECTORY` to reproduce the original native route test. The pending packer mode is `--extended-snow`, with the usual scope approval and stock writer evidence required. [Bounded source proof](evidence/2026-12-11/v470-v48-snow-east-bounded.json) · [Native innkeeper route](evidence/2026-12-11/v470-v48-frostmug-native.json)
 
+The closed Snow game entered all six buildings and recovered both roads after stock Save. The bounded lease reproduced the native placement and paving and the exact scope has a Personal Codex approval. Decompress the new `catalog.json` and `approvals.json` into the bounded geometry directory, set `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` and `MYTHWROUGHT_BUILDER_CHECKOUT`, and run `node tools/civilization/audit-ordinary-city-recovery.mjs SNOW_STAGE --stock-reviewed-region`. Use that successful result to pack the reviewed Snow district for startup. [Stock entrances and both roads](evidence/2026-12-11/v470-v48-snow-east-browser.json) · [Exact Snow index](evidence/2026-12-11/v470-v48-snow-east-catalog.json.gz) · [Scoped Snow approval](evidence/2026-12-11/v470-v48-snow-east-approvals.json.gz)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
