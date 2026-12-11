@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "de00abf5268d78269a66a3bb7598dd250445c0b2",
+  "head": "e58061d760d81e826651604f79891ff715dcf42c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 / exact v52 receiving stage for the reviewed desert village",
+  "phase": "Web Alpha 1.0 / completed installed generated Elderwood journey",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The v52 native lease rebuilt six original desert plots and 351 cobbles on seed27193. Both stages match v51 in all source versions and poses, the ordered road and all base, Pack 2, Manual 1/4 and Pack 5 save bytes. The exact v52 sidecars have their own verified checksums and scoped placement and paving digests. The original lease rejected an unsaved source, changed eligibility, a new reservation and reverted terrain edits.",
-  "blocker": "The target physical iPhone Home Screen and REC checks are open.",
-  "remaining": "Qualify the six stock v52 entrances and intake. Issue exact v52 scope review, then pass the stock regional writer and package existing geometry for normal New World. Complete installed v491 Heartwood verification and remaining Alpha requirements.",
-  "next": "Once the installed v491 Heartwood replay is done, run the closed stock game against the archived v52 desert stage and native report. Capture the six entrances, cold save and both receipts, then build the scope-specific catalog approval.",
+  "done": "Installed v491 used stock controls for the original gateway and all seven v52 Elderwood actions. The entry, cue and three Root Memory receipts settled at revisions 17–21, Canopy Gallery at 22 and Heartwood Sanctum at 23. Stock Save revision 24 restored the exact grounded Sanctum position [-1412.50546,-51.00001,-708.69933] and complete receipts offline. All five historical worlds and all five original gateway edits remained exact, with no graphics error.",
+  "blocker": "The target physical iPhone Home Screen and REC tests still require device evidence.",
+  "remaining": "Finish the closed stock v52 village entrances now in flight. Review the exact v52 scope, finish the stock regional writer, package the reviewed village and qualify normal New World with it. Complete remaining Alpha scope and final physical iPhone checks.",
+  "next": "Collect the v52 closed desert village result for all six entrances and both exact receipts. Verify the visual inventory, reproduce the native lease, and issue the exact scoped catalog approval.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native v52 leased generation passed for the original six buildings and 351 exact paving cells.",
-    "Both new stage scopes and checksummed sidecars verified. Both stages preserve four complete physical-owner byte streams before and after construction.",
-    "Node syntax and git diff --check passed for the receiving survey tooling. Installed v491 Heartwood replay is in flight."
+    "MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-heartwood-sanctum passed the full installed v491 Elderwood chain, exact cold offline pose and save, and old-slot preservation."
   ],
   "files": [
-    "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v491-v52-desert-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v491-v52-desert-village-stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-11/v491-v52-desert-village-parity.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/evidence/2026-12-11/v491-stock-generated-heartwood.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Use the exact v52 disposable stage and source from the handoff. Decompress the stage and run tests/civ-closed-game-browser.mjs with --surveyed-village, --surveyed-evidence, --placement-identities and --generated-village-visuals.",
-    "The reviewed v51 cohort remains playable in the development candidate. The public Home Screen remains on 20261129-veilreach-corrective-v2."
+    "Use the exact v52 native stage and report linked from the handoff. Continue with the same six frozen Builder payloads and v52 scope.",
+    "The installed qualified Elderwood candidate is 20261211-generated-heartwood-sanctum-rc1. The public Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
