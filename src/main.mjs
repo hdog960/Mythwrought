@@ -700,6 +700,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   catch(error){villagePlayLease?.close();fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
 
   let caveDiscovery={inside:false,last:-Infinity,discoveries:0};
+  let caveObservationWorld=null;
   let selected=BLOCK.STONE,selectedRotation=0,pack3Yaw=0;
   let pack2Selection=null;
   let outlineKey='',outlineCount=0,editFeedback=[];
@@ -3900,6 +3901,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
         if(!g2CreativeEnabled)exploration.observeUnderworldLanding();
         caveDiscovery=updateCaveDiscovery(caveDiscovery,naturalCaveCorridor(world,player),now);
+        caveObservationWorld=world;
         if(caveDiscovery.entered){exploration.observeCavePassage();message('Natural cave passage discovered · explore carefully');}
       }
       const buffer=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
@@ -3930,6 +3932,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // Deep cave visibility falls into a dark atmosphere beyond the real
       // near and far rock meshes. Surface entrances keep their outdoor sky.
       const caveShade=combinedWorld()?Math.max(0,Math.min(1,(-player.feet-10)/10)):0;
+      if(worldEditSound?.ambienceActive()){
+        const section=runtimeSectionForY(player.feet);
+        const resident=section!==null&&chunks.has(runtimeMeshKey(chunkCoord(player.x),chunkCoord(player.z),section));
+        const caveKnown=caveObservationWorld===world,underground=caveKnown&&caveDiscovery.inside;
+        const biome=s6Biome?.name??(s6V6||s6SourceState==='authoritative-profile-source'?'plains':null);
+        worldEditSound.observeEnvironment({epoch:world,
+          loaded:resident&&caveKnown&&(underground||caveShade===0&&biome!==null),
+          underground,biome,daylight:atmosphere.daylight},dt);
+      }
       // Submit bounded visual uploads before this frame's terrain draws.
       const veilreachCamera={eye:eye(),forward:facing(),right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)],aspect:w/h,tan:Math.tan(72*Math.PI/360)};
       veilreachDistance.prepare({world:world.base,player,chunks,caveShade,camera:veilreachCamera});
@@ -6548,10 +6559,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   });
   const audioContext=globalThis.AudioContext??globalThis.webkitAudioContext;
   const soundControl=document.getElementById('worldSoundEffects');
-  if(soundControl&&typeof audioContext==='function'){
-    worldEditSound=mountWorldEditSound({gestureTarget:document,control:soundControl,
+  const ambienceControl=document.getElementById('worldAmbience');
+  if(soundControl&&ambienceControl&&typeof audioContext==='function'){
+    worldEditSound=mountWorldEditSound({gestureTarget:document,control:soundControl,ambienceControl,
       createContext:()=>new audioContext(),
       canUnlock:()=>help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost,
       blockNames:BLOCK_NAMES});
-  }else if(soundControl)soundControl.disabled=true;
+  }else{
+    if(soundControl)soundControl.disabled=true;
+    if(ambienceControl)ambienceControl.disabled=true;
+  }
 }
