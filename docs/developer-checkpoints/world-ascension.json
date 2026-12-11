@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d8d339a0a6e371ee6907a4813414d5924ee4db8a",
+  "head": "0feaa683851179b1c958ef4a6edad5a4e918ebc8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Native authored settlement terrain below the existing player-edit ceiling",
+  "phase": "Native save slot and journal bind exact authored terrain sources",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The native terrain reader verifies both pinned seed −88 paved stages and matches all 330768 original cells across 43 buildings. The profile consumes the read-only terrain base in an isolated replay. Two native player removals save as two schema-1 rows and restore correctly. Foreign scopes, altered hashes and overlapping successor saves are refused. Existing raw save limits and historical profiles hold.",
-  "blocker": "Production mounting still needs an authenticated durable source reference and exact original owner receipts. Physical iPhone is unavailable in the workspace.",
-  "remaining": "Bind the authored source identity to the existing slot and readback owners before normal use. Qualify genuine placement and paving receipts, Pack 2 through Pack 5 content, portable save compatibility and ordinary startup. Continue the remaining unified Alpha gates and physical iPhone release qualification.",
-  "next": "Add authenticated authored-terrain identity to the native profiled slot read and write path. Compare the exact reviewed references before opening or changing the slot. Use the existing M2 and Pack 2 owners to write and cold-read two genuine player changes over the authored base, and prove missing or mismatched sources leave both old and new slots exact.",
+  "done": "A fresh profiled slot under its existing lease binds the exact two authored stage digests. The M2 and Pack 2 owners refuse a missing or changed terrain source before opening or writing, and a stale writer cannot alter the slot. The archived native rehearsal reopened 5123 original Pack 2 cells and two player edits, recovered an interrupted primary from the existing journal and preserved the historical same-seed city and separate ordinary save.",
+  "blocker": "The two original seed −88 sources have a verified native slot and journal replay. Portable saves, receipt-bound production activation and physical iPhone acceptance are still open.",
+  "remaining": "Connect portable exports and inspection to the verified authored source identity. Then integrate exact placement and paving receipts, other construction owners, an admitted startup package, broader Alpha qualification, physical iPhone and the authorized web release.",
+  "next": "Add a versioned source reference to the existing profiled portable export and inspection path for authored slots. Require the same authenticated terrain before restoring its player edits or native Pack 2. Preserve version-1 exports byte-for-byte and reject a missing or conflicting reference. Leave ordinary activation gated until the full native and portable paths can recover.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native archive replay matched 330768 authored cells from 41452 runs, checked two real player removals through restoreFourRegionWorld, cleared them by restoring the original material and preserved the 300000-row raw limit.",
-    "Altered stage pin, foreign world, overlapping exact successor archives and a world supplied with the foreign baseline were refused. Existing landscape outside the approved cells and historical save behavior passed. All 41 focused native and cache tests passed and the manifest verified 940 sources."
+    "The native authored slot audit preserved all 330768 original terrain cells, reopened 5123 Pack 2 cells, two player edits and the exact interrupted journal. A withdrawn lease, wrong/missing source, stale writer and attempted bind over an old slot made no unauthorized changes.",
+    "All 51 focused persistence, profiled bridge and cache tests passed. The candidate manifest verified 940 sources."
   ],
   "files": [
-    "src/civilization/reviewed-authored-terrain.mjs",
-    "src/manual-biomes/profile-world.mjs",
+    "src/persistence.mjs",
     "src/manual-biomes/profile-storage.mjs",
     "src/manual-biomes/m2-runtime-bridge.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/civilization/reviewed-authored-terrain.mjs",
     "tools/civilization/audit-reviewed-authored-terrain.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v441-authored-terrain-slot.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v440-reviewed-authored-terrain.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v439-installed-device-build-report.json",
     "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }
