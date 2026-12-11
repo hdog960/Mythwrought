@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "74d38351c3a079076241af9cb23fbfbc97004aaf",
+  "head": "3f96645651d8a28880679e0cf3e3a53a4d5d6fc8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — generated world First Descent with offline receipts",
+  "phase": "Web Alpha 1.0 — repeatable generated Cave Surveyor",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v457 20261211-generated-first-descent-rc1 uses the existing Adventure quest owner on the actual generated v46 cave route. Chromium accepted First Descent through the stock journal and completed it offline on a physically supported native station on seed 27051. The three exact acceptance, observation and completion receipts and original terrain save reopened byte for byte offline.",
-  "blocker": "Previous production remains on the Home Screen. The target physical iPhone and recorder qualification have not run.",
-  "remaining": "Connect repeatable Cave Surveyor to distinct native cave identities in random worlds. Continue original Forgotten Depths, settlements and the other Alpha release requirements.",
-  "next": "Integrate the original-offset stable legacy cave component identities into the existing Cave Surveyor transaction and journal. Verify a second pose in the same cave cannot count, new caves can complete the normal quest, and the receipt history cold-replays.",
+  "done": "Candidate v458 20261211-generated-cave-surveyor-rc1 identifies genuine legacy caves by connected source interior. Stock Chromium completed both original Surveyor attempts offline across six distinct natural caves in generated v46 seed 27051. Another position in the same cave and the prior attempt's cave were refused. All 13 receipts and exact terrain bytes reopened disconnected, including unchanged First Descent receipts.",
+  "blocker": "The prior release remains public on the Home Screen. The final hardware and installed recorder checks still require the physical iPhone.",
+  "remaining": "Continue missing random-world settlement, Forgotten Depths and other original Alpha systems. Add v46 to the existing physical settlement survey protections and run the focused native source comparison.",
+  "next": "Use the existing v46-aware Peaks terrace and rift protection in the original Settlement survey. Publish the focused native witness, then continue ordinary settlement source admission and integration.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "31 focused menu, save-contract, update and PWA cache checks passed",
-    "Installed Chromium v156 native generated First Descent offline and three exact cold transaction receipts",
-    "951 source manifest digests verified"
+    "17 focused native cave identity, app update and offline cache checks passed",
+    "Installed Chromium v156 both Surveyor attempts, duplicate refusal and 13 exact cold receipts",
+    "952 source manifest digests verified"
   ],
   "files": [
+    "src/age-of-discovery/generated-cave-surveyor.mjs",
     "src/age-of-integration/first-descent-fixture.mjs",
-    "src/age-of-discovery/first-descent-journal.mjs",
-    "src/main.mjs",
-    "src/world-ascension/underworld-entrance.mjs",
+    "tests/generated-cave-surveyor.test.mjs",
     "tests/world-ascension-peaks-offline-browser.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v457-generated-first-descent-offline.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v458-generated-cave-surveyor-offline.json",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ]
