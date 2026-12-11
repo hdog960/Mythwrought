@@ -27,29 +27,26 @@ export class FrameHistory {
   }
 }
 
-export function createRendererFlightCapture(initialBank){
+export function createRendererFlightCapture(){
   const frames=new FrameHistory(3600);
-  const peaks={allocatedBytes:0,triangleVertices:0,stagingCpuBytes:0,physicalOwners:0,physicalGpuBytes:0,visibleVolumes:0};
-  let uploadedBytes=0,lastUploaded=initialBank?.uploadedBytes??0,bankResets=0,mountedFrames=0,contextLosses=0;
+  const peaks={physicalOwners:0,physicalGpuBytes:0,visibleUpperVertices:0,maxUpperUploadBytes:0};
+  let uploadedUpperBytes=0,framesWithVisibleUpper=0,contextLosses=0;
   return {
-    frame(now,bank,upper){
+    frame(now,upper,drawnVertices){
       frames.frame(now,true,Infinity);
-      if(bank?.mode!=='native-v2')return;
-      mountedFrames++;
-      const uploadCount=bank.uploadedBytes??0;
-      if(uploadCount<lastUploaded)bankResets++;
-      uploadedBytes+=uploadCount<lastUploaded?uploadCount:uploadCount-lastUploaded;
-      lastUploaded=uploadCount;
-      peaks.allocatedBytes=Math.max(peaks.allocatedBytes,bank.allocatedBytes??0);
-      peaks.triangleVertices=Math.max(peaks.triangleVertices,bank.triangleVertices??0);
-      peaks.stagingCpuBytes=Math.max(peaks.stagingCpuBytes,bank.peakCpu??0);
       peaks.physicalOwners=Math.max(peaks.physicalOwners,upper.owners);
       peaks.physicalGpuBytes=Math.max(peaks.physicalGpuBytes,upper.bytes);
-      peaks.visibleVolumes=Math.max(peaks.visibleVolumes,bank.visibleVolumes??0);
+      peaks.visibleUpperVertices=Math.max(peaks.visibleUpperVertices,drawnVertices);
+      if(drawnVertices>0)framesWithVisibleUpper++;
+    },
+    uploadUpper(bytes){
+      uploadedUpperBytes+=bytes;
+      peaks.maxUpperUploadBytes=Math.max(peaks.maxUpperUploadBytes,bytes);
     },
     pause(){frames.frame(0,false);},
-    contextLost(){contextLosses++;bankResets++;lastUploaded=0;frames.frame(0,false);},
-    report(){return {foregroundFrameIntervals:frames.stats(),mountedFrames,peaks:{...peaks},uploadedBytes,bankResets,contextLosses};}
+    contextLost(){contextLosses++;frames.frame(0,false);},
+    report(){return {renderer:'resident-chunks',foregroundFrameIntervals:frames.stats(),framesWithVisibleUpper,
+      peaks:{...peaks},uploadedUpperBytes,contextLosses};}
   };
 }
 export function gripClearance(left,right,view){

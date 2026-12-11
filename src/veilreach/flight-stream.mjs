@@ -84,7 +84,7 @@ export function veilreachCoveredExchange(chunks,wanted,hasVisual){
 // Keep outgoing buffers resident until replacement geometry uploads. Select
 // only the losses required to fit steady-state limits, preferring owners that
 // already have a visual substitute. Admission still validates staging bytes.
-export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual,protectedKeys=null){
+export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual=()=>false,protectedKeys=null){
   const upper=upperGpuStats(chunks);
   const incomingUpper=incoming.section>0?incoming.bytes:0;
   let total=chunks.size+1,owners=upper.owners+Number(incomingUpper>0),bytes=upper.bytes+incomingUpper;

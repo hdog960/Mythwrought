@@ -19,7 +19,12 @@ export function planHeightStream(world,player,legacy){
   const key=runtimeMeshKey(a,b,s),required=body.has(key);
   const mountainApproach=!near&&s===1&&withinNeighbor&&base.surfaceApproachUpperOccupied?.(key)===true;
   const frostboundCrown=!natural&&s>1&&s<=4&&withinNeighbor&&base.surfaceFrostboundCrownOccupied?.(key)===true;
-  const occupied=mountainApproach||frostboundCrown||upperOccupancy(world,key,{natural:natural||nearby||required});
+  // Sky islands use the local physical window in Y as well as X/Z. Edits and
+  // surface landmarks still use their original admission rules.
+  const withinSkyWindow=!base.upperSourceProfile||Math.abs(s-active)<=2;
+  const surfaceLandmark=natural&&!withinSkyWindow&&base.surfaceApproachUpperOccupied?.(key)===true;
+  const occupied=mountainApproach||frostboundCrown||surfaceLandmark||
+   upperOccupancy(world,key,{natural:natural&&withinSkyWindow||nearby||required});
   if(!required&&!nearby&&!occupied)continue;
   const y=runtimeSectionBounds(s);
   const score=distance(x,a*16,(a+1)*16)**2+distance(z,b*16,(b+1)*16)**2+
