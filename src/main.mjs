@@ -3820,10 +3820,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // independent stepPlayer call that would detach the camera on iPhone.
       jumpQueued=false;
     }else{
+      const beforeX=player.x,beforeZ=player.z,beforeFeet=player.feet,wasGrounded=player.onGround;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt);
       jumpQueued=false;
-      if(result.landed && !result.stepped)
+      if(result.landed && !result.stepped){
         canvas.dataset.landings=String((Number(canvas.dataset.landings)||0)+1);
+        if(worldEditParticles&&!wasGrounded&&player.onGround&&dt>0&&dt<=.05&&
+          Math.hypot(player.x-beforeX,player.z-beforeZ)<=dt*5.5+.03&&Math.abs(player.feet-beforeFeet)<=1.05){
+          const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet-.065);
+          const section=runtimeSectionForY(y);
+          const resident=section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+          const block=resident?world.get(x,y,z):BLOCK.AIR;
+          if(block!==BLOCK.AIR&&world.stagedNonblockClimb?.(player)!==true&&waterImmersion(world,player)<.35)
+            worldEditParticles.landing(world,player,result,block);
+        }
+      }
     }
     const arrowsX=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0);
     const arrowsY=(keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0);

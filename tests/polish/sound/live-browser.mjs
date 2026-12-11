@@ -4,6 +4,8 @@ import { chromium } from 'playwright';
 
 const app = process.env.MYTHWROUGHT_SOUND_URL ?? 'http://127.0.0.1:4173/?production-ui=1';
 const particles = process.argv.includes('--particles');
+const landings = process.argv.includes('--landings');
+assert.ok(!landings || particles, 'Landing rehearsal requires the native particle probe');
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
   args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -135,7 +137,7 @@ try {
   await openSettings();
   await mute.uncheck();
   if (particles) {
-    assert.ok(await page.getByRole('checkbox', { name: 'Block edit particles' }).isChecked());
+    assert.ok(await page.getByRole('checkbox', { name: 'Particles', exact: true }).isChecked());
     await page.emulateMedia({ reducedMotion: 'reduce' });
   }
   await closeSettings();
@@ -181,6 +183,7 @@ try {
   assert.equal(await rec.count(), 1);
   assert.equal((await probe()).contextStates.length, 0);
   let particleRecovery;
+  let landingReplay;
   if (particles) {
     console.error('Verify the native particle renderer after real WebGL context recovery');
     await page.evaluate(async () => {
@@ -203,6 +206,36 @@ try {
     await page.locator('#dig').tap();
     await waitEdits(mutedMine);
     await waitParticle(12, mutedMine);
+    if (landings) {
+      console.error('Verify touch jumps and resident landings use the original particle pool');
+      await page.evaluate(() => window.__mythwroughtTest.teleport(14.5, .5));
+      await waitFrames(70);
+      const jump = async () => {
+        const prior = await page.locator('#scene').getAttribute('data-landings');
+        await page.locator('#jump').tap();
+        await page.waitForFunction(() => document.querySelector('#scene').dataset.playerGrounded === 'false');
+        await page.waitForFunction(prior => {
+          const state = document.querySelector('#scene').dataset;
+          return state.playerGrounded === 'true' && Number(state.landings) === Number(prior ?? 0) + 1;
+        }, prior);
+      };
+      const before = (await probe()).particleDraws.length;
+      await jump();
+      await waitParticle(8, mutedMine);
+      assert.ok((await probe()).particleDraws.slice(before).some(row => row.instances === 8));
+      await waitFrames(70);
+
+      await openSettings();
+      const control = page.getByRole('checkbox', { name: 'Particles', exact: true });
+      await control.uncheck();
+      await closeSettings();
+      const disabledDraws = (await probe()).particleDraws.length;
+      await jump();
+      await waitFrames(4);
+      assert.equal((await probe()).particleDraws.length, disabledDraws);
+      assert.deepEqual((await saved()).edits, mutedMine);
+      landingReplay = { touchJumps: 2, activeInstances: 8, disabledDraws: 0, editBytesPreserved: true };
+    }
   }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({
@@ -215,6 +248,7 @@ try {
       particleInstances: [...new Set(playing.particleDraws.map(entry => entry.instances))],
       rejectedEditNoParticles: true, reducedMotionSuppressesParticles: true, particleRecovery,
     } : {}),
+    ...(landings ? { landingReplay } : {}),
   }, null, 2));
 } finally {
   await browser.close();

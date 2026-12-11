@@ -6,8 +6,11 @@ import { createParticleRenderer } from './renderer.mjs';
 export function mountWorldEditParticles({ gl, control, mediaQuery, blockNames }) {
   const pool = createParticlePool();
   const renderer = createParticleRenderer(gl, pool);
-  const observations = createParticleObservations({ pool, materialForBlock: createMaterialResolver(blockNames) });
+  const materialForBlock = createMaterialResolver(blockNames);
+  const observations = createParticleObservations({ pool, materialForBlock });
   let eventId = 0;
+
+  const enabled = () => control.checked && !control.disabled && mediaQuery?.matches !== true;
 
   function configure() {
     pool.configure({ enabled: control.checked && !control.disabled, reducedMotion: mediaQuery?.matches === true });
@@ -26,8 +29,13 @@ export function mountWorldEditParticles({ gl, control, mediaQuery, blockNames })
       if (observations.begin({ epoch, active, dt })) pool.step(dt);
     },
     persistedEdit(epoch, result) {
-      if (control.checked && !control.disabled && mediaQuery?.matches !== true)
+      if (enabled())
         observations.edit({ epoch, id: 'world-edit:' + ++eventId, result, persisted: true });
+    },
+    landing(epoch, player, result, block) {
+      if (enabled())
+        observations.landing({ epoch, id: 'world-land:' + ++eventId, player, result,
+          mode: 'walking', material: materialForBlock(block), confirmed: true });
     },
     draw(camera, width, height) {
       if (!pool.count()) return;
