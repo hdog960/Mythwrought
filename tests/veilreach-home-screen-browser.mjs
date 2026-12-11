@@ -38,8 +38,12 @@ const scope='/Mythwrought/';
 let source=prior,withholdCandidateAsset=false,withheldRequests=0;
 let originDisconnected=false;
 const retryRequests={ worker:0, assets:0, missing:[] };
+const offlineRequests=new Set();
 const server=createServer(async(req,res)=>{
-  if(originDisconnected)return req.socket.destroy();
+  if(originDisconnected){
+    if(offlineRequests.size<30)offlineRequests.add(req.url);
+    return req.socket.destroy();
+  }
   let retriedAsset=null;
   try{
     const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
@@ -72,7 +76,14 @@ const webkitProfile=webkitUpgrade?await mkdtemp(join(tmpdir(),'mythwrought-insta
 const context=webkitProfile?await webkit.launchPersistentContext(webkitProfile,{...screen,
   executablePath:process.env.WEBKIT_EXECUTABLE_PATH||undefined}):await browser.newContext(screen);
 const page=context.pages()[0]??await context.newPage(),errors=[];
+const failedRequests=new Set(),browserErrors=new Set();
 page.on('pageerror',e=>errors.push(e.message));
+page.on('requestfailed',request=>{
+  if(failedRequests.size<30)failedRequests.add(request.url()+' '+request.failure()?.errorText);
+});
+page.on('console',message=>{
+  if(message.type()==='error'&&browserErrors.size<15)browserErrors.add(message.text());
+});
 page.on('dialog',dialog=>dialog.accept());
 const state=()=>page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
 const settle=()=>page.waitForFunction(()=>
@@ -240,7 +251,7 @@ try{
       return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
         distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
         notice:document.querySelector('#notice:not([hidden])')?.textContent, saveKeys };
-    }),errors);
+    }),{errors,failedRequests:[...failedRequests],offlineRequests:[...offlineRequests],browserErrors:[...browserErrors]});
   }catch{}
   throw error;
 }finally{
