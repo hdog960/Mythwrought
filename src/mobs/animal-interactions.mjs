@@ -1,5 +1,6 @@
 import { distanceTo, eligibleTarget } from './behavior.mjs';
 import { planAnimalCommand } from '../age-of-discovery/animal-command.mjs';
+import { sameSpeciesProfile } from './species.mjs';
 
 const isAwake = mob => mob && ['idle', 'active'].includes(mob.state);
 const BREEDING_COOLDOWN_MS = 18_000;
@@ -190,7 +191,7 @@ export class AnimalInteractions {
       !this.#world.residentAt(parent.position) || this.#world.environment(parent.position).hazard)) return null;
     const { species } = first;
     const nearby = this.#engine.all().filter(mob =>
-      mob.species === species && distanceTo(first.position, mob.position) <= 12);
+      sameSpeciesProfile(mob.species, species) && distanceTo(first.position, mob.position) <= 12);
     if (nearby.length >= Math.max(3, species.population.localLimit)) return null;
     const [x, y, z] = first.position;
     for (const [dx, dz] of [[0, 1.4], [0, -1.4], [-1.4, 0], [1.4, 0]]) {
@@ -203,7 +204,7 @@ export class AnimalInteractions {
             !(species.movement.capabilities.includes('swim') && this.#world.volume(point,species.body)==='clear' &&
               this.#world.medium?.([point[0],point[1]+Math.min(.18,species.body.height*.3),point[2]])==='water')) ||
           nearby.some(mob => distanceTo(point, mob.position) < species.body.radius * 2)) continue;
-      const child = this.#engine.spawn(species.id, point, { juvenile: true });
+      const child = this.#engine.spawn(species.id, point, { juvenile: true, scaledJuvenile: owner !== null });
       if (!child) return null;
       for (const id of [firstId, secondId]) this.#recentParents.set(id, this.#timeMs + BREEDING_COOLDOWN_MS);
       if (saveBirth) {

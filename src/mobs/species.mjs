@@ -239,3 +239,19 @@ if (speciesRegistry.length !== 40 || byId.size !== 40 || passive.length !== 20 |
 export function getSpecies(id) {
   return byId.get(id);
 }
+
+export const JUVENILE_RENDER_SCALE = .65;
+const adultByJuvenile = new WeakMap();
+
+export function juvenileSpeciesProfile(adult) {
+  const body = Object.freeze({ ...adult.body,
+    radius: adult.body.radius * JUVENILE_RENDER_SCALE,
+    height: adult.body.height * JUVENILE_RENDER_SCALE });
+  const profile = Object.freeze({ ...adult, body });
+  adultByJuvenile.set(profile, adult);
+  return profile;
+}
+
+export function sameSpeciesProfile(first, second) {
+  return (adultByJuvenile.get(first) ?? first) === (adultByJuvenile.get(second) ?? second);
+}

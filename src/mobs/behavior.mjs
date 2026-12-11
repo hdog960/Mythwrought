@@ -4,6 +4,7 @@ import { validPoint } from './world-query.mjs';
 import { familiarWildlife } from './familiar-wildlife.mjs';
 import { originalWildlife } from './original-wildlife.mjs';
 import { hostileTactics } from './hostile-tactics.mjs';
+import { sameSpeciesProfile } from './species.mjs';
 
 export const distanceTo = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const atEye = (point, height) => [point[0], point[1] + height * .72, point[2]];
@@ -195,7 +196,7 @@ export class BehaviorController {
       }
     }
     const leader = peers.find(other => other.id !== mob.id && other.id < mob.id &&
-      other.species === mob.species && other.state !== 'dormant' &&
+      sameSpeciesProfile(other.species, mob.species) && other.state !== 'dormant' &&
       distanceTo(other.position, mob.position) < 6);
     if (leader && distanceTo(leader.position, mob.position) > 1.65) {
       setState(memory, profile.travel);
@@ -276,7 +277,7 @@ export class BehaviorController {
         }
       }
       if (mob.species.id === 'cloudfinch') {
-        const lead = peers.find(other => other.id < mob.id && other.species === mob.species &&
+        const lead = peers.find(other => other.id < mob.id && sameSpeciesProfile(other.species, mob.species) &&
           other.motionMode === 'fly' && distanceTo(mob.position,other.position) < 5);
         if (lead) goal = [lead.position[0]-.7,lead.position[1]-.14,lead.position[2]-.55];
       }
@@ -349,7 +350,7 @@ export class BehaviorController {
       return { direction:[dx/distance,dz/distance],pace:.65 };
     }
     if (tactic.pack && seen.visible && seen.distance > 2.25 && memory.state === 'pursue') {
-      const leader = peers.find(other=>other.id<mob.id && other.species===mob.species &&
+      const leader = peers.find(other=>other.id<mob.id && sameSpeciesProfile(other.species, mob.species) &&
         other.state==='active' && distanceTo(other.position,mob.position)<4.4);
       if (leader) {
         const dx=seen.target.position[0]-mob.position[0], dz=seen.target.position[2]-mob.position[2];

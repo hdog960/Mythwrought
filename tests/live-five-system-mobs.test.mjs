@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
-import {speciesRegistry} from '../src/mobs/species.mjs';
+import {JUVENILE_RENDER_SCALE,speciesRegistry} from '../src/mobs/species.mjs';
 import {meshes} from '../mob-preview/models.mjs';
 import {createLiveMobSession,mobSaveKey,LIVE_MOB_COUNT,classifyLiveBiome}
   from '../src/mobs/live-game.mjs';
@@ -71,11 +71,20 @@ test('live breeding authorizes both parents and verifies the offspring and coold
   assert.ok(offspring);
   const saved=storage.getItem(key),savedRoster=JSON.parse(JSON.parse(saved).payload);
   assert.equal(savedRoster.breedingCooldowns.length,2);
-  assert.ok(savedRoster.engine.entities.some(({id,juvenile})=>id===offspring.id&&juvenile));
+  assert.ok(savedRoster.engine.entities.some(({id,scaledJuvenile})=>id===offspring.id&&scaledJuvenile===true));
+  const adult=speciesRegistry.find(species=>species.id==='cow');
+  assert.equal(offspring.species.body.height,adult.body.height*JUVENILE_RENDER_SCALE);
+  assert.equal(offspring.species.body.radius,adult.body.radius*JUVENILE_RENDER_SCALE);
   retry.dispose({save:false});
+  const [calfX,calfY,calfZ]=offspring.position;
+  assert.equal(world.set(Math.floor(calfX),Math.floor(calfY)+1,Math.floor(calfZ),BLOCK.STONE),true);
   const resumed=build();
   assert.equal(resumed.status().readonly,false);
-  assert.deepEqual(resumed.engine.get(offspring.id)?.position,offspring.position);
+  const restoredCalf=resumed.engine.get(offspring.id);
+  assert.deepEqual(restoredCalf?.position,offspring.position);
+  assert.equal(resumed.query.volume(restoredCalf.position,adult.body),'solid');
+  assert.equal(resumed.query.volume(restoredCalf.position,restoredCalf.species.body),'clear');
+  assert.ok(['idle','active'].includes(restoredCalf.state));
   // Leave room for another calf so the next refusal must be the saved cooldown.
   assert.equal(resumed.engine.transition(offspring.id,'removed'),true);
   assert.match(resumed.breedNearby({requireOwnership:true}),/two nearby healthy matching adults/);

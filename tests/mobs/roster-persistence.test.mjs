@@ -59,6 +59,11 @@ test('bad version, damaged bytes and duplicate identities are rejected atomicall
   assert.throws(()=>restoreRoster(bytes.replace('deer','wolf'),fixture.query),/checksum/);
   assert.throws(()=>restoreRoster(JSON.stringify({...original,schema:99}),fixture.query),/schema/);
   const payload=JSON.parse(original.payload);
+  payload.engine.entities[0].scaledJuvenile=true;
+  const forged=JSON.stringify(payload);
+  assert.throws(()=>restoreRoster(JSON.stringify({...original,payload:forged,checksum:saveFingerprint(forged)}),
+    fixture.query),/juvenile body profile/);
+  delete payload.engine.entities[0].scaledJuvenile;
   payload.engine.entities.push({...payload.engine.entities[0]});
   const text=JSON.stringify(payload);
   assert.throws(()=>restoreRoster(JSON.stringify({schema:1,payload:text,checksum:saveFingerprint(text)}),fixture.query),/identity/);
@@ -80,6 +85,10 @@ test('a breeding cooldown survives the original roster save and keeps its remain
   const mate=first.engine.spawn('cow',[1.6,-2,.5]);
   const child=first.animals.breed(cow,mate);
   assert.ok(child);
+  const legacyJuvenileBytes=serializeRoster(first);
+  const legacyJuvenile=restoreRoster(legacyJuvenileBytes,first.query);
+  assert.deepEqual(legacyJuvenile.engine.get(child).species.body,first.engine.get(cow).species.body);
+  assert.equal(serializeRoster(legacyJuvenile),legacyJuvenileBytes);
   assert.equal(first.engine.transition(child,'removed'),true);
   for(let i=0;i<10;i++)first.animals.advance(.2);
   const raw=serializeRoster(first);

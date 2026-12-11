@@ -2,7 +2,7 @@
 // authored preview catalog; this draw path shares the REAL voxel depth buffer.
 // The old preview renderer is deliberately not used as a second game canvas.
 import {meshes} from '../../mob-preview/models.mjs';
-import {speciesRegistry} from './species.mjs';
+import {JUVENILE_RENDER_SCALE,speciesRegistry} from './species.mjs';
 import {LIVE_CREATURE_DRAW_LIMIT,LIVE_PROJECTILE_IDS,selectLiveDrawEntries} from './live-projectile-budget.mjs';
 
 const MAX_VISIBLE=LIVE_CREATURE_DRAW_LIMIT, MAX_GPU_MODELS=12, MAX_DISTANCE=32;
@@ -37,7 +37,7 @@ void main(){
   else p.z+=aJoint*cycle*aMotion.x*.12*max(0.0,.9-p.y);
   p.y+=sin(uTime*3.0+aMotion.w)*.015+abs(cycle)*aMotion.x*.016;
   if(aMotion.z>.5) p=vec3(-p.y,p.x+.24,p.z);
-  if(aMotion.z<-.5) p*=.65;
+  if(aMotion.z<-.5) p*=${JUVENILE_RENDER_SCALE};
   float sy=sin(aTransform.w),cy=cos(aTransform.w);
   vec3 pos=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z)+aTransform.xyz;
   vec3 d=pos-uEye;

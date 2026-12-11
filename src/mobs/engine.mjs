@@ -1,4 +1,4 @@
-import { getSpecies, normalizeSpecies } from './species.mjs';
+import { getSpecies, juvenileSpeciesProfile, normalizeSpecies } from './species.mjs';
 import { moveBody } from './movement.mjs';
 import { validPoint } from './world-query.mjs';
 
@@ -75,11 +75,13 @@ export class MobEngine {
     this.#events.push(Object.freeze(event));
   }
 
-  spawn(speciesId, point, { dormant = false, homeChunk = null, juvenile = false } = {}) {
+  spawn(speciesId, point, { dormant = false, homeChunk = null, juvenile = false, scaledJuvenile = false } = {}) {
     if (this.#disposed || this.#entities.size >= this.#maxEntities ||
         this.#next >= Number.MAX_SAFE_INTEGER-1 || !validPoint(point)) return null;
-    const species = this.#resolveSpecies(speciesId);
-    if (!species || species.implementation !== 'preview') return null;
+    const adult = this.#resolveSpecies(speciesId);
+    if (!adult || adult.implementation !== 'preview' ||
+        (scaledJuvenile && (juvenile !== true || !adult.breeding.eligible))) return null;
+    const species = scaledJuvenile === true ? juvenileSpeciesProfile(adult) : adult;
     // Admission is read-only until every physical-world supplier completes.
     // Do not reserve an identity, awake slot or event for a stale sample.
     const originalPoint = [...point];
@@ -103,6 +105,7 @@ export class MobEngine {
       grounded, homeChunk, important: false, motionMode: 'walk',
       randomState: (this.#seed ^ Math.imul(count, 0x9e3779b9)) >>> 0
     };
+    if (scaledJuvenile === true) entity.scaledJuvenile = true;
     if (awake.has(state)) this.#awake++;
     this.#entities.set(id, entity);
     this.#emit({ type: 'spawn', id, state });
@@ -276,6 +279,7 @@ export class MobEngine {
         id:mob.id,species:mob.species.id,origin:[...mob.origin],position:[...mob.position],
         velocity:[...mob.velocity],yaw:mob.yaw,state:mob.state,health:mob.health,
         homeChunk:mob.homeChunk,important:mob.important,juvenile:mob.juvenile,randomState:mob.randomState,
+        ...(mob.scaledJuvenile === true ? { scaledJuvenile: true } : {}),
         ...(mob.encounter === true ? { encounter: true } : {}),
       }))
     };
@@ -301,7 +305,11 @@ export class MobEngine {
       if (encounter && (resolveSpecies(row.species) || getSpecies(row.species) ||
           row.important !== false || row.juvenile !== false || row.homeChunk !== null || encounterAuthority.restore(row) !== true))
         throw TypeError('Invalid encounter lifecycle');
-      const species=encounter ? encounterProfile(encounterAuthority, row.id, row.species) : resolveSpecies(row.species);
+      const adult=encounter ? encounterProfile(encounterAuthority, row.id, row.species) : resolveSpecies(row.species);
+      if (Object.hasOwn(row, 'scaledJuvenile') &&
+          (row.scaledJuvenile !== true || row.juvenile !== true || !adult?.breeding.eligible))
+        throw TypeError('Invalid juvenile body profile');
+      const species=row.scaledJuvenile === true ? juvenileSpeciesProfile(adult) : adult;
       if (species?.implementation!=='preview' || !Object.hasOwn(transitions,row.state) ||
           !validPoint(row.origin) || !validPoint(row.position) || !validPoint(row.velocity) ||
           row.velocity.some(value=>Math.abs(value)>16) || !Number.isFinite(row.yaw) ||
