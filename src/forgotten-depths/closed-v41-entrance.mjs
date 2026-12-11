@@ -1,7 +1,8 @@
-import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
-import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
+import { createManual14SavedBridge, MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
+import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { isAetherwildsRelicGenerator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
-import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
+import { createPack5ConstructionLayer } from '../pack5-integration/construction-layer.mjs';
+import { loadPack5SidecarSafe, pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
 import { waterCell } from '../block-packs/pack-2/water.mjs';
@@ -53,6 +54,10 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
     const key = worldKey(x, y, z);
     return this.#floodWater.has(key) || this.#platformBlocks.has(key) ||
       this.#reservedTerrainCells.has(key) || this.#protectedCell(x, y, z);
+  }
+
+  ownsForgottenDepthsConstructionCell(x, y, z) {
+    return this.#readTerrain(x, y, z) !== undefined || this.ownsForgottenDepthsCell(x, y, z);
   }
 
   platformOwnership(...cell) {
@@ -129,12 +134,50 @@ class ForgottenDepthsTerrain extends Pack2LiveWorld {
   }
 }
 
+function validatesConstruction(world, storage) {
+  const { seed } = world, pack5 = pack5SidecarKey(seed);
+  const hasPack3 = storage.getItem(pack3OverlayKey(seed)) !== null;
+  const hasManual14 = storage.getItem(MANUAL14_STORAGE_PREFIX + seed) !== null;
+  const hasPack5 = [pack5, pack5 + '.journal', pack5 + '.backup'].some(key => storage.getItem(key) !== null);
+  if (!hasPack3 && !hasManual14 && !hasPack5) return true;
+
+  // Use the native bounded readers to check every occupied cell and attachment.
+  // A rejected Pack 5 journal may recover to an older image, so remember any
+  // conflict encountered during recovery as well as the selected image.
+  let overlaps = false;
+  const probe = { seed, edits: world.edits,
+    get: (...cell) => world.get(...cell), rotationAt: (...cell) => world.rotationAt(...cell),
+    getPack2State: (...cell) => world.getPack2State(...cell),
+    ownsForgottenDepthsConstructionCell(...cell) {
+      const owned = world.ownsForgottenDepthsConstructionCell(...cell);
+      overlaps ||= owned;
+      return owned;
+    },
+  };
+  const refuseWrite = () => { throw Error('Dungeon admission cannot change construction saves'); };
+  const readOnly = { getItem: key => storage.getItem(key), setItem: refuseWrite, removeItem: refuseWrite };
+  try {
+    if (hasPack3 && createPack3LiveBridge(probe, readOnly).blocked) return false;
+    if (hasManual14) {
+      const saved = createManual14SavedBridge(probe, readOnly);
+      if (saved.blocked) return false;
+      probe.manual14Layer = saved.layer;
+    }
+    if (hasPack5) {
+      const layer = createPack5ConstructionLayer(probe, { upperRebuild() {} });
+      loadPack5SidecarSafe(readOnly, layer);
+    }
+    return !overlaps;
+  } catch {
+    return false;
+  }
+}
+
 export function mountClosedV41Entrance(world, storage) {
   const seed = world?.seed, site = reviewedSites.get(seed);
   const generator = world?.base?.generationProfile?.generator;
-  if (!site || (generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR && !isAetherwildsRelicGenerator(generator)) ||
-      [MANUAL14_STORAGE_PREFIX + seed, pack3OverlayKey(seed), pack5SidecarKey(seed)].some(key => storage.getItem(key) !== null))
-    return world;
+  if (!site || world.forgottenDepthsSource ||
+      (generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR && !isAetherwildsRelicGenerator(generator))) return world;
 
   const candidate = candidateForRegion(seed, ...site.region);
   const graph = buildGraph(candidate);
@@ -348,5 +391,5 @@ export function mountClosedV41Entrance(world, storage) {
     hub: Object.freeze([hub.x, hub.y + 1, hub.z]), socket, theme: furnishing.theme.id,
     architecture: furnishing.architectureVersion, closedGates: furnishing.gates.length,
   }), layout);
-  return mounted;
+  return validatesConstruction(mounted, storage) ? mounted : world;
 }

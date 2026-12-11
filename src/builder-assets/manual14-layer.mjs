@@ -92,9 +92,9 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
   if(entries.size>maxCells)throw RangeError('Manual14 cell count exceeds budget');
   if(playerBody!==null&&!isBody(playerBody))throw TypeError('Invalid physical player bounds');
   for(const entry of entries.values()){
-   if(world.get(...entry.at)!==BLOCK.AIR||externalAt(entry.at))
+   if(world.ownsForgottenDepthsConstructionCell?.(...entry.at)||world.get(...entry.at)!==BLOCK.AIR||externalAt(entry.at))
     throw Error('Blocked by an existing saved/foreign physical cell');
-   for(const support of entry.supports)if(!solidAt(support,entries))
+   for(const support of entry.supports)if(world.ownsForgottenDepthsConstructionCell?.(...support)||!solidAt(support,entries))
     throw Error('Missing certified structural mount at '+key(support));
    if(playerBody&&entry.shape.collisionBoxes.some(b=>pointIn(playerBody,worldBox(b,entry.at))))
     throw Error('Physical placement intersects player');
