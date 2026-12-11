@@ -3,10 +3,11 @@
 // Test file lives strictly within G2B ownership; never replays real user saves.
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright');
 const origin=process.env.G2B_BROWSER_ORIGIN||'http://127.0.0.1:4174';
 const sizes=[[568,320],[667,375],[844,390],[932,430],[956,440],[1180,520]];
-const browser=await chromium.launch({headless:true,args:['--enable-webgl',
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--enable-webgl',
  '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const touch=(id,x,y)=>({id,x:Math.round(x),y:Math.round(y)});
 const center=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});

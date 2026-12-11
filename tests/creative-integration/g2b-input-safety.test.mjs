@@ -73,7 +73,10 @@ test('G2B pure two-thumb dispatch is released separately and does not steal',()=
 test('G2B source clears flight input on blur, visibility, map, context loss',()=>{
  assert.ok(src.includes('g2Pause(\'Touch interrupted; hover safely\')'));
  assert.ok(src.includes("window.addEventListener('blur',cancelAllPointers)"));
- assert.ok(src.includes("onOpen:()=>cancelAllPointers()"));
+ const mapStart=src.indexOf('const exploration=installExplorationMap(');
+ const mapEnd=src.indexOf('let jumpQueued=',mapStart);
+ assert.ok(mapStart>=0&&mapEnd>mapStart);
+ assert.match(src.slice(mapStart,mapEnd),/onOpen:\(\)=>\{[^}]*cancelAllPointers\(\);/);
  assert.ok(src.includes("canvas.addEventListener('webglcontextlost'"));
  assert.ok(src.includes('frameDriver.pause();cancelAllPointers()'));
 });
