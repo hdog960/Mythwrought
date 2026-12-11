@@ -118,7 +118,8 @@ async function readScopedReceipts(indexedDB, review, verifyCurrent) {
 }
 
 /** Finish each reviewed region in order before admitting the first play lease. */
-export async function placeNewReviewedSettlement({ storage, indexedDB, seed, generator, reservation, verifyCurrent }) {
+export async function placeNewReviewedSettlement({ storage, indexedDB, seed, generator, reservation, verifyCurrent,
+  onProgress = () => {} }) {
   const native = mountainV8Storage(storage);
   const key = reviewedSettlementReservationKey(seed);
   const witness = villagePlacementWitnessKey(seed);
@@ -128,8 +129,9 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
   if (!reviews) return;
   const host = { storage, indexedDB, seed, generator, verifyWriteAuthority: scope =>
     scope.seed === seed && scope.generator === generator && current() };
-  for (const { directory, review } of reviews) {
+  for (const [completed, { directory, review }] of reviews.entries()) {
     if (!current() || native.getItem(witness) !== null) return { ok: false, state: 'startup-changed' };
+    onProgress({ completed, total: reviews.length });
     if (await readScopedReceipts(indexedDB, review, current)) continue;
     const placed = await placeReviewedRegion({ ...host, native, current, directory, review });
     if (!placed?.ok) return placed;

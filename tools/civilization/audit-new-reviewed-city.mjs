@@ -502,7 +502,13 @@ try {
     }, { interruption, witness, multipleRegions: Boolean(mountain) });
     const page = await context.newPage();
     if (useWebKit) report.browser = context.browser()?.version() ?? await page.evaluate(() => navigator.userAgent);
-    if (retrySetup) await page.route(catalogRequest, route => route.abort());
+    let startupProgress;
+    if (retrySetup) await page.route(catalogRequest, async route => {
+      startupProgress = await page.locator('#notice').evaluate(element => ({
+        visible: !element.hidden, role: element.getAttribute('role'), message: element.textContent,
+      }));
+      await route.abort();
+    });
     if (interrupt && mountain) await page.route(catalogRequest, async route => {
       await page.evaluate(() => sessionStorage.setItem('interrupt-last-region', 'yes'));
       await route.continue();
@@ -581,6 +587,10 @@ try {
     if (retrySetup || initialFallback || firstLaunch)
       assert.equal(await page.evaluate(() => sessionStorage.getItem('reserved-before-select')), 'yes');
     if (retrySetup) {
+      assert.deepEqual(startupProgress, { visible: true, role: 'status',
+        message: 'Preparing settlement ' + regions.length + ' of ' + regions.length + '…' });
+      assert.equal(await page.locator('#notice').getAttribute('role'), 'alert');
+      assert.match(await page.locator('#notice').textContent(), /^World creation refused:/);
       const refused = await readCity(page);
       assert.equal(refused.seed, undefined);
       assert.equal(refused.digest, last.review.priorSaveSha256);
@@ -641,7 +651,10 @@ try {
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
     if (readVillageReopen) Object.assign(report, await readVillageReopen());
-    if (retrySetup) assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
+    if (retrySetup) {
+      assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');
+      assert.equal(await page.locator('#notice').isHidden(), true);
+    }
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
       initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
@@ -649,7 +662,8 @@ try {
       ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { dunefluteWriteRecoveredAfterEarlierSettlements: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
       ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeDunefluteRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
-        completedReceiptsRetiredReservationWithoutGeometry: true } : {}),
+        completedReceiptsRetiredReservationWithoutGeometry: true,
+        startupProgress, failureAnnounced: true, progressHiddenAfterRecovery: true } : {}),
       coldReopenExact: true, ...(prior.length ? { priorSeedPreserved: true } : {}) };
     await context.close();
     if (useWebKit) webkitContext = null;

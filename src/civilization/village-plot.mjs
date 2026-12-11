@@ -143,8 +143,15 @@ function orientedFootprint(contract, turns) {
 }
 
 export function hearthPlotReservation({ plan: { bounds: { min: [minX, , minZ], max: [maxX, , maxZ] } }, approaches }) {
-  const lanes = new Set(approaches.flat().map(([x, , z]) => x + ',' + z));
-  return (x, z) => (x >= minX && x < maxX && z >= minZ && z < maxZ) || lanes.has(x + ',' + z);
+  const lanes = new Map();
+  for (const approach of approaches) {
+    for (const [x, , z] of approach) {
+      let column = lanes.get(x);
+      if (!column) lanes.set(x, column = new Set());
+      column.add(z);
+    }
+  }
+  return (x, z) => (x >= minX && x < maxX && z >= minZ && z < maxZ) || lanes.get(x)?.has(z) === true;
 }
 
 // Return a witnessed plot and its short natural approach for development only.

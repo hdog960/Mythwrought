@@ -215,13 +215,27 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
   }
   if(pending!==null){
-    const result=await reviewed.placeNewReviewedSettlement({storage:raw,seed,generator,reservation:pending,indexedDB:globalThis.indexedDB,verifyCurrent});
-    if(!result?.ok)throw Error('New settlement preparation paused ('+(result?.state??'world-unavailable')+'). Reload to retry');
-    const latest=storage.getItem(reservation);
-    if(!verifyCurrent()||latest!==null&&latest!==pending)
-      throw Error('New settlement reservation changed while verifying the save');
-    if(latest===pending)storage.removeItem(reservation);
-    if(storage.getItem(reservation)!==null)throw Error('New settlement reservation could not be retired');
+    notice.setAttribute('role','status');
+    notice.textContent='Checking the settlement save…';
+    notice.hidden=false;
+    try{
+      const result=await reviewed.placeNewReviewedSettlement({
+        storage:raw,seed,generator,reservation:pending,indexedDB:globalThis.indexedDB,verifyCurrent,
+        onProgress({completed,total}){
+          notice.textContent='Preparing settlement '+(completed+1)+' of '+total+'…';
+        },
+      });
+      if(!result?.ok)throw Error('New settlement preparation paused ('+(result?.state??'world-unavailable')+'). Reload to retry');
+      const latest=storage.getItem(reservation);
+      if(!verifyCurrent()||latest!==null&&latest!==pending)
+        throw Error('New settlement reservation changed while verifying the save');
+      if(latest===pending)storage.removeItem(reservation);
+      if(storage.getItem(reservation)!==null)throw Error('New settlement reservation could not be retired');
+    }finally{
+      notice.hidden=true;
+      notice.textContent='';
+      notice.setAttribute('role','alert');
+    }
   }
   if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
   return openCombinedVillagePlayLease({storage:raw,seed});
