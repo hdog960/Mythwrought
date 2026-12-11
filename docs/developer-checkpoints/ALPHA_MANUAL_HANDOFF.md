@@ -126,6 +126,8 @@ Run `node dev-recovery/probe-v51-desert-workdays.mjs STAGE` on the decompressed 
 
 The closed v51 replay passed all six entrances, original placement and paving receipts, and the exact cold save. Use the new scope and receiving intake with the existing v47 bounded payloads. Run `node tools/civilization/audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY --hearth-village --native-report=NATIVE_REPORT --admission-report=INTAKE_REPORT --lease --candidate-sheet=CANDIDATES` before packaging a scoped approval. [Stock v51 village evidence](evidence/2026-12-11/v487-v51-desert-village-browser.json) · [Verified receiving intake](evidence/2026-12-11/v487-v51-desert-village-intake.json) · [Entrance captures](evidence/2026-12-11/v487-v51-desert-village-entrances)
 
+For the reviewed v51 village, reuse the exact v47 geometry in a temporary directory and decompress the v51 bounded index and approvals there as `catalog.json` and `approvals.json`. Set `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` to that directory and `MYTHWROUGHT_BUILDER_CHECKOUT` to the detached Builder source. Run `node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region` to qualify the exact placement and paving through the ordinary writer. [v51 bounded catalog](evidence/2026-12-11/v487-v51-desert-village-catalog.json.gz) · [Exact scoped approvals](evidence/2026-12-11/v487-v51-desert-village-approvals.json.gz) · [Native bounded lease](evidence/2026-12-11/v487-v51-desert-village-lease.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
