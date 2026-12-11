@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cd6a5ec973e5632632cd6bab95192da3d59c236f",
+  "head": "e23f36207ff133e27b52a42edaa9ad58215cddc4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV original physical collision shapes and offline REC",
+  "phase": "CIV exact terrain reads in native settlement traversal",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v415 reads the six original collision box bounds directly and refuses missing coordinates. The change preserves the exact native town placement and paving. Chromium still crossed the original entrance and the supported natural step, then cold-reopened the exact construction. An installed offline Chromium session saved and decoded both manual and automatic REC clips at their original coded dimensions under the existing cap.",
+  "done": "v416 reuses identical block reads inside each synchronous route walk. Each direction opens a fresh bounded cache and still runs original physical collision. The archived 105-position Duneflute route reproduces 1709 frames while the scoped block reads fall from 72222 to 336. Full native placement and paving remain byte identical.",
   "blocker": "The target physical iPhone is unavailable in the Linux workspace. The separate 43-building city combination still exceeds the original lower terrain restore limit.",
-  "remaining": "Continue Alpha performance and integration. Qualify physical iPhone recording duration, frame delivery and gameplay responsiveness at the original settings in the existing Alpha gate. The latest software automatic clip decoded 224 distinct frames in 29.435 seconds at 596 by 368.",
-  "next": "Reduce duplicate block reads inside each read-only native route traversal. Preserve the original physics, authored support, saved owners and independently measured exact paving before verifying startup again.",
+  "remaining": "Complete Alpha performance and integration. Qualify physical iPhone REC from 30 seconds downward at the original settings, along with native Share and the integrated device gate.",
+  "next": "Open the original Sunshale and Redwash workdays in the reviewed seed-180 Duneflute town using the exact placement and paving authority that already opens its innkeeper.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "67 targeted shape, movement, recorder and cache tests passed. The stage worker verifies 918 sources.",
-    "The native Duneflute placement and paving files reproduce byte for byte. Chromium crossed the original doorway, walked the cobbles and retained the original unpaved step and exact cold sidecars.",
-    "Installed offline Chromium decoded 3.047- and 29.435-second H.264 recordings. The automatic clip used 1254554 bytes and the exact original save was preserved."
+    "27 focused native and cache checks passed, including a terrain edit between the two route directions. The cache manifest verifies 918 sources.",
+    "Chromium first launch and disconnected WebKit built all five settlements with 36 original buildings and ten typed receipts, then reopened exact native saves."
   ],
   "files": [
-    "src/voxel-shape-interactions.mjs",
-    "tests/voxel-shape-interactions.test.mjs",
+    "src/civilization/village-connection.mjs",
+    "tests/civ-village-connection.test.mjs",
     "nonblock-stage-assets.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v415-physical-shape-validation.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v416-route-reads.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v415-offline-recorder.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v414-settlement-startup.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute/native.json"
   ]
 }
