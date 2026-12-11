@@ -29,7 +29,8 @@ const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-st
 const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
-const alphaExtendedCreation = process.argv.includes('--alpha-extended-creation');
+const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
+const alphaExtendedCreation = alphaExtendedVillageServices || process.argv.includes('--alpha-extended-creation');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition;
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
@@ -175,7 +176,7 @@ async function readGeneratedVillage(identity) {
   }, { scope, identity });
 }
 
-async function verifyGeneratedVillageServices({ identity, village, dungeonSource }) {
+async function verifyGeneratedVillageServices({ identity, village, dungeonSource, graph }) {
   const { seed, generator } = identity;
   const service = await page.evaluate(async ({ scope, placement, seed, generator }) => {
     const [{ readSunshaleCourt, readSunshaleWorkday }, { readRedwashWorkday }] = await Promise.all([
@@ -273,7 +274,7 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   assert.deepEqual(attendant.actor.position, savedAttendant);
   await observeCourtOnMap();
   assert.deepEqual(await readGeneratedVillage(identity), village);
-  assert.equal((await dungeonSource()).graph, 'fd1:45e73d4cd889a3fc');
+  assert.equal((await dungeonSource()).graph, graph);
   return { court: service.court, counter, attendant, merchant, exactOfflineWorkdays: true };
 }
 
@@ -812,7 +813,7 @@ async function verifyAlphaReviewedCreation(appUrl) {
   const options = { seed: randomSeed, generator: randomGenerator, source: dungeon, fresh };
   const dungeonQuest = alphaRandomDungeonQuest ? await verifyGeneratedDungeonQuest(options) : null;
   const villageServices = alphaGeneratedVillageServices ? await verifyGeneratedVillageServices({
-    identity: villageScope, village, dungeonSource,
+    identity: villageScope, village, dungeonSource, graph: dungeon.graph,
   }) : null;
   assert.deepEqual(await save(randomSeed), fresh);
   const historicalKeys = historical.map(([key]) => key);
@@ -844,7 +845,9 @@ async function verifyAlphaExtendedCreation(appUrl) {
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
     Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
 
-  startPhase('create a fresh extended world after all five reviewed seeds are occupied');
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+  await context.setOffline(true);
+  startPhase('create the extended reviewed world with the origin disconnected');
   await page.locator('#menu').tap();
   await page.locator('#newWorld').tap();
   await settle(page, seed, generator);
@@ -856,20 +859,42 @@ async function verifyAlphaExtendedCreation(appUrl) {
   assert.deepEqual(dungeon.socket, [771, -149, 124]);
   assert.ok(fresh.every(Boolean));
   for (const reserved of occupied) assert.deepEqual(await save(reserved), [null, null]);
+  const villageScope = { site: 'civ:surface-v1:27070:-2:-3', seed, generator };
+  const stageArchive = await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v468-v48-desert-village-stage.json.gz', import.meta.url));
+  const { paved } = JSON.parse(gunzipSync(stageArchive));
+  const { stage } = openVillagePlacementStage(paved, villageScope);
+  const village = await readGeneratedVillage(villageScope);
+  assert.deepEqual(village.bytes, stage.staged);
+  assert.deepEqual(village.receipts.scope, villageScope);
+  assert.deepEqual([village.receipts.placement.revision, village.receipts.paving.revision], [1, 2]);
+  const pavingCell = stage.road[0].at;
+  const block = at => page.evaluate(cell => window.__mythwroughtTest.block(...cell), at);
+  assert.equal(await block(pavingCell), 71);
 
-  startPhase('cold-open the extended world offline and walk its original geology connector');
-  await context.setOffline(true);
-  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  await settle(page, seed, generator);
-  assert.deepEqual(await source(), dungeon);
+  if (!alphaExtendedVillageServices) {
+    startPhase('cold-open the extended world and village offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await settle(page, seed, generator);
+    assert.deepEqual(await source(), dungeon);
+    assert.deepEqual(await readGeneratedVillage(villageScope), village);
+    assert.equal(await block(pavingCell), 71);
+  }
+  startPhase('walk the original geometry connector in the extended world offline');
   await moveToDungeonStation([646, -149, 124]);
   await walkToDungeonPoint([651, -149, 124]);
+  const villageServices = alphaExtendedVillageServices ? await verifyGeneratedVillageServices({
+    identity: villageScope, village, dungeonSource: source, graph: dungeon.graph,
+  }) : null;
   assert.deepEqual(await save(seed), fresh);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, bytes]) => bytes));
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, occupied,
-    dungeon, exactOfflineColdReopen: true, fiveHistoricalSavesExact: true, nativeConnectorWalk: true, startupTimings }, null, 2));
+    dungeon, village: { scope: villageScope, buildings: stage.plots.length, pavingCells: stage.road.length,
+      receiptRevisions: [1, 2], exactOfflineColdReopen: true },
+    ...(villageServices ? { villageServices } : {}),
+    exactOfflineColdReopen: true, fiveHistoricalSavesExact: true, nativeConnectorWalk: true, startupTimings }, null, 2));
   await context.close();
 }
 

@@ -1,5 +1,4 @@
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
-import { review as generatedVillage } from '../../assets/civilization/seed27051-desert-village/review.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
@@ -26,7 +25,9 @@ export async function openCombinedSeed19TownCitizens(ports) {
 }
 
 export async function openCombinedGeneratedDesertVillageCitizens(ports) {
-  const authority = await readReviewedServiceAuthority(ports, generatedVillage.scope);
+  const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
+  if (!isGeneratedDungeonGenerator(generator)) return null;
+  const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
   return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
 }
 

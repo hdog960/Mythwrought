@@ -101,7 +101,7 @@ export function createBoundedBuildingSource(manifest, {
 /** Open a pinned package through the original catalog owner without loading geometry. */
 export async function openBoundedBuildingCatalog(geometryDirectory, {
   expectedBuilderHead, expectedIndexBytes, expectedIndexSha256, createBuildingCatalog,
-  admissions = [], fetchGeometry = globalThis.fetch,
+  admissions = [], payloadDirectory = geometryDirectory, fetchGeometry = globalThis.fetch,
 } = {}) {
   const directory = new URL(geometryDirectory);
   if (!['http:', 'https:'].includes(directory.protocol) || !gitPattern.test(expectedBuilderHead ?? '') ||
@@ -117,7 +117,7 @@ export async function openBoundedBuildingCatalog(geometryDirectory, {
       geometry?.records?.length !== sources.length || sources.some(source => source?.sourceSelection !== 'bounded')) {
     throw new TypeError('Invalid bounded building catalog index');
   }
-  const loadSource = createBoundedBuildingSource(geometry, { expectedBuilderHead, geometryDirectory: directory, fetchGeometry });
+  const loadSource = createBoundedBuildingSource(geometry, { expectedBuilderHead, geometryDirectory: payloadDirectory, fetchGeometry });
   return createBuildingCatalog(ledger, { sources, loadSource, admissions });
 }
 

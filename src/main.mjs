@@ -284,8 +284,7 @@ async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,wi
     const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
       verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
     let result=await recoverCombinedVillagePlacement(host);
-    if(!result.ok&&(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||
-      generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR)){
+    if(!result.ok&&(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||isGeneratedDungeonGenerator(generator))){
       const {recoverNewReviewedSettlement}=reviewed??await import('./civilization/reviewed-settlement-startup.mjs');
       const resumed=await recoverNewReviewedSettlement(host);
       if(resumed?.ok)result=resumed;
@@ -900,7 +899,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
-          if(generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR&&ownerWorld.seed===alphaReviewedVillageSeed){
+          if(isGeneratedDungeonGenerator(generator)){
             const {openCombinedGeneratedDesertVillageCitizens}=await import('./civilization/town-citizens.mjs');
             settlement=await openCombinedGeneratedDesertVillageCitizens(ports).catch(()=>null);
             return settlement?[...civCitizens,...settlement.citizens]:civCitizens;

@@ -1,5 +1,6 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { review as generatedVillage } from '../../assets/civilization/seed27051-desert-village/review.mjs';
+import { review as extendedVillage } from '../../assets/civilization/seed27070-desert-village/review.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -10,7 +11,8 @@ const placement = Object.freeze({
 });
 const extension = 'desert-town-fourth-service';
 export const sunshaleAttendantReference = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', extension);
-const generatedVillageReference = villagePlacementReceiptReference(generatedVillage.scope, generatedVillage.placementSha256);
+const generatedVillageReferences = new Set([generatedVillage, extendedVillage].map(review =>
+  villagePlacementReceiptReference(review.scope, review.placementSha256)));
 const temple = Object.freeze({
   canonicalId: 'r2:temple:desert:small:03',
   sourceVersion: 'd5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0',
@@ -47,7 +49,7 @@ export function readSunshaleWorkday(receipt) {
   const plot = readVillageCohortPlacements(reference, receipt.outcome)?.find(matchesTemple);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
-  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && reference !== generatedVillageReference) return null;
+  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && !generatedVillageReferences.has(reference)) return null;
   const location = site.slice('civ:surface-v1:'.length);
   return { placement: { scope: { site, seed, generator }, digest }, reference, course: planWorkday(plot),
     markerId: 'sunshale-court-' + location.replaceAll(':', '-'), citizenId: 'citizen:sunshale:' + location + ':attendant',

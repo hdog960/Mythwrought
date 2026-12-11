@@ -29,6 +29,11 @@ const releases = new Map([
     reviewed: 'v462-generated-village-reviewed-catalog.json', transport: 'v462-generated-village-approval-transport.json',
     stock: 'v462-generated-village-stock-reviewed-region.json', stage: '2026-12-11/v462-generated-village-stage.json.gz',
   }],
+  ['--extended-desert-village', {
+    directory: 'seed27070-desert-village', date: '2026-12-11', sharedGeometry: 'seed27051-desert-village',
+    reviewed: 'v469-v48-desert-village-reviewed-catalog.json', transport: 'v469-v48-desert-village-approval-transport.json',
+    stock: 'v469-v48-desert-village-stock-reviewed.json', stage: '2026-12-11/v468-v48-desert-village-stage.json.gz',
+  }],
   ['--town', {
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
@@ -56,7 +61,7 @@ const releases = new Map([
 ]);
 const release = releases.get(mode);
 assert.ok(builderPath && geometryPath && !extra.length && release,
-  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town, --snow, --mountain, --larkhollow, --brookmere, --duneflute or --generated-desert-village');
+  'Pass the pinned Builder checkout, reviewed geometry directory and an optional reviewed district mode.');
 const builder = resolve(builderPath), geometry = resolve(geometryPath);
 const root = new URL('../../', import.meta.url);
 const evidence = new URL('docs/developer-checkpoints/evidence/', root);
@@ -141,17 +146,19 @@ if (mode === '--town' || mode === '--duneflute') {
   metadata.doorOverlays = { [original.id]: doors };
 }
 if (mode === '--snow') metadata.fixtureOverlays = await readReviewedSnowFixtureOverlays(builder, geometry, selection);
-const files = [
-  ['catalog.json', index], ['approvals.json', packet],
-  ...await Promise.all(records.map(async record => {
-    assert.match(record.version, /^[a-f0-9]{64}$/);
-    const name = record.version + '.json';
-    const bytes = await readFile(resolve(geometry, name));
-    assert.equal(bytes.length, record.bytes, name);
-    assert.equal(sha256(bytes), record.payloadSha256 ?? record.version, name);
-    return [name, bytes];
-  })),
-];
+const geometryFiles = await Promise.all(records.map(async record => {
+  assert.match(record.version, /^[a-f0-9]{64}$/);
+  const name = record.version + '.json';
+  const bytes = await readFile(resolve(geometry, name));
+  assert.equal(bytes.length, record.bytes, name);
+  assert.equal(sha256(bytes), record.payloadSha256 ?? record.version, name);
+  if (release.sharedGeometry) {
+    const retained = new URL('assets/civilization/' + release.sharedGeometry + '/' + name + '.gz', root);
+    assert.deepEqual(gunzipSync(await readFile(retained)), bytes, 'Shared geometry changed for ' + name);
+  }
+  return [name, bytes];
+}));
+const files = [['catalog.json', index], ['approvals.json', packet], ...(release.sharedGeometry ? [] : geometryFiles)];
 const archives = files.map(([name, bytes]) => [name + '.gz', gzipSync(bytes, { level: 9 })]);
 const packedBytes = archives.reduce((total, [, bytes]) => total + bytes.length, 0);
 await mkdir(output, { recursive: true });

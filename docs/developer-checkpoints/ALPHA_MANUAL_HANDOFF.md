@@ -54,6 +54,8 @@ The v48 desert candidate on seed 27070 has the exact six original Builder versio
 
 The v469 replay qualified all six stock entrances, the exact cold placement and paving receipts, and six matching snapshots. Reuse the six immutable Builder payloads from the v47 bounded archive and decompress the v48 catalog and approval as `catalog.json` and `approvals.json` in that temporary directory. Set `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` to that directory, set `MYTHWROUGHT_BUILDER_CHECKOUT` to the pinned Builder checkout and run `node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region`. [Stock v48 replay](evidence/2026-12-11/v469-v48-desert-village-browser.json) · [v48 catalog index](evidence/2026-12-11/v469-v48-desert-village-catalog.json.gz) · [v48 scoped approval](evidence/2026-12-11/v469-v48-desert-village-approvals.json.gz)
 
+Candidate v470 packages the exact v48 site using the shared v47 geometry and uses the same original citizen owner. The stock writer passed both native receipts before packaging. Run the installed probe with `--alpha-extended-village-services` to exercise New World from the disconnected cache, check the reviewed village and generated dungeon and recover both worker saves. [Stock writer proof](evidence/2026-12-11/v469-v48-desert-village-stock-reviewed.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

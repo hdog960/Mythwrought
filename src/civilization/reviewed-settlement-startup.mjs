@@ -1,6 +1,7 @@
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
@@ -26,10 +27,13 @@ const reviewedSettlements = new Map([
 ]);
 const generatedDesertVillage = [{ directory: 'seed27051-desert-village',
   read: () => import('../../assets/civilization/seed27051-desert-village/review.mjs') }];
+const extendedDesertVillage = [{ directory: 'seed27070-desert-village', payloadDirectory: 'seed27051-desert-village',
+  read: () => import('../../assets/civilization/seed27070-desert-village/review.mjs') }];
 
 function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
   if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
+  if (generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR && seed === 27070) return extendedDesertVillage;
 }
 
 function reservationValue(generator, count) {
@@ -63,8 +67,10 @@ export function reserveNewReviewedSettlement(storage, seed, generator) {
 async function openReview(catalog, seed, generator) {
   if (!catalog) return null;
   const directory = new URL('../../assets/civilization/' + catalog.directory + '/', import.meta.url);
+  const payloadDirectory = catalog.payloadDirectory ?
+    new URL('../../assets/civilization/' + catalog.payloadDirectory + '/', import.meta.url) : directory;
   const { review } = await catalog.read();
-  return review?.scope.seed === seed && review.scope.generator === generator ? { directory, review } : null;
+  return review?.scope.seed === seed && review.scope.generator === generator ? { directory, payloadDirectory, review } : null;
 }
 
 async function matchesReviewedSave(storage, seed, review) {
@@ -133,22 +139,22 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
   if (!reviews) return;
   const host = { storage, indexedDB, seed, generator, verifyWriteAuthority: scope =>
     scope.seed === seed && scope.generator === generator && current() };
-  for (const [completed, { directory, review }] of reviews.entries()) {
+  for (const [completed, reviewed] of reviews.entries()) {
     if (!current() || native.getItem(witness) !== null) return { ok: false, state: 'startup-changed' };
     onProgress({ completed, total: reviews.length });
-    if (await readScopedReceipts(indexedDB, review, current)) continue;
-    const placed = await placeReviewedRegion({ ...host, native, current, directory, review });
+    if (await readScopedReceipts(indexedDB, reviewed.review, current)) continue;
+    const placed = await placeReviewedRegion({ ...host, native, current, ...reviewed });
     if (!placed?.ok) return placed;
     if (native.getItem(witness) !== null) {
       const recovered = await recoverCombinedVillagePlacement(host);
       if (!recovered.ok) return recovered;
     }
-    if (!await readScopedReceipts(indexedDB, review, current)) return { ok: false, state: 'reviewed-receipts-unverified' };
+    if (!await readScopedReceipts(indexedDB, reviewed.review, current)) return { ok: false, state: 'reviewed-receipts-unverified' };
   }
   return { ok: true, state: 'complete' };
 }
 
-async function placeReviewedRegion({ storage, native, indexedDB, seed, generator, current, directory, review }) {
+async function placeReviewedRegion({ storage, native, indexedDB, seed, generator, current, directory, payloadDirectory, review }) {
   const state = await inspectCombinedVillagePlacement({ indexedDB, identity: review.scope, isCurrent: current });
   if (!state.ok || state.state !== 'empty') return state;
   if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review))
@@ -163,7 +169,7 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
     expectedBuilderHead: review.builderHead, expectedScope: review.scope,
     expectedIndexBytes: review.indexBytes, expectedIndexSha256: review.indexSha256,
     expectedApprovalBytes: review.approvalBytes, expectedApprovalSha256: review.approvalSha256,
-    createBuildingCatalog, fetchGeometry: fetchCompressedSource,
+    createBuildingCatalog, payloadDirectory, fetchGeometry: fetchCompressedSource,
   });
   if (!current()) return;
   const [, , , regionX, regionZ] = review.scope.site.split(':').map(Number);
