@@ -38,16 +38,20 @@ function readCandidate(raw,seed){
   if(raw===null)return null;
   try{return {world:parseWorldData(raw,seed),raw};}catch(error){return {error:String(error)};}
 }
+export function readWorldJournalRaw(raw,seed){
+  const entry=JSON.parse(raw);
+  if(!entry||entry.version!==1||entry.seed!==seed||typeof entry.raw!=='string'||
+     entry.checksum!==saveFingerprint(entry.raw))throw Error('Journal checksum mismatch');
+  return entry.raw;
+}
 function readJournal(raw,seed,verified){
   if(raw===null)return null;
   try{
-    const entry=JSON.parse(raw);
-    if(!entry||entry.version!==1||entry.seed!==seed||typeof entry.raw!=='string'||
-       entry.checksum!==saveFingerprint(entry.raw))throw Error('Journal checksum mismatch');
+    const saved=readWorldJournalRaw(raw,seed);
     // A journal with the exact bytes already restored in this operation
     // can share that world after its own integrity header is verified.
-    const world=verified?.raw===entry.raw?verified.world:parseWorldData(entry.raw,seed);
-    return {world,raw:entry.raw};
+    const world=verified?.raw===saved?verified.world:parseWorldData(saved,seed);
+    return {world,raw:saved};
   }catch(error){return {error:String(error)};}
 }
 export function loadWorldSafe(storage,seed){

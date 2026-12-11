@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {VoxelWorld,BLOCK,terrainHeight,meshChunk,chunkCoord} from '../../src/voxel.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
-import {saveWorldSafe} from '../../src/persistence.mjs';
+import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
+import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} from '../../src/environment-ground.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
   restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
@@ -189,6 +190,50 @@ test('M1: profile identity can recover from a valid journal but never silently b
   assert.throws(()=>loadFourRegionWorld(storage,179),/Damaged biome profile/);
   storage.setItem(keyBase+'-journal',validJournal);
   assert.equal(loadFourRegionWorld(storage,179).mode,'four-regions');
+});
+
+test('current profiled save opens exact paired bytes and keeps original recovery precedence',async()=>{
+  const raw=new LocalStorage(),seed=19;
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const {base}=await createMountainV8IsolatedWorld(String(seed),{
+    confirmed:true,storage:raw,factory,generator:WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR
+  });
+  const storage=mountainV8Storage(raw),primary=worldSlotKey(seed);
+  const journal=primary+SAVE_JOURNAL_SUFFIX,backup=primary+SAVE_BACKUP_SUFFIX;
+  assert.equal(base.set(450,256,450,BLOCK.WOOD),true);
+  assert.ok(saveFourRegionWorld(storage,base).ok);
+  const first=storage.getItem(primary);
+  assert.equal(base.set(451,256,450,BLOCK.STONE),true);
+  assert.ok(saveFourRegionWorld(storage,base).ok);
+  const second=storage.getItem(primary);
+  const healthy=loadFourRegionWorld({getItem(name){
+    assert.notEqual(name,backup,'exact paired save does not read fallback storage');
+    return storage.getItem(name);
+  }},seed);
+  assert.equal(healthy.source,'primary');
+  assert.equal(healthy.recovered,false);
+  assert.equal(JSON.stringify(healthy.world.save()),second);
+
+  storage.setItem(primary,first);
+  const newer=loadFourRegionWorld(storage,seed);
+  assert.equal(newer.source,'journal');
+  assert.equal(newer.recovered,true);
+  assert.equal(JSON.stringify(newer.world.save()),second);
+  assert.equal(storage.getItem(primary),first);
+
+  const invalid=JSON.stringify({...JSON.parse(second),unexpected:true});
+  storage.setItem(primary,invalid);
+  storage.setItem(journal,JSON.stringify({version:1,seed,checksum:saveFingerprint(invalid),raw:invalid}));
+  assert.throws(()=>loadFourRegionWorld(storage,seed),/Unexpected biome world save fields/);
+  assert.equal(storage.getItem(primary),invalid);
+
+  storage.setItem(primary,'damaged primary');
+  storage.setItem(journal,'damaged journal');
+  const recovered=loadFourRegionWorld(storage,seed);
+  assert.equal(recovered.source,'backup');
+  assert.equal(recovered.recovered,true);
+  assert.equal(JSON.stringify(recovered.world.save()),first);
+  assert.equal(storage.getItem(primary),'damaged primary');
 });
 
 test('M1: existing seed-sidecars, old selection or explored-map history forbid activation',()=>{

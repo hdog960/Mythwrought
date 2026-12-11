@@ -1,9 +1,9 @@
 // MANUAL M1: checked per-seed generator identity. Production startup/export
 // remain unchanged until explicitly approved M2 wiring.
-import {usesMountainV8Terrain} from '../environment-ground.mjs';
+import {usesMountainV8Terrain,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} from '../environment-ground.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../navigation00/navigation-observation-catalog.mjs';
 import {worldSlotKey,SELECTED_SEED_KEY} from '../seeds.mjs';
-import {saveFingerprint,loadWorldSafe,saveWorldSafe,
+import {saveFingerprint,loadWorldSafe,saveWorldSafe,readWorldJournalRaw,MAX_IMPORT_BYTES,
   SAVE_JOURNAL_SUFFIX,SAVE_BACKUP_SUFFIX} from '../persistence.mjs';
 import {fourRegionProfile,validateFourRegionProfile,FourRegionWorld,
   restoreFourRegionWorld,FOUR_REGION_GENERATOR} from './profile-world.mjs';
@@ -121,6 +121,18 @@ export function loadFourRegionWorld(storage,seed,{
     if(metadata)throw Error('Use existing profile; do not recreate');
     return Object.freeze({world:activateFourRegionProfile(storage,seed,
       {explicitNewWorld:true,generator:newGenerator}),mode:'four-regions',source:'new',created:true});
+  }
+  if(metadata?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+    const key=worldSlotKey(seed),primary=storage.getItem(key);
+    // A complete current save can restore natively once. The existing
+    // recovery path still decides mismatched, missing or invalid records.
+    try{
+      if(typeof primary==='string'&&primary.length<=MAX_IMPORT_BYTES&&
+         readWorldJournalRaw(storage.getItem(key+SAVE_JOURNAL_SUFFIX),seed)===primary){
+        const world=restoreFourRegionWorld(JSON.parse(primary),metadata.profile);
+        return Object.freeze({world,mode:'four-regions',source:'primary',recovered:metadata.recovered});
+      }
+    }catch(_){}
   }
   const loaded=loadWorldSafe(storage,seed);
   if(!metadata)return Object.freeze({world:loaded.world,mode:'legacy',
