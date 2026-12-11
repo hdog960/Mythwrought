@@ -69,6 +69,9 @@ import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admis
 // The default new-world action and all historical saves stay on accepted v4.
 export {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR};
 export const isEnvironmentGenerator=generator=>originalEnvironmentGenerator(generator)||usesMountainV8Terrain(generator);
+// Reuse only the successful survey of the same immutable native entrance.
+// A detached load reconstructs it normally. Authored terrain is surveyed independently.
+const generatedDungeonSites = new WeakMap();
 // Random world selection may skip a seed whose read-only existing cave
 // entrance planner refused it. Explicit seed admission remains unchanged;
 // unknown failures are not retryable and no geometry or storage is altered.
@@ -371,8 +374,12 @@ export class FourRegionWorld extends VoxelWorld{
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});
       if(identity.generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR){
-        this.#generatedDungeonSite=planGeneratedDungeonSite(new Pack2LiveWorld(this));
+        const entrance=this.#ascensionMiddleEntrance;
+        const reusable=authoredTerrain===undefined&&new.target===FourRegionWorld;
+        this.#generatedDungeonSite=(reusable?generatedDungeonSites.get(entrance):null)??
+          planGeneratedDungeonSite(new Pack2LiveWorld(this));
         if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
+        if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
       }
     }
   }

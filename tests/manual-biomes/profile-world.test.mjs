@@ -250,6 +250,9 @@ test('generated dungeon profile mounts its native site without changing the exac
   assert.equal(runtime.authority.authorize({id:prefix+'0',modelId:'fd-species:vault-keeper'}),false);
   assert.deepEqual(mounted.save(),image);
   assert.equal(storage.length,0);
+  const reopened=restoreFourRegionWorld(image,fourRegionProfile(seed,generator));
+  assert.equal(reopened.generatedDungeonSite,current.base.generatedDungeonSite,'Reuse the exact immutable native entrance survey');
+  assert.deepEqual(reopened.save(),image);
 });
 
 test('generated Shattered Oracle uses the original arena, player damage and encounter lease',()=>{

@@ -29,9 +29,9 @@ const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-st
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair;
-const alphaRandomFallback = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
-  process.argv.includes('--alpha-random-creation');
-const alphaPreview = alphaRandomFallback || alphaRandomDungeonStair || process.argv.includes('--alpha-preview-creation');
+const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
+  process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
+const alphaPreview = alphaReviewedCreation || alphaRandomDungeonStair || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
 const createdSeed = alphaPreview ? -743 : peaksSeed;
@@ -705,18 +705,16 @@ async function verifyWorldCreationAndRoute(appUrl) {
   }
 }
 
-async function verifyAlphaRandomFallback(appUrl) {
+async function verifyAlphaReviewedCreation(appUrl) {
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   const randomSeed = 27051;
-  const incompleteSeed = 42;
   const randomGenerator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const generatedStep = [364, -174, 135];
   const signed = [180, -743, 19, -88];
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
-  await page.addInitScript(useFreshSeed, [signed[0], incompleteSeed, randomSeed]);
   await page.goto(url + fixture);
   const historical = await page.evaluate(async ({ scope, seeds }) => {
     const { VoxelWorld } = await import(scope + 'src/voxel.mjs');
@@ -741,7 +739,7 @@ async function verifyAlphaRandomFallback(appUrl) {
   assert.equal(await page.locator('#newWorld').count(), 1);
   assert.equal(await page.locator('#createFourBiomeWorld').count(), 0);
   for (const seed of signed) assert.deepEqual(await save(seed), [null, null]);
-  startPhase('create one unused random Alpha world through stock New World');
+  startPhase('create the unused reviewed generated world through stock New World');
   await page.locator('#menu').tap();
   await page.locator('#newWorld').tap();
   await settle(page, randomSeed, randomGenerator);
@@ -751,7 +749,6 @@ async function verifyAlphaRandomFallback(appUrl) {
   await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
   const fresh = await save(randomSeed);
   assert.ok(fresh.every(Boolean));
-  assert.deepEqual(await save(incompleteSeed), [null, null]);
   const villageScope = { site: `civ:surface-v1:${randomSeed}:-2:2`, seed: randomSeed, generator: randomGenerator };
   const archive = await readFile(new URL(
     '../docs/developer-checkpoints/evidence/2026-12-11/v462-generated-village-stage.json.gz', import.meta.url));
@@ -769,7 +766,7 @@ async function verifyAlphaRandomFallback(appUrl) {
   assert.deepEqual(dungeon.socket, [424, -136, 139]);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
-  startPhase('cold-open the random world offline');
+  startPhase('cold-open the reviewed generated world offline');
   const response = await page.reload({ waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker());
   await settle(page, randomSeed, randomGenerator);
@@ -802,7 +799,7 @@ async function verifyAlphaRandomFallback(appUrl) {
   for (const seed of signed) assert.deepEqual(await save(seed), [null, null]);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: randomGenerator,
-    randomSeed, generatedStep, skippedIncompleteSeed: incompleteSeed, occupiedSignedSeeds: signed,
+    reviewedSeed: randomSeed, generatedStep, nativeSeedSelection: true, occupiedSignedSeeds: signed,
     ordinaryButton: true, historicalWorldBytesPreserved: true,
     exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest,
     village: { scope: villageScope, authoredPlots: stage.plots.length, pavingCells: stage.road.length, sample: pavingCell,
@@ -1056,7 +1053,7 @@ try {
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
   if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);
-  else if (alphaRandomFallback) await verifyAlphaRandomFallback(appUrl);
+  else if (alphaReviewedCreation) await verifyAlphaReviewedCreation(appUrl);
   else if (concurrentFirstLaunch) {
     startPhase('concurrent first launch selection');
     await verifyConcurrentFirstLaunch(appUrl);

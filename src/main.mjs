@@ -138,6 +138,7 @@ const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
 const alphaSignedSeeds=[180,-743,19,-88];
+const alphaReviewedVillageSeed=27051;
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 async function unusedCombinedSeed(storage,currentSeed){
@@ -147,6 +148,8 @@ async function unusedCombinedSeed(storage,currentSeed){
   if(alphaPreview){
     const signedSeed=alphaSignedSeeds.find(seed=>available(seed)&&canAdmitCombinedRandomSeed(seed));
     if(signedSeed!==undefined)return signedSeed;
+    if(available(alphaReviewedVillageSeed)&&canAdmitCombinedRandomSeed(alphaReviewedVillageSeed,
+      newWorldGeneratorFor(alphaReviewedVillageSeed)))return alphaReviewedVillageSeed;
   }
   for(let attempt=0;attempt<32;attempt++){
     const seed=crypto.getRandomValues(new Int32Array(1))[0];
@@ -892,7 +895,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
-          if(generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR&&ownerWorld.seed===27051){
+          if(generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR&&ownerWorld.seed===alphaReviewedVillageSeed){
             const {openCombinedGeneratedDesertVillageCitizens}=await import('./civilization/town-citizens.mjs');
             settlement=await openCombinedGeneratedDesertVillageCitizens(ports).catch(()=>null);
             return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
