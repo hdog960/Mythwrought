@@ -300,10 +300,15 @@ const verifySurveyedStockSave = verifySurveyedHearthSave || surveyedProtectedOas
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
 const surveyedEvidencePath = process.argv.find(arg => arg.startsWith('--surveyed-evidence='))?.slice('--surveyed-evidence='.length);
+const surveyedPredecessorPath = process.argv.find(arg => arg.startsWith('--surveyed-predecessor='))?.slice('--surveyed-predecessor='.length);
 assert.ok(!surveyedEvidencePath || surveyedVillage, 'An explicit survey report requires its placement fixture.');
 assert.ok(!surveyedGeneratedVillage || surveyedEvidencePath, 'A generated village requires its exact native survey report.');
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(surveyedEvidencePath ??
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', surveyedEvidenceName), 'utf8')) : null;
+const surveyedGeneratedSnow = surveyedNaturalSnow && isGeneratedDungeonGenerator(surveyedEvidence.scope.generator);
+assert.equal(Boolean(surveyedPredecessorPath), Boolean(surveyedGeneratedSnow),
+  'Generated Snow requires its exact native predecessor and survey report.');
+assert.ok(!surveyedGeneratedSnow || surveyedEvidencePath && surveyedEvidence.predecessor && surveyedVillage.paved);
 if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256 };
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
@@ -597,7 +602,7 @@ const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
-if (surveyedGeneratedVillage) {
+if (surveyedGeneratedVillage || surveyedGeneratedSnow) {
   assert.ok(isGeneratedDungeonGenerator(identity.generator));
   assert.deepEqual(identity, surveyedEvidence.scope);
 } else if (naturalTown || singlePlotEvidence || surveyedEvidence) {
@@ -807,8 +812,27 @@ const counterWitness = redwashCounter ? redwashFixture ? { access: { point: redw
   JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 let rows, unpackedFixtureRecord;
+let surveyedPriorRoad;
 if (stagedSettlement) {
   const { before, staged } = openVillagePlacementStage(record, identity).stage;
+  if (surveyedPredecessorPath) {
+    const { paved } = JSON.parse(await readFile(surveyedPredecessorPath, 'utf8'));
+    const predecessor = surveyedEvidence.predecessor;
+    const priorScope = villagePlacementStageScope(paved);
+    assert.deepEqual(priorScope, predecessor.scope);
+    assert.equal(priorScope.seed, seed);
+    assert.equal(priorScope.generator, identity.generator);
+    assert.notEqual(priorScope.site, identity.site);
+    assert.equal(createHash('sha256').update(paved).digest('hex'), predecessor.pavedStageSha256);
+    const { stage } = openVillagePlacementStage(paved, priorScope);
+    assert.equal(createHash('sha256').update(JSON.stringify(stage.staged)).digest('hex'), predecessor.nativeSaveSha256);
+    const priorImage = Object.hasOwn(before, 'pack3') && !Object.hasOwn(stage.staged, 'pack3')
+      ? { ...stage.staged, pack3: [null, null] } : stage.staged;
+    assert.equal(createHash('sha256').update(JSON.stringify(before)).digest('hex'),
+      createHash('sha256').update(JSON.stringify(priorImage)).digest('hex'));
+    assert.ok(stage.road.length > 0);
+    surveyedPriorRoad = stage.road.map(({ at }) => at);
+  }
   let storedWitness = record;
   if (surveyedEvidence?.predecessor) {
     const packed = 'mythwrought-civ-witness-gzip-v1:' + gzipSync(record).toString('base64');
@@ -1686,7 +1710,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage ?
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow ?
       WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -2629,7 +2653,7 @@ try {
     }, { player: [x, feet, z], at: anchor.at });
     const render = await civicRenderAtCurrentPose(page,
       nativeCityVisuals || woodlandVisuals || mountainVisuals || brookmereVisuals || dunefluteVisuals ||
-      generatedVillageVisuals ? 55000 : undefined);
+      generatedVillageVisuals || surveyedGeneratedSnow ? 55000 : undefined);
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
@@ -4381,7 +4405,7 @@ try {
         recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, hearthVisuals));
       const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point,
-        { openPortal, ...(surveyedGeneratedVillage ? { timeout: 65000 } : surveyedProtectedOasis || woodlandVisuals ||
+        { openPortal, ...(surveyedGeneratedVillage || surveyedGeneratedSnow ? { timeout: 65000 } : surveyedProtectedOasis || woodlandVisuals ||
           mountainVisuals || brookmereVisuals || dunefluteVisuals ? { timeout: 45000 } : {}) });
     }
     let surveyedRoad;
@@ -4501,7 +4525,11 @@ try {
           else assert.deepEqual(native[owner], bytes);
         }
         assert.ok(await currentPage.evaluate(cells => cells.every(({ at }) => window.__mythwroughtTest.block(...at) === 71), stage.road));
+        if (surveyedPriorRoad) {
+          assert.ok(await currentPage.evaluate(cells => cells.every(at => window.__mythwroughtTest.block(...at) === 71), surveyedPriorRoad));
+        }
         const proof = { exactColdSidecars: true, exactPavingAfterStockSave: true };
+        if (surveyedPriorRoad) proof.predecessorPavingCells = surveyedPriorRoad.length;
         if (surveyedProtectedOasis) {
           assert.deepEqual(native, stage.staged);
           assert.equal(await currentPage.evaluate(at => window.__mythwroughtTest.block(...at), surveyedOasis.cell), 76);
