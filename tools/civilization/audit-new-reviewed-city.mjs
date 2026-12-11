@@ -32,6 +32,7 @@ const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const cinnabar = process.argv.includes('--cinnabar');
 const cinnabarQuest = process.argv.includes('--cinnabar-quest');
+const forgottenDepths = process.argv.includes('--forgotten-depths');
 const townCitizen = redwash || sunshale || cinnabar;
 const courtWorkday = sunshale || cinnabar;
 const mountainVisit = process.argv.includes('--mountain-visit');
@@ -51,20 +52,22 @@ assert.ok(!townCitizen || town && (initialFallback || offline || historical || r
   'Use --redwash, --sunshale or --cinnabar with --town or --snow and a startup mode');
 assert.ok(!cinnabarQuest || town && (initialFallback || offline || reviewedArchive),
   'Use --cinnabar-quest with --town and --initial-fallback, --offline or --reviewed-archive');
+assert.ok(!forgottenDepths || (snow || woodland) && reviewedArchive,
+  'Use --forgotten-depths with --reviewed-archive and --snow or --woodland');
 assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
-assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, cinnabarQuest, mountainVisit,
+assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, cinnabarQuest, forgottenDepths, mountainVisit,
   larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
-assert.ok(!reviewedArchive || snow || town, 'Use --reviewed-archive with --snow or --town');
+assert.ok(!reviewedArchive || snow || town || woodland, 'Use --reviewed-archive with --snow, --town or --woodland');
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
   '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper',
-  '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--forgotten-depths', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
@@ -203,6 +206,33 @@ async function disconnectInstalledShell(page, context) {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout, polling: 250 });
   if (useWebKit) originDisconnected = true;
   else await context.setOffline(true);
+}
+
+async function prepareForgottenDepthsReopen(page) {
+  const readSource = () => page.evaluate(() => window.__mythwroughtTest?.forgottenDepthsSource?.());
+  const source = await readSource();
+  assert.equal(source?.graph, snow ? 'fd1:ea34827bc9b99ae0' : 'fd1:5023b94cfabe1726');
+  assert.deepEqual(source.socket, snow ? [434, -121, 124] : [-67, -149, 375]);
+  const journal = page.locator('dialog.adventure-fixture-dialog');
+  const open = () => page.getByRole('button', { name: 'Adventure Journal', exact: true }).click({ timeout });
+  const close = () => journal.getByRole('button', { name: 'Close', exact: true }).click({ timeout });
+  const readQuest = current => page.waitForFunction(revision => {
+    const state = window.__mythwroughtTest?.forgottenDepthsDiscovery?.();
+    if (state?.revision === revision) return state.quest;
+  }, current, { timeout }).then(handle => handle.jsonValue());
+  await open();
+  await journal.getByRole('button', { name: 'Begin Forgotten Passages', exact: true }).click({ timeout });
+  const quest = await readQuest(1);
+  assert.equal(quest.status, 'active');
+  await close();
+  return async () => {
+    assert.deepEqual(await readSource(), source);
+    assert.deepEqual(await readQuest(1), quest);
+    await open();
+    await journal.getByRole('heading', { name: 'Forgotten Passages', exact: true }).waitFor({ timeout });
+    await close();
+    return { source, quest, revision: 1, coldReopenExact: true };
+  };
 }
 
 async function readCity(page) {
@@ -800,6 +830,7 @@ try {
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
     const readQuestReopen = cinnabarQuest ? await prepareCinnabarQuestReopen(page) : null;
+    const readDepthsReopen = forgottenDepths ? await prepareForgottenDepthsReopen(page) : null;
     const readVillageReopen = mountainVisit || larkhollowVisit || brookmereVisit ? await prepareVillageVisits(page) : null;
     const completedRequests = geometryRequests;
     if (retrySetup) await page.evaluate(({ key, value }) => {
@@ -811,6 +842,7 @@ try {
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
     if (readQuestReopen) report.cinnabarQuest = await readQuestReopen();
+    if (readDepthsReopen) report.forgottenDepths = await readDepthsReopen();
     if (readVillageReopen) Object.assign(report, await readVillageReopen());
     if (retrySetup) {
       assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');

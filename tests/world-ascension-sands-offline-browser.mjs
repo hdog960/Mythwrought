@@ -9,6 +9,7 @@ import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arr
 import { NAVIGATION_LANDMARK_STORAGE_PREFIX } from '../src/navigation00/navigation-observation-catalog.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
+import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
 import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
   WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
@@ -79,6 +80,8 @@ const alphaPreviewCanonicalTrap = process.argv.includes('--alpha-preview-canonic
 const alphaPreviewLanding = process.argv.includes('--alpha-preview-underworld-landing');
 const alphaConclaveCrossing = process.argv.includes('--alpha-conclave-crossing');
 const alphaExpeditionCrossing = process.argv.includes('--alpha-expedition-crossing');
+const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
+assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const signedAlphaPreview = alphaPreviewJournal || alphaPreviewCompletion || alphaPreviewCanonicalTrap ||
   alphaPreviewLanding || alphaConclaveCrossing || alphaExpeditionCrossing;
 const forgottenDepthsSharedJournal = process.argv.includes('--forgotten-depths-shared-journal') || alphaPreviewJournal;
@@ -884,7 +887,7 @@ try {
     const profile = window.__mythwroughtTest?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
       Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18;
-  }, { seed, generator }, { timeout: 120000 });
+  }, { seed, generator }, { timeout: startupTimeout });
   const reload = async (seed, generator) => {
     const response = await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(response.fromServiceWorker());
@@ -6077,6 +6080,17 @@ try {
       await aimPedestal();
     }
     const before = await saved(basinSeed);
+    const beforePayload = JSON.parse(expandTerrainStorage(before[0]));
+    const readConstruction = () => page.evaluate(async ({ scope, seed }) => {
+      const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
+        import(scope + 'src/civilization/placement-save-repair.mjs'),
+        import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+      ]);
+      const { manual14, pack3, pack5, pack2 } = readVillagePlacementSave(mountainV8Storage(localStorage), seed,
+        { includePack3: true });
+      return { manual14, pack3, pack5, pack2 };
+    }, { scope, seed: basinSeed });
+    const priorConstruction = alphaExpeditionCrossing ? await readConstruction() : null;
     let dungeon = null, dungeonBytes = null;
     if (aetherwildsConclave) {
       startPhase('walk into Shattered Conclave on the Aetherwilds world profile');
@@ -6125,8 +6139,10 @@ try {
     const mined = await readHarvest();
     assert.deepEqual(JSON.parse(mined.state).inventory, { aetherheart: 1, 'veil-metal': 3, 'luminal-stone': 2 });
     const surfaceBytes = await saved(basinSeed);
-    assert.deepEqual(JSON.parse(surfaceBytes[0]).edits, ore.map(({ cell }) => [...cell, 0])
-      .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]));
+    const minedEdits = ore.map(({ cell }) => [...cell, 0]);
+    const expectedEdits = [...beforePayload.edits, ...minedEdits]
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+    assert.deepEqual(JSON.parse(expandTerrainStorage(surfaceBytes[0])), { ...beforePayload, edits: expectedEdits });
     assert.equal(surfaceBytes[1], before[1]);
 
     startPhase('craft and pair the original Lightning Rod');
@@ -6169,6 +6185,7 @@ try {
       { dimension: 'main', x: gatewayX, y: gatewayY + 1, z: gatewayZ - 2 });
     assert.deepEqual(canonical.receipts.slice(0, savedPosition.revision), savedPosition.receipts);
     assert.deepEqual(await saved(basinSeed), surfaceBytes);
+    if (alphaExpeditionCrossing) assert.deepEqual(await readConstruction(), priorConstruction);
     if (alphaConclaveCrossing) {
       const gallery = [-116, -175, 360];
       assert.equal(await readCell(gallery), 0);
@@ -6179,8 +6196,11 @@ try {
     for (const [seed, old] of originals) assert.deepEqual(await saved(seed), old);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      site, arrived, canonical, surfaceBytes, returnedThroughRod: true,
-      ...(alphaExpeditionCrossing ? { generator: activeGenerator, freshStockPreviewSeed: basinSeed, historicalProfilesRetained: true } : {}),
+      site, arrived, canonical, returnedThroughRod: true,
+      ...(alphaExpeditionCrossing ? { generator: activeGenerator, freshStockPreviewSeed: basinSeed,
+        historicalProfilesRetained: true, originalConstructionPreserved: true, minedEdits,
+        mainSaveSha256: createHash('sha256').update(JSON.stringify(surfaceBytes)).digest('hex'),
+        priorTerrainEdits: beforePayload.edits.length } : { surfaceBytes }),
       ...(alphaConclaveCrossing ? { generator: activeGenerator, nativeGalleryRetained: true, independentProfileScopes: true } : {}),
       ...(dungeon ? { dungeon, exactDungeonRecovery: true } : {}) }, null, 2));
   } else if (aetherwildsArrival) {

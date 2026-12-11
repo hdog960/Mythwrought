@@ -8,6 +8,7 @@ import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATO
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = process.cwd();
@@ -22,6 +23,8 @@ const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
 const createdSeed = alphaPreview ? -743 : peaksSeed;
 const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
+assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
 const viewport = { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -47,6 +50,7 @@ const url = 'http://127.0.0.1:' + server.address().port;
 let browser, page;
 let phase = 'profile preparation';
 const errors = [];
+const startupTimings = [];
 const startPhase = message => { phase = message; if (alphaPreview) console.error(message); };
 
 function useFreshSeed(candidates) {
@@ -61,12 +65,17 @@ function useFreshSeed(candidates) {
   };
 }
 
-function settle(page, seed, generator) {
-  return page.waitForFunction(({ seed, generator }) => {
-    const profile = window.__mythwroughtTest?.fourBiomeProfile();
-    return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
-      Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18;
-  }, { seed, generator }, { timeout: 120000 });
+async function settle(page, seed, generator) {
+  const started = performance.now();
+  try {
+    await page.waitForFunction(({ seed, generator }) => {
+      const profile = window.__mythwroughtTest?.fourBiomeProfile();
+      return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
+        Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18;
+    }, { seed, generator }, { timeout: startupTimeout });
+  } finally {
+    startupTimings.push({ phase, seed, elapsedMs: Math.round(performance.now() - started) });
+  }
 }
 
 const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
@@ -75,17 +84,17 @@ const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(
 async function verifyFirstPreview(page) {
   const galleryThreshold = [405, -181, 128];
   assert.equal(await page.evaluate(point => window.__mythwroughtTest.block(...point), galleryThreshold), 0);
-  await page.locator('dialog.adventure-fixture-dialog[aria-label="Adventure Journal"]')
-    .waitFor({ state: 'attached', timeout: 45000 });
+  const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource?.());
+  assert.equal(dungeon?.graph, 'fd1:ea34827bc9b99ae0');
   const entry = page.getByRole('button', { name: 'Adventure Journal', exact: true });
   await entry.tap({ timeout: 60000 });
-  const journal = page.getByRole('dialog', { name: 'Adventure Journal', exact: true });
-  await journal.getByRole('button', { name: 'Begin First Descent', exact: true }).tap();
-  await journal.getByRole('button', { name: 'Begin Forgotten Passages', exact: true }).tap();
+  const journal = page.locator('dialog.adventure-fixture-dialog');
+  await journal.getByRole('button', { name: 'Begin First Descent', exact: true }).tap({ timeout: 60000 });
+  await journal.getByRole('button', { name: 'Begin Forgotten Passages', exact: true }).tap({ timeout: 60000 });
   await journal.getByRole('heading', { name: 'First Descent', exact: true }).waitFor();
   await journal.getByRole('heading', { name: 'Forgotten Passages', exact: true }).waitFor();
   await journal.getByRole('button', { name: 'Close', exact: true }).tap();
-  return { galleryThreshold, firstDescent: true, forgottenPassages: true };
+  return { galleryThreshold, dungeon, firstDescent: true, forgottenPassages: true };
 }
 
 async function walkSecondGallery(page, readCell, reload) {
@@ -93,6 +102,10 @@ async function walkSecondGallery(page, readCell, reload) {
     '../docs/developer-checkpoints/evidence/2026-12-04/v45-connected-galleries-native.json', import.meta.url)));
   const { stairJunction, bridge, threshold, wall, material, support, floorMaterial, exactOfflineSavePayload } =
     results.find(row => row.seed === createdSeed && row.galleryMounted);
+  const before = await save(createdSeed);
+  const native = JSON.parse(expandTerrainStorage(before[0]));
+  assert.deepEqual(exactOfflineSavePayload.edits, [[...wall, 0]]);
+  assert.ok(native.edits.every(edit => !wall.every((coordinate, axis) => edit[axis] === coordinate)));
   await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), stairJunction);
   await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
   const elbow = bridge.findLast(point => point[0] === stairJunction[0]);
@@ -117,7 +130,10 @@ async function walkSecondGallery(page, readCell, reload) {
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await page.locator('#save').tap();
   const mined = await save(createdSeed);
-  assert.deepEqual(JSON.parse(mined[0]), exactOfflineSavePayload);
+  const edits = [...native.edits, ...exactOfflineSavePayload.edits]
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  assert.deepEqual(JSON.parse(expandTerrainStorage(mined[0])), { ...native, edits });
+  assert.equal(mined[1], before[1]);
   await reload(createdSeed, createdGenerator);
   assert.equal(await readCell(wall), 0);
   assert.equal(await readCell(support), floorMaterial);
@@ -372,6 +388,7 @@ async function verifyWorldCreationAndRoute(appUrl) {
       historicSeed, peaksSeed: createdSeed, generator: createdGenerator,
       firstRunCreatedCurrent: true, normalNewWorldCreatedCurrent: true, stairCell, creatureWriterLeaseActive: true,
       offlineCreatedWorldBytesPreserved: true, historicalV1BytesPreserved: true,
+      ...(process.env.MYTHWROUGHT_STARTUP_PROBE_MS ? { startupTimeout, startupTimings } : {}),
       ...(previewEvidence ? { previewEvidence } : { ordinaryReservedSeed, ordinarySavePreserved: true }), }, null, 2));
   } else {
     phase = 'offline foothill streaming';
@@ -451,11 +468,13 @@ try {
   const state = await page?.evaluate(() => {
     const { dataset } = document.querySelector('#scene') ?? {};
     return { notice: document.querySelector('#notice')?.textContent,
-      profile: window.__mythwroughtTest?.fourBiomeProfile(),
+      profile: window.__mythwroughtTest?.fourBiomeProfile(), status: document.querySelector('#status')?.textContent,
+      journal: document.querySelector('dialog.adventure-fixture-dialog')?.getAttribute('aria-label'),
+      dungeon: window.__mythwroughtTest?.forgottenDepthsSource?.(), mobWriter: dataset?.mobWriter,
       pose: window.__mythwroughtTest?.m5ObservedPose(),
       loadedChunks: dataset?.loadedChunks, upperGpuBytes: dataset?.upperGpuBytes, targetBlock: dataset?.targetBlock };
   }).catch(() => undefined);
-  console.error(JSON.stringify({ phase, state, errors }));
+  console.error(JSON.stringify({ phase, state, startupTimings, errors }));
   throw error;
 } finally {
   await browser?.close();
