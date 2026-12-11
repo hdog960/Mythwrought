@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ac3179fab02858f63d71545eb049c1796d655b22",
+  "head": "78af05c84b7694df6f62f41741389ac2c40da7bf",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original biome and cave ambience verified in installed Alpha",
+  "phase": "Personal handoff and exact v430 audiovisual regression",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v430 mounts the retained procedural ambience on the current trusted audio context. Installed Chromium proved original plains, desert and actual cave PCM with one context, separate route mute, trusted rearming and exact offline saves. A missing ambience module preserved v429, and same-install retry verified every v430 asset and one REC. The recorder source and capture contract are unchanged.",
+  "done": "The exact v430 runtime reran the live edit Sound and recorder path. It confirmed silent rejection and mute, exact saved Mine and Place, a playable video-only REC stream and the matching offline save. The GitHub handoff identifies the original #565 recorder integration, recent desktop recordings and physical tier order. The isolated v431 retained particle renderer passed native state, occlusion and context recovery, plus the stock installed edit replay. Its same-install release package check is in progress.",
   "blocker": "Physical iPhone hardware is unavailable in this Linux workspace. The original 43-building combination exceeds the existing lower terrain restore cap.",
   "remaining": "Continue inherited Polish, Alpha acceptance and the physical iPhone and creator playtest gates. The Personal Codex transition is authorized after this Business writer stops.",
-  "next": "Qualify and mount the exact retained bounded particle renderer in the current WebGL2 game. Start with the already verified ordinary edit persistence boundary and original render camera, then qualify the inherited landing and canopy observers before those mounts are accepted.",
+  "next": "Finish the same-install v431 particle asset rollback and verified retry. Then publish the retained particle renderer, current WebGL2 edit integration and evidence. Follow with the inherited actual landing and canopy observers.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
     "node scripts/ci/build-stage-cache-manifest.mjs --check",
     "node --test tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs",
     "Serve this exact checkout over loopback HTTP, then run node tests/polish/ambience-browser.mjs with optional MYTHWROUGHT_AMBIENCE_URL.",
-    "Installed v429 to v430 failed and complete updates through the same registration."
+    "Installed v429 to v430 failed and complete updates through the same registration.",
+    "node tests/polish/sound/live-browser.mjs rerun on the exact v430 installed offline app."
   ],
   "files": [
     "src/main.mjs",
     "src/polish/ambience/loops.mjs",
     "src/polish/sound/live-edits.mjs",
     "tests/polish/ambience-browser.mjs",
-    "nonblock-stage-assets.json"
+    "nonblock-stage-assets.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/alpha-handoff-files.txt"
   ],
   "recovery": [
     "docs/developer-checkpoints/evidence/2026-12-11/v430-original-ambience-live.json",
