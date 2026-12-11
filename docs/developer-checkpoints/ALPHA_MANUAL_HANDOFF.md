@@ -38,6 +38,8 @@ Personal received Business’s published release and claimed the Web Alpha assig
 
 The current native stage contains six exact Builder versions and 318 paving cells on freshly generated seed 27051, region `[−2,2]`. The rehearsal used the v462 candidate and an isolated slot. Use the exact stage, native report and existing closed-game qualification path to verify all six entrances and stock save recovery before preparing approval receipts. [Native report](evidence/2026-12-11/v462-generated-village-cohort-native.json) · [Compressed disposable stage](evidence/2026-12-11/v462-generated-village-stage.json.gz)
 
+Run this Chromium command by itself on the software-renderer host. Concurrent probes timed out near the final village door and on the generated dungeon corridor. The village's exact paved stage passed a native movement replay through the original doorway at six frame intervals. [Browser and native diagnostics](evidence/2026-12-11/v462-generated-parallel-browser-diagnostics.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

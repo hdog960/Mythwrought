@@ -1,0 +1,204 @@
+{
+  "release": "20261211-generated-oracle-rc1",
+  "confirmedBrowserEntranceCount": 5,
+  "browserEntranceImagesCaptured": 6,
+  "finalDoorway": {
+    "id": "r1:house:desert:small:016",
+    "anchor": [
+      -1133,
+      12,
+      1915
+    ],
+    "lastBrowserPose": [
+      -1132.980937499999,
+      12.000790195312499,
+      1915.6
+    ],
+    "browserTimeoutMs": 45000,
+    "nativeStage": "v462-generated-village-stage.json.gz",
+    "nativeControllerFrames": [
+      99,
+      50,
+      33,
+      41,
+      47,
+      64
+    ],
+    "nativeFrameDeltas": [
+      0.016666666666666666,
+      0.03333333333333333,
+      0.05,
+      0.04,
+      0.035,
+      0.026
+    ],
+    "nativeReachedX": [
+      -1133.2979166666667,
+      -1133.380555555555,
+      -1133.3050000000014,
+      -1133.2625000000014,
+      -1133.2784374999997,
+      -1133.3588333333348
+    ],
+    "nativeFinalFeet": 12.0007802734375,
+    "nativeHitWallFrames": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "foundryHead": "dabb244a580ad1bd19aa724534d73756734b8663",
+  "foundryVisualInventory": {
+    "assets": [
+      {
+        "source": "butcher-desert-small-01.png",
+        "format": "png",
+        "issues": [],
+        "sha256": "474edee3700a92d8f1ac85655c5faacb7514f822a47850453828c8a0ebaff6ba",
+        "bytes": 229825,
+        "width": 640,
+        "height": 340,
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      {
+        "source": "house-desert-small-011.png",
+        "format": "png",
+        "issues": [],
+        "sha256": "4943d4c7e53cf377ddb54dd732b5845bccfcf56a75ab56452232958e107a8307",
+        "bytes": 262245,
+        "width": 640,
+        "height": 340,
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      {
+        "source": "house-desert-small-012.png",
+        "format": "png",
+        "issues": [],
+        "sha256": "5b0e5350b3c4f39fe71d8f68225622479d9800ce41a42388ae5828a71c63bdf3",
+        "bytes": 257514,
+        "width": 640,
+        "height": 340,
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      {
+        "source": "house-desert-small-015.png",
+        "format": "png",
+        "issues": [],
+        "sha256": "6267ebd9bc4e3791d79c26ea2fc701bc09a7ed4ee2b9ec7d4370c31f68d6effc",
+        "bytes": 258201,
+        "width": 640,
+        "height": 340,
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      {
+        "source": "house-desert-small-016.png",
+        "format": "png",
+        "issues": [],
+        "sha256": "ae5391a33400e7a291da3226ff5646b126c366257acd62ab409ee1e6b67d25a1",
+        "bytes": 259286,
+        "width": 640,
+        "height": 340,
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      {
+        "source": "temple-desert-small-03.png",
+        "format": "png",
+        "issues": [],
+        "sha256": "c7374049c6bab57da33b4ea13e6d8d59ce6321d1b81820df49118b5df86420a4",
+        "bytes": 239585,
+        "width": 640,
+        "height": 340,
+        "alphaRange": [
+          255,
+          255
+        ]
+      }
+    ],
+    "duplicateGroups": []
+  },
+  "firstStairBrowser": {
+    "phase": "discover the generated entrance and first stair without its key",
+    "state": {
+      "notice": "",
+      "profile": {
+        "kind": "mythwrought-generation-profile",
+        "version": 1,
+        "generator": "mythwrought-world-ascension-v47",
+        "seed": 27051
+      },
+      "status": "Forgotten Depths room discovered",
+      "journal": "Trade at Saffroncup",
+      "dungeon": {
+        "id": "fd:v1:27051:0:0",
+        "graph": "fd1:45e73d4cd889a3fc",
+        "entrance": [
+          435,
+          -136,
+          139
+        ],
+        "hub": [
+          465,
+          -136,
+          139
+        ],
+        "socket": [
+          424,
+          -136,
+          139
+        ],
+        "theme": "forbidden-archives",
+        "architecture": 6,
+        "closedGates": 15
+      },
+      "mobWriter": "active",
+      "discovery": [
+        "r0.0",
+        "r0.1"
+      ],
+      "dungeonRevision": 2,
+      "pose": {
+        "x": 465.5,
+        "z": 159.16553958001563,
+        "feet": -135.99900375,
+        "yaw": 0,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "loadedChunks": "25",
+      "upperGpuBytes": "0",
+      "targetBlock": ""
+    },
+    "startupTimings": [
+      {
+        "phase": "create one unused random Alpha world through stock New World",
+        "seed": 27051,
+        "elapsedMs": 110917
+      },
+      {
+        "phase": "cold-open the random world offline",
+        "seed": 27051,
+        "elapsedMs": 50108
+      }
+    ],
+    "errors": []
+  }
+}

@@ -23,7 +23,10 @@ const ordinaryReservedSeed = 10301;
 const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
 const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
 const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
-const alphaRandomFallback = alphaRandomQuest || alphaRandomDungeonQuest || process.argv.includes('--alpha-random-creation');
+const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
+assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
+const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair;
+const alphaRandomFallback = alphaRandomQuest || alphaRandomDungeon || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaRandomFallback || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -32,7 +35,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaRandomDungeonQuest ? { width: 720, height: 360 } : { width: 956, height: 440 };
+const viewport = alphaRandomDungeon ? { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -111,6 +114,23 @@ async function walkToDungeonPoint(point) {
         Math.hypot(pose.x - x - .5, pose.z - z - .5) < .28;
     }, point, { timeout: 60000 });
   } finally { await page.keyboard.up('w'); }
+}
+
+const moveToDungeonStation = point => page.evaluate(cell => window.__mythwroughtTest.teleportCave(...cell), point);
+
+const waitForDungeonRevision = revision => page.waitForFunction(expected =>
+  window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === expected,
+revision, { timeout: 30000 });
+
+async function crossDungeonRooms(from, to) {
+  // Stage inside the known room so the player still walks the entire corridor.
+  const inset = to.map((coordinate, axis) => 7 * Math.sign(coordinate - from[axis]));
+  const start = from.map((coordinate, axis) => coordinate + inset[axis]);
+  const end = to.map((coordinate, axis) => coordinate - inset[axis]);
+  await moveToDungeonStation(start);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  await walkToDungeonPoint(end);
+  return { start, end };
 }
 
 async function verifyFirstPreview(page) {
@@ -630,9 +650,9 @@ async function verifyAlphaRandomFallback(appUrl) {
     }, null, { timeout: 40000 });
   } finally { await page.keyboard.up('w'); }
   assert.equal(await block(dungeon.socket), 0);
-  const dungeonQuest = alphaRandomDungeonQuest ? await verifyGeneratedDungeonQuest({
-    seed: randomSeed, generator: randomGenerator, source: dungeon, fresh,
-  }) : null;
+  const options = { seed: randomSeed, generator: randomGenerator, source: dungeon, fresh };
+  const dungeonQuest = alphaRandomDungeonQuest ? await verifyGeneratedDungeonQuest(options) : null;
+  const dungeonStair = alphaRandomDungeonStair ? await verifyGeneratedDungeonStair(options) : null;
   assert.deepEqual(await save(randomSeed), fresh);
   const historicalKeys = historical.map(([key]) => key);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historicalKeys),
@@ -642,16 +662,14 @@ async function verifyAlphaRandomFallback(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: randomGenerator,
     randomSeed, generatedStep, skippedIncompleteSeed: incompleteSeed, occupiedSignedSeeds: signed,
     ordinaryButton: true, historicalWorldBytesPreserved: true,
-    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest, startupTimings }, null, 2));
+    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest,
+    ...(dungeonStair ? { dungeonStair } : {}), startupTimings }, null, 2));
   await context.close();
 }
 
 async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   const generation = 'fd-v47-generated-site-r1';
   const readBytes = () => readGameplayBytes(seed, generator, generation);
-  const waitForRevision = revision => page.waitForFunction(expected =>
-    window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === expected,
-  revision, { timeout: 30000 });
   const journal = page.locator('dialog.adventure-fixture-dialog');
   const open = () => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
   const close = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
@@ -660,15 +678,15 @@ async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   const progress = count => journal.getByText(`Discover previously unrecorded rooms — ${count}/5`, { exact: true }).waitFor();
 
   startPhase('walk the original entrance and accept Forgotten Passages offline');
-  await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [423, -136, 139]);
+  await moveToDungeonStation([423, -136, 139]);
   await walkToDungeonPoint(source.entrance);
-  await waitForRevision(1);
+  await waitForDungeonRevision(1);
   await open();
   await begin.tap();
   await progress(0);
   assert.equal(await complete.count(), 0);
   await close();
-  await waitForRevision(2);
+  await waitForDungeonRevision(2);
 
   const keeper = `${source.id}/${source.graph}/encounter:r0.5:member:0`;
   assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id).actor, keeper), null);
@@ -677,17 +695,9 @@ async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   const crossings = [];
   for (const [index, point] of route.entries()) {
     startPhase('walk generated dungeon station ' + point.join(','));
-    // Start and end each observation inside its native rooms. The original
-    // corridor still has to be crossed with the released movement controls.
     const previous = index === 0 ? source.entrance : route[index - 1];
-    const inset = point.map((coordinate, axis) => 7 * Math.sign(coordinate - previous[axis]));
-    const start = previous.map((coordinate, axis) => coordinate + inset[axis]);
-    const end = point.map((coordinate, axis) => coordinate - inset[axis]);
-    await page.evaluate(cell => window.__mythwroughtTest.teleportCave(...cell), start);
-    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await walkToDungeonPoint(end);
-    await waitForRevision([3, 4, 4, 5, 6, 6, 7][index]);
-    crossings.push({ start, end });
+    crossings.push(await crossDungeonRooms(previous, point));
+    await waitForDungeonRevision([3, 4, 4, 5, 6, 6, 7][index]);
   }
   const encounter = await page.waitForFunction(id => {
     const observed = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
@@ -711,7 +721,7 @@ async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   assert.equal(JSON.parse(record.state).quest.status, 'completed');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
-  await waitForRevision(8);
+  await waitForDungeonRevision(8);
   await open();
   await progress(5);
   assert.equal(await complete.count(), 0);
@@ -722,6 +732,66 @@ async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   assert.deepEqual(errors, []);
   return { generation, route, rooms, encounter, crossings, revision: record.revision,
     exactOfflineColdRecovery: true, terrainSaveExact: true };
+}
+
+async function verifyGeneratedDungeonStair({ seed, generator, source, fresh }) {
+  const generation = 'fd-v47-generated-site-r1';
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  const keyStation = [465, -136, 199], hatchStation = [471, -136, 174], descentRoom = [465, -136, 169];
+  const hatchCells = [467, 468, 469].flatMap(x => [173, 174, 175].map(z => [x, -137, z]));
+  const readHatch = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), hatchCells);
+  const openHatch = page.getByRole('button', { name: 'Open stair hatch', exact: true });
+  startPhase('discover the generated entrance and first stair without its key');
+  await moveToDungeonStation([423, -136, 139]);
+  await walkToDungeonPoint(source.entrance);
+  await waitForDungeonRevision(1);
+  const crossings = [await crossDungeonRooms(source.entrance, source.hub)];
+  await waitForDungeonRevision(2);
+  crossings.push(await crossDungeonRooms(source.hub, descentRoom));
+  await waitForDungeonRevision(3);
+  await moveToDungeonStation(hatchStation);
+  const locked = await readBytes();
+  assert.deepEqual(new Set(await readHatch()), new Set([3]));
+  await openHatch.tap();
+  await page.getByText('Take this floor’s dungeon key to unlock the stair hatch', { exact: true }).waitFor();
+  assert.equal(await readBytes(), locked);
+
+  startPhase('claim the actual generated key and open its stair hatch');
+  crossings.push(await crossDungeonRooms(descentRoom, keyStation));
+  await waitForDungeonRevision(4);
+  await moveToDungeonStation(keyStation);
+  await page.getByRole('button', { name: 'Take dungeon key', exact: true }).tap();
+  await waitForDungeonRevision(5);
+  assert.deepEqual(new Set(await readHatch()), new Set([3]));
+  await moveToDungeonStation(hatchStation);
+  await openHatch.tap();
+  await waitForDungeonRevision(6);
+  assert.deepEqual(new Set(await readHatch()), new Set([0]));
+
+  startPhase('descend the original stair and cold reopen its committed receipts');
+  await walkToDungeonPoint([457, -148, 174]);
+  await walkToDungeonPoint([457, -148, 169]);
+  await walkToDungeonPoint([465, -148, 169]);
+  await waitForDungeonRevision(7);
+  const committed = await readBytes(), record = JSON.parse(committed);
+  const { dungeon, keyReceipts } = JSON.parse(record.state);
+  assert.deepEqual(dungeon.discovered, ['r0.0', 'r0.1', 'r0.2', 'r0.8', 'r1.0']);
+  assert.deepEqual(dungeon.openDoors, ['e30']);
+  const [pickup, hatch] = record.receipts.slice(4, 6).map(row => JSON.parse(row.outcome));
+  assert.equal(pickup.kind, 'dungeon-key-claimed');
+  assert.equal(hatch.kind, 'dungeon-stair-hatch-opened');
+  assert.deepEqual(keyReceipts, [pickup.receipt, hatch.receipt]);
+  assert.equal(pickup.receipt.keyId, 'k0');
+  assert.equal(hatch.receipt.keyReceiptId, pickup.receipt.receiptId);
+  assert.equal(hatch.receipt.settledRevision, source.graph);
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForDungeonRevision(7);
+  assert.deepEqual(new Set(await readHatch()), new Set([0]));
+  assert.equal(await readBytes(), committed);
+  assert.deepEqual(await save(seed), fresh);
+  return { generation, crossings, hatchCells, pickup, hatch, discovered: dungeon.discovered,
+    receipts: record.revision, exactOfflineColdRecovery: true, terrainSaveExact: true };
 }
 
 async function verifyGeneratedFirstDescent(appUrl) {

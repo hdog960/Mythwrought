@@ -4378,8 +4378,8 @@ try {
         recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, hearthVisuals));
       const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point,
-        { openPortal, ...(surveyedProtectedOasis || woodlandVisuals || mountainVisuals || brookmereVisuals || dunefluteVisuals ||
-          generatedVillageVisuals ? { timeout: 45000 } : {}) });
+        { openPortal, ...(surveyedGeneratedVillage ? { timeout: 65000 } : surveyedProtectedOasis || woodlandVisuals ||
+          mountainVisuals || brookmereVisuals || dunefluteVisuals ? { timeout: 45000 } : {}) });
     }
     let surveyedRoad;
     if (surveyedRoadReceipt) {
