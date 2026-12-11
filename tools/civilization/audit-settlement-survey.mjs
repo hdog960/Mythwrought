@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlement, surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
-import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR }
+  from '../../src/environment-ground.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
@@ -24,6 +25,7 @@ const batched = flags.includes('--batched-search');
 const schedulerFlag = flags.find(flag => flag.startsWith('--host-scheduler='));
 const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
 const useGeneratedIntake = completedFixture === '--generated-desert-intake';
+const useExtendedDungeon = flags.includes('--extended-dungeon');
 const generatedRegionFlag = flags.find(flag => flag.startsWith('--generated-region='));
 const generatedRegion = generatedRegionFlag?.slice('--generated-region='.length);
 const oasisSource = useGeneratedIntake || flags.includes('--oasis-source');
@@ -42,6 +44,7 @@ const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
+  (!useExtendedDungeon || useGeneratedIntake) &&
   (useGeneratedIntake ? /^-?[0-4],-?[0-4]$/.test(generatedRegion ?? '') && !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
   (!predecessorFlag || predecessorPath && brookmereSource && paved) &&
@@ -52,9 +55,10 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
-      '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access'].includes(flag)),
+      '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
-    'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --snow-source for the six original Snow sources, ' +
+    'or --generated-desert-intake --generated-region=X,Z with --natural-layout and optional --extended-dungeon for v48. ' +
+    'Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --archived-brookmere with --paved-road and --after-paving=PATH for the six original Brookmere poses in a paved world.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -75,8 +79,9 @@ const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacement
   load('src/building-pool/unified/placement.mjs')]);
 let scope, originalPlots;
 if (useGeneratedIntake) {
-  const seed = 27051;
-  scope = { seed, generator: WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+  const seed = useExtendedDungeon ? 27070 : 27051;
+  const generator = useExtendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR : WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  scope = { seed, generator,
     site: 'civ:surface-v1:' + seed + ':' + generatedRegion.replace(',', ':') };
   assert.equal(fixtureBundle.builderHead, builderHead);
   assert.equal(fixtureBundle.productionAdmissionRefused, true);

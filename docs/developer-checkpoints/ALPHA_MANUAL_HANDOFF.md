@@ -48,6 +48,8 @@ Candidate v467 introduces v48 only for fresh random worlds after the five review
 
 The v468 expedition verified all seven floors, the six original key-and-hatch receipt pairs, the controlled native Shattered Oracle defeat, the exact cold terminal state and the unlocked original reward site. Continue the stock combat and original Artifice item-award path separately. [v468 expedition](evidence/2026-12-11/v468-generated-dungeon-expedition.json)
 
+The v48 desert candidate on seed 27070 has the exact six original Builder versions, native entrances and 221 paving cells. Decompress its stage and pass it with its native report to the same `--surveyed-village`, `--surveyed-evidence`, `--placement-identities` and `--generated-village-visuals` browser command below. Use the exact receiving scope `civ:surface-v1:27070:-2:-3` when reviewing the new catalog receipts. [Native cohort](evidence/2026-12-11/v468-v48-desert-village-native.json) · [Compressed stage](evidence/2026-12-11/v468-v48-desert-village-stage.json.gz)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

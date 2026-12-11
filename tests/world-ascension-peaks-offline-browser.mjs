@@ -26,7 +26,8 @@ const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
 const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
 const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
-const alphaGeneratedExpedition = process.argv.includes('--alpha-generated-dungeon-expedition');
+const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat');
+const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaExtendedCreation = process.argv.includes('--alpha-extended-creation');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
@@ -1006,21 +1007,69 @@ async function verifyGeneratedDungeonStair(appUrl) {
   await context.close();
 }
 
+async function fightGeneratedOracle() {
+  const phases = ['fracture-field', 'prophetic-grid', 'shattered-ray'];
+  await moveToDungeonStation([472, -208, 169]);
+  const admission = await page.waitForFunction(() => {
+    const current = window.__mythwroughtTest.forgottenDepthsLiveEncounter(true);
+    return current?.visible && current.actor?.health === 74 ? current : null;
+  }, null, { timeout: 80000 }).then(handle => handle.jsonValue());
+  const warningOf = ability => page.waitForFunction(ability => {
+    const current = window.__mythwroughtTest.forgottenDepthsLiveEncounter(true);
+    const vertices = Number(document.querySelector('#scene').dataset.dungeonBossVertices);
+    return current?.battle?.ability === ability && current.battle.mode === 'warning' && vertices > 0 ?
+      { ...current.battle, vertices } : null;
+  }, ability, { timeout: 60000 }).then(handle => handle.jsonValue());
+  const warnings = [await warningOf(phases[0])];
+  await walkToDungeonPoint([467, -208, 169]);
+  const hits = [];
+  for (const remaining of [66, 58, 50, 42, 34, 26, 18, 10, 2, 0]) {
+    await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      const { position: [x, y, z], height } = game.forgottenDepthsLiveEncounter(true).actor;
+      game.aimAtStagedPoint(x, y + height * .58, z);
+    });
+    await page.locator('#dig').tap();
+    const status = 'Hit Shattered Oracle · ' + (remaining ? remaining + ' health' : 'downed');
+    await page.getByText(status, { exact: true }).waitFor({ timeout: 35000 });
+    hits.push(remaining);
+    if (remaining === 42) warnings.push(await warningOf(phases[1]));
+    if (remaining === 18) warnings.push(await warningOf(phases[2]));
+  }
+  return { id: admission.id, encounterId: admission.encounterId, hits, warnings };
+}
+
 async function verifyGeneratedDungeonExpedition(appUrl) {
   const seed = 27051, generator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const generation = 'fd-v47-generated-site-r1', roomId = 'r6.7';
   const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () => {
-    startPhase('walk the complete seven-floor dungeon and commit the original boss defeat');
-    return page.evaluate(async ({ scope, seed, roomId }) => {
+    startPhase(alphaOracleCombat ? 'walk the complete seven-floor route with the native controller' :
+      'walk the complete seven-floor dungeon and commit the original boss defeat');
+    return page.evaluate(async ({ scope, seed, roomId, qualifyDefeat }) => {
       const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
-      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat: true });
-    }, { scope, seed, roomId });
+      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat });
+    }, { scope, seed, roomId, qualifyDefeat: !alphaOracleCombat });
   });
-  const { defeat, revision } = prepared;
-  assert.equal(defeat.proposal.modelId, 'shattered-oracle');
-  assert.equal(defeat.lockedBeforeDefeat, true);
-  assert.equal(revision, defeat.priorRevision + 1);
   const readBytes = () => readGameplayBytes(seed, generator, generation);
+  await waitForDungeonRevision(prepared.revision);
+  let combat, reward, actorId, encounterId, revision = prepared.revision;
+  if (alphaOracleCombat) {
+    const earlier = JSON.parse(await readFile(new URL(
+      '../docs/developer-checkpoints/evidence/2026-12-11/v468-generated-dungeon-expedition.json', import.meta.url)));
+    reward = earlier.rewardSiteReopened;
+    startPhase('fight Shattered Oracle with normal touch Mine through all three original phases');
+    combat = await fightGeneratedOracle();
+    ({ id: actorId, encounterId } = combat);
+    assert.deepEqual([actorId], earlier.terminal.receipt.actorIds);
+    revision++;
+  } else {
+    const { defeat } = prepared;
+    assert.equal(defeat.proposal.modelId, 'shattered-oracle');
+    assert.equal(defeat.lockedBeforeDefeat, true);
+    assert.equal(revision, defeat.priorRevision + 1);
+    ({ reward, encounterId } = defeat);
+    actorId = defeat.proposal.id;
+  }
   await waitForDungeonRevision(revision);
   const committed = await readBytes(), ledger = JSON.parse(committed);
   const progress = JSON.parse(ledger.state);
@@ -1033,31 +1082,32 @@ async function verifyGeneratedDungeonExpedition(appUrl) {
     const hatch = progress.keyReceipts.find(receipt => receipt.keyReceiptId === pickup.receiptId);
     assert.equal(hatch?.gateId, gate);
   }
-  assert.deepEqual(progress.dungeon.defeatedBosses, [defeat.encounterId]);
+  assert.deepEqual(progress.dungeon.defeatedBosses, [encounterId]);
   const terminal = JSON.parse(ledger.receipts.at(-1).outcome);
   assert.equal(terminal.kind, 'dungeon-defeat');
-  assert.deepEqual(terminal.receipt.actorIds, [defeat.proposal.id]);
+  assert.deepEqual(terminal.receipt.actorIds, [actorId]);
 
   startPhase('reenter the generated arena offline and verify the terminal actor and reward site');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
   await waitForDungeonRevision(revision);
   await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
-  await moveToDungeonStation(defeat.reward.cell);
+  await moveToDungeonStation(reward.cell);
   const result = await page.waitForFunction(({ id, encounterId }) => {
     const game = window.__mythwroughtTest, proposal = game.forgottenDepthsReward();
     const actor = game.forgottenDepthsLiveEncounter(true);
     if (!proposal || !actor || game.forgottenDepthsEncounterTerminal(id, encounterId) !== true) return null;
     return { proposal, actor };
-  }, { id: defeat.proposal.id, encounterId: defeat.encounterId }).then(handle => handle.jsonValue());
+  }, { id: actorId, encounterId }).then(handle => handle.jsonValue());
   assert.equal(result.actor.actor, null);
   assert.equal(result.actor.visible, false);
-  assert.equal(result.proposal.site.claimId, defeat.reward.claimId);
+  assert.equal(result.proposal.site.claimId, reward.claimId);
   assert.deepEqual(await save(seed), fresh);
   assert.equal(await readBytes(), committed);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, generation,
     prepared, keyReceipts: progress.keyReceipts, terminal, rewardSiteReopened: result.proposal.site,
+    ...(combat ? { combat } : {}),
     exactOfflineColdRecovery: true, noRespawn: true, terrainSaveExact: true, startupTimings }, null, 2));
   await context.close();
 }

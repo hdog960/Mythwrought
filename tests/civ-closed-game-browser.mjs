@@ -8,8 +8,8 @@ import { gzipSync } from 'node:zlib';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
-  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
-  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
+  isGeneratedDungeonGenerator } from '../src/environment-ground.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
@@ -376,7 +376,7 @@ assert.ok(dunefluteVisuals === undefined || dunefluteVisuals && surveyedDuneflut
   'Duneflute visual qualification requires the typed original town');
 const generatedVillageVisuals = process.argv.find(arg => arg.startsWith('--generated-village-visuals='))?.slice('--generated-village-visuals='.length);
 assert.ok(generatedVillageVisuals === undefined || generatedVillageVisuals && surveyedGeneratedVillage && placementIdentities,
-  'Generated village visual qualification requires the typed v47 placement and paving.');
+  'Generated village visual qualification requires its typed placement and paving.');
 const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brookmereVisuals ?? dunefluteVisuals ?? generatedVillageVisuals;
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
@@ -597,9 +597,12 @@ const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
-if (naturalTown || singlePlotEvidence || surveyedEvidence) assert.equal(identity.generator, surveyedGeneratedVillage ?
-  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
-if (surveyedGeneratedVillage) assert.deepEqual(identity, surveyedEvidence.scope);
+if (surveyedGeneratedVillage) {
+  assert.ok(isGeneratedDungeonGenerator(identity.generator));
+  assert.deepEqual(identity, surveyedEvidence.scope);
+} else if (naturalTown || singlePlotEvidence || surveyedEvidence) {
+  assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
+}
 const districtEvidence = secondTown?.secondService ? 'civ-v39-second-town-four-buildings-native.json' :
   secondTown?.service ? 'civ-v39-second-town-service-native.json' : 'civ-v39-second-town-paved-native.json';
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
