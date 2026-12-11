@@ -1,4 +1,5 @@
 import { distanceTo, eligibleTarget } from './behavior.mjs';
+import { planAnimalCommand } from '../age-of-discovery/animal-command.mjs';
 
 const isAwake = mob => mob && ['idle', 'active'].includes(mob.state);
 const BREEDING_COOLDOWN_MS = 18_000;
@@ -7,6 +8,7 @@ export class AnimalInteractions {
   #engine;
   #world;
   #tamed = new Map();
+  #staying = new Set();
   #recentParents = new Map();
   #mounts = new Map();
   #timeMs = 0;
@@ -29,9 +31,14 @@ export class AnimalInteractions {
     return records;
   }
 
-  static fromCheckpoint(engine,world,records,breedingCooldowns=[]) {
+  stayingCheckpoint() {
+    return [...this.#staying].filter(id => this.#tamed.has(id) && this.#engine.get(id));
+  }
+
+  static fromCheckpoint(engine,world,records,breedingCooldowns=[],stayingTames=[]) {
     if (!Array.isArray(records) || records.length>128) throw TypeError('Invalid tame checkpoint');
     if (!Array.isArray(breedingCooldowns) || breedingCooldowns.length>128) throw TypeError('Invalid breeding cooldown checkpoint');
+    if (!Array.isArray(stayingTames) || stayingTames.length>records.length) throw TypeError('Invalid saved tame order');
     const animals=new AnimalInteractions(engine,world);
     for (const row of records) {
       if (!Array.isArray(row) || row.length!==2) throw TypeError('Invalid tame ownership');
@@ -50,13 +57,20 @@ export class AnimalInteractions {
         throw TypeError('Invalid breeding cooldown');
       animals.#recentParents.set(id,remaining);
     }
+    for (const id of stayingTames) {
+      if (!animals.#tamed.has(id) || animals.#staying.has(id)) throw TypeError('Invalid saved tame order');
+      animals.#staying.add(id);
+    }
     return animals;
   }
 
   advance(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return;
     this.#timeMs += Math.min(.2, seconds) * 1000;
-    for (const id of this.#tamed.keys()) if (!this.#engine.get(id)) this.#tamed.delete(id);
+    for (const id of this.#tamed.keys()) if (!this.#engine.get(id)) {
+      this.#tamed.delete(id);
+      this.#staying.delete(id);
+    }
     for (const [id, until] of this.#recentParents) if (this.#timeMs >= until) this.#recentParents.delete(id);
     for (const [owner, mount] of this.#mounts) if (!isAwake(this.#engine.get(mount.id))) this.#mounts.delete(owner);
   }
@@ -79,6 +93,28 @@ export class AnimalInteractions {
 
   isTamed(id, owner) {
     return Boolean(owner?.id && this.#tamed.get(id) === owner.id);
+  }
+
+  isStaying(id) {
+    return this.#staying.has(id);
+  }
+
+  command(id, owner, command, scope) {
+    if (command !== 'follow' && command !== 'stay' || scope?.actorId !== owner?.id || !this.isTamed(id, owner)) return false;
+    const mob = this.#engine.get(id);
+    if (!this.#near(mob, owner) || this.#world.environment(mob.position).hazard) return false;
+    const revision = this.#world.revision();
+    const sourceRevision = String(revision);
+    const request = { scope, animalId: id, command, attemptId: id + ':' + command, expectedSourceRevision: sourceRevision };
+    const frame = { scope, animalId: id, speciesId: mob.species.id, ownerId: this.#tamed.get(id), sourceRevision,
+      mode: 'survival', active: true, resident: this.#world.residentAt(mob.position), alive: mob.health > 0, inReach: true,
+      safeStay: command === 'stay' && this.#world.grounded(mob.position, mob.species.body), followAllowed: true };
+    const reviewed = planAnimalCommand(request, frame, () => this.#world.revision() === revision &&
+      this.isTamed(id, owner) && this.#near(this.#engine.get(id), owner));
+    if (!reviewed.ok) return false;
+    if (reviewed.plan.command === 'stay') this.#staying.add(id);
+    else this.#staying.delete(id);
+    return true;
   }
 
   mount(id, owner) {

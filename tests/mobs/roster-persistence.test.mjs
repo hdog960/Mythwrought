@@ -35,6 +35,9 @@ test('a versioned mob snapshot restores identities, companions and tames without
   assert.ok(first.companions.command(glow,owner,'stay'));
   assert.ok(first.companions.hurt(glow,60));
   assert.ok(first.animals.tame(horse,owner));
+  const wrongScope={worldId:'world:42',profileId:'legacy-world',generation:'normal',actorId:'someone-else'};
+  assert.equal(first.animals.command(horse,owner,'stay',wrongScope),false);
+  assert.equal(first.animals.isStaying(horse),false);
   for(let i=0;i<38;i++) first.companions.advance(FIXED_STEP);
   const blob=serializeRoster(first);
   const resumed=restoreRoster(blob,first.query);

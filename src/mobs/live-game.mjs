@@ -499,7 +499,7 @@ export function createLiveMobSession({
         // mounting distance; otherwise use the original voxel navigator to
         // follow toward the owner. Wild animals retain their normal instincts.
         (animals.isTamed(mob.id,player)?
-          (Math.hypot(...mob.position.map((v,i)=>v-player.position[i]))<=1.5?
+          (animals.isStaying(mob.id)||Math.hypot(...mob.position.map((v,i)=>v-player.position[i]))<=1.5?
             {state:'tamed-calm',heading:[0,0]}:
             {state:'tamed-follow',destination:player.position}):null)
     });
@@ -627,7 +627,7 @@ export function createLiveMobSession({
     }
     return 'Breeding needs two nearby healthy matching adults and clear habitat';
   }
-  function companionOrder(mode){
+  function companionOrder(mode,{allowTamed=true}={}){
     if(!canAct()||!player.alive)return 'Companion commands unavailable in protected mode';
     if(!['follow','stay','return'].includes(mode))return 'Unknown companion order';
     const slots=companions.slots().filter(slot=>slot.owner===player.id)
@@ -636,7 +636,18 @@ export function createLiveMobSession({
         Math.hypot(...x.mob.position.map((v,i)=>v-player.position[i]))<=8)
       .sort((a,b)=>Math.hypot(...a.mob.position.map((v,i)=>v-player.position[i]))-
         Math.hypot(...b.mob.position.map((v,i)=>v-player.position[i])));
-    if(!slots.length)return 'No awake bonded companion within command range';
+    if(!slots.length){
+      if(allowTamed===true&&mode!=='return'){
+        const nearby=engine.all().filter(mob=>animals.isTamed(mob.id,player))
+          .map(mob=>({mob,distance:Math.hypot(...mob.position.map((v,i)=>v-player.position[i]))}))
+          .filter(({distance})=>distance<=2).sort((a,b)=>a.distance-b.distance);
+        const scope={worldId:'world:'+seed,profileId:world.base?.generationProfile?.generator??'legacy-world',
+          generation:worldKind,actorId:player.id};
+        for(const {mob} of nearby)if(animals.command(mob.id,player,mode,scope))
+          return mob.species.displayName+' ordered to '+mode;
+      }
+      return 'No awake bonded companion or eligible tamed animal within command range';
+    }
     const {slot,mob}=slots[0];
     return companions.command(slot.id,player,mode)?
       mob.species.displayName+' ordered to '+mode:'Companion order rejected safely';

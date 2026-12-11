@@ -996,8 +996,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   for(const [id,action] of [
     ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
     ['mobBreed',session=>session.breedNearby()],
-    ['mobFollow',session=>session.companionOrder('follow')],
-    ['mobStay',session=>session.companionOrder('stay')]
+    ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled})],
+    ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled})]
   ]){
     mobActions.querySelector('#'+id).onclick=()=>{
       const result=mobSession&&!mobRuntimeError&&mobRenderer?

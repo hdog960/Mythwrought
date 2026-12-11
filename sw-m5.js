@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-breeding-cooldown-rc1';
-const ASSET_RELEASE='20261211-breeding-cooldown-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-tamed-orders-rc1';
+const ASSET_RELEASE='20261211-tamed-orders-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -240,6 +240,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-discovery/discovery-journal.mjs",
   "./src/age-of-discovery/quest-engine.mjs",
   "./src/age-of-discovery/owner-observations.mjs",
+  "./src/age-of-discovery/animal-command.mjs",
   "./src/age-of-discovery/first-descent-journal.mjs",
   "./src/age-of-discovery/cave-surveyor-sites.mjs",
   "./src/age-of-discovery/dungeon-exploration.mjs",

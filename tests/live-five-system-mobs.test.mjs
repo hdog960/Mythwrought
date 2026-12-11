@@ -272,16 +272,33 @@ test('original voxel gameplay tames, mounts, steers and safely reloads a real ho
     'Original mounted camera must follow real creature height');
   assert.equal(live.dismount(),true);
   assert.equal(live.status().mounted,false);
+  player=[horse.position[0],horse.position[1],horse.position[2]-.6];
+  assert.match(live.companionOrder('stay',{allowTamed:false}),/No awake bonded companion/);
+  assert.equal(live.companionOrder('stay'),'Horse ordered to stay');
   assert.equal(live.save(),true);
+  assert.deepEqual(JSON.parse(JSON.parse(storage.getItem(mobSaveKey(seed))).payload).stayingTames,[id]);
   assert.equal(JSON.stringify(world.save()),baseline,
     'Mounting/taming changed canonical schema-1 voxel edits');
   live.dispose();
   player=[horse.position[0],horse.position[1],horse.position[2]-.6];
   const restored=build();
   assert.ok(restored.engine.get(id),'Persisted original-world horse missing');
+  const anchor=restored.engine.get(id).position;
+  player=[anchor[0],anchor[1],anchor[2]-3];
+  for(let i=0;i<45;i++)restored.advance(1/30,[]);
+  const stayed=restored.engine.get(id).position;
+  assert.ok(Math.abs(stayed[2]-anchor[2])<.1,'Restored stay order should hold the horse');
+  player=[stayed[0],stayed[1],stayed[2]-.6];
+  assert.equal(restored.companionOrder('follow'),'Horse ordered to follow');
+  player=[stayed[0],stayed[1],stayed[2]-3];
+  for(let i=0;i<45;i++)restored.advance(1/30,[]);
+  const followed=restored.engine.get(id).position;
+  assert.ok(followed[2]<stayed[2]-.2,'The original navigator should follow the owner again');
+  player=[followed[0],followed[1],followed[2]-.6];
   assert.match(restored.toggleMount(),/Mounted Horse/,
     'Tamed ownership failed real same-seed sidecar restore');
   assert.equal(restored.save(),true);
+  assert.equal(Object.hasOwn(JSON.parse(JSON.parse(storage.getItem(mobSaveKey(seed))).payload),'stayingTames'),false);
   assert.equal(JSON.stringify(world.save()),baseline);
   restored.dispose();
 });
