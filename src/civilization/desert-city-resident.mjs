@@ -1,3 +1,4 @@
+import { saffroncupStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { isEnvironmentGenerator } from '../manual-biomes/profile-world.mjs';
@@ -29,7 +30,7 @@ const saffroncupTradeTerms = Object.freeze({
   currencyLabel: 'coins',
   catalogRevision: 'civ:saffroncup:wares-v1',
   valuationRevision: 'adventure:ad5:saffroncup-v1',
-  stockPolicyRevision: 'adventure:ad6:saffroncup-v1',
+  stockPolicyRevision: saffroncupStockPolicy,
   stockCapacity: 10,
   stock: 8,
   items: 0,
@@ -242,7 +243,8 @@ export function openDesertCityPublicanCounter({ placementReceipt, roadReceipt, i
       source: { canonicalId: tavernId, sourceVersion: publican.tavernVersion, citizenId: id } })?.read();
     return visit ? { ...visit, sourceRevision: readRevision() } : null;
   }
-  return Object.freeze({ read, readLandmark: () => read() ? publican.tavernLandmark : null });
+  return Object.freeze({ read, readSupplyCycle: () => readCitizen(id)?.completedCycles ?? null,
+    readLandmark: () => read() ? publican.tavernLandmark : null });
 }
 
 export async function openCombinedDesertCityPopulation({ indexedDB, storage, locks, getWorld, readPlayer, readCitizen,
@@ -271,7 +273,7 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
   const economyScope = combinedVillagePlacementScope(scope);
   const economy = counter ? await import('../age-of-integration/private-roster-adoption.mjs').catch(() => null) : null;
   const shared = { indexedDB: ports.indexedDB, scope: economyScope, seed: world.seed, isCurrent: current };
-  const commercePorts = { ...shared, readCounter: counter?.read };
+  const commercePorts = { ...shared, readCounter: counter?.read, readSupplyCycle: counter?.readSupplyCycle };
   let commerce = economy ? await economy.openSharedMerchantCommerce(commercePorts).catch(() => null) : null;
   const isTradeAvailable = () => commerce?.isAvailable() ?? Boolean(economy && counter.read());
 

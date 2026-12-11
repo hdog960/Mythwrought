@@ -179,6 +179,8 @@ Use `--snow-plot-scout` in place of `--snow-roof-scout` to include the native Bu
 
 The exact wall and six-building district archives are available. Run `audit-duneclasp-authored-compatibility.mjs WALL_STAGE` on the decompressed wall to verify the original typed receipt, compressed storage bounds and disjoint footprint against both existing authored cities. Use `audit-duneclasp-interior-gates.mjs DISTRICT_STAGE GATE_STAGE` for the next two-gate stage, then `audit-duneclasp-trade-district.mjs PINNED_BUILDER GATE_STAGE --stage=TRADE_STAGE`. A later startup source version should bind the additional site without rebinding an existing two-city descriptor. [Wall source](evidence/2026-12-11/v494-duneclasp-wall.stage.json.gz) · [District source](evidence/2026-12-11/v494-duneclasp-district.stage.json.gz) · [Owner bounds and receipt proof](evidence/2026-12-11/v494-duneclasp-authored-compatibility.json)
 
+The gate and final trade stages have also been recovered at their exact historical digests. Run the compatibility audit with both `WALL_STAGE TRADE_STAGE` to exercise the three native physical owner sets together. Continue from these archived stages to preserve the original typed receipts and descriptor identity during first-launch admission. [Gate stage](evidence/2026-12-11/v495-duneclasp-gates.stage.json.gz) · [Eight-building stage](evidence/2026-12-11/v495-duneclasp-trade.stage.json.gz) · [Merged native owners](evidence/2026-12-11/v495-duneclasp-full-compatibility.json)
+
 ## Physical iPhone recorder qualification
 
 Once the exact release candidate is available on the target iPhone, open the installed Home Screen icon in landscape. Under Menu → Advanced → Game Updates, verify the displayed Build against the candidate. Under Device Check, tap Run Device Check and copy the report. Record the iPhone model and iOS version alongside it. Keep the existing icon and saves for the update and offline reopen. The extended personal playtest is separate from these release checks.
@@ -319,6 +321,8 @@ CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinar
 ```
 
 Run the same command with `--stock-live-commerce` on the original `v337-negative88-32-bed-city` stage to verify the live offer without a seeded offer receipt. The harness uses the native Economy preset and verifies the original covered craft and cold ledger. [Live v494 evidence](evidence/2026-12-11/v494-stock-live-commerce.json)
+
+v495 uses the same mode to verify the cold replenishment writer with one controlled saved cycle observation. A foreign counter refuses replenishment, two items enter stock on the valid cycle, reopening the same cycle makes no new write, and the inventory and currency accounts remain exact. The actual staffed counter reads its persisted completed cycle through the original publican workday owner. [Stock v495 replenishment](evidence/2026-12-11/v495-stock-live-commerce.json)
 
 The v379 shared wallet accepts an original handcraft receipt from the same settlement only. The focused funding browser mode makes two Splitwood Slats through the original owner, debits a finite test treasury once, and checks the exact recovered wallet and inventory. The existing craft and funding test also verified the original guarded handcraft owner after the v380 refactor. [Funding evidence](evidence/2026-12-05/v379-shared-production-funding.json) · [v378 installed Linux WebKit upgrade](evidence/2026-12-05/v378-installed-webkit.json)
 

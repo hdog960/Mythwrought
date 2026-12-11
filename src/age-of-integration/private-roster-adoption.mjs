@@ -1,7 +1,7 @@
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
 import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
-import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
+import { merchantRestockQuantity, planCommerceSettlement, saffroncupStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
@@ -63,11 +63,14 @@ function validSharedMerchantAccount(state) {
   if (merchantAccount === undefined && adventure === undefined) return true;
   if (!merchantOffer || !merchantAccount || !adventure ||
       Object.keys(adventure).length !== 1 || !Object.hasOwn(adventure, 'pendingTrade')) return false;
-  const { treasury } = merchantAccount;
-  const keys = ['wallet', 'funds', 'stock', 'revision', ...(treasury === undefined ? [] : ['treasury'])];
+  const { treasury, lastSupplyCycle } = merchantAccount;
+  const keys = ['wallet', 'funds', 'stock', 'revision', ...(treasury === undefined ? [] : ['treasury']),
+    ...(lastSupplyCycle === undefined ? [] : ['lastSupplyCycle'])];
   if (Object.keys(merchantAccount).length !== keys.length || !keys.every(key => Object.hasOwn(merchantAccount, key)) ||
       (treasury !== undefined && (!merchantOffer.terms.productionFunding ||
-        !natural(treasury) || treasury > merchantOffer.terms.productionFunding.treasury))) return false;
+        !natural(treasury) || treasury > merchantOffer.terms.productionFunding.treasury)) ||
+      (lastSupplyCycle !== undefined && (merchantOffer.terms.stockPolicyRevision !== saffroncupStockPolicy ||
+        !natural(lastSupplyCycle) || lastSupplyCycle === 0))) return false;
   return [merchantAccount.wallet, merchantAccount.funds, merchantAccount.stock, merchantAccount.revision].every(natural) &&
     merchantAccount.stock <= merchantOffer.terms.stockCapacity;
 }
@@ -77,13 +80,33 @@ function merchantQuoteInput(terms, account, side, quantity) {
 }
 
 const sharedFundingSource = 'civ:commerce:fund';
+const sharedRestockSource = 'civ:commerce:restock';
 const sharedCommerceSources = new Set(['civ:commerce:reserve', 'civ:commerce:action', 'civ:commerce:clear',
-  'civ:commerce:cancel', sharedFundingSource]);
+  'civ:commerce:cancel', sharedFundingSource, sharedRestockSource]);
 
 const sameRequest = (a, b) => a && b && Object.keys(a).length === Object.keys(b).length &&
   Object.entries(b).every(([key, value]) => a[key] === value);
 const fundingClaim = craft => 'earn:' + craft.claim;
 const fundingEvidence = craft => JSON.stringify({ claim: craft.claim, revision: craft.revision, recipeId: craft.request.source });
+
+const restockClaim = cycle => 'supply:' + cycle + ':restock';
+
+function planSharedMerchantRestock({ terms, account, pending, request }) {
+  const cycle = Number(request.evidence);
+  const claim = restockClaim(cycle);
+  const sourceRevision = Number(request.sourceRevision);
+  if (terms?.stockPolicyRevision !== saffroncupStockPolicy || pending || !natural(cycle) ||
+      cycle <= (account.lastSupplyCycle ?? 0) || request.evidence !== String(cycle) ||
+      !natural(sourceRevision) || request.sourceRevision !== String(sourceRevision) ||
+      request.actorId !== actorId || request.source !== sharedRestockSource || request.attemptId !== claim ||
+      !natural(account.revision + 1)) return null;
+  const quantity = merchantRestockQuantity(terms, account.stock);
+  if (quantity <= 0) return null;
+  return { claim, account: { ...account, stock: account.stock + quantity,
+    revision: account.revision + 1, lastSupplyCycle: cycle },
+    outcome: JSON.stringify({ kind: 'adventure-merchant-restock', merchantId: terms.merchantId,
+      itemId: terms.itemId, cycle, quantity }) };
+}
 
 /**
  * Pure plan for one finite treasury payout of an exact committed handcraft receipt.
@@ -309,8 +332,43 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
   } finally { owner.close(); }
 }
 
-export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readCounter, isCurrent }) {
-  const host = { indexedDB, scope, seed, readCounter, isCurrent };
+async function restockObservedMerchant({ indexedDB, scope, readCounter, readSupplyCycle, isCurrent }, saved) {
+  const terms = saved.merchantOffer?.terms;
+  if (!saved.ok || terms?.stockPolicyRevision !== saffroncupStockPolicy || typeof readSupplyCycle !== 'function') return false;
+  const counter = readBoundMerchantCounter(terms, readCounter, isCurrent);
+  const cycle = counter && readSupplyCycle();
+  if (!counter || !natural(cycle)) return false;
+  const request = { actorId, source: sharedRestockSource, attemptId: restockClaim(cycle),
+    expectedRevision: saved.merchantOfferAggregateRevision, sourceRevision: String(counter.sourceRevision), evidence: String(cycle) };
+  if (!planSharedMerchantRestock({ terms, account: saved.merchantAccount ?? initialMerchantAccount(terms),
+    pending: saved.merchantPending, request })) return false;
+
+  const owner = await openGameplayTransactions({ indexedDB, scope, existingOnly: true,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
+    canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState,
+    plan(candidate, raw) {
+      const state = JSON.parse(raw);
+      const observed = readBoundMerchantCounter(terms, readCounter, isCurrent);
+      if (!sameRequest(candidate, request) || JSON.stringify(state.merchantOffer) !== JSON.stringify(saved.merchantOffer) ||
+          observed?.sourceRevision !== counter.sourceRevision || readSupplyCycle() !== cycle) return null;
+      const adventure = state.adventure ?? { pendingTrade: null };
+      const plan = planSharedMerchantRestock({ terms, account: state.merchantAccount ?? initialMerchantAccount(terms),
+        pending: adventure.pendingTrade, request: candidate });
+      return plan && { claim: plan.claim, outcome: plan.outcome,
+        state: JSON.stringify({ ...state, merchantAccount: plan.account, adventure }) };
+    },
+  });
+  if (!owner) return false;
+  try {
+    let result;
+    try { result = await owner.commit(request); }
+    catch { result = await owner.recover(request); }
+    return result.ok;
+  } finally { owner.close(); }
+}
+
+export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readCounter, readSupplyCycle, isCurrent }) {
+  const host = { indexedDB, scope, seed, readCounter, readSupplyCycle, isCurrent };
   const open = () => readPrivateCreatureRoster(host);
   let saved = await open(), selected = null;
   if (!saved.ok || !saved.merchantOffer) return null;
@@ -337,6 +395,7 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, readC
     readWallet: () => saved.ok && isCurrent() ? (saved.merchantAccount ?? initialMerchantAccount(terms)).wallet : undefined,
     async refresh() {
       saved = await open();
+      if (await restockObservedMerchant(host, saved)) saved = await open();
       return isAvailable();
     },
     readOffers,
@@ -515,6 +574,13 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
         // committed payout remains valid under the original adoption boundary.
         const plan = planSharedCraftFunding({ scope, terms, account: account ?? initialMerchantAccount(terms), pending,
           request: receipt.request, craft, afterRevision: adoption.revision });
+        if (!plan || receipt.claim !== plan.claim || receipt.outcome !== plan.outcome) return false;
+        account = plan.account;
+        continue;
+      }
+      if (receipt.request.source === sharedRestockSource) {
+        const plan = planSharedMerchantRestock({ terms, account: account ?? initialMerchantAccount(terms),
+          pending, request: receipt.request });
         if (!plan || receipt.claim !== plan.claim || receipt.outcome !== plan.outcome) return false;
         account = plan.account;
         continue;

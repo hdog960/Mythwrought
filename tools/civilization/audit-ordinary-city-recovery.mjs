@@ -544,7 +544,7 @@ try {
     const savedBase = [...baseKeys].map(key => localStorage.getItem((combined ? mountain.V8_STORAGE_PREFIX : '') + key));
     require(savedBase.every(raw => raw !== null && terrain.packTerrainStorage(terrain.expandTerrainStorage(raw)) === raw),
       'The saved base differs from its canonical storage encoding');
-    let production, returnTrade;
+    let production, returnTrade, merchantRestock;
     if (stockCommerce) {
       const economy = await import('/src/age-of-integration/private-roster-adoption.mjs');
       const shared = { indexedDB: database, scope: transactionScope, seed, isCurrent: () => true };
@@ -573,6 +573,33 @@ try {
             revision: merchant.merchantOfferAggregateRevision, account: merchant.merchantAccount, inventory: merchant.inventory,
             pending: merchant.merchantPending }));
         if (publicanReturnEntry) returnTrade = expected;
+        if (stockLiveCommerce) {
+          const { terms } = merchant.merchantOffer;
+          const supplied = { canonicalId: terms.merchantId, sourceVersion: terms.placementVersion, sourceRevision: 1 };
+          // Exercise the cold shared writer with a controlled completed workday
+          // observation. The live workday path has its own continuous replay.
+          let counter = { ...supplied, sourceVersion: '0'.repeat(64) };
+          const host = await economy.openSharedMerchantCommerce({ ...shared, readCounter: () => counter, readSupplyCycle: () => 1 });
+          require(host && !await host.refresh(), 'A foreign counter granted stock');
+          const beforeSupply = await economy.readPrivateCreatureRoster(shared);
+          require(same(beforeSupply.merchantAccount, merchant.merchantAccount) &&
+            beforeSupply.merchantOfferAggregateRevision === merchant.merchantOfferAggregateRevision,
+            'A foreign counter changed the shared stock ledger');
+          counter = supplied;
+          require(await host.refresh(), 'The exact counter could not refresh after one completed workday');
+          const delivered = await economy.readPrivateCreatureRoster(shared);
+          require(same(delivered.merchantAccount, { ...merchant.merchantAccount, stock: 8, revision: 3, lastSupplyCycle: 1 }) &&
+            same(delivered.inventory, merchant.inventory) &&
+            delivered.merchantOfferAggregateRevision === merchant.merchantOfferAggregateRevision + 1,
+            'The shared ledger did not record exactly two supplied items without a currency or inventory change');
+          require(await host.refresh(), 'The exact counter could not reopen the same workday');
+          const repeated = await economy.readPrivateCreatureRoster(shared);
+          require(same(repeated.merchantAccount, delivered.merchantAccount) &&
+            repeated.merchantOfferAggregateRevision === delivered.merchantOfferAggregateRevision,
+            'Reopening the same completed workday changed the supply receipt');
+          merchantRestock = { verifiedCycle: 1, addedStock: 2, foreignCounterRefused: true,
+            sameCycleReplayedWithoutWrites: true, exactColdAccount: delivered.merchantAccount };
+        }
       } else if (economyScale) {
         const { openGameplayTransactions } = await import('/src/age-of-integration/gameplay-transactions.mjs');
         const { openPrivateStarterCombat } = await import('/src/age-of-integration/private-starter-combat.mjs');
@@ -718,6 +745,7 @@ try {
       ...(stock ? { ...(!stockPaired ? { stockStartupRecoveredCommittedJournal: true } : {}), ...(verifyAbsentReceipt ? { absentReceiptPreservedTornSave: true } : {}) } :
         combined && !pavingTransaction ? { absentReceiptPreservedTornSave: true, foreignReceiptPreservedTornSave: true, committedReceiptPromotedJournal: true } : {}),
       ...(production ? { production } : {}),
+      ...(merchantRestock ? { merchantRestock } : {}),
       ...(returnTrade ? { exactColdReturnTrade: returnTrade } : {}),
       ...(coldVoxels ? { coldVoxels } : {}),
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),

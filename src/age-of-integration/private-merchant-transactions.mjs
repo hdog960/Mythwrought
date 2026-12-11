@@ -1,7 +1,7 @@
 import { planAtomicTradeCancellation } from '../age-of-discovery/atomic-trade-cancellation.mjs';
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
-import { planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
+import { merchantRestockQuantity, planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
@@ -117,7 +117,7 @@ export async function openPrivateMerchantTransactions({
       return plan({ raw: committedSnapshot, host, transition: gameplayTransition, request, rawState, ports });
     },
   };
-  const restockQuantity = economy => Math.min(2, offer.stock - economy.stock);
+  const restockQuantity = economy => merchantRestockQuantity(offer, economy.stock);
   function planRestock(request, raw) {
     const cycle = readSupplyCycle?.();
     const state = JSON.parse(raw), { economy } = state;

@@ -1,0 +1,46 @@
+✔ current release is explicit and update navigation stays on same app URL (2.166143ms)
+✔ rejects old or unexpected online shell; accepts exact current recorder shell (2.634619ms)
+✔ no existing worker means absolutely no registration or cache mutation (0.539304ms)
+✔ only updates previously registered worker when online (0.611588ms)
+✔ missing Service Worker is safely unsupported (0.672952ms)
+✔ same-app update verifies live shell before navigating and leaves saves unmodified (18.237731ms)
+✔ dirty world prevents reload and browser storage never changes (1.131217ms)
+✔ offline app never navigates or destroys its cached shell (0.3688ms)
+✔ invalid online response fails closed, no forced navigation (0.648967ms)
+✔ commerce applies one catalog item delta to the existing inventory (2.889976ms)
+✔ cold trade replay applies the exact settled receipt to the same inventory (1.574212ms)
+✔ a committed craft after the offer receives exactly one finite policy payout (3.364561ms)
+✔ crafts at or before the offer, foreign recipes and altered requests are refused (0.581389ms)
+✔ a previously paid craft between roster adoption and the merchant offer still has its original payout (0.36333ms)
+✔ an exhausted or partly spent treasury refuses the payout without touching the account (0.540877ms)
+✔ unpaid production lists only covered crafts after the offer, oldest first, and skips paid ones (0.541753ms)
+✔ complete unified original Home Screen shell installs source-exact and leaves prior cache (423.200011ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/mobs/live-game.mjs in batch 106: Error: HTTP 404 complete-verified-cache-preserved=false
+✔ missing source aborts atomic install without replacing previous-good app (208.616368ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/manual-biomes/enchanted-tree-site-biome-cache.mjs in batch 98: Error: HTTP 404 complete-verified-cache-preserved=false
+✔ missing new Enchanted tree dependency cannot activate or replace prior shell (154.223675ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/manual-biomes/snowy-s17-fresh-source.mjs in batch 141: Error: HTTP 404 complete-verified-cache-preserved=false
+✔ missing Snow planner dependency fails closed and retains previous-good shell (244.528831ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/world-height-mesh-pages.mjs in batch 156: Error: HTTP 404 complete-verified-cache-preserved=false
+✔ missing shared height runtime dependency refuses installation and preserves prior production (302.431887ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/mobs/cave-spawn-column.mjs in batch 107: Error: HTTP 404 complete-verified-cache-preserved=false
+✔ missing new Mob dependency fails atomically and retains prior shell (224.775877ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/mining-trace.mjs in batch 3: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/creative-integration/creative-voxel-batch.mjs in batch 158: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/sky/lunar-shader.mjs in batch 150: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/sound/live-edits.mjs in batch 151: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/ambience/loops.mjs in batch 148: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/particle/live-edits.mjs in batch 149: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/particle/nonblock-canopy.mjs in batch 149: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/camera/effects.mjs in batch 148: Error: HTTP 404 complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/photo/live.mjs in batch 150: Error: HTTP 404 complete-verified-cache-preserved=false
+✔ missing a mining, Creative history, lunar, sound, ambience, particle, camera or Photo dependency preserves the previous offline app (3619.293662ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6219.208592
+20261211-v495 977 source-verified cache assets

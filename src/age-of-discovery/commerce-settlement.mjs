@@ -1,5 +1,11 @@
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {priceQuote} from './commerce-quote.mjs';
+
+export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
+
+export function merchantRestockQuantity(offer, stock) {
+  return Math.min(2, offer.stock - stock);
+}
 export function planCommerceSettlement(request,frame,verify){
  const fail=reason=>({ok:false,reason});
  try{
