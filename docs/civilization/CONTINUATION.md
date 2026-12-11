@@ -1570,3 +1570,13 @@ Installed Chromium used the stock touch movement pad. Two native footstep source
 The installed v433 app retained its exact save offline when the changed footstep source was withheld. The complete update verified all 929 public assets on the same registration. The manifest verified 931 sources and all 81 focused tests passed. [Grounded touch, exact audio and installed update evidence](../developer-checkpoints/evidence/2026-12-11/v434-original-grounded-footsteps.json)
 
 Serve the checkout over loopback HTTP and run `node tests/polish/sound/live-browser.mjs --particles --landings --gait`.
+
+### Original guarded camera motion
+
+Candidate v435 `20261211-polish-camera-motion-rc1` offers the retained opt-in motion in Advanced. The host uses the original render-only pitch and requires resident clearance and identical targeting. Sky, terrain, creature and particle draws share the render view. The authoritative player eye, aim and 72-degree field of view remain exact.
+
+Installed Chromium used the stock touch movement pad and compared 63 real sky and terrain frames. Default and reduced-motion walks had zero pitch offset. The opted-in walk peaked at 0.00238 radians. The original and projected aim hit the same cells throughout the route, the save matched exactly, and the game exposed one REC.
+
+The installed v434 profile kept its exact save offline when the camera module was withheld. Complete v435 verified all 931 public assets. The manifest verified 933 sources and all 123 focused tests passed. [Actual camera uniforms and installed update](../developer-checkpoints/evidence/2026-12-11/v435-original-guarded-camera.json)
+
+Serve the checkout over loopback HTTP and run `node tests/polish/camera-browser.mjs`.
