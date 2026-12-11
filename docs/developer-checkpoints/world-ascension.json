@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "398ba4bceaa91c42c2e1e011824668c6d594ae18",
+  "head": "8da0983a07a35cffbbfed89995b103f8c6779e80",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — stock confirmed release for tamed animals",
+  "phase": "Web Alpha 1.0 — stock breeding ownership",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v450 20261211-tamed-release-rc1 connects the original Adventure confirmation to one nearby owned animal with the existing save lease. The native test refused an unconfirmed or different actor and a mounted horse. A simulated primary save interruption left original ownership exact and let a fresh session retry. Stock Chromium cancelled the normal confirmation without writing the roster, then confirmed release and cold-opened the same living horse with tame ownership and Stay removed.",
-  "blocker": "The public Home Screen app still serves the previous release. Physical iPhone and recorder acceptance are pending.",
-  "remaining": "Complete the remaining original Adventure animal care and other Unified Alpha systems, then qualify the final PWA on the physical iPhone. A full root regression for v450 is in progress.",
-  "next": "Collect the exact v450 full-root regression result and address any new failures. Then continue the inherited Adventure husbandry requirements through the existing native creature and inventory owners, starting with the stock Breed action requiring two owned animals in Survival and preserving old natural engine behavior.",
+  "done": "Candidate v451 20261211-owned-livestock-rc1 applies the Survival and two-owned-adult requirements through the Alpha Preview Breed Nearby Pair control. The real native interaction refused a wild pair, a single owner and Creative, then produced one offspring in Survival and kept both parent cooldowns across a cold roster reopen. Verified 951 manifest assets and all 29 focused tests.",
+  "blocker": "Physical iPhone and recorder acceptance await the exact qualified candidate. Latest public Home Screen build is still the previous release.",
+  "remaining": "Complete original Adventure care and inventory contracts, other unresolved Alpha scope, and actual iPhone PWA qualification. The v450 full root regression is running in its frozen checkout.",
+  "next": "Collect the frozen v450 full root results and restore the three pinned Veilreach comparison prerequisites for the existing release workflow. Resolve actual regressions without repeating the whole run. Continue remaining Alpha development after that.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "43 focused creature, roster, application update and cache checks",
-    "Stock Chromium 156 real Release dialog, refusal, confirmation and exact cold actor identity",
-    "951 source-verified cache entries"
+    "29 native creature, app update and atomic cache tests",
+    "Exact generated manifest check, 951 verified source assets",
+    "git diff --check"
   ],
   "files": [
     "src/main.mjs",
-    "src/mobs/animal-interactions.mjs",
     "src/mobs/live-game.mjs",
-    "tests/live-five-system-mobs.test.mjs",
-    "tests/tamed-release-browser.mjs"
+    "tests/live-five-system-mobs.test.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v450-tamed-release-browser.json"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ]
 }
