@@ -31,9 +31,11 @@ test('storage probe never touches canonical world keys on success and failure',(
   assert.throws(()=>probeTemporaryStorage(store,'mythwrought-v002-world-179'),/Unsafe/);
 });
 test('report labels hardware limitations without claiming acceptance',()=>{
- const report=formatPreflightReport({stamp:'2026',agent:'test',dimensions:'932×430',homeScreen:'unknown',
+ const report=formatPreflightReport({stamp:'2026',agent:'test',dimensions:'932×430',homeScreen:'unknown',build:'web-alpha-candidate',world:'179 · legacy schema-1',
   grips:gripClearance({right:200},{left:730},{left:200,right:730,width:530,height:370}),
   frames:new FrameHistory().stats(),render:'WebGL2',save:'unverified',probe:{ok:false,detail:'quota'},quota:'unavailable'});
  assert.match(report,/not certification/);assert.match(report,/insufficient foreground samples/);
  assert.match(report,/Temporary storage: FAIL/);assert.match(report,/MANUAL iPhone/);
+ assert.match(report,/^Build web-alpha-candidate$/m);
+ assert.match(report,/^World 179 · legacy schema-1$/m);
 });

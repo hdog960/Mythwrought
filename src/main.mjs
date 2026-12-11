@@ -58,7 +58,9 @@ import {mountWorldEditParticles} from './polish/particle/live-edits.mjs';
 import {createCameraEffects} from './polish/camera/effects.mjs';
 import {permitsRenderPitch} from './polish/camera/view-guard.mjs';
 import {mountFixedPhoto} from './polish/photo/live.mjs';
-import {installGameUpdater} from './app-update.mjs';
+import {GAME_RELEASE,installGameUpdater} from './app-update.mjs';
+import {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
+  from './civilization/placement-owner.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
 import {adoptOrdinaryCreatureRoster,readOrdinaryCreatureRoster} from './age-of-integration/ordinary-roster-adoption.mjs';
@@ -196,8 +198,6 @@ async function startCivGameFixture(){
 }
 
 async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
-  const {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
-    =await import('./civilization/placement-owner.mjs');
   const storage=mountainV8Storage(raw);
   const witness=villagePlacementWitnessKey(seed),reservation=reviewedSettlementReservationKey(seed);
   if(storage.getItem(reservation)!==null||storage.getItem(witness)!==null){
@@ -5289,7 +5289,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }catch(err){quota='unavailable: '+String(err);}
       const standalone=Boolean(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
       auditReport.value=formatPreflightReport({
-        stamp:new Date().toISOString(),agent:navigator.userAgent,
+        stamp:new Date().toISOString(),agent:navigator.userAgent,build:GAME_RELEASE,
+        world:world.seed+' · '+(world.base.generationProfile?.generator??'legacy schema-1'),
         dimensions:innerWidth+'×'+innerHeight+' CSS px, DPR '+(devicePixelRatio||1),
         homeScreen:standalone?'standalone reported, not independently confirmed':'browser or unknown',
         grips,frames:frameHistory.stats(),
@@ -6632,6 +6633,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(!document.hidden)frameDriver.resume();
   // Recorder is installed only after a valid world and WebGL render loop exist.
   // Recording never touches canonical saves, gameplay controls or GPU state.
+  document.getElementById('gameBuild').textContent='Build '+GAME_RELEASE;
   installGameUpdater({
     button:document.getElementById('checkGameUpdate'),
     status:document.getElementById('gameUpdateStatus'),

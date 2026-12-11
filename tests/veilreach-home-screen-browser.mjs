@@ -16,6 +16,7 @@ const candidate=process.cwd();
 const upgradeOnly=process.argv.includes('--upgrade-only');
 const webkitUpgrade=process.argv.includes('--webkit');
 const completeOnly=process.argv.includes('--complete-only');
+const deviceReport=process.argv.includes('--device-report');
 assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
 const withheldAssetOption=process.argv.find(arg=>arg.startsWith('--withhold-asset='));
 assert.ok(!completeOnly||upgradeOnly&&!withheldAssetOption,'Use --complete-only with --upgrade-only and no withheld asset');
@@ -207,6 +208,18 @@ try{
   assert.deepEqual(await oldSave(),saved);
   assert.equal((await state()).generator,priorGenerator);
   console.log('Upgraded same installation and preserved historical edit bytes offline',verified);
+  if(deviceReport){
+    await page.locator('#menu').click();
+    await page.locator('#advancedMenu > summary').click();
+    assert.equal(await page.locator('#gameBuild').textContent(),'Build '+GAME_RELEASE);
+    await page.locator('#runAudit').click();
+    await page.waitForFunction(()=>document.querySelector('#auditReport')?.value.length>0);
+    const report=(await page.locator('#auditReport').inputValue()).split('\n');
+    assert.ok(report.includes('Build '+GAME_RELEASE));
+    assert.ok(report.includes('World 2026 · '+priorGenerator));
+    assert.ok(report.some(line=>line.startsWith('Save check: Current world matches stored edits')));
+    assert.deepEqual(await oldSave(),saved);
+  }
 
   assert.deepEqual(errors,[]);
   if(upgradeOnly){
@@ -214,6 +227,7 @@ try{
     console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:version,
       ...(webkitProfile?{persistentWebKitProfile:true}:{}),
       ...(withheldAssetOption?{withheldAsset}:{}),
+      ...(deviceReport?{offlineDeviceReportMatchedBuildAndWorld:true}:{}),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
       ...(!completeOnly?{incompleteCandidateRefused:true,previousColdOfflineBoot:true}:{}),
       updatedColdOfflineBoot:true,historicalBytesPreserved:true}));

@@ -49,11 +49,13 @@ export function probeTemporaryStorage(storage,key){
   finally{if(written&&!clean){try{storage.removeItem(key);}catch(_){/* reported by probe; no world keys touched */}}}
 }
 export function formatPreflightReport(data){
-  const {stamp,agent,dimensions,grips,frames,render,save,probe,quota,homeScreen}=data;
+  const {stamp,agent,dimensions,grips,frames,render,save,probe,quota,homeScreen,build,world}=data;
   const ms=v=>v===null?'insufficient foreground samples':v+' ms';
   return [
     'MYTHWROUGHT — v0.10 Gate A diagnostic (not certification)',
     'Captured: '+stamp,
+    ...(build?['Build '+build]:[]),
+    ...(world?['World '+world]:[]),
     'Browser: '+agent,
     'Display: '+dimensions+', Home Screen hint: '+homeScreen,
     'World viewport: '+grips.viewportWidth+'×'+grips.viewportHeight+' px; left/right grip clearance '+grips.horizontalGapL+'/'+grips.horizontalGapR+' px; geometry '+(grips.unobstructed?'PASS':'FAIL'),
@@ -67,7 +69,7 @@ export function formatPreflightReport(data){
     '[ ] Hold both thumb pads while looking/walking; check notch and comfort',
     '[ ] Build/mine then force-quit and reopen; verify edits and exports',
     '[ ] Switch away/back, rotate, use 10+ minutes; note heat, stutters, reloads',
-    '[ ] Check offline behavior separately; not claimed until implemented/tested',
+    '[ ] Reopen the installed app with the connection off and verify a prior edit',
     '[ ] Inspect original fantasy art and personally approve or reject it'
   ].join('\n');
 }
