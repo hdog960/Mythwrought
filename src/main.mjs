@@ -5392,10 +5392,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     vaultStatus.textContent='Checking on-device backup storage…';
     try{
       if(isolatedMountain&&authoredSnapshots.size===0){
-        const {reviewedAuthoredSeed,openReviewedAuthoredSource}=await import('./civilization/reviewed-authored-source.mjs');
+        const {reviewedAuthoredSeed,openReviewedAuthoredReadback}=await import('./civilization/reviewed-authored-source.mjs');
         const descriptor=localStorage.getItem(authoredTerrainSlotKey(reviewedAuthoredSeed));
         if(descriptor!==null){
-          const input=await openReviewedAuthoredSource(reviewedAuthoredSeed,readFourRegionProfile(localStorage,reviewedAuthoredSeed)?.profile.generator);
+          const input=await openReviewedAuthoredReadback(reviewedAuthoredSeed,readFourRegionProfile(localStorage,reviewedAuthoredSeed)?.profile.generator);
           if(input&&descriptor===authoredTerrainSlotRecord(input.authoredTerrain))
             authoredSnapshots.set(reviewedAuthoredSeed,input.authoredTerrain);
         }

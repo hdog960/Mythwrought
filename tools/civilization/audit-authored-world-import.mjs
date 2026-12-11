@@ -7,7 +7,8 @@ import { extname, resolve, sep } from 'node:path';
 const root = resolve(import.meta.dirname, '../..');
 const { chromium } = createRequire(resolve(root, 'package.json'))('playwright');
 const missingReference = process.argv.includes('--missing-reference');
-const stock = missingReference || process.argv.includes('--stock');
+const compactReadback = process.argv.includes('--compact-readback');
+const stock = missingReference || compactReadback || process.argv.includes('--stock');
 const { assets } = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json'), 'utf8'));
 const publicPaths = new Set(Object.keys(assets).map(path => path.slice(1)));
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
@@ -111,6 +112,22 @@ try {
     await page.locator('#advancedMenu summary').click();
     await page.locator('#importFile').setInputFiles({ name: 'mythwrought-seed--88.json', mimeType: 'application/json', buffer: Buffer.from(result.original) });
     await ready(-88);
+    let compactResult;
+    if (compactReadback) {
+      const archiveRequests = [];
+      const recordArchive = request => {
+        const file = new URL(request.url()).pathname;
+        if (file.startsWith('/assets/civilization/negative88-authored/') && file.endsWith('.gz'))
+          archiveRequests.push(file.split('/').at(-1));
+      };
+      page.on('request', recordArchive);
+      const start = performance.now();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await ready(-88);
+      page.off('request', recordArchive);
+      assert.deepEqual(archiveRequests, ['terrain-runs.json.gz']);
+      compactResult = { requests: archiveRequests, reopenMs: Math.round(performance.now() - start) };
+    }
     let missingReferenceResult;
     if (missingReference) {
       const readSlot = (phase, descriptor) => page.evaluate(async ({ phase, descriptor }) => {
@@ -160,6 +177,7 @@ try {
     assert.deepEqual(cold.receipts, [1, 2, 1, 2]);
     process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), ...cold,
       ...(missingReferenceResult ? { missingReference: missingReferenceResult } : {}),
+      ...(compactResult ? { compactReadback: compactResult } : {}),
     }, null, 2) + '\n');
   } else {
     assert.match(result.wrongSource, /requires its exact authored terrain/);

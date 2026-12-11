@@ -1,7 +1,7 @@
 import { WORLD_MIN_Y } from '../depth.mjs';
 import { PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { packTerrainRuns } from '../terrain-save-runs.mjs';
+import { MAX_TERRAIN_RUN_ROWS, packTerrainRuns } from '../terrain-save-runs.mjs';
 import { MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, openVillagePlacementStage } from './placement-stage.mjs';
 
 const nativeMaterials = new Set(Object.values(BLOCK));
@@ -24,16 +24,36 @@ export async function openReviewedAuthoredTerrain({ seed, generator, sources }) 
       !Array.isArray(sources) || sources.length !== 2) return null;
   const inputs = sources.map(source => ({ ...source }));
   if (inputs[0].site === inputs[1].site) return null;
-  const indexes = new Map();
-  const sites = [];
+  const packedSites = [];
   for (const { site, record, sha256 } of inputs) {
     const stage = await readReviewedAuthoredStage({ seed, generator, site, record, sha256 });
     const packed = stage?.road?.length ? packTerrainRuns(stage.staged.base[0]) : null;
     if (packed?.seed !== seed) return null;
+    packedSites.push({ site, sha256, buildings: stage.plots.length, runs: packed.runs });
+  }
+  return indexReviewedTerrainRuns({ seed, generator, packedSites });
+}
+
+// The caller authenticates either the reviewed stages or their compact asset
+// before passing these runs. Always enforce the original per-site bounds.
+export function indexReviewedTerrainRuns({ seed, generator, packedSites }) {
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof generator !== 'string' ||
+      !Array.isArray(packedSites) || packedSites.length !== 2 || !packedSites[0] || !packedSites[1] ||
+      packedSites[0].site === packedSites[1].site) return null;
+  const sitePattern = new RegExp('^civ:surface-v1:' + seed + ':-?\\d+:-?\\d+$');
+  const indexes = new Map();
+  const sites = [];
+  for (const { site, sha256, buildings, runs: packedRuns } of packedSites) {
+    if (typeof site !== 'string' || !sitePattern.test(site) || typeof sha256 !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(sha256) || !Number.isSafeInteger(buildings) || buildings < 1 ||
+        !Array.isArray(packedRuns) || packedRuns.length === 0 || packedRuns.length > MAX_TERRAIN_RUN_ROWS) return null;
     let rows = 0;
-    for (const [x, y, z, id, count = 1] of packed.runs) {
+    for (const row of packedRuns) {
+      if (!Array.isArray(row) || (row.length !== 4 && row.length !== 5) || !row.every(Number.isSafeInteger)) return null;
+      const [x, y, z, id, count = 1] = row;
       const end = z + count;
-      if (y < WORLD_MIN_Y || y > PHYSICAL_MAX_Y || !nativeMaterials.has(id) || !Number.isSafeInteger(end)) return null;
+      if (y < WORLD_MIN_Y || y > PHYSICAL_MAX_Y || !nativeMaterials.has(id) || !Number.isSafeInteger(end) ||
+          count < 1 || rows + count > MAX_TERRAIN_RUN_ROWS) return null;
       let column = indexes.get(x);
       if (!column) indexes.set(x, column = new Map());
       let runs = column.get(y);
@@ -41,7 +61,7 @@ export async function openReviewedAuthoredTerrain({ seed, generator, sources }) 
       runs.push([z, end, id]);
       rows += count;
     }
-    sites.push(Object.freeze({ site, sha256, buildings: stage.plots.length, runs: packed.runs.length, rows }));
+    sites.push(Object.freeze({ site, sha256, buildings, runs: packedRuns.length, rows }));
   }
   let columns = 0;
   for (const column of indexes.values()) {

@@ -6,7 +6,8 @@ import { draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVi
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { prepareReviewedAuthoredConstruction } from './reviewed-authored-construction.mjs';
 import { commitReviewedAuthoredReceipts } from './reviewed-authored-receipts.mjs';
-import { openReviewedAuthoredSource, reviewedAuthoredReceiptPins, reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
+import { openReviewedAuthoredReadback, openReviewedAuthoredSource, reviewedAuthoredReceiptPins,
+  reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
 import { readReviewedAuthoredStage } from './reviewed-authored-terrain.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
@@ -113,7 +114,7 @@ export async function openReadyReviewedAuthoredSlot({ storage: raw, indexedDB, s
   const storage = mountainV8Storage(raw);
   const key = authoredTerrainSlotKey(seed), descriptor = storage.getItem(key);
   if (descriptor === null || !isCurrent()) return null;
-  const input = await openReviewedAuthoredSource(seed, generator);
+  const input = await openReviewedAuthoredReadback(seed, generator);
   if (!input || descriptor !== authoredTerrainSlotRecord(input.authoredTerrain)) return null;
   const current = () => isCurrent() && storage.getItem(key) === descriptor &&
     storage.getItem(reviewedSettlementReservationKey(seed)) === null;
