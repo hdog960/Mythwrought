@@ -48,7 +48,8 @@ const alphaGeneratedWillow = process.argv.includes('--alpha-generated-silver-wil
 const alphaGeneratedWindReturn = process.argv.includes('--alpha-generated-wind-return');
 const alphaGeneratedWindArchive = alphaGeneratedWindReturn || process.argv.includes('--alpha-generated-wind-archive');
 const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includes('--alpha-generated-wind-reliquary');
-const alphaGeneratedMycelialGallery = process.argv.includes('--alpha-generated-mycelial-gallery');
+const alphaGeneratedBloomSanctum = process.argv.includes('--alpha-generated-bloom-sanctum');
+const alphaGeneratedMycelialGallery = alphaGeneratedBloomSanctum || process.argv.includes('--alpha-generated-mycelial-gallery');
 const alphaGeneratedSporeTrial = alphaGeneratedMycelialGallery || process.argv.includes('--alpha-generated-spore-trial');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
   alphaGeneratedWindTrial || alphaGeneratedSporeTrial;
@@ -1412,11 +1413,44 @@ async function verifyGeneratedMycelialGallery({ readRelic, status, ready, tap, a
   assert.deepEqual(opened.receipts.slice(0, relays.revision), relays.receipts);
 
   startPhase('walk the protected graded passage and cold-open the original Mycelial Gallery');
+  await walkFungalPassage(route);
+  await walkToDungeonPoint([center.x, center.floor + 1, center.z]);
+  const named = () => page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Mycelial gallery', null, { timeout: 60000 });
+  await named();
+  if (alphaGeneratedBloomSanctum) return verifyGeneratedBloomSanctum({ readRelic, status, ready, tap }, opened, originRevision);
+  await saveGeneratedAetherwildsPosition(status);
+  const bytes = await readRelic(), saved = JSON.parse(bytes);
+  await reopenGeneratedAetherwilds(ready, status);
+  await named();
+  assert.equal(await readRelic(), bytes);
+  const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(pose.onGround && Math.abs(pose.feet - center.floor - 1) < .03);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { site: trial.site, trial, pose, exactOfflineRecovery: true, receipts: saved.receipts.slice(originRevision) };
+}
+
+async function walkFungalPassage(route) {
   const turns = route.filter((point, index) => index === 0 || index === route.length - 1 ||
     point.some((value, axis) => value - route[index - 1][axis] !== route[index + 1][axis] - value));
   for (const [x, floor, z] of turns) await walkToDungeonPoint([x, floor + 1, z]);
+}
+
+async function verifyGeneratedBloomSanctum({ readRelic, status, ready, tap }, gallery, originRevision) {
+  const { route, center } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v487-generated-bloom-sanctum-route.json', import.meta.url)));
+  startPhase('inspect the original Mycelial Gallery and open Bloom Sanctum');
+  await tap('Inspect Mycelial Gallery');
+  await status('Bloom Sanctum opened');
+  const opened = JSON.parse(await readRelic());
+  const trial = JSON.parse(opened.state).sporeTrial;
+  assert.equal(trial.sanctum, 'gallery-verified');
+  assert.equal(opened.revision, gallery.revision + 1);
+  assert.deepEqual(opened.receipts.slice(0, gallery.revision), gallery.receipts);
+
+  startPhase('descend into the original Bloom Sanctum and restore it offline');
+  await walkFungalPassage(route);
   await walkToDungeonPoint([center.x, center.floor + 1, center.z]);
-  const named = () => page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Mycelial gallery', null, { timeout: 60000 });
+  const named = () => page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Bloom sanctum', null, { timeout: 60000 });
   await named();
   await saveGeneratedAetherwildsPosition(status);
   const bytes = await readRelic(), saved = JSON.parse(bytes);

@@ -24,6 +24,7 @@ const state = { crossing: { player: { dimension: DIMENSION }, pending: false, la
 const nextRevision = prior.revision + 1;
 const target = observe();
 assert.deepEqual(target, { kind: 'spore-gallery', position: { x, y: feet, z }, cell: [x, feet + 1, z + 1] });
+assert.equal(trial.prepareSanctum(nextRevision), false);
 for (const blocked of survey.entrance.layers) assert.notEqual(world.get(x, feet, blocked), BLOCK.AIR);
 const request = { source: 'aetherwilds:spore-lantern', sourceRevision: crossing,
   attemptId: String(nextRevision), expectedRevision: prior.revision, evidence: JSON.stringify(target) };
@@ -44,7 +45,6 @@ assert.equal(forward.ok, true, JSON.stringify(forward));
 assert.equal(backward.ok, true, JSON.stringify(backward));
 const room = route.at(-1);
 assert.equal(terrain.nearbyLandmark({ x: room.x + .5, feet: room.feet, z: room.z + .5, onGround: true }), 'Mycelial gallery');
-assert.equal(trial.prepareSanctum(nextRevision), false);
 const reopened = createAetherwildsArrival(prior.seed, options);
 reopened.sporeTrial.openTrial();
 assert.deepEqual(reopened.sporeTrial.openGallery(record.relays, nextRevision), changes);

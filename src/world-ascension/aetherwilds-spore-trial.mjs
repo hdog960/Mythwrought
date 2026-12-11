@@ -58,9 +58,9 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     return gallery.changed;
   }
   function prepareSanctum(revision) {
-    if (generated || !gallery || !dungeonAdvance12(2, { ...BLOOM_SANCTUM, dimension: DIMENSION, resident: true,
+    if (!gallery || !dungeonAdvance12(2, { ...BLOOM_SANCTUM, dimension: DIMENSION, resident: true,
       pending: false, revision, ownerProof: true })) return false;
-    preparedSanctum ??= createAetherwildsBloomSanctum(composed, gallery);
+    preparedSanctum ??= createAetherwildsBloomSanctum(composed, gallery, { generated });
     return true;
   }
   function openSanctum(revision) {
@@ -70,7 +70,7 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     return sanctum.changed;
   }
   function observe(player, eye, facing, resident, terrain) {
-    const galleryPosition = !generated && player && !sanctum && gallery?.observe(player);
+    const galleryPosition = player && !sanctum && gallery?.observe(player);
     if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
       return { kind: 'spore-sanctum', position: galleryPosition };
     if (!player?.onGround || Math.abs(player.feet - anchor.y) > .06 || player.x < bounds.L ||
@@ -104,6 +104,6 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
       Math.abs(feet - anchor.y) <= .1 ? title : null);
   }
   if (generated) originalView();
-  return Object.freeze({ site, supportsSanctum: !generated, cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
+  return Object.freeze({ site, cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
     observe, toggle, nameAt });
 }

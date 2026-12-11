@@ -28,7 +28,6 @@ export function createAetherwildsSporeTrialOwner(actorId, { observe, trial }) {
     const gallery = Object.hasOwn(record, 'gallery'), sanctum = Object.hasOwn(record, 'sanctum');
     return exact(record, ['site', 'gate', 'relays', ...(gallery ? ['gallery'] : []), ...(sanctum ? ['sanctum'] : [])]) &&
       record.site === site && record.gate === SPORE_TRIAL_ENTRY.gate && validRelays(record.relays) &&
-      !(sanctum && trial.supportsSanctum === false) &&
       (!gallery || record.gallery === MYCELIAL_GALLERY.gate && record.relays.complete) &&
       (!sanctum || gallery && record.sanctum === BLOOM_SANCTUM.gate);
   }
