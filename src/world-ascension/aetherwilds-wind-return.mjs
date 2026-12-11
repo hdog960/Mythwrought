@@ -1,21 +1,25 @@
 import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 
-const floor = -51;
 const air = 'aw:air', shell = allocation17()[0].ids.at(-1), stone = 'aw:verdant-stone';
 export const WIND_RETURN_PORTAL = Object.freeze({ x: -1648, z: -2249 });
 export const WIND_RETURN_TURNS = Object.freeze([
   [-1648, -2249], [-1647, -2249], [-1647, -2260], [-1648, -2260],
   [-1648, -2261], [-1649, -2261], [-1649, -2262], [-1740, -2262],
 ].map(Object.freeze));
+export const GENERATED_WIND_RETURN_PORTAL = Object.freeze({ x: 308, z: -173, fromX: 308, fromZ: -174 });
+const generatedTurns = Object.freeze([
+  [308, -173], [308, -172], [319, -172], [319, -218], [315, -218], [315, -225],
+  [316, -225], [316, -226], [320, -226], [320, -227], [323, -227], [323, -247],
+].map(Object.freeze));
 const neighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const cellKey = (x, y, z) => [x, y, z].join(',');
 const columnKey = (x, z) => x + ',' + z;
 
-function routeColumns() {
-  const route = [WIND_RETURN_TURNS[0]];
-  for (let index = 1; index < WIND_RETURN_TURNS.length; index++) {
-    const [fromX, fromZ] = WIND_RETURN_TURNS[index - 1], [toX, toZ] = WIND_RETURN_TURNS[index];
+function routeColumns(turns) {
+  const route = [turns[0]];
+  for (let index = 1; index < turns.length; index++) {
+    const [fromX, fromZ] = turns[index - 1], [toX, toZ] = turns[index];
     const dx = Math.sign(toX - fromX), dz = Math.sign(toZ - fromZ);
     for (let step = 1; step <= Math.abs(toX - fromX) + Math.abs(toZ - fromZ); step++)
       route.push([fromX + dx * step, fromZ + dz * step]);
@@ -23,8 +27,13 @@ function routeColumns() {
   return route;
 }
 
-export function createAetherwildsWindReturn(world, { gallery, archive, priorCell }) {
-  const arrival = world.arrival(), columns = routeColumns();
+export function createAetherwildsWindReturn(world, { gallery, archive, priorCell, generated = false }) {
+  const portal = generated ? GENERATED_WIND_RETURN_PORTAL : WIND_RETURN_PORTAL;
+  const fromX = portal.fromX ?? portal.x - 1, fromZ = portal.fromZ ?? portal.z;
+  const floor = gallery.center.y;
+  const galleryPortal = generated ? [[322, -247, shell], [321, -247, air]] :
+    [[-1740, -2261, shell], [-1740, -2260, 'aw:windstone'], [-1740, -2259, air]];
+  const arrival = world.arrival(), columns = routeColumns(generated ? generatedTurns : WIND_RETURN_TURNS);
   const walked = new Set(columns.map(([x, z]) => columnKey(x, z)));
   const materials = new Map();
   const put = (x, y, z, material) => materials.set(cellKey(x, y, z), { x, y, z, material });
@@ -32,10 +41,8 @@ export function createAetherwildsWindReturn(world, { gallery, archive, priorCell
     { biome: 'verdant-highlands', x, z, floor, top: floor + 4 });
   const opening = [floor + 1, floor + 2, floor + 3];
   for (const y of opening) {
-    if (archive.cell(WIND_RETURN_PORTAL.x - 1, y, WIND_RETURN_PORTAL.z) !== air ||
-        world.cell(WIND_RETURN_PORTAL.x, y, WIND_RETURN_PORTAL.z) !== stone ||
-        gallery.cell(-1740, y, -2261) !== shell || gallery.cell(-1740, y, -2260) !== 'aw:windstone' ||
-        gallery.cell(-1740, y, -2259) !== air)
+    if (archive.cell(fromX, y, fromZ) !== air || world.cell(portal.x, y, portal.z) !== stone ||
+        galleryPortal.some(([x, z, material]) => gallery.cell(x, y, z) !== material))
       throw Error('Wind Archive return requires the two exact protected portals');
   }
   for (const [x, z] of columns) {
@@ -46,7 +53,7 @@ export function createAetherwildsWindReturn(world, { gallery, archive, priorCell
     }
     for (const [dx, dz] of neighbors) {
       const X = x + dx, Z = z + dz;
-      if (walked.has(columnKey(X, Z)) || X === WIND_RETURN_PORTAL.x - 1 && Z === WIND_RETURN_PORTAL.z) continue;
+      if (walked.has(columnKey(X, Z)) || X === fromX && Z === fromZ) continue;
       for (const y of opening) {
         const existing = priorCell(X, y, Z);
         if (existing !== undefined) {
@@ -59,14 +66,14 @@ export function createAetherwildsWindReturn(world, { gallery, archive, priorCell
       }
     }
   }
-  for (const y of opening) {
-    put(-1740, y, -2261, air);
-    put(-1740, y, -2260, air);
-  }
+  const openedGalleryCells = galleryPortal.slice(0, -1);
+  for (const y of opening) for (const [x, z] of openedGalleryCells) put(x, y, z, air);
   const changed = [...materials.values()].map(({ x, y, z }) => [x, y, z]);
+  const xs = changed.map(([x]) => x), zs = changed.map(([, , z]) => z);
+  const left = Math.min(...xs), right = Math.max(...xs), front = Math.min(...zs), back = Math.max(...zs);
   return Object.freeze({ changed,
     cell(x, y, z) {
-      if (x < -1741 || x > -1646 || y < floor || y > floor + 4 || z < -2263 || z > -2248) return undefined;
+      if (x < left || x > right || y < floor || y > floor + 4 || z < front || z > back) return undefined;
       return materials.get(cellKey(x, y, z))?.material;
     },
     nameAt({ x, feet, z, onGround }) {

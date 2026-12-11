@@ -11,7 +11,7 @@ import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
 import { createAetherwildsGaleSanctum } from './aetherwilds-gale-sanctum.mjs';
 import { createAetherwildsWhisperBridge, createAetherwildsWindArchive, WHISPER_GATE } from './aetherwilds-whisper-bridge.mjs';
-import { createAetherwildsWindReturn, WIND_RETURN_PORTAL } from './aetherwilds-wind-return.mjs';
+import { createAetherwildsWindReturn, GENERATED_WIND_RETURN_PORTAL, WIND_RETURN_PORTAL } from './aetherwilds-wind-return.mjs';
 import { createAetherwildsWindCistern, createAetherwildsGaleCouncil, createAetherwildsGaleCouncilReturn,
   WIND_CISTERN_PORTAL, GALE_COUNCIL_PORTAL, GALE_COUNCIL_RETURN_PORTAL } from './aetherwilds-wind-council.mjs';
 import { createAetherwildsWindWorkshop, createAetherwildsCloudObservatory, createAetherwildsCloudObservatoryReturn,
@@ -138,9 +138,9 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return archive.changed;
   }
   function prepareReturn(revision) {
-    if (generated || !archive || !optionalTransition13(0, { ...WIND_RETURN, dimension: DIMENSION, resident: true,
+    if (!archive || !optionalTransition13(0, { ...WIND_RETURN, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision })) return false;
-    preparedReturn ??= createAetherwildsWindReturn(composed, { gallery, archive, priorCell });
+    preparedReturn ??= createAetherwildsWindReturn(composed, { gallery, archive, priorCell, generated });
     return Boolean(preparedReturn);
   }
   function openReturn(revision) {
@@ -294,7 +294,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
         return { kind, cell: hit.cell };
       }
     }
-    const portal = !generated && archive && !returnPassage ? WIND_RETURN_PORTAL : bridge && !archive ? bridge.archiveGate :
+    const portal = archive && !returnPassage ? (generated ? GENERATED_WIND_RETURN_PORTAL : WIND_RETURN_PORTAL) : bridge && !archive ? bridge.archiveGate :
       sanctum && !bridge ? bridgeGate : null;
     if (portal && player?.onGround && Math.floor(player.x) === (portal.fromX ?? portal.x - 1) &&
         Math.floor(player.z) === (portal.fromZ ?? portal.z) && Math.abs(player.feet - anchor.y) <= .06) {

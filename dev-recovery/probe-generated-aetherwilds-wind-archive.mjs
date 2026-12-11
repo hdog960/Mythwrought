@@ -67,11 +67,11 @@ const archiveGate = { ...archiveMark, y: gallery.y + 1, z: archiveMark.z + 1 };
 const archive = poseAt(gallery.x, gallery.z + 64);
 assert.equal(terrain.nearbyLandmark(pose(bridge)), 'Whisper bridge chamber');
 assert.notEqual(world.get(archiveGate.x, archiveGate.y, archiveGate.z), BLOCK.AIR);
+assert.equal(trial.prepareReturn(revision), false);
 assert.equal(act('archive', archiveMark, archiveGate).length, 3483);
 assert.equal(world.get(archiveGate.x, archiveGate.y, archiveGate.z), BLOCK.AIR);
 assert.equal(terrain.nearbyLandmark(pose(archive)), 'Wind archive');
 const originalBranchWalk = walk([...bridgeCorners, archive]);
-assert.equal(trial.prepareReturn(revision), false);
 assert.equal(trial.prepareWorkshop(revision), false);
 
 const reopened = createAetherwildsArrival(seed, { generator: WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR });

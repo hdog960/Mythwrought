@@ -45,7 +45,8 @@ const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-pl
 const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
 const alphaGeneratedStone = process.argv.includes('--alpha-generated-verdant-stone');
 const alphaGeneratedWillow = process.argv.includes('--alpha-generated-silver-willow');
-const alphaGeneratedWindArchive = process.argv.includes('--alpha-generated-wind-archive');
+const alphaGeneratedWindReturn = process.argv.includes('--alpha-generated-wind-return');
+const alphaGeneratedWindArchive = alphaGeneratedWindReturn || process.argv.includes('--alpha-generated-wind-archive');
 const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includes('--alpha-generated-wind-reliquary');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
   alphaGeneratedWindTrial;
@@ -1287,6 +1288,9 @@ async function verifyGeneratedWindArchive({ readRelic, status, ready }, { tap, a
   const archived = await open(archiveGate, 'Open Wind Archive', 'Wind Archive opened', 'archive', 'archive-admission', bridged);
   await walkToDungeonPoint(at(archive));
   await label('Wind archive');
+  if (alphaGeneratedWindReturn) {
+    return verifyGeneratedWindReturn({ readRelic, status, ready, tap, aim, label }, archived);
+  }
   await saveGeneratedAetherwildsPosition(status);
   const bytes = await readRelic(), saved = JSON.parse(bytes);
   assert.deepEqual(saved.receipts.slice(0, archived.revision), archived.receipts);
@@ -1301,6 +1305,40 @@ async function verifyGeneratedWindArchive({ readRelic, status, ready }, { tap, a
   await label('Cloud gallery');
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
   return { trial: JSON.parse(saved.state).windReliquary, archivePose, receipts: saved.receipts };
+}
+
+async function verifyGeneratedWindReturn({ readRelic, status, ready, tap, aim, label }, archived) {
+  const { start: [x, z], turns } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v484-generated-wind-return-route.json', import.meta.url)));
+  const { y } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v483-generated-wind-archive-native.json', import.meta.url))).archive;
+  const archivePose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  startPhase('open the original Cloud Gallery return from the protected Archive exit');
+  await walkToDungeonPoint([x, y, z - 1]);
+  await aim({ x, y: y + 1, z });
+  await tap('Open Cloud Gallery return');
+  await status('Cloud Gallery return opened');
+  const opened = JSON.parse(await readRelic());
+  assert.equal(opened.revision, archived.revision + 1);
+  assert.deepEqual(opened.receipts.slice(0, archived.revision), archived.receipts);
+  assert.equal(JSON.parse(opened.state).windReliquary.returnGate, 'return-verified');
+  assert.equal(JSON.parse(opened.receipts.at(-1).outcome).action, 'return');
+  startPhase('walk the protected Wind Archive return and save in Cloud Gallery');
+  for (const [X, Z] of turns) await walkToDungeonPoint([X, y, Z], 180000);
+  await label('Cloud Gallery return passage');
+  const [exitX, exitZ] = turns.at(-1);
+  await walkToDungeonPoint([exitX - 2, y, exitZ]);
+  await label('Cloud gallery');
+  await saveGeneratedAetherwildsPosition(status);
+  const bytes = await readRelic(), saved = JSON.parse(bytes);
+  const { pose } = JSON.parse(saved.state).aetherwildsPosition;
+  await reopenGeneratedAetherwilds(ready, status);
+  await label('Cloud gallery');
+  assert.equal(await readRelic(), bytes);
+  const returned = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(Math.hypot(returned.x - pose.x, returned.z - pose.z) < .01);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { trial: JSON.parse(saved.state).windReliquary, archivePose, returned, receipts: saved.receipts };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
