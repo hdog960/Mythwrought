@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a3dd37cbc717ec1efe29b725d31b230754dc1e2e",
+  "head": "fcce095462782be275f5d617e499f6aaceeede5b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Installed stock Gale Sanctum and exact offline return",
+  "phase": "Protected generated Whisper Bridge and Wind Archive",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Installed Chromium v482 created a fresh v50 world from stock New World offline, claimed the original relic, mined the five original recipe blocks and entered through the paired rod. Stock controls opened the Wind Reliquary gate, cold recovered the first bell, completed the three-bell melody, entered Cloud Gallery and opened Gale Sanctum at revision 22. Revision 23 cold restored the exact Sanctum position and all receipts offline. The player returned to Cloud Gallery. The five main-world edits and five earlier worlds stayed exact with no graphics error.",
-  "blocker": "Physical iPhone Home Screen and Recorder evidence requires the target device.",
-  "remaining": "Continue original generated Wind branches through their protected placements and finish remaining Web Alpha systems and release qualification.",
-  "next": "Qualify the original generated Whisper Bridge and Wind Archive from the earned Cloud Gallery, including their exact gates, native passage, stock controls and cold recovery.",
+  "done": "Candidate v483 adds the original Whisper Bridge and Wind Archive to v50 seed 27193 after the earned Gale Sanctum. The original owner authorizes the 3,645-cell Bridge and the 3,483-cell Archive through independent canonical gates. Native physics crossed the 67-position protected route in 940 frames and returned in 939. Cold reconstruction from the exact Wind record regenerated all 20,415 changed cells. The five route mesh owners stayed within their budgets, peaking at 157,248 bytes in one owner. All 7,365 signed seed-19 Bridge and Archive cells and their original portal match v482 exactly.",
+  "blocker": "The installed v483 browser run is in flight. Physical iPhone Home Screen and Recorder evidence requires the target device.",
+  "remaining": "Complete the installed stock bridge, archive and cold return replay. Qualify a protected generated Cloud Gallery return passage and other original Aetherwilds content. Continue the remaining Web Alpha work and release checks.",
+  "next": "Collect the installed v483 Wind Archive results and use a native protected route survey to qualify the original Cloud Gallery return passage or continue another native Aetherwilds site when terrain refuses it.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-reliquary passed installed stock New World, gate, bells, Gale Sanctum, exact cold offline recovery and the physical return."
+    "node dev-recovery/probe-generated-aetherwilds-wind-archive.mjs passed both owner gates, original room names, 67-position traversal and return, exact cold reconstruction and mesh bounds.",
+    "A native comparison against v482 matched all 7,365 existing signed Bridge and Archive cells and the portal.",
+    "All 16 focused updater and offline atomic cache tests passed. The manifest verified 971 assets and git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v482-stock-generated-gale-sanctum.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/aetherwilds-whisper-bridge.mjs",
+    "src/world-ascension/aetherwilds-wind-reliquary.mjs",
+    "src/world-ascension/aetherwilds-wind-trial-owner.mjs",
+    "dev-recovery/probe-generated-aetherwilds-wind-archive.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v483-generated-wind-archive-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v483-signed-wind-compatibility.json"
   ],
   "recovery": [
-    "Use candidate v482 for the exact Gale Sanctum replay. Continue the original Wind chain only through protected terrain and original durable gates.",
-    "The released Home Screen remains on 20261129-veilreach-corrective-v2."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-archive with one browser at a time.",
+    "Use the two original durable gates and qualify any generated return passage through the existing terrain protection. The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
