@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c20336153a208a4ba5e0f50edcb44b41c8c6bebb",
+  "head": "f2600798f5a55e1fa0d8d8badc30fc4bb28f8a8c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Verified fixed Photo release and creator-directed Personal Codex handoff",
-  "session": "business-20261210-claude-audit-01",
-  "operator": "business",
-  "done": "v436 mounts the original fixed-field Photo mode. Actual installed Chromium encoded and downloaded an exact nonblank PNG, released replaced URLs, recovered from real context loss and resumed video-only REC. Same-install rollback and retry preserved the exact historical offline world and verified 937 public assets. All 162 focused tests passed. The original #565 recorder module remains byte-identical.",
-  "blocker": "Physical iPhone hardware is unavailable in this Linux workspace. The original 43-building combination contains 330768 distinct lower edits and exceeds the existing 300000 restore cap.",
-  "remaining": "Personal Codex owns the remainder of the consolidated Alpha roadmap after claiming. Remaining gates include retained twilight integration and wider Alpha acceptance, the final physical iPhone recorder and native share checks, creator playtest and production approval.",
-  "next": "Claim the new Personal writer release at the exact remote HEAD. Recover the original twilight and stellar appearance module and its existing tests from UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Qualify the existing sky pass while preserving terrain lighting, lunar fallback and old saves. Follow the Unified Alpha acceptance and begin physical iPhone Recorder qualification at 30 seconds before considering shorter tiers.",
+  "phase": "Retained Twilight and Stars on the installed Web Alpha sky pass",
+  "session": "personal-20261211-web-alpha-01",
+  "operator": "personal",
+  "done": "Personal claimed Business’s verified release. Candidate v437 restores the exact UNI twilight appearance module and its eight tests. The app applies it in the existing fullscreen pass. Reduced motion stops stellar movement while retaining stars. Rejecting the twilight shader on real context restoration preserves the separately qualified lunar shader. Chromium loaded the installed candidate offline and retained the exact historical schema-1 save.",
+  "blocker": "Physical iPhone is unavailable in the workspace. The original 43-building combination has 330768 native edits against the 300000-row cap. Production release qualification remains open.",
+  "remaining": "Finish wider inherited Alpha integration and qualification, including settlement startup performance, the 43-building same-seed native restore bound, completed systems in ordinary world creation, physical iPhone Home Screen acceptance and exact release evidence. The Unreal handoff follows a qualified web release.",
+  "next": "Remove full terrain-save serialization from the native building foundation count during ordinary settlement setup. Verify Pack2 exposes the same canonical terrain edit table, then replay the original 12-building Duneflute cohort against its paved Brookmere predecessor and compare exact stages. Continue the unified Alpha gates and keep the physical REC trial at 30 seconds.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node scripts/ci/build-stage-cache-manifest.mjs --check",
-    "node --test tests/polish/*.test.mjs tests/polish/{camera,photo,sound}/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs tests/*camera*.test.mjs",
-    "Serve the exact checkout over loopback HTTP and run node tests/polish/photo-browser.mjs with optional MYTHWROUGHT_PHOTO_URL.",
-    "Verified real installed v435 rollback and v436 retry; eight retained twilight native tests passed in a separate exact source checkout."
+    "All 70 focused Twilight, original sky, lunar, app-update and atomic-cache tests passed. The v437 cache builder verified 940 sources.",
+    "Live Chromium verified the exact original dawn uniforms, retained terrain fog and cloud inputs, reduced-motion stars, installed offline reload and WebGL recovery through the lunar-only shader after deliberate Twilight compile rejection."
   ],
   "files": [
     "src/main.mjs",
-    "src/polish/photo/live.mjs",
-    "tests/polish/photo-browser.mjs",
-    "styles.css",
-    "nonblock-stage-assets.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/CROSS_CODEX_CONTINUITY.md"
+    "src/sky.mjs",
+    "src/gpu-pipeline.mjs",
+    "src/polish/sky/twilight-stars.mjs",
+    "tests/polish/sky/twilight-stars.test.mjs",
+    "tests/polish/sky/twilight-browser.mjs",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-duneflute-cohort.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v437-original-twilight-stars.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v436-original-fixed-photo.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v435-original-guarded-camera.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v428-complete-root-regression.json",
-    "docs/civilization/UNIFIED_ALPHA_ROADMAP.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/evidence/2026-12-10/v405-negative88-restore-bound.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz",
+    "docs/civilization/UNIFIED_ALPHA_ROADMAP.md"
   ]
 }
