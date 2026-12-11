@@ -1531,8 +1531,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   }
 }
 
-// Export the same yielded builder for focused native terrain qualification.
-export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null){
+// Prepare the original contour and terrain snapshot before allocating native shells.
+export function* prepareAtlasContour(terrain,x,z,world,feet,stats={},readDetailFocus=null){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const columnCache=adaptiveSource?createVeilreachColumnCache(stats):null;
@@ -1654,10 +1654,18 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=nu
       const key=tileKey(row.cx,row.cz),cfg=configs.get(key);
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
-    // Both refinement stages use the view sampled when the middle pass starts.
-    let focus;
-    const readFocus=()=>focus??=(readDetailFocus?.()??{x,z,feet});
-    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats,readFocus);
+    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats,readDetailFocus);
+  }
+  return {rows,edits};
+}
+
+// Export the same yielded builder for focused native terrain qualification.
+export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null){
+  // Both refinement stages use the view sampled when the middle pass starts.
+  let focus;
+  const readFocus=()=>focus??=(readDetailFocus?.()??{x,z,feet});
+  const {rows,edits}=yield* prepareAtlasContour(terrain,x,z,world,feet,stats,readFocus);
+  if(terrain.version===VEILREACH_SOURCE_V2){
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
