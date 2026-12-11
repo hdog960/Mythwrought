@@ -39,7 +39,8 @@ const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-v
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
-const alphaGeneratedGateway = process.argv.includes('--alpha-generated-gateway');
+const alphaGeneratedGatewayExpedition = process.argv.includes('--alpha-generated-gateway-expedition');
+const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
@@ -911,14 +912,14 @@ async function verifyGeneratedGateway(appUrl) {
   assert.equal(dungeon.graph, 'fd1:f264a80017c0f541');
   assert.deepEqual(dungeon.socket, [496, -158, 127]);
 
+  const pedestal = page.getByRole('button', { name: /^(Claim Aetherheart|Inspect pedestal)$/ });
   async function approachPedestal() {
     await moveToDungeonStation([139, -30, 114]);
     await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
     await walkToDungeonPoint([139, -30, 119]);
     await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(139.5, -27.5, 123.5));
-    await page.getByRole('button', { name: 'Claim Aetherheart', exact: true }).waitFor({ timeout: 60000 });
+    await pedestal.waitFor({ timeout: 60000 });
   }
-  const button = page.getByRole('button', { name: 'Claim Aetherheart', exact: true });
   const readRelic = () => readGameplayScopeBytes(seed, 'private-aetherwilds', generator);
   const status = label => page.waitForFunction(expected =>
     document.querySelector('#status').textContent === expected, label, { timeout: 60000 });
@@ -926,7 +927,7 @@ async function verifyGeneratedGateway(appUrl) {
   startPhase('walk through the native threshold and claim the original relic');
   await approachPedestal();
   const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
-  await button.tap();
+  await pedestal.tap();
   await status('Collected Aetherheart');
   const bytes = await readRelic();
   const record = JSON.parse(bytes), site = 'aw:gateway:v2:27193:139:-31:123';
@@ -939,16 +940,110 @@ async function verifyGeneratedGateway(appUrl) {
   await settle(page, seed, generator);
   await writer();
   await approachPedestal();
-  await button.tap();
+  await pedestal.tap();
   await status('Aetherheart already collected');
   assert.equal(await readRelic(), bytes);
   assert.deepEqual(await save(seed), fresh);
+  startPhase('verified the identical offline relic receipt after the stock retry');
+  const expedition = alphaGeneratedGatewayExpedition
+    ? await verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status, approachPedestal }) : null;
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, value]) => value));
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
-    ordinaryNewWorldOffline: true, exactOfflineReceipt: record.receipts[0], historicalWorldsPreserved: occupied, startupTimings }, null, 2));
+    ordinaryNewWorldOffline: true, exactOfflineRelicReceipt: record.receipts[0], historicalWorldsPreserved: occupied,
+    ...(expedition ? { expedition } : {}), startupTimings }, null, 2));
   await context.close();
+}
+
+async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status, approachPedestal }) {
+  const ore = [
+    { material: 'Veil Metal', cell: [137, -24, 120], from: [137, -30, 120] },
+    { material: 'Veil Metal', cell: [137, -24, 126], from: [137, -30, 126] },
+    { material: 'Veil Metal', cell: [136, -24, 126], from: [139, -30, 127] },
+    { material: 'Luminal Stone', cell: [135, -30, 122], from: [136, -30, 123] },
+    { material: 'Luminal Stone', cell: [135, -30, 123], from: [137, -30, 123] },
+  ];
+  startPhase('mine all five original recipe cells through stock Mine');
+  for (const [index, { material, cell, from }] of ore.entries()) {
+    await page.evaluate(({ cell, from }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...from);
+      game.aimAt(...cell);
+    }, { cell, from });
+    await page.waitForFunction(cell => document.querySelector('#scene').dataset.targetBlock === cell.join(','),
+      cell, { timeout: 30000 });
+    await page.locator('#dig').tap();
+    await page.waitForFunction(({ material, cell }) => document.querySelector('#status').textContent === 'Collected ' + material &&
+      window.__mythwroughtTest.block(...cell) === 0, { material, cell }, { timeout: 60000 });
+    const receipt = JSON.parse(await readRelic());
+    const expectedRevision = 3 + index * 2;
+    const outcome = JSON.parse(receipt.receipts.at(-1).outcome);
+    assert.equal(receipt.revision, expectedRevision);
+    assert.deepEqual(outcome.cell, cell);
+    assert.equal(outcome.quantity, 1);
+  }
+  const mined = JSON.parse(await readRelic());
+  assert.equal(mined.revision, 11);
+  assert.deepEqual(JSON.parse(mined.state).inventory, { aetherheart: 1, 'veil-metal': 3, 'luminal-stone': 2 });
+  const afterMining = await save(seed);
+  const beforeTerrain = JSON.parse(expandTerrainStorage(fresh[0]));
+  const edits = ore.map(({ cell }) => [...cell, 0]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  assert.deepEqual(JSON.parse(expandTerrainStorage(afterMining[0])), { ...beforeTerrain, edits });
+  assert.equal(afterMining[1], fresh[1]);
+
+  const tap = label => page.getByRole('button', { name: label, exact: true }).tap({ timeout: 60000 });
+  const ready = () => page.waitForFunction(() => {
+    const { dataset } = document.querySelector('#scene');
+    return dataset.activeDimension === 'aetherwilds_v1' && Number(dataset.aetherwildsRenderedVertices) > 0;
+  }, null, { timeout: 90000 });
+  const expected = await page.evaluate(async ({ scope, seed }) => {
+    const { createAetherwildsArrival } = await import(scope + 'src/world-ascension/aetherwilds-arrival.mjs');
+    return createAetherwildsArrival(seed).arrival;
+  }, { scope, seed });
+  startPhase('craft, install and pair the original rod, then enter Aetherwilds offline');
+  await approachPedestal();
+  await tap('Craft Lightning Rod');
+  await status('Crafted Lightning Rod');
+  await moveToDungeonStation([141, -30, 124]);
+  await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(140.5, -29.28, 122.5));
+  await tap('Place Lightning Rod');
+  await status('Placed Lightning Rod');
+  await tap('Pair Lightning Rod');
+  await status('Paired Lightning Rod');
+  await tap('Enter Aetherwilds');
+  await ready();
+  const arrival = await page.evaluate(() => {
+    const scene = document.querySelector('#scene');
+    return { pose: window.__mythwroughtTest.m5ObservedPose(), owners: JSON.parse(scene.dataset.aetherwildsOwners),
+      error: scene.getContext('webgl2').getError() };
+  });
+  assert.deepEqual([arrival.pose.x, arrival.pose.z], [expected.x, expected.z]);
+  assert.ok(Math.abs(arrival.pose.feet - expected.feet) < .03 && arrival.pose.onGround);
+  assert.equal(arrival.owners.owners, 4);
+  assert.equal(arrival.error, 0);
+  await page.locator('#menu').click();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
+  await page.locator('#save').click();
+  await status('Aetherwilds position saved');
+  const savedPosition = await readRelic();
+
+  startPhase('cold-open the exact offline landing and return through the original rod');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+  assert.equal(await readRelic(), savedPosition);
+  await page.evaluate(({ x, y, z }) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + .72, z + .5), expected.rod);
+  await tap('Return through the rod');
+  await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'main');
+  const returned = JSON.parse(await readRelic());
+  assert.deepEqual(JSON.parse(returned.state).crossing.player, { dimension: 'main', x: 139, y: -30, z: 121 });
+  const beforeReturn = JSON.parse(savedPosition);
+  assert.deepEqual(returned.receipts.slice(0, beforeReturn.revision), beforeReturn.receipts);
+  assert.deepEqual(await save(seed), afterMining);
+  return { edits, arrival, recoveredRevision: beforeReturn.revision, returnReceipt: returned.receipts.at(-1),
+    offlinePositionExact: true, mainSaveExact: true };
 }
 
 async function verifyAlphaExtendedCreation(appUrl) {
