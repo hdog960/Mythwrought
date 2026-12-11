@@ -3,24 +3,38 @@ import { candidateForRegion, assessReservation } from '../../src/forgotten-depth
 import { buildGraph } from '../../src/forgotten-depths/graph.mjs';
 import { buildDungeonGeometry, CELLS, verifyGeometry } from '../../src/forgotten-depths/geometry.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides, worldKey } from '../../src/voxel.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 
 const useFurnishing = process.argv.includes('--furnished');
-const generator = process.argv.includes('--profile=v43') ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
+const generatedFlag = process.argv.find(value => value.startsWith('--generated-v46='));
+const generator = generatedFlag ? WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR :
+  process.argv.includes('--profile=v43') ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
   WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const secondSeed = process.argv.includes('--seed=-743');
-const site = secondSeed ? {
+const signedSite = secondSeed ? {
   seed: -743, region: [-1,-1], connection: [-111,-149,375], socket: [-67,-149,375],
   approach: [[-112,-149,375]], revision: 'fd-v41-relocated-candidate-r2',
 } : {
   seed: 180, region: [-1,0], connection: [390,-121,124], socket: [434,-121,124],
   approach: [[389,-121,123], [389,-121,124]], revision: 'fd-v41-relocated-candidate-r1',
 };
+function proposedSite(flag) {
+  const fields = flag.slice('--generated-v46='.length).split(',');
+  assert.ok(fields.length === 7 && fields.every(field => /^-?\d+$/.test(field)),
+    'Use --generated-v46=seed,regionX,regionZ,connectionX,connectionY,connectionZ,passageLength');
+  const [seed, rx, rz, x, y, z, length] = fields.map(Number);
+  assert.ok([seed, rx, rz, x, y, z, length].every(Number.isSafeInteger) && length > 0 && length <= 128);
+  return { seed, region: [rx, rz], connection: [x, y, z], socket: [x + length, y, z],
+    approach: [[x - 1, y, z]], revision: 'fd-v46-generated-site-review' };
+}
+const site = generatedFlag ? proposedSite(generatedFlag) : signedSite;
 const { seed, region, connection, socket, approach, revision } = site;
 const candidate = candidateForRegion(seed, ...region);
+assert.ok(candidate, 'No original Forgotten Depths candidate in this region');
 const graph = buildGraph(candidate);
 const original = buildDungeonGeometry(candidate, graph);
 const source = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
@@ -122,7 +136,8 @@ const assessment = assessReservation(candidate, {
 });
 assert.equal(assessment.status, 'eligible-for-review');
 console.log(JSON.stringify({ assessment, source: '2416c0584455cd34e0a965134e9048b5d7d56525', generator,
-  candidate: candidate.id, graph: graph.digest, originalSocket: original.entrySocket.cell, socket, offset,
+  candidate: candidate.id, graph: graph.digest, ...(generatedFlag ? { seed, region, connection } : {}),
+  originalSocket: original.entrySocket.cell, socket, offset,
   reservation: geometry.reservation, audited, layoutAudit, tunnelCells: tunnel.size, stations, outbound, inbound,
   ...(furnishing ? { architecture: furnishing.architectureVersion, theme: furnishing.theme,
     templates: furnishing.templates.length, structures: furnishing.structures.length,
