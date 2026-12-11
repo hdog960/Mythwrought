@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c24b27125640bc188a34837d68cad67040ef628f",
+  "head": "d7dab2a91f9265537e71861b7464454d329e9c98",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — stock generated village and dungeon share an exact offline save",
+  "phase": "Web Alpha 1.0 — original Sunshale and Redwash workdays on the generated village",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Installed Chromium v463 20261211-v47-reviewed-desert-village-rc1 created seed 27051 through the normal New World button, planned and committed all six approved placements and 318 paving cells, and waited for primitive placement and road receipts 1 and 2. The ordinary save matched the exact archived native bytes. With the origin disconnected the same village and Forbidden Archives graph cold reopened; stock motion entered the native connector. The four existing signed world saves remained exact. Software timing observed 77.9 seconds for creation and 25.3 seconds for cold opening.",
-  "blocker": "Physical target-iPhone and 30-second REC qualification remain open. The installed public Home Screen uses prior production.",
-  "remaining": "Integrate and qualify original Sunshale and Redwash inhabitants and their services on the generated village, continue broader natural settlements and dungeon progression, and complete the original Alpha software and physical release gates.",
-  "next": "Continue native and stock verification of the original Sunshale attendant and Redwash merchant workdays on the exact v47 approved village. Preserve its verified receipts and both older generator profiles.",
+  "done": "Candidate v464 20261211-v47-village-services-rc1 binds the original Sunshale attendant and Redwash merchant to the generated village's exact reviewed placement and paving receipts. The native attested terrain supported all 20 Sunshale positions bidirectionally, both 16-position merchant shifts, the grounded original court and the site-scoped public counter. Both original native saves stayed exact. The normal creature writer owns both workdays.",
+  "blocker": "The current public Home Screen still serves prior production. Actual target iPhone and REC qualification remain open.",
+  "remaining": "Collect installed stock Chromium evidence of both grounded actors, court marker and offline workday recovery. Continue original commerce, generated settlement breadth and dungeon progression, and complete remaining software and physical Alpha gates.",
+  "next": "Collect v464 --alpha-generated-village-services. Verify the reviewed marker, public counter, whole village and dungeon receipts and restored staff while offline. Continue the canonical commerce and other original gameplay dependencies after the two native service roles pass.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium stock New World and exact offline cold save replay passed",
-    "Six authored placements, 318 cobbles and both village receipts recovered",
-    "Original generated dungeon connector traversed offline",
-    "All four existing signed saves preserved byte for byte"
+    "Native Sunshale course, original supported court and exact village save",
+    "Native Redwash shifts and exact supported public counter",
+    "16 focused app-update/cache checks passed with 962 verified assets",
+    "Installed Chromium service replay in progress"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v463-stock-generated-village-offline.json",
-    "src/civilization/reviewed-settlement-startup.mjs",
-    "assets/civilization/seed27051-desert-village/review.mjs"
+    "src/civilization/sunshale-citizen.mjs",
+    "src/civilization/town-citizens.mjs",
+    "src/main.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v464-generated-sunshale-workday-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v464-generated-redwash-workday-native.json"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
