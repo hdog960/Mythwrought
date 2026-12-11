@@ -1,21 +1,55 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { openCinnabarWorker, readCinnabarMarket, readCinnabarWorkday } from './cinnabar-citizen.mjs';
+import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { openRedwashCitizen, readRedwashWorkday } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 
-export async function openCombinedSeed19TownCitizens({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+async function readReviewedSeed19Town({ indexedDB, getWorld, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
   if (world?.seed !== 19 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
   const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator, verifyCurrent: current });
-  if (!receipts) return null;
-  return openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent: current }, receipts);
+  return receipts ? { receipts, current } : null;
+}
+
+export async function openCombinedSeed19TownCitizens(ports) {
+  const authority = await readReviewedSeed19Town(ports);
+  return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
+}
+
+function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
+  const pose = readPlayer();
+  if (pose?.onGround !== true) return null;
+  const x = Math.floor(pose.x), z = Math.floor(pose.z);
+  const landmark = landmarks.find(({ point }) => point[0] === x && point[2] === z);
+  if (!landmark) return null;
+  const { id, label, point, floor = BLOCK.WOOD } = landmark;
+  return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor,
+    source: { id, label } })?.read() ?? null;
+}
+
+export async function openCombinedCinnabarTownVisits(ports) {
+  const authority = await readReviewedSeed19Town(ports);
+  if (!authority) return null;
+  const { receipts: { scope, placement: placementReceipt }, current } = authority;
+  const workday = readCinnabarWorkday(placementReceipt);
+  const arrival = workday && readCinnabarTown(workday);
+  if (!arrival || !current()) return null;
+  const landmarks = [arrival, readCinnabarMarket(workday)];
+  return {
+    observe: () => observeTownLandmark(ports.getWorld, ports.readPlayer, current, landmarks),
+    async connectCinnabarQuest(readVisit, available) {
+      const { openCinnabarQuest } = await import('../age-of-integration/private-cinnabar-quest.mjs');
+      return openCinnabarQuest({ indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
+        scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, readVisit,
+        isCurrent: () => current() && available() });
+    },
+  };
 }
 
 export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent }, receipts) {
@@ -43,12 +77,6 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
     if (!merchant || !onTile(redwash.placement.point)) return null;
     return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
   }
-  function observe() {
-    const landmark = landmarks.find(({ point }) => onTile(point));
-    if (!landmark) return null;
-    const { id, label, point, floor = BLOCK.WOOD } = landmark;
-    return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor,
-      source: { id, label } })?.read() ?? null;
-  }
+  const observe = () => observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
   return { citizens, observe, readCounter };
 }

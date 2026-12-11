@@ -31,6 +31,7 @@ const dunefluteInnkeeper = process.argv.includes('--duneflute-innkeeper');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const cinnabar = process.argv.includes('--cinnabar');
+const cinnabarQuest = process.argv.includes('--cinnabar-quest');
 const townCitizen = redwash || sunshale || cinnabar;
 const courtWorkday = sunshale || cinnabar;
 const mountainVisit = process.argv.includes('--mountain-visit');
@@ -48,18 +49,22 @@ assert.ok(!dunefluteInnkeeper || snow && (firstLaunch || offline),
 assert.ok(!townCitizen || town && (initialFallback || offline || historical || reviewedArchive) ||
   snow && (firstLaunch || offline || historical || reviewedArchive),
   'Use --redwash, --sunshale or --cinnabar with --town or --snow and a startup mode');
+assert.ok(!cinnabarQuest || town && (initialFallback || offline || reviewedArchive),
+  'Use --cinnabar-quest with --town and --initial-fallback, --offline or --reviewed-archive');
 assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
-assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
+assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, cinnabarQuest, mountainVisit,
+  larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok(!reviewedArchive || snow || town, 'Use --reviewed-archive with --snow or --town');
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper', '--redwash', '--sunshale', '--cinnabar', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper',
+  '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
@@ -464,6 +469,82 @@ async function prepareCitizenReopen(page) {
   };
 }
 
+async function prepareCinnabarQuestReopen(page) {
+  const { arrival, market, questId, name, course } = await page.evaluate(async reference => {
+    const [{ readCombinedVillagePlacementReceipt }, { readCinnabarMarket, readCinnabarWorkday },
+      { readCinnabarQuestStart }] = await Promise.all([
+      import('/src/civilization/service-placement.mjs'), import('/src/civilization/cinnabar-citizen.mjs'),
+      import('/src/age-of-integration/private-cinnabar-quest.mjs'),
+    ]);
+    const verified = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
+    const workday = readCinnabarWorkday(verified?.receipt);
+    const start = workday && readCinnabarQuestStart(workday);
+    if (!start) throw Error('The reviewed Cinnabar town quest is missing');
+    return { arrival: start.landmark, market: readCinnabarMarket(workday), questId: start.id, name: start.name,
+      course: workday.course };
+  }, first.refs[0]);
+  const journal = page.getByRole('region', { name: 'Adventure journal' });
+  const journalButton = page.getByRole('button', { name: 'Adventure Journal', exact: true });
+  const begin = page.getByRole('button', { name, exact: true });
+  const readQuest = () => page.evaluate(async ({ seed, generator, arrivalId }) => {
+    const { mountainV8DatabaseFactory } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/src/age-of-integration/gameplay-transactions.mjs');
+    const key = JSON.stringify(['world:' + seed, generator, 'civ-adventure:' + arrivalId]);
+    return new Promise((resolve, reject) => {
+      const open = mountainV8DatabaseFactory(indexedDB).open(GAMEPLAY_DB);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const database = open.result, transaction = database.transaction(GAMEPLAY_STORE);
+        const record = transaction.objectStore(GAMEPLAY_STORE).get(key);
+        transaction.oncomplete = () => { database.close(); resolve(record.result); };
+        transaction.onabort = () => { database.close(); reject(transaction.error); };
+      };
+    });
+  }, { ...scope, arrivalId: arrival.id });
+  const stepOnto = async ({ point: [x, y, z] }, start, observe) => {
+    await page.evaluate(({ start, aim }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...start);
+      game.aimAtStagedPoint(...aim);
+    }, { start: start.map(Math.floor), aim: [x + .5, y + 1.55, z + .5] });
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround, null, { timeout });
+    await page.keyboard.down('w');
+    try { await observe(); } finally { await page.keyboard.up('w'); }
+  };
+  const track = async id => {
+    await journalButton.click();
+    await journal.getByRole('button', { name: 'Track quest', exact: true }).click();
+    assert.equal(await page.locator('#navLandmarkList').inputValue(), id);
+    await page.locator('#closeExploration').click();
+  };
+  const showCompleted = async () => {
+    await journal.getByRole('button', { name: 'Completed', exact: true }).click();
+    await journal.getByRole('heading', { name, exact: true }).waitFor();
+  };
+  assert.equal(await begin.isVisible(), false);
+  await stepOnto(arrival, course[1], () => begin.waitFor({ timeout: 45000 }));
+  await begin.click();
+  await track(arrival.id);
+  await stepOnto(market, course.at(-2), () => page.waitForFunction(() =>
+    document.querySelector('#status')?.textContent === 'Cinnabar market recorded in the Adventure Journal', null, { timeout: 45000 }));
+  await track(market.id);
+  await journalButton.click();
+  await journal.getByRole('button', { name: 'Complete ' + name, exact: true }).click();
+  await showCompleted();
+  const saved = await readQuest();
+  const record = JSON.parse(saved);
+  assert.equal(record.revision, 3);
+  assert.deepEqual(record.receipts.map(receipt => receipt.claim), [questId, market.id, questId + ':complete']);
+  assert.deepEqual(JSON.parse(record.receipts[0].request.evidence).point, arrival.point);
+  assert.deepEqual(JSON.parse(record.receipts[1].outcome).point, market.point);
+  return async () => {
+    await journalButton.click();
+    await showCompleted();
+    assert.equal(await readQuest(), saved);
+    return { receipts: record.receipts, trackedArrival: arrival.id, trackedMarket: market.id, exactColdJournal: true };
+  };
+}
+
 try {
   if (useWebKit) webkitProfile = await mkdtemp(resolve(tmpdir(), 'mythwrought-webkit-settlement-'));
   else browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -701,6 +782,7 @@ try {
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
+    const readQuestReopen = cinnabarQuest ? await prepareCinnabarQuestReopen(page) : null;
     const readVillageReopen = mountainVisit || larkhollowVisit || brookmereVisit ? await prepareVillageVisits(page) : null;
     const completedRequests = geometryRequests;
     if (retrySetup) await page.evaluate(({ key, value }) => {
@@ -711,6 +793,7 @@ try {
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
+    if (readQuestReopen) report.cinnabarQuest = await readQuestReopen();
     if (readVillageReopen) Object.assign(report, await readVillageReopen());
     if (retrySetup) {
       assert.equal(geometryRequests, completedRequests, 'Receipt replay reopened geometry');

@@ -1780,6 +1780,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const current=()=>world===active&&villagePlayLease===lease&&lease.isCurrent();
         const openVisits=active.seed===180?
           import('./civilization/seed180-village-visits.mjs').then(module=>module.openCombinedSeed180VillageVisits):
+          active.seed===19?import('./civilization/town-citizens.mjs').then(module=>module.openCombinedCinnabarTownVisits):
           import('./civilization/desert-city-resident.mjs').then(module=>module.openCombinedDesertCityVisits);
         void openVisits.then(open=>open({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
           .then(stock=>{
