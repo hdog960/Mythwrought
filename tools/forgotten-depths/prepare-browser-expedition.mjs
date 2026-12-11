@@ -101,7 +101,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     const request = boss ? observed.request : observed.requests[0];
     if (!request) throw Error('Original room did not propose an encounter: ' + observed.reason);
     const authored = FD_SPECIES.find(spec => spec.id === request.speciesId), base = getSpecies('goblin');
-    const profile = boss ? dungeonBossProfile(arena.plan.type.id) : authored.id === vaultKeeperProfile.id ? vaultKeeperProfile : { ...base, id: authored.id, displayName: authored.name,
+    const profile = boss ? dungeonBossProfile(arena.plan.type.id, binding.identity.profile) : authored.id === vaultKeeperProfile.id ? vaultKeeperProfile : { ...base, id: authored.id, displayName: authored.name,
       body: { ...base.body, radius: authored.radius, height: authored.height },
       render: { ...base.render, model: authored.id }, interactions: [],
       lifecycle: { replenishes: false, persistence: 'transient' } };

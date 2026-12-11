@@ -1,6 +1,6 @@
 import { getSpecies, normalizeSpecies } from '../mobs/species.mjs';
 import { BODY_HEIGHT, BODY_RADIUS, outlineVertices } from '../voxel.mjs';
-import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
+import { isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 import { advanceBoss, FD_BOSSES, initialBossProgress } from './bosses.mjs';
 
 const baseline = getSpecies('troll');
@@ -17,7 +17,7 @@ const profiles = new Map(FD_BOSSES.map(original => {
   }, { dungeon: true })];
 }));
 export function dungeonBossProfile(id, generator) {
-  if (generator !== WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && !signedBosses.has(id)) return null;
+  if (!isGeneratedDungeonGenerator(generator) && !signedBosses.has(id)) return null;
   return profiles.get(id) ?? null;
 }
 

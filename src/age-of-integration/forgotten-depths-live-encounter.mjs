@@ -6,11 +6,11 @@ import { dungeonCreatureProfile } from '../forgotten-depths/dungeon-creature-com
 import { spectralArcherProfile } from '../forgotten-depths/spectral-archer.mjs';
 import { vaultKeeperProfile } from '../forgotten-depths/vault-keeper.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
-import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
+import { isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 
 export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, readSession, resident, isCurrent }) {
   const { graph, geometry, furnishing, binding, roomAt } = world.forgottenDepthsLayout;
-  const generated = binding.identity.profile === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  const generated = isGeneratedDungeonGenerator(binding.identity.profile);
   const treasury = graph.digest === 'fd1:ea34827bc9b99ae0';
   if (!generated && !treasury && graph.digest !== 'fd1:5023b94cfabe1726') return null;
   const encounters = compileEncounters(graph, geometry, furnishing, binding);

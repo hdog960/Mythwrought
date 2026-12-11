@@ -6,20 +6,21 @@ import { buildGraph } from './graph.mjs';
 import { buildDungeonGeometry, CELLS } from './geometry.mjs';
 import { furnishDungeon } from './interior.mjs';
 
-const passageLength = 44;
+const originalLengths = [44];
+const extendedLengths = [44, 64, 84, 104, 124];
 const maxVolumeSurveys = 12;
 const cellOrder = (a,b) => a[1] - b[1] || a[0] - b[0] || a[2] - b[2];
 const standing = (world,x,y,z) => !collides(world,x+.5,y,z+.5) && collides(world,x+.5,y-.025,z+.5);
 const originalDeepstone = (world,x,y,z) => world.get(x,y,z) === BLOCK.DEEPSTONE &&
   world.base.environmentCaves.get(x,y,z) === undefined;
 
-function passageContains(x,y,z,[cx,level,row]) {
+function passageContains(x,y,z,[cx,level,row],passageLength) {
   const distance = x - cx;
   return distance > 0 && distance <= passageLength && y >= level && y <= level + 2 &&
     Math.abs(z-row) <= (distance >= passageLength-3 ? 1 : 0);
 }
 
-function passageFits(world,[cx,y,z]) {
+function passageFits(world,[cx,y,z],passageLength) {
   for (let distance=1;distance<=passageLength;distance++) {
     const x=cx+distance, width=distance>=passageLength-3?1:0;
     for (let dz=-width;dz<=width;dz++) for (let dy=-1;dy<=2;dy++) {
@@ -38,10 +39,10 @@ function fitsOriginalVolume(world,geometry) {
   return true;
 }
 
-function walksToHub(world,geometry,graph,connection) {
+function walksToHub(world,geometry,graph,connection,passageLength) {
   const view=furnishDungeon(geometry,{architectureVersion:6}).view();
   const overlay={seed:world.seed,
-    get:(x,y,z)=>passageContains(x,y,z,connection)?BLOCK.AIR:
+    get:(x,y,z)=>passageContains(x,y,z,connection,passageLength)?BLOCK.AIR:
       view.materialAt(x,y,z)??world.get(x,y,z),
     getPack2State:(x,y,z)=>world.getPack2State(x,y,z)
   };
@@ -63,10 +64,11 @@ function walksToHub(world,geometry,graph,connection) {
   return traverseRetainedDescent(overlay,route).ok && traverseRetainedDescent(overlay,route.toReversed()).ok;
 }
 
-export function planGeneratedDungeonSite(world) {
+export function planGeneratedDungeonSite(world,{extended=false}={}) {
   if (!world.base.lowestUnderworldLanding || world.edits.size || world.pack2Cells.size) return null;
   const connections=Array.from(world.base.generatedUnderworldCutKeys(),key=>key.split(',').map(Number)).sort(cellOrder);
   const layouts=new Map();
+  const lengths=extended?extendedLengths:originalLengths;
   let volumeSurveys=0;
   for (const connection of connections) {
     const [x,y,z]=connection;
@@ -79,18 +81,21 @@ export function planGeneratedDungeonSite(world) {
       layout={graph,socket:buildDungeonGeometry(candidate,graph).entrySocket.cell};
       layouts.set(candidate.id,layout);
     }
-    const socket=[x+passageLength,y,z];
-    const offset=socket.map((value,axis)=>value-layout.socket[axis]);
-    const [dx,dy,dz]=offset;
     const {minX,minY,minZ,maxX,maxY,maxZ}=candidate.bounds;
-    const bounds={minX:minX+dx,minY:minY+dy,minZ:minZ+dz,maxX:maxX+dx,maxY:maxY+dy,maxZ:maxZ+dz};
-    if (bounds.minY<DEEP_WORLD_MIN_Y||bounds.maxY>=LEGACY_WORLD_MIN_Y||!passageFits(world,connection)) continue;
-    if (volumeSurveys++===maxVolumeSurveys) break;
-    const geometry=buildDungeonGeometry({...candidate,x:candidate.x+dx,z:candidate.z+dz,bounds},layout.graph);
-    if (!fitsOriginalVolume(world,geometry)||!walksToHub(world,geometry,layout.graph,connection)) continue;
-    return Object.freeze({region:Object.freeze([candidate.rx,candidate.rz]), graphDigest:layout.graph.digest,
-      connection:Object.freeze(connection), approach:Object.freeze([Object.freeze([x-1,y,z])]),
-      socket:Object.freeze(socket),offset:Object.freeze(offset)});
+    const dy=y-layout.socket[1], dz=z-layout.socket[2];
+    if(minY+dy<DEEP_WORLD_MIN_Y||maxY+dy>=LEGACY_WORLD_MIN_Y)continue;
+    for(const passageLength of lengths){
+      if(!passageFits(world,connection,passageLength))continue;
+      if(volumeSurveys===maxVolumeSurveys)return null;
+      volumeSurveys++;
+      const socket=[x+passageLength,y,z], dx=socket[0]-layout.socket[0];
+      const bounds={minX:minX+dx,minY:minY+dy,minZ:minZ+dz,maxX:maxX+dx,maxY:maxY+dy,maxZ:maxZ+dz};
+      const geometry=buildDungeonGeometry({...candidate,x:candidate.x+dx,z:candidate.z+dz,bounds},layout.graph);
+      if(!fitsOriginalVolume(world,geometry)||!walksToHub(world,geometry,layout.graph,connection,passageLength))continue;
+      return Object.freeze({region:Object.freeze([candidate.rx,candidate.rz]),graphDigest:layout.graph.digest,
+        connection:Object.freeze(connection),approach:Object.freeze([Object.freeze([x-1,y,z])]),
+        socket:Object.freeze(socket),offset:Object.freeze([dx,dy,dz])});
+    }
   }
   return null;
 }

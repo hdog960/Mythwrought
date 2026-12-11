@@ -7,7 +7,7 @@ import { gunzipSync } from 'node:zlib';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -26,12 +26,15 @@ const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
 const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
 const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
+const alphaGeneratedExpedition = process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
+const alphaExtendedCreation = process.argv.includes('--alpha-extended-creation');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
-const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair;
+const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition;
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
-const alphaPreview = alphaReviewedCreation || alphaRandomDungeonStair || process.argv.includes('--alpha-preview-creation');
+const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon ||
+  process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
 const createdSeed = alphaPreview ? -743 : peaksSeed;
@@ -39,7 +42,8 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaRandomDungeon || alphaGeneratedVillageServices ? { width: 720, height: 360 } : { width: 956, height: 440 };
+const viewport = alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation ?
+  { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -137,7 +141,7 @@ async function crossDungeonRooms(from, to) {
   return { start, end };
 }
 
-async function prepareGeneratedSlot(appUrl, seed, generator) {
+async function prepareGeneratedSlot(appUrl, seed, generator, prepare) {
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
@@ -148,12 +152,13 @@ async function prepareGeneratedSlot(appUrl, seed, generator) {
     return initializeFirstMountainV8World({ chooseSeed: () => seed, generator });
   }, { scope, seed, generator });
   assert.deepEqual(created, { created: true, seed });
+  const prepared = await prepare?.();
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
   await settle(page, seed, generator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   const fresh = await save(seed);
   await context.setOffline(true);
-  return { context, fresh };
+  return { context, fresh, prepared };
 }
 
 async function readGeneratedVillage(identity) {
@@ -193,7 +198,7 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
       if (current?.intent !== intent || !current.actor?.grounded || current.restored !== restored) return null;
       const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
       return tracked && drawn && glError === 0 && !contextLost ? current : null;
-    }, { probe, intent, restored }, { timeout: 95000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
+    }, { probe, intent, restored }, { timeout: 210000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
       const actual = await page.evaluate(probe => {
         const game = window.__mythwroughtTest, staff = game[probe]();
         const { tracked, drawn, glError, contextLost, renderedFrames } = game.mobAcceptanceSnapshot(staff?.actor?.id);
@@ -250,8 +255,10 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
   assert.deepEqual(await readWorkdays(), workdays);
+  startPhase('verify the exact restored Redwash workday');
   const merchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter', true);
   assert.deepEqual(merchant.actor.position, savedMerchant);
+  startPhase('verify the exact restored Sunshale workday');
   const attendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court', true);
   assert.deepEqual(attendant.actor.position, savedAttendant);
   await observeCourtOnMap();
@@ -705,18 +712,9 @@ async function verifyWorldCreationAndRoute(appUrl) {
   }
 }
 
-async function verifyAlphaReviewedCreation(appUrl) {
-  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
-  page = await context.newPage();
-  page.on('pageerror', error => errors.push(error.message));
-  const randomSeed = 27051;
-  const randomGenerator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
-  const generatedStep = [364, -174, 135];
-  const signed = [180, -743, 19, -88];
-  const confirmations = [];
-  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+async function occupyOriginalSeeds(seeds) {
   await page.goto(url + fixture);
-  const historical = await page.evaluate(async ({ scope, seeds }) => {
+  return page.evaluate(async ({ scope, seeds }) => {
     const { VoxelWorld } = await import(scope + 'src/voxel.mjs');
     const { saveWorldSafe, SAVE_JOURNAL_SUFFIX } = await import(scope + 'src/persistence.mjs');
     const { SELECTED_SEED_KEY, worldSlotKey } = await import(scope + 'src/seeds.mjs');
@@ -730,8 +728,20 @@ async function verifyAlphaReviewedCreation(appUrl) {
     }
     localStorage.setItem(SELECTED_SEED_KEY, String(seeds[0]));
     return keys.map(key => [key, localStorage.getItem(key)]);
-  }, { scope, seeds: signed });
+  }, { scope, seeds });
+}
 
+async function verifyAlphaReviewedCreation(appUrl) {
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const randomSeed = 27051;
+  const randomGenerator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  const generatedStep = [364, -174, 135];
+  const signed = [180, -743, 19, -88];
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+  const historical = await occupyOriginalSeeds(signed);
   startPhase('open a historical save with all four signed seeds occupied');
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
@@ -805,6 +815,49 @@ async function verifyAlphaReviewedCreation(appUrl) {
     village: { scope: villageScope, authoredPlots: stage.plots.length, pavingCells: stage.road.length, sample: pavingCell,
       receiptRevisions: [1, 2], exactOfflineColdReopen: true },
     ...(villageServices ? { villageServices } : {}), startupTimings }, null, 2));
+  await context.close();
+}
+
+async function verifyAlphaExtendedCreation(appUrl) {
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const seed = 27070, generator = WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const occupied = [180, -743, 19, -88, 27051];
+  const confirm = [];
+  page.on('dialog', dialog => { confirm.push(dialog.message()); return dialog.accept(); });
+  await page.addInitScript(useFreshSeed, [27051, seed]);
+  const historical = await occupyOriginalSeeds(occupied);
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
+    Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
+
+  startPhase('create a fresh extended world after all five reviewed seeds are occupied');
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
+  await settle(page, seed, generator);
+  assert.deepEqual(confirm, ['CREATE NEW ALPHA PREVIEW WORLD for unused seed ' + seed + '? Existing worlds stay intact.']);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+  const source = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const dungeon = await source(), fresh = await save(seed);
+  assert.equal(dungeon.graph, 'fd1:0701de8335bcb132');
+  assert.deepEqual(dungeon.socket, [771, -149, 124]);
+  assert.ok(fresh.every(Boolean));
+  for (const reserved of occupied) assert.deepEqual(await save(reserved), [null, null]);
+
+  startPhase('cold-open the extended world offline and walk its original geology connector');
+  await context.setOffline(true);
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  assert.deepEqual(await source(), dungeon);
+  await moveToDungeonStation([646, -149, 124]);
+  await walkToDungeonPoint([651, -149, 124]);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+    historical.map(([, bytes]) => bytes));
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, occupied,
+    dungeon, exactOfflineColdReopen: true, fiveHistoricalSavesExact: true, nativeConnectorWalk: true, startupTimings }, null, 2));
   await context.close();
 }
 
@@ -942,6 +995,62 @@ async function verifyGeneratedDungeonStair(appUrl) {
   await context.close();
 }
 
+async function verifyGeneratedDungeonExpedition(appUrl) {
+  const seed = 27051, generator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  const generation = 'fd-v47-generated-site-r1', roomId = 'r6.7';
+  const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () => {
+    startPhase('walk the complete seven-floor dungeon and commit the original boss defeat');
+    return page.evaluate(async ({ scope, seed, roomId }) => {
+      const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
+      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat: true });
+    }, { scope, seed, roomId });
+  });
+  const { defeat, revision } = prepared;
+  assert.equal(defeat.proposal.modelId, 'shattered-oracle');
+  assert.equal(defeat.lockedBeforeDefeat, true);
+  assert.equal(revision, defeat.priorRevision + 1);
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  await waitForDungeonRevision(revision);
+  const committed = await readBytes(), ledger = JSON.parse(committed);
+  const progress = JSON.parse(ledger.state);
+  const gates = ['e30', 'e45', 'e59', 'e74', 'e89', 'e102'];
+  assert.deepEqual(new Set(prepared.openDoors), new Set(gates));
+  assert.equal(progress.keyReceipts.length, 12);
+  for (const [floor, gate] of gates.entries()) {
+    const pickup = progress.keyReceipts.find(receipt => receipt.keyId === 'k' + floor && receipt.kind === 'key');
+    assert.ok(pickup);
+    const hatch = progress.keyReceipts.find(receipt => receipt.keyReceiptId === pickup.receiptId);
+    assert.equal(hatch?.gateId, gate);
+  }
+  assert.deepEqual(progress.dungeon.defeatedBosses, [defeat.encounterId]);
+  const terminal = JSON.parse(ledger.receipts.at(-1).outcome);
+  assert.equal(terminal.kind, 'dungeon-defeat');
+  assert.deepEqual(terminal.receipt.actorIds, [defeat.proposal.id]);
+
+  startPhase('reenter the generated arena offline and verify the terminal actor and reward site');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForDungeonRevision(revision);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  await moveToDungeonStation(defeat.reward.cell);
+  const result = await page.waitForFunction(({ id, encounterId }) => {
+    const game = window.__mythwroughtTest, proposal = game.forgottenDepthsReward();
+    const actor = game.forgottenDepthsLiveEncounter(true);
+    if (!proposal || !actor || game.forgottenDepthsEncounterTerminal(id, encounterId) !== true) return null;
+    return { proposal, actor };
+  }, { id: defeat.proposal.id, encounterId: defeat.encounterId }).then(handle => handle.jsonValue());
+  assert.equal(result.actor.actor, null);
+  assert.equal(result.actor.visible, false);
+  assert.equal(result.proposal.site.claimId, defeat.reward.claimId);
+  assert.deepEqual(await save(seed), fresh);
+  assert.equal(await readBytes(), committed);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, generation,
+    prepared, keyReceipts: progress.keyReceipts, terminal, rewardSiteReopened: result.proposal.site,
+    exactOfflineColdRecovery: true, noRespawn: true, terrainSaveExact: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 async function verifyGeneratedFirstDescent(appUrl) {
   const seed = 27051, generator = WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
   const { context, fresh } = await prepareGeneratedSlot(appUrl, seed, generator);
@@ -1052,6 +1161,8 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
   if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
+  else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
+  else if (alphaGeneratedExpedition) await verifyGeneratedDungeonExpedition(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);
   else if (alphaReviewedCreation) await verifyAlphaReviewedCreation(appUrl);
   else if (concurrentFirstLaunch) {

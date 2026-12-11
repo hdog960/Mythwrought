@@ -4,7 +4,7 @@ import {VoxelWorld,BLOCK,terrainHeight,meshChunk,chunkCoord} from '../../src/vox
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
 import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
-  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR}
+  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR}
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
@@ -329,6 +329,31 @@ test('generated dungeon admits all six original native boss profiles and keeps h
     }
   }
   assert.equal(dungeonBossProfile('unknown-boss',generator),null);
+});
+
+test('extended dungeon admission connects two previously refused native worlds',()=>{
+  const generator=WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  for(const [seed,graphId,connection,socket,boss] of [
+    [27070,'fd1:0701de8335bcb132',[647,-149,124],[771,-149,124],'iron-colossus'],
+    [27193,'fd1:f264a80017c0f541',[372,-158,127],[496,-158,127],'drowned-monarch'],
+  ]){
+    const storage=new LocalStorage();
+    const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+    const before=base.save(), site=base.generatedDungeonSite;
+    assert.deepEqual(site.connection,connection);
+    assert.deepEqual(site.socket,socket);
+    assert.equal(base.get(...socket),BLOCK.DEEPSTONE);
+    const world=mountClosedV41Entrance(new Pack2LiveWorld(base),storage);
+    assert.equal(world.forgottenDepthsSource.graph,graphId);
+    assert.equal(world.forgottenDepthsLayout.binding.identity.sourceVersion,'fd-v48-generated-site-r1');
+    assert.equal(world.get(...socket),BLOCK.AIR);
+    assert.equal(world.set(...socket,BLOCK.STONE),false);
+    const runtime=createForgottenDepthsLiveEncounter({world,owner:{isEncounterTerminal:()=>false},
+      readPlayer:()=>null,readSession:()=>null,isCurrent:()=>true});
+    assert.equal(runtime.boss.profile.id,boss);
+    assert.deepEqual(world.save(),before);
+    assert.equal(storage.length,0);
+  }
 });
 
 test('current profiled save opens exact paired bytes and keeps original recovery precedence',async()=>{

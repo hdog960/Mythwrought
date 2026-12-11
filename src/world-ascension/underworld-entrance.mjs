@@ -1,5 +1,6 @@
 import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
-import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
+import { candidateAt } from '../forgotten-depths/foundation.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
 import { planGeneratedMiddleStairs } from '../living-underworld/generated-middle-stair.mjs';
@@ -7,6 +8,7 @@ import { planGeneratedDeepStair, planGeneratedLowestStair } from '../living-unde
 import { planGeneratedLowestGallery } from '../living-underworld/generated-lowest-gallery.mjs';
 import { measureMiddleStairStaging } from '../living-underworld/middle-stair-staging.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
+import { UNDERWORLD_REGION_SIDE } from '../living-underworld/worldwide-network.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
@@ -16,8 +18,14 @@ const entries = new Map();
 const nearbyEntries = new Map();
 const middleEntries = new Map();
 const middleRegions = [[1, 0], [-1, 1]];
+const extendedMiddleRegions = [...middleRegions, [0, 1], [1, 1], [2, 0], [0, 2], [1, -1], [-2, 0], [-2, 1], [0, -2]];
 const nearbyRegions = [[-1, 0], [0, -1]];
 const controller = { collides, stepPlayer };
+
+export function extendedDungeonRegions(seed) {
+  return extendedMiddleRegions.filter(([rx, rz]) =>
+    candidateAt(seed, rx * UNDERWORLD_REGION_SIDE, rz * UNDERWORLD_REGION_SIDE));
+}
 
 // Compile one initial region once per seed. The cold generation result
 // is disposable and is reconstructed before replaying any schema-1 edit.
@@ -106,34 +114,36 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     biomeAt: (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains',
     getPack2State: (x, y, z) => composed.getPack2State(x, y, z) };
   const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
+  const extended = world.generationProfile.generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
   let entrance = null;
-  for (const [rx, rz] of middleRegions) {
+  for (const [rx, rz] of extended ? extendedDungeonRegions(seed) : middleRegions) {
     const { candidates } = planGeneratedMiddleStairs(composed, rx, rz, options);
-    let best = null;
+    const qualified = [];
     for (const candidate of candidates) {
       if (candidate.cuts.size > ownedCarves) continue;
       const rows = actualGallerySectionCosts(candidate.cuts, source.naturalAt);
-      if (rows.some(row => row.faces > perChunkFaceGrowth) ||
-          priorEntrances.some(prior => prior.sharesOwnerWindow(rows))) continue;
+      if (rows.some(row => row.faces > perChunkFaceGrowth) || conflicts(rows)) continue;
       const { stagingFaces } = measureMiddleStairStaging(rows);
-      if (stagingFaces <= faceGrowth && (!best || stagingFaces < best.stagingFaces)) {
-        best = { candidate, stagingFaces };
-      }
+      if (stagingFaces <= faceGrowth) qualified.push({ candidate, stagingFaces });
     }
-    if (!best) continue;
-    const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
-    const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, best.candidate, source, conflicts) : null;
-    const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts,
-      { alternateShapes: requireGallery }) : null;
-    let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
-    if (!gallery && includeNorthGallery && lowest) gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
-    if (requireGallery && !gallery) continue;
-    const descentCells = requireGallery ? best.candidate.route
-      .filter(({ x, feet, z }) => feet < 0 && gallery.cuts.has(worldKey(x, feet, z)))
-      .map(({ x, feet, z }) => Object.freeze([x, feet, z])) : [];
-    entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts,
-      best.candidate.openings, lowest?.route[0], descentCells);
-    break;
+    qualified.sort((a, b) => a.stagingFaces - b.stagingFaces);
+    for (const { candidate } of qualified.slice(0, extended ? 3 : 1)) {
+      const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, candidate, source, conflicts) : null;
+      const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts,
+        { alternateShapes: requireGallery }) : null;
+      let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
+      if (!gallery && includeNorthGallery && lowest)
+        gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
+      if (requireGallery && !gallery) continue;
+      const descentCells = requireGallery ? candidate.route
+        .filter(({ x, feet, z }) => feet < 0 && gallery.cuts.has(worldKey(x, feet, z)))
+        .map(({ x, feet, z }) => Object.freeze([x, feet, z])) : [];
+      entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? candidate.cuts,
+        candidate.openings, lowest?.route[0], descentCells);
+      break;
+    }
+    if (entrance) break;
   }
   middleEntries.set(key, entrance);
   if (middleEntries.size > 4) middleEntries.delete(middleEntries.keys().next().value);
