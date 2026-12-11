@@ -84,6 +84,8 @@ Run `--alpha-generated-drowned-monarch` with the same Chromium test to reproduce
 
 For candidate v476, run `node dev-recovery/probe-generated-aetherwilds-seed-plots.mjs` for the exact native approach, original plant and soil targeting, the unchanged signed plot data on seed 19 and the one-world-day projection. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-seed-plots` for original seed gathering, stock sowing and harvest across cold offline recovery. [Generated seed plots and routes](evidence/2026-12-11/v476-generated-seed-plots-native.json)
 
+The installed v476 crop replay passed both stock planting debits, the exact cold offline restore, and both stock harvest credits after advancing the browser clock by one original world day. Earlier world saves and the five original gateway edits remained exact. [Installed crop replay](evidence/2026-12-11/v476-stock-generated-seed-plots.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

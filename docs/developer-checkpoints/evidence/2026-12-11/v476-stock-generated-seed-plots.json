@@ -1,0 +1,235 @@
+{
+  "release": "20261211-generated-aetherwilds-crops-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v49",
+  "site": "aw:gateway:v2:27193:139:-31:123",
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "pose": {
+    "x": 139.5,
+    "z": 119.23787300333436,
+    "feet": -29.999003749999996,
+    "yaw": 0,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "ordinaryNewWorldOffline": true,
+  "originalRelicReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:27193:139:-31:123",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:27193:139:-31:123",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "exactOfflineRelicReplay": false,
+  "historicalWorldsPreserved": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "expedition": {
+    "edits": [
+      [
+        135,
+        -30,
+        122,
+        0
+      ],
+      [
+        135,
+        -30,
+        123,
+        0
+      ],
+      [
+        136,
+        -24,
+        126,
+        0
+      ],
+      [
+        137,
+        -24,
+        120,
+        0
+      ],
+      [
+        137,
+        -24,
+        126,
+        0
+      ]
+    ],
+    "arrival": {
+      "pose": {
+        "x": 225.5,
+        "z": -556.5,
+        "feet": 25.001,
+        "yaw": -2.356194490192345,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "owners": {
+        "owners": 4,
+        "nonempty": 4,
+        "bytes": 1866240,
+        "peakStagedBytes": 1866240,
+        "loaded": 0,
+        "retired": 0,
+        "refreshed": 0,
+        "keys": [
+          "sky:14,-35,0",
+          "sky:13,-35,0",
+          "sky:14,-36,0",
+          "sky:13,-36,0"
+        ]
+      },
+      "error": 0
+    },
+    "crops": {
+      "growingRecords": [
+        {
+          "cell": [
+            222,
+            27,
+            -553
+          ],
+          "plant": "aw:cloud-clover",
+          "item": "clover-seed",
+          "cycles": 1,
+          "readyAt": 1797021843006
+        },
+        {
+          "cell": [
+            229,
+            26,
+            -553
+          ],
+          "plant": "aw:sun-grass",
+          "item": "sun-grass-grain",
+          "cycles": 1,
+          "readyAt": 1797021849447
+        }
+      ],
+      "recoveredRevision": 21,
+      "finalRecords": [
+        {
+          "cell": [
+            222,
+            27,
+            -553
+          ],
+          "plant": "aw:cloud-clover",
+          "item": "clover-seed",
+          "cycles": 1,
+          "readyAt": null
+        },
+        {
+          "cell": [
+            229,
+            26,
+            -553
+          ],
+          "plant": "aw:sun-grass",
+          "item": "sun-grass-grain",
+          "cycles": 1,
+          "readyAt": null
+        }
+      ],
+      "actions": [
+        {
+          "revision": 18,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:seed-propagation",
+            "sourceRevision": "seed-plot:1",
+            "expectedRevision": 17,
+            "attemptId": "aw:gateway:v2:27193:139:-31:123:seed:aw:cloud-clover:plant:1",
+            "evidence": "{\"action\":\"plant\",\"cell\":[222,27,-553],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"revision\":1,\"time\":1797020403006}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:seed:aw:cloud-clover:plant:1",
+          "outcome": "{\"action\":\"plant\",\"cell\":[222,27,-553],\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"quantity\":-1,\"readyAt\":1797021843006}"
+        },
+        {
+          "revision": 20,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:seed-propagation",
+            "sourceRevision": "seed-plot:2",
+            "expectedRevision": 19,
+            "attemptId": "aw:gateway:v2:27193:139:-31:123:seed:aw:sun-grass:plant:1",
+            "evidence": "{\"action\":\"plant\",\"cell\":[229,26,-553],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"revision\":2,\"time\":1797020409447}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:seed:aw:sun-grass:plant:1",
+          "outcome": "{\"action\":\"plant\",\"cell\":[229,26,-553],\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"quantity\":-1,\"readyAt\":1797021849447}"
+        },
+        {
+          "revision": 22,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:seed-propagation",
+            "sourceRevision": "seed-plot:2",
+            "expectedRevision": 21,
+            "attemptId": "aw:gateway:v2:27193:139:-31:123:seed:aw:cloud-clover:harvest:1",
+            "evidence": "{\"action\":\"harvest\",\"cell\":[222,27,-553],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"revision\":2,\"time\":1797021855604}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:seed:aw:cloud-clover:harvest:1",
+          "outcome": "{\"action\":\"harvest\",\"cell\":[222,27,-553],\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"quantity\":1,\"readyAt\":null}"
+        },
+        {
+          "revision": 23,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:seed-propagation",
+            "sourceRevision": "seed-plot:3",
+            "expectedRevision": 22,
+            "attemptId": "aw:gateway:v2:27193:139:-31:123:seed:aw:sun-grass:harvest:1",
+            "evidence": "{\"action\":\"harvest\",\"cell\":[229,26,-553],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"revision\":3,\"time\":1797021856718}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:seed:aw:sun-grass:harvest:1",
+          "outcome": "{\"action\":\"harvest\",\"cell\":[229,26,-553],\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"quantity\":1,\"readyAt\":null}"
+        }
+      ],
+      "exactOfflineRecovery": true
+    },
+    "mainSaveExact": true
+  },
+  "startupTimings": [
+    {
+      "phase": "create the verified gateway seed with stock New World while offline",
+      "seed": 27193,
+      "elapsedMs": 20844
+    }
+  ]
+}
