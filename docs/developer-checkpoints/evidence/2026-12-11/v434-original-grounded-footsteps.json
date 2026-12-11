@@ -1,0 +1,103 @@
+{
+  "release": "20261211-polish-footsteps-rc1",
+  "testedHead": "0295f094a1a86ea54c79dade6d28476aebaba7c8",
+  "canonicalRuntimeHead": "dd32a3566dc46546f3da5c3c27879c01ccb687ca",
+  "originalSourceHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "manifestSha256": "e14442ecef208b7ac8d7ac38eb976ec1c101d0ea03922e94aefa6332ebef0d35",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "cacheSources": 931,
+  "publicAssets": 929,
+  "focusedTestsPassed": 81,
+  "installedNativeFootstepsReplay": {
+    "release": "20261211-polish-footsteps-rc1",
+    "chromium": "156.0.8078.79",
+    "persistedEvents": [
+      0.13441666666666666,
+      0.09241666666666666
+    ],
+    "storedWorldSha256": "8de267b29611ae562901ab7ddbd8d2b73830e8dcb81b2245c7591f1f572ff3fd",
+    "saveAfterReloadExact": true,
+    "trustedAudioContexts": 1,
+    "rejectedEditSilent": true,
+    "mutedEditSilent": true,
+    "recorder": {
+      "fps": 24,
+      "audioTracks": 0,
+      "videoTracks": 1,
+      "dimensions": [
+        596,
+        369
+      ]
+    },
+    "particleInstances": [
+      12,
+      11,
+      10,
+      6,
+      2,
+      5,
+      4
+    ],
+    "rejectedEditNoParticles": true,
+    "reducedMotionSuppressesParticles": true,
+    "particleRecovery": {
+      "lost": false,
+      "lossCount": 1,
+      "restoredCount": 1,
+      "shaderReady": true
+    },
+    "landingReplay": {
+      "touchJumps": 2,
+      "activeInstances": 8,
+      "disabledDraws": 0,
+      "editBytesPreserved": true
+    },
+    "gaitReplay": {
+      "touchMovement": true,
+      "intervals": [
+        0.8242681298846528,
+        0.8833660417968492
+      ],
+      "durations": [
+        0.15,
+        0.15
+      ],
+      "activeDistance": 2.001585618001243,
+      "mutedDistance": 2.0854767135380485,
+      "mutedFootsteps": 0,
+      "saveBytesPreserved": true
+    }
+  },
+  "chromiumInstalledUpdate": {
+    "priorRelease": "20261211-polish-canopy-rc1",
+    "release": "20261211-polish-footsteps-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/sound/live-edits.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 929,
+    "verifiedCandidateAssets": 929,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/particle-{observations,pool,renderer}.test.mjs tests/polish/view-canopy.test.mjs tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs",
+    "Serve the exact checkout over loopback HTTP and run node tests/polish/sound/live-browser.mjs --particles --landings --gait with optional MYTHWROUGHT_SOUND_URL."
+  ],
+  "scope": [
+    "Original 0.82-unit gait on ground contacts and resident supported ordinary movement.",
+    "The browser replay drove the stock movement pad with native Chromium touch events and observed the original AudioBufferSourceNode.",
+    "The physical iPhone recorder, native share and creator playtest gates remain open."
+  ]
+}

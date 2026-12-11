@@ -1560,3 +1560,13 @@ Installed Chromium drew the original resident Dwarf Juniper on seed 180. The par
 The installed v432 app remained playable offline when the canopy source was withheld. The complete retry verified all 929 public assets. The manifest verified all 931 sources and 81 focused tests passed. [Original canopy scope, exact GPU evidence and installed update](../developer-checkpoints/evidence/2026-12-11/v433-original-drawn-canopy.json)
 
 Serve the checkout over loopback HTTP and run `node tests/polish/ambience-browser.mjs --canopy`.
+
+### Original footsteps from grounded touch movement
+
+Candidate v434 `20261211-polish-footsteps-rc1` uses the retained 0.82-unit gait cadence and material cues on the existing Sound effects route. The current physical player step and resident ground select each cue. Airborne, discontinuous, climbing, swimming, mounted, flight and protected crossing paths cannot advance this cadence.
+
+Installed Chromium used the stock touch movement pad. Two native footstep sources started after 0.824 and 0.883 units. The muted walk moved more than two units and produced no native footstep source. The save matched exactly, and the same replay retained landing dust, confirmed edit sounds, real graphics recovery and video-only REC.
+
+The installed v433 app retained its exact save offline when the changed footstep source was withheld. The complete update verified all 929 public assets on the same registration. The manifest verified 931 sources and all 81 focused tests passed. [Grounded touch, exact audio and installed update evidence](../developer-checkpoints/evidence/2026-12-11/v434-original-grounded-footsteps.json)
+
+Serve the checkout over loopback HTTP and run `node tests/polish/sound/live-browser.mjs --particles --landings --gait`.
