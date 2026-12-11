@@ -1542,3 +1542,11 @@ Installed Chromium drew twelve original instances after the stored Mine and five
 The retained standalone WebGL fixture verified depth occlusion, exact restoration of the caller's GL state, context recovery and the 256-instance cap with an 8,192-byte reusable buffer. A missing particle bridge left v430 playable offline. The same installation then verified 928 public assets and reopened its prior save. All 66 focused tests passed and the manifest verified 930 sources. [Native renderer, installed edits and rollback evidence](../developer-checkpoints/evidence/2026-12-11/v431-original-edit-particles.json)
 
 Serve the checkout on loopback HTTP and run `node tests/polish/sound/live-browser.mjs --particles`. Open `tests/polish/particle-renderer.html` on the same server for the original renderer fixture.
+
+### Original landing dust and current installed WebKit upgrade
+
+Candidate v432 `20261211-polish-landing-particles-rc1` uses the original dust on confirmed landings from ordinary movement. The current physical ground result, resident solid support and existing water and climb checks gate the effect. Particles in Advanced controls both block and landing effects.
+
+Installed Chromium performed two touch jumps and reached real ground twice. With Particles enabled the landing drew eight native instances. With the setting disabled the next landing drew none. Both kept the exact terrain save. The same v431 installation opened the previous save offline when the changed landing bridge was withheld. The complete retry verified all 928 public assets.
+
+Persistent Linux WebKit 26.5 accepted the complete update, verified all 928 public assets and reopened the exact historical v41 save with the origin disconnected. It exposed the single REC control with the 30-second provisional maximum. This WebKit build did not expose MediaRecorder. Chromium retained the original video-only stream. Physical iPhone recording remains open. All 81 focused tests passed and the manifest verified 930 sources. [Landing and installed Chromium and WebKit evidence](../developer-checkpoints/evidence/2026-12-11/v432-original-landing-particles.json)
