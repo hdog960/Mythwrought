@@ -261,6 +261,8 @@ const aetherwildsElderwoodWorkers = process.argv.includes('--aetherwilds-elderwo
 const aetherwildsElderwoodWorkplaces = process.argv.includes('--aetherwilds-elderwood-workplaces');
 const aetherwildsRegionalFinalLoops = process.argv.includes('--aetherwilds-regional-final-loops');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
+const recorderContextLoss = process.argv.includes('--recorder-context-loss');
+assert.ok(!recorderContextLoss || aetherwildsGpuRecovery, 'Use --recorder-context-loss with --aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsBarkLantern = process.argv.includes('--aetherwilds-bark-lantern');
@@ -5113,11 +5115,27 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       savedPosition, before, restored, canonical: state, duplicateSaveUnchanged: true, mainSavePreserved: true }, null, 2));
   } else if (aetherwildsGpuRecovery) {
-    startPhase('reopen the original sanctum and lose the real WebGL context with the menu open');
+    startPhase(recorderContextLoss ? 'reopen the original sanctum and lose the real WebGL context while recording' :
+      'reopen the original sanctum and lose the real WebGL context with the menu open');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await aetherwildsSceneReady();
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Restored your Aetherwilds position');
-    await page.locator('#menu').click();
+    const recorder = page.getByRole('button', { name: /^Record \d+ seconds of gameplay$/ });
+    if (recorderContextLoss) {
+      assert.equal(await recorder.count(), 1);
+      await recorder.tap();
+      const stop = page.getByRole('button', { name: /^Stop gameplay recording/ });
+      await stop.waitFor();
+      await page.evaluate(() => new Promise(resolve => {
+        let frames = 4;
+        function duringCapture() {
+          if (--frames === 0) resolve();
+          else requestAnimationFrame(duringCapture);
+        }
+        requestAnimationFrame(duringCapture);
+      }));
+      assert.ok(await stop.isVisible());
+    } else await page.locator('#menu').click();
     const readGraphics = () => page.evaluate(() => {
       const { graphics, frameDriver } = window.__mythwroughtTest.snapshot();
       return { graphics, driver: frameDriver };
@@ -5137,6 +5155,11 @@ try {
     assert.equal(lost.graphics.lossCount, 1);
     assert.equal(lost.driver.running, false);
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    if (recorderContextLoss) {
+      await page.waitForFunction(() => document.querySelector('#captureInfo')?.textContent.startsWith('Graphics context was lost.'));
+      assert.equal(await page.locator('#captureSave').getAttribute('href'), null);
+      assert.equal(await page.locator('#capturePreview').getAttribute('src'), null);
+    }
 
     startPhase('rebuild the active native section before any movement can load it');
     await page.evaluate(() => {
@@ -5154,8 +5177,13 @@ try {
     assert.equal(rebuilt.error, 0);
     assert.ok(rebuilt.owners.keys.includes('sky:-123,-127,0') && rebuilt.owners.loaded >= 1 && recovered.graphics.shaderReady);
     assert.equal(recovered.driver.wakeCount, active.driver.wakeCount + 1);
-    assert.ok(await page.locator('#closeHelp').isVisible());
-    await page.locator('#closeHelp').click();
+    if (recorderContextLoss) {
+      await page.locator('#captureClose').click();
+      assert.ok(await recorder.isEnabled());
+    } else {
+      assert.ok(await page.locator('#closeHelp').isVisible());
+      await page.locator('#closeHelp').click();
+    }
     const advanced = await walkAetherwilds(0, 'z', 1, rebuilt.pose.z + 2);
     assert.ok(advanced.pose.onGround && advanced.vertices > 0 && advanced.error === 0);
     assert.equal(await page.locator('#targetInfo').textContent(), 'Gale sanctum');
@@ -5163,7 +5191,8 @@ try {
     assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      bodyKey, before, lost, rebuilt, recovered, advanced, originalSavePreserved: true }, null, 2));
+      bodyKey, before, lost, rebuilt, recovered, advanced, originalSavePreserved: true,
+      ...(recorderContextLoss ? { recordingInterruptedAndDiscarded: true } : {}) }, null, 2));
   } else if (aetherwildsGaleSanctum) {
     const original = JSON.parse(await readPortable('aetherwilds-gale-sanctum-native.json'));
     const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
