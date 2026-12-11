@@ -869,7 +869,7 @@ try {
   await setup.evaluate(async ({ scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement,
-    destinationSeed, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad, placementIdentities }) => {
+    destinationSeed, destinationGenerator, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad, placementIdentities }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest, commitCivFixtureCohort, commitCivFixtureExtension,
       commitCivFixtureRoad, commitCivFixtureService, resumeCivFixtureCohort } =
@@ -899,7 +899,7 @@ try {
     const destinationCell = [450, 256, 450];
     if (destinationSeed !== seed) {
       const { world: destination } = await createMountainV8IsolatedWorld(String(destinationSeed), {
-        confirmed: true, storage: rawStorage, generator,
+        confirmed: true, storage: rawStorage, generator: destinationGenerator,
       });
       if (!destination.set(...destinationCell, 3) || !saveM2World(worldStorage, destination).ok)
         throw Error('Cannot provision destination fixture');
@@ -1683,7 +1683,8 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, civicRoadReceipt, currentAlphaCity,
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage ?
+      WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {

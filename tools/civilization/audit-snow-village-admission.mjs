@@ -19,11 +19,12 @@ assert.equal(native.builderHead, builderHead);
 assert.deepEqual({ site: visual.site, seed: visual.seed, generator: visual.generator }, native.scope);
 assert.equal(visual.placementSha256, native.materialized.placementSha256);
 assert.equal(visual.road.pavingCells, native.materialized.paved.pavingCells);
-const village = visual.mountainVillage ?? visual.woodlandVillage ?? visual.snowVillage;
+const village = visual.generatedVillage ?? visual.mountainVillage ?? visual.woodlandVillage ?? visual.snowVillage;
 assert.equal(village.exactColdSidecars, true);
 assert.equal(village.exactRoadReceiptRetry, true);
 const inspected = new Map(native.materialized.buildings.map(building => [building.id, building]));
-const frames = new Map((visual.mountainCaptures ?? visual.woodlandCaptures ?? visual.snowCaptures).map(capture => [capture.canonicalId, capture]));
+const frames = new Map((visual.generatedVillageCaptures ?? visual.mountainCaptures ?? visual.woodlandCaptures ??
+  visual.snowCaptures).map(capture => [capture.canonicalId, capture]));
 const visited = new Set(visual.entrances.map(entrance => entrance.id));
 assert.equal(native.plotted.length, 6);
 assert.equal(inspected.size, native.plotted.length);
@@ -34,8 +35,20 @@ const buildings = [];
 for (const { id, version, origin, turns } of native.plotted) {
   const { entry, blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
   assert.equal(sha256(JSON.stringify(blueprint)), version);
-  const { walkableCellsChecked, doorPairsChecked } = inspected.get(id);
-  assert.equal(walkableCellsChecked, blueprint.walkable.length);
+  const replay = inspected.get(id);
+  let nativeStandingCells = replay.walkableCellsChecked;
+  let nativeDoorPairs = replay.doorPairsChecked;
+  if (Array.isArray(blueprint.voxels)) {
+    const witness = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+    assert.equal(sha256(witness), fixture.testedSite.evidenceSha256);
+    const original = JSON.parse(witness).rows.find(row => row.canonicalId === id).replay;
+    assert.equal(original.snapshotDigest ?? original.snapshotSha256, fixture.testedSite.snapshotSha256);
+    nativeStandingCells = replay.navigation.reachedPositions;
+    nativeDoorPairs = replay.verifiedDoorPairs;
+    assert.equal(nativeStandingCells, original.navigation.reachedPositions);
+  } else {
+    assert.equal(nativeStandingCells, blueprint.walkable.length);
+  }
   const { file, sourceVersion, sha256: digest, bytes, viewport, render } = frames.get(id);
   assert.equal(sourceVersion, version);
   assert.deepEqual(frames.get(id).origin, origin);
@@ -49,8 +62,8 @@ for (const { id, version, origin, turns } of native.plotted) {
   assert.ok(visited.has(id));
   assert.equal(await inherited.loadBlueprint(id, { settlement: 'village', version }), null);
   buildings.push({ canonicalId: id, sourceVersion: version, title: blueprint.title, origin, turns,
-    structural: { sourceCells: blueprint.placements.length, nativeStandingCells: walkableCellsChecked },
-    functional: { nativeDoorPairs: doorPairsChecked, stockEntryVerified: true },
+    structural: { sourceCells: (blueprint.placements ?? blueprint.voxels).length, nativeStandingCells },
+    functional: { nativeDoorPairs, stockEntryVerified: true },
     visual: { file, sha256: digest, viewport, residentOwners: render.owners },
     inheritedPlacementFixture: fixture?.qualification ?? null,
     boundedProducer: !eager.some(source => source.canonicalId === id),
