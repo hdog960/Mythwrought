@@ -52,6 +52,8 @@ The v468 stock v47 village replay now qualifies both original worker saves and e
 
 The v48 desert candidate on seed 27070 has the exact six original Builder versions, native entrances and 221 paving cells. Decompress its stage and pass it with its native report to the same `--surveyed-village`, `--surveyed-evidence`, `--placement-identities` and `--generated-village-visuals` browser command below. Use the exact receiving scope `civ:surface-v1:27070:-2:-3` when reviewing the new catalog receipts. [Native cohort](evidence/2026-12-11/v468-v48-desert-village-native.json) · [Compressed stage](evidence/2026-12-11/v468-v48-desert-village-stage.json.gz)
 
+The v469 replay qualified all six stock entrances, the exact cold placement and paving receipts, and six matching snapshots. Reuse the six immutable Builder payloads from the v47 bounded archive. Generate a new catalog index in a clean directory for the v48 receiving order and bind the new approval to the v48 placement and paving hashes. [Stock v48 replay](evidence/2026-12-11/v469-v48-desert-village-browser.json) · [v48 source intake](evidence/2026-12-11/v469-v48-desert-village-intake.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
