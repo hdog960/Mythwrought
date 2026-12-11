@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "889c8965fb24e8b246743cb79803d296ef2f2ae3",
+  "head": "7e97f8264979121c618f3248ded00dc19ffcf108",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — verified seven-floor native expedition and v48 settlement survey",
+  "phase": "Web Alpha 1.0 — exact native six-building v48 village",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Chromium v468 rehearsed 17,913 native controller frames through 30 rooms on all seven floors, recorded six original key and hatch receipt pairs, rejected a live Oracle defeat, settled the controlled native defeat once at revision 43 and cold-recovered exact receipt and terrain bytes offline with no respawn. The original Shattered Oracle reward site opened. A read-only v48 survey qualified 36 settlement sites across all five surface biomes in 81 regions, preserving the save and refusing a withdrawn or changed source.",
+  "done": "The native Builder receiving rehearsal chose exact original poses on v48 seed 27070 at civ:surface-v1:27070:-2:-3. Four Hearths homes, the temple and butcher passed 2,551 standing cells, 35 paired doors, five native links and 221 paving cells. The leased native placement and paving readbacks stayed exact and refused unsaved, changed or withdrawn sources and a new reservation. The source save stayed exact. Archived the native report and compressed stage. Added the dedicated touch Oracle combat mode and verified its six-position native approach.",
   "blocker": "The current public Home Screen still serves prior production. Actual target iPhone and REC qualification remain open.",
-  "remaining": "Finish the paired v47 stock workday observation. Continue exact Builder placement on the v48 receiving site, actual touch combat on the generated Oracle, the original Artifice reward table, remaining Alpha integrations and physical release gates.",
-  "next": "Collect the final --alpha-generated-village-services replay. Use --extended-dungeon settlement survey and the original Builder intake to qualify an exact v48 cohort, beginning at desert region [-2,-3] on seed 27070. Continue stock combat after the now-qualified complete native route.",
+  "remaining": "Finish the v468 paired visible-workday replay, run the actual Oracle touch fight, qualify v48 village entrances and typed browser receipts, then admit the exact reviewed catalog scope and integrate the site. Continue the remaining Alpha work and physical release gates.",
+  "next": "Collect the current --alpha-generated-village-services run. Then run --alpha-generated-oracle-combat and the six v48 village visual/receipt qualification separately. Reuse the six exact unsigned payloads from the v47 bounded package and qualify their new receiving scope.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Original seven-floor native gameplay route with 30 unique rooms and exact installed offline receipt recovery",
-    "Six original key/hatch pairs and terminal native boss receipt at revision 43",
-    "Stock v468 reopened the original reward proposal while preserving terrain and refusing respawn",
-    "Native v48 survey preserved exact save and refused stale source"
+    "Native six-building v48 placement and paving passed with protected exact source save",
+    "Native owner replay preserved exact placement, road and lease identities",
+    "Native Oracle arena approach traversed six positions in 72 controller frames",
+    "Browser harness syntax and Git whitespace checks passed"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v468-generated-dungeon-expedition.json",
-    "tools/civilization/audit-site-distribution.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v468-v48-settlement-survey.json"
+    "tools/civilization/audit-settlement-survey.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v468-v48-desert-village-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v468-v48-desert-village-stage.json.gz"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
