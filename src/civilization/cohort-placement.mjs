@@ -29,10 +29,10 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
   if (new Set(plans.map(plan => plan.canonicalId)).size !== plans.length)
     return { ok: false, state: 'duplicate-building' };
   const reserves = plots.map(({ candidate }) => hearthPlotReservation(candidate));
-  const checks = plots.map(({ contract, candidate, tradeApproach, supportApproach: supported = supportApproach }, index) => {
+  const checks = plots.map(({ contract, candidate, tradeApproach, supportApproach: supported = supportApproach, detourApproach }, index) => {
     const prepare = preparePlot === prepareHearthCityPlacement && tradeApproach ? prepareCityServicePlacement : preparePlot;
     return prepare(getWorld, site, contract, planBuildingPlacement, candidate, {
-      tradeApproach, supportApproach: supported,
+      tradeApproach, supportApproach: supported, detourApproach,
       isReserved: (x, z) => isReserved(x, z) || reserves.some((covers, other) => other !== index && covers(x, z)),
     });
   });

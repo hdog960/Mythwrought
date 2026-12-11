@@ -60,10 +60,19 @@ function placePositionedHouses(world, layers, plots) {
 }
 
 function walkExterior(world, approach, [doorX, doorY, doorZ], crossing) {
+  const lane = approach[0][0] === doorX ? 0 : 2;
+  const fixed = lane === 0 ? doorX : doorZ;
+  const bend = approach.findIndex(cell => cell[lane] !== fixed);
+  if (bend > 0) {
+    const route = approach.slice(bend - 1).map(([x, feet, z]) => ({ x, feet, z }));
+    const outbound = traverseRetainedDescent(world, route);
+    const inbound = traverseRetainedDescent(world, [...route].reverse());
+    assert.ok(outbound.ok && inbound.ok, 'Native approach detour refused: ' + JSON.stringify({ outbound, inbound }));
+    const threshold = walkExterior(world, approach.slice(0, bend), [doorX, doorY, doorZ], crossing);
+    return { ...threshold, detour: { route, outbound, inbound } };
+  }
   const [x, feet, z] = approach.at(-1);
   const alongX = x !== doorX;
-  const lane = alongX ? 2 : 0;
-  const fixed = alongX ? doorZ : doorX;
   assert.ok(approach.every(cell => cell[lane] === fixed));
   const direction = Math.sign(alongX ? doorX - x : doorZ - z);
   assert.notEqual(direction, 0);

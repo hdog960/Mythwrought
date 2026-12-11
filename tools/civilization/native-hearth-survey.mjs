@@ -14,13 +14,13 @@ const compass = { se: [1, 1], sw: [-1, 1], ne: [1, -1], nw: [-1, -1] };
 
 // A disposable survey may use the full catalog contracts before a production
 // offer exists. Keep the original native owners' exact authored mesh costs.
-export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, quadrant) {
+export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, quadrant, { detourApproach = false, barnQuadrant } = {}) {
   const accepted = [];
   const acceptedPlots = [];
   const gpuRefusals = {}, gpuRefusalsByOwner = {}, entranceRefusals = {};
   const roofLayouts = new Map(), roofAlignmentRefusals = {};
   const manualLayouts = new Map(), manualAlignmentRefusals = {};
-  let centers;
+  const centers = new Map();
   const budgetWorld = { seed: world.seed, get: world.get.bind(world), edits: world.base.edits };
 
   function roofFits(canonicalId, { origin: [x, y, z], turns }) {
@@ -114,12 +114,17 @@ export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, q
 
   return {
     roofFits, manual14Fits,
-    plotOptions(_entry, site) {
-      const [x, y, z] = site.center, [east, south] = compass[quadrant];
-      centers ??= districtOffsets.map(([dx, dz]) => [x + east * dx * site.radius, y, z + south * dz * site.radius]);
-      return { centers, radius: 2 * site.radius, stride: 1, supportApproach: true, acceptPlacement };
+    plotOptions(entry, site) {
+      const corridor = entry.category === 'farm-barn' ? barnQuadrant ?? quadrant : quadrant;
+      if (!centers.has(corridor)) {
+        const [x, y, z] = site.center, [east, south] = compass[corridor];
+        centers.set(corridor, districtOffsets.map(([dx, dz]) => [x + east * dx * site.radius, y, z + south * dz * site.radius]));
+      }
+      return { centers: centers.get(corridor), radius: 2 * site.radius, stride: 1, supportApproach: true, detourApproach, acceptPlacement };
     },
-    evidence() { return { quadrant, centers, acceptedPlots, gpuRefusals: { ...gpuRefusals }, gpuRefusalsByOwner: { ...gpuRefusalsByOwner },
+    evidence() { return { quadrant, centers: centers.get(quadrant),
+      ...(barnQuadrant ? { barnQuadrant, barnCenters: centers.get(barnQuadrant) } : {}),
+      acceptedPlots, gpuRefusals: { ...gpuRefusals }, gpuRefusalsByOwner: { ...gpuRefusalsByOwner },
       entranceRefusals: { ...entranceRefusals },
       ...(Object.keys(roofAlignmentRefusals).length ? { roofAlignmentRefusals: { ...roofAlignmentRefusals } } : {}),
       ...(Object.keys(manualAlignmentRefusals).length ? { manualAlignmentRefusals: { ...manualAlignmentRefusals } } : {}) }; },

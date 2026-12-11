@@ -54,9 +54,15 @@ const naturalSnow = snowSource && natural;
 const snowPlotScout = flags.includes('--snow-plot-scout');
 const snowRoofScout = snowPlotScout || flags.includes('--snow-roof-scout');
 const snowFoundationFirst = flags.includes('--snow-foundation-first');
+const snowRoadDetour = flags.includes('--snow-road-detour');
+const snowScoutCategoryFlag = flags.find(flag => flag.startsWith('--snow-scout-category='));
+const snowScoutCategory = snowScoutCategoryFlag?.slice('--snow-scout-category='.length);
 const snowGreenhouseFirst = flags.includes('--snow-greenhouse-first');
 const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
 const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
+const barnQuadrantFlag = flags.find(flag => flag.startsWith('--snow-barn-quadrant='));
+const barnQuadrant = barnQuadrantFlag?.slice('--snow-barn-quadrant='.length);
+const snowSurveyOptions = { detourApproach: snowRoadDetour, barnQuadrant };
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
@@ -68,17 +74,20 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   (!predecessorFlag || predecessorPath && (brookmereSource || useGeneratedSnow) && (paved || snowRoofScout)) &&
   (!snowRoofScout || useGeneratedSnow && !stageFlag && !batched && !(snowPlotScout && flags.includes('--snow-roof-scout'))) &&
   (!snowFoundationFirst || snowPlotScout) &&
+  (!snowRoadDetour || useGeneratedSnow && naturalSnow) &&
+  (!snowScoutCategoryFlag || snowPlotScout && ['greenhouse', 'tavern', 'house', 'farm-barn'].includes(snowScoutCategory)) &&
+  (!barnQuadrantFlag || useGeneratedSnow && naturalSnow && !snowRoofScout && ['se', 'sw', 'ne', 'nw'].includes(barnQuadrant)) &&
   (!snowGreenhouseFirst || useGeneratedSnow && !snowRoofScout) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
   (!(woodlandSource || brookmereSource) || !natural) &&
   (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
   [oasisSource, townSource, snowSource, woodlandSource, brookmereSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag ||
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === barnQuadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag || flag === snowScoutCategoryFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon',
       '--generated-spore-profile', '--generated-root-profile', '--snow-roof-scout', '--snow-plot-scout',
-      '--snow-greenhouse-first', '--snow-foundation-first'].includes(flag)),
+      '--snow-greenhouse-first', '--snow-foundation-first', '--snow-road-detour'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
     'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, or --generated-root-profile for v52. ' +
     'Use --snow-source for the six original Snow sources, ' +
@@ -86,7 +95,9 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
     'Use --after-paving=PATH with --paved-road for archived Brookmere or a generated Snow intake, ' +
     'Use --snow-roof-scout for a read-only Snow roof and glazing survey or --snow-plot-scout to add exact native clearance and entrances. ' +
     'Use --snow-greenhouse-first to reserve a qualified greenhouse pose before the other Snow plots. ' +
-    'Use --snow-foundation-first with --snow-plot-scout to screen original natural support before geometry and entrances.');
+    'Use --snow-foundation-first with --snow-plot-scout to screen original natural support before geometry and entrances. ' +
+    'Use --snow-road-detour to check a single supported turn in the original five-cell approach. ' +
+    'Use --snow-barn-quadrant=se|sw|ne|nw to search a separate terrain corridor for the original barn.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
@@ -247,7 +258,8 @@ if (stagePath || naturalSnow) {
       { buildHearthsDoorSuccessor, auditM1PhysicalSources: snowBuilder.auditM1PhysicalSources,
         mount: blueprint.id === cottageProof.canonicalId ? cottageProof.mount : undefined }).overlay]));
     buildDoorOverlay = blueprint => snowOverlays.get(blueprint.id);
-    if (naturalSnow) snowSurvey = createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant);
+    if (naturalSnow) snowSurvey = createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant,
+      snowSurveyOptions);
   } else {
     buildDoorOverlay = blueprint => {
       if (woodlandSource && !blueprint.placements.some(cell => cell.role === 'door'))
@@ -261,7 +273,7 @@ if (stagePath || naturalSnow) {
 }
 if (snowRoofScout) {
   const site = discoverSettlementSite(world, regionX, regionZ);
-  const bottlenecks = ['greenhouse', 'tavern', 'house'];
+  const bottlenecks = snowScoutCategory ? [snowScoutCategory] : ['greenhouse', 'tavern', 'house'];
   const roofs = [];
   const always = () => true;
   for (const category of bottlenecks) {
@@ -404,7 +416,7 @@ function editAndRestore() {
 if (batched) {
   if (scheduler !== 'default') assert.ok(yields > result.links.length);
   const revokedOptions = naturalSnow ? { ...surveyOptions,
-    plotOptions: createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant).plotOptions } : surveyOptions;
+    plotOptions: createNativeHearthSurvey(world, snowOverlays, hearthsDoorCrossing, quadrant, snowSurveyOptions).plotOptions } : surveyOptions;
   const revoked = await surveySettlementBatched(revokedOptions, { posesPerBatch: 1, async yieldToHost() {
     await new Promise(resolve => setImmediate(resolve));
     editAndRestore();

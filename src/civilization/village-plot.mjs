@@ -13,7 +13,7 @@ const builderSurfaceKind = (biome, contract) =>
   biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
 
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
-  isReserved = () => false, tradeApproach = false, supportApproach = false,
+  isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
   bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
 } = {}) {
   const surfaces = new Map();
@@ -63,7 +63,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return true;
   }
 
-  function approach({ at: [x, y, z], facing }, length) {
+  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0) {
     const [dx, dz] = directions[facing];
     const route = [], fill = [];
     let previousY = y;
@@ -71,8 +71,12 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     // source uses its original stepped approach starting at the first cell.
     // Supported approaches step down from the threshold and meet natural terrain.
     const first = tradeApproach ? 1 : 2;
-    for (let offset = first; offset < first + length; offset++) {
-      const px = x + offset * dx, pz = z + offset * dz;
+    for (let step = 0; step < length; step++) {
+      const offset = first + step;
+      const forward = first + Math.min(step, straightLength - 1);
+      const lateral = offset - forward;
+      const px = x + forward * dx + lateral * side * dz;
+      const pz = z + forward * dz - lateral * side * dx;
       const surface = surfaceAt(px, pz);
       if (surface?.kind !== surfaceKind) break;
       const fromY = surface.topY + 1;
@@ -101,6 +105,29 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       }
     }
     return { route, fill };
+  }
+
+  function approach(anchor, length) {
+    const straight = traceApproach(anchor, length);
+    const beforeTurn = straight.route.length;
+    if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0 || beforeTurn === length) return straight;
+    const { at: [x, y, z], facing } = anchor;
+    const [dx, dz] = directions[facing];
+    const lx = x + dx, lz = z + dz;
+    const lip = surfaceAt(lx, lz);
+    if (lip?.kind !== surfaceKind) return straight;
+    const fromY = lip.topY + 1, toYExclusive = y - 1;
+    const gap = toYExclusive - fromY;
+    if (gap > 4 || gap > 0 && !isClear({ min: [lx, fromY, lz], max: [lx + 1, toYExclusive, lz + 1] })) return straight;
+    for (const side of [1, -1]) {
+      const bent = traceApproach(anchor, length, beforeTurn, side);
+      if (bent.route.length === length) {
+        // Supply the supported step from the native turn to the original portal.
+        if (gap > 0) bent.fill.unshift({ x: lx, z: lz, fromY, toYExclusive });
+        return bent;
+      }
+    }
+    return straight;
   }
 
   return (x, z, turns) => {
@@ -184,7 +211,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
-  tradeApproach = false, supportApproach = false,
+  tradeApproach = false, supportApproach = false, detourApproach = false,
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
@@ -196,7 +223,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
-    { isReserved, tradeApproach, supportApproach, bearingColumnAt });
+    { isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt });
   const offsets = [];
   for (let dz = -radius; dz <= radius; dz += stride) {
     for (let dx = -radius; dx <= radius; dx += stride) offsets.push([dx, dz]);

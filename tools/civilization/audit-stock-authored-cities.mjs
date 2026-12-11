@@ -182,12 +182,14 @@ try {
 }
 
 async function verifyDuneclaspWorkday(page, ready) {
-  const { course, marker, citizenId } = await page.evaluate(async reference => {
+  const { course, marker, citizenId, workdayKey } = await page.evaluate(async reference => {
     const { readCinnabarMarket, readCinnabarWorkday } = await import('/src/civilization/cinnabar-citizen.mjs');
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
     const { receipt } = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
     const workday = readCinnabarWorkday(receipt);
-    return { course: workday.course, marker: readCinnabarMarket(workday), citizenId: workday.citizenId };
+    const { seed } = workday.placement.scope;
+    return { course: workday.course, marker: readCinnabarMarket(workday), citizenId: workday.citizenId,
+      workdayKey: 'mythwrought-civ-' + workday.workplace + '-workday-v1:' + seed };
   }, references[2][3]);
   const readMarker = () => page.evaluate(async ({ seed, id }) => {
     const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -242,20 +244,38 @@ async function verifyDuneclaspWorkday(page, ready) {
   await page.locator('#advancedMenu summary').click();
   await page.locator('#save').click();
   assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+  const readWorkday = () => page.evaluate(async key => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    return mountainV8Storage(localStorage).getItem(key);
+  }, workdayKey);
+  const savedWorkday = await readWorkday();
+  assert.ok(savedWorkday, 'The original Cinnabar workday owner did not write its slot');
+  const savedMovement = JSON.parse(JSON.parse(savedWorkday).payload).movement;
+  process.stderr.write('Cinnabar saved route cursor ' + JSON.stringify(savedMovement) + '\n');
   const response = await page.reload({ waitUntil: 'domcontentloaded' });
   assert.equal(response.fromServiceWorker(), true);
   await ready(seed);
   assert.deepEqual(await readMarker(), visited);
-  await approach(course.at(-4), course.at(-1));
+  assert.equal(await readWorkday(), savedWorkday);
+  await page.waitForFunction(() => window.__mythwroughtTest?.stockCinnabarWorker()?.registrationRevision === 1,
+    null, { timeout, polling: 250 });
+  const nearby = course.findLast(point => {
+    const distance = Math.hypot(point[0] - savedMovement.position[0], point[2] - savedMovement.position[2]);
+    return distance >= 2 && distance <= 5;
+  });
+  assert.ok(nearby, 'No original aisle tile near the saved worker');
+  await approach(nearby, savedMovement.position);
   const restored = await page.waitForFunction(() => {
     const worker = window.__mythwroughtTest.stockCinnabarWorker();
     return worker?.restored && worker.actor?.grounded ? worker : null;
-  }, null, { timeout: 60000, polling: 120 }).then(handle => handle.jsonValue());
+  }, null, { timeout: 60000, polling: 120 }).then(handle => handle.jsonValue()).catch(async cause => {
+    throw Error('Cinnabar cold workday observation ' + JSON.stringify(await observation()), { cause });
+  });
   assert.equal(restored.id, citizenId);
   assert.equal(restored.placementRevision, 4);
   assert.equal(restored.registrationRevision, saved.registrationRevision);
   assert.equal(restored.intent, saved.intent);
-  assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - saved.actor.position[axis])) < 1,
+  assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - savedMovement.position[axis])) < 1,
     'The original workday did not resume near its saved position');
-  return { moving, saved, restored, walkedLandmark: visited, offlineColdLandmarkExact: true };
+  return { moving, saved, savedMovement, restored, walkedLandmark: visited, offlineColdLandmarkExact: true, offlineWorkdayBytesExact: true };
 }

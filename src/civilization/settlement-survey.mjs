@@ -207,8 +207,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       yield;
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
       plots.push({ entry, candidate });
-      const { tradeApproach, supportApproach } = options;
-      placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach });
+      const { tradeApproach, supportApproach, detourApproach } = options;
+      placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach });
       selected.push(entry.canonicalId);
       reservations.push(hearthPlotReservation(candidate));
       placed = true;
