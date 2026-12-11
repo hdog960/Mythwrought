@@ -4,9 +4,12 @@ import { BLOCK } from '../voxel.mjs';
 import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
+import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openRedwashCitizen, readRedwashWorkday } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
+import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
+import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 
 async function readReviewedServiceAuthority({ indexedDB, getWorld, isCurrent }, { seed, generator, site }) {
@@ -68,6 +71,30 @@ export async function openCombinedCinnabarTownVisits(ports) {
         isCurrent: () => current() && available() });
     },
   };
+}
+
+export async function openCombinedDuneclaspMarket({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+  const world = getWorld();
+  const terrain = world?.base?.authoredTerrain;
+  const site = 'civ:surface-v1:-88:-9:10';
+  if (terrain?.version !== 2 || !isCurrent()) return null;
+  const { seed, generator } = terrain;
+  const pin = reviewedAuthoredReceiptPins(seed, generator, terrain.version)?.find(source => source.site === site);
+  if (!pin || !terrain.sites.some(source => source.site === site && source.sha256 === pin.sha256)) return null;
+  const { extension, sha256 } = pin.extensionPins.at(-1);
+  const reference = villagePlacementReceiptReference({ seed, generator, site }, sha256, 'extension', extension);
+  const current = () => getWorld() === world && isCurrent();
+  const recovered = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current });
+  if (!recovered?.ok || !recovered.replayed || recovered.receipt.revision !== 2 + pin.extensionPins.length) return null;
+  const placementReceipt = recovered.receipt;
+  const workday = readCinnabarWorkday(placementReceipt);
+  if (!workday || !current()) return null;
+  const scope = { worldId: 'world:' + seed, profileId: generator };
+  const worker = await openCinnabarWorker({ indexedDB: mountainV8DatabaseFactory(indexedDB), storage, scope,
+    placementReceipt, isCurrent: current }, workday);
+  if (!worker || !current()) return null;
+  const landmarks = [readCinnabarMarket(workday)];
+  return { citizens: [worker], observe: () => observeTownLandmark(getWorld, readPlayer, current, landmarks) };
 }
 
 export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent }, receipts) {

@@ -931,6 +931,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             if(ownerWorld.seed!==-88||settlement&&!ownerWorld.base.authoredTerrain)
               return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
           }
+          if(ownerWorld.base.authoredTerrain?.version===2){
+            const {openCombinedDuneclaspMarket}=await import('./civilization/town-citizens.mjs');
+            const market=await openCombinedDuneclaspMarket(ports).catch(()=>null);
+            if(market){
+              const temperate=settlement;
+              settlement={...temperate,citizens:[...(temperate?.citizens??[]),...market.citizens],
+                observe:()=>temperate?.observe()??market.observe()};
+            }
+          }
           const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
           population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
             ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current})

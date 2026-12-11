@@ -493,3 +493,7 @@ node tools/civilization/audit-city-housing.mjs "$BUILDER" \
 ```
 
 Run the cold housing check after the city command produces the stage. If the stage command refuses the candidate, read its exact state and reason in `city.native.json` and update the checkpoint with that result.
+
+## Latest iPhone renderer direction
+
+The target iPhone returned the v492 diagnostic. The creator rejected the distant chunky squares and asked for nearby island streaming with the same physical chunks used by ordinary terrain. Start with the current checkpoint and preserve original terrain geometry, flight collision, all save identities and the public installation. Reuse the owner-private Mythwrought Renderer Check Site for the next exact candidate so the test icon and its local save can be used for the upgrade. The original trial report remains historical and the Celestial Frontier hold is still in force. [Target iPhone report](evidence/2026-12-11/v492-floating-fix-target-iphone-diagnostic.txt) · [Private delivery evidence](evidence/2026-12-11/v492-floating-fix-private-site.json) · [Current checkpoint](world-ascension.json)

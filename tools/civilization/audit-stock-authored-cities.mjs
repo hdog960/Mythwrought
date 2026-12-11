@@ -9,6 +9,7 @@ import { reviewedAuthoredReceiptPins } from '../../src/civilization/reviewed-aut
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(import.meta.dirname, '../..');
+const marketMode = process.argv.includes('--duneclasp-workday');
 const seed = -88, oldSeed = 180, cell = [-2018, 5, -286];
 const references = reviewedAuthoredReceiptPins(seed, generator, 2).map(
   ({ site, sha256, placementSha256, roadSha256 = sha256, extensionPins = [] }) => {
@@ -42,19 +43,29 @@ try {
   page.on('dialog', dialog => dialog.accept());
   const origin = `http://127.0.0.1:${server.address().port}`;
   await page.goto(origin + '/prepare');
-  const old = await page.evaluate(async ({ oldSeed, generator }) => {
+  const old = await page.evaluate(async ({ oldSeed, seed, generator, marketMode }) => {
     const { createMountainV8IsolatedWorld } = await import('/src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
     const { worldSlotKey } = await import('/src/seeds.mjs');
     const { BLOCK } = await import('/src/voxel.mjs');
+    if (marketMode) {
+      const { RENDER_PREF } = await import('/src/render-budget.mjs');
+      localStorage.setItem(RENDER_PREF, 'economy');
+    }
     const storage = mountainV8Storage(localStorage);
     const { world } = await createMountainV8IsolatedWorld(String(oldSeed), { confirmed: true, generator });
     if (!world.set(0, 200, 0, BLOCK.WOOD) || !saveM2World(storage, world).ok) throw Error('Historical test edit could not save');
+    if (marketMode) {
+      const { reserveNewReviewedSettlement } = await import('/src/civilization/reviewed-settlement-startup.mjs');
+      const fresh = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
+      if (!saveM2World(storage, fresh.world).ok) throw Error('The fresh authored slot could not save');
+      reserveNewReviewedSettlement(storage, seed, generator);
+    }
     setMountainV8Active(localStorage, true);
     const key = worldSlotKey(oldSeed);
     return { key, bytes: storage.getItem(key) };
-  }, { oldSeed, generator });
+  }, { oldSeed, seed, generator, marketMode });
   const launch = origin + '/?alpha-preview=1';
   const ready = async expected => {
     await page.waitForFunction(seed => window.__mythwroughtTest?.fourBiomeProfile()?.seed === seed ||
@@ -65,15 +76,17 @@ try {
       (await page.locator('#notice').textContent()) + '\n' + failures.join('\n'));
   };
   await page.goto(launch, { waitUntil: 'domcontentloaded' });
-  await ready(oldSeed);
+  await ready(marketMode ? seed : oldSeed);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout, polling: 250 });
   await context.setOffline(true);
-  phase = 'offline world creation';
   const creationStart = performance.now();
-  await page.locator('#menu').click();
-  await page.locator('#seedInput').fill(String(seed));
-  await page.locator('#switchWorld').click();
-  await ready(seed);
+  if (!marketMode) {
+    phase = 'offline world creation';
+    await page.locator('#menu').click();
+    await page.locator('#seedInput').fill(String(seed));
+    await page.locator('#switchWorld').click();
+    await ready(seed);
+  }
   const creationMs = Math.round(performance.now() - creationStart);
   const read = () => page.evaluate(async ({ references, seed, old }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
@@ -101,54 +114,64 @@ try {
   assert.equal(pristine.descriptor.version, 2);
   assert.deepEqual(pristine.edits, []);
   assert.ok(pristine.historicalExact && pristine.retired && pristine.controller && pristine.offline);
-  phase = 'stock roles and native mining controls';
-  await page.waitForFunction(() => document.querySelector('#scene').dataset.mobWriter === 'active', null, { timeout });
-  const roles = await page.evaluate(() => {
-    const game = window.__mythwroughtTest;
-    const { marketWorker, guard, awake } = game.stockDesertCityRoles();
-    return { librarian: Boolean(game.stockAthenaeumLibrarian()), publican: Boolean(game.stockDesertCityPublican()?.citizen),
-      households: game.stockDesertCityResidents().length, marketWorker: Boolean(marketWorker), guard: Boolean(guard), awake };
-  });
-  assert.ok(roles.librarian && roles.publican && roles.households === 32 && roles.marketWorker && roles.guard && roles.awake <= 8,
-    JSON.stringify(roles));
-  await page.evaluate(([x, y, z]) => {
-    const game = window.__mythwroughtTest;
-    game.teleportCave(-2019, 6, -287);
-    if (game.block(x, y, z) !== 71) throw Error('The original paving cell is absent');
-    game.aimAtStagedPoint(x + .5, y + .86, z + .5);
-  }, cell);
-  await page.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key, cell.join(','), { timeout: 20000 });
-  await page.locator('#dig').click();
-  await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 0, cell, { timeout: 20000 });
-  await page.locator('#menu').click();
-  await page.locator('#advancedMenu summary').click();
-  await page.locator('#save').click();
-  assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
-  phase = 'vault, mirror and portable export';
-  await page.locator('#vaultBackup').click();
-  await page.waitForFunction(() => document.querySelector('#vaultStatus').textContent.includes('Verified device backup for seed -88'), null, { timeout });
-  await page.locator('#mirrorSync').click();
-  await page.waitForFunction(() => document.querySelector('#mirrorStatus').textContent.includes('Verified mirror synced for seed -88'), null, { timeout });
-  const download = page.waitForEvent('download');
-  await page.locator('#export').click();
-  const portable = JSON.parse(await readFile(await (await download).path(), 'utf8'));
-  assert.equal(portable.version, 2);
-  assert.deepEqual(JSON.parse(portable.authoredTerrain), pristine.descriptor);
-  const save = await read();
-  assert.deepEqual(save.edits, pristine.edits);
-  assert.equal(save.pack2, pristine.pack2 - 1);
-  phase = 'disconnected cold reopen';
-  const reopenStart = performance.now();
-  const response = await page.reload({ waitUntil: 'domcontentloaded' });
-  await ready(seed);
-  const reopenMs = Math.round(performance.now() - reopenStart);
-  assert.equal(response.fromServiceWorker(), true);
-  assert.deepEqual(await read(), save);
-  assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 0);
-  assert.deepEqual(failures, []);
-  process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), seed, generator, save, roles, creationMs, reopenMs,
-    normalMenuCreatedWhileOffline: true, normalMineAndSave: { removedPack2Cell: cell }, coldOfflineExact: true,
-    correctVaultAndMirror: true, verifiedPortableVersion: portable.version }, null, 2) + '\n');
+  if (marketMode) {
+    phase = 'Duneclasp grounded landmark and market workday';
+    const market = await verifyDuneclaspWorkday(page, ready);
+    assert.deepEqual(await read(), pristine);
+    assert.deepEqual(failures, []);
+    process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), build: pristine.build,
+      seed, generator, market, normalColdOfflineWorld: true, historicalSaveExact: true,
+      renderPreset: 'economy' }, null, 2) + '\n');
+  } else {
+    phase = 'stock roles and native mining controls';
+    await page.waitForFunction(() => document.querySelector('#scene').dataset.mobWriter === 'active', null, { timeout });
+    const roles = await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      const { marketWorker, guard, awake } = game.stockDesertCityRoles();
+      return { librarian: Boolean(game.stockAthenaeumLibrarian()), publican: Boolean(game.stockDesertCityPublican()?.citizen),
+        households: game.stockDesertCityResidents().length, marketWorker: Boolean(marketWorker), guard: Boolean(guard), awake };
+    });
+    assert.ok(roles.librarian && roles.publican && roles.households === 32 && roles.marketWorker && roles.guard && roles.awake <= 8,
+      JSON.stringify(roles));
+    await page.evaluate(([x, y, z]) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-2019, 6, -287);
+      if (game.block(x, y, z) !== 71) throw Error('The original paving cell is absent');
+      game.aimAtStagedPoint(x + .5, y + .86, z + .5);
+    }, cell);
+    await page.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key, cell.join(','), { timeout: 20000 });
+    await page.locator('#dig').click();
+    await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 0, cell, { timeout: 20000 });
+    await page.locator('#menu').click();
+    await page.locator('#advancedMenu summary').click();
+    await page.locator('#save').click();
+    assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+    phase = 'vault, mirror and portable export';
+    await page.locator('#vaultBackup').click();
+    await page.waitForFunction(() => document.querySelector('#vaultStatus').textContent.includes('Verified device backup for seed -88'), null, { timeout });
+    await page.locator('#mirrorSync').click();
+    await page.waitForFunction(() => document.querySelector('#mirrorStatus').textContent.includes('Verified mirror synced for seed -88'), null, { timeout });
+    const download = page.waitForEvent('download');
+    await page.locator('#export').click();
+    const portable = JSON.parse(await readFile(await (await download).path(), 'utf8'));
+    assert.equal(portable.version, 2);
+    assert.deepEqual(JSON.parse(portable.authoredTerrain), pristine.descriptor);
+    const save = await read();
+    assert.deepEqual(save.edits, pristine.edits);
+    assert.equal(save.pack2, pristine.pack2 - 1);
+    phase = 'disconnected cold reopen';
+    const reopenStart = performance.now();
+    const response = await page.reload({ waitUntil: 'domcontentloaded' });
+    await ready(seed);
+    const reopenMs = Math.round(performance.now() - reopenStart);
+    assert.equal(response.fromServiceWorker(), true);
+    assert.deepEqual(await read(), save);
+    assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 0);
+    assert.deepEqual(failures, []);
+    process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), seed, generator, save, roles, creationMs, reopenMs,
+      normalMenuCreatedWhileOffline: true, normalMineAndSave: { removedPack2Cell: cell }, coldOfflineExact: true,
+      correctVaultAndMirror: true, verifiedPortableVersion: portable.version }, null, 2) + '\n');
+  }
 } catch (error) {
   const state = await page?.evaluate(() => Object.fromEntries(['seed', 'notice', 'seedMessage', 'status', 'vaultStatus', 'mirrorStatus']
     .map(id => [id, document.getElementById(id)?.textContent]))).catch(() => null);
@@ -156,4 +179,83 @@ try {
 } finally {
   await browser?.close();
   await new Promise(done => server.close(done));
+}
+
+async function verifyDuneclaspWorkday(page, ready) {
+  const { course, marker, citizenId } = await page.evaluate(async reference => {
+    const { readCinnabarMarket, readCinnabarWorkday } = await import('/src/civilization/cinnabar-citizen.mjs');
+    const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
+    const { receipt } = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
+    const workday = readCinnabarWorkday(receipt);
+    return { course: workday.course, marker: readCinnabarMarket(workday), citizenId: workday.citizenId };
+  }, references[2][3]);
+  const readMarker = () => page.evaluate(async ({ seed, id }) => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { NAVIGATION_LANDMARK_STORAGE_PREFIX } = await import('/src/navigation00/navigation-observation-catalog.mjs');
+    const saved = mountainV8Storage(localStorage).getItem(NAVIGATION_LANDMARK_STORAGE_PREFIX + seed);
+    return saved && JSON.parse(saved).marks.find(mark => mark.id === id) || null;
+  }, { seed, id: marker.id });
+  assert.equal(await readMarker(), null);
+  await page.waitForFunction(() => window.__mythwroughtTest?.stockCinnabarWorker()?.registrationRevision === 1,
+    null, { timeout, polling: 250 });
+  const approach = (from, target) => page.evaluate(({ from, target }) => {
+    const game = window.__mythwroughtTest;
+    game.teleportCave(...from.map(Math.floor));
+    game.aimAtStagedPoint(target[0], target[1] + 1.55, target[2]);
+  }, { from, target });
+  await approach(course.at(-2), course.at(-1));
+  await page.keyboard.down('w');
+  try {
+    await page.waitForFunction(({ id, seed }) => Object.entries(localStorage).some(([key, value]) =>
+      key.endsWith('mythwrought-navigation00-landmarks-v1-' + seed) && JSON.parse(value).marks.some(mark => mark.id === id)),
+    { id: marker.id, seed }, { timeout: 30000, polling: 180 });
+  } finally { await page.keyboard.up('w'); }
+  const visited = await readMarker();
+  assert.equal(visited.label, marker.label);
+  const observation = () => page.evaluate(() => {
+    const game = window.__mythwroughtTest;
+    const worker = game.stockCinnabarWorker();
+    const vision = game.mobAcceptanceSnapshot(worker?.actor?.id);
+    return { worker, tracked: Boolean(vision.tracked), drawn: vision.drawn, frames: vision.renderedFrames, pose: game.m5ObservedPose() };
+  });
+  const start = await observation();
+  process.stderr.write('Registered Cinnabar worker and grounded landmark ' + JSON.stringify({ start, visited }) + '\n');
+  assert.ok(start.worker?.actor?.grounded && start.tracked && start.drawn > 0);
+  await approach(course.at(-4), course.at(-1));
+  const moving = await page.waitForFunction(position => {
+    const game = window.__mythwroughtTest;
+    const worker = game.stockCinnabarWorker();
+    if (!worker?.actor?.grounded || Math.hypot(worker.actor.position[0] - position[0], worker.actor.position[2] - position[2]) < 1)
+      return null;
+    const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(worker.actor.id);
+    return tracked && drawn ? { worker, glError, contextLost } : null;
+  }, start.worker.actor.position, { timeout: 45000, polling: 250 }).then(handle => handle.jsonValue()).catch(async cause => {
+    throw Error('Cinnabar workday observation ' + JSON.stringify(await observation()), { cause });
+  });
+  assert.equal(moving.worker.id, citizenId);
+  assert.equal(moving.worker.placementRevision, 4);
+  assert.equal(moving.glError, 0);
+  assert.equal(moving.contextLost, false);
+  process.stderr.write('Stock Cinnabar worker moved along the original route ' + JSON.stringify(moving) + '\n');
+  await page.locator('#menu').click();
+  const saved = await page.evaluate(() => window.__mythwroughtTest.stockCinnabarWorker());
+  await page.locator('#advancedMenu summary').click();
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+  const response = await page.reload({ waitUntil: 'domcontentloaded' });
+  assert.equal(response.fromServiceWorker(), true);
+  await ready(seed);
+  assert.deepEqual(await readMarker(), visited);
+  await approach(course.at(-4), course.at(-1));
+  const restored = await page.waitForFunction(() => {
+    const worker = window.__mythwroughtTest.stockCinnabarWorker();
+    return worker?.restored && worker.actor?.grounded ? worker : null;
+  }, null, { timeout: 60000, polling: 120 }).then(handle => handle.jsonValue());
+  assert.equal(restored.id, citizenId);
+  assert.equal(restored.placementRevision, 4);
+  assert.equal(restored.registrationRevision, saved.registrationRevision);
+  assert.equal(restored.intent, saved.intent);
+  assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - saved.actor.position[axis])) < 1,
+    'The original workday did not resume near its saved position');
+  return { moving, saved, restored, walkedLandmark: visited, offlineColdLandmarkExact: true };
 }

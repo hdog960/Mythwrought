@@ -1,0 +1,77 @@
+{
+  "build": "20261211-duneclasp-cinnabar-rc1",
+  "initial": {
+    "start": {
+      "worker": {
+        "id": "citizen:cinnabar:-88:-9:10:market-worker",
+        "registrationRevision": 1,
+        "placementRevision": 4,
+        "intent": "walk-to-market-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-1z141wo-1",
+          "position": [
+            -6594.5,
+            13,
+            8092.70266666667
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "tracked": true,
+      "drawn": 1,
+      "frames": 454,
+      "pose": {
+        "x": -6584.518313040285,
+        "z": 8083.5,
+        "feet": 13.000996249999998,
+        "yaw": 1.5707963267948966,
+        "seed": -88,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    "visited": {
+      "id": "cinnabar-market--88--9-10",
+      "kind": "institution",
+      "x": -6584.5,
+      "y": 13,
+      "z": 8083.5,
+      "label": "Cinnabar Split Yard Exchange"
+    }
+  },
+  "last": {
+    "worker": {
+      "id": "citizen:cinnabar:-88:-9:10:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "walk-to-market-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z141wo-1",
+        "position": [
+          -6593.500038716274,
+          13,
+          8083.9438009055775
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "tracked": true,
+    "drawn": 1,
+    "frames": 606,
+    "pose": {
+      "x": -6587.5,
+      "z": 8083.5,
+      "feet": 13.000996249999998,
+      "yaw": 1.5707963267948966,
+      "seed": -88,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "courtCompletion": "timed out at 110 seconds after 152 additional rendered frames",
+  "earlierCourtAttempt": "timed out at 180 seconds after registration and grounded landmark discovery"
+}
