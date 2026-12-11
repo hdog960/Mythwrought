@@ -136,6 +136,8 @@ The installed v488 replay passed the six-building village, 351 cobbles, both wor
 
 The v51 survey command now filters oversized roof alignments using exact Pack 3 vertices before Builder placement. Its 36-pose matrix matched the original physical limit. The southwest corridor at `[-3,4]` refused 633 exact alignments and produced no placement. Continue a new corridor when returning to Snow. [Exact owner comparison](evidence/2026-12-11/v488-snow-roof-budget-parity.json) · [Fourth corridor evidence](evidence/2026-12-11/v488-snow-roof-aligned-corridor.json)
 
+Candidate v489 adds the original Elderwood Root Maze to v52 for qualification. Run `node dev-recovery/probe-generated-aetherwilds-root-maze.mjs` for the 72 supported cave cells, intact original ramp, both native walks, original Root Memory sequence and exact gate reconstruction. The 2,205-position existing walk from the Aetherwilds landing to the ramp end passed in both directions. Continue stock browser qualification in an isolated v52 slot, then qualify Canopy Gallery and Heartwood Sanctum. Normal New World currently uses the reviewed v51 desert village. [Native Root Maze evidence](evidence/2026-12-11/v489-generated-root-maze-native.json) · [Exact native surface and ramp route](evidence/2026-12-11/v489-generated-root-maze-surface-route.json.gz)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

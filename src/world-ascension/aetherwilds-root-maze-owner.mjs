@@ -9,14 +9,15 @@ const crossingId = state => state.crossing?.player.dimension === DIMENSION && !s
   state.crossing.lastCrossingId;
 
 export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
+  const { site } = trial;
   function validate(record) {
     const gallery = record && Object.hasOwn(record, 'gallery');
     const sanctum = record && Object.hasOwn(record, 'sanctum');
-    return record && Object.keys(record).length === 4 + Number(gallery) + Number(sanctum) && record.site === ROOT_MAZE_SITE &&
+    return record && Object.keys(record).length === 4 + Number(gallery) + Number(sanctum) && record.site === site &&
       record.gate === ROOT_MAZE_ENTRY.gate && typeof record.cueObserved === 'boolean' &&
       validSequentialTrial(record.memory, initial, ROOT_MAZE_ENTRY.to) &&
       (record.cueObserved || record.memory.revision === 0) &&
-      (!gallery || record.gallery === ROOT_GALLERY.gate && record.memory.complete) &&
+      (!gallery || site === ROOT_MAZE_SITE && record.gallery === ROOT_GALLERY.gate && record.memory.complete) &&
       (!sanctum || gallery && record.sanctum === ROOT_SANCTUM.gate);
   }
   function plan(request, state) {
@@ -27,7 +28,7 @@ export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
     let record;
     if (target.kind === 'root-entry') {
       if (prior || !trial.prepareTrial()) return null;
-      record = { site: ROOT_MAZE_SITE, gate: ROOT_MAZE_ENTRY.gate, memory: initial, cueObserved: false };
+      record = { site, gate: ROOT_MAZE_ENTRY.gate, memory: initial, cueObserved: false };
     } else if (target.kind === 'root-cue') {
       if (!prior || prior.cueObserved) return null;
       record = { ...prior, cueObserved: true };
@@ -42,7 +43,7 @@ export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
       if (prior?.gallery !== ROOT_GALLERY.gate || prior.sanctum || !trial.prepareSanctum(request.expectedRevision)) return null;
       record = { ...prior, sanctum: ROOT_SANCTUM.gate };
     } else return null;
-    return { claim: ROOT_MAZE_SITE + ':' + request.attemptId,
+    return { claim: site + ':' + request.attemptId,
       state: JSON.stringify({ ...state, rootMaze: record }), outcome: JSON.stringify({ action: target.kind, ...record }) };
   }
   async function act(owner) {
