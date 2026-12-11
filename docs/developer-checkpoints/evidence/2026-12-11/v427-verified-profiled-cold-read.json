@@ -1,0 +1,267 @@
+{
+  "release": "20261211-civ-profiled-cold-read-rc1",
+  "testedRuntimeCommit": "b54ba2e93e8de39e1b49bb2b426cedab79a9fdc0",
+  "previousPublishedRuntimeCommit": "c86155134e1bf53ce9be64a9bcb0753733c2e268",
+  "releaseManifestSha256": "ff82905f3481a03218fffd42e653bebfee534dc907d80379628fa1e05222384b",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "sourceVerifiedAssets": 918,
+  "focusedTestsPassed": 75,
+  "scope": "Current v45 world profile with checksum-verified journal and exact matching primary, using the native restore.",
+  "recoveryCases": [
+    "Newer journal precedence",
+    "Original previous-good backup",
+    "Strict native rejection of invalid paired data"
+  ],
+  "nativeArchiveComparison": {
+    "method": "Sequential Node 24.22.3 on the same original placements and paving saves. Each test loaded the same archive four times and excluded the first load. Terrain and Pack 2 hashes match.",
+    "cases": [
+      {
+        "seed": 19,
+        "baselineSamplesMs": [
+          1539,
+          1600,
+          1458
+        ],
+        "candidateSamplesMs": [
+          1408,
+          1113,
+          1289
+        ],
+        "baselineMedianMs": 1539,
+        "candidateMedianMs": 1289,
+        "millisecondsSaved": 250,
+        "terrainSha256": "d2d5a82c5feb2f8c2f4aa7d416071fdb267a34b92f23dd21490326c9df06518a",
+        "pack2Sha256": "daf9300d3dc9848dc918ab2791e9a3055d5e43c8ad1048d365feead35d0e7f95",
+        "edits": 74860,
+        "pack2Cells": 1210,
+        "unchangedSave": "e4312ae6c41e51a33392ac5f6001ea7d775cac4c6f5b324a3eb83bbbf21f8a0c"
+      },
+      {
+        "seed": -743,
+        "baselineSamplesMs": [
+          885,
+          818,
+          829
+        ],
+        "candidateSamplesMs": [
+          782,
+          953,
+          842
+        ],
+        "baselineMedianMs": 829,
+        "candidateMedianMs": 842,
+        "millisecondsSaved": -13,
+        "terrainSha256": "0f3649434da235c33631442f76bbd28f5aabb7ed82e2122f43aa64accfbb6948",
+        "pack2Sha256": "f996c7962519718c7af8e3f38a5b3c7ce47f868e6ae5e28172812b752846bdfe",
+        "edits": 16609,
+        "pack2Cells": 501,
+        "unchangedSave": "8685fd3b54aca9a0028bf106004e707e156ed7adc39dddbd82a2459232afb4b6"
+      },
+      {
+        "seed": 180,
+        "baselineSamplesMs": [
+          3209,
+          3500,
+          3130
+        ],
+        "candidateSamplesMs": [
+          2770,
+          2764,
+          2687
+        ],
+        "baselineMedianMs": 3209,
+        "candidateMedianMs": 2764,
+        "millisecondsSaved": 445,
+        "terrainSha256": "981f5f9998ea3d8c1af161d83a7a60a76fade4e8f2d626ca1bb8f5b1fb246fcd",
+        "pack2Sha256": "0df73c4fb661937be823b612cc443902cfb0fdba2435d20157a23d9e56b1ae09",
+        "edits": 160346,
+        "pack2Cells": 2679,
+        "unchangedSave": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272"
+      }
+    ]
+  },
+  "installedSeed180Dungeon": {
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45",
+    "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+    "receipts": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "buildings": 36,
+    "witnessRetired": true,
+    "reviewedPairsReplayed": 5,
+    "freshGeneration": false,
+    "coldReopenExact": true,
+    "chromium": "156.0.8078.79",
+    "forgottenDepths": {
+      "source": {
+        "id": "fd:v1:180:-1:0",
+        "graph": "fd1:ea34827bc9b99ae0",
+        "entrance": [
+          445,
+          -121,
+          124
+        ],
+        "hub": [
+          475,
+          -121,
+          124
+        ],
+        "socket": [
+          434,
+          -121,
+          124
+        ],
+        "theme": "sunken-treasury",
+        "architecture": 6,
+        "closedGates": 18
+      },
+      "quest": {
+        "version": 1,
+        "questId": "discovery:quest:forgotten-passages",
+        "definitionVersion": 1,
+        "scope": {
+          "worldId": "world:180",
+          "profileId": "mythwrought-world-ascension-v45",
+          "generation": "fd-v41-relocated-candidate-r2",
+          "actorId": "player:forgotten-depths"
+        },
+        "attempt": 1,
+        "status": "active",
+        "stage": 0,
+        "counts": {
+          "discovery:objective:forgotten-passages": 0
+        },
+        "lastRevision": 1,
+        "seen": []
+      },
+      "revision": 1,
+      "coldReopenExact": true
+    }
+  },
+  "publicModuleImportAudit": {
+    "parser": "5.9.3",
+    "modules": 785,
+    "relativeImports": 2279,
+    "missing": [],
+    "computed": []
+  },
+  "physicalIphoneQualified": false,
+  "qualifiedDurationSeconds": null,
+  "installedUpgrade": {
+    "priorRelease": "20261211-civ-serialized-startup-rc1",
+    "release": "20261211-civ-profiled-cold-read-rc1",
+    "chromium": "156.0.8078.79",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 916,
+    "verifiedCandidateAssets": 916,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "separateIncompleteInstall": {
+    "previousRelease": "20261211-civ-serialized-startup-rc1",
+    "withheldAsset": "src/manual-biomes/profile-storage.mjs",
+    "previousColdOfflineBoot": true,
+    "previousPublicAssets": 916,
+    "environmentRestartedAfterFallback": true
+  },
+  "signedCinnabarCrossing": {
+    "release": "20261211-civ-profiled-cold-read-rc1",
+    "chromium": "156.0.8078.79",
+    "offlineAssets": 916,
+    "generator": "mythwrought-world-ascension-v45",
+    "recoveredReviewedPreviewSeed": 19,
+    "historicalProfilesRetained": true,
+    "originalConstructionPreserved": true,
+    "returnedThroughRod": true,
+    "mainSaveSha256": "5da94957c5782c3a75da3bc1c0c58272e4eeb16ec7f0592e672f9f9c375cc5ab",
+    "priorTerrainEdits": 74860,
+    "minedEdits": [
+      [
+        120,
+        -20,
+        143,
+        0
+      ],
+      [
+        124,
+        -20,
+        143,
+        0
+      ],
+      [
+        118,
+        -26,
+        145,
+        0
+      ],
+      [
+        118,
+        -26,
+        146,
+        0
+      ],
+      [
+        120,
+        -20,
+        149,
+        0
+      ]
+    ],
+    "exactOriginalOreReceipts": 10,
+    "finalCanonicalRevision": 19,
+    "nativeArrival": {
+      "pose": {
+        "x": -1964.5,
+        "z": -2029.5,
+        "feet": 34.001,
+        "yaw": -2.356194490192345,
+        "seed": 19,
+        "creative": false,
+        "onGround": true
+      },
+      "owners": {
+        "owners": 4,
+        "nonempty": 4,
+        "bytes": 1762560,
+        "peakStagedBytes": 1762560,
+        "loaded": 0,
+        "retired": 0,
+        "refreshed": 0,
+        "keys": [
+          "sky:-123,-127,0",
+          "sky:-124,-127,0",
+          "sky:-123,-128,0",
+          "sky:-124,-128,0"
+        ]
+      },
+      "vertices": 48960,
+      "fog": [
+        0.5699999928474426,
+        0.6899999976158142,
+        0.7300000190734863,
+        1
+      ],
+      "error": 0,
+      "compass": "NW \u00b7 315\u00b0"
+    }
+  },
+  "deployedDraftRuntimeCommit": "114e41c0cc174a44d5dee78f2c13e7265a14cc2a"
+}
