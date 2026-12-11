@@ -54,6 +54,7 @@ import {M2_WORLD_MODE,planM2WorldChoice,openM2World,saveM2World,
 import {FrameHistory,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
 import {installGameplayRecorder} from './gameplay-recorder.mjs';
 import {mountWorldEditSound} from './polish/sound/live-edits.mjs';
+import {mountWorldEditParticles} from './polish/particle/live-edits.mjs';
 import {installGameUpdater} from './app-update.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
@@ -302,6 +303,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let gameplayRecorder=null;
   let worldEditSound=null;
+  let worldEditParticles=null;
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
   const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
     (alphaPreview||launchOptions.has('button-mushroom-fixture'));
@@ -1068,6 +1070,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function g2NewWorld(){
     // The original world-change code immediately installs a safe newPlayer.
     worldEditSound?.suspend();
+    worldEditParticles?.pause();
     g2CreativeEnabled=false;g2Flight=null;g2Controls=createG2ControlState();
     creativeActivationEpoch++;creativeSpawnSpecies=null;creativeHistory.reset();
     g2TouchVertical.up=g2TouchVertical.down=false;g2Epoch++;g2Sync();
@@ -1217,7 +1220,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
-    onOpen:()=>{worldEditSound?.suspend();cancelAllPointers();},
+    onOpen:()=>{worldEditSound?.suspend();worldEditParticles?.pause();cancelAllPointers();},
     canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
     upperOccupiedAt:(x,z,s)=>upperOccupancy(world,runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
@@ -3645,7 +3648,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!result.ok){message(result.reason);return;}
       changed=true;
       const persisted=save();
-      if(persisted)worldEditSound?.playPersistedEdit(result,[player.x,player.feet,player.z]);
+      if(persisted){
+        worldEditSound?.playPersistedEdit(result,[player.x,player.feet,player.z]);
+        worldEditParticles?.persistedEdit(world,result);
+      }
       miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
       // A failed cave write may have a recoverable pending journal. Never
       // append history or continue mutating it until the profile is reopened.
@@ -3883,6 +3889,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
+      worldEditParticles?.begin(world,help.hidden&&!exploration.isOpen(),dt);
       frame++;
       if(help.hidden&&!exploration.isOpen()){
         const x=player.x,z=player.z;
@@ -4332,6 +4339,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
         gl.drawArrays(gl.LINES,0,outlineCount);
       }
+      worldEditParticles?.draw(veilreachCamera,w,h);
       updateCompass();
       canvas.dataset.skyDrawn='true';
       canvas.dataset.cameraYaw=String(player.yaw);
@@ -4579,6 +4587,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     miningTrace?.resetContinuity();
     if(document.hidden){
       worldEditSound?.suspend();
+      worldEditParticles?.pause();
       clearPrivateCast();
       frameDriver.pause();
       frameHistory.frame(performance.now(),false);
@@ -5146,6 +5155,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   document.getElementById('menu').onclick=()=>{
     clearPrivateCast();
     worldEditSound?.suspend();
+    worldEditParticles?.pause();
     gameplayRecorder?.interrupt('Settings opened');cancelAllPointers();
     document.getElementById('advancedMenu').open=false;
     miningTrace?.resetContinuity();
@@ -5974,6 +5984,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
     worldEditSound?.suspend();
+    worldEditParticles?.contextLost();
     clearPrivateCast();
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     mobRenderer=null;
@@ -6012,8 +6023,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
   });
   window.addEventListener('pagehide',event=>{
-    if(event.persisted)worldEditSound?.suspend();
-    else worldEditSound?.dispose();
+    if(event.persisted){
+      worldEditSound?.suspend();
+      worldEditParticles?.pause();
+    }else{
+      worldEditSound?.dispose();
+      worldEditParticles?.dispose();
+    }
     redwashCommerceView?.close();
     firstDescent?.close();
     dungeonJournal?.dispose();dungeonJournal=null;
@@ -6568,5 +6584,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }else{
     if(soundControl)soundControl.disabled=true;
     if(ambienceControl)ambienceControl.disabled=true;
+  }
+  const particleControl=document.getElementById('worldEditParticles');
+  if(particleControl){
+    worldEditParticles=mountWorldEditParticles({gl,control:particleControl,
+      mediaQuery:window.matchMedia?.('(prefers-reduced-motion: reduce)'),blockNames:BLOCK_NAMES});
   }
 }

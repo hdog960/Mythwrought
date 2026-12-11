@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 
 const app = process.env.MYTHWROUGHT_SOUND_URL ?? 'http://127.0.0.1:4173/?production-ui=1';
+const particles = process.argv.includes('--particles');
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
   args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -14,13 +15,13 @@ try {
   const key = 'mythwrought-v002-world-179';
   const initial = { schema: 1, seed: 179, edits: [[16, 18, 0, 5], [16, 18, 1, 4], [17, 18, 0, 4]] };
 
-  await page.addInitScript(({ key, initial }) => {
+  await page.addInitScript(({ key, initial, particles }) => {
     if (!localStorage.getItem(key)) {
       localStorage.setItem(key, JSON.stringify(initial));
       localStorage.setItem('mythwrought-v002-selected-seed', '179');
     }
     const NativeContext = window.AudioContext;
-    window.soundProbe = { contexts: [], events: [], capture: [] };
+    window.soundProbe = { contexts: [], events: [], capture: [], particleDraws: [] };
     window.AudioContext = class extends NativeContext {
       constructor(...args) {
         super(...args);
@@ -42,7 +43,24 @@ try {
       });
       return stream;
     };
-  }, { key, initial });
+    if (particles) {
+      const programTypes = new WeakMap();
+      const draw = WebGL2RenderingContext.prototype.drawArraysInstanced;
+      WebGL2RenderingContext.prototype.drawArraysInstanced = function (mode, first, count, instances) {
+        const result = draw.call(this, mode, first, count, instances);
+        if (count !== 6) return result;
+        const program = this.getParameter(this.CURRENT_PROGRAM);
+        if (!program) return result;
+        if (!programTypes.has(program)) {
+          const shaders = this.getAttachedShaders(program);
+          programTypes.set(program, shaders.some(shader => this.getShaderSource(shader).includes('aDiameter')));
+        }
+        if (programTypes.get(program))
+          window.soundProbe.particleDraws.push({ instances, raw: localStorage.getItem(key) });
+        return result;
+      };
+    }
+  }, { key, initial, particles });
 
   const ready = () => page.waitForFunction(() => Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 20,
     null, { timeout: 120000 });
@@ -57,7 +75,14 @@ try {
   await ready();
   const saved = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
   const probe = () => page.evaluate(() => ({ events: window.soundProbe.events, capture: window.soundProbe.capture,
+    particleDraws: window.soundProbe.particleDraws,
     contextStates: window.soundProbe.contexts.map(audio => audio.state) }));
+  const waitFrames = count => page.evaluate(async count => {
+    for (let frame = 0; frame < count; frame++) await new Promise(requestAnimationFrame);
+  }, count);
+  const waitParticle = (instances, edits) => page.waitForFunction(({ instances, edits }) =>
+    window.soundProbe.particleDraws.some(row => row.instances === instances &&
+      JSON.stringify(JSON.parse(row.raw).edits) === JSON.stringify(edits)), { instances, edits });
   const aim = async (cell, playerX = 14.5) => {
     await page.evaluate(({ cell, playerX }) => {
       window.__mythwroughtTest.teleport(playerX, .5);
@@ -90,26 +115,44 @@ try {
   await waitEdits(mined);
   await page.waitForFunction(() => window.soundProbe.events.length === 1);
   assert.deepEqual(JSON.parse((await probe()).events[0].raw).edits, mined);
+  if (particles) {
+    await waitParticle(12, mined);
+    await waitFrames(70);
+  }
 
+  const drawCountBeforeDenial = (await probe()).particleDraws.length;
   await page.evaluate(() => window.__mythwroughtTest.aimAt(16, 128, 0));
   await page.waitForFunction(() => !document.querySelector('#scene').dataset.targetBlock);
   await page.locator('#dig').tap();
   assert.deepEqual((await saved()).edits, mined);
   assert.equal((await probe()).events.length, 1);
+  if (particles) {
+    await waitFrames(4);
+    assert.equal((await probe()).particleDraws.length, drawCountBeforeDenial);
+  }
 
   console.error('Verify mute leaves the accepted Mine edit silent');
   await openSettings();
   await mute.uncheck();
+  if (particles) {
+    assert.ok(await page.getByRole('checkbox', { name: 'Block edit particles' }).isChecked());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+  }
   await closeSettings();
   await aim([16, 18, 1]);
   await page.locator('#dig').tap();
   const mutedMine = [[17, 18, 0, 4]];
   await waitEdits(mutedMine);
   assert.equal((await probe()).events.length, 1);
+  if (particles) {
+    await waitFrames(4);
+    assert.equal((await probe()).particleDraws.length, drawCountBeforeDenial);
+  }
 
   console.error('Verify persisted Place sound during actual gameplay capture');
   await openSettings();
   await mute.check();
+  if (particles) await page.emulateMedia({ reducedMotion: 'no-preference' });
   await closeSettings();
   await armAudio();
   await aim([17, 18, 0], 15.5);
@@ -119,6 +162,7 @@ try {
   await page.waitForFunction(() => window.soundProbe.events.length === 2);
   const after = await saved();
   assert.deepEqual(after.edits, [[17, 17, 0, 3], ...mutedMine]);
+  if (particles) await waitParticle(5, after.edits);
   const playing = await probe();
   assert.deepEqual(JSON.parse(playing.events[1].raw), after);
   assert.deepEqual(playing.contextStates, ['running']);
@@ -127,9 +171,7 @@ try {
   assert.equal(playing.capture[0].audioTracks, 0);
   assert.equal(playing.capture[0].videoTracks, 1);
 
-  await page.evaluate(async () => {
-    for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
-  });
+  await waitFrames(4);
   await page.getByRole('button', { name: /^Stop gameplay recording/ }).click();
   await page.waitForFunction(() => document.querySelector('#capturePreview')?.videoWidth > 0);
   assert.ok(await page.locator('#captureSave').getAttribute('href'));
@@ -138,6 +180,30 @@ try {
   assert.deepEqual(await saved(), after);
   assert.equal(await rec.count(), 1);
   assert.equal((await probe()).contextStates.length, 0);
+  let particleRecovery;
+  if (particles) {
+    console.error('Verify the native particle renderer after real WebGL context recovery');
+    await page.evaluate(async () => {
+      const canvas = document.querySelector('#scene');
+      const gl = canvas.getContext('webgl2');
+      const extension = gl.getExtension('WEBGL_lose_context');
+      const lost = new Promise(resolve => canvas.addEventListener('webglcontextlost', resolve, { once: true }));
+      extension.loseContext();
+      await lost;
+      const restored = new Promise(resolve => canvas.addEventListener('webglcontextrestored', resolve, { once: true }));
+      setTimeout(() => extension.restoreContext(), 120);
+      await restored;
+    });
+    await ready();
+    particleRecovery = await page.evaluate(() => window.__mythwroughtTest.snapshot().graphics);
+    assert.deepEqual(particleRecovery, { lost: false, lossCount: 1, restoredCount: 1, shaderReady: true });
+    assert.deepEqual(await saved(), after);
+    assert.deepEqual((await probe()).particleDraws, []);
+    await aim([17, 17, 0], 15.5);
+    await page.locator('#dig').tap();
+    await waitEdits(mutedMine);
+    await waitParticle(12, mutedMine);
+  }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({
     release: await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),
@@ -145,6 +211,10 @@ try {
     storedWorldSha256: createHash('sha256').update(JSON.stringify(after)).digest('hex'),
     saveAfterReloadExact: true, trustedAudioContexts: playing.contextStates.length,
     rejectedEditSilent: true, mutedEditSilent: true, recorder: playing.capture[0],
+    ...(particles ? {
+      particleInstances: [...new Set(playing.particleDraws.map(entry => entry.instances))],
+      rejectedEditNoParticles: true, reducedMotionSuppressesParticles: true, particleRecovery,
+    } : {}),
   }, null, 2));
 } finally {
   await browser.close();
