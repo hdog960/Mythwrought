@@ -42,7 +42,8 @@ const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-s
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
 const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-plots');
 const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
-const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber;
+const alphaGeneratedStone = process.argv.includes('--alpha-generated-verdant-stone');
+const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
 const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
@@ -1031,8 +1032,14 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
   assert.equal(arrival.error, 0);
   if (alphaGeneratedResource) {
     const ports = { readRelic, status, ready };
-    const result = alphaGeneratedSeedPlots ? { crops: await verifyGeneratedSeedPlots(ports) } :
-      { timber: await verifyGeneratedVerdantTimber(ports) };
+    let result;
+    if (alphaGeneratedSeedPlots) result = { crops: await verifyGeneratedSeedPlots(ports) };
+    else {
+      const { id, name, material, item } = alphaGeneratedStone
+        ? { id: 'stone', name: 'Verdant Stone', material: 'aw:verdant-stone', item: 'verdant-stone' }
+        : { id: 'timber', name: 'Dreamwood Log', material: 'aw:dreamwood-trunk', item: 'dreamwood-log' };
+      result = { [id]: await verifyGeneratedVerdantDeposit(ports, { id, name, material, item }) };
+    }
     assert.deepEqual(await save(seed), afterMining);
     return { edits, arrival, ...result, mainSaveExact: true };
   }
@@ -1068,18 +1075,19 @@ async function reopenGeneratedAetherwilds(ready, status) {
   await status('Restored your Aetherwilds position');
 }
 
-async function verifyGeneratedVerdantTimber({ readRelic, status, ready }) {
+async function verifyGeneratedVerdantDeposit({ readRelic, status, ready }, { id, name, material, item }) {
   const witness = JSON.parse(await readFile(new URL(
-    '../docs/developer-checkpoints/evidence/2026-12-11/v477-generated-verdant-timber-route.json', import.meta.url)));
-  const expected = { cell: witness.target, material: 'aw:dreamwood-trunk', resource: 'verdant-timber', item: 'dreamwood-log' };
-  const hint = page.locator('#targetInfo'), label = 'Dreamwood Log · Mine';
+    '../docs/developer-checkpoints/evidence/2026-12-11/' + (id === 'stone'
+      ? 'v478-generated-verdant-stone-route.json' : 'v477-generated-verdant-timber-route.json'), import.meta.url)));
+  const expected = { cell: witness.target, material, resource: 'verdant-' + id, item };
+  const hint = page.locator('#targetInfo'), label = name + ' · Mine';
   const prior = JSON.parse(await readRelic());
-  startPhase('mine the original Dreamwood trunk through stock Mine');
+  startPhase('mine the original ' + name + ' deposit through stock Mine');
   await moveToDungeonStation(witness.pose);
   await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), witness.aim);
   await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, label, { timeout: 60000 });
   await page.locator('#dig').tap();
-  await status('Mined Dreamwood Log');
+  await status('Mined ' + name);
   const mined = JSON.parse(await readRelic()), state = JSON.parse(mined.state);
   assert.equal(mined.revision, prior.revision + 1);
   assert.deepEqual(mined.receipts.slice(0, prior.revision), prior.receipts);
@@ -1090,7 +1098,7 @@ async function verifyGeneratedVerdantTimber({ readRelic, status, ready }) {
   await saveGeneratedAetherwildsPosition(status);
   const saved = await readRelic();
 
-  startPhase('cold-open the harvested tree and recover the exact timber receipt offline');
+  startPhase('cold-open the depleted deposit and recover its exact receipt offline');
   await reopenGeneratedAetherwilds(ready, status);
   assert.equal(await readRelic(), saved);
   assert.notEqual(await hint.textContent(), label);

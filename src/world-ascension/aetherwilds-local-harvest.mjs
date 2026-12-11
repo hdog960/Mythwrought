@@ -28,6 +28,7 @@ const miningSites = new Map([
   ])],
   [GENERATED_AETHERWILDS_GATEWAY_SEED, new Map([
     ['296:23:-520', 'verdant-timber'],
+    ['177:-26:-227', 'verdant-stone'],
   ])],
 ]);
 
