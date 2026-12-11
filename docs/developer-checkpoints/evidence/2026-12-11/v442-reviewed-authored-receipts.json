@@ -1,0 +1,47 @@
+{
+  "engine": "Chromium",
+  "version": "156.0.8078.79",
+  "scope": {
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "sites": [
+    {
+      "site": "civ:surface-v1:-88:3:1",
+      "receipts": [
+        {
+          "revision": 1,
+          "source": "civ:placement",
+          "digest": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359"
+        },
+        {
+          "revision": 2,
+          "source": "civ:road",
+          "digest": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e"
+        }
+      ]
+    },
+    {
+      "site": "civ:surface-v1:-88:-3:-1",
+      "receipts": [
+        {
+          "revision": 1,
+          "source": "civ:placement",
+          "digest": "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3"
+        },
+        {
+          "revision": 2,
+          "source": "civ:road",
+          "digest": "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18"
+        }
+      ]
+    }
+  ],
+  "concurrentStorage": "native Web Locks and strict IndexedDB",
+  "alteredSaveRefusedBeforeReceipts": true,
+  "interruptedSiteHadNoReceipts": true,
+  "retryReplayedCompletedSite": true,
+  "coldReadRecoveredEachExactReceipt": true,
+  "canonicalPhysicalSaveUnchanged": true,
+  "runtimeMounted": false
+}

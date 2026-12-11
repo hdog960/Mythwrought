@@ -53,12 +53,15 @@ export async function openReviewedAuthoredPlacementProof({ storage, authoredTerr
   } catch {
     return null;
   }
-  const save = JSON.stringify(initial);
   let retired = false;
   function verify() {
     if (retired) return false;
     try {
-      if (isCurrent() === true && storage.getItem(key) === descriptor && JSON.stringify(snapshot()) === save) return true;
+      if (isCurrent() === true && storage.getItem(key) === descriptor) {
+        const current = snapshot();
+        if (Object.entries(initial).every(([owner, records]) => records.every((record, i) => record === current[owner][i])))
+          return true;
+      }
     } catch { /* A failed read retires the proof. */ }
     retired = true;
     return false;

@@ -50,7 +50,12 @@ The v440 native audit reconstructed the original two seed −88 cities from thei
 node tools/civilization/audit-reviewed-authored-terrain.mjs
 ```
 
-Candidate v441 adds an identity record scoped to the native slot. Run the same audit with `--slot` to verify the exact archived Pack 2 data, player edits and recovery when the primary write is interrupted. The v442 portable export now carries the verified source reference, and the same audit checks exact re-export and ordinary version-1 compatibility. Use `--construction` to reproduce the resolved native owner replay. Normal startup still needs its reviewed source package and authentic receipt pairs. [Exact native slot proof](evidence/2026-12-11/v441-authored-terrain-slot.json)
+Candidate v441 adds an identity record scoped to the native slot. Run the same audit with `--slot` to verify the exact archived Pack 2 data, player edits and recovery when the primary write is interrupted. The v442 portable export now carries the verified source reference, and the same audit checks exact re-export and ordinary version-1 compatibility. Use `--construction` to reproduce the resolved native owner replay. The existing strict receipt writer now commits both exact pairs in the shared draft, and a fresh browser recovers them without touching native save bytes. Wire the pinned source into ordinary startup and keep the play lease closed until both pairs are ready. [Exact native slot proof](evidence/2026-12-11/v441-authored-terrain-slot.json) · [Exact receipt recovery](evidence/2026-12-11/v442-reviewed-authored-receipts.json)
+
+```sh
+node tools/civilization/audit-reviewed-authored-terrain.mjs --receipt-fixture=/tmp/mythwrought-receipts-fixture.json
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-reviewed-authored-receipts-browser.mjs /tmp/mythwrought-receipts-fixture.json
+```
 
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 

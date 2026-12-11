@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { openReviewedAuthoredTerrain } from '../../src/civilization/reviewed-authored-terrain.mjs';
 import { prepareReviewedAuthoredConstruction } from '../../src/civilization/reviewed-authored-construction.mjs';
@@ -77,7 +77,8 @@ const combined = { schema: 1, seed: scope.seed, edits: native.flatMap(image => i
 assert.throws(() => restoreFourRegionWorld(combined, profile), /Invalid saved four-region world/);
 assert.throws(() => new FourRegionWorld(88, fourRegionProfile(88, generator), { authoredTerrain }),
   /Authored terrain does not match the world profile/);
-const verifyReceiptProof = process.argv.includes('--receipt-proof');
+const receiptFixture = process.argv.find(argument => argument.startsWith('--receipt-fixture='))?.slice('--receipt-fixture='.length);
+const verifyReceiptProof = receiptFixture || process.argv.includes('--receipt-proof');
 const verifyConstruction = verifyReceiptProof || process.argv.includes('--construction');
 let slot, construction, receiptProof;
 if (process.argv.includes('--slot') || verifyConstruction) {
@@ -141,6 +142,10 @@ if (process.argv.includes('--slot') || verifyConstruction) {
     const pristine = snapshot();
     const proof = await openReviewedAuthoredPlacementProof(ports);
     assert.ok(proof?.isCurrent() && proof.pairs.length === 2);
+    if (receiptFixture) await writeFile(receiptFixture, JSON.stringify({
+      storage: [...entries], scope, sources,
+      references: proof.pairs.map(({ placement, road }) => [placement.reference, road.reference]),
+    }), { flag: 'wx' });
     assert.equal(await openReviewedAuthoredPlacementProof({ ...ports, sources: [
       sources[0], { ...sources[1], placement: sources[1].placement + ' ' },
     ] }), null);
