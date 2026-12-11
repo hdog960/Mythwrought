@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4d68d2808d23872bf0da23597b8d61fd40db813c",
+  "head": "46749e3a22db50727dceb86b9d157946ed7e5bf7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Integrated signed expedition and installed Cinnabar recorder verification",
+  "phase": "Gateway ore native save readback and interruption recovery",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "The exact v424 release completed the offline signed Aetherwilds crossing, cold-restored the arrival, and returned through the original rod with the exact v423 post-mine terrain digest. The same installed release recorded actual movement in Cinnabar Market using one REC control. Independent decoding confirmed the manual 3.03 second and automatic 29.41 second clips at 596 by 368 pixels. The long clip used 443,216 bytes, had 67 distinct decoded frames, and left the exact original market save intact.",
+  "done": "v425 reuses the verified native Mine save for gateway ore credit while all of its observed bytes match. A sequential Chromium comparison reduced the total five-ore action time from 41.00 to 31.43 seconds. Both runs produced the same exact main save digest, five ore edits, ore receipts, construction, arrival and return. The historical ore-credit interruption resumed once. The original crossing resumed after an interruption, and the renderer recovered its original native active section after actual WebGL context loss.",
   "blocker": "Physical iPhone access is unavailable in this Linux workspace. The separate 43-building city combination exceeds the original lower terrain restore limit.",
-  "remaining": "Continue the inherited Alpha gates and qualify the final exact candidate on a physical iPhone in the 30, 25, 20, 15, 10 and 5 second order with the original canvas, capture request, encoding and memory cap.",
-  "next": "Finish the controlled gateway save readback comparison, retain it only if original terrain and crossing receipts remain exact, and continue the inherited Aetherwilds interruption and renderer checks. Keep desktop performance evidence distinct from the physical iPhone qualification.",
+  "remaining": "Continue the remaining unified Alpha technical and gameplay gates. Qualify the final exact recorder on the physical iPhone with the original settings and 24 MiB cap using 30, 25, 20, 15, 10 and 5 seconds in order.",
+  "next": "Verify the recorder's behavior during an actual graphics context loss and continue the inherited Aetherwilds regional gameplay replay in the current installed shell. Keep the physical iPhone capture, Share and background results pending actual device access.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact v424 installed 916 public assets and completed all five original ore actions, native crossing, cold arrival and return. The reviewed Cinnabar and historical saves matched the source expectations.",
-    "Cinnabar Market installed Chromium preserved the exact reviewed save with the genuine manual and automatic clips. The automatic video delivered about 2.28 distinct decoded frames per second under software rendering while the original 24 FPS request stayed intact."
+    "46 focused native, recorder and atomic cache checks passed. The final candidate manifest verifies all 918 sources.",
+    "Matched sequential installed Chromium v424 and v425 rehearsals used the same reviewed Cinnabar archive and exact five native ore cells. Both completed the original native arrival, cold replay and return and produced the same save digest and ten ore receipts.",
+    "The installed v43 interrupted ore and crossing cases passed. Chromium restored the original native terrain, player pose and exact save after real WebGL context loss."
   ],
   "files": [
-    "tests/gameplay-recorder-browser.mjs",
+    "src/main.mjs",
+    "nonblock-stage-assets.json",
     "tests/world-ascension-sands-offline-browser.mjs",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v425-gateway-ore-native-readback.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v424-integrated-crossing-and-cinnabar-recorder.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v424-verified-paving-and-aetherwilds-health.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v423-stock-aetherwilds-crossing.json"
   ]
 }
