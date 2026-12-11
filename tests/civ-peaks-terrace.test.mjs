@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readSettlementBearingColumn, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
+import { scanVillageConnection } from '../src/civilization/village-connection.mjs';
 import { prepareVillageRoad } from '../src/civilization/village-road.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as latest, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR as current,
   WORLD_ASCENSION_WORLDSCAR_GENERATOR as historical }
@@ -107,4 +108,18 @@ test('Civilization refuses roads with an unsupported or obstructed endpoint', ()
   assert.equal(plan(), null);
   assert.equal(world.set(688, 9, 57, BLOCK.AIR), true);
   assert.deepEqual(plan().cells, initial.cells);
+});
+
+test('the reverse settlement walk sees an edit made after the forward walk', () => {
+  const seed = 42;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, latest)));
+  const start = [686, 9, 57], end = [688, 9, 57];
+  const search = scanVillageConnection(world, { biome: 'desert' }, start, end, () => false);
+  let step = search.next();
+  while (!step.done && step.value !== 'route-walk') step = search.next();
+  assert.equal(step.value, 'route-walk');
+  assert.equal(world.set(...end, BLOCK.STONE), true);
+  do step = search.next(); while (!step.done);
+  assert.equal(step.value.forward.ok, true);
+  assert.equal(step.value.reverse.reason, 'INITIAL_SUPPORT');
 });
