@@ -627,6 +627,25 @@ export function createLiveMobSession({
     }
     return 'Breeding needs two nearby healthy matching adults and clear habitat';
   }
+  const tameScope=Object.freeze({worldId:'world:'+seed,profileId:world.base?.generationProfile?.generator??'legacy-world',
+    generation:worldKind,actorId:player.id});
+  function nearbyTames(){
+    return engine.all().filter(mob=>animals.isTamed(mob.id,player))
+      .map(mob=>({mob,distance:Math.hypot(...mob.position.map((v,i)=>v-player.position[i]))}))
+      .filter(({distance})=>distance<=2).sort((a,b)=>a.distance-b.distance);
+  }
+  function releaseCandidate(id){
+    if(!canAct()||!player.alive)return null;
+    const bonded=new Set(companions.slots().map(slot=>slot.id));
+    const target=nearbyTames().find(({mob})=>(id===undefined||mob.id===id)&&!bonded.has(mob.id)&&animals.releaseReady(mob.id,player));
+    return target?{id:target.mob.id,name:target.mob.species.displayName}:null;
+  }
+  function releaseTamedAnimal(id,confirmed){
+    const target=confirmed===true&&typeof id==='string'?releaseCandidate(id):null;
+    if(!target)return 'Creature release requires a nearby eligible animal and confirmation';
+    return animals.command(id,player,'release',tameScope,{confirmed,persistRelease:()=>save()})?
+      target.name+' released into the wild':'Creature release could not be verified';
+  }
   function companionOrder(mode,{allowTamed=true}={}){
     if(!canAct()||!player.alive)return 'Companion commands unavailable in protected mode';
     if(!['follow','stay','return'].includes(mode))return 'Unknown companion order';
@@ -638,12 +657,7 @@ export function createLiveMobSession({
         Math.hypot(...b.mob.position.map((v,i)=>v-player.position[i])));
     if(!slots.length){
       if(allowTamed===true&&mode!=='return'){
-        const nearby=engine.all().filter(mob=>animals.isTamed(mob.id,player))
-          .map(mob=>({mob,distance:Math.hypot(...mob.position.map((v,i)=>v-player.position[i]))}))
-          .filter(({distance})=>distance<=2).sort((a,b)=>a.distance-b.distance);
-        const scope={worldId:'world:'+seed,profileId:world.base?.generationProfile?.generator??'legacy-world',
-          generation:worldKind,actorId:player.id};
-        for(const {mob} of nearby)if(animals.command(mob.id,player,mode,scope))
+        for(const {mob} of nearbyTames())if(animals.command(mob.id,player,mode,tameScope))
           return mob.species.displayName+' ordered to '+mode;
       }
       return 'No awake bonded companion or eligible tamed animal within command range';
@@ -791,7 +805,7 @@ export function createLiveMobSession({
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
       cancelPendingHealth:()=>canAct()?canonicalHealth.cancelPending():Promise.resolve(null)
     }),
-    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,physicalBodies,hearDungeonAlarm,
+    toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,releaseCandidate,releaseTamedAnimal,physicalBodies,hearDungeonAlarm,
     get query(){return query;}, get engine(){return rosterView;}};
   if(trackBirth)nativeStarterReaders.set(session,id=>{
     const birth=nativeStarterBirths.get(id);

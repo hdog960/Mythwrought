@@ -985,6 +985,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     '<button id="mobBreed" type="button">BREED NEARBY PAIR</button>'+
     '<button id="mobFollow" type="button">COMPANION FOLLOW</button>'+
     '<button id="mobStay" type="button">COMPANION STAY</button>'+
+    '<button id="mobRelease" type="button">RELEASE TAMED ANIMAL</button>'+
     '<button id="mobStatus" type="button">CREATURE STATUS</button></div>';
   document.getElementById('advancedTools').append(mobActions);
   const mobInfo=mobActions.querySelector('#mobInfo');
@@ -1007,6 +1008,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message(result);
     };
   }
+  mobActions.querySelector('#mobRelease').onclick=()=>{
+    const session=mobSession;
+    const target=!g2CreativeEnabled&&!mobRuntimeError&&mobRenderer?session?.releaseCandidate():null;
+    if(!target){mobInfo.textContent='No nearby tamed animal can be released in Survival';return;}
+    if(!window.confirm('Release the nearby '+target.name+' into the wild?'))return;
+    const result=session===mobSession&&!g2CreativeEnabled?session.releaseTamedAnimal(target.id,true):'Creature release is unavailable';
+    mobInfo.textContent=result;message(result);
+  };
   mobActions.querySelector('#mobStatus').onclick=()=>{
     const state=mobSession?.status();
     mobInfo.textContent=mobRuntimeError?'Creature system paused: '+mobRuntimeError:state?

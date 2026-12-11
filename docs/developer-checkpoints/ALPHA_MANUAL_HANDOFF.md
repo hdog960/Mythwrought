@@ -79,6 +79,8 @@ Candidate v448 persists the existing livestock parent cooldown through the norma
 
 Candidate v449 uses the original Adventure planner for owned tamed animals in the existing Follow and Stay controls. The live horse test verifies persistent Stay and resumed native movement after Follow. Continue the current checkpoint using the same native creature and ownership writers. [Tamed order evidence](evidence/2026-12-11/v449-tamed-orders.json)
 
+Candidate v450 adds the original confirmed Release action to those controls. The stock browser check cancels once, confirms the same nearby horse and cold-reopens its living actor with the tame and Stay records removed. Use the focused live creature test for interruption of the native roster write. [Stock release evidence](evidence/2026-12-11/v450-tamed-release-browser.json)
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh

@@ -300,7 +300,38 @@ test('original voxel gameplay tames, mounts, steers and safely reloads a real ho
   assert.equal(restored.save(),true);
   assert.equal(Object.hasOwn(JSON.parse(JSON.parse(storage.getItem(mobSaveKey(seed))).payload),'stayingTames'),false);
   assert.equal(JSON.stringify(world.save()),baseline);
-  restored.dispose();
+  assert.equal(restored.releaseCandidate(),null,'A currently mounted horse cannot be released');
+  assert.match(restored.releaseTamedAnimal(id,true),/requires a nearby eligible animal/);
+  assert.equal(restored.dismount(),true);
+  assert.deepEqual(restored.releaseCandidate(),{id,name:'Horse'});
+  assert.match(restored.releaseTamedAnimal(id,false),/requires.*confirmation/);
+  assert.equal(restored.companionOrder('stay'),'Horse ordered to stay');
+  assert.equal(restored.save(),true);
+  const key=mobSaveKey(seed),beforeRelease=storage.getItem(key),write=storage.setItem;
+  storage.setItem=(name,bytes)=>{
+    if(name===key)throw Error('Interrupted primary roster write');
+    write(name,bytes);
+  };
+  assert.equal(restored.releaseTamedAnimal(id,true),'Creature release could not be verified');
+  storage.setItem=write;
+  assert.equal(storage.getItem(key),beforeRelease);
+  restored.dispose({save:false});
+  const retry=build();
+  assert.deepEqual(retry.releaseCandidate(),{id,name:'Horse'});
+  assert.equal(retry.releaseTamedAnimal('unconfirmed-id',true),'Creature release requires a nearby eligible animal and confirmation');
+  assert.equal(retry.releaseTamedAnimal(id,true),'Horse released into the wild');
+  assert.ok(retry.engine.get(id)?.health>0);
+  const released=storage.getItem(key),records=JSON.parse(JSON.parse(released).payload);
+  assert.deepEqual(records.tamed,[]);
+  assert.equal(Object.hasOwn(records,'stayingTames'),false);
+  retry.dispose({save:false});
+  const wild=build();
+  assert.ok(wild.engine.get(id)?.health>0);
+  assert.match(wild.toggleMount(),/No nearby tamed rideable/);
+  assert.equal(wild.save(),true);
+  assert.equal(storage.getItem(key),released);
+  assert.equal(JSON.stringify(world.save()),baseline);
+  wild.dispose({save:false});
 });
 
 

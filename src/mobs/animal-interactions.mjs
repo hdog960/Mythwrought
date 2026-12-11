@@ -99,19 +99,39 @@ export class AnimalInteractions {
     return this.#staying.has(id);
   }
 
-  command(id, owner, command, scope) {
-    if (command !== 'follow' && command !== 'stay' || scope?.actorId !== owner?.id || !this.isTamed(id, owner)) return false;
+  releaseReady(id, owner) {
+    const mob = this.#engine.get(id);
+    return this.isTamed(id, owner) && this.#near(mob, owner) && !this.#world.environment(mob.position).hazard &&
+      this.#world.grounded(mob.position, mob.species.body) && ![...this.#mounts.values()].some(mount => mount.id === id);
+  }
+
+  command(id, owner, command, scope, { confirmed = false, persistRelease } = {}) {
+    if (scope?.actorId !== owner?.id || !this.isTamed(id, owner)) return false;
     const mob = this.#engine.get(id);
     if (!this.#near(mob, owner) || this.#world.environment(mob.position).hazard) return false;
     const revision = this.#world.revision();
     const sourceRevision = String(revision);
-    const request = { scope, animalId: id, command, attemptId: id + ':' + command, expectedSourceRevision: sourceRevision };
+    const request = { scope, animalId: id, command, confirmed, attemptId: id + ':' + command, expectedSourceRevision: sourceRevision };
     const frame = { scope, animalId: id, speciesId: mob.species.id, ownerId: this.#tamed.get(id), sourceRevision,
       mode: 'survival', active: true, resident: this.#world.residentAt(mob.position), alive: mob.health > 0, inReach: true,
-      safeStay: command === 'stay' && this.#world.grounded(mob.position, mob.species.body), followAllowed: true };
+      safeStay: command === 'stay' && this.#world.grounded(mob.position, mob.species.body), followAllowed: true,
+      safeRelease: command === 'release' && this.releaseReady(id, owner), ownerReleaseAllowed: typeof persistRelease === 'function' };
     const reviewed = planAnimalCommand(request, frame, () => this.#world.revision() === revision &&
-      this.isTamed(id, owner) && this.#near(this.#engine.get(id), owner));
+      this.isTamed(id, owner) && this.#near(this.#engine.get(id), owner) &&
+      (command !== 'release' || this.releaseReady(id, owner)));
     if (!reviewed.ok) return false;
+    if (reviewed.plan.ownerMutation === 'release') {
+      const previousOwners = this.#tamed, previousOrders = this.#staying;
+      this.#tamed = new Map(previousOwners);
+      this.#staying = new Set(previousOrders);
+      this.#tamed.delete(id);
+      this.#staying.delete(id);
+      try { if (persistRelease() === true) return true; }
+      catch { /* Restore the previous live ownership if saving fails. */ }
+      this.#tamed = previousOwners;
+      this.#staying = previousOrders;
+      return false;
+    }
     if (reviewed.plan.command === 'stay') this.#staying.add(id);
     else this.#staying.delete(id);
     return true;
