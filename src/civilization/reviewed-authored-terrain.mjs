@@ -10,11 +10,11 @@ const digest = async record => {
   return Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('');
 };
 
-export async function readReviewedPavingStage({ seed, generator, site, record, sha256 }) {
+export async function readReviewedAuthoredStage({ seed, generator, site, record, sha256 }) {
   if (typeof site !== 'string' || typeof record !== 'string' || record.length > MAX_VILLAGE_PLACEMENT_STAGE_LENGTH ||
       typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256) || await digest(record) !== sha256) return null;
   const { stage } = openVillagePlacementStage(record, { seed, generator, site });
-  return stage?.road?.length ? stage : null;
+  return stage ?? null;
 }
 
 // Review pins come from the receiving owner. This reader opens an exact pair
@@ -27,8 +27,8 @@ export async function openReviewedAuthoredTerrain({ seed, generator, sources }) 
   const indexes = new Map();
   const sites = [];
   for (const { site, record, sha256 } of inputs) {
-    const stage = await readReviewedPavingStage({ seed, generator, site, record, sha256 });
-    const packed = stage && packTerrainRuns(stage.staged.base[0]);
+    const stage = await readReviewedAuthoredStage({ seed, generator, site, record, sha256 });
+    const packed = stage?.road?.length ? packTerrainRuns(stage.staged.base[0]) : null;
     if (packed?.seed !== seed) return null;
     let rows = 0;
     for (const [x, y, z, id, count = 1] of packed.runs) {

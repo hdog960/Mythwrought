@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { openReviewedAuthoredTerrain } from '../../src/civilization/reviewed-authored-terrain.mjs';
 import { prepareReviewedAuthoredConstruction } from '../../src/civilization/reviewed-authored-construction.mjs';
+import { openReviewedAuthoredPlacementProof } from '../../src/civilization/reviewed-authored-placement-proof.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
@@ -12,21 +13,24 @@ import { exportM2World, inspectM2WorldExport, inspectSnapshotWorld, openM2World,
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { authoredTerrainSlotKey, saveWorldSafe } from '../../src/persistence.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { pack5SidecarKey } from '../../src/pack5-integration/sidecar-storage.mjs';
 import { worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
 const generator = 'mythwrought-world-ascension-v45';
-async function source(archive, site, sha256) {
-  const { paved } = JSON.parse(gunzipSync(await readFile(new URL(archive, evidence))));
-  return { site, record: paved, sha256 };
+async function source(archive, site, sha256, placementSha256) {
+  const { paved, placement } = JSON.parse(gunzipSync(await readFile(new URL(archive, evidence))));
+  return { site, record: paved, sha256, placement, placementSha256 };
 }
 const sources = await Promise.all([
   source('2026-12-10/v392-negative88-temperate-city.stage.json.gz', 'civ:surface-v1:-88:3:1',
-    '72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e'),
+    '72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e',
+    '9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359'),
   source('2026-12-05/v337-negative88-32-bed-city.stage.json.gz', 'civ:surface-v1:-88:-3:-1',
-    'c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18'),
+    'c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18',
+    '753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3'),
 ]);
 const scope = { seed: -88, generator };
 const profile = fourRegionProfile(scope.seed, generator);
@@ -73,8 +77,10 @@ const combined = { schema: 1, seed: scope.seed, edits: native.flatMap(image => i
 assert.throws(() => restoreFourRegionWorld(combined, profile), /Invalid saved four-region world/);
 assert.throws(() => new FourRegionWorld(88, fourRegionProfile(88, generator), { authoredTerrain }),
   /Authored terrain does not match the world profile/);
-let slot, construction;
-if (process.argv.includes('--slot') || process.argv.includes('--construction')) {
+const verifyReceiptProof = process.argv.includes('--receipt-proof');
+const verifyConstruction = verifyReceiptProof || process.argv.includes('--construction');
+let slot, construction, receiptProof;
+if (process.argv.includes('--slot') || verifyConstruction) {
   const entries = new Map(), rawSave = worldSlotKey(scope.seed), foreign = 'Original ordinary save';
   let torn = false;
   const raw = {
@@ -108,10 +114,10 @@ if (process.argv.includes('--slot') || process.argv.includes('--construction')) 
   assert.equal(snapshot(), bound);
   const opened = openM2World(storage, choice, { authoredTerrain });
   const game = opened.world;
-  for (const point of samples) assert.ok(game.set(...point, BLOCK.AIR));
+  const removeSampleBlocks = () => { for (const point of samples) assert.ok(game.set(...point, BLOCK.AIR)); };
+  if (!verifyReceiptProof) removeSampleBlocks();
   const pack2Cells = stages.flatMap(stage => JSON.parse(stage.staged.pack2[0]).cells);
   for (const cell of pack2Cells) assert.ok(game.placePack2(...cell), 'An exact Pack 2 cell was refused');
-  const verifyConstruction = process.argv.includes('--construction');
   let physical;
   if (verifyConstruction) {
     physical = await prepareReviewedAuthoredConstruction(authoredTerrain, sources);
@@ -129,6 +135,40 @@ if (process.argv.includes('--slot') || process.argv.includes('--construction')) 
     layers.pack5.save();
   }
   assert.equal(saveM2World(storage, game, { select: false }).ok, true);
+  if (verifyReceiptProof) {
+    let current = true;
+    const ports = { storage, authoredTerrain, sources, isCurrent: () => current };
+    const pristine = snapshot();
+    const proof = await openReviewedAuthoredPlacementProof(ports);
+    assert.ok(proof?.isCurrent() && proof.pairs.length === 2);
+    assert.equal(await openReviewedAuthoredPlacementProof({ ...ports, sources: [
+      sources[0], { ...sources[1], placement: sources[1].placement + ' ' },
+    ] }), null);
+    assert.equal(snapshot(), pristine);
+    const key = pack5SidecarKey(scope.seed);
+    const raw = storage.getItem(key);
+    const altered = JSON.parse(raw);
+    altered.entries.pop();
+    storage.setItem(key, JSON.stringify(altered));
+    assert.equal(proof.isCurrent(), false);
+    assert.equal(await openReviewedAuthoredPlacementProof(ports), null);
+    storage.setItem(key, raw);
+    current = false;
+    assert.equal(proof.isCurrent(), false);
+    assert.equal(await openReviewedAuthoredPlacementProof(ports), null);
+    current = true;
+    assert.equal(snapshot(), pristine);
+    assert.equal(proof.isCurrent(), false);
+    const restoredProof = await openReviewedAuthoredPlacementProof(ports);
+    assert.ok(restoredProof?.isCurrent());
+    removeSampleBlocks();
+    assert.equal(saveM2World(storage, game, { select: false }).ok, true);
+    assert.equal(restoredProof.isCurrent(), false);
+    receiptProof = { pairs: proof.pairs.map(({ scope, placement, road }) => ({
+      site: scope.site, placement: JSON.parse(placement.reference).digest, road: JSON.parse(road.reference).digest,
+    })), alteredPlacementRefused: true, alteredPrimaryRefused: true, revokedAuthorityRefused: true,
+    changedSaveCannotReactivateProof: true, playerEditsRetireInitialProof: true, wroteReceipts: false };
+  }
   const preserved = snapshot();
   const portable = exportM2World(game);
   const bundle = JSON.parse(portable);
@@ -203,4 +243,5 @@ console.log(JSON.stringify({
   changedPinRefused: true, foreignWorldRefused: true, overlappingSuccessorRefused: true, productionMounted: false,
   ...(slot ? { slot } : {}),
   ...(construction ? { construction } : {}),
+  ...(receiptProof ? { receiptProof } : {}),
 }, null, 2));

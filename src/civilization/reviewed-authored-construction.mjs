@@ -2,7 +2,7 @@ import { createManual14Layer } from '../builder-assets/manual14-layer.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
 import { createPack5ConstructionLayer } from '../pack5-integration/construction-layer.mjs';
-import { readReviewedPavingStage } from './reviewed-authored-terrain.mjs';
+import { readReviewedAuthoredStage } from './reviewed-authored-terrain.mjs';
 
 // Construct a fresh native draft. The material owners check every cell and
 // support before the caller can use the combined physical snapshots.
@@ -12,8 +12,8 @@ export async function prepareReviewedAuthoredConstruction(authoredTerrain, sourc
   const bySite = new Map(sources.map(source => [source?.site, source?.record]));
   const images = [];
   for (const { site, sha256 } of sites) {
-    const stage = await readReviewedPavingStage({ seed, generator, site, record: bySite.get(site), sha256 });
-    if (!stage || Object.hasOwn(stage.staged, 'pack3')) return null;
+    const stage = await readReviewedAuthoredStage({ seed, generator, site, record: bySite.get(site), sha256 });
+    if (!stage?.road?.length || Object.hasOwn(stage.staged, 'pack3')) return null;
     images.push(stage.staged);
   }
   const pack2 = [], manual = [], pack5 = [];
