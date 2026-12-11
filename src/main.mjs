@@ -979,12 +979,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   mobActions.className='looksetting';
   mobActions.setAttribute('aria-label','Wildlife and creatures');
   mobActions.innerHTML='<h2 class="audit-title">CREATURES · 20 PASSIVE + 20 HOSTILE</h2>'+
-    '<p id="mobInfo" class="controlhint" role="status">Creatures appear in loaded world chunks. MINE attacks a creature in reach. INTERACT befriends, tames or rescues an eligible creature.</p>'+
+    '<p id="mobInfo" class="controlhint" role="status">MINE attacks a creature in reach. INTERACT befriends, tames or rescues. Look at a tamed animal before choosing Follow or Stay.</p>'+
     '<div class="helpbuttons"><button id="mobInteract" type="button">INTERACT WITH NEARBY CREATURE</button>'+
     '<button id="mobMount" type="button">MOUNT / DISMOUNT</button>'+
     '<button id="mobBreed" type="button">BREED NEARBY PAIR</button>'+
-    '<button id="mobFollow" type="button">COMPANION FOLLOW</button>'+
-    '<button id="mobStay" type="button">COMPANION STAY</button>'+
+    '<button id="mobFollow" type="button">FOLLOW</button>'+
+    '<button id="mobStay" type="button">STAY</button>'+
     '<button id="mobRelease" type="button">RELEASE TAMED ANIMAL</button>'+
     '<button id="mobStatus" type="button">CREATURE STATUS</button></div>';
   document.getElementById('advancedTools').append(mobActions);
@@ -996,8 +996,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   for(const [id,action] of [
     ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
-    ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled})],
-    ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled})]
+    ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled,aim:{eye:eye(),forward:facing()}})],
+    ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled,aim:{eye:eye(),forward:facing()}})]
   ]){
     mobActions.querySelector('#'+id).onclick=()=>{
       const result=mobSession&&!mobRuntimeError&&mobRenderer?

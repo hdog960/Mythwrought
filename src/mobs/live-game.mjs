@@ -2,6 +2,7 @@
 // are used against actual loaded voxel chunks, not the preview's fake scene.
 // All new persistence is a per-seed, checksummed sidecar; Schema-1 is untouched.
 import {createMobHostView} from './host-view.mjs';
+import {validPoint} from './world-query.mjs';
 import {createM7MobCollisionReader} from './ecosystem-world-geometry.mjs';
 import {isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
 import {MobEngine,DEFAULT_ACTIVE_MOBS,DEFAULT_MOB_ROSTER_SIZE} from './engine.mjs';
@@ -656,7 +657,7 @@ export function createLiveMobSession({
     return animals.command(id,player,'release',tameScope,{confirmed,persistRelease:()=>save()})?
       target.name+' released into the wild':'Creature release could not be verified';
   }
-  function companionOrder(mode,{allowTamed=true}={}){
+  function companionOrder(mode,{allowTamed=true,aim=null}={}){
     if(!canAct()||!player.alive)return 'Companion commands unavailable in protected mode';
     if(!['follow','stay','return'].includes(mode))return 'Unknown companion order';
     const slots=companions.slots().filter(slot=>slot.owner===player.id)
@@ -665,6 +666,11 @@ export function createLiveMobSession({
         Math.hypot(...x.mob.position.map((v,i)=>v-player.position[i]))<=8)
       .sort((a,b)=>Math.hypot(...a.mob.position.map((v,i)=>v-player.position[i]))-
         Math.hypot(...b.mob.position.map((v,i)=>v-player.position[i])));
+    const selected=allowTamed===true&&mode!=='return'&&validPoint(aim?.eye)&&validPoint(aim?.forward)?
+      aimedMob(aim.eye,aim.forward):null;
+    if(selected&&animals.isTamed(selected.id,player)&&!slots.some(({slot})=>slot.id===selected.id))
+      return animals.command(selected.id,player,mode,tameScope)?
+        selected.species.displayName+' ordered to '+mode:'Selected tamed animal cannot receive that order here';
     if(!slots.length){
       if(allowTamed===true&&mode!=='return'){
         for(const {mob} of nearbyTames())if(animals.command(mob.id,player,mode,tameScope))

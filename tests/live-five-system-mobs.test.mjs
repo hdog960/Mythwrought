@@ -99,6 +99,32 @@ test('live integrated catalog has exactly 20 passive and 20 hostile authored 3D 
   assert.equal(typeof createLiveMobRenderer,'function');
 });
 
+test('an aimed tamed animal receives an order without changing a nearby bonded companion',()=>{
+  const seed=389,world=arena({seed,floor:-3}),storage=memoryStorage();
+  let player=[2.8,-2,2.5];
+  const live=createLiveMobSession({world,seed,storage,resident:()=>true,
+    biomeAt:()=> 'forest',skyAt:()=>({light:.8,dayPhase:'day'}),caveAt:()=>({underground:false}),
+    playerAt:()=>player});
+  const wolf=live.engine.spawn('wolf',[2.8,-2,1.5]);
+  const horse=live.engine.spawn('horse',[.5,-2,1.5]);
+  assert.ok(wolf&&horse);
+  assert.match(live.interact(),/Wolf joined/);
+  player=[.5,-2,2.5];
+  assert.match(live.interact(),/Horse tamed/);
+  const aim={eye:[.5,-1,2.5],forward:[0,0,-1]};
+  const roster=()=>JSON.parse(JSON.parse(storage.getItem(mobSaveKey(seed))).payload);
+  assert.equal(live.companionOrder('stay',{aim}),'Horse ordered to stay');
+  assert.equal(live.save(),true);
+  assert.deepEqual(roster().stayingTames,[horse]);
+  assert.deepEqual(roster().companions.slots.map(({id,mode})=>[id,mode]),[[wolf,'follow']]);
+  assert.equal(live.companionOrder('stay',{aim,allowTamed:false}),'Wolf ordered to stay');
+  assert.equal(live.companionOrder('follow',{aim}),'Horse ordered to follow');
+  assert.equal(live.save(),true);
+  assert.equal(Object.hasOwn(roster(),'stayingTames'),false);
+  assert.deepEqual(roster().companions.slots.map(({id,mode})=>[id,mode]),[[wolf,'stay']]);
+  live.dispose({save:false});
+});
+
 test('all 40 authored creatures have at least one actually reachable V6/cave habitat',()=>{
   // Main gameplay classifies exactly five V6 surface biome identities plus
   // the real underground cave profile. A preview-only wetland or volcanic
