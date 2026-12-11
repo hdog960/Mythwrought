@@ -48,7 +48,7 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     regular = [...(archer ? [archer] : []), ...keepers, ...hall, ...mixed];
   }
   const arena = bossArena(graph, geometry, furnishing, binding);
-  const bossProfile = dungeonBossProfile(arena.plan.type.id);
+  const bossProfile = dungeonBossProfile(arena.plan.type.id, binding.identity.profile);
   const boss = bossProfile ? { actorId: arena.plan.actorId,
     encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: bossProfile } : null;
   const candidates = boss ? [...regular, boss] : regular;

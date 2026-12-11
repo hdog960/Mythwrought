@@ -8,6 +8,9 @@ import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDER
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
+import {bossArena} from '../../src/forgotten-depths/bosses.mjs';
+import {dungeonBossProfile} from '../../src/forgotten-depths/dungeon-boss-combat.mjs';
+import {createLiveMobSession} from '../../src/mobs/live-game.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
   restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
@@ -243,6 +246,43 @@ test('generated dungeon profile mounts its native site without changing the exac
   assert.equal(runtime.authority.authorize({id:prefix+'0',modelId:'fd-species:vault-keeper'}),false);
   assert.deepEqual(mounted.save(),image);
   assert.equal(storage.length,0);
+});
+
+test('generated Shattered Oracle uses the original arena, player damage and encounter lease',()=>{
+  const seed=27051,storage=new LocalStorage(),generator=WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const world=mountClosedV41Entrance(new Pack2LiveWorld(base),storage);
+  const {graph,geometry,furnishing,binding}=world.forgottenDepthsLayout;
+  const {plan}=bossArena(graph,geometry,furnishing,binding);
+  assert.equal(plan.type.id,'shattered-oracle');
+  assert.equal(dungeonBossProfile(plan.type.id,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR),null);
+
+  const state={schema:1,...binding.identity,...Object.fromEntries(Object.keys(binding.catalog).map(field=>[field,[]])),
+    discovered:graph.rooms.filter(room=>!room.secret).map(room=>room.id)};
+  const [x,feet,z]=plan.center;
+  const player={x:x+3,feet,z:z+3,onGround:true};
+  const owner={read:()=>({dungeon:state}),isEncounterTerminal:()=>false};
+  let session;
+  const runtime=createForgottenDepthsLiveEncounter({world,owner,readPlayer:()=>player,readSession:()=>session,
+    resident:()=>true,isCurrent:()=>true});
+  session=createLiveMobSession({world,seed,storage,resident:()=>true,biomeAt:()=>null,skyAt:()=>null,
+    caveAt:()=>({underground:true}),playerAt:()=>[player.x,player.feet,player.z],encounterAuthority:runtime.authority,
+    sourceRevision:runtime.readRevision,persistEncounterActors:false});
+  try{
+    assert.equal(runtime.admit(),null,'Closed progression cannot admit the boss');
+    state.openDoors=graph.edges.filter(edge=>edge.kind==='stair').map(edge=>edge.id);
+    world.forgottenDepthsLayout.projectOpenDoors(state.openDoors);
+    assert.equal(runtime.admit(),plan.actorId);
+    assert.ok(session.drawEntities().some(actor=>actor.id===plan.actorId&&actor.species.id===plan.type.id));
+    session.advance(1/30);
+    assert.equal(session.dungeonBossStatus().ability,'fracture-field');
+    assert.ok(session.dungeonBossPicture().vertices.length>0);
+    for(let tick=0;tick<plan.patterns[0].warning;tick++)session.advance(1/30);
+    assert.equal(session.dungeonBossStatus().lastPulse.hit,true);
+    assert.equal(session.status().health,100-runtime.boss.profile.combat.damage);
+    assert.equal(runtime.admit(),null,'A live member cannot admit twice');
+    assert.equal(storage.length,0);
+  }finally{session.dispose();}
 });
 
 test('current profiled save opens exact paired bytes and keeps original recovery precedence',async()=>{

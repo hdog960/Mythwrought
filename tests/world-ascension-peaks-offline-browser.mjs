@@ -32,7 +32,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = { width: 956, height: 440 };
+const viewport = alphaRandomDungeonQuest ? { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -674,10 +674,20 @@ async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id).actor, keeper), null);
   const route = [source.hub, [495, -136, 139], source.hub, [465, -136, 169], [435, -136, 169],
     source.entrance, [435, -136, 109]];
+  const crossings = [];
   for (const [index, point] of route.entries()) {
     startPhase('walk generated dungeon station ' + point.join(','));
-    await walkToDungeonPoint(point);
+    // Start and end each observation inside its native rooms. The original
+    // corridor still has to be crossed with the released movement controls.
+    const previous = index === 0 ? source.entrance : route[index - 1];
+    const inset = point.map((coordinate, axis) => 7 * Math.sign(coordinate - previous[axis]));
+    const start = previous.map((coordinate, axis) => coordinate + inset[axis]);
+    const end = point.map((coordinate, axis) => coordinate - inset[axis]);
+    await page.evaluate(cell => window.__mythwroughtTest.teleportCave(...cell), start);
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await walkToDungeonPoint(end);
     await waitForRevision([3, 4, 4, 5, 6, 6, 7][index]);
+    crossings.push({ start, end });
   }
   const encounter = await page.waitForFunction(id => {
     const observed = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
@@ -710,7 +720,8 @@ async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
   assert.equal(await readGameplayBytes(seed, generator, 'fd-v41-relocated-candidate-r2'), undefined);
   assert.deepEqual(await save(seed), fresh);
   assert.deepEqual(errors, []);
-  return { generation, route, rooms, encounter, revision: record.revision, exactOfflineColdRecovery: true, terrainSaveExact: true };
+  return { generation, route, rooms, encounter, crossings, revision: record.revision,
+    exactOfflineColdRecovery: true, terrainSaveExact: true };
 }
 
 async function verifyGeneratedFirstDescent(appUrl) {
@@ -849,6 +860,8 @@ try {
       profile: window.__mythwroughtTest?.fourBiomeProfile(), status: document.querySelector('#status')?.textContent,
       journal: document.querySelector('dialog.adventure-fixture-dialog')?.getAttribute('aria-label'),
       dungeon: window.__mythwroughtTest?.forgottenDepthsSource?.(), mobWriter: dataset?.mobWriter,
+      discovery: window.__mythwroughtTest?.forgottenDepthsDiscovery?.()?.dungeon?.discovered,
+      dungeonRevision: window.__mythwroughtTest?.forgottenDepthsDiscovery?.()?.revision,
       pose: window.__mythwroughtTest?.m5ObservedPose(),
       loadedChunks: dataset?.loadedChunks, upperGpuBytes: dataset?.upperGpuBytes, targetBlock: dataset?.targetBlock };
   }).catch(() => undefined);

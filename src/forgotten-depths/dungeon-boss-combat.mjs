@@ -1,12 +1,14 @@
 import { getSpecies, normalizeSpecies } from '../mobs/species.mjs';
 import { BODY_HEIGHT, BODY_RADIUS, outlineVertices } from '../voxel.mjs';
+import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
 import { advanceBoss, FD_BOSSES, initialBossProgress } from './bosses.mjs';
 
 const baseline = getSpecies('troll');
+const liveBosses = ['bone-architect', 'forbidden-archivist', 'shattered-oracle'];
 
-// Signed boss balance uses existing health and damage. Shape and timing come from each original arena.
-const profiles = new Map(['bone-architect', 'forbidden-archivist'].map(id => {
-  const original = FD_BOSSES.find(boss => boss.id === id);
+// Live bosses share the established native health and damage. Their original arenas own shape and attack timing.
+const profiles = new Map(FD_BOSSES.filter(boss => liveBosses.includes(boss.id)).map(original => {
+  const { id } = original;
   return [id, normalizeSpecies({
     ...baseline, id, displayName: original.name,
     body: { ...baseline.body, radius: original.radius, height: original.height },
@@ -14,10 +16,13 @@ const profiles = new Map(['bone-architect', 'forbidden-archivist'].map(id => {
     interactions: [], lifecycle: { replenishes: false, persistence: 'transient' },
   }, { dungeon: true })];
 }));
-export const dungeonBossProfile = id => profiles.get(id) ?? null;
+export function dungeonBossProfile(id, generator) {
+  if (id === 'shattered-oracle' && generator !== WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR) return null;
+  return profiles.get(id) ?? null;
+}
 
 export function createDungeonBossBattle({ plan, world, readRevision, resident }) {
-  const profile = dungeonBossProfile(plan.type.id);
+  const profile = dungeonBossProfile(plan.type.id, plan.profile);
   if (!profile) return null;
   const read = (...cell) => resident(cell) ? world.get(...cell) : null;
   let progress = initialBossProgress(plan), visible = null, latest = null, tick = 0;

@@ -1,0 +1,73 @@
+{
+  "release": "20261211-generated-dungeon-encounters-rc1",
+  "codeHead": "cfc83b32",
+  "command": "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-random-dungeon-quest",
+  "passed": [
+    "stock New World on seed 27051 (v47)",
+    "active creature writer",
+    "service-worker offline cold reopen",
+    "native connector walk",
+    "documented original entrance and accepted Forgotten Passages offline"
+  ],
+  "failed": "Wait for grounded body at hub center timed out after 60 seconds",
+  "phase": "walk generated dungeon station 465,-136,139",
+  "state": {
+    "notice": "",
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v47",
+      "seed": 27051
+    },
+    "status": "Forgotten Depths room discovered",
+    "journal": "Trade at Saffroncup",
+    "dungeon": {
+      "id": "fd:v1:27051:0:0",
+      "graph": "fd1:45e73d4cd889a3fc",
+      "entrance": [
+        435,
+        -136,
+        139
+      ],
+      "hub": [
+        465,
+        -136,
+        139
+      ],
+      "socket": [
+        424,
+        -136,
+        139
+      ],
+      "theme": "forbidden-archives",
+      "architecture": 6,
+      "closedGates": 15
+    },
+    "mobWriter": "active",
+    "pose": {
+      "x": 450.63976597859715,
+      "z": 139.5,
+      "feet": -135.99900375,
+      "yaw": 1.5707963267948966,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "loadedChunks": "25",
+    "upperGpuBytes": "0",
+    "targetBlock": ""
+  },
+  "startupTimings": [
+    {
+      "phase": "create one unused random Alpha world through stock New World",
+      "seed": 27051,
+      "elapsedMs": 59083
+    },
+    {
+      "phase": "cold-open the random world offline",
+      "seed": 27051,
+      "elapsedMs": 22719
+    }
+  ],
+  "errors": []
+}
