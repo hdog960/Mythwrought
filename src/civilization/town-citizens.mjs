@@ -1,6 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { openCinnabarWorker, readCinnabarMarket, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { openRedwashCitizen, readRedwashWorkday } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
@@ -23,12 +24,16 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent };
   const redwash = readRedwashWorkday(placementReceipt, ports.scope);
   const court = readSunshaleCourt(placementReceipt);
-  const [merchant, attendant] = await Promise.all([
+  const cinnabar = readCinnabarWorkday(placementReceipt);
+  const market = cinnabar && readCinnabarMarket(cinnabar);
+  const [merchant, attendant, worker] = await Promise.all([
     redwash ? openRedwashCitizen({ ...ports, registryGeneration: 'civ-stock-redwash-merchant' }).catch(() => null) : null,
     court ? openSunshaleAttendant({ ...ports, registryGeneration: 'civ-stock-sunshale-attendant' }).catch(() => null) : null,
+    cinnabar ? openCinnabarWorker(ports, { ...cinnabar, registryGeneration: 'civ-stock-cinnabar-worker' }).catch(() => null) : null,
   ]);
-  const citizens = [merchant, attendant].filter(Boolean);
+  const citizens = [merchant, attendant, worker].filter(Boolean);
   if (!citizens.length || !isCurrent()) return null;
+  const landmarks = [court, market].filter(Boolean);
 
   function onTile([x, , z]) {
     const pose = readPlayer();
@@ -39,9 +44,10 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
     return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
   }
   function observe() {
-    if (!court || !onTile(court.point)) return null;
-    const { id, label, point } = court;
-    return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor: BLOCK.WOOD,
+    const landmark = landmarks.find(({ point }) => onTile(point));
+    if (!landmark) return null;
+    const { id, label, point, floor = BLOCK.WOOD } = landmark;
+    return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor,
       source: { id, label } })?.read() ?? null;
   }
   return { citizens, observe, readCounter };

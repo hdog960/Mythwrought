@@ -6249,6 +6249,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:sunshale:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockCinnabarWorker(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:cinnabar:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
       stockSaffroncupPublican(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:saffroncup:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;

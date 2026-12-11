@@ -29,6 +29,9 @@ const frostmug = process.argv.includes('--frostmug');
 const dunefluteInnkeeper = process.argv.includes('--duneflute-innkeeper');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
+const cinnabar = process.argv.includes('--cinnabar');
+const townCitizen = redwash || sunshale || cinnabar;
+const courtWorkday = sunshale || cinnabar;
 const mountainVisit = process.argv.includes('--mountain-visit');
 const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const brookmereVisit = process.argv.includes('--brookmere-visit');
@@ -41,23 +44,24 @@ assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
 assert.ok(!dunefluteInnkeeper || snow && (firstLaunch || offline),
   'Use --snow --duneflute-innkeeper with --first-launch or --offline');
-assert.ok(!(redwash || sunshale) || town && (initialFallback || offline || historical) || snow && (firstLaunch || offline || historical),
-  'Use --redwash or --sunshale with --town or --snow and a startup mode');
+assert.ok(!townCitizen || town && (initialFallback || offline || historical) || snow && (firstLaunch || offline || historical),
+  'Use --redwash, --sunshale or --cinnabar with --town or --snow and a startup mode');
 assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
-assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
+assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--duneflute-innkeeper', '--redwash', '--sunshale', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--duneflute-innkeeper', '--redwash', '--sunshale', '--cinnabar', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
   sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } :
+  cinnabar ? { probe: 'stockCinnabarWorker', serving: 'staff-market-court', result: 'marketWorker' } :
   athenaeum ? { probe: 'stockAthenaeumLibrarian', serving: 'tend-reading-hall', result: 'librarian' } :
   publican ? { probe: 'stockSaffroncupPublican', serving: 'serve-in-taproom', result: 'publican' } : null;
 const directory = snow ? 'seed180-snow' : town ? 'seed19-town' : woodland ? 'negative743-woodland' :
@@ -275,7 +279,8 @@ async function prepareVillageVisits(page) {
 }
 
 async function prepareCitizenReopen(page) {
-  const workday = await page.evaluate(async ({ reference, frostmug, dunefluteInnkeeper, sunshale, athenaeum, publican, scope, libraryOrigin }) => {
+  const workday = await page.evaluate(async ({ reference, frostmug, dunefluteInnkeeper, sunshale, cinnabar, courtWorkday,
+    athenaeum, publican, scope, libraryOrigin }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
     const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
     let workday;
@@ -292,6 +297,13 @@ async function prepareCitizenReopen(page) {
       const original = readSunshaleWorkday(result?.receipt);
       const landmark = readSunshaleCourt(result?.receipt);
       if (original && landmark) workday = { ...original, landmark, point: landmark.point };
+    } else if (cinnabar) {
+      const { readCinnabarWorkday, readCinnabarMarket } = await import('/src/civilization/cinnabar-citizen.mjs');
+      const original = readCinnabarWorkday(result?.receipt);
+      if (original) {
+        const landmark = readCinnabarMarket(original);
+        workday = { ...original, landmark, point: landmark.point };
+      }
     } else if (athenaeum) {
       const [{ athenaeumLibrarianId, athenaeumLibrarianRoute }, { readTemperateCityInstitutions }] = await Promise.all([
         import('/src/civilization/athenaeum-librarian.mjs'), import('/src/civilization/temperate-city-institutions.mjs'),
@@ -312,14 +324,14 @@ async function prepareCitizenReopen(page) {
     }
     if (!workday) throw Error('Missing the reviewed citizen placement');
     const game = window.__mythwroughtTest;
-    if (sunshale) {
+    if (courtWorkday) {
       game.teleportCave(...workday.course.at(-2).map(Math.floor));
       const [x, y, z] = workday.point;
       game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
     } else if (!athenaeum && !publican && !dunefluteInnkeeper) game.teleportCave(...workday.point);
     return workday;
-  }, { reference: dunefluteInnkeeper || snow && (redwash || sunshale) ? duneflute.refs[0] : expected.refs[0],
-    frostmug, dunefluteInnkeeper, sunshale, athenaeum, publican, scope,
+  }, { reference: dunefluteInnkeeper || snow && townCitizen ? duneflute.refs[0] : expected.refs[0],
+    frostmug, dunefluteInnkeeper, sunshale, cinnabar, courtWorkday, athenaeum, publican, scope,
     libraryOrigin: first.city.plots.find(({ canonicalId }) => canonicalId === 'r4:library:temperate:medium:01')?.origin });
   const readMarker = () => readStockInstitutionMarker(page, workday.landmark.id, true);
   const readPublicCounter = async () => {
@@ -345,13 +357,15 @@ async function prepareCitizenReopen(page) {
     await showStockInstitution(page, marker);
   } else if (workday.landmark) {
     const { id, label, point: [x, y, z] } = workday.landmark;
-    if (sunshale) {
+    if (courtWorkday) {
       await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround, null, { timeout });
+      if (cinnabar) assert.equal(await readStockInstitutionMarker(page, id), null);
       await page.keyboard.down('w');
     }
     try { marker = await readMarker(); }
-    finally { if (sunshale) await page.keyboard.up('w'); }
+    finally { if (courtWorkday) await page.keyboard.up('w'); }
     assert.deepEqual(marker, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 });
+    if (cinnabar) await showStockInstitution(page, marker);
   } else {
     publicCounter = await readPublicCounter();
     assert.equal(publicCounter.canonicalId, workday.service);
@@ -360,7 +374,7 @@ async function prepareCitizenReopen(page) {
 
   const counter = workday.course.at(-1);
   const viewpoint = frostmug || dunefluteInnkeeper ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
-    sunshale ? workday.course.at(-2).map(Math.floor) : (athenaeum || publican) ? workday.course.at(-4).map(Math.floor) : workday.point;
+    courtWorkday ? workday.course.at(-2).map(Math.floor) : (athenaeum || publican) ? workday.course.at(-4).map(Math.floor) : workday.point;
   const observeStaff = async restored => {
     const firstFrame = await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
       const game = window.__mythwroughtTest;
