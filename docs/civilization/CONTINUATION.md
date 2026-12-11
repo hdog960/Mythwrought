@@ -1384,3 +1384,9 @@ Candidate v415 `20261211-voxel-shape-validation-rc1` checks the original six bou
 An installed Chromium session also recorded and decoded 3.047-second and 29.435-second clips with networking disabled. Both files used the original 596×368 coded dimensions. The longer file contained 224 distinct frames and used 1,254,554 bytes. The capture kept its original 24 FPS request, browser-selected encoding, one REC button and 24 MiB cap. The software renderer delivered 7.6 FPS for that longer clip. Physical iPhone duration, frame delivery and native Share remain in the Alpha gate. [Latest playable recording measurements](../developer-checkpoints/evidence/2026-12-11/v415-offline-recorder.json)
 
 Chromium crossed the original Duneflute doorway, walked both the cobbles and the retained unpaved step, and cold-reopened the exact paved world and sidecars. All 67 focused movement, collision, recorder and cache tests passed. [Physical shape and stock renderer evidence](../developer-checkpoints/evidence/2026-12-11/v415-physical-shape-validation.json)
+
+### Exact terrain reads during settlement walks
+
+Candidate v416 `20261211-civ-route-reads-rc1` reuses block reads during each synchronous native walk. Each direction gets a separate bounded cache, so an edit between directions remains visible. On the original Duneflute walk, physical block reads fell from 72,222 to 336 while all 105 positions and 1,709 movement frames matched. Full native placement and paving reproduced the archived stage bytes.
+
+Chromium first launch and disconnected WebKit each opened all 36 original buildings with ten typed receipts and reopened the exact five-settlement save. The new-world probes took 207.7 and 272.6 seconds on this runner. The respective cold reopens took 9.6 and 11.1 seconds. All 27 focused checks passed. [Native walk and startup measurements](../developer-checkpoints/evidence/2026-12-11/v416-route-reads.json)
