@@ -33,13 +33,21 @@ function setup(seed=179,storage=memoryStorage()){
 
 test('live breeding saves the parent cooldown with the original creature roster',()=>{
   const seed=381,world=arena({seed,floor:-3}),storage=memoryStorage();
+  let player=[.5,-2,1.5];
   const build=()=>createLiveMobSession({world,seed,storage,resident:()=>true,
     biomeAt:()=> 'plains',skyAt:()=>({light:.8,dayPhase:'day'}),caveAt:()=>({underground:false}),
-    playerAt:()=>[.5,-2,1.5]});
+    playerAt:()=>player});
   const first=build();
   assert.ok(first.engine.spawn('cow',[.5,-2,.5]));
   assert.ok(first.engine.spawn('cow',[1.6,-2,.5]));
-  assert.match(first.breedNearby(),/offspring born/);
+  assert.match(first.breedNearby({requireOwnership:true}),/adults you own/);
+  assert.match(first.interact(),/Cow tamed/);
+  assert.match(first.breedNearby({requireOwnership:true}),/adults you own/);
+  player=[1.6,-2,1.5];
+  assert.match(first.interact(),/Cow tamed/);
+  assert.match(first.breedNearby({requireOwnership:true,survival:false}),/unavailable/);
+  assert.equal(first.engine.counts().total,2);
+  assert.match(first.breedNearby({requireOwnership:true}),/offspring born/);
   const offspring=first.engine.all().find(mob=>mob.juvenile);
   assert.ok(offspring);
   assert.equal(first.engine.transition(offspring.id,'removed'),true);
@@ -49,7 +57,7 @@ test('live breeding saves the parent cooldown with the original creature roster'
   first.dispose({save:false});
   const resumed=build();
   assert.equal(resumed.status().readonly,false);
-  assert.match(resumed.breedNearby(),/two nearby healthy matching adults/);
+  assert.match(resumed.breedNearby({requireOwnership:true}),/two nearby healthy matching adults/);
   assert.equal(resumed.engine.counts().total,2);
   assert.equal(resumed.save(),true);
   assert.equal(storage.getItem(key),saved);

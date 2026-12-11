@@ -996,7 +996,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   for(const [id,action] of [
     ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
-    ['mobBreed',session=>session.breedNearby()],
+    ['mobBreed',session=>{
+      const alpha=world.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+      return session.breedNearby({requireOwnership:alpha,survival:!alpha||!g2CreativeEnabled});
+    }],
     ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled})],
     ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled})]
   ]){

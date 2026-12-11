@@ -612,11 +612,12 @@ export function createLiveMobSession({
     const dz=Math.cos(yaw)*forward-Math.sin(yaw)*strafe;
     return animals.steer(player,[dx,dz],run===true);
   }
-  function breedNearby(){
-    if(!canAct()||!player.alive)return 'Breeding unavailable in protected mode';
+  function breedNearby({requireOwnership=false,survival=true}={}){
+    if(!canAct()||!player.alive||!survival)return 'Breeding unavailable in protected mode';
     const eligible=engine.all().filter(m=>
       ['idle','active'].includes(m.state)&&
       m.species.breeding.eligible&&!m.juvenile&&
+      (!requireOwnership||animals.isTamed(m.id,player))&&
       Math.hypot(...m.position.map((v,i)=>v-player.position[i]))<=3);
     for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){
       const first=eligible[i],second=eligible[j];
@@ -625,7 +626,8 @@ export function createLiveMobSession({
       const child=animals.breed(first.id,second.id);
       if(child)return 'New '+first.species.displayName+' offspring born';
     }
-    return 'Breeding needs two nearby healthy matching adults and clear habitat';
+    return requireOwnership?'Breeding needs two nearby healthy matching adults you own and a clear habitat':
+      'Breeding needs two nearby healthy matching adults and clear habitat';
   }
   const tameScope=Object.freeze({worldId:'world:'+seed,profileId:world.base?.generationProfile?.generator??'legacy-world',
     generation:worldKind,actorId:player.id});
