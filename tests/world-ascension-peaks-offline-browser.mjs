@@ -146,7 +146,17 @@ async function verifyConcurrentFirstLaunch(appUrl) {
   const primary = await context.newPage();
   const competing = await context.newPage();
   page = primary;
-  for (const tab of [primary, competing]) tab.on('pageerror', error => errors.push(error.message));
+  for (const tab of [primary, competing]) {
+    tab.on('pageerror', error => errors.push(error.message));
+    await tab.addInitScript(() => {
+      const stages = [];
+      window.observedSettlementStages = stages;
+      new MutationObserver(() => {
+        const stage = document.querySelector('#notice')?.textContent;
+        if (stage?.startsWith('Preparing settlement ') && !stages.includes(stage)) stages.push(stage);
+      }).observe(document, { subtree: true, childList: true });
+    });
+  }
   await primary.addInitScript(useFreshSeed, [peaksSeed]);
   await competing.addInitScript(useFreshSeed, [-743]);
   await primary.addInitScript(() => {
@@ -170,12 +180,19 @@ async function verifyConcurrentFirstLaunch(appUrl) {
   await competing.goto(appUrl, { waitUntil: 'domcontentloaded' });
   await competing.waitForFunction(() => window.initialSelectionQueued === true);
   assert.equal(await primary.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), null);
+  const started = performance.now();
   await primary.evaluate(() => window.releaseInitialAudit());
   try {
-    await Promise.all([primary, competing].map(tab => tab.waitForFunction(() => {
-      const writer = document.querySelector('#scene')?.dataset.mobWriter;
-      return Boolean(window.__mythwroughtTest?.fourBiomeProfile()) && ['active', 'busy'].includes(writer);
-    }, undefined, { polling: 100, timeout: 45000 })));
+    await Promise.all([primary, competing].map(async tab => {
+      await tab.waitForFunction(() => {
+        const writer = document.querySelector('#scene')?.dataset.mobWriter;
+        const notice = document.querySelector('#notice')?.textContent;
+        return notice?.startsWith('World creation refused:') ||
+          Boolean(window.__mythwroughtTest?.fourBiomeProfile()) && ['active', 'busy'].includes(writer);
+      }, undefined, { polling: 100, timeout: alphaPreview ? startupTimeout : 45000 });
+      const notice = await tab.locator('#notice').textContent();
+      assert.ok(!notice?.startsWith('World creation refused:'), notice);
+    }));
   } catch (error) {
     const states = await Promise.all([primary, competing].map(tab => tab.evaluate(() => ({
       profile: window.__mythwroughtTest?.fourBiomeProfile(), writer: document.querySelector('#scene')?.dataset.mobWriter,
@@ -191,12 +208,58 @@ async function verifyConcurrentFirstLaunch(appUrl) {
   assert.deepEqual(writers.toSorted(), ['active', 'busy']);
   assert.deepEqual(await competing.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(-743)), [null, null]);
   const initial = await save(peaksSeed);
-  assert.deepEqual(JSON.parse(initial[0]), { schema: 1, seed: peaksSeed, edits: [] });
+  const initialTerrain = JSON.parse(expandTerrainStorage(initial[0]));
+  let reviewedSettlement;
+  let settlementPreparingTabs;
+  let coldOfflineSaveExact;
+  if (alphaPreview) {
+    reviewedSettlement = await primary.evaluate(async ({ scope, seed, generator }) => {
+      const { mountainV8Storage } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const { readVillagePlacementSave } = await import(scope + 'src/civilization/placement-save-repair.mjs');
+      const { reviewedSettlementReservationKey, villagePlacementWitnessKey } = await import(scope + 'src/civilization/placement-owner.mjs');
+      const { readReviewedSettlementReceipts } = await import(scope + 'src/civilization/reviewed-settlement-startup.mjs');
+      const storage = mountainV8Storage(localStorage);
+      const snapshot = readVillagePlacementSave(storage, seed, { includePack3: true });
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(snapshot)));
+      const regions = [[-3, 0], [2, 3], [-1, 3], [4, -2], [3, 3]];
+      const receipts = await Promise.all(regions.map(([x, z]) => readReviewedSettlementReceipts({
+        indexedDB, seed, generator, site: ['civ:surface-v1', seed, x, z].join(':'), verifyCurrent: () => true,
+      })));
+      return { digest: Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join(''),
+        buildings: receipts.reduce((count, entry) => count + (entry ? JSON.parse(entry.placement.outcome).placements.length : 0), 0),
+        receiptRevisions: receipts.map(entry => entry && [entry.placement.revision, entry.paving.revision]),
+        reservation: storage.getItem(reviewedSettlementReservationKey(seed)),
+        witness: storage.getItem(villagePlacementWitnessKey(seed)) };
+    }, { scope, seed: peaksSeed, generator: createdGenerator });
+    assert.deepEqual(reviewedSettlement, {
+      digest: '7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272',
+      buildings: 36, receiptRevisions: Array.from({ length: 5 }, () => [1, 2]), reservation: null, witness: null,
+    });
+    const stages = await Promise.all([primary, competing].map(tab => tab.evaluate(() => window.observedSettlementStages)));
+    assert.deepEqual(stages.map(entries => entries.length).toSorted(), [0, 5]);
+    settlementPreparingTabs = 1;
+  } else assert.deepEqual(initialTerrain, { schema: 1, seed: peaksSeed, edits: [] });
   assert.equal(await competing.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), String(peaksSeed));
+  const startupMs = Math.round(performance.now() - started);
+  if (alphaPreview) {
+    await primary.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
+    await primary.close();
+    await competing.close();
+    await context.setOffline(true);
+    page = await context.newPage();
+    page.on('pageerror', error => errors.push(error.message));
+    assert.ok((await page.goto(appUrl, { waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await settle(page, peaksSeed, createdGenerator);
+    assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
+    assert.deepEqual(await save(peaksSeed), initial);
+    coldOfflineSaveExact = true;
+  }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: createdGenerator,
-    simultaneousFirstLaunches: 2, selectedSeed: peaksSeed, competingSeedUnclaimed: true, writers,
-    exactInitialSave: JSON.parse(initial[0]), firstLaunchErrors: errors }, null, 2));
+    simultaneousFirstLaunches: 2, selectedSeed: peaksSeed, competingSeedUnclaimed: true, writers, startupMs,
+    exactInitialSave: alphaPreview ? undefined : initialTerrain,
+    initialTerrainEdits: alphaPreview ? initialTerrain.edits.length : undefined,
+    reviewedSettlement, settlementPreparingTabs, coldOfflineSaveExact, firstLaunchErrors: errors }, null, 2));
   await context.close();
 }
 

@@ -189,9 +189,30 @@ async function startCivGameFixture(){
 }
 
 async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
-  const {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey}=await import('./civilization/placement-owner.mjs');
+  const {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
+    =await import('./civilization/placement-owner.mjs');
   const storage=mountainV8Storage(raw);
   const witness=villagePlacementWitnessKey(seed),reservation=reviewedSettlementReservationKey(seed);
+  if(storage.getItem(reservation)!==null||storage.getItem(witness)!==null){
+    notice.setAttribute('role','status');
+    notice.textContent='Checking the settlement save…';
+    notice.hidden=false;
+    try{
+      await withReviewedSettlementStartup(seed,()=>{
+        if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
+        return recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,witness,reservation});
+      });
+    }finally{
+      notice.hidden=true;
+      notice.textContent='';
+      notice.setAttribute('role','alert');
+    }
+  }
+  if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
+  return openCombinedVillagePlayLease({storage:raw,seed});
+}
+
+async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,witness,reservation}){
   const pending=storage.getItem(reservation);
   let generator;
   if(pending!==null||storage.getItem(witness)!==null){
@@ -215,30 +236,19 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
   }
   if(pending!==null){
-    notice.setAttribute('role','status');
-    notice.textContent='Checking the settlement save…';
-    notice.hidden=false;
-    try{
-      const result=await reviewed.placeNewReviewedSettlement({
-        storage:raw,seed,generator,reservation:pending,indexedDB:globalThis.indexedDB,verifyCurrent,
-        onProgress({completed,total}){
-          notice.textContent='Preparing settlement '+(completed+1)+' of '+total+'…';
-        },
-      });
-      if(!result?.ok)throw Error('New settlement preparation paused ('+(result?.state??'world-unavailable')+'). Reload to retry');
-      const latest=storage.getItem(reservation);
-      if(!verifyCurrent()||latest!==null&&latest!==pending)
-        throw Error('New settlement reservation changed while verifying the save');
-      if(latest===pending)storage.removeItem(reservation);
-      if(storage.getItem(reservation)!==null)throw Error('New settlement reservation could not be retired');
-    }finally{
-      notice.hidden=true;
-      notice.textContent='';
-      notice.setAttribute('role','alert');
-    }
+    const result=await reviewed.placeNewReviewedSettlement({
+      storage:raw,seed,generator,reservation:pending,indexedDB:globalThis.indexedDB,verifyCurrent,
+      onProgress({completed,total}){
+        notice.textContent='Preparing settlement '+(completed+1)+' of '+total+'…';
+      },
+    });
+    if(!result?.ok)throw Error('New settlement preparation paused ('+(result?.state??'world-unavailable')+'). Reload to retry');
+    const latest=storage.getItem(reservation);
+    if(!verifyCurrent()||latest!==null&&latest!==pending)
+      throw Error('New settlement reservation changed while verifying the save');
+    if(latest===pending)storage.removeItem(reservation);
+    if(storage.getItem(reservation)!==null)throw Error('New settlement reservation could not be retired');
   }
-  if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
-  return openCombinedVillagePlayLease({storage:raw,seed});
 }
 
 async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModels=null){

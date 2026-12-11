@@ -12,6 +12,18 @@ export const reviewedSettlementReservationKey = seed => worldSlotKey(seed) + '-c
 const placementLockName = (seed, isolated) =>
   'mythwrought-village-placement:' + (isolated ? V8_STORAGE_PREFIX : '') + worldSlotKey(seed);
 
+// The pending startup can contain several site transactions. Serialize that
+// sequence across tabs while each site still takes its own placement lock.
+export function withReviewedSettlementStartup(seed, prepare, locks = globalThis.navigator?.locks) {
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof locks?.request !== 'function')
+    throw Error('World settlement startup lock unavailable');
+  const name = 'mythwrought-settlement-startup:' + V8_STORAGE_PREFIX + worldSlotKey(seed);
+  return locks.request(name, { mode: 'exclusive' }, lock => {
+    if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('World settlement startup lock unavailable');
+    return prepare();
+  });
+}
+
 // Keep the normal combined terrain session open under the same slot lock
 // as the exclusive settlement writer. Existing stock tabs may share it.
 export async function openCombinedVillagePlayLease({ storage, seed, locks = globalThis.navigator?.locks }) {
