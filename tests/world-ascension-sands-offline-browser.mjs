@@ -6247,7 +6247,8 @@ try {
     const original = await saved(basinSeed);
     const walkFrom = [122, -26, 138], approach = [122, -26, 142], pedestal = [122, -24, 146];
     const site = 'aw:gateway:v2:19:122:-27:146';
-    const button = page.locator('.world-context-actions button:first-child');
+    const button = page.locator('.world-context-actions button')
+      .filter({ hasText: /^(Claim Aetherheart|Inspect pedestal)$/ });
     const position = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
     const aimPedestal = point => page.evaluate(point => window.__mythwroughtTest.aimAt(...point), point);
     const readAggregate = () => page.evaluate(async ({ scope, prefix, generator }) => {
