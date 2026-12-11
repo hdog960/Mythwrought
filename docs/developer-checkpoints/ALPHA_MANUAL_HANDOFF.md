@@ -144,6 +144,8 @@ Installed v489 qualified stock Root Memory and its exact revision 22 offline sav
 
 The native v52 desert stage passed at `civ:surface-v1:27193:0:0`. Decompress it and use the v52 native report with `tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --generated-village-visuals=EMPTY_DIRECTORY`. The two stages share all four physical owner byte streams, six poses and 351 cobbles with v51. Each v52 digest belongs to its own generation sidecars and review scope. Reuse the six frozen Builder payloads for v52 review. Run a single rendering browser at a time. [Native v52 cohort](evidence/2026-12-11/v491-v52-desert-village-native.json) · [v52 disposable stage](evidence/2026-12-11/v491-v52-desert-village-stage.json.gz) · [Exact cross-profile comparison](evidence/2026-12-11/v491-v52-desert-village-parity.json)
 
+The completed installed v491 replay qualified the original gateway through Heartwood Sanctum. Stock Save revision 24 restored the exact grounded Sanctum pose and all receipts offline. The original terrain edits and five earlier worlds remained exact. Resume at the v52 village intake, scope review and writer. [Completed installed v491 proof](evidence/2026-12-11/v491-stock-generated-heartwood.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
