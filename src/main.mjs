@@ -143,7 +143,10 @@ function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed);
-  if(alphaPreview)return [180,-743,19,-88].find(available)??null;
+  if(alphaPreview){
+    const signedSeed=[180,-743,19,-88].find(available);
+    if(signedSeed!==undefined)return signedSeed;
+  }
   for(let attempt=0;attempt<32;attempt++){
     const seed=crypto.getRandomValues(new Int32Array(1))[0];
     if(available(seed))return seed;
@@ -304,8 +307,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
       ]);
       const initialized=await initializeFirstMountainV8World({generator:newWorldGenerator,chooseSeed:unusedCombinedSeed,
         beforeSelection:settlements?.reserveNewReviewedSettlement,storage:raw});
-      if(initialized.reason==='no-seed')
-        throw Error(alphaPreview?'No unused signed Alpha preview world is available':'No safe unused world seed available');
+      if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
     }
     if(raw.getItem(V8_ACTIVE_KEY)==='1'){
       const selected=scope.getItem(SELECTED_SEED_KEY);
@@ -5918,8 +5920,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       requireWorldTransfer();
       const next=unusedCombinedSeed(rawStorage,world.seed);
-      if(next===null)throw Error(alphaPreview?'All Alpha preview seeds are reserved. Use GO to reopen a saved world.':
-        'Could not find a safe unused seed. Try again.');
+      if(next===null)throw Error('Could not find a safe unused seed. Try again.');
       await createLatestMenuWorld(next);
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;}

@@ -18,7 +18,8 @@ const crest = [-528, 127, 0];
 const approach = [-560, 12, 0];
 const historicSeed = 2026, peaksSeed = 180;
 const ordinaryReservedSeed = 10301;
-const alphaPreview = process.argv.includes('--alpha-preview-creation');
+const alphaRandomFallback = process.argv.includes('--alpha-random-creation');
+const alphaPreview = alphaRandomFallback || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
 const createdSeed = alphaPreview ? -743 : peaksSeed;
@@ -438,17 +439,13 @@ async function verifyWorldCreationAndRoute(appUrl) {
       await page.getByRole('button', { name: 'Inspect pedestal', exact: true }).tap();
       await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
 
-      startPhase('refuse reuse of all three Alpha preview seeds');
-      await page.locator('#menu').tap();
-      await page.locator('#newWorld').tap();
-      await page.getByText(/All Alpha preview seeds are reserved/).waitFor();
+      startPhase('verify that the three signed Alpha saves remain exact');
       assert.deepEqual(await save(peaksSeed), firstPreview);
       assert.deepEqual(await save(createdSeed), minedSecond);
       assert.deepEqual(await save(expeditionSeed), expedition);
-      await page.locator('#closeHelp').tap();
       previewEvidence = { firstSeed: peaksSeed, secondSeed: createdSeed, dungeon, mushroom, firstJournal,
         gallery, expeditionSeed, expeditionRelicReopened: true, aetherheartCollected: true,
-        occupiedSeedsRefused: true, firstSignedWorldPreserved: true };
+        firstSignedWorldPreserved: true };
     }
     await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
       seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
@@ -530,11 +527,71 @@ async function verifyWorldCreationAndRoute(appUrl) {
   }
 }
 
+async function verifyAlphaRandomFallback(appUrl) {
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const randomSeed = 27051;
+  const signed = [180, -743, 19, -88];
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+  await page.addInitScript(useFreshSeed, [signed[0], randomSeed]);
+  await page.goto(url + fixture);
+  const historical = await page.evaluate(async ({ scope, seeds }) => {
+    const { VoxelWorld } = await import(scope + 'src/voxel.mjs');
+    const { saveWorldSafe, SAVE_JOURNAL_SUFFIX } = await import(scope + 'src/persistence.mjs');
+    const { SELECTED_SEED_KEY, worldSlotKey } = await import(scope + 'src/seeds.mjs');
+    const keys = [];
+    for (const seed of seeds) {
+      const prior = new VoxelWorld(seed);
+      if (!prior.set(27, 100, 12, 3) || !saveWorldSafe(localStorage, prior, { select: false }).ok)
+        throw Error('Could not prepare the historical seed');
+      const key = worldSlotKey(seed);
+      keys.push(key, key + SAVE_JOURNAL_SUFFIX);
+    }
+    localStorage.setItem(SELECTED_SEED_KEY, String(seeds[0]));
+    return keys.map(key => [key, localStorage.getItem(key)]);
+  }, { scope, seeds: signed });
+
+  startPhase('open a historical save with all four signed seeds occupied');
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
+    Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
+  assert.equal(await page.locator('#newWorld').count(), 1);
+  assert.equal(await page.locator('#createFourBiomeWorld').count(), 0);
+  for (const seed of signed) assert.deepEqual(await save(seed), [null, null]);
+  startPhase('create one unused random Alpha world through stock New World');
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
+  await settle(page, randomSeed, createdGenerator);
+  assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${randomSeed}? Existing worlds stay intact.`]);
+  assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
+  const fresh = await save(randomSeed);
+  assert.ok(fresh.every(Boolean));
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+  await context.setOffline(true);
+  startPhase('cold-open the random world offline');
+  const response = await page.reload({ waitUntil: 'domcontentloaded' });
+  assert.ok(response.fromServiceWorker());
+  await settle(page, randomSeed, createdGenerator);
+  assert.deepEqual(await save(randomSeed), fresh);
+  const historicalKeys = historical.map(([key]) => key);
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historicalKeys),
+    historical.map(([, bytes]) => bytes));
+  for (const seed of signed) assert.deepEqual(await save(seed), [null, null]);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: createdGenerator,
+    randomSeed, occupiedSignedSeeds: signed, ordinaryButton: true, historicalWorldBytesPreserved: true,
+    exactOfflineColdReopen: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
-  if (concurrentFirstLaunch) {
+  if (alphaRandomFallback) await verifyAlphaRandomFallback(appUrl);
+  else if (concurrentFirstLaunch) {
     startPhase('concurrent first launch selection');
     await verifyConcurrentFirstLaunch(appUrl);
   } else await verifyWorldCreationAndRoute(appUrl);
