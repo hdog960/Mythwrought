@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1e08dd08f191c8f3384c8c85b1cb2d713eb4248f",
+  "head": "bdf08dfec997025de706d557a53aea15a268655d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — reuse verified first-launch construction",
+  "phase": "Web Alpha 1.0 — keep livestock breeding cooldowns across reload",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v447 20261211-authored-startup-draft-rc1 reuses the verified native construction built for the physical two-city save when opening the strict receipt proof. Independent native readback and primary or journal checks remain in the proof. In one scoped Node timing, proof with construction took 8605 ms and proof reusing the existing draft took 5016 ms. Copied drafts, changed source and expired authority were refused. Chromium reproduced interrupted Pack 2 journal recovery, both receipt pairs, all construction counts and an authored terrain edit after cold reopen.",
-  "blocker": "Physical iPhone and recorder qualification still require the exact final candidate and the target device. Public production remains the previous release.",
-  "remaining": "Continue the original Unified Alpha gameplay and civilization persistence requirements. Resolve production source and device gates before publishing to the existing Home Screen installation.",
-  "next": "Persist the existing 18-second livestock breeding cooldown through the canonical creature roster. Keep old roster bytes compatible, protect the existing capacity and species rules, and verify that cold reload cannot reset a proven parent cooldown. Reuse the current creature writer and existing live game Breed control.",
+  "done": "Candidate v448 20261211-breeding-cooldown-rc1 persists remaining native 18-second livestock parent cooldowns in the existing checksummed creature roster. The live Breed and Save path reopened two parents and refused a second immediate birth while there was capacity. The native timing check saved after two seconds, restored 16 seconds remaining, and allowed the next birth after the same simulation interval. Old roster bytes round-tripped and duplicate, missing, zero and over-limit parent records were refused.",
+  "blocker": "The production Home Screen app remains the previous release pending complete Alpha qualification. Physical iPhone and recorder validation require the target device.",
+  "remaining": "Continue the original Adventure animal ownership and commands, then the remaining Unified Alpha gameplay, content and physical qualification gates.",
+  "next": "Connect the inherited Adventure follow and stay behavior for owned tamed animals to the existing creature controls and durable roster. Preserve bonded-companion behavior and the existing creature writer. Verify exact owner permissions, a persistent stay after reopen, and resumed follow using the original movement engine.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native exact archive, prepared proof, copied draft and stale-source refusal",
-    "Chromium scope with native locks, interrupted Pack 2 recovery and cold reread",
-    "16 focused cache and updater checks",
+    "27 focused native creature, original roster, wildlife and live Breed checks",
+    "16 cache and application update checks",
     "950 source-verified cache entries"
   ],
   "files": [
-    "src/civilization/reviewed-authored-placement-proof.mjs",
-    "src/civilization/reviewed-authored-receipts.mjs",
-    "src/civilization/reviewed-authored-startup.mjs",
-    "tools/civilization/audit-reviewed-authored-terrain.mjs"
+    "src/mobs/animal-interactions.mjs",
+    "src/mobs/roster-persistence.mjs",
+    "tests/mobs/roster-persistence.test.mjs",
+    "tests/live-five-system-mobs.test.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v447-reviewed-draft-reuse.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v447-reviewed-draft-startup.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v448-breeding-cooldown.json"
   ]
 }
