@@ -1550,3 +1550,13 @@ Candidate v432 `20261211-polish-landing-particles-rc1` uses the original dust on
 Installed Chromium performed two touch jumps and reached real ground twice. With Particles enabled the landing drew eight native instances. With the setting disabled the next landing drew none. Both kept the exact terrain save. The same v431 installation opened the previous save offline when the changed landing bridge was withheld. The complete retry verified all 928 public assets.
 
 Persistent Linux WebKit 26.5 accepted the complete update, verified all 928 public assets and reopened the exact historical v41 save with the origin disconnected. It exposed the single REC control with the 30-second provisional maximum. This WebKit build did not expose MediaRecorder. Chromium retained the original video-only stream. Physical iPhone recording remains open. All 81 focused tests passed and the manifest verified 930 sources. [Landing and installed Chromium and WebKit evidence](../developer-checkpoints/evidence/2026-12-11/v432-original-landing-particles.json)
+
+### Original leaves from drawn resident canopy
+
+Candidate v433 `20261211-polish-canopy-rc1` feeds the retained canopy observer from the live scenery draw list. It samples the authored foliage material on resident geometry and uses the existing scenery pick to verify the visible leaf. The original limits admit one sampled leaf per second with at most 32 candidate objects and 160 triangles per object.
+
+Installed Chromium drew the original resident Dwarf Juniper on seed 180. The particle GPU upload matched the original foliage color and geometry near the authored anchor at `[-498, 7, 5]`. After the camera turned away, the same installed test observed zero new leaf draws. Native plains, desert and cave audio and the exact saved world also passed on that checkout.
+
+The installed v432 app remained playable offline when the canopy source was withheld. The complete retry verified all 929 public assets. The manifest verified all 931 sources and 81 focused tests passed. [Original canopy scope, exact GPU evidence and installed update](../developer-checkpoints/evidence/2026-12-11/v433-original-drawn-canopy.json)
+
+Serve the checkout over loopback HTTP and run `node tests/polish/ambience-browser.mjs --canopy`.
