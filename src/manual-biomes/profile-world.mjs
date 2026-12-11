@@ -762,6 +762,7 @@ export class FourRegionWorld extends VoxelWorld{
       this.#ascensionMiddleEntrance?.cutsAt(x,y,z)||false;
   }
   get lowestUnderworldLanding(){return this.#ascensionMiddleEntrance?.lowestLanding??null;}
+  get generatedUnderworldDescentCells(){return this.#ascensionMiddleEntrance?.descentCells??null;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}

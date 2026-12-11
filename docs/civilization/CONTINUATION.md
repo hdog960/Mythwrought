@@ -1714,3 +1714,9 @@ The original v45 on seed 27051 had a middle and a deep stair, and no lowest land
 ### v456 installed update preserves the historical world offline
 
 Linux WPE WebKit 26.5 upgraded one persistent profile from the exact previous public v2 source to the v456 candidate. It verified all 949 candidate public assets, retained the 371 prior cache entries and cold-opened the previous Veilreach world with the origin disconnected. The historical terrain edit and native save bytes matched exactly. [Same-install Linux WebKit evidence](../developer-checkpoints/evidence/2026-12-11/v456-installed-webkit.json)
+
+### First Descent uses the original quest owner in generated v46 worlds
+
+Candidate v457 `20261211-generated-first-descent-rc1` binds First Descent to the native controller-verified generated cave route. The player still has to stand in a supported natural passage. Chromium accepted the quest through Adventure Journal, put the test player at the real cave station `[396,-29,110]`, and completed the quest offline. The acceptance, observation and completion receipts reopened byte for byte with the origin disconnected. The terrain save remained exact.
+
+The original signed First Descent and Cave Surveyor use their established location IDs and completion outcomes. Generated worlds currently exercise First Descent. The repeatable survey still needs distinct verified generated cave identities. The first browser probe waited on the shared on-screen message and timed out. The successful rerun checked the native receipt state through completion and cold reopening. All 31 focused menu, save-contract, app update and cache checks passed. [Generated First Descent offline evidence](../developer-checkpoints/evidence/2026-12-11/v457-generated-first-descent-offline.json)

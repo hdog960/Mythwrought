@@ -1565,7 +1565,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function updateFirstDescent(now){
     if(!firstDescentEnabled)return;
     const generator=world.base?.generationProfile?.generator;
-    const supported=world.seed===180&&(alphaPreview?isAetherwildsRelicGenerator(generator):generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+    const signed=world.seed===180&&(alphaPreview?isAetherwildsRelicGenerator(generator):generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+    const generated=alphaPreview&&generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR&&
+      world.base.generatedUnderworldDescentCells?.length>0;
+    const supported=signed||generated;
     const next=supported&&canWriteFirstDescent()?world:null;
     if(questWorld!==next){
       firstDescent?.dispose();firstDescent=null;
@@ -1582,7 +1585,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           isCurrent,
         });
         if(!isCurrent()){owner.dispose();return;}
-        firstDescentLocation=position=>quest.firstDescentLocation(position)??quest.caveSurveyorLocation(position);
+        firstDescentLocation=owner.location;
         firstDescent=journal.mountFirstDescentJournal({root:status.parentElement,owner,
           pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,notify:message});
       }).catch(()=>{

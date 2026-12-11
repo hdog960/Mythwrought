@@ -128,8 +128,11 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
     if (!gallery && includeNorthGallery && lowest) gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
     if (requireGallery && !gallery) continue;
+    const descentCells = requireGallery ? best.candidate.route
+      .filter(({ x, feet, z }) => feet < 0 && gallery.cuts.has(worldKey(x, feet, z)))
+      .map(({ x, feet, z }) => Object.freeze([x, feet, z])) : [];
     entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts,
-      best.candidate.openings, lowest?.route[0]);
+      best.candidate.openings, lowest?.route[0], descentCells);
     break;
   }
   middleEntries.set(key, entrance);
@@ -137,7 +140,7 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   return entrance;
 }
 
-function indexedEntrance(cuts, openings, landing) {
+function indexedEntrance(cuts, openings, landing, descentCells = []) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   const surfaceColumns = new Set();
   for (const key of cuts) {
@@ -150,6 +153,7 @@ function indexedEntrance(cuts, openings, landing) {
   }
   return Object.freeze({
     lowestLanding: landing ? Object.freeze([landing.x, landing.feet, landing.z]) : null,
+    descentCells: Object.freeze(descentCells),
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),
     // A five-owner window can span four chunk steps. The one-cell face

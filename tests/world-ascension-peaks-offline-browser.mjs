@@ -19,7 +19,8 @@ const crest = [-528, 127, 0];
 const approach = [-560, 12, 0];
 const historicSeed = 2026, peaksSeed = 180;
 const ordinaryReservedSeed = 10301;
-const alphaRandomFallback = process.argv.includes('--alpha-random-creation');
+const alphaRandomQuest = process.argv.includes('--alpha-random-quest');
+const alphaRandomFallback = alphaRandomQuest || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaRandomFallback || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -595,11 +596,85 @@ async function verifyAlphaRandomFallback(appUrl) {
   await context.close();
 }
 
+async function verifyGeneratedFirstDescent(appUrl) {
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const seed = 27051, generator = WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+  startPhase('prepare the existing native v46 slot');
+  await page.goto(url + fixture);
+  const created = await page.evaluate(async ({ scope, seed, generator }) => {
+    const { initializeFirstMountainV8World } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
+    return initializeFirstMountainV8World({ chooseSeed: () => seed, generator });
+  }, { scope, seed, generator });
+  assert.deepEqual(created, { created: true, seed });
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await settle(page, seed, generator);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+  const fresh = await save(seed);
+  await context.setOffline(true);
+  const readJournal = () => page.evaluate(async ({ scope, prefix, key }) => {
+    const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open(prefix + GAMEPLAY_DB);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+        const read = transaction.objectStore(GAMEPLAY_STORE).get(key);
+        transaction.oncomplete = () => { db.close(); resolve(read.result); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
+      };
+    });
+  }, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, generator, 'alpha-first-descent']) });
+  async function waitForQuestState(expected) {
+    const deadline = Date.now() + 20000;
+    let bytes;
+    while (Date.now() < deadline) {
+      bytes = await readJournal();
+      if (bytes && JSON.parse(JSON.parse(bytes).state).run?.status === expected) return bytes;
+      await page.waitForTimeout(250);
+    }
+    assert.fail('First Descent did not reach ' + expected + '. Last journal: ' + bytes);
+  }
+  startPhase('accept and complete First Descent in the generated cave offline');
+  const questButton = page.getByRole('button', { name: 'Adventure Journal', exact: true });
+  const journal = page.locator('dialog.adventure-fixture-dialog');
+  await questButton.tap();
+  await journal.getByRole('button', { name: 'Begin First Descent', exact: true }).tap();
+  await waitForQuestState('active');
+  await journal.getByRole('button', { name: 'Close', exact: true }).tap();
+  const site = [396, -29, 110];
+  await page.evaluate(cell => window.__mythwroughtTest.teleportCave(...cell), site);
+  await waitForQuestState('ready');
+  await questButton.tap();
+  await journal.getByRole('button', { name: 'Complete First Descent', exact: true }).tap();
+  const receiptBytes = await waitForQuestState('completed');
+  const receiptImage = JSON.parse(receiptBytes);
+  assert.deepEqual(receiptImage.receipts.map(row => row.claim), [
+    'discovery:quest:first-descent', 'cave:underworld:v46:27051:descent', 'discovery:quest:first-descent:complete',
+  ]);
+  startPhase('recover the generated First Descent receipts offline');
+  const response = await page.reload({ waitUntil: 'domcontentloaded' });
+  assert.ok(response.fromServiceWorker());
+  await settle(page, seed, generator);
+  await questButton.tap();
+  await journal.getByRole('heading', { name: 'First Descent', exact: true }).waitFor();
+  assert.equal(await journal.getByRole('button', { name: 'Complete First Descent', exact: true }).count(), 0);
+  assert.equal(await readJournal(), receiptBytes);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator, seed, site,
+    receiptCount: receiptImage.receipts.length, offlineCompletionAndExactColdRecovery: true,
+    terrainSaveExact: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
-  if (alphaRandomFallback) await verifyAlphaRandomFallback(appUrl);
+  if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
+  else if (alphaRandomFallback) await verifyAlphaRandomFallback(appUrl);
   else if (concurrentFirstLaunch) {
     startPhase('concurrent first launch selection');
     await verifyConcurrentFirstLaunch(appUrl);

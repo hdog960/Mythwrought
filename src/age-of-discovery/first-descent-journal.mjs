@@ -108,8 +108,8 @@ export function mountCandidateAdventureJournal({ root, pauseWorld, resumeWorld, 
 export function mountFirstDescentJournal({ owner, notify, ...options }) {
   const journal = mountCandidateAdventureJournal({ ...options, owner,
     questId: 'discovery:quest:first-descent', questName: 'First Descent', trackingHint: 'Follow a natural passage beneath the surface.' });
-  const survey = mountCandidateAdventureJournal({ ...options, owner: owner.caveSurveyor,
-    questId: 'discovery:quest:cave-surveyor', questName: 'Cave Surveyor', trackingHint: 'Find three distinct natural caves.' });
+  const survey = owner.caveSurveyor ? mountCandidateAdventureJournal({ ...options, owner: owner.caveSurveyor,
+    questId: 'discovery:quest:cave-surveyor', questName: 'Cave Surveyor', trackingHint: 'Find three distinct natural caves.' }) : null;
   return {
     advance() {
       void owner.recordPassage().then(message => {
@@ -118,7 +118,7 @@ export function mountFirstDescentJournal({ owner, notify, ...options }) {
     },
     close: journal.close,
     dispose() {
-      survey.dispose();
+      survey?.dispose();
       journal.dispose();
       owner.dispose();
     },
