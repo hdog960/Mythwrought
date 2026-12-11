@@ -2027,7 +2027,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function mountRelicRuntime(relicWorld,relicSite){
     let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
-    let oreReadback=null;
+    let oreReadback=null,savingOre=false;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     let windTrialBusy=false,windBells=null,rootMazeState=null,sporeTrialState=null;
@@ -2082,27 +2082,48 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
     const readPedestal=()=>verifyWriter()&&mobSession?.status().health>0?
       observeAetherwildsPedestal(relicWorld,shrinePlayer(),eye(),facing(),resident,readRevision):null;
-    function readOreSave(){
-      const isCurrent=reads=>[...reads].every(([key,bytes])=>rawStorage.getItem(key)===bytes);
-      // The transaction planner rechecks the same image around the native
-      // save. Reopen the profile only when its exact on-disk bytes change.
-      if(oreReadback&&isCurrent(oreReadback.reads))return oreReadback;
+    const oreBytesCurrent=reads=>[...reads].every(([key,bytes])=>rawStorage.getItem(key)===bytes);
+    function observeOreStorage(writable=false){
       const reads=new Map();
-      const refuseWrite=()=>{throw Error('Ore verification cannot write save storage');};
       const view=mountainV8Storage({
         getItem(key){
-          if(!reads.has(key))reads.set(key,rawStorage.getItem(key));
+          if(writable||!reads.has(key))reads.set(key,rawStorage.getItem(key));
           return reads.get(key);
         },
         key:index=>rawStorage.key(index),get length(){return rawStorage.length;},
-        setItem:refuseWrite,removeItem:refuseWrite,
+        setItem(key,bytes){
+          if(!writable)throw Error('Ore verification cannot write save storage');
+          rawStorage.setItem(key,bytes);
+          reads.set(key,bytes);
+        },
+        removeItem(key){
+          if(!writable)throw Error('Ore verification cannot remove save storage');
+          rawStorage.removeItem(key);
+          reads.set(key,null);
+        },
       });
-      const saved=loadFourRegionWorld(view,relicWorld.seed);
-      if((saved.source!=='primary'&&saved.source!=='journal')||
-        saved.world.generationProfile?.generator!==relicWorld.base.generationProfile.generator||!isCurrent(reads))return null;
-      const data=saved.world.save();
+      return {view,reads};
+    }
+    function rememberOreSave({world:saved,source},reads){
+      if((source!=='primary'&&source!=='journal')||
+        (saved.base??saved).generationProfile?.generator!==relicWorld.base.generationProfile.generator||!oreBytesCurrent(reads))return null;
+      const data=saved.save();
       oreReadback={reads,data,canonical:JSON.stringify(data)};
       return oreReadback;
+    }
+    function readOreSave(){
+      if(oreReadback&&oreBytesCurrent(oreReadback.reads))return oreReadback;
+      const {view,reads}=observeOreStorage();
+      return rememberOreSave(loadFourRegionWorld(view,relicWorld.seed),reads);
+    }
+    function saveOreWorld(candidate){
+      if(!savingOre||candidate!==relicWorld)return null;
+      const {view,reads}=observeOreStorage(true);
+      const result=saveM2World(view,relicWorld,{includeReadback:true});
+      // This is the result of the existing native save and profile readback.
+      // The ore receipt can reuse it while the observed bytes still match.
+      if(result.ok)rememberOreSave(result.reopened,reads);
+      return result;
     }
     const oreHost={
       observeOre(cell){
@@ -2526,7 +2547,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           message('Gateway ore needs save recovery.');
           return;
         }
-        const result=await (await openRelicOwner()).harvest(cell,apply);
+        const result=await (await openRelicOwner()).harvest(cell,()=>{
+          savingOre=true;
+          try{apply();}finally{savingOre=false;}
+        });
         if(result.ok&&result.receipt){
           const {item,quantity}=JSON.parse(result.receipt.outcome);
           if(quantity)message('Collected '+(item==='veil-metal'?'Veil Metal':'Luminal Stone'));
@@ -2868,7 +2892,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }catch{message('The Aetherwilds position could not be saved. Try again.');}
       finally{savedView.pauseWildlife(false);positionSaveBusy=false;}
     };
-    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,nativeMine,nativePlant:()=>propagateSeed('plant'),savePosition,
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,saveOreWorld,nativeMine,nativePlant:()=>propagateSeed('plant'),savePosition,
       get playerDown(){return canonicalHealth?.project()?.health===0;},
       get creatureStrikeBusy(){return creatureStrikeBusy||skyTransferBusy;},
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
@@ -2993,7 +3017,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     if(world.base instanceof FourRegionWorld){
-      const result=saveM2World(localStorage,world);
+      const result=relicRuntime?.saveOreWorld(world)??saveM2World(localStorage,world);
       if(!result.ok){
         message('Four-biome save blocked; export your world');
         saveHealth.textContent='SAVE PROTECTION '+result.stage+': '+result.reason+
