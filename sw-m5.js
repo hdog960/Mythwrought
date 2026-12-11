@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-authored-cities-rc1';
-const ASSET_RELEASE='20261211-authored-cities-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-authored-import-rc1';
+const ASSET_RELEASE='20261211-authored-import-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -326,6 +326,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/combined-settlement-region.mjs",
   "./src/civilization/reviewed-settlement-startup.mjs",
   "./src/civilization/reviewed-authored-construction.mjs",
+  "./src/civilization/reviewed-authored-import.mjs",
   "./src/civilization/reviewed-authored-placement-proof.mjs",
   "./src/civilization/reviewed-authored-receipts.mjs",
   "./src/civilization/reviewed-authored-source.mjs",

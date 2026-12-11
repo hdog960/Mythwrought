@@ -6009,6 +6009,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(isolatedMountain&&!usesMountainV8Terrain(incoming?.profile?.generator))
         throw Error('Return to the ordinary world to import a non-Mountain profile');
       if(incoming?.kind==='mythwrought-four-biomes-export'){
+        if(incoming.version===2&&Object.hasOwn(incoming,'authoredTerrain')){
+          const seed=incoming.profile?.seed;
+          if(!mountainEnabled||storageReadOnly||!Number.isInteger(seed)||seed===world.seed)
+            throw Error('Choose a healthy world and an unused seed for the reviewed import');
+          if(!window.confirm('Import the reviewed Alpha world for unused seed '+seed+'?'))return;
+          if(!save())throw Error('Save your current world before importing');
+          const former=world,scoped=mountainV8Storage(rawStorage);
+          const previousMode=rawStorage.getItem(V8_ACTIVE_KEY),previousSeed=scoped.getItem(SELECTED_SEED_KEY);
+          const selected=localStorage.getItem(SELECTED_SEED_KEY);
+          const current=()=>world===former&&!changed&&rawStorage.getItem(V8_ACTIVE_KEY)===previousMode&&
+            scoped.getItem(SELECTED_SEED_KEY)===previousSeed&&localStorage.getItem(SELECTED_SEED_KEY)===selected;
+          message('Preparing the reviewed world backup…');
+          const {importReviewedAuthoredWorld}=await import('./civilization/reviewed-authored-import.mjs');
+          const imported=await importReviewedAuthoredWorld(rawImport,{confirmed:true,storage:rawStorage,
+            indexedDB:rawDatabase,verifyCurrent:current});
+          if(!current())throw Error('Current world changed; the imported seed is saved separately');
+          scoped.setItem(SELECTED_SEED_KEY,String(imported.seed));
+          if(scoped.getItem(SELECTED_SEED_KEY)!==String(imported.seed))throw Error('Imported world selection could not be verified');
+          setMountainV8Active(rawStorage,true);location.reload();return;
+        }
         // Never flatten a profiled world through the legacy importer.
         // New-seed-only restore; no destructive overwrite of a prior seed.
         const examined=inspectM2WorldExport(rawImport);

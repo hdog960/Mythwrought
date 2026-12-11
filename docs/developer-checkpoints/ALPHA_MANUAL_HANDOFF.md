@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v443 opens both original seed −88 cities in the normal Alpha Preview menu. The installed Chromium run verified offline creation, the exact four receipts, the original roles, Mine and Save, vault and mirror, and a disconnected cold reopen. Continue the current checkpoint’s next task. Use the Unified Alpha roadmap and continuation register for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v443 installed evidence](evidence/2026-12-11/v443-stock-authored-cities.json)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v444 imports the original two-city seed −88 backup through the existing file chooser and preserves the original terrain, paving and site receipts on reopen. Linux WebKit verified the original installation’s upgrade and historical offline save. Continue the current checkpoint’s next task and use the Unified Alpha roadmap for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v444 stock import](evidence/2026-12-11/v444-stock-authored-import.json)
 
 ## Physical iPhone recorder qualification
 
@@ -61,6 +61,12 @@ Run the same Chromium audit with `--startup` in place of the fixture path to rep
 
 ```sh
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-stock-authored-cities.mjs
+```
+
+Candidate v444 restores a portable version-2 save through the normal Import control on an unused seed. The portable file preserves terrain edits and Pack 2. The authenticated package restores the original furnishings and four placement and paving receipts. Run the focused stock import audit to repeat the file chooser and exact save check. [Stock import evidence](evidence/2026-12-11/v444-stock-authored-import.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-authored-world-import.mjs --stock
 ```
 
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
