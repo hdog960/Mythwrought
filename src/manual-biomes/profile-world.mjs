@@ -539,6 +539,7 @@ export class FourRegionWorld extends VoxelWorld{
     return this.#authoredTerrain?.get(x,y,z)??this.#aetherwildsGateway?.get(x,y,z)??
       this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
   }
+  get authoredTerrain(){return this.#authoredTerrain;}
   get aetherwildsGatewayMaterial(){
     return this.#aetherwildsGateway?.material;
   }

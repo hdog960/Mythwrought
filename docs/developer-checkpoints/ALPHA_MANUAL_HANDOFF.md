@@ -50,6 +50,8 @@ The v440 native audit reconstructed the original two seed −88 cities from thei
 node tools/civilization/audit-reviewed-authored-terrain.mjs
 ```
 
+Candidate v441 adds an identity record scoped to the native slot. Run the same audit with `--slot` to verify the exact archived Pack 2 data, player edits and recovery when the primary write is interrupted. A portable export must carry the verified source reference before the new terrain can be mounted for ordinary play. [Exact native slot proof](evidence/2026-12-11/v441-authored-terrain-slot.json)
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh

@@ -4,7 +4,7 @@ import {usesMountainV8Terrain,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} fro
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../navigation00/navigation-observation-catalog.mjs';
 import {worldSlotKey,SELECTED_SEED_KEY} from '../seeds.mjs';
 import {saveFingerprint,loadWorldSafe,saveWorldSafe,readWorldJournalRaw,MAX_IMPORT_BYTES,
-  SAVE_JOURNAL_SUFFIX,SAVE_BACKUP_SUFFIX} from '../persistence.mjs';
+  SAVE_JOURNAL_SUFFIX,SAVE_BACKUP_SUFFIX,assertAuthoredTerrainSlot,authoredTerrainSlotKey,authoredTerrainSlotRecord} from '../persistence.mjs';
 import {fourRegionProfile,validateFourRegionProfile,FourRegionWorld,
   restoreFourRegionWorld,FOUR_REGION_GENERATOR} from './profile-world.mjs';
 
@@ -65,6 +65,29 @@ export function isUnclaimedWorldSeed(storage,seed,loaded=loadWorldSafe(storage,s
   }
   return true;
 }
+export function bindNewAuthoredTerrainSlot(storage,terrain,isCurrent){
+  if(typeof isCurrent!=='function'||isCurrent()!==true)throw Error('Authored terrain slot is not leased');
+  const {seed,generator}=terrain;
+  const metadata=readFourRegionProfile(storage,seed);
+  if(!metadata||metadata.profile.generator!==generator||metadata.recovered)
+    throw Error('Authored terrain requires the exact native profile');
+  const key=authoredTerrainSlotKey(seed),descriptor=authoredTerrainSlotRecord(terrain);
+  if(storage.getItem(key)!==null){
+    assertAuthoredTerrainSlot(storage,seed,terrain);
+    return;
+  }
+  const profile=profileKey(seed);
+  if(storage.getItem(SELECTED_SEED_KEY)===String(seed)||typeof storage.key!=='function'||!Number.isInteger(storage.length))
+    throw Error('Authored terrain requires a fresh profiled slot');
+  for(let i=0;i<storage.length;i++){
+    const name=storage.key(i);
+    if(typeof name!=='string'||name!==profile&&name!==profile+PROFILE_JOURNAL&&worldStorageKeySeed(name)===seed)
+      throw Error('Existing world data prevents binding authored terrain');
+  }
+  if(isCurrent()!==true||storage.getItem(key)!==null)throw Error('Authored terrain slot changed during binding');
+  storage.setItem(key,descriptor);
+  assertAuthoredTerrainSlot(storage,seed,terrain);
+}
 export function activateFourRegionProfile(storage,seed,{
   explicitNewWorld=false,generator=FOUR_REGION_GENERATOR
 }={}){
@@ -114,9 +137,12 @@ function selectedWorldPayload(storage,seed,source){
  * No global startup mutation; legacy seeds get their original world object.
  */
 export function loadFourRegionWorld(storage,seed,{
-  enableNew=false,newGenerator=FOUR_REGION_GENERATOR
+  enableNew=false,newGenerator=FOUR_REGION_GENERATOR,authoredTerrain
 }={}){
   const metadata=readFourRegionProfile(storage,seed);
+  assertAuthoredTerrainSlot(storage,seed,authoredTerrain);
+  if(authoredTerrain&&metadata?.profile.generator!==authoredTerrain.generator)
+    throw Error('Authored terrain requires the exact native profile');
   if(enableNew){
     if(metadata)throw Error('Use existing profile; do not recreate');
     return Object.freeze({world:activateFourRegionProfile(storage,seed,
@@ -129,7 +155,7 @@ export function loadFourRegionWorld(storage,seed,{
     try{
       if(typeof primary==='string'&&primary.length<=MAX_IMPORT_BYTES&&
          readWorldJournalRaw(storage.getItem(key+SAVE_JOURNAL_SUFFIX),seed)===primary){
-        const world=restoreFourRegionWorld(JSON.parse(primary),metadata.profile);
+        const world=restoreFourRegionWorld(JSON.parse(primary),metadata.profile,{authoredTerrain});
         return Object.freeze({world,mode:'four-regions',source:'primary',recovered:metadata.recovered});
       }
     }catch(_){}
@@ -140,9 +166,9 @@ export function loadFourRegionWorld(storage,seed,{
   if(loaded.source==='legacy')
     throw Error('A profiled seed cannot load legacy-default bytes');
   const world=loaded.source==='new'?
-    new FourRegionWorld(seed,metadata.profile):
+    new FourRegionWorld(seed,metadata.profile,{authoredTerrain}):
     restoreFourRegionWorld(selectedWorldPayload(storage,seed,loaded.source),
-      metadata.profile);
+      metadata.profile,{authoredTerrain});
   return Object.freeze({world,mode:'four-regions',
     source:loaded.source,recovered:Boolean(loaded.recovered||metadata.recovered)});
 }
@@ -155,13 +181,14 @@ export function saveFourRegionWorld(storage,world,{select=true,allowReplaceCorru
   if(!status.ok||deferReloadVerification)return status;
   // Verify through the NEW profile-aware loader. Plain VoxelWorld.restore
   // would discard edits equal to OLD legacy terrain: that is not sufficient.
-  const reload=loadFourRegionWorld(storage,world.seed);
+  const reload=loadFourRegionWorld(storage,world.seed,{authoredTerrain:world.authoredTerrain});
   if(JSON.stringify(reload.world.save())!==JSON.stringify(world.save()))
     throw Error('Biome world profile-aware save roundtrip mismatch');
   return status;
 }
 export function exportFourRegionWorld(world){
   if(!(world instanceof FourRegionWorld))throw Error('Not a biome world export');
+  if(world.authoredTerrain)throw Error('Portable saves for authored terrain require the reviewed source reference');
   return JSON.stringify({kind:'mythwrought-four-biomes-export',version:1,
     profile:world.profile,world:world.save()});
 }

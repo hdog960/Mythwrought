@@ -4,7 +4,13 @@ import { gunzipSync } from 'node:zlib';
 import { openReviewedAuthoredTerrain } from '../../src/civilization/reviewed-authored-terrain.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
+import { BIOME_PROFILE_SUFFIX, bindNewAuthoredTerrainSlot } from '../../src/manual-biomes/profile-storage.mjs';
+import { exportM2World, openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
+import { mountainV8Storage, V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { authoredTerrainSlotKey, saveWorldSafe } from '../../src/persistence.mjs';
+import { worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
+import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
 const generator = 'mythwrought-world-ascension-v45';
@@ -35,10 +41,8 @@ const successive = await Promise.all([
 assert.equal(await openReviewedAuthoredTerrain({ seed: 180, generator, sources: successive }), null,
   'Overlapping successor terrain was accepted as an independent site');
 
-const native = sources.map(({ site, record }) => {
-  const { stage } = openVillagePlacementStage(record, { ...scope, site });
-  return JSON.parse(stage.staged.base[0]);
-});
+const stages = sources.map(({ site, record }) => openVillagePlacementStage(record, { ...scope, site }).stage);
+const native = stages.map(stage => JSON.parse(stage.staged.base[0]));
 const world = new FourRegionWorld(scope.seed, profile, { authoredTerrain });
 const original = new FourRegionWorld(scope.seed, profile);
 for (const { edits } of native)
@@ -65,9 +69,81 @@ const combined = { schema: 1, seed: scope.seed, edits: native.flatMap(image => i
 assert.throws(() => restoreFourRegionWorld(combined, profile), /Invalid saved four-region world/);
 assert.throws(() => new FourRegionWorld(88, fourRegionProfile(88, generator), { authoredTerrain }),
   /Authored terrain does not match the world profile/);
+let slot;
+if (process.argv.includes('--slot')) {
+  const entries = new Map(), rawSave = worldSlotKey(scope.seed), foreign = 'Original ordinary save';
+  let torn = false;
+  const raw = {
+    get length() { return entries.size; },
+    key: index => [...entries.keys()][index] ?? null,
+    getItem: key => entries.get(key) ?? null,
+    setItem(key, value) {
+      if (torn && key === V8_STORAGE_PREFIX + rawSave) throw Error('Interrupted native primary');
+      entries.set(key, value);
+    },
+    removeItem: key => entries.delete(key),
+  };
+  raw.setItem(rawSave, foreign);
+  const storage = mountainV8Storage(raw);
+  const snapshot = () => JSON.stringify([...entries]);
+  const key = rawSave + BIOME_PROFILE_SUFFIX;
+  for (const [index, suffix] of ['', '-journal'].entries()) storage.setItem(key + suffix, stages[0].staged.profile[index]);
+  const unbound = snapshot();
+  assert.throws(() => bindNewAuthoredTerrainSlot(storage, authoredTerrain, () => false), /not leased/);
+  assert.equal(snapshot(), unbound);
+  bindNewAuthoredTerrainSlot(storage, authoredTerrain, () => true);
+  const bound = snapshot();
+  bindNewAuthoredTerrainSlot(storage, authoredTerrain, () => true);
+  assert.equal(snapshot(), bound);
+  const choice = planM2WorldChoice(String(scope.seed));
+  assert.throws(() => openM2World(storage, choice), /Authored terrain source does not match/);
+  const changedSource = Object.freeze({ ...authoredTerrain, sites: Object.freeze([
+    { ...authoredTerrain.sites[0], sha256: '0'.repeat(64) }, authoredTerrain.sites[1],
+  ]) });
+  assert.throws(() => openM2World(storage, choice, { authoredTerrain: changedSource }), /Authored terrain source does not match/);
+  assert.equal(snapshot(), bound);
+  const opened = openM2World(storage, choice, { authoredTerrain });
+  const game = opened.world;
+  for (const point of samples) assert.ok(game.set(...point, BLOCK.AIR));
+  const pack2Cells = stages.flatMap(stage => JSON.parse(stage.staged.pack2[0]).cells);
+  for (const cell of pack2Cells) assert.ok(game.placePack2(...cell), 'An exact Pack 2 cell was refused');
+  assert.equal(saveM2World(storage, game, { select: false }).ok, true);
+  const preserved = snapshot();
+  assert.throws(() => exportM2World(game), /require the reviewed source reference/);
+  assert.equal(saveWorldSafe(storage, original, { select: false }).ok, false, 'Stale world wrote over an authored slot');
+  assert.equal(snapshot(), preserved);
+  const readback = openM2World(storage, choice, { authoredTerrain });
+  assert.equal(readback.source, 'primary');
+  assert.deepEqual(readback.world.save(), game.save());
+  assert.deepEqual(readback.world.pack2Snapshot(), game.pack2Snapshot());
+  assert.ok(readback.world.set(...samples[0], BLOCK.WOOD));
+  const previous = storage.getItem(rawSave);
+  torn = true;
+  assert.equal(saveM2World(storage, readback.world, { select: false }).ok, false);
+  assert.equal(storage.getItem(rawSave), previous);
+  torn = false;
+  const recovered = openM2World(storage, choice, { authoredTerrain });
+  assert.equal(recovered.source, 'journal');
+  assert.equal(recovered.world.get(...samples[0]), BLOCK.WOOD);
+  assert.equal(recovered.world.get(...samples[1]), BLOCK.AIR);
+  assert.equal(saveM2World(storage, recovered.world, { select: false }).ok, true);
+  assert.equal(openM2World(storage, choice, { authoredTerrain }).source, 'primary');
+  assert.equal(raw.getItem(rawSave), foreign);
+
+  const old = storageForVillageImage(scope.seed, stages[0].staged);
+  const oldSnapshot = () => Array.from({ length: old.length }, (_, i) => old.key(i)).map(key => [key, old.getItem(key)]);
+  const before = oldSnapshot();
+  assert.throws(() => bindNewAuthoredTerrainSlot(old, authoredTerrain, () => true), /fresh profiled slot|Existing world data/);
+  assert.deepEqual(oldSnapshot(), before);
+  assert.equal(old.getItem(authoredTerrainSlotKey(scope.seed)), null);
+  slot = { descriptorBytes: storage.getItem(authoredTerrainSlotKey(scope.seed)).length,
+    originalPack2CellsReopened: pack2Cells.length, coldPlayerEdits: 2, tornPrimaryRecoveredFromJournal: true,
+    missingOrChangedSourceRefused: true, historicalSlotPreserved: true, unrelatedOrdinarySavePreserved: true };
+}
 console.log(JSON.stringify({
   scope, exactStages: authoredTerrain.sites, authoredCellsMatched: combined.edits.length,
   indexedColumns: authoredTerrain.columns, preservedOrdinaryTerrain: true,
   historicalProfilePreserved: true, existingRawLimitPreserved: true, nativePlayerOverridesReopened: 2,
   changedPinRefused: true, foreignWorldRefused: true, overlappingSuccessorRefused: true, productionMounted: false,
+  ...(slot ? { slot } : {}),
 }, null, 2));

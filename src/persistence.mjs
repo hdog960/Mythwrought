@@ -12,6 +12,27 @@ export const SAVE_JOURNAL_SUFFIX='-integrity-v009';
 export const SAVE_BACKUP_SUFFIX='-backup-v009';
 export const SAVE_DAMAGED_SUFFIX='-damaged-v009';
 export const MAX_IMPORT_BYTES=20*1024*1024;
+export const authoredTerrainSlotKey=seed=>worldSlotKey(seed)+'-authored-terrain-v1';
+
+export function authoredTerrainSlotRecord(terrain){
+  const {seed,generator,sites}=terrain;
+  if(!Object.isFrozen(terrain)||!Number.isInteger(seed)||seed!==(seed|0)||!usesMountainV8Terrain(generator)||
+     !Array.isArray(sites)||!Object.isFrozen(sites)||sites.length!==2)throw Error('Invalid authored terrain reference');
+  const sitePattern=new RegExp('^civ:surface-v1:'+seed+':-?\\d+:-?\\d+$');
+  const references=sites.map(({site,sha256})=>{
+    if(typeof site!=='string'||!sitePattern.test(site)||typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))
+      throw Error('Invalid authored terrain source');
+    return {site,sha256};
+  }).sort((a,b)=>a.site.localeCompare(b.site,'en'));
+  if(references[0].site===references[1].site)throw Error('Repeated authored terrain source');
+  return JSON.stringify({version:1,seed,generator,sites:references});
+}
+
+export function assertAuthoredTerrainSlot(storage,seed,terrain){
+  const expected=terrain===undefined?null:authoredTerrainSlotRecord(terrain);
+  if((terrain!==undefined&&terrain.seed!==seed)||storage.getItem(authoredTerrainSlotKey(seed))!==expected)
+    throw Error('Authored terrain source does not match the saved world slot');
+}
 
 export function saveFingerprint(raw){
   if(typeof raw!=='string')throw Error('Invalid save bytes');
@@ -88,6 +109,7 @@ export function loadWorldSafe(storage,seed){
 // Historical already-running code cannot be retroactively made to honor it.
 // This is not a cross-store lock or a stale edit-generation protocol.
 export function assertMountainV8WriteIdentity(storage,world){
+  assertAuthoredTerrainSlot(storage,world.seed,world.base?.authoredTerrain??world.authoredTerrain);
   const actual=world?.base?.generationProfile??world?.generationProfile;
   const generator=actual?.generator;
   const scoped=usesMountainV8Terrain(generator);

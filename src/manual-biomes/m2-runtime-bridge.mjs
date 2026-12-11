@@ -4,7 +4,7 @@
 // Pack2LiveWorld adapter used by player mesh, raycast, collision and editing.
 import {VoxelWorld,withM8SaveReplay} from '../voxel.mjs';
 import {worldSeedFromText} from '../seeds.mjs';
-import {loadWorldSafe,saveWorldSafe,importWorldData,parseWorldData,MAX_IMPORT_BYTES} from '../persistence.mjs';
+import {assertAuthoredTerrainSlot,loadWorldSafe,saveWorldSafe,importWorldData,parseWorldData,MAX_IMPORT_BYTES} from '../persistence.mjs';
 import {Pack2LiveWorld,loadPack2LiveWorld,savePack2LiveWorld,
   pack2ExportBundle,pack2ImportBundle} from '../pack2-world.mjs';
 import {FourRegionWorld,fourRegionProfile,FOUR_REGION_GENERATOR,
@@ -65,7 +65,7 @@ function validChoice(c){
  * M2 integration approval. This returns the ACTUAL Pack2LiveWorld wrapper,
  * not the older read-only biome viewport or a second gameplay world.
  */
-export function openM2World(storage,choice){
+export function openM2World(storage,choice,{authoredTerrain}={}){
   if(!validChoice(choice))throw Error('Invalid/unconfirmed M2 world choice');
   const fresh=choice.mode!==M2_WORLD_MODE.OPEN;
   const newGenerator=choice.mode===M2_WORLD_MODE.CREATE_SNOW_P1?SNOW_P1_GENERATOR:
@@ -76,7 +76,7 @@ export function openM2World(storage,choice){
     M5_EXPERIMENTAL_GENERATOR:choice.mode===M2_WORLD_MODE.IMPORT_PROFILE?
       choice.generator:FOUR_REGION_GENERATOR;
   const result=loadFourRegionWorld(storage,choice.seed,{
-    enableNew:fresh,newGenerator
+    enableNew:fresh,newGenerator,authoredTerrain
   });
   if(fresh&&(!result.created||result.mode!=='four-regions'||
      result.world.generationProfile.generator!==newGenerator))
@@ -111,6 +111,8 @@ function saveM2WorldOriginal(storage,world,{select,allowReplaceCorrupt,includeRe
      !(world.base instanceof VoxelWorld)||world.seed!==world.base.seed)
     throw Error('Expected real Pack2LiveWorld with VoxelWorld base');
   const profiled=world.base instanceof FourRegionWorld;
+  const {authoredTerrain}=world.base;
+  assertAuthoredTerrainSlot(storage,world.seed,authoredTerrain);
   const metadata=readFourRegionProfile(storage,world.seed);
   if(profiled&&!metadata)throw Error('Missing biome profile: save refused');
   if(profiled&&JSON.stringify(metadata.profile)!==
@@ -131,7 +133,7 @@ function saveM2WorldOriginal(storage,world,{select,allowReplaceCorrupt,includeRe
     partialCommit:!p2.unchanged,reason:base?.detail||base?.reason||'Save failed'});
   let reopened;
   try{
-    reopened=openM2World(storage,planM2WorldChoice(String(world.seed)));
+    reopened=openM2World(storage,planM2WorldChoice(String(world.seed)),{authoredTerrain});
     if(JSON.stringify(reopened.world.save())!==JSON.stringify(world.save())||
        JSON.stringify(reopened.world.pack2Snapshot())!==
        JSON.stringify(world.pack2Snapshot())||
