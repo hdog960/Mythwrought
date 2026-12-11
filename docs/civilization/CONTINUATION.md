@@ -1504,3 +1504,9 @@ Installed Chromium rendered three original moon positions at night and advanced 
 A separate installed update withheld the new lunar module and reopened v427 offline. The same profile accepted the complete retry, verified all 917 public assets and reopened the exact historical edit with the refined shader. All 71 focused tests passed and the manifest verified all 919 sources. The recorder module retains its existing canvas, encoder, 24 FPS request and 24 MiB cap. [Renderer, context recovery and installed update evidence](../developer-checkpoints/evidence/2026-12-11/v428-original-polish-lunar.json)
 
 Serve the checkout on loopback HTTP, then run `node tests/sky/s3-moons-browser.mjs --polish-lunar`. Set `MYTHWROUGHT_SKY_URL` if the server uses a port other than 4173. Use `--polish-lunar-fallback` to make Chromium reject the refined GLSL and verify the original renderer through context recovery.
+
+### Retained Sound browser qualification
+
+The four retained Sound modules and their original tests match the UNI source at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`. All 23 source tests passed. The original Chromium fixture rendered 51 finite, nonzero, unclipped cues in Web Audio. Twelve simultaneous voices peaked at 0.255 at 44.1 kHz and 0.256 at 48 kHz. The muted route and both release tails were silent. A trusted click unlocked the live context, and suspending it cleared all active voices. The next shared change is to connect confirmed current-world edits to this existing audio bus. [Isolated Sound source and Web Audio evidence](../developer-checkpoints/evidence/2026-12-11/v428-retained-sound-qualification.json)
+
+Run `node --test tests/polish/sound/*.test.mjs` for the retained native checks. Serve the exact checkout over loopback HTTP and open `tests/polish/sound/browser.html` for the original PCM checks and trusted gesture button.

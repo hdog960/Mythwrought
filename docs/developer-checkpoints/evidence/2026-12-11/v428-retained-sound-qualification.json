@@ -1,0 +1,44 @@
+{
+  "chromium": "156.0.8078.79",
+  "historicalSoundSource": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "pcmAndTrustedGesture": {
+    "offline": [
+      {
+        "rate": 44100,
+        "muted": false,
+        "peak": 0.2547341287136078,
+        "tail": 0,
+        "samples": 44100
+      },
+      {
+        "rate": 48000,
+        "muted": false,
+        "peak": 0.25612616539001465,
+        "tail": 0,
+        "samples": 48000
+      },
+      {
+        "rate": 48000,
+        "muted": true,
+        "peak": 0,
+        "tail": 0,
+        "samples": 48000
+      }
+    ],
+    "gesture": "PASS",
+    "bank": {
+      "rate": 48000,
+      "cues": 51,
+      "peak": 0.550000011920929,
+      "samples": 816000
+    },
+    "offlinePassed": true,
+    "ready": true
+  },
+  "physicalIphone": false,
+  "originalNativeTestsPassed": 23,
+  "qualifiedScope": "Exact retained isolated Sound modules and original browser test fixture",
+  "nativeCommand": "node --test tests/polish/sound/*.test.mjs",
+  "browserFixture": "tests/polish/sound/browser.html",
+  "liveGameplayMountPending": true
+}
