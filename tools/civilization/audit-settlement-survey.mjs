@@ -183,6 +183,7 @@ for (const plot of originalPlots) {
   }
 }
 const entries = new Map(offered.map(entry => [entry.canonicalId, entry]));
+let snowSurvey;
 const fixtureCatalog = {
   get: id => entries.get(id),
   query: ({ biome }) => offered.filter(entry => entry.biome === biome),
@@ -194,6 +195,9 @@ const fixtureCatalog = {
     const entry = entries.get(id);
     assert.equal(request.version, entry.sourceVersion);
     assert.equal(request.settlement, classification);
+    // Rule out an oversized roof before asking Builder to check the full clearance and entrances.
+    if (useSporeProfile && naturalSnow && !snowSurvey.roofFits(id, request))
+      return { ok: false, reason: 'roof-alignment-budget' };
     return planBuildingPlacement(entry.placement, { origin: request.origin, turns: request.turns }, terrain);
   },
 };
@@ -210,7 +214,7 @@ const plotOptions = entry => {
     acceptPlacement: ({ plan }) => plan.turns === original.turns && plan.origin.every((value, axis) => value === original.origin[axis]),
   };
 };
-let buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, snowSurvey, snowOverlays;
+let buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, snowOverlays;
 if (stagePath || naturalSnow) {
   const [hearths, navigation, regionalRepairs, snowBuilder, cottageProof] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),

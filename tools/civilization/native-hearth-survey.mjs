@@ -1,7 +1,10 @@
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
-import { createPack3RuntimeStage } from '../../src/builder-assets/pack3-runtime.mjs';
+import { createPack3RuntimeStage, meshPack3PhysicalAsset,
+  PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
+import { CHUNK_SIZE } from '../../src/voxel.mjs';
+import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { probeNaturalHearthEntrance } from './village-plot-replay.mjs';
 
 // Search footholds along a surveyed compass corridor at the scale of the
@@ -14,8 +17,43 @@ const compass = { se: [1, 1], sw: [-1, 1], ne: [1, -1], nw: [-1, -1] };
 export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, quadrant) {
   const accepted = [];
   const gpuRefusals = {}, gpuRefusalsByOwner = {}, entranceRefusals = {};
+  const roofLayouts = new Map(), roofAlignmentRefusals = {};
   let centers;
   const budgetWorld = { seed: world.seed, get: world.get.bind(world), edits: world.base.edits };
+
+  function roofFits(canonicalId, { origin: [x, y, z], turns }) {
+    const layoutId = canonicalId + ':' + turns;
+    if (!roofLayouts.has(layoutId)) {
+      const overlay = overlays.get(canonicalId);
+      const facing = ['north', 'east', 'south', 'west'][turns];
+      const { at } = housePositions(overlay, { origin: [0, 0, 0], turns, entrances: [{ facing }] });
+      const roofs = overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')).map(cell => {
+        const original = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
+          orientation: cell.orientation === 'none' ? 'north' : cell.orientation });
+        const orientation = (original.orientation + turns) % 4;
+        return [at(cell.at), meshPack3PhysicalAsset(cell.asset, orientation).vertexCount];
+      });
+      roofLayouts.set(layoutId, { roofs, fits: new Map() });
+    }
+    const { roofs, fits } = roofLayouts.get(layoutId);
+    // Whole-chunk translation preserves roof occupancy. The actual Y still
+    // determines whether each original cell is in the surface or upper mesh.
+    const ox = x - Math.floor(x / CHUNK_SIZE) * CHUNK_SIZE;
+    const oz = z - Math.floor(z / CHUNK_SIZE) * CHUNK_SIZE;
+    const alignment = [ox, y, oz].join(',');
+    if (!fits.has(alignment)) {
+      const buckets = new Map();
+      for (const [[dx, dy, dz], vertices] of roofs) {
+        const bucket = [Math.floor((ox + dx) / CHUNK_SIZE), Math.floor((oz + dz) / CHUNK_SIZE),
+          runtimeSectionForY(y + dy)].join(',');
+        buckets.set(bucket, (buckets.get(bucket) ?? 0) + vertices);
+      }
+      fits.set(alignment, [...buckets.values()].every(vertices => vertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT));
+    }
+    const ok = fits.get(alignment);
+    if (!ok) roofAlignmentRefusals[canonicalId] = (roofAlignmentRefusals[canonicalId] ?? 0) + 1;
+    return ok;
+  }
 
   function acceptPlacement(candidate) {
     const { plan } = candidate;
@@ -54,12 +92,14 @@ export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, q
   }
 
   return {
+    roofFits,
     plotOptions(_entry, site) {
       const [x, y, z] = site.center, [east, south] = compass[quadrant];
       centers ??= districtOffsets.map(([dx, dz]) => [x + east * dx * site.radius, y, z + south * dz * site.radius]);
       return { centers, radius: 2 * site.radius, stride: 1, supportApproach: true, acceptPlacement };
     },
     evidence() { return { quadrant, centers, gpuRefusals: { ...gpuRefusals }, gpuRefusalsByOwner: { ...gpuRefusalsByOwner },
-      entranceRefusals: { ...entranceRefusals } }; },
+      entranceRefusals: { ...entranceRefusals },
+      ...(Object.keys(roofAlignmentRefusals).length ? { roofAlignmentRefusals: { ...roofAlignmentRefusals } } : {}) }; },
   };
 }

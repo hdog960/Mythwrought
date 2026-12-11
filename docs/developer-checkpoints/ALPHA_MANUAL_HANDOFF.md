@@ -134,6 +134,8 @@ The v51 stock regional writer passed and candidate v488 packages the approved vi
 
 The installed v488 replay passed the six-building village, 351 cobbles, both workdays, the cold offline save and the existing v51 slot check. Its five historical saves were byte-exact. For the next Snow survey, decompress the reviewed v51 desert bundle and pass it to `audit-settlement-survey.mjs PINNED_BUILDER --archived-snow-intake --snow-source --generated-spore-profile --generated-region=X,Z --natural-layout --snow-quadrant=QUADRANT --after-paving=DESERT_STAGE --paved-road --leased-write --batched-search --native-stage=NEW_STAGE`. The three failed corridors in the report need no replay. [Installed v488 replay](evidence/2026-12-11/v488-stock-v51-desert-village-services.json) · [Snow survey refusals](evidence/2026-12-11/v488-v51-snow-corridor-refusals.json)
 
+The v51 survey command now filters oversized roof alignments using exact Pack 3 vertices before Builder placement. Its 36-pose matrix matched the original physical limit. The southwest corridor at `[-3,4]` refused 633 exact alignments and produced no placement. Continue a new corridor when returning to Snow. [Exact owner comparison](evidence/2026-12-11/v488-snow-roof-budget-parity.json) · [Fourth corridor evidence](evidence/2026-12-11/v488-snow-roof-aligned-corridor.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
