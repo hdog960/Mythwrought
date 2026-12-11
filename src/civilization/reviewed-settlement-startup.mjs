@@ -1,6 +1,6 @@
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
@@ -24,9 +24,12 @@ const reviewedSettlements = new Map([
   [-743, [{ directory: 'negative743-woodland', read: () => import('../../assets/civilization/negative743-woodland/review.mjs') }]],
   [19, [{ directory: 'seed19-town', read: () => import('../../assets/civilization/seed19-town/review.mjs') }]],
 ]);
+const generatedDesertVillage = [{ directory: 'seed27051-desert-village',
+  read: () => import('../../assets/civilization/seed27051-desert-village/review.mjs') }];
 
 function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
+  if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
 }
 
 function reservationValue(generator, count) {

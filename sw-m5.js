@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-generated-oracle-rc1';
-const ASSET_RELEASE='20261211-generated-oracle-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-v47-reviewed-desert-village-rc1';
+const ASSET_RELEASE='20261211-v47-reviewed-desert-village-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -372,6 +372,15 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed180-duneflute/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
   "./assets/civilization/seed180-duneflute/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/seed180-duneflute/review.mjs",
+  "./assets/civilization/seed27051-desert-village/215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33.json.gz",
+  "./assets/civilization/seed27051-desert-village/691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78.json.gz",
+  "./assets/civilization/seed27051-desert-village/79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9.json.gz",
+  "./assets/civilization/seed27051-desert-village/approvals.json.gz",
+  "./assets/civilization/seed27051-desert-village/b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84.json.gz",
+  "./assets/civilization/seed27051-desert-village/catalog.json.gz",
+  "./assets/civilization/seed27051-desert-village/d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0.json.gz",
+  "./assets/civilization/seed27051-desert-village/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
+  "./assets/civilization/seed27051-desert-village/review.mjs",
   "./assets/civilization/seed180-mountain/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
   "./assets/civilization/seed180-mountain/4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e.json.gz",
   "./assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",

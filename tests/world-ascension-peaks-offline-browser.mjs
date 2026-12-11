@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
@@ -11,6 +12,7 @@ import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-sto
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
+import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = process.cwd();
@@ -150,6 +152,19 @@ async function prepareGeneratedSlot(appUrl, seed, generator) {
   const fresh = await save(seed);
   await context.setOffline(true);
   return { context, fresh };
+}
+
+async function readGeneratedVillage(identity) {
+  return page.evaluate(async ({ scope, identity }) => {
+    const [{ readReviewedSettlementReceipts }, { readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
+      import(scope + 'src/civilization/reviewed-settlement-startup.mjs'),
+      import(scope + 'src/civilization/placement-save-repair.mjs'),
+      import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+    ]);
+    const bytes = readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed);
+    const receipts = await readReviewedSettlementReceipts({ ...identity, indexedDB, verifyCurrent: () => true });
+    return { bytes, receipts };
+  }, { scope, identity });
 }
 
 async function verifyFirstPreview(page) {
@@ -644,6 +659,17 @@ async function verifyAlphaRandomFallback(appUrl) {
   const fresh = await save(randomSeed);
   assert.ok(fresh.every(Boolean));
   assert.deepEqual(await save(incompleteSeed), [null, null]);
+  const villageScope = { site: `civ:surface-v1:${randomSeed}:-2:2`, seed: randomSeed, generator: randomGenerator };
+  const archive = await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v462-generated-village-stage.json.gz', import.meta.url));
+  const { paved } = JSON.parse(gunzipSync(archive));
+  const { stage } = openVillagePlacementStage(paved, villageScope);
+  const village = await readGeneratedVillage(villageScope);
+  assert.deepEqual(village.bytes, stage.staged);
+  assert.deepEqual(village.receipts.scope, villageScope);
+  assert.deepEqual([village.receipts.placement.revision, village.receipts.paving.revision], [1, 2]);
+  const pavingCell = stage.road[0].at;
+  assert.equal(await block(pavingCell), 71);
   const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource?.());
   const dungeon = await dungeonSource();
   assert.equal(dungeon.graph, 'fd1:45e73d4cd889a3fc');
@@ -656,6 +682,8 @@ async function verifyAlphaRandomFallback(appUrl) {
   await settle(page, randomSeed, randomGenerator);
   assert.equal(await block(generatedStep), 0);
   assert.deepEqual(await dungeonSource(), dungeon);
+  assert.deepEqual(await readGeneratedVillage(villageScope), village);
+  assert.equal(await block(pavingCell), 71);
   startPhase('walk into the mounted generated dungeon connector offline');
   await page.evaluate(() => {
     window.__mythwroughtTest.teleportCave(379, -136, 139);
@@ -680,7 +708,9 @@ async function verifyAlphaRandomFallback(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: randomGenerator,
     randomSeed, generatedStep, skippedIncompleteSeed: incompleteSeed, occupiedSignedSeeds: signed,
     ordinaryButton: true, historicalWorldBytesPreserved: true,
-    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest, startupTimings }, null, 2));
+    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest,
+    village: { scope: villageScope, authoredPlots: stage.plots.length, pavingCells: stage.road.length, sample: pavingCell,
+      receiptRevisions: [1, 2], exactOfflineColdReopen: true }, startupTimings }, null, 2));
   await context.close();
 }
 

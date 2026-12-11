@@ -276,7 +276,8 @@ async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,wi
     const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
       verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
     let result=await recoverCombinedVillagePlacement(host);
-    if(!result.ok&&generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+    if(!result.ok&&(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||
+      generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR)){
       const {recoverNewReviewedSettlement}=reviewed??await import('./civilization/reviewed-settlement-startup.mjs');
       const resumed=await recoverNewReviewedSettlement(host);
       if(resumed?.ok)result=resumed;

@@ -42,6 +42,8 @@ Run this Chromium command by itself on the software-renderer host. The serial re
 
 The six-version catalog approval is pinned to the exact v47 village placement and road. Unpack the bounded payload archive into a fresh directory and decompress `v462-generated-village-approvals.json.gz` there as `approvals.json`. Use that directory as `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` and the detached Builder checkout as `MYTHWROUGHT_BUILDER_CHECKOUT`. Run `node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region` to verify the approved sources through the ordinary native writer. [Scoped review](evidence/2026-12-11/v462-generated-village-review-record.json) · [Exact approval packet](evidence/2026-12-11/v462-generated-village-approvals.json.gz)
 
+The stock reviewed-region browser passed and v463 packages the exact site through the existing startup owner. The packer uses esbuild `0.27.2` from the development environment with `node tools/civilization/pack-reviewed-city.mjs PINNED_BUILDER BOUNDED_DIRECTORY --generated-desert-village`. Run `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-random-creation` for the ordinary New World and cold offline qualification. [Reviewed regional evidence](evidence/2026-12-11/v462-generated-village-stock-reviewed-region.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
