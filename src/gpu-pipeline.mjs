@@ -33,13 +33,20 @@ function linkedProgram(gl,vs,fs){
     if(fragment)gl.deleteShader(fragment);
   }
 }
-export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment,skyFragmentOverride}){
+export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment,skyFragmentOverride,skyFragmentAppearance}){
   if(!gl||[terrainVertex,terrainFragment,skyVertex,skyFragment].some(v=>typeof v!=='string'||!v.length))
     throw Error('Invalid WebGL pipeline sources');
   const resources={terrainProgram:null,skyProgram:null,outlineBuffer:null,skyRefined:false};
   try{
     resources.terrainProgram=linkedProgram(gl,terrainVertex,terrainFragment);
-    if(typeof skyFragmentOverride==='string'&&skyFragmentOverride&&skyFragmentOverride!==skyFragment){
+    if(typeof skyFragmentAppearance==='string'&&skyFragmentAppearance&&
+       skyFragmentAppearance!==skyFragmentOverride&&skyFragmentAppearance!==skyFragment){
+      try{
+        resources.skyProgram=linkedProgram(gl,skyVertex,skyFragmentAppearance);
+        resources.skyRefined=true;
+      }catch{/* Keep the lunar-only shader available. */}
+    }
+    if(!resources.skyProgram&&typeof skyFragmentOverride==='string'&&skyFragmentOverride&&skyFragmentOverride!==skyFragment){
       try{
         resources.skyProgram=linkedProgram(gl,skyVertex,skyFragmentOverride);
         resources.skyRefined=true;
@@ -77,6 +84,7 @@ export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,sky
       lunarVisibility:gl.getUniformLocation(resources.skyProgram,'uLunarVisibility[0]'),
       starVisibility:gl.getUniformLocation(resources.skyProgram,'uStarVisibility'),
       twinkleAngle:gl.getUniformLocation(resources.skyProgram,'uTwinkleAngle'),
+      twinkleAmplitude:gl.getUniformLocation(resources.skyProgram,'uTwinkleAmplitude'),
       cloudShiftA:gl.getUniformLocation(resources.skyProgram,'uCloudShiftA'),
       cloudShiftB:gl.getUniformLocation(resources.skyProgram,'uCloudShiftB'),
       s5Type:gl.getUniformLocation(resources.skyProgram,'uS5EventType'),

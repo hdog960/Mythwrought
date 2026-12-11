@@ -19,7 +19,7 @@ import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,phy
 import {planHeightStream} from './world-height-stream.mjs';
 import {admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
-import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER} from './sky.mjs';
+import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
 import {loadLunarEpoch,sampleLunarAge,sampleThreeMoons,S3_LUNAR_CONTRACT} from './sky-moons.mjs';
 import {sampleS4Sky,SKY_S4_CONTRACT} from './sky-stars.mjs';
@@ -68,6 +68,7 @@ import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer} from './gpu-recovery.mjs';
 import {buildGpuPipeline} from './gpu-pipeline.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
+import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
 import {createVaultBackup,listVaultBackups,inspectVaultBackup,deleteVaultBackup} from './vault.mjs';
 import {mountainV8Storage,mountainV8DatabaseFactory,V8_ACTIVE_KEY,setMountainV8Active} from './manual-biomes/mountain-v8-isolated-storage.mjs';
 import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} from './mirror.mjs';
@@ -695,10 +696,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao;
   function initializeGpuPipeline(){
+    const lunarFragment=refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true});
     const resources=buildGpuPipeline(gl,{
       terrainVertex:VS,terrainFragment:FS,
       skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER,
-      skyFragmentOverride:refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true})
+      skyFragmentOverride:lunarFragment,
+      skyFragmentAppearance:lunarFragment===SKY_FRAGMENT_SHADER?undefined:refineTwilightShader(lunarFragment)
     });
     program=resources.terrainProgram;skyProgram=resources.skyProgram;
     canvas.dataset.polishLunar=resources.skyRefined?'refined':'original';
@@ -4030,6 +4033,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       // Cheap procedural WebGL sky; the depth buffer is reserved for editable voxels.
       if(caveShade<1){
+        const stillStars=reducedMotion?.matches===true;
+        const appearance=skyU.twinkleAmplitude&&composeTwilightStars({atmosphere:s6Mood,stars:nightCanvas},
+          {enabled:true,reducedMotion:stillStars}).appearance;
         gl.disable(gl.DEPTH_TEST);
         gl.useProgram(skyProgram);
         gl.uniform2f(skyU.resolution,w,h);
@@ -4037,8 +4043,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         gl.uniform1f(skyU.pitch,renderPitch);
         gl.uniform2f(skyU.sunScreen,...sunScreen);
         gl.uniform1f(skyU.sunVisibility,atmosphere.sunVisibility*(1-caveShade));
-        gl.uniform3fv(skyU.horizon,fadeCave(s6Mood.horizon));
-        gl.uniform3fv(skyU.zenith,fadeCave(s6Mood.zenith));
+        gl.uniform3fv(skyU.horizon,fadeCave(appearance?.horizon??s6Mood.horizon));
+        gl.uniform3fv(skyU.zenith,fadeCave(appearance?.zenith??s6Mood.zenith));
         gl.uniform3fv(skyU.cloud,fadeCave(s6Mood.cloud));
         gl.uniform3fv(skyU.ridge,fadeCave(s6Mood.ridge));
         gl.uniform3fv(skyU.fog,fadeCave(s6Mood.fog));
@@ -4047,14 +4053,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         gl.uniform2fv(skyU.lunarPhase,lunar.moons.flatMap(m=>m.terminator));
         gl.uniform3fv(skyU.lunarColor,lunar.moons.flatMap(m=>m.color));
         gl.uniform1fv(skyU.lunarRadius,lunar.moons.map(m=>m.radius));
-        if(caveShade>0){
-          gl.uniform1fv(skyU.lunarVisibility,lunar.moons.map(m=>m.visibility*(1-caveShade)));
-          gl.uniform1f(skyU.starVisibility,nightCanvas.starVisibility*(1-caveShade));
-        }else{
-          gl.uniform1fv(skyU.lunarVisibility,lunar.moons.map(m=>m.visibility));
-          gl.uniform1f(skyU.starVisibility,nightCanvas.starVisibility);
-        }
-        gl.uniform1f(skyU.twinkleAngle,nightCanvas.twinkleAngle);
+        gl.uniform1fv(skyU.lunarVisibility,lunar.moons.map(m=>m.visibility*(1-caveShade)));
+        gl.uniform1f(skyU.starVisibility,(appearance?.starVisibility??nightCanvas.starVisibility)*(1-caveShade));
+        gl.uniform1f(skyU.twinkleAngle,stillStars?0:nightCanvas.twinkleAngle);
+        if(skyU.twinkleAmplitude)gl.uniform1f(skyU.twinkleAmplitude,appearance?.twinkleAmplitude??-1);
         gl.uniform2fv(skyU.cloudShiftA,nightCanvas.cloudA);
         gl.uniform2fv(skyU.cloudShiftB,nightCanvas.cloudB);
         gl.uniform1i(skyU.s5Type,skyEvent.kind);

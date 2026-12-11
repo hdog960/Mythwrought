@@ -30,6 +30,10 @@ node tools/devkit/continuity.mjs handoff --handoff-zip ../Mythwrought-Alpha-hand
 
 Send the ZIP and the `publishedHead` reported by the command with the copy-ready prompt. The checkout can remain on an older revision when exporting a published handoff.
 
+## Current Personal Codex development
+
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v437 integrates the exact retained Twilight and Stars sources in the original sky pass. The installed Chromium profile retained the historical save offline and recovered the existing lunar shader after a real context loss. Continue the current checkpoint’s next task. Use the [Unified Alpha acceptance gates](../civilization/UNIFIED_ALPHA_ROADMAP.md#12-unified-acceptance-gates) and the [continuation register](../civilization/CONTINUATION.md) for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [v437 installed evidence](evidence/2026-12-11/v437-original-twilight-stars.json)
+
 ## Physical iPhone recorder qualification
 
 Use the exact final Alpha candidate and the prior installed release when qualifying the landscape Home Screen app on the target physical iPhone. Start the single REC option at its provisional 30-second maximum. If a candidate fails at the original canvas resolution, 24 FPS capture request, browser-selected encoding quality and 24 MiB cap, test 25, 20, 15, 10 and 5 seconds in that order. Stop at the first duration that passes the full motion and responsiveness, early stop, preview, Save Video, native Share and background interruption checks. Record the iPhone model, iOS version, both release identifiers, decoded clip dimensions, duration, observed frame rate, bytes and gameplay comparison. [Final Alpha qualification procedure](../civilization/UNIFIED_ALPHA_ROADMAP.md#mw09--physical-device-and-alpha-readiness) · [Installed offline Chromium recorder measurements](evidence/2026-12-11/v418-pack3-body-read.json)
