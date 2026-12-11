@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "93feb6d2aaf70d8220a779e9d8c1f08a3fe23f40",
+  "head": "d8d339a0a6e371ee6907a4813414d5924ee4db8a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Installed Web Alpha cold launch and device build provenance",
+  "phase": "Native authored settlement terrain below the existing player-edit ceiling",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Linux WebKit isolated the v438 cold failure to a module import refusal and completed the exact unchanged v438 retry. In v439 the existing save-lock dependency is part of the main startup module graph. Game Updates and Device Check report the running build, and Device Check records the exact seed and generator. The v439 same-install rehearsal displayed those facts while disconnected and retained the exact historical save.",
-  "blocker": "Physical iPhone is unavailable in the workspace. The two archived seed −88 cities together exceed the legacy 300000-row schema-1 restore bound. Linux WebKit qualified v439 for the installed upgrade and Device Check. The physical release gate remains open.",
-  "remaining": "Resolve the archived seed −88 restore bound with a verified native authored terrain base and retain per-world save compatibility. Continue ordinary-world integration, remaining unified Alpha gates, physical iPhone checks and the final authorized web release.",
-  "next": "Validate a bounded immutable authored terrain reader against both archived seed −88 cities. Bind exact stage digest and world scope before reading, reject overlap, and keep player edits in their existing schema-1 authority. Prove all 330768 exact native cells and direct player edits before connecting any production persistence.",
+  "done": "The native terrain reader verifies both pinned seed −88 paved stages and matches all 330768 original cells across 43 buildings. The profile consumes the read-only terrain base in an isolated replay. Two native player removals save as two schema-1 rows and restore correctly. Foreign scopes, altered hashes and overlapping successor saves are refused. Existing raw save limits and historical profiles hold.",
+  "blocker": "Production mounting still needs an authenticated durable source reference and exact original owner receipts. Physical iPhone is unavailable in the workspace.",
+  "remaining": "Bind the authored source identity to the existing slot and readback owners before normal use. Qualify genuine placement and paving receipts, Pack 2 through Pack 5 content, portable save compatibility and ordinary startup. Continue the remaining unified Alpha gates and physical iPhone release qualification.",
+  "next": "Add authenticated authored-terrain identity to the native profiled slot read and write path. Compare the exact reviewed references before opening or changing the slot. Use the existing M2 and Pack 2 owners to write and cold-read two genuine player changes over the authored base, and prove missing or mismatched sources leave both old and new slots exact.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The v438 unchanged diagnostic retry verified 938 candidate assets, retained 371 previous entries and reopened the exact historical offline save.",
-    "For v439, 21 focused Device Check, app update and atomic cache tests passed and the manifest verified 940 sources. Persistent Linux WebKit 26.5 verified 938 public candidate assets, retained 371 previous entries and generated the exact Device Check build and world on the disconnected installation. Historical save bytes remained exact."
+    "Native archive replay matched 330768 authored cells from 41452 runs, checked two real player removals through restoreFourRegionWorld, cleared them by restoring the original material and preserved the 300000-row raw limit.",
+    "Altered stage pin, foreign world, overlapping exact successor archives and a world supplied with the foreign baseline were refused. Existing landscape outside the approved cells and historical save behavior passed. All 41 focused native and cache tests passed and the manifest verified 940 sources."
   ],
   "files": [
-    "src/main.mjs",
-    "src/preflight.mjs",
-    "src/civilization/placement-owner.mjs",
-    "tests/veilreach-home-screen-browser.mjs",
-    "src/terrain-save-runs.mjs",
+    "src/civilization/reviewed-authored-terrain.mjs",
     "src/manual-biomes/profile-world.mjs",
-    "src/civilization/placement-stage.mjs",
+    "src/manual-biomes/profile-storage.mjs",
+    "src/manual-biomes/m2-runtime-bridge.mjs",
+    "tools/civilization/audit-reviewed-authored-terrain.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v440-reviewed-authored-terrain.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v439-installed-device-build-report.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v438-hearth-foundation-count.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v405-negative88-restore-bound.json",
     "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz"
   ]
 }
