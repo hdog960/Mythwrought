@@ -39,7 +39,7 @@ const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const brookmereVisit = process.argv.includes('--brookmere-visit');
 const athenaeum = process.argv.includes('--athenaeum');
 const publican = process.argv.includes('--publican');
-assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch, reviewedArchive].filter(Boolean).length <= 1);
+assert.ok([offline && !reviewedArchive, historical, retrySetup, initialFallback, firstLaunch, reviewedArchive].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
@@ -197,6 +197,12 @@ async function recoverReviewedArchive(page) {
       if (!result.ok) throw Error('Could not recover ' + scope.site + ' ' + result.state);
     }
   }, { archives: regions.map(({ review, placement, paved }) => ({ review, placement, paved })), previous: first.city.before });
+}
+
+async function disconnectInstalledShell(page, context) {
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout, polling: 250 });
+  if (useWebKit) originDisconnected = true;
+  else await context.setOffline(true);
 }
 
 async function readCity(page) {
@@ -696,6 +702,11 @@ try {
       original = [];
       if (reviewedArchive) await recoverReviewedArchive(page);
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
+      if (reviewedArchive && offline) {
+        await enterSeed(page, scope.seed);
+        await disconnectInstalledShell(page, context);
+        await page.reload({ waitUntil: 'domcontentloaded' });
+      }
     } else if (initialFallback) {
       await page.goto(origin + '/rehearse');
       await page.evaluate(async ({ generator, priorSeeds }) => {
@@ -720,11 +731,7 @@ try {
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
       await enterSeed(page, priorSeed);
       assert.equal(await page.evaluate(() => window.__mythwroughtTest?.fourBiomeProfile()?.seed), priorSeed, warnings.join('\n'));
-      if (offline) {
-        await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout, polling: 250 });
-        if (useWebKit) originDisconnected = true;
-        else await context.setOffline(true);
-      }
+      if (offline) await disconnectInstalledShell(page, context);
       original = await getPriorSave();
       await page.locator('#menu').click();
       await page.locator('#seedInput').fill(String(scope.seed));
@@ -810,8 +817,9 @@ try {
       assert.equal(await page.locator('#notice').isHidden(), true);
     }
     assert.deepEqual(await getPriorSave(), original);
-    const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
-      initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : reviewedArchive ? 'recoveredExactArchive' : 'normal';
+    const name = reviewedArchive ? (offline ? 'recoveredInstalledArchive' : 'recoveredExactArchive') :
+      interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
+      initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
     report.runs[name] = {
       ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { dunefluteWriteRecoveredAfterEarlierSettlements: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
