@@ -8,6 +8,7 @@ import { readVillagePlacementSave } from './placement-save-repair.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
+import { reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
 import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverCombinedVillagePlacement, recoverReviewedVillagePlacement } from './service-placement.mjs';
 
 const reviewedSettlements = new Map([
@@ -48,7 +49,7 @@ export function matchesReviewedSettlementReservation(seed, generator, reservatio
 
 /** Call only after the original new-world save has been verified. */
 export function reserveNewReviewedSettlement(storage, seed, generator) {
-  const reservation = reviewedSettlementReservationValue(seed, generator);
+  const reservation = reviewedAuthoredReservationValue(seed, generator) ?? reviewedSettlementReservationValue(seed, generator);
   if (!reservation) return;
   const key = reviewedSettlementReservationKey(seed);
   if (storage.getItem(key) !== null) throw Error('New settlement reservation already exists');

@@ -45,7 +45,7 @@ import {PACK2_LIVE_IDS,PACK2_LIVE_NAMES,isPack2LiveId,pack2IsHinged,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {recordWorldEditFeedback,sampleWorldEditFeedback} from './edit-feedback.mjs';
 import {naturalCaveCorridor,updateCaveDiscovery} from './exploration-cues.mjs';
-import {loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
+import {authoredTerrainSlotKey,authoredTerrainSlotRecord,loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
 import {FourRegionWorld,M2_FOUR_REGION_GENERATOR,M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,isEnvironmentGenerator,canAdmitCombinedRandomSeed} from './manual-biomes/profile-world.mjs';
 import {ensureM5OfflineCache} from './manual-biomes/m5-offline-registration.mjs';
 import {isUnclaimedWorldSeed,loadFourRegionWorld,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
@@ -143,7 +143,7 @@ function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed);
-  if(alphaPreview)return [180,-743,19].find(available)??null;
+  if(alphaPreview)return [180,-743,19,-88].find(available)??null;
   for(let attempt=0;attempt<32;attempt++){
     const seed=crypto.getRandomValues(new Int32Array(1))[0];
     if(available(seed))return seed;
@@ -200,12 +200,24 @@ async function startCivGameFixture(){
 async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   const storage=mountainV8Storage(raw);
   const witness=villagePlacementWitnessKey(seed),reservation=reviewedSettlementReservationKey(seed);
+  let preparedTerrain;
   if(storage.getItem(reservation)!==null||storage.getItem(witness)!==null){
     notice.setAttribute('role','status');
     notice.textContent='Checking the settlement save…';
     notice.hidden=false;
     try{
-      await withReviewedSettlementStartup(seed,()=>{
+      const pending=storage.getItem(reservation);
+      const generator=readFourRegionProfile(storage,seed)?.profile.generator;
+      const authored=pending!==null?(await import('./civilization/reviewed-authored-source.mjs')).reviewedAuthoredReservationValue(seed,generator):null;
+      if(authored!==null&&pending===authored){
+        notice.textContent='Preparing both settlements…';
+        const {finishReviewedAuthoredStartup}=await import('./civilization/reviewed-authored-startup.mjs');
+        const result=await finishReviewedAuthoredStartup({storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
+          reservation:pending,verifyCurrent});
+        if(!result.ok&&!(result.state==='startup-changed'&&storage.getItem(reservation)===null))
+          throw Error('Settlement preparation paused ('+result.state+'). Reload to retry');
+        preparedTerrain=result.authoredTerrain;
+      }else await withReviewedSettlementStartup(seed,()=>{
         if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
         return recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,witness,reservation});
       });
@@ -216,7 +228,18 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     }
   }
   if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
-  return openCombinedVillagePlayLease({storage:raw,seed});
+  const lease=await openCombinedVillagePlayLease({storage:raw,seed});
+  try{
+    const descriptor=storage.getItem(authoredTerrainSlotKey(seed));
+    if(descriptor===null)return lease;
+    if(preparedTerrain&&verifyCurrent()&&descriptor===authoredTerrainSlotRecord(preparedTerrain))
+      return Object.freeze({...lease,authoredTerrain:preparedTerrain});
+    const {openReadyReviewedAuthoredSlot}=await import('./civilization/reviewed-authored-startup.mjs');
+    const ready=await openReadyReviewedAuthoredSlot({storage:raw,indexedDB:globalThis.indexedDB,seed,
+      generator:readFourRegionProfile(storage,seed)?.profile.generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()});
+    if(!ready)throw Error('World requires its verified settlement source and receipts');
+    return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain});
+  }catch(error){lease.close();throw error;}
 }
 
 async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,witness,reservation}){
@@ -301,6 +324,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const localStorage=developmentHost?.storage??(isolatedMountain?mountainV8Storage(rawStorage):rawStorage);
   const rawDatabase=developmentHost?.databaseFactory??globalThis.indexedDB;
   const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase;
+  const authoredSnapshots=new Map();
+  if(villagePlayLease?.authoredTerrain)authoredSnapshots.set(villagePlayLease.seed,villagePlayLease.authoredTerrain);
+  const snapshotOptions={resolveAuthoredTerrain:seed=>authoredSnapshots.get(seed)};
   function requireWorldTransfer(){
     if(developmentHost)throw Error('This Civilization fixture is bound to one world');
     if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
@@ -322,20 +348,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const previous=villagePlayLease;
     if(!previous)return enter();
     if(!previous.isCurrent())throw Error('World save lock closed. Reload before changing worlds.');
-    if(seed===previous.seed)return enter();
+    if(seed===previous.seed)return enter(previous.authoredTerrain);
     const active=world;
     const current=()=>previous.isCurrent()&&villagePlayLease===previous&&world===active&&!changed;
     const lease=await openStockCombinedPlayLease(rawStorage,seed,current);
     try{
       if(!current())
         throw Error('Active world changed before the destination opened');
-      enter();
+      if(lease.authoredTerrain)authoredSnapshots.set(seed,lease.authoredTerrain);
+      enter(lease.authoredTerrain);
     }finally{
       if(villagePlayLease===previous&&world!==active&&world.seed===seed){villagePlayLease=lease;previous.close();}
       else lease.close();
     }
   }
-  function loadWorld(seed){
+  function loadWorld(seed,authoredTerrain){
     // Legacy startup must NEVER silently reuse a seed reserved for the
     // creator's explicitly chosen new cave profile sidecar.
     rejectLegacyWorldWhereCaveExists(localStorage,seed);
@@ -346,7 +373,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(storedProfile){
       if(usesMountainV8Terrain(storedProfile.generator)!==isolatedMountain)
         throw Error('Mountain V8 profile requires its isolated storage session');
-      const result=openM2World(localStorage,planM2WorldChoice(String(seed)));
+      const result=openM2World(localStorage,planM2WorldChoice(String(seed)),{authoredTerrain});
       if(result.recovered)recoveryNote=result.warning||
         'Recovered a verified four-biome profile; export a backup';
       return mountForgottenDepths?.(result.world,localStorage)??result.world;
@@ -365,7 +392,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   try{
     const choice=localStorage.getItem(SELECTED_SEED_KEY);
-    world=loadWorld(choice===null?DEFAULT_WORLD_SEED:worldSeedFromText(choice));
+    world=loadWorld(choice===null?DEFAULT_WORLD_SEED:worldSeedFromText(choice),villagePlayLease?.authoredTerrain);
   }catch(err){
     // A damaged seed is NEVER replaced by auto-saving a fresh starter world.
     storageReadOnly=true;world=new Pack2LiveWorld(new VoxelWorld(DEFAULT_WORLD_SEED));
@@ -863,13 +890,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           }
           if(openSettlement){
             settlement=await openSettlement(ports).catch(()=>null);
-            if(settlement||ownerWorld.seed!==-88)return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
+            if(ownerWorld.seed!==-88||settlement&&!ownerWorld.base.authoredTerrain)
+              return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
           }
           const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
           population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
             ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current})
             .catch(()=>null);
-          return population?[...civCitizens,...population.citizens]:civCitizens;
+          return [...civCitizens,...(settlement?.citizens??[]),...(population?.citizens??[])];
         }
       });
       if(epoch!==mobWriterEpoch){await writer?.close();return;}
@@ -1252,7 +1280,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const frameHistory=new FrameHistory(360);
   const meshCadence=new MeshFrameCadence({budgetMs:12,maxCooldown:2});
   const gpuRetry=new GpuUploadRetry({baseDelayMs:250,maxDelayMs:8000});
-  const mirrorQueue=new MirrorWriteQueue(raw=>writeMirror(raw,databaseFactory));
+  const mirrorQueue=new MirrorWriteQueue(raw=>writeMirror(raw,databaseFactory,snapshotOptions));
   const mirrorStatus=document.getElementById('mirrorStatus');
   const mirrorSlot=document.getElementById('mirrorSlot');
   const mirrorDownload=document.getElementById('mirrorDownload');
@@ -1270,7 +1298,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!raw||raw!==JSON.stringify(world.save()))
       throw Error('Live world does not match a verified primary save. Use SAVE first.');
     if(world.base instanceof FourRegionWorld){
-      const verified=openM2World(localStorage,planM2WorldChoice(String(world.seed)));
+      const verified=openM2World(localStorage,planM2WorldChoice(String(world.seed)),{authoredTerrain:world.base.authoredTerrain});
       const bundle=exportM2World(world);
       if(verified.warning||exportM2World(verified.world)!==bundle)
         throw Error('Live profile or Pack 2 state differs from the verified save. Use SAVE first.');
@@ -1279,7 +1307,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     return raw;
   }
   function queueMirror(seed,raw){
-    return mirrorQueue.enqueue(raw).then(
+    return mirrorQueue.enqueue(raw,snapshotOptions).then(
       result=>{mirrorStatus.textContent='Verified device mirror for seed '+seed+
         ', '+result.edits+' edits. The prior verified copy is retained.';return result;},
       error=>{mirrorStatus.textContent='MIRROR NOT VERIFIED for seed '+seed+': '+String(error)+
@@ -5270,7 +5298,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(raw===null)saved='No canonical save for this seed yet';
         else{
           const loaded=world.base instanceof FourRegionWorld?
-            openM2World(localStorage,planM2WorldChoice(String(world.seed))):
+            openM2World(localStorage,planM2WorldChoice(String(world.seed)),{authoredTerrain:world.base.authoredTerrain}):
             loadWorldSafe(localStorage,world.seed);
           const same=JSON.stringify(loaded.world.save())===JSON.stringify(world.save());
           saved=(same?'Current world matches stored edits':'MISMATCH: world edits differ')+
@@ -5325,7 +5353,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let vaultBusy=false,vaultObjectUrl=null;
   function prepareSnapshotRestore(raw,seed){
     rejectLegacyWorldWhereCaveExists(localStorage,seed);
-    const restored=inspectSnapshotWorld(raw,seed);
+    const restored=inspectSnapshotWorld(raw,seed,snapshotOptions);
     const profile=readFourRegionProfile(localStorage,seed)?.profile;
     if(restored instanceof Pack2LiveWorld){
       if(!profile||JSON.stringify(profile)!==JSON.stringify(restored.base.generationProfile))
@@ -5354,13 +5382,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(vaultBusy)return;
     vaultBusy=true;vaultButtons.forEach(button=>button.disabled=true);
     vaultStatus.textContent='Checking on-device backup storage…';
-    try{await action();}
+    try{
+      if(isolatedMountain&&authoredSnapshots.size===0){
+        const {reviewedAuthoredSeed,openReviewedAuthoredSource}=await import('./civilization/reviewed-authored-source.mjs');
+        const descriptor=localStorage.getItem(authoredTerrainSlotKey(reviewedAuthoredSeed));
+        if(descriptor!==null){
+          const input=await openReviewedAuthoredSource(reviewedAuthoredSeed,readFourRegionProfile(localStorage,reviewedAuthoredSeed)?.profile.generator);
+          if(input&&descriptor===authoredTerrainSlotRecord(input.authoredTerrain))
+            authoredSnapshots.set(reviewedAuthoredSeed,input.authoredTerrain);
+        }
+      }
+      await action();
+    }
     catch(error){vaultStatus.textContent='Device vault: '+String(error.message||error)+'. Live world unchanged unless explicitly stated.';}
     finally{vaultButtons.forEach(button=>button.disabled=false);vaultBusy=false;}
   }
   async function refreshVault(prefer=''){
     clearVaultLink();
-    const records=await listVaultBackups(databaseFactory);
+    const records=await listVaultBackups(databaseFactory,snapshotOptions);
     const selected=prefer||vaultSelect.value;
     vaultSelect.replaceChildren();
     const prompt=document.createElement('option');
@@ -5384,7 +5423,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const capturedSeed=world.seed;
     const raw=world.base instanceof FourRegionWorld?exportM2World(world):JSON.stringify(world.pack2Cells.size?
       pack2ExportBundle(world):world.save());
-    const snapshot=await createVaultBackup(raw,databaseFactory);
+    const snapshot=await createVaultBackup(raw,databaseFactory,snapshotOptions);
     if(capturedSeed!==snapshot.seed)throw Error('Snapshot seed mismatch');
     await refreshVault(snapshot.id);
     vaultStatus.textContent='Verified device backup for seed '+snapshot.seed+
@@ -5394,7 +5433,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   });
   document.getElementById('vaultPrepare').onclick=()=>useVault(async()=>{
     clearVaultLink();
-    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory);
+    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory,snapshotOptions);
     // A second user tap on the actual link preserves Safari's download gesture.
     vaultObjectUrl=URL.createObjectURL(new Blob([snapshot.raw],{type:'application/json'}));
     vaultLink.href=vaultObjectUrl;
@@ -5406,7 +5445,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     requireWorldTransfer();
     clearVaultLink();
     const activeSeed=world.seed;
-    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory);
+    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory,snapshotOptions);
     const candidate=prepareSnapshotRestore(snapshot.raw,snapshot.seed);
     // Always require approval, including when restoring a different seed.
     if(!window.confirm('RESTORE device backup for seed '+snapshot.seed+' with '+snapshot.edits+
@@ -5449,7 +5488,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   document.getElementById('vaultDelete').onclick=()=>useVault(async()=>{
     clearVaultLink();
     const id=chosenVaultId();
-    const all=await listVaultBackups(databaseFactory);
+    const all=await listVaultBackups(databaseFactory,snapshotOptions);
     const entry=all.find(item=>item.id===id);
     if(!entry)throw Error('Selected backup no longer exists');
     if(!window.confirm('Permanently DELETE only this device backup from seed '+(entry.seed??'?')+
@@ -5517,7 +5556,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   });
   document.getElementById('mirrorCheck').onclick=()=>withMirror(async()=>{
     await settleMirrorWrites();
-    const state=await inspectMirror(world.seed,databaseFactory);
+    const state=await inspectMirror(world.seed,databaseFactory,snapshotOptions);
     if(!state.exists){mirrorStatus.textContent='No device mirror for seed '+world.seed+'. Save and SYNC to make one.';return;}
     const summarize=(label,slot)=>label+': '+(slot===null?'absent':
       slot.valid?'verified, '+slot.edits+' edits, '+slot.createdAt:'DAMAGED ('+slot.error+')');
@@ -5529,7 +5568,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   document.getElementById('mirrorPrepare').onclick=()=>withMirror(async()=>{
     await settleMirrorWrites();
     const selectedSeed=world.seed,selectedVersion=mirrorSlot.value;
-    const snap=await getMirrorCopy(selectedSeed,selectedVersion,databaseFactory);
+    const snap=await getMirrorCopy(selectedSeed,selectedVersion,databaseFactory,snapshotOptions);
     if(world.seed!==selectedSeed)throw Error('Active world changed during export; select this seed again');
     mirrorDownloadUrl=URL.createObjectURL(new Blob([snap.raw],{type:'application/json'}));
     mirrorDownload.href=mirrorDownloadUrl;
@@ -5542,7 +5581,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(storageReadOnly)throw Error('Read-only startup protection active; use the regular IMPORT flow to repair damaged saved bytes');
     await settleMirrorWrites(); // Never let an older queued write race a restore.
     const seed=world.seed,which=mirrorSlot.value;
-    const snap=await getMirrorCopy(seed,which,databaseFactory);
+    const snap=await getMirrorCopy(seed,which,databaseFactory,snapshotOptions);
     const candidate=prepareSnapshotRestore(snap.raw,seed);
     if(!window.confirm('RESTORE the '+which+' verified mirror of seed '+seed+
       ' with '+snap.edits+' edits? The current primary will be kept in the previous-good local backup. Cancel changes nothing.')){
@@ -5900,8 +5939,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       rejectLegacyWorldWhereCaveExists(localStorage,next);
       if(!storageReadOnly&&!save())throw Error('Current world is not verified saved. Export before switching.');
-      await enterCombinedVillageSlot(next,()=>{
-        const candidate=loadWorld(next);
+      await enterCombinedVillageSlot(next,authoredTerrain=>{
+        const candidate=loadWorld(next,authoredTerrain);
         const result=candidate.base instanceof FourRegionWorld?
           saveM2World(localStorage,candidate):
           saveWorldSafe(localStorage,candidate);
@@ -5945,7 +5984,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const exported=profiled?JSON.parse(exportM2World(world)):
         (world.pack2Cells.size?pack2ExportBundle(world):world.save());
       const data=JSON.stringify(exported,null,2);
-      if(profiled)inspectM2WorldExport(data); // Profile and Pack 2 must BOTH survive.
+      if(profiled)inspectM2WorldExport(data,{authoredTerrain:world.base.authoredTerrain});
       else{
         importWorldData(data); // Legacy schema-1 fields remain valid and unchanged.
         if(exported.pack2)pack2ImportBundle(exported,world.base);

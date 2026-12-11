@@ -182,7 +182,7 @@ export function inspectM2WorldExport(raw,{authoredTerrain}={}){
   return Object.freeze({mode:'legacy',world,seed:base.seed});
 }
 
-export function inspectSnapshotWorld(raw,seed,{authoredTerrain}={}){
+export function inspectSnapshotWorld(raw,seed,{authoredTerrain,resolveAuthoredTerrain}={}){
   if(typeof raw!=='string'||raw.length>MAX_IMPORT_BYTES)throw Error('Snapshot is invalid or oversized');
   const record=JSON.parse(raw);
   if(record?.kind!=='mythwrought-four-biomes-export'){
@@ -193,7 +193,8 @@ export function inspectSnapshotWorld(raw,seed,{authoredTerrain}={}){
     if(seed!==undefined&&seed!==world.seed)throw Error('Snapshot world seed mismatch');
     return world;
   }
-  const {world}=inspectM2WorldExport(raw,{authoredTerrain});
+  const terrain=authoredTerrain??(record.version===2?resolveAuthoredTerrain?.(record.profile?.seed):undefined);
+  const {world}=inspectM2WorldExport(raw,{authoredTerrain:terrain});
   if(seed!==undefined&&seed!==world.seed)throw Error('Snapshot world seed mismatch');
   return world;
 }

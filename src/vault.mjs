@@ -66,33 +66,33 @@ async function withVault(factory,task){
 function assertRecordId(id){
   if(typeof id!=='string'||!/^v010:[0-9a-z]+:[0-9a-z]{8,}$/i.test(id))throw Error('Invalid vault snapshot identifier');
 }
-export function makeVaultRecord(raw,id,createdAt=new Date().toISOString()){
+export function makeVaultRecord(raw,id,createdAt=new Date().toISOString(),options){
   assertRecordId(id);
   if(typeof raw!=='string'||raw.length>MAX_IMPORT_BYTES)throw Error('Vault payload is too large');
-  const world=inspectSnapshotWorld(raw);
+  const world=inspectSnapshotWorld(raw,undefined,options);
   return {id,seed:world.seed,raw,checksum:saveFingerprint(raw),edits:world.edits.size,
     format:1,createdAt};
 }
-export function validateVaultRecord(record){
+export function validateVaultRecord(record,options){
   if(!record||record.format!==1)throw Error('Unsupported or missing vault record format');
   assertRecordId(record.id);
   if(typeof record.raw!=='string'||record.raw.length>MAX_IMPORT_BYTES||
       record.checksum!==saveFingerprint(record.raw))throw Error('Vault checksum mismatch');
-  const world=inspectSnapshotWorld(record.raw,record.seed);
+  const world=inspectSnapshotWorld(record.raw,record.seed,options);
   if(!Number.isInteger(record.edits)||record.edits!==world.edits.size)throw Error('Vault edit count mismatch');
   if(typeof record.createdAt!=='string'||!Number.isFinite(Date.parse(record.createdAt)))
     throw Error('Vault snapshot has invalid timestamp');
   return {id:record.id,seed:world.seed,raw:record.raw,checksum:record.checksum,
     edits:world.edits.size,createdAt:record.createdAt};
 }
-export async function listVaultBackups(factory=globalThis.indexedDB){
+export async function listVaultBackups(factory=globalThis.indexedDB,options){
   return withVault(factory,async db=>{
     const tx=db.transaction(VAULT_STORE,'readonly');
     const done=transactionFinished(tx),records=await requestResult(tx.objectStore(VAULT_STORE).getAll());
     await done;
     return records.map(record=>{
       try{
-        const valid=validateVaultRecord(record);
+        const valid=validateVaultRecord(record,options);
         return {id:valid.id,seed:valid.seed,edits:valid.edits,createdAt:valid.createdAt,valid:true};
       }catch(error){
         return {id:String(record?.id??''),seed:Number.isInteger(record?.seed)?record.seed:null,
@@ -101,14 +101,14 @@ export async function listVaultBackups(factory=globalThis.indexedDB){
     }).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   });
 }
-export async function inspectVaultBackup(id,factory=globalThis.indexedDB){
+export async function inspectVaultBackup(id,factory=globalThis.indexedDB,options){
   assertRecordId(id);
   return withVault(factory,async db=>{
     const tx=db.transaction(VAULT_STORE,'readonly');
     const done=transactionFinished(tx),record=await requestResult(tx.objectStore(VAULT_STORE).get(id));
     await done;
     if(!record)throw Error('Selected device backup no longer exists');
-    return validateVaultRecord(record);
+    return validateVaultRecord(record,options);
   });
 }
 // Corrupt records claiming a seed still occupy capacity: never rotate away
@@ -117,12 +117,12 @@ export function vaultSeedAtCapacity(records,seed){
   if(!Array.isArray(records)||!Number.isInteger(seed))throw Error('Invalid vault capacity inputs');
   return records.filter(item=>item?.seed===seed).length>=MAX_SNAPSHOTS_PER_SEED;
 }
-export async function createVaultBackup(raw,factory=globalThis.indexedDB){
+export async function createVaultBackup(raw,factory=globalThis.indexedDB,options){
   // Snapshot construction/validation is outside the transaction, so an invalid
   // world can never touch a healthy prior IndexedDB snapshot.
   const stamp=new Date().toISOString();
   const id='v010:'+Date.now().toString(36)+':'+Math.random().toString(36).slice(2,12);
-  const record=makeVaultRecord(raw,id,stamp);
+  const record=makeVaultRecord(raw,id,stamp,options);
   // Check capacity in the SAME readwrite transaction as insertion.
   // Separate reads allow two tabs to both see five backups and create seven.
   await withVault(factory,async db=>{
@@ -138,7 +138,7 @@ export async function createVaultBackup(raw,factory=globalThis.indexedDB){
     store.add(record);
     await done;
   });
-  const saved=await inspectVaultBackup(record.id,factory);
+  const saved=await inspectVaultBackup(record.id,factory,options);
   if(saved.raw!==raw||saved.checksum!==record.checksum)
     throw Error('Device backup read-back does not match the original bytes');
   return {id:record.id,seed:record.seed,createdAt:record.createdAt,edits:record.edits};

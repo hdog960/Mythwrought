@@ -1,7 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedAuthoredTerrain } from './reviewed-authored-terrain.mjs';
 
-const seed = -88;
+export const reviewedAuthoredSeed = -88;
 const generator = WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
 const sites = [
   { site: 'civ:surface-v1:-88:3:1',
@@ -17,7 +17,7 @@ const sites = [
 ];
 
 export function reviewedAuthoredReservationValue(worldSeed, worldGenerator) {
-  return worldSeed === seed && worldGenerator === generator ? generator + ':authored-cities-v1' : null;
+  return worldSeed === reviewedAuthoredSeed && worldGenerator === generator ? generator + ':authored-cities-v1' : null;
 }
 
 async function readSource({ url, bytes, archiveSha256, site, placementSha256, sha256 }) {
@@ -48,7 +48,7 @@ async function readSource({ url, bytes, archiveSha256, site, placementSha256, sh
 export async function openReviewedAuthoredSource(worldSeed, worldGenerator) {
   if (!reviewedAuthoredReservationValue(worldSeed, worldGenerator)) return null;
   const sources = Object.freeze(await Promise.all(sites.map(readSource)));
-  const authoredTerrain = await openReviewedAuthoredTerrain({ seed, generator, sources });
+  const authoredTerrain = await openReviewedAuthoredTerrain({ seed: reviewedAuthoredSeed, generator, sources });
   if (!authoredTerrain) throw Error('Reviewed settlement terrain could not be verified');
   return Object.freeze({ authoredTerrain, sources });
 }

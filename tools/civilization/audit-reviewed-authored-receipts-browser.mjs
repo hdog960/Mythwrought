@@ -19,7 +19,8 @@ const server = createServer(async (request, response) => {
     }
     const file = resolve(source, decodeURIComponent(pathname.slice(1)));
     if (!file.startsWith(source + sep) || !file.endsWith('.mjs')) return response.writeHead(404).end();
-    response.writeHead(200, { 'Content-Type': 'text/javascript' }).end(await readFile(file));
+    const bytes = await readFile(file);
+    response.writeHead(200, { 'Content-Type': 'text/javascript' }).end(bytes);
   } catch {
     response.writeHead(404).end();
   }

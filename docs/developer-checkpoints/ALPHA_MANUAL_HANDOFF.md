@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v437 integrates the exact retained Twilight and Stars sources in the original sky pass. The installed Chromium profile retained the historical save offline and recovered the existing lunar shader after a real context loss. Continue the current checkpoint’s next task. Use the Unified Alpha roadmap and continuation register for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v437 installed evidence](evidence/2026-12-11/v437-original-twilight-stars.json)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v443 opens both original seed −88 cities in the normal Alpha Preview menu. The installed Chromium run verified offline creation, the exact four receipts, the original roles, Mine and Save, vault and mirror, and a disconnected cold reopen. Continue the current checkpoint’s next task. Use the Unified Alpha roadmap and continuation register for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v443 installed evidence](evidence/2026-12-11/v443-stock-authored-cities.json)
 
 ## Physical iPhone recorder qualification
 
@@ -57,7 +57,11 @@ node tools/civilization/audit-reviewed-authored-terrain.mjs --receipt-fixture=/t
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-reviewed-authored-receipts-browser.mjs /tmp/mythwrought-receipts-fixture.json
 ```
 
-Run the same Chromium audit with `--startup` in place of the fixture path to reproduce source verification, interrupted Pack 2 journal recovery and the shared play-lease gate. Ordinary startup still needs to pass the authenticated terrain into each native profile reader and include both archives in the offline package. Preserve existing one-site registrations on earlier seed −88 saves. [Two-city startup recovery](evidence/2026-12-11/v442-reviewed-authored-startup.json)
+Run the same Chromium audit with `--startup` in place of the fixture path to reproduce source verification, interrupted Pack 2 journal recovery and the shared play-lease gate. Candidate v443 connects this path to ordinary Alpha Preview and includes both archives in the offline manifest. The stock audit preserves a historical save, creates both settlements offline, mines an original paving piece, and verifies the exact cold save. Use the portable version-2 descriptor to qualify the matching authored source before restoring a new seed from an export. [Two-city startup recovery](evidence/2026-12-11/v442-reviewed-authored-startup.json) · [Stock offline replay](evidence/2026-12-11/v443-stock-authored-cities.json)
+
+```sh
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-stock-authored-cities.mjs
+```
 
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 

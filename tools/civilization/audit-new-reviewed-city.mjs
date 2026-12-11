@@ -676,6 +676,15 @@ try {
       ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
     }) : await browser.newContext(options);
     if (useWebKit) webkitContext = context;
+    if (temperate) await context.addInitScript(({ key, legacy }) => {
+      // Keep the v392 single-city startup rehearsal reproducible. The separate
+      // stock-authored-cities audit uses the current untouched reservation.
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, value) {
+        return write.call(this, name, this === localStorage && name === key &&
+          value === legacy + ':authored-cities-v1' ? legacy : value);
+      };
+    }, { key: reservationKey, legacy: reservationValue });
     if (interrupt) await context.addInitScript(({ interruption, witness, multipleRegions }) => {
       const write = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
