@@ -57,6 +57,8 @@ node tools/civilization/audit-reviewed-authored-terrain.mjs --receipt-fixture=/t
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-reviewed-authored-receipts-browser.mjs /tmp/mythwrought-receipts-fixture.json
 ```
 
+Run the same Chromium audit with `--startup` in place of the fixture path to reproduce source verification, interrupted Pack 2 journal recovery and the shared play-lease gate. Ordinary startup still needs to pass the authenticated terrain into each native profile reader and include both archives in the offline package. Preserve existing one-site registrations on earlier seed −88 saves. [Two-city startup recovery](evidence/2026-12-11/v442-reviewed-authored-startup.json)
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh
