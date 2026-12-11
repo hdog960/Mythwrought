@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d93737d40af5d15c68afaeec4fc42915887538cf",
+  "head": "0d21dcd6d76a1e23e46ccd6324eba332e8404ae2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Stock Verdant Stone and cross-owner cold-offline recovery",
+  "phase": "Original Silver Willow regeneration on the generated Verdant terrain",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Installed Chromium v479 verified that original deposit owner 11,-15,-2 was absent before aiming from the supported ramp and resident when stock Mine became available. Six owners were present. Stock Mine committed one Verdant Stone at revision 17. Offline cold reopen restored the exact underground position, depleted target and all original receipt bytes. The main world's five gateway edits and all five earlier saves remained exact.",
-  "blocker": "The target physical iPhone is needed for Home Screen and Recorder acceptance.",
-  "remaining": "Admit the original scoped Silver Willow leaf at [260,31,-538] under the existing renewal calendar and live inventory owner. The wider Web Alpha scope and physical-device gates remain open.",
-  "next": "Connect the original Silver Willow leaf on generated seed 27193 at [260,31,-538], preserve the earlier signed record and verify a second original cutting after the one-world-day regrowth.",
+  "done": "Candidate v480 connects the exact original Silver Willow leaf on seed 27193 to the same registered renewal owner as the signed leaf. The original 33-position native route passes in both directions after the leaf is cut. One-world-day regrowth keeps the original typed receipt and waits until the player is outside the regrowing solid leaf's volume. The previous signed Willow and all-world Rosebell native fixtures both passed.",
+  "blocker": "The installed v480 cut-and-regrow replay is in flight. Physical iPhone Home Screen and Recorder qualification remain open.",
+  "remaining": "Finish the installed stock first cutting, offline cold restore and second cutting after the original day. Continue the original generated Wind Reliquary placement using the protected native site planner. Remaining Alpha and target-device release gates are open.",
+  "next": "Complete the stock Silver Willow two-cut replay. Then find an original protected native Wind Reliquary entrance connected to the generated cave.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-verdant-stone passed the reproduction that v478 failed, the stock receipt, and exact cold-offline recovery.",
-    "git diff --check passed. The v479 runtime and all 971 source cache pins match checkpoint 816."
+    "node dev-recovery/probe-generated-aetherwilds-willow.mjs passed the original ray, 33-position native paths, original duration and occupied-solid deferral.",
+    "node tests/aetherwilds-willow-cutting-native.mjs and node tests/aetherwilds-rosebell-renewal-native.mjs passed. All 16 focused app and cache checks passed, and the v480 manifest verifies all 971 sources.",
+    "Both changed JavaScript modules passed syntax checks. git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v479-stock-generated-verdant-stone.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v479-verdant-stone-observation-native.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/aetherwilds-flora-renewal.mjs",
+    "dev-recovery/probe-generated-aetherwilds-willow.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v480-generated-verdant-willow-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v480-generated-verdant-willow-route.json",
+    "tests/world-ascension-peaks-offline-browser.mjs"
   ],
   "recovery": [
-    "Use the v479 stock report for the exact receipt, absent-before-aim owner and six-owner scene.",
-    "The next original Willow approach is [257,27,-539] and the verified leaf is [260,31,-538] with aim [260.5,31.5,-537.5]. Apply the established one-world-day growth and occupied-body rules.",
-    "The public Home Screen remains on 20261129-veilreach-corrective-v2 pending the applicable Web Alpha release gate."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-silver-willow.",
+    "Keep the old signed scoped leaf record and the Rosebell array format. The generated site uses the same one-world-day renewal and hold-while-occupied rule.",
+    "Public Home Screen remains 20261129-veilreach-corrective-v2 pending Web Alpha qualification."
   ]
 }
