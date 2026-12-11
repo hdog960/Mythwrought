@@ -59,6 +59,8 @@ function command(at, hit, kind) {
 }
 command(gateMark, gate[1], 'spore-entry');
 assert.deepEqual(trial.openTrial(), gate.map(({ x, y, z }) => [x, y, z]));
+assert.equal(trial.prepareGallery(state.sporeTrial.relays, revision), false);
+assert.equal(owner.validate({ ...state.sporeTrial, gallery: 'trial-verified' }), false);
 for (const [ordinal, expected] of [[0, [1, 1, 0]], [1, puzzle22(2).goal]]) {
   const device = devices[ordinal];
   command(device.approach, device.interaction, 'spore-toggle');
@@ -68,8 +70,6 @@ for (const [ordinal, expected] of [[0, [1, 1, 0]], [1, puzzle22(2).goal]]) {
 const roomRoute = Array.from({ length: devices.at(-1).approach.x - anchor.x + 1 }, (_, index) => ({ ...anchor, x: anchor.x + index }));
 const trialWalk = walk(roomRoute);
 assert.equal(state.sporeTrial.relays.complete, true);
-assert.equal(trial.prepareGallery(state.sporeTrial.relays, revision), false);
-assert.equal(owner.validate({ ...state.sporeTrial, gallery: 'trial-verified' }), false);
 const reopened = createAetherwildsArrival(seed, { generator });
 for (const changed of reopened.sporeTrial.openTrial()) assert.equal(reopened.world.get(...changed), world.get(...changed));
 console.log(JSON.stringify({ seed, site, naturalApproach, surfacePositions: evidence.surfacePositions,

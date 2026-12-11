@@ -3,7 +3,7 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
-import { MYCELIAL_GATE, createAetherwildsMycelialGallery, createAetherwildsBloomSanctum } from './aetherwilds-fungal-rooms.mjs';
+import { GENERATED_MYCELIAL_GATE, MYCELIAL_GATE, createAetherwildsMycelialGallery, createAetherwildsBloomSanctum } from './aetherwilds-fungal-rooms.mjs';
 
 const title = dungeonRoom12(2, 1).name;
 const matches = (cell, p) => cell[0] === p.x && cell[1] === p.y && cell[2] === p.z;
@@ -16,6 +16,7 @@ export const [SPORE_TRIAL_ENTRY, MYCELIAL_GALLERY, BLOOM_SANCTUM] = dungeonGraph
 
 export function createAetherwildsSporeTrial(composed, { generated = false } = {}) {
   const { id: site, anchor, bounds } = generated ? generatedSite : signedSite;
+  const portal = generated ? GENERATED_MYCELIAL_GATE : MYCELIAL_GATE;
   let view, prepared, gallery, preparedGallery, sanctum, preparedSanctum;
   function originalView() {
     if (view) return view;
@@ -44,10 +45,10 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     return view.gate.map(({ x, y, z }) => [x, y, z]);
   }
   function prepareGallery(relays, revision) {
-    if (generated || !view?.open || relays?.complete !== true || !dungeonAdvance12(2, { ...MYCELIAL_GALLERY,
+    if (!view?.open || relays?.complete !== true || !dungeonAdvance12(2, { ...MYCELIAL_GALLERY,
       dimension: DIMENSION, resident: true, pending: false, revision,
       ownerProof: relays.result === 'request-owner-puzzle-verification' })) return false;
-    preparedGallery ??= createAetherwildsMycelialGallery(composed, view);
+    preparedGallery ??= createAetherwildsMycelialGallery(composed, view, { generated });
     return true;
   }
   function openGallery(relays, revision) {
@@ -57,7 +58,7 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     return gallery.changed;
   }
   function prepareSanctum(revision) {
-    if (!gallery || !dungeonAdvance12(2, { ...BLOOM_SANCTUM, dimension: DIMENSION, resident: true,
+    if (generated || !gallery || !dungeonAdvance12(2, { ...BLOOM_SANCTUM, dimension: DIMENSION, resident: true,
       pending: false, revision, ownerProof: true })) return false;
     preparedSanctum ??= createAetherwildsBloomSanctum(composed, gallery);
     return true;
@@ -69,7 +70,7 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     return sanctum.changed;
   }
   function observe(player, eye, facing, resident, terrain) {
-    const galleryPosition = player && !sanctum && gallery?.observe(player);
+    const galleryPosition = !generated && player && !sanctum && gallery?.observe(player);
     if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
       return { kind: 'spore-sanctum', position: galleryPosition };
     if (!player?.onGround || Math.abs(player.feet - anchor.y) > .06 || player.x < bounds.L ||
@@ -82,8 +83,8 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     if (!hit || !resident(...hit.cell)) return null;
     if (!current.open) return position.x < current.gate[0].x && current.gate.some(point => matches(hit.cell, point)) ?
       { kind: 'spore-entry', position, cell: hit.cell } : null;
-    if (!generated && !gallery && position.x === MYCELIAL_GATE.x - 1 && position.z === MYCELIAL_GATE.z &&
-        hit.cell[0] === MYCELIAL_GATE.x && hit.cell[2] === MYCELIAL_GATE.z &&
+    if (!gallery && position.x === (portal.fromX ?? portal.x - 1) && position.z === (portal.fromZ ?? portal.z) &&
+        hit.cell[0] === portal.x && hit.cell[2] === portal.z &&
         hit.cell[1] >= anchor.y && hit.cell[1] <= anchor.y + 2) return { kind: 'spore-gallery', position, cell: hit.cell };
     const ordinal = current.devices.findIndex(device => matches(hit.cell, device.interaction) &&
       matches([position.x, position.y, position.z], device.approach));
@@ -103,6 +104,6 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
       Math.abs(feet - anchor.y) <= .1 ? title : null);
   }
   if (generated) originalView();
-  return Object.freeze({ site, supportsGallery: !generated, cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
+  return Object.freeze({ site, supportsSanctum: !generated, cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
     observe, toggle, nameAt });
 }

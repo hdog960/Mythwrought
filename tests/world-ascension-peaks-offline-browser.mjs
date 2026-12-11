@@ -48,7 +48,8 @@ const alphaGeneratedWillow = process.argv.includes('--alpha-generated-silver-wil
 const alphaGeneratedWindReturn = process.argv.includes('--alpha-generated-wind-return');
 const alphaGeneratedWindArchive = alphaGeneratedWindReturn || process.argv.includes('--alpha-generated-wind-archive');
 const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includes('--alpha-generated-wind-reliquary');
-const alphaGeneratedSporeTrial = process.argv.includes('--alpha-generated-spore-trial');
+const alphaGeneratedMycelialGallery = process.argv.includes('--alpha-generated-mycelial-gallery');
+const alphaGeneratedSporeTrial = alphaGeneratedMycelialGallery || process.argv.includes('--alpha-generated-spore-trial');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
   alphaGeneratedWindTrial || alphaGeneratedSporeTrial;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
@@ -1376,18 +1377,56 @@ async function verifyGeneratedSporeTrial({ readRelic, status, ready }) {
     assert.equal(action.revision, opened.revision + ordinal + 1);
     assert.deepEqual(JSON.parse(action.state).sporeTrial.relays.values, values);
   }
+  const relays = JSON.parse(await readRelic());
+  assert.equal(JSON.parse(relays.state).sporeTrial.relays.complete, true);
+  assert.deepEqual(relays.receipts.slice(0, prior.revision), prior.receipts);
+  assert.deepEqual(relays.receipts.filter(row => row.request.source === 'aetherwilds:spore-lantern')
+    .map(row => JSON.parse(row.outcome).action), ['spore-entry', 'spore-toggle', 'spore-toggle']);
+  if (alphaGeneratedMycelialGallery) {
+    return verifyGeneratedMycelialGallery({ readRelic, status, ready, tap, aim }, relays, prior.revision);
+  }
   await saveGeneratedAetherwildsPosition(status);
   const bytes = await readRelic(), saved = JSON.parse(bytes), trial = JSON.parse(saved.state).sporeTrial;
-  assert.equal(trial.relays.complete, true);
-  assert.deepEqual(saved.receipts.slice(0, prior.revision), prior.receipts);
-  assert.deepEqual(saved.receipts.filter(row => row.request.source === 'aetherwilds:spore-lantern')
-    .map(row => JSON.parse(row.outcome).action), ['spore-entry', 'spore-toggle', 'spore-toggle']);
   startPhase('cold-open the exact Fungal trial and both relay receipts offline');
   await reopenGeneratedAetherwilds(ready, status);
   assert.equal(await readRelic(), bytes);
   assert.equal(await page.getByRole('button', { name: 'Open Mycelial Gallery', exact: true }).isVisible(), false);
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
   return { site, trial, exactOfflineRecovery: true, receipts: saved.receipts.slice(prior.revision) };
+}
+
+async function verifyGeneratedMycelialGallery({ readRelic, status, ready, tap, aim }, relays, originRevision) {
+  const { entrance, route, center } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v486-generated-mycelial-gallery-route.json', import.meta.url)));
+  const { approach: [x, feet, z] } = entrance;
+  startPhase('open the original Mycelial Gallery from the earned Fungal relay trial');
+  await walkToDungeonPoint([x, feet, 57]);
+  await walkToDungeonPoint([x, feet, z]);
+  await aim({ x, y: feet + 1, z: z + 1 });
+  await tap('Open Mycelial Gallery');
+  await status('Mycelial Gallery opened');
+  const opened = JSON.parse(await readRelic());
+  const trial = JSON.parse(opened.state).sporeTrial;
+  assert.equal(trial.gallery, 'trial-verified');
+  assert.equal(opened.revision, relays.revision + 1);
+  assert.deepEqual(opened.receipts.slice(0, relays.revision), relays.receipts);
+
+  startPhase('walk the protected graded passage and cold-open the original Mycelial Gallery');
+  const turns = route.filter((point, index) => index === 0 || index === route.length - 1 ||
+    point.some((value, axis) => value - route[index - 1][axis] !== route[index + 1][axis] - value));
+  for (const [x, floor, z] of turns) await walkToDungeonPoint([x, floor + 1, z]);
+  await walkToDungeonPoint([center.x, center.floor + 1, center.z]);
+  const named = () => page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Mycelial gallery', null, { timeout: 60000 });
+  await named();
+  await saveGeneratedAetherwildsPosition(status);
+  const bytes = await readRelic(), saved = JSON.parse(bytes);
+  await reopenGeneratedAetherwilds(ready, status);
+  await named();
+  assert.equal(await readRelic(), bytes);
+  const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(pose.onGround && Math.abs(pose.feet - center.floor - 1) < .03);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { site: trial.site, trial, pose, exactOfflineRecovery: true, receipts: saved.receipts.slice(originRevision) };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
