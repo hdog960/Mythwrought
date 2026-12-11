@@ -16,7 +16,8 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { createNativeHearthSurvey } from './native-hearth-survey.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { openPavedSettlementSource, replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
+import { openPavedSettlementSource, probeNaturalHearthEntrance,
+  replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, completedFixture, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--native-stage='));
@@ -50,7 +51,8 @@ const brookmereSource = completedFixture === '--archived-brookmere';
 const predecessorFlag = flags.find(flag => flag.startsWith('--after-paving='));
 const predecessorPath = predecessorFlag?.slice('--after-paving='.length);
 const naturalSnow = snowSource && natural;
-const snowRoofScout = flags.includes('--snow-roof-scout');
+const snowPlotScout = flags.includes('--snow-plot-scout');
+const snowRoofScout = snowPlotScout || flags.includes('--snow-roof-scout');
 const snowGreenhouseFirst = flags.includes('--snow-greenhouse-first');
 const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
 const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
@@ -63,7 +65,7 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
     !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
   (!predecessorFlag || predecessorPath && (brookmereSource || useGeneratedSnow) && (paved || snowRoofScout)) &&
-  (!snowRoofScout || useGeneratedSnow && !stageFlag && !batched) &&
+  (!snowRoofScout || useGeneratedSnow && !stageFlag && !batched && !(snowPlotScout && flags.includes('--snow-roof-scout'))) &&
   (!snowGreenhouseFirst || useGeneratedSnow && !snowRoofScout) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
   (!(woodlandSource || brookmereSource) || !natural) &&
@@ -73,13 +75,14 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon',
-      '--generated-spore-profile', '--generated-root-profile', '--snow-roof-scout', '--snow-greenhouse-first'].includes(flag)),
+      '--generated-spore-profile', '--generated-root-profile', '--snow-roof-scout', '--snow-plot-scout',
+      '--snow-greenhouse-first'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
     'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, or --generated-root-profile for v52. ' +
     'Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --after-paving=PATH with --paved-road for archived Brookmere or a generated Snow intake, ' +
-    'or use --snow-roof-scout for a read-only Snow roof and glazing survey. ' +
+    'Use --snow-roof-scout for a read-only Snow roof and glazing survey or --snow-plot-scout to add exact native clearance and entrances. ' +
     'Use --snow-greenhouse-first to reserve a qualified greenhouse pose before the other Snow plots.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -255,25 +258,44 @@ if (stagePath || naturalSnow) {
 }
 if (snowRoofScout) {
   const site = discoverSettlementSite(world, regionX, regionZ);
-  const roofs = offered.filter(entry => ['house', 'tavern', 'greenhouse'].includes(entry.category)).map(entry => {
-    const poses = [];
+  const bottlenecks = ['greenhouse', 'tavern', 'house'];
+  const roofs = [];
+  for (const category of bottlenecks) {
+    const entry = offered.find(entry => entry.category === category);
+    assert.ok(entry, 'The original Snow cohort is missing ' + category);
+    const poses = [], walked = [];
     let naturalBearingCandidates = 0, roofCompatible = 0, meshCompatible = 0;
-    const scan = scanHearthPlot(world, site, entry.placement, (_contract, pose) => {
+    const scan = scanHearthPlot(world, site, entry.placement, (contract, pose, terrain) => {
       naturalBearingCandidates++;
       if (snowSurvey.roofFits(entry.canonicalId, pose)) {
         roofCompatible++;
         if (snowSurvey.manual14Fits(entry.canonicalId, pose)) {
           meshCompatible++;
           if (poses.length < 8) poses.push(pose);
+          if (snowPlotScout) return planBuildingPlacement(contract, pose, terrain);
         }
       }
       return { ok: false, reason: 'read-only-scout' };
-    }, classification, snowSurvey.plotOptions(entry, site));
+    }, classification, {
+      ...snowSurvey.plotOptions(entry, site),
+      acceptPlacement(candidate) {
+        if (candidate.approaches[0]?.length &&
+            probeNaturalHearthEntrance(world, snowOverlays.get(entry.canonicalId), candidate, hearthsDoorCrossing)) {
+          const { origin, turns } = candidate.plan;
+          walked.push({ origin, turns, approach: candidate.approaches[0] });
+        }
+        return walked.length === 3;
+      },
+    });
     let progress = scan.next();
     while (!progress.done) progress = scan.next();
-    return { canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion, tested: progress.value.attempts,
-      naturalBearingCandidates, roofCompatible, meshCompatible, samplePoses: poses };
-  });
+    roofs.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion, tested: progress.value.attempts,
+      naturalBearingCandidates, roofCompatible, meshCompatible, samplePoses: poses,
+      ...(snowPlotScout ? { nativeWalkedPoses: walked, completedSearch: walked.length < 3 } : {}) });
+    // A corridor without a native greenhouse, tavern or cottage cannot host
+    // the original cohort. Skip the later checks once one of them fails.
+    if (snowPlotScout && !walked.length) break;
+  }
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   // The native planner still has to check clearance, foundation fills, entrances,
   // combined fixture budgets and road access. This branch creates no placement.

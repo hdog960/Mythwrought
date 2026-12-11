@@ -173,6 +173,12 @@ The v52 northeast Snow corridor at region `[-4,1]` had five districts with broad
 
 Run `audit-settlement-survey.mjs PINNED_BUILDER --archived-snow-intake --snow-source --natural-layout --snow-quadrant=ne --generated-root-profile --generated-region=-5,1 --after-paving=V52_DESERT_STAGE --snow-roof-scout` for the read-only roof and bearing pass. The recorded run ruled out that new corridor before attempting any materialization. Choose another natural site and only run the full placement after both original roofs have feasible poses. [Exact roof and bearing report](evidence/2026-12-11/v493-v52-snow-west-roof-scout.json)
 
+Use `--snow-plot-scout` in place of `--snow-roof-scout` to include the native Builder clearances and real entrance walks. The suburb candidate requires the original cottage, tavern and greenhouse. The scout stops when a required building has no verified pose. Check the latest unsuccessful corridors before choosing the next site. [Native Snow plot scout](evidence/2026-12-11/v494-v52-snow-farwest-plot-scout.json) · [Greenhouse-first result](evidence/2026-12-11/v494-v52-snow-greenhouse-first-refusal.json)
+
+## Continue the original Duneclasp circuit
+
+The exact wall and six-building district archives are available. Run `audit-duneclasp-authored-compatibility.mjs WALL_STAGE` on the decompressed wall to verify the original typed receipt, compressed storage bounds and disjoint footprint against both existing authored cities. Use `audit-duneclasp-interior-gates.mjs DISTRICT_STAGE GATE_STAGE` for the next two-gate stage, then `audit-duneclasp-trade-district.mjs PINNED_BUILDER GATE_STAGE --stage=TRADE_STAGE`. A later startup source version should bind the additional site without rebinding an existing two-city descriptor. [Wall source](evidence/2026-12-11/v494-duneclasp-wall.stage.json.gz) · [District source](evidence/2026-12-11/v494-duneclasp-district.stage.json.gz) · [Owner bounds and receipt proof](evidence/2026-12-11/v494-duneclasp-authored-compatibility.json)
+
 ## Physical iPhone recorder qualification
 
 Once the exact release candidate is available on the target iPhone, open the installed Home Screen icon in landscape. Under Menu → Advanced → Game Updates, verify the displayed Build against the candidate. Under Device Check, tap Run Device Check and copy the report. Record the iPhone model and iOS version alongside it. Keep the existing icon and saves for the update and offline reopen. The extended personal playtest is separate from these release checks.
