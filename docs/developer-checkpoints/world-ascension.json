@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d55121abbcbd3218ae35c1a1ade41f7d655d590b",
+  "head": "dbb9054934b01dad5f7e587dfc9a47bde3af1109",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — guard a two-city save with missing terrain provenance",
+  "phase": "Web Alpha 1.0 — exact compact authored terrain on cold reopen",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v445 20261211-authored-save-protection-rc1 recognizes both exact seed -88 city receipt pairs when the saved authored terrain reference is absent. Stock Chromium refused to enter the world, independently matched every physical save byte, and reopened both player edits and all four receipts after the original reference returned. An edited historical seed -88 slot still opened with its exact prior bytes and zero settlement receipts.",
-  "blocker": "The production Home Screen release remains on the previous public app. The physical iPhone test depends on the exact final candidate and target device.",
-  "remaining": "Reduce cold startup cost using exact bounded terrain source data and continue the outstanding Unified Alpha system and release gates. Physical iPhone Home Screen and recording qualification remain required.",
-  "next": "Measure and reduce cold source decoding cost for the authored seed -88 slot. Reuse the existing native terrain-run codec to package the two verified paved stage images as a pinned compact read asset. Require exact parity with all 330,768 original cells and both site receipt pins, and keep original archives available for write, import and verified fallback. Validate exact cold readback.",
+  "done": "Candidate v446 20261211-authored-cold-read-rc1 reads the reviewed seed -88 terrain from a 123,128-byte pinned asset on cold reopen. The original authenticated archives total 481,018 bytes and remain available for creation, import and fallback. The compiler reproduced the native stages byte for byte. Local source read samples narrowed from 490–767 ms to 35–71 ms, with every one of 330,768 cells matching the original reader. Chromium opened the same imported save using only the compact terrain request and preserved both edits and all four receipt revisions. Corrupt compact bytes recovered through the two original stage files.",
+  "blocker": "The production Home Screen release stays on the previous public app before release qualification. Physical iPhone Home Screen and recorder evidence are pending.",
+  "remaining": "Reduce first creation work without weakening native writer or shape verification. Continue the outstanding Unified Alpha content, system and physical device gates.",
+  "next": "Reuse the reviewed native construction draft within the same serialized startup instead of rebuilding it before the authoritative receipt write. Keep independent verified native rereads, strict receipts, expired lease and foreign or changed source refusal. Measure the eliminated work and verify an interrupted launch resumes correctly.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Stock Chromium 156 loss and exact restoration of the authored reference",
-    "Stock Chromium exact compatibility for the edited historical same seed",
-    "16 focused update and offline cache checks",
-    "949 source-verified cache entries"
+    "Exact 330,768-cell native parity and corrupted compact fallback",
+    "Chromium 156 normal file import and stock cold compact readback",
+    "16 focused release marker and cache checks",
+    "950 source-verified cache entries"
   ],
   "files": [
-    "src/main.mjs",
+    "src/civilization/reviewed-authored-terrain.mjs",
     "src/civilization/reviewed-authored-source.mjs",
     "src/civilization/reviewed-authored-startup.mjs",
-    "tools/civilization/audit-authored-world-import.mjs"
+    "assets/civilization/negative88-authored/terrain-runs.json.gz",
+    "tools/civilization/build-reviewed-authored-terrain-index.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v445-authored-save-protection.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v445-historical-negative88.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v446-compact-terrain-source.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v446-compact-terrain-stock.json"
   ]
 }
