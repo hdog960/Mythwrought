@@ -80,6 +80,8 @@ The v474 stock coffer combat replay completed six Mine hits and recovered the ex
 
 Candidate v475 maps the fourth physically reviewed gateway onto original generated Underworld terrain. Run `node dev-recovery/probe-generated-aetherwilds-gateway.mjs` for the original 353 cells, both intact thresholds, the two full controller routes, both pedestal sight lines and the unchanged earlier dungeon connector. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-gateway-expedition` for offline stock creation, Aetherheart replay, five durable ore edits, the original paired Lightning Rod, cold dimension position recovery and the return to the main world. Use `--alpha-generated-gateway` for the shorter claim check. [Native evidence and routes](evidence/2026-12-11/v475-generated-aetherwilds-gateway-native.json) · [Installed expedition](evidence/2026-12-11/v475-stock-generated-aetherwilds-expedition.json)
 
+Run `--alpha-generated-drowned-monarch` with the same Chromium test to reproduce the original four-hatch Drowned Monarch route, all three stock fight phases and the exact cold-offline defeat and independent Aetherheart receipt on the same v49 save. The reward site supplies its original proposal and still needs original Artifice item awards. [Installed Drowned Monarch](evidence/2026-12-11/v475-stock-generated-drowned-monarch.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
