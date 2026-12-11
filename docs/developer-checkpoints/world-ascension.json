@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0f4c29ecfe284bb3f0d0b8a719654451e24c8f92",
+  "head": "2c5ecb989201a33b723d8a994bbdbbb2e98e90c9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Installed v51 village entrances, visuals and exact saved structures",
+  "phase": "Scoped bounded Builder review for the six-building v51 village",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The closed v487 browser opened six original Builder structures on seed 27193 v51, captured each entrance at the native settled pose and walked through all six using stock controls. Stock Save and cold reopen preserved the exact terrain, sidecars and 351 paving cells. Both original receipts replayed and the foreign pose was refused. All six distinct 640 by 340 PNGs match their actual capture metadata, exact source versions and the v51 scope. The intake and captures are durable.",
-  "blocker": "The native catalog lease and corrected installed Fungal replay are in flight. The physical Home Screen and Recorder checks require the target iPhone.",
-  "remaining": "Complete the scoped v51 Builder catalog lease and review, then the stock regional writer before packaging this village in New World. Finish the corrected installed v487 Fungal replay and the remaining Web Alpha workstreams.",
-  "next": "Collect the native catalog lease and issue the scope-specific v51 review from the six exact native and browser receipts. Run the stock regional writer once the Fungal browser exits.",
+  "done": "The original bounded Builder catalog leased all six exact placements and five links for civ:surface-v1:27193:0:0 on v51. It reproduced the exact placement and paving stages, all 351 paving cells and the saved draft. It refused unsaved terrain and withdrawn eligibility. The scoped Personal Codex review records the actual native lease, all six effective version hashes and the exact stock visual and entrance evidence. The approval export verified all six versions with zero geometry reads during admission.",
+  "blocker": "The corrected Fungal browser replay is in flight on the software-renderer host. Physical iPhone Home Screen and Recorder checks require the target device.",
+  "remaining": "Finish the corrected installed v487 Fungal save replay. Run the stock regional writer with the v51 approval packet before packaging the reviewed settlement. Qualify the original generated stock workdays and remaining Web Alpha systems.",
+  "next": "Run the exact v51 stock regional writer with the archived bounded catalog and approvals after the Fungal retry finishes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --generated-village-visuals=EMPTY_DIRECTORY passed six original entrances, exact cold recovery and both typed receipt replays.",
-    "All six PNGs matched their browser SHA-256 digests, byte counts, viewport dimensions, source versions and scoped native poses. git diff --check passed."
+    "The pinned bounded village audit passed all six native placements and five links, reproduced the exact placement and road receipts, and passed the original lease refusals.",
+    "The exact scoped catalog approval loaded all six reviewed versions with zero geometry reads before placement. Both compressed transport files passed gzip verification and git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-intake.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-lease.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-review-record.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-catalog.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-approvals.json.gz"
   ],
   "recovery": [
-    "Reuse the exact v47 geometry payloads with the new v51 scope and verified native and browser intake reports.",
-    "Run the stock regional writer after the corrected Fungal installed replay. The released Home Screen remains on 20261129-veilreach-corrective-v2."
+    "Reuse the six original v47 geometry JSONs, unpack catalog.json and approvals.json for the exact v51 scope. Run node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region under the exact fixture and Builder environment variables documented in ALPHA_MANUAL_HANDOFF.md.",
+    "The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
