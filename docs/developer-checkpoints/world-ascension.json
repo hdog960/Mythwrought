@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "00058d1858e66f3b327d6d50a3d760e166677aeb",
+  "head": "93feb6d2aaf70d8220a779e9d8c1f08a3fe23f40",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Native settlement foundation verification without serializing the accumulated world",
+  "phase": "Installed Web Alpha cold launch and device build provenance",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The existing native foundation check now reads the canonical terrain edit table size before and after placement. It no longer sorts and serializes the accumulated world twice for each house. The change keeps planned foundation counts, physical placement, compatibility and the native save writer. The exact twelve-building Duneflute replay reproduced the archived placement and paving stages from the original Brookmere predecessor.",
-  "blocker": "Linux WebKit verified the complete cache and retained the previous release, but the disconnected candidate scene did not reach 18 loaded chunks in 120 seconds. Physical iPhone is unavailable. The two original seed −88 sites together exceed the native 300000-row restore cap.",
-  "remaining": "Resolve the installed Linux WebKit cold-render timeout and finish wider Alpha qualification, including exact build provenance, the combined-world native restore budget, ordinary production world creation, physical iPhone and the separate Unreal handoff after acceptance.",
-  "next": "Capture the actual app state on the installed Linux WebKit cold-render timeout to distinguish a compatibility defect from a harness wait. Resolve any blocking app defect before relying on the installed release path. Then add the running build identity to the existing Game Updates and Device Check surfaces for physical acceptance.",
+  "done": "Linux WebKit isolated the v438 cold failure to a module import refusal and completed the exact unchanged v438 retry. In v439 the existing save-lock dependency is part of the main startup module graph. Game Updates and Device Check report the running build, and Device Check records the exact seed and generator. The v439 same-install rehearsal displayed those facts while disconnected and retained the exact historical save.",
+  "blocker": "Physical iPhone is unavailable in the workspace. The two archived seed −88 cities together exceed the legacy 300000-row schema-1 restore bound. Linux WebKit qualified v439 for the installed upgrade and Device Check. The physical release gate remains open.",
+  "remaining": "Resolve the archived seed −88 restore bound with a verified native authored terrain base and retain per-world save compatibility. Continue ordinary-world integration, remaining unified Alpha gates, physical iPhone checks and the final authorized web release.",
+  "next": "Validate a bounded immutable authored terrain reader against both archived seed −88 cities. Bind exact stage digest and world scope before reading, reject overlap, and keep player edits in their existing schema-1 authority. Prove all 330768 exact native cells and direct player edits before connecting any production persistence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Paved Brookmere native save replay confirmed the same 84483 entries from both the serialization and direct count. Four counts took 436.227 ms with save serialization and 0.067 ms with the direct table size in this run.",
-    "The exact pinned Builder replay reproduced the archived input, twelve buildings, placement and street stages. All 21 focused settlement, app update and rollback tests passed. The 940-source manifest verified.",
-    "Linux WebKit verified all 938 public candidate hashes and retained the 371-entry previous cache. Its offline navigation came from the worker, but the candidate did not render 18 loaded chunks within 120 seconds."
+    "The v438 unchanged diagnostic retry verified 938 candidate assets, retained 371 previous entries and reopened the exact historical offline save.",
+    "For v439, 21 focused Device Check, app update and atomic cache tests passed and the manifest verified 940 sources. Persistent Linux WebKit 26.5 verified 938 public candidate assets, retained 371 previous entries and generated the exact Device Check build and world on the disconnected installation. Historical save bytes remained exact."
   ],
   "files": [
-    "src/civilization/hearth-materializer.mjs",
-    "src/pack2-world.mjs",
     "src/main.mjs",
-    "src/app-update.mjs",
     "src/preflight.mjs",
-    "tools/civilization/audit-duneflute-cohort.mjs",
+    "src/civilization/placement-owner.mjs",
     "tests/veilreach-home-screen-browser.mjs",
+    "src/terrain-save-runs.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/civilization/placement-stage.mjs",
     "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v439-installed-device-build-report.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v438-hearth-foundation-count.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v437-original-twilight-stars.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-10/v405-negative88-restore-bound.json"
+    "docs/developer-checkpoints/evidence/2026-12-10/v405-negative88-restore-bound.json",
+    "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
   ]
 }
