@@ -4,7 +4,7 @@ The canonical development branch is `dev/business/mythwrought-alpha-civilization
 
 ## Personal Codex after the Business session ends
 
-The December 11 creator instruction assigns the rest of Alpha development to Personal Codex after the Business session exhausts its usage. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
+The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
 
 - If the owner record names Personal as the recipient of a release, claim that exact release HEAD with a fresh Personal session ID.
 - If a hard cutoff leaves Business recorded as active, verify that the Business session has stopped and use the documented recovery procedure with the creator's handoff authorization and the exact remote HEAD.
