@@ -1,0 +1,28 @@
+install the candidate cache alongside the historical worlds
+create the verified gateway seed with stock New World while offline
+walk through the native threshold and claim the original relic
+mine all five original recipe cells through stock Mine
+craft, install and pair the original rod, then enter Aetherwilds offline
+open the original Spore Lantern gate from its supported cave threshold
+align the two coupled original relays with stock controls
+open the original Mycelial Gallery from the earned Fungal relay trial
+walk the protected graded passage and cold-open the original Mycelial Gallery
+inspect the original Mycelial Gallery and open Bloom Sanctum
+descend into the original Bloom Sanctum and restore it offline
+{"phase":"descend into the original Bloom Sanctum and restore it offline","state":{"notice":"","profile":{"kind":"mythwrought-generation-profile","version":1,"generator":"mythwrought-world-ascension-v51","seed":27193},"status":"Bloom Sanctum opened","journal":"Trade at Saffroncup","dungeon":{"id":"fd:v1:27193:0:0","graph":"fd1:f264a80017c0f541","entrance":[507,-158,127],"hub":[537,-158,127],"socket":[496,-158,127],"theme":"drowned-kingdom","architecture":6,"closedGates":16},"mobWriter":"active","discovery":[],"dungeonRevision":0,"pose":{"x":71.72000999908971,"z":72.72000988651224,"feet":-46.99942607259741,"yaw":0.0036752695457113963,"seed":27193,"creative":false,"onGround":true},"loadedChunks":"25","upperGpuBytes":"0","targetBlock":"139,-31,120"},"startupTimings":[{"phase":"create the verified gateway seed with stock New World while offline","seed":27193,"elapsedMs":23666}],"errors":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 60000ms exceeded.
+    at walkToDungeonPoint (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:157:16)
+    at async walkFungalPassage (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:1435:38)
+    at async verifyGeneratedBloomSanctum (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:1451:3)
+    at async verifyGeneratedGatewayExpedition (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:1048:63)
+    at async verifyGeneratedGateway (/workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:965:7)
+    at async file:///workspace/work/mythwrought-animal-target-wip/tests/world-ascension-peaks-offline-browser.mjs:2258:35 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

@@ -1432,7 +1432,21 @@ async function verifyGeneratedMycelialGallery({ readRelic, status, ready, tap, a
 async function walkFungalPassage(route) {
   const turns = route.filter((point, index) => index === 0 || index === route.length - 1 ||
     point.some((value, axis) => value - route[index - 1][axis] !== route[index + 1][axis] - value));
-  for (const [x, floor, z] of turns) await walkToDungeonPoint([x, floor + 1, z]);
+  for (const [x, floor, z] of turns) {
+    const point = [x + .5, floor + 1, z + .5];
+    await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, feet + 1.55, z), point);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(([x, feet, z]) => {
+        const test = window.__mythwroughtTest, pose = test.m5ObservedPose();
+        if (pose.onGround && Math.abs(pose.feet - feet) < .035 &&
+            Math.floor(pose.x) === Math.floor(x) && Math.floor(pose.z) === Math.floor(z)) return true;
+        // Correct the heading as the original controller carries velocity between turns on the grade.
+        test.aimAtStagedPoint(x, feet + 1.55, z);
+        return false;
+      }, point, { timeout: 60000 });
+    } finally { await page.keyboard.up('w'); }
+  }
 }
 
 async function verifyGeneratedBloomSanctum({ readRelic, status, ready, tap }, gallery, originRevision) {
