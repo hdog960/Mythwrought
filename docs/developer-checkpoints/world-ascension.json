@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "05cc2bd6135e230b94d5069e26bf3dec204df9ef",
+  "head": "a73e8784cba2fd709e6cdb589d09b347029d8369",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Installed direct Wind return and fresh v51 settlement survey",
+  "phase": "Native six-building desert village on the fresh v51 world",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The exact installed v484 build opened the original Wind Archive return with the stock action at revision 25. The player followed the protected passage to Cloud Gallery. Revision 26 cold reopened the same position and the full Wind receipt chain, with the five original main-world edits and five historical saves all exact. Seven native depth owners qualified on the return route, with a maximum of 185,976 bytes. The current candidate remains v487 with the complete native Fungal chain. The existing CIV audit can now survey the exact fresh v51 world on seed 27193 using its pinned original source cohort.",
-  "blocker": "The v487 Fungal browser and v51 native village survey are in flight. The physical Home Screen and Recorder checks require the target iPhone.",
-  "remaining": "Complete the installed v487 Fungal replay and the native v51 village construction survey, then qualify the exact village scope and remaining Web Alpha workstreams.",
-  "next": "Use the native v51 placement and paving results to stage the original six-building village for stock review, and collect the installed v487 Fungal result.",
+  "done": "The seed 27193 v51 native settlement survey placed the six exact original Builder structures in region 0,0 at [439,9,325]. The original player and structure owners verified 2,551 authored positions, 35 door pairs and five supported links. The native road stage added 351 paving cells. The placement and paving writer reproduced exact saved draft bytes in a disposable slot. The lease rejected unsaved source, withdrawn eligibility, a new reservation and reverted terrain changes. All six effective source versions match the existing v47 and v48 cohort exactly.",
+  "blocker": "The combined installed v487 Fungal replay is in flight. The physical Home Screen and Recorder gates require the target iPhone.",
+  "remaining": "Qualify all six closed-game entrances, the visuals and cold native save, then obtain the scoped catalog and stock writer proof before packaging this village in normal New World. Finish the current v487 installed Fungal replay and remaining Web Alpha workstreams.",
+  "next": "Run the serial installed closed-game village replay with the exact v51 stage and native report after the combined Fungal replay exits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-return passed the exact v484 stock gates, physical return and cold offline recovery.",
-    "Native v484 return mesh proof measured seven depth owners under the original limits.",
-    "The v51 natural geography survey inspected 81 regions on seed 27193 without modifying its save. The nearest desert village site is region 0,0. The scope-specific construction and paving survey is running."
+    "node tools/civilization/audit-settlement-survey.mjs PINNED_BUILDER --generated-desert-intake --generated-spore-profile --generated-region=0,0 --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road passed the six original placements, both stages and the scoped lease rules.",
+    "The natural v51 site survey inspected 81 regions without mutating the save. The six canonical IDs and exact source versions matched v48. The compressed stage expanded byte-for-byte and git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v484-stock-generated-wind-return.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v484-wind-return-owner-scope.json",
     "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/alpha-handoff-files.txt"
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-stage.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-village-sites.json"
   ],
   "recovery": [
-    "Use --alpha-generated-bloom-sanctum for one installed v487 run covering all three original Fungal gates.",
-    "Run node tools/civilization/audit-settlement-survey.mjs PINNED_BUILDER --generated-desert-intake --generated-spore-profile --generated-region=0,0 --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road for the staged CIV survey.",
+    "Decompress the staged bundle and use tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --generated-village-visuals=EMPTY_DIRECTORY with CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium.",
+    "Reuse the original v47 bounded geometry. All new approvals require the exact v51 generator and civ:surface-v1:27193:0:0 site.",
     "The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
