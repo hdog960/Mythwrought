@@ -1,6 +1,7 @@
 import { distanceTo, eligibleTarget } from './behavior.mjs';
 
 const isAwake = mob => mob && ['idle', 'active'].includes(mob.state);
+const BREEDING_COOLDOWN_MS = 18_000;
 
 export class AnimalInteractions {
   #engine;
@@ -8,7 +9,7 @@ export class AnimalInteractions {
   #tamed = new Map();
   #recentParents = new Map();
   #mounts = new Map();
-  #time = 0;
+  #timeMs = 0;
 
   constructor(engine, world) {
     this.#engine = engine;
@@ -19,8 +20,18 @@ export class AnimalInteractions {
     return [...this.#tamed.entries()].filter(([id])=>this.#engine.get(id));
   }
 
-  static fromCheckpoint(engine,world,records) {
+  breedingCheckpoint() {
+    const records = [];
+    for (const [id, until] of this.#recentParents) {
+      const remaining = Math.min(BREEDING_COOLDOWN_MS, Math.ceil(until - this.#timeMs));
+      if (remaining > 0 && this.#engine.get(id)) records.push([id, remaining]);
+    }
+    return records;
+  }
+
+  static fromCheckpoint(engine,world,records,breedingCooldowns=[]) {
     if (!Array.isArray(records) || records.length>128) throw TypeError('Invalid tame checkpoint');
+    if (!Array.isArray(breedingCooldowns) || breedingCooldowns.length>128) throw TypeError('Invalid breeding cooldown checkpoint');
     const animals=new AnimalInteractions(engine,world);
     for (const row of records) {
       if (!Array.isArray(row) || row.length!==2) throw TypeError('Invalid tame ownership');
@@ -30,14 +41,23 @@ export class AnimalInteractions {
           !owner.length || owner.length>128 || animals.#tamed.has(id)) throw TypeError('Invalid tame ownership');
       animals.#tamed.set(id,owner);
     }
+    for (const row of breedingCooldowns) {
+      if (!Array.isArray(row) || row.length!==2) throw TypeError('Invalid breeding cooldown');
+      const [id,remaining] = row;
+      const parent = engine.get(id);
+      if (!parent?.species.breeding.eligible || parent.juvenile || animals.#recentParents.has(id) ||
+          !Number.isSafeInteger(remaining) || remaining<1 || remaining>BREEDING_COOLDOWN_MS)
+        throw TypeError('Invalid breeding cooldown');
+      animals.#recentParents.set(id,remaining);
+    }
     return animals;
   }
 
   advance(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return;
-    this.#time += Math.min(.2, seconds);
+    this.#timeMs += Math.min(.2, seconds) * 1000;
     for (const id of this.#tamed.keys()) if (!this.#engine.get(id)) this.#tamed.delete(id);
-    for (const [id, until] of this.#recentParents) if (this.#time >= until) this.#recentParents.delete(id);
+    for (const [id, until] of this.#recentParents) if (this.#timeMs >= until) this.#recentParents.delete(id);
     for (const [owner, mount] of this.#mounts) if (!isAwake(this.#engine.get(mount.id))) this.#mounts.delete(owner);
   }
 
@@ -126,7 +146,7 @@ export class AnimalInteractions {
           nearby.some(mob => distanceTo(point, mob.position) < species.body.radius * 2)) continue;
       const child = this.#engine.spawn(species.id, point, { juvenile: true });
       if (!child) return null;
-      for (const id of [firstId, secondId]) this.#recentParents.set(id, this.#time + 18);
+      for (const id of [firstId, secondId]) this.#recentParents.set(id, this.#timeMs + BREEDING_COOLDOWN_MS);
       return child;
     }
     return null;

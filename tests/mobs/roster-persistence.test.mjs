@@ -71,6 +71,32 @@ test('restored bodies stay dormant when their chunk is not currently resident',(
   assert.equal(resumed.engine.transition(id,'idle'),false);
 });
 
+test('a breeding cooldown survives the original roster save and keeps its remaining time',()=>{
+  const first=runtime();
+  const cow=first.engine.spawn('cow',[.5,-2,.5]);
+  const mate=first.engine.spawn('cow',[1.6,-2,.5]);
+  const child=first.animals.breed(cow,mate);
+  assert.ok(child);
+  assert.equal(first.engine.transition(child,'removed'),true);
+  for(let i=0;i<10;i++)first.animals.advance(.2);
+  const raw=serializeRoster(first);
+  const restored=restoreRoster(raw,first.query);
+  assert.deepEqual(restored.animals.breedingCheckpoint(),[[cow,16000],[mate,16000]]);
+  assert.equal(serializeRoster(restored),raw);
+  assert.equal(restored.animals.breed(cow,mate),null);
+  for(let i=0;i<79;i++)restored.animals.advance(.2);
+  assert.equal(restored.animals.breed(cow,mate),null);
+  restored.animals.advance(.2);
+  assert.equal(Object.hasOwn(JSON.parse(JSON.parse(serializeRoster(restored)).payload),'breedingCooldowns'),false);
+  assert.ok(restored.animals.breed(cow,mate));
+
+  const original=JSON.parse(raw),state=JSON.parse(original.payload);
+  for(const records of [[[cow,18001]],[[cow,1],[cow,1]],[[child,1000]],[[mate,0]]]){
+    const payload=JSON.stringify({...state,breedingCooldowns:records});
+    assert.throws(()=>restoreRoster(JSON.stringify({...original,payload,checksum:saveFingerprint(payload)}),first.query),/breeding cooldown/);
+  }
+});
+
 test('future host view requires ready biome, sky and depth data and filters objects',()=>{
   const {base}=runtime();
   const loaded=()=>true;

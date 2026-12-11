@@ -18,8 +18,10 @@ export function serializeRoster({engine,companions,animals,creativeSpawnIds=[]})
   };
   const live=new Set(state.engine.entities.map(mob=>mob.id));
   if(creativeSpawnIds.some(id=>!live.has(id)))throw TypeError('Stale Creative creature identity');
-  // Do not change bytes/schema for existing non-Creative snapshots.
+  // Optional records preserve the original schema and ordinary snapshot bytes.
   if(creativeSpawnIds.length)state.creativeSpawnIds=[...creativeSpawnIds].sort();
+  const breedingCooldowns=animals.breedingCheckpoint?.().filter(([id])=>live.has(id));
+  if(breedingCooldowns?.length)state.breedingCooldowns=breedingCooldowns;
   const payload = JSON.stringify(state);
   const text=JSON.stringify({schema:SCHEMA,payload,checksum:saveFingerprint(payload)});
   if (text.length>MAX_LENGTH) throw RangeError('Mob snapshot exceeds staging bounds');
@@ -43,6 +45,6 @@ export function restoreRoster(text,world,objectAccess=null,combatOptions=undefin
   const behavior=new BehaviorController(engine,world);
   const combat=new MobCombat(engine,world,behavior,objectAccess,combatOptions);
   const companions=CompanionManager.fromCheckpoint(engine,world,combat,snapshot.companions);
-  const animals=AnimalInteractions.fromCheckpoint(engine,world,snapshot.tamed);
+  const animals=AnimalInteractions.fromCheckpoint(engine,world,snapshot.tamed,snapshot.breedingCooldowns);
   return {engine,behavior,combat,companions,animals,creativeSpawnIds:Object.freeze([...marked])};
 }

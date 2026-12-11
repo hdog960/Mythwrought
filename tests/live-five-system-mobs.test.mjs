@@ -7,6 +7,7 @@ import {createLiveMobSession,mobSaveKey,LIVE_MOB_COUNT,classifyLiveBiome}
   from '../src/mobs/live-game.mjs';
 import {createLiveMobRenderer} from '../src/mobs/live-render.mjs';
 import {hostileTactics} from '../src/mobs/hostile-tactics.mjs';
+import {arena} from './mobs/fixture.mjs';
 
 function memoryStorage(){
   const entries=new Map();
@@ -29,6 +30,31 @@ function setup(seed=179,storage=memoryStorage()){
   });
   return {world,initial,storage,build};
 }
+
+test('live breeding saves the parent cooldown with the original creature roster',()=>{
+  const seed=381,world=arena({seed,floor:-3}),storage=memoryStorage();
+  const build=()=>createLiveMobSession({world,seed,storage,resident:()=>true,
+    biomeAt:()=> 'plains',skyAt:()=>({light:.8,dayPhase:'day'}),caveAt:()=>({underground:false}),
+    playerAt:()=>[.5,-2,1.5]});
+  const first=build();
+  assert.ok(first.engine.spawn('cow',[.5,-2,.5]));
+  assert.ok(first.engine.spawn('cow',[1.6,-2,.5]));
+  assert.match(first.breedNearby(),/offspring born/);
+  const offspring=first.engine.all().find(mob=>mob.juvenile);
+  assert.ok(offspring);
+  assert.equal(first.engine.transition(offspring.id,'removed'),true);
+  assert.equal(first.save(),true);
+  const key=mobSaveKey(seed),saved=storage.getItem(key);
+  assert.equal(JSON.parse(JSON.parse(saved).payload).breedingCooldowns.length,2);
+  first.dispose({save:false});
+  const resumed=build();
+  assert.equal(resumed.status().readonly,false);
+  assert.match(resumed.breedNearby(),/two nearby healthy matching adults/);
+  assert.equal(resumed.engine.counts().total,2);
+  assert.equal(resumed.save(),true);
+  assert.equal(storage.getItem(key),saved);
+  resumed.dispose({save:false});
+});
 
 test('live integrated catalog has exactly 20 passive and 20 hostile authored 3D meshes',()=>{
   assert.equal(LIVE_MOB_COUNT,40);

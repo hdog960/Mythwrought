@@ -75,6 +75,8 @@ Candidate v446 uses the compact reviewed terrain asset on cold reopen and falls 
 
 Candidate v447 reuses the exact prepared construction during first launch and verifies the saved world again through its native owners before issuing receipts. Use `--reuse-receipt-draft` on the native authored terrain audit to reproduce the timing and authority checks. The next checkpoint records the current focus. [Native proof and timing](evidence/2026-12-11/v447-reviewed-draft-reuse.json) · [Browser recovery](evidence/2026-12-11/v447-reviewed-draft-startup.json)
 
+Candidate v448 persists the existing livestock parent cooldown through the normal creature-save owner. The live action and native roster tests verify an exact reopen and expiry. The following gameplay work should continue through the original tame and companion owners. [Cooldown evidence](evidence/2026-12-11/v448-breeding-cooldown.json) · [Live action test](../../tests/live-five-system-mobs.test.mjs)
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh
