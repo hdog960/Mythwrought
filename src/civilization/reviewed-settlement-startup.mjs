@@ -27,13 +27,17 @@ const reviewedSettlements = new Map([
 ]);
 const generatedDesertVillage = [{ directory: 'seed27051-desert-village',
   read: () => import('../../assets/civilization/seed27051-desert-village/review.mjs') }];
-const extendedDesertVillage = [{ directory: 'seed27070-desert-village', payloadDirectory: 'seed27051-desert-village',
-  read: () => import('../../assets/civilization/seed27070-desert-village/review.mjs') }];
+const extendedVillages = [
+  { directory: 'seed27070-desert-village', payloadDirectory: 'seed27051-desert-village',
+    read: () => import('../../assets/civilization/seed27070-desert-village/review.mjs') },
+  { directory: 'seed27070-snow', payloadDirectory: 'seed180-snow',
+    read: () => import('../../assets/civilization/seed27070-snow/review.mjs') },
+];
 
 function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
   if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
-  if (generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR && seed === 27070) return extendedDesertVillage;
+  if (generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR && seed === 27070) return extendedVillages;
 }
 
 function reservationValue(generator, count) {

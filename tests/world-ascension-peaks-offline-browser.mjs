@@ -30,7 +30,9 @@ const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
-const alphaExtendedCreation = alphaExtendedVillageServices || process.argv.includes('--alpha-extended-creation');
+const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
+const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
+assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition;
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
@@ -163,20 +165,55 @@ async function prepareGeneratedSlot(appUrl, seed, generator, prepare) {
   return { context, fresh, prepared };
 }
 
-async function readGeneratedVillage(identity) {
-  return page.evaluate(async ({ scope, identity }) => {
+async function readGeneratedVillage(identity, includePack3 = false) {
+  return page.evaluate(async ({ scope, identity, includePack3 }) => {
     const [{ readReviewedSettlementReceipts }, { readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
       import(scope + 'src/civilization/reviewed-settlement-startup.mjs'),
       import(scope + 'src/civilization/placement-save-repair.mjs'),
       import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
     ]);
-    const bytes = readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed);
+    const bytes = readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed, { includePack3 });
     const receipts = await readReviewedSettlementReceipts({ ...identity, indexedDB, verifyCurrent: () => true });
     return { bytes, receipts };
-  }, { scope, identity });
+  }, { scope, identity, includePack3 });
 }
 
-async function verifyGeneratedVillageServices({ identity, village, dungeonSource, graph }) {
+async function observeWorker(worker, probe, intent, restored = false) {
+  await moveToDungeonStation(worker.view);
+  await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1, z), worker.at);
+  const staff = await page.waitForFunction(({ probe, intent, restored }) => {
+    const game = window.__mythwroughtTest, current = game[probe]();
+    if (current?.intent !== intent || !current.actor?.grounded || current.restored !== restored) return null;
+    const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
+    return tracked && drawn && glError === 0 && !contextLost ? current : null;
+  }, { probe, intent, restored }, { timeout: 210000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
+    const actual = await page.evaluate(probe => {
+      const game = window.__mythwroughtTest, staff = game[probe]();
+      const { tracked, drawn, glError, contextLost, renderedFrames } = game.mobAcceptanceSnapshot(staff?.actor?.id);
+      return { staff, pose: game.m5ObservedPose(), writer: document.querySelector('#scene').dataset.mobWriter,
+        tracked: Boolean(tracked), drawn, glError, contextLost, renderedFrames };
+    }, probe);
+    throw Error(probe + ' did not reach its grounded serving pose: ' + JSON.stringify(actual), { cause: error });
+  });
+  assert.equal(staff.id, worker.id);
+  assert.equal(staff.registrationRevision, 1);
+  assert.equal(staff.placementRevision, 1);
+  return staff;
+}
+
+async function saveServingWorker(probe, intent) {
+  await page.locator('#menu').tap();
+  const saved = await page.evaluate(probe => window.__mythwroughtTest[probe](), probe);
+  assert.equal(saved.intent, intent);
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  await page.locator('#closeHelp').tap();
+  return saved.actor.position;
+}
+
+async function verifyGeneratedVillageServices({ identity, village, dungeonSource, graph, includePack3 = false }) {
   const { seed, generator } = identity;
   const service = await page.evaluate(async ({ scope, placement, seed, generator }) => {
     const [{ readSunshaleCourt, readSunshaleWorkday }, { readRedwashWorkday }] = await Promise.all([
@@ -192,28 +229,6 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
       counter: { id: redwash.placement.service, point: redwash.placement.point } };
   }, { scope, placement: village.receipts.placement, seed, generator });
 
-  async function observeWorker(worker, probe, intent, restored = false) {
-    await moveToDungeonStation(worker.view);
-    await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1, z), worker.at);
-    const staff = await page.waitForFunction(({ probe, intent, restored }) => {
-      const game = window.__mythwroughtTest, current = game[probe]();
-      if (current?.intent !== intent || !current.actor?.grounded || current.restored !== restored) return null;
-      const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
-      return tracked && drawn && glError === 0 && !contextLost ? current : null;
-    }, { probe, intent, restored }, { timeout: 210000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
-      const actual = await page.evaluate(probe => {
-        const game = window.__mythwroughtTest, staff = game[probe]();
-        const { tracked, drawn, glError, contextLost, renderedFrames } = game.mobAcceptanceSnapshot(staff?.actor?.id);
-        return { staff, pose: game.m5ObservedPose(), writer: document.querySelector('#scene').dataset.mobWriter,
-          tracked: Boolean(tracked), drawn, glError, contextLost, renderedFrames };
-      }, probe);
-      throw Error(probe + ' did not reach its grounded serving pose: ' + JSON.stringify(actual), { cause: error });
-    });
-    assert.equal(staff.id, worker.id);
-    assert.equal(staff.registrationRevision, 1);
-    assert.equal(staff.placementRevision, 1);
-    return staff;
-  }
   async function observeCourtOnMap() {
     await page.locator('#miniMapButton').tap();
     const list = page.locator('#navLandmarkList');
@@ -221,17 +236,6 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
     await list.selectOption(service.court.id);
     await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), service.court.label);
     await page.locator('#closeExploration').tap();
-  }
-  async function saveServingWorker(probe, intent) {
-    await page.locator('#menu').tap();
-    const saved = await page.evaluate(probe => window.__mythwroughtTest[probe](), probe);
-    assert.equal(saved.intent, intent);
-    const advanced = page.locator('#advancedMenu');
-    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
-    await page.locator('#save').tap();
-    await page.getByText('World edits verified and saved', { exact: true }).waitFor();
-    await page.locator('#closeHelp').tap();
-    return saved.actor.position;
   }
   const workdayKeys = [service.attendant.key, service.merchant.key].map(key => V8_STORAGE_PREFIX + key);
   const readWorkdays = () => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), workdayKeys);
@@ -273,9 +277,37 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   const attendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court', true);
   assert.deepEqual(attendant.actor.position, savedAttendant);
   await observeCourtOnMap();
-  assert.deepEqual(await readGeneratedVillage(identity), village);
+  assert.deepEqual(await readGeneratedVillage(identity, includePack3), village);
   assert.equal((await dungeonSource()).graph, graph);
   return { court: service.court, counter, attendant, merchant, exactOfflineWorkdays: true };
+}
+
+async function verifyGeneratedFrostmug(identity, receipt) {
+  const worker = await page.evaluate(async ({ scope, receipt, seed, prefix }) => {
+    const { readFrostmugWorkday } = await import(scope + 'src/civilization/frostmug-citizen.mjs');
+    const workday = readFrostmugWorkday(receipt);
+    if (!workday || readFrostmugWorkday({ ...receipt, claim: receipt.claim + ':foreign' })) throw Error('Unverified Frostmug placement');
+    return { id: workday.citizenId, view: workday.landmark.point, at: workday.course.at(-1),
+      landmark: workday.landmark, key: prefix + 'mythwrought-civ-' + workday.workplace + '-workday-v1:' + seed };
+  }, { scope, receipt, seed: identity.seed, prefix: V8_STORAGE_PREFIX });
+  const probe = 'stockFrostmugInnkeeper', intent = 'serve-at-counter';
+  startPhase('observe the grounded Frostmug innkeeper and save the workday');
+  await observeWorker(worker, probe, intent);
+  await saveServingWorker(probe, intent);
+  const closingSnapshot = 'mythwrought-test-closing-frostmug';
+  await page.evaluate(({ closingSnapshot, key }) => {
+    window.addEventListener('pagehide', () => sessionStorage.setItem(closingSnapshot, localStorage.getItem(key)), { once: true });
+  }, { closingSnapshot, key: worker.key });
+  startPhase('restore the original Frostmug workday offline');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  const [closing, reopened] = await page.evaluate(({ closingSnapshot, key }) =>
+    [sessionStorage.getItem(closingSnapshot), localStorage.getItem(key)], { closingSnapshot, key: worker.key });
+  assert.ok(closing);
+  assert.equal(reopened, closing);
+  const innkeeper = await observeWorker(worker, probe, intent, true);
+  assert.deepEqual(innkeeper.actor.position, JSON.parse(JSON.parse(closing).payload).movement.position);
+  return { landmark: worker.landmark, innkeeper, exactOfflineWorkday: true };
 }
 
 async function verifyFirstPreview(page) {
@@ -870,28 +902,44 @@ async function verifyAlphaExtendedCreation(appUrl) {
     '../docs/developer-checkpoints/evidence/2026-12-11/v468-v48-desert-village-stage.json.gz', import.meta.url));
   const { paved } = JSON.parse(gunzipSync(stageArchive));
   const { stage } = openVillagePlacementStage(paved, villageScope);
-  const village = await readGeneratedVillage(villageScope);
-  assert.deepEqual(village.bytes, stage.staged);
+  const snowScope = { site: 'civ:surface-v1:27070:1:-2', seed, generator };
+  const snowArchive = await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v470-v48-snow-east-stage.json.gz', import.meta.url));
+  const snowRecords = JSON.parse(gunzipSync(snowArchive));
+  const snowPlacement = openVillagePlacementStage(snowRecords.placement, snowScope).stage;
+  const snowRoad = openVillagePlacementStage(snowRecords.paved, snowScope).stage;
+  assert.deepEqual(snowPlacement.before, { ...stage.staged, pack3: [null, null] });
+  const village = await readGeneratedVillage(villageScope, true);
+  assert.deepEqual(village.bytes, snowRoad.staged);
   assert.deepEqual(village.receipts.scope, villageScope);
   assert.deepEqual([village.receipts.placement.revision, village.receipts.paving.revision], [1, 2]);
+  const snow = await readGeneratedVillage(snowScope, true);
+  assert.deepEqual(snow.bytes, snowRoad.staged);
+  assert.deepEqual(snow.receipts.scope, snowScope);
+  assert.deepEqual([snow.receipts.placement.revision, snow.receipts.paving.revision], [1, 2]);
   const pavingCell = stage.road[0].at;
+  const snowPavingCell = snowRoad.road[0].at;
   const block = at => page.evaluate(cell => window.__mythwroughtTest.block(...cell), at);
   assert.equal(await block(pavingCell), 71);
+  assert.equal(await block(snowPavingCell), 71);
 
-  if (!alphaExtendedVillageServices) {
+  if (!alphaExtendedVillageServices && !alphaExtendedSnowServices) {
     startPhase('cold-open the extended world and village offline');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await settle(page, seed, generator);
-    assert.deepEqual(await source(), dungeon);
-    assert.deepEqual(await readGeneratedVillage(villageScope), village);
-    assert.equal(await block(pavingCell), 71);
   }
   startPhase('walk the original geometry connector in the extended world offline');
   await moveToDungeonStation([646, -149, 124]);
   await walkToDungeonPoint([651, -149, 124]);
   const villageServices = alphaExtendedVillageServices ? await verifyGeneratedVillageServices({
-    identity: villageScope, village, dungeonSource: source, graph: dungeon.graph,
+    identity: villageScope, village, dungeonSource: source, graph: dungeon.graph, includePack3: true,
   }) : null;
+  const snowServices = alphaExtendedSnowServices ? await verifyGeneratedFrostmug(snowScope, snow.receipts.placement) : null;
+  assert.deepEqual(await source(), dungeon);
+  assert.deepEqual(await readGeneratedVillage(villageScope, true), village);
+  assert.deepEqual(await readGeneratedVillage(snowScope, true), snow);
+  assert.equal(await block(pavingCell), 71);
+  assert.equal(await block(snowPavingCell), 71);
   assert.deepEqual(await save(seed), fresh);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, bytes]) => bytes));
@@ -899,7 +947,10 @@ async function verifyAlphaExtendedCreation(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, occupied,
     dungeon, village: { scope: villageScope, buildings: stage.plots.length, pavingCells: stage.road.length,
       receiptRevisions: [1, 2], exactOfflineColdReopen: true },
+    snow: { scope: snowScope, buildings: snowRoad.plots.length, pavingCells: snowRoad.road.length,
+      receiptRevisions: [1, 2], exactOfflineColdReopen: true },
     ...(villageServices ? { villageServices } : {}),
+    ...(snowServices ? { snowServices } : {}),
     exactOfflineColdReopen: true, fiveHistoricalSavesExact: true, nativeConnectorWalk: true, startupTimings }, null, 2));
   await context.close();
 }

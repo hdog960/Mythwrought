@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-v48-reviewed-desert-village-rc1';
-const ASSET_RELEASE='20261211-v48-reviewed-desert-village-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-v48-reviewed-snow-village-rc1';
+const ASSET_RELEASE='20261211-v48-reviewed-snow-village-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -384,6 +384,9 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27070-desert-village/approvals.json.gz",
   "./assets/civilization/seed27070-desert-village/catalog.json.gz",
   "./assets/civilization/seed27070-desert-village/review.mjs",
+  "./assets/civilization/seed27070-snow/approvals.json.gz",
+  "./assets/civilization/seed27070-snow/catalog.json.gz",
+  "./assets/civilization/seed27070-snow/review.mjs",
   "./assets/civilization/seed180-mountain/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
   "./assets/civilization/seed180-mountain/4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e.json.gz",
   "./assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",

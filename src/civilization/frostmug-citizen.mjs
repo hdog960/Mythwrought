@@ -1,4 +1,5 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { review as extendedSnow } from '../../assets/civilization/seed27070-snow/review.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
@@ -12,6 +13,7 @@ const placement = Object.freeze({
   digest: '6ff450dd830043414fba2f851cad0e8b202ed1d52a2819d069f946d0eed357ef',
 });
 export const frostmugInnkeeperReference = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', 'frostmug-hearth');
+const extendedFrostmugReference = villagePlacementReceiptReference(extendedSnow.scope, extendedSnow.placementSha256);
 const tavern = Object.freeze({
   canonicalId: 'r1:tavern:snow:small:001',
   sourceVersion: 'b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224',
@@ -53,7 +55,7 @@ export function readFrostmugWorkday(receipt) {
     building.sourceVersion === tavern.sourceVersion && building.turns === tavern.turns);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
-  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || receipt.claim !== site ||
+  if ((generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && reference !== extendedFrostmugReference) || receipt.claim !== site ||
       !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site)) return null;
   const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
   if (seed !== siteSeed || seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
@@ -85,11 +87,13 @@ export function openFrostmugInnkeeper(ports) {
 
 export async function openCombinedFrostmugInnkeeper({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
   const world = getWorld();
-  if (world?.seed !== 180 || world.base?.generationProfile?.generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent())
-    return null;
+  const generator = world?.base?.generationProfile?.generator;
+  const originalScope = world?.seed === placement.scope.seed && generator === placement.scope.generator;
+  const extendedScope = world?.seed === extendedSnow.scope.seed && generator === extendedSnow.scope.generator;
+  if ((!originalScope && !extendedScope) || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
   const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed,
-    generator: world.base.generationProfile.generator, verifyCurrent: current });
+    generator, site: extendedScope ? extendedSnow.scope.site : placement.scope.site, verifyCurrent: current });
   if (!receipts) return null;
   const { scope, placement: placementReceipt } = receipts;
   const workday = readFrostmugWorkday(placementReceipt);

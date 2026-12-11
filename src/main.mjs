@@ -900,8 +900,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
           if(isGeneratedDungeonGenerator(generator)){
-            const {openCombinedGeneratedDesertVillageCitizens}=await import('./civilization/town-citizens.mjs');
-            settlement=await openCombinedGeneratedDesertVillageCitizens(ports).catch(()=>null);
+            const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
+            settlement=await openCombinedGeneratedVillageCitizens(ports).catch(()=>null);
             return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
           }
           if(generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;

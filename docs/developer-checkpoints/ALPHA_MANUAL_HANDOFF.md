@@ -64,6 +64,8 @@ For the bounded Snow export, derive a cohort JSON with `{builderHead, selection}
 
 The closed Snow game entered all six buildings and recovered both roads after stock Save. The bounded lease reproduced the native placement and paving and the exact scope has a Personal Codex approval. Decompress the new `catalog.json` and `approvals.json` into the bounded geometry directory, set `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` and `MYTHWROUGHT_BUILDER_CHECKOUT`, and run `node tools/civilization/audit-ordinary-city-recovery.mjs SNOW_STAGE --stock-reviewed-region`. Use that successful result to pack the reviewed Snow district for startup. [Stock entrances and both roads](evidence/2026-12-11/v470-v48-snow-east-browser.json) · [Exact Snow index](evidence/2026-12-11/v470-v48-snow-east-catalog.json.gz) · [Scoped Snow approval](evidence/2026-12-11/v470-v48-snow-east-approvals.json.gz)
 
+Candidate v471 packages the completed stock reviewed Snow writer. It places the two approved v48 regions in order and uses the exact second receipt for Frostmug. Run `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-extended-snow-services` for the disconnected stock creation and exact Frostmug save replay. Run one rendering browser at a time on the software-renderer host. [Stock Snow writer proof](evidence/2026-12-11/v470-v48-snow-east-stock-reviewed.json) · [Packaged scope metadata](../../assets/civilization/seed27070-snow/review.mjs)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

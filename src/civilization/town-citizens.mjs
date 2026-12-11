@@ -2,6 +2,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, isGeneratedDungeonGenera
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
+import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { openRedwashCitizen, readRedwashWorkday } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
@@ -24,11 +25,19 @@ export async function openCombinedSeed19TownCitizens(ports) {
   return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
 }
 
-export async function openCombinedGeneratedDesertVillageCitizens(ports) {
+export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
-  return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
+  if (!authority) return null;
+  const currentPorts = { ...ports, isCurrent: authority.current };
+  const [desert, snow] = await Promise.all([
+    openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
+    openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
+  ]);
+  if (!currentPorts.isCurrent() || (!desert && !snow)) return null;
+  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? [])],
+    observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter };
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
