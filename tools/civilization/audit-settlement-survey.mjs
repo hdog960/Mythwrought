@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlement, surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../../src/environment-ground.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
@@ -22,7 +23,10 @@ const natural = flags.includes('--natural-layout');
 const batched = flags.includes('--batched-search');
 const schedulerFlag = flags.find(flag => flag.startsWith('--host-scheduler='));
 const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
-const oasisSource = flags.includes('--oasis-source');
+const useGeneratedIntake = completedFixture === '--generated-desert-intake';
+const generatedRegionFlag = flags.find(flag => flag.startsWith('--generated-region='));
+const generatedRegion = generatedRegionFlag?.slice('--generated-region='.length);
+const oasisSource = useGeneratedIntake || flags.includes('--oasis-source');
 const preserveOasisAccess = flags.includes('--preserve-oasis-access');
 const townSource = flags.includes('--town-source');
 const useTownIntake = completedFixture === '--archived-town-intake';
@@ -38,6 +42,7 @@ const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
+  (useGeneratedIntake ? /^-?[0-4],-?[0-4]$/.test(generatedRegion ?? '') && !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
   (!predecessorFlag || predecessorPath && brookmereSource && paved) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
@@ -45,10 +50,11 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
   [oasisSource, townSource, snowSource, woodlandSource, brookmereSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag ||
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access'].includes(flag)),
-  'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source or --archived-snow-intake with --snow-source. Use --snow-source for the six original Snow sources, ' +
+  'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
+    'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --archived-brookmere with --paved-road and --after-paving=PATH for the six original Brookmere poses in a paved world.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -61,13 +67,23 @@ if (snowSource) sourceEvidence = 'v315-snow-greenhouse-native.json';
 const classification = townSource ? 'town' : 'village';
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const intakeName = useTownIntake ? 'civ-v45-seed19-desert-town-admission.json' : useSnowIntake ? 'v316-snow-village-admission.json' :
-  brookmereSource ? 'v292-three-settlements-services-native.json' : null;
+  brookmereSource ? 'v292-three-settlements-services-native.json' :
+  useGeneratedIntake ? 'v294-natural-oasis-village-native.json' : null;
 const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(intakeName ? new URL(intakeName, archive) : completedFixture),
     parse(new URL(sourceEvidence, archive)),
   load('src/building-pool/unified/placement.mjs')]);
 let scope, originalPlots;
-if (useTownIntake) {
+if (useGeneratedIntake) {
+  const seed = 27051;
+  scope = { seed, generator: WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+    site: 'civ:surface-v1:' + seed + ':' + generatedRegion.replace(',', ':') };
+  assert.equal(fixtureBundle.builderHead, builderHead);
+  assert.equal(fixtureBundle.productionAdmissionRefused, true);
+  originalPlots = fixtureBundle.plotted.map(({ id, version, origin, turns }) =>
+    ({ canonicalId: id, sourceVersion: version, origin, turns }));
+  assert.equal(new Set(originalPlots.map(plot => plot.canonicalId)).size, 6);
+} else if (useTownIntake) {
   scope = fixtureBundle.scope;
   const { seed, generator, site } = sourceProof;
   assert.deepEqual(scope, { seed, generator, site });
@@ -248,7 +264,7 @@ if (stagePath) {
     id: building.id, anchor: result.plots[index].candidate.plan.entrances[0],
     from: building.exteriorWalk?.from ?? building.exterior[0].from,
   }));
-  if (oasisSource) {
+  if (oasisSource && !useGeneratedIntake) {
     const expectedWater = sourceProof.replay.water;
     materialized.oasis = await replaySurveyedOasisAccess({ placement: packed, paved: pavedRecord }, result,
       expectedWater.fishingSource.source.cell);
@@ -256,7 +272,8 @@ if (stagePath) {
   }
   const bundle = { placement: packed, ...(pavedRecord ? { paved: pavedRecord } : {}) };
   if (natural) bundle.layout = 'natural-districts';
-  if (oasisSource) bundle.layout = 'natural-oasis';
+  if (oasisSource && !useGeneratedIntake) bundle.layout = 'natural-oasis';
+  if (useGeneratedIntake) bundle.layout = 'generated-desert-village';
   if (townSource) bundle.layout = retainNaturalApproaches ? 'natural-town-paved' : 'natural-town';
   if (woodlandSource) bundle.layout = 'woodland-village';
   if (snowSource) bundle.layout = naturalSnow ? 'natural-snow-village' : 'snow-village';

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { WORLD_ASCENSION_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
@@ -15,9 +15,13 @@ const builderCommit = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const builderTree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const canonicalId = 'r1:house:desert:small:015';
 const sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
-const [sourceRoot, mode, ...extraArgs] = process.argv.slice(2);
+const [sourceRoot, ...args] = process.argv.slice(2);
+const generatedDungeon = args.includes('--generated-dungeon');
+const modes = args.filter(arg => arg !== '--generated-dungeon');
+const [mode] = modes;
 assert.ok(sourceRoot, 'Pass the detached Builder source checkout');
-assert.ok(extraArgs.length === 0 && [undefined, '--replay', '--preflight', '--save-failure', '--recovery'].includes(mode));
+assert.ok(new Set(args).size === args.length && modes.length <= 1 &&
+  [undefined, '--replay', '--preflight', '--save-failure', '--recovery'].includes(mode));
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), builderCommit);
 assert.equal(git('rev-parse', 'HEAD^{tree}'), builderTree);
@@ -51,8 +55,9 @@ const requested = { settlement: 'village', version: sourceVersion };
 assert.equal(await catalog.loadBlueprint(canonicalId, requested), null);
 assert.equal(catalog.planPlacement(canonicalId, requested, {}), null);
 
-const seed = 180;
-const base = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_GENERATOR));
+const seed = generatedDungeon ? 27051 : 180;
+const generator = generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR : WORLD_ASCENSION_GENERATOR;
+const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
 const world = new Pack2LiveWorld(base);
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const sitesTried = [];
@@ -79,7 +84,7 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     assert.equal(edited.set(...at, BLOCK.STONE), true);
     const editedSave = edited.save();
     const retry = surveyHearthVillagePlot(edited, site, contract, planBuildingPlacement);
-    assert.ok(retry.refusals.clearance > (summary.refusals.clearance ?? 0));
+    assert.ok(['clearance', 'plot-surface'].some(reason => (retry.refusals[reason] ?? 0) > (summary.refusals[reason] ?? 0)));
     assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
     assert.deepEqual(edited.save(), editedSave);
     protection = { playerBlock: at, originalPlotRefused: true, editPreserved: true };
@@ -107,11 +112,12 @@ assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 const provenance = { builderCommit, builderTree, canonicalId, sourceVersion,
   fixture: { evidence, evidenceSha256, snapshotSha256 } };
 const report = mode ? {
-  ...provenance, seed, generator: WORLD_ASCENSION_GENERATOR, site: witness?.site.id, origin: witness?.origin,
+  ...provenance, seed, generator, site: witness?.site.id, origin: witness?.origin,
+  ...(generatedDungeon ? { sitesTried, witness, protection } : {}),
   [mode === '--save-failure' ? 'writeFailures' : mode.slice(2)]: qualification,
 } : {
   ...provenance,
-  seed, generator: WORLD_ASCENSION_GENERATOR, sitesTried, witness, protection,
+  seed, generator, sitesTried, witness, protection,
 };
 console.log(JSON.stringify({
   ...report,
