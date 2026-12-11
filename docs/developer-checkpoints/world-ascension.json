@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "fe97fb2bafb0c0580e439b1d5290ed472b79bc4f",
+  "head": "eef4d5d899ba79a76646617d05465e362df47e8a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Signed Aetherwilds crossing from an intact reviewed Cinnabar world",
+  "phase": "Verified paving startup and canonical Aetherwilds health",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v423 uses the original profile-aware save loader for gateway ore. It verifies the intended native terrain image and reuses it only while its source bytes match. Chromium created seed 19 offline, collected the five original ore cells, crafted and paired the Lightning Rod, cold-restored the native arrival, and returned through the original rod. The five mining edits were the only terrain delta. All reviewed construction and two historical profiles stayed byte-exact. The v43 interrupted ore credit recovered once and the v42 world switch preserved both saves.",
-  "blocker": "Physical iPhone access is unavailable in the Linux workspace. The separate 43-building city combination exceeds the existing lower terrain restore limit.",
-  "remaining": "Complete the remaining unified Alpha acceptance gates and physical iPhone recorder qualification using 30, 25, 20, 15, 10 and 5 seconds in order at the original resolution, frame-rate request, encoder and memory cap.",
-  "next": "Publish the exact reviewed paving startup optimization after its combined candidate checks, then continue the inherited Aetherwilds health, combat and position recovery qualification and the rest of the Alpha roadmap.",
+  "done": "v424 reuses the native placement save's verified terrain and Pack 2 readback in the same paving preparation. The scoped Duneflute run retained byte-identical stages, the exclusive writer boundary, and exact paving recovery. A fresh five-settlement Chromium run reopened all 36 original buildings and ten receipts. The integrated offline candidate also reopened the original Forgotten Passages quest. A live Aetherwilds creature attack reduced authoritative health to 93, and its signed rod crossing and cold reload preserved that value, the native receipts and main-world save.",
+  "blocker": "Physical iPhone access is unavailable in the Linux workspace. The separate 43-building city combination exceeds the original lower terrain restore limit.",
+  "remaining": "Complete the other unified Alpha gates and qualify the original recorder on a physical iPhone in the requested 30, 25, 20, 15, 10 and 5 second sequence without changing the original settings or 24 MiB cap.",
+  "next": "Finish the exact integrated signed crossing replay, then exercise the installed gameplay recorder with original dense settlement movement and continue inherited Alpha qualification. Keep software-browser measurements separate from physical device acceptance.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "46 focused native, recorder and atomic cache tests passed. All 918 source hashes verified.",
-    "Installed Chromium verified 916 public cached assets and completed fresh v45 seed-19 crossing with 19 canonical receipts, four arrival owners and 48,960 rendered vertices. Exact cold arrival and original return succeeded.",
-    "The archived v43 Aetherheart receipt, exact interrupted ore credit recovery, five native ore cells and v42 world switch passed in Chromium."
+    "51 focused integrated checks passed. The final cache manifest verifies 918 sources.",
+    "Chromium fresh five-settlement preparation and exact cold storage passed. The candidate installed offline with all original settlement receipts and the original Forgotten Passages quest. A live creature attack, original rod crossing, and cold restore of the same canonical health passed.",
+    "The previous signed crossing candidate also independently reproduced the same post-mine native save digest from the authenticated reviewed Cinnabar archive."
   ],
   "files": [
-    "src/main.mjs",
-    "tests/world-ascension-sands-offline-browser.mjs",
+    "src/manual-biomes/m2-runtime-bridge.mjs",
+    "src/civilization/settlement-materializer.mjs",
+    "src/civilization/combined-settlement-region.mjs",
     "nonblock-stage-assets.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v424-verified-paving-and-aetherwilds-health.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v423-stock-aetherwilds-crossing.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v422-stock-aetherwilds-preview.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v422-reviewed-forgotten-depths.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v422-stock-aetherwilds-preview.json"
   ]
 }
