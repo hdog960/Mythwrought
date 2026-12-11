@@ -88,6 +88,8 @@ The installed v476 crop replay passed both stock planting debits, the exact cold
 
 For v477, run `node dev-recovery/probe-generated-aetherwilds-timber.mjs` for the original Dreamwood mining approach and safe post-cut return. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-verdant-timber` for stock Mine and exact disconnected recovery. [Native Dreamwood proof](evidence/2026-12-11/v477-generated-verdant-timber-native.json) · [Original route](evidence/2026-12-11/v477-generated-verdant-timber-route.json)
 
+Installed v477 credited exactly one Dreamwood Log and restored the depleted original deposit offline without changing the gateway edits or earlier worlds. [Stock Dreamwood and cold recovery](evidence/2026-12-11/v477-stock-generated-verdant-timber.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
