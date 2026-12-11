@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "15315a9fc1ac5113cf38dcdb43064918aa7e3e6c",
+  "head": "74d38351c3a079076241af9cb23fbfbc97004aaf",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — exact v456 same-install WebKit update",
+  "phase": "Web Alpha 1.0 — generated world First Descent with offline receipts",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Linux WPE WebKit 26.5 upgraded one persistent installation from the exact previous public source to v456 20261211-random-underworld-route-rc1. It verified all 949 candidate public assets, retained 371 prior cache entries and cold-opened the original edited Veilreach save with the local origin disconnected. Historical native save bytes matched exactly.",
-  "blocker": "The creator's iPhone and REC still require physical qualification. The production Home Screen release remains the previous version.",
-  "remaining": "Carry the original Adventure First Descent quest into generated v46 worlds and continue the remaining gameplay and release gates. The exact public hardware run is still needed.",
-  "next": "Connect First Descent to the actual controller-verified v46 generated cave route through the existing quest owner. Keep the signed v45 First Descent and Cave Surveyor receipt history exact and test the normal journal and cold offline replay.",
+  "done": "Candidate v457 20261211-generated-first-descent-rc1 uses the existing Adventure quest owner on the actual generated v46 cave route. Chromium accepted First Descent through the stock journal and completed it offline on a physically supported native station on seed 27051. The three exact acceptance, observation and completion receipts and original terrain save reopened byte for byte offline.",
+  "blocker": "Previous production remains on the Home Screen. The target physical iPhone and recorder qualification have not run.",
+  "remaining": "Connect repeatable Cave Surveyor to distinct native cave identities in random worlds. Continue original Forgotten Depths, settlements and the other Alpha release requirements.",
+  "next": "Integrate the original-offset stable legacy cave component identities into the existing Cave Surveyor transaction and journal. Verify a second pose in the same cave cannot count, new caves can complete the normal quest, and the receipt history cold-replays.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed WebKit 26.5 persistent same-origin upgrade, complete asset verification and origin disconnect",
-    "Exact prior Veilreach terrain and native save readback"
+    "31 focused menu, save-contract, update and PWA cache checks passed",
+    "Installed Chromium v156 native generated First Descent offline and three exact cold transaction receipts",
+    "951 source manifest digests verified"
   ],
   "files": [
-    "tests/veilreach-home-screen-browser.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "src/age-of-integration/first-descent-fixture.mjs",
+    "src/age-of-discovery/first-descent-journal.mjs",
+    "src/main.mjs",
+    "src/world-ascension/underworld-entrance.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v456-installed-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v457-generated-first-descent-offline.json",
+    "docs/civilization/CONTINUATION.md",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ]
 }
