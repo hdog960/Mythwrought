@@ -5,9 +5,11 @@ import { openReviewedAuthoredTerrain } from '../../src/civilization/reviewed-aut
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BIOME_PROFILE_SUFFIX, bindNewAuthoredTerrainSlot } from '../../src/manual-biomes/profile-storage.mjs';
-import { exportM2World, openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
+import { exportM2World, inspectM2WorldExport, inspectSnapshotWorld, openM2World, planM2WorldChoice,
+  saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { authoredTerrainSlotKey, saveWorldSafe } from '../../src/persistence.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
@@ -109,7 +111,30 @@ if (process.argv.includes('--slot')) {
   for (const cell of pack2Cells) assert.ok(game.placePack2(...cell), 'An exact Pack 2 cell was refused');
   assert.equal(saveM2World(storage, game, { select: false }).ok, true);
   const preserved = snapshot();
-  assert.throws(() => exportM2World(game), /require the reviewed source reference/);
+  const portable = exportM2World(game);
+  const bundle = JSON.parse(portable);
+  assert.equal(bundle.version, 2);
+  assert.equal(bundle.authoredTerrain, storage.getItem(authoredTerrainSlotKey(scope.seed)));
+  assert.throws(() => inspectM2WorldExport(portable), /requires its exact authored terrain/);
+  assert.throws(() => inspectM2WorldExport(portable, { authoredTerrain: changedSource }), /requires its exact authored terrain/);
+  const changedReference = { ...bundle, authoredTerrain: bundle.authoredTerrain.replace(authoredTerrain.sites[0].sha256, '0'.repeat(64)) };
+  assert.throws(() => inspectM2WorldExport(JSON.stringify(changedReference), { authoredTerrain }), /requires its exact authored terrain/);
+  const inspected = inspectM2WorldExport(portable, { authoredTerrain }).world;
+  assert.equal(exportM2World(inspected), portable);
+  const portableSnapshot = inspectSnapshotWorld(portable, scope.seed, { authoredTerrain });
+  assert.deepEqual(portableSnapshot.save(), game.save());
+  assert.deepEqual(portableSnapshot.pack2Snapshot(), game.pack2Snapshot());
+  for (const point of samples) assert.equal(portableSnapshot.get(...point), BLOCK.AIR);
+  for (const { edits } of native) {
+    const other = edits.find(row => row[3] === BLOCK.STONE);
+    assert.equal(portableSnapshot.get(...other.slice(0, 3)), BLOCK.STONE);
+  }
+  const ordinary = new Pack2LiveWorld(original);
+  const originalPortable = JSON.stringify({ kind: 'mythwrought-four-biomes-export', version: 1,
+    profile, world: ordinary.save(), pack2: ordinary.pack2Snapshot() });
+  assert.equal(exportM2World(ordinary), originalPortable);
+  assert.equal(exportM2World(inspectM2WorldExport(originalPortable).world), originalPortable);
+  assert.throws(() => inspectM2WorldExport(originalPortable, { authoredTerrain }), /lacks an authored terrain reference/);
   assert.equal(saveWorldSafe(storage, original, { select: false }).ok, false, 'Stale world wrote over an authored slot');
   assert.equal(snapshot(), preserved);
   const readback = openM2World(storage, choice, { authoredTerrain });
@@ -138,7 +163,9 @@ if (process.argv.includes('--slot')) {
   assert.equal(old.getItem(authoredTerrainSlotKey(scope.seed)), null);
   slot = { descriptorBytes: storage.getItem(authoredTerrainSlotKey(scope.seed)).length,
     originalPack2CellsReopened: pack2Cells.length, coldPlayerEdits: 2, tornPrimaryRecoveredFromJournal: true,
-    missingOrChangedSourceRefused: true, historicalSlotPreserved: true, unrelatedOrdinarySavePreserved: true };
+    missingOrChangedSourceRefused: true, historicalSlotPreserved: true, unrelatedOrdinarySavePreserved: true,
+    portableVersion: 2, exactPortableRoundTrip: true, ordinaryVersion1Preserved: true,
+    foreignOrMissingPortableSourceRefused: true };
 }
 console.log(JSON.stringify({
   scope, exactStages: authoredTerrain.sites, authoredCellsMatched: combined.edits.length,

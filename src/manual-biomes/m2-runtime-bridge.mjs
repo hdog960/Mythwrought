@@ -159,37 +159,41 @@ export function exportM2World(world){
   }
   return JSON.stringify(pack2ExportBundle(world));
 }
-export function inspectM2WorldExport(raw){
+export function inspectM2WorldExport(raw,{authoredTerrain}={}){
   if(typeof raw!=='string'||raw.length>20*1024*1024)
     throw Error('Invalid or oversized M2 world export');
   const record=JSON.parse(raw);
   if(!record||typeof record!=='object'||Array.isArray(record))
     throw Error('Malformed world export');
   if(record.kind==='mythwrought-four-biomes-export'){
-    if(Object.keys(record).sort().join(',')!=='kind,pack2,profile,version,world')
+    const hasReference=record.version===2&&Object.hasOwn(record,'authoredTerrain');
+    const fields=hasReference?'authoredTerrain,kind,pack2,profile,version,world':'kind,pack2,profile,version,world';
+    if(Object.keys(record).sort().join(',')!==fields)
       throw Error('Incomplete biome export: profile and Pack 2 required');
     const {pack2,...baseBundle}=record;
-    const base=inspectFourRegionExport(JSON.stringify(baseBundle));
+    const base=inspectFourRegionExport(JSON.stringify(baseBundle),{authoredTerrain});
     const world=pack2ImportBundle({pack2},base);
     return Object.freeze({mode:'four-regions',world,seed:base.seed});
   }
   if(Object.hasOwn(record,'profile')||Object.hasOwn(record,'kind'))
     throw Error('Profile-bearing export cannot be treated as legacy');
+  if(authoredTerrain!==undefined)throw Error('Legacy portable save lacks an authored terrain reference');
   const base=importWorldData(raw),world=pack2ImportBundle(record,base);
   return Object.freeze({mode:'legacy',world,seed:base.seed});
 }
 
-export function inspectSnapshotWorld(raw,seed){
+export function inspectSnapshotWorld(raw,seed,{authoredTerrain}={}){
   if(typeof raw!=='string'||raw.length>MAX_IMPORT_BYTES)throw Error('Snapshot is invalid or oversized');
   const record=JSON.parse(raw);
   if(record?.kind!=='mythwrought-four-biomes-export'){
     if(record&&(Object.hasOwn(record,'profile')||Object.hasOwn(record,'kind')))
       throw Error('Unsupported snapshot profile');
+    if(authoredTerrain!==undefined)throw Error('Legacy snapshot lacks an authored terrain reference');
     const world=importWorldData(raw);
     if(seed!==undefined&&seed!==world.seed)throw Error('Snapshot world seed mismatch');
     return world;
   }
-  const {world}=inspectM2WorldExport(raw);
+  const {world}=inspectM2WorldExport(raw,{authoredTerrain});
   if(seed!==undefined&&seed!==world.seed)throw Error('Snapshot world seed mismatch');
   return world;
 }

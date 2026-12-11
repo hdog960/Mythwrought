@@ -188,19 +188,26 @@ export function saveFourRegionWorld(storage,world,{select=true,allowReplaceCorru
 }
 export function exportFourRegionWorld(world){
   if(!(world instanceof FourRegionWorld))throw Error('Not a biome world export');
-  if(world.authoredTerrain)throw Error('Portable saves for authored terrain require the reviewed source reference');
+  if(world.authoredTerrain)return JSON.stringify({kind:'mythwrought-four-biomes-export',version:2,
+    profile:world.profile,authoredTerrain:authoredTerrainSlotRecord(world.authoredTerrain),world:world.save()});
   return JSON.stringify({kind:'mythwrought-four-biomes-export',version:1,
     profile:world.profile,world:world.save()});
 }
-export function inspectFourRegionExport(raw){
+export function inspectFourRegionExport(raw,{authoredTerrain}={}){
   if(typeof raw!=='string'||raw.length>20*1024*1024)
     throw Error('Invalid biome bundle');
   const item=JSON.parse(raw);
-  if(!item||Object.keys(item).sort().join(',')!=='kind,profile,version,world'||
-     item.kind!=='mythwrought-four-biomes-export'||item.version!==1)
+  const authored=item?.version===2;
+  const fields=authored?'authoredTerrain,kind,profile,version,world':'kind,profile,version,world';
+  if(!item||Object.keys(item).sort().join(',')!==fields||
+     item.kind!=='mythwrought-four-biomes-export'||(!authored&&item.version!==1))
     throw Error('Unsupported biome bundle');
+  if(authored){
+    if(!authoredTerrain||item.authoredTerrain!==authoredTerrainSlotRecord(authoredTerrain))
+      throw Error('Portable save requires its exact authored terrain');
+  }else if(authoredTerrain!==undefined)throw Error('Ordinary portable save lacks an authored terrain reference');
   const profile=validateFourRegionProfile(item.profile);
   // Inspection is pure. An actual import must explicitly backup/commit to
   // storage after M2 approval; do not replace an existing seed here.
-  return restoreFourRegionWorld(item.world,profile);
+  return restoreFourRegionWorld(item.world,profile,{authoredTerrain});
 }
