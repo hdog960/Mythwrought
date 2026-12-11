@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { surveySettlement, surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
-import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_SPORE_GENERATOR }
+import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR }
   from '../../src/environment-ground.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
@@ -27,6 +28,12 @@ const scheduler = schedulerFlag?.slice('--host-scheduler='.length);
 const useGeneratedIntake = completedFixture === '--generated-desert-intake';
 const useExtendedDungeon = flags.includes('--extended-dungeon');
 const useSporeProfile = flags.includes('--generated-spore-profile');
+const useRootProfile = flags.includes('--generated-root-profile');
+const useAlternateProfile = useExtendedDungeon || useSporeProfile || useRootProfile;
+const generatedSeed = useSporeProfile || useRootProfile ? 27193 : useExtendedDungeon ? 27070 : 27051;
+const generatedProfile = useRootProfile ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
+  useSporeProfile ? WORLD_ASCENSION_GENERATED_SPORE_GENERATOR :
+    useExtendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR : WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
 const generatedRegionFlag = flags.find(flag => flag.startsWith('--generated-region='));
 const generatedRegion = generatedRegionFlag?.slice('--generated-region='.length);
 const oasisSource = useGeneratedIntake || flags.includes('--oasis-source');
@@ -35,7 +42,7 @@ const townSource = flags.includes('--town-source');
 const useTownIntake = completedFixture === '--archived-town-intake';
 const snowSource = flags.includes('--snow-source');
 const useSnowIntake = completedFixture === '--archived-snow-intake';
-const useGeneratedSnow = (useExtendedDungeon || useSporeProfile) && useSnowIntake;
+const useGeneratedSnow = useAlternateProfile && useSnowIntake;
 const woodlandSource = flags.includes('--woodland-source');
 const brookmereSource = completedFixture === '--archived-brookmere';
 const predecessorFlag = flags.find(flag => flag.startsWith('--after-paving='));
@@ -46,8 +53,8 @@ const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
-  (!(useExtendedDungeon || useSporeProfile) || useGeneratedIntake || useGeneratedSnow && natural && predecessorPath) &&
-  !(useSporeProfile && useExtendedDungeon) &&
+  (!useAlternateProfile || useGeneratedIntake || useGeneratedSnow && natural && predecessorPath) &&
+  [useExtendedDungeon, useSporeProfile, useRootProfile].filter(Boolean).length <= 1 &&
   (useGeneratedIntake || useGeneratedSnow ? /^-?[0-4],-?[0-4]$/.test(generatedRegion ?? '') && !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
   (!predecessorFlag || predecessorPath && (brookmereSource || useGeneratedSnow) && paved) &&
@@ -59,9 +66,9 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon',
-      '--generated-spore-profile'].includes(flag)),
+      '--generated-spore-profile', '--generated-root-profile'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
-    'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48 or --generated-spore-profile for v51. ' +
+    'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, or --generated-root-profile for v52. ' +
     'Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --after-paving=PATH with --paved-road for archived Brookmere or a generated Snow intake.');
@@ -82,12 +89,10 @@ const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacement
     parse(new URL(sourceEvidence, archive)),
   load('src/building-pool/unified/placement.mjs')]);
 let scope, originalPlots;
+const generatedScope = () => ({ seed: generatedSeed, generator: generatedProfile,
+  site: 'civ:surface-v1:' + generatedSeed + ':' + generatedRegion.replace(',', ':') });
 if (useGeneratedIntake) {
-  const seed = useSporeProfile ? 27193 : useExtendedDungeon ? 27070 : 27051;
-  const generator = useSporeProfile ? WORLD_ASCENSION_GENERATED_SPORE_GENERATOR :
-    useExtendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR : WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
-  scope = { seed, generator,
-    site: 'civ:surface-v1:' + seed + ':' + generatedRegion.replace(',', ':') };
+  scope = generatedScope();
   assert.equal(fixtureBundle.builderHead, builderHead);
   assert.equal(fixtureBundle.productionAdmissionRefused, true);
   originalPlots = fixtureBundle.plotted.map(({ id, version, origin, turns }) =>
@@ -116,12 +121,7 @@ if (useGeneratedIntake) {
   originalPlots = fixtureBundle.buildings;
   assert.deepEqual(originalPlots.map(({ canonicalId: id, sourceVersion: version, origin, turns }) => ({ id, version, origin, turns })),
     signedNative.plotted);
-  if (useGeneratedSnow) {
-    const seed = useSporeProfile ? 27193 : 27070;
-    const generator = useSporeProfile ? WORLD_ASCENSION_GENERATED_SPORE_GENERATOR : WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
-    scope = { seed, generator,
-      site: 'civ:surface-v1:' + seed + ':' + generatedRegion.replace(',', ':') };
-  }
+  if (useGeneratedSnow) scope = generatedScope();
 } else if (brookmereSource) {
   const { sourceHead, seed, generator, site, contracts, road } = fixtureBundle;
   assert.equal(sourceHead, builderHead);
@@ -196,7 +196,7 @@ const fixtureCatalog = {
     assert.equal(request.version, entry.sourceVersion);
     assert.equal(request.settlement, classification);
     // Rule out an oversized roof before asking Builder to check the full clearance and entrances.
-    if (useSporeProfile && naturalSnow && !snowSurvey.roofFits(id, request))
+    if ((useSporeProfile || useRootProfile) && naturalSnow && !snowSurvey.roofFits(id, request))
       return { ok: false, reason: 'roof-alignment-budget' };
     return planBuildingPlacement(entry.placement, { origin: request.origin, turns: request.turns }, terrain);
   },

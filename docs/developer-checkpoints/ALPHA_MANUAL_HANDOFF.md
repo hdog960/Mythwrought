@@ -142,6 +142,8 @@ Candidate v490 qualifies the native Canopy Gallery. Add `--canopy-gallery` to th
 
 Installed v489 qualified stock Root Memory and its exact revision 22 offline save. v491 mounts the original Heartwood Sanctum after Canopy Gallery. Run `node dev-recovery/probe-generated-aetherwilds-root-maze.mjs --heartwood-sanctum` for all seven native actions, the 78-position course and exact cold cells, or use `--alpha-generated-heartwood-sanctum` with the Chromium command above for the installed full chain. Continue the same v52 scope with a separately reviewed exact desert receipt before normal New World advances from v51. [Installed Root Maze](evidence/2026-12-11/v489-stock-generated-root-maze.json) · [Native Heartwood](evidence/2026-12-11/v491-generated-heartwood-native.json) · [Signed Heartwood comparison](evidence/2026-12-11/v491-signed-heartwood-compatibility.json)
 
+The native v52 desert stage passed at `civ:surface-v1:27193:0:0`. Decompress it and use the v52 native report with `tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --generated-village-visuals=EMPTY_DIRECTORY`. The two stages share all four physical owner byte streams, six poses and 351 cobbles with v51. Each v52 digest belongs to its own generation sidecars and review scope. Reuse the six frozen Builder payloads for v52 review. Run a single rendering browser at a time. [Native v52 cohort](evidence/2026-12-11/v491-v52-desert-village-native.json) · [v52 disposable stage](evidence/2026-12-11/v491-v52-desert-village-stage.json.gz) · [Exact cross-profile comparison](evidence/2026-12-11/v491-v52-desert-village-parity.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
