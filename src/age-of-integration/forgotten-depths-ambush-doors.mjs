@@ -5,6 +5,14 @@ import { BLOCK } from '../voxel.mjs';
 const source = 'dungeon:ambush:open-alcove';
 const actorSource = 'dungeon:ambush:admit-actor';
 
+export function readDungeonDeceptionBudget(engine) {
+  const { total: live, awake } = engine.counts();
+  const actors = engine.all();
+  const occupied = actors.map(({ position: [x, y, z], species: { body: { radius, height } } }) =>
+    [x - radius, y, z - radius, x + radius, y + height, z + radius]);
+  return { live, awake, occupied, ids: actors.map(({ id }) => id) };
+}
+
 export function createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush, readEncounterEngine = () => null,
   resident, isCurrent, notify }) {
   const { ambushes, roomAt, readAmbushDoor, binding } = world.forgottenDepthsLayout;
@@ -61,11 +69,7 @@ export function createForgottenDepthsAmbushDoors({ world, readPlayer, readAmbush
     const state = restoreDeception(spec, door.checkpoint);
     const observation = observe(spec, dungeon, state.tick + 1);
     if (!observation) return null;
-    const { total: live, awake } = engine.counts();
-    const actors = engine.all();
-    const occupied = actors.map(({ position: [x, y, z], species: { body: { radius, height } } }) =>
-      [x - radius, y, z - radius, x + radius, y + height, z + radius]);
-    const event = { ...observation, budget: { live, awake, occupied, ids: actors.map(({ id }) => id) } };
+    const event = { ...observation, budget: readDungeonDeceptionBudget(engine) };
     const result = advanceDeception(spec, state, event, read,
       (...cell) => readAmbushDoor(spec, ...cell), revision, witness => witness === event);
     return result.actor ? { result, event } : null;

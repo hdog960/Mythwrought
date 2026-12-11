@@ -335,8 +335,8 @@ test('generated alcove admits the original Crypt Stalker only after its scoped a
   const owner=createForgottenDepthsAmbushDoors({world,readPlayer:()=>player,readAmbush:()=>spec,
     readEncounterEngine:()=>session?.engine,resident:()=>true,isCurrent:()=>true,notify:()=>{}});
   const ports={read:()=>({dungeon}),isEncounterTerminal:()=>defeated,
-    readAdmittedAmbush:id=>owner.readActor(dungeon,door?[door]:[],admission?[admission]:[],id),
-    requestAmbushActor:id=>{owner.requestActor(dungeon,door?[door]:[],admission?[admission]:[],id,
+    readAdmittedDeception:id=>owner.readActor(dungeon,door?[door]:[],admission?[admission]:[],id),
+    requestDeceptionActor:id=>{owner.requestActor(dungeon,door?[door]:[],admission?[admission]:[],id,
       async (source,attemptId,evidence)=>{submitted={source,attemptId,evidence,expectedRevision:1};return true;});}};
   const runtime=createForgottenDepthsLiveEncounter({world,owner:ports,readPlayer:()=>player,
     readSession:()=>session,resident:()=>true,isCurrent:()=>true});

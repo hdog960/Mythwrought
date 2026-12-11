@@ -72,6 +72,8 @@ The v472 candidate adds the original Crypt Stalker to a generated alcove only af
 
 The installed v472 alcove replay passed the original touch Inspect, both canonical receipts and the exact cold offline actor and terrain. Continue the original mimic bridge using the committed walkway collapse before its native actor admission. [Installed v472 evidence](evidence/2026-12-11/v472-stock-generated-alcove.json)
 
+Candidate v473 activates the original selected bridge in Shattered Conclave `r1.26` and supports the original generated bridge catalog. The installed test `--alpha-reviewed-bridge` passed the stock collapse, grounded Dungeon Mimic and exact cold offline receipts. Use `--alpha-generated-bridge=SEED` for a normally admitted v48 seed with an original bridge selection. Preserve the distinction in the original receipts when checking saved decks and continue the dormant generated chest next. [Installed v473 bridge replay](evidence/2026-12-11/v473-stock-mimic-bridge.json) · [Native bridge test](../../tests/forgotten-depths-creature-combat.test.mjs)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

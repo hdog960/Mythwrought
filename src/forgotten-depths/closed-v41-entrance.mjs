@@ -1,6 +1,6 @@
 import { createManual14SavedBridge, MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
-import { isAetherwildsRelicGenerator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+import { isAetherwildsRelicGenerator, isGeneratedDungeonGenerator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
 import { createPack5ConstructionLayer } from '../pack5-integration/construction-layer.mjs';
 import { loadPack5SidecarSafe, pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
@@ -15,7 +15,7 @@ import { furnishDungeon } from './interior.mjs';
 import { buildGraph, graphStateBinding } from './graph.mjs';
 import { retractCatalog } from './retracting-stairs.mjs';
 import { floodCatalog } from './final-traps.mjs';
-import { platformCatalog } from './platforms-mimic-bridges.mjs';
+import { mimicBridgeCatalog, platformCatalog } from './platforms-mimic-bridges.mjs';
 import { deceptionCatalog } from './deceptions.mjs';
 
 const reviewedSites = new Map([
@@ -202,6 +202,9 @@ export function mountClosedV41Entrance(world, storage) {
   const floods = floodCatalog(geometry, furnishing, binding);
   const platforms = platformCatalog(geometry, furnishing, binding);
   const ambushes = deceptionCatalog(geometry, furnishing, binding).filter(spec => spec.kind === 'ambush-door');
+  const generatedMimics = isGeneratedDungeonGenerator(binding.identity.profile);
+  const mimicBridges = mimicBridgeCatalog(geometry, furnishing, binding).filter(spec => generatedMimics ||
+    graph.digest === 'fd1:5023b94cfabe1726' && spec.roomId === 'r1.26');
   const ambushesById = new Map(ambushes.map(spec => [spec.id, spec]));
   const ambushesByCell = new Map(ambushes.flatMap(spec => spec.door.map(cell => [worldKey(...cell), spec])));
   const platformsById = new Map(platforms.map(spec => [spec.id, spec]));
@@ -254,7 +257,7 @@ export function mountClosedV41Entrance(world, storage) {
     connected.get(edge.b).push(edge);
   }
   const layout = Object.freeze({
-    graph, geometry, furnishing, binding, retracts, floods, platforms, ambushes,
+    graph, geometry, furnishing, binding, retracts, floods, platforms, ambushes, mimicBridges,
     nativeApproach: Object.freeze([...site.approach, site.connection].map(cell => Object.freeze([...cell]))),
     ambushAt(cell) {
       const spec = cell && ambushesByCell.get(worldKey(...cell));

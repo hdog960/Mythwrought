@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createForgottenDepthsBridgeMimics } from '../src/age-of-integration/forgotten-depths-bridge-mimics.mjs';
+import { MIMIC_BRIDGE_COLLAPSE_KIND, readCommittedWalkwayCollapses, WALKWAY_COLLAPSE_KIND,
+  WALKWAY_COLLAPSE_SOURCE } from '../src/age-of-integration/forgotten-depths-walkway-receipts.mjs';
+import { WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR } from '../src/environment-ground.mjs';
 import { dungeonCreatureHazard, dungeonCreatureProfile, dungeonHazardHits } from '../src/forgotten-depths/dungeon-creature-combat.mjs';
 import { FD_SPECIES } from '../src/forgotten-depths/encounters.mjs';
+import { candidateForRegion } from '../src/forgotten-depths/foundation.mjs';
+import { buildDungeonGeometry } from '../src/forgotten-depths/geometry.mjs';
+import { buildGraph, graphStateBinding } from '../src/forgotten-depths/graph.mjs';
+import { furnishDungeon } from '../src/forgotten-depths/interior.mjs';
+import { mimicBridgeCatalog } from '../src/forgotten-depths/platforms-mimic-bridges.mjs';
 import { spectralArcherProfile } from '../src/forgotten-depths/spectral-archer.mjs';
 import { vaultKeeperProfile } from '../src/forgotten-depths/vault-keeper.mjs';
 
@@ -64,4 +73,57 @@ test('Rune Wraith preserves its elevated authored orbit and physical cover', () 
   const covered = dungeonCreatureHazard({ ...input,
     world: { get: (x,y,z) => x === 1 && y === -119 && z === 0 ? 3 : 0 } });
   assert.equal(dungeonHazardHits(covered, input.target), false);
+});
+
+test('the original bridge Mimic requires both scoped receipts and the collapsed physical deck', () => {
+  const candidate = candidateForRegion(27148, 0, 0);
+  const graph = buildGraph(candidate), geometry = buildDungeonGeometry(candidate, graph);
+  const furnishing = furnishDungeon(geometry, { architectureVersion: 6 }), view = furnishing.view();
+  const binding = graphStateBinding(graph, { profile: WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
+    sourceVersion: 'fd-v48-generated-site-r1' });
+  const mimicBridges = mimicBridgeCatalog(geometry, furnishing, binding);
+  const bridge = mimicBridges.find(spec => spec.roomId === 'r0.17'), walkway = bridge.walkway;
+  const { id, deck } = walkway, cells = new Set(deck.map(String));
+  let collapsed = false;
+  const [x, feet, z] = bridge.socket.center;
+  const player = { x, feet, z: z + 3 };
+  const world = { get: (...cell) => collapsed && cells.has(String(cell)) ? 0 : view.materialAt(...cell),
+    forgottenDepthsLayout: { mimicBridges, binding, roomAt: () => ({ id: bridge.roomId, cell: [Math.floor(x), feet, Math.floor(z)] }),
+      readWalkwayCell: (_, ...cell) => cells.has(String(cell)) ? collapsed ? 'unmodified-air' : 'generated-deck' : null } };
+  const owner = createForgottenDepthsBridgeMimics({ world, readPlayer: () => player,
+    readEncounterEngine: () => ({ counts: () => ({ total: 0, awake: 0 }), all: () => [] }), resident: () => true, isCurrent: () => true });
+  const dungeon = { discovered: [bridge.roomId] };
+  const actorId = 'player:forgotten-depths', proposalId = `${graph.dungeonId}/${id}:1`;
+  const evidence = JSON.stringify({ id, proposalId, revision: graph.digest, tick: 46, remove: deck });
+  const collapse = { claim: `${graph.dungeonId}/${graph.digest}/${id}`, revision: 1,
+    request: { actorId, source: WALKWAY_COLLAPSE_SOURCE, sourceRevision: graph.digest, attemptId: id, expectedRevision: 0, evidence },
+    outcome: JSON.stringify({ kind: MIMIC_BRIDGE_COLLAPSE_KIND, walkwayId: id, proposalId, cells: deck, layoutDigest: graph.digest }) };
+  const readCollapses = receipts => readCommittedWalkwayCollapses({ dungeonId: graph.dungeonId, layoutDigest: graph.digest,
+    walkways: furnishing.walkways, collapsed: [id], receipts, actorId, isMimicBridge: owner.warns });
+  assert.equal(readCollapses([]), null);
+  assert.equal(readCollapses([collapse, collapse]), null);
+  assert.equal(readCollapses([{ ...collapse, outcome: '{}' }]), null);
+  const earlier = { ...collapse, outcome: JSON.stringify({ ...JSON.parse(collapse.outcome), kind: WALKWAY_COLLAPSE_KIND }) };
+  assert.equal(readCollapses([earlier]).get(id).mimic, false);
+  const proofs = readCollapses([collapse]);
+  assert.equal(proofs.get(id).receiptId, 'gi2:1');
+  let request;
+  const submit = (source, attemptId, evidence) => {
+    request = { actorId, source, sourceRevision: graph.digest, attemptId, expectedRevision: 1, evidence };
+    return true;
+  };
+  assert.equal(owner.requestActor(bridge.id, dungeon, proofs, [], submit), false);
+  collapsed = true;
+  assert.equal(owner.requestActor(bridge.id, dungeon, new Map(), [], submit), false);
+  assert.equal(owner.requestActor(bridge.id, dungeon, readCollapses([earlier]), [], submit), false);
+  assert.equal(owner.requestActor(bridge.id, dungeon, proofs, [], submit), true);
+  assert.equal(owner.readActor(bridge.id, dungeon, proofs, []), null);
+  assert.equal(owner.settle({ ...request, evidence: '{}' }, dungeon, proofs, []), null);
+  const { record, claim, outcome } = owner.settle(request, dungeon, proofs, []);
+  const actorReceipt = { revision: 2, request, claim, outcome };
+  assert.equal(owner.verifiedAdmissions([record], proofs, { receipts: [collapse, actorReceipt] }), true);
+  assert.equal(owner.verifiedAdmissions([record], new Map(), { receipts: [collapse, actorReceipt] }), false);
+  assert.equal(owner.requestActor(bridge.id, dungeon, proofs, [record], submit), false);
+  assert.deepEqual(owner.readActor(bridge.id, dungeon, proofs, [record]).center, bridge.socket.center);
+  assert.equal(record.receipt.speciesId, 'fd-species:dungeon-mimic');
 });

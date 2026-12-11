@@ -28,6 +28,8 @@ const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-qu
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
 const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat');
 const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
+const alphaGeneratedBridge = process.argv.find(arg => arg.startsWith('--alpha-generated-bridge='))?.split('=')[1];
+const alphaReviewedBridge = process.argv.includes('--alpha-reviewed-bridge');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
@@ -35,7 +37,8 @@ const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-s
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
-const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush;
+const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
+  alphaReviewedBridge || Boolean(alphaGeneratedBridge);
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon ||
@@ -1183,6 +1186,74 @@ async function verifyGeneratedAmbush(appUrl) {
   await context.close();
 }
 
+async function verifyGeneratedBridge(appUrl) {
+  const seed = alphaReviewedBridge ? -743 : Number(alphaGeneratedBridge);
+  const generator = alphaReviewedBridge ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  assert.equal(seed, seed | 0);
+  const generation = alphaReviewedBridge ? 'fd-v41-relocated-candidate-r2' : 'fd-v48-generated-site-r1';
+  const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () => {
+    startPhase('walk the native route to the original mimic bridge');
+    return page.evaluate(async ({ scope, seed }) => {
+      const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
+      return prepareBrowserExpedition(seed, null, { selectBridge: true });
+    }, { scope, seed });
+  });
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const { bridge } = prepared;
+  const { x, y, z, deck } = bridge.walkway;
+  const readDeck = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), deck);
+  const encounterId = 'encounter:' + bridge.id;
+  const actorId = `${dungeon.id}/${dungeon.graph}/${encounterId}:member:0`;
+  const visibleActor = () => page.waitForFunction(id => {
+    const actor = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+    return actor?.visible && actor.actor?.grounded ? actor : null;
+  }, actorId, { timeout: 80000 }).then(handle => handle.jsonValue());
+  await waitForDungeonRevision(prepared.revision);
+  assert.ok((await readDeck()).every(type => [3, 4, 5, 6, 8].includes(type)));
+  assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor, actorId), null);
+  startPhase('step onto the original mimic deck and land beneath it');
+  await moveToDungeonStation([x, y + 1, z - 6]);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  await walkToDungeonPoint([x + 3, y + 3, z - 6]);
+  const warning = page.getByText('The stone walkway is twitching', { exact: true });
+  await Promise.all([warning.waitFor({ timeout: 35000 }), walkToDungeonPoint([x + 5, y + 3, z - 6])]);
+  await page.waitForFunction(revision => window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision >= revision,
+    prepared.revision + 1, { timeout: 30000 });
+  assert.deepEqual(await readDeck(), deck.map(() => 0));
+  const landed = await page.waitForFunction(y => {
+    const pose = window.__mythwroughtTest.m5ObservedPose();
+    return pose.onGround && Math.abs(pose.feet - y) < .035 ? pose : null;
+  }, y + 1, { timeout: 30000 }).then(handle => handle.jsonValue());
+  const stand = [x + 5, y + 1, z - 3];
+  startPhase('step clear and observe the original Dungeon Mimic');
+  await walkToDungeonPoint(stand);
+  const revision = prepared.revision + 2;
+  await waitForDungeonRevision(revision);
+  const actor = await visibleActor();
+  const committed = await readBytes();
+  const [collapse, admission] = JSON.parse(committed).receipts.slice(-2).map(row => JSON.parse(row.outcome));
+  assert.equal(collapse.kind, 'dungeon-mimic-bridge-collapsed');
+  assert.deepEqual(collapse.cells, deck);
+  assert.equal(admission.kind, 'dungeon-bridge-mimic-admitted');
+  assert.equal(admission.record.id, bridge.id);
+  assert.equal(admission.record.receipt.speciesId, 'fd-species:dungeon-mimic');
+
+  startPhase('recover the exact collapsed deck and bridge mimic offline');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForDungeonRevision(revision);
+  await moveToDungeonStation(stand);
+  assert.equal((await visibleActor()).id, actorId);
+  assert.deepEqual(await readDeck(), deck.map(() => 0));
+  assert.equal(await readBytes(), committed);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, dungeon, prepared,
+    landed, actor, collapse, admission, exactOfflineMimicBridge: true, unchangedTerrain: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 async function verifyGeneratedDungeonExpedition(appUrl) {
   const seed = 27051, generator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const generation = 'fd-v47-generated-site-r1', roomId = 'r6.7';
@@ -1368,6 +1439,7 @@ try {
   if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
   else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);
+  else if (alphaReviewedBridge || alphaGeneratedBridge) await verifyGeneratedBridge(appUrl);
   else if (alphaGeneratedExpedition) await verifyGeneratedDungeonExpedition(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);
   else if (alphaReviewedCreation) await verifyAlphaReviewedCreation(appUrl);

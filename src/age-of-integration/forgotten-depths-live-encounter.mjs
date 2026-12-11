@@ -15,7 +15,7 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
   if (!generated && !treasury && graph.digest !== 'fd1:5023b94cfabe1726') return null;
   const encounters = compileLiveDungeonEncounters(world.forgottenDepthsLayout);
   const candidateFor = (row, member, profile) => ({ actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
-    encounterId: row.id, roomId: row.roomId, profile, ...(row.ambushId ? { ambushId: row.ambushId } : {}) });
+    encounterId: row.id, roomId: row.roomId, profile, ...(row.deceptionId ? { deceptionId: row.deceptionId } : {}) });
   let regular, archer, keeper;
   if (generated) {
     regular = encounters.rows.flatMap(row => row.members.flatMap(member => {
@@ -45,7 +45,9 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     ];
     const mixed = mixedRooms.flatMap(([roomId, species]) => species.flatMap(id =>
       findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
-    regular = [...(archer ? [archer] : []), ...keepers, ...hall, ...mixed];
+    const bridges = encounters.rows.filter(row => row.deceptionId).flatMap(row => row.members.map(member =>
+      candidateFor(row, member, dungeonCreatureProfile(member.speciesId))));
+    regular = [...(archer ? [archer] : []), ...keepers, ...hall, ...mixed, ...bridges];
   }
   const arena = bossArena(graph, geometry, furnishing, binding);
   const bossProfile = dungeonBossProfile(arena.plan.type.id, binding.identity.profile);
@@ -77,7 +79,7 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     readLease, readState: () => owner.read().dungeon, readCell, readRevision, readEngine,
     readApprovedProfile: (id, modelId) => profiles.get(id)?.id === modelId ? profiles.get(id) : null,
     readTerminal: owner.isEncounterTerminal,
-    readAdmittedAmbush: id => owner.readAdmittedAmbush?.(id),
+    readAdmittedDeception: id => owner.readAdmittedDeception?.(id),
     verifyRestore: () => false,
   });
 
@@ -104,10 +106,10 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
       first ??= admitted;
     }
     for (const candidate of eligible) {
-      if (!candidate.ambushId) continue;
-      const proposal = owner.readAdmittedAmbush?.(candidate.ambushId);
+      if (!candidate.deceptionId) continue;
+      const proposal = owner.readAdmittedDeception?.(candidate.deceptionId);
       if (!proposal) {
-        owner.requestAmbushActor?.(candidate.ambushId);
+        owner.requestDeceptionActor?.(candidate.deceptionId);
         continue;
       }
       const admitted = session.admitDungeonEncounter({ id: candidate.actorId, modelId: proposal.speciesId,

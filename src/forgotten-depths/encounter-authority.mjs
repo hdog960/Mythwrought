@@ -6,7 +6,7 @@ const keys=['dungeonId','layoutDigest','profile','sourceVersion','generation'];
 const same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===3&&b.length===3&&a.every((x,i)=>Number.isFinite(x)&&Object.is(x,b[i]));
 const box=(p,b)=>[p[0]-b.radius,p[1],p[2]-b.radius,p[0]+b.radius,p[1]+b.height,p[2]+b.radius];
 const overlaps=(a,b)=>a.slice(0,3).every((x,i)=>x<b[i+3]&&a[i+3]>b[i]);
-export function createDungeonEncounterAuthority({scope,encounters,arena,readLease,readState,readCell,readRevision,readEngine,readApprovedProfile,readTerminal,verifyRestore,readAdmittedAmbush=()=>null,readVisual=()=>''}={}){
+export function createDungeonEncounterAuthority({scope,encounters,arena,readLease,readState,readCell,readRevision,readEngine,readApprovedProfile,readTerminal,verifyRestore,readAdmittedDeception=()=>null,readVisual=()=>''}={}){
  if(!scope||!keys.every(k=>typeof scope[k]==='string'&&scope[k].length>0)||!Array.isArray(encounters?.rows)||typeof encounters.propose!=='function'||!arena?.plan||typeof arena.admission!=='function'||![readLease,readState,readCell,readRevision,readEngine,readApprovedProfile,readTerminal,verifyRestore,readVisual].every(f=>typeof f==='function'))throw Error('Missing encounter owner ports');
  const identity=Object.freeze({...scope}),prefix=scope.dungeonId+'/'+scope.layoutDigest+'/',allowed=new Map();
  for(const row of encounters.rows)for(const m of row.members){
@@ -35,8 +35,8 @@ export function createDungeonEncounterAuthority({scope,encounters,arena,readLeas
       !a.sockets.some(p=>same(p,q.center))||!engine||typeof engine.all!=='function')return false;
    const all=engine.all(),counts=engine.counts(),occupied=all.map(m=>box(m.position,m.species.body));
    if(all.some(m=>m.id===q.id)||occupied.some(b=>overlaps(box(q.center,s.body),b)))return false;
-   if(a.row.ambushId){
-    const proposal=readAdmittedAmbush(a.row.ambushId);
+   if(a.row.deceptionId){
+    const proposal=readAdmittedDeception(a.row.deceptionId);
     return proposal?.sourceRevision===identity.layoutDigest&&proposal.roomId===a.row.roomId&&
       proposal.speciesId===q.modelId&&same(proposal.center,q.center)&&
       sameLease(l,lease())&&readTerminal(q.id,a.row.id)===false&&sameLease(l,lease());
