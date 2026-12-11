@@ -41,10 +41,8 @@ assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
 assert.ok(!dunefluteInnkeeper || snow && (firstLaunch || offline),
   'Use --snow --duneflute-innkeeper with --first-launch or --offline');
-assert.ok(!redwash || town && (initialFallback || offline || historical),
-  'Use --town --redwash with --initial-fallback, --offline or --historical');
-assert.ok(!sunshale || town && (initialFallback || offline || historical),
-  'Use --town --sunshale with --initial-fallback, --offline or --historical');
+assert.ok(!(redwash || sunshale) || town && (initialFallback || offline || historical) || snow && (firstLaunch || offline || historical),
+  'Use --redwash or --sunshale with --town or --snow and a startup mode');
 assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
@@ -316,7 +314,8 @@ async function prepareCitizenReopen(page) {
       game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
     } else if (!athenaeum && !publican && !dunefluteInnkeeper) game.teleportCave(...workday.point);
     return workday;
-  }, { reference: dunefluteInnkeeper ? duneflute.refs[0] : expected.refs[0], frostmug, dunefluteInnkeeper, sunshale, athenaeum, publican, scope,
+  }, { reference: dunefluteInnkeeper || snow && (redwash || sunshale) ? duneflute.refs[0] : expected.refs[0],
+    frostmug, dunefluteInnkeeper, sunshale, athenaeum, publican, scope,
     libraryOrigin: first.city.plots.find(({ canonicalId }) => canonicalId === 'r4:library:temperate:medium:01')?.origin });
   const readMarker = () => readStockInstitutionMarker(page, workday.landmark.id, true);
   const readPublicCounter = async () => {

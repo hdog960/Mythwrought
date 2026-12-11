@@ -14,10 +14,13 @@ export async function openCombinedSeed19TownCitizens({ indexedDB, storage, getWo
   const current = () => getWorld() === world && isCurrent();
   const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator, verifyCurrent: current });
   if (!receipts) return null;
+  return openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent: current }, receipts);
+}
 
+export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent }, receipts) {
   const { scope, placement: placementReceipt } = receipts;
   const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
-    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent: current };
+    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent };
   const redwash = readRedwashWorkday(placementReceipt, ports.scope);
   const court = readSunshaleCourt(placementReceipt);
   const [merchant, attendant] = await Promise.all([
@@ -25,7 +28,7 @@ export async function openCombinedSeed19TownCitizens({ indexedDB, storage, getWo
     court ? openSunshaleAttendant({ ...ports, registryGeneration: 'civ-stock-sunshale-attendant' }).catch(() => null) : null,
   ]);
   const citizens = [merchant, attendant].filter(Boolean);
-  if (!citizens.length || !current()) return null;
+  if (!citizens.length || !isCurrent()) return null;
 
   function onTile([x, , z]) {
     const pose = readPlayer();
@@ -33,12 +36,12 @@ export async function openCombinedSeed19TownCitizens({ indexedDB, storage, getWo
   }
   function readCounter() {
     if (!merchant || !onTile(redwash.placement.point)) return null;
-    return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: current, placementReceipt })?.read() ?? null;
+    return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
   }
   function observe() {
     if (!court || !onTile(court.point)) return null;
     const { id, label, point } = court;
-    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor: BLOCK.WOOD,
+    return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor: BLOCK.WOOD,
       source: { id, label } })?.read() ?? null;
   }
   return { citizens, observe, readCounter };

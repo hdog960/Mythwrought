@@ -4,6 +4,7 @@ import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { openReviewedTownServices } from './town-citizens.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const placement = Object.freeze({
@@ -66,7 +67,7 @@ export function readCombinedDunefluteWorkday(placementReceipt) {
     citizenId: 'citizen:duneflute:180:innkeeper' };
 }
 
-export async function openCombinedDunefluteInnkeeper({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+export async function openCombinedDunefluteCitizens({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
   const world = getWorld();
   const { site, seed, generator } = placement.scope;
   if (world?.seed !== seed || world.base?.generationProfile?.generator !== generator || !isCurrent()) return null;
@@ -76,17 +77,21 @@ export async function openCombinedDunefluteInnkeeper({ indexedDB, storage, getWo
   const workday = readCombinedDunefluteWorkday(placementReceipt);
   if (!workday) return null;
 
-  const citizen = await openInnkeeper({
-    indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
-    scope: { worldId: 'world:' + seed, profileId: generator }, placementReceipt, isCurrent: current,
-  }, workday.authority, workday.reference, 'duneflute:3:3', 'civ-duneflute-innkeeper:3:3');
-  if (!citizen || !current()) return null;
+  const [innkeeper, services] = await Promise.all([
+    openInnkeeper({ indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
+      scope: { worldId: 'world:' + seed, profileId: generator }, placementReceipt, isCurrent: current,
+    }, workday.authority, workday.reference, 'duneflute:3:3', 'civ-duneflute-innkeeper:3:3').catch(() => null),
+    openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent: current }, receipts).catch(() => null),
+  ]);
+  if ((!innkeeper && !services) || !current()) return null;
+  const citizens = innkeeper ? [innkeeper, ...(services?.citizens ?? [])] : services.citizens;
   const { id, label, point } = stockLandmark;
   function observe() {
     const pose = readPlayer();
-    if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
+    if (!innkeeper || pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2])
+      return services?.observe() ?? null;
     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor: BLOCK.STONE,
       source: { id, label } })?.read() ?? null;
   }
-  return { citizens: [citizen], observe };
+  return { citizens, observe, readCounter: services?.readCounter };
 }

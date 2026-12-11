@@ -1,8 +1,8 @@
-import { openCombinedDunefluteInnkeeper } from './duneflute-citizen.mjs';
+import { openCombinedDunefluteCitizens } from './duneflute-citizen.mjs';
 import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 
 export async function openCombinedSeed180Citizens(ports) {
-  const opened = await Promise.allSettled([openCombinedFrostmugInnkeeper(ports), openCombinedDunefluteInnkeeper(ports)]);
+  const opened = await Promise.allSettled([openCombinedFrostmugInnkeeper(ports), openCombinedDunefluteCitizens(ports)]);
   const active = opened.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
   if (!active.length || !ports.isCurrent()) return null;
   return {
@@ -14,5 +14,6 @@ export async function openCombinedSeed180Citizens(ports) {
       }
       return null;
     },
+    readCounter: active.find(settlement => settlement.readCounter)?.readCounter,
   };
 }
