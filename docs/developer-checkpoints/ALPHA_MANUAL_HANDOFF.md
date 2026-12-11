@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v478 adds the original Verdant Stone deposit on generated Aetherwilds seed 27193 after the v477 Dreamwood deposit. The original gateway, paired rod and same-save Drowned Monarch are qualified in v475. Cloud Clover and Sun Grass crops were qualified in v476. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v479 connects the generated Verdant Stone on seed 27193 to the existing bounded streaming owner. The original Dreamwood deposit was qualified in v477. The original gateway, paired rod and same-save Drowned Monarch are qualified in v475. Cloud Clover and Sun Grass crops were qualified in v476. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
 
 ## Continue the generated v47 desert village
 
@@ -91,6 +91,8 @@ For v477, run `node dev-recovery/probe-generated-aetherwilds-timber.mjs` for the
 Installed v477 credited exactly one Dreamwood Log and restored the depleted original deposit offline without changing the gateway edits or earlier worlds. [Stock Dreamwood and cold recovery](evidence/2026-12-11/v477-stock-generated-verdant-timber.json)
 
 For v478, run `node dev-recovery/probe-generated-aetherwilds-stone.mjs` to replay the exact natural surface walk and cave return after removing the scoped side-wall cell. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-verdant-stone` for stock mining and disconnected recovery. [Native deposit evidence](evidence/2026-12-11/v478-generated-verdant-stone-native.json) · [Exact original route](evidence/2026-12-11/v478-generated-verdant-stone-route.json)
+
+Candidate v479 adds the missing harvest-ray owner admission found during the stock stone replay. Use the same stone command to verify that aiming on the naturally supported ramp makes the neighboring deposit owner resident before Mine can commit. [Native two-owner regression](evidence/2026-12-11/v479-verdant-stone-observation-native.json)
 
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11

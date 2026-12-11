@@ -2325,9 +2325,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {x,feet,z,yaw,pitch}=player;
       return {x,feet,z,yaw,pitch};
     }
-    function readPlant(){
+    function readPlant(admitObservation=false){
       if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
-      return observeAetherwildsHarvest(arrivalTerrain,shrinePlayer(),eye(),facing(),nativeDimension.resident);
+      const view=nativeDimension,pose=shrinePlayer(),origin=eye(),direction=facing();
+      if(!admitObservation)return observeAetherwildsHarvest(arrivalTerrain,pose,origin,direction,view.resident);
+      let missingOwner=false;
+      const observed=observeAetherwildsHarvest(arrivalTerrain,pose,origin,direction,(...cell)=>{
+        const loaded=view.resident(...cell);
+        if(!loaded)missingOwner=true;
+        return loaded;
+      });
+      if(observed||!missingOwner)return observed;
+      const witnesses=[];
+      const potential=observeAetherwildsHarvest(arrivalTerrain,pose,origin,direction,(...cell)=>{
+        witnesses.push(cell);
+        return true;
+      });
+      if(potential)view.requestObservation(pose,witnesses,performance.now());
+      return null;
     }
     function readSeedPlot(admitObservation=false){
       const pose=readPosition();
@@ -2751,7 +2766,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         nativeDimension.requestRefresh(arrivalTerrain.refreshSeedPropagation(growthTime));
         if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
            arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
-        const target=readStrike(),plant=target?null:readPlant(),seedPlot=target||plant?null:readSeedPlot(true);
+        const target=readStrike(),plant=target?null:readPlant(true),seedPlot=target||plant?null:readSeedPlot(true);
         const label=target?target.species.displayName+' · Attack with Mine':
           plant?.resource?aetherwildsItemName(plant.item)+' · Mine':plant?.cutting?aetherwildsItemName(plant.plant)+' · Cut with Mine':
           plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':seedPlot?seedPlotLabel(seedPlot):

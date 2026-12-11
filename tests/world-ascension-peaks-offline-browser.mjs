@@ -15,6 +15,7 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
 import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../src/world-ascension/aetherwilds-gateway.mjs';
+import { physicalRegionAt } from '../src/world-height.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = process.cwd();
@@ -1082,10 +1083,14 @@ async function verifyGeneratedVerdantDeposit({ readRelic, status, ready }, { id,
   const expected = { cell: witness.target, material, resource: 'verdant-' + id, item };
   const hint = page.locator('#targetInfo'), label = name + ' · Mine';
   const prior = JSON.parse(await readRelic());
+  const owners = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsOwners));
   startPhase('mine the original ' + name + ' deposit through stock Mine');
   await moveToDungeonStation(witness.pose);
+  const beforeOwners = await owners();
   await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), witness.aim);
   await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, label, { timeout: 60000 });
+  const afterOwners = await owners(), depositOwner = physicalRegionAt(...expected.cell).key;
+  assert.ok(afterOwners.keys.includes(depositOwner));
   await page.locator('#dig').tap();
   await status('Mined ' + name);
   const mined = JSON.parse(await readRelic()), state = JSON.parse(mined.state);
@@ -1104,7 +1109,8 @@ async function verifyGeneratedVerdantDeposit({ readRelic, status, ready }, { id,
   assert.notEqual(await hint.textContent(), label);
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
   return { deposit: expected, receipt: mined.receipts.at(-1), exactOfflineRecovery: true,
-    nativeCoursePositions: witness.route.length, noSecondMiningTarget: true };
+    nativeCoursePositions: witness.route.length, noSecondMiningTarget: true,
+    depositOwner, ownerPresentBeforeAim: beforeOwners.keys.includes(depositOwner), ownerCountAtAim: afterOwners.owners };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {

@@ -5,6 +5,7 @@ import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../src/world-ascension/aethe
 import { aetherwildsMiningFamily, observeAetherwildsHarvest } from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { physicalRegionAt } from '../src/world-height.mjs';
 
 const course = JSON.parse(readFileSync(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-11/v478-generated-verdant-stone-route.json', import.meta.url)));
@@ -21,7 +22,20 @@ const eye = [pose.x, feet + 1.55, pose.z];
 const delta = aim.map((value, axis) => value - eye[axis]);
 const facing = delta.map(value => value / Math.hypot(...delta));
 const expected = { cell: target, material: 'aw:verdant-stone', resource: 'verdant-stone', item: 'verdant-stone' };
-assert.deepEqual(observeAetherwildsHarvest(terrain, pose, eye, facing, () => true), { ...expected, revision: 0 });
+const standingOwner = physicalRegionAt(x, feet, z).key;
+const depositOwner = physicalRegionAt(...target).key;
+assert.notEqual(standingOwner, depositOwner);
+const rayOwners = new Set();
+const prospective = observeAetherwildsHarvest(terrain, pose, eye, facing, (...cell) => {
+  rayOwners.add(physicalRegionAt(...cell).key);
+  return true;
+});
+assert.deepEqual(prospective, { ...expected, revision: 0 });
+assert.deepEqual(rayOwners, new Set([standingOwner, depositOwner]));
+const beforeAdmission = (...cell) => physicalRegionAt(...cell).key === standingOwner;
+assert.equal(observeAetherwildsHarvest(terrain, pose, eye, facing, beforeAdmission), null);
+assert.deepEqual(observeAetherwildsHarvest(terrain, pose, eye, facing,
+  (...cell) => rayOwners.has(physicalRegionAt(...cell).key)), prospective);
 assert.ok(terrain.isNaturalDeposit(...target, expected.material));
 assert.equal(aetherwildsMiningFamily(19, target), undefined);
 assert.equal(aetherwildsMiningFamily(seed, [177, -26, -226]), undefined);
@@ -36,4 +50,5 @@ assert.equal(observeAetherwildsHarvest(terrain, pose, eye, facing, () => true), 
 const inward = traverseRetainedDescent(world, route.toReversed());
 assert.equal(inward.ok, true, JSON.stringify(inward));
 console.log(JSON.stringify({ seed, originalDeposit: expected, outward, inward, surfacePositions,
-  originalRampPreserved: true, signedDepositRetained: true, noSecondMiningTarget: true }, null, 2));
+  originalRampPreserved: true, signedDepositRetained: true, noSecondMiningTarget: true,
+  standingOwner, depositOwner, rayOwners: [...rayOwners] }, null, 2));
