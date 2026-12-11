@@ -1,5 +1,5 @@
 import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
-import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
+import { isExtendedDungeonGenerator, WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
 import { candidateAt } from '../forgotten-depths/foundation.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
@@ -114,7 +114,7 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     biomeAt: (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains',
     getPack2State: (x, y, z) => composed.getPack2State(x, y, z) };
   const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
-  const extended = world.generationProfile.generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const extended = isExtendedDungeonGenerator(world.generationProfile.generator);
   const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
   let entrance = null;
   for (const [rx, rz] of extended ? extendedDungeonRegions(seed) : middleRegions) {

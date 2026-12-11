@@ -1,7 +1,7 @@
 import { createManual14SavedBridge, MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
-import { isAetherwildsRelicGenerator, isGeneratedDungeonGenerator, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
+import { isAetherwildsRelicGenerator, isExtendedDungeonGenerator, isGeneratedDungeonGenerator,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
 import { createPack5ConstructionLayer } from '../pack5-integration/construction-layer.mjs';
 import { loadPack5SidecarSafe, pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
@@ -193,7 +193,7 @@ export function mountClosedV41Entrance(world, storage) {
       !world.base.naturalUnderworldCutAt(...site.connection)) return world;
 
   const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
-  const sourceVersion = generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR ? 'fd-v48-generated-site-r1' :
+  const sourceVersion = isExtendedDungeonGenerator(generator) ? 'fd-v48-generated-site-r1' :
     generated ? 'fd-v47-generated-site-r1' : 'fd-v41-relocated-candidate-r2';
   const binding = graphStateBinding(graph, {
     profile: generator, sourceVersion,

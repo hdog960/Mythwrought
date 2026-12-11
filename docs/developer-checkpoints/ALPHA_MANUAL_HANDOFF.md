@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v474 adds the original generated mimic coffer after the v473 Conclave bridge, v472 Crypt Stalker alcove and v471 dual village checkpoints. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v475 adds the original Aetherwilds gateway on fresh v49 seed 27193 after the generated mimic coffer, Conclave bridge, Crypt Stalker alcove and dual village checkpoints. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
 
 ## Continue the generated v47 desert village
 
@@ -77,6 +77,8 @@ Candidate v473 activates the original selected bridge in Shattered Conclave `r1.
 Candidate v474 adds the exact generated v48 coffer Inspect and durable original actor. Run `--alpha-generated-coffer` with the existing installed Chromium test for the stock warning, admission and recovery. Add the focused `--alpha-generated-coffer-combat` mode for stock Mine and terminal recovery. [Installed v474 coffer](evidence/2026-12-11/v474-stock-generated-coffer.json)
 
 The v474 stock coffer combat replay completed six Mine hits and recovered the exact terminal defeat offline. Linux WebKit also upgraded the original public installation to v474 and recovered its unchanged edited save offline. Reproduce the latter with `VEILREACH_PREVIOUS_ROOT=EXACT_PUBLIC_TREE node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit --complete-only`. The target physical iPhone still needs its separate Recorder and installed Home Screen checks. [Terminal receipt evidence](evidence/2026-12-11/v474-stock-generated-coffer-combat.json) · [Installed WebKit evidence](evidence/2026-12-11/v474-installed-webkit.json)
+
+Candidate v475 maps the fourth physically reviewed gateway onto original generated Underworld terrain. Run `node dev-recovery/probe-generated-aetherwilds-gateway.mjs` for the original 353 cells, both intact thresholds, the two full controller routes, both pedestal sight lines and the unchanged earlier dungeon connector. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-gateway` for stock creation, the original relic control and cold offline recovery. [Native evidence and routes](evidence/2026-12-11/v475-generated-aetherwilds-gateway-native.json)
 
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11

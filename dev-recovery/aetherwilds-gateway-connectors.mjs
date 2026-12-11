@@ -119,13 +119,17 @@ export function auditGatewayConnectors(world, site, blueprint, materialCatalog, 
   for (const entry of blueprint.entrances) {
     const [x, feet, z] = asWorld(entry);
     const cell = [x, feet - 1, z], key = worldKey(...cell);
-    const support = world.get(x, feet - 2, z);
-    assert.equal(world.get(...cell), BLOCK.AIR);
+    assert.equal(world.get(x, feet, z), BLOCK.AIR);
+    assert.equal(world.get(x, feet + 1, z), BLOCK.AIR);
     assert.equal(positions.has(key), false);
+    assert.equal(world.edits.has(key), false);
+    const existing = world.get(...cell);
+    if (existing !== BLOCK.AIR && isCandidateGeologyMaterial(existing)) continue;
+    const support = world.get(x, feet - 2, z);
+    assert.equal(existing, BLOCK.AIR);
     assert.ok(networkAirAt(world.seed, ...cell));
     assert.ok(support !== BLOCK.AIR && isCandidateGeologyMaterial(support));
     assert.equal(world.base.environmentCaves.get(...cell), undefined);
-    assert.equal(world.edits.has(key), false);
     treads.add(key);
     added.set(key, cell);
   }

@@ -33,8 +33,8 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
-  isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
+  isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
@@ -83,16 +83,20 @@ class IncompleteUnderworldRouteError extends Error {
 class MissingNativeDungeonSiteError extends Error {
   constructor(){super('No verified native Forgotten Depths site is available for this seed');}
 }
+class MissingNativeGatewayError extends Error {
+  constructor(){super('No verified native Aetherwilds gateway is available for this seed');}
+}
 export function canAdmitCombinedRandomSeed(seed,generator){
   try{
-    if(generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR&&!extendedDungeonRegions(seed).length)return false;
+    if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return false;
     combinedEnvironmentCaves(seed);
     if(isFullUnderworldGenerator(generator))
       new FourRegionWorld(seed,fourRegionProfile(seed,generator));
     return true;
   }
   catch(error){
-    if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError)return false;
+    if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError||
+      error instanceof MissingNativeGatewayError)return false;
     if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
       const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
       if(Array.isArray(failures)&&failures.length>0&&failures.every(f=>
@@ -146,7 +150,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -377,11 +381,13 @@ export class FourRegionWorld extends VoxelWorld{
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});
+      if(identity.generator===WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR&&!this.#aetherwildsGateway)
+        throw new MissingNativeGatewayError();
       if(isGeneratedDungeonGenerator(identity.generator)){
         const entrance=this.#ascensionMiddleEntrance;
         const reusable=authoredTerrain===undefined&&new.target===FourRegionWorld;
         this.#generatedDungeonSite=(reusable?generatedDungeonSites.get(entrance):null)??
-          planGeneratedDungeonSite(new Pack2LiveWorld(this),{extended:identity.generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR});
+          planGeneratedDungeonSite(new Pack2LiveWorld(this),{extended:isExtendedDungeonGenerator(identity.generator)});
         if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
         if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
       }

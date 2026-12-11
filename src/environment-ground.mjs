@@ -56,8 +56,11 @@ export const WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR='mythwrought-world-as
 export const WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR='mythwrought-world-ascension-v46';
 export const WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR='mythwrought-world-ascension-v47';
 export const WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR='mythwrought-world-ascension-v48';
+export const WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR='mythwrought-world-ascension-v49';
+export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+  generator===WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR;
 export const isGeneratedDungeonGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR||
-  generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  isExtendedDungeonGenerator(generator);
 export const isFullUnderworldGenerator=generator=>
   generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR||isGeneratedDungeonGenerator(generator);
 export const isConnectedUnderworldGenerator=generator=>

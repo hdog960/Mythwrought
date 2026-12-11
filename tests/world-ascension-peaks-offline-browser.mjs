@@ -7,12 +7,14 @@ import { gunzipSync } from 'node:zlib';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
 import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../src/world-ascension/aetherwilds-gateway.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = process.cwd();
@@ -37,13 +39,14 @@ const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-v
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
+const alphaGeneratedGateway = process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
   alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer;
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
-const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon ||
+const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
   process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -52,7 +55,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation ?
+const viewport = alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
   { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
@@ -105,10 +108,19 @@ async function settle(page, seed, generator) {
   }
 }
 
+async function installCandidateCache() {
+  await page.evaluate(async scope => {
+    const { ensureM5OfflineCache } = await import(scope + 'src/manual-biomes/m5-offline-registration.mjs');
+    const installed = await ensureM5OfflineCache();
+    if (!installed.supported) throw Error(installed.reason);
+  }, scope);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+}
+
 const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
 const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(seed));
 
-const readGameplayBytes = (seed, generator, source) => page.evaluate(async ({ scope, prefix, key }) => {
+const readGameplayScopeBytes = (seed, profile, generation) => page.evaluate(async ({ scope, prefix, key }) => {
   const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
   return new Promise((resolve, reject) => {
     const open = indexedDB.open(prefix + GAMEPLAY_DB);
@@ -120,7 +132,8 @@ const readGameplayBytes = (seed, generator, source) => page.evaluate(async ({ sc
       transaction.onabort = () => { db.close(); reject(transaction.error); };
     };
   });
-}, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, generator, source]) });
+}, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, profile, generation]) });
+const readGameplayBytes = (seed, generator, source) => readGameplayScopeBytes(seed, generator, source);
 
 async function walkToDungeonPoint(point) {
   await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), point);
@@ -869,12 +882,81 @@ async function verifyAlphaReviewedCreation(appUrl) {
   await context.close();
 }
 
+async function verifyGeneratedGateway(appUrl) {
+  const seed = GENERATED_AETHERWILDS_GATEWAY_SEED, generator = WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR;
+  const occupied = [180, -743, 19, -88, 27051];
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+  const historical = await occupyOriginalSeeds(occupied);
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
+    Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
+  startPhase('install the candidate cache alongside the historical worlds');
+  await installCandidateCache();
+  await context.setOffline(true);
+
+  startPhase('create the verified gateway seed with stock New World while offline');
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
+  await settle(page, seed, generator);
+  assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${seed}? Existing worlds stay intact.`]);
+  const writer = () => page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  await writer();
+  const fresh = await save(seed);
+  assert.ok(fresh.every(Boolean));
+  const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  assert.equal(dungeon.graph, 'fd1:f264a80017c0f541');
+  assert.deepEqual(dungeon.socket, [496, -158, 127]);
+
+  async function approachPedestal() {
+    await moveToDungeonStation([139, -30, 114]);
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await walkToDungeonPoint([139, -30, 119]);
+    await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(139.5, -27.5, 123.5));
+    await page.getByRole('button', { name: 'Claim Aetherheart', exact: true }).waitFor({ timeout: 60000 });
+  }
+  const button = page.getByRole('button', { name: 'Claim Aetherheart', exact: true });
+  const readRelic = () => readGameplayScopeBytes(seed, 'private-aetherwilds', generator);
+  const status = label => page.waitForFunction(expected =>
+    document.querySelector('#status').textContent === expected, label, { timeout: 60000 });
+
+  startPhase('walk through the native threshold and claim the original relic');
+  await approachPedestal();
+  const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  await button.tap();
+  await status('Collected Aetherheart');
+  const bytes = await readRelic();
+  const record = JSON.parse(bytes), site = 'aw:gateway:v2:27193:139:-31:123';
+  assert.equal(record.revision, 1);
+  assert.equal(record.receipts[0].claim, site);
+  assert.deepEqual(JSON.parse(record.state).inventory, { aetherheart: 1 });
+
+  startPhase('cold-open the generated gateway and replay the relic claim offline');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await writer();
+  await approachPedestal();
+  await button.tap();
+  await status('Aetherheart already collected');
+  assert.equal(await readRelic(), bytes);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+    historical.map(([, value]) => value));
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
+    ordinaryNewWorldOffline: true, exactOfflineReceipt: record.receipts[0], historicalWorldsPreserved: occupied, startupTimings }, null, 2));
+  await context.close();
+}
+
 async function verifyAlphaExtendedCreation(appUrl) {
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   const seed = 27070, generator = WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
-  const occupied = [180, -743, 19, -88, 27051];
+  const occupied = [180, -743, 19, -88, 27051, GENERATED_AETHERWILDS_GATEWAY_SEED];
   const confirm = [];
   page.on('dialog', dialog => { confirm.push(dialog.message()); return dialog.accept(); });
   await page.addInitScript(useFreshSeed, [27051, seed]);
@@ -884,12 +966,7 @@ async function verifyAlphaExtendedCreation(appUrl) {
     Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
 
   startPhase('install the candidate worker alongside the historical worlds');
-  await page.evaluate(async scope => {
-    const { ensureM5OfflineCache } = await import(scope + 'src/manual-biomes/m5-offline-registration.mjs');
-    const installed = await ensureM5OfflineCache();
-    if (!installed.supported) throw Error(installed.reason);
-  }, scope);
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+  await installCandidateCache();
   await context.setOffline(true);
   startPhase('create the extended reviewed world with the origin disconnected');
   await page.locator('#menu').tap();
@@ -1531,6 +1608,7 @@ try {
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
   if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
+  else if (alphaGeneratedGateway) await verifyGeneratedGateway(appUrl);
   else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);
   else if (alphaReviewedBridge || alphaGeneratedBridge) await verifyGeneratedBridge(appUrl);
   else if (alphaGeneratedCoffer) await verifyGeneratedCoffer(appUrl);

@@ -1,4 +1,5 @@
 import { planBoundGateway } from '../aetherwilds/gateway.mjs';
+import { WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { networkAirAt } from '../living-underworld/worldwide-network.mjs';
 import { BLOCK, worldKey } from '../voxel.mjs';
@@ -9,6 +10,11 @@ const sourcesBySeed = new Map([
   [180, { site: Object.freeze({ x: 141, y: -31, z: 128 }), occupied: 49, artifactEligible: false }],
   [19, { site: Object.freeze({ x: 122, y: -27, z: 146 }), occupied: 50, artifactEligible: true }],
 ]);
+export const GENERATED_AETHERWILDS_GATEWAY_SEED = 27193;
+const generatedSite = {
+  site: Object.freeze({ x: 139, y: -31, z: 123 }), occupied: 279, artifactEligible: true,
+  naturalThresholds: true,
+};
 // These four exact descriptors come from the pinned Aetherwilds material port.
 const source = [
   { id: 'aw:aetherstone', palette: ['#758798', '#b6c6cd'], boxes: [[0, 0, 0, 1, 1, 1]], solid: true },
@@ -26,7 +32,9 @@ const names = Object.freeze({
 
 export function createAscensionAetherwildsGateway(world, readPrior, { includeRelicSite = false } = {}) {
   const { seed } = world;
-  const admission = sourcesBySeed.get(seed);
+  const admission = world.generationProfile?.generator === WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR
+    ? seed === GENERATED_AETHERWILDS_GATEWAY_SEED && !world.authoredTerrain && generatedSite
+    : sourcesBySeed.get(seed);
   if (!admission || admission.artifactEligible && !includeRelicSite || world.edits.size !== 0) return null;
   const { site } = admission;
   let placed;
@@ -41,7 +49,10 @@ export function createAscensionAetherwildsGateway(world, readPrior, { includeRel
           return null;
         occupied++;
       }
-      if (b === 0 && !isCandidateGeologyMaterial(readPrior(x, y - 1, z))) return null;
+      if (b === 0) {
+        const support = readPrior(x, y - 1, z);
+        if (support === BLOCK.AIR || !isCandidateGeologyMaterial(support)) return null;
+      }
       const code = catalogue.id('aw:' + material);
       if (code === undefined) return null;
       local.set(worldKey(x, y, z), code);
@@ -49,10 +60,16 @@ export function createAscensionAetherwildsGateway(world, readPrior, { includeRel
     if (occupied !== admission.occupied || local.size !== 353) return null;
     for (const entrance of shape.entrances) {
       const x = origin.x + entrance.x, feet = origin.y + entrance.y, z = origin.z + entrance.z;
-      if (readPrior(x, feet, z) !== BLOCK.AIR || readPrior(x, feet + 1, z) !== BLOCK.AIR ||
-          readPrior(x, feet - 1, z) !== BLOCK.AIR || !networkAirAt(seed, x, feet - 1, z) ||
+      if (readPrior(x, feet, z) !== BLOCK.AIR || readPrior(x, feet + 1, z) !== BLOCK.AIR) return null;
+      const support = readPrior(x, feet - 1, z);
+      if (admission.naturalThresholds) {
+        if (support === BLOCK.AIR || !isCandidateGeologyMaterial(support)) return null;
+        continue;
+      }
+      const treadBase = readPrior(x, feet - 2, z);
+      if (support !== BLOCK.AIR || !networkAirAt(seed, x, feet - 1, z) ||
           world.environmentCaves.get(x, feet - 1, z) !== undefined ||
-          !isCandidateGeologyMaterial(readPrior(x, feet - 2, z))) return null;
+          treadBase === BLOCK.AIR || !isCandidateGeologyMaterial(treadBase)) return null;
       local.set(worldKey(x, feet - 1, z), BLOCK.STONE);
     }
     placed = local;
