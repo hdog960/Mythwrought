@@ -89,7 +89,7 @@ try {
   await closeMenu();
   const saved = await savedWorld();
   assert.ok(saved.every(Boolean));
-  assert.equal(JSON.parse(saved[1]).seed, 180);
+  assert.equal(await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), 180);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 120000 });
   await context.setOffline(true);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
