@@ -4,6 +4,7 @@ import { readSettlementBearingColumn, settlementCellProtected } from '../src/civ
 import { scanVillageConnection } from '../src/civilization/village-connection.mjs';
 import { prepareVillageRoad } from '../src/civilization/village-road.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as latest, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR as current,
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR as generated,
   WORLD_ASCENSION_WORLDSCAR_GENERATOR as historical }
   from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
@@ -33,6 +34,20 @@ test('Civilization surveys upper Shattered Peaks terrain and excludes protected 
   }
   assert.deepEqual(world.save().edits, []);
   assert.deepEqual(previous.save().edits, []);
+});
+
+test('a generated v46 survey still protects the native Peaks rift and reads the original terraces', () => {
+  const seed = -743;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generated)));
+  const before = world.save();
+  assert.deepEqual(readSettlementBearingColumn(world, -657, -97), { topY: 47, id: 503 });
+  assert.deepEqual(readSettlementBearingColumn(world, -650, -92), { topY: 57, id: 503 });
+  for (const [x, y, z] of [[-670, 24, -99], [-667, 35, -98]]) {
+    assert.equal(world.base.shatteredPeaksDiscoveryReserves(x, y, z), true);
+    assert.equal(settlementCellProtected(world, x, y, z), true);
+    assert.equal(readSettlementBearingColumn(world, x, z), null);
+  }
+  assert.deepEqual(world.save(), before);
 });
 
 test('Civilization keeps the original Observatory and Starfall access clear', () => {
