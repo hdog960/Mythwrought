@@ -132,6 +132,8 @@ For the reviewed v51 village, reuse the exact v47 geometry in a temporary direct
 
 The v51 stock regional writer passed and candidate v488 packages the approved village using `tools/civilization/pack-reviewed-city.mjs PINNED_BUILDER BOUNDED_DIRECTORY --v51-desert-village` with esbuild 0.27.2. Run `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-spore-village-services` for stock New World, both original workdays, offline recovery and an existing v51 slot check. [Stock regional write](evidence/2026-12-11/v487-v51-desert-village-stock-reviewed.json) · [Exact startup authority](evidence/2026-12-11/v488-v51-startup-authority.json)
 
+The installed v488 replay passed the six-building village, 351 cobbles, both workdays, the cold offline save and the existing v51 slot check. Its five historical saves were byte-exact. For the next Snow survey, decompress the reviewed v51 desert bundle and pass it to `audit-settlement-survey.mjs PINNED_BUILDER --archived-snow-intake --snow-source --generated-spore-profile --generated-region=X,Z --natural-layout --snow-quadrant=QUADRANT --after-paving=DESERT_STAGE --paved-road --leased-write --batched-search --native-stage=NEW_STAGE`. The three failed corridors in the report need no replay. [Installed v488 replay](evidence/2026-12-11/v488-stock-v51-desert-village-services.json) · [Snow survey refusals](evidence/2026-12-11/v488-v51-snow-corridor-refusals.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
