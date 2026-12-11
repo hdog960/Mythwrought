@@ -24,6 +24,7 @@ const earlierSnow = process.env.MYTHWROUGHT_PRIOR_SNOW_ROOT && resolve(process.e
 const retrySetup = process.argv.includes('--retry-setup');
 const initialFallback = process.argv.includes('--initial-fallback');
 const firstLaunch = process.argv.includes('--first-launch');
+const reviewedArchive = process.argv.includes('--reviewed-archive');
 const useWebKit = process.argv.includes('--webkit');
 const frostmug = process.argv.includes('--frostmug');
 const dunefluteInnkeeper = process.argv.includes('--duneflute-innkeeper');
@@ -37,14 +38,15 @@ const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const brookmereVisit = process.argv.includes('--brookmere-visit');
 const athenaeum = process.argv.includes('--athenaeum');
 const publican = process.argv.includes('--publican');
-assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch].filter(Boolean).length <= 1);
+assert.ok([offline, historical, retrySetup, initialFallback, firstLaunch, reviewedArchive].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
 assert.ok(!dunefluteInnkeeper || snow && (firstLaunch || offline),
   'Use --snow --duneflute-innkeeper with --first-launch or --offline');
-assert.ok(!townCitizen || town && (initialFallback || offline || historical) || snow && (firstLaunch || offline || historical),
+assert.ok(!townCitizen || town && (initialFallback || offline || historical || reviewedArchive) ||
+  snow && (firstLaunch || offline || historical || reviewedArchive),
   'Use --redwash, --sunshale or --cinnabar with --town or --snow and a startup mode');
 assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
@@ -54,9 +56,10 @@ assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
 assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
+assert.ok(!reviewedArchive || snow || town, 'Use --reviewed-archive with --snow or --town');
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--duneflute-innkeeper', '--redwash', '--sunshale', '--cinnabar', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper', '--redwash', '--sunshale', '--cinnabar', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
@@ -80,6 +83,7 @@ async function readRegion(review, archive) {
   assert.equal(sha256(paved), pavedStageSha256);
   return { review, city: openVillagePlacementStage(placement, scope).stage,
     road: openVillagePlacementStage(paved, scope).stage,
+    ...(reviewedArchive ? { placement, paved } : {}),
     refs: [villagePlacementReceiptReference(scope, placementSha256), villagePlacementReceiptReference(scope, pavedStageSha256, 'road')] };
 }
 const first = await readRegion(review, archive);
@@ -112,7 +116,7 @@ const keys = villagePlacementSaveKeys(scope.seed, last.review);
 const witness = V8_STORAGE_PREFIX + villagePlacementWitnessKey(scope.seed);
 const interruption = V8_STORAGE_PREFIX + keys.pack2[0];
 const base = V8_STORAGE_PREFIX + keys.base[0];
-const priorSeeds = firstLaunch ? [] : snow ? [42] : initialFallback && town ? [180, -743] : [180];
+const priorSeeds = firstLaunch || reviewedArchive ? [] : snow ? [42] : initialFallback && town ? [180, -743] : [180];
 const prior = priorSeeds.map(seed => V8_STORAGE_PREFIX + villagePlacementSaveKeys(seed).base[0]);
 const expected = { scope, includePack3: last.review.includePack3, witness,
   exact: sha256(JSON.stringify(last.road.staged)), refs: regions.flatMap(({ refs }) => refs) };
@@ -123,7 +127,7 @@ let originDisconnected = false, sourceRoot = earlierSnow || root;
 const server = createServer(async (request, response) => {
   if (originDisconnected) return request.socket.destroy();
   const { pathname } = new URL(request.url, 'http://localhost');
-  if ((historical || initialFallback || snow || athenaeum || publican) && pathname === '/rehearse')
+  if ((historical || initialFallback || snow || athenaeum || publican || reviewedArchive) && pathname === '/rehearse')
     return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>World save rehearsal</title>');
   const file = resolve(sourceRoot, '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(sourceRoot + sep)) return response.writeHead(404).end();
@@ -155,6 +159,39 @@ async function enterSeed(page, seed) {
   } finally {
     if (startupProbe !== undefined) startupTimings.push({ seed, elapsedMs: Math.round(performance.now() - started) });
   }
+}
+
+async function recoverReviewedArchive(page) {
+  await page.goto(origin + '/rehearse');
+  await page.evaluate(async ({ archives, previous }) => {
+    const [{ mountainV8Storage, setMountainV8Active }, { SELECTED_SEED_KEY }, { villagePlacementSaveKeys },
+      { withVillagePlacementOwner }, { recoverReviewedVillagePlacement }, { matchesReviewedSettlementDraft }] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/seeds.mjs'),
+      import('/src/civilization/placement-save-repair.mjs'), import('/src/civilization/placement-owner.mjs'),
+      import('/src/civilization/service-placement.mjs'), import('/src/civilization/combined-settlement-region.mjs'),
+    ]);
+    const { seed, generator } = archives[0].review.scope;
+    const scoped = mountainV8Storage(localStorage);
+    const keys = villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(previous, 'pack3') });
+    for (const [owner, list] of Object.entries(keys)) list.forEach((key, index) => {
+      if (previous[owner][index] !== null) scoped.setItem(key, previous[owner][index]);
+    });
+    scoped.setItem(SELECTED_SEED_KEY, String(seed));
+    setMountainV8Active(localStorage, true);
+    for (const { review, placement, paved } of archives) {
+      const { scope } = review;
+      const verifyWriteAuthority = identity => identity.seed === seed && identity.generator === generator &&
+        (identity.site === undefined || identity.site === scope.site);
+      if (!await matchesReviewedSettlementDraft(review, { scope, record: placement, roadRecord: paved }))
+        throw Error('The reviewed placement and paving archive changed');
+      const prepared = await withVillagePlacementOwner({ scope, isolated: true, storage: localStorage, verifyWriteAuthority },
+        owner => owner.prepare(placement, { pavingRecord: paved }));
+      if (prepared.state !== 'prior') throw Error('Could not prepare ' + scope.site + ' ' + prepared.state);
+      const result = await recoverReviewedVillagePlacement({ storage: localStorage, indexedDB, seed, generator, verifyWriteAuthority,
+        verifyReview: ({ scope, record, pavingRecord }) => matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord }) });
+      if (!result.ok) throw Error('Could not recover ' + scope.site + ' ' + result.state);
+    }
+  }, { archives: regions.map(({ review, placement, paved }) => ({ review, placement, paved })), previous: first.city.before });
 }
 
 async function readCity(page) {
@@ -506,7 +543,7 @@ try {
       playerEditPreserved: true, cityReceiptsCreated: 0, ...(stockCitizen ? { [stockCitizen.result + 'Absent']: true } : {}) };
     await context.close();
   }
-  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch || athenaeum || publican ? [false] : [false, true]) {
+  for (const interrupt of historical ? [] : offline || retrySetup || initialFallback || firstLaunch || reviewedArchive || athenaeum || publican ? [false] : [false, true]) {
     const options = { viewport: { width: 800, height: 460 }, serviceWorkers: offline ? 'allow' : 'block' };
     const context = useWebKit ? await webkit.launchPersistentContext(webkitProfile, {
       ...options, executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined,
@@ -564,8 +601,9 @@ try {
     const launch = origin + '/?alpha-preview=1';
     const getPriorSave = () => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), prior);
     let original;
-    if (firstLaunch) {
+    if (firstLaunch || reviewedArchive) {
       original = [];
+      if (reviewedArchive) await recoverReviewedArchive(page);
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
     } else if (initialFallback) {
       await page.goto(origin + '/rehearse');
@@ -680,10 +718,11 @@ try {
     }
     assert.deepEqual(await getPriorSave(), original);
     const name = interrupt ? 'tornWrite' : offline ? 'installedOffline' : retrySetup ? 'startupRetry' :
-      initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : 'normal';
+      initialFallback ? 'initialFallback' : firstLaunch ? 'firstLaunch' : reviewedArchive ? 'recoveredExactArchive' : 'normal';
     report.runs[name] = {
       ...result, ...(interrupt ? { foreignBytesPreserved, ...(mountain ? { dunefluteWriteRecoveredAfterEarlierSettlements: true } : {}) } : {}),
       ...(initialFallback || retrySetup || firstLaunch ? { reservedBeforeSelection: true } : {}),
+      ...(reviewedArchive ? { reviewedPairsReplayed: regions.length, freshGeneration: false } : {}),
       ...(retrySetup ? { ...(mountain ? { earlierRegionsPreservedBeforeDunefluteRetry: true } : { unverifiedStartupKeptPristineSave: true }), pendingSlotReaderRefused: true,
         completedReceiptsRetiredReservationWithoutGeometry: true,
         startupProgress, failureAnnounced: true, progressHiddenAfterRecovery: true } : {}),
