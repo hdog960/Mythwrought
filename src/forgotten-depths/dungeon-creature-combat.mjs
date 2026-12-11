@@ -3,7 +3,7 @@ import { BODY_HEIGHT, BODY_RADIUS } from '../voxel.mjs';
 import { creatureHazard } from './creature-content.mjs';
 import { FD_SPECIES } from './encounters.mjs';
 
-// These signed profiles use the original bodies and existing native hostile balance.
+// The original encounter bodies use existing native hostile balance.
 const roles = [
   ['ironbound-construct', 'troll', 4.5],
   ['crystal-corruptor', 'skeleton', 4.9],
@@ -13,6 +13,7 @@ const roles = [
   ['hollow-sentinel', 'troll', 3.15],
   ['drowned-revenant', 'zombie', 2.9],
   ['hollow-beast', 'troll', 5],
+  ['dungeon-mimic', 'mimic'],
 ];
 const entries = roles.map(([id, baselineId, reach]) => {
   const source = FD_SPECIES.find(spec => spec.id === 'fd-species:' + id);
@@ -21,7 +22,7 @@ const entries = roles.map(([id, baselineId, reach]) => {
     ...baseline, id: source.id, displayName: source.name,
     body: { ...baseline.body, radius: source.radius, height: source.height },
     render: { ...baseline.render, model: source.id },
-    combat: { ...baseline.combat, reach },
+    combat: { ...baseline.combat, reach: reach ?? baseline.combat.reach },
     interactions: [], lifecycle: { replenishes: false, persistence: 'transient' },
   }, { dungeon: true });
   return [profile.id, { profile, source }];

@@ -11,6 +11,7 @@ test('signed grounded creatures use their original occluded hazards', () => {
     ['hollow-sentinel', 'heavy-sweep', [2.5,-121,.5], [1,-121,0]],
     ['drowned-revenant', 'dragging-swipe', [2.5,-121,.5], [1,-121,0]],
     ['hollow-beast', 'straight-charge', [5.5,-121,.5], [1,-121,0]],
+    ['dungeon-mimic', 'snap-lunge', [1.5,-121,.5], [1,-120,0]],
   ];
   for (const [id, ability, target, cover] of scenarios) {
     const species = dungeonCreatureProfile('fd-species:' + id);

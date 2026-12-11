@@ -240,14 +240,30 @@ test('generated dungeon profile mounts its native site without changing the exac
   assert.equal(mounted.forgottenDepthsLayout.binding.identity.sourceVersion,'fd-v47-generated-site-r1');
   assert.equal(mounted.get(...socket),BLOCK.AIR);
   assert.equal(mounted.set(...socket,BLOCK.STONE),false);
-  const runtime=createForgottenDepthsLiveEncounter({world:mounted,owner:{isEncounterTerminal:()=>false},
-    readPlayer:()=>null,readSession:()=>null,isCurrent:()=>true});
+  const {graph,geometry,binding}=mounted.forgottenDepthsLayout;
+  const state={schema:1,...binding.identity,...Object.fromEntries(Object.keys(binding.catalog).map(field=>[field,[]])),
+    discovered:graph.rooms.filter(room=>!room.secret).map(room=>room.id)};
+  let player=null,session;
+  const runtime=createForgottenDepthsLiveEncounter({world:mounted,
+    owner:{read:()=>({dungeon:state}),isEncounterTerminal:()=>false},readPlayer:()=>player,
+    readSession:()=>session,resident:()=>true,isCurrent:()=>true});
   const prefix='fd:v1:27051:0:0/fd1:45e73d4cd889a3fc/encounter:r0.5:member:';
   assert.equal(runtime.world,mounted);
   assert.equal(runtime.candidate(prefix+'0')?.profile.id,'fd-species:vault-keeper');
   assert.equal(runtime.authority.profile(prefix+'0','fd-species:vault-keeper')?.id,'fd-species:vault-keeper');
-  assert.equal(runtime.authority.profile(prefix+'1','fd-species:dungeon-mimic'),null);
+  assert.equal(runtime.authority.profile(prefix+'1','fd-species:dungeon-mimic')?.id,'fd-species:dungeon-mimic');
+  assert.equal(runtime.authority.profile(prefix+'0','fd-species:dungeon-mimic'),null);
   assert.equal(runtime.authority.authorize({id:prefix+'0',modelId:'fd-species:vault-keeper'}),false);
+  const room=geometry.rooms.find(room=>room.id==='r0.5');
+  player={x:room.x+.5,feet:room.y+1,z:room.z+.5,onGround:true};
+  session=createLiveMobSession({world:mounted,seed,storage,resident:()=>true,biomeAt:()=>null,skyAt:()=>null,
+    caveAt:()=>({underground:true}),playerAt:()=>[player.x,player.feet,player.z],encounterAuthority:runtime.authority,
+    sourceRevision:runtime.readRevision,persistEncounterActors:false});
+  try{
+    assert.equal(runtime.admit(),prefix+'0');
+    assert.ok(session.drawEntities().some(actor=>actor.id===prefix+'1'&&actor.species.id==='fd-species:dungeon-mimic'));
+    assert.equal(runtime.admit(),null,'Keep the original admission id unique');
+  }finally{session.dispose();}
   assert.deepEqual(mounted.save(),image);
   assert.equal(storage.length,0);
   const reopened=restoreFourRegionWorld(image,fourRegionProfile(seed,generator));
