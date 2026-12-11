@@ -45,7 +45,8 @@ const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-pl
 const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
 const alphaGeneratedStone = process.argv.includes('--alpha-generated-verdant-stone');
 const alphaGeneratedWillow = process.argv.includes('--alpha-generated-silver-willow');
-const alphaGeneratedWindTrial = process.argv.includes('--alpha-generated-wind-reliquary');
+const alphaGeneratedWindArchive = process.argv.includes('--alpha-generated-wind-archive');
+const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includes('--alpha-generated-wind-reliquary');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
   alphaGeneratedWindTrial;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
@@ -1237,18 +1238,69 @@ async function verifyGeneratedWindReliquary({ readRelic, status, ready }) {
   assert.equal(JSON.parse(admitted.receipts.at(-1).outcome).action, 'gallery');
   for (const corner of stations.slice(1)) await walkToDungeonPoint(corner);
   await label('Gale sanctum');
+  const sanctumPose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  if (alphaGeneratedWindArchive) {
+    for (const corner of stations.toReversed().slice(1)) await walkToDungeonPoint(corner);
+    const archive = await verifyGeneratedWindArchive({ readRelic, status, ready }, { tap, aim, label });
+    return { site, trial: archive.trial, galleryPose, sanctumPose, archive, exactOfflineRecovery: true,
+      receipts: archive.receipts.slice(origin.revision) };
+  }
   await saveGeneratedAetherwildsPosition(status);
   const sanctumBytes = await readRelic();
   startPhase('cold-open the exact Gale Sanctum receipt and walk back through Cloud Gallery offline');
   await reopenGeneratedAetherwilds(ready, status);
   await label('Gale sanctum');
   assert.equal(await readRelic(), sanctumBytes);
-  const sanctumPose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  const restoredPose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(Math.hypot(restoredPose.x - sanctumPose.x, restoredPose.z - sanctumPose.z) < .01);
   for (const corner of stations.toReversed().slice(1)) await walkToDungeonPoint(corner);
   await label('Cloud gallery');
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
   return { site, trial: sanctumTrial, galleryPose, sanctumPose, exactOfflineRecovery: true,
     receipts: JSON.parse(sanctumBytes).receipts.slice(origin.revision) };
+}
+
+async function verifyGeneratedWindArchive({ readRelic, status, ready }, { tap, aim, label }) {
+  const { bridgeCorners, bridgeGate, bridge, archiveMark, archiveGate, archive } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v483-generated-wind-archive-native.json', import.meta.url)));
+  const at = ({ x, y, z }) => [x, y, z];
+  const before = JSON.parse(await readRelic());
+  async function open(gate, name, feedback, field, token, previous) {
+    await aim(gate);
+    await tap(name);
+    await status(feedback);
+    const result = JSON.parse(await readRelic());
+    assert.equal(result.revision, previous.revision + 1);
+    assert.deepEqual(result.receipts.slice(0, previous.revision), previous.receipts);
+    assert.equal(JSON.parse(result.state).windReliquary[field], token);
+    assert.equal(JSON.parse(result.receipts.at(-1).outcome).action, field);
+    return result;
+  }
+  startPhase('open the original Whisper Bridge and enter its protected south passage');
+  for (const corner of bridgeCorners.slice(1)) await walkToDungeonPoint(at(corner));
+  const bridged = await open(bridgeGate, 'Open Whisper Bridge', 'Whisper Bridge opened', 'bridge', 'crossing-admission', before);
+  await walkToDungeonPoint(at(bridge), 120000);
+  await label('Whisper bridge chamber');
+
+  startPhase('open Wind Archive, save inside and cold-open the exact stock receipts');
+  await walkToDungeonPoint(at(archiveMark));
+  const archived = await open(archiveGate, 'Open Wind Archive', 'Wind Archive opened', 'archive', 'archive-admission', bridged);
+  await walkToDungeonPoint(at(archive));
+  await label('Wind archive');
+  await saveGeneratedAetherwildsPosition(status);
+  const bytes = await readRelic(), saved = JSON.parse(bytes);
+  assert.deepEqual(saved.receipts.slice(0, archived.revision), archived.receipts);
+  await reopenGeneratedAetherwilds(ready, status);
+  await label('Wind archive');
+  assert.equal(await readRelic(), bytes);
+  const archivePose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+
+  startPhase('return to Cloud Gallery over the original bridge with stock controls');
+  await walkToDungeonPoint(at(bridgeCorners.at(-1)), 180000);
+  for (const corner of bridgeCorners.toReversed().slice(1)) await walkToDungeonPoint(at(corner));
+  await label('Cloud gallery');
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { trial: JSON.parse(saved.state).windReliquary, archivePose, receipts: saved.receipts };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {

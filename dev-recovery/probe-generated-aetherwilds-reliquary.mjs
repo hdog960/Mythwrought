@@ -17,7 +17,7 @@ const { trial, world } = current;
 assert.equal(earlier.trial, null);
 assert.deepEqual(current.arrival, earlier.arrival);
 assert.equal(trial.site, proof.site);
-assert.equal(trial.optionalBranches, false);
+assert.equal(trial.fullWindChain, false);
 assert.equal(createAetherwildsArrival(19).trial.site, WIND_RELIQUARY_SITE);
 const previousBase = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR));
 const currentBase = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR));
@@ -62,13 +62,13 @@ const galleryRoute = Array.from({ length: gallery.x - anchor.x + 1 },
   (_, index) => ({ x: anchor.x + index, feet: anchor.feet, z: anchor.z }));
 const room = traverse(galleryRoute);
 assert.equal(current.nearbyLandmark({ x: gallery.x + .5, feet: gallery.y, z: gallery.z + .5, onGround: true }), 'Cloud gallery');
+assert.equal(trial.prepareBridge(5), false);
 const door = [gallery.x, gallery.y, gallery.z - 12];
 assert.notEqual(world.get(...door), BLOCK.AIR);
 assert.deepEqual(observe(gallery, gallery), { kind: 'gallery', position: gallery });
 assert.equal(trial.prepareSanctum(5), true);
 assert.equal(trial.openSanctum(5).length, 6546);
 assert.equal(world.get(...door), BLOCK.AIR);
-assert.equal(trial.prepareBridge(6), false);
 assert.equal(trial.prepareCistern(bells, 6), false);
 
 const sanctum = { x: gallery.x + 13, feet: gallery.y, z: gallery.z - 34 };

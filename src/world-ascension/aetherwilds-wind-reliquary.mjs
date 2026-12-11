@@ -10,7 +10,7 @@ import { puzzle22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
 import { createAetherwildsGaleSanctum } from './aetherwilds-gale-sanctum.mjs';
-import { createAetherwildsWhisperBridge, createAetherwildsWindArchive, WHISPER_GATE, WIND_ARCHIVE_GATE } from './aetherwilds-whisper-bridge.mjs';
+import { createAetherwildsWhisperBridge, createAetherwildsWindArchive, WHISPER_GATE } from './aetherwilds-whisper-bridge.mjs';
 import { createAetherwildsWindReturn, WIND_RETURN_PORTAL } from './aetherwilds-wind-return.mjs';
 import { createAetherwildsWindCistern, createAetherwildsGaleCouncil, createAetherwildsGaleCouncilReturn,
   WIND_CISTERN_PORTAL, GALE_COUNCIL_PORTAL, GALE_COUNCIL_RETURN_PORTAL } from './aetherwilds-wind-council.mjs';
@@ -46,6 +46,7 @@ const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y 
 export function createAetherwildsWindReliquary(composed, { generated = false } = {}) {
   const { id: site, anchor, bounds } = generated ? generatedSite : signedSite;
   let view, openView, gallery, sanctum, preparedSanctum, bridge, preparedBridge, archive, preparedArchive;
+  let bridgeGate = WHISPER_GATE;
   let returnPassage, preparedReturn;
   let cistern, preparedCistern, council, preparedCouncil, councilReturn, preparedCouncilReturn;
   let workshop, preparedWorkshop, observatory, preparedObservatory, observatoryReturn, preparedObservatoryReturn;
@@ -94,6 +95,10 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
       revision: ownerRevision, pending: false, ownerProof: bells.result === 'request-owner-puzzle-verification' });
     if (!transition || transition.from !== bells.room) throw Error('The original Cloud Gallery transition is unavailable');
     gallery = createAetherwildsCloudGallery(composed, view);
+    if (generated) {
+      const { x, z } = gallery.center;
+      bridgeGate = { x, z: z + 11, fromX: x, fromZ: z + 10 };
+    }
     return gallery.changed;
   }
   function prepareSanctum(ownerRevision) {
@@ -109,9 +114,9 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return sanctum.changed;
   }
   function prepareBridge(revision) {
-    if (generated || !sanctum || !optionalTransition13(0, { ...WIND_BRIDGE, dimension: DIMENSION, resident: true,
+    if (!sanctum || !optionalTransition13(0, { ...WIND_BRIDGE, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision })) return false;
-    preparedBridge ??= createAetherwildsWhisperBridge(composed, gallery);
+    preparedBridge ??= createAetherwildsWhisperBridge(composed, gallery, { south: generated });
     return Boolean(preparedBridge);
   }
   function openBridge(revision) {
@@ -133,7 +138,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return archive.changed;
   }
   function prepareReturn(revision) {
-    if (!archive || !optionalTransition13(0, { ...WIND_RETURN, dimension: DIMENSION, resident: true,
+    if (generated || !archive || !optionalTransition13(0, { ...WIND_RETURN, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision })) return false;
     preparedReturn ??= createAetherwildsWindReturn(composed, { gallery, archive, priorCell });
     return Boolean(preparedReturn);
@@ -182,7 +187,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     return councilReturn.changed;
   }
   function prepareWorkshop(revision) {
-    if (!archive || !optionalTransition15(0, { ...WIND_WORKSHOP, dimension: DIMENSION, resident: true,
+    if (generated || !archive || !optionalTransition15(0, { ...WIND_WORKSHOP, dimension: DIMENSION, resident: true,
       pending: false, revision, ownerProof: true })) return false;
     preparedWorkshop ??= createAetherwildsWindWorkshop(composed, archive, occupied);
     return true;
@@ -270,7 +275,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
     const branch = council && !councilReturn ? GALE_COUNCIL_RETURN_PORTAL : cistern && !council ? GALE_COUNCIL_PORTAL :
       !generated && view?.open && !cistern ? WIND_CISTERN_PORTAL : null;
     const archiveBranch = observatory && !observatoryReturn ? CLOUD_OBSERVATORY_RETURN_PORTAL :
-      workshop && !observatory ? CLOUD_OBSERVATORY_PORTAL : archive && !workshop ? WIND_WORKSHOP_PORTAL : null;
+      workshop && !observatory ? CLOUD_OBSERVATORY_PORTAL : !generated && archive && !workshop ? WIND_WORKSHOP_PORTAL : null;
     const vaultBranch = retreat && !retreatReturn ? GALE_RETREAT_RETURN_PORTAL :
       vault && !retreat ? GALE_RETREAT_PORTAL : council && !vault ? PETAL_VAULT_PORTAL : null;
     const atBranch = portal => portal && player?.onGround && Math.floor(player.x) === portal.fromX &&
@@ -289,10 +294,10 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
         return { kind, cell: hit.cell };
       }
     }
-    const portal = archive && !returnPassage ? WIND_RETURN_PORTAL : bridge && !archive ? WIND_ARCHIVE_GATE :
-      !generated && sanctum && !bridge ? WHISPER_GATE : null;
-    if (portal && player?.onGround && Math.floor(player.x) === portal.x - 1 &&
-        Math.floor(player.z) === portal.z && Math.abs(player.feet - anchor.y) <= .06) {
+    const portal = !generated && archive && !returnPassage ? WIND_RETURN_PORTAL : bridge && !archive ? bridge.archiveGate :
+      sanctum && !bridge ? bridgeGate : null;
+    if (portal && player?.onGround && Math.floor(player.x) === (portal.fromX ?? portal.x - 1) &&
+        Math.floor(player.z) === (portal.fromZ ?? portal.z) && Math.abs(player.feet - anchor.y) <= .06) {
       const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
         terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
       if (hit && hit.cell[0] === portal.x && hit.cell[2] === portal.z &&
@@ -336,7 +341,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
         Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null);
   }
   if (generated) originalView();
-  return Object.freeze({ metadata: composed.metadata, site, optionalBranches: !generated, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
+  return Object.freeze({ metadata: composed.metadata, site, fullWindChain: !generated, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
     prepareSanctum, openSanctum, prepareBridge, openBridge, prepareArchive, openArchive, prepareReturn, openReturn,
     prepareCistern, openCistern, prepareCouncil, openCouncil, prepareCouncilReturn, openCouncilReturn,
     prepareWorkshop, openWorkshop, prepareObservatory, openObservatory, prepareObservatoryReturn, openObservatoryReturn,
