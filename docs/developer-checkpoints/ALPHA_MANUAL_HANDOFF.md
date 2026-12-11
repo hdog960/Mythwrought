@@ -76,6 +76,8 @@ Candidate v473 activates the original selected bridge in Shattered Conclave `r1.
 
 Candidate v474 adds the exact generated v48 coffer Inspect and durable original actor. Run `--alpha-generated-coffer` with the existing installed Chromium test for the stock warning, admission and recovery. Add the focused `--alpha-generated-coffer-combat` mode for stock Mine and terminal recovery. [Installed v474 coffer](evidence/2026-12-11/v474-stock-generated-coffer.json)
 
+The v474 stock coffer combat replay completed six Mine hits and recovered the exact terminal defeat offline. Linux WebKit also upgraded the original public installation to v474 and recovered its unchanged edited save offline. Reproduce the latter with `VEILREACH_PREVIOUS_ROOT=EXACT_PUBLIC_TREE node tests/veilreach-home-screen-browser.mjs --upgrade-only --webkit --complete-only`. The target physical iPhone still needs its separate Recorder and installed Home Screen checks. [Terminal receipt evidence](evidence/2026-12-11/v474-stock-generated-coffer-combat.json) · [Installed WebKit evidence](evidence/2026-12-11/v474-installed-webkit.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
