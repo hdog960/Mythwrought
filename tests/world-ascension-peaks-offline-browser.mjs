@@ -148,14 +148,23 @@ async function verifyConcurrentFirstLaunch(appUrl) {
   page = primary;
   for (const tab of [primary, competing]) {
     tab.on('pageerror', error => errors.push(error.message));
-    await tab.addInitScript(() => {
+    if (alphaPreview) tab.on('console', message => {
+      if (message.text().startsWith('Alpha startup: ')) console.error(message.text());
+    });
+    await tab.addInitScript(includeProgress => {
       const stages = [];
       window.observedSettlementStages = stages;
       new MutationObserver(() => {
         const stage = document.querySelector('#notice')?.textContent;
-        if (stage?.startsWith('Preparing settlement ') && !stages.includes(stage)) stages.push(stage);
+        if (stage?.startsWith('Preparing settlement ') && !stages.includes(stage)) {
+          stages.push(stage);
+          if (includeProgress) console.info('Alpha startup: ' + stage);
+        }
+        const status = document.querySelector('#status')?.textContent;
+        if (status?.startsWith('SAVE PROTECTION:') && status !== window.startupSaveProtection)
+          window.startupSaveProtection = status;
       }).observe(document, { subtree: true, childList: true });
-    });
+    }, alphaPreview);
   }
   await primary.addInitScript(useFreshSeed, [peaksSeed]);
   await competing.addInitScript(useFreshSeed, [-743]);
@@ -187,16 +196,18 @@ async function verifyConcurrentFirstLaunch(appUrl) {
       await tab.waitForFunction(() => {
         const writer = document.querySelector('#scene')?.dataset.mobWriter;
         const notice = document.querySelector('#notice')?.textContent;
-        return notice?.startsWith('World creation refused:') ||
+        return notice?.startsWith('World creation refused:') || Boolean(window.startupSaveProtection) ||
           Boolean(window.__mythwroughtTest?.fourBiomeProfile()) && ['active', 'busy'].includes(writer);
       }, undefined, { polling: 100, timeout: alphaPreview ? startupTimeout : 45000 });
       const notice = await tab.locator('#notice').textContent();
       assert.ok(!notice?.startsWith('World creation refused:'), notice);
+      assert.equal(await tab.evaluate(() => window.startupSaveProtection), undefined);
     }));
   } catch (error) {
     const states = await Promise.all([primary, competing].map(tab => tab.evaluate(() => ({
       profile: window.__mythwroughtTest?.fourBiomeProfile(), writer: document.querySelector('#scene')?.dataset.mobWriter,
       notice: document.querySelector('#notice')?.textContent,
+      saveProtection: window.startupSaveProtection, preparation: window.observedSettlementStages,
     }))));
     throw Error('Concurrent game startup state ' + JSON.stringify(states), { cause: error });
   }
