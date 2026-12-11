@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "42764c9ee1ae177d59359a35822f3f6973b03c9f",
+  "head": "b5b1c8d10bf6f1758f5a937521152c90fd3b9aff",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — both seed -88 cities in stock offline Alpha Preview",
+  "phase": "Web Alpha 1.0 — stock portable restore and installed WebKit upgrade",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v443 20261211-authored-cities-rc1 created both exact settlements offline via the existing world menu. Chromium reopened all 43 buildings, 4 exact receipts, 1,214 Manual 1/4 and 97 Pack 5 records, and the gameplay removal of one original Pack 2 paving piece. Librarian, publican, 32 households, market worker and guard registered together. Device vault, mirror and version-2 file export passed. A separate edited historical same-seed slot reopened exactly with zero new receipts. The installed software run measured 50.7 seconds to create and 12.5 seconds to reopen.",
-  "blocker": "Current v443 is the development branch's Alpha Preview. The production Home Screen app still serves the prior release. Physical iPhone qualification is pending.",
-  "remaining": "Finish fresh-slot import of the authored portable file. Continue closing the remaining Unified Alpha systems and authentic source admissions. Complete the target physical iPhone Home Screen and recorder gates before production release.",
-  "next": "Connect native fresh-slot v2 import to the existing file chooser. Verify the exact authored descriptor before new writes, preserve a claimed same seed and an independent historical slot, and cold-reopen exact imported terrain and Pack 2 changes with both original construction owners and the four native receipts.",
+  "done": "Candidate v444 20261211-authored-import-rc1 verifies a portable v2 file against both exact original authored sites, confirms physical construction supports before claiming an unused seed, then imports terrain and Pack 2 through the native writer. Chromium refused an altered source and a claimed same seed. The stock file chooser opened the complete exact backup with the original four receipts, included terrain and paving edits, and preserved the historical save. Linux WebKit 26.5 upgraded the same installation from the previous production shell, verified 947 public assets, retained 371 prior entries, and reopened the historical edit offline with the current build in Device Check.",
+  "blocker": "Alpha Preview has the software evidence. The existing production Home Screen release still serves the prior app. Physical iPhone qualification is pending.",
+  "remaining": "Continue production readiness, reconcile remaining Unified Alpha systems and approved source admissions, qualify the physical iPhone Home Screen and recorder, and use the established release workflow once accepted.",
+  "next": "Protect selection when a two-city slot has both authentic receipt pairs and loses its single authored terrain reference. Demonstrate refusal without touching physical save bytes, exact recovery after the descriptor is supplied, and compatibility with the older unbound seed -88 path. Then continue the next outstanding stock integration dependency.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "44 focused update, cache, native profile, Pack 3, vault and mirror tests",
-    "948-source cache manifest rebuilt and verified",
-    "Installed Chromium 156 stock creation and true disconnected reopen",
-    "Separate Chromium preservation check for an edited historical seed -88"
+    "18 focused update, cache and portable profile tests",
+    "Browser native exact import and refusal proof",
+    "Chromium 156 stock file chooser and exact reopen",
+    "Linux WebKit 26.5 installed upgrade, full public assets and offline Device Check",
+    "949 source-verified cache entries"
   ],
   "files": [
+    "src/civilization/reviewed-authored-import.mjs",
     "src/main.mjs",
-    "src/civilization/reviewed-authored-startup.mjs",
-    "src/civilization/reviewed-authored-source.mjs",
-    "src/mirror.mjs",
-    "src/vault.mjs",
-    "tools/civilization/audit-stock-authored-cities.mjs"
+    "tools/civilization/audit-authored-world-import.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v443-stock-authored-cities.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v443-historical-negative88.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v444-native-authored-import.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v444-stock-authored-import.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v444-installed-webkit.json"
   ]
 }
