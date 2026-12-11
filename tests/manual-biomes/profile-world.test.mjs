@@ -8,8 +8,12 @@ import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDER
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
-import {bossArena} from '../../src/forgotten-depths/bosses.mjs';
-import {dungeonBossProfile} from '../../src/forgotten-depths/dungeon-boss-combat.mjs';
+import {bossArena,environmentalCells} from '../../src/forgotten-depths/bosses.mjs';
+import {createDungeonBossBattle,dungeonBossProfile} from '../../src/forgotten-depths/dungeon-boss-combat.mjs';
+import {candidateForRegion} from '../../src/forgotten-depths/foundation.mjs';
+import {buildGraph,graphStateBinding} from '../../src/forgotten-depths/graph.mjs';
+import {buildDungeonGeometry} from '../../src/forgotten-depths/geometry.mjs';
+import {furnishDungeon} from '../../src/forgotten-depths/interior.mjs';
 import {createLiveMobSession} from '../../src/mobs/live-game.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
@@ -283,6 +287,45 @@ test('generated Shattered Oracle uses the original arena, player damage and enco
     assert.equal(runtime.admit(),null,'A live member cannot admit twice');
     assert.equal(storage.length,0);
   }finally{session.dispose();}
+});
+
+test('generated dungeon admits all six original native boss profiles and keeps historical scope',()=>{
+  const generator=WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  for(const [seed,id,historical] of [
+    [27051,'shattered-oracle',false], [27052,'hollow-sovereign',false], [27055,'bone-architect',true],
+    [27070,'iron-colossus',false], [27077,'forbidden-archivist',true], [27083,'drowned-monarch',false],
+  ]){
+    const candidate=candidateForRegion(seed,0,0);
+    const graph=buildGraph(candidate),geometry=buildDungeonGeometry(candidate,graph);
+    const furnishing=furnishDungeon(geometry,{architectureVersion:6});
+    const binding=graphStateBinding(graph,{profile:generator,sourceVersion:'fd-v47-generated-site-r1'});
+    const {plan}=bossArena(graph,geometry,furnishing,binding);
+    assert.equal(plan.type.id,id);
+    const profile=dungeonBossProfile(id,generator);
+    assert.equal(profile.body.radius,plan.type.radius);
+    assert.equal(profile.body.height,plan.type.height);
+    assert.equal(profile.render.model,id);
+    assert.equal(Boolean(dungeonBossProfile(id,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)),historical);
+    const view=furnishing.view();
+    const world={get:(...cell)=>view.materialAt(...cell)??BLOCK.DEEPSTONE};
+    assert.ok(plan.support.every(cell=>[BLOCK.STONE,BLOCK.DEEPSTONE].includes(world.get(...cell))));
+    const battle=createDungeonBossBattle({plan,world,resident:()=>true,readRevision:()=>graph.digest});
+    const actor={id:plan.actorId,species:profile,encounter:true,health:profile.combat.health};
+    for(const [phase,fraction] of [1,.5,.25].entries()){
+      actor.health=profile.combat.health*fraction;
+      const pattern=plan.patterns[phase];
+      const strike=environmentalCells(plan,pattern,world.get).find(([,y])=>y===plan.center[1]);
+      assert.ok(strike,pattern.name);
+      const player=[strike[0]+.5,strike[1],strike[2]+.5];
+      assert.equal(battle.step(actor,player),null);
+      assert.equal(battle.status().ability,pattern.name);
+      assert.ok(battle.picture()?.vertices.length);
+      for(let tick=1;tick<pattern.warning;tick++)assert.equal(battle.step(actor,player),null);
+      assert.equal(battle.step(actor,player),plan.actorId);
+      assert.equal(battle.status().lastPulse.hit,true);
+    }
+  }
+  assert.equal(dungeonBossProfile('unknown-boss',generator),null);
 });
 
 test('current profiled save opens exact paired bytes and keeps original recovery precedence',async()=>{

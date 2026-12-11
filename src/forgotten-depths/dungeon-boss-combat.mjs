@@ -4,10 +4,10 @@ import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-grou
 import { advanceBoss, FD_BOSSES, initialBossProgress } from './bosses.mjs';
 
 const baseline = getSpecies('troll');
-const liveBosses = ['bone-architect', 'forbidden-archivist', 'shattered-oracle'];
+const signedBosses = new Set(['bone-architect', 'forbidden-archivist']);
 
 // Live bosses share the established native health and damage. Their original arenas own shape and attack timing.
-const profiles = new Map(FD_BOSSES.filter(boss => liveBosses.includes(boss.id)).map(original => {
+const profiles = new Map(FD_BOSSES.map(original => {
   const { id } = original;
   return [id, normalizeSpecies({
     ...baseline, id, displayName: original.name,
@@ -17,7 +17,7 @@ const profiles = new Map(FD_BOSSES.filter(boss => liveBosses.includes(boss.id)).
   }, { dungeon: true })];
 }));
 export function dungeonBossProfile(id, generator) {
-  if (id === 'shattered-oracle' && generator !== WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR) return null;
+  if (generator !== WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && !signedBosses.has(id)) return null;
   return profiles.get(id) ?? null;
 }
 

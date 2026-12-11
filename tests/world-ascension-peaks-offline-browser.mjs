@@ -177,8 +177,11 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
     ]);
     const sunshale = readSunshaleWorkday(placement), court = readSunshaleCourt(placement);
     const redwash = readRedwashWorkday(placement, { worldId: 'world:' + seed, profileId: generator });
-    return { court, attendant: { id: sunshale.citizenId, view: sunshale.course.at(-2).map(Math.floor), at: sunshale.course.at(-1) },
-      merchant: { id: redwash.id, view: redwash.placement.point, at: redwash.shifts[0].at(-1) },
+    const key = workplace => 'mythwrought-civ-' + workplace + '-workday-v1:' + seed;
+    return { court,
+      attendant: { id: sunshale.citizenId, view: sunshale.course.at(-2).map(Math.floor),
+        at: sunshale.course.at(-1), key: key(sunshale.workplace) },
+      merchant: { id: redwash.id, view: redwash.placement.point, at: redwash.shifts[0].at(-1), key: key(redwash.workplace) },
       counter: { id: redwash.placement.service, point: redwash.placement.point } };
   }, { scope, placement: village.receipts.placement, seed, generator });
 
@@ -187,10 +190,18 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
     await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1, z), worker.at);
     const staff = await page.waitForFunction(({ probe, intent, restored }) => {
       const game = window.__mythwroughtTest, current = game[probe]();
-      if (current?.intent !== intent || !current.actor?.grounded || restored && !current.restored) return null;
-      const { drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
-      return drawn && glError === 0 && !contextLost ? current : null;
-    }, { probe, intent, restored }, { timeout: startupTimeout, polling: 200 }).then(handle => handle.jsonValue());
+      if (current?.intent !== intent || !current.actor?.grounded || current.restored !== restored) return null;
+      const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
+      return tracked && drawn && glError === 0 && !contextLost ? current : null;
+    }, { probe, intent, restored }, { timeout: 95000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
+      const actual = await page.evaluate(probe => {
+        const game = window.__mythwroughtTest, staff = game[probe]();
+        const { tracked, drawn, glError, contextLost, renderedFrames } = game.mobAcceptanceSnapshot(staff?.actor?.id);
+        return { staff, pose: game.m5ObservedPose(), writer: document.querySelector('#scene').dataset.mobWriter,
+          tracked: Boolean(tracked), drawn, glError, contextLost, renderedFrames };
+      }, probe);
+      throw Error(probe + ' did not reach its grounded serving pose: ' + JSON.stringify(actual), { cause: error });
+    });
     assert.equal(staff.id, worker.id);
     assert.equal(staff.registrationRevision, 1);
     assert.equal(staff.placementRevision, 1);
@@ -204,29 +215,45 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
     await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), service.court.label);
     await page.locator('#closeExploration').tap();
   }
+  async function saveServingWorker(probe, intent) {
+    await page.locator('#menu').tap();
+    const saved = await page.evaluate(probe => window.__mythwroughtTest[probe](), probe);
+    assert.equal(saved.intent, intent);
+    const advanced = page.locator('#advancedMenu');
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await page.locator('#save').tap();
+    await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+    await page.locator('#closeHelp').tap();
+    return saved.actor.position;
+  }
+  const readWorkdays = () => page.evaluate(({ prefix, keys }) => keys.map(key => localStorage.getItem(prefix + key)),
+    { prefix: V8_STORAGE_PREFIX, keys: [service.attendant.key, service.merchant.key] });
 
   startPhase('follow the original temple approach and observe the serving attendant');
-  const firstAttendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court');
+  await moveToDungeonStation(service.attendant.view);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
   await walkToDungeonPoint(service.court.point);
   await observeCourtOnMap();
+  await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court');
+  const savedAttendant = await saveServingWorker('stockSunshaleAttendant', 'attend-lamp-court');
   startPhase('observe the grounded butcher and save both generated workdays');
-  const firstMerchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter');
+  await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter');
   const readCounter = () => page.evaluate(() => window.__mythwroughtTest.stockRedwashCounter());
   const counter = await readCounter();
   assert.equal(counter.canonicalId, service.counter.id);
   assert.deepEqual(counter.point, service.counter.point);
-  await page.locator('#menu').tap();
-  await page.locator('#advancedMenu summary').tap();
-  await page.locator('#save').tap();
-  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  const savedMerchant = await saveServingWorker('stockRedwashMerchant', 'staff-counter');
+  const workdays = await readWorkdays();
+  assert.deepEqual(workdays.map(bytes => JSON.parse(JSON.parse(bytes).payload).movement.position), [savedAttendant, savedMerchant]);
 
   startPhase('restore both generated village workdays from the offline slot');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
+  assert.deepEqual(await readWorkdays(), workdays);
   const merchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter', true);
-  assert.deepEqual(merchant.actor.position, firstMerchant.actor.position);
+  assert.deepEqual(merchant.actor.position, savedMerchant);
   const attendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court', true);
-  assert.deepEqual(attendant.actor.position, firstAttendant.actor.position);
+  assert.deepEqual(attendant.actor.position, savedAttendant);
   await observeCourtOnMap();
   assert.deepEqual(await readGeneratedVillage(identity), village);
   assert.equal((await dungeonSource()).graph, 'fd1:45e73d4cd889a3fc');
