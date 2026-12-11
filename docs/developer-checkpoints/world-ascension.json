@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e009d9bc71685f83a70137bf51bfdb139bb330fa",
+  "head": "b83042fdf1f3681aeeba92413fd34cab5825e1e3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Faster verified current-profile native load",
+  "phase": "Installed recorder navigation and repeat dungeon quest",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v427 restores the current native world directly when a checksum-valid journal contains the exact stored primary. Newer journals, damaged pairs, backups and older profiles still use the existing recovery path. On matched original saves, median native load was 3.21 to 2.76 seconds for seed 180 and 1.54 to 1.29 seconds for Cinnabar. Woodland changed from 0.829 to 0.842 seconds. Terrain, Pack 2 and saved bytes were exact. The installed dungeon, original signed Cinnabar gateway crossing and historical installed upgrade passed.",
+  "done": "Actual gameplay capture discarded the partial video on page navigation, reopened the same app offline, and decoded a new 4.16-second clip at 596 by 368 with the original save intact. Installed Chromium walked ten original Sunken Treasury rooms across two Forgotten Passages attempts. Both completions cold-reopened exactly at revision 15, with the original terrain unchanged. The original Polish successor and adopted UNI lunar files were recovered for scoped reconciliation in a separate local worktree.",
   "blocker": "Physical iPhone hardware is unavailable in this Linux workspace. The separate original 43-building combination exceeds the existing lower terrain restore cap.",
-  "remaining": "Continue inherited Alpha integration and physical iPhone recorder qualification at descending five-second steps from 30 seconds. Retain original active canvas, 24 FPS request, browser encoding quality and 24 MiB cap.",
-  "next": "Verify recorder disposal through actual offline navigation and continue the original Forgotten Passages progression, retry and historical world-switch checks.",
+  "remaining": "Continue original Polish and inherited Alpha integration, current offline regression and physical iPhone recorder qualification at the original settings.",
+  "next": "Qualify the retained three-moon shader in the current genuine WebGL2 sky pass, including original shader fallback, context recovery, cache manifest and save isolation.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "75 focused native profile, persistence, recorder and update tests passed.",
-    "Three exact archives matched the original terrain, Pack 2 and saved slot digests. Installed seed 180 reopened original Sunken Treasury, Forgotten Passages, 36 buildings and ten receipts.",
-    "An incomplete install kept v426 playable offline. A separate same-profile complete update verified all 916 public files and reopened the exact historical save offline.",
-    "Installed original Cinnabar replay mined five original ore cells, retained both historical saves, and completed the exact signed return with the existing main save digest."
+    "Actual installed Chromium MediaRecorder pagehide, cold offline reopen, Save Video, FFprobe and FFmpeg decoded frames, exact preserved original save.",
+    "Actual installed two-attempt Forgotten Passages replay through original journal and source geometry, ten distinct room observations and exact revision 15.",
+    "The public runtime and original 24 FPS recorder source hashes remain those of v427."
   ],
   "files": [
-    "src/persistence.mjs",
-    "src/manual-biomes/profile-storage.mjs",
-    "tests/manual-biomes/profile-world.test.mjs",
-    "nonblock-stage-assets.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v427-verified-profiled-cold-read.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v426-serialized-startup-and-combat-recorder.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v427-recorder-navigation-and-forgotten-passages.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v427-verified-profiled-cold-read.json"
   ]
 }
