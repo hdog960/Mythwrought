@@ -1507,8 +1507,18 @@ Serve the checkout on loopback HTTP, then run `node tests/sky/s3-moons-browser.m
 
 ### Retained Sound browser qualification
 
-The four retained Sound modules and their original tests match the UNI source at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`. All 23 source tests passed. The original Chromium fixture rendered 51 finite, nonzero, unclipped cues in Web Audio. Twelve simultaneous voices peaked at 0.255 at 44.1 kHz and 0.256 at 48 kHz. The muted route and both release tails were silent. A trusted click unlocked the live context, and suspending it cleared all active voices. The next shared change is to connect confirmed current-world edits to this existing audio bus. [Isolated Sound source and Web Audio evidence](../developer-checkpoints/evidence/2026-12-11/v428-retained-sound-qualification.json)
+The four retained Sound modules and their original tests match the UNI source at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`. All 23 source tests passed. The original Chromium fixture rendered 51 finite, nonzero, unclipped cues in Web Audio. Twelve simultaneous voices peaked at 0.255 at 44.1 kHz and 0.256 at 48 kHz. The muted route and both release tails were silent. A trusted click unlocked the live context, and suspending it cleared all active voices. The v429 entry below records the current-world integration. [Isolated Sound source and Web Audio evidence](../developer-checkpoints/evidence/2026-12-11/v428-retained-sound-qualification.json)
 
 Run `node --test tests/polish/sound/*.test.mjs` for the retained native checks. Serve the exact checkout over loopback HTTP and open `tests/polish/sound/browser.html` for the original PCM checks and trusted gesture button.
 
 The exact v428 checkout passed all 2,612 root tests in two disjoint runs. Pack 2 and the real WebGL2 Creative flight test passed 28 checks across six viewport sizes. The other 2,584 checks passed with the three pinned Veilreach references and zero skips. [Exact full root regression](../developer-checkpoints/evidence/2026-12-11/v428-complete-root-regression.json)
+
+### Original Mine and Place audio in the current game
+
+Candidate v429 `20261211-polish-edit-sound-rc1` connects the retained Sound bus and material cues to confirmed ordinary Mine and Place saves. Its Advanced setting controls this sound route. Existing world, menu, map and graphics lifecycle hooks suspend the route. The original recorder source is byte-identical.
+
+In installed Chromium, one trusted gesture armed one native AudioContext. Native sound started after the exact commits for Mine and Place. A rejected edit and a muted successful edit were silent. Place still played while REC was active. The recorder requested 24 FPS on the active 596 × 369 canvas with one video track and zero audio tracks. The game produced a preview and downloadable clip, and the stored world reopened byte for byte offline.
+
+An interrupted same-install update retained v428 and its exact historical edit when the Sound bridge was unavailable. The same registration accepted the retry, verified all 922 public assets and reopened the edit and single REC control offline with the refined lunar shader. The manifest verified all 924 sources and 54 focused tests passed. [Live audio, recorder stream and installed update](../developer-checkpoints/evidence/2026-12-11/v429-original-world-edit-sound.json)
+
+Serve the checkout over loopback HTTP and run `node tests/polish/sound/live-browser.mjs`. Set `MYTHWROUGHT_SOUND_URL` when the server runs on a port other than 4173.
