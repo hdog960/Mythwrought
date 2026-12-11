@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "74de20aac873321a444667c2b6aa3f555cbc1935",
+  "head": "398ba4bceaa91c42c2e1e011824668c6d594ae18",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — original Adventure commands for owned tamed animals",
+  "phase": "Web Alpha 1.0 — stock confirmed release for tamed animals",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v449 20261211-tamed-orders-rc1 mounts the retained Adventure animal-command planner in the existing Follow and Stay action path. Bonded companions keep priority and their original owner. A live tamed horse kept its Stay order through Save and cold reopen, then followed through the existing voxel navigator and mounted normally. Foreign actor and Creative-mode requests were refused. The optional roster field disappears after Follow, and the original voxel save stayed exact.",
-  "blocker": "Physical iPhone Home Screen and recorder qualification are pending. The public shortcut still serves the prior release.",
-  "remaining": "Complete the original confirmed release command and further canonical animal care, along with the outstanding Unified Alpha gameplay and final release qualification.",
-  "next": "Connect the original Adventure confirmed release action through the existing tamed ownership and creature roster writer. Bind confirmation to the exact nearby owned animal, refuse unsafe or unconfirmed releases, preserve any bonded companion or mounted animal, and verify the released creature remains alive with exact deletion of ownership and Stay after Save and reopen.",
+  "done": "Candidate v450 20261211-tamed-release-rc1 connects the original Adventure confirmation to one nearby owned animal with the existing save lease. The native test refused an unconfirmed or different actor and a mounted horse. A simulated primary save interruption left original ownership exact and let a fresh session retry. Stock Chromium cancelled the normal confirmation without writing the roster, then confirmed release and cold-opened the same living horse with tame ownership and Stay removed.",
+  "blocker": "The public Home Screen app still serves the previous release. Physical iPhone and recorder acceptance are pending.",
+  "remaining": "Complete the remaining original Adventure animal care and other Unified Alpha systems, then qualify the final PWA on the physical iPhone. A full root regression for v450 is in progress.",
+  "next": "Collect the exact v450 full-root regression result and address any new failures. Then continue the inherited Adventure husbandry requirements through the existing native creature and inventory owners, starting with the stock Breed action requiring two owned animals in Survival and preserving old natural engine behavior.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "27 native creature, wildlife, live movement and original roster checks",
-    "16 focused cache and updater checks",
-    "951 source-verified cache entries",
-    "Original Adventure animal-command planner from UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d"
+    "43 focused creature, roster, application update and cache checks",
+    "Stock Chromium 156 real Release dialog, refusal, confirmation and exact cold actor identity",
+    "951 source-verified cache entries"
   ],
   "files": [
-    "src/age-of-discovery/animal-command.mjs",
+    "src/main.mjs",
     "src/mobs/animal-interactions.mjs",
     "src/mobs/live-game.mjs",
-    "src/mobs/roster-persistence.mjs",
-    "src/main.mjs",
-    "tests/live-five-system-mobs.test.mjs"
+    "tests/live-five-system-mobs.test.mjs",
+    "tests/tamed-release-browser.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v449-tamed-orders.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v450-tamed-release-browser.json"
   ]
 }
