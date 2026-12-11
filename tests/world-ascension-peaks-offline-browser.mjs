@@ -40,7 +40,8 @@ const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-v
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
-const alphaGeneratedGatewayExpedition = process.argv.includes('--alpha-generated-gateway-expedition');
+const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-plots');
+const alphaGeneratedGatewayExpedition = alphaGeneratedSeedPlots || process.argv.includes('--alpha-generated-gateway-expedition');
 const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
@@ -936,23 +937,26 @@ async function verifyGeneratedGateway(appUrl) {
   assert.equal(record.receipts[0].claim, site);
   assert.deepEqual(JSON.parse(record.state).inventory, { aetherheart: 1 });
 
-  startPhase('cold-open the generated gateway and replay the relic claim offline');
-  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  await settle(page, seed, generator);
-  await writer();
-  await approachPedestal();
-  await pedestal.tap();
-  await status('Aetherheart already collected');
-  assert.equal(await readRelic(), bytes);
-  assert.deepEqual(await save(seed), fresh);
-  startPhase('verified the identical offline relic receipt after the stock retry');
+  if (!alphaGeneratedSeedPlots) {
+    startPhase('cold-open the generated gateway and replay the relic claim offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await settle(page, seed, generator);
+    await writer();
+    await approachPedestal();
+    await pedestal.tap();
+    await status('Aetherheart already collected');
+    assert.equal(await readRelic(), bytes);
+    assert.deepEqual(await save(seed), fresh);
+    startPhase('verified the identical offline relic receipt after the stock retry');
+  }
   const expedition = alphaGeneratedGatewayExpedition
     ? await verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status, approachPedestal }) : null;
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, value]) => value));
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
-    ordinaryNewWorldOffline: true, exactOfflineRelicReceipt: record.receipts[0], historicalWorldsPreserved: occupied,
+    ordinaryNewWorldOffline: true, originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedSeedPlots,
+    historicalWorldsPreserved: occupied,
     ...(expedition ? { expedition } : {}), startupTimings }, null, 2));
   await context.close();
 }
@@ -1023,6 +1027,11 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
   assert.ok(Math.abs(arrival.pose.feet - expected.feet) < .03 && arrival.pose.onGround);
   assert.equal(arrival.owners.owners, 4);
   assert.equal(arrival.error, 0);
+  if (alphaGeneratedSeedPlots) {
+    const crops = await verifyGeneratedSeedPlots({ readRelic, status, ready });
+    assert.deepEqual(await save(seed), afterMining);
+    return { edits, arrival, crops, mainSaveExact: true };
+  }
   await page.locator('#menu').click();
   const advanced = page.locator('#advancedMenu');
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
@@ -1045,6 +1054,84 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
   assert.deepEqual(await save(seed), afterMining);
   return { edits, arrival, recoveredRevision: beforeReturn.revision, returnReceipt: returned.receipts.at(-1),
     offlinePositionExact: true, mainSaveExact: true };
+}
+
+async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
+  const witness = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v476-generated-seed-plots-native.json', import.meta.url)));
+  const crops = witness.sites.map((site, index) => ({ ...site, ...[
+    { name: 'Cloud Clover', itemName: 'Clover Seed' }, { name: 'Sun Grass', itemName: 'Sun Grass Grain' },
+  ][index] }));
+  const priorBytes = await readRelic(), prior = JSON.parse(priorBytes);
+  const label = text => page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected,
+    text, { timeout: 60000 });
+  async function target(site, aim = site.aim) {
+    await moveToDungeonStation(site.route.at(-1));
+    await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), aim);
+  }
+  const first = crops[0];
+  startPhase('refuse planting before the player gathers an original seed');
+  await target(first.plot);
+  await label(first.name + ' · Needs ' + first.itemName);
+  await page.locator('#place').tap();
+  await status('Needs ' + first.itemName);
+  assert.equal(await readRelic(), priorBytes);
+
+  startPhase('gather and plant both original Verdant crops');
+  for (const crop of crops) {
+    await target(crop.original);
+    await label(crop.name + ' · Gather with Mine');
+    await page.locator('#dig').tap();
+    await status('Gathered ' + crop.itemName);
+    await target(crop.plot);
+    await label(crop.name + ' · Sow with Place');
+    await page.locator('#place').tap();
+    await status('Sowed ' + crop.name);
+    await label(crop.name + ' · Growing');
+  }
+  const planted = JSON.parse(await readRelic()), state = JSON.parse(planted.state);
+  assert.equal(planted.revision, prior.revision + 4);
+  for (const [index, crop] of crops.entries()) {
+    assert.equal(state.inventory[crop.item], 0);
+    assert.deepEqual(state.seedPropagation[index].cell, crop.plot.cell);
+  }
+  await page.locator('#menu').click();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
+  await page.locator('#save').click();
+  await status('Aetherwilds position saved');
+  const saved = await readRelic();
+  async function reopen() {
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+  }
+  startPhase('cold-open the two growing crops with their exact inventory debits');
+  await reopen();
+  await label(crops.at(-1).name + ' · Growing');
+  assert.equal(await readRelic(), saved);
+
+  startPhase('advance one original world day and harvest both crops offline');
+  await page.clock.setFixedTime(new Date(Math.max(...state.seedPropagation.map(crop => crop.readyAt)) + 1000));
+  await reopen();
+  for (const crop of crops) {
+    await target(crop.plot, crop.matureAim);
+    await label(crop.name + ' · Reap with Mine');
+    await page.locator('#dig').tap();
+    await status('Reaped ' + crop.itemName);
+  }
+  const final = JSON.parse(await readRelic()), finalState = JSON.parse(final.state);
+  const savedRecord = JSON.parse(saved);
+  assert.equal(final.revision, savedRecord.revision + 2);
+  assert.deepEqual(final.receipts.slice(0, savedRecord.revision), savedRecord.receipts);
+  assert.deepEqual(finalState.seedPropagation, crops.map(crop => ({
+    cell: crop.plot.cell, plant: crop.plant, item: crop.item, cycles: 1, readyAt: null,
+  })));
+  for (const crop of crops) assert.equal(finalState.inventory[crop.item], 1);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { growingRecords: state.seedPropagation, recoveredRevision: savedRecord.revision,
+    finalRecords: finalState.seedPropagation, actions: final.receipts.filter(row => row.request.source === 'aetherwilds:seed-propagation'),
+    exactOfflineRecovery: true };
 }
 
 async function verifyAlphaExtendedCreation(appUrl) {
