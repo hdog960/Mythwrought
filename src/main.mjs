@@ -1842,14 +1842,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCommerceDialog.addEventListener('close',closeStockCommerce);
     document.body.append(stockCommerceDialog);
     trade.addEventListener('click',async()=>{
-      const host=stockDesertCity?.commerce;
-      if(!host?.isAvailable()||stockCommerceDialog.open||trade.disabled)return;
+      const city=stockDesertCity;
+      if(!city?.isTradeAvailable()||stockCommerceDialog.open||trade.disabled)return;
       trade.disabled=true;
       try{
-        const [{mountCommercePanel},available]=await Promise.all([
-          import('./age-of-discovery/commerce-interface.mjs'),host.refresh()
+        const previous=city.commerce;
+        const [{mountCommercePanel},host]=await Promise.all([
+          import('./age-of-discovery/commerce-interface.mjs'),city.openCommerce()
         ]);
-        if(!available||stockDesertCity?.commerce!==host||!host.isAvailable())return;
+        if(!host||!(previous?await host.refresh():host.isAvailable())||stockDesertCity!==city)return;
+        if(!previous)void mountStockCityInventory(city);
         stockCommercePanel=mountCommercePanel(stockCommerceDialog,{...host,onClose:closeStockCommerce});
         stockCommerceDialog.showModal();
       }catch{message('Commerce unavailable.');}
@@ -4042,7 +4044,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
-    if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockDesertCity?.commerce?.isAvailable();
+    if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockDesertCity?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     updateWillowchoirQuestControls?.();
     if(templeControls){

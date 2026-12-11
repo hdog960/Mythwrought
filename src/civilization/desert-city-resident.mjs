@@ -23,6 +23,30 @@ const reference = villagePlacementReceiptReference(scope, digest);
 export const saffroncupCommuteReference = villagePlacementReceiptReference(scope, saffroncupCommute.pavedStageSha256, 'road');
 const workRoad = villagePlacementReceiptRoute(saffroncupCommuteReference);
 export const saffroncupLedgerWorkdaySuffix = ':saffroncup-ledger-publican';
+const saffroncupTradeTerms = Object.freeze({
+  itemId: 'artifice:material:dry-twig',
+  currencyRef: 'adventure:coin',
+  currencyLabel: 'coins',
+  catalogRevision: 'civ:saffroncup:wares-v1',
+  valuationRevision: 'adventure:ad5:saffroncup-v1',
+  stockPolicyRevision: 'adventure:ad6:saffroncup-v1',
+  stockCapacity: 10,
+  stock: 8,
+  items: 0,
+  playerFunds: 1000,
+  merchantFunds: 1000,
+  baseUnits: 100,
+  regionBps: 10000,
+  rarityBps: 10000,
+  conditionBps: 10000,
+  productionFunding: Object.freeze({
+    recipeId: 'artifice:recipe:splitwood-slat',
+    revision: 'adventure:ad7:saffroncup-v1',
+    fundRef: 'civ:saffroncup:production-treasury',
+    treasury: 50,
+    units: 50,
+  }),
+});
 const existingGenerations = new Map([
   ['citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', 'civ-desert-city-resident-bedroom-west'],
   ['citizen:desert-city:-88:-3:-1:medium-014-west-bedroom', 'civ-desert-city-resident-medium-014-west-bedroom'],
@@ -246,14 +270,29 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
   const counter = publican ? openDesertCityPublicanCounter({ ...ports, getWorld, readPlayer, readCitizen }) : null;
   const economyScope = combinedVillagePlacementScope(scope);
   const economy = counter ? await import('../age-of-integration/private-roster-adoption.mjs').catch(() => null) : null;
-  const commerce = economy ? await economy.openSharedMerchantCommerce({ indexedDB: ports.indexedDB,
-    scope: economyScope, seed: world.seed, readCounter: counter.read, isCurrent: current }).catch(() => null) : null;
   const shared = { indexedDB: ports.indexedDB, scope: economyScope, seed: world.seed, isCurrent: current };
+  const commercePorts = { ...shared, readCounter: counter?.read };
+  let commerce = economy ? await economy.openSharedMerchantCommerce(commercePorts).catch(() => null) : null;
+  const isTradeAvailable = () => commerce?.isAvailable() ?? Boolean(economy && counter.read());
+
+  async function openCommerce() {
+    if (commerce) return commerce;
+    const access = economy && counter.read();
+    if (!access) return null;
+    // The counter verifies both signed city receipts, the original ledger,
+    // the grounded publican and the player's exact public stance.
+    const terms = { ...saffroncupTradeTerms, merchantId: access.canonicalId, placementVersion: access.sourceVersion };
+    const admitted = await economy.adoptSharedMerchantOffer({ ...commercePorts, terms, placementReference: reference });
+    if (!admitted.ok || !current()) return null;
+    commerce = await economy.openSharedMerchantCommerce(commercePorts);
+    return commerce;
+  }
+
   // A craft committed before an interrupted payout is paid once here, before the player can craft again.
   const production = commerce?.craftRecipe ?
     await economy.reconcileSharedMerchantProduction(shared).catch(() => ({ ok: false, state: 'unavailable' })) : null;
   if (production?.funded?.length) await commerce.refresh();
-  const revision = commerce?.craftRecipe && createMobSourceRevision(world);
+  const revision = createMobSourceRevision(world);
   async function craft(recipeId) {
     if (commerce?.craftRecipe?.id !== recipeId || !current() || !observeCraft?.()) return false;
     const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
@@ -268,7 +307,8 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
       .catch(() => ({ ok: false, state: 'unavailable' }));
     return { receipt: crafted.receipt, payout };
   }
-  return current() ? { citizens, residents, publican, counter, marketWorker, guard, commerce, production, craft,
+  return current() ? { citizens, residents, publican, counter, marketWorker, guard,
+    get commerce() { return commerce; }, isTradeAvailable, openCommerce, production, craft,
     readBlockedRoute: () => readSaffroncupRouteBlocked(world), readRouteCheckCost: () => readSaffroncupRouteCheckCost(world),
     measureRouteCheck: repeats => measureSaffroncupRouteCheck(world, repeats) } : null;
 }

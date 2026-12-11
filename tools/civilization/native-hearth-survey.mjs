@@ -16,8 +16,10 @@ const compass = { se: [1, 1], sw: [-1, 1], ne: [1, -1], nw: [-1, -1] };
 // offer exists. Keep the original native owners' exact authored mesh costs.
 export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, quadrant) {
   const accepted = [];
+  const acceptedPlots = [];
   const gpuRefusals = {}, gpuRefusalsByOwner = {}, entranceRefusals = {};
   const roofLayouts = new Map(), roofAlignmentRefusals = {};
+  const manualLayouts = new Map(), manualAlignmentRefusals = {};
   let centers;
   const budgetWorld = { seed: world.seed, get: world.get.bind(world), edits: world.base.edits };
 
@@ -58,18 +60,7 @@ export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, q
   function acceptPlacement(candidate) {
     const { plan } = candidate;
     const overlay = overlays.get(plan.canonicalId);
-    const { at } = housePositions(overlay, plan);
-    const proposed = [];
-    for (const cell of overlay.staticPlacements) {
-      if (!cell.asset.startsWith('pack3:') && !cell.asset.startsWith('pack4:')) continue;
-      const original = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
-        orientation: cell.orientation === 'none' ? 'north' : cell.orientation });
-      const orientation = (original.orientation + plan.turns) % 4;
-      const shape = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId, orientation });
-      proposed.push({ at: at(cell.at), asset: cell.asset, orientation, sourcePack: shape.sourcePack,
-        numericId: shape.numericId, shape });
-    }
-
+    const proposed = physicalMeshFixtures(overlay, plan);
     const rows = [...accepted, ...proposed];
     try {
       const roofs = rows.filter(row => row.sourcePack === 3);
@@ -88,18 +79,64 @@ export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, q
       return false;
     }
     accepted.push(...proposed);
+    acceptedPlots.push({ canonicalId: plan.canonicalId, origin: plan.origin, turns: plan.turns });
     return true;
   }
 
+  function manual14Fits(canonicalId, { origin: [x, y, z], turns }) {
+    const layoutId = canonicalId + ':' + turns;
+    if (!manualLayouts.has(layoutId)) {
+      const facing = ['north', 'east', 'south', 'west'][turns];
+      const plan = { origin: [0, 0, 0], turns, entrances: [{ facing }] };
+      const fixtures = physicalMeshFixtures(overlays.get(canonicalId), plan, true);
+      manualLayouts.set(layoutId, { fixtures, fits: new Map() });
+    }
+    const { fixtures, fits } = manualLayouts.get(layoutId);
+    if (!fixtures.length) return true;
+    const ox = x - Math.floor(x / CHUNK_SIZE) * CHUNK_SIZE;
+    const oz = z - Math.floor(z / CHUNK_SIZE) * CHUNK_SIZE;
+    const alignment = [ox, y, oz].join(',');
+    if (!fits.has(alignment)) {
+      const rows = fixtures.map(row => ({ ...row, at: [ox + row.at[0], y + row.at[1], oz + row.at[2]] }));
+      try {
+        validateManual14ChunkBudgets(rows);
+        fits.set(alignment, true);
+      } catch (error) {
+        if (!(error instanceof RangeError) || !error.message.startsWith('Manual 1/4 pre-save GPU chunk vertex budget exceeded:'))
+          throw error;
+        fits.set(alignment, false);
+      }
+    }
+    const ok = fits.get(alignment);
+    if (!ok) manualAlignmentRefusals[canonicalId] = (manualAlignmentRefusals[canonicalId] ?? 0) + 1;
+    return ok;
+  }
+
   return {
-    roofFits,
+    roofFits, manual14Fits,
     plotOptions(_entry, site) {
       const [x, y, z] = site.center, [east, south] = compass[quadrant];
       centers ??= districtOffsets.map(([dx, dz]) => [x + east * dx * site.radius, y, z + south * dz * site.radius]);
       return { centers, radius: 2 * site.radius, stride: 1, supportApproach: true, acceptPlacement };
     },
-    evidence() { return { quadrant, centers, gpuRefusals: { ...gpuRefusals }, gpuRefusalsByOwner: { ...gpuRefusalsByOwner },
+    evidence() { return { quadrant, centers, acceptedPlots, gpuRefusals: { ...gpuRefusals }, gpuRefusalsByOwner: { ...gpuRefusalsByOwner },
       entranceRefusals: { ...entranceRefusals },
-      ...(Object.keys(roofAlignmentRefusals).length ? { roofAlignmentRefusals: { ...roofAlignmentRefusals } } : {}) }; },
+      ...(Object.keys(roofAlignmentRefusals).length ? { roofAlignmentRefusals: { ...roofAlignmentRefusals } } : {}),
+      ...(Object.keys(manualAlignmentRefusals).length ? { manualAlignmentRefusals: { ...manualAlignmentRefusals } } : {}) }; },
   };
+}
+
+function physicalMeshFixtures(overlay, plan, pack4Only = false) {
+  const { at } = housePositions(overlay, plan);
+  const rows = [];
+  for (const cell of overlay.staticPlacements) {
+    if (!cell.asset.startsWith('pack4:') && (pack4Only || !cell.asset.startsWith('pack3:'))) continue;
+    const original = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
+      orientation: cell.orientation === 'none' ? 'north' : cell.orientation });
+    const orientation = (original.orientation + plan.turns) % 4;
+    const shape = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId, orientation });
+    rows.push({ at: at(cell.at), asset: cell.asset, orientation, sourcePack: shape.sourcePack,
+      numericId: shape.numericId, shape });
+  }
+  return rows;
 }

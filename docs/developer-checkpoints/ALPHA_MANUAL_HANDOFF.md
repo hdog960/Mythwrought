@@ -306,11 +306,13 @@ MYTHWROUGHT_BUILDER_CHECKOUT="$BUILDER" MYTHWROUGHT_REVIEWED_FIXTURE_DIR="$trial
 
 ## Continue native Commerce
 
-v378 opens Trade from the grounded publican at the original Saffroncup counter in the seed −88 stock game. Run the existing city rehearsal against the same archived stage. It uses disposable terms, clicks the real controls for a buy and sale, and cold-reads the shared portfolio and exact city save. Production requires approved terms and an authenticated funding source. [Native Trade evidence](evidence/2026-12-05/v378-stock-commerce.json) · [Commerce continuation](../civilization/CONTINUATION.md)
+v378 opens Trade from the grounded publican at the original Saffroncup counter in the seed −88 stock game. The early rehearsal used disposable terms. v494 binds the actual Adventure terms on the first grounded Trade interaction. Stock purchases, the original Splitwood Slat craft and the finite treasury payout all recover through the existing canonical owner. Other reviewed counters still need their own source and activation. [Native Trade evidence](evidence/2026-12-05/v378-stock-commerce.json) · [v494 live terms and exact cold settlement](evidence/2026-12-11/v494-stock-live-commerce.json)
 
 ```sh
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-ordinary-city-recovery.mjs "$trial/city.stage.json" --stock-commerce
 ```
+
+Run the same command with `--stock-live-commerce` on the original `v337-negative88-32-bed-city` stage to verify the live offer without a seeded offer receipt. The harness uses the native Economy preset and verifies the original covered craft and cold ledger. [Live v494 evidence](evidence/2026-12-11/v494-stock-live-commerce.json)
 
 The v379 shared wallet accepts an original handcraft receipt from the same settlement only. The focused funding browser mode makes two Splitwood Slats through the original owner, debits a finite test treasury once, and checks the exact recovered wallet and inventory. The existing craft and funding test also verified the original guarded handcraft owner after the v380 refactor. [Funding evidence](evidence/2026-12-05/v379-shared-production-funding.json) · [v378 installed Linux WebKit upgrade](evidence/2026-12-05/v378-installed-webkit.json)
 

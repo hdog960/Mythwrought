@@ -1,0 +1,107 @@
+{
+  "scope": {
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v52",
+    "site": "civ:surface-v1:27193:0:-7"
+  },
+  "quadrant": "se",
+  "site": {
+    "id": "civ:surface-v1:27193:0:-7",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      463,
+      10,
+      -5068
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 11,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "roofs": [
+    {
+      "canonicalId": "r1:greenhouse:snow:small:001",
+      "sourceVersion": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+      "tested": 33345,
+      "naturalBearingCandidates": 0,
+      "roofCompatible": 0,
+      "meshCompatible": 0,
+      "samplePoses": []
+    },
+    {
+      "canonicalId": "r1:tavern:snow:small:001",
+      "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "tested": 33345,
+      "naturalBearingCandidates": 564,
+      "roofCompatible": 2,
+      "meshCompatible": 2,
+      "samplePoses": [
+        {
+          "origin": [
+            586,
+            9,
+            -4935
+          ],
+          "turns": 0
+        },
+        {
+          "origin": [
+            570,
+            10,
+            -4935
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    {
+      "canonicalId": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "tested": 33345,
+      "naturalBearingCandidates": 693,
+      "roofCompatible": 4,
+      "meshCompatible": 4,
+      "samplePoses": [
+        {
+          "origin": [
+            586,
+            9,
+            -4935
+          ],
+          "turns": 0
+        },
+        {
+          "origin": [
+            586,
+            9,
+            -4934
+          ],
+          "turns": 0
+        },
+        {
+          "origin": [
+            570,
+            10,
+            -4935
+          ],
+          "turns": 0
+        },
+        {
+          "origin": [
+            570,
+            10,
+            -4934
+          ],
+          "turns": 0
+        }
+      ]
+    }
+  ],
+  "readOnly": true
+}

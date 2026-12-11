@@ -51,6 +51,7 @@ const predecessorFlag = flags.find(flag => flag.startsWith('--after-paving='));
 const predecessorPath = predecessorFlag?.slice('--after-paving='.length);
 const naturalSnow = snowSource && natural;
 const snowRoofScout = flags.includes('--snow-roof-scout');
+const snowGreenhouseFirst = flags.includes('--snow-greenhouse-first');
 const quadrantFlag = flags.find(flag => flag.startsWith('--snow-quadrant='));
 const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
@@ -63,6 +64,7 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   (!retainNaturalApproaches || paved) &&
   (!predecessorFlag || predecessorPath && (brookmereSource || useGeneratedSnow) && (paved || snowRoofScout)) &&
   (!snowRoofScout || useGeneratedSnow && !stageFlag && !batched) &&
+  (!snowGreenhouseFirst || useGeneratedSnow && !snowRoofScout) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
   (!(woodlandSource || brookmereSource) || !natural) &&
   (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
@@ -71,13 +73,14 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon',
-      '--generated-spore-profile', '--generated-root-profile', '--snow-roof-scout'].includes(flag)),
+      '--generated-spore-profile', '--generated-root-profile', '--snow-roof-scout', '--snow-greenhouse-first'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
     'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, or --generated-root-profile for v52. ' +
     'Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --after-paving=PATH with --paved-road for archived Brookmere or a generated Snow intake, ' +
-    'or use --snow-roof-scout for a read-only Snow roof survey.');
+    'or use --snow-roof-scout for a read-only Snow roof and glazing survey. ' +
+    'Use --snow-greenhouse-first to reserve a qualified greenhouse pose before the other Snow plots.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
@@ -201,9 +204,10 @@ const fixtureCatalog = {
     const entry = entries.get(id);
     assert.equal(request.version, entry.sourceVersion);
     assert.equal(request.settlement, classification);
-    // Rule out an oversized roof before asking Builder to check the full clearance and entrances.
-    if ((useSporeProfile || useRootProfile) && naturalSnow && !snowSurvey.roofFits(id, request))
-      return { ok: false, reason: 'roof-alignment-budget' };
+    if ((useSporeProfile || useRootProfile) && naturalSnow) {
+      if (!snowSurvey.roofFits(id, request)) return { ok: false, reason: 'roof-alignment-budget' };
+      if (!snowSurvey.manual14Fits(id, request)) return { ok: false, reason: 'glazing-alignment-budget' };
+    }
     return planBuildingPlacement(entry.placement, { origin: request.origin, turns: request.turns }, terrain);
   },
 };
@@ -251,21 +255,24 @@ if (stagePath || naturalSnow) {
 }
 if (snowRoofScout) {
   const site = discoverSettlementSite(world, regionX, regionZ);
-  const roofs = offered.filter(entry => entry.category === 'house' || entry.category === 'tavern').map(entry => {
+  const roofs = offered.filter(entry => ['house', 'tavern', 'greenhouse'].includes(entry.category)).map(entry => {
     const poses = [];
-    let naturalBearingCandidates = 0, roofCompatible = 0;
+    let naturalBearingCandidates = 0, roofCompatible = 0, meshCompatible = 0;
     const scan = scanHearthPlot(world, site, entry.placement, (_contract, pose) => {
       naturalBearingCandidates++;
       if (snowSurvey.roofFits(entry.canonicalId, pose)) {
         roofCompatible++;
-        if (poses.length < 8) poses.push(pose);
+        if (snowSurvey.manual14Fits(entry.canonicalId, pose)) {
+          meshCompatible++;
+          if (poses.length < 8) poses.push(pose);
+        }
       }
       return { ok: false, reason: 'read-only-scout' };
     }, classification, snowSurvey.plotOptions(entry, site));
     let progress = scan.next();
     while (!progress.done) progress = scan.next();
     return { canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion, tested: progress.value.attempts,
-      naturalBearingCandidates, roofCompatible, samplePoses: poses };
+      naturalBearingCandidates, roofCompatible, meshCompatible, samplePoses: poses };
   });
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   // The native planner still has to check clearance, foundation fills, entrances,
@@ -274,7 +281,11 @@ if (snowRoofScout) {
     error => error ? reject(error) : resolve()));
   process.exit(0);
 }
+// The native survey can allocate the large original glazing footprint before
+// the smaller buildings reserve nearby terrain or share its physical sections.
+const snowPlotPriority = { greenhouse: 3, tavern: 2, house: 1 };
 const surveyOptions = { ...options, catalog: fixtureCatalog, preserveOasisAccess,
+  ...(snowGreenhouseFirst ? { plotPriority: entry => snowPlotPriority[entry.category] ?? 0 } : {}),
   ...(naturalSnow ? { plotOptions: snowSurvey.plotOptions } : natural ? {} : { plotOptions }) };
 let yields = 0;
 let routeSearchYields = 0, routeWalkYields = 0;

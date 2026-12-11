@@ -11,13 +11,14 @@ import { readReviewedSnowFixtureOverlays } from './native-hearth-overlay.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, mode, workdayPath] = process.argv.slice(2);
-assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-return-economy', '--stock-counter-leave', '--publican-return-entry', '--publican-route-edit', '--publican-route-block', '--publican-route-save-blocked', '--economy-scale', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
+assert.ok(stagePath && [undefined, '--combined', '--cohort-transaction', '--paving-transaction', '--paired-transaction', '--stock-paired', '--stock-paired-torn', '--stock-reviewed-region', '--stock-commerce', '--stock-live-commerce', '--stock-handcraft', '--stock-production-payout', '--stock-counter-return', '--stock-counter-return-economy', '--stock-counter-leave', '--publican-return-entry', '--publican-route-edit', '--publican-route-block', '--publican-route-save-blocked', '--economy-scale', '--stock', '--publican', '--publican-retirement', '--population', '--cinnabar', '--roles', '--worker-court', '--patrol-edit', '--stock-recovery'].includes(mode) && process.argv.length <= 5 &&
   (mode === '--worker-court' ? Boolean(workdayPath) : workdayPath === undefined),
   'Pass CITY_STAGE and a mode. --worker-court also requires the native worker report.');
 const retirement = mode === '--publican-retirement';
 const population = mode === '--population';
 const stockPayout = mode === '--stock-production-payout';
-const stockHandcraft = stockPayout || mode === '--stock-handcraft';
+const stockLiveCommerce = mode === '--stock-live-commerce';
+const stockHandcraft = stockPayout || stockLiveCommerce || mode === '--stock-handcraft';
 const stockCounterLeave = mode === '--stock-counter-leave';
 const stockCounterEconomy = mode === '--stock-counter-return-economy';
 const stockCounterReturn = stockCounterLeave || stockCounterEconomy || mode === '--stock-counter-return';
@@ -126,7 +127,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockLiveCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -305,11 +306,16 @@ try {
       const repaired = await placementOwner.withVillagePlacementOwner(options, owner => owner.repair());
       require(repaired.ok && repaired.repaired, JSON.stringify(repaired));
       const roadReceipt = await commitRoad(predecessor.placement);
-      if (stockCounterEconomy) {
+      if (stockCounterEconomy || stockLiveCommerce) {
         const { RENDER_PREF } = await import('/src/render-budget.mjs');
         worldStorage.setItem(RENDER_PREF, 'economy');
       }
-      if (stockCommerce) {
+      if (stockLiveCommerce) {
+        const { readPrivateCreatureRoster } = await import('/src/age-of-integration/private-roster-adoption.mjs');
+        const initial = await readPrivateCreatureRoster({ indexedDB: database, scope: transactionScope, seed,
+          isCurrent: options.verifyWriteAuthority });
+        require(initial.ok && !initial.merchantOffer, 'A fresh stocked counter must open without fixture terms');
+      } else if (stockCommerce) {
         const { adoptSharedMerchantOffer } = await import('/src/age-of-integration/private-roster-adoption.mjs');
         const original = stage(placement).plots.find(plot => plot.canonicalId === 'r1:tavern:desert:medium:001');
         const terms = { merchantId: original.canonicalId, placementVersion: original.sourceVersion,
@@ -543,6 +549,13 @@ try {
       const economy = await import('/src/age-of-integration/private-roster-adoption.mjs');
       const shared = { indexedDB: database, scope: transactionScope, seed, isCurrent: () => true };
       const merchant = await economy.readPrivateCreatureRoster(shared);
+      if (stockLiveCommerce) {
+        const terms = merchant.merchantOffer?.terms;
+        require(terms?.currencyRef === 'adventure:coin' && terms.valuationRevision === 'adventure:ad5:saffroncup-v1' &&
+          terms.stockPolicyRevision === 'adventure:ad6:saffroncup-v1' &&
+          terms.productionFunding?.revision === 'adventure:ad7:saffroncup-v1',
+          'The reopened stock offer did not use the authored Adventure terms');
+      }
       const slat = 'artifice:material:splitwood-slat';
       // v381: the ordinary city pays each covered craft once from the finite fixture treasury.
       const expected = stockPayout || economyScale ? null : publicanReturnEntry ? { revision: 6, wallet: 880, funds: 1120, stock: 7,
@@ -710,7 +723,7 @@ try {
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       compactBaseRecords: savedBase.filter(raw => raw.startsWith('mythwrought-terrain-runs-v1:')).length,
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockLiveCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();
@@ -1181,7 +1194,23 @@ try {
           }
           await inventory.getByRole('button', { name: 'Craft Splitwood Slat', exact: true }).click();
           await inventory.getByText('Crafted Splitwood Slat. ' + (stockPayout ? 'Payment pending.' : 'Paid 50 coins.'),
-            { exact: true }).waitFor();
+            { exact: true }).waitFor({ timeout: 90000 }).catch(async error => {
+            const observed = await continued.evaluate(async scope => {
+              const [{ readPrivateCreatureRoster }, { combinedVillagePlacementScope }, { mountainV8DatabaseFactory }] =
+                await Promise.all([
+                  import('/src/age-of-integration/private-roster-adoption.mjs'),
+                  import('/src/civilization/service-placement.mjs'),
+                  import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+                ]);
+              const stock = await readPrivateCreatureRoster({ indexedDB: mountainV8DatabaseFactory(indexedDB),
+                scope: combinedVillagePlacementScope(scope), seed: scope.seed, isCurrent: () => true });
+              return { text: document.getElementById('civInventory')?.innerText,
+                pose: window.__mythwroughtTest.m5ObservedPose(), writer: document.querySelector('#scene').dataset.mobWriter,
+                state: stock.state, account: stock.merchantAccount, inventory: stock.inventory?.stock,
+                unpaid: stock.unpaidProduction?.map(row => row.claim) };
+            }, scope);
+            throw Error('Stock craft or payout did not reach the expected state in time: ' + JSON.stringify(observed), { cause: error });
+          });
           await inventory.getByText('1 × Splitwood Slat', { exact: true }).waitFor();
           await inventory.getByText('Purse: ' + (stockPayout ? 760 : 810) + ' coins', { exact: true }).waitFor();
           if (stockPayout) {
@@ -1217,7 +1246,8 @@ try {
           await inventory.getByText('Purse: 960 coins', { exact: true }).waitFor();
           assert.equal(await inventory.getByRole('button', { name: /^Craft / }).count(), 0);
         }
-        workday = { ...serving, secondWriterRefused, fixtureTerms: true,
+        workday = { ...serving, secondWriterRefused,
+          ...(stockLiveCommerce ? { authoredTermsOpenedThroughStockTrade: true, renderPreset: 'economy' } : { fixtureTerms: true }),
           ...(stockHandcraft ? { purchasedIngredientsCraftedInStockInventory: true, stockCraftPaid: !stockPayout,
             stockPurseShown: stockPayout ? { afterPurchases: 760, afterInterruptedCraft: 760, afterStartupPayout: 810 } :
               { afterPurchases: 760, afterPaidCraft: 810 }, ...(payout ?? {}) } :
