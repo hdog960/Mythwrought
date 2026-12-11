@@ -180,7 +180,7 @@ try {
       ...(compactResult ? { compactReadback: compactResult } : {}),
     }, null, 2) + '\n');
   } else {
-    assert.match(result.wrongSource, /requires its exact authored terrain/);
+    assert.match(result.wrongSource, /No reviewed authored terrain is available for this backup/);
     assert.match(result.sameSeed, /Existing local world or sidecar/);
     assert.equal(result.selectedByOwner, null);
     assert.deepEqual(result.receipts, [1, 2, 1, 2]);

@@ -7,7 +7,7 @@ import { MAX_IMPORT_BYTES } from '../persistence.mjs';
 import { createPack5ConstructionLayer } from '../pack5-integration/construction-layer.mjs';
 import { withVillagePlacementOwner, reviewedSettlementReservationKey } from './placement-owner.mjs';
 import { prepareReviewedAuthoredConstruction } from './reviewed-authored-construction.mjs';
-import { openReviewedAuthoredSource, reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
+import { openReviewedAuthoredSource, reviewedAuthoredDescriptorVersion, reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
 import { finishReviewedAuthoredStartup } from './reviewed-authored-startup.mjs';
 import { reserveNewReviewedSettlement } from './reviewed-settlement-startup.mjs';
 
@@ -16,14 +16,15 @@ export async function importReviewedAuthoredWorld(rawBackup, { confirmed, storag
     throw Error('Verified import requires confirmation and an active world session');
   if (typeof rawBackup !== 'string' || rawBackup.length > MAX_IMPORT_BYTES)
     throw Error('Invalid reviewed world backup');
-  const { profile } = JSON.parse(rawBackup);
+  const { profile, authoredTerrain } = JSON.parse(rawBackup);
   const { seed, generator } = profile ?? {};
-  const reservation = reviewedAuthoredReservationValue(seed, generator);
-  if (!reservation) throw Error('No reviewed authored terrain is available for this backup');
+  const version = reviewedAuthoredDescriptorVersion(seed, generator, authoredTerrain);
+  if (!version) throw Error('No reviewed authored terrain is available for this backup');
+  const reservation = reviewedAuthoredReservationValue(seed, generator, version);
   const scoped = mountainV8Storage(raw);
   if (!isUnclaimedWorldSeed(raw, seed) || !isUnclaimedWorldSeed(scoped, seed))
     throw Error('Existing local world or sidecar claims this seed');
-  const source = await openReviewedAuthoredSource(seed, generator);
+  const source = await openReviewedAuthoredSource(seed, generator, version);
   const { world } = inspectM2WorldExport(rawBackup, { authoredTerrain: source.authoredTerrain });
   const original = await prepareReviewedAuthoredConstruction(source.authoredTerrain, source.sources);
   if (!original) throw Error('The original reviewed construction could not be opened');
@@ -41,7 +42,7 @@ export async function importReviewedAuthoredWorld(rawBackup, { confirmed, storag
   if (!verifyCurrent()) throw Error('The source world changed during import; the new seed was preserved');
   if (!saveM2World(scoped, created.world, { select: false }).ok) throw Error('The new seed could not be verified');
   const marker = reviewedSettlementReservationKey(seed);
-  reserveNewReviewedSettlement(scoped, seed, generator);
+  reserveNewReviewedSettlement(scoped, seed, generator, version);
   const started = await finishReviewedAuthoredStartup({ storage: raw, indexedDB, locks, seed, generator, reservation, verifyCurrent });
   if (!started.ok) throw Error('The new seed is still preparing (' + started.state + ')');
 

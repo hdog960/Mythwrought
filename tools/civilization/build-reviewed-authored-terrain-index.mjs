@@ -9,24 +9,27 @@ import { packTerrainRuns, expandTerrainRuns } from '../../src/terrain-save-runs.
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
 
 const location = new URL('../../assets/civilization/negative88-authored/', import.meta.url);
-const files = ['temperate.stage.json.gz', 'desert.stage.json.gz'];
-const output = new URL('terrain-runs.json.gz', location);
-const pins = reviewedAuthoredReceiptPins(seed, generator);
+const version = process.argv.includes('--duneclasp') ? 2 : 1;
+const files = ['temperate.stage.json.gz', 'desert.stage.json.gz', ...(version === 2 ? ['duneclasp.stage.json.gz'] : [])];
+const output = new URL(version === 2 ? 'terrain-runs-v2.json.gz' : 'terrain-runs.json.gz', location);
+const pins = reviewedAuthoredReceiptPins(seed, generator, version);
 const assets = new Map(), sites = [];
 for (const [index, file] of files.entries()) {
-  const { site, sha256 } = pins[index];
+  const { site, sha256, extensionPins } = pins[index];
   const path = new URL(file, location);
   const bytes = await readFile(path);
   assets.set(path.href, bytes);
-  const { paved: record } = JSON.parse(gunzipSync(bytes));
+  const { paved, extensions } = JSON.parse(gunzipSync(bytes));
+  const record = extensionPins ? extensions.at(-1) : paved;
   const stage = await readReviewedAuthoredStage({ seed, generator, site, sha256, record });
-  assert.ok(stage?.road?.length, site + ' has no exact paved stage');
+  assert.ok(extensionPins ? stage?.extension === extensionPins.at(-1).extension : stage?.road?.length,
+    site + ' has no exact final stage');
   const original = stage.staged.base[0];
   const packed = packTerrainRuns(original);
   assert.equal(expandTerrainRuns(packed), original, site + ' terrain runs changed a native edit');
   sites.push({ site, sha256, buildings: stage.plots.length, runs: packed.runs });
 }
-const compressed = gzipSync(JSON.stringify({ version: 1, seed, generator, sites }), { level: 9 });
+const compressed = gzipSync(JSON.stringify({ version, seed, generator, sites }), { level: 9 });
 const path = process.argv.find(argument => argument.startsWith('--output='))?.slice('--output='.length);
 if (path) await writeFile(path, compressed, { flag: 'wx' });
 else assert.deepEqual(compressed, await readFile(output), 'The packaged terrain index differs from the original stages');
@@ -60,14 +63,14 @@ async function auditReadback() {
     let original, compact;
     for (let i = 0; i < 3; i++) {
       let start = performance.now();
-      original = await openReviewedAuthoredSource(seed, generator);
+      original = await openReviewedAuthoredSource(seed, generator, version);
       originalMs.push(Math.round(performance.now() - start));
       start = performance.now();
-      compact = await openReviewedAuthoredReadback(seed, generator);
+      compact = await openReviewedAuthoredReadback(seed, generator, version);
       compactMs.push(Math.round(performance.now() - start));
     }
     assert.equal(requested.filter(url => url === output.href).length, 3);
-    assert.equal(requested.filter(url => url !== output.href).length, 6);
+    assert.equal(requested.filter(url => url !== output.href).length, files.length * 3);
     assert.deepEqual(compact.authoredTerrain.sites, original.authoredTerrain.sites);
     assert.equal(compact.authoredTerrain.columns, original.authoredTerrain.columns);
     let cellCount = 0;
@@ -80,10 +83,10 @@ async function auditReadback() {
     }
     corrupt = true;
     requested.length = 0;
-    const fallback = await openReviewedAuthoredReadback(seed, generator);
+    const fallback = await openReviewedAuthoredReadback(seed, generator, version);
     assert.deepEqual(requested, [output.href, ...files.map(file => new URL(file, location).href)]);
     assert.deepEqual(fallback.authoredTerrain.sites, original.authoredTerrain.sites);
     return { millisecondsFromLocalBytes: { original: originalMs, compact: compactMs }, exactCellsCompared: cellCount,
-      corruptedIndexUsedBothVerifiedOriginalStages: true };
+      corruptedIndexUsedVerifiedOriginalStages: true };
   } finally { globalThis.fetch = realFetch; }
 }

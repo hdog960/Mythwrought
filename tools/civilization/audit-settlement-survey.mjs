@@ -264,7 +264,8 @@ if (snowRoofScout) {
     const entry = offered.find(entry => entry.category === category);
     assert.ok(entry, 'The original Snow cohort is missing ' + category);
     const poses = [], walked = [];
-    let naturalBearingCandidates = 0, roofCompatible = 0, meshCompatible = 0;
+    let naturalBearingCandidates = 0, roofCompatible = 0, meshCompatible = 0, nativeEntranceRefusals = 0;
+    const builderRefusals = {};
     const scan = scanHearthPlot(world, site, entry.placement, (contract, pose, terrain) => {
       naturalBearingCandidates++;
       if (snowSurvey.roofFits(entry.canonicalId, pose)) {
@@ -272,7 +273,11 @@ if (snowRoofScout) {
         if (snowSurvey.manual14Fits(entry.canonicalId, pose)) {
           meshCompatible++;
           if (poses.length < 8) poses.push(pose);
-          if (snowPlotScout) return planBuildingPlacement(contract, pose, terrain);
+          if (snowPlotScout) {
+            const plan = planBuildingPlacement(contract, pose, terrain);
+            if (!plan.ok) builderRefusals[plan.reason] = (builderRefusals[plan.reason] ?? 0) + 1;
+            return plan;
+          }
         }
       }
       return { ok: false, reason: 'read-only-scout' };
@@ -283,7 +288,7 @@ if (snowRoofScout) {
             probeNaturalHearthEntrance(world, snowOverlays.get(entry.canonicalId), candidate, hearthsDoorCrossing)) {
           const { origin, turns } = candidate.plan;
           walked.push({ origin, turns, approach: candidate.approaches[0] });
-        }
+        } else nativeEntranceRefusals++;
         return walked.length === 3;
       },
     });
@@ -291,7 +296,8 @@ if (snowRoofScout) {
     while (!progress.done) progress = scan.next();
     roofs.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion, tested: progress.value.attempts,
       naturalBearingCandidates, roofCompatible, meshCompatible, samplePoses: poses,
-      ...(snowPlotScout ? { nativeWalkedPoses: walked, completedSearch: walked.length < 3 } : {}) });
+      ...(snowPlotScout ? { builderRefusals, nativeEntranceRefusals, nativeWalkedPoses: walked,
+        completedSearch: walked.length < 3 } : {}) });
     // A corridor without a native greenhouse, tavern or cottage cannot host
     // the original cohort. Skip the later checks once one of them fails.
     if (snowPlotScout && !walked.length) break;

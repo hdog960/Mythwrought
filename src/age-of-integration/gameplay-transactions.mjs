@@ -249,7 +249,7 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
   acknowledge(ack){return transact({kind:'acknowledge',ack:ack&&Object.freeze({...ack})},true);},
   commit(q){const copy=request(q);return copy?transact({kind:'commit',request:copy},true):Promise.resolve(fail('invalid-request'));},
   commitSequence(requests){
-   if(!Array.isArray(requests)||requests.length<2||requests.length>3)return Promise.resolve(fail('invalid-sequence'));
+   if(!Array.isArray(requests)||requests.length<2||requests.length>4)return Promise.resolve(fail('invalid-sequence'));
    const copies=Array.from(requests,request);
    return copies.every(Boolean)?transact({kind:'commitSequence',requests:copies},true):Promise.resolve(fail('invalid-request'));
   },

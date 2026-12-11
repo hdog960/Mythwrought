@@ -12,13 +12,13 @@ function requestFor(reference, expectedRevision) {
   return { actorId, source, sourceRevision: '0', attemptId: claim, expectedRevision, evidence: reference };
 }
 
-async function commitPair(indexedDB, pair, isCurrent) {
+async function commitSiteReceipts(indexedDB, pair, isCurrent) {
   const scope = combinedVillagePlacementScope(pair.scope);
-  const placement = requestFor(pair.placement.reference, 0);
-  const paving = requestFor(pair.road.reference, 1);
+  const steps = [pair.placement, pair.road, ...pair.extensions];
+  const requests = steps.map(({ reference }, index) => requestFor(reference, index));
+  const outcomes = steps.map(({ reference, outcome = reference }) => outcome);
   const initialState = '{}';
   const placedState = JSON.stringify({ settlement: pair.scope.site });
-  const outcome = request => request.source === 'civ:placement' ? pair.placement.outcome : pair.road.reference;
   const owner = await openGameplayTransactions({ indexedDB, scope, initialState,
     canInitialize: isCurrent,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent(), writable: true }),
@@ -26,9 +26,10 @@ async function commitPair(indexedDB, pair, isCurrent) {
       validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === pair.scope.site,
     plan(request, raw) {
       if (!isCurrent()) return null;
-      const expected = raw === initialState ? placement : paving;
-      if (JSON.stringify(request) !== JSON.stringify(expected) || raw !== initialState && raw !== placedState) return null;
-      return { claim: expected.attemptId, state: placedState, outcome: outcome(expected) };
+      const index = request.expectedRevision;
+      const expected = requests[index];
+      if (!expected || JSON.stringify(request) !== JSON.stringify(expected) || raw !== (index === 0 ? initialState : placedState)) return null;
+      return { claim: expected.attemptId, state: placedState, outcome: outcomes[index] };
     },
   });
   if (!owner) return { ok: false, state: 'receipt-owner-unavailable' };
@@ -39,18 +40,16 @@ async function commitPair(indexedDB, pair, isCurrent) {
       const initialized = await owner.initialize();
       if (!initialized.ok) return initialized;
     }
-    const result = await owner.commitSequence([placement, paving]);
+    const result = await owner.commitSequence(requests);
     if (!result.ok) return result;
-    const [placed, paved] = result.receipts;
-    if (placed?.revision !== 1 || placed.outcome !== pair.placement.outcome ||
-        paved?.revision !== 2 || paved.outcome !== pair.road.reference)
+    if (result.receipts.length !== requests.length || result.receipts.some((receipt, index) =>
+      receipt.revision !== index + 1 || receipt.outcome !== outcomes[index]))
       return { ok: false, state: 'different-placement' };
     return result;
   } finally { owner.close(); }
 }
 
-// Each site pair uses one strict commit. A retry can verify the completed
-// site if the initial session stopped before writing the second site's pair.
+// Each site uses one strict commit. A retry verifies previously completed sites.
 export async function commitReviewedAuthoredReceipts({ storage: raw, indexedDB, authoredTerrain, sources, verifyWriteAuthority, locks, prepared }) {
   const { seed, generator } = authoredTerrain;
   return withVillagePlacementOwner({ storage: raw, scope: { seed, generator }, isolated: true, verifyWriteAuthority, locks },
@@ -65,7 +64,7 @@ export async function commitReviewedAuthoredReceipts({ storage: raw, indexedDB, 
       for (const pair of proof.pairs) {
         const current = () => proof.isCurrent() && verifyWriteAuthority({ ...pair.scope, isolated: true }) === true;
         if (!current()) return { ok: false, state: 'site-authority', sites };
-        const result = await commitPair(database, pair, current);
+        const result = await commitSiteReceipts(database, pair, current);
         if (!result.ok) return { ...result, sites };
         sites.push({ site: pair.scope.site, replayed: result.replayed, receipts: result.receipts });
       }

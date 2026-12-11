@@ -9,11 +9,14 @@ import { readReviewedAuthoredStage } from './reviewed-authored-terrain.mjs';
 export async function prepareReviewedAuthoredConstruction(authoredTerrain, sources) {
   if (!authoredTerrain || !Array.isArray(sources) || sources.length !== authoredTerrain.sites?.length) return null;
   const { seed, generator, sites } = authoredTerrain;
-  const bySite = new Map(sources.map(source => [source?.site, source?.record]));
+  const bySite = new Map(sources.map(source => [source?.site, source]));
   const images = [];
   for (const { site, sha256 } of sites) {
-    const stage = await readReviewedAuthoredStage({ seed, generator, site, record: bySite.get(site), sha256 });
-    if (!stage?.road?.length || Object.hasOwn(stage.staged, 'pack3')) return null;
+    const source = bySite.get(site);
+    const stage = await readReviewedAuthoredStage({ seed, generator, site, record: source?.record, sha256 });
+    const extension = authoredTerrain.version === 2 && source?.extensionPins?.at(-1);
+    if (!stage || !(extension ? stage.extension === extension.extension && sha256 === extension.sha256 : stage.road?.length) ||
+        Object.hasOwn(stage.staged, 'pack3')) return null;
     images.push(stage.staged);
   }
   const pack2 = [], manual = [], pack5 = [];

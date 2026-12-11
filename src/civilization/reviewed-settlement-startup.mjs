@@ -66,8 +66,8 @@ export function matchesReviewedSettlementReservation(seed, generator, reservatio
 }
 
 /** Call only after the original new-world save has been verified. */
-export function reserveNewReviewedSettlement(storage, seed, generator) {
-  const reservation = reviewedAuthoredReservationValue(seed, generator) ?? reviewedSettlementReservationValue(seed, generator);
+export function reserveNewReviewedSettlement(storage, seed, generator, authoredVersion = 2) {
+  const reservation = reviewedAuthoredReservationValue(seed, generator, authoredVersion) ?? reviewedSettlementReservationValue(seed, generator);
   if (!reservation) return;
   const key = reviewedSettlementReservationKey(seed);
   if (storage.getItem(key) !== null) throw Error('New settlement reservation already exists');

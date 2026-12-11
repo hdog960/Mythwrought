@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-saffroncup-workday-supply-rc1';
-const ASSET_RELEASE='20261211-saffroncup-workday-supply-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-duneclasp-authored-slot-rc1';
+const ASSET_RELEASE='20261211-duneclasp-authored-slot-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -341,6 +341,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative88-authored/desert.stage.json.gz",
   "./assets/civilization/negative88-authored/temperate.stage.json.gz",
   "./assets/civilization/negative88-authored/terrain-runs.json.gz",
+  "./assets/civilization/negative88-authored/duneclasp.stage.json.gz",
+  "./assets/civilization/negative88-authored/terrain-runs-v2.json.gz",
   "./src/civilization/reviewed-hearth-overlay.mjs",
   "./assets/civilization/seed180-larkhollow/36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd.json.gz",
   "./assets/civilization/seed180-larkhollow/4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f.json.gz",

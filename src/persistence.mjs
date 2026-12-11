@@ -15,17 +15,18 @@ export const MAX_IMPORT_BYTES=20*1024*1024;
 export const authoredTerrainSlotKey=seed=>worldSlotKey(seed)+'-authored-terrain-v1';
 
 export function authoredTerrainSlotRecord(terrain){
-  const {seed,generator,sites}=terrain;
+  const {seed,generator,sites,version=1}=terrain;
   if(!Object.isFrozen(terrain)||!Number.isInteger(seed)||seed!==(seed|0)||!usesMountainV8Terrain(generator)||
-     !Array.isArray(sites)||!Object.isFrozen(sites)||sites.length!==2)throw Error('Invalid authored terrain reference');
+     ![1,2].includes(version)||!Array.isArray(sites)||!Object.isFrozen(sites)||sites.length!==version+1)
+    throw Error('Invalid authored terrain reference');
   const sitePattern=new RegExp('^civ:surface-v1:'+seed+':-?\\d+:-?\\d+$');
   const references=sites.map(({site,sha256})=>{
     if(typeof site!=='string'||!sitePattern.test(site)||typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))
       throw Error('Invalid authored terrain source');
     return {site,sha256};
   }).sort((a,b)=>a.site.localeCompare(b.site,'en'));
-  if(references[0].site===references[1].site)throw Error('Repeated authored terrain source');
-  return JSON.stringify({version:1,seed,generator,sites:references});
+  if(new Set(references.map(({site})=>site)).size!==references.length)throw Error('Repeated authored terrain source');
+  return JSON.stringify({version,seed,generator,sites:references});
 }
 
 export function assertAuthoredTerrainSlot(storage,seed,terrain){

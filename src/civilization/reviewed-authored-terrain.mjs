@@ -17,29 +17,29 @@ export async function readReviewedAuthoredStage({ seed, generator, site, record,
   return stage ?? null;
 }
 
-// Review pins come from the receiving owner. This reader opens an exact pair
-// of standalone paved sites without treating their authored cells as edits.
-export async function openReviewedAuthoredTerrain({ seed, generator, sources }) {
+// The receiving owner pins each final stage. Authored cells stay out of edits.
+export async function openReviewedAuthoredTerrain({ seed, generator, sources, version = 1 }) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof generator !== 'string' ||
-      !Array.isArray(sources) || sources.length !== 2) return null;
+      ![1, 2].includes(version) || !Array.isArray(sources) || sources.length !== version + 1) return null;
   const inputs = sources.map(source => ({ ...source }));
-  if (inputs[0].site === inputs[1].site) return null;
   const packedSites = [];
-  for (const { site, record, sha256 } of inputs) {
+  for (const { site, record, sha256, extensionPins } of inputs) {
     const stage = await readReviewedAuthoredStage({ seed, generator, site, record, sha256 });
-    const packed = stage?.road?.length ? packTerrainRuns(stage.staged.base[0]) : null;
+    const extension = version === 2 && extensionPins?.at(-1);
+    if (!stage || !(extension ? stage.extension === extension.extension && sha256 === extension.sha256 : stage.road?.length)) return null;
+    const packed = packTerrainRuns(stage.staged.base[0]);
     if (packed?.seed !== seed) return null;
     packedSites.push({ site, sha256, buildings: stage.plots.length, runs: packed.runs });
   }
-  return indexReviewedTerrainRuns({ seed, generator, packedSites });
+  return indexReviewedTerrainRuns({ seed, generator, packedSites, version });
 }
 
 // The caller authenticates either the reviewed stages or their compact asset
 // before passing these runs. Always enforce the original per-site bounds.
-export function indexReviewedTerrainRuns({ seed, generator, packedSites }) {
+export function indexReviewedTerrainRuns({ seed, generator, packedSites, version = 1 }) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof generator !== 'string' ||
-      !Array.isArray(packedSites) || packedSites.length !== 2 || !packedSites[0] || !packedSites[1] ||
-      packedSites[0].site === packedSites[1].site) return null;
+      ![1, 2].includes(version) || !Array.isArray(packedSites) || packedSites.length !== version + 1 ||
+      packedSites.some(site => !site) || new Set(packedSites.map(({ site }) => site)).size !== packedSites.length) return null;
   const sitePattern = new RegExp('^civ:surface-v1:' + seed + ':-?\\d+:-?\\d+$');
   const indexes = new Map();
   const sites = [];
@@ -83,5 +83,5 @@ export function indexReviewedTerrainRuns({ seed, generator, packedSites }) {
       else return id;
     }
   }
-  return Object.freeze({ seed, generator, sites: Object.freeze(sites), columns, get });
+  return Object.freeze({ seed, generator, version, sites: Object.freeze(sites), columns, get });
 }

@@ -5,14 +5,18 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { reviewedAuthoredReceiptPins } from '../../src/civilization/reviewed-authored-source.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(import.meta.dirname, '../..');
 const seed = -88, oldSeed = 180, cell = [-2018, 5, -286];
-const { sites } = JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-11/v442-reviewed-authored-receipts.json'), 'utf8'));
-const references = sites.flatMap(({ site, receipts }) => receipts.map(({ source, digest }) =>
-  villagePlacementReceiptReference({ site, seed, generator }, digest, source === 'civ:placement' ? 'placement' : 'road')));
+const references = reviewedAuthoredReceiptPins(seed, generator, 2).map(
+  ({ site, sha256, placementSha256, roadSha256 = sha256, extensionPins = [] }) => {
+    const scope = { site, seed, generator };
+    return [villagePlacementReceiptReference(scope, placementSha256, 'placement'),
+      villagePlacementReceiptReference(scope, roadSha256, 'road'),
+      ...extensionPins.map(({ sha256, extension }) => villagePlacementReceiptReference(scope, sha256, 'extension', extension))];
+  });
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const server = createServer(async (request, response) => {
@@ -76,20 +80,25 @@ try {
     const { readVillagePlacementSave } = await import('/src/civilization/placement-save-repair.mjs');
     const { reviewedSettlementReservationKey } = await import('/src/civilization/placement-owner.mjs');
     const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { authoredTerrainSlotKey } = await import('/src/persistence.mjs');
     const scoped = mountainV8Storage(localStorage);
     const { pack2, manual14, pack5, base } = readVillagePlacementSave(scoped, seed);
-    const receipts = await Promise.all(references.map(reference =>
-      readCombinedVillagePlacementReceipt({ reference, indexedDB, isCurrent: () => true })));
+    const receipts = await Promise.all(references.map(chain => Promise.all(chain.map(reference =>
+      readCombinedVillagePlacementReceipt({ reference, indexedDB, isCurrent: () => true })))));
+    const finalBuildings = chain => JSON.parse(chain[chain.length === 2 ? 0 : chain.length - 1].receipt.outcome).placements.length;
     return { build: document.querySelector('meta[name="mythwrought-release"]').content,
-      buildings: receipts.reduce((count, pair, index) => count + (index % 2 === 0 ? JSON.parse(pair.receipt.outcome).placements.length : 0), 0),
-      revisions: receipts.map(pair => pair.receipt.revision), pack2: JSON.parse(pack2[0]).cells.length,
+      buildings: receipts.reduce((count, chain) => count + finalBuildings(chain), 0),
+      receipts: receipts.map(chain => chain.map(({ receipt }) => ({ revision: receipt.revision, reference: JSON.parse(receipt.request.evidence) }))),
+      descriptor: JSON.parse(scoped.getItem(authoredTerrainSlotKey(seed))), pack2: JSON.parse(pack2[0]).cells.length,
       manual14: JSON.parse(manual14[0]).entries.length, pack5: JSON.parse(pack5[0]).entries.length,
       retired: scoped.getItem(reviewedSettlementReservationKey(seed)) === null, historicalExact: scoped.getItem(old.key) === old.bytes,
       edits: JSON.parse(base[0]).edits, controller: Boolean(navigator.serviceWorker.controller), offline: !navigator.onLine };
   }, { references, seed, old });
   const pristine = await read();
-  assert.deepEqual([pristine.buildings, pristine.pack2, pristine.manual14, pristine.pack5], [43, 5123, 1214, 97]);
-  assert.deepEqual(pristine.revisions, [1, 2, 1, 2]);
+  assert.deepEqual([pristine.buildings, pristine.pack2, pristine.manual14, pristine.pack5], [51, 6258, 1362, 119]);
+  assert.deepEqual(pristine.receipts.map(chain => chain.map(({ revision }) => revision)), [[1, 2], [1, 2], [1, 2, 3, 4]]);
+  assert.deepEqual(pristine.receipts.map(chain => chain.map(({ reference }) => JSON.stringify(reference))), references);
+  assert.equal(pristine.descriptor.version, 2);
   assert.deepEqual(pristine.edits, []);
   assert.ok(pristine.historicalExact && pristine.retired && pristine.controller && pristine.offline);
   phase = 'stock roles and native mining controls';
@@ -124,7 +133,7 @@ try {
   await page.locator('#export').click();
   const portable = JSON.parse(await readFile(await (await download).path(), 'utf8'));
   assert.equal(portable.version, 2);
-  assert.equal(JSON.parse(portable.authoredTerrain).sites.length, 2);
+  assert.deepEqual(JSON.parse(portable.authoredTerrain), pristine.descriptor);
   const save = await read();
   assert.deepEqual(save.edits, pristine.edits);
   assert.equal(save.pack2, pristine.pack2 - 1);

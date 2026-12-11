@@ -233,9 +233,9 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     try{
       const pending=storage.getItem(reservation);
       const generator=readFourRegionProfile(storage,seed)?.profile.generator;
-      const authored=pending!==null?(await import('./civilization/reviewed-authored-source.mjs')).reviewedAuthoredReservationValue(seed,generator):null;
-      if(authored!==null&&pending===authored){
-        notice.textContent='Preparing both settlements…';
+      const authored=pending!==null&&(await import('./civilization/reviewed-authored-source.mjs')).reviewedAuthoredReservationVersion(seed,generator,pending);
+      if(authored){
+        notice.textContent='Preparing reviewed settlements…';
         const {finishReviewedAuthoredStartup}=await import('./civilization/reviewed-authored-startup.mjs');
         const result=await finishReviewedAuthoredStartup({storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
           reservation:pending,verifyCurrent});

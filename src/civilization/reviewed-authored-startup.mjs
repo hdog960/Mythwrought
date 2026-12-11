@@ -6,8 +6,8 @@ import { draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVi
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { prepareReviewedAuthoredPlacementDraft } from './reviewed-authored-placement-proof.mjs';
 import { commitReviewedAuthoredReceipts } from './reviewed-authored-receipts.mjs';
-import { openReviewedAuthoredReadback, openReviewedAuthoredSource, reviewedAuthoredReceiptPins,
-  reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
+import { openReviewedAuthoredReadback, openReviewedAuthoredSource, reviewedAuthoredDescriptorVersion,
+  reviewedAuthoredReceiptPins, reviewedAuthoredReservationVersion } from './reviewed-authored-source.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 
@@ -55,13 +55,15 @@ function writeReservedSave(storage, seed, draft, isCurrent) {
 
 async function readReceiptPairs({ indexedDB, authoredTerrain, sources, isCurrent }) {
   const { seed, generator } = authoredTerrain;
-  const pairs = await Promise.all(sources.map(async ({ site, sha256, placementSha256 }) => {
+  const pairs = await Promise.all(sources.map(async ({ site, sha256, placementSha256, roadSha256 = sha256, extensionPins = [] }) => {
     const scope = { seed, generator, site };
     const references = [villagePlacementReceiptReference(scope, placementSha256, 'placement'),
-      villagePlacementReceiptReference(scope, sha256, 'road')];
+      villagePlacementReceiptReference(scope, roadSha256, 'road'),
+      ...extensionPins.map(({ extension, sha256 }) => villagePlacementReceiptReference(scope, sha256, 'extension', extension))];
     const results = await Promise.all(references.map(reference => readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent })));
     if (!results.every((result, index) => result?.ok && result.replayed && result.receipt.revision === index + 1)) return null;
-    return { scope, placement: results[0].receipt, paving: results[1].receipt };
+    const [placement, paving, ...extensions] = results.map(result => result.receipt);
+    return { scope, placement, paving, extensions };
   }));
   return isCurrent() && pairs.every(Boolean) ? pairs : null;
 }
@@ -74,13 +76,13 @@ export async function hasReviewedAuthoredReceiptPairs({ indexedDB, seed, generat
 
 /** Called before gameplay acquires its shared slot lock. */
 export async function finishReviewedAuthoredStartup({ storage: raw, indexedDB, seed, generator, reservation, verifyCurrent, locks }) {
-  const expected = reviewedAuthoredReservationValue(seed, generator);
+  const version = reviewedAuthoredReservationVersion(seed, generator, reservation);
   const storage = mountainV8Storage(raw), key = reviewedSettlementReservationKey(seed);
   const current = () => verifyCurrent() === true && storage.getItem(key) === reservation;
-  if (!expected || reservation !== expected || !current()) return { ok: false, state: 'startup-changed' };
+  if (!version || !current()) return { ok: false, state: 'startup-changed' };
   return withReviewedSettlementStartup(seed, async () => {
     if (!current()) return { ok: false, state: 'startup-changed' };
-    const input = await openReviewedAuthoredSource(seed, generator);
+    const input = await openReviewedAuthoredSource(seed, generator, version);
     const prepared = await prepareReviewedAuthoredPlacementDraft({ ...input, isCurrent: current });
     const draft = prepared && prepareNativeSave(input.authoredTerrain, prepared);
     if (!draft) return { ok: false, state: 'unverified-authored-source' };
@@ -110,7 +112,9 @@ export async function openReadyReviewedAuthoredSlot({ storage: raw, indexedDB, s
   const storage = mountainV8Storage(raw);
   const key = authoredTerrainSlotKey(seed), descriptor = storage.getItem(key);
   if (descriptor === null || !isCurrent()) return null;
-  const input = await openReviewedAuthoredReadback(seed, generator);
+  const version = reviewedAuthoredDescriptorVersion(seed, generator, descriptor);
+  if (!version) return null;
+  const input = await openReviewedAuthoredReadback(seed, generator, version);
   if (!input || descriptor !== authoredTerrainSlotRecord(input.authoredTerrain)) return null;
   const current = () => isCurrent() && storage.getItem(key) === descriptor &&
     storage.getItem(reviewedSettlementReservationKey(seed)) === null;
