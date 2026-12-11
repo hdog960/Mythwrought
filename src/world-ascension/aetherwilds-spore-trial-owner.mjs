@@ -10,6 +10,7 @@ const crossingId = state => state.crossing?.player.dimension === DIMENSION && !s
   state.crossing.lastCrossingId;
 
 export function createAetherwildsSporeTrialOwner(actorId, { observe, trial }) {
+  const site = trial.site ?? SPORE_TRIAL_SITE;
   function validRelays(relays) {
     const fields = Object.keys(initial);
     if (relays?.revision === 0) return exact(relays, fields) &&
@@ -26,7 +27,8 @@ export function createAetherwildsSporeTrialOwner(actorId, { observe, trial }) {
     if (!record) return false;
     const gallery = Object.hasOwn(record, 'gallery'), sanctum = Object.hasOwn(record, 'sanctum');
     return exact(record, ['site', 'gate', 'relays', ...(gallery ? ['gallery'] : []), ...(sanctum ? ['sanctum'] : [])]) &&
-      record.site === SPORE_TRIAL_SITE && record.gate === SPORE_TRIAL_ENTRY.gate && validRelays(record.relays) &&
+      record.site === site && record.gate === SPORE_TRIAL_ENTRY.gate && validRelays(record.relays) &&
+      !(gallery && trial.supportsGallery === false) &&
       (!gallery || record.gallery === MYCELIAL_GALLERY.gate && record.relays.complete) &&
       (!sanctum || gallery && record.sanctum === BLOOM_SANCTUM.gate);
   }
@@ -38,7 +40,7 @@ export function createAetherwildsSporeTrialOwner(actorId, { observe, trial }) {
     let record;
     if (target.kind === 'spore-entry') {
       if (prior || !trial.prepareTrial()) return null;
-      record = { site: SPORE_TRIAL_SITE, gate: SPORE_TRIAL_ENTRY.gate, relays: initial };
+      record = { site, gate: SPORE_TRIAL_ENTRY.gate, relays: initial };
     } else if (target.kind === 'spore-toggle') {
       const relays = prior && !prior.relays.complete && trial.toggle(prior.relays, target);
       if (!relays) return null;
@@ -51,7 +53,7 @@ export function createAetherwildsSporeTrialOwner(actorId, { observe, trial }) {
       record = { ...prior, sanctum: BLOOM_SANCTUM.gate };
     } else return null;
     if (!validate(record)) return null;
-    return { claim: SPORE_TRIAL_SITE + ':' + request.attemptId,
+    return { claim: site + ':' + request.attemptId,
       state: JSON.stringify({ ...state, sporeTrial: record }), outcome: JSON.stringify({ action: target.kind, ...record }) };
   }
   async function act(owner) {

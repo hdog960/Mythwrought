@@ -58,8 +58,11 @@ export const WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR='mythwrought-world-asce
 export const WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR='mythwrought-world-ascension-v48';
 export const WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR='mythwrought-world-ascension-v49';
 export const WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR='mythwrought-world-ascension-v50';
+export const WORLD_ASCENSION_GENERATED_SPORE_GENERATOR='mythwrought-world-ascension-v51';
+export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR||
+  generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR;
 export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR||
-  generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR;
+  isGeneratedReliquaryGenerator(generator);
 export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
   isGeneratedGatewayGenerator(generator);
 export const isGeneratedDungeonGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR||
