@@ -84,6 +84,11 @@ try {
   assert.equal(await root.locator('input[type=range]').isVisible(), false);
   await page.evaluate(() => document.querySelector('#captureToggle').click());
   assert.deepEqual((await probe()).video, []);
+  await page.locator('#capturePanel').waitFor();
+  await enter.waitFor();
+  await page.locator('#captureClose').tap();
+  await enter.tap();
+  await exit.waitFor();
   const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
   const beforePhoto = await pose();
   await page.keyboard.down('w');
