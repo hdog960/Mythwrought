@@ -1532,3 +1532,13 @@ Installed Chromium played the exact original plains, desert and natural cave PCM
 The same v429 installation retained its exact historical save offline when the ambient loop module was withheld. The complete v430 retry verified all 924 public assets and reopened the same save offline. All 53 focused tests passed. The manifest verifies 926 sources and the REC source remains byte-identical. [Original ambience and installed update evidence](../developer-checkpoints/evidence/2026-12-11/v430-original-ambience-live.json)
 
 Serve the checkout over loopback HTTP and run `node tests/polish/ambience-browser.mjs`. Set `MYTHWROUGHT_AMBIENCE_URL` when the server runs on a port other than 4173.
+
+### Original particles for saved block edits
+
+Candidate v431 `20261211-polish-edit-particles-rc1` uses the retained particle pool and WebGL2 renderer in the existing camera and depth pass. The Advanced menu controls Block edit particles. The system reduced-motion preference suppresses the effect.
+
+Installed Chromium drew twelve original instances after the stored Mine and five after the stored Place. A rejected edit and a successful edit under reduced motion produced no particles. Place drew during a real video-only REC capture. After a real WebGL context loss and offline save verification, a new stored Mine drew the twelve instances again.
+
+The retained standalone WebGL fixture verified depth occlusion, exact restoration of the caller's GL state, context recovery and the 256-instance cap with an 8,192-byte reusable buffer. A missing particle bridge left v430 playable offline. The same installation then verified 928 public assets and reopened its prior save. All 66 focused tests passed and the manifest verified 930 sources. [Native renderer, installed edits and rollback evidence](../developer-checkpoints/evidence/2026-12-11/v431-original-edit-particles.json)
+
+Serve the checkout on loopback HTTP and run `node tests/polish/sound/live-browser.mjs --particles`. Open `tests/polish/particle-renderer.html` on the same server for the original renderer fixture.
