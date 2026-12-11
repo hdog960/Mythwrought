@@ -4,6 +4,36 @@ import { STEP_HEIGHT } from '../physics.mjs';
 
 const maxRouteAttempts = 4;
 const routeSearchBatch = 256;
+const maxCachedWalkCells = 8192;
+
+// A native walk is synchronous and read-only. Cache repeated block reads
+// within that walk and delegate the remaining collision ports to the world.
+function walkWorld(world) {
+  const rows = new Map();
+  const methods = new Map();
+  let cached = 0;
+  const get = (x, y, z) => {
+    let levels = rows.get(x);
+    let column = levels?.get(y);
+    if (column?.has(z)) return column.get(z);
+    const id = world.get(x, y, z);
+    if (cached >= maxCachedWalkCells) return id;
+    if (!levels) rows.set(x, levels = new Map());
+    if (!column) levels.set(y, column = new Map());
+    column.set(z, id);
+    cached++;
+    return id;
+  };
+  return new Proxy({}, { get(_, property) {
+    if (property === 'get') return get;
+    if (methods.has(property)) return methods.get(property);
+    const value = Reflect.get(world, property, world);
+    if (typeof value !== 'function') return value;
+    const bound = value.bind(world);
+    methods.set(property, bound);
+    return bound;
+  } });
+}
 
 export function findVillageConnection(...args) {
   const search = scanVillageConnection(...args);
@@ -70,10 +100,10 @@ export function* scanVillageConnection(world, site, start, end, reserved, {
     if (!isCurrent()) return null;
     if (!route) break;
     const poses = route.map(([x, feet, z]) => ({ x, feet, z }));
-    const forward = traverseRetainedDescent(world, poses);
+    const forward = traverseRetainedDescent(walkWorld(world), poses);
     yield 'route-walk';
     if (!isCurrent()) return null;
-    const reverse = traverseRetainedDescent(world, poses.toReversed());
+    const reverse = traverseRetainedDescent(walkWorld(world), poses.toReversed());
     const candidate = { route, forward, reverse };
     if (forward.ok && reverse.ok) return candidate;
     first ??= candidate;
