@@ -19,11 +19,11 @@ import { createLiveMobRenderer } from '../../src/mobs/live-render.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
 
 export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false, qualifyDraw = false,
-  selectAmbush = false, selectBridge = false } = {}) {
+  selectAmbush = false, selectBridge = false, selectCoffer = false } = {}) {
   const storage = mountainV8Storage(localStorage);
   const base = openM2World(storage, planM2WorldChoice(String(seed))).world;
   const world = mountClosedV41Entrance(base, storage);
-  const { graph, geometry, furnishing, binding, nativeApproach, ambushes, mimicBridges } = world.forgottenDepthsLayout;
+  const { graph, geometry, furnishing, binding, nativeApproach, ambushes, mimicBridges, mimicChests } = world.forgottenDepthsLayout;
   const ambush = selectAmbush && ambushes.find(spec => {
     const distance = Math.hypot(...spec.socket.center.map((value, axis) => value - spec.approach[axis] - (axis === 1 ? 0 : .5)));
     return distance >= 2 && distance <= 8;
@@ -37,6 +37,8 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     if (!bridge) throw Error('No original mimic bridge in this generated dungeon');
     roomId = bridge.roomId;
   }
+  const coffer = selectCoffer && mimicChests.find(spec => spec.roomId === roomId);
+  if (selectCoffer && !coffer) throw Error('No original mimic coffer in ' + roomId);
   const rooms = new Map(geometry.rooms.map(room => [room.id, room]));
   const destination = rooms.get(roomId);
   if (!destination) throw Error('Unknown original expedition room ' + roomId);
@@ -204,6 +206,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     return { frames, revision: snapshot.revision, rooms: snapshot.dungeon.discovered, openDoors: snapshot.dungeon.openDoors,
       ...(ambush ? { ambush: { id: ambush.id, roomId, approach: ambush.approach, door: ambush.door, socket: ambush.socket.center } } : {}),
       ...(bridge ? { bridge: { id: bridge.id, roomId, walkway: bridge.walkway, socket: bridge.socket.center } } : {}),
+      ...(coffer ? { coffer: { id: coffer.id, roomId, approach: coffer.approach, socket: coffer.socket.center } } : {}),
       ...(qualification ? { [qualifyDraw ? 'draw' : 'defeat']: qualification } : {}) };
   } finally {
     active = false;

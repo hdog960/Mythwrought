@@ -16,6 +16,7 @@ import {installCreativeInventory} from './creative-integration/creative-inventor
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
 import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-batch.mjs';
 import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,raycast,outlineVertices,collides} from './voxel.mjs';
+import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
 import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
@@ -173,8 +174,9 @@ if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or deskt
 else if(civGameFixture)void startCivGameFixture();
 else if(loopback&&(alphaPreview||launchOptions.has('forgotten-depths-fixture')))
   void Promise.all([import('./forgotten-depths/closed-v41-entrance.mjs'),import('./forgotten-depths/render-models.mjs')])
-    .then(([{mountClosedV41Entrance},{createDungeonRenderModels}])=>{
+    .then(([{mountClosedV41Entrance},{createDungeonRenderModels,createMimicCofferModel}])=>{
       const models=new Map(Object.entries(createDungeonRenderModels()));
+      models.set(MIMIC_COFFER_MODEL,createMimicCofferModel());
       if(!alphaPreview)return start(null,null,mountClosedV41Entrance,models);
       return startLatestProductionWorld((world,storage)=>isAetherwildsRelicGenerator(world.base.generationProfile.generator)?
         mountClosedV41Entrance(world,storage):world,models);
@@ -1610,10 +1612,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       lastDescentAttempt=now;firstDescent.advance();
     }
   }
-  function readDungeonFocus(){
+  function readDungeonAim(){
     if(!discoveryWorld||world!==discoveryWorld||storageReadOnly||nativeDimension||g2Active()||
        document.hidden||graphicsLost||!help.hidden||exploration.isOpen()||!player.onGround)return null;
-    const target=raycast(world,eye(),facing(),3);
+    return {eye:eye(),forward:facing()};
+  }
+  function readDungeonFocus(){
+    const aim=readDungeonAim();
+    if(!aim)return null;
+    const target=raycast(world,aim.eye,aim.forward,3);
     if(!target?.hit)return null;
     const [x,y,z]=target.hit;
     if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
@@ -3518,6 +3525,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         discovery.inspectAmbush();
         return;
       }
+      const cofferAim=readDungeonAim();
+      if(discovery?.mimicCofferInteraction(cofferAim)){
+        discovery.inspectMimicCoffer(cofferAim);
+        return;
+      }
       const reward=discovery?.rewardInteraction();
       if(reward){
         void discovery.takeReward(reward).then(taken=>{
@@ -4340,7 +4352,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // Real depth-tested 40-model instancing, inside the existing WebGL pass.
       if(mobRenderer&&mobSession&&!mobRuntimeError){
         try{
-        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:mobSession.drawEntities(),{
+        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:[...mobSession.drawEntities(),...(dungeonDiscovery?.mimicCofferDraw()??[])],{
           eye:veilreachCamera.eye,forward:veilreachCamera.forward,
           right:veilreachCamera.right,up:veilreachCamera.up,
           aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:program
@@ -4408,30 +4420,33 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
       const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
       const ambush=keyAction||puzzle||dungeonGate?null:dungeonDiscovery?.ambushInteraction();
-      const reward=keyAction||puzzle||dungeonGate||ambush?null:dungeonDiscovery?.rewardInteraction();
+      const coffer=keyAction||puzzle||dungeonGate||ambush?null:dungeonDiscovery?.mimicCofferInteraction(readDungeonAim());
+      const reward=keyAction||puzzle||dungeonGate||ambush||coffer?null:dungeonDiscovery?.rewardInteraction();
       const hint=puzzle?.clue??(dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.puzzleClue():null);
       const clue=hint?hint.title+' · '+hint.clue:'';
       if(clue!==puzzleCluePrompt){
         puzzleCluePrompt=clue;
         if(clue)message(clue);
       }
-      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':ambush?'ambush':reward?'reward':'');
+      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':ambush?'ambush':coffer?'coffer':reward?'reward':'');
       if(dungeonGatePrompt!==gatePrompt){
         dungeonGatePrompt=gatePrompt;
         if(!g2Active()){
           const place=document.getElementById('place');
           place.textContent=['key','reward'].includes(gatePrompt)?'TAKE':gatePrompt==='puzzle'?'USE':
-            gatePrompt==='ambush'?'INSPECT':gatePrompt?'OPEN':'PLACE';
+            gatePrompt==='ambush'||gatePrompt==='coffer'?'INSPECT':gatePrompt?'OPEN':'PLACE';
           place.setAttribute('aria-label',gatePrompt==='key'?'Take dungeon key':gatePrompt==='hatch'?'Open stair hatch':
             gatePrompt==='puzzle'?'Use dungeon station':gatePrompt==='door'?'Open concealed stone door':
-            gatePrompt==='ambush'?'Inspect stone alcove':gatePrompt==='reward'?'Take dungeon reward':'Place selected block');
+            gatePrompt==='ambush'?'Inspect stone alcove':gatePrompt==='coffer'?'Inspect old coffer':
+            gatePrompt==='reward'?'Take dungeon reward':'Place selected block');
         }
       }
       const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
         (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
         gatePrompt==='puzzle'?(clue||'DUNGEON PUZZLE')+'\nUSE STATION':
         gatePrompt==='door'?(dungeonGate.locked?'CONCEALED STONE DOOR\nPUZZLE REQUIRED':'CONCEALED STONE DOOR\nOPEN'):
-        gatePrompt==='ambush'?'STONE ALCOVE\nINSPECT':gatePrompt==='reward'?'DUNGEON REWARD\nTAKE':sceneryHit
+        gatePrompt==='ambush'?'STONE ALCOVE\nINSPECT':gatePrompt==='coffer'?'OLD COFFER\nINSPECT':
+        gatePrompt==='reward'?'DUNGEON REWARD\nTAKE':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
@@ -6608,7 +6623,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
         forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
         forgottenDepthsReward:()=>dungeonDiscovery?.rewardProposal()??null,
-        forgottenDepthsModelCount:()=>dungeonModels?.size??0,
+        forgottenDepthsModelCount:()=>dungeonModels?dungeonModels.size-Number(dungeonModels.has(MIMIC_COFFER_MODEL)):0,
+        forgottenDepthsMimicCoffers:()=>dungeonDiscovery?.mimicCofferDraw()??[],
         forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
         forgottenDepthsLiveEncounter:(reference=false)=>{
           const runtime=dungeonEncounterRuntime;

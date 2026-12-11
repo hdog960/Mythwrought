@@ -12,10 +12,10 @@ export function footprint(center,c){
  return Object.freeze({center:Object.freeze(center),air:Object.freeze(air),support:Object.freeze(support),body:Object.freeze([x-c.radius,y,z-c.radius,x+c.radius,y+c.height,z+c.radius])});
 }
 
-export function compileLiveDungeonEncounters({ graph, geometry, furnishing, binding, ambushes = [], mimicBridges = [] }) {
+export function compileLiveDungeonEncounters({ graph, geometry, furnishing, binding, ambushes = [], mimicBridges = [], mimicChests = [] }) {
   const encounters = compileEncounters(graph, geometry, furnishing, binding);
   const generatedAmbushes = isGeneratedDungeonGenerator(binding.identity.profile) ? ambushes : [];
-  const rows = [...generatedAmbushes, ...mimicBridges].map(spec => {
+  const rows = [...generatedAmbushes, ...mimicBridges, ...mimicChests].map(spec => {
     const id = 'encounter:' + spec.id;
     return Object.freeze({ id, roomId: spec.roomId, kind: 'ordinary', deceptionId: spec.id,
       members: Object.freeze([Object.freeze({ id: id + ':member:0', speciesId: spec.speciesId,

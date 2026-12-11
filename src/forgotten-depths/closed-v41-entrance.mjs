@@ -201,10 +201,12 @@ export function mountClosedV41Entrance(world, storage) {
   const retracts = retractCatalog(geometry, furnishing, binding);
   const floods = floodCatalog(geometry, furnishing, binding);
   const platforms = platformCatalog(geometry, furnishing, binding);
-  const ambushes = deceptionCatalog(geometry, furnishing, binding).filter(spec => spec.kind === 'ambush-door');
+  const deceptions = deceptionCatalog(geometry, furnishing, binding);
+  const ambushes = deceptions.filter(spec => spec.kind === 'ambush-door');
   const generatedMimics = isGeneratedDungeonGenerator(binding.identity.profile);
   const mimicBridges = mimicBridgeCatalog(geometry, furnishing, binding).filter(spec => generatedMimics ||
     graph.digest === 'fd1:5023b94cfabe1726' && spec.roomId === 'r1.26');
+  const mimicChests = generatedMimics ? deceptions.filter(spec => spec.kind === 'mimic-chest') : [];
   const ambushesById = new Map(ambushes.map(spec => [spec.id, spec]));
   const ambushesByCell = new Map(ambushes.flatMap(spec => spec.door.map(cell => [worldKey(...cell), spec])));
   const platformsById = new Map(platforms.map(spec => [spec.id, spec]));
@@ -257,7 +259,7 @@ export function mountClosedV41Entrance(world, storage) {
     connected.get(edge.b).push(edge);
   }
   const layout = Object.freeze({
-    graph, geometry, furnishing, binding, retracts, floods, platforms, ambushes, mimicBridges,
+    graph, geometry, furnishing, binding, retracts, floods, platforms, ambushes, mimicBridges, mimicChests,
     nativeApproach: Object.freeze([...site.approach, site.connection].map(cell => Object.freeze([...cell]))),
     ambushAt(cell) {
       const spec = cell && ambushesByCell.get(worldKey(...cell));

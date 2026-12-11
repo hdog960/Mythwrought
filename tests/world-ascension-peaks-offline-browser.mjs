@@ -30,6 +30,8 @@ const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat
 const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
 const alphaGeneratedBridge = process.argv.find(arg => arg.startsWith('--alpha-generated-bridge='))?.split('=')[1];
 const alphaReviewedBridge = process.argv.includes('--alpha-reviewed-bridge');
+const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coffer-combat');
+const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
@@ -38,7 +40,7 @@ const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowS
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
-  alphaReviewedBridge || Boolean(alphaGeneratedBridge);
+  alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer;
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon ||
@@ -1254,6 +1256,97 @@ async function verifyGeneratedBridge(appUrl) {
   await context.close();
 }
 
+async function verifyGeneratedCoffer(appUrl) {
+  const seed = 27070, generator = WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const generation = 'fd-v48-generated-site-r1';
+  const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () => {
+    startPhase('walk the native route to the original coffer');
+    return page.evaluate(async ({ scope, seed }) => {
+      const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
+      return prepareBrowserExpedition(seed, 'r0.6', { selectCoffer: true });
+    }, { scope, seed });
+  });
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const { coffer } = prepared;
+  const encounterId = 'encounter:' + coffer.id;
+  const actorId = `${dungeon.id}/${dungeon.graph}/${encounterId}:member:0`;
+  const visibleActor = () => page.waitForFunction(id => {
+    const actor = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+    return actor?.visible && actor.actor?.grounded ? actor : null;
+  }, actorId, { timeout: 80000 }).then(handle => handle.jsonValue());
+  const readCoffers = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsMimicCoffers());
+  await waitForDungeonRevision(prepared.revision);
+  startPhase('inspect the original coffer and observe its warning');
+  await moveToDungeonStation(coffer.approach);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  const disguise = await page.waitForFunction(id => window.__mythwroughtTest.forgottenDepthsMimicCoffers()
+    .find(coffer => coffer.id === id), coffer.id, { timeout: 45000 }).then(handle => handle.jsonValue());
+  assert.deepEqual(disguise.position, coffer.socket);
+  assert.equal(disguise.visual, '');
+  await page.evaluate(({ socket: [x, y, z], height }) => window.__mythwroughtTest.aimAtStagedPoint(x, y + height * .58, z),
+    { socket: coffer.socket, height: disguise.species.body.height });
+  const inspect = page.getByRole('button', { name: 'Inspect old coffer', exact: true });
+  await inspect.waitFor({ timeout: 45000 });
+  assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor, actorId), null);
+  const warning = page.getByText('The coffer twitches', { exact: true });
+  await Promise.all([warning.waitFor({ timeout: 35000 }), inspect.tap()]);
+  let revision = prepared.revision + 1;
+  await waitForDungeonRevision(revision);
+  const actor = await visibleActor();
+  assert.equal(actor.encounterId, encounterId);
+  assert.equal((await readCoffers()).some(candidate => candidate.id === coffer.id), false);
+  let committed = await readBytes();
+  const admission = JSON.parse(JSON.parse(committed).receipts.at(-1).outcome);
+  assert.equal(admission.kind, 'dungeon-mimic-chest-admitted');
+  assert.equal(admission.record.id, coffer.id);
+  assert.equal(admission.record.receipt.speciesId, 'fd-species:dungeon-mimic');
+
+  let combat;
+  if (alphaGeneratedCofferCombat) {
+    startPhase('defeat the original Dungeon Mimic with stock Mine controls');
+    const [x, feet, z] = coffer.approach;
+    await walkToDungeonPoint([x, feet, z - 1]);
+    const hits = [];
+    for (let remaining = actor.actor.health; remaining > 0;) {
+      await page.evaluate(id => {
+        const game = window.__mythwroughtTest;
+        const { position: [x, y, z], height } = game.forgottenDepthsLiveEncounter(id).actor;
+        game.aimAtStagedPoint(x, y + height * .58, z);
+      }, actorId);
+      await page.locator('#dig').tap();
+      remaining = Math.max(0, remaining - 8);
+      await page.getByText('Hit Dungeon Mimic · ' + (remaining ? remaining + ' health' : 'downed'), { exact: true })
+        .waitFor({ timeout: 35000 });
+      hits.push(remaining);
+    }
+    revision++;
+    await waitForDungeonRevision(revision);
+    committed = await readBytes();
+    const defeat = JSON.parse(JSON.parse(committed).receipts.at(-1).outcome);
+    assert.equal(defeat.kind, 'dungeon-defeat');
+    assert.deepEqual(defeat.receipt.actorIds, [actorId]);
+    combat = { hits, defeat };
+  }
+  startPhase(combat ? 'reopen the exact terminal Dungeon Mimic receipt offline' : 'reopen the same Dungeon Mimic and consumed coffer offline');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForDungeonRevision(revision);
+  await moveToDungeonStation(coffer.approach);
+  if (combat) {
+    assert.equal(await page.evaluate(({ id, encounter }) => window.__mythwroughtTest.forgottenDepthsEncounterTerminal(id, encounter),
+      { id: actorId, encounter: encounterId }), true);
+    assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor, actorId), null);
+  } else assert.equal((await visibleActor()).id, actorId);
+  assert.equal((await readCoffers()).some(candidate => candidate.id === coffer.id), false);
+  assert.equal(await readBytes(), committed);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, dungeon, prepared,
+    disguise, actor, admission, ...(combat ? { combat } : {}), exactOfflineMimicCoffer: true, unchangedTerrain: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 async function verifyGeneratedDungeonExpedition(appUrl) {
   const seed = 27051, generator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const generation = 'fd-v47-generated-site-r1', roomId = 'r6.7';
@@ -1440,6 +1533,7 @@ try {
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
   else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);
   else if (alphaReviewedBridge || alphaGeneratedBridge) await verifyGeneratedBridge(appUrl);
+  else if (alphaGeneratedCoffer) await verifyGeneratedCoffer(appUrl);
   else if (alphaGeneratedExpedition) await verifyGeneratedDungeonExpedition(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);
   else if (alphaReviewedCreation) await verifyAlphaReviewedCreation(appUrl);

@@ -1,4 +1,5 @@
 import {FD_SPECIES,footprint} from './encounters.mjs';
+export const MIMIC_COFFER_MODEL = 'fd-deception:closed-coffer';
 // FD8 owner-reviewed ambush and mimic proposals; no independent spawn, rewards, terrain mutation or health.
 export function deceptionCatalog(base,furnished,binding){
  if(binding?.identity?.dungeonId!==base.dungeonId||binding.identity.layoutDigest!==base.layoutDigest)throw Error("deception identity");

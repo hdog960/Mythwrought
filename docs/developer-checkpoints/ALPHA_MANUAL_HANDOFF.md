@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v471 starts the reviewed desert and Snow villages in the same v48 world. The original v47 village and historical profiles retain their existing startup paths. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v474 adds the original generated mimic coffer after the v473 Conclave bridge, v472 Crypt Stalker alcove and v471 dual village checkpoints. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
 
 ## Continue the generated v47 desert village
 
@@ -73,6 +73,8 @@ The v472 candidate adds the original Crypt Stalker to a generated alcove only af
 The installed v472 alcove replay passed the original touch Inspect, both canonical receipts and the exact cold offline actor and terrain. Continue the original mimic bridge using the committed walkway collapse before its native actor admission. [Installed v472 evidence](evidence/2026-12-11/v472-stock-generated-alcove.json)
 
 Candidate v473 activates the original selected bridge in Shattered Conclave `r1.26` and supports the original generated bridge catalog. The installed test `--alpha-reviewed-bridge` passed the stock collapse, grounded Dungeon Mimic and exact cold offline receipts. Use `--alpha-generated-bridge=SEED` for a normally admitted v48 seed with an original bridge selection. Preserve the distinction in the original receipts when checking saved decks and continue the dormant generated chest next. [Installed v473 bridge replay](evidence/2026-12-11/v473-stock-mimic-bridge.json) · [Native bridge test](../../tests/forgotten-depths-creature-combat.test.mjs)
+
+Candidate v474 adds the exact generated v48 coffer Inspect and durable original actor. Run `--alpha-generated-coffer` with the existing installed Chromium test for the stock warning, admission and recovery. Add the focused `--alpha-generated-coffer-combat` mode for stock Mine and terminal recovery. [Installed v474 coffer](evidence/2026-12-11/v474-stock-generated-coffer.json)
 
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11

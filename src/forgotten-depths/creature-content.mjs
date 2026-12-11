@@ -6,6 +6,15 @@ export function dungeonModelAuthors(species){
   result[c.id]=box=>{for(const [x,y,z,w,h,d,color,joint=0,tilt=0,taper=1] of parts)box(x*c.radius,y*c.height,z*c.radius,w*c.radius,h*c.height,d*c.radius,color,joint,tilt,taper);};
  }return Object.freeze(result);
 }
+
+export function buildMimicCoffer(box, { radius, height }) {
+  const [shell, lid, , lowerTrim, upperTrim, latch] = FD_MODEL_PARTS['dungeon-mimic'];
+  const lower = shell[1] - shell[4] / 2;
+  const closedLid = [lid[0], shell[1] + (shell[4] + lid[4]) / 2, shell[2], lid[3], lid[4], shell[5], lid[6], 7];
+  for (const [x, y, z, w, h, d, color, joint] of [shell, closedLid, lowerTrim, upperTrim, latch]) {
+    box(x * radius, (y - lower) * height, z * radius, w * radius, h * height, d * radius, color, joint);
+  }
+}
 // Supercover of the center-to-center horizontal path at the emitted hit
 // height. At exact corner crossings both touching cells must be known AIR.
 // Existing ability reach, height, timing and owner admission stay unchanged.
