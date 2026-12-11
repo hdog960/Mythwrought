@@ -8,7 +8,8 @@ import { GAME_RELEASE } from '../src/app-update.mjs';
 import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
-  WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -51,9 +52,10 @@ const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includ
 const alphaGeneratedBloomSanctum = process.argv.includes('--alpha-generated-bloom-sanctum');
 const alphaGeneratedMycelialGallery = alphaGeneratedBloomSanctum || process.argv.includes('--alpha-generated-mycelial-gallery');
 const alphaGeneratedSporeTrial = alphaGeneratedMycelialGallery || process.argv.includes('--alpha-generated-spore-trial');
+const alphaGeneratedRootMaze = process.argv.includes('--alpha-generated-root-maze');
 const alphaSporeVillageServices = process.argv.includes('--alpha-spore-village-services');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
-  alphaGeneratedWindTrial || alphaGeneratedSporeTrial;
+  alphaGeneratedWindTrial || alphaGeneratedSporeTrial || alphaGeneratedRootMaze;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
 const alphaGeneratedGateway = alphaSporeVillageServices || alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
@@ -899,7 +901,8 @@ async function verifyAlphaReviewedCreation(appUrl) {
 }
 
 async function verifyGeneratedGateway(appUrl) {
-  const seed = GENERATED_AETHERWILDS_GATEWAY_SEED, generator = WORLD_ASCENSION_GENERATED_SPORE_GENERATOR;
+  const seed = GENERATED_AETHERWILDS_GATEWAY_SEED;
+  const generator = alphaGeneratedRootMaze ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR : WORLD_ASCENSION_GENERATED_SPORE_GENERATOR;
   const occupied = [180, -743, 19, -88, 27051];
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
@@ -907,18 +910,39 @@ async function verifyGeneratedGateway(appUrl) {
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
   const historical = await occupyOriginalSeeds(occupied);
+  if (alphaGeneratedRootMaze) {
+    startPhase('prepare an isolated v52 slot alongside the five archived worlds');
+    await page.evaluate(async ({ scope, seed, generator }) => {
+      const [{ createMountainV8IsolatedWorld }, { mountainV8Storage, setMountainV8Active }, { saveM2World }] = await Promise.all([
+        import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs'),
+        import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+        import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs'),
+      ]);
+      const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
+      const saved = saveM2World(mountainV8Storage(localStorage), world);
+      if (!saved.ok) throw Error(saved.reason);
+      setMountainV8Active(localStorage, true);
+    }, { scope, seed, generator });
+  }
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
-    Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
+  if (alphaGeneratedRootMaze) await settle(page, seed, generator);
+  else await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
+      Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
   startPhase('install the candidate cache alongside the historical worlds');
   await installCandidateCache();
   await context.setOffline(true);
 
-  startPhase('create the verified gateway seed with stock New World while offline');
-  await page.locator('#menu').tap();
-  await page.locator('#newWorld').tap();
+  if (alphaGeneratedRootMaze) {
+    startPhase('cold-start the isolated v52 profile from its installed cache');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  } else {
+    startPhase('create the verified gateway seed with stock New World while offline');
+    await page.locator('#menu').tap();
+    await page.locator('#newWorld').tap();
+  }
   await settle(page, seed, generator);
-  assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${seed}? Existing worlds stay intact.`]);
+  if (!alphaGeneratedRootMaze)
+    assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${seed}? Existing worlds stay intact.`]);
   const writer = () => page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
   await writer();
   const fresh = await save(seed);
@@ -981,7 +1005,8 @@ async function verifyGeneratedGateway(appUrl) {
     ? await verifyGeneratedGatewayExpedition({ seed, generator, fresh, readRelic, status, approachPedestal }) : null;
   await checkHistoricalSaves();
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
-    ordinaryNewWorldOffline: true, originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedResource,
+    ...(alphaGeneratedRootMaze ? { isolatedV52Fixture: true } : { ordinaryNewWorldOffline: true }),
+    originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedResource,
     historicalWorldsPreserved: occupied,
     ...(expedition ? { expedition } : {}), startupTimings }, null, 2));
   await context.close();
@@ -1098,6 +1123,7 @@ async function verifyGeneratedGatewayExpedition({ seed, generator, fresh, readRe
     else if (alphaGeneratedWillow) result = { willow: await verifyGeneratedSilverWillow(ports) };
     else if (alphaGeneratedWindTrial) result = { reliquary: await verifyGeneratedWindReliquary(ports) };
     else if (alphaGeneratedSporeTrial) result = { sporeTrial: await verifyGeneratedSporeTrial(ports) };
+    else if (alphaGeneratedRootMaze) result = { rootMaze: await verifyGeneratedRootMaze(ports) };
     else {
       const { id, name, material, item } = alphaGeneratedStone
         ? { id: 'stone', name: 'Verdant Stone', material: 'aw:verdant-stone', item: 'verdant-stone' }
@@ -1137,6 +1163,53 @@ async function reopenGeneratedAetherwilds(ready, status) {
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await ready();
   await status('Restored your Aetherwilds position');
+}
+
+async function verifyGeneratedRootMaze({ readRelic, status, ready }) {
+  const { site, anchor, gate, route } = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v489-generated-root-maze-native.json', import.meta.url)));
+  const tap = name => page.getByRole('button', { name, exact: true }).tap({ timeout: 60000 });
+  const aim = point => page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), point);
+  const [x, feet] = anchor;
+  const origin = JSON.parse(await readRelic());
+  startPhase('walk the supported Elderwood approach and open the original Root Maze gate');
+  await moveToDungeonStation(route[0]);
+  await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  await walkAetherwildsGrade(route.map(([x, feet, z]) => [x, feet - 1, z]), { allowJumps: true });
+  await walkToDungeonPoint([x, feet, gate[0][2] - 1]);
+  await aim(gate[1]);
+  await tap('Open Root Maze gate');
+  await status('Root Maze gate opened');
+
+  startPhase('read Root Memory and recall the three original runes through stock controls');
+  await walkToDungeonPoint([x, feet, -728]);
+  await tap('Read Root Memory');
+  await status('Middle root · Far root · Near root');
+  for (const [index, [name, z]] of [['middle root', -702], ['far root', -697], ['near root', -707]].entries()) {
+    await walkToDungeonPoint([x, feet, z]);
+    await aim([x + 1, feet + 1, z]);
+    await tap('Recall ' + name);
+    await status(index === 2 ? 'Root Memory complete' : `Root Memory · ${index + 1}/3`);
+  }
+  const earned = JSON.parse(await readRelic());
+  assert.equal(earned.revision, origin.revision + 5);
+  assert.deepEqual(earned.receipts.slice(0, origin.revision), origin.receipts);
+  const { rootMaze } = JSON.parse(earned.state);
+  assert.equal(rootMaze.site, site);
+  assert.equal(rootMaze.memory.complete, true);
+
+  startPhase('save the completed Root Maze and restore its exact position offline');
+  await saveGeneratedAetherwildsPosition(status);
+  const bytes = await readRelic(), saved = JSON.parse(bytes);
+  assert.equal(saved.revision, earned.revision + 1);
+  const { pose } = JSON.parse(saved.state).aetherwildsPosition;
+  await reopenGeneratedAetherwilds(ready, status);
+  assert.equal(await readRelic(), bytes);
+  const restored = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(Math.hypot(restored.x - pose.x, restored.z - pose.z) < .015);
+  assert.ok(Math.abs(restored.feet - pose.feet) < .035 && restored.onGround);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { site, rootMaze, pose, restored, receipts: saved.receipts };
 }
 
 async function verifyGeneratedVerdantDeposit({ readRelic, status, ready }, { id, name, material, item }) {
@@ -1481,14 +1554,20 @@ async function verifyGeneratedMycelialGallery({ readRelic, status, ready, tap, a
   return { site: trial.site, trial, pose, exactOfflineRecovery: true, receipts: saved.receipts.slice(originRevision) };
 }
 
-async function walkFungalPassage(route) {
+async function walkAetherwildsGrade(route, { allowJumps = false } = {}) {
   const turns = route.filter((point, index) => index === 0 || index === route.length - 1 ||
+    allowJumps && (point[1] !== route[index - 1][1] || point[1] !== route[index + 1][1]) ||
     point.some((value, axis) => value - route[index - 1][axis] !== route[index + 1][axis] - value));
   for (const [x, floor, z] of turns) {
     const point = [x + .5, floor + 1, z + .5];
-    await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, feet + 1.55, z), point);
+    const rises = await page.evaluate(([x, feet, z]) => {
+      const test = window.__mythwroughtTest;
+      test.aimAtStagedPoint(x, feet + 1.55, z);
+      return feet - test.m5ObservedPose().feet > .08;
+    }, point);
     await page.keyboard.down('w');
     try {
+      if (allowJumps && rises) await page.keyboard.press('Space');
       await page.waitForFunction(([x, feet, z]) => {
         const test = window.__mythwroughtTest, pose = test.m5ObservedPose();
         if (pose.onGround && Math.abs(pose.feet - feet) < .035 &&
@@ -1514,7 +1593,7 @@ async function verifyGeneratedBloomSanctum({ readRelic, status, ready, tap }, ga
   assert.deepEqual(opened.receipts.slice(0, gallery.revision), gallery.receipts);
 
   startPhase('descend into the original Bloom Sanctum and restore it offline');
-  await walkFungalPassage(route);
+  await walkAetherwildsGrade(route);
   await walkToDungeonPoint([center.x, center.floor + 1, center.z]);
   const named = () => page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Bloom sanctum', null, { timeout: 60000 });
   await named();

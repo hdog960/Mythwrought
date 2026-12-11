@@ -17,8 +17,8 @@ export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
       record.gate === ROOT_MAZE_ENTRY.gate && typeof record.cueObserved === 'boolean' &&
       validSequentialTrial(record.memory, initial, ROOT_MAZE_ENTRY.to) &&
       (record.cueObserved || record.memory.revision === 0) &&
-      (!gallery || site === ROOT_MAZE_SITE && record.gallery === ROOT_GALLERY.gate && record.memory.complete) &&
-      (!sanctum || gallery && record.sanctum === ROOT_SANCTUM.gate);
+      (!gallery || record.gallery === ROOT_GALLERY.gate && record.memory.complete) &&
+      (!sanctum || site === ROOT_MAZE_SITE && gallery && record.sanctum === ROOT_SANCTUM.gate);
   }
   function plan(request, state) {
     const crossing = crossingId(state), target = observe();

@@ -4,7 +4,7 @@ import { puzzle22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
-import { CANOPY_GATE, createAetherwildsCanopyGallery } from './aetherwilds-canopy-gallery.mjs';
+import { CANOPY_GATE, GENERATED_CANOPY_GATE, createAetherwildsCanopyGallery } from './aetherwilds-canopy-gallery.mjs';
 import { createAetherwildsHeartwoodSanctum } from './aetherwilds-heartwood-sanctum.mjs';
 
 export const ROOT_MAZE_SITE = 'aw:underground25:entry-trial:2082165618:-1792:-56:-734:0';
@@ -51,6 +51,7 @@ function generatedApproach(world) {
 
 export function createAetherwildsRootMaze(composed, { generated = false } = {}) {
   const { id: site, anchor, bounds } = generated ? generatedSite : signedSite;
+  const galleryGate = generated ? GENERATED_CANOPY_GATE : CANOPY_GATE;
   const approach = generated ? generatedApproach(composed) : null;
   let view, prepared, gallery, preparedGallery, sanctum, preparedSanctum;
   function originalView() {
@@ -80,10 +81,10 @@ export function createAetherwildsRootMaze(composed, { generated = false } = {}) 
     return view.gate.map(({ x, y, z }) => [x, y, z]);
   }
   function prepareGallery(memory, revision) {
-    if (generated || !view?.open || memory?.complete !== true || !dungeonAdvance12(1, { ...ROOT_GALLERY,
+    if (!view?.open || memory?.complete !== true || !dungeonAdvance12(1, { ...ROOT_GALLERY,
       dimension: DIMENSION, resident: true, pending: false, revision,
       ownerProof: memory.result === 'request-owner-puzzle-verification' })) return false;
-    preparedGallery ??= createAetherwildsCanopyGallery(composed, view);
+    preparedGallery ??= createAetherwildsCanopyGallery(composed, view, { generated });
     return Boolean(preparedGallery);
   }
   function openGallery(memory, revision) {
@@ -93,7 +94,7 @@ export function createAetherwildsRootMaze(composed, { generated = false } = {}) 
     return gallery.changed;
   }
   function prepareSanctum(revision) {
-    if (!gallery || !dungeonAdvance12(1, { ...ROOT_SANCTUM, dimension: DIMENSION, resident: true,
+    if (generated || !gallery || !dungeonAdvance12(1, { ...ROOT_SANCTUM, dimension: DIMENSION, resident: true,
       pending: false, revision, ownerProof: true })) return false;
     preparedSanctum ??= createAetherwildsHeartwoodSanctum(composed, gallery);
     return Boolean(preparedSanctum);
@@ -105,7 +106,7 @@ export function createAetherwildsRootMaze(composed, { generated = false } = {}) 
     return sanctum.changed;
   }
   function observe(player, eye, direction, resident, terrain) {
-    const galleryPosition = player && !sanctum && gallery?.observe(player);
+    const galleryPosition = player && !generated && !sanctum && gallery?.observe(player);
     if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
       return { kind: 'root-sanctum', position: galleryPosition };
     if (!player?.onGround || Math.abs(player.feet - anchor.y) > .06 || player.x < bounds.L ||
@@ -119,8 +120,8 @@ export function createAetherwildsRootMaze(composed, { generated = false } = {}) 
     if (!hit || !resident(...hit.cell)) return null;
     if (!current.open) return position.z < current.gate[0].z && current.gate.some(point => sameCell(hit.cell, point)) ?
       { kind: 'root-entry', position, cell: hit.cell } : null;
-    if (!generated && !gallery && position.x === CANOPY_GATE.x - 1 && position.z === CANOPY_GATE.z &&
-        hit.cell[0] === CANOPY_GATE.x && hit.cell[2] === CANOPY_GATE.z &&
+    if (!gallery && position.x === galleryGate.x - 1 && position.z === galleryGate.z &&
+        hit.cell[0] === galleryGate.x && hit.cell[2] === galleryGate.z &&
         hit.cell[1] >= anchor.y && hit.cell[1] <= anchor.y + 2) return { kind: 'root-gallery', position, cell: hit.cell };
     const ordinal = current.devices.findIndex(device => sameCell(hit.cell, device.interaction) &&
       sameCell([position.x, position.y, position.z], device.approach));

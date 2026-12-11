@@ -3,16 +3,23 @@ import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 
 const room = dungeonRoom12(1, 2);
-const center = { x: -1739, y: -57, z: -704 };
-const [entry, end] = room.entrances.map(point => center.x + point.z);
+const signedCenter = { x: -1739, y: -57, z: -704 };
+const generatedCenter = { x: -1472, y: -52, z: -709 };
+const descentStart = -1517, ascentStart = -1490;
 const roof = Math.max(...room.cells.map(point => point.y));
 const air = 'aw:air', shell = allocation17()[1].ids.at(-1);
-export const CANOPY_GATE = Object.freeze({ x: -1779, z: center.z });
+export const CANOPY_GATE = Object.freeze({ x: -1779, z: signedCenter.z });
+export const GENERATED_CANOPY_GATE = Object.freeze({ x: -1525, z: generatedCenter.z });
 const key = (x, y, z) => [x, y, z].join(',');
 
-export function createAetherwildsCanopyGallery(world, maze) {
+export function createAetherwildsCanopyGallery(world, maze, { generated = false } = {}) {
+  const center = generated ? generatedCenter : signedCenter;
+  const gate = generated ? GENERATED_CANOPY_GATE : CANOPY_GATE;
+  const [entry, end] = room.entrances.map(point => center.x + point.z);
+  const gateFloor = generated ? maze.plan.bounds.minY : center.y;
+  const lowFloor = generated ? -57 : center.y - 5;
   const arrival = world.arrival();
-  const wall = [1, 2, 3].map(dy => [CANOPY_GATE.x, center.y + dy, CANOPY_GATE.z]);
+  const wall = [1, 2, 3].map(dy => [gate.x, gateFloor + dy, gate.z]);
   if (!maze.open || wall.some(([x, y, z]) => maze.cell(x, y, z) !== shell || maze.cell(x - 1, y, z) !== air))
     throw Error('Canopy Gallery requires the original protected Root Maze wall');
   const materials = new Map();
@@ -29,8 +36,9 @@ export function createAetherwildsCanopyGallery(world, maze) {
     requireNatural(x, z, center.y, center.y + roof);
     for (let dy = 0; dy <= roof; dy++) put(x, center.y + dy, z, authored.get(key(x, center.y + dy, z)) ?? air);
   }
-  for (let x = CANOPY_GATE.x + 1; x < entry; x++) {
-    const floor = center.y - Math.min(5, x - CANOPY_GATE.x - 1, entry - 1 - x);
+  for (let x = gate.x + 1; x < entry; x++) {
+    const floor = generated ? gateFloor - Math.min(gateFloor - lowFloor, Math.max(0, x - descentStart)) + Math.max(0, x - ascentStart) :
+      center.y - Math.min(5, x - gate.x - 1, entry - 1 - x);
     for (let z = center.z - 1; z <= center.z + 1; z++) {
       requireNatural(x, z, floor, floor + 4);
       for (let dy = 0; dy <= 4; dy++) put(x, floor + dy, z, dy === 0 || dy === 4 || z !== center.z ? shell : air);
@@ -43,7 +51,7 @@ export function createAetherwildsCanopyGallery(world, maze) {
         Math.abs(feet - center.y - 1) <= .06 ? { x: center.x, y: center.y + 1, z: center.z } : null;
     },
     cell(x, y, z) {
-      if (x < CANOPY_GATE.x || x > end || y < center.y - 5 || y > center.y + roof || Math.abs(z - center.z) > 16)
+      if (x < gate.x || x > end || y < lowFloor || y > Math.max(gateFloor + 4, center.y + roof) || Math.abs(z - center.z) > 16)
         return undefined;
       return materials.get(key(x, y, z))?.material;
     },

@@ -10,6 +10,7 @@ import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile
 import { stepPlayer } from '../src/physics.mjs';
 import { BLOCK, collides } from '../src/voxel.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
+import { GENERATED_CANOPY_GATE } from '../src/world-ascension/aetherwilds-canopy-gallery.mjs';
 import { ROOT_MAZE_SITE } from '../src/world-ascension/aetherwilds-root-maze.mjs';
 import { createAetherwildsRootMazeOwner } from '../src/world-ascension/aetherwilds-root-maze-owner.mjs';
 
@@ -103,6 +104,7 @@ perform({ ...source.gate[0], z: source.gate[0].z - 1 }, source.gate[1], 'root-en
 assert.deepEqual(rootMaze.openTrial(), gate);
 const cue = source.plan.anchors[0];
 perform(cue, source.gate[1], 'root-cue');
+assert.equal(rootMaze.prepareGallery(state.rootMaze.memory, revision), false);
 for (const ordinal of puzzle22(1).goal) {
   const { approach, interaction } = source.devices[ordinal];
   perform(approach, interaction, 'root-recall');
@@ -114,11 +116,35 @@ const innerRoute = Array.from({ length: source.devices.at(-1).approach.z - ancho
   ({ x: anchor[0], feet: anchor[1], z: anchor[2] + index }));
 const trial = { forward: traverseRetainedDescent(world, innerRoute), back: traverseRetainedDescent(world, innerRoute.toReversed()) };
 assert.ok(trial.forward.ok && trial.back.ok, JSON.stringify(trial));
+let canopy;
+if (process.argv.includes('--canopy-gallery')) {
+  const { x, z } = GENERATED_CANOPY_GATE, floor = -46, low = -57;
+  const portal = [1, 2, 3].map(dy => [x, floor + dy, z]);
+  assert.ok(portal.every(cell => world.get(...cell) !== BLOCK.AIR));
+  perform({ x: x - 1, y: floor + 1, z }, { x, y: floor + 2, z }, 'root-gallery');
+  const changed = rootMaze.openGallery(state.rootMaze.memory, revision);
+  assert.ok(portal.every(cell => world.get(...cell) === BLOCK.AIR));
+  const galleryRoute = [[x - 1, floor + 1, z], [x, floor + 1, z]];
+  for (let px = x + 1; px <= -1485; px++)
+    galleryRoute.push([px, floor + 1 - Math.min(floor - low, Math.max(0, px + 1517)) + Math.max(0, px + 1490), z]);
+  for (let px = -1484; px <= -1472; px++) galleryRoute.push([px, -51, z]);
+  const forward = walkApproach(galleryRoute), back = walkApproach(galleryRoute.toReversed());
+  assert.equal(terrain.nearbyLandmark({ x: -1471.5, feet: -51, z: z + .5, onGround: true }), 'Canopy gallery');
+  canopy = { portal, galleryRoute, forward, back, changed };
+}
 const reopened = createAetherwildsArrival(seed, { generator });
 assert.deepEqual(reopened.rootMaze.openTrial(), gate);
 for (const cell of [...supports, ...gate]) assert.equal(reopened.world.get(...cell), world.get(...cell));
+if (canopy) {
+  const reopenedGallery = reopened.rootMaze.openGallery(state.rootMaze.memory, revision);
+  assert.deepEqual(reopenedGallery, canopy.changed);
+  for (const cell of reopenedGallery) assert.equal(reopened.world.get(...cell), world.get(...cell));
+  canopy.changedCells = canopy.changed.length;
+  delete canopy.changed;
+}
 const signed = createAetherwildsArrival(19);
 assert.equal(signed.rootMaze.site, ROOT_MAZE_SITE);
 assert.deepEqual(signed.rootMaze.openTrial(), [[-1792, -56, -711], [-1792, -55, -711], [-1792, -54, -711]]);
 console.log(JSON.stringify({ seed, generator, anchor, site: rootMaze.site, route, supports, unchangedRampCells,
-  approach, trial, gate, revision, record: state.rootMaze, exactNativeReopen: true, priorProfilePreserved: true }, null, 2));
+  approach, trial, gate, ...(canopy ? { canopy } : {}), revision, record: state.rootMaze,
+  exactNativeReopen: true, priorProfilePreserved: true }, null, 2));

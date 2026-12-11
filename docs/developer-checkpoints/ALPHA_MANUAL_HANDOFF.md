@@ -138,6 +138,8 @@ The v51 survey command now filters oversized roof alignments using exact Pack 3 
 
 Candidate v489 adds the original Elderwood Root Maze to v52 for qualification. Run `node dev-recovery/probe-generated-aetherwilds-root-maze.mjs` for the 72 supported cave cells, intact original ramp, both native walks, original Root Memory sequence and exact gate reconstruction. The 2,205-position existing walk from the Aetherwilds landing to the ramp end passed in both directions. Continue stock browser qualification in an isolated v52 slot, then qualify Canopy Gallery and Heartwood Sanctum. Normal New World currently uses the reviewed v51 desert village. [Native Root Maze evidence](evidence/2026-12-11/v489-generated-root-maze-native.json) · [Exact native surface and ramp route](evidence/2026-12-11/v489-generated-root-maze-surface-route.json.gz)
 
+Candidate v490 qualifies the native Canopy Gallery. Add `--canopy-gallery` to the native Root Maze command for its original receipt, 55-position grade and exact 6,228-cell cold reconstruction. Run `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-root-maze` for the installed v52 Root Maze sequence. Use the recorded protected Heartwood route for the next native room and retain the original sealed Gallery exit. [Generated Gallery](evidence/2026-12-11/v490-generated-canopy-gallery-native.json) · [Signed Gallery comparison](evidence/2026-12-11/v490-signed-canopy-compatibility.json) · [Protected Heartwood route](evidence/2026-12-11/v490-generated-heartwood-route-scout.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
