@@ -529,7 +529,7 @@ async function prepareCinnabarQuestReopen(page) {
     document.querySelector('#status')?.textContent === 'Cinnabar market recorded in the Adventure Journal', null, { timeout: 45000 }));
   await track(market.id);
   await journalButton.click();
-  await journal.getByRole('button', { name: 'Complete ' + name, exact: true }).click();
+  await page.getByRole('button', { name: 'Complete ' + name, exact: true }).click();
   await showCompleted();
   const saved = await readQuest();
   const record = JSON.parse(saved);
@@ -537,11 +537,21 @@ async function prepareCinnabarQuestReopen(page) {
   assert.deepEqual(record.receipts.map(receipt => receipt.claim), [questId, market.id, questId + ':complete']);
   assert.deepEqual(JSON.parse(record.receipts[0].request.evidence).point, arrival.point);
   assert.deepEqual(JSON.parse(record.receipts[1].outcome).point, market.point);
+  await journal.getByRole('button', { name: 'Close', exact: true }).click();
+  const markers = [];
+  for (const { id } of [arrival, market]) markers.push(await readStockInstitutionMarker(page, id, true));
+  await page.locator('#menu').click();
+  await page.locator('#advancedMenu summary').click();
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
   return async () => {
     await journalButton.click();
     await showCompleted();
     assert.equal(await readQuest(), saved);
-    return { receipts: record.receipts, trackedArrival: arrival.id, trackedMarket: market.id, exactColdJournal: true };
+    await journal.getByRole('button', { name: 'Close', exact: true }).click();
+    for (const marker of markers) assert.deepEqual(await readStockInstitutionMarker(page, marker.id), marker);
+    return { receipts: record.receipts, markers, trackedArrival: arrival.id, trackedMarket: market.id,
+      exactColdJournal: true, exactColdMap: true };
   };
 }
 
