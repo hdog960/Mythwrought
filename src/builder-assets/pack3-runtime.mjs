@@ -204,14 +204,14 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     for(const e of planned.values())register(e);
     return records.length;
   }
-  function readShape(x,y,z){
+  function shapeAt(x,y,z,sampledId){
     // Player eyes and targeting rays may legitimately be above the highest
     // voxel or below the minimum depth. Treat those empty cells as air.
-    if(![x,y,z].every(Number.isSafeInteger))throw new TypeError('Invalid shape cell');
+    if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||!Number.isSafeInteger(z))throw new TypeError('Invalid shape cell');
     if(y<WORLD_MIN_Y||y>WORLD_MAX_Y)return null;
-    const k=key([x,y,z]),e=overlays.get(k);
+    const e=overlays.get(x+','+y+','+z);
     if(e)return resolvePack3BuilderAsset(e.asset,e.yaw).shape;
-    const id=world.get(x,y,z);
+    const id=sampledId??world.get(x,y,z);
     if(id===BLOCK.AIR)return null;
     const mountain=mountainV8Material(id);
     if(mountain)return {boxes:mountain.boxes};
@@ -231,6 +231,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(Number.isInteger(id)&&id>0&&id<=BLOCK.DEEPSTONE)return FULL_CUBE;
     throw new Error('Unknown live block identity; cannot synthesize geometry');
   }
+  function readShape(x,y,z){return shapeAt(x,y,z);}
   function readCollisionShape(x,y,z){
     // Biome130 intentionally includes nonsolid plants. The Pack 3 combined
     // collision path must keep those passable, exactly as the live engine does.
@@ -239,7 +240,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(mountainV8Material(id)?.solid===false)return null;
     if(isBiome130BlockId(id)&&!biome130Block(id,world.rotationAt?.(x,y,z)??0).solid)
       return null;
-    return readShape(x,y,z);
+    return shapeAt(x,y,z,id);
   }
   function remove(at){return unregister(at);}
   function get(at){

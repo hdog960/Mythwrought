@@ -53,6 +53,18 @@ test('real shaped collision differs from the full-cube placeholder for an arched
   assert.equal(rt.playerFits(pierBody).fits,false,'stone pier must be solid');
 });
 
+test('body fit reads native terrain once per sampled cell',()=>{
+  const reads=[];
+  const runtime=createPack3RuntimeStage({...empty(),get(x,y,z){
+    reads.push([x,y,z]);
+    return y===10?BLOCK.AIR:BLOCK.STONE;
+  }});
+  const fit=runtime.playerFits([.2,10.8,.2,.8,11.1,.8]);
+  assert.equal(fit.fits,false);
+  assert.deepEqual(fit.cell,[0,11,0]);
+  assert.deepEqual(reads,[[0,10,0],[0,11,0]]);
+});
+
 test('distant construction keeps generated slate solid and Veil grass passable',()=>{
   const world={...empty(),get(x,y,z){
     if(z!==0)return BLOCK.AIR;
