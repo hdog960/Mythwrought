@@ -51,13 +51,13 @@ async function commitPair(indexedDB, pair, isCurrent) {
 
 // Each site pair uses one strict commit. A retry can verify the completed
 // site if the initial session stopped before writing the second site's pair.
-export async function commitReviewedAuthoredReceipts({ storage: raw, indexedDB, authoredTerrain, sources, verifyWriteAuthority, locks }) {
+export async function commitReviewedAuthoredReceipts({ storage: raw, indexedDB, authoredTerrain, sources, verifyWriteAuthority, locks, prepared }) {
   const { seed, generator } = authoredTerrain;
   return withVillagePlacementOwner({ storage: raw, scope: { seed, generator }, isolated: true, verifyWriteAuthority, locks },
     async owner => {
       const isCurrent = () => owner.isCurrent() && owner.read().state === 'empty';
       const storage = mountainV8Storage(raw);
-      const proof = await openReviewedAuthoredPlacementProof({ storage, authoredTerrain, sources, isCurrent });
+      const proof = await openReviewedAuthoredPlacementProof({ storage, authoredTerrain, sources, isCurrent, prepared });
       if (!proof) return { ok: false, state: 'unverified-authored-save' };
       const database = mountainV8DatabaseFactory(indexedDB);
       if (!database) return { ok: false, state: 'receipt-owner-unavailable' };

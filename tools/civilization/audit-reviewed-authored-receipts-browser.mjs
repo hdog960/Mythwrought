@@ -13,7 +13,7 @@ const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
     if (pathname === '/') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Reviewed settlement receipts</title>');
-    if (/^\/assets\/civilization\/negative88-authored\/(desert|temperate)\.stage\.json\.gz$/.test(pathname)) {
+    if (/^\/assets\/civilization\/negative88-authored\/((desert|temperate)\.stage|terrain-runs)\.json\.gz$/.test(pathname)) {
       const archive = await readFile(resolve(assets, pathname.split('/').at(-1)));
       return response.writeHead(200, { 'Content-Type': 'application/gzip' }).end(archive);
     }

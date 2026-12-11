@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { openReviewedAuthoredTerrain } from '../../src/civilization/reviewed-authored-terrain.mjs';
 import { prepareReviewedAuthoredConstruction } from '../../src/civilization/reviewed-authored-construction.mjs';
-import { openReviewedAuthoredPlacementProof } from '../../src/civilization/reviewed-authored-placement-proof.mjs';
+import { openReviewedAuthoredPlacementProof, prepareReviewedAuthoredPlacementDraft } from '../../src/civilization/reviewed-authored-placement-proof.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
@@ -78,9 +78,10 @@ assert.throws(() => restoreFourRegionWorld(combined, profile), /Invalid saved fo
 assert.throws(() => new FourRegionWorld(88, fourRegionProfile(88, generator), { authoredTerrain }),
   /Authored terrain does not match the world profile/);
 const receiptFixture = process.argv.find(argument => argument.startsWith('--receipt-fixture='))?.slice('--receipt-fixture='.length);
-const verifyReceiptProof = receiptFixture || process.argv.includes('--receipt-proof');
+const reuseReceiptDraft = process.argv.includes('--reuse-receipt-draft');
+const verifyReceiptProof = receiptFixture || reuseReceiptDraft || process.argv.includes('--receipt-proof');
 const verifyConstruction = verifyReceiptProof || process.argv.includes('--construction');
-let slot, construction, receiptProof;
+let slot, construction, receiptProof, reusedDraft;
 if (process.argv.includes('--slot') || verifyConstruction) {
   const entries = new Map(), rawSave = worldSlotKey(scope.seed), foreign = 'Original ordinary save';
   let torn = false;
@@ -140,8 +141,26 @@ if (process.argv.includes('--slot') || verifyConstruction) {
     let current = true;
     const ports = { storage, authoredTerrain, sources, isCurrent: () => current };
     const pristine = snapshot();
+    const start = performance.now();
     const proof = await openReviewedAuthoredPlacementProof(ports);
+    const proofWithConstructionMs = Math.round(performance.now() - start);
     assert.ok(proof?.isCurrent() && proof.pairs.length === 2);
+    if (reuseReceiptDraft) {
+      const prepared = await prepareReviewedAuthoredPlacementDraft(ports);
+      assert.ok(prepared);
+      const reuseStart = performance.now();
+      const reused = await openReviewedAuthoredPlacementProof({ ...ports, prepared });
+      const proofFromExistingDraftMs = Math.round(performance.now() - reuseStart);
+      assert.ok(reused?.isCurrent());
+      assert.deepEqual(reused.pairs, proof.pairs);
+      assert.equal(await openReviewedAuthoredPlacementProof({ ...ports, prepared: { ...prepared } }), null);
+      assert.equal(await openReviewedAuthoredPlacementProof({ ...ports, prepared, sources: [sources[0],
+        { ...sources[1], record: sources[1].record + ' ' }] }), null);
+      assert.equal(await openReviewedAuthoredPlacementProof({ ...ports, prepared, isCurrent: () => false }), null);
+      assert.equal(snapshot(), pristine);
+      reusedDraft = { proofWithConstructionMs, proofFromExistingDraftMs, sameExactPairs: true,
+        copiedDraftRefused: true, changedSourceRefused: true, expiredAuthorityRefused: true, physicalSaveBytesUnchanged: true };
+    }
     if (receiptFixture) await writeFile(receiptFixture, JSON.stringify({
       storage: [...entries], scope, sources,
       references: proof.pairs.map(({ placement, road }) => [placement.reference, road.reference]),
@@ -249,4 +268,5 @@ console.log(JSON.stringify({
   ...(slot ? { slot } : {}),
   ...(construction ? { construction } : {}),
   ...(receiptProof ? { receiptProof } : {}),
+  ...(reusedDraft ? { reusedDraft } : {}),
 }, null, 2));

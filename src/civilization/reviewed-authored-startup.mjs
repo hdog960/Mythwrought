@@ -4,27 +4,22 @@ import { authoredTerrainSlotKey, authoredTerrainSlotRecord } from '../persistenc
 import { withReviewedSettlementStartup, withVillagePlacementOwner, reviewedSettlementReservationKey } from './placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVillageSave } from './placement-save-repair.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
-import { prepareReviewedAuthoredConstruction } from './reviewed-authored-construction.mjs';
+import { prepareReviewedAuthoredPlacementDraft } from './reviewed-authored-placement-proof.mjs';
 import { commitReviewedAuthoredReceipts } from './reviewed-authored-receipts.mjs';
 import { openReviewedAuthoredReadback, openReviewedAuthoredSource, reviewedAuthoredReceiptPins,
   reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
-import { readReviewedAuthoredStage } from './reviewed-authored-terrain.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 
 const saveOptions = Object.freeze({ includePack3: true });
 
-async function prepareNativeSave(authoredTerrain, sources) {
-  const { seed, generator } = authoredTerrain;
-  const { site, placement, placementSha256 } = sources[0];
-  const original = await readReviewedAuthoredStage({ seed, generator, site, record: placement, sha256: placementSha256 });
-  if (!original) return null;
-  const before = { ...original.before, pack3: [null, null] };
+function prepareNativeSave(authoredTerrain, prepared) {
+  const { seed } = authoredTerrain;
+  const { construction } = prepared;
+  const before = { ...prepared.before, pack3: [null, null] };
   const draft = draftVillagePlacementStorage(seed, before);
   const descriptor = authoredTerrainSlotRecord(authoredTerrain);
   draft.setItem(authoredTerrainSlotKey(seed), descriptor);
-  const construction = await prepareReviewedAuthoredConstruction(authoredTerrain, sources);
-  if (!construction) return null;
   const layers = mountSettlementConstruction(construction.world, draft);
   if (!layers.manual14.placeMany(construction.manual14.entries).ok) return null;
   layers.pack5.layer.restore(construction.pack5);
@@ -86,7 +81,8 @@ export async function finishReviewedAuthoredStartup({ storage: raw, indexedDB, s
   return withReviewedSettlementStartup(seed, async () => {
     if (!current()) return { ok: false, state: 'startup-changed' };
     const input = await openReviewedAuthoredSource(seed, generator);
-    const draft = await prepareNativeSave(input.authoredTerrain, input.sources);
+    const prepared = await prepareReviewedAuthoredPlacementDraft({ ...input, isCurrent: current });
+    const draft = prepared && prepareNativeSave(input.authoredTerrain, prepared);
     if (!draft) return { ok: false, state: 'unverified-authored-source' };
     const verifyWriteAuthority = identity => current() && identity.seed === seed && identity.generator === generator &&
       (identity.site === undefined || input.sources.some(({ site }) => site === identity.site));
@@ -96,7 +92,7 @@ export async function finishReviewedAuthoredStartup({ storage: raw, indexedDB, s
       return { ok: isCurrent() && writeReservedSave(storage, seed, draft, isCurrent), state: 'authored-save-conflict' };
     });
     if (!written.ok) return written;
-    const receipts = await commitReviewedAuthoredReceipts({ ...input, storage: raw, indexedDB, verifyWriteAuthority, locks });
+    const receipts = await commitReviewedAuthoredReceipts({ ...input, storage: raw, indexedDB, verifyWriteAuthority, locks, prepared });
     if (!receipts.ok) return receipts;
     return withVillagePlacementOwner(world, async owner => {
       const isCurrent = () => owner.isCurrent() && owner.read().state === 'empty';

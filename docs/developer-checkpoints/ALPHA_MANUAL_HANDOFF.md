@@ -73,6 +73,8 @@ The v445 audit adds `--missing-reference` to exercise a missing metadata record 
 
 Candidate v446 uses the compact reviewed terrain asset on cold reopen and falls back to the original authenticated archives. The compiler verifies that both original native terrain images expand byte for byte. Run it with `--measure` for cell-by-cell parity, source timing and the altered-archive fallback. Use `--compact-readback` on the stock import audit to confirm that the game opens the exact cold save using the compact asset. [Exact terrain source evidence](evidence/2026-12-11/v446-compact-terrain-source.json) · [Stock cold readback](evidence/2026-12-11/v446-compact-terrain-stock.json)
 
+Candidate v447 reuses the exact prepared construction during first launch and verifies the saved world again through its native owners before issuing receipts. Use `--reuse-receipt-draft` on the native authored terrain audit to reproduce the timing and authority checks. The next checkpoint records the current focus. [Native proof and timing](evidence/2026-12-11/v447-reviewed-draft-reuse.json) · [Browser recovery](evidence/2026-12-11/v447-reviewed-draft-startup.json)
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh
