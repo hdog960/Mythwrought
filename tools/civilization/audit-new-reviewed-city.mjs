@@ -26,6 +26,7 @@ const initialFallback = process.argv.includes('--initial-fallback');
 const firstLaunch = process.argv.includes('--first-launch');
 const useWebKit = process.argv.includes('--webkit');
 const frostmug = process.argv.includes('--frostmug');
+const dunefluteInnkeeper = process.argv.includes('--duneflute-innkeeper');
 const redwash = process.argv.includes('--redwash');
 const sunshale = process.argv.includes('--sunshale');
 const mountainVisit = process.argv.includes('--mountain-visit');
@@ -38,6 +39,8 @@ assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Sno
 assert.ok(!useWebKit || offline, 'Use --webkit with --offline for an installed profile');
 assert.ok(!frostmug || snow && (firstLaunch || offline || historical),
   'Use --snow --frostmug with --first-launch, --offline or --historical');
+assert.ok(!dunefluteInnkeeper || snow && (firstLaunch || offline),
+  'Use --snow --duneflute-innkeeper with --first-launch or --offline');
 assert.ok(!redwash || town && (initialFallback || offline || historical),
   'Use --town --redwash with --initial-fallback, --offline or --historical');
 assert.ok(!sunshale || town && (initialFallback || offline || historical),
@@ -47,13 +50,14 @@ assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firs
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
-assert.ok([frostmug, redwash, sunshale, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
+assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, mountainVisit, larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
-  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--redwash', '--sunshale', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--retry-setup', '--initial-fallback', '--first-launch', '--webkit', '--frostmug', '--duneflute-innkeeper', '--redwash', '--sunshale', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
+  dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
   sunshale ? { probe: 'stockSunshaleAttendant', serving: 'attend-lamp-court', result: 'attendant' } :
   athenaeum ? { probe: 'stockAthenaeumLibrarian', serving: 'tend-reading-hall', result: 'librarian' } :
@@ -131,10 +135,20 @@ const origin = 'http://127.0.0.1:' + server.address().port;
 const { chromium, webkit } = createRequire(import.meta.url)('playwright');
 let browser, webkitContext, webkitProfile;
 const timeout = 240_000;
+const startupProbe = process.env.MYTHWROUGHT_STARTUP_PROBE_MS;
+const startupTimeout = startupProbe === undefined ? timeout : Number(startupProbe);
+assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0);
+const startupTimings = [];
 
 async function enterSeed(page, seed) {
-  return page.waitForFunction(seed => window.__mythwroughtTest?.fourBiomeProfile()?.seed === seed ||
-    document.querySelector('#notice')?.textContent.includes('World creation refused'), seed, { timeout, polling: 200 });
+  const started = performance.now();
+  try {
+    return await page.waitForFunction(seed => window.__mythwroughtTest?.fourBiomeProfile()?.seed === seed ||
+      document.querySelector('#notice')?.textContent.includes('World creation refused'), seed,
+    { timeout: startupTimeout, polling: 200 });
+  } finally {
+    if (startupProbe !== undefined) startupTimings.push({ seed, elapsedMs: Math.round(performance.now() - started) });
+  }
 }
 
 async function readCity(page) {
@@ -259,13 +273,17 @@ async function prepareVillageVisits(page) {
 }
 
 async function prepareCitizenReopen(page) {
-  const workday = await page.evaluate(async ({ reference, frostmug, sunshale, athenaeum, publican, scope, libraryOrigin }) => {
+  const workday = await page.evaluate(async ({ reference, frostmug, dunefluteInnkeeper, sunshale, athenaeum, publican, scope, libraryOrigin }) => {
     const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
     const result = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
     let workday;
     if (frostmug) {
       const { readFrostmugWorkday } = await import('/src/civilization/frostmug-citizen.mjs');
       const original = readFrostmugWorkday(result?.receipt);
+      if (original) workday = { ...original, point: original.landmark.point };
+    } else if (dunefluteInnkeeper) {
+      const { readCombinedDunefluteWorkday } = await import('/src/civilization/duneflute-citizen.mjs');
+      const original = readCombinedDunefluteWorkday(result?.receipt);
       if (original) workday = { ...original, point: original.landmark.point };
     } else if (sunshale) {
       const { readSunshaleWorkday, readSunshaleCourt } = await import('/src/civilization/sunshale-citizen.mjs');
@@ -296,9 +314,9 @@ async function prepareCitizenReopen(page) {
       game.teleportCave(...workday.course.at(-2).map(Math.floor));
       const [x, y, z] = workday.point;
       game.aimAtStagedPoint(x + .5, y + 1.55, z + .5);
-    } else if (!athenaeum && !publican) game.teleportCave(...workday.point);
+    } else if (!athenaeum && !publican && !dunefluteInnkeeper) game.teleportCave(...workday.point);
     return workday;
-  }, { reference: expected.refs[0], frostmug, sunshale, athenaeum, publican, scope,
+  }, { reference: dunefluteInnkeeper ? duneflute.refs[0] : expected.refs[0], frostmug, dunefluteInnkeeper, sunshale, athenaeum, publican, scope,
     libraryOrigin: first.city.plots.find(({ canonicalId }) => canonicalId === 'r4:library:temperate:medium:01')?.origin });
   const readMarker = () => readStockInstitutionMarker(page, workday.landmark.id, true);
   const readPublicCounter = async () => {
@@ -317,10 +335,10 @@ async function prepareCitizenReopen(page) {
       institutions.push(discovered);
     }
     marker = institutions.find(({ id }) => id === workday.landmark.id);
-  } else if (publican) {
+  } else if (publican || dunefluteInnkeeper) {
     const { id, label, point: [x, y, z] } = workday.landmark;
     marker = await discoverStockInstitution(page, { id, label, kind: 'institution', x: x + .5, y, z: z + .5 },
-      [x + .6, y - 1, z - 6.5]);
+      dunefluteInnkeeper ? [2542.6, 11, 2698.5] : [x + .6, y - 1, z - 6.5]);
     await showStockInstitution(page, marker);
   } else if (workday.landmark) {
     const { id, label, point: [x, y, z] } = workday.landmark;
@@ -338,7 +356,7 @@ async function prepareCitizenReopen(page) {
   }
 
   const counter = workday.course.at(-1);
-  const viewpoint = frostmug ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
+  const viewpoint = frostmug || dunefluteInnkeeper ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
     sunshale ? workday.course.at(-2).map(Math.floor) : (athenaeum || publican) ? workday.course.at(-4).map(Math.floor) : workday.point;
   const observeStaff = async restored => {
     await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
@@ -392,6 +410,7 @@ try {
   else browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const report = { browser: browser?.version(), scope, placementSha256, pavedStageSha256,
+    ...(startupProbe === undefined ? {} : { startupProbe: { deadlineMs: startupTimeout, timings: startupTimings } }),
     ...(mountain ? { mountain: { scope: mountainReview.scope, placementSha256: mountainReview.placementSha256,
       pavedStageSha256: mountainReview.pavedStageSha256 },
       larkhollow: { scope: larkhollowReview.scope, placementSha256: larkhollowReview.placementSha256,

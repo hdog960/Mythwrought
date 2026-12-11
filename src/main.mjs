@@ -809,7 +809,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               openSettlement=(await import('./civilization/saffroncup-publican.mjs')).openCombinedSaffroncupPublican;
               break;
             case 180:
-              openSettlement=(await import('./civilization/frostmug-citizen.mjs')).openCombinedFrostmugInnkeeper;
+              openSettlement=(await import('./civilization/seed180-citizens.mjs')).openCombinedSeed180Citizens;
               break;
           }
           if(openSettlement){
@@ -6218,6 +6218,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         {meltglassInnkeeper:()=>mobSession?.citizenStatus?.(meltglassInnkeeper.id)??null}:{}),
       ...(civGameFixture&&saffroncupPublican?
         {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
+      stockDunefluteInnkeeper(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:duneflute:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
       stockFrostmugInnkeeper(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:frostmug:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
