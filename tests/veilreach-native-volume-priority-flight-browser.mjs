@@ -100,7 +100,7 @@ try{
     while(host.stats().publications<1&&frames<1200)await frame();
     if(host.stats().publications!==1)throw Error('control bank absent');
     const before=capture('repaired-close-start'),old=host.stats(),startFrame=frames;
-    const flight=[],selectionTimes=[];let lastOffer=null;
+    const flight=[],selectionTimes=[];let lastOffer=null,outbound=null;
     // Actual camera moves from 16 to 40 and back. Sample current visual
     // intent at bounded 12-frame cadence; retain exact baseline identity.
     for(let i=0;i<=96;i++){
@@ -110,6 +110,15 @@ try{
         const f={x:eye[0],z:eye[2],feet:eye[1]-1.55};lastOffer=offer(f,sample.priorityOwners);flight.push({i,distance,priority:sample.priorityOwners,offer:lastOffer});
       }
       await frame(eye);
+      if(i===12){
+        // Let a different camera position publish before the round trip returns to the resident bank.
+        const holdStart=frames;
+        while(host.stats().publications===old.publications&&frames-holdStart<1800)await frame(eye);
+        const {publications,committedFocus}=host.stats();
+        if(publications===old.publications||committedFocus?.x!==eye[0]||committedFocus?.z!==eye[2]||committedFocus?.feet!==eye[1]-1.55)
+          throw Error('outbound camera did not publish');
+        outbound={frames:frames-holdStart,publications,committedFocus};
+      }
     }
     const offerNew=offer(wanted,priorityOwners),arrival=frames;
     while((host.stats().queued||host.stats().runtime.pending||host.stats().runtime.ready||host.stats().committedFocus?.x!==wanted.x)&&frames-arrival<1800)await frame();
@@ -129,7 +138,7 @@ try{
     const admitted=finalStats.runtime.last.priorityOutcomes.filter(o=>o.reason==='connected-admitted'||o.reason==='admitted').map(o=>o.key);
     const initialAdmitted=old.runtime.last.priorityOutcomes.filter(o=>o.reason==='connected-admitted'||o.reason==='admitted').map(o=>o.key);
     host.dispose();const final=exchange.stats();gl.deleteProgram(program);const error=gl.getError();
-    return {initial,old,offerNew,priorityOwners,priorCensus,anchor:next.value.anchor,rows:rows.length,frames,flight,arrivalFrames:frames-arrival,missing,errors,admitted,initialAdmitted,mask,returnExact:equalPixels(before.pixels,after.pixels),finalStats,ownerChecks,allocations,viewBytes:view.bytes,
+    return {initial,old,outbound,offerNew,priorityOwners,priorCensus,anchor:next.value.anchor,rows:rows.length,frames,flight,arrivalFrames:frames-arrival,missing,errors,admitted,initialAdmitted,mask,returnExact:equalPixels(before.pixels,after.pixels),finalStats,ownerChecks,allocations,viewBytes:view.bytes,
       timing:summarize(timings.slice(startFrame)),selectionTiming:summarize(selectionTimes),snapshots,final,error};
   });
   const {snapshots,...metrics}=result;Object.assign(report,metrics);console.log(JSON.stringify(metrics));
