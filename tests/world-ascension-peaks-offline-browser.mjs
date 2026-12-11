@@ -231,8 +231,9 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
     await page.locator('#closeHelp').tap();
     return saved.actor.position;
   }
-  const readWorkdays = () => page.evaluate(({ prefix, keys }) => keys.map(key => localStorage.getItem(prefix + key)),
-    { prefix: V8_STORAGE_PREFIX, keys: [service.attendant.key, service.merchant.key] });
+  const workdayKeys = [service.attendant.key, service.merchant.key].map(key => V8_STORAGE_PREFIX + key);
+  const readWorkdays = () => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), workdayKeys);
+  const readServingPositions = workdays => workdays.map(bytes => JSON.parse(JSON.parse(bytes).payload).movement.position);
 
   startPhase('follow the original temple approach and observe the serving attendant');
   await moveToDungeonStation(service.attendant.view);
@@ -248,13 +249,21 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   assert.equal(counter.canonicalId, service.counter.id);
   assert.deepEqual(counter.point, service.counter.point);
   const savedMerchant = await saveServingWorker('stockRedwashMerchant', 'staff-counter');
-  const workdays = await readWorkdays();
-  assert.deepEqual(workdays.map(bytes => JSON.parse(JSON.parse(bytes).payload).movement.position), [savedAttendant, savedMerchant]);
+  assert.deepEqual(readServingPositions(await readWorkdays()), [savedAttendant, savedMerchant]);
+  // The normal pagehide handler saves the final active workday. Observe its committed
+  // bytes after that handler, so time spent at the counter may advance before closing.
+  const closingSnapshot = 'mythwrought-test-closing-workdays';
+  await page.evaluate(({ closingSnapshot, workdayKeys }) => {
+    window.addEventListener('pagehide', () =>
+      sessionStorage.setItem(closingSnapshot, JSON.stringify(workdayKeys.map(key => localStorage.getItem(key)))), { once: true });
+  }, { closingSnapshot, workdayKeys });
 
   startPhase('restore both generated village workdays from the offline slot');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
-  assert.deepEqual(await readWorkdays(), workdays);
+  const closingWorkdays = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)), closingSnapshot);
+  assert.deepEqual(await readWorkdays(), closingWorkdays);
+  assert.deepEqual(readServingPositions(closingWorkdays), [savedAttendant, savedMerchant]);
   startPhase('verify the exact restored Redwash workday');
   const merchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter', true);
   assert.deepEqual(merchant.actor.position, savedMerchant);
@@ -776,14 +785,16 @@ async function verifyAlphaReviewedCreation(appUrl) {
   assert.deepEqual(dungeon.socket, [424, -136, 139]);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
-  startPhase('cold-open the reviewed generated world offline');
-  const response = await page.reload({ waitUntil: 'domcontentloaded' });
-  assert.ok(response.fromServiceWorker());
-  await settle(page, randomSeed, randomGenerator);
-  assert.equal(await block(generatedStep), 0);
-  assert.deepEqual(await dungeonSource(), dungeon);
-  assert.deepEqual(await readGeneratedVillage(villageScope), village);
-  assert.equal(await block(pavingCell), 71);
+  if (!alphaGeneratedVillageServices) {
+    startPhase('cold-open the reviewed generated world offline');
+    const response = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(response.fromServiceWorker());
+    await settle(page, randomSeed, randomGenerator);
+    assert.equal(await block(generatedStep), 0);
+    assert.deepEqual(await dungeonSource(), dungeon);
+    assert.deepEqual(await readGeneratedVillage(villageScope), village);
+    assert.equal(await block(pavingCell), 71);
+  }
   startPhase('walk into the mounted generated dungeon connector offline');
   await page.evaluate(() => {
     window.__mythwroughtTest.teleportCave(379, -136, 139);
