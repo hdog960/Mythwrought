@@ -44,6 +44,12 @@ The branch incorporates the existing recorder from Issue #565. The installed des
 
 ## Continue ordinary city persistence
 
+The v440 native audit reconstructed the original two seed −88 cities from their exact stage hashes. It matched all 330,768 authored cells and kept two player removals in the existing schema-1 delta. Continue by binding the verified terrain source to the native save and readback without changing an older slot. The original 300,000-row parser still rejects oversized raw saves. [Native authored terrain evidence](evidence/2026-12-11/v440-reviewed-authored-terrain.json)
+
+```sh
+node tools/civilization/audit-reviewed-authored-terrain.mjs
+```
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh

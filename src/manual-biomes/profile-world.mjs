@@ -174,6 +174,7 @@ export function validateFourRegionProfile(input,seed){
  * All four biomes are deterministic; only bounded column plans are cached.
  */
 export class FourRegionWorld extends VoxelWorld{
+  #authoredTerrain;
   #upperSource;
   #ascensionEntrance;
   #ascensionNearbyEntrance;
@@ -195,9 +196,13 @@ export class FourRegionWorld extends VoxelWorld{
   #peaksDiscoveries;
   #frostboundDetails;
   #aetherwildsGateway;
-  constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
+  constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false,authoredTerrain}={}){
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
+    if(authoredTerrain!==undefined&&(!authoredTerrain||!Object.isFrozen(authoredTerrain)||authoredTerrain.seed!==identity.seed||
+       authoredTerrain.generator!==identity.generator||typeof authoredTerrain.get!=='function'))
+      throw Error('Authored terrain does not match the world profile');
+    this.#authoredTerrain=authoredTerrain;
     Object.defineProperty(this,'profile',{value:identity,enumerable:true});
     const ascension=isWorldAscensionGenerator(identity.generator);
     if(isVeilreachGenerator(identity.generator))this.#upperSource=createVeilreachSource(seed,ascension?VEILREACH_GENERATOR:identity.generator);
@@ -531,7 +536,8 @@ export class FourRegionWorld extends VoxelWorld{
     return this.#peaksDiscoveries?.reserves(x,y,z)===true;
   }
   naturalAndLandmarkBlock(x,y,z){
-    return this.#aetherwildsGateway?.get(x,y,z)??this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
+    return this.#authoredTerrain?.get(x,y,z)??this.#aetherwildsGateway?.get(x,y,z)??
+      this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
   }
   get aetherwildsGatewayMaterial(){
     return this.#aetherwildsGateway?.material;
@@ -770,12 +776,12 @@ export class FourRegionWorld extends VoxelWorld{
  * Never restore first through VoxelWorld.restore: it would discard an edit
  * equal to old legacy terrain, even when that differs from the new biome.
  */
-export function restoreFourRegionWorld(payload,profile){
+export function restoreFourRegionWorld(payload,profile,{authoredTerrain}={}){
   const canonical=validateFourRegionProfile(profile);
   if(!payload||payload.schema!==1||payload.seed!==canonical.seed||
      !Array.isArray(payload.edits)||payload.edits.length>MAX_EDIT_ROWS)
     throw Error('Invalid saved four-region world');
-  const world=new FourRegionWorld(canonical.seed,canonical),seen=new Set();
+  const world=new FourRegionWorld(canonical.seed,canonical,{authoredTerrain}),seen=new Set();
   replayWithNaturalMemo(world,'profile',()=>{
     for(const row of payload.edits){
       if(!Array.isArray(row)||row.length!==4||

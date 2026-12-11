@@ -1,0 +1,62 @@
+import { WORLD_MIN_Y } from '../depth.mjs';
+import { PHYSICAL_MAX_Y } from '../world-height.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { packTerrainRuns } from '../terrain-save-runs.mjs';
+import { MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, openVillagePlacementStage } from './placement-stage.mjs';
+
+const nativeMaterials = new Set(Object.values(BLOCK));
+const digest = async record => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
+  return Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('');
+};
+
+// Review pins come from the receiving owner. This reader opens an exact pair
+// of standalone paved sites without treating their authored cells as edits.
+export async function openReviewedAuthoredTerrain({ seed, generator, sources }) {
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof generator !== 'string' ||
+      !Array.isArray(sources) || sources.length !== 2) return null;
+  const inputs = sources.map(source => ({ ...source }));
+  if (inputs[0].site === inputs[1].site) return null;
+  const indexes = new Map();
+  const sites = [];
+  for (const { site, record, sha256 } of inputs) {
+    if (typeof site !== 'string' || typeof record !== 'string' || record.length > MAX_VILLAGE_PLACEMENT_STAGE_LENGTH ||
+        typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256) || await digest(record) !== sha256) return null;
+    const { stage } = openVillagePlacementStage(record, { seed, generator, site });
+    const packed = stage?.road?.length ? packTerrainRuns(stage.staged.base[0]) : null;
+    if (packed?.seed !== seed) return null;
+    let rows = 0;
+    for (const [x, y, z, id, count = 1] of packed.runs) {
+      const end = z + count;
+      if (y < WORLD_MIN_Y || y > PHYSICAL_MAX_Y || !nativeMaterials.has(id) || !Number.isSafeInteger(end)) return null;
+      let column = indexes.get(x);
+      if (!column) indexes.set(x, column = new Map());
+      let runs = column.get(y);
+      if (!runs) column.set(y, runs = []);
+      runs.push([z, end, id]);
+      rows += count;
+    }
+    sites.push(Object.freeze({ site, sha256, buildings: stage.plots.length, runs: packed.runs.length, rows }));
+  }
+  let columns = 0;
+  for (const column of indexes.values()) {
+    for (const runs of column.values()) {
+      runs.sort((a, b) => a[0] - b[0]);
+      if (runs.some((run, index) => index > 0 && run[0] < runs[index - 1][1])) return null;
+      columns++;
+    }
+  }
+  function get(x, y, z) {
+    const runs = indexes.get(x)?.get(y);
+    if (!runs || !Number.isSafeInteger(z)) return undefined;
+    let first = 0, last = runs.length;
+    while (first < last) {
+      const index = (first + last) >> 1;
+      const [start, end, id] = runs[index];
+      if (z < start) last = index;
+      else if (z >= end) first = index + 1;
+      else return id;
+    }
+  }
+  return Object.freeze({ seed, generator, sites: Object.freeze(sites), columns, get });
+}
