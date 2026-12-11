@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6133ca17a47f2e5ed58cde37cb94cd1979a221f8",
+  "head": "a3dd37cbc717ec1efe29b725d31b230754dc1e2e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Protected original Gale Sanctum in the generated Wind Reliquary",
+  "phase": "Installed stock Gale Sanctum and exact offline return",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v482 mounts the original Gale Sanctum through the Cloud Gallery inspection and existing gallery-verified durable gate. The qualified north placement uses 6,546 cells at [321,-42,-281] and preserves the existing Gallery pillar and cave protection. The original controller walked 50 positions in both directions in 704 frames per direction. Existing v50 progress obtains the room only after the original inspection commits. The v481 installed replay recovered the first bell cold and completed all three original stock bell actions. The signed seed-19 catalog replay verified all 48 supplemental rooms with no pending admission.",
-  "blocker": "The v481 software-rendering walk reached x305.59 before its 60-second timeout, about three blocks short of the Cloud Gallery target. The v482 replay grants the long walk 120 seconds and is in flight. The physical iPhone Home Screen and Recorder checks require the target device.",
-  "remaining": "Complete the installed v482 walk, stock Gale Sanctum gate, exact cold recovery and return. Continue original generated Wind branches and remaining Web Alpha integration.",
-  "next": "Collect the installed v482 stock replay, confirm the Gale Sanctum gate and offline receipt, then qualify the next original generated Aetherwilds site through protected terrain.",
+  "done": "Installed Chromium v482 created a fresh v50 world from stock New World offline, claimed the original relic, mined the five original recipe blocks and entered through the paired rod. Stock controls opened the Wind Reliquary gate, cold recovered the first bell, completed the three-bell melody, entered Cloud Gallery and opened Gale Sanctum at revision 22. Revision 23 cold restored the exact Sanctum position and all receipts offline. The player returned to Cloud Gallery. The five main-world edits and five earlier worlds stayed exact with no graphics error.",
+  "blocker": "Physical iPhone Home Screen and Recorder evidence requires the target device.",
+  "remaining": "Continue original generated Wind branches through their protected placements and finish remaining Web Alpha systems and release qualification.",
+  "next": "Qualify the original generated Whisper Bridge and Wind Archive from the earned Cloud Gallery, including their exact gates, native passage, stock controls and cold recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node dev-recovery/probe-generated-aetherwilds-reliquary.mjs passed the original gate and bell order, the 561-position cave approach, the 82-position Gallery course, all 50 Sanctum positions in both directions and v49 history.",
-    "node tests/aetherwilds-underground-catalog-native.mjs passed all 48 signed supplemental native rooms and left no pending chamber.",
-    "The installed v481 stock test passed gate, exact cold high bell recovery and final melody, then timed out during the long walk. The exact diagnostic is attached.",
-    "All 16 focused updater and cache tests passed. The source manifest verified 971 assets and git diff --check passed."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-reliquary passed installed stock New World, gate, bells, Gale Sanctum, exact cold offline recovery and the physical return."
   ],
   "files": [
-    "src/world-ascension/aetherwilds-gale-sanctum.mjs",
-    "src/world-ascension/aetherwilds-cloud-gallery.mjs",
-    "src/world-ascension/aetherwilds-wind-reliquary.mjs",
-    "src/world-ascension/aetherwilds-wind-trial-owner.mjs",
-    "dev-recovery/probe-generated-aetherwilds-reliquary.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v482-generated-gale-sanctum-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v482-stock-generated-gale-sanctum.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-reliquary with a single browser.",
-    "Keep the original Cloud Gallery inspection and gallery-verified state as the only gate into Gale Sanctum. The exact course goes around the original Gallery pillar.",
+    "Use candidate v482 for the exact Gale Sanctum replay. Continue the original Wind chain only through protected terrain and original durable gates.",
     "The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
