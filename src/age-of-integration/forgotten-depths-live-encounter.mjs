@@ -6,37 +6,52 @@ import { dungeonCreatureProfile } from '../forgotten-depths/dungeon-creature-com
 import { spectralArcherProfile } from '../forgotten-depths/spectral-archer.mjs';
 import { vaultKeeperProfile } from '../forgotten-depths/vault-keeper.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR } from '../environment-ground.mjs';
 
 export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, readSession, resident, isCurrent }) {
   const { graph, geometry, furnishing, binding, roomAt } = world.forgottenDepthsLayout;
+  const generated = binding.identity.profile === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const treasury = graph.digest === 'fd1:ea34827bc9b99ae0';
-  if (!treasury && graph.digest !== 'fd1:5023b94cfabe1726') return null;
+  if (!generated && !treasury && graph.digest !== 'fd1:5023b94cfabe1726') return null;
   const encounters = compileEncounters(graph, geometry, furnishing, binding);
-  function findCandidates(roomId, profile) {
-    const row = encounters.rows.find(value => value.roomId === roomId);
-    const members = row?.members.filter(value => value.speciesId === profile.id);
-    if (!members?.length) throw Error('Original signed ' + profile.displayName + ' socket is unavailable');
-    return members.map(member => ({ actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
-      encounterId: row.id, roomId, profile }));
+  const candidateFor = (row, member, profile) => ({ actorId: graph.dungeonId + '/' + graph.digest + '/' + member.id,
+    encounterId: row.id, roomId: row.roomId, profile });
+  let regular, archer, keeper;
+  if (generated) {
+    regular = encounters.rows.flatMap(row => row.members.flatMap(member => {
+      const profile = member.speciesId === spectralArcherProfile.id ? spectralArcherProfile :
+        member.speciesId === vaultKeeperProfile.id ? vaultKeeperProfile : dungeonCreatureProfile(member.speciesId);
+      return profile ? [candidateFor(row, member, profile)] : [];
+    }));
+    archer = regular.find(candidate => candidate.profile === spectralArcherProfile);
+    keeper = regular.find(candidate => candidate.profile === vaultKeeperProfile);
+  } else {
+    function findCandidates(roomId, profile) {
+      const row = encounters.rows.find(value => value.roomId === roomId);
+      const members = row?.members.filter(value => value.speciesId === profile.id);
+      if (!members?.length) throw Error('Original signed ' + profile.displayName + ' socket is unavailable');
+      return members.map(member => candidateFor(row, member, profile));
+    }
+    archer = treasury ? findCandidates('r0.2', spectralArcherProfile)[0] : null;
+    const keepers = findCandidates(treasury ? 'r0.7' : 'r0.3', vaultKeeperProfile);
+    keeper = keepers[0];
+    const hall = treasury ? findCandidates('r0.12', vaultKeeperProfile) : [];
+    const mixedRooms = treasury ? [
+      ['r0.4', ['cursed-scholar', 'rune-wraith']],
+      ['r0.5', ['ironbound-construct', 'crystal-corruptor', 'bone-construct']],
+    ] : [
+      ['r0.2', ['drowned-revenant', 'hollow-beast']],
+      ['r0.3', ['hollow-sentinel']],
+    ];
+    const mixed = mixedRooms.flatMap(([roomId, species]) => species.flatMap(id =>
+      findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
+    regular = [...(archer ? [archer] : []), ...keepers, ...hall, ...mixed];
   }
-
-  const archer = treasury ? findCandidates('r0.2', spectralArcherProfile)[0] : null;
-  const keepers = findCandidates(treasury ? 'r0.7' : 'r0.3', vaultKeeperProfile);
-  const hall = treasury ? findCandidates('r0.12', vaultKeeperProfile) : [];
-  const mixedRooms = treasury ? [
-    ['r0.4', ['cursed-scholar', 'rune-wraith']],
-    ['r0.5', ['ironbound-construct', 'crystal-corruptor', 'bone-construct']],
-  ] : [
-    ['r0.2', ['drowned-revenant', 'hollow-beast']],
-    ['r0.3', ['hollow-sentinel']],
-  ];
-  const mixed = mixedRooms.flatMap(([roomId, species]) => species.flatMap(id =>
-    findCandidates(roomId, dungeonCreatureProfile('fd-species:' + id))));
   const arena = bossArena(graph, geometry, furnishing, binding);
   const bossProfile = dungeonBossProfile(arena.plan.type.id);
   const boss = bossProfile ? { actorId: arena.plan.actorId,
     encounterId: arena.plan.id, roomId: arena.plan.roomId, profile: bossProfile } : null;
-  const candidates = [archer, ...keepers, ...hall, ...mixed, boss].filter(Boolean);
+  const candidates = boss ? [...regular, boss] : regular;
   const byRoom = new Map();
   for (const candidate of candidates) {
     if (!byRoom.has(candidate.roomId)) byRoom.set(candidate.roomId, []);
@@ -90,6 +105,6 @@ export function createForgottenDepthsLiveEncounter({ world, owner, readPlayer, r
     return first;
   }
 
-  return { world, authority, readRevision, admit, archer, keeper: keepers[0], boss,
+  return { world, authority, readRevision, admit, archer, keeper, boss,
     candidate: id => candidates.find(value => value.actorId === id) };
 }

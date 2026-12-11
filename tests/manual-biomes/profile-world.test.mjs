@@ -7,6 +7,7 @@ import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDER
   WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR}
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
+import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
   restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
@@ -232,6 +233,14 @@ test('generated dungeon profile mounts its native site without changing the exac
   assert.equal(mounted.forgottenDepthsLayout.binding.identity.sourceVersion,'fd-v47-generated-site-r1');
   assert.equal(mounted.get(...socket),BLOCK.AIR);
   assert.equal(mounted.set(...socket,BLOCK.STONE),false);
+  const runtime=createForgottenDepthsLiveEncounter({world:mounted,owner:{isEncounterTerminal:()=>false},
+    readPlayer:()=>null,readSession:()=>null,isCurrent:()=>true});
+  const prefix='fd:v1:27051:0:0/fd1:45e73d4cd889a3fc/encounter:r0.5:member:';
+  assert.equal(runtime.world,mounted);
+  assert.equal(runtime.candidate(prefix+'0')?.profile.id,'fd-species:vault-keeper');
+  assert.equal(runtime.authority.profile(prefix+'0','fd-species:vault-keeper')?.id,'fd-species:vault-keeper');
+  assert.equal(runtime.authority.profile(prefix+'1','fd-species:dungeon-mimic'),null);
+  assert.equal(runtime.authority.authorize({id:prefix+'0',modelId:'fd-species:vault-keeper'}),false);
   assert.deepEqual(mounted.save(),image);
   assert.equal(storage.length,0);
 });

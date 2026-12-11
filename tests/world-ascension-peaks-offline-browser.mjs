@@ -22,7 +22,8 @@ const historicSeed = 2026, peaksSeed = 180;
 const ordinaryReservedSeed = 10301;
 const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
 const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
-const alphaRandomFallback = alphaRandomQuest || process.argv.includes('--alpha-random-creation');
+const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
+const alphaRandomFallback = alphaRandomQuest || alphaRandomDungeonQuest || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaRandomFallback || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -85,6 +86,32 @@ async function settle(page, seed, generator) {
 
 const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
 const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(seed));
+
+const readGameplayBytes = (seed, generator, source) => page.evaluate(async ({ scope, prefix, key }) => {
+  const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open(prefix + GAMEPLAY_DB);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+      const read = transaction.objectStore(GAMEPLAY_STORE).get(key);
+      transaction.oncomplete = () => { db.close(); resolve(read.result); };
+      transaction.onabort = () => { db.close(); reject(transaction.error); };
+    };
+  });
+}, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, generator, source]) });
+
+async function walkToDungeonPoint(point) {
+  await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), point);
+  await page.keyboard.down('w');
+  try {
+    await page.waitForFunction(([x, feet, z]) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && Math.abs(pose.feet - feet) < .035 &&
+        Math.hypot(pose.x - x - .5, pose.z - z - .5) < .28;
+    }, point, { timeout: 60000 });
+  } finally { await page.keyboard.up('w'); }
+}
 
 async function verifyFirstPreview(page) {
   const galleryThreshold = [405, -181, 128];
@@ -574,7 +601,7 @@ async function verifyAlphaRandomFallback(appUrl) {
   const block = position => page.evaluate(cell => window.__mythwroughtTest.block(...cell), position);
   assert.equal(await block(generatedStep), 0);
   assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${randomSeed}? Existing worlds stay intact.`]);
-  assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
   const fresh = await save(randomSeed);
   assert.ok(fresh.every(Boolean));
   assert.deepEqual(await save(incompleteSeed), [null, null]);
@@ -603,6 +630,9 @@ async function verifyAlphaRandomFallback(appUrl) {
     }, null, { timeout: 40000 });
   } finally { await page.keyboard.up('w'); }
   assert.equal(await block(dungeon.socket), 0);
+  const dungeonQuest = alphaRandomDungeonQuest ? await verifyGeneratedDungeonQuest({
+    seed: randomSeed, generator: randomGenerator, source: dungeon, fresh,
+  }) : null;
   assert.deepEqual(await save(randomSeed), fresh);
   const historicalKeys = historical.map(([key]) => key);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historicalKeys),
@@ -612,8 +642,75 @@ async function verifyAlphaRandomFallback(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: randomGenerator,
     randomSeed, generatedStep, skippedIncompleteSeed: incompleteSeed, occupiedSignedSeeds: signed,
     ordinaryButton: true, historicalWorldBytesPreserved: true,
-    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, startupTimings }, null, 2));
+    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, dungeonQuest, startupTimings }, null, 2));
   await context.close();
+}
+
+async function verifyGeneratedDungeonQuest({ seed, generator, source, fresh }) {
+  const generation = 'fd-v47-generated-site-r1';
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  const waitForRevision = revision => page.waitForFunction(expected =>
+    window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision === expected,
+  revision, { timeout: 30000 });
+  const journal = page.locator('dialog.adventure-fixture-dialog');
+  const open = () => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+  const close = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
+  const begin = journal.getByRole('button', { name: 'Begin Forgotten Passages', exact: true });
+  const complete = journal.getByRole('button', { name: 'Complete Forgotten Passages', exact: true });
+  const progress = count => journal.getByText(`Discover previously unrecorded rooms — ${count}/5`, { exact: true }).waitFor();
+
+  startPhase('walk the original entrance and accept Forgotten Passages offline');
+  await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [423, -136, 139]);
+  await walkToDungeonPoint(source.entrance);
+  await waitForRevision(1);
+  await open();
+  await begin.tap();
+  await progress(0);
+  assert.equal(await complete.count(), 0);
+  await close();
+  await waitForRevision(2);
+
+  const keeper = `${source.id}/${source.graph}/encounter:r0.5:member:0`;
+  assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id).actor, keeper), null);
+  const route = [source.hub, [495, -136, 139], source.hub, [465, -136, 169], [435, -136, 169],
+    source.entrance, [435, -136, 109]];
+  for (const [index, point] of route.entries()) {
+    startPhase('walk generated dungeon station ' + point.join(','));
+    await walkToDungeonPoint(point);
+    await waitForRevision([3, 4, 4, 5, 6, 6, 7][index]);
+  }
+  const encounter = await page.waitForFunction(id => {
+    const observed = window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+    return observed?.actor && observed.visible ? observed : null;
+  }, keeper, { timeout: 25000 }).then(handle => handle.jsonValue());
+  assert.equal(encounter.encounterId, 'encounter:r0.5');
+  startPhase('complete Forgotten Passages and recover exact receipts after an offline reload');
+  const ready = JSON.parse(await readBytes());
+  const rooms = ['r0.1', 'r0.10', 'r0.2', 'r0.3', 'r0.5'];
+  assert.deepEqual(JSON.parse(ready.state).quest.seen, rooms.map(id => `${source.id}/${source.graph}/${id}`));
+  assert.equal(ready.receipts[0].request.attemptId, 'r0.0');
+  await open();
+  await progress(5);
+  await complete.tap();
+  await journal.getByText('completed', { exact: true }).waitFor();
+  await close();
+  const committed = await readBytes();
+  const record = JSON.parse(committed);
+  assert.equal(record.revision, 8);
+  assert.deepEqual(record.receipts.slice(0, 7), ready.receipts);
+  assert.equal(JSON.parse(record.state).quest.status, 'completed');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForRevision(8);
+  await open();
+  await progress(5);
+  assert.equal(await complete.count(), 0);
+  await close();
+  assert.equal(await readBytes(), committed);
+  assert.equal(await readGameplayBytes(seed, generator, 'fd-v41-relocated-candidate-r2'), undefined);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(errors, []);
+  return { generation, route, rooms, encounter, revision: record.revision, exactOfflineColdRecovery: true, terrainSaveExact: true };
 }
 
 async function verifyGeneratedFirstDescent(appUrl) {
@@ -633,19 +730,7 @@ async function verifyGeneratedFirstDescent(appUrl) {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   const fresh = await save(seed);
   await context.setOffline(true);
-  const readJournal = () => page.evaluate(async ({ scope, prefix, key }) => {
-    const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
-    return new Promise((resolve, reject) => {
-      const open = indexedDB.open(prefix + GAMEPLAY_DB);
-      open.onerror = () => reject(open.error);
-      open.onsuccess = () => {
-        const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
-        const read = transaction.objectStore(GAMEPLAY_STORE).get(key);
-        transaction.oncomplete = () => { db.close(); resolve(read.result); };
-        transaction.onabort = () => { db.close(); reject(transaction.error); };
-      };
-    });
-  }, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, generator, 'alpha-first-descent']) });
+  const readJournal = () => readGameplayBytes(seed, generator, 'alpha-first-descent');
   async function waitForJournal(label, matches) {
     const deadline = Date.now() + 20000;
     let bytes;

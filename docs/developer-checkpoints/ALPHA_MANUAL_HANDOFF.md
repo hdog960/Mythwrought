@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v444 imports the original two-city seed −88 backup through the existing file chooser and preserves the original terrain, paving and site receipts on reopen. Linux WebKit verified the original installation’s upgrade and historical offline save. Continue the current checkpoint’s next task and use the Unified Alpha roadmap for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v444 stock import](evidence/2026-12-11/v444-stock-authored-import.json)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v461 binds generated v47 Forgotten Depths rooms to the existing live creature writer. Use the current checkpoint’s `next` field and `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-random-dungeon-quest` for the stock dungeon and quest replay. The earlier v444 stock import preserves both seed −88 cities and their exact receipts, and installed Linux WebKit verified the original upgrade and historical offline save. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v444 stock import](evidence/2026-12-11/v444-stock-authored-import.json)
 
 ## Physical iPhone recorder qualification
 
