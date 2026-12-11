@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5b7cf5b0fe3e110a3c865e636828446198f9f125",
+  "head": "86c81fe5beb0fe051dbb1685ddfadb28dfed6590",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Installed stock Dreamwood mining and cold depletion recovery",
+  "phase": "Original Verdant Stone beyond the generated cave ramp",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Installed Chromium v477 credited one original Dreamwood Log through stock Mine at the exact generated trunk. The canonical natural-mining receipt at revision 17 survived cold offline reopen. The old ray stopped offering the removed deposit and the five main-world gateway edits and all five earlier world saves remained exact.",
-  "blocker": "Target iPhone Home Screen and Recorder evidence requires the physical device. The first bounded natural surface search for the Verdant cave did not link the arrival and cave mouth.",
-  "remaining": "The original Verdant Stone side-wall target is visible from the verified natural cave ramp. The 205-position native cave route passes in both directions and the post-cut ascent passes. Complete the independent surface approach from the v49 arrival before admitting the stone. The remaining Alpha and physical release gates are open.",
-  "next": "Find or diagnose the supported natural surface route from the v49 landing to the Verdant cave. Admit its original finite stone only with an intact native approach.",
+  "done": "Candidate v478 admits the original side-wall deposit at [177,-26,-227] under the existing finite-deposit transaction. The exact grounded route from the generated Aetherwilds arrival includes 334 original surface positions and the natural cave descent. The native controller walked all 488 positions in both directions, including the return after removing only the deposit. All walking support and the original signed seed-19 stone were preserved.",
+  "blocker": "The installed v478 browser mining replay is in flight. The required physical iPhone Home Screen and Recorder evidence requires the user's device.",
+  "remaining": "Finish the installed stock Mine and cold depleted-cave replay. Then qualify an original reachable Silver Willow target through the existing renewable-cutting owner. Remaining Web Alpha scope and device qualification are open.",
+  "next": "Complete the installed v478 stone replay, then verify a native approach to original Silver Willow leaves on the same generated Aetherwilds terrain.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-verdant-timber passed stock Mine, exact cache recovery and prior save preservation.",
-    "git diff --check passed. All runtime files and 971 cache source pins match checkpoint 813."
+    "node dev-recovery/probe-generated-aetherwilds-stone.mjs passed both original 488-position controller routes, exact finite-deposit observation, single-cell depletion and unchanged ramp support.",
+    "All 16 focused cache and app update tests passed. node scripts/ci/build-stage-cache-manifest.mjs --check verified all 971 sources and git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v477-stock-generated-verdant-timber.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v477-generated-verdant-timber-route.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/aetherwilds-local-harvest.mjs",
+    "dev-recovery/probe-generated-aetherwilds-stone.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v478-generated-verdant-stone-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v478-generated-verdant-stone-route.json",
+    "tests/world-ascension-peaks-offline-browser.mjs"
   ],
   "recovery": [
-    "Use the stock Dreamwood report for the exact finite-deposit receipt, offline recovery and unchanged main save.",
-    "The next native scouted cave mouth is [23,32,-224] and its original Verdant side-wall candidate is [177,-26,-227]. These are native probe inputs and have no production registration.",
-    "The public Home Screen remains 20261129-veilreach-corrective-v2."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-verdant-stone.",
+    "The native course in the ZIP includes the same authentic 334 surface positions and the exact side-wall observation above the existing cave ramp.",
+    "The protected public Home Screen is still 20261129-veilreach-corrective-v2."
   ]
 }
