@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4cfd80c4e58ecac87a6aee3d4804396097a2f410",
+  "head": "fd3ef1ca2788ffac6b54dc49d5338fa7af52cd0f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Completed installed original Fungal journey and exact Bloom Sanctum save",
+  "phase": "Web Alpha 1.0 / v51 reviewed desert village startup",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The corrected exact v487 installed run opened Spore Lantern, completed both original relays and entered Mycelial Gallery and Bloom Sanctum through stock controls. Revisions 17 through 21 carried all five Fungal actions. Stock Save revision 22 cold reopened the exact grounded Sanctum position at [71.44,-55,61.50] and full receipt chain offline. The five original gateway terrain edits and all five historical worlds remained byte-exact with no graphics error.",
-  "blocker": "The v51 stock regional writer is in flight. The physical Home Screen and Recorder checks require the target iPhone.",
-  "remaining": "Collect the installed v51 stock village writer and package the reviewed settlement for normal New World. Finish the stock Sunshale and Redwash workdays and remaining Web Alpha workstreams and release qualification.",
-  "next": "Collect the v51 stock regional writer proof, package the reviewed geometry through its exact startup scope and qualify the original village services in a fresh world.",
+  "done": "The v487 stock regional writer reproduced the exact six-building v51 placement and all five links and 351 cobbles, withheld ordinary play during the interrupted transaction, resumed paving cold, recovered both durable receipts, refused revoked authority and preserved the independent slot. Candidate v488 packages the village for stock New World on the exact seed27193 v51 scope, reuses all six immutable Builder geometry payloads, and admits the original Sunshale service from its exact reviewed receipt.",
+  "blocker": "The physical target iPhone Home Screen, installed-save and REC gates still require device evidence.",
+  "remaining": "Qualify both original services and earlier v51 slot preservation through the installed stock New World path. Continue the original Alpha roadmap and target iPhone gates before public promotion.",
+  "next": "Finish the installed v488 stock replay for the seed27193 v51 desert village. Verify both original services, stock Save and exact cold reread, and preserve an earlier v51 slot without a construction reservation.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-bloom-sanctum passed the corrected installed v487 New World, original gateway, all five stock Fungal actions, exact cold offline Sanctum save and historical world preservation."
+    "v487 closed stock regional writer exact v51 placement, cold paving resume, authority refusal and save recovery passed.",
+    "v488 exact scope and original temple workday authority passed. Verified cache manifest has 974 assets. 16 updater and atomic cache tests passed.",
+    "v488 installed fresh and existing v51 stock replay running."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-stock-generated-bloom-sanctum.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/reviewed-settlement-startup.mjs",
+    "src/civilization/sunshale-citizen.mjs",
+    "tools/civilization/pack-reviewed-city.mjs",
+    "assets/civilization/seed27193-desert-village/review.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-stock-reviewed.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v488-v51-startup-authority.json"
   ],
   "recovery": [
-    "Use the exact v51 bounded catalog and approval packet for the pending stock regional writer. Reuse the completed v487 Fungal evidence.",
-    "The released Home Screen remains on 20261129-veilreach-corrective-v2."
+    "Use docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md and docs/civilization/CONTINUATION.md.",
+    "Run MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-spore-village-services.",
+    "Candidate 20261211-v51-reviewed-desert-village-rc1, production release remains 20261129-veilreach-corrective-v2."
   ]
 }
