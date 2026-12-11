@@ -57,7 +57,7 @@ import {ensureM5OfflineCache} from './manual-biomes/m5-offline-registration.mjs'
 import {isUnclaimedWorldSeed,loadFourRegionWorld,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
 import {M2_WORLD_MODE,planM2WorldChoice,openM2World,saveM2World,
   exportM2World,inspectM2WorldExport,inspectSnapshotWorld} from './manual-biomes/m2-runtime-bridge.mjs';
-import {FrameHistory,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
+import {FrameHistory,createRendererFlightCapture,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
 import {installGameplayRecorder} from './gameplay-recorder.mjs';
 import {mountWorldEditSound} from './polish/sound/live-edits.mjs';
 import {mountWorldEditParticles} from './polish/particle/live-edits.mjs';
@@ -1331,6 +1331,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let precisionHeld=false;
   let frame=0,lastFrame=performance.now(),changed=false;
   const frameHistory=new FrameHistory(360);
+  let rendererFlightCapture=null;
   const meshCadence=new MeshFrameCadence({budgetMs:12,maxCooldown:2});
   const gpuRetry=new GpuUploadRetry({baseDelayMs:250,maxDelayMs:8000});
   const mirrorQueue=new MirrorWriteQueue(raw=>writeMirror(raw,databaseFactory,snapshotOptions));
@@ -4534,6 +4535,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.lookMode=lookMode;
       canvas.dataset.precision=String(precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight'));
       veilreachDistance.finishFrame();
+      if(rendererFlightCapture){
+        if(help.hidden&&!exploration.isOpen())
+          rendererFlightCapture.frame(now,JSON.parse(canvas.dataset.veilreachMounted??'null'),upperStats);
+        else rendererFlightCapture.pause();
+      }
       photoMode?.confirm();
     }
   }
@@ -4772,6 +4778,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       clearPrivateCast();
       frameDriver.pause();
       frameHistory.frame(performance.now(),false);
+      rendererFlightCapture?.pause();
       cancelAllPointers();
       if(mirrorEnabled&&pendingMirrors.size)flushMirror();
     }else if(!graphicsLost){
@@ -5365,10 +5372,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   // fabricated physical-device acceptance. On-screen report can be copied on iOS.
   const auditReport=document.getElementById('auditReport');
   const auditStatus=document.getElementById('auditStatus');
+  const rendererCaptureStatus=document.getElementById('rendererCaptureStatus');
+  document.getElementById('startRendererCapture').onclick=()=>{
+    rendererFlightCapture=createRendererFlightCapture(JSON.parse(canvas.dataset.veilreachMounted??'null'));
+    rendererCaptureStatus.textContent='Recording. Return to play, then run Device Check to finish and copy.';
+  };
   document.getElementById('runAudit').onclick=async()=>{
     // Never show or copy an outdated report while a new asynchronous probe runs.
     auditReport.value='';
     auditStatus.textContent='Gathering read-only session measurements…';
+    const rendererReport=rendererFlightCapture?.report();
+    rendererFlightCapture=null;
     try{
       const left=document.querySelector('.left').getBoundingClientRect();
       const right=document.querySelector('.right').getBoundingClientRect();
@@ -5413,6 +5427,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         auditReport.value+='\nMINING TRACE v1 (diagnostic only; CPU wall times, nested phases not additive; not GPU presentation)\n'+JSON.stringify({baselineSource:'40f0fbd7fbbc5fe0e5df289001ded91d19295d7f',release:document.querySelector('meta[name="mythwrought-release"]')?.content,moduleUrl:import.meta.url,startedAt:traceStartedAt,context:traceContext(),...miningTrace.report()});
         miningTrace=null;traceMeasure=null;traceStartedAt=null;
         traceStatus.textContent='Capture finished. COPY REPORT. Recording is off.';
+      }
+      if(rendererReport){
+        const {source:_source,...stream}=veilreachStreamStats??{};
+        auditReport.value+='\nVEILREACH FLIGHT CAPTURE · FOREGROUND SUBMITTED FRAMES\n'+JSON.stringify({
+          ...rendererReport,stream,position:{x:player.x,feet:player.feet,z:player.z,yaw:player.yaw,pitch:player.pitch},
+          latestBank:JSON.parse(canvas.dataset.veilreachMounted??'null'),graphicsLossCount});
+        rendererCaptureStatus.textContent='Capture finished. Copy the report from Device Check.';
       }
       auditStatus.textContent='Report ready. Copy it for Gate A review; manual iPhone and art approval remain open.';
     }catch(err){auditStatus.textContent='Device check could not finish: '+String(err);}
@@ -6198,6 +6219,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    rendererFlightCapture?.contextLost();
     worldEditSound?.suspend();
     worldEditParticles?.contextLost();
     cameraEffects?.reset();

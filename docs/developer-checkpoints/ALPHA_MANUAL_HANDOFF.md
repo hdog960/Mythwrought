@@ -157,6 +157,10 @@ CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-closed-game-browser.mj
   --placement-identities --generated-village-visuals="$village_work/visuals"
 ```
 
+## Focused Floating Fix iPhone check
+
+Candidate v492 `20261211-floating-fix-device-candidate-rc1` adds an opt-in flight capture to Device Check. The renderer check comes before the final Alpha phone qualification. The checklist uses the stock seed selector, original Creative flight and a separate candidate Home Screen icon. Finish applicable desktop checks on the pinned candidate before requesting the physical run. The Cloud environment has no configured HTTP preview portal as checked on December 11. Use the isolated HTTPS candidate once its port is available. [Focused Floating Fix checklist](FLOATING_FIX_IPHONE_ACCEPTANCE.md)
+
 ## Physical iPhone recorder qualification
 
 Once the exact release candidate is available on the target iPhone, open the installed Home Screen icon in landscape. Under Menu → Advanced → Game Updates, verify the displayed Build against the candidate. Under Device Check, tap Run Device Check and copy the report. Record the iPhone model and iOS version alongside it. Keep the existing icon and saves for the update and offline reopen. The extended personal playtest is separate from these release checks.

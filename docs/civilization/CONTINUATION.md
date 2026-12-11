@@ -22,6 +22,13 @@ The authoritative directives are preserved as received. [Unified Alpha roadmap](
 
 At the December 3 intake, CIV0 accounted for 4 weighted points, with one of 18 phases and zero of 16 acceptance gates complete. The table preserves that baseline. The dated entries below record the later ordinary-world settlement admissions and qualification evidence. Start with the current checkpoint for the next task. [Latest checkpoint](../developer-checkpoints/world-ascension.json)
 
+### Current qualification evidence
+
+- Exact Builder reviews and stock receiving evidence exist for the scoped seed 42 desert city, the −88 temperate city and the seed 19 desert town. The native catalog census remains an intake count. Full production geography, phase counts and volume targets require their own proofs. [Scoped city review](#seed-42-civ1-catalog-review) · [Signed temperate city recovery](#original-temperate-city-source-review)
+- Normal v48 New World qualified the reviewed Snow and desert villages, both receipt pairs, Frostmug and exact offline recovery. Normal v51 New World qualified the six-building desert village, 351 paved cells and both saved workdays. The v52 native comparison reproduces the same physical owner bytes and has separately scoped receipts. [Installed v48 villages](../developer-checkpoints/evidence/2026-12-11/v471-stock-v48-dual-villages.json) · [Installed v51 village](../developer-checkpoints/evidence/2026-12-11/v488-stock-v51-desert-village-services.json) · [v52 comparison](../developer-checkpoints/evidence/2026-12-11/v491-v52-desert-village-parity.json)
+- CIV commerce has stock reservation, purchase and cold-recovery witnesses. Use the original Adventure AD5–AD7 pricing and transfer owners for remaining terms. Seats, activation breadth and target-device behavior require the corresponding evidence. [Existing authority and work](#authority-for-the-remaining-alpha-work) · [Complete publican workday](../developer-checkpoints/evidence/2026-12-10/v395-publican-complete-workday.json)
+- Floating Fix moves ahead of final Alpha qualification. The focused renderer candidate has its own iPhone check and explicit creator acceptance. Celestial Frontier stays held until that result passes. [Focused iPhone renderer check](../developer-checkpoints/FLOATING_FIX_IPHONE_ACCEPTANCE.md)
+
 | Measure | Evidence |
 | --- | --- |
 | Preserved geometry | 3,030/3,030 canonical IDs with exact effective versions. 42,095,286 occupied cells in the inherited catalog. |

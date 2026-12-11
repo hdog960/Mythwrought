@@ -92,7 +92,7 @@ export function createVeilreachHybridExchange(gl){
       gl.pixelStorei(gl.UNPACK_ALIGNMENT,unpack);gl.cullFace(cullMode);gl.frontFace(front);if(cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);
     }
   }
-  let mesh,index,vao,gpu,current=null,token=null,closed=false,failed=false,updates=0,rollbacks=0,peakCpu=0;
+  let mesh,index,vao,gpu,current=null,token=null,closed=false,failed=false,updates=0,rollbacks=0,peakCpu=0,uploadedBytes=0;
   let staged=null,packing=false,preparedCount=0;
   const check=(phase)=>{if(gl.isContextLost())throw Error('hybrid context lost: '+phase);const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('hybrid GL '+error+' at '+phase);};
   function cleanup(){
@@ -112,9 +112,11 @@ export function createVeilreachHybridExchange(gl){
   function upload(bank){
     gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
     gl.bufferSubData(gl.ARRAY_BUFFER,0,bank.data);check('mesh upload');
+    uploadedBytes+=bank.data.byteLength;
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     if(bank.volume)gpu.upload(bank.volume);else gpu.clear();
     check('volume upload');
+    uploadedBytes+=bank.volume?.bytes??0;
   }
   function guard(guards,{revision,readRevision,masked=new Set(),protectedOwners=new Set(),editedTiles=new Set()}){
     if(closed||failed)return {accepted:false,reason:'unavailable'};
@@ -207,6 +209,6 @@ export function createVeilreachHybridExchange(gl){
     if(!deferDrawValidation)check('draw state restore');
     return {...result,upstreamGlError,upstreamMs,meshMs,volumeMs,stateMs:Math.max(0,performance.now()-stateStart-meshMs-volumeMs),meshCulled:meshSelection.culled,meshCulledVertices:meshSelection.culledVertices,volumeCulled};
   }
-  return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
+  return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,uploadedBytes,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
     dispose(){if(closed)return;closed=true;current=null;staged=null;token=null;cleanup();}};
 }
