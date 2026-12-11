@@ -70,6 +70,8 @@ The installed v471 replay passed both villages, their two receipt pairs and the 
 
 The v472 candidate adds the original Crypt Stalker to a generated alcove only after the dungeon owner commits the opening and actor admission. Run `node --test --test-name-pattern='original Crypt Stalker only' tests/manual-biomes/profile-world.test.mjs` for the native owner and render proof. Use `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-ambush` for the stock Inspect control, exact admission and cold offline recovery. [Alcove owner](../../src/age-of-integration/forgotten-depths-ambush-doors.mjs)
 
+The installed v472 alcove replay passed the original touch Inspect, both canonical receipts and the exact cold offline actor and terrain. Continue the original mimic bridge using the committed walkway collapse before its native actor admission. [Installed v472 evidence](evidence/2026-12-11/v472-stock-generated-alcove.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
