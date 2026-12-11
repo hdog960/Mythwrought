@@ -98,6 +98,8 @@ Installed v479 verified the neighboring owner came into view only after aiming f
 
 For v480, run `node dev-recovery/probe-generated-aetherwilds-willow.mjs` to verify the exact native Willow approach and safe one-day renewal. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-silver-willow` for the stock first cut, cold growth recovery and the second cutting. [Native Silver Willow renewal](evidence/2026-12-11/v480-generated-verdant-willow-native.json) · [Original route](evidence/2026-12-11/v480-generated-verdant-willow-route.json)
 
+Installed v480 restored the depleted Willow and exact renewal time offline, then credited the second stock cutting after one original world day. [Stock Willow receipts and offline proof](evidence/2026-12-11/v480-stock-generated-silver-willow.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
