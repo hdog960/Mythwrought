@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bdf08dfec997025de706d557a53aea15a268655d",
+  "head": "74de20aac873321a444667c2b6aa3f555cbc1935",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — keep livestock breeding cooldowns across reload",
+  "phase": "Web Alpha 1.0 — original Adventure commands for owned tamed animals",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v448 20261211-breeding-cooldown-rc1 persists remaining native 18-second livestock parent cooldowns in the existing checksummed creature roster. The live Breed and Save path reopened two parents and refused a second immediate birth while there was capacity. The native timing check saved after two seconds, restored 16 seconds remaining, and allowed the next birth after the same simulation interval. Old roster bytes round-tripped and duplicate, missing, zero and over-limit parent records were refused.",
-  "blocker": "The production Home Screen app remains the previous release pending complete Alpha qualification. Physical iPhone and recorder validation require the target device.",
-  "remaining": "Continue the original Adventure animal ownership and commands, then the remaining Unified Alpha gameplay, content and physical qualification gates.",
-  "next": "Connect the inherited Adventure follow and stay behavior for owned tamed animals to the existing creature controls and durable roster. Preserve bonded-companion behavior and the existing creature writer. Verify exact owner permissions, a persistent stay after reopen, and resumed follow using the original movement engine.",
+  "done": "Candidate v449 20261211-tamed-orders-rc1 mounts the retained Adventure animal-command planner in the existing Follow and Stay action path. Bonded companions keep priority and their original owner. A live tamed horse kept its Stay order through Save and cold reopen, then followed through the existing voxel navigator and mounted normally. Foreign actor and Creative-mode requests were refused. The optional roster field disappears after Follow, and the original voxel save stayed exact.",
+  "blocker": "Physical iPhone Home Screen and recorder qualification are pending. The public shortcut still serves the prior release.",
+  "remaining": "Complete the original confirmed release command and further canonical animal care, along with the outstanding Unified Alpha gameplay and final release qualification.",
+  "next": "Connect the original Adventure confirmed release action through the existing tamed ownership and creature roster writer. Bind confirmation to the exact nearby owned animal, refuse unsafe or unconfirmed releases, preserve any bonded companion or mounted animal, and verify the released creature remains alive with exact deletion of ownership and Stay after Save and reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "27 focused native creature, original roster, wildlife and live Breed checks",
-    "16 cache and application update checks",
-    "950 source-verified cache entries"
+    "27 native creature, wildlife, live movement and original roster checks",
+    "16 focused cache and updater checks",
+    "951 source-verified cache entries",
+    "Original Adventure animal-command planner from UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d"
   ],
   "files": [
+    "src/age-of-discovery/animal-command.mjs",
     "src/mobs/animal-interactions.mjs",
+    "src/mobs/live-game.mjs",
     "src/mobs/roster-persistence.mjs",
-    "tests/mobs/roster-persistence.test.mjs",
+    "src/main.mjs",
     "tests/live-five-system-mobs.test.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v448-breeding-cooldown.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v449-tamed-orders.json"
   ]
 }
