@@ -29,7 +29,10 @@ test('M2 live: separate new-world selection requires explicit confirmation and u
   assert.match(main,/new unused seed/);
 });
 test('M2 live: saves and seed switching use profiled baseline without changing legacy save path',()=>{
-  assert.match(main,/if\(world\.base instanceof FourRegionWorld\)\{\s*const result=saveM2World/);
+  assert.match(main,/if\(world\.base instanceof FourRegionWorld\)\{\s*const result=relicRuntime\?\.saveOreWorld\(world\)\?\?saveM2World\(localStorage,world\)/);
+  const oreSave=main.slice(main.indexOf('function saveOreWorld('),main.indexOf('const oreHost='));
+  assert.match(oreSave,/if\(!savingOre\|\|candidate!==relicWorld\)return null/);
+  assert.match(oreSave,/saveM2World\(view,relicWorld,\{includeReadback:true\}\)/);
   assert.match(main,/const overlay=savePack2LiveWorld\(localStorage,world\);/);
   assert.match(main,/const result=saveWorldSafe\(localStorage,world\);/);
   assert.match(main,/const result=candidate\.base instanceof FourRegionWorld\?/);
