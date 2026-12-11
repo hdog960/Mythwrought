@@ -11,6 +11,8 @@ import { stepPlayer } from '../src/physics.mjs';
 import { BLOCK, collides } from '../src/voxel.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
 import { GENERATED_CANOPY_GATE } from '../src/world-ascension/aetherwilds-canopy-gallery.mjs';
+import { dungeonCorridorColumns } from '../src/world-ascension/aetherwilds-dungeon-return.mjs';
+import { GENERATED_HEARTWOOD_CENTER, GENERATED_HEARTWOOD_TURNS } from '../src/world-ascension/aetherwilds-heartwood-sanctum.mjs';
 import { ROOT_MAZE_SITE } from '../src/world-ascension/aetherwilds-root-maze.mjs';
 import { createAetherwildsRootMazeOwner } from '../src/world-ascension/aetherwilds-root-maze-owner.mjs';
 
@@ -117,7 +119,9 @@ const innerRoute = Array.from({ length: source.devices.at(-1).approach.z - ancho
 const trial = { forward: traverseRetainedDescent(world, innerRoute), back: traverseRetainedDescent(world, innerRoute.toReversed()) };
 assert.ok(trial.forward.ok && trial.back.ok, JSON.stringify(trial));
 let canopy;
-if (process.argv.includes('--canopy-gallery')) {
+const checkHeartwood = process.argv.includes('--heartwood-sanctum');
+assert.equal(rootMaze.prepareSanctum(revision), false);
+if (checkHeartwood || process.argv.includes('--canopy-gallery')) {
   const { x, z } = GENERATED_CANOPY_GATE, floor = -46, low = -57;
   const portal = [1, 2, 3].map(dy => [x, floor + dy, z]);
   assert.ok(portal.every(cell => world.get(...cell) !== BLOCK.AIR));
@@ -132,6 +136,23 @@ if (process.argv.includes('--canopy-gallery')) {
   assert.equal(terrain.nearbyLandmark({ x: -1471.5, feet: -51, z: z + .5, onGround: true }), 'Canopy gallery');
   canopy = { portal, galleryRoute, forward, back, changed };
 }
+let heartwood;
+if (checkHeartwood) {
+  const { x, y, z } = GENERATED_HEARTWOOD_CENTER;
+  const portal = [1, 2, 3].map(dy => [-1459, y + dy, z]);
+  assert.ok(portal.every(cell => world.get(...cell) !== BLOCK.AIR));
+  const galleryMaterials = canopy.changed.map(cell => world.get(...cell));
+  perform({ x: -1472, y: y + 1, z }, { x: -1471, y: y + 2, z }, 'root-sanctum');
+  const changed = rootMaze.openSanctum(revision);
+  assert.ok(portal.every(cell => world.get(...cell) === BLOCK.AIR));
+  assert.deepEqual(canopy.changed.map(cell => world.get(...cell)), galleryMaterials);
+  const sanctumRoute = [[-1460, y + 1, z], ...dungeonCorridorColumns(
+    GENERATED_HEARTWOOD_TURNS.map(([x, z]) => [x, z, y])).map(([x, z, floor]) => [x, floor + 1, z])];
+  for (let pz = sanctumRoute.at(-1)[2] + 1; pz <= z; pz++) sanctumRoute.push([x, y + 1, pz]);
+  const forward = walkApproach(sanctumRoute), back = walkApproach(sanctumRoute.toReversed());
+  assert.equal(terrain.nearbyLandmark({ x: x + .5, feet: y + 1, z: z + .5, onGround: true }), 'Heartwood sanctum');
+  heartwood = { portal, sanctumRoute, forward, back, changed };
+}
 const reopened = createAetherwildsArrival(seed, { generator });
 assert.deepEqual(reopened.rootMaze.openTrial(), gate);
 for (const cell of [...supports, ...gate]) assert.equal(reopened.world.get(...cell), world.get(...cell));
@@ -142,9 +163,16 @@ if (canopy) {
   canopy.changedCells = canopy.changed.length;
   delete canopy.changed;
 }
+if (heartwood) {
+  const reopenedSanctum = reopened.rootMaze.openSanctum(revision);
+  assert.deepEqual(reopenedSanctum, heartwood.changed);
+  for (const cell of reopenedSanctum) assert.equal(reopened.world.get(...cell), world.get(...cell));
+  heartwood.changedCells = heartwood.changed.length;
+  delete heartwood.changed;
+}
 const signed = createAetherwildsArrival(19);
 assert.equal(signed.rootMaze.site, ROOT_MAZE_SITE);
 assert.deepEqual(signed.rootMaze.openTrial(), [[-1792, -56, -711], [-1792, -55, -711], [-1792, -54, -711]]);
 console.log(JSON.stringify({ seed, generator, anchor, site: rootMaze.site, route, supports, unchangedRampCells,
-  approach, trial, gate, ...(canopy ? { canopy } : {}), revision, record: state.rootMaze,
+  approach, trial, gate, ...(canopy ? { canopy } : {}), ...(heartwood ? { heartwood } : {}), revision, record: state.rootMaze,
   exactNativeReopen: true, priorProfilePreserved: true }, null, 2));

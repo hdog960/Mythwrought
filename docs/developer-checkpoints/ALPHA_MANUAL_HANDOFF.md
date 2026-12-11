@@ -140,6 +140,8 @@ Candidate v489 adds the original Elderwood Root Maze to v52 for qualification. R
 
 Candidate v490 qualifies the native Canopy Gallery. Add `--canopy-gallery` to the native Root Maze command for its original receipt, 55-position grade and exact 6,228-cell cold reconstruction. Run `MYTHWROUGHT_STARTUP_PROBE_MS=360000 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-root-maze` for the installed v52 Root Maze sequence. Use the recorded protected Heartwood route for the next native room and retain the original sealed Gallery exit. [Generated Gallery](evidence/2026-12-11/v490-generated-canopy-gallery-native.json) · [Signed Gallery comparison](evidence/2026-12-11/v490-signed-canopy-compatibility.json) · [Protected Heartwood route](evidence/2026-12-11/v490-generated-heartwood-route-scout.json)
 
+Installed v489 qualified stock Root Memory and its exact revision 22 offline save. v491 mounts the original Heartwood Sanctum after Canopy Gallery. Run `node dev-recovery/probe-generated-aetherwilds-root-maze.mjs --heartwood-sanctum` for all seven native actions, the 78-position course and exact cold cells, or use `--alpha-generated-heartwood-sanctum` with the Chromium command above for the installed full chain. Continue the same v52 scope with a separately reviewed exact desert receipt before normal New World advances from v51. [Installed Root Maze](evidence/2026-12-11/v489-stock-generated-root-maze.json) · [Native Heartwood](evidence/2026-12-11/v491-generated-heartwood-native.json) · [Signed Heartwood comparison](evidence/2026-12-11/v491-signed-heartwood-compatibility.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

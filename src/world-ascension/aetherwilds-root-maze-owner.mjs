@@ -1,6 +1,6 @@
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
-import { ROOT_GALLERY, ROOT_MAZE_ENTRY, ROOT_MAZE_SITE, ROOT_SANCTUM } from './aetherwilds-root-maze.mjs';
+import { ROOT_GALLERY, ROOT_MAZE_ENTRY, ROOT_SANCTUM } from './aetherwilds-root-maze.mjs';
 import { validSequentialTrial } from './aetherwilds-wind-trial-owner.mjs';
 
 const source = 'aetherwilds:root-maze';
@@ -18,7 +18,7 @@ export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
       validSequentialTrial(record.memory, initial, ROOT_MAZE_ENTRY.to) &&
       (record.cueObserved || record.memory.revision === 0) &&
       (!gallery || record.gallery === ROOT_GALLERY.gate && record.memory.complete) &&
-      (!sanctum || site === ROOT_MAZE_SITE && gallery && record.sanctum === ROOT_SANCTUM.gate);
+      (!sanctum || gallery && record.sanctum === ROOT_SANCTUM.gate);
   }
   function plan(request, state) {
     const crossing = crossingId(state), target = observe();

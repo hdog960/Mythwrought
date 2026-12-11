@@ -94,9 +94,9 @@ export function createAetherwildsRootMaze(composed, { generated = false } = {}) 
     return gallery.changed;
   }
   function prepareSanctum(revision) {
-    if (generated || !gallery || !dungeonAdvance12(1, { ...ROOT_SANCTUM, dimension: DIMENSION, resident: true,
+    if (!gallery || !dungeonAdvance12(1, { ...ROOT_SANCTUM, dimension: DIMENSION, resident: true,
       pending: false, revision, ownerProof: true })) return false;
-    preparedSanctum ??= createAetherwildsHeartwoodSanctum(composed, gallery);
+    preparedSanctum ??= createAetherwildsHeartwoodSanctum(composed, gallery, { generated });
     return Boolean(preparedSanctum);
   }
   function openSanctum(revision) {
@@ -106,7 +106,7 @@ export function createAetherwildsRootMaze(composed, { generated = false } = {}) 
     return sanctum.changed;
   }
   function observe(player, eye, direction, resident, terrain) {
-    const galleryPosition = player && !generated && !sanctum && gallery?.observe(player);
+    const galleryPosition = player && !sanctum && gallery?.observe(player);
     if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
       return { kind: 'root-sanctum', position: galleryPosition };
     if (!player?.onGround || Math.abs(player.feet - anchor.y) > .06 || player.x < bounds.L ||

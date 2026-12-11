@@ -52,7 +52,8 @@ const alphaGeneratedWindTrial = alphaGeneratedWindArchive || process.argv.includ
 const alphaGeneratedBloomSanctum = process.argv.includes('--alpha-generated-bloom-sanctum');
 const alphaGeneratedMycelialGallery = alphaGeneratedBloomSanctum || process.argv.includes('--alpha-generated-mycelial-gallery');
 const alphaGeneratedSporeTrial = alphaGeneratedMycelialGallery || process.argv.includes('--alpha-generated-spore-trial');
-const alphaGeneratedRootMaze = process.argv.includes('--alpha-generated-root-maze');
+const alphaGeneratedHeartwood = process.argv.includes('--alpha-generated-heartwood-sanctum');
+const alphaGeneratedRootMaze = alphaGeneratedHeartwood || process.argv.includes('--alpha-generated-root-maze');
 const alphaSporeVillageServices = process.argv.includes('--alpha-spore-village-services');
 const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow ||
   alphaGeneratedWindTrial || alphaGeneratedSporeTrial || alphaGeneratedRootMaze;
@@ -1198,10 +1199,37 @@ async function verifyGeneratedRootMaze({ readRelic, status, ready }) {
   assert.equal(rootMaze.site, site);
   assert.equal(rootMaze.memory.complete, true);
 
-  startPhase('save the completed Root Maze and restore its exact position offline');
+  let chapter = earned;
+  if (alphaGeneratedHeartwood) {
+    const areaRoot = '../docs/developer-checkpoints/evidence/2026-12-11/';
+    const [{ route: eastRoute }, { canopy, heartwood }] = await Promise.all([
+      readFile(new URL(areaRoot + 'v491-root-to-canopy-native.json', import.meta.url)).then(JSON.parse),
+      readFile(new URL(areaRoot + 'v491-generated-heartwood-native.json', import.meta.url)).then(JSON.parse),
+    ]);
+    startPhase('open and walk the original Canopy Gallery through the earned east wall');
+    await walkAetherwildsGrade(eastRoute.map(([x, feet, z]) => [x, feet - 1, z]));
+    await aim(canopy.portal[1]);
+    await tap('Open Canopy Gallery');
+    await status('Canopy Gallery opened');
+    const gallery = JSON.parse(await readRelic());
+    assert.equal(gallery.revision, earned.revision + 1);
+    assert.deepEqual(gallery.receipts.slice(0, earned.revision), earned.receipts);
+    await walkAetherwildsGrade(canopy.galleryRoute.map(([x, feet, z]) => [x, feet - 1, z]), { allowJumps: true });
+    startPhase('inspect Canopy Gallery and cross into the original Heartwood Sanctum');
+    await tap('Inspect Canopy Gallery');
+    await status('Heartwood Sanctum opened');
+    chapter = JSON.parse(await readRelic());
+    assert.equal(chapter.revision, gallery.revision + 1);
+    assert.deepEqual(chapter.receipts.slice(0, gallery.revision), gallery.receipts);
+    await walkToDungeonPoint(heartwood.sanctumRoute[0]);
+    await walkAetherwildsGrade(heartwood.sanctumRoute.map(([x, feet, z]) => [x, feet - 1, z]));
+  }
+
+  startPhase(alphaGeneratedHeartwood ? 'save Heartwood Sanctum and restore its exact position offline' :
+    'save the completed Root Maze and restore its exact position offline');
   await saveGeneratedAetherwildsPosition(status);
   const bytes = await readRelic(), saved = JSON.parse(bytes);
-  assert.equal(saved.revision, earned.revision + 1);
+  assert.equal(saved.revision, chapter.revision + 1);
   const { pose } = JSON.parse(saved.state).aetherwildsPosition;
   await reopenGeneratedAetherwilds(ready, status);
   assert.equal(await readRelic(), bytes);
@@ -1209,7 +1237,7 @@ async function verifyGeneratedRootMaze({ readRelic, status, ready }) {
   assert.ok(Math.hypot(restored.x - pose.x, restored.z - pose.z) < .015);
   assert.ok(Math.abs(restored.feet - pose.feet) < .035 && restored.onGround);
   assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
-  return { site, rootMaze, pose, restored, receipts: saved.receipts };
+  return { site, rootMaze: JSON.parse(chapter.state).rootMaze, pose, restored, receipts: saved.receipts };
 }
 
 async function verifyGeneratedVerdantDeposit({ readRelic, status, ready }, { id, name, material, item }) {
