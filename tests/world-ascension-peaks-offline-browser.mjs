@@ -19,7 +19,8 @@ const crest = [-528, 127, 0];
 const approach = [-560, 12, 0];
 const historicSeed = 2026, peaksSeed = 180;
 const ordinaryReservedSeed = 10301;
-const alphaRandomQuest = process.argv.includes('--alpha-random-quest');
+const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
+const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
 const alphaRandomFallback = alphaRandomQuest || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaRandomFallback || process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
@@ -626,16 +627,17 @@ async function verifyGeneratedFirstDescent(appUrl) {
       };
     });
   }, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, generator, 'alpha-first-descent']) });
-  async function waitForQuestState(expected) {
+  async function waitForJournal(label, matches) {
     const deadline = Date.now() + 20000;
     let bytes;
     while (Date.now() < deadline) {
       bytes = await readJournal();
-      if (bytes && JSON.parse(JSON.parse(bytes).state).run?.status === expected) return bytes;
+      if (bytes && matches(JSON.parse(JSON.parse(bytes).state))) return bytes;
       await page.waitForTimeout(250);
     }
-    assert.fail('First Descent did not reach ' + expected + '. Last journal: ' + bytes);
+    assert.fail('Journal did not reach ' + label + '. Last journal: ' + bytes);
   }
+  const waitForQuestState = expected => waitForJournal(expected, state => state.run?.status === expected);
   startPhase('accept and complete First Descent in the generated cave offline');
   const questButton = page.getByRole('button', { name: 'Adventure Journal', exact: true });
   const journal = page.locator('dialog.adventure-fixture-dialog');
@@ -648,24 +650,81 @@ async function verifyGeneratedFirstDescent(appUrl) {
   await waitForQuestState('ready');
   await questButton.tap();
   await journal.getByRole('button', { name: 'Complete First Descent', exact: true }).tap();
-  const receiptBytes = await waitForQuestState('completed');
-  const receiptImage = JSON.parse(receiptBytes);
-  assert.deepEqual(receiptImage.receipts.map(row => row.claim), [
+  const firstDescentBytes = await waitForQuestState('completed');
+  const firstDescentReceipts = JSON.parse(firstDescentBytes).receipts;
+  assert.deepEqual(firstDescentReceipts.map(row => row.claim), [
     'discovery:quest:first-descent', 'cave:underworld:v46:27051:descent', 'discovery:quest:first-descent:complete',
   ]);
-  startPhase('recover the generated First Descent receipts offline');
+  let receiptBytes = firstDescentBytes, surveyEvidence;
+  if (alphaRandomSurvey) {
+    startPhase('complete the two original Cave Surveyor attempts offline');
+    const caves = [
+      [-29, -1, -6], [183, 1, 162], [-270, -1, -162],
+      [-134, 2, -150], [42, 2, 360], [321, -1, -243],
+    ];
+    const enter = cell => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), cell);
+    const close = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
+    const begin = () => journal.getByRole('button', { name: 'Begin Cave Surveyor', exact: true }).tap();
+    const complete = () => journal.getByRole('button', { name: 'Complete Cave Surveyor', exact: true }).tap();
+    const waitSurvey = (attempt, status, count) => waitForJournal('Cave Surveyor ' + attempt + ' ' + status, state => {
+      const current = attempt === 1 ? { run: state.survey, observations: state.surveyObservations } : state.moreSurveys?.[0];
+      return current?.run?.status === status && (current?.observations?.length ?? 0) === count;
+    });
+    const verifyUnchangedAt = async (cell, expected) => {
+      await enter(cell);
+      await page.waitForFunction(() => window.__mythwroughtTest?.m5ObservedPose().onGround &&
+        Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
+      await page.waitForTimeout(800);
+      assert.equal(await readJournal(), expected);
+    };
+
+    await begin();
+    await waitSurvey(1, 'active', 0);
+    await close();
+    await enter(caves[0]);
+    const firstCave = await waitSurvey(1, 'active', 1);
+    await verifyUnchangedAt([-28, -1, -6], firstCave);
+    await enter(caves[1]);
+    await waitSurvey(1, 'active', 2);
+    await enter(caves[2]);
+    await waitSurvey(1, 'ready', 3);
+    await questButton.tap();
+    await complete();
+    await waitSurvey(1, 'completed', 3);
+    await begin();
+    const secondAttempt = await waitSurvey(2, 'active', 0);
+    await close();
+    await verifyUnchangedAt(caves[0], secondAttempt);
+    await enter(caves[3]);
+    await waitSurvey(2, 'active', 1);
+    await enter(caves[4]);
+    await waitSurvey(2, 'active', 2);
+    await enter(caves[5]);
+    await waitSurvey(2, 'ready', 3);
+    await questButton.tap();
+    await complete();
+    receiptBytes = await waitSurvey(2, 'completed', 3);
+    const { receipts, state } = JSON.parse(receiptBytes);
+    const { surveyObservations, moreSurveys } = JSON.parse(state);
+    const caveIds = [...surveyObservations, ...moreSurveys[0].observations].map(item => item.id);
+    assert.equal(new Set(caveIds).size, 6);
+    assert.deepEqual(receipts.slice(0, firstDescentReceipts.length), firstDescentReceipts);
+    surveyEvidence = { caves, caveIds, repeated: true, sameCaveAndPriorAttemptRefused: true, priorFirstDescentReceiptsExact: true };
+  }
+  startPhase('recover the generated Adventure receipts offline');
   const response = await page.reload({ waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker());
   await settle(page, seed, generator);
   await questButton.tap();
   await journal.getByRole('heading', { name: 'First Descent', exact: true }).waitFor();
+  if (alphaRandomSurvey) await journal.getByRole('heading', { name: 'Cave Surveyor (attempt 2)', exact: true }).waitFor();
   assert.equal(await journal.getByRole('button', { name: 'Complete First Descent', exact: true }).count(), 0);
   assert.equal(await readJournal(), receiptBytes);
   assert.deepEqual(await save(seed), fresh);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator, seed, site,
-    receiptCount: receiptImage.receipts.length, offlineCompletionAndExactColdRecovery: true,
-    terrainSaveExact: true, startupTimings }, null, 2));
+    receiptCount: JSON.parse(receiptBytes).receipts.length, offlineCompletionAndExactColdRecovery: true,
+    terrainSaveExact: true, startupTimings, ...(surveyEvidence ? { surveyEvidence } : {}) }, null, 2));
   await context.close();
 }
 

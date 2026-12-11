@@ -1,5 +1,6 @@
 import { discoveryCatalog, buildAdventureJournal, planDiscoveryProgress } from '../age-of-discovery/discovery-journal.mjs';
 import { caveSurveyorLocation, caveSurveyorSites, originalSurveyCave } from '../age-of-discovery/cave-surveyor-sites.mjs';
+import { createGeneratedCaveSurvey } from '../age-of-discovery/generated-cave-surveyor.mjs';
 import { observeNaturalCave } from '../age-of-discovery/owner-observations.mjs';
 import { confirmQuestCompletion, questCompletionPlan, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
 import { WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR } from '../environment-ground.mjs';
@@ -24,9 +25,9 @@ const surveySites = new Map(caveSurveyorSites.map(site => [site.id, site]));
 const surveyObjective = surveyDefinition.stages[0][0];
 const maxSurveys = Math.floor(surveySites.size / surveyObjective.target);
 const acceptOutcome = (quest, attempt = 1) => JSON.stringify({ kind: 'adventure-quest-accept', questId: quest.id, attempt });
-const completionOutcome = (proof, supportsSurvey) => JSON.stringify({ kind: 'adventure-quest-complete',
+const completionOutcome = (proof, signed) => JSON.stringify({ kind: 'adventure-quest-complete',
   questId: definition.id, attempt: 1, observationRevision: proof.observationRevision,
-  ...(supportsSurvey ? { unlocks: surveyDefinition.id } : {}) });
+  ...(signed ? { unlocks: surveyDefinition.id } : {}) });
 const surveyCompletionOutcome = run => JSON.stringify({ kind: 'adventure-quest-complete',
   questId: surveyDefinition.id, attempt: run.attempt, verifiedCaves: run.seen });
 
@@ -62,17 +63,21 @@ export { caveSurveyorLocation };
 export async function openFirstDescent({ indexedDB, world, readPlayer, readRevision, resident, isCurrent }) {
   const profileId = world.base.generationProfile.generator;
   const generatedCells = new Set((world.base.generatedUnderworldDescentCells ?? []).map(cell => cell.join(',')));
-  const supportsSurvey = profileId !== WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
-  if (supportsSurvey ? world.seed !== 180 : generatedCells.size === 0)
+  const signed = profileId !== WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+  if (signed ? world.seed !== 180 : generatedCells.size === 0)
     throw Error('No native First Descent location is available in this world');
-  const locationId = supportsSurvey ? signedLocationId : 'cave:underworld:v46:' + world.seed + ':descent';
-  const allowedCell = supportsSurvey ? signedCell : cell => generatedCells.has(cell.join(','));
+  const locationId = signed ? signedLocationId : 'cave:underworld:v46:' + world.seed + ':descent';
+  const allowedCell = signed ? signedCell : cell => generatedCells.has(cell.join(','));
+  const generatedSurvey = signed ? null : createGeneratedCaveSurvey(world.seed);
+  const findSurveyLocation = generatedSurvey?.location ?? caveSurveyorLocation;
+  const matchesSurveyCell = (id, cell) => signed ?
+    surveySites.has(id) && same(surveySites.get(id).cell, cell) : typeof id === 'string' && generatedSurvey.locationId(cell) === id;
   const scope = { worldId: 'world:' + world.seed, profileId, generation: 'alpha-first-descent' };
   const actorScope = { ...scope, actorId };
   let projected = null, busy = false;
 
   function questLocation(position) {
-    if (supportsSurvey) return firstDescentLocation(position);
+    if (signed) return firstDescentLocation(position);
     if (position?.onGround !== true || ![position.x,position.feet,position.z].every(Number.isFinite)) return null;
     const y = Math.round(position.feet);
     const cell = [Math.floor(position.x), y, Math.floor(position.z)];
@@ -80,7 +85,7 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
   }
 
   function frame(id) {
-    const player = readPlayer(), survey = supportsSurvey ? caveSurveyorLocation(player) : null;
+    const player = readPlayer(), survey = id === locationId ? null : findSurveyLocation(player);
     const cell = id === locationId ? questLocation(player) : survey?.id === id ? survey.cell : null;
     if (!isCurrent() || !cell || !resident(cell)) return null;
     // The swept player solver can rest a few millionths below an integer
@@ -116,7 +121,6 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     const state = JSON.parse(raw);
     const { run, observation, completion, survey, surveyObservations = [], surveyCompletion, moreSurveys = [] } = state;
     if (!Array.isArray(moreSurveys) || !survey && moreSurveys.length) return false;
-    if (!supportsSurvey && (survey || surveyObservations.length || surveyCompletion)) return false;
     if (!validateQuestRun(definition, run) || !Object.keys(actorScope).every(key => actorScope[key] === run.scope[key]))
       return false;
     if (run.status === 'active') return observation === null && run.lastRevision === 1 && !completion && !survey &&
@@ -138,8 +142,8 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
           !Array.isArray(observations) || run.lastRevision !== acceptedRevision + observations.length ||
           !same(run.seen, observations.map(item => item.id)) || run.counts[surveyObjective.id] !== observations.length) return false;
       for (const [position, item] of observations.entries()) {
-        if (visitedCaves.has(item.id) || item.id !== item.locationId || !surveySites.has(item.id) ||
-            !same(item.cell, surveySites.get(item.id).cell) || item.revision !== acceptedRevision + 1 + position) return false;
+        if (visitedCaves.has(item.id) || item.id !== item.locationId ||
+            !matchesSurveyCell(item.id, item.cell) || item.revision !== acceptedRevision + 1 + position) return false;
         visitedCaves.add(item.id);
       }
       if (run.status !== 'completed') return index === surveys.length - 1 && ['active', 'ready'].includes(run.status) && !completion;
@@ -154,7 +158,6 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     const surveys = surveysFrom(state), current = surveys.at(-1);
     if (request.source === acceptSource) {
       if (request.evidence === surveyDefinition.id) {
-        if (!supportsSurvey) return null;
         const next = nextSurvey(state, surveys);
         if (!next || state.run?.status !== 'completed' || request.attemptId !== surveyAttemptClaim(next.attempt) ||
             request.sourceRevision !== String(next.previousRevision) || request.expectedRevision !== next.previousRevision) return null;
@@ -189,7 +192,7 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
       const result = confirmQuestCompletion(definition, state.run, completion, (proof, objective) =>
         proof === completion && same(objective.objectiveCounts, state.run.counts));
       return result.ok ? { claim: completionClaim, state: JSON.stringify({ ...state, run: result.run, completion }),
-        outcome: completionOutcome(completion, supportsSurvey) } : null;
+        outcome: completionOutcome(completion, signed) } : null;
     }
     const id = request.attemptId;
     if (id === locationId) {
@@ -197,7 +200,7 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
       return next ? { claim: id, state: JSON.stringify({ run: next.run, observation: next.observation }),
         outcome: JSON.stringify(next.observation) } : null;
     }
-    if (!supportsSurvey || !surveySites.has(id) || !current || surveys.some(({ run }) => run.seen.includes(id))) return null;
+    if ((signed && !surveySites.has(id)) || !current || surveys.some(({ run }) => run.seen.includes(id))) return null;
     const next = observedProgress(request, surveyDefinition, current.run, id);
     return next ? { claim: id, state: JSON.stringify(replaceSurvey(state, { ...current, run: next.run,
       observations: [...current.observations, next.observation] })), outcome: JSON.stringify(next.observation) } : null;
@@ -219,7 +222,7 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
       .filter(Boolean);
     if (!same(receipts.map(row => row.claim), claims)) return false;
     const outcomes = [run && acceptOutcome(definition), observation && JSON.stringify(observation),
-      completion && completionOutcome(completion, supportsSurvey),
+      completion && completionOutcome(completion, signed),
       ...surveys.flatMap(entry => [acceptOutcome(surveyDefinition, entry.run.attempt),
         ...entry.observations.map(item => JSON.stringify(item)), entry.completion && surveyCompletionOutcome(entry.run)])].filter(Boolean);
     if (!same(receipts.map(row => row.outcome), outcomes)) return false;
@@ -244,7 +247,8 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     } finally { busy = false; }
   }
   return {
-    location: position => questLocation(position) ?? (supportsSurvey ? caveSurveyorLocation(position) : null),
+    location: position => questLocation(position) ?? (projected.surveys.at(-1)?.run.status === 'active' ?
+      findSurveyLocation(position) : null),
     status: () => projected.run?.status ?? 'available',
     accept: () => commit(acceptSource, definition.id, '1', definition.id),
     complete: () => projected.run?.status === 'ready' && commit(completeSource, completionClaim,
@@ -252,14 +256,14 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
     readJournal(filter) {
       const entries = projected.run ? [{ definition, run: projected.run }] : [];
       const result = buildAdventureJournal(actorScope, entries, row => row === entries[0], filter);
-      if (supportsSurvey && result.ok) for (const row of result.rows) row.rewardPreview =
+      if (result.ok) for (const row of result.rows) row.rewardPreview =
         row.status === 'completed' ? 'Unlocked Cave Surveyor' : 'Unlocks Cave Surveyor';
       return result;
     },
     async recordPassage() {
       if (busy) return null;
       const surveying = projected.surveys.at(-1)?.run.status === 'active';
-      const id = surveying ? caveSurveyorLocation(readPlayer())?.id : projected.run?.status === 'active' ? locationId : null;
+      const id = surveying ? findSurveyLocation(readPlayer())?.id : projected.run?.status === 'active' ? locationId : null;
       if (!id || surveying && projected.surveys.some(({ run }) => run.seen.includes(id))) return null;
       const evidence = observe(id);
       if (!evidence.ok || !await commit(caveSource, id, evidence.observation.sourceRevision, JSON.stringify(evidence.observation)))
@@ -267,7 +271,7 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
       return surveying ? 'Cave Surveyor objective recorded · ' + projected.surveys.at(-1).run.seen.length + '/3' :
         'First Descent objective recorded';
     },
-    ...(supportsSurvey ? { caveSurveyor: {
+    caveSurveyor: {
       status: () => nextSurvey(projected, projected.surveys) ? 'available' : projected.surveys.at(-1)?.run.status ?? 'locked',
       accept() {
         const next = nextSurvey(projected, projected.surveys);
@@ -284,7 +288,7 @@ export async function openFirstDescent({ indexedDB, world, readPlayer, readRevis
         if (result.ok) for (const row of result.rows) if (row.attempt > 1) row.title += ' (attempt ' + row.attempt + ')';
         return result;
       },
-    } } : {}),
+    },
     dispose: () => owner.close(),
   };
 }
