@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6fff1b6090302c631b9c18e39b79f57c7ceebbbc",
+  "head": "4dd4f9f1424f227c41156c8aede6fc9f00a92c74",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Native original Sunshale and Redwash workdays in the v51 village",
+  "phase": "Installed original Fungal gate actions and graded-passage steering fix",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "On the exact paved disposable v51 village save, the original Sunshale attendant completed both 20-position paths to or from the five-lamp court. The original Redwash merchant completed both 16-position shifts, and the canonical grounded service observed the original counter at [437,11,352]. Both services withheld access from an adjacent incorrect pose. The original version and orientation were preserved, and the source output reproduced byte for byte.",
-  "blocker": "The v487 Fungal replay is in flight. The physical Home Screen and Recorder gates require the target iPhone.",
-  "remaining": "Run the installed closed-game village entrances and visuals, scoped catalog approval, stock village writer and both original stock workdays. Complete the combined installed v487 Fungal replay and remaining Web Alpha workstreams.",
-  "next": "Collect the combined v487 Fungal replay outcome and run the serial installed v51 village entrance and visual proof.",
+  "done": "The installed v487 candidate created the exact v51 seed through stock New World offline, entered over the original gateway, opened Spore Lantern, aligned both relays, entered Mycelial Gallery and opened Bloom Sanctum with stock controls. The final walk test stopped while the original player was grounded within the marked corner at [71.72,-47,72.72]. The browser driver now uses the grounded turn cell and corrects heading while driving stock movement. Native physics reproduced all five remaining turns from the exact timed-out pose. Game assets and movement settings remain on the same v487 release.",
+  "blocker": "The original installed Fungal run did not complete its cold save after the harness timed out on the corner. The serial village replay is in flight. The physical Home Screen and Recorder checks require the target iPhone.",
+  "remaining": "Finish the installed v51 village test. Repeat the corrected combined installed v487 Fungal trip once for its exact Sanctum save and cold restore. Continue the new village catalog and original workdays and complete remaining Web Alpha qualification.",
+  "next": "Collect the installed village evidence and run the corrected stock Fungal replay next, while preparing the scope-specific v51 catalog review.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node dev-recovery/probe-v51-desert-workdays.mjs STAGE passed exact stage identity, both original native workdays and both grounded service access checks. The evidence reproduced byte for byte."
+    "The installed v487 Chromium run passed actual stock New World, original relic, rod crossing and each Fungal gate, then timed out during the final walking phase.",
+    "The native original controller completed five remaining passage turns from the actual logged pose with the revised steering. The browser harness passed syntax check and git diff --check."
   ],
   "files": [
-    "dev-recovery/probe-v51-desert-workdays.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-workdays-native.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-stock-bloom-corner-timeout.log",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-bloom-corner-steering-native.json"
   ],
   "recovery": [
-    "Use the exact staged village bundle. Preserve the original civilian schedules and scope both workdays to the reviewed v51 placement receipt.",
-    "The released Home Screen remains on 20261129-veilreach-corrective-v2."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-bloom-sanctum with one browser after the village replay.",
+    "Use the grounded original turn cells. The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
