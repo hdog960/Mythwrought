@@ -430,10 +430,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
 
   function drawStagedScene(){
     const origin=eye();
+    const direction=help.hidden?facing():null;
     const scene=stagedScene();
     const saveState=scene?(scene.recovered?'recovered':'ready'):'unavailable';
     if(canvas.dataset.nonblockSaveState!==saveState)canvas.dataset.nonblockSaveState=saveState;
-    const {objects,hit}=scene?.frame(origin,help.hidden?facing():null)??{objects:[],hit:null};
+    const {objects,hit}=scene?.frame(origin,direction)??{objects:[],hit:null};
     const key=objects.map(o=>o.instanceKey+(o.detail==='far'?'#far':'')).join('|');
     if(key!==nonblockDrawKey){
       const vertices=nonblockGeometry.candidateVertices(objects);
@@ -474,6 +475,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
       gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
       gl.drawArrays(gl.TRIANGLES,0,nonblockVertexCount);
+      if(scene&&direction&&!exploration.isOpen())
+        worldEditParticles?.canopy(world,objects,origin,direction,scene.pick,particleTerrainResident);
     }
     canvas.dataset.nonblockVertices=String(nonblockVertexCount);
     canvas.dataset.nonblockInstances=String(objects.length);
@@ -482,6 +485,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.nonblockDrawCalls=String(Number(Boolean(nonblockBuffer)));
     canvas.dataset.nonblockTarget=hit?.instanceKey??'';
     return hit;
+  }
+  function particleTerrainResident(x,y,z){
+    const section=runtimeSectionForY(y);
+    return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
   }
   const emptyEffects={instances:0,vertices:new Float32Array()};
   function combineEffects(first,second){
@@ -3828,9 +3835,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(worldEditParticles&&!wasGrounded&&player.onGround&&dt>0&&dt<=.05&&
           Math.hypot(player.x-beforeX,player.z-beforeZ)<=dt*5.5+.03&&Math.abs(player.feet-beforeFeet)<=1.05){
           const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet-.065);
-          const section=runtimeSectionForY(y);
-          const resident=section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
-          const block=resident?world.get(x,y,z):BLOCK.AIR;
+          const block=particleTerrainResident(x,y,z)?world.get(x,y,z):BLOCK.AIR;
           if(block!==BLOCK.AIR&&world.stagedNonblockClimb?.(player)!==true&&waterImmersion(world,player)<.35)
             worldEditParticles.landing(world,player,result,block);
         }

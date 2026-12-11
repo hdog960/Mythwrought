@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-polish-landing-particles-rc1';
-const ASSET_RELEASE='20261211-polish-landing-particles-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-polish-canopy-rc1';
+const ASSET_RELEASE='20261211-polish-canopy-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -862,6 +862,7 @@ const SOURCE_ASSETS=[
   "./src/polish/ambience/cues.mjs",
   "./src/polish/ambience/loops.mjs",
   "./src/polish/particle/live-edits.mjs",
+  "./src/polish/particle/nonblock-canopy.mjs",
   "./src/polish/particle/observations.mjs",
   "./src/polish/particle/pool.mjs",
   "./src/polish/particle/renderer.mjs",
