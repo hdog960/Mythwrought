@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCameraEffects,CAMERA_CAPS} from '../../../src/polish/camera/effects.mjs';
+const zero={vertical:0,pitch:0};
+const f=(extra={})=>({epoch:1,active:true,dt:1/60,distance:.05,grounded:true,landed:false,sprinting:false,...extra});
+function start(clearance=()=>true){const c=createCameraEffects({clearance});c.configure({enabled:true});assert.deepEqual(c.step(f()),zero);return c;}
+test('disabled by default and exact disabled/reduced-motion identity',()=>{const c=createCameraEffects({clearance:()=>true});for(let i=0;i<50;i++)assert.deepEqual(c.step(f()),zero);c.configure({enabled:true});assert.notDeepEqual(c.step(f()),zero);c.configure({enabled:true,reducedMotion:true});assert.deepEqual(c.step(f()),zero);});
+test('bounded grounded motion and landing; no input mutation',()=>{const c=start();for(let i=0;i<500;i++){const frame=Object.freeze(f({landed:i%30===0,sprinting:i%2===0}));const v=c.step(frame);assert.ok(Math.abs(v.vertical)<=CAMERA_CAPS.vertical&&Math.abs(v.pitch)<=CAMERA_CAPS.pitch);assert.ok(Object.isFrozen(v));}assert.notDeepEqual(c.step(f({landed:true,distance:0})),zero);});
+test('steady movement equivalent at 30/60/120 Hz',()=>{const samples=[30,60,120].map(hz=>{const c=start();let v;for(let i=0;i<hz*2;i++)v=c.step(f({dt:1/hz,distance:3/hz}));return v;});for(const v of samples.slice(1)){assert.ok(Math.abs(v.vertical-samples[0].vertical)<1e-12);assert.ok(Math.abs(v.pitch-samples[0].pitch)<1e-12);}});
+test('stopping and airborne motion decay without new cadence',()=>{const c=start();for(let i=0;i<60;i++)c.step(f());let v;for(let i=0;i<120;i++)v=c.step(f({grounded:false,distance:.05}));assert.ok(Math.abs(v.vertical)<1e-9&&Math.abs(v.pitch)<1e-9);});
+test('pause, discontinuity, world switch and bad frame reset',()=>{const c=start();for(const bad of [{active:false},{discontinuity:true},{dt:1},{distance:NaN},{distance:-1},{grounded:null},{landed:null},{sprinting:null},{epoch:2}]){c.step(f());assert.deepEqual(c.step(f(bad)),zero);}});
+test('clearance/targeting lease fails closed on deny, exception or absent callback',()=>{for(const c of [start(()=>false),start(()=>{throw Error('host');}),createCameraEffects()]){c.configure({enabled:true});c.step(f());assert.deepEqual(c.step(f()),zero);}});
+test('nested photo suspension is idempotent and restores current preference',()=>{const c=start();const a=c.suspend(),b=c.suspend();assert.deepEqual(c.step(f()),zero);a();a();assert.deepEqual(c.step(f()),zero);b();assert.notDeepEqual(c.step(f()),zero);const d=c.suspend();c.configure({enabled:false});d();assert.deepEqual(c.step(f()),zero);});
