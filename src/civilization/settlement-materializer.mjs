@@ -68,10 +68,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       throw Error('Settlement materializer could not reopen the source primary');
     return candidate;
   }
-  function saveNative(storage, candidate, layers) {
+  function saveNative(storage, candidate, layers, includeReadback = false) {
     place(candidate, layers);
-    const saved = saveM2World(storage, candidate);
+    const saved = saveM2World(storage, candidate, { includeReadback });
     if (!saved.ok) throw Error('Settlement native save failed: ' + saved.reason);
+    return saved.reopened;
   }
 
   // The cohort owner supplies a storage port for the already-verified slot.
@@ -81,7 +82,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3 }));
   }
 
-  function stage(storage) {
+  function stage(storage, takeReadback) {
     requireCurrent();
     const owners = { includePack3: includePack3 || Boolean(world.pack3Runtime?.size()) ||
       storage.getItem(pack3OverlayKey(seed)) !== null };
@@ -100,11 +101,12 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
           layers.pack3.runtime.size() !== 0)))
       return { ok: false, state: 'unsaved-source' };
-    saveNative(draft, candidate, layers);
+    const reopened = saveNative(draft, candidate, layers, Boolean(takeReadback));
     requireCurrent();
     const scope = Object.freeze({ seed, generator, site: site.id });
     const staged = readVillagePlacementSave(draft, seed, owners);
     const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
+    takeReadback?.({ storage: draft, reopened });
     return Object.freeze({ ok: true, record, scope });
   }
 

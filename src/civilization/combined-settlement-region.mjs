@@ -25,14 +25,18 @@ export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNat
 }
 
 /** Verify paving on the proposed construction before persisting either stage. */
-export function prepareCombinedSettlementRoad({ scope, record, survey, isReserved }) {
+export function prepareCombinedSettlementRoad(request) {
+  return prepareSettlementRoad(request);
+}
+
+function prepareSettlementRoad({ scope, record, survey, isReserved }, readback) {
   if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
   const { stage } = openVillagePlacementStage(record, scope);
   if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
       !matchesVillagePlacementPlans(record, scope, survey.plots.map(({ candidate }) => candidate.plan)))
     return { ok: false, state: 'unmatched-stage' };
-  const storage = draftVillagePlacementStorage(scope.seed, stage.staged);
-  const { world, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+  const storage = readback?.storage ?? draftVillagePlacementStorage(scope.seed, stage.staged);
+  const { world, source } = readback?.reopened ?? openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
     return { ok: false, state: 'unsaved-source' };
   mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
@@ -94,9 +98,12 @@ async function prepareSettlementRegion({
   if (!cohort.ok) return cohort;
 
   const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
-  const draft = materializer.stage(mountainV8Storage(storage));
+  // Paving uses the primary that just passed the native terrain and Pack 2
+  // readback. Its storage copy is private to this synchronous preparation.
+  let readback;
+  const draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
   if (!draft.ok) return draft;
-  const road = prepareCombinedSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved });
+  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved }, readback);
   if (!road.ok) return road;
   const writeNative = reviewed ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
