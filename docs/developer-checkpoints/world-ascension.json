@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ebaf9583f65c85973c155d900e0b46ed12123b6a",
+  "head": "ac3179fab02858f63d71545eb049c1796d655b22",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original retained Sound connected to verified world edits",
+  "phase": "Original biome and cave ambience verified in installed Alpha",
   "session": "business-20261210-claude-audit-01",
   "operator": "business",
-  "done": "v429 mounts the exact retained Sound modules in the existing ordinary edit path. Real installed Chromium proved trusted audio, stored Mine and Place cues, silent rejected and muted edits, and one video-only REC. The same v428 installation rejected a missing v429 Sound source, then accepted the verified retry and retained exact historical save bytes offline. The exact v428 full 2612-test regression remains published.",
+  "done": "v430 mounts the retained procedural ambience on the current trusted audio context. Installed Chromium proved original plains, desert and actual cave PCM with one context, separate route mute, trusted rearming and exact offline saves. A missing ambience module preserved v429, and same-install retry verified every v430 asset and one REC. The recorder source and capture contract are unchanged.",
   "blocker": "Physical iPhone hardware is unavailable in this Linux workspace. The original 43-building combination exceeds the existing lower terrain restore cap.",
-  "remaining": "Continue inherited Polish integration and Alpha acceptance. Session transfer, approved release and production merge remain pending. Qualify the one REC physically on iPhone in the documented descending five-second intervals and complete the creator playtest.",
-  "next": "Reuse the retained ambient sound source on the same trusted Sound bus. Admit original biome and cave ambience only from the existing populated terrain, current world epoch and verified biome or cave observations. Qualify actual native audio and installed offline rollback before advancing the release.",
+  "remaining": "Continue inherited Polish, Alpha acceptance and the physical iPhone and creator playtest gates. The Personal Codex transition is authorized after this Business writer stops.",
+  "next": "Qualify and mount the exact retained bounded particle renderer in the current WebGL2 game. Start with the already verified ordinary edit persistence boundary and original render camera, then qualify the inherited landing and canopy observers before those mounts are accepted.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
     "node scripts/ci/build-stage-cache-manifest.mjs --check",
-    "node --test tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs",
-    "Serve the exact checkout over loopback HTTP and run node tests/polish/sound/live-browser.mjs with optional MYTHWROUGHT_SOUND_URL.",
-    "Installed Chromium withheld the live Sound bridge and verified exact rollback and successful retry."
+    "node --test tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs",
+    "Serve this exact checkout over loopback HTTP, then run node tests/polish/ambience-browser.mjs with optional MYTHWROUGHT_AMBIENCE_URL.",
+    "Installed v429 to v430 failed and complete updates through the same registration."
   ],
   "files": [
     "src/main.mjs",
+    "src/polish/ambience/loops.mjs",
     "src/polish/sound/live-edits.mjs",
-    "tests/polish/sound/live-browser.mjs",
-    "nonblock-stage-assets.json",
-    "docs/civilization/CONTINUATION.md"
+    "tests/polish/ambience-browser.mjs",
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
+    "docs/developer-checkpoints/evidence/2026-12-11/v430-original-ambience-live.json",
     "docs/developer-checkpoints/evidence/2026-12-11/v429-original-world-edit-sound.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v428-complete-root-regression.json",
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ]
 }
