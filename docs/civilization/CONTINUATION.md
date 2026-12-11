@@ -1522,3 +1522,13 @@ In installed Chromium, one trusted gesture armed one native AudioContext. Native
 An interrupted same-install update retained v428 and its exact historical edit when the Sound bridge was unavailable. The same registration accepted the retry, verified all 922 public assets and reopened the edit and single REC control offline with the refined lunar shader. The manifest verified all 924 sources and 54 focused tests passed. [Live audio, recorder stream and installed update](../developer-checkpoints/evidence/2026-12-11/v429-original-world-edit-sound.json)
 
 Serve the checkout over loopback HTTP and run `node tests/polish/sound/live-browser.mjs`. Set `MYTHWROUGHT_SOUND_URL` when the server runs on a port other than 4173.
+
+### Original biome and cave ambience
+
+Candidate v430 `20261211-polish-ambience-rc1` uses the retained procedural ambience on the existing trusted audio context. The Advanced menu controls Ambient sound independently from Sound effects. The render host admits an ambient source from resident terrain and a current-world cave observation, using the verified sky biome for surface playback. The original observers own terrain and biome state.
+
+Installed Chromium played the exact original plains, desert and natural cave PCM on seed 180 after a trusted gesture. Menu entry removed every active loop and suspended the context. Ambient mute worked while Sound effects were enabled, and ambience rearmed on the original context while Sound effects were muted. The stored world and profile matched byte for byte.
+
+The same v429 installation retained its exact historical save offline when the ambient loop module was withheld. The complete v430 retry verified all 924 public assets and reopened the same save offline. All 53 focused tests passed. The manifest verifies 926 sources and the REC source remains byte-identical. [Original ambience and installed update evidence](../developer-checkpoints/evidence/2026-12-11/v430-original-ambience-live.json)
+
+Serve the checkout over loopback HTTP and run `node tests/polish/ambience-browser.mjs`. Set `MYTHWROUGHT_AMBIENCE_URL` when the server runs on a port other than 4173.
