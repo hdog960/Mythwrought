@@ -1,10 +1,10 @@
 // Opt-in, local-only bounded capture of the existing Mythwrought WebGL canvas.
 // No audio, camera/microphone permission, world edits, persistence, or new renderer.
-export const MAX_CAPTURE_MS=30000;
+export const MAX_CAPTURE_MS=20000;
 export const MAX_CAPTURE_BYTES=24*1024*1024;
 export const CAPTURE_FPS=24;
 // Preserve the original canvas resolution, FPS and browser-selected encoding quality.
-// Qualify the longest safe duration in 5-second steps before release.
+// The creator requested this maximum after a 30-second iPhone clip exceeded the cap.
 export const MIME_PREFERENCES=Object.freeze([
   'video/mp4;codecs=avc1.42E01E','video/mp4',
   'video/webm;codecs=vp8','video/webm'

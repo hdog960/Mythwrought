@@ -131,7 +131,7 @@ try {
   const reduced = await walk();
   assert.ok(reduced.maxOffset < 1e-8);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), key), save);
-  assert.equal(await page.getByRole('button', { name: /^Record 30 seconds of gameplay$/ }).count(), 1);
+  assert.equal(await page.getByRole('button', { name: /^Record 20 seconds of gameplay$/ }).count(), 1);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({
     release: await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),

@@ -160,7 +160,7 @@ try {
   await arm();
   await only('cave');
   assert.equal((await status()).contexts.length, 1);
-  assert.equal(await page.getByRole('button', { name: /^Record 30 seconds of gameplay$/ }).count(), 1);
+  assert.equal(await page.getByRole('button', { name: /^Record 20 seconds of gameplay$/ }).count(), 1);
   let canopyReplay;
   if (canopy) {
     console.error('Verify an original stocked juniper emits a bounded leaf only in view');

@@ -65,7 +65,7 @@ try {
     game.aimAt(16, 10, 0);
   });
 
-  const rec = page.getByRole('button', { name: /^Record 30 seconds of gameplay$/ });
+  const rec = page.getByRole('button', { name: /^Record 20 seconds of gameplay$/ });
   assert.equal(await rec.count(), 1);
   const openMenu = async () => {
     await page.locator('#menu').tap();

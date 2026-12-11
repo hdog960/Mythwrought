@@ -107,7 +107,7 @@ try {
     await page.waitForFunction(() => window.soundProbe.contexts[0]?.state === 'running');
   };
   const mute = page.getByRole('checkbox', { name: 'Sound effects' });
-  const rec = page.getByRole('button', { name: /^Record 30 seconds of gameplay$/ });
+  const rec = page.getByRole('button', { name: /^Record 20 seconds of gameplay$/ });
   assert.equal(await rec.count(), 1);
   assert.equal((await probe()).contextStates.length, 0);
   assert.deepEqual(await saved(), initial);

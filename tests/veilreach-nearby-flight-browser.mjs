@@ -96,7 +96,10 @@ try {
   // horizontal streaming, and an ordinary double-tap landing.
   await checkpoint(42, 46, 28);
   await aim(crown.x, 80, crown.z);
-  await wait(() => Number(document.querySelector('#scene').dataset.upperDrawnVertices) > 0);
+  await wait(() => {
+    const d = document.querySelector('#scene').dataset;
+    return Number(d.upperDrawnVertices) > 0 && (Number(d.upperGpuOwners) >= 3 || Number(d.pendingChunks) === 0);
+  });
   await sample('underside', true);
   await shot('02-near-underside.png');
 
@@ -137,6 +140,7 @@ try {
   await wait(cell => document.querySelector('#scene').dataset.targetBlock === cell.join(','), edit.cell);
   await page.locator('#dig').click();
   await wait(cell => window.__mythwroughtTest.block(...cell) === 0, edit.cell);
+  console.log('mined', JSON.stringify(edit));
   await menu();
   await advanced();
   await page.locator('#save').click();
@@ -160,6 +164,7 @@ try {
   await wait(expected => window.__mythwroughtTest?.fourBiomeProfile()?.generator === expected, generator);
   assert.deepEqual(await readSaves(), prior);
   assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), edit.cell), 0);
+  console.log('offline reopen recovered primary, journal and historical save');
   assert.deepEqual(report.errors, []);
   report.offline = { edit, exactPrimaryAndJournal: true, historicalSlotExact: true };
   report.pass = true;

@@ -4,11 +4,12 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
 import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
 const offline=process.argv.includes('--offline');
+const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
   '--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'
 ]});
@@ -123,7 +124,7 @@ async function preserveVerifiedClip(label,metadata,{manual=false}={}){
 }
 try{
   await mkdir(OUT,{recursive:true});
-  await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
+  await page.goto(process.env.RECORDER_ORIGIN??'http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
   if(offline){
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000,polling:200});
     const release=await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
