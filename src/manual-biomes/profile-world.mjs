@@ -31,7 +31,8 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
-  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isAetherwildsGatewayGenerator,
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
@@ -68,9 +69,18 @@ export const isEnvironmentGenerator=generator=>originalEnvironmentGenerator(gene
 // Random world selection may skip a seed whose read-only existing cave
 // entrance planner refused it. Explicit seed admission remains unchanged;
 // unknown failures are not retryable and no geometry or storage is altered.
-export function canAdmitCombinedRandomSeed(seed){
-  try{combinedEnvironmentCaves(seed);return true;}
+class IncompleteUnderworldRouteError extends Error {
+  constructor(){super('No complete generated Underworld route is available for this seed');}
+}
+export function canAdmitCombinedRandomSeed(seed,generator){
+  try{
+    combinedEnvironmentCaves(seed);
+    if(generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR)
+      new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+    return true;
+  }
   catch(error){
+    if(error instanceof IncompleteUnderworldRouteError)return false;
     if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
       const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
       if(Array.isArray(failures)&&failures.length>0&&failures.every(f=>
@@ -123,6 +133,7 @@ export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -340,11 +351,15 @@ export class FourRegionWorld extends VoxelWorld{
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
       if(nearbyUnderworld)this.#ascensionNearbyEntrance=nearbyAscensionEntrance(this,this._snowSource.raw);
-      const northGallery=identity.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+      const requireGallery=identity.generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+      const northGallery=isConnectedUnderworldGenerator(identity.generator);
       const lowestGallery=northGallery||identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
       if(middleUnderworld)this.#ascensionMiddleEntrance=middleAscensionEntrance(
         this,this._snowSource.raw,[this.#ascensionEntrance,this.#ascensionNearbyEntrance].filter(Boolean),
-        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,includeNorthGallery:northGallery});
+        {includeDeep:deepUnderworld,includeLowest:lowestUnderworld,includeGallery:lowestGallery,
+          includeNorthGallery:northGallery,requireGallery});
+      if(requireGallery&&!this.#ascensionMiddleEntrance)
+        throw new IncompleteUnderworldRouteError();
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});

@@ -1,4 +1,4 @@
-import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} from './environment-ground.mjs';
+import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -137,21 +137,29 @@ const launchOptions=new URLSearchParams(location.search);
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
+const alphaSignedSeeds=[180,-743,19,-88];
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
-function unusedCombinedSeed(storage,currentSeed){
+async function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
-    isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed)&&canAdmitCombinedRandomSeed(seed);
+    isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
   if(alphaPreview){
-    const signedSeed=[180,-743,19,-88].find(available);
+    const signedSeed=alphaSignedSeeds.find(seed=>available(seed)&&canAdmitCombinedRandomSeed(seed));
     if(signedSeed!==undefined)return signedSeed;
   }
   for(let attempt=0;attempt<32;attempt++){
     const seed=crypto.getRandomValues(new Int32Array(1))[0];
-    if(available(seed))return seed;
+    if(!available(seed))continue;
+    const generator=newWorldGeneratorFor(seed);
+    if(generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR)
+      await new Promise(resolve=>setTimeout(resolve,0));
+    if(canAdmitCombinedRandomSeed(seed,generator))return seed;
   }
   return null;
+}
+function newWorldGeneratorFor(seed){
+  return alphaPreview&&!alphaSignedSeeds.includes(seed)?WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR:newWorldGenerator;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
@@ -305,7 +313,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
         import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
         alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
       ]);
-      const initialized=await initializeFirstMountainV8World({generator:newWorldGenerator,chooseSeed:unusedCombinedSeed,
+      const initialized=await initializeFirstMountainV8World({generator:newWorldGeneratorFor,chooseSeed:unusedCombinedSeed,
         beforeSelection:settlements?.reserveNewReviewedSettlement,storage:raw});
       if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
     }
@@ -1010,7 +1018,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
   }
   mobActions.querySelector('#mobBreed').onclick=()=>{
-    const alpha=world.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+    const alpha=isConnectedUnderworldGenerator(world.base?.generationProfile?.generator);
     const result=mobSession&&!mobRuntimeError&&mobRenderer?
       mobSession.breedNearby({requireOwnership:alpha,survival:!alpha||!g2CreativeEnabled}):'Creature interaction is unavailable';
     if(!alpha&&mobSession&&!mobSession.status().readonly)mobSession.save();
@@ -5895,16 +5903,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!window.confirm(newWorldLabel+' for unused seed '+next+'? Existing worlds stay intact.'))return false;
     if(storageReadOnly||!save())throw Error('Save current world before creating a new seed');
     const former=world;
+    const generator=newWorldGeneratorFor(next);
     const [{createMountainV8IsolatedWorld},city]=await Promise.all([
       import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
-    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:newWorldGenerator,storage:rawStorage});
+    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    city?.reserveNewReviewedSettlement(scoped,next,newWorldGenerator);
+    city?.reserveNewReviewedSettlement(scoped,next,generator);
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
     setMountainV8Active(rawStorage,true);
@@ -5919,9 +5928,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const button=document.getElementById('newWorld');if(button.disabled)return;button.disabled=true;
     try{
       requireWorldTransfer();
-      const next=unusedCombinedSeed(rawStorage,world.seed);
+      if(alphaPreview)seedMessage.textContent='Checking the new world site…';
+      const next=await unusedCombinedSeed(rawStorage,world.seed);
       if(next===null)throw Error('Could not find a safe unused seed. Try again.');
-      await createLatestMenuWorld(next);
+      if(!await createLatestMenuWorld(next)&&alphaPreview)seedMessage.textContent='';
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;}
   };

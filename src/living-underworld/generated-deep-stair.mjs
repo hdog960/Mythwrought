@@ -27,9 +27,10 @@ export function planGeneratedDeepStair(world, rx, rz, middle, source, conflicts)
   return planLowerStair(world, middle, above, below, deepShapes, source, conflicts);
 }
 
-export function planGeneratedLowestStair(world, rx, rz, deep, source, conflicts) {
+export function planGeneratedLowestStair(world, rx, rz, deep, source, conflicts, { alternateShapes = false } = {}) {
   const { layers: [, , above, below] } = planUnderworldRegion(world.seed, rx, rz);
-  return planLowerStair(world, deep, above, below, lowestShapes, source, conflicts);
+  const shapes = alternateShapes ? [...lowestShapes, ...deepShapes] : lowestShapes;
+  return planLowerStair(world, deep, above, below, shapes, source, conflicts);
 }
 
 function planLowerStair(world, retained, above, below, shapes, source, conflicts) {

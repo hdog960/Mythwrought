@@ -3,7 +3,8 @@ import {test} from 'node:test';
 import {VoxelWorld,BLOCK,terrainHeight,meshChunk,chunkCoord} from '../../src/voxel.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
-import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} from '../../src/environment-ground.mjs';
+import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR}
+  from '../../src/environment-ground.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
   restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
@@ -190,6 +191,29 @@ test('M1: profile identity can recover from a valid journal but never silently b
   assert.throws(()=>loadFourRegionWorld(storage,179),/Damaged biome profile/);
   storage.setItem(keyBase+'-journal',validJournal);
   assert.equal(loadFourRegionWorld(storage,179).mode,'four-regions');
+});
+
+test('full Underworld admission reaches the alternate stair without changing the prior generator',async()=>{
+  const seed=27051,routeCell=[364,-174,135];
+  const raw=new LocalStorage();
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const generator=WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+  await assert.rejects(createMountainV8IsolatedWorld('42',{confirmed:true,storage:raw,factory,generator}),
+    /No complete generated Underworld route/);
+  assert.equal(raw.length,0,'Refused topology must not claim the saved seed or selection');
+  const created=await initializeFirstMountainV8World({storage:raw,factory,chooseSeed:()=>seed,
+    generator:chosen=>{assert.equal(chosen,seed);return generator;}});
+  assert.deepEqual(created,{created:true,seed});
+  const storage=mountainV8Storage(raw);
+  const current=loadFourRegionWorld(storage,seed).world;
+  assert.equal(current.generationProfile.generator,generator);
+  assert.deepEqual(current.lowestUnderworldLanding,[367,-170,143]);
+  assert.equal(current.get(...routeCell),BLOCK.AIR);
+  assert.equal(current.naturalUnderworldCutAt(...routeCell),true);
+  const previous=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR));
+  assert.equal(previous.lowestUnderworldLanding,null);
+  assert.equal(previous.get(...routeCell),BLOCK.DEEPSTONE);
+  assert.deepEqual(current.save(),previous.save(),'The two profiles own different terrain with no added player edits');
 });
 
 test('current profiled save opens exact paired bytes and keeps original recovery precedence',async()=>{

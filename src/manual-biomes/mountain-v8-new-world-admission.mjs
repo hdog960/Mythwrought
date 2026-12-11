@@ -179,14 +179,16 @@ export async function initializeFirstMountainV8World({
     if(!lock||lock.name!==firstLaunchLock||lock.mode!=='exclusive')
       throw Error('Initial world selection lock unavailable');
     if(!isUnselected())return {created:false,reason:'existing-world'};
-    const seed=chooseSeed(storage);
+    const seed=await chooseSeed(storage);
+    if(!isUnselected())return {created:false,reason:'existing-world'};
     if(seed===null)return {created:false,reason:'no-seed'};
-    const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator,storage,factory,locks});
+    const selectedGenerator=typeof generator==='function'?generator(seed):generator;
+    const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:selectedGenerator,storage,factory,locks});
     // A historical tab can still select an ordinary world during admission.
     if(!isUnselected())return {created:false,reason:'existing-world'};
     const stored=saveM2World(scope,world,{select:false});
     if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
-    beforeSelection?.(scope,seed,generator);
+    beforeSelection?.(scope,seed,selectedGenerator);
     scope.setItem(SELECTED_SEED_KEY,String(seed));
     if(scope.getItem(SELECTED_SEED_KEY)!==String(seed))throw Error('Initial world selection could not be verified');
     setMountainV8Active(storage,true);

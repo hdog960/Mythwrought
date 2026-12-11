@@ -4,7 +4,8 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
-import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -532,10 +533,13 @@ async function verifyAlphaRandomFallback(appUrl) {
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   const randomSeed = 27051;
+  const incompleteSeed = 42;
+  const randomGenerator = WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+  const generatedStep = [364, -174, 135];
   const signed = [180, -743, 19, -88];
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
-  await page.addInitScript(useFreshSeed, [signed[0], randomSeed]);
+  await page.addInitScript(useFreshSeed, [signed[0], incompleteSeed, randomSeed]);
   await page.goto(url + fixture);
   const historical = await page.evaluate(async ({ scope, seeds }) => {
     const { VoxelWorld } = await import(scope + 'src/voxel.mjs');
@@ -563,25 +567,30 @@ async function verifyAlphaRandomFallback(appUrl) {
   startPhase('create one unused random Alpha world through stock New World');
   await page.locator('#menu').tap();
   await page.locator('#newWorld').tap();
-  await settle(page, randomSeed, createdGenerator);
+  await settle(page, randomSeed, randomGenerator);
+  const block = position => page.evaluate(cell => window.__mythwroughtTest.block(...cell), position);
+  assert.equal(await block(generatedStep), 0);
   assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${randomSeed}? Existing worlds stay intact.`]);
   assert.equal(await page.locator('#scene').getAttribute('data-mob-writer'), 'active');
   const fresh = await save(randomSeed);
   assert.ok(fresh.every(Boolean));
+  assert.deepEqual(await save(incompleteSeed), [null, null]);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
   startPhase('cold-open the random world offline');
   const response = await page.reload({ waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker());
-  await settle(page, randomSeed, createdGenerator);
+  await settle(page, randomSeed, randomGenerator);
+  assert.equal(await block(generatedStep), 0);
   assert.deepEqual(await save(randomSeed), fresh);
   const historicalKeys = historical.map(([key]) => key);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historicalKeys),
     historical.map(([, bytes]) => bytes));
   for (const seed of signed) assert.deepEqual(await save(seed), [null, null]);
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: createdGenerator,
-    randomSeed, occupiedSignedSeeds: signed, ordinaryButton: true, historicalWorldBytesPreserved: true,
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: randomGenerator,
+    randomSeed, generatedStep, skippedIncompleteSeed: incompleteSeed, occupiedSignedSeeds: signed,
+    ordinaryButton: true, historicalWorldBytesPreserved: true,
     exactOfflineColdReopen: true, startupTimings }, null, 2));
   await context.close();
 }

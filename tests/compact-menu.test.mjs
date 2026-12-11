@@ -54,12 +54,13 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
   const document={getElementById:id=>{assert.equal(id,'newWorld');return newWorld}};
   const crypto={getRandomValues:a=>{a[0]=candidates.shift()??179;return a}};
   const source=src.slice(begin,end).replace(/\bimport\(/g,'loadModule(');
-  const chooseSeed=src.slice(src.indexOf('function unusedCombinedSeed('),src.indexOf('if(!gl)fatal('));
+  const chooseSeed=src.slice(src.indexOf('async function unusedCombinedSeed('),src.indexOf('if(!gl)fatal('));
   const bindings={
     world, rawStorage, document, crypto, createEnchantedButton, seedInput, seedMessage,
     window:{confirm:text=>{calls.push(['confirm',text]);return !cancel}},
     storageReadOnly:readOnly, mountainEnabled:true, changed:false, requireWorldTransfer:()=>{},
     newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false,
+    WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR:'mythwrought-world-ascension-v46',
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
     save:()=>{calls.push(['save-old']);return saveOK},
     isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),

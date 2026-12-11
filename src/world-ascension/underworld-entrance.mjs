@@ -95,6 +95,7 @@ function composedEntranceSource(world, rawAt) {
 // remain separate from any already generated entrance.
 export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   includeDeep = false, includeLowest = false, includeGallery = false, includeNorthGallery = false,
+  requireGallery = false,
 } = {}) {
   const { seed } = world;
   const key = world.generationProfile.generator + ':' + seed;
@@ -122,9 +123,11 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     if (!best) continue;
     const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
     const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, best.candidate, source, conflicts) : null;
-    const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts) : null;
+    const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts,
+      { alternateShapes: requireGallery }) : null;
     let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
     if (!gallery && includeNorthGallery && lowest) gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
+    if (requireGallery && !gallery) continue;
     entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? best.candidate.cuts,
       best.candidate.openings, lowest?.route[0]);
     break;

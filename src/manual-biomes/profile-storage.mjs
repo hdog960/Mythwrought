@@ -1,6 +1,6 @@
 // MANUAL M1: checked per-seed generator identity. Production startup/export
 // remain unchanged until explicitly approved M2 wiring.
-import {usesMountainV8Terrain,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR} from '../environment-ground.mjs';
+import {usesMountainV8Terrain,isConnectedUnderworldGenerator} from '../environment-ground.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../navigation00/navigation-observation-catalog.mjs';
 import {worldSlotKey,SELECTED_SEED_KEY} from '../seeds.mjs';
 import {saveFingerprint,loadWorldSafe,saveWorldSafe,readWorldJournalRaw,MAX_IMPORT_BYTES,
@@ -148,7 +148,7 @@ export function loadFourRegionWorld(storage,seed,{
     return Object.freeze({world:activateFourRegionProfile(storage,seed,
       {explicitNewWorld:true,generator:newGenerator}),mode:'four-regions',source:'new',created:true});
   }
-  if(metadata?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+  if(isConnectedUnderworldGenerator(metadata?.profile.generator)){
     const key=worldSlotKey(seed),primary=storage.getItem(key);
     // A complete current save can restore natively once. The existing
     // recovery path still decides mismatched, missing or invalid records.
