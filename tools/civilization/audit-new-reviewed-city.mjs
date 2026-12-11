@@ -137,6 +137,10 @@ const startupProbe = process.env.MYTHWROUGHT_STARTUP_PROBE_MS;
 const startupTimeout = startupProbe === undefined ? timeout : Number(startupProbe);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0);
 const startupTimings = [];
+const workdayProbe = process.env.MYTHWROUGHT_WORKDAY_PROBE_MS;
+const workdayTimeout = workdayProbe === undefined ? 105000 : Number(workdayProbe);
+assert.ok(Number.isSafeInteger(workdayTimeout) && workdayTimeout > 0);
+const workdayTimings = [];
 
 async function enterSeed(page, seed) {
   const started = performance.now();
@@ -358,23 +362,26 @@ async function prepareCitizenReopen(page) {
   const viewpoint = frostmug || dunefluteInnkeeper ? [Math.floor(counter[0]), counter[1], Math.floor(counter[2]) + 2] :
     sunshale ? workday.course.at(-2).map(Math.floor) : (athenaeum || publican) ? workday.course.at(-4).map(Math.floor) : workday.point;
   const observeStaff = async restored => {
-    await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
+    const firstFrame = await page.evaluate(({ counter: [x, y, z], viewpoint }) => {
       const game = window.__mythwroughtTest;
       game.teleportCave(...viewpoint);
       game.aimAtStagedPoint(x, y + 1, z);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
     }, { counter, viewpoint });
+    const started = performance.now();
     const result = await page.waitForFunction(({ probe, serving, restored }) => {
       const game = window.__mythwroughtTest;
       const staff = game[probe]();
       if (staff?.intent !== serving || staff.actor?.grounded !== true || staff.restored !== restored) return null;
       const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff.actor.id);
       return tracked && drawn ? { staff, glError, contextLost } : null;
-    }, { ...stockCitizen, restored }, { timeout: 105000, polling: 100 }).then(handle => handle.jsonValue()).catch(async error => {
+    }, { ...stockCitizen, restored }, { timeout: workdayTimeout, polling: 100 }).then(handle => handle.jsonValue()).catch(async error => {
       const actual = await page.evaluate(probe => {
         const game = window.__mythwroughtTest;
         const staff = game[probe]();
         const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff?.actor?.id);
-        return { staff, pose: game.m5ObservedPose(), tracked: Boolean(tracked), drawn, glError, contextLost };
+        return { staff, pose: game.m5ObservedPose(), tracked: Boolean(tracked), drawn, glError, contextLost,
+          renderedFrames: Number(document.querySelector('#scene').dataset.renderedFrames) };
       }, stockCitizen.probe);
       throw Error('The reviewed citizen did not staff the counter: ' + JSON.stringify(actual), { cause: error });
     });
@@ -383,6 +390,8 @@ async function prepareCitizenReopen(page) {
     assert.equal(result.staff.placementRevision, 1);
     assert.equal(result.glError, 0);
     assert.equal(result.contextLost, false);
+    if (workdayProbe !== undefined) workdayTimings.push({ restored, elapsedMs: Math.round(performance.now() - started),
+      renderedFrames: Number(await page.locator('#scene').getAttribute('data-rendered-frames')) - firstFrame });
     return result;
   };
   const activeStaff = await observeStaff(false);
@@ -410,6 +419,7 @@ try {
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const report = { browser: browser?.version(), scope, placementSha256, pavedStageSha256,
     ...(startupProbe === undefined ? {} : { startupProbe: { deadlineMs: startupTimeout, timings: startupTimings } }),
+    ...(workdayProbe === undefined ? {} : { workdayProbe: { deadlineMs: workdayTimeout, timings: workdayTimings } }),
     ...(mountain ? { mountain: { scope: mountainReview.scope, placementSha256: mountainReview.placementSha256,
       pavedStageSha256: mountainReview.pavedStageSha256 },
       larkhollow: { scope: larkhollowReview.scope, placementSha256: larkhollowReview.placementSha256,
