@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "abdbf1f6210379e15f3dbffdbb117276b0f823e8",
+  "head": "531325299f87e22afcb85b6a4c15c650ffe711b4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — targeted Follow and Stay alongside companions",
+  "phase": "Web Alpha 1.0 — real calf collision and compatible saves",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Candidate v453 20261211-animal-command-target-rc1 sends Follow and Stay through the original camera/occlusion check to a nearby owned animal. A real tamed horse received Stay while the nearby bonded wolf retained Follow. Disallowing tame orders preserved the original wolf control. A later aimed Follow changed only the horse. The native roster captured the exact identities and orders.",
-  "blocker": "Previous public Home Screen release is still live. Physical iPhone and recorder checks are pending.",
-  "remaining": "Collect the isolated v452 real Pack 2/G2B results and resolve any actual remaining failures. Full original Adventure husbandry and broader Alpha content and initial iPhone qualification remain open.",
-  "next": "Resolve or record the isolated v452 Chromium partition while leaving that checkout frozen. Extend the original Adventure and canonical gameplay work through existing native owners once the browser qualification result is accounted for.",
+  "done": "Candidate v454 20261211-native-juvenile-body-rc1 uses the established 65% visual scale for real native calf collision, movement and aim. A saved calf remained awake under a solid ceiling that blocks an adult cow. The adult/juvenile species identity preserves the existing herd and population rules. Older juvenile snapshots reserialized byte for byte, and an adult with a forged scale flag was refused.",
+  "blocker": "The public Home Screen app still shows the previous build. Physical iPhone and recorder checks remain pending.",
+  "remaining": "Complete original Adventure owner mappings for feed, water, shelter, maturation and products. The genuine v452 Pack 2 run wrote its complete browser witness. Collect the dependent Creative flight result and resolve outstanding Alpha scope and iPhone qualification.",
+  "next": "Collect the exact v452 Creative flight result and record the verified v452 browser partition. Continue native Alpha development in the current branch and preserve the existing production release until qualification.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "30 focused native creature, app update and atomic cache checks passed",
-    "Real bonded wolf and tamed horse native target/roster regression",
-    "951 source cache digests verified"
+    "55 focused creature, engine, ecology, movement, native roster and PWA tests passed",
+    "Saved calf and real voxel ceiling collision test",
+    "951 staged asset digests verified"
   ],
   "files": [
-    "src/main.mjs",
-    "src/mobs/live-game.mjs",
-    "tests/live-five-system-mobs.test.mjs"
+    "src/mobs/species.mjs",
+    "src/mobs/engine.mjs",
+    "src/mobs/animal-interactions.mjs",
+    "src/mobs/behavior.mjs",
+    "src/mobs/ecology.mjs",
+    "src/mobs/live-render.mjs",
+    "tests/live-five-system-mobs.test.mjs",
+    "tests/mobs/roster-persistence.test.mjs"
   ],
   "recovery": [
     "docs/civilization/CONTINUATION.md",
