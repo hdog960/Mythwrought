@@ -146,6 +146,8 @@ The native v52 desert stage passed at `civ:surface-v1:27193:0:0`. Decompress it 
 
 The completed installed v491 replay qualified the original gateway through Heartwood Sanctum. Stock Save revision 24 restored the exact grounded Sanctum pose and all receipts offline. The original terrain edits and five earlier worlds remained exact. Resume at the v52 village intake, scope review and writer. [Completed installed v491 proof](evidence/2026-12-11/v491-stock-generated-heartwood.json)
 
+The closed v52 village and native lease passed. Decompress the v52 catalog and approvals into a fresh directory with the same six v47 source payloads. Set `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` to that directory and `MYTHWROUGHT_BUILDER_CHECKOUT` to the pinned Builder worktree. Run `node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region` for the normal regional writer and exact cold recovery. [Stock entrance result](evidence/2026-12-11/v491-v52-desert-village-browser.json) · [v52 catalog](evidence/2026-12-11/v491-v52-desert-village-catalog.json.gz) · [v52 approvals](evidence/2026-12-11/v491-v52-desert-village-approvals.json.gz)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
@@ -160,6 +162,8 @@ CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-closed-game-browser.mj
 ## Focused Floating Fix iPhone check
 
 Candidate v492 `20261211-floating-fix-device-candidate-rc1` adds an opt-in flight capture to Device Check. The renderer check comes before the final Alpha phone qualification. The checklist uses the stock seed selector, original Creative flight and a separate candidate Home Screen icon. Finish applicable desktop checks on the pinned candidate before requesting the physical run. The Cloud environment has no configured HTTP preview portal as checked on December 11. Use the isolated HTTPS candidate once its port is available. [Focused Floating Fix checklist](FLOATING_FIX_IPHONE_ACCEPTANCE.md)
+
+The deployed test package must match `dea5412fc8f22f734e9ab7b3b55a4009c3d74f00` and the pinned launch hashes. The local allowlisted site serves on Cloud port 3000. Run `VEILREACH_ORIGIN=LOCAL_PACKAGE_URL CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/veilreach-native-volume-mounted-recovery-browser.mjs` from the detached candidate checkout. Use the existing installed upgrade harness on the same candidate for historical save recovery. [Pinned renderer package hashes](evidence/2026-12-11/v492-floating-fix-renderer-build.json)
 
 ## Physical iPhone recorder qualification
 
