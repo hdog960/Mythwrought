@@ -76,6 +76,7 @@ try {
   assert.ok(pad);
   const thumb = { id: 1, x: pad.x + pad.width / 2, y: pad.y + pad.height / 2 };
   const cdp = await context.newCDPSession(page);
+  const originalTan = await page.evaluate(() => Math.tan(72 * Math.PI / 360));
 
   const walk = async () => {
     await page.evaluate(() => {
@@ -104,7 +105,7 @@ try {
     for (const edit of JSON.parse(save).edits) world.set(...edit);
     const targetCells = hit => [hit?.hit ?? null, hit?.adjacent ?? null];
     for (const frame of frames) {
-      assert.equal(frame.terrainTan, Math.tan(72 * Math.PI / 360));
+      assert.equal(frame.terrainTan, originalTan);
       assert.ok(frame.view.some(row => row.terrain));
       for (const row of frame.view)
         assert.ok(Math.abs(row.forward[1] - Math.sin(frame.skyPitch)) < 1e-7);
