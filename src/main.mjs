@@ -231,7 +231,15 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   const lease=await openCombinedVillagePlayLease({storage:raw,seed});
   try{
     const descriptor=storage.getItem(authoredTerrainSlotKey(seed));
-    if(descriptor===null)return lease;
+    if(descriptor===null){
+      if(seed===-88&&readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+        const {hasReviewedAuthoredReceiptPairs}=await import('./civilization/reviewed-authored-startup.mjs');
+        if(await hasReviewedAuthoredReceiptPairs({indexedDB:globalThis.indexedDB,seed,
+          generator:WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
+          throw Error('World requires its saved authored terrain reference');
+      }
+      return lease;
+    }
     if(preparedTerrain&&verifyCurrent()&&descriptor===authoredTerrainSlotRecord(preparedTerrain))
       return Object.freeze({...lease,authoredTerrain:preparedTerrain});
     const {openReadyReviewedAuthoredSlot}=await import('./civilization/reviewed-authored-startup.mjs');

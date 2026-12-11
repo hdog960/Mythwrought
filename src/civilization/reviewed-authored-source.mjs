@@ -20,6 +20,11 @@ export function reviewedAuthoredReservationValue(worldSeed, worldGenerator) {
   return worldSeed === reviewedAuthoredSeed && worldGenerator === generator ? generator + ':authored-cities-v1' : null;
 }
 
+export function reviewedAuthoredReceiptPins(seed, generator) {
+  return reviewedAuthoredReservationValue(seed, generator) ?
+    sites.map(({ site, placementSha256, sha256 }) => ({ site, placementSha256, sha256 })) : null;
+}
+
 async function readSource({ url, bytes, archiveSha256, site, placementSha256, sha256 }) {
   const response = await fetch(url, { credentials: 'same-origin' });
   if (!response.ok || !response.body) throw Error('Reviewed settlement source is unavailable');

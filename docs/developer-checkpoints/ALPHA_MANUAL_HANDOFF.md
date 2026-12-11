@@ -69,6 +69,8 @@ Candidate v444 restores a portable version-2 save through the normal Import cont
 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tools/civilization/audit-authored-world-import.mjs --stock
 ```
 
+The v445 audit adds `--missing-reference` to exercise a missing metadata record in its disposable browser profile. Both original receipt pairs cause stock startup to protect the authored save until its original terrain reference is available. Restoring that reference reopened the exact world, and the older independent seed −88 scenario still opened with its original edit. [Stock save protection evidence](evidence/2026-12-11/v445-authored-save-protection.json)
+
 The full seed −88 city cannot fit its raw native terrain and recovery journal into Chromium localStorage together. The development audit exercises the existing terrain-run codec on the exact original slot keys on a disposable origin, with the original placement lock, strict receipt owner and cold startup checks. Start with that audit when working on the normal game’s save owner. [Scoped browser audit](../../tools/civilization/audit-ordinary-city-recovery.mjs)
 
 ```sh

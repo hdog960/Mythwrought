@@ -6,7 +6,8 @@ import { extname, resolve, sep } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
 const { chromium } = createRequire(resolve(root, 'package.json'))('playwright');
-const stock = process.argv.includes('--stock');
+const missingReference = process.argv.includes('--missing-reference');
+const stock = missingReference || process.argv.includes('--stock');
 const { assets } = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json'), 'utf8'));
 const publicPaths = new Set(Object.keys(assets).map(path => path.slice(1)));
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
@@ -110,6 +111,35 @@ try {
     await page.locator('#advancedMenu summary').click();
     await page.locator('#importFile').setInputFiles({ name: 'mythwrought-seed--88.json', mimeType: 'application/json', buffer: Buffer.from(result.original) });
     await ready(-88);
+    let missingReferenceResult;
+    if (missingReference) {
+      const readSlot = (phase, descriptor) => page.evaluate(async ({ phase, descriptor }) => {
+        const [{ mountainV8Storage }, { authoredTerrainSlotKey }, { readVillagePlacementSave }] = await Promise.all([
+          import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/persistence.mjs'),
+          import('/src/civilization/placement-save-repair.mjs'),
+        ]);
+        const storage = mountainV8Storage(localStorage);
+        const key = authoredTerrainSlotKey(-88);
+        const observed = storage.getItem(key);
+        const bytes = new TextEncoder().encode(JSON.stringify(readVillagePlacementSave(storage, -88, { includePack3: true })));
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+        if (phase === 'remove') storage.removeItem(key);
+        else if (phase === 'restore') storage.setItem(key, descriptor);
+        return { descriptor: observed, hash, gameStarted: Boolean(window.__mythwroughtTest) };
+      }, { phase, descriptor });
+      const original = await readSlot('remove');
+      assert.ok(original.descriptor);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => document.querySelector('#notice')?.textContent.includes('World requires its saved authored terrain reference'),
+        null, { timeout: 45000, polling: 200 });
+      const refused = await readSlot('restore', original.descriptor);
+      assert.deepEqual(refused, { descriptor: null, hash: original.hash, gameStarted: false });
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await ready(-88);
+      const restored = await readSlot('read');
+      assert.deepEqual(restored, original);
+      missingReferenceResult = { startupRefused: true, preservedPhysicalSaveSha256: original.hash, exactReopenOnceReferenceReturned: true };
+    }
     const cold = await page.evaluate(async ({ historicalKey, historicalBytes, edit, overlay, original }) => {
       const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
       const { openM2World, planM2WorldChoice, exportM2World } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
@@ -128,7 +158,9 @@ try {
     assert.equal(cold.seed, -88);
     assert.ok(cold.exactImportedBytes && cold.historicalExact && cold.playerEditVisible && cold.pavingEditVisible);
     assert.deepEqual(cold.receipts, [1, 2, 1, 2]);
-    process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), ...cold }, null, 2) + '\n');
+    process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), ...cold,
+      ...(missingReferenceResult ? { missingReference: missingReferenceResult } : {}),
+    }, null, 2) + '\n');
   } else {
     assert.match(result.wrongSource, /requires its exact authored terrain/);
     assert.match(result.sameSeed, /Existing local world or sidecar/);

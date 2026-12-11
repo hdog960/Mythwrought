@@ -6,7 +6,7 @@ import { draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVi
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { prepareReviewedAuthoredConstruction } from './reviewed-authored-construction.mjs';
 import { commitReviewedAuthoredReceipts } from './reviewed-authored-receipts.mjs';
-import { openReviewedAuthoredSource, reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
+import { openReviewedAuthoredSource, reviewedAuthoredReceiptPins, reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
 import { readReviewedAuthoredStage } from './reviewed-authored-terrain.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
@@ -68,6 +68,12 @@ async function readReceiptPairs({ indexedDB, authoredTerrain, sources, isCurrent
     return { scope, placement: results[0].receipt, paving: results[1].receipt };
   }));
   return isCurrent() && pairs.every(Boolean) ? pairs : null;
+}
+
+export async function hasReviewedAuthoredReceiptPairs({ indexedDB, seed, generator, isCurrent }) {
+  const sources = reviewedAuthoredReceiptPins(seed, generator);
+  if (!sources || !isCurrent()) return false;
+  return (await readReceiptPairs({ indexedDB, authoredTerrain: { seed, generator }, sources, isCurrent })) !== null;
 }
 
 /** Called before gameplay acquires its shared slot lock. */
