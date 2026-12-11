@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4b520f5adbdb4fff86a4614f2b3aa87cb13e519f",
+  "head": "ca1896c88ef48c9a5bd96166f4ff741c0db4637a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Stock generated Silver Willow regrowth and exact offline recovery",
+  "phase": "Original Wind Reliquary and Cloud Gallery on generated native terrain",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Installed Chromium v480 used stock Mine to credit the first original Silver Willow cutting at revision 17 and cold-reopened its exact offline growth state. The browser clock advanced past one original world day, and stock Mine credited a second cutting at revision 19. The two exact claims retained all earlier receipts, the five gateway edits and all five historical world saves.",
-  "blocker": "The target physical iPhone remains necessary for Home Screen and Recorder qualification. A Gale Sanctum extension at the first generated candidates conflicts with protected terrain.",
-  "remaining": "Connect the original native Wind Reliquary gate, bells and Cloud Gallery at the protected generated candidate. Broader original regional gate adoption, the Web Alpha scope and the target-device checks remain open.",
-  "next": "Admit the source-verified Wind Reliquary and Cloud Gallery at original native anchor [227,-41,-247] in a fresh generation identity that preserves existing v49 saves.",
+  "done": "Candidate v481 introduces a fresh v50 world identity on seed 27193 and preserves older v49 worlds. The original Wind Reliquary is at the naturally supported [227,-41,-247] anchor. Native physics completed the 561-position approach, refused the exact closed gate, accepted the original High, Low and Middle sequence, mounted the 6,738-cell Cloud Gallery and completed its 82-position route in both directions. Earlier v49 and signed profiles retained their original gateway sources, and the original Forgotten Depths socket is identical.",
+  "blocker": "The installed v481 replay is in flight. Physical iPhone Home Screen and Recorder evidence requires the target device. The first original Gale Sanctum translation conflicts with protected terrain.",
+  "remaining": "Finish the installed v481 stock gate, bell and gallery replay and its cold recovery. Establish a protected generated site for the original Gale Sanctum and remaining Wind branches. Remaining Web Alpha and physical-device qualification are open.",
+  "next": "Finish v481 stock Wind Reliquary verification and continue the bounded native search for a protected Gale Sanctum placement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-silver-willow passed the stock two-cut replay and exact disconnected recovery.",
-    "git diff --check passed. The v480 runtime and 971 cache sources match checkpoint 818."
+    "node dev-recovery/probe-generated-aetherwilds-reliquary.mjs passed actual native routes, the original gate, bell order, Cloud Gallery and historical profile compatibility.",
+    "All 16 focused updater and cache tests passed. node scripts/ci/build-stage-cache-manifest.mjs --check verified all 971 assets and git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v480-stock-generated-silver-willow.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v480-generated-verdant-willow-route.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "src/world-ascension/aetherwilds-wind-reliquary.mjs",
+    "src/world-ascension/aetherwilds-wind-trial-owner.mjs",
+    "src/world-ascension/aetherwilds-cloud-gallery.mjs",
+    "dev-recovery/probe-generated-aetherwilds-reliquary.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v481-generated-wind-reliquary-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v481-generated-wind-reliquary-route.json"
   ],
   "recovery": [
-    "Use the v480 stock report for both original cutting receipts and exact one-world-day timing.",
-    "The next Wind Reliquary candidate is aw:underground25:entry-trial:3456462574:227:-41:-247:3, with bounds L228 R279 F-257 B-237 and Y -42 through -35. The scoped original Cloud Gallery sample has 6,738 changed cells and its center is [308,-41,-247]. Keep all natural cave, roof, floor and reservation checks.",
-    "The public Home Screen remains 20261129-veilreach-corrective-v2."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-reliquary.",
+    "Use the archived natural route, exact gate and bell device coordinates. Untested original Wind branches remain available only in the signed scope and must be added to the generated site through protected terrain checks.",
+    "The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
