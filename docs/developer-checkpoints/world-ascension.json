@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4a38e81e5522a2b466d908b546bd71ad07d8ea89",
+  "head": "47a8df274fa7f3296ad8cf46eb3983eec70ce945",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Installed stock Whisper Bridge and Wind Archive",
+  "phase": "Original Mycelial Gallery and protected Fungal connector",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The installed v483 replay rebuilt the original generated v50 world from stock New World offline. The original Whisper Bridge and Wind Archive stock actions committed at revisions 23 and 24. Stock Save revision 25 cold reopened the exact Archive position and the complete receipt chain. The player physically returned to Cloud Gallery via the Bridge. All five original gateway terrain edits and all five historical saves remained exact. The development branch already includes the native v484 return passage and v485 Spore Lantern trial.",
-  "blocker": "The exact v484 browser replay is running. The physical iPhone installed Home Screen and Recorder checks require the target device.",
-  "remaining": "Finish the installed v484 direct return passage and the v485 Fungal trial path. Mount the protected generated Mycelial Gallery and continue other remaining Web Alpha systems and qualification.",
-  "next": "Mount the original Mycelial Gallery at [55,-43,61] from its reviewed south portal and collect the v484 installed return replay.",
+  "done": "Candidate v486 mounts the original Mycelial Gallery in generated v51 slots only when the Spore Lantern relay receipt enables the original trial-verified owner transaction. Both original south trial walls stay intact until the earned action. The protected graded passage reaches [55,-43,61] and native physics completed all 52 positions both ways. Cold reconstruction matched all 6,822 changed cells. The signed seed-19 Mycelial Gallery and Bloom Sanctum matched all 13,333 original source cells exactly.",
+  "blocker": "The exact v484 installed replay is in flight. Physical iPhone Home Screen and Recorder evidence still requires the target device.",
+  "remaining": "Finish the installed v484 direct Wind return replay. Run one installed v486 replay for the Spore gate, relays, Gallery and cold recovery. Find a protected generated Bloom Sanctum approach and continue the remaining Web Alpha systems.",
+  "next": "Collect the v484 installed result, qualify the stock v486 Fungal journey, and use the protected Bloom Sanctum terrain survey for the next original Fungal room.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-wind-archive passed stock gates, native walking, exact cold recovery and all historical world bytes on v483."
+    "node dev-recovery/probe-generated-aetherwilds-mycelial-gallery.mjs passed both original seals, original gate authority, 52 native positions in both directions, and exact cold terrain reconstruction.",
+    "A signed-layout comparison against v485 matched all 13,333 original Gallery and Bloom Sanctum cells and materials on seed 19.",
+    "All 16 focused updater and atomic-cache tests passed. The manifest verified 971 assets and git diff --check passed."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v483-stock-generated-wind-archive.json",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/aetherwilds-fungal-rooms.mjs",
+    "src/world-ascension/aetherwilds-spore-trial.mjs",
+    "src/world-ascension/aetherwilds-spore-trial-owner.mjs",
+    "dev-recovery/probe-generated-aetherwilds-mycelial-gallery.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v486-generated-mycelial-gallery-route.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v486-generated-mycelial-gallery-native.json"
   ],
   "recovery": [
-    "Run one rendering browser at a time. The stock v484 replay targets the exact v484 source and uses --alpha-generated-wind-return.",
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-mycelial-gallery after the v484 installed test finishes.",
+    "Preserve the two original walls and the original trial-verified receipt. Use the exact surveyed lateral route.",
     "The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
