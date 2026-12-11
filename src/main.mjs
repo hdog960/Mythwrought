@@ -53,6 +53,7 @@ import {M2_WORLD_MODE,planM2WorldChoice,openM2World,saveM2World,
   exportM2World,inspectM2WorldExport,inspectSnapshotWorld} from './manual-biomes/m2-runtime-bridge.mjs';
 import {FrameHistory,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
 import {installGameplayRecorder} from './gameplay-recorder.mjs';
+import {mountWorldEditSound} from './polish/sound/live-edits.mjs';
 import {installGameUpdater} from './app-update.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
@@ -300,6 +301,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
   }
   let gameplayRecorder=null;
+  let worldEditSound=null;
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
   const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
     (alphaPreview||launchOptions.has('button-mushroom-fixture'));
@@ -1064,6 +1066,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function g2NewWorld(){
     // The original world-change code immediately installs a safe newPlayer.
+    worldEditSound?.suspend();
     g2CreativeEnabled=false;g2Flight=null;g2Controls=createG2ControlState();
     creativeActivationEpoch++;creativeSpawnSpecies=null;creativeHistory.reset();
     g2TouchVertical.up=g2TouchVertical.down=false;g2Epoch++;g2Sync();
@@ -1213,7 +1216,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
-    onOpen:()=>cancelAllPointers(),canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
+    onOpen:()=>{worldEditSound?.suspend();cancelAllPointers();},
+    canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
     upperOccupiedAt:(x,z,s)=>upperOccupancy(world,runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
     upperResidentAt:(x,z,s)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
@@ -3640,6 +3644,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!result.ok){message(result.reason);return;}
       changed=true;
       const persisted=save();
+      if(persisted)worldEditSound?.playPersistedEdit(result,[player.x,player.feet,player.z]);
       miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
       // A failed cave write may have a recoverable pending journal. Never
       // append history or continue mutating it until the profile is reopened.
@@ -4562,6 +4567,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   document.addEventListener('visibilitychange',()=>{
     miningTrace?.resetContinuity();
     if(document.hidden){
+      worldEditSound?.suspend();
       clearPrivateCast();
       frameDriver.pause();
       frameHistory.frame(performance.now(),false);
@@ -5128,6 +5134,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   document.getElementById('menu').onclick=()=>{
     clearPrivateCast();
+    worldEditSound?.suspend();
     gameplayRecorder?.interrupt('Settings opened');cancelAllPointers();
     document.getElementById('advancedMenu').open=false;
     miningTrace?.resetContinuity();
@@ -5955,6 +5962,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    worldEditSound?.suspend();
     clearPrivateCast();
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     mobRenderer=null;
@@ -5992,7 +6000,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       fatal('Graphics recovery failed safely: '+error.message+' Reload to retry; saved worlds were not changed.');
     }
   });
-  window.addEventListener('pagehide',()=>{
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted)worldEditSound?.suspend();
+    else worldEditSound?.dispose();
     redwashCommerceView?.close();
     firstDescent?.close();
     dungeonJournal?.dispose();dungeonJournal=null;
@@ -6536,4 +6546,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     closeButton:document.getElementById('captureClose'),
     canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost
   });
+  const audioContext=globalThis.AudioContext??globalThis.webkitAudioContext;
+  const soundControl=document.getElementById('worldSoundEffects');
+  if(soundControl&&typeof audioContext==='function'){
+    worldEditSound=mountWorldEditSound({gestureTarget:document,control:soundControl,
+      createContext:()=>new audioContext(),
+      canUnlock:()=>help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost,
+      blockNames:BLOCK_NAMES});
+  }else if(soundControl)soundControl.disabled=true;
 }
