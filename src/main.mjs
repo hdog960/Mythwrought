@@ -62,6 +62,7 @@ import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer} from './gpu-recovery.mjs';
 import {buildGpuPipeline} from './gpu-pipeline.mjs';
+import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {createVaultBackup,listVaultBackups,inspectVaultBackup,deleteVaultBackup} from './vault.mjs';
 import {mountainV8Storage,mountainV8DatabaseFactory,V8_ACTIVE_KEY,setMountainV8Active} from './manual-biomes/mountain-v8-isolated-storage.mjs';
 import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} from './mirror.mjs';
@@ -678,9 +679,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function initializeGpuPipeline(){
     const resources=buildGpuPipeline(gl,{
       terrainVertex:VS,terrainFragment:FS,
-      skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER
+      skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER,
+      skyFragmentOverride:refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true})
     });
     program=resources.terrainProgram;skyProgram=resources.skyProgram;
+    canvas.dataset.polishLunar=resources.skyRefined?'refined':'original';
     atPos=resources.atPos;atColor=resources.atColor;
     atUv=resources.atUv;atMat=resources.atMat;
     U=resources.uniforms;skyU=resources.skyUniforms;

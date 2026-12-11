@@ -8,7 +8,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const source=readFileSync(new URL('../sw-m5.js',import.meta.url),'utf8');
-const RELEASE='20261211-civ-profiled-cold-read-rc1';
+const RELEASE='20261211-polish-lunar-rc1';
 const CACHE='mythwrought-m5-shell-'+RELEASE;
 const PREVIOUS='mythwrought-m5-shell-20261129-veilreach-corrective-v2';
 const ROOT='https://example.test/Mythwrought/';
@@ -153,8 +153,8 @@ test('missing new Mob dependency fails atomically and retains prior shell',async
   assert.equal(candidate.all.get(PREVIOUS).size,1);
 });
 
-test('missing released mining trace or new history batch dependency refuses install and preserves previous-good app',async()=>{
- for(const missing of ['src/mining-trace.mjs','src/creative-integration/creative-voxel-batch.mjs']){
+test('missing mining, Creative history or lunar dependency preserves the previous offline app',async()=>{
+ for(const missing of ['src/mining-trace.mjs','src/creative-integration/creative-voxel-batch.mjs','src/polish/sky/lunar-shader.mjs']){
   const candidate=stage({missing});await assert.rejects(candidate.install(),/Cannot verify\/cache/);
   assert.equal(candidate.skipped,0);assert.equal(candidate.all.has(CACHE),false);assert.equal(candidate.all.get(PREVIOUS).size,1);
  }
