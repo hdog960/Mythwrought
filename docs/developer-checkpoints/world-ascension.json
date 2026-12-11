@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "526e82da7346ac7bbe0da23ba618d7e30dc880f6",
+  "head": "a6506d4c777e84d05db909a5fce1116714e1aaff",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original placement and paving references authenticated against the combined slot",
+  "phase": "Web Alpha 1.0 — two-site native receipt ownership",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The verified combined native save now proves both original seed −88 building and paving stage pairs, all four receipt references, the exact terrain source descriptor, and the current primary and matching native journals for base and sidecar contents. The proof retires after an observed physical save change or loss of authority. The isolated native audit wrote no receipts.",
-  "blocker": "Normal gameplay still needs the four actual canonical placement and paving receipts and a recoverable startup binding. Physical iPhone acceptance is unavailable in the workspace.",
-  "remaining": "Commit the two exact pairs through the original strict owner and existing exclusive save lease. Bind durable startup readiness, build the reviewed source package, qualify original traversal and services, and complete wider Alpha and physical phone gates.",
-  "next": "Use the existing Web Lock and strict UNI transaction owner to publish each verified placement and paving pair as an atomic two-operation sequence. Verify actual IndexedDB receipt bytes on cold restart, reject a stale physical proof, and replay a partially completed two-site startup without duplicating either site's receipts. Keep ordinary play gated until the full provider is connected.",
+  "done": "Committed the original placement and paving pair for each exact seed -88 city with the native gameplay transaction owner and physical slot lock. Chromium refused a changed furnishing primary, wrote one complete pair before denied authority at the second site, replayed the first pair on a fresh page, and recovered all exact revisions 1 and 2 through the canonical reader. Local physical save bytes stayed exact. Runtime remains v442.",
+  "blocker": "Normal startup still uses the original one-site seed -88 reservation. Production stays on the previous release pending full qualification.",
+  "remaining": "Mount the reviewed two-site source and cold readiness check in normal startup. Verify normal renderer, both sites and roles, preserved edits and offline recovery. Fulfill remaining Unified Alpha scope and physical iPhone qualification before deployment.",
+  "next": "Package the exact two compressed reviewed stages and introduce a recoverable preplay reservation for the combined seed -88 slot. Require exact bound source, both authoritative receipt pairs, and existing slot ownership before opening play. Protect older seed -88 saves and validate interrupted first launch before wiring ordinary gameplay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The native receipt-proof audit verified both original pairs and the combined physical slot. It refused a changed original placement record, an altered furnishing primary and a revoked lease. Restoring original bytes required a new proof, and a player edit retired that proof.",
-    "The exact v442 package still verifies 940 sources. The normal runtime and production release did not change."
+    "Native fixture built from original placement archives and readback",
+    "Chromium 156 native Web Locks, strict IndexedDB refusal, interrupted pair and cold retry",
+    "git diff --check"
   ],
   "files": [
+    "src/civilization/reviewed-authored-receipts.mjs",
     "src/civilization/reviewed-authored-placement-proof.mjs",
-    "src/civilization/reviewed-authored-construction.mjs",
-    "src/civilization/reviewed-authored-terrain.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/service-placement.mjs",
-    "src/age-of-integration/gameplay-transactions.mjs",
-    "tools/civilization/audit-reviewed-authored-terrain.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "tools/civilization/audit-reviewed-authored-receipts-browser.mjs"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-11/v442-reviewed-placement-proof.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v442-reviewed-construction-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-05/v337-negative88-32-bed-city.stage.json.gz"
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-11/v442-reviewed-authored-receipts.json",
+    "tools/civilization/audit-reviewed-authored-terrain.mjs"
   ]
 }
