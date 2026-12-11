@@ -94,6 +94,8 @@ For v478, run `node dev-recovery/probe-generated-aetherwilds-stone.mjs` to repla
 
 Candidate v479 adds the missing harvest-ray owner admission found during the stock stone replay. Use the same stone command to verify that aiming on the naturally supported ramp makes the neighboring deposit owner resident before Mine can commit. [Native two-owner regression](evidence/2026-12-11/v479-verdant-stone-observation-native.json)
 
+Installed v479 verified the neighboring owner came into view only after aiming from the original ramp. Stock Mine then credited one Verdant Stone and the same cave position and depleted deposit reopened offline. [Stock stone receipt and owner metrics](evidence/2026-12-11/v479-stock-generated-verdant-stone.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
