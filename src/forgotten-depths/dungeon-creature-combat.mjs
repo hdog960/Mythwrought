@@ -14,6 +14,15 @@ const roles = [
   ['drowned-revenant', 'zombie', 2.9],
   ['hollow-beast', 'troll', 5],
   ['dungeon-mimic', 'mimic'],
+  ['forgotten-knight', 'hollowbound', 3.15],
+  ['crypt-stalker', 'shardmaw', 2.15],
+  ['soulbound-guardian', 'troll', 2.9],
+  ['abyssal-warden', 'troll', 3.2],
+  ['ancient-executioner', 'troll', 2.15],
+  ['grave-crawler', 'giant-spider'],
+  ['chainbound-horror', 'troll', 2.9],
+  ['lantern-shade', 'wraith', 3.15],
+  ['tomb-weaver', 'giant-spider', 3.2],
 ];
 const entries = roles.map(([id, baselineId, reach]) => {
   const source = FD_SPECIES.find(spec => spec.id === 'fd-species:' + id);

@@ -14,6 +14,7 @@ import {candidateForRegion} from '../../src/forgotten-depths/foundation.mjs';
 import {buildGraph,graphStateBinding} from '../../src/forgotten-depths/graph.mjs';
 import {buildDungeonGeometry} from '../../src/forgotten-depths/geometry.mjs';
 import {furnishDungeon} from '../../src/forgotten-depths/interior.mjs';
+import {compileEncounters} from '../../src/forgotten-depths/encounters.mjs';
 import {createLiveMobSession} from '../../src/mobs/live-game.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
@@ -240,13 +241,19 @@ test('generated dungeon profile mounts its native site without changing the exac
   assert.equal(mounted.forgottenDepthsLayout.binding.identity.sourceVersion,'fd-v47-generated-site-r1');
   assert.equal(mounted.get(...socket),BLOCK.AIR);
   assert.equal(mounted.set(...socket,BLOCK.STONE),false);
-  const {graph,geometry,binding}=mounted.forgottenDepthsLayout;
+  const {graph,geometry,furnishing,binding}=mounted.forgottenDepthsLayout;
   const state={schema:1,...binding.identity,...Object.fromEntries(Object.keys(binding.catalog).map(field=>[field,[]])),
     discovered:graph.rooms.filter(room=>!room.secret).map(room=>room.id)};
   let player=null,session;
   const runtime=createForgottenDepthsLiveEncounter({world:mounted,
     owner:{read:()=>({dungeon:state}),isEncounterTerminal:()=>false},readPlayer:()=>player,
     readSession:()=>session,resident:()=>true,isCurrent:()=>true});
+  const encounterRows=compileEncounters(graph,geometry,furnishing,binding).rows;
+  assert.ok(encounterRows.length>0);
+  for(const row of encounterRows)for(const member of row.members){
+    const actorId=graph.dungeonId+'/'+graph.digest+'/'+member.id;
+    assert.equal(runtime.authority.profile(actorId,member.speciesId)?.id,member.speciesId);
+  }
   const prefix='fd:v1:27051:0:0/fd1:45e73d4cd889a3fc/encounter:r0.5:member:';
   assert.equal(runtime.world,mounted);
   assert.equal(runtime.candidate(prefix+'0')?.profile.id,'fd-species:vault-keeper');
