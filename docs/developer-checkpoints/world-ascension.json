@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f1d5a2ed19be6391121ff4f0e1366257593d1130",
+  "head": "42764c9ee1ae177d59359a35822f3f6973b03c9f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 — reviewed two-city package and preplay recovery",
+  "phase": "Web Alpha 1.0 — both seed -88 cities in stock offline Alpha Preview",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Pinned 481,018 compressed bytes of both original seed -88 sites in browser-addressable assets. The isolated startup now binds only the reserved pristine slot, repairs only exact original or staged native bytes under the existing lock, and opens play after recovering all four strict receipts. Chromium proved archive substitution refusal, unreserved seed protection, interrupted Pack 2 journal recovery, all 5,123 Pack 2 cells, 1,214 Manual 1/4 and 97 Pack 5 entries, an authored terrain removal after cold readback, and exact unrelated world bytes. Runtime remains v442.",
-  "blocker": "The packaged path is tested through native browser startup ports and still needs the normal game entry point. Existing live Home Screen release remains previous.",
-  "remaining": "Mount the package and original roles in ordinary Alpha Preview and the existing offline manifest. Qualify save/restore and both cities through normal game controls. Complete remaining Unified Alpha gates, including physical iPhone checks, before production.",
-  "next": "Connect the two-city reservation only on fresh seed -88 Alpha creation, retaining the old one-city reservation semantics. Resolve the authored terrain for stock startup and world switches, preserve compatible exports and snapshots, and add the exact source assets to the offline manifest. Prove stock new world, a normal edit, and cold reopen.",
+  "done": "Candidate v443 20261211-authored-cities-rc1 created both exact settlements offline via the existing world menu. Chromium reopened all 43 buildings, 4 exact receipts, 1,214 Manual 1/4 and 97 Pack 5 records, and the gameplay removal of one original Pack 2 paving piece. Librarian, publican, 32 households, market worker and guard registered together. Device vault, mirror and version-2 file export passed. A separate edited historical same-seed slot reopened exactly with zero new receipts. The installed software run measured 50.7 seconds to create and 12.5 seconds to reopen.",
+  "blocker": "Current v443 is the development branch's Alpha Preview. The production Home Screen app still serves the prior release. Physical iPhone qualification is pending.",
+  "remaining": "Finish fresh-slot import of the authored portable file. Continue closing the remaining Unified Alpha systems and authentic source admissions. Complete the target physical iPhone Home Screen and recorder gates before production release.",
+  "next": "Connect native fresh-slot v2 import to the existing file chooser. Verify the exact authored descriptor before new writes, preserve a claimed same seed and an independent historical slot, and cold-reopen exact imported terrain and Pack 2 changes with both original construction owners and the four native receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium 156 startup scope with genuine indexedDB and Web Locks",
-    "Pinned archive substitution and native Pack 2 journal interruption",
-    "Exact cold shape and authored edit recovery",
-    "git diff --check"
+    "44 focused update, cache, native profile, Pack 3, vault and mirror tests",
+    "948-source cache manifest rebuilt and verified",
+    "Installed Chromium 156 stock creation and true disconnected reopen",
+    "Separate Chromium preservation check for an edited historical seed -88"
   ],
   "files": [
-    "src/civilization/reviewed-authored-source.mjs",
+    "src/main.mjs",
     "src/civilization/reviewed-authored-startup.mjs",
-    "assets/civilization/negative88-authored/temperate.stage.json.gz",
-    "assets/civilization/negative88-authored/desert.stage.json.gz"
+    "src/civilization/reviewed-authored-source.mjs",
+    "src/mirror.mjs",
+    "src/vault.mjs",
+    "tools/civilization/audit-stock-authored-cities.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v442-reviewed-authored-startup.json",
-    "tools/civilization/audit-reviewed-authored-receipts-browser.mjs"
+    "docs/developer-checkpoints/evidence/2026-12-11/v443-stock-authored-cities.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v443-historical-negative88.json"
   ]
 }
