@@ -482,3 +482,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .stock-commerce-dialog article{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-block-start:1px solid #a38e65}
 .stock-commerce-dialog button{min-height:44px;padding:4px 10px;border:1px solid #af976a;border-radius:8px;background:linear-gradient(#4a615a,#2d4541);font-weight:700}
 .stock-commerce-dialog button:disabled{opacity:.65}
+
+#worldPhotoControls button{min-height:44px}
+#worldPhotoControls section{flex:1 0 100%}
+#worldPhotoControls section button{margin:0 5px 5px 0}
+#worldPhotoControls img{display:block;max-height:48dvh;object-fit:contain;margin-block:6px}
+#worldPhotoControls img[hidden],#worldPhotoControls p:empty{display:none}
+#worldPhotoControls p{margin:0}

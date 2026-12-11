@@ -57,6 +57,7 @@ import {mountWorldEditSound} from './polish/sound/live-edits.mjs';
 import {mountWorldEditParticles} from './polish/particle/live-edits.mjs';
 import {createCameraEffects} from './polish/camera/effects.mjs';
 import {permitsRenderPitch} from './polish/camera/view-guard.mjs';
+import {mountFixedPhoto} from './polish/photo/live.mjs';
 import {installGameUpdater} from './app-update.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
@@ -304,6 +305,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
   }
   let gameplayRecorder=null;
+  let photoMode=null;
   let worldEditSound=null;
   let worldEditParticles=null;
   let cameraEffects=null,cameraMotion=null;
@@ -1083,6 +1085,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // The original world-change code immediately installs a safe newPlayer.
     worldEditSound?.suspend();
     worldEditParticles?.pause();
+    photoMode?.interrupt('Photo mode closed: world changed.');
     g2CreativeEnabled=false;g2Flight=null;g2Controls=createG2ControlState();
     creativeActivationEpoch++;creativeSpawnSpecies=null;creativeHistory.reset();
     g2TouchVertical.up=g2TouchVertical.down=false;g2Epoch++;g2Sync();
@@ -4417,6 +4420,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.lookMode=lookMode;
       canvas.dataset.precision=String(precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight'));
       veilreachDistance.finishFrame();
+      photoMode?.confirm();
     }
   }
   const frameDriver=new ForegroundFrameDriver(
@@ -5226,6 +5230,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     buttonForageView?.refreshActions();
   };
   document.getElementById('closeHelp').onclick=()=>{
+    photoMode?.interrupt('Photo mode closed.');
     cancelAllPointers();document.getElementById('advancedMenu').open=false;help.hidden=true;
     if(g2CreativeEnabled)creativeInventory?.syncSelection();
     // Return keyboard/gamepad-like input focus to world after closing modal.
@@ -6094,6 +6099,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }else{
       worldEditSound?.dispose();
       worldEditParticles?.dispose();
+      photoMode?.dispose();
       cameraControl?.removeEventListener('change',configureCameraEffects);
       reducedMotion?.removeEventListener?.('change',configureCameraEffects);
     }
@@ -6638,7 +6644,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     saveLink:document.getElementById('captureSave'),
     shareButton:document.getElementById('captureShare'),
     closeButton:document.getElementById('captureClose'),
-    canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost
+    canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost&&!photoMode?.active()
   });
   const audioContext=globalThis.AudioContext??globalThis.webkitAudioContext;
   const soundControl=document.getElementById('worldSoundEffects');
@@ -6665,5 +6671,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     configureCameraEffects();
     cameraControl.addEventListener('change',configureCameraEffects);
     reducedMotion?.addEventListener?.('change',configureCameraEffects);
+  }
+  const photoRoot=document.getElementById('worldPhotoControls');
+  if(photoRoot&&cameraEffects){
+    const photoSettings=photoRoot.closest('details');
+    photoMode=mountFixedPhoto({canvas,root:photoRoot,camera:cameraEffects,urls:URL,worldToken:()=>world,
+      recorderState:()=>gameplayRecorder.state(),
+      canEnter:()=>photoSettings?.open===true&&!document.hidden&&!graphicsLost&&!help.hidden&&!exploration.isOpen()&&
+        !help.classList.contains('mw-inventory-paused')&&!g2Active()&&!nativeDimension&&!crossingBusy&&
+        document.getElementById('capturePanel').hidden});
   }
 }
