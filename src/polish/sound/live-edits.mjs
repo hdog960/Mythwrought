@@ -2,13 +2,14 @@ import { CUE_NAMES } from '../ambience/cues.mjs';
 import { createAmbience, ENVIRONMENTS } from '../ambience/loops.mjs';
 import { createMaterialResolver } from './bank.mjs';
 import { createSoundBus } from './bus.mjs';
-import { soundFromEdit } from './events.mjs';
+import { createSoundEvent, soundFromEdit } from './events.mjs';
 import { createOneShotMixer } from './mixer.mjs';
 
 export function mountWorldEditSound({ gestureTarget, control, ambienceControl, createContext, canUnlock, blockNames }) {
   const materialForBlock = createMaterialResolver(blockNames);
   let context, bus, mixer, attempted = false, disposed = false, nextEvent = 0;
   let ambience;
+  let walked = 0;
 
   function retireAmbience() {
     try { ambience?.dispose(); } catch {}
@@ -30,7 +31,21 @@ export function mountWorldEditSound({ gestureTarget, control, ambienceControl, c
   }
 
   function changeMuted() {
+    if (!control.checked) resetWalking();
     try { bus?.setRoute('sfx', { muted: !control.checked }); }
+    catch { disableAudio(); }
+  }
+
+  function effectsActive() {
+    return Boolean(mixer && bus.active() && control.checked);
+  }
+
+  function resetWalking() {
+    walked = 0;
+  }
+
+  function playEvent(event, listener) {
+    try { if (event) mixer.play(event, listener); }
     catch { disableAudio(); }
   }
 
@@ -53,6 +68,7 @@ export function mountWorldEditSound({ gestureTarget, control, ambienceControl, c
         context = createContext();
         bus = createSoundBus({ context });
         mixer = createOneShotMixer({ context, bus });
+        bus.subscribe(active => { if (!active) resetWalking(); });
       } catch {
         disableAudio();
       }
@@ -81,10 +97,21 @@ export function mountWorldEditSound({ gestureTarget, control, ambienceControl, c
 
   return Object.freeze({
     playPersistedEdit(result, listener) {
-      if (!mixer || !bus.active() || !control.checked) return;
+      if (!effectsActive()) return;
       const event = soundFromEdit({ id: 'world-edit:' + ++nextEvent, result, materialForBlock });
-      try { if (event) mixer.play(event, listener); }
-      catch { disableAudio(); }
+      playEvent(event, listener);
+    },
+    effectsActive,
+    resetWalking,
+    walk(distance, player, block, listener) {
+      if (!effectsActive() || !Number.isFinite(distance) || distance < .002) return;
+      walked += distance;
+      if (walked < .82) return;
+      walked %= .82;
+      const at = [player.x, player.feet, player.z], material = materialForBlock(block);
+      const event = createSoundEvent({ id: 'world-step:' + ++nextEvent, kind: 'footstep',
+        at, material, confirmed: true });
+      playEvent(event, listener);
     },
     ambienceActive() {
       return Boolean(ambience && ambienceControl.checked && bus.active());
@@ -93,6 +120,7 @@ export function mountWorldEditSound({ gestureTarget, control, ambienceControl, c
       ambience?.update(observation, dt);
     },
     suspend() {
+      resetWalking();
       if (bus) void bus.suspend().catch(() => {});
     },
     dispose() {

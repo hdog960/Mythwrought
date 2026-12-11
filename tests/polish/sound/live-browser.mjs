@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 const app = process.env.MYTHWROUGHT_SOUND_URL ?? 'http://127.0.0.1:4173/?production-ui=1';
 const particles = process.argv.includes('--particles');
 const landings = process.argv.includes('--landings');
+const gait = process.argv.includes('--gait');
 assert.ok(!landings || particles, 'Landing rehearsal requires the native particle probe');
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -17,7 +18,7 @@ try {
   const key = 'mythwrought-v002-world-179';
   const initial = { schema: 1, seed: 179, edits: [[16, 18, 0, 5], [16, 18, 1, 4], [17, 18, 0, 4]] };
 
-  await page.addInitScript(({ key, initial, particles }) => {
+  await page.addInitScript(({ key, initial, particles, gait }) => {
     if (!localStorage.getItem(key)) {
       localStorage.setItem(key, JSON.stringify(initial));
       localStorage.setItem('mythwrought-v002-selected-seed', '179');
@@ -33,7 +34,8 @@ try {
     const audioStart = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) {
       const result = audioStart.apply(this, args);
-      window.soundProbe.events.push({ raw: localStorage.getItem(key), duration: this.buffer.duration });
+      window.soundProbe.events.push({ raw: localStorage.getItem(key), duration: this.buffer.duration,
+        ...(gait ? { pose: window.__mythwroughtTest.m5ObservedPose() } : {}) });
       return result;
     };
     const capture = HTMLCanvasElement.prototype.captureStream;
@@ -62,7 +64,7 @@ try {
         return result;
       };
     }
-  }, { key, initial, particles });
+  }, { key, initial, particles, gait });
 
   const ready = () => page.waitForFunction(() => Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 20,
     null, { timeout: 120000 });
@@ -184,6 +186,7 @@ try {
   assert.equal((await probe()).contextStates.length, 0);
   let particleRecovery;
   let landingReplay;
+  let gaitReplay;
   if (particles) {
     console.error('Verify the native particle renderer after real WebGL context recovery');
     await page.evaluate(async () => {
@@ -237,6 +240,50 @@ try {
       landingReplay = { touchJumps: 2, activeInstances: 8, disabledDraws: 0, editBytesPreserved: true };
     }
   }
+  if (gait) {
+    console.error('Verify native footsteps at the original grounded cadence and silent muted movement');
+    const cdp = await context.newCDPSession(page);
+    const pad = await page.locator('#movePad').boundingBox();
+    assert.ok(pad, 'The native movement pad must be visible');
+    const thumb = { id: 1, x: pad.x + pad.width / 2, y: pad.y + pad.height / 2 };
+    const walkStart = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleport(.5, .5);
+      game.aimAt(15, 12, 0);
+      return game.m5ObservedPose();
+    });
+    const walk = async () => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [thumb] });
+      try {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove',
+          touchPoints: [{ ...thumb, y: thumb.y - pad.height * .4 }] });
+        await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().x >= 2.22);
+      } finally {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      }
+      await waitFrames(20);
+      return page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    };
+    await armAudio();
+    const before = (await probe()).events.length;
+    const beforeGait = await saved();
+    const start = await walkStart();
+    const activePose = await walk();
+    const steps = (await probe()).events.slice(before);
+    assert.equal(steps.length, 2);
+    assert.ok(steps.every(step => step.pose.onGround && JSON.stringify(JSON.parse(step.raw)) === JSON.stringify(beforeGait)));
+    const intervals = [steps[0].pose.x - start.x, steps[1].pose.x - steps[0].pose.x];
+    assert.ok(intervals.every(distance => distance >= .66 && distance <= .98));
+    await openSettings();
+    await mute.uncheck();
+    await closeSettings();
+    await walkStart();
+    const mutedPose = await walk();
+    assert.equal((await probe()).events.length, before + steps.length);
+    assert.deepEqual(await saved(), beforeGait);
+    gaitReplay = { touchMovement: true, intervals, durations: steps.map(step => step.duration), activeDistance: activePose.x - start.x,
+      mutedDistance: mutedPose.x - start.x, mutedFootsteps: 0, saveBytesPreserved: true };
+  }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({
     release: await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),
@@ -249,6 +296,7 @@ try {
       rejectedEditNoParticles: true, reducedMotionSuppressesParticles: true, particleRecovery,
     } : {}),
     ...(landings ? { landingReplay } : {}),
+    ...(gait ? { gaitReplay } : {}),
   }, null, 2));
 } finally {
   await browser.close();

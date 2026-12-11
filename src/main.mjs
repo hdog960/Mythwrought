@@ -476,7 +476,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
       gl.drawArrays(gl.TRIANGLES,0,nonblockVertexCount);
       if(scene&&direction&&!exploration.isOpen())
-        worldEditParticles?.canopy(world,objects,origin,direction,scene.pick,particleTerrainResident);
+        worldEditParticles?.canopy(world,objects,origin,direction,scene.pick,polishTerrainResident);
     }
     canvas.dataset.nonblockVertices=String(nonblockVertexCount);
     canvas.dataset.nonblockInstances=String(objects.length);
@@ -486,7 +486,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.nonblockTarget=hit?.instanceKey??'';
     return hit;
   }
-  function particleTerrainResident(x,y,z){
+  function polishTerrainResident(x,y,z){
     const section=runtimeSectionForY(y);
     return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
   }
@@ -3813,6 +3813,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function move(dt){
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
+    let ordinaryMotion=false;
     if(crossingBusy||dungeonDiscovery?.holdsGravity())jumpQueued=false;
     else if(nativeDimension){
       const next={...player};
@@ -3827,20 +3828,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // independent stepPlayer call that would detach the camera on iPhone.
       jumpQueued=false;
     }else{
+      ordinaryMotion=true;
       const beforeX=player.x,beforeZ=player.z,beforeFeet=player.feet,wasGrounded=player.onGround;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt);
       jumpQueued=false;
-      if(result.landed && !result.stepped){
+      const landed=result.landed&&!result.stepped;
+      if(landed)
         canvas.dataset.landings=String((Number(canvas.dataset.landings)||0)+1);
-        if(worldEditParticles&&!wasGrounded&&player.onGround&&dt>0&&dt<=.05&&
-          Math.hypot(player.x-beforeX,player.z-beforeZ)<=dt*5.5+.03&&Math.abs(player.feet-beforeFeet)<=1.05){
-          const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet-.065);
-          const block=particleTerrainResident(x,y,z)?world.get(x,y,z):BLOCK.AIR;
-          if(block!==BLOCK.AIR&&world.stagedNonblockClimb?.(player)!==true&&waterImmersion(world,player)<.35)
-            worldEditParticles.landing(world,player,result,block);
+      const distance=Math.hypot(player.x-beforeX,player.z-beforeZ);
+      const continuous=player.onGround&&dt>0&&dt<=.05&&distance<=dt*5.5+.03&&Math.abs(player.feet-beforeFeet)<=1.05;
+      const footstep=continuous&&wasGrounded&&!result.jumped&&distance>=.002&&worldEditSound?.effectsActive();
+      const landing=continuous&&!wasGrounded&&landed&&worldEditParticles;
+      if(!continuous||!wasGrounded||result.jumped)worldEditSound?.resetWalking();
+      if(footstep||landing){
+        const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet-.065);
+        const block=polishTerrainResident(x,y,z)?world.get(x,y,z):BLOCK.AIR;
+        if(block!==BLOCK.AIR&&world.stagedNonblockClimb?.(player)!==true&&waterImmersion(world,player)<.35){
+          if(footstep)worldEditSound.walk(distance,player,block,eye());
+          if(landing)worldEditParticles.landing(world,player,result,block);
+        }else{
+          worldEditSound?.resetWalking();
         }
       }
     }
+    if(!ordinaryMotion)worldEditSound?.resetWalking();
     const arrowsX=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0);
     const arrowsY=(keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0);
     if(arrowsX||arrowsY)look(arrowsX*dt*1.9,arrowsY*dt*1.6,1);
