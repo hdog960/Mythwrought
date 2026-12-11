@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
-  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -536,7 +537,7 @@ async function verifyAlphaRandomFallback(appUrl) {
   page.on('pageerror', error => errors.push(error.message));
   const randomSeed = 27051;
   const incompleteSeed = 42;
-  const randomGenerator = WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+  const randomGenerator = WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const generatedStep = [364, -174, 135];
   const signed = [180, -743, 19, -88];
   const confirmations = [];
@@ -577,6 +578,10 @@ async function verifyAlphaRandomFallback(appUrl) {
   const fresh = await save(randomSeed);
   assert.ok(fresh.every(Boolean));
   assert.deepEqual(await save(incompleteSeed), [null, null]);
+  const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource?.());
+  const dungeon = await dungeonSource();
+  assert.equal(dungeon.graph, 'fd1:45e73d4cd889a3fc');
+  assert.deepEqual(dungeon.socket, [424, -136, 139]);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
   startPhase('cold-open the random world offline');
@@ -584,6 +589,20 @@ async function verifyAlphaRandomFallback(appUrl) {
   assert.ok(response.fromServiceWorker());
   await settle(page, randomSeed, randomGenerator);
   assert.equal(await block(generatedStep), 0);
+  assert.deepEqual(await dungeonSource(), dungeon);
+  startPhase('walk into the mounted generated dungeon connector offline');
+  await page.evaluate(() => {
+    window.__mythwroughtTest.teleportCave(379, -136, 139);
+    window.__mythwroughtTest.aimAtStagedPoint(424.5, -134.45, 139.5);
+  });
+  await page.keyboard.down('w');
+  try {
+    await page.waitForFunction(() => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && pose.x > 382 && Math.abs(pose.feet + 136) < .025 && Math.abs(pose.z - 139.5) < .3;
+    }, null, { timeout: 40000 });
+  } finally { await page.keyboard.up('w'); }
+  assert.equal(await block(dungeon.socket), 0);
   assert.deepEqual(await save(randomSeed), fresh);
   const historicalKeys = historical.map(([key]) => key);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historicalKeys),
@@ -593,7 +612,7 @@ async function verifyAlphaRandomFallback(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: randomGenerator,
     randomSeed, generatedStep, skippedIncompleteSeed: incompleteSeed, occupiedSignedSeeds: signed,
     ordinaryButton: true, historicalWorldBytesPreserved: true,
-    exactOfflineColdReopen: true, startupTimings }, null, 2));
+    exactOfflineColdReopen: true, dungeon, nativeConnectorWalk: true, startupTimings }, null, 2));
   await context.close();
 }
 

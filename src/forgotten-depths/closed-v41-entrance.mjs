@@ -174,7 +174,8 @@ function validatesConstruction(world, storage) {
 }
 
 export function mountClosedV41Entrance(world, storage) {
-  const seed = world?.seed, site = reviewedSites.get(seed);
+  const seed = world?.seed, generated = world?.base?.generatedDungeonSite;
+  const site = generated ?? reviewedSites.get(seed);
   const generator = world?.base?.generationProfile?.generator;
   if (!site || world.forgottenDepthsSource ||
       (generator !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR && !isAetherwildsRelicGenerator(generator))) return world;
@@ -192,7 +193,7 @@ export function mountClosedV41Entrance(world, storage) {
 
   const furnishing = furnishDungeon(geometry, { architectureVersion: 6 });
   const binding = graphStateBinding(graph, {
-    profile: generator, sourceVersion: 'fd-v41-relocated-candidate-r2',
+    profile: generator, sourceVersion: generated ? 'fd-v47-generated-site-r1' : 'fd-v41-relocated-candidate-r2',
   });
   const retracts = retractCatalog(geometry, furnishing, binding);
   const floods = floodCatalog(geometry, furnishing, binding);

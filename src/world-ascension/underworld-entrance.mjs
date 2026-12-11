@@ -154,6 +154,7 @@ function indexedEntrance(cuts, openings, landing, descentCells = []) {
   return Object.freeze({
     lowestLanding: landing ? Object.freeze([landing.x, landing.feet, landing.z]) : null,
     descentCells: Object.freeze(descentCells),
+    cutKeys: () => cuts.values(),
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),
     // A five-owner window can span four chunk steps. The one-cell face

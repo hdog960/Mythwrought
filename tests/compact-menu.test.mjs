@@ -60,7 +60,7 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     window:{confirm:text=>{calls.push(['confirm',text]);return !cancel}},
     storageReadOnly:readOnly, mountainEnabled:true, changed:false, requireWorldTransfer:()=>{},
     newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false,
-    WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR:'mythwrought-world-ascension-v46',
+    WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:'mythwrought-world-ascension-v47',
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
     save:()=>{calls.push(['save-old']);return saveOK},
     isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),

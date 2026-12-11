@@ -3,8 +3,10 @@ import {test} from 'node:test';
 import {VoxelWorld,BLOCK,terrainHeight,meshChunk,chunkCoord} from '../../src/voxel.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
-import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR}
+import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
+  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR}
   from '../../src/environment-ground.mjs';
+import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
   restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
@@ -214,6 +216,24 @@ test('full Underworld admission reaches the alternate stair without changing the
   assert.equal(previous.lowestUnderworldLanding,null);
   assert.equal(previous.get(...routeCell),BLOCK.DEEPSTONE);
   assert.deepEqual(current.save(),previous.save(),'The two profiles own different terrain with no added player edits');
+});
+
+test('generated dungeon profile mounts its native site without changing the exact previous profile',()=>{
+  const seed=27051,storage=new LocalStorage(),socket=[424,-136,139];
+  const previous=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR)));
+  assert.equal(mountClosedV41Entrance(previous,storage),previous);
+  assert.equal(previous.get(...socket),BLOCK.DEEPSTONE);
+  const generator=WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  const image=previous.save();
+  const current=new Pack2LiveWorld(restoreFourRegionWorld(image,fourRegionProfile(seed,generator)));
+  const mounted=mountClosedV41Entrance(current,storage);
+  assert.equal(mounted.forgottenDepthsSource.graph,'fd1:45e73d4cd889a3fc');
+  assert.deepEqual(mounted.forgottenDepthsSource.socket,socket);
+  assert.equal(mounted.forgottenDepthsLayout.binding.identity.sourceVersion,'fd-v47-generated-site-r1');
+  assert.equal(mounted.get(...socket),BLOCK.AIR);
+  assert.equal(mounted.set(...socket,BLOCK.STONE),false);
+  assert.deepEqual(mounted.save(),image);
+  assert.equal(storage.length,0);
 });
 
 test('current profiled save opens exact paired bytes and keeps original recovery precedence',async()=>{

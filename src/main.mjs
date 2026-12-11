@@ -1,4 +1,4 @@
-import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR} from './environment-ground.mjs';
+import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -152,14 +152,14 @@ async function unusedCombinedSeed(storage,currentSeed){
     const seed=crypto.getRandomValues(new Int32Array(1))[0];
     if(!available(seed))continue;
     const generator=newWorldGeneratorFor(seed);
-    if(generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR)
+    if(generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR)
       await new Promise(resolve=>setTimeout(resolve,0));
     if(canAdmitCombinedRandomSeed(seed,generator))return seed;
   }
   return null;
 }
 function newWorldGeneratorFor(seed){
-  return alphaPreview&&!alphaSignedSeeds.includes(seed)?WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR:newWorldGenerator;
+  return alphaPreview&&!alphaSignedSeeds.includes(seed)?WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:newWorldGenerator;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
@@ -1566,7 +1566,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!firstDescentEnabled)return;
     const generator=world.base?.generationProfile?.generator;
     const signed=world.seed===180&&(alphaPreview?isAetherwildsRelicGenerator(generator):generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
-    const generated=alphaPreview&&generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR&&
+    const generated=alphaPreview&&isFullUnderworldGenerator(generator)&&
       world.base.generatedUnderworldDescentCells?.length>0;
     const supported=signed||generated;
     const next=supported&&canWriteFirstDescent()?world:null;

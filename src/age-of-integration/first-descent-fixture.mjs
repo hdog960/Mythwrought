@@ -3,7 +3,7 @@ import { caveSurveyorLocation, caveSurveyorSites, originalSurveyCave } from '../
 import { createGeneratedCaveSurvey } from '../age-of-discovery/generated-cave-surveyor.mjs';
 import { observeNaturalCave } from '../age-of-discovery/owner-observations.mjs';
 import { confirmQuestCompletion, questCompletionPlan, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
-import { WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR } from '../environment-ground.mjs';
+import { isFullUnderworldGenerator } from '../environment-ground.mjs';
 import { collides } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 
@@ -63,10 +63,10 @@ export { caveSurveyorLocation };
 export async function openFirstDescent({ indexedDB, world, readPlayer, readRevision, resident, isCurrent }) {
   const profileId = world.base.generationProfile.generator;
   const generatedCells = new Set((world.base.generatedUnderworldDescentCells ?? []).map(cell => cell.join(',')));
-  const signed = profileId !== WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+  const signed = !isFullUnderworldGenerator(profileId);
   if (signed ? world.seed !== 180 : generatedCells.size === 0)
     throw Error('No native First Descent location is available in this world');
-  const locationId = signed ? signedLocationId : 'cave:underworld:v46:' + world.seed + ':descent';
+  const locationId = signed ? signedLocationId : 'cave:underworld:' + profileId.split('-').at(-1) + ':' + world.seed + ':descent';
   const allowedCell = signed ? signedCell : cell => generatedCells.has(cell.join(','));
   const generatedSurvey = signed ? null : createGeneratedCaveSurvey(world.seed);
   const findSurveyLocation = generatedSurvey?.location ?? caveSurveyorLocation;

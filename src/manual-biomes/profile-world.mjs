@@ -32,7 +32,8 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
-  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+  isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
@@ -58,6 +59,8 @@ import {MOUNTAIN_V8_PLANT_PATTERNS} from './mountain-v8-vegetation-cells.mjs';
 import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
 import {createVeilreachSource} from '../veilreach/source.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
+import {Pack2LiveWorld} from '../pack2-world.mjs';
+import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admission.mjs';
 
 // NEVER change a legacy generation profile's physical natural baseline.
 // M4 created worlds use v4; existing M3 (v3) Desert and M2 (v2) profiles
@@ -72,15 +75,18 @@ export const isEnvironmentGenerator=generator=>originalEnvironmentGenerator(gene
 class IncompleteUnderworldRouteError extends Error {
   constructor(){super('No complete generated Underworld route is available for this seed');}
 }
+class MissingNativeDungeonSiteError extends Error {
+  constructor(){super('No verified native Forgotten Depths site is available for this seed');}
+}
 export function canAdmitCombinedRandomSeed(seed,generator){
   try{
     combinedEnvironmentCaves(seed);
-    if(generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR)
+    if(isFullUnderworldGenerator(generator))
       new FourRegionWorld(seed,fourRegionProfile(seed,generator));
     return true;
   }
   catch(error){
-    if(error instanceof IncompleteUnderworldRouteError)return false;
+    if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError)return false;
     if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
       const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
       if(Array.isArray(failures)&&failures.length>0&&failures.every(f=>
@@ -133,7 +139,7 @@ export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
-  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
+  WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -190,6 +196,7 @@ export class FourRegionWorld extends VoxelWorld{
   #ascensionEntrance;
   #ascensionNearbyEntrance;
   #ascensionMiddleEntrance;
+  #generatedDungeonSite;
   #mirrorfrostPond;
   #ascensionPeaks;
   #peaksRaw;
@@ -351,7 +358,7 @@ export class FourRegionWorld extends VoxelWorld{
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
       if(nearbyUnderworld)this.#ascensionNearbyEntrance=nearbyAscensionEntrance(this,this._snowSource.raw);
-      const requireGallery=identity.generator===WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
+      const requireGallery=isFullUnderworldGenerator(identity.generator);
       const northGallery=isConnectedUnderworldGenerator(identity.generator);
       const lowestGallery=northGallery||identity.generator===WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR;
       if(middleUnderworld)this.#ascensionMiddleEntrance=middleAscensionEntrance(
@@ -363,6 +370,10 @@ export class FourRegionWorld extends VoxelWorld{
       if(aetherwildsGateway)this.#aetherwildsGateway=createAscensionAetherwildsGateway(
         this,(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
         {includeRelicSite:lowestGallery||identity.generator===WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR});
+      if(identity.generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR){
+        this.#generatedDungeonSite=planGeneratedDungeonSite(new Pack2LiveWorld(this));
+        if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
+      }
     }
   }
   _columnPlan(x,z){
@@ -763,6 +774,8 @@ export class FourRegionWorld extends VoxelWorld{
   }
   get lowestUnderworldLanding(){return this.#ascensionMiddleEntrance?.lowestLanding??null;}
   get generatedUnderworldDescentCells(){return this.#ascensionMiddleEntrance?.descentCells??null;}
+  generatedUnderworldCutKeys(){return this.#ascensionMiddleEntrance?.cutKeys()??[];}
+  get generatedDungeonSite(){return this.#generatedDungeonSite??null;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
