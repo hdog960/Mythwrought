@@ -41,7 +41,9 @@ const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-vil
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
 const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-plots');
-const alphaGeneratedGatewayExpedition = alphaGeneratedSeedPlots || process.argv.includes('--alpha-generated-gateway-expedition');
+const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
+const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber;
+const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
 const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
@@ -937,7 +939,7 @@ async function verifyGeneratedGateway(appUrl) {
   assert.equal(record.receipts[0].claim, site);
   assert.deepEqual(JSON.parse(record.state).inventory, { aetherheart: 1 });
 
-  if (!alphaGeneratedSeedPlots) {
+  if (!alphaGeneratedResource) {
     startPhase('cold-open the generated gateway and replay the relic claim offline');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await settle(page, seed, generator);
@@ -955,7 +957,7 @@ async function verifyGeneratedGateway(appUrl) {
     historical.map(([, value]) => value));
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, site, dungeon, pose,
-    ordinaryNewWorldOffline: true, originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedSeedPlots,
+    ordinaryNewWorldOffline: true, originalRelicReceipt: record.receipts[0], exactOfflineRelicReplay: !alphaGeneratedResource,
     historicalWorldsPreserved: occupied,
     ...(expedition ? { expedition } : {}), startupTimings }, null, 2));
   await context.close();
@@ -1027,22 +1029,18 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
   assert.ok(Math.abs(arrival.pose.feet - expected.feet) < .03 && arrival.pose.onGround);
   assert.equal(arrival.owners.owners, 4);
   assert.equal(arrival.error, 0);
-  if (alphaGeneratedSeedPlots) {
-    const crops = await verifyGeneratedSeedPlots({ readRelic, status, ready });
+  if (alphaGeneratedResource) {
+    const ports = { readRelic, status, ready };
+    const result = alphaGeneratedSeedPlots ? { crops: await verifyGeneratedSeedPlots(ports) } :
+      { timber: await verifyGeneratedVerdantTimber(ports) };
     assert.deepEqual(await save(seed), afterMining);
-    return { edits, arrival, crops, mainSaveExact: true };
+    return { edits, arrival, ...result, mainSaveExact: true };
   }
-  await page.locator('#menu').click();
-  const advanced = page.locator('#advancedMenu');
-  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
-  await page.locator('#save').click();
-  await status('Aetherwilds position saved');
+  await saveGeneratedAetherwildsPosition(status);
   const savedPosition = await readRelic();
 
   startPhase('cold-open the exact offline landing and return through the original rod');
-  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  await ready();
-  await status('Restored your Aetherwilds position');
+  await reopenGeneratedAetherwilds(ready, status);
   assert.equal(await readRelic(), savedPosition);
   await page.evaluate(({ x, y, z }) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + .72, z + .5), expected.rod);
   await tap('Return through the rod');
@@ -1054,6 +1052,51 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
   assert.deepEqual(await save(seed), afterMining);
   return { edits, arrival, recoveredRevision: beforeReturn.revision, returnReceipt: returned.receipts.at(-1),
     offlinePositionExact: true, mainSaveExact: true };
+}
+
+async function saveGeneratedAetherwildsPosition(status) {
+  await page.locator('#menu').click();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
+  await page.locator('#save').click();
+  await status('Aetherwilds position saved');
+}
+
+async function reopenGeneratedAetherwilds(ready, status) {
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+}
+
+async function verifyGeneratedVerdantTimber({ readRelic, status, ready }) {
+  const witness = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v477-generated-verdant-timber-route.json', import.meta.url)));
+  const expected = { cell: witness.target, material: 'aw:dreamwood-trunk', resource: 'verdant-timber', item: 'dreamwood-log' };
+  const hint = page.locator('#targetInfo'), label = 'Dreamwood Log · Mine';
+  const prior = JSON.parse(await readRelic());
+  startPhase('mine the original Dreamwood trunk through stock Mine');
+  await moveToDungeonStation(witness.pose);
+  await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), witness.aim);
+  await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, label, { timeout: 60000 });
+  await page.locator('#dig').tap();
+  await status('Mined Dreamwood Log');
+  const mined = JSON.parse(await readRelic()), state = JSON.parse(mined.state);
+  assert.equal(mined.revision, prior.revision + 1);
+  assert.deepEqual(mined.receipts.slice(0, prior.revision), prior.receipts);
+  assert.deepEqual(state.minedResources, [expected]);
+  assert.equal(state.inventory[expected.item], 1);
+  assert.deepEqual(JSON.parse(mined.receipts.at(-1).outcome), { ...expected, quantity: 1 });
+  assert.notEqual(await hint.textContent(), label);
+  await saveGeneratedAetherwildsPosition(status);
+  const saved = await readRelic();
+
+  startPhase('cold-open the harvested tree and recover the exact timber receipt offline');
+  await reopenGeneratedAetherwilds(ready, status);
+  assert.equal(await readRelic(), saved);
+  assert.notEqual(await hint.textContent(), label);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { deposit: expected, receipt: mined.receipts.at(-1), exactOfflineRecovery: true,
+    nativeCoursePositions: witness.route.length, noSecondMiningTarget: true };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
@@ -1095,25 +1138,16 @@ async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
     assert.equal(state.inventory[crop.item], 0);
     assert.deepEqual(state.seedPropagation[index].cell, crop.plot.cell);
   }
-  await page.locator('#menu').click();
-  const advanced = page.locator('#advancedMenu');
-  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
-  await page.locator('#save').click();
-  await status('Aetherwilds position saved');
+  await saveGeneratedAetherwildsPosition(status);
   const saved = await readRelic();
-  async function reopen() {
-    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-    await ready();
-    await status('Restored your Aetherwilds position');
-  }
   startPhase('cold-open the two growing crops with their exact inventory debits');
-  await reopen();
+  await reopenGeneratedAetherwilds(ready, status);
   await label(crops.at(-1).name + ' · Growing');
   assert.equal(await readRelic(), saved);
 
   startPhase('advance one original world day and harvest both crops offline');
   await page.clock.setFixedTime(new Date(Math.max(...state.seedPropagation.map(crop => crop.readyAt)) + 1000));
-  await reopen();
+  await reopenGeneratedAetherwilds(ready, status);
   for (const crop of crops) {
     await target(crop.plot, crop.matureAim);
     await label(crop.name + ' · Reap with Mine');

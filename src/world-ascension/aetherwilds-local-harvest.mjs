@@ -4,6 +4,7 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const source = 'aetherwilds:natural-harvest';
 const miningSource = 'aetherwilds:natural-mining';
@@ -14,20 +15,25 @@ const mature = new Map(ACQUISITION16.filter(entry => /mature.*harvest/.test(entr
 const miningFamilies = new Map(RESOURCE_FAMILIES10.filter(family => family.method === 'mining')
   .map(family => [family.id, Object.freeze({ ...family,
     item: ACQUISITION16.find(entry => entry.source === family.material)?.item ?? family.id })]));
-// These finite deposits were admitted in the fully progressed seed-19
-// world, away from the protected rooms, ramps and travel landings.
+// Each finite deposit has an original terrain and supported mining approach.
 const miningSites = new Map([
-  ['-1896:36:-1992', 'verdant-timber'],
-  ['-1396:-51:-2264', 'verdant-stone'],
-  ['-2220:40:-1838', 'elder-bark'],
-  ['-1863:-58:-3429', 'fungal-stone'],
-  ['1309:-42:524', 'mire-mineral'],
-  ['-1207:-35:-1952', 'prism-mineral'],
-  ['-478:-37:-2560', 'sun-stone'],
+  [19, new Map([
+    ['-1896:36:-1992', 'verdant-timber'],
+    ['-1396:-51:-2264', 'verdant-stone'],
+    ['-2220:40:-1838', 'elder-bark'],
+    ['-1863:-58:-3429', 'fungal-stone'],
+    ['1309:-42:524', 'mire-mineral'],
+    ['-1207:-35:-1952', 'prism-mineral'],
+    ['-478:-37:-2560', 'sun-stone'],
+  ])],
+  [GENERATED_AETHERWILDS_GATEWAY_SEED, new Map([
+    ['296:23:-520', 'verdant-timber'],
+  ])],
 ]);
 
 export function aetherwildsMiningFamily(seed, cell) {
-  return seed === 19 ? miningFamilies.get(miningSites.get(cellKey(cell))) : undefined;
+  const sites = miningSites.get(seed);
+  return sites ? miningFamilies.get(sites.get(cellKey(cell))) : undefined;
 }
 
 export const aetherwildsItemName = id => id.replace(/^aw:/, '').split('-')

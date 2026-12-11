@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v476 adds Cloud Clover and Sun Grass seed plots near the original v49 Aetherwilds arrival on seed 27193. The original gateway, paired rod and same-save Drowned Monarch fight are qualified in v475. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v477 adds the original Dreamwood deposit on generated Aetherwilds seed 27193. The original gateway, paired rod and same-save Drowned Monarch fight are qualified in v475. Cloud Clover and Sun Grass crops were qualified in v476. All six original Forgotten Depths bosses and twenty creature profiles use the native combat owner. Start from the current checkpoint’s `next` field. The existing public Home Screen remains on the prior release while the target iPhone checks and remaining Web Alpha work are open. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Latest checkpoint](world-ascension.json) · [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md)
 
 ## Continue the generated v47 desert village
 
@@ -85,6 +85,8 @@ Run `--alpha-generated-drowned-monarch` with the same Chromium test to reproduce
 For candidate v476, run `node dev-recovery/probe-generated-aetherwilds-seed-plots.mjs` for the exact native approach, original plant and soil targeting, the unchanged signed plot data on seed 19 and the one-world-day projection. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-seed-plots` for original seed gathering, stock sowing and harvest across cold offline recovery. [Generated seed plots and routes](evidence/2026-12-11/v476-generated-seed-plots-native.json)
 
 The installed v476 crop replay passed both stock planting debits, the exact cold offline restore, and both stock harvest credits after advancing the browser clock by one original world day. Earlier world saves and the five original gateway edits remained exact. [Installed crop replay](evidence/2026-12-11/v476-stock-generated-seed-plots.json)
+
+For v477, run `node dev-recovery/probe-generated-aetherwilds-timber.mjs` for the original Dreamwood mining approach and safe post-cut return. Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-generated-verdant-timber` for stock Mine and exact disconnected recovery. [Native Dreamwood proof](evidence/2026-12-11/v477-generated-verdant-timber-native.json) · [Original route](evidence/2026-12-11/v477-generated-verdant-timber-route.json)
 
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
