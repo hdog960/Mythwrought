@@ -1622,6 +1622,8 @@ Qualify the existing gameplay recorder in the target physical iPhone's landscape
 
 Start with 30 seconds. If it fails at the original settings, repeat at 25, 20, 15, 10 and 5 seconds in that order, stopping at the first reliable duration. Each candidate has one fixed maximum and matching release metadata. Report a blocker if 5 seconds fails.
 
+On December 11, the creator's target iPhone discarded a 30-second clip for size. The creator selected 20 seconds for the next candidate. Verify 20 seconds on the target device at the existing capture settings and qualify the permitted duration on the exact final integrated build.
+
 Record full-length clips with sustained motion in dense settlement, flight and combat scenes. Verify decoded duration, canvas and output dimensions, moving frames throughout, observed frame rate, encoded bytes and smooth game response compared with the same scene without recording. Verify early stop, preview playback, the saved file, native Share and discard after backgrounding. Record the iPhone model, iOS version, build revision and clip evidence before signing off. Keep the existing offline and historical-save checks.
 
 Publish complete evidence and remaining limitations.

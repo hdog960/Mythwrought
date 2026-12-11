@@ -10,6 +10,7 @@ import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budg
 
 const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4211/';
 const output = process.env.VEILREACH_EVIDENCE ?? '/tmp/mythwrought-veilreach-nearby';
+const saveOnly = process.argv.includes('--save-only');
 const seed = 180, oldKey = worldSlotKey(179);
 const oldSave = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
 const sky = createSkylands(seed, VEILREACH_SOURCE_V2);
@@ -20,7 +21,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 const context = await browser.newContext({ viewport: { width: 640, height: 300 }, hasTouch: true, isMobile: true });
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
-const report = { seed, generator, browser: browser.version(), errors: [] };
+const report = { seed, generator, browser: browser.version(), saveOnly, errors: [] };
 const wait = (test, arg, timeout = 90000) => page.waitForFunction(test, arg, { timeout, polling: 120 });
 const menu = () => page.locator('#menu').click();
 const back = () => page.locator('#closeHelp').click();
@@ -87,38 +88,44 @@ try {
   await advanced();
   await page.locator('#startRendererCapture').click();
   await back();
-  await aim(crown.x, crown.y, crown.z);
-  await wait(() => Number(document.querySelector('#scene').dataset.loadedChunks) >= 15);
-  await sample('ground', false);
-  await shot('01-ground.png');
+  if (saveOnly) {
+    // This is the already-witnessed landing from the full flight test.
+    await checkpoint(56, 114, 38);
+    await wait(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  } else {
+    await aim(crown.x, crown.y, crown.z);
+    await wait(() => Number(document.querySelector('#scene').dataset.loadedChunks) >= 15);
+    await sample('ground', false);
+    await shot('01-ground.png');
 
-  // Stage the original clear approach, then use the game controls for ascent,
-  // horizontal streaming, and an ordinary double-tap landing.
-  await checkpoint(42, 46, 28);
-  await aim(crown.x, 80, crown.z);
-  await wait(() => {
-    const d = document.querySelector('#scene').dataset;
-    return Number(d.upperDrawnVertices) > 0 && (Number(d.upperGpuOwners) >= 3 || Number(d.pendingChunks) === 0);
-  });
-  await sample('underside', true);
-  await shot('02-near-underside.png');
+    // Stage the original clear approach, then use the game controls for ascent,
+    // horizontal streaming, and an ordinary double-tap landing.
+    await checkpoint(42, 46, 28);
+    await aim(crown.x, 80, crown.z);
+    await wait(() => {
+      const d = document.querySelector('#scene').dataset;
+      return Number(d.upperDrawnVertices) > 0 && (Number(d.upperGpuOwners) >= 3 || Number(d.pendingChunks) === 0);
+    });
+    await sample('underside', true);
+    await shot('02-near-underside.png');
 
-  await checkpoint(0, top + 12, 0);
-  await page.locator('#g2bFlightEnable').check();
-  await flightToggle();
-  await wait(() => window.__mythwroughtTest.flightInfo().active);
-  await page.locator('#scene').focus();
-  await aim(crown.x, top + 9, crown.z);
-  await hold('w', ({ x, z }) => {
-    const position = window.__mythwroughtTest.flightInfo().position;
-    return Math.hypot(x + .5 - position.x, z + .5 - position.z) < 2.2;
-  }, { x: crown.x, z: crown.z });
-  await aim(crown.x + 4, top - 4, crown.z + 3);
-  await wait(() => Number(document.querySelector('#scene').dataset.upperDrawnVertices) > 0);
-  await sample('crownApproach', true);
-  await shot('03-near-crown.png');
-  await flightToggle();
-  await wait(() => !window.__mythwroughtTest.flightInfo().active && window.__mythwroughtTest.m5ObservedPose().onGround);
+    await checkpoint(0, top + 12, 0);
+    await page.locator('#g2bFlightEnable').check();
+    await flightToggle();
+    await wait(() => window.__mythwroughtTest.flightInfo().active);
+    await page.locator('#scene').focus();
+    await aim(crown.x, top + 9, crown.z);
+    await hold('w', ({ x, z }) => {
+      const position = window.__mythwroughtTest.flightInfo().position;
+      return Math.hypot(x + .5 - position.x, z + .5 - position.z) < 2.2;
+    }, { x: crown.x, z: crown.z });
+    await aim(crown.x + 4, top - 4, crown.z + 3);
+    await wait(() => Number(document.querySelector('#scene').dataset.upperDrawnVertices) > 0);
+    await sample('crownApproach', true);
+    await shot('03-near-crown.png');
+    await flightToggle();
+    await wait(() => !window.__mythwroughtTest.flightInfo().active && window.__mythwroughtTest.m5ObservedPose().onGround);
+  }
   report.landing = await pose();
   assert.ok(report.landing.feet >= 100);
   console.log('landing', JSON.stringify(report.landing));
@@ -152,8 +159,12 @@ try {
   assert.equal(report.flightCapture.renderer, 'resident-chunks');
   assert.ok(report.flightCapture.framesWithVisibleUpper > 0 && report.flightCapture.uploadedUpperBytes > 0);
   assert.equal(report.flightCapture.contextLosses, 0);
-  const readSaves = () => page.evaluate(({ keys }) => keys.map(key => localStorage.getItem(key)),
-    { keys: [oldKey, worldSlotKey(seed), worldSlotKey(seed) + SAVE_JOURNAL_SUFFIX] });
+  const readSaves = () => page.evaluate(async ({ oldKey, key, journal }) => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const isolated = mountainV8Storage(localStorage);
+    const active = isolated.getItem(key) !== null ? isolated : localStorage;
+    return [localStorage.getItem(oldKey), active.getItem(key), active.getItem(journal)];
+  }, { oldKey, key: worldSlotKey(seed), journal: worldSlotKey(seed) + SAVE_JOURNAL_SUFFIX });
   const prior = await readSaves();
   assert.equal(prior[0], oldSave);
   assert.ok(prior[1]?.includes(JSON.stringify([...edit.cell, 0])));
