@@ -124,6 +124,8 @@ The v51 desert village at `civ:surface-v1:27193:0:0` uses six original Builder v
 
 Run `node dev-recovery/probe-v51-desert-workdays.mjs STAGE` on the decompressed village bundle to reproduce the original Sunshale attendant and Redwash merchant routes on the exact paved save. The native test uses a disposable placement receipt. The original merchant’s production terms and both stock workdays retain their separate gates. [Native village workday evidence](evidence/2026-12-11/v487-v51-desert-workdays-native.json)
 
+The closed v51 replay passed all six entrances, original placement and paving receipts, and the exact cold save. Use the new scope and receiving intake with the existing v47 bounded payloads. Run `node tools/civilization/audit-city-catalog-path.mjs PINNED_BUILDER BOUNDED_DIRECTORY --hearth-village --native-report=NATIVE_REPORT --admission-report=INTAKE_REPORT --lease --candidate-sheet=CANDIDATES` before packaging a scoped approval. [Stock v51 village evidence](evidence/2026-12-11/v487-v51-desert-village-browser.json) · [Verified receiving intake](evidence/2026-12-11/v487-v51-desert-village-intake.json) · [Entrance captures](evidence/2026-12-11/v487-v51-desert-village-entrances)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
