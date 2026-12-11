@@ -34,6 +34,21 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v462 connects the generated Shattered Oracle to native combat and tests the exact original arena and damage. Use the current checkpoint’s `next` field and `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs --alpha-random-dungeon-quest` for the stock dungeon and quest replay. Its v461 predecessor confirmed the creature writer and offline entrance, then timed out during the first room crossing. The earlier v444 stock import preserves both seed −88 cities and their exact receipts, and installed Linux WebKit verified the original upgrade and historical offline save. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v461 partial browser evidence](evidence/2026-12-11/v461-generated-dungeon-browser-partial.json)
 
+## Continue the generated v47 desert village
+
+The current native stage contains six exact Builder versions and 318 paving cells on freshly generated seed 27051, region `[−2,2]`. The rehearsal used the v462 candidate and an isolated slot. Use the exact stage, native report and existing closed-game qualification path to verify all six entrances and stock save recovery before preparing approval receipts. [Native report](evidence/2026-12-11/v462-generated-village-cohort-native.json) · [Compressed disposable stage](evidence/2026-12-11/v462-generated-village-stage.json.gz)
+
+```sh
+evidence=docs/developer-checkpoints/evidence/2026-12-11
+village_work=$(mktemp -d)
+mkdir "$village_work/visuals"
+gzip -dc "$evidence/v462-generated-village-stage.json.gz" > "$village_work/stage.json"
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-closed-game-browser.mjs \
+  --surveyed-village="$village_work/stage.json" \
+  --surveyed-evidence="$evidence/v462-generated-village-cohort-native.json" \
+  --placement-identities --generated-village-visuals="$village_work/visuals"
+```
+
 ## Physical iPhone recorder qualification
 
 Once the exact release candidate is available on the target iPhone, open the installed Home Screen icon in landscape. Under Menu → Advanced → Game Updates, verify the displayed Build against the candidate. Under Device Check, tap Run Device Check and copy the report. Record the iPhone model and iOS version alongside it. Keep the existing icon and saves for the update and offline reopen. The extended personal playtest is separate from these release checks.
