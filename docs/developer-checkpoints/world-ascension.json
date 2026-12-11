@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a73e8784cba2fd709e6cdb589d09b347029d8369",
+  "head": "6fff1b6090302c631b9c18e39b79f57c7ceebbbc",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Native six-building desert village on the fresh v51 world",
+  "phase": "Native original Sunshale and Redwash workdays in the v51 village",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The seed 27193 v51 native settlement survey placed the six exact original Builder structures in region 0,0 at [439,9,325]. The original player and structure owners verified 2,551 authored positions, 35 door pairs and five supported links. The native road stage added 351 paving cells. The placement and paving writer reproduced exact saved draft bytes in a disposable slot. The lease rejected unsaved source, withdrawn eligibility, a new reservation and reverted terrain changes. All six effective source versions match the existing v47 and v48 cohort exactly.",
-  "blocker": "The combined installed v487 Fungal replay is in flight. The physical Home Screen and Recorder gates require the target iPhone.",
-  "remaining": "Qualify all six closed-game entrances, the visuals and cold native save, then obtain the scoped catalog and stock writer proof before packaging this village in normal New World. Finish the current v487 installed Fungal replay and remaining Web Alpha workstreams.",
-  "next": "Run the serial installed closed-game village replay with the exact v51 stage and native report after the combined Fungal replay exits.",
+  "done": "On the exact paved disposable v51 village save, the original Sunshale attendant completed both 20-position paths to or from the five-lamp court. The original Redwash merchant completed both 16-position shifts, and the canonical grounded service observed the original counter at [437,11,352]. Both services withheld access from an adjacent incorrect pose. The original version and orientation were preserved, and the source output reproduced byte for byte.",
+  "blocker": "The v487 Fungal replay is in flight. The physical Home Screen and Recorder gates require the target iPhone.",
+  "remaining": "Run the installed closed-game village entrances and visuals, scoped catalog approval, stock village writer and both original stock workdays. Complete the combined installed v487 Fungal replay and remaining Web Alpha workstreams.",
+  "next": "Collect the combined v487 Fungal replay outcome and run the serial installed v51 village entrance and visual proof.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-settlement-survey.mjs PINNED_BUILDER --generated-desert-intake --generated-spore-profile --generated-region=0,0 --natural-layout --batched-search --native-stage=PATH --leased-write --paved-road passed the six original placements, both stages and the scoped lease rules.",
-    "The natural v51 site survey inspected 81 regions without mutating the save. The six canonical IDs and exact source versions matched v48. The compressed stage expanded byte-for-byte and git diff --check passed."
+    "node dev-recovery/probe-v51-desert-workdays.mjs STAGE passed exact stage identity, both original native workdays and both grounded service access checks. The evidence reproduced byte for byte."
   ],
   "files": [
-    "tools/civilization/audit-settlement-survey.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-village-stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-village-sites.json"
+    "dev-recovery/probe-v51-desert-workdays.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v487-v51-desert-workdays-native.json",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "Decompress the staged bundle and use tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --generated-village-visuals=EMPTY_DIRECTORY with CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium.",
-    "Reuse the original v47 bounded geometry. All new approvals require the exact v51 generator and civ:surface-v1:27193:0:0 site.",
+    "Use the exact staged village bundle. Preserve the original civilian schedules and scope both workdays to the reviewed v51 placement receipt.",
     "The released Home Screen remains on 20261129-veilreach-corrective-v2."
   ]
 }
