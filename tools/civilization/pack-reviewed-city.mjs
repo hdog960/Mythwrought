@@ -24,6 +24,11 @@ const releases = new Map([
     directory: 'negative743-woodland', reviewed: 'v395-woodland-reviewed-catalog.json', transport: 'v395-woodland-approval-transport.json',
     stock: 'v395-woodland-stock-reviewed-region.json', stage: '2026-12-10/v395-woodland.stage.json.gz',
   }],
+  ['--generated-desert-village', {
+    directory: 'seed27051-desert-village', date: '2026-12-11',
+    reviewed: 'v462-generated-village-reviewed-catalog.json', transport: 'v462-generated-village-approval-transport.json',
+    stock: 'v462-generated-village-stock-reviewed-region.json', stage: '2026-12-11/v462-generated-village-stage.json.gz',
+  }],
   ['--town', {
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
@@ -51,14 +56,14 @@ const releases = new Map([
 ]);
 const release = releases.get(mode);
 assert.ok(builderPath && geometryPath && !extra.length && release,
-  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town, --snow, --mountain, --larkhollow, --brookmere or --duneflute');
+  'Pass the pinned Builder checkout, reviewed geometry directory and optionally --temperate, --woodland, --town, --snow, --mountain, --larkhollow, --brookmere, --duneflute or --generated-desert-village');
 const builder = resolve(builderPath), geometry = resolve(geometryPath);
 const root = new URL('../../', import.meta.url);
 const evidence = new URL('docs/developer-checkpoints/evidence/', root);
 const output = new URL('assets/civilization/' + release.directory + '/', root);
 const sharedRuntime = new URL('assets/civilization/seed42/catalog-runtime.mjs', root);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const readEvidence = async name => JSON.parse(await readFile(new URL('2026-12-10/' + name, evidence), 'utf8'));
+const readEvidence = async name => JSON.parse(await readFile(new URL((release.date ?? '2026-12-10') + '/' + name, evidence), 'utf8'));
 const [review, transport, stock, bundle, index, packet, native] = await Promise.all([
   readEvidence(release.reviewed), readEvidence(release.transport), readEvidence(release.stock),
   readFile(new URL(release.stage, evidence)),

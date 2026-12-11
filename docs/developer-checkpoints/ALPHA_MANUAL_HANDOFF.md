@@ -40,6 +40,8 @@ The current native stage contains six exact Builder versions and 318 paving cell
 
 Run this Chromium command by itself on the software-renderer host. The serial rehearsal entered all six buildings and recovered the exact terrain and receipt pair. Its matching source intake and bounded payloads are available for the scoped catalog review. [Completed closed-game qualification](evidence/2026-12-11/v462-generated-village-browser.json) · [Exact intake](evidence/2026-12-11/v462-generated-village-intake.json) · [Six bounded source payloads](evidence/2026-12-11/v462-generated-village-bounded.tar.gz)
 
+The six-version catalog approval is pinned to the exact v47 village placement and road. Unpack the bounded payload archive into a fresh directory and decompress `v462-generated-village-approvals.json.gz` there as `approvals.json`. Use that directory as `MYTHWROUGHT_REVIEWED_FIXTURE_DIR` and the detached Builder checkout as `MYTHWROUGHT_BUILDER_CHECKOUT`. Run `node tools/civilization/audit-ordinary-city-recovery.mjs STAGE --stock-reviewed-region` to verify the approved sources through the ordinary native writer. [Scoped review](evidence/2026-12-11/v462-generated-village-review-record.json) · [Exact approval packet](evidence/2026-12-11/v462-generated-village-approvals.json.gz)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
