@@ -1,26 +1,30 @@
 import { ACQUISITION16 } from '../aetherwilds/harvest-sixteen.mjs';
 import { BOUNDS, DIMENSION } from '../aetherwilds/provider.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const recordKeys = ['cell', 'plant', 'item', 'count', 'readyAt'];
 const exact = (row, keys) => row && Object.keys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
-const sameCell = (candidate, cell) => Array.isArray(candidate) && candidate.length === 3 &&
+const sameCell = (candidate, cell) => Array.isArray(candidate) && candidate.length === 3 && Array.isArray(cell) && cell.length === 3 &&
   candidate.every((value, index) => value === cell[index]);
 const safeTime = value => Number.isSafeInteger(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER - SKY_DAY_MS;
 
-function renewal(field, cell, plant, observation, source, claim) {
+function renewal(field, sites, plant, observation, source, claim) {
   const { item } = ACQUISITION16.find(entry => entry.source === plant);
-  return Object.freeze({ field, cell: cell && Object.freeze(cell), plant, item, observation, source, claim });
+  const cellsBySeed = sites && Object.freeze(Object.fromEntries(Object.entries(sites)
+    .map(([seed, cell]) => [seed, Object.freeze(cell)])));
+  return Object.freeze({ field, cellsBySeed, plant, item, observation, source, claim });
 }
 
 export const AETHERWILDS_FLORA_RENEWALS = Object.freeze([
-  renewal('willowCuttings', [-1932, 43, -1914], 'aw:silver-willow-leaves', 'cutting', 'aetherwilds:renewable-cutting', 'willow'),
+  renewal('willowCuttings', { 19: [-1932, 43, -1914], [GENERATED_AETHERWILDS_GATEWAY_SEED]: [260, 31, -538] },
+    'aw:silver-willow-leaves', 'cutting', 'aetherwilds:renewable-cutting', 'willow'),
   renewal('rosebellHarvests', null, 'aw:rosebell', 'regrowth', 'aetherwilds:renewable-harvest', 'rosebell'),
 ]);
 
 export function aetherwildsFloraRenewal(seed, cell, material) {
   return AETHERWILDS_FLORA_RENEWALS.find(entry => entry.plant === material &&
-    (!entry.cell || seed === 19 && sameCell(cell, entry.cell)));
+    (!entry.cellsBySeed || sameCell(entry.cellsBySeed[seed], cell)));
 }
 
 export function aetherwildsRenewalRecords(saved) {
@@ -34,9 +38,9 @@ export function createAetherwildsFloraRenewalOwner(site, actorId, seed, readTarg
     const sighting = readTarget();
     return sighting?.[renewal.observation] === true && aetherwildsFloraRenewal(seed, sighting.cell, sighting.plant) === renewal ? sighting : null;
   };
-  const key = (point, count) => site.id + ':' + claimPrefix + ':' + (renewal.cell ? '' : point.join(':') + ':') + count;
+  const key = (point, count) => site.id + ':' + claimPrefix + ':' + (renewal.cellsBySeed ? '' : point.join(':') + ':') + count;
   function validate(saved) {
-    if (!saved || (renewal.cell && Array.isArray(saved))) return false;
+    if (!saved || (renewal.cellsBySeed && Array.isArray(saved))) return false;
     const cells = new Set();
     return aetherwildsRenewalRecords(saved).every(record => {
       if (!exact(record, recordKeys) || !Array.isArray(record.cell) || record.cell.length !== 3 ||
@@ -62,7 +66,7 @@ export function createAetherwildsFloraRenewalOwner(site, actorId, seed, readTarg
     if (request.attemptId !== claim) return null;
     const { cell, plant, item } = target;
     const record = { cell, plant, item, count, readyAt: pending.time + SKY_DAY_MS };
-    const next = renewal.cell ? record : [...rows.filter(row => row !== previous), record];
+    const next = renewal.cellsBySeed ? record : [...rows.filter(row => row !== previous), record];
     if (!validate(next)) return null;
     return { claim,
       state: JSON.stringify({ ...state, [field]: next,

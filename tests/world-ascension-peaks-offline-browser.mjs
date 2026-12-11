@@ -44,7 +44,8 @@ const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowS
 const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-plots');
 const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
 const alphaGeneratedStone = process.argv.includes('--alpha-generated-verdant-stone');
-const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone;
+const alphaGeneratedWillow = process.argv.includes('--alpha-generated-silver-willow');
+const alphaGeneratedResource = alphaGeneratedSeedPlots || alphaGeneratedTimber || alphaGeneratedStone || alphaGeneratedWillow;
 const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.includes('--alpha-generated-gateway-expedition');
 const alphaGeneratedGateway = alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
@@ -1035,6 +1036,7 @@ async function verifyGeneratedGatewayExpedition({ seed, fresh, readRelic, status
     const ports = { readRelic, status, ready };
     let result;
     if (alphaGeneratedSeedPlots) result = { crops: await verifyGeneratedSeedPlots(ports) };
+    else if (alphaGeneratedWillow) result = { willow: await verifyGeneratedSilverWillow(ports) };
     else {
       const { id, name, material, item } = alphaGeneratedStone
         ? { id: 'stone', name: 'Verdant Stone', material: 'aw:verdant-stone', item: 'verdant-stone' }
@@ -1111,6 +1113,51 @@ async function verifyGeneratedVerdantDeposit({ readRelic, status, ready }, { id,
   return { deposit: expected, receipt: mined.receipts.at(-1), exactOfflineRecovery: true,
     nativeCoursePositions: witness.route.length, noSecondMiningTarget: true,
     depositOwner, ownerPresentBeforeAim: beforeOwners.keys.includes(depositOwner), ownerCountAtAim: afterOwners.owners };
+}
+
+async function verifyGeneratedSilverWillow({ readRelic, status, ready }) {
+  const witness = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v480-generated-verdant-willow-route.json', import.meta.url)));
+  const { target: cell, pose, aim } = witness;
+  const plant = 'aw:silver-willow-leaves', item = 'silver-willow-cutting';
+  const label = 'Silver Willow Leaves · Cut with Mine';
+  const visible = expected => page.waitForFunction(({ label, expected }) =>
+    (document.querySelector('#targetInfo').textContent === label) === expected, { label, expected }, { timeout: 60000 });
+  async function cut(previous, count) {
+    await visible(true);
+    await page.locator('#dig').tap();
+    await status('Cut Silver Willow Cutting');
+    await visible(false);
+    const saved = JSON.parse(await readRelic()), state = JSON.parse(saved.state);
+    const receipt = saved.receipts.at(-1);
+    const { time } = JSON.parse(receipt.request.evidence);
+    const readyAt = time + 24 * 60 * 1000;
+    assert.equal(saved.revision, previous.revision + 1);
+    assert.deepEqual(saved.receipts.slice(0, previous.revision), previous.receipts);
+    assert.deepEqual(state.willowCuttings, { cell, plant, item, count, readyAt });
+    assert.equal(state.inventory[item], count);
+    assert.deepEqual(JSON.parse(receipt.outcome), { cell, plant, item, quantity: 1, readyAt });
+    return { saved, receipt, readyAt };
+  }
+  startPhase('cut the original generated Silver Willow through stock Mine');
+  await moveToDungeonStation(pose);
+  await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), aim);
+  const first = await cut(JSON.parse(await readRelic()), 1);
+  await saveGeneratedAetherwildsPosition(status);
+  const persisted = await readRelic();
+  startPhase('cold-open the exact cut and its unexpired growth time offline');
+  await reopenGeneratedAetherwilds(ready, status);
+  await visible(false);
+  assert.equal(await readRelic(), persisted);
+
+  startPhase('advance one original world day and cut the same native leaf again');
+  await page.clock.setFixedTime(new Date(first.readyAt + 1000));
+  await reopenGeneratedAetherwilds(ready, status);
+  const second = await cut(JSON.parse(persisted), 2);
+  assert.notEqual(second.receipt.claim, first.receipt.claim);
+  assert.equal(await page.locator('#scene').evaluate(scene => scene.getContext('webgl2').getError()), 0);
+  return { cell, nativeCoursePositions: witness.route.length, first: first.receipt, second: second.receipt,
+    exactOfflineRecovery: true, originalGrowthMs: second.readyAt - JSON.parse(second.receipt.request.evidence).time };
 }
 
 async function verifyGeneratedSeedPlots({ readRelic, status, ready }) {
