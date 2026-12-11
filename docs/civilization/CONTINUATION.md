@@ -1580,3 +1580,13 @@ Installed Chromium used the stock touch movement pad and compared 63 real sky an
 The installed v434 profile kept its exact save offline when the camera module was withheld. Complete v435 verified all 931 public assets. The manifest verified 933 sources and all 123 focused tests passed. [Actual camera uniforms and installed update](../developer-checkpoints/evidence/2026-12-11/v435-original-guarded-camera.json)
 
 Serve the checkout over loopback HTTP and run `node tests/polish/camera-browser.mjs`.
+
+### Original fixed-field Photo and the Personal Codex checkpoint
+
+Candidate v436 `20261211-polish-photo-rc1` mounts the original Photo controls in Advanced and captures only after the current scene completes a draw. Photo retains the 72-degree projection, pauses the existing cosmetic camera and excludes video capture while its lease is active.
+
+Installed Chromium encoded a 596 × 369 PNG with 1,496 sampled colors. Save Photo downloaded the exact 234,512-byte preview. Capturing again released the replaced URL. Real resize and WebGL loss closed the mode. After leaving Photo, the game produced a video-only REC preview at the original 24 FPS request, and the exact historical save reopened offline.
+
+With the Photo source withheld, the same installation kept v435 and reopened its prior save offline. The complete v436 retry verified all 937 public assets. The manifest verified 939 sources and all 162 focused tests passed. The latest complete 2,612-test root regression remains v428. [Installed Photo, REC and update evidence](../developer-checkpoints/evidence/2026-12-11/v436-original-fixed-photo.json) · [Exact v428 root regression](../developer-checkpoints/evidence/2026-12-11/v428-complete-root-regression.json)
+
+Personal Codex resumes from the published writer record and checkpoint. The next software slice is the original twilight and stellar appearance module. Its eight original isolated tests passed. The module remains pending integration and native renderer qualification. The final physical iPhone and creator playtest gates remain open. [Personal Codex handoff](../developer-checkpoints/ALPHA_MANUAL_HANDOFF.md#personal-codex-after-the-business-session-ends) · [Retained twilight source](https://github.com/hdog960/Mythwrought/blob/57a119b6dd37ebb531ec53d6c6faa1bfce64d11d/src/polish/sky/twilight-stars.mjs)
