@@ -32,7 +32,7 @@ Send the ZIP and the `publishedHead` reported by the command with the copy-ready
 
 ## Current Personal Codex development
 
-Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v437 integrates the exact retained Twilight and Stars sources in the original sky pass. The installed Chromium profile retained the historical save offline and recovered the existing lunar shader after a real context loss. Continue the current checkpoint’s next task. Use the [Unified Alpha acceptance gates](../civilization/UNIFIED_ALPHA_ROADMAP.md#12-unified-acceptance-gates) and the [continuation register](../civilization/CONTINUATION.md) for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [v437 installed evidence](evidence/2026-12-11/v437-original-twilight-stars.json)
+Personal received Business’s published release and claimed the Web Alpha assignment. Candidate v437 integrates the exact retained Twilight and Stars sources in the original sky pass. The installed Chromium profile retained the historical save offline and recovered the existing lunar shader after a real context loss. Continue the current checkpoint’s next task. Use the Unified Alpha roadmap and continuation register for the remaining work. The Unreal developer receives the final Web Alpha reference after the release gates pass. [Unified Alpha roadmap](../civilization/UNIFIED_ALPHA_ROADMAP.md) · [Continuation register](../civilization/CONTINUATION.md) · [v437 installed evidence](evidence/2026-12-11/v437-original-twilight-stars.json)
 
 ## Physical iPhone recorder qualification
 

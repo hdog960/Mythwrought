@@ -43,14 +43,14 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
 }
 
 function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualRows, roofRows) {
-  const originalEditCount = world.save().edits.length;
+  const originalEditCount = world.edits.size;
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {
     for (let y = fromY; y < toYExclusive; y++) {
       requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'House foundation is occupied');
       requirePlacement(world.set(x, y, z, BLOCK.STONE), 'House foundation was refused');
     }
   }
-  requirePlacement(world.save().edits.length === originalEditCount + plan.foundationCells, 'House foundation differs from its plan');
+  requirePlacement(world.edits.size === originalEditCount + plan.foundationCells, 'House foundation differs from its plan');
   for (const { x, z, fromY, toYExclusive } of approachFill) {
     for (let y = fromY; y < toYExclusive; y++) {
       requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'House approach is occupied');

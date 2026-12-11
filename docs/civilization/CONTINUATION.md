@@ -1594,3 +1594,9 @@ Personal Codex resumes from the published writer record and checkpoint. The next
 ### Retained twilight and stellar appearance
 
 Candidate v437 `20261211-polish-twilight-rc1` restores the byte-identical UNI appearance module and applies its horizon, zenith and stellar bounds in the existing sky pass. Chromium read the rendered dawn uniforms from the installed offline build. Terrain fog and cloud uniforms kept their original values. Reduced motion held the stars still and kept them visible. A forced Twilight shader rejection during real context restoration retained the lunar shader and its three phase vectors. The historical schema-1 save reopened byte for byte. The manifest verified 940 sources and all 70 focused checks passed. [Twilight, lunar fallback and installed evidence](../developer-checkpoints/evidence/2026-12-11/v437-original-twilight-stars.json)
+
+### Native foundation counts in settlement startup
+
+Candidate v438 `20261211-hearth-foundation-count-rc1` verifies each foundation against the existing terrain edit table. The native check now reads the count without serializing and sorting the accumulated save twice per house. Four reads on the paved Brookmere save checked the same 84,483 edits. The exact pinned Builder replay reproduced all twelve Duneflute buildings and both archived stage digests. All 21 focused tests passed. [Foundation count and exact native stages](../developer-checkpoints/evidence/2026-12-11/v438-hearth-foundation-count.json)
+
+The v438 Linux WebKit run validated all 938 public candidate assets and retained all 371 previous cache entries. The disconnected navigation came from the service worker, but the scene timed out waiting for 18 loaded chunks. Continue with the installed cold-render diagnosis before relying on this browser result for release. [Installed browser result](../developer-checkpoints/evidence/2026-12-11/v438-hearth-foundation-count.json)

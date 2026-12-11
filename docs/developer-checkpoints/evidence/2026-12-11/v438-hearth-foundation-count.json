@@ -1,0 +1,53 @@
+{
+  "release": "20261211-hearth-foundation-count-rc1",
+  "manifestSha256": "dd8caf8fb967ed922a95b23992472d97d765274db1b0df8f7c99e46abfbacafa",
+  "manifestSources": 940,
+  "focusedTestsPassed": 21,
+  "foundationCount": {
+    "checks": 4,
+    "rows": 84483,
+    "legacyMs": 436.227,
+    "canonicalMs": 0.067
+  },
+  "native": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "scope": {
+      "site": "civ:surface-v1:180:3:3",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "predecessor": {
+      "scope": {
+        "site": "civ:surface-v1:180:4:-2",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d",
+      "nativeSaveSha256": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625"
+    },
+    "linkLengths": [
+      26,
+      103,
+      79,
+      119,
+      60,
+      150,
+      27,
+      80,
+      73,
+      17,
+      212
+    ],
+    "buildings": 12,
+    "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+    "pavedSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7",
+    "placementAndPavingMatchArchive": true
+  },
+  "installedWebKit": {
+    "priorRelease": "20261129-veilreach-corrective-v2",
+    "candidatePublicAssetDigestsVerified": 938,
+    "retainedPriorAssets": 371,
+    "coldNavigationServedByWorker": true,
+    "coldSceneQualification": "Timed out after 120 seconds waiting for 18 loaded chunks. The earlier save was exact before the cold boot. No installed WebKit pass is claimed."
+  }
+}
