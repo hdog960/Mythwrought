@@ -120,6 +120,8 @@ For v487, run `node dev-recovery/probe-generated-aetherwilds-bloom-sanctum.mjs` 
 
 The v51 desert village at `civ:surface-v1:27193:0:0` uses six original Builder versions and 351 paving cells. Decompress its stage, then run `tests/civ-closed-game-browser.mjs` with `--surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --generated-village-visuals=EMPTY_VISUAL_DIRECTORY` after the Fungal replay. The existing six v47 bounded geometry payloads match the v51 selection exactly. Use their exact versions with the new v51 scope during catalog review. [Native village stage and entrances](evidence/2026-12-11/v487-v51-desert-village-native.json) · [Compressed scope stage](evidence/2026-12-11/v487-v51-desert-village-stage.json.gz)
 
+Run `node dev-recovery/probe-v51-desert-workdays.mjs STAGE` on the decompressed village bundle to reproduce the original Sunshale attendant and Redwash merchant routes on the exact paved save. The native test uses a disposable placement receipt. The original merchant’s production terms and both stock workdays retain their separate gates. [Native village workday evidence](evidence/2026-12-11/v487-v51-desert-workdays-native.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)
