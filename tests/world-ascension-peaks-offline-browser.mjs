@@ -845,6 +845,12 @@ async function verifyAlphaExtendedCreation(appUrl) {
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3 &&
     Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, null, { timeout: startupTimeout });
 
+  startPhase('install the candidate worker alongside the historical worlds');
+  await page.evaluate(async scope => {
+    const { ensureM5OfflineCache } = await import(scope + 'src/manual-biomes/m5-offline-registration.mjs');
+    const installed = await ensureM5OfflineCache();
+    if (!installed.supported) throw Error(installed.reason);
+  }, scope);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
   startPhase('create the extended reviewed world with the origin disconnected');

@@ -13,7 +13,7 @@ const compass = { se: [1, 1], sw: [-1, 1], ne: [1, -1], nw: [-1, -1] };
 // offer exists. Keep the original native owners' exact authored mesh costs.
 export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, quadrant) {
   const accepted = [];
-  const gpuRefusals = {}, entranceRefusals = {};
+  const gpuRefusals = {}, gpuRefusalsByOwner = {}, entranceRefusals = {};
   let centers;
   const budgetWorld = { seed: world.seed, get: world.get.bind(world), edits: world.base.edits };
 
@@ -41,6 +41,8 @@ export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, q
       if (!(error instanceof RangeError) || !(error.message === 'Pack 3 physical chunk GPU budget exceeded' ||
           error.message.startsWith('Manual 1/4 pre-save GPU chunk vertex budget exceeded:'))) throw error;
       gpuRefusals[plan.canonicalId] = (gpuRefusals[plan.canonicalId] ?? 0) + 1;
+      const owner = error.message.startsWith('Pack 3') ? 'Pack 3' : 'Manual 1/4';
+      gpuRefusalsByOwner[owner] = (gpuRefusalsByOwner[owner] ?? 0) + 1;
       return false;
     }
     if (!probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing)) {
@@ -57,6 +59,7 @@ export function createNativeHearthSurvey(world, overlays, hearthsDoorCrossing, q
       centers ??= districtOffsets.map(([dx, dz]) => [x + east * dx * site.radius, y, z + south * dz * site.radius]);
       return { centers, radius: 2 * site.radius, stride: 1, supportApproach: true, acceptPlacement };
     },
-    evidence() { return { quadrant, centers, gpuRefusals: { ...gpuRefusals }, entranceRefusals: { ...entranceRefusals } }; },
+    evidence() { return { quadrant, centers, gpuRefusals: { ...gpuRefusals }, gpuRefusalsByOwner: { ...gpuRefusalsByOwner },
+      entranceRefusals: { ...entranceRefusals } }; },
   };
 }

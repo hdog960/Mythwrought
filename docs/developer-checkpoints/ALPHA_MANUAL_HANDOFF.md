@@ -56,6 +56,8 @@ The v469 replay qualified all six stock entrances, the exact cold placement and 
 
 Candidate v470 packages the exact v48 site using the shared v47 geometry and uses the same original citizen owner. The stock writer passed both native receipts before packaging. Run the installed probe with `--alpha-extended-village-services` to exercise New World from the disconnected cache, check the reviewed village and generated dungeon and recover both worker saves. [Stock writer proof](evidence/2026-12-11/v469-v48-desert-village-stock-reviewed.json)
 
+New World passed the disconnected v470 creation and exact compound save checks. A second native Snow survey starts from the exact paved v48 desert save. Use the latest checkpoint for the receiving region and quadrant. The first northwest corridor refused the original physical chunk budgets. [Offline imports audit](evidence/2026-12-11/v470-offline-source-audit.json) · [Recorded Snow refusal](evidence/2026-12-11/v470-v48-snow-northwest-refusal.json)
+
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-11
 village_work=$(mktemp -d)

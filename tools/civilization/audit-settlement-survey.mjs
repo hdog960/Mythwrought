@@ -34,6 +34,7 @@ const townSource = flags.includes('--town-source');
 const useTownIntake = completedFixture === '--archived-town-intake';
 const snowSource = flags.includes('--snow-source');
 const useSnowIntake = completedFixture === '--archived-snow-intake';
+const useExtendedSnow = useExtendedDungeon && useSnowIntake;
 const woodlandSource = flags.includes('--woodland-source');
 const brookmereSource = completedFixture === '--archived-brookmere';
 const predecessorFlag = flags.find(flag => flag.startsWith('--after-paving='));
@@ -44,10 +45,10 @@ const quadrant = quadrantFlag?.slice('--snow-quadrant='.length);
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
-  (!useExtendedDungeon || useGeneratedIntake) &&
-  (useGeneratedIntake ? /^-?[0-4],-?[0-4]$/.test(generatedRegion ?? '') && !preserveOasisAccess : !generatedRegionFlag) &&
+  (!useExtendedDungeon || useGeneratedIntake || useExtendedSnow && natural && predecessorPath) &&
+  (useGeneratedIntake || useExtendedSnow ? /^-?[0-4],-?[0-4]$/.test(generatedRegion ?? '') && !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
-  (!predecessorFlag || predecessorPath && brookmereSource && paved) &&
+  (!predecessorFlag || predecessorPath && (brookmereSource || useExtendedSnow) && paved) &&
   (!(oasisSource || townSource) || natural) && (!preserveOasisAccess || oasisSource) &&
   (!(woodlandSource || brookmereSource) || !natural) &&
   (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
@@ -60,7 +61,7 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
     'or --generated-desert-intake --generated-region=X,Z with --natural-layout and optional --extended-dungeon for v48. ' +
     'Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
-    'Use --archived-brookmere with --paved-road and --after-paving=PATH for the six original Brookmere poses in a paved world.');
+    'Use --after-paving=PATH with --paved-road for archived Brookmere or the extended Snow intake.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));
 let sourceEvidence = 'v292-shared-second-residence-native.json';
@@ -111,6 +112,11 @@ if (useGeneratedIntake) {
   originalPlots = fixtureBundle.buildings;
   assert.deepEqual(originalPlots.map(({ canonicalId: id, sourceVersion: version, origin, turns }) => ({ id, version, origin, turns })),
     signedNative.plotted);
+  if (useExtendedSnow) {
+    const seed = 27070;
+    scope = { seed, generator: WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
+      site: 'civ:surface-v1:' + seed + ':' + generatedRegion.replace(',', ':') };
+  }
 } else if (brookmereSource) {
   const { sourceHead, seed, generator, site, contracts, road } = fixtureBundle;
   assert.equal(sourceHead, builderHead);
