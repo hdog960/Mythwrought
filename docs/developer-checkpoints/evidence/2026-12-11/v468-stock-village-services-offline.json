@@ -1,0 +1,133 @@
+{
+  "release": "20261211-generated-dungeon-mimic-rc1",
+  "chromium": "156.0.8078.79",
+  "generator": "mythwrought-world-ascension-v47",
+  "reviewedSeed": 27051,
+  "generatedStep": [
+    364,
+    -174,
+    135
+  ],
+  "nativeSeedSelection": true,
+  "occupiedSignedSeeds": [
+    180,
+    -743,
+    19,
+    -88
+  ],
+  "ordinaryButton": true,
+  "historicalWorldBytesPreserved": true,
+  "exactOfflineColdReopen": true,
+  "dungeon": {
+    "id": "fd:v1:27051:0:0",
+    "graph": "fd1:45e73d4cd889a3fc",
+    "entrance": [
+      435,
+      -136,
+      139
+    ],
+    "hub": [
+      465,
+      -136,
+      139
+    ],
+    "socket": [
+      424,
+      -136,
+      139
+    ],
+    "theme": "forbidden-archives",
+    "architecture": 6,
+    "closedGates": 15
+  },
+  "nativeConnectorWalk": true,
+  "dungeonQuest": null,
+  "village": {
+    "scope": {
+      "site": "civ:surface-v1:27051:-2:2",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v47"
+    },
+    "authoredPlots": 6,
+    "pavingCells": 318,
+    "sample": [
+      -1171,
+      9,
+      1863
+    ],
+    "receiptRevisions": [
+      1,
+      2
+    ],
+    "exactOfflineColdReopen": true
+  },
+  "villageServices": {
+    "court": {
+      "id": "sunshale-court-27051--2-2",
+      "label": "Sunshale Court of the Five Lamps",
+      "point": [
+        -1169,
+        15,
+        1792
+      ]
+    },
+    "counter": {
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "sourceRevision": 0,
+      "point": [
+        -1083,
+        15,
+        1849
+      ]
+    },
+    "attendant": {
+      "id": "citizen:sunshale:27051:-2:2:attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-lamp-court",
+      "restored": true,
+      "actor": {
+        "id": "mob-kvf-6",
+        "position": [
+          -1168.6156962453495,
+          15,
+          1792.5000805052016
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "merchant": {
+      "id": "citizen:redwash:27051:-2:2:merchant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": true,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-kvf-5",
+        "position": [
+          -1084.6000625347092,
+          15,
+          1849.5083683584157
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactOfflineWorkdays": true
+  },
+  "startupTimings": [
+    {
+      "phase": "create the unused reviewed generated world through stock New World",
+      "seed": 27051,
+      "elapsedMs": 42722
+    },
+    {
+      "phase": "restore both generated village workdays from the offline slot",
+      "seed": 27051,
+      "elapsedMs": 20869
+    }
+  ]
+}
