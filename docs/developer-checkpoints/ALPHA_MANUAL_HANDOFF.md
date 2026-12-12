@@ -611,3 +611,7 @@ The original five-room school is available as the third reviewed v55 Desert City
 ## v570 Eastern Desert Town and Cinnabar
 
 The original eastern town at seed −1247 region [2,3] uses sixteen original Builder versions and 1,245 cobbles across fifteen native links. The alternate v55 preview commissions its own placement and paving receipts when starting a fresh seed. Installed Survival walked from the original east Cinnabar arcade to the Split Yard Exchange and recovered the new Town and all three local Adventure receipts offline. The east and west receipts stayed in their respective site scopes. [Scoped Builder proof and original visual pins](evidence/2026-12-12/v570-eastern-town-scoped-review.json) · [Exact stock Adventure replay](evidence/2026-12-12/v570-eastern-cinnabar-browser.json)
+
+## v571 Cap Waddler and Mycelial Lurker in the surveyed Fungal Expanse
+
+The fresh v80 profile admits both original Fungal species at their verified natural habitats on seed −757 and retains the three surveyed Verdant species and the original Wind and Fungal trials. Native traversal verified both directions at both habitats from the existing Fungal approach. After loopback setup at the beginning of those native trail segments, installed Survival walked to both habitats, observed the original actors, recovered all five original identities offline and returned through the paired rod. [Native habitats and routes](evidence/2026-12-12/v571-fungal-native-habitats.json) · [Exact installed wildlife recovery](evidence/2026-12-12/v571-fungal-wildlife-browser.json)

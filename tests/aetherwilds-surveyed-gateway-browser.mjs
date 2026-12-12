@@ -5,7 +5,7 @@ import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-tra
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -17,12 +17,15 @@ const withWind=process.argv.includes('--wind-reliquary');
 const withWillow=process.argv.includes('--silver-willow');
 const withStone=process.argv.includes('--verdant-stone');
 const withDreamwood=process.argv.includes('--dreamwood');
-const withVerdantWildlife=process.argv.includes('--verdant-wildlife');
+const withFungalWildlife=process.argv.includes('--fungal-wildlife');
+const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const generator=withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const habitats=withVerdantWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
+const fungalHabitats=withFungalWildlife?(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v571-fungal-native-habitats.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
 const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
 const waitForGlider=()=>wait(home=>{
   const wildlife=JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}');
@@ -98,6 +101,14 @@ async function followWildlifeTrail(points){
       },[x,feet,z],{timeout:12000,polling:'raf'});
     }finally{await page.keyboard.up('w');}
   }
+}
+async function stageNativePosition([x,feet,z]){
+  await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
+    {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),[x,feet,z]);
+  await wait(([x,feet,z])=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.15;
+  },[x,feet,z]);
 }
 async function observeHabitat({id,home}){
   return (await wait(({id,home})=>{
@@ -552,6 +563,16 @@ async function expedition(){
       if(index<habitats.length-1)await followWildlifeTrail(habitat.travel.slice(0,-1).reverse());
     }
   }
+  if(withFungalWildlife){
+    report.fungalWildlife={};
+    for(const habitat of fungalHabitats){
+      report.stage='walk the Fungal Expanse habitat route for '+habitat.id;
+      await stageNativePosition(habitat.travel[0]);
+      await followWildlifeTrail(habitat.travel.slice(1));
+      report.fungalWildlife[habitat.id]=await observeHabitat(habitat);
+      console.log('Reached the original Fungal habitat and observed',habitat.id);
+    }
+  }
   if(withDreamwood){
     report.stage='mine the original Dreamwood and save the depleted site';
     report.dreamwood=await collectDreamwood();
@@ -564,7 +585,12 @@ async function expedition(){
   const saved=await readReceipt();
   if(withWildlife){
     const {wildlife}=JSON.parse(JSON.parse(saved).state).aetherwildsPosition;
-    assert.equal(wildlife.entities.length,withVerdantWildlife?1+habitats.length:1);
+    assert.equal(wildlife.entities.length,1+habitats.length+fungalHabitats.length);
+    for(const habitat of fungalHabitats){
+      const actor=wildlife.entities.find(row=>row.species===habitat.id);
+      assert.equal(actor.id,report.fungalWildlife[habitat.id].id);
+      assert.deepEqual(actor.origin,habitat.home);
+    }
     if(withVerdantWildlife)for(const habitat of habitats){
       const actor=wildlife.entities.find(row=>row.species===habitat.id);
       assert.equal(actor.id,report.verdantWildlife[habitat.id].id);
@@ -595,6 +621,18 @@ async function expedition(){
     assert.equal(JSON.parse(JSON.parse(saved).state).inventory[dreamwood.item],1);
     report.dreamwood.exactOfflineDepletion=true;
     await walkVerdantShelf(expected.x,expected.feet);
+  }
+  if(withFungalWildlife){
+    report.stage='recover the original Fungal Expanse wildlife offline';
+    const [first,last]=fungalHabitats;
+    assert.equal((await observeHabitat(last)).id,report.fungalWildlife[last.id].id);
+    await followWildlifeTrail(last.travel.slice(0,-1).reverse());
+    await stageNativePosition(first.travel[0]);
+    await followWildlifeTrail(first.travel.slice(1));
+    assert.equal((await observeHabitat(first)).id,report.fungalWildlife[first.id].id);
+    await followWildlifeTrail(first.travel.slice(0,-1).reverse());
+    report.fungalWildlife.exactOfflineRecovery=true;
+    await stageNativePosition(habitats.at(-1).stance);
   }
   if(withVerdantWildlife){
     report.stage='reobserve the original grounded animals after cold recovery';
@@ -636,7 +674,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill(String(seed));

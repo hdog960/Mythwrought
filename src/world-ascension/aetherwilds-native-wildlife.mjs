@@ -1,4 +1,5 @@
-import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
+import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
@@ -95,13 +96,19 @@ const surveyedVerdantAnimals = [surveyedMeadow,
   surveyedAnimal('aw:clover-doe', 'deer', [293.5, 18, 1198.5], batch4Intent),
   surveyedAnimal('aw:thorn-maw', 'ashfang', [298.5, 16, 1185.5], batch2Intent),
 ];
-const isVerdantWildlifeProfile = (seed, generator) => seed === SURVEYED_AETHERWILDS_GATEWAY_SEED &&
-  generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR;
+const surveyedFungalAnimals = [...surveyedVerdantAnimals,
+  surveyedAnimal('aw:cap-waddler', 'chicken', [674.5, 31, 1110.5], batch2Intent),
+  surveyedAnimal('aw:mycelial-lurker', 'giant-spider', [701.5, 38, 1110.5], batch2Intent),
+];
+const surveyedRegionalAnimals = new Map([
+  [WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR, surveyedVerdantAnimals],
+  [WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, surveyedFungalAnimals],
+]);
 
 let seed19Actors;
 function sourceAnimals(seed, generator) {
-  if (isVerdantWildlifeProfile(seed, generator)) return surveyedVerdantAnimals;
-  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && usesSurveyedAetherwildsWildlife(generator)) return [surveyedMeadow];
+  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && usesSurveyedAetherwildsWildlife(generator))
+    return surveyedRegionalAnimals.get(generator) ?? [surveyedMeadow];
   if (seed !== 19) return [meadow];
   return seed19Actors ??= [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn,
     ...NATIVE_HABITAT_GROUPS.flatMap(({ sites, intent }) =>
@@ -158,7 +165,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   const world = { get: (x, y, z) => terrain.world.get(x, y, z) === BLOCK.AIR ? BLOCK.AIR : BLOCK.STONE };
   const seed = terrain.world.seed, animals = sourceAnimals(seed, terrain.generator);
   const meadowSource = animals[0];
-  const verdantWildlife = isVerdantWildlifeProfile(seed, terrain.generator);
+  const regionalWildlife = animals === surveyedRegionalAnimals.get(terrain.generator);
   const query = createWorldQuery(world, {
     sectionAt: runtimeSectionForY,
     resident: (cx, cz, section) => view.resident(cx * 16, runtimeSectionBounds(section).minY, cz * 16),
@@ -264,7 +271,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
       const existingId = actorIds.get(id);
       if (existingId) {
         // A cold reopen stages nearby surveyed bodies through the same owner stream as the arrival.
-        const existing = (animal === surveyedMeadow || verdantWildlife) && engine.get(existingId);
+        const existing = (animal === surveyedMeadow || regionalWildlife) && engine.get(existingId);
         if (existing && Math.hypot(player.x - existing.position[0], player.feet - existing.position[1],
           player.z - existing.position[2]) < 24) {
           const witnesses = habitatWitnesses(existing.position, animal.species.body);
@@ -272,7 +279,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
         }
         continue;
       }
-      if (verdantWildlife && animal !== meadowSource && !actorIds.has(meadowSource.id)) continue;
+      if (regionalWildlife && animal !== meadowSource && !actorIds.has(meadowSource.id)) continue;
       if (horizontal >= 24 || habitat && (distance < 12 || distance >= 24)) continue;
       const loaded = habitat ? habitat.every(point => view.resident(...point)) : view.resident(...home);
       if (!loaded) {

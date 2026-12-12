@@ -13,6 +13,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -213,6 +214,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='dreamwood')return WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR;
     if(aetherwilds==='fungal-trial')return WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
     if(aetherwilds==='verdant-wildlife')return WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR;
+    if(aetherwilds==='fungal-wildlife')return WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR;
     if(aetherwilds==='wind-reliquary')return WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
     if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
