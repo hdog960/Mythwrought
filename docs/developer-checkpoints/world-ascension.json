@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3dd84f4fa7de93ca9866c442fe8b9946ea35f1cc",
+  "head": "a4a1f448fa65f9a26153262d7893f19caff42f35",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Celestial Frontier native passage discovery",
+  "phase": "Celestial Frontier native Survival ascent and return",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Windcut Gate appears in the normal exploration map after the player crosses the actual native sill beneath the intact original crown. The marker and terrain edit recover together offline. Corrected an observed short-landscape map overlay problem that prevented closing over the scrolling waypoint panel.",
-  "blocker": "The creator-approved renderer remains the isolated reference. Final Alpha qualification and exact-head production approval are still outstanding.",
-  "remaining": "Qualify a real Survival route from ordinary surface terrain to Windcut Gate and back, then extend its geography, content and broader admission. Finish remaining CIV and integrated Alpha requirements.",
-  "next": "Qualify the native Windcut Updraft in Survival, starting on original ground and landing on the authored Windcut sill.",
+  "done": "Connected the Windcut Gate formation to original surface terrain via a natural reversible updraft. The stock Jump control uses the existing swept Survival body, and the new route admits a real landing on the Gate sill. Native tests completed the whole round trip at seed 27206, including safe reversal beneath a real terrain edit. The stock browser started and reversed the ride without Creative and returned to the original terrain.",
+  "blocker": "The creator-approved v512 renderer is accepted. The integrated Alpha still has required unfinished scope and its separate release gates remain open.",
+  "remaining": "Broaden Veilreach geographic and ecosystem diversity, original content and gameplay, complete ordinary CIV admission and remaining production systems, then qualify the exact full Alpha build on the target Home Screen.",
+  "next": "Add and qualify a distinct second native geological formation through the Celestial Frontier source, keeping v53 and all earlier world profiles immutable.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native source proof refused edited, unloaded and ungrounded observations while retaining the v48 terrain, v53 reconstruction and inherited mesh budgets.",
-    "Installed Chromium opened the actual map after walking the passage, read Windcut Gate from the normal landmark menu, closed the compact map, mined the rock and recovered the landmark and edit offline while retaining a historical save.",
-    "All 990 exact source assets validated. Earlier failed close evidence identified waypoint panel interception in the short-landscape test and the layout was corrected before the passing replay."
+    "Exact native seed 27206 walked onto Windcut Gate from the full climb, returned to the original surface and reversed below an edited ceiling. Twenty-one original physics, water, ladder and height checks passed.",
+    "Stock installed Chromium used the ordinary Jump input to ascend and reverse in Survival. The v516 exact build separately qualified the arch marker, compact map close and saved edit offline.",
+    "All 991 release-pinned cache assets verified. Physical caps and the ordinary New World release flow retain their existing ownership."
   ],
   "files": [
-    "src/veilreach-expansion/windcut-gate.mjs",
-    "src/exploration-map.mjs",
-    "src/navigation00/navigation-observation-catalog.mjs",
-    "styles.css",
-    "docs/developer-checkpoints/evidence/2026-12-11/v516-windcut-discovery-browser.json"
+    "src/veilreach-expansion/windcut-lift.mjs",
+    "src/physics.mjs",
+    "tests/veilreach-expansion-windcut-lift.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v517-windcut-lift-native.log",
+    "docs/developer-checkpoints/evidence/2026-12-11/v517-windcut-lift-browser.json"
   ],
   "recovery": [
-    "Run the focused v53 Windcut browser command with the existing loopback server. Continue from the exact active branch and keep existing map and terrain save owners."
+    "Run node --test tests/veilreach-expansion-windcut-lift.test.mjs. The loopback stock witness is tests/veilreach-expansion-windcut-browser.mjs --surface-launch. Source archive and map remain attached to the existing Personal writer."
   ]
 }
