@@ -1,0 +1,56 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "outerDistrict": true,
+  "results": [
+    {
+      "canonicalId": "r3:city-wall:desert:medium:3",
+      "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+      "dimensions": [
+        257,
+        18,
+        282
+      ],
+      "contacts": 8467,
+      "criteria": {
+        "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+        "orientations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "surfaceKinds": [
+          "desert"
+        ],
+        "maxFoundationDepth": 1,
+        "maxFoundationCells": 8467,
+        "maxSurfaceRise": 0
+      },
+      "cases": [
+        {
+          "id": "civ:surface-v1:32231:3:4",
+          "seed": 32231,
+          "center": [
+            2746,
+            9,
+            3370
+          ],
+          "attempted": 8928,
+          "flat": 0,
+          "outerDistrict": {
+            "innerRadiusExcluded": 48,
+            "outerRadius": 192,
+            "stride": 8
+          },
+          "distinctColumnReads": 15754,
+          "refusals": {
+            "surface-rise": 3702,
+            "surface": 5226
+          },
+          "candidate": null
+        }
+      ]
+    }
+  ]
+}

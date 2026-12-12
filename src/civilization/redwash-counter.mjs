@@ -14,6 +14,7 @@ const redwashCounterCell = Object.freeze([10, 2, 7]);
 export const privateRedwashPlacement = Object.freeze({
   scope: Object.freeze({ site: 'civ:surface-v1:180:-4:-3', seed: 180, generator: 'mythwrought-world-ascension-v2' }),
   service: redwashId,
+  sourceVersion: redwashVersion,
   digest: 'f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706',
   point: Object.freeze([-2613, 13, -1901]),
 });
@@ -21,6 +22,7 @@ export const privateRedwashPlacement = Object.freeze({
 const oasisRedwashPlacement = Object.freeze({
   scope: Object.freeze({ site: 'civ:surface-v1:42:2:-1', seed: 42, generator: 'mythwrought-world-ascension-v2' }),
   service: redwashId,
+  sourceVersion: redwashVersion,
   digest: '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2',
   point: Object.freeze([2047, 15, -387]),
 });
@@ -37,6 +39,7 @@ const connectedGalleriesOasisRedwashPlacement = Object.freeze({
 const desertTownRedwashPlacement = Object.freeze({
   scope: Object.freeze({ site: 'civ:surface-v1:19:3:4', seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR }),
   service: redwashId,
+  sourceVersion: redwashVersion,
   digest: '6794c1b6f6325a2e0b428580372fb7c57677f15569edae696e2e3df9ee37e5d3',
   point: Object.freeze([2735, 15, 3566]),
 });
@@ -73,7 +76,7 @@ export function readRedwashPlacement(receipt, { worldId, profileId }) {
     // The existing merchant shift was qualified in this orientation.
     if (!pose || pose.sourceVersion !== redwashVersion || pose.turns !== 1) return null;
     const point = tradePlacementTransform({ extents: redwashExtents }, pose)(redwashCounterCell);
-    return Object.freeze({ scope: Object.freeze({ site, seed, generator }), service: redwashId,
+    return Object.freeze({ scope: Object.freeze({ site, seed, generator }), service: redwashId, sourceVersion: pose.sourceVersion,
       digest, point: Object.freeze(point) });
   } catch { return null; }
 }

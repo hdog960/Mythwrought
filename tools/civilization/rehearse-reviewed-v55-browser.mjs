@@ -13,9 +13,10 @@ const services = flags.includes('--services');
 const snow = flags.includes('--snow');
 const streaming = flags.includes('--streaming');
 const shelter = flags.includes('--shelter');
-assert.ok(checkout && stagePath && (!shelter || snow) &&
-  flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming) + Number(shelter),
-  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, --streaming for paved traversal, or --shelter with --snow.');
+const staffed = flags.includes('--staffed-counter');
+assert.ok(checkout && stagePath && (!shelter || snow) && (!staffed || services && !snow) &&
+  flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming) + Number(shelter) + Number(staffed),
+  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, --streaming for paved traversal, --shelter with --snow, or --staffed-counter with the desert services.');
 const root = resolve(checkout);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { openVillagePlacementStage } = await import(pathToFileURL(resolve(root, 'src/civilization/placement-stage.mjs')));
@@ -132,6 +133,16 @@ async function rehearseServices(placement) {
   const counter = await page.evaluate(() => window.__mythwroughtTest.stockRedwashCounter());
   assert.equal(counter?.canonicalId, merchant.placement.service);
   assert.deepEqual(counter.point, merchant.placement.point);
+  const readStaffed = () => page.evaluate(() => window.__mythwroughtTest.stockStaffedRedwashCounter());
+  if (staffed) {
+    assert.deepEqual(await readStaffed(), counter);
+    const [x, y, z] = counter.point;
+    await visit([x + 1, y, z]);
+    assert.equal(await readStaffed(), null);
+    await visit(counter.point);
+    await observe(merchantProbe, merchant.id, merchantIntent);
+    assert.deepEqual(await readStaffed(), counter);
+  }
   const savedMerchant = await save(merchantProbe, merchantIntent);
 
   const reload = await page.reload({ waitUntil: 'domcontentloaded' });
@@ -140,11 +151,13 @@ async function rehearseServices(placement) {
   await visit(merchant.placement.point);
   const coldMerchant = await observe(merchantProbe, merchant.id, merchantIntent, true);
   assert.deepEqual(coldMerchant.actor.position, savedMerchant);
+  if (staffed) assert.deepEqual(await readStaffed(), counter);
   await enterCourt();
   const coldAttendant = await observe(templeProbe, attendant.citizenId, templeIntent, true);
   assert.deepEqual(coldAttendant.actor.position, savedAttendant);
   await showCourt();
-  return { court, counter, attendant: coldAttendant, merchant: coldMerchant, coldServingPositionsExact: true };
+  return { court, counter, attendant: coldAttendant, merchant: coldMerchant, coldServingPositionsExact: true,
+    ...(staffed ? { exactStaffedCounterAfterColdReload: true, neighboringStanceRefused: true } : {}) };
 }
 
 async function rehearseFrostmug(placement) {

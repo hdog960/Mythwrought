@@ -1,0 +1,93 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "site": {
+    "id": "civ:surface-v1:32231:3:4",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2746,
+      9,
+      3370
+    ],
+    "radius": 48,
+    "minY": 4,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "district": {
+    "minX": 2458,
+    "minZ": 3082,
+    "size": 576,
+    "usable": 208865
+  },
+  "reservedTogether": true,
+  "scoutCenters": 8,
+  "screened": [
+    {
+      "id": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "centers": 8,
+      "attempts": 1,
+      "refusals": {},
+      "candidate": {
+        "origin": [
+          2659,
+          8,
+          3287
+        ],
+        "turns": 2,
+        "foundationCells": 1044,
+        "approach": [
+          [
+            2680,
+            8,
+            3326
+          ],
+          [
+            2680,
+            8,
+            3327
+          ],
+          [
+            2680,
+            8,
+            3328
+          ],
+          [
+            2680,
+            8,
+            3329
+          ],
+          [
+            2680,
+            8,
+            3330
+          ]
+        ]
+      }
+    },
+    {
+      "id": "r1:house:desert:large:002",
+      "state": "source-unavailable",
+      "sourceRefusal": {
+        "id": "r1:house:desert:large:002",
+        "asset": "pack5:080",
+        "at": [
+          1,
+          1,
+          1
+        ],
+        "reason": "Pack 5 requires an explicit authored variant"
+      }
+    }
+  ],
+  "productionAdmitted": false
+}

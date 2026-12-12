@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
@@ -168,7 +168,9 @@ const nativeHouseEvidencePath = process.argv.find(arg => arg.startsWith('--nativ
 const nativeHouseVisuals = process.argv.find(arg => arg.startsWith('--native-original-house-visual='))?.slice('--native-original-house-visual='.length);
 assert.equal(Boolean(nativeHousePath), Boolean(nativeHouseEvidencePath && nativeHouseVisuals),
   'The original house requires the exact native stage, its evidence and a visual output directory.');
-const nativeHouse = nativeHousePath ? { placement: await readFile(nativeHousePath, 'utf8') } : null;
+const nativeHouseBytes = nativeHousePath ? await readFile(nativeHousePath) : null;
+const nativeHouse = nativeHouseBytes ? { placement: (nativeHousePath.endsWith('.gz') ?
+  gunzipSync(nativeHouseBytes) : nativeHouseBytes).toString('utf8') } : null;
 const nativeHouseReport = nativeHouse ? JSON.parse(await readFile(nativeHouseEvidencePath, 'utf8')) : null;
 if (nativeHouse) assert.ok(nativeHouseReport.replay?.exactLeasedWrite && nativeHouseReport.witness?.entrances?.length &&
   /^r1:house:/.test(nativeHouseReport.canonicalId));
@@ -4953,6 +4955,7 @@ try {
       origin: nativeHouseReport.origin, turns: nativeHouseReport.witness.turns });
     const anchor = nativeHouseReport.witness.entrances[0];
     const from = nativeHouseReport.replay.exteriorWalk.from;
+    await mkdir(nativeHouseVisuals, { recursive: true });
     const visual = await captureSettlementEntrance(first, house, anchor, from, nativeHouseVisuals);
     await enterService(first, entranceWitness(anchor, from), undefined, { timeout: 65000 });
     await saveThroughMenu(first);
