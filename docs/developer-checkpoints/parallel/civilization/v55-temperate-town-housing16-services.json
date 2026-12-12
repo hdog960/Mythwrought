@@ -1,0 +1,283 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+  "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+  "clinic": {
+    "canonicalId": "r4:healers-house:temperate:medium:01",
+    "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+    "origin": [
+      -1094,
+      9,
+      -2697
+    ],
+    "turns": 2,
+    "route": [
+      [
+        -1083.5,
+        11,
+        -2680.5
+      ],
+      [
+        -1083.5,
+        11,
+        -2681.5
+      ],
+      [
+        -1082.5,
+        11,
+        -2681.5
+      ],
+      [
+        -1081.5,
+        11,
+        -2681.6
+      ],
+      [
+        -1080.5,
+        11,
+        -2681.5
+      ],
+      [
+        -1079.5,
+        11,
+        -2681.5
+      ],
+      [
+        -1078.5,
+        11,
+        -2681.5
+      ],
+      [
+        -1077.5,
+        11,
+        -2681.5
+      ]
+    ],
+    "patientPoint": [
+      -1079,
+      11,
+      -2682
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1076,
+          12,
+          -2677
+        ],
+        "id": 159
+      },
+      {
+        "at": [
+          -1078,
+          12,
+          -2677
+        ],
+        "id": 159
+      },
+      {
+        "at": [
+          -1089,
+          12,
+          -2677
+        ],
+        "id": 159
+      },
+      {
+        "at": [
+          -1091,
+          12,
+          -2677
+        ],
+        "id": 159
+      },
+      {
+        "at": [
+          -1074,
+          12,
+          -2682
+        ],
+        "id": 159
+      },
+      {
+        "at": [
+          -1093,
+          12,
+          -2682
+        ],
+        "id": 159
+      },
+      {
+        "at": [
+          -1083,
+          11,
+          -2678
+        ],
+        "id": 171
+      },
+      {
+        "at": [
+          -1085,
+          11,
+          -2678
+        ],
+        "id": 172
+      }
+    ],
+    "outbound": {
+      "ok": true,
+      "reached": 8,
+      "ticks": 230,
+      "position": [
+        -1077.583211216815,
+        11,
+        -2681.50000805311
+      ],
+      "grounded": true
+    },
+    "returning": {
+      "ok": true,
+      "reached": 8,
+      "ticks": 236,
+      "position": [
+        -1083.4879002014463,
+        11,
+        -2680.60265864376
+      ],
+      "grounded": true
+    },
+    "originalStaff": {
+      "id": "citizen:temperate-rehearsal:27193:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-1",
+        "position": [
+          -1077.583211216815,
+          11,
+          -2681.50000805311
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "player": {
+      "forward": {
+        "ok": true,
+        "frames": 106,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 109,
+        "reached": 8,
+        "reason": null
+      }
+    },
+    "treatmentPlan": {
+      "outcome": {
+        "version": 1,
+        "kind": "heal",
+        "healthBefore": 93,
+        "healthAfter": 100,
+        "healthMax": 100,
+        "healthRevision": "health:10",
+        "cooldownUntilMs": 1450,
+        "down": false
+      },
+      "fullHealthRefused": true,
+      "otherSiteRefused": true,
+      "pendingHealthRefused": true,
+      "wrongFloorRefused": true,
+      "offDutyRefused": true
+    }
+  },
+  "sanctuary": {
+    "canonicalId": "r2:temple:temperate:medium:02",
+    "sourceVersion": "7cca532102b693c767bb6ff81ca8e45bcddc6eb00cf44378454214fc728d67c1",
+    "origin": [
+      -908,
+      9,
+      -2565
+    ],
+    "turns": 0,
+    "title": "Yewlit Orchard Procession Sanctuary",
+    "authoredStandingPositions": [
+      {
+        "name": "Northeast orchard entrance",
+        "point": [
+          -877,
+          11,
+          -2557
+        ],
+        "originalFloor": "pack2:013",
+        "nativeFloor": "live:wood"
+      },
+      {
+        "name": "Open yew procession court",
+        "point": [
+          -885,
+          11,
+          -2545
+        ],
+        "originalFloor": "pack2:013",
+        "nativeFloor": "live:wood"
+      },
+      {
+        "name": "West orchard offerings",
+        "point": [
+          -901,
+          11,
+          -2545
+        ],
+        "originalFloor": "pack2:013",
+        "nativeFloor": "live:wood"
+      },
+      {
+        "name": "Southwest choir room",
+        "point": [
+          -890,
+          11,
+          -2538
+        ],
+        "originalFloor": "pack2:013",
+        "nativeFloor": "live:wood"
+      },
+      {
+        "name": "Southeast yew altar",
+        "point": [
+          -876,
+          11,
+          -2536
+        ],
+        "originalFloor": "pack2:013",
+        "nativeFloor": "live:wood"
+      },
+      {
+        "name": "East service annex",
+        "point": [
+          -868,
+          11,
+          -2537
+        ],
+        "originalFloor": "pack2:013",
+        "nativeFloor": "live:wood"
+      }
+    ],
+    "nativeNavigation": {
+      "verifiedStairs": 0,
+      "reachedPositions": 812,
+      "routeEdgesTested": 812,
+      "clearRouteEdges": 811
+    }
+  },
+  "productionAdmitted": false
+}
