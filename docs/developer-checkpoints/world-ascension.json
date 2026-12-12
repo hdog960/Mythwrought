@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a7645d5f3bebcffb75aca73a0bebd25cfb3335b1",
+  "head": "7b3329b718a916df9fdb20d830d34f8b744ac886",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha packaging checkpoint – complete verified offline handoff",
+  "phase": "CIV native linked settlement authority",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Fixed the canonical ZIP exporter to include every manifest runtime asset from the exact published Git tree. It verifies all runtime SHA-256 values, avoids Windows path-argument limits and protects the previous ZIP on validation failures. A corrected 2206-file export compared byte-for-byte and booted from the extracted directory. Ordinary seed 30248 completed both Adventure quests and recovered all eight receipts, the map landmark, and old schema-1 save offline.",
-  "blocker": "No creator action is needed for current development. The only final external release requirements remain physical iPhone verification and separate production authorization, after full integration.",
-  "remaining": "Continue original Civil settlement qualification, World Ascension and UNI, Frontier cavern installed cohort, Aetherwilds and final exact physical iPhone qualification. The corrected ZIP is a candidate handoff.",
-  "next": "Continue the physical cavern observation cohort and shared Civilization decisions at the original construction owner. Use the canonical ZIP export on every checkpoint to keep the installed preview complete.",
+  "done": "Authorized runtime v873. The original native Pack 1, 3 and 4 budget owners attach the exact physical section to recoverable uncommitted failures. Bounded procedural survey reconsiders the most recent implicated plot before generic fallback. Three real Icehook roof poses returned two exact refused sections and the reviewed original pose still passed.",
+  "blocker": "Original Mountain market Pack 5 semantics and 38 original wall gate assemblies still need source-compatible evidence. Icehook confirmation is scoped only.",
+  "remaining": "Qualify ordinary 150 Civilization settlements and canonical services. Continue WA and Aetherwilds natural content, Frontier effects and family acceptance, and UNI gameplay. Validate the final integrated build on the physical iPhone before production authorization.",
+  "next": "Review exact-header Frontier native and installed cavern cohort and profile Aetherwilds generation through the ordinary arrival.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Independent archive byte comparison for 2206 files and 1238 runtime paths",
-    "Extracted official v870 ZIP on isolated loopback with stock offline login, two completed adventures, eight exact receipts, preserved landmark and historical save",
-    "Cross-Codex test covers 512 runtime assets beyond Windows argument length and rejects digest mismatch while retaining the old ZIP"
+    "48 targeted assertions",
+    "three original Icehook native physical-section refusals and one admitted comparison",
+    "1238 verified runtime assets"
   ],
   "files": [
-    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
-    "docs/developer-checkpoints/alpha-handoff-files.txt",
-    "docs/developer-checkpoints/evidence/2026-12-12/v871-official-handoff-offline.json",
-    "tools/devkit/continuity.mjs",
-    "tests/cross-codex-continuity.test.mjs"
+    "src/civilization/settlement-survey.mjs",
+    "src/builder-assets/pack3-runtime.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v873-native-icehook-mesh-sections.json"
   ],
   "recovery": [
-    "Run tools/devkit/continuity.mjs handoff with --handoff-zip to rebuild from the published checkpoint. The offline manifest is mandatory when the release shell is present and the old artifact remains if validation fails."
+    "Keep all 3030 originals and fixed resource caps. Use exact published handoff ZIP."
   ]
 }
