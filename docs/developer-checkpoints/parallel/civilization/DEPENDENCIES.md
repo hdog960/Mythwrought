@@ -122,6 +122,8 @@ UNI commissioned the Garden-Court treatment in canonical v590 through the ordina
 
 The original Avalanche hospital now has a leased native placement and cold movement evidence on a current v55 Snow town candidate. Its verified treatment stance is `[1792,11,−2021]`. The older Avalanche fixture leases a v45 receipt and private civilization health state. A v55 stock binding needs commissioning of the new Snow placement, the original staffed witness and the existing ordinary-world health transaction owner. Reproduce the scoped native rehearsal with `node tools/civilization/audit-v55-avalanche-hospital.mjs BUILDER_CHECKOUT`. [Avalanche hospital native proof](v55-snow-town-27206-avalanche-hospital-native.json)
 
+The same audit accepts `--paired-library`. It reopens the original library and hospital together and checks both directions of their 397-position natural footpath. The site remains a two-building candidate for the required twelve-plot town layout. [Paired Snow institutions replay](v55-snow-town-27206-avalanche-library-native.json)
+
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)

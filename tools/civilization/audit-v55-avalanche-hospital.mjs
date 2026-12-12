@@ -5,7 +5,8 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { discoverProceduralSettlementSite } from '../../src/civilization/site-discovery.mjs';
-import { prepareHearthTownPlacement, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
+import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
+import { hearthPlotReservation, prepareHearthTownPlacement, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR as generator } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -17,10 +18,11 @@ import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workpla
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
-import { inspectSavedVillageStage, replayVillagePlot } from './village-plot-replay.mjs';
+import { inspectSavedVillageStage, replayVillageCohort, replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, ...extra] = process.argv.slice(2);
-assert.ok(builder && !extra.length, 'Pass the pinned Builder checkout.');
+const pair = extra[0] === '--paired-library';
+assert.ok(builder && extra.length === Number(pair), 'Pass the pinned Builder checkout. Add --paired-library to replay the original Snow library connection.');
 const canonicalId = 'r4:healers-house:snow:medium:01';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
@@ -60,17 +62,21 @@ const world = fresh();
 const sourceSave = world.save(), sourceWater = world.pack2Snapshot();
 const site = discoverProceduralSettlementSite(world, rx, rz);
 assert.deepEqual(site, shortlist.site);
-const [width, , depth] = contract.dimensions;
-const [w, d] = turns % 2 ? [depth, width] : [width, depth];
-const center = [origin[0] + Math.floor(w / 2), origin[1], origin[2] + Math.floor(d / 2)];
 const options = { tradeApproach: true };
-const { candidate } = surveyHearthTownPlot(world, site, contract, planBuildingPlacement, {
-  ...options, centers: [center], radius: 1, stride: 1, acceptPlacement: ({ plan }) =>
-    plan.turns === turns && plan.origin.every((value, axis) => value === origin[axis]),
-});
-assert.ok(candidate);
+function exactPlot(placement, { origin: [x, y, z], turns, foundationCells }) {
+  const [width, , depth] = placement.dimensions;
+  const [w, d] = turns % 2 ? [depth, width] : [width, depth];
+  const center = [x + Math.floor(w / 2), y, z + Math.floor(d / 2)];
+  const { candidate } = surveyHearthTownPlot(world, site, placement, planBuildingPlacement, {
+    ...options, centers: [center], radius: 1, stride: 1, acceptPlacement: ({ plan }) =>
+      plan.turns === turns && plan.origin[0] === x && plan.origin[1] === y && plan.origin[2] === z,
+  });
+  assert.ok(candidate, placement.canonicalId);
+  assert.equal(candidate.plan.foundationCells, foundationCells);
+  return candidate;
+}
+const candidate = exactPlot(contract, { origin, turns, foundationCells });
 const { plan, approaches, approachFill } = candidate;
-assert.equal(plan.foundationCells, foundationCells);
 const prepare = getWorld => prepareHearthTownPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options);
 const placementPreflight = prepare(() => world);
 assert.equal(placementPreflight.ok, true);
@@ -102,6 +108,25 @@ const proof = await inspectSavedVillageStage(stage, loaded => {
   assert.ok([...player, ...healer].every(result => result.ok), JSON.stringify({ player, healer }));
   return { rooms, fixtures: fixtures.length, player, healer };
 });
+let library;
+if (pair) {
+  const libraryPlot = shortlist.selected.find(row => row.category === 'library');
+  const source = await inherited.inspectBlueprint(libraryPlot.id, libraryPlot.sourceVersion);
+  assert.equal(sha(JSON.stringify(source)), libraryPlot.sourceVersion);
+  const original = prepareOriginalInstitution(source, libraryPlot.sourceVersion, createPlacementContract);
+  const publicLibrary = exactPlot(original.contract, libraryPlot);
+  const reserves = [publicLibrary, candidate].map(hearthPlotReservation);
+  const [from, to] = [publicLibrary, candidate].map(({ approaches }) => approaches[0].at(-1));
+  const link = findVillageConnection(world, site, from, to, (x, z) => reserves.some(covers => covers(x, z)));
+  assert.ok(link?.forward.ok && link.reverse.ok);
+  assert.equal(link.route.length, shortlist.townPlotConnections.admitted[0]);
+  const plots = [[publicLibrary, original.overlay], [candidate, overlay]].map(([plot, overlay]) =>
+    ({ overlay, plan: plot.plan, approach: plot.approaches[0], approachFill: plot.approachFill }));
+  const reopened = await replayVillageCohort({ world, plots, connection: link.route, doorCrossing: hearthsDoorCrossing });
+  assert.deepEqual(world.save(), sourceSave);
+  assert.deepEqual(world.pack2Snapshot(), sourceWater);
+  library = { plot: libraryPlot, route: { from, to, positions: link.route.length, sha256: sha(JSON.stringify(link.route)) }, reopened };
+}
 console.log(JSON.stringify({ builderHead, site, generator, canonicalId, sourceVersion, origin, turns, foundationCells,
   stageSha256: sha(stage), priorRouteStageSha256: priorRoute.stageSha256, course, treatmentPoint, native, ...proof,
-  protectedEditPreserved: true, sourceSavePreserved: true, productionAdmitted: false }, null, 2));
+  ...(library ? { library } : {}), protectedEditPreserved: true, sourceSavePreserved: true, productionAdmitted: false }, null, 2));
