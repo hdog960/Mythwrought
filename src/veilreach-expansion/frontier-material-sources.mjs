@@ -7,6 +7,7 @@ import { archipelagoMinerals, sampleArchipelagoMineral } from './frontier-archip
 import { frontierMinerals, sampleFrontierMineral } from './frontier-minerals.mjs';
 import { ancientFrontierMaterials } from './frontier-rare-materials.mjs';
 import { frontierMaterial } from './frontier-recipes.mjs';
+import { hasFrontierFieldVial } from './frontier-field-vial.mjs';
 import { WINDFOLD_FRAME_GENERATOR } from './frontier-structure-catalog.mjs';
 
 export const boundWedgeTool='artifice:tool:bound-wedge';
@@ -57,7 +58,7 @@ export function frontierNativeMaterial(world,cell) {
   const block=get(x,y,z);
   const ancient=frontierAncientSource(world);
   if(ancient&&same(cell,ancient.structure.signature))return {...ancientBindings.get(ancient.structure.id),block};
-  if(base.generationProfile?.generator===WINDFOLD_FRAME_GENERATOR&&block===clay.block&&
+  if(block===clay.block&&hasFrontierFieldVial(world)&&
      !base.surfaceLandmarkReserved?.(x,z)&&get(x,y+1,z)===BLOCK.AIR&&get(x,y-1,z)!==BLOCK.AIR)
     return {...clay,witness:[[x,y+1,z],[x,y-1,z]]};
   if(block===BLOCK.WOOD&&y<=19){

@@ -9,7 +9,7 @@ import { archipelagoFlora } from '../veilreach-expansion/frontier-archipelago-fl
 import { frontierFlora } from '../veilreach-expansion/frontier-flora-catalog.mjs';
 import { frontierMaterialBindings, frontierRecipes } from '../veilreach-expansion/frontier-recipes.mjs';
 import { frontierAncientItems, frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
-import { frontierFieldVial, frontierFieldVialRecipe, meadowDawnDew } from '../veilreach-expansion/frontier-field-vial.mjs';
+import { frontierAtmosphereBindings, frontierFieldVial, frontierFieldVialRecipe } from '../veilreach-expansion/frontier-field-vial.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -63,7 +63,8 @@ export const frontierLichenMordant=Object.freeze({
 const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,
   frontierSparBearing,frontierFieldVial];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
-const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,meadowDawnDew];
+const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
+const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,...atmosphereItems.values()];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
   ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
@@ -136,8 +137,8 @@ export function grantPrivateNeedlebeakFeather(inventory) {
   return grantPrivateSourceItem(inventory,frontierNeedlebeakFeather);
 }
 
-export function grantPrivateMeadowDew(inventory) {
-  return grantPrivateSourceItem(inventory,meadowDawnDew);
+export function grantPrivateFrontierAtmosphere(inventory,resourceId) {
+  return grantPrivateSourceItem(inventory,atmosphereItems.get(resourceId));
 }
 
 export function grantPrivateBotanicalHarvest(inventory, plantId) {

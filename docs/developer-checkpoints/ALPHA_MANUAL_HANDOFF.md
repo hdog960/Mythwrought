@@ -805,3 +805,7 @@ Use an unused seed 27206 with the Alpha Preview `frontier-scenario` parameter an
 ## v836 five original timed route watches
 
 Use seed 27206 and the Alpha Preview `frontier-scenario` parameter. The native report lists the opening point and every directed span for `paired-spurs-dawn`, `pilgrim-high-turn`, `lockwater-closed-loop`, `haregate-blind-tail` and `four-gates-south`. Reach the first island during the original hours and walk every span to reach the final island. Frontier watches in the Adventure Journal keeps the original observation offline. [Original routes](evidence/2026-12-12/v836-frontier-original-watch-routes.json) · [Installed replays](evidence/2026-12-12/v836-frontier-route-watches)
+
+## v838 eight original Field Vial samples
+
+Use seed 27206 with `?alpha-preview&frontier-material=windfold-frame`, `?alpha-preview&frontier-botany=cloudwell-ring` or `?alpha-preview&frontier-botany=lattice-sound`. Craft and equip the Field Vial, then stand on one of the listed natural positions during the specified hours. The collection control names the available sample and the inventory reopens with each authenticated sample offline. [Original positions and hours](evidence/2026-12-12/v838-native-frontier-atmosphere-materials.json) · [Installed replays](evidence/2026-12-12/v838-frontier-atmosphere-stock)

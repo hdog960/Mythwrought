@@ -1,0 +1,90 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-lattice-sound",
+  "ancientCell": [
+    612,
+    144,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-atmosphere-rc2",
+  "pass": true,
+  "layout": "lattice-sound",
+  "craft": {
+    "revision": 10,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-field-vial",
+      "attemptId": "23bcb74c-1705-45a3-862a-deb5b9b4b593",
+      "expectedRevision": 9,
+      "sourceRevision": "9",
+      "evidence": "{\"elapsedTicks\":23,\"worldRevision\":7,\"pose\":[278.5,165.00099625,529.5]}"
+    },
+    "claim": "craft:23bcb74c-1705-45a3-862a-deb5b9b4b593",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-field-vial\",\"ingredients\":[{\"itemId\":\"artifice:material:clay-blank\",\"quantity\":1},{\"itemId\":\"artifice:material:cordage\",\"quantity\":1},{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:frontier-field-vial\",\"quantity\":1}],\"inventoryRevision\":10}"
+  },
+  "recovered": [
+    {
+      "source": "veilreach:resource:fan-lee-salt",
+      "receipt": {
+        "revision": 11,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:fan-lee-salt",
+          "attemptId": "fan-lee-salt:592:147:505:1",
+          "sourceRevision": "8",
+          "expectedRevision": 10,
+          "evidence": "{\"cell\":[592,147,505],\"phaseMs\":750528,\"sourceVersion\":\"celestial-frontier-botany-lattice-sound-v1\",\"takenAt\":1797102059889,\"cycle\":1}"
+        },
+        "claim": "fan-lee-salt:592:147:505:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[592,147,505],\"itemId\":\"artifice:material:frontier-fan-lee-salt\",\"quantity\":1,\"readyAt\":1797103499889}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    },
+    {
+      "source": "veilreach:resource:seep-condensate",
+      "receipt": {
+        "revision": 12,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:seep-condensate",
+          "attemptId": "seep-condensate:503:144:511:1",
+          "sourceRevision": "9",
+          "expectedRevision": 11,
+          "evidence": "{\"cell\":[503,144,511],\"phaseMs\":450548,\"sourceVersion\":\"celestial-frontier-botany-lattice-sound-v1\",\"takenAt\":1797102511103,\"cycle\":1}"
+        },
+        "claim": "seep-condensate:503:144:511:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[503,144,511],\"itemId\":\"artifice:material:frontier-seep-condensate\",\"quantity\":1,\"readyAt\":1797103951103}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    },
+    {
+      "source": "veilreach:resource:hollowstone-cold-bloom",
+      "receipt": {
+        "revision": 13,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:hollowstone-cold-bloom",
+          "attemptId": "hollowstone-cold-bloom:492:149:561:1",
+          "sourceRevision": "10",
+          "expectedRevision": 12,
+          "evidence": "{\"cell\":[492,149,561],\"phaseMs\":1110533,\"sourceVersion\":\"celestial-frontier-botany-lattice-sound-v1\",\"takenAt\":1797103622624,\"cycle\":1}"
+        },
+        "claim": "hollowstone-cold-bloom:492:149:561:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[492,149,561],\"itemId\":\"artifice:material:frontier-hollowstone-cold-bloom\",\"quantity\":1,\"readyAt\":1797105062624}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    }
+  ],
+  "exactOfflineRecovery": true,
+  "digest": [
+    "739b0525bdd178355c8de16384a989c06bb5c702d0da78b121732887040c2fc2"
+  ]
+}

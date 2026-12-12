@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
-import { WINDFOLD_FRAME_GENERATOR as generator } from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
+import { WINDFOLD_FRAME_GENERATOR } from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
+import { frontierAtmosphereBindings } from '../src/veilreach-expansion/frontier-field-vial.mjs';
 import { SKY_DAY_MS } from '../src/world-clock.mjs';
 
 const native = JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
@@ -13,7 +14,13 @@ const { twig, shards, fiber } = JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json', import.meta.url), 'utf8'));
 const { seed, ancient } = native;
 const dew = process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_DEW_PLAN, 'utf8')) : null;
-if (dew) assert.deepEqual([dew.seed, dew.generator], [seed, generator]);
+const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
+const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
+const samples = atmosphericPlan?.results.filter(row => row.layout === layout);
+const generator = samples?.[0]?.generator ?? WINDFOLD_FRAME_GENERATOR;
+if (dew) assert.deepEqual([dew.seed, dew.generator], [seed, WINDFOLD_FRAME_GENERATOR]);
+if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
+  'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
 const slot = { key: worldSlotKey(179), save: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
@@ -139,19 +146,11 @@ async function verifyFrame() {
     awarded, digest: saves.map(raw => createHash('sha256').update(raw).digest('hex')), exactOfflineRecovery: true });
 }
 
-async function verifyDew() {
+async function craftFieldVial() {
   const fieldRecipe = 'artifice:recipe:frontier-field-vial';
-  const dewBadge = 'veilreach:achievement:filled-at-dawn';
   const vial = 'artifice:tool:frontier-field-vial';
-  const dewItem = 'artifice:material:frontier-meadow-dawn-dew';
   const inventory = page.locator('#frontierInventory');
-  const sample = page.getByRole('button', { name: 'Collect dawn dew', exact: true });
   const equip = label => inventory.getByRole('button', { name: label + ' Field Vial', exact: true }).tap();
-  const selectSky = async selector => {
-    await menu();
-    await page.locator(selector).tap();
-    await closeHelp();
-  };
 
   for (const witness of [twig, ...dew.mud.slice(0, 2)]) await gather(witness);
   for (let turn = 0; turn < 3; turn++) {
@@ -177,7 +176,21 @@ async function verifyDew() {
   assert.equal(JSON.parse(craft.request.evidence).elapsedTicks, 23);
   await equip('Equip');
   await closeHelp();
+  return { craft, equip, advanced };
+}
 
+const selectSky = async selector => {
+  await menu();
+  await page.locator(selector).tap();
+  await closeHelp();
+};
+
+async function verifyDew() {
+  const fieldRecipe = 'artifice:recipe:frontier-field-vial';
+  const dewBadge = 'veilreach:achievement:filled-at-dawn';
+  const dewItem = 'artifice:material:frontier-meadow-dawn-dew';
+  const sample = page.getByRole('button', { name: 'Collect dawn dew', exact: true });
+  const { craft, equip, advanced } = await craftFieldVial();
   const site = dew.dawn.cells[0];
   await place(site.stance);
   report.stage = 'check that the original meadow refuses an equipped vial outside dawn';
@@ -226,6 +239,61 @@ async function verifyDew() {
     exactOfflineRecovery: true });
 }
 
+async function verifyAtmosphere() {
+  const { craft, equip, advanced } = await craftFieldVial();
+  const recovered = [];
+  for (const row of samples) {
+    const binding = frontierAtmosphereBindings.find(({ resourceId }) => resourceId === row.id);
+    const site = row.cells[0], [opens, closes] = row.hours, isDew = binding.slug === 'meadow-dawn-dew';
+    const label = isDew ? 'Collect dawn dew' : 'Collect ' + binding.item.name;
+    const sample = page.getByRole('button', { name: label, exact: true });
+    report.stage = 'verify original hours and owned vial for ' + row.name;
+    await place(site.stance);
+    await selectSky('#skySetNight');
+    assert.equal(await sample.isVisible(), false);
+    await page.clock.fastForward(row.phaseMs);
+    await sample.waitFor({ state: 'visible' });
+    await menu();
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await equip('Unequip');
+    await closeHelp();
+    assert.equal(await sample.isVisible(), false);
+    await menu();
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await equip('Equip');
+    await closeHelp();
+    report.stage = 'collect ' + row.name + ' from original ground';
+    await sample.tap();
+    const recovery = await receipt(gathering, record => record.request.source === binding.source);
+    const proof = JSON.parse(recovery.request.evidence), found = JSON.parse(recovery.outcome);
+    assert.deepEqual(proof.cell, site.cell);
+    assert.equal(proof.sourceVersion, row.sourceVersion);
+    assert.ok(proof.phaseMs >= SKY_DAY_MS * opens / 24 && proof.phaseMs < SKY_DAY_MS * closes / 24);
+    assert.deepEqual([found.itemId, found.quantity], [binding.item.id, 1]);
+    await sample.waitFor({ state: 'hidden' });
+    recovered.push({ source: row.id, receipt: recovery, wrongHourRefused: true, unequippedRefused: true, duplicateRefused: true });
+  }
+  const generations = [gathering];
+  if (samples.some(({ id }) => id === 'veilreach:resource:meadow-dawn-dew')) {
+    await receipt(achievements, row => row.claim === 'veilreach:achievement:filled-at-dawn');
+    generations.push(achievements);
+  }
+  const exact = await Promise.all(generations.map(read));
+  report.stage = 'recover every original atmospheric receipt offline';
+  await context.setOffline(true);
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await active();
+  if (generations.includes(achievements)) {
+    await page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+    await page.getByRole('heading', { name: 'Filled at Dawn', exact: true }).waitFor();
+  }
+  assert.deepEqual(await Promise.all(generations.map(read)), exact);
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), slot.key), slot.save);
+  assert.deepEqual(report.errors, []);
+  Object.assign(report, { stage: 'complete', pass: true, layout, craft, recovered, exactOfflineRecovery: true,
+    digest: exact.map(raw => createHash('sha256').update(raw).digest('hex')) });
+}
+
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
@@ -235,8 +303,9 @@ try {
       localStorage.setItem(key, save);
     }
   }, { ...slot, selection: SELECTED_SEED_KEY });
-  report.stage = 'start the original Windfold Frame on a fresh stock seed';
-  await page.goto((process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/') + '?alpha-preview&frontier-material=windfold-frame',
+  report.stage = 'start the original Frontier on a fresh stock seed';
+  const profile = generator === WINDFOLD_FRAME_GENERATOR ? 'frontier-material=windfold-frame' : 'frontier-botany=' + layout;
+  await page.goto((process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/') + '?alpha-preview&' + profile,
     { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));
   await menu();
@@ -245,7 +314,8 @@ try {
   await active();
   await wait(() => Boolean(navigator.serviceWorker.controller));
   report.build = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  if (dew) await verifyDew();
+  if (samples) await verifyAtmosphere();
+  else if (dew) await verifyDew();
   else await verifyFrame();
 } catch (error) {
   report.failure = error.message;

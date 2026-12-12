@@ -6,7 +6,7 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   frontierWindWindow, frontierLichenDye, frontierRimeSightWindow, frontierLichenMordant,
   frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
   frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
-  grantPrivateMeadowDew,
+  grantPrivateFrontierAtmosphere,
   frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
@@ -18,8 +18,8 @@ import { NEEDLEBEAK_MOLT_SPECIES, needlebeakMoltPerch } from './mounted-surveyed
 import { frontierAncientItem, frontierAncientSource, frontierClayLump, frontierMineralItems, frontierNativeMaterial,
   frontierStarterItems } from './frontier-material-sources.mjs';
 import { observeAncientFrontierMaterial, observeArchipelagoOrganic } from './frontier-rare-materials.mjs';
-import { frontierFieldVial, frontierFieldVialRecipe, hasFrontierFieldVial, meadowDawnDew, meadowDewResource,
-  verifyFrontierDewEvidence } from './frontier-field-vial.mjs';
+import { frontierAtmosphereBindings, frontierAtmosphereItems, frontierFieldVial, frontierFieldVialRecipe,
+  hasFrontierFieldVial, verifyFrontierAtmosphereEvidence } from './frontier-field-vial.mjs';
 
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
@@ -32,7 +32,10 @@ const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:g
   block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
 const initialState = '{}';
 const needlebeakResource='veilreach:resource:needlebeak-flight-feather';
-const dewSource='harvest:foraging:meadow-dawn-dew';
+const atmosphereBySource=new Map(frontierAtmosphereBindings.map(binding=>[binding.source,binding]));
+const atmosphereByResource=new Map(frontierAtmosphereBindings.map(binding=>[binding.resourceId,binding]));
+const atmosphereKey=(binding,cell)=>binding.slug+':'+worldKey(...cell);
+const atmosphereClaim=(binding,cell,cycle)=>binding.slug+':'+cell.join(':')+':'+cycle;
 const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every(Number.isSafeInteger);
 const sameCell = (a,b) => validCell(a) && validCell(b) && a.every((value,index) => value === b[index]);
 const claim = (binding,cell,cycle) => binding.slug + ':' + cell.join(':') + (cycle===null?'':':'+cycle);
@@ -92,7 +95,7 @@ export function frontierInventoryCatalog(world) {
       ...(mining?[...frontierStarterItems,...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
-      ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,meadowDawnDew]:[]),
+      ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
       ...(kites&&hasLichen?[slat,frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
       ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge'),flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
@@ -138,7 +141,7 @@ export function observeGleamstepFiber(options) {
 }
 
 export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime,
-  canRenewBotany=()=>false,readEquipped=()=>null,readNearbyMolts=()=>[],readDew=()=>null}) {
+  canRenewBotany=()=>false,readEquipped=()=>null,readNearbyMolts=()=>[],readAtmosphere=()=>null}) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany && !base.celestialFrontierLanterncaps) || !isCurrent())
@@ -158,7 +161,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     needlebeak?{perches:[needlebeak],source:'harvest:foraging:needlebeak-flight-feather',prefix:'needlebeak-flight-feather',
       item:frontierNeedlebeakFeather,grant:grantPrivateNeedlebeakFeather,label:'Collect Flight Feather',resourceId:needlebeakResource}:null;
   let quills=new Map(),pendingMolt=null;
-  let dewSamples=new Map(),pendingDew=null;
+  let atmosphereSamples=new Map(),pendingAtmosphere=null;
   const hasFieldVial=recipes.has(frontierFieldVialRecipe.id);
   let adventureEvents=Object.freeze([]);
   let sourceEvents=Object.freeze([]);
@@ -233,35 +236,37 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===NEEDLEBEAK_MOLT_SPECIES)&&
       proof.origin.every((value,axis)=>value===origin[axis]));
   }
-  function currentDew(){
-    if(!hasFieldVial||!available()||readEquipped()!==frontierFieldVial.id||!inventory.stock[frontierFieldVial.id]||
-       (inventory.stock[meadowDawnDew.id]??0)>=meadowDawnDew.stackMax)return null;
-    const observation=readDew();
+  function currentAtmosphere(){
+    if(!hasFieldVial||!available()||readEquipped()!==frontierFieldVial.id||!inventory.stock[frontierFieldVial.id])return null;
+    const observation=readAtmosphere();
     if(!observation)return null;
-    const takenAt=readTime(),key=worldKey(...observation.cell),cycle=nextCycle(dewSamples.get(key),takenAt);
-    return cycle===null?null:{...observation,takenAt,cycle};
+    const {resourceId,cell,phaseMs,sourceVersion}=observation,binding=atmosphereByResource.get(resourceId);
+    if(!binding||(inventory.stock[binding.item.id]??0)>=binding.item.stackMax)return null;
+    const takenAt=readTime(),cycle=nextCycle(atmosphereSamples.get(atmosphereKey(binding,cell)),takenAt);
+    return cycle===null?null:{binding,evidence:{cell,phaseMs,sourceVersion,takenAt,cycle}};
   }
-  const dewClaim=(cell,cycle)=>'meadow-dawn-dew:'+cell.join(':')+':'+cycle;
-  function planDew(request,raw,known){
+  function planAtmosphere(request,raw,known,binding){
     const {cell,phaseMs,sourceVersion,takenAt,cycle}=JSON.parse(request.evidence);
     const epoch=Number(request.sourceRevision),before=readPrivateInventory(raw,actorId);
     if(!hasFieldVial||request.actorId!==actorId||!before?.stock[frontierFieldVial.id]||
        !Number.isSafeInteger(epoch)||epoch<0||request.sourceRevision!==String(epoch)||
-       !Number.isSafeInteger(phaseMs)||!verifyFrontierDewEvidence(world,{cell,phaseMs,sourceVersion}))return null;
-    const key=worldKey(...cell),expected=nextCycle(known.get(key),takenAt);
-    if(expected===null||cycle!==expected||request.attemptId!==dewClaim(cell,cycle)||
+       !Number.isSafeInteger(phaseMs)||!verifyFrontierAtmosphereEvidence(world,{cell,phaseMs,sourceVersion},binding.resourceId))return null;
+    const key=atmosphereKey(binding,cell),expected=nextCycle(known.get(key),takenAt);
+    if(expected===null||cycle!==expected||request.attemptId!==atmosphereClaim(binding,cell,cycle)||
        request.evidence!==JSON.stringify({cell,phaseMs,sourceVersion,takenAt,cycle}))return null;
     const readyAt=takenAt+SKY_DAY_MS;
-    const inventory=grantPrivateMeadowDew(before),state=inventory&&replacePrivateInventory(raw,actorId,inventory);
+    const inventory=grantPrivateFrontierAtmosphere(before,binding.resourceId),state=inventory&&replacePrivateInventory(raw,actorId,inventory);
     return state&&{key,sample:{cycle,readyAt},claim:request.attemptId,state,
-      outcome:JSON.stringify({kind:'harvest-collected',cell,itemId:meadowDawnDew.id,quantity:1,readyAt})};
+      outcome:JSON.stringify({kind:'harvest-collected',cell,itemId:binding.item.id,quantity:1,readyAt})};
   }
-  function atDew(request){
-    if(!pendingDew||JSON.stringify(request)!==JSON.stringify(pendingDew)||readRevision()!==Number(request.sourceRevision))return false;
-    const current=currentDew();
-    if(!current)return false;
+  function atAtmosphere(request){
+    if(!pendingAtmosphere||JSON.stringify(request)!==JSON.stringify(pendingAtmosphere)||
+       readRevision()!==Number(request.sourceRevision))return false;
+    const current=currentAtmosphere();
+    if(current?.binding.source!==request.source)return false;
     const expected=JSON.parse(request.evidence);
-    return sameCell(current.cell,expected.cell)&&current.sourceVersion===expected.sourceVersion&&current.cycle===expected.cycle;
+    return sameCell(current.evidence.cell,expected.cell)&&current.evidence.sourceVersion===expected.sourceVersion&&
+      current.evidence.cycle===expected.cycle;
   }
   function planCraft(recipe,request,raw) {
     const before = readPrivateInventory(raw,actorId);
@@ -315,12 +320,13 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       return Object.keys(state).every(key => key === 'inventory') && Boolean(readPrivateInventory(raw,actorId));
     },
     commitGuard(_prior,_next,request){
-      if(request?.source===dewSource)return atDew(request);
+      if(atmosphereBySource.has(request?.source))return atAtmosphere(request);
       return !molt||request?.source!==molt.source||atMolt(request);
     },
     plan(request,raw) {
-      if(request.source===dewSource){
-        const planned=atDew(request)&&planDew(request,raw,dewSamples);
+      const atmosphere=atmosphereBySource.get(request.source);
+      if(atmosphere){
+        const planned=atAtmosphere(request)&&planAtmosphere(request,raw,atmosphereSamples,atmosphere);
         return planned&&{claim:planned.claim,state:planned.state,outcome:planned.outcome};
       }
       if(request.source===molt?.source){
@@ -346,18 +352,20 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   async function refresh() {
     const snapshot = await owner.snapshot();
     if (!snapshot.ok || !available()) return false;
-    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), knownDew=new Map(), activities=[], sources=new Map();
+    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), knownAtmosphere=new Map(), activities=[], sources=new Map();
     let replayed = initialState;
     for (const receipt of saved.receipts) {
       const {request} = receipt;
-      if(request.source===dewSource){
-        const planned=planDew(request,replayed,knownDew);
+      const atmosphere=atmosphereBySource.get(request.source);
+      if(atmosphere){
+        const planned=planAtmosphere(request,replayed,knownAtmosphere,atmosphere);
         if(!planned||planned.claim!==receipt.claim||planned.outcome!==receipt.outcome)return false;
         replayed=planned.state;
-        knownDew.set(planned.key,planned.sample);
-        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,kind:'gathering-harvested',sourceRef:dewSource}));
-        if(!sources.has(meadowDewResource))
-          sources.set(meadowDewResource,Object.freeze({resourceId:meadowDewResource,revision:receipt.revision,claim:receipt.claim}));
+        knownAtmosphere.set(planned.key,planned.sample);
+        const {resourceId}=atmosphere;
+        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,kind:'gathering-harvested',sourceRef:atmosphere.source}));
+        if(!sources.has(resourceId))
+          sources.set(resourceId,Object.freeze({resourceId,revision:receipt.revision,claim:receipt.claim}));
         continue;
       }
       if(request.source===molt?.source){
@@ -396,7 +404,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if (replayed !== saved.state || !available()) return false;
     harvested = known;
     quills=knownQuills;
-    dewSamples=knownDew;
+    atmosphereSamples=knownAtmosphere;
     revision = saved.revision;
     inventory = readPrivateInventory(saved.state,actorId);
     adventureEvents=Object.freeze(activities);
@@ -437,21 +445,22 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         inFlight=false;
       }
     },
-    dewAvailable:()=>!inFlight&&!crafting&&!activity.snapshot()&&currentDew()!==null,
-    async collectDew(){
-      if(inFlight||crafting||activity.snapshot())return false;
-      const proof=currentDew();
-      if(!proof)return false;
-      const request={actorId,source:dewSource,attemptId:dewClaim(proof.cell,proof.cycle),sourceRevision:String(readRevision()),
-        expectedRevision:revision,evidence:JSON.stringify(proof)};
+    availableAtmosphere:()=>!inFlight&&!crafting&&!activity.snapshot()?currentAtmosphere()?.binding??null:null,
+    async collectAtmosphere(){
+      if(inFlight||crafting||activity.snapshot())return null;
+      const observed=currentAtmosphere();
+      if(!observed)return null;
+      const {binding,evidence}=observed;
+      const request={actorId,source:binding.source,attemptId:atmosphereClaim(binding,evidence.cell,evidence.cycle),
+        sourceRevision:String(readRevision()),expectedRevision:revision,evidence:JSON.stringify(evidence)};
       inFlight=true;
-      pendingDew=request;
+      pendingAtmosphere=request;
       try{
         const committed=await owner.commit(request).catch(()=>null);
         const result=committed?.ok?committed:await owner.recover(request);
-        return await refresh()&&result.ok;
+        return await refresh()&&result.ok?binding.item:null;
       }finally{
-        pendingDew=null;
+        pendingAtmosphere=null;
         inFlight=false;
       }
     },
