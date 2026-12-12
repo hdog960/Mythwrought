@@ -30,6 +30,18 @@ export function composedVerdantArrivalAt({surface,cell},x,z){
 export function createComposedWorld(base,{expandedMorphology=false}={}){
  const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:11,expandedMorphology:expandedMorphology===true});
  const cache=new Map(),treeCache=new Map(),deepCache=new Map(),padCache=new Map();
+ const anchorSurfaces=new Map();
+ function anchorSurface(x,z){
+  const key=x+','+z;
+  let sample=anchorSurfaces.get(key);
+  if(sample===undefined){
+   // Sky and cave anchors are shared by many cells in multiple vertical sections.
+   sample=base.surface(x,z);
+   if(anchorSurfaces.size>=64)anchorSurfaces.delete(anchorSurfaces.keys().next().value);
+   anchorSurfaces.set(key,sample);
+  }
+  return sample;
+ }
  function surface(x,z){
   const k=x+','+z;if(cache.has(k))return cache.get(k);
   const p=base.surface(x,z),f=verdantLandform(seed,x,z);
@@ -50,13 +62,13 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
   if(!e||x<e.start||x>e.end+3||Math.abs(z-e.z)>2)return null;
   return {floor:Math.floor(e.from+(e.to-e.from)*Math.min(200,x-e.start)/200),edge:Math.abs(z-e.z)===2&&x<=e.end};
  }
- function aerialSite(i,j){const h=hash3(seed,i,j,0x1a9d);if(h%5!==0)return null;const x=i*192+96,z=j*192+96;return frozen({x,z,biome:base.surface(x,z).biome,variant:(h>>>12)%2===1?1:(h>>>20)%3===0?2:(h>>>23)%2===1?3:0,top:160+(h>>>16)%25});}
- function wonderSite(i,j){const h=hash3(seed,i,j,0x1a9d);if(h%5===0||hash3(seed,i,j,0x8821)%97!==0)return null;const x=i*192+96,z=j*192+96,biome=base.surface(x,z).biome;return frozen({x,z,biome,name:WONDER_NAMES[BIOMES.indexOf(biome)],top:180});}
+ function aerialSite(i,j){const h=hash3(seed,i,j,0x1a9d);if(h%5!==0)return null;const x=i*192+96,z=j*192+96;return frozen({x,z,biome:anchorSurface(x,z).biome,variant:(h>>>12)%2===1?1:(h>>>20)%3===0?2:(h>>>23)%2===1?3:0,top:160+(h>>>16)%25});}
+ function wonderSite(i,j){const h=hash3(seed,i,j,0x1a9d);if(h%5===0||hash3(seed,i,j,0x8821)%97!==0)return null;const x=i*192+96,z=j*192+96,biome=anchorSurface(x,z).biome;return frozen({x,z,biome,name:WONDER_NAMES[BIOMES.indexOf(biome)],top:180});}
  function aerial(x,y,z){
   if(y<120||y>212)return null;
   const i=Math.floor(x/192),j=Math.floor(z/192),cx=i*192+96,cz=j*192+96,h=hash3(seed,i,j,0x1a9d);
   if(h%5!==0){const s=wonderSite(i,j);if(!s)return null;const b=BIOMES.indexOf(s.biome),m=['aw:verdant-island-turf','aw:root-island-bark','aw:fungal-island-cap','aw:dread-island-slate','aw:prism-island-crystal','aw:savannah-island-sandstone'][b];return wonderGeometry(b,x-cx,z-cz,y,s.top,m);}
-  const u=x-cx,v=z-cz,biome=base.surface(cx,cz).biome,top=160+(h>>>16)%25;
+  const u=x-cx,v=z-cz,biome=anchorSurface(cx,cz).biome,top=160+(h>>>16)%25;
   let q,roof,bottom,mat;
   if(biome===BIOMES[0]){q=(u/32)**2+(v/24)**2;roof=top-2*Math.floor(q*3);bottom=top-8-Math.floor(18*(1-q));mat='aw:verdant-island-turf';}
   else if(biome===BIOMES[1]){q=(u/24)**2+(v/34)**2;roof=top+Math.floor(4*Math.cos(v/9));bottom=top-9-Math.floor(22*(1-q));mat='aw:root-island-bark';}
@@ -83,7 +95,7 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
    if(Math.floor(x/128)!==i||Math.floor(z/128)!==j||route.some(q=>q.x===x&&q.z===z))continue;
    const f=ramp(x,z);if(f&&y+3>=f.floor-20&&y-2<=f.floor+3)continue;
    const p=surface(x,z);
-   const isVoid=(yy)=>caveVoid(seed,x,yy,z,p.height)||regionalCave(seed,x,yy,z,p.biome,p.height)||deepAnomaly(seed,x,yy,z)||(expandedMorphology===true&&mountedCave9(seed,x,yy,z,p.height,base.surface));
+   const isVoid=(yy)=>caveVoid(seed,x,yy,z,p.height)||regionalCave(seed,x,yy,z,p.biome,p.height)||deepAnomaly(seed,x,yy,z)||(expandedMorphology===true&&mountedCave9(seed,x,yy,z,p.height,anchorSurface));
    // A landing must already open to a natural cave, never carve into an arbitrary solid wall.
    if(!isVoid(y+1)||!isVoid(y+2))continue;
    pads.push(frozen({x,y,z}));break;
@@ -104,7 +116,7 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
   const pad=y<-20&&y>-200?endpointPads(Math.floor(x/128),Math.floor(z/128)).find(q=>q.x===x&&q.z===z):null;if(pad&&y>=pad.y-2&&y<=pad.y)return p.stone;
   if(y>p.height)return aerial(x,y,z)??treeAt(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??elderFlora(seed,x,y,z,p)??moreFlora(seed,x,y,z,p)??flora8(seed,x,y,z,p)??flora9(seed,x,y,z,p)??flora10(seed,x,y,z,p)??'aw:air';
   if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
-  return (caveVoid(seed,x,y,z,p.height)||regionalCave(seed,x,y,z,p.biome,p.height)||deepAnomaly(seed,x,y,z)||(expandedMorphology===true&&mountedCave9(seed,x,y,z,p.height,base.surface)))?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
+  return (caveVoid(seed,x,y,z,p.height)||regionalCave(seed,x,y,z,p.biome,p.height)||deepAnomaly(seed,x,y,z)||(expandedMorphology===true&&mountedCave9(seed,x,y,z,p.height,anchorSurface)))?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
  }
  function arrival(){
   const a=base.arrival(),ax=Math.floor(a.x),az=Math.floor(a.z);
