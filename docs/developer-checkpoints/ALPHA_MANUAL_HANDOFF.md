@@ -757,3 +757,7 @@ For an inscription use `?alpha-preview&frontier-structure=dry-survey-rack` and f
 ## v805 alternate Verdant gateway
 
 Use the loopback Alpha Preview query `?alpha-preview&aetherwilds-qualification=alternate-verdant-gateway` with fresh seed `38612`. The original gateway is at `[95,-28,150]` and its natural Verdant landing is `[492.5,23,-437.5]`. The existing relic and recipe path pairs the Lightning Rod and supports an offline return. [Native interaction plan](evidence/2026-12-12/v805-native-alternate-verdant-plan.json) · [Installed playthrough](evidence/2026-12-12/v805-alternate-verdant-gateway-stock.json)
+
+## v809 original Cloudveil and Stormshard wildlife
+
+Use a fresh seed `27206` in the loopback Alpha Preview with `?alpha-preview&frontier-fauna=windfold-chain` or `?alpha-preview&frontier-fauna=storm-outworks`. Face the native residents from supported terrain. For birds, keep them in view until their flight is recorded. The Adventure Journal recovers the two original wildlife awards offline. [Native habitats and viewing positions](evidence/2026-12-12/v809-frontier-fauna-native.json)

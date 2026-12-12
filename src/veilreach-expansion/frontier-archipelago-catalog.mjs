@@ -212,8 +212,16 @@ export const archipelagoLayouts=Object.freeze([
 ]);
 
 const worldPrefix='mythwrought-world-ascension-v85-';
-const layoutByWorldGenerator=new Map(archipelagoLayouts.map(({id})=>[worldPrefix+id,id]));
+const faunaWorldByLayout=new Map([
+  ['windfold-chain','mythwrought-world-ascension-v105-cloudveil-fauna'],
+  ['storm-outworks','mythwrought-world-ascension-v106-stormshard-fauna'],
+]);
+export const FRONTIER_FAUNA_SEED=27206;
+const faunaLayoutByWorld=new Map([...faunaWorldByLayout].map(([layout,generator])=>[generator,layout]));
+const layoutByWorldGenerator=new Map([...archipelagoLayouts.map(({id})=>[worldPrefix+id,id]),...faunaLayoutByWorld]);
 export const archipelagoWorldGenerators=Object.freeze([...layoutByWorldGenerator.keys()]);
+export const worldGeneratorForFrontierFauna=layout=>faunaWorldByLayout.get(layout)??null;
+export const frontierFaunaLayoutForGenerator=generator=>faunaLayoutByWorld.get(generator)??null;
 
 export function archipelagoForWorldGenerator(generator){
   return layoutByWorldGenerator.get(generator)??null;

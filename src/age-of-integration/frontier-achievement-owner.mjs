@@ -4,6 +4,7 @@ import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor } from './private-inventory-ports.mjs';
 import { frontierRouteAwards, frontierRouteGeneration } from './frontier-route-owner.mjs';
 import { frontierLandmarkGeneration, isFrontierLandmarkAward } from './frontier-landmark-owner.mjs';
+import { frontierFaunaGeneration, isFrontierFaunaAward } from './frontier-fauna-observation.mjs';
 
 const actorId = 'player:veilreach';
 const generation = 'adventure:frontier-achievements';
@@ -34,7 +35,7 @@ const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAch
 const definitions = [...frontierAchievements, ...frontierProgressAchievements]
   .filter(definition => definition.id === treeAward || definition.id === trapAward || gatheringAwards.has(definition.id) ||
     questSources.has(definition.requires[0].source) || isDungeonAward(definition) || frontierRouteAwards.has(definition.id) ||
-    isFrontierLandmarkAward(definition.id));
+    isFrontierLandmarkAward(definition.id) || isFrontierFaunaAward(definition.id));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
 
 function gatheringReference(definition, field, rows) {
@@ -53,6 +54,7 @@ function gatheringReference(definition, field, rows) {
 
 function sourceRevision(reference) {
   const gathered = reference.minerals ?? reference.resources;
+  if (reference.fauna) return reference.sourceGeneration + ':' + reference.fauna.map(row => row.revision).join('.');
   if (reference.landmarks) return reference.sourceGeneration + ':' + reference.landmarks.map(row => row.revision).join('.');
   if (reference.routes) return reference.sourceGeneration + ':' + reference.routes.map(row => row.revision).join('.');
   if (reference.trees) return reference.sourceGeneration + ':' + reference.trees.map(row => row.renewedAt).join('.');
@@ -62,7 +64,7 @@ function sourceRevision(reference) {
 }
 
 export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources,
-  readDungeonSettlement, readRoutes, readLandmarks }) {
+  readDungeonSettlement, readRoutes, readLandmarks, readFauna }) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
@@ -122,6 +124,16 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
     return { sourceGeneration: frontierLandmarkGeneration, sourceVersion, landmarks, requirements };
   }
 
+  function faunaReference(definition, sourceVersion, rows) {
+    if (!sourceVersion || sourceVersion !== base.upperSourceProfile?.sourceVersion || !Array.isArray(rows)) return null;
+    const selected = definition.requires.map(({ source }) => rows.find(row => row?.source === source));
+    if (selected.some(row => !Number.isSafeInteger(row?.revision) || row.revision < 1) ||
+        new Set(selected.map(row => row.revision)).size !== selected.length) return null;
+    const fauna = selected.map(({ source, revision }) => ({ source, revision }));
+    return { sourceGeneration: frontierFaunaGeneration, sourceVersion, fauna,
+      requirements: fauna.map(row => frontierFaunaGeneration + ':' + row.revision) };
+  }
+
   function dungeonReference(definition, sourceGeneration, dungeonId, puzzle, reward) {
     const plan = base.celestialFrontierDungeon;
     const [puzzleNeed, rewardNeed] = definition.requires;
@@ -174,6 +186,9 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
         ...scopedRecords(landmarks, frontierLandmarkGeneration),
         ...scopedRecords(readRoutes?.(), frontierRouteGeneration),
       ]);
+    } else if (isFrontierFaunaAward(definition.id)) {
+      const sightings = readFauna?.();
+      reference = faunaReference(definition, sightings?.sourceVersion, scopedRecords(sightings, frontierFaunaGeneration));
     } else if (definition.id === trapAward || isDungeonAward(definition)) {
       const evidence = readDungeonSettlement?.(), ownerScope = evidence?.scope;
       if (ownerScope?.worldId !== scope.worldId || ownerScope.profileId !== profileId || ownerScope.actorId !== dungeonActor)
@@ -231,6 +246,7 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
         definition.id === treeAward ? treeReference(definition, saved?.sourceVersion, saved?.trees) :
           frontierRouteAwards.has(definition.id) ? routeReference(definition, saved?.sourceVersion, saved?.routes) :
           isFrontierLandmarkAward(definition.id) ? landmarkReference(definition, saved?.sourceVersion, saved?.landmarks) :
+          isFrontierFaunaAward(definition.id) ? faunaReference(definition, saved?.sourceVersion, saved?.fauna) :
           definition.id === trapAward ? trapReference(definition, saved?.sourceGeneration, saved?.dungeonId, saved?.puzzle, saved?.warning) :
           isDungeonAward(definition) ? dungeonReference(definition, saved?.sourceGeneration, saved?.dungeonId, saved?.puzzle, saved?.reward) :
           questReference(definition, { ...saved, scope: { ...actorScope, generation: saved?.sourceGeneration } });

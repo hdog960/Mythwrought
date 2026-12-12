@@ -935,6 +935,17 @@ export function createLiveMobSession({
     ...(faunaSlots.length?{
       nativeFaunaStatus:()=>engine.get(faunaSlots[0].actorId)??null,
       nativeFaunaActors:speciesId=>engine.all().filter(mob=>faunaActors.has(mob.id)&&mob.species.id===speciesId),
+      observeNativeFauna(eye,forward){
+        if(!canAct()||!player.alive||allowNativeFauna()!==true||!validPoint(eye)||!validPoint(forward))return [];
+        const sightings=[];
+        for(const {owner,actorId} of faunaSlots){
+          const mob=actorId&&engine.get(actorId);
+          if(!mob||!['idle','active'].includes(mob.state)||!owner.readObservation)continue;
+          const sight=owner.readObservation(mob,query,player.position,eye,forward);
+          if(sight)sightings.push(sight);
+        }
+        return sightings;
+      },
     }:{}),
     ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
       citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),

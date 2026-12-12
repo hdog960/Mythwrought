@@ -1,0 +1,103 @@
+import {BLOCK,worldKey} from '../voxel.mjs';
+import {createM7MobCollisionReader} from '../mobs/ecosystem-world-geometry.mjs';
+import {createMobHostView} from '../mobs/host-view.mjs';
+import {runtimeSectionForY} from '../world-height.mjs';
+import {model} from '../../mob-preview/models.mjs';
+import {archipelagoWildlife,findArchipelagoWildlifeSite} from './frontier-archipelago-wildlife.mjs';
+import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator} from './frontier-archipelago-catalog.mjs';
+
+const layouts=new Map([
+  ['windfold-chain',[
+    {id:'frontier-cloudveil-needlebeak',island:'windfold-verge',perch:[499.5,142,521.5]},
+    {id:'frontier-cloudveil-split-jay',island:'windfold-verge',perch:[501.5,143,521.5]},
+  ]],
+  ['storm-outworks',[
+    {id:'frontier-storm-gale-glider',island:'storm-northwest-turn',perch:[555.5,157,454.5]},
+    {id:'frontier-storm-bristleclamp',island:'storm-northwest-turn',perch:[558.5,165,465.5]},
+  ]],
+]);
+const catalog=new Map(archipelagoWildlife.map(row=>[row.species.id,row]));
+const samePoint=(a,b)=>Boolean(a?.length===3&&b?.length===3&&a.every((value,axis)=>value===b[axis]));
+const isFlyer=profile=>profile.species.movement.capabilities.includes('fly');
+
+export function surveyedFrontierFauna(world){
+  const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
+  const layout=frontierFaunaLayoutForGenerator(base.generationProfile?.generator);
+  const rows=base.seed===FRONTIER_FAUNA_SEED?layouts.get(layout):null;
+  if(!rows||layout!==archipelago?.id)return [];
+  const source={archipelago,profile:base.upperSourceProfile,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
+  const nativeWorld={get:source.get,generationProfile:base.generationProfile};
+  const physical=createMobHostView(createM7MobCollisionReader(nativeWorld),
+    {sectionAt:runtimeSectionForY,resident:()=>true,revision:()=>0});
+  const originalSupport=(x,y,z)=>{
+    const cell=[x,y,z],block=source.get(...cell);
+    return block!==BLOCK.AIR&&world.get(...cell)===block&&!world.edits?.has(worldKey(...cell))&&
+      !world.getPack2State?.(...cell)&&!world.pack3Runtime?.get?.(cell)&&
+      !world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
+  };
+  const previous=[];
+  return rows.flatMap(row=>{
+    const profile=catalog.get(row.id),island=archipelago.islands.find(({id})=>id===row.island);
+    if(!island)return [];
+    const allowedSupport=(x,y,z)=>source.get(x,y,z)!==BLOCK.AIR&&
+      !previous.some(point=>point[0]===x+.5&&point[2]===z+.5);
+    const selected=findArchipelagoWildlifeSite({...source,archipelago:{...archipelago,islands:[island]}},row.id,
+      physical,'day',allowedSupport);
+    if(!samePoint(selected?.point,row.perch))return [];
+    previous.push(selected.point);
+    return [openResident(profile,selected.point,originalSupport)];
+  });
+}
+const models=new Map();
+function openResident(profile,perch,originalSupport){
+  const {species}=profile,flyer=isFlyer(profile);
+  if(!models.has(species.id))models.set(species.id,model(profile.shape));
+  const [px,py,pz]=perch;
+  const canPerch=query=>query.residentAt(perch)&&query.grounded(perch,species.body)&&
+    originalSupport(Math.floor(px),py-1,Math.floor(pz));
+  return Object.freeze({
+    species,perch,flyer,count:1,mesh:models.get(species.id),
+    active:phase=>profile.active.includes(phase),
+    observe(query,observer){
+      const distance=Math.hypot(observer[0]-px,observer[1]-py,observer[2]-pz);
+      return distance>=2&&distance<=19&&canPerch(query)?perch:null;
+    },
+    ...(flyer?{resumeAtPerch(){}}:{}),
+    readObservation(mob,query,observer,eye,forward){
+      if(!samePoint(mob.origin,perch)||!canPerch(query)||mob.health<=0||
+        flyer&&(mob.grounded||mob.motionMode!=='fly'||mob.position[1]<py+1))return null;
+      const [x,y,z]=mob.position,center=[x,y+species.body.height*.6,z];
+      const delta=center.map((value,axis)=>value-eye[axis]),range=Math.hypot(...delta);
+      if(range<1||range>16||Math.hypot(observer[0]-px,observer[2]-pz)>20||
+        delta.reduce((dot,value,axis)=>dot+value*forward[axis],0)<.9*range||
+        query.volume(mob.position,species.body)!=='clear'||!query.lineOfSight(eye,center))return null;
+      return {source:species.id,actorId:mob.id,perch,airborne:flyer};
+    },
+    directive(mob,query,age,observer){
+      const [x,y,z]=mob.position;
+      const distance=Math.hypot(x-observer[0],y-observer[1],z-observer[2]);
+      if(!flyer){
+        if(distance<2.5)return {state:'warn',heading:[0,0]};
+        const angle=age*.52,dx=px+Math.sin(angle)*1.55-x,dz=pz+Math.cos(angle)*1.55-z;
+        const range=Math.hypot(dx,dz);
+        if(range<.12||!query.grounded([x+dx/range*.38,y,z+dz/range*.38],species.body))
+          return {state:'forage',heading:[0,0]};
+        return {state:'roam',heading:{direction:[dx/range,dz/range],mode:'walk',pace:.55}};
+      }
+      const cycle=age%20;
+      if(mob.grounded&&cycle<3&&distance>=2.5)return {state:'perch',heading:[0,0]};
+      let target=perch;
+      if(cycle<13){
+        const angle=Math.max(0,cycle-5)*.52;
+        target=[px+1.35*Math.sin(angle),py+2.2,pz+1.35*(Math.cos(angle)-1)];
+      }
+      const dx=target[0]-x,dy=target[1]-y,dz=target[2]-z,range=Math.hypot(dx,dy,dz);
+      if(range<.04)return {state:'perch',heading:[0,0]};
+      const step=Math.min(.3/range,1);
+      const next=[x+dx*step,y+dy*step,z+dz*step];
+      if(query.volume(next,species.body)!=='clear')return {state:'hold-flight',heading:{direction:[0,0],mode:'fly'}};
+      return {state:target===perch?'return-to-perch':'circle-updraft',
+        heading:{direction:[dx/range,dz/range],vertical:dy/range,mode:'fly',pace:Math.min(1,range*1.6)}};
+    },
+  });
+}
