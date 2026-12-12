@@ -930,10 +930,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
       allowLivestockGrowth:()=>alphaPreview&&!g2CreativeEnabled&&!nativeDimension,
       onLivestockBirth:name=>message('New '+name+' offspring born'),
+      consumeDungeonTrap:apply=>needlewalkTrap?.consumeDamage(apply)===true||
+        (dungeonEncounterRuntime===dungeonEncounter&&dungeonDiscovery?.consumeTrapDamage(apply)===true),
       ...(dungeonEncounter?{
         encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false,
         readEquipment:()=>dungeonDiscovery?.read().equipment??null,
-        consumeDungeonTrap:apply=>dungeonEncounterRuntime===dungeonEncounter&&dungeonDiscovery?.consumeTrapDamage(apply)===true,
         onWeaponImpact:hit=>message(hit.weapon+' hit '+hit.name+' · '+(hit.downed?'downed':Math.ceil(hit.health)+' health')),
       }:{}),
       worldKind:caveSession?'cave':'normal',
@@ -1441,6 +1442,29 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   });
   // Manual UI-owned feature: distinct from the five autonomous world-content lanes.
   let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,dungeonPlatformButton=null,dungeonInventory=null;
+  let needlewalkTrapWorld=null,needlewalkTrap=null;
+  let needlewalkRegisterWorld=null,needlewalkRegister=null;
+  const needlewalkRegisterControls=document.createElement('div');
+  needlewalkRegisterControls.className='world-context-actions';
+  needlewalkRegisterControls.hidden=true;
+  const needlewalkRegisterAction=document.createElement('button');
+  needlewalkRegisterAction.type='button';
+  needlewalkRegisterAction.className='action';
+  needlewalkRegisterControls.append(needlewalkRegisterAction);
+  if(alphaPreview)canvas.parentElement.append(needlewalkRegisterControls);
+  needlewalkRegisterAction.onclick=async event=>{
+    const owner=needlewalkRegister;
+    if(!owner?.interaction())return;
+    needlewalkRegisterAction.disabled=true;
+    try{
+      const result=await owner.use();
+      if(owner!==needlewalkRegister||!result)return;
+      if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
+      else if(result.kind==='dungeon-puzzle-solved')message('Wind Register solved');
+      else message('Wind Register · '+result.progress.dials.join(' '));
+    }catch{if(owner===needlewalkRegister)message('The Wind Register record could not be saved.');}
+    finally{needlewalkRegisterAction.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+  };
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
@@ -1978,6 +2002,56 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       void discovery.recordRoom().then(added=>{
         if(added&&dungeonDiscovery===discovery)message('Forgotten Depths room discovered');
       }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+    }
+  }
+  function updateNeedlewalkTrap(){
+    const next=world.base?.celestialFrontierNeedlewalkVault?world:null;
+    if(next!==needlewalkTrapWorld){
+      needlewalkTrapWorld=next;
+      needlewalkTrap=null;
+      if(!next)return;
+      const current=()=>world===next&&needlewalkTrapWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
+      void import('./age-of-integration/needlewalk-vault-traps.mjs').then(({mountNeedlewalkVaultTrap})=>{
+        if(world!==next||needlewalkTrapWorld!==next)return;
+        needlewalkTrap=mountNeedlewalkVaultTrap({world:next,readPlayer:shrinePlayer,isCurrent:current,notify:message,
+          resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))});
+      }).catch(()=>{if(current())message('The Survey Vault trap mechanism is unavailable.');});
+    }
+    needlewalkTrap?.step();
+  }
+  function updateNeedlewalkRegister(){
+    const next=alphaPreview&&world.base?.celestialFrontierNeedlewalkVault?world:null;
+    if(next!==needlewalkRegisterWorld){
+      needlewalkRegister?.dispose();
+      needlewalkRegister=null;
+      needlewalkRegisterWorld=next;
+      if(next){
+        const current=()=>world===next&&needlewalkRegisterWorld===next&&!storageReadOnly;
+        const readPlayer=()=>g2CreativeEnabled||nativeDimension?null:shrinePlayer();
+        void import('./age-of-integration/needlewalk-register.mjs').then(async ({openNeedlewalkRegister})=>{
+          const owner=await openNeedlewalkRegister({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
+            resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+            onOpen(cells){
+              if(!cells.length||!current())return;
+              const [[x,y,z]]=cells;
+              markMobSourceMutation(next);
+              try{refreshEditedMeshes(x,z,y,cells);}
+              catch{
+                for(const chunk of chunks.values())deleteChunkBuffers(chunk);
+                chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
+              }
+            },
+          });
+          if(current())needlewalkRegister=owner;
+          else owner?.dispose();
+        }).catch(()=>{if(current())message('The Wind Register record is unavailable.');});
+      }
+    }
+    const action=needlewalkRegister?.interaction();
+    needlewalkRegisterControls.hidden=!action;
+    if(action){
+      const label=action.clue?'Turn '+action.station+' dial · '+action.clue:'Open concealed stone panel';
+      if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
     }
   }
   let willowchoirAltar=null,willowchoirCourt=null;
@@ -4478,6 +4552,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       updateFrontierHarvest();
       updateFirstDescent(now);
       if(mountForgottenDepths)updateDungeonDiscovery(now);
+      updateNeedlewalkTrap();
+      updateNeedlewalkRegister();
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
       if(frame%12===0){
@@ -4904,7 +4980,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       const echo=help.hidden?sampleWorldEditFeedback(editFeedback,now):{key:'',vertices:new Float32Array()};
       const showHazards=help.hidden&&!exploration.isOpen();
-      const trap=showHazards?dungeonDiscovery?.trapPicture():null;
+      const trap=showHazards?(needlewalkTrap?.picture()??dungeonDiscovery?.trapPicture()):null;
       const gravity=showHazards?dungeonDiscovery?.gravityPicture():null;
       const alarm=showHazards?dungeonDiscovery?.alarmPicture():null;
       const boss=showHazards?mobSession?.dungeonBossPicture?.():null;
@@ -7031,6 +7107,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.readEasternTownPublican?.();
         return citizen?{citizen,access:stockSettlement.observe()}:null;
       },
+      needlewalkTrapStatus(){return needlewalkTrap?.status()??null;},
+      needlewalkRegisterState(){return needlewalkRegister?.read()??null;},
       stockEasternDesertTownResidents(){
         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:2:3:'))
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);

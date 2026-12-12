@@ -91,11 +91,23 @@ export function openMountedNeedlewalkVaultSource(terrain){
   if(plan.hiddenPanel.some(cell=>terrain.get(...cell)===BLOCK.AIR))return null;
   const {x,z,floor}=terrain.needlewalk,feet=floor-4;
   const landmark=Object.freeze({id:'needlewalk-survey-vault',point:Object.freeze([x,feet,z+7]),roof:feet+4});
+  let doorOpen=false;
   const vault=Object.freeze({...plan,landmark,
-    protectsCell:cell=>Boolean(cell&&sealed.has(worldKey(...cell)))});
+    protectsCell:cell=>Boolean(cell&&sealed.has(worldKey(...cell))),
+    projectOpenDoor(){
+      if(doorOpen)return [];
+      doorOpen=true;
+      return plan.hiddenPanel;
+    },
+  });
   const excavation=plan.air.filter(cell=>!vault.protectsCell(cell)).map(cell=>[...cell,BLOCK.AIR]);
-  return openFrontierOverlay(terrain,vaultGenerator,NEEDLEWALK_VAULT_SOURCE_VERSION,excavation,
+  const source=openFrontierOverlay(terrain,vaultGenerator,NEEDLEWALK_VAULT_SOURCE_VERSION,excavation,
     {relay:terrain.relay,vault});
+  if(!source)return null;
+  return Object.freeze({...source,
+    get:(x,y,z)=>doorOpen&&sealed.has(worldKey(x,y,z))?BLOCK.AIR:source.get(x,y,z),
+    revision:()=>doorOpen?2:1,
+  });
 }
 
 export function observeNeedlewatchRelay(world,player,isResident){

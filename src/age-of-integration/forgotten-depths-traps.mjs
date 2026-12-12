@@ -35,11 +35,18 @@ function trapLabel(family) {
 
 export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurrent, notify, deliverAlarm }) {
   const { geometry, furnishing, roomAt } = world.forgottenDepthsLayout;
-  const traps = new Map(trapCatalog(geometry, furnishing).map(spec => [spec.roomId, spec]));
-  const alarms = new Map(alarmCatalog(geometry, furnishing).map(spec => [spec.roomId, spec]));
+  return createDungeonTrapRuntime({ world, readPlayer, resident, isCurrent, notify, deliverAlarm, roomAt,
+    trapSpecs: trapCatalog(geometry, furnishing), alarmSpecs: alarmCatalog(geometry, furnishing),
+    layoutDigest: geometry.layoutDigest });
+}
+
+export function createDungeonTrapRuntime({ world, readPlayer, resident, isCurrent, notify, deliverAlarm,
+  roomAt, trapSpecs, alarmSpecs = [], layoutDigest }) {
+  const traps = new Map(trapSpecs.map(spec => [spec.roomId, spec]));
+  const alarms = new Map(alarmSpecs.map(spec => [spec.roomId, spec]));
   const states = new Map(), alarmStates = new Map();
   const injuredCycles = new Map();
-  const revision = () => geometry.layoutDigest;
+  const revision = () => layoutDigest;
   let tick = 0, visible = null, status = null;
   let alarmVisible = null, alarmStatus = null, pendingDamage = null;
 

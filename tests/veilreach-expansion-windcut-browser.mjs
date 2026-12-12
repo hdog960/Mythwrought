@@ -48,6 +48,8 @@ const lens=lensArg!==undefined;
 const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
 const vaultArg=process.argv.find(argument=>argument.startsWith('--needlewalk-vault='));
 const vault=vaultArg!==undefined;
+const verifyVaultTrap=vault&&process.argv.includes('--vault-trap');
+const verifyVaultRegister=vault&&process.argv.includes('--vault-register');
 const relay=vault||relayArg!==undefined;
 const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewalk='));
 const needlewalk=relay||needlewalkArg!==undefined;
@@ -91,6 +93,17 @@ const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:120000,polling:120});
 const menu=()=>page.locator('#menu').click();
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
 const turn=yaw=>page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),yaw);
+const readVaultRecord=()=>page.evaluate(({database,table,key})=>new Promise((resolve,reject)=>{
+  const open=indexedDB.open(database);
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+    const db=open.result,transaction=db.transaction(table);
+    const request=transaction.objectStore(table).get(key);
+    transaction.oncomplete=()=>{db.close();resolve(request.result);};
+    transaction.onabort=()=>{db.close();reject(transaction.error);};
+  };
+}),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
+  key:JSON.stringify(['world:'+seed,generator,source.vault?.sourceVersion])});
 
 function archipelagoRoundTrip({islands,spans}){
   const byId=new Map(islands.map(island=>[island.id,island])),covered=new Set();
@@ -162,12 +175,17 @@ try{
   const launch=catalogGenerator?'?alpha-preview&frontier-archipelago='+encodeURIComponent(catalogLayout):
     '?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
-  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
+  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch,{waitUntil:'domcontentloaded',timeout:240000});
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
   await menu();
   await page.locator('#seedInput').fill(String(seed));
   await page.locator('#switchWorld').click();
-  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+  const started=await page.waitForFunction(expected=>{
+    const notice=document.querySelector('#notice')?.textContent;
+    if(notice?.startsWith('World creation refused'))return notice;
+    return window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected;
+  },generator,{timeout:480000,polling:150}).then(handle=>handle.jsonValue());
+  assert.equal(started,true);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created',generator,'using the ordinary seed control',report.build);
@@ -640,8 +658,57 @@ try{
         await page.locator('#miniMapButton').click();
         assert.equal(await vaultMarker.textContent({timeout:10000}),'Needlewalk Survey Vault');
         await page.locator('#closeExploration').click();
+        if(verifyVaultRegister){
+          report.stage='operate the original Wind Register dials with the original clues';
+          const {stations,target,clues}=plan.puzzle;
+          const paces=[];
+          await walk('z',stations[0].cell[2]+.5,0);
+          let revision=0;
+          for(const [index,{id,cell:[dx,feet,dz]}] of stations.entries()){
+            let here=await pose();
+            if(Math.abs(here.x-dx-.5)>.23)await walk('x',dx+.5,here.x<dx+.5?Math.PI/2:-Math.PI/2);
+            here=await pose();
+            if(Math.abs(here.z-dz-.5)>.23)await walk('z',dz+.5,here.z<dz+.5?0:Math.PI);
+            assert.ok((await pose()).onGround&&Math.abs((await pose()).feet-feet)<.035);
+            const dial=page.getByRole('button',{name:'Turn '+id+' dial · '+clues[index],exact:true});
+            if(index===stations.length-1)assert.equal(await dial.isVisible(),false);
+            for(let step=0;step<target[index];step++){
+              await dial.tap();
+              await page.evaluate(()=>document.activeElement?.blur());
+              await wait(n=>window.__mythwroughtTest.needlewalkRegisterState()?.progress.revision===n,++revision);
+            }
+            paces.push({id,adjustments:target[index]});
+          }
+          const state=await page.evaluate(()=>window.__mythwroughtTest.needlewalkRegisterState());
+          assert.deepEqual(state.progress.dials,target);
+          assert.ok(state.progress.solved);
+          assert.deepEqual(state.openDoors,[]);
+          report.register={dials:paces,solution:state.progress};
+          await walk('x',x+.55,source.vault.puzzle.stations.at(-1).cell[0]<x?Math.PI/2:-Math.PI/2);
+          await walk('z',z+.45,Math.PI);
+        }
         const panel=plan.hiddenDoor.map((coordinate,axis)=>coordinate+(axis===1?1:0));
         await walk('x',panel[0]+.45,-Math.PI/2);
+        if(verifyVaultTrap){
+          report.stage='trigger the original spike floor and reach the safe western ledge';
+          const health=()=>page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+          const before=await health();
+          const warning=await wait(()=>{const s=window.__mythwroughtTest.needlewalkTrapStatus();
+            return s?.phase==='warning'?s:null;}).then(handle=>handle.jsonValue());
+          assert.equal(warning.id,plan.trap.id);
+          await wait(n=>window.__mythwroughtTest.mobStatus().health===n-7,before);
+          const damaged=await health();
+          const [safeX,safeY,safeZ]=plan.trap.bypass[1];
+          await walk('x',safeX+.52,-Math.PI/2);
+          const bypass=await pose();
+          assert.ok(bypass.onGround&&Math.abs(bypass.feet-safeY)<.04&&Math.floor(bypass.z)===safeZ);
+          const ready=await wait(()=>{const s=window.__mythwroughtTest.needlewalkTrapStatus();
+            return s?.phase==='ready'?s:null;}).then(handle=>handle.jsonValue());
+          assert.equal(ready.cycle,warning.cycle);
+          assert.equal(await health(),damaged);
+          report.trap={id:warning.id,cycle:warning.cycle,before,damaged,bypass,reset:true};
+          await walk('x',panel[0]+.45,Math.PI/2);
+        }
         await walk('z',panel[2]-1.2,0);
         await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),panel);
         await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),panel);
@@ -651,6 +718,20 @@ try{
         await wait(()=>document.querySelector('#status')?.textContent.includes('stone panel is sealed'));
         assert.deepEqual(await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),plan.hiddenPanel),sealed);
         report.vault.protectedCells=sealed.length;
+        if(verifyVaultRegister){
+          report.stage='open the authenticated concealed panel and enter the original hidden chamber';
+          await walk('z',panel[2]-.48,0);
+          await page.getByRole('button',{name:'Open concealed stone panel',exact:true}).tap();
+          await wait(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),plan.hiddenPanel);
+          const bytes=await readVaultRecord(),settled=JSON.parse(bytes);
+          assert.equal(settled.receipts.length,7);
+          assert.equal(settled.receipts.at(-1).request.source,'dungeon:concealed-door:reveal');
+          await walk('z',panel[2]+2.45,0);
+          const secret=await pose();
+          assert.ok(secret.onGround&&!secret.creative);
+          report.register.secret=secret;
+          report.register.record=bytes;
+        }
         await walk('z',z+.45,Math.PI);
         await walk('x',x+.55,Math.PI/2);
         await walk('z',spur.z+.45,Math.PI);
@@ -701,6 +782,12 @@ try{
     await page.locator('#miniMapButton').click();
     assert.equal(await marker.textContent({timeout:10000}),label);
     if(vault)assert.equal(await vaultMarker.textContent({timeout:10000}),'Needlewalk Survey Vault');
+    if(verifyVaultRegister){
+      assert.equal(await readVaultRecord(),report.register.record);
+      await wait(()=>window.__mythwroughtTest.needlewalkRegisterState()?.openDoors.includes('concealed-stone'));
+      assert.ok((await page.evaluate(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),source.vault.hiddenPanel)));
+      report.register.exactColdReceipts=true;
+    }
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.offline=true;
@@ -1226,6 +1313,8 @@ try{
   }
 }catch(error){
   report.failure=error.message;
+  report.startup=await page.evaluate(()=>({profile:window.__mythwroughtTest?.fourBiomeProfile?.(),
+    notice:document.querySelector('#notice')?.textContent,worker:navigator.serviceWorker.controller?.scriptURL})).catch(()=>null);
   report.lastPose=await pose().catch(()=>null);
   report.status=await page.locator('#status').textContent({timeout:1500}).catch(()=>null);
   throw error;

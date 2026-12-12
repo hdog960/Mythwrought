@@ -1,0 +1,154 @@
+import { applyPuzzle, initialPuzzleState } from '../forgotten-depths/puzzles.mjs';
+import { BLOCK, collides, worldKey } from '../voxel.mjs';
+import { openGameplayTransactions } from './gameplay-transactions.mjs';
+
+const actorId = 'player:forgotten-depths';
+const puzzleSource = 'dungeon:puzzle:interact';
+const doorSource = 'dungeon:concealed-door:reveal';
+const panelId = 'concealed-stone';
+
+export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, resident, isCurrent, onOpen }) {
+  const base = world.base ?? world;
+  const vault = base.celestialFrontierNeedlewalkVault;
+  if (!vault || !isCurrent()) return null;
+  const spec = vault.puzzle, { sourceVersion } = vault;
+  const scope = { worldId: 'world:' + base.seed, profileId: base.generationProfile.generator, generation: sourceVersion };
+  const initialState = { progress: initialPuzzleState(spec), openDoors: [] };
+  const native = (...point) => base.naturalAndLandmarkBlock(...point);
+  const read = (...point) => resident(point) ? world.get(...point) : null;
+  const doorStance = [vault.hiddenDoor[0], vault.hiddenDoor[1], vault.hiddenDoor[2] - 1];
+  const feetOf = body => [Math.floor(body[0]), Math.floor(body[1] + .025), Math.floor(body[2])];
+  const pointIs = (a, b) => a.length === b.length && a.every((value, axis) => value === b[axis]);
+
+  function validState(raw) {
+    try {
+      const state = JSON.parse(raw), p = state?.progress;
+      return Object.keys(state).length === 2 && Object.keys(p).length === 5 && p.id === spec.id && p.step === 0 &&
+        Number.isSafeInteger(p.revision) && p.revision >= 0 && p.dials.length === spec.target.length &&
+        p.dials.every(value => Number.isInteger(value) && value >= 0 && value <= 3) &&
+        typeof p.solved === 'boolean' && p.solved === pointIs(p.dials, spec.target) &&
+        Array.isArray(state.openDoors) && (state.openDoors.length === 0 ||
+          state.openDoors.length === 1 && state.openDoors[0] === panelId && p.solved);
+    } catch { return false; }
+  }
+
+  function currentBody() {
+    const p = isCurrent() ? readPlayer() : null;
+    if (p?.onGround !== true || collides(world, p.x, p.feet, p.z) || !collides(world, p.x, p.feet - .002, p.z)) return null;
+    return [p.x, p.feet, p.z];
+  }
+
+  function eligibleStation(body, cell) {
+    return Math.abs(body[1] - cell[1]) < .035 && Math.hypot(body[0] - cell[0] - .5, body[2] - cell[2] - .5) < .65;
+  }
+
+  function observe(state) {
+    const body = currentBody();
+    if (!body) return null;
+    const stance = feetOf(body);
+    const support = [stance[0], stance[1] - 1, stance[2]];
+    if (read(...support) === BLOCK.AIR || read(...support) !== native(...support) ||
+        world.edits?.has(worldKey(...support))) return null;
+    if (!state.progress.solved) {
+      const index = spec.stations.findIndex(row => eligibleStation(body, row.cell) && read(...row.cell) === BLOCK.AIR);
+      if (index < 0) return null;
+      const station = spec.stations[index];
+      return { source: puzzleSource, station: station.id, clue: spec.clues[index], body };
+    }
+    if (state.openDoors.length || !pointIs(stance, doorStance) || Math.abs(body[1] - doorStance[1]) >= .035 ||
+        vault.hiddenPanel.some(cell => read(...cell) === BLOCK.AIR || read(...cell) !== native(...cell) ||
+          world.edits?.has(worldKey(...cell)))) return null;
+    return { source: doorSource, station: panelId, body };
+  }
+
+  const attemptId = (action, state) => action.source === doorSource ? panelId : spec.id + '/' + (state.progress.revision + 1);
+  function transition(state, operation, readCell) {
+    const { source, station, body } = operation;
+    if (!Array.isArray(body) || body.length !== 3 || !body.every(Number.isFinite)) return null;
+    if (source === puzzleSource) {
+      const dial = spec.stations.find(row => row.id === station);
+      if (!dial || state.openDoors.length || !eligibleStation(body, dial.cell)) return null;
+      const next = applyPuzzle(spec, state.progress, { type: 'interact', body, station,
+        expectedRevision: state.progress.revision }, readCell);
+      if (next.state.revision === state.progress.revision) return null;
+      return { state: { ...state, progress: next.state },
+        outcome: { kind: next.solvedNow ? 'dungeon-puzzle-solved' : 'dungeon-puzzle-progress', station, progress: next.state } };
+    }
+    if (source !== doorSource || station !== panelId || !state.progress.solved || state.openDoors.length ||
+        !pointIs(feetOf(body), doorStance) || Math.abs(body[1] - doorStance[1]) >= .035) return null;
+    return { state: { ...state, openDoors: [panelId] },
+      outcome: { kind: 'dungeon-concealed-door-revealed', edgeId: panelId, remove: vault.hiddenPanel, layoutDigest: sourceVersion } };
+  }
+
+  const plan = (request, raw) => {
+    const state = JSON.parse(raw), live = observe(state);
+    if (!live || request.actorId !== actorId || request.sourceRevision !== sourceVersion ||
+        request.source !== live.source || request.attemptId !== attemptId(live, state)) return null;
+    const witness = JSON.parse(request.evidence);
+    if (witness.station !== live.station || !Array.isArray(witness.body) || witness.body.length !== 3 ||
+        Math.hypot(...live.body.map((value, axis) => value - witness.body[axis])) > .15) return null;
+    const next = transition(state, { source: live.source, station: witness.station, body: witness.body }, read);
+    return next && { claim: request.attemptId, state: JSON.stringify(next.state), outcome: JSON.stringify(next.outcome) };
+  };
+  const owner = await openGameplayTransactions({ indexedDB, scope,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent(), writable: isCurrent() }),
+    canInitialize: isCurrent, initialState: JSON.stringify(initialState), validateState: validState, plan,
+  });
+  if (!owner) return null;
+
+  function verify(raw) {
+    const { receipts, state } = JSON.parse(raw);
+    let replay = initialState;
+    for (const receipt of receipts) {
+      const { request, claim, outcome } = receipt;
+      const evidence = JSON.parse(request.evidence);
+      const operation = { source: request.source, station: evidence.station, body: evidence.body };
+      const next = transition(replay, operation, native);
+      if (!next || request.actorId !== actorId || request.sourceRevision !== sourceVersion ||
+          claim !== attemptId(operation, replay) || request.attemptId !== claim ||
+          JSON.stringify(next.outcome) !== outcome) return null;
+      replay = next.state;
+    }
+    return JSON.stringify(replay) === state ? replay : null;
+  }
+
+  let current = null;
+  async function refresh() {
+    const saved = await owner.snapshot();
+    const state = saved.ok && verify(saved.raw);
+    if (!state || !isCurrent()) return false;
+    current = { state, revision: saved.revision };
+    if (state.openDoors.length) onOpen(vault.projectOpenDoor());
+    return true;
+  }
+  try {
+    const initial = await owner.read();
+    if (!initial.ok && (initial.reason !== 'missing-profile' || !(await owner.initialize()).ok) || !await refresh()) {
+      owner.close();
+      return null;
+    }
+  } catch (error) {
+    owner.close();
+    throw error;
+  }
+  let pending = false;
+  const interaction = () => !pending && current ? observe(current.state) : null;
+  return Object.freeze({
+    interaction, read: () => current?.state ?? null,
+    async use() {
+      const live = interaction();
+      if (!live) return null;
+      const request = { actorId, source: live.source, sourceRevision: sourceVersion,
+        attemptId: attemptId(live, current.state), expectedRevision: current.revision,
+        evidence: JSON.stringify({ station: live.station, body: live.body }) };
+      pending = true;
+      try {
+        const result = await owner.commit(request).catch(() => null);
+        const recorded = result?.ok ? result : await owner.recover(request);
+        const refreshed = await refresh();
+        return recorded.ok && refreshed ? JSON.parse(recorded.receipt.outcome) : null;
+      } finally { pending = false; }
+    },
+    dispose() { current = null; owner.close(); },
+  });
+}

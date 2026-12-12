@@ -498,7 +498,7 @@ export function createLiveMobSession({
     else weapon?.cancel();
     if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
-    if(canonicalHealth===null&&encounterAuthority)consumeDungeonTrap?.(amount=>player.damage(amount));
+    if(canonicalHealth===null)consumeDungeonTrap?.(amount=>player.damage(amount));
     companions.advance(dt);animals.advance(dt);
     if(allowLivestockGrowth()===true&&canAct()){
       animals.advanceOwnedGrowth(dt,player,save);
