@@ -3,13 +3,15 @@ import {ENVIRONMENT_GROUND as rock} from '../environment-ground.mjs';
 import {runtimeSectionForY,PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {openFrontierArchipelago} from './frontier-archipelago.mjs';
+import {supplementalArchipelagoStructures} from './frontier-extra-structures.mjs';
 
 const bedrock=new Set([BLOCK.GRASS,BLOCK.DEEPSTONE,rock.gneiss,rock.slate,rock.scree]);
-const footings=Object.freeze({'#':2,P:3,U:5,'!':1,'1':1,'2':2});
-const rise=kind=>kind==='1'?1:kind==='2'?2:0;
-function blueprint(id,classification,family,layout,island,rows,walk,inscription){
+const footings=Object.freeze({'#':2,P:3,U:5,'!':1,'1':1,'2':2,w:1});
+const rise=kind=>kind==='1'||kind==='w'?1:kind==='2'?2:0;
+const marker=(kind,x,z)=>kind==='E'?'E':kind==='W'||kind==='w'?'W':x+','+z;
+function blueprint(id,classification,family,layout,island,rows,walk,inscription,side='east'){
   return Object.freeze({
-    id,classification,family,layout,island,rows:Object.freeze(rows),
+    id,classification,family,layout,island,side,rows:Object.freeze(rows),
     walk:Object.freeze(walk.map(Object.freeze)),inscription
   });
 }
@@ -77,7 +79,8 @@ export const archipelagoStructures=Object.freeze([
     'Store the probe against the notch. Its tip should clear the raised stone when the cover is closed.'),
   blueprint('open-crown-storm-rest','specialized-exploration','Cloudwell Rungwork','three-sills','sills-open-crown',
     ['....P.P','...!!..','E..1W..','..b..!.','..PP...'],[[4,2],[4,3],[3,3],[3,2],[0,2]],
-    'Wait under the short brace when the high signal disappears. The lower tread remains open.')
+    'Wait under the short brace when the high signal disappears. The lower tread remains open.'),
+  ...supplementalArchipelagoStructures(blueprint)
 ]);
 
 function specFor(id){
@@ -104,7 +107,7 @@ function supportedMasonry(source,cells){
   return pending.size===0;
 }
 
-function fitStructure(source,spec,originX,deck,originZ){
+function fitStructure(source,spec,worldAt,deck,entryRow){
   const footprint=new Map(),cells=new Map();
   function put(x,y,z,block){
     if(y>PHYSICAL_MAX_Y||source.get(x,y,z)!==BLOCK.AIR)return false;
@@ -115,7 +118,7 @@ function fitStructure(source,spec,originX,deck,originZ){
   for(const [dz,row] of spec.rows.entries())for(let dx=0;dx<row.length;dx++){
     const kind=row[dx];
     if(kind===' ')continue;
-    const x=originX+dx,z=originZ+dz;
+    const [x,z]=worldAt(dx,dz);
     let footing=deck;
     while(footing>deck-2&&source.get(x,footing,z)===BLOCK.AIR)footing--;
     if(!bedrock.has(source.get(x,footing,z))||!bedrock.has(source.get(x,footing-1,z))||
@@ -127,18 +130,18 @@ function fitStructure(source,spec,originX,deck,originZ){
     if(!signature&&(kind==='U'||kind==='P')){
       signature=Object.freeze([x,deck+footings[kind],z]);
     }
-    footprint.set(kind==='E'||kind==='W'?kind:dx+','+dz,Object.freeze([x,deck+1+rise(kind),z]));
+    footprint.set(marker(kind,dx,dz),Object.freeze([x,deck+1+rise(kind),z]));
   }
   if(!signature||!supportedMasonry(source,cells))return null;
-  const [entryX,entryY,entryZ]=footprint.get('E');
-  const approach=Object.freeze([entryX-1,entryY,entryZ]);
-  if(!bedrock.has(source.get(entryX-1,entryY-1,entryZ))||
-     source.get(entryX-1,entryY,entryZ)!==BLOCK.AIR||
-     source.get(entryX-1,entryY+1,entryZ)!==BLOCK.AIR)return null;
+  const [,entryY]=footprint.get('E'),[entryX,entryZ]=worldAt(-1,entryRow);
+  const approach=Object.freeze([entryX,entryY,entryZ]);
+  if(!bedrock.has(source.get(entryX,entryY-1,entryZ))||
+     source.get(entryX,entryY,entryZ)!==BLOCK.AIR||
+     source.get(entryX,entryY+1,entryZ)!==BLOCK.AIR)return null;
   const get=(x,y,z)=>cells.get(worldKey(x,y,z))?.[3]??source.get(x,y,z);
   const walk=spec.walk.map(([dx,dz])=>{
     const kind=spec.rows[dz][dx];
-    return footprint.get(kind==='E'||kind==='W'?kind:dx+','+dz);
+    return footprint.get(marker(kind,dx,dz));
   });
   for(const [x,feet,z] of walk)
     if(get(x,feet-1,z)===BLOCK.AIR||get(x,feet,z)!==BLOCK.AIR||get(x,feet+1,z)!==BLOCK.AIR)return null;
@@ -155,7 +158,14 @@ export function planArchipelagoStructure(source,id){
   if(!site)return null;
   const entryRow=spec.rows.findIndex(row=>row.startsWith('E'));
   for(const offset of [5,4,3,2,1]){
-    const plan=fitStructure(source,spec,site.x+offset,site.floor,site.z-entryRow);
+    const worldAt=(dx,dz)=>{
+      const along=offset+dx,across=dz-entryRow;
+      if(spec.side==='north')return [site.x+across,site.z-along];
+      if(spec.side==='south')return [site.x-across,site.z+along];
+      if(spec.side==='west')return [site.x-along,site.z-across];
+      return [site.x+along,site.z+across];
+    };
+    const plan=fitStructure(source,spec,worldAt,site.floor,entryRow);
     if(plan)return plan;
   }
   return null;

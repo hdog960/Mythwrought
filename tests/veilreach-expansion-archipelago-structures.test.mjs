@@ -14,11 +14,11 @@ const terrain={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 const seed=27206;
 const native=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
 
-test('twenty-one blueprints in nine disjoint structure classes fit native terrain and have returnable Survival routes',()=>{
-  assert.equal(archipelagoStructures.length,21);
+test('forty-five blueprints in nine disjoint structure classes fit native terrain and have returnable Survival routes',()=>{
+  assert.equal(archipelagoStructures.length,45);
   assert.equal(new Set(archipelagoStructures.map(spec=>spec.classification)).size,9);
   assert.equal(new Set(archipelagoStructures.map(spec=>spec.family)).size,12);
-  assert.equal(new Set(archipelagoStructures.map(spec=>spec.rows.join(String.fromCharCode(10)))).size,21);
+  assert.equal(new Set(archipelagoStructures.map(spec=>spec.rows.join(String.fromCharCode(10)))).size,45);
   for(const spec of archipelagoStructures){
     const original=openFrontierArchipelago(seed,native,spec.layout);
     const source=openArchipelagoStructure(seed,native,spec.id);
@@ -55,7 +55,7 @@ test('twenty-one blueprints in nine disjoint structure classes fit native terrai
       }
     }
     assert.ok(observed,spec.id);
-    assert.ok(Math.abs(player.x-x-.5)<.13&&Math.abs(player.feet-feet)<.03,spec.id);
+    assert.ok(Math.abs(player.x-x-.5)<.13&&Math.abs(player.z-z-.5)<.13&&Math.abs(player.feet-feet)<.03,spec.id);
   }
 });
 

@@ -233,4 +233,16 @@ Register the initial `frontierAchievements` and the 36 `frontierProgressAchievem
 
 **Owner** UNI world profiles, Dungeon, Adventure and Artifice. **Status** Requested in the Frontier branch.
 
-Apply the CF-15 and CF-25 receiving contracts to all 24 authored layouts and the corresponding original rewards. The later plans add independently hinged panels and eight distinct multilevel routes. Preserve the primary reward binding and current original world geometry. Use the existing Dungeon owner for real hazard release, puzzle commits, individual panel projection, world edits and scoped quest and reward recovery. Verify exact profile and actor continuity for each admitted layout and repeat the representative offline and mobile path once the owner mounts it.
+Apply the CF-15 and CF-25 receiving contracts to all 24 authored layouts and the corresponding original rewards. The later plans add independently closed panels and nine distinct multilevel routes. Preserve the primary reward binding and current original world geometry. Use the existing Dungeon owner for real hazard release, puzzle commits, individual panel projection, world edits and scoped quest and reward recovery. Verify exact profile and actor continuity for each admitted layout and repeat the representative offline and mobile path once the owner mounts it.
+
+## CF-29 · Additional supported archipelago architecture
+
+**Owner** UNI world profiles, Master Builder and Navigation. **Status** Requested in the Frontier branch.
+
+Apply CF-14 to the additional 24 `archipelagoStructures` definitions. They fit named rock positions with verified footings and staged sighting platforms, court paths and return lanes. Preserve earlier exact source versions and admit observations only against original resident signature blocks. The native blueprint test covers all 45 archipelago plans and the prior Needlewatch Relay test remains independent.
+
+## CF-30 · Complete authored equipment and artifact catalog
+
+**Owner** UNI Artifice, Gathering, Adventure, Navigation and Combat. **Status** Requested in the Frontier branch.
+
+Review `frontierSpecialistRecipes` through the existing Artifice and tool effect authorities. The 26 specialists have bounded effects, original inputs and capability types. Verify each actual use and settled recipe under the ordinary inventory and edit path. Register the six `frontierCaveRelics` only in their named source editions. Use `observeFrontierCaveRelic` against the original supported resident cavern and an authenticated inspection before awarding its original bound item. Preserve dungeon and encounter relics as separate artifact identities.
