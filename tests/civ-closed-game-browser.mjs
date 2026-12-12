@@ -469,6 +469,8 @@ const secondTownArg = process.argv.find(arg => arg.startsWith('--second-town='))
 const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice('--second-town='.length), 'utf8')) : null;
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const mountainTownArg = process.argv.find(arg => arg.startsWith('--mountain-town='));
+const mountainTownEvidencePath = process.argv.find(arg => arg.startsWith('--mountain-town-evidence='))?.slice('--mountain-town-evidence='.length);
+assert.ok(!mountainTownEvidencePath || mountainTownArg, 'Mountain evidence requires a matching Mountain town fixture');
 const temperateJewelerArg = process.argv.find(arg => arg.startsWith('--temperate-jeweler-town='));
 assert.ok([desertTownArg, mountainTownArg, temperateJewelerArg].filter(Boolean).length <= 1, 'Choose one natural town fixture');
 const naturalTownArg = desertTownArg ?? mountainTownArg ?? temperateJewelerArg;
@@ -496,7 +498,7 @@ if (networkRoadRecord) naturalTownEvidenceName = 'civ-v45-seed42-town-road-netwo
 if (mountainTownArg) naturalTownEvidenceName = 'civ-v45-mountain-foothill-town-native.json';
 if (temperateJewelerArg) naturalTownEvidenceName = networkRoadRecord ?
   'civ-v45-temperate-jeweler-town-network-native.json' : 'civ-v45-temperate-jeweler-town-native.json';
-const naturalTownEvidence = naturalTown ? JSON.parse(await readFile(resolve(root,
+const naturalTownEvidence = naturalTown ? JSON.parse(await readFile(mountainTownEvidencePath ?? resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', naturalTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
 const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-village='.length), 'utf8')) : null;
@@ -605,6 +607,9 @@ if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED
 if (surveyedGeneratedVillage || surveyedGeneratedSnow) {
   assert.ok(isGeneratedDungeonGenerator(identity.generator));
   assert.deepEqual(identity, surveyedEvidence.scope);
+} else if (mountainTownEvidencePath) {
+  assert.equal(identity.seed, naturalTownEvidence.seed);
+  assert.equal(identity.generator, naturalTownEvidence.generator);
 } else if (naturalTown || singlePlotEvidence || surveyedEvidence) {
   assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
 }
@@ -1710,7 +1715,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow ?
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || mountainTownEvidencePath ?
       WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());

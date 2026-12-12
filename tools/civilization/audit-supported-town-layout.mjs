@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { discoverSettlementSite, surveyMountainSettlementAlternate } from '../../src/civilization/site-discovery.mjs';
+import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn,
+  settlementBiomeAt, surveyMountainSettlementAlternate } from '../../src/civilization/site-discovery.mjs';
 import { surveyTownResidenceLayout } from '../../src/civilization/town-residence-layout.mjs';
 import { hearthPlotReservation, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
 import { prepareTownRoad } from '../../src/civilization/village-road.mjs';
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -19,14 +20,19 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const provisionHouse = flags.includes('--provision-house');
 const roadNetwork = flags.includes('--road-network');
-const mountainFoothill = flags.includes('--mountain-foothill');
+const currentMountainTown = flags.includes('--v55-mountain-town');
+const mountainFoothill = currentMountainTown || flags.includes('--mountain-foothill');
 const temperateJeweler = flags.includes('--temperate-jeweler');
-assert.ok(builder && (!stageFlag || stagePath) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
-  [mountainFoothill, provisionHouse, temperateJeweler].filter(Boolean).length <= 1 &&
-  flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill', '--temperate-jeweler'].includes(flag)),
-  'Pass the pinned Builder checkout and choose at most one of --mountain-foothill, --provision-house or --temperate-jeweler.');
+const rankMountainPlots = flags.includes('--rank-mountain-plots');
+const mountainButcher = flags.includes('--mountain-butcher');
+const mountainTailor = flags.includes('--mountain-tailor');
+const mountainService = mountainButcher || mountainTailor;
+assert.ok(builder && (!stageFlag || stagePath) && (!rankMountainPlots || currentMountainTown) && (!mountainService || rankMountainPlots && !(mountainButcher && mountainTailor)) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
+  [currentMountainTown, flags.includes('--mountain-foothill'), provisionHouse, temperateJeweler].filter(Boolean).length <= 1 &&
+  flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor'].includes(flag)),
+  'Pass the pinned Builder checkout and choose at most one of --mountain-foothill, --v55-mountain-town, --provision-house or --temperate-jeweler.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
-const [{ builderHead, inherited }, { createPlacementContract, planBuildingPlacement },
+const [{ builderHead, inherited, readSourceBlob }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
   openPinnedBuilderSources(builder), load('unified/placement.mjs'), load('builder-b-hearths/session08-door-successors.mjs'),
 ]);
@@ -47,7 +53,7 @@ async function openResidence([id, version]) {
   assert.equal(hash(JSON.stringify(blueprint)), version);
   assert.equal(fixture.qualification, 'provisional');
   assert.equal(await inherited.loadBlueprint(id, { settlement: 'town', version }), null);
-  const native = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+  const native = readSourceBlob('docs/building-pool/unified/' + fixture.testedSite.evidence);
   assert.equal(hash(native), fixture.testedSite.evidenceSha256);
   assert.equal(JSON.parse(native).rows.find(row => row.canonicalId === id).replay.snapshotSha256,
     fixture.testedSite.snapshotSha256);
@@ -58,17 +64,71 @@ for (let index = 0; index < pins.length; index += 2) {
   sources.push(...await Promise.all(pins.slice(index, index + 2).map(openResidence)));
 }
 
-const seed = mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
+const generator = currentMountainTown ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+const seed = currentMountainTown ? -757 : mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
-const site = mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) :
+const site = currentMountainTown ? discoverProceduralSettlementSite(world, 1, -1) :
+  mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) :
   temperateJeweler ? discoverSettlementSite(world, 2, 0) : discoverSettlementSite(world, 4, 4);
 assert.equal(site?.classification, 'town');
 assert.equal(site.biome, mountainFoothill ? 'mountain' : temperateJeweler ? 'temperate' : 'desert');
-if (mountainFoothill) assert.deepEqual(site.center, [264, 10, 7944]);
+if (mountainFoothill) assert.deepEqual(site.center, currentMountainTown ? [1201, 10, -314] : [264, 10, 7944]);
+const plotSamples = new Map(), rankedCenters = new Map();
+function rankNativeFootprints(contract) {
+  const [width, , depth] = contract.dimensions;
+  const [cx, cy, cz] = site.center;
+  const reach = site.radius * 5, stride = 16;
+  const ranked = [];
+  const sample = (x, z) => {
+    const key = x + ',' + z;
+    if (!plotSamples.has(key)) {
+      plotSamples.set(key, settlementBiomeAt(x, z, seed) === site.biome ? readSettlementBearingColumn(world, x, z) : null);
+    }
+    return plotSamples.get(key);
+  };
+  const foundations = contract.foundations;
+  const extrema = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) =>
+    foundations.reduce((best, next) => a * next[0] + b * next[1] > a * best[0] + b * best[1] ? next : best));
+  const shapes = contract.orientations.map(turns => {
+    const [w, d] = turns % 2 ? [depth, width] : [width, depth];
+    const contacts = extrema.map(([x, z]) => {
+      const [a, b] = [[x, z], [depth - 1 - z, x], [width - 1 - x, depth - 1 - z], [z, width - 1 - x]][turns];
+      return [a - Math.floor(w / 2), b - Math.floor(d / 2)];
+    });
+    return contacts;
+  });
+  for (let dz = -reach; dz <= reach; dz += stride) {
+    for (let dx = -reach; dx <= reach; dx += stride) {
+      const x = cx + dx, z = cz + dz;
+      const center = sample(x, z);
+      if (!center || center.water) continue;
+      let relief = Infinity;
+      for (const contacts of shapes) {
+        const bearing = [center, ...contacts.map(([a, b]) => sample(x + a, z + b))];
+        if (!bearing.every(point => point && !point.water)) continue;
+        const heights = bearing.map(point => point.topY);
+        relief = Math.min(relief, Math.max(...heights) - Math.min(...heights));
+      }
+      if (Number.isFinite(relief)) ranked.push({ center: [x, cy, z], relief, distance: Math.abs(dx) + Math.abs(dz) });
+    }
+  }
+  const centers = ranked.sort((a, b) => a.relief - b.relief || a.distance - b.distance).slice(0, 8).map(row => row.center);
+  rankedCenters.set(contract.canonicalId, centers);
+  return centers;
+}
 const layout = surveyTownResidenceLayout(world, site, sources.map(({ contract }) => contract), planBuildingPlacement,
-  { supportApproach: true });
+  { supportApproach: true, ...(rankMountainPlots ? { plotCenters: rankNativeFootprints } : {}) });
+if (!layout.ok && currentMountainTown) {
+  assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
+  const report = JSON.stringify({ builderHead, generator, seed, site: site.id, center: site.center,
+    ...layout, ...(rankMountainPlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
+    productionAdmitted: false, originalSavePreserved: true }, null, 2);
+  await new Promise(resolve => process.stdout.write(report + '\n', resolve));
+  process.exit(1);
+}
 assert.ok(layout.ok, JSON.stringify(layout.surveys));
+
 const reservations = layout.plots.map(hearthPlotReservation);
 const plots = layout.plots.map((candidate, index) => {
   const { blueprint, contract } = sources[index];
@@ -85,16 +145,26 @@ const residenceRoutes = layout.links.map(({ route }) => route);
 const [route] = residenceRoutes;
 const reserved = (x, z) => reservations.some(check => check(x, z));
 let service, centers;
-if (provisionHouse || temperateJeweler) {
-  const pin = temperateJeweler
-    ? ['r2:jeweler:temperate:large:04', '094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed']
-    : ['r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'];
+if (provisionHouse || temperateJeweler || mountainService) {
+  let pin = ['r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'];
+  if (temperateJeweler) pin = ['r2:jeweler:temperate:large:04', '094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed'];
+  if (mountainButcher) pin = ['r2:butcher:mountain:medium:01', 'dc3373dbcd1268021da85c0bfb4bf01f0d459149338d5470cd0f8564933303e9'];
+  if (mountainTailor) pin = ['r2:tailor:mountain:medium:01', '7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b'];
   const source = await openTownService({ builder, inherited, createPlacementContract }, ...pin);
-  centers = townServiceCenters(site, route);
+  centers = mountainService ? rankNativeFootprints(source.contract) : townServiceCenters(site, route);
   const roadCells = new Set(residenceRoutes.flat().map(([x, , z]) => x + ',' + z));
   service = connectTownService({ terrain: world, site, source, road: route, centers, radius: temperateJeweler ? 20 : 16, stride: 2,
     isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z), planBuildingPlacement,
     reserveApproaches: true, ...(provisionHouse ? { acceptApproaches: hasDescendingApproaches } : {}) });
+  if (mountainService && !service.candidate) {
+    assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
+    const report = JSON.stringify({ builderHead, generator, seed, site: site.id,
+      stagedResidentialPlots: plots.map(plot => plot.plan.canonicalId),
+      service: source.contract.canonicalId, centers, attempts: service.attempts, refusals: service.refusals,
+      originalSavePreserved: true, productionAdmitted: false }, null, 2);
+    await new Promise(resolve => process.stdout.write(report + '\n', resolve));
+    process.exit(1);
+  }
   assert.ok(service.candidate, JSON.stringify(service.refusals));
 }
 const supportedCohort = temperateJeweler && roadNetwork ? { planBuildingPlacement,
@@ -119,5 +189,6 @@ console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center
     canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns, approachFill,
   })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(service ? { service: hash(stages.service.record) } : {}) },
-  ...(service ? { [temperateJeweler ? 'jewelerSurvey' : 'provisionSurvey']: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
-  replay, ...(network ? { network } : {}), productionAdmitted: false, originalSavePreserved: true }, null, 2));
+  ...(service ? { [mountainService ? 'mountainServiceSurvey' : provisionHouse ? 'provisionSurvey' : 'jewelerSurvey']: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
+  replay, ...(network ? { network } : {}), ...(rankMountainPlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
+  productionAdmitted: false, originalSavePreserved: true }, null, 2));

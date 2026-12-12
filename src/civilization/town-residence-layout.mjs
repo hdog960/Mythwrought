@@ -9,7 +9,7 @@ const distance = ([x, , z], [otherX, , otherZ]) => Math.abs(x - otherX) + Math.a
 
 // Survey on the natural world with the original exact placement contracts.
 // Catalog admission and canonical write ownership remain with the caller.
-export function surveyTownResidenceLayout(world, site, contracts, planBuildingPlacement, { supportApproach = false } = {}) {
+export function surveyTownResidenceLayout(world, site, contracts, planBuildingPlacement, { supportApproach = false, plotCenters } = {}) {
   if (site.classification !== 'town' || !Array.isArray(contracts) || contracts.length < 2 || contracts.length > 16 ||
       new Set(contracts.map(contract => contract.canonicalId)).size !== contracts.length)
     throw new TypeError('Expected a town and distinct residence contracts');
@@ -25,7 +25,7 @@ export function surveyTownResidenceLayout(world, site, contracts, planBuildingPl
   for (const contract of contracts) {
     let connection;
     const { candidate, attempts, refusals } = surveyHearthTownPlot(world, site, contract, planBuildingPlacement, {
-      centers, radius: spacing / 2, stride: 2, isReserved: reserved,
+      centers: plotCenters?.(contract) ?? centers, radius: spacing / 2, stride: 2, isReserved: reserved,
       supportApproach,
       acceptPlacement(plot) {
         if (!plots.length) return true;

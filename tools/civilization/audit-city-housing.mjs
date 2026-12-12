@@ -12,21 +12,26 @@ import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, stagePath, evidencePath, ...extra] = process.argv.slice(2);
-const checkRoutes = extra[0] === '--routes';
-assert.ok(builder && stagePath && evidencePath && extra.length === Number(checkRoutes),
-  'Pass pinned Builder, the city stage and its exact native report. Add --routes to walk authored home routes.');
+const checkRoutes = extra.includes('--routes');
+const village = extra.includes('--village');
+assert.ok(builder && stagePath && evidencePath && extra.length === Number(checkRoutes) + Number(village),
+  'Pass pinned Builder, the settlement stage and exact native report. Add --routes to walk home routes or --village for a generated desert village.');
 const readJson = path => readFile(path, 'utf8').then(JSON.parse);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, bundle, evidence] = await Promise.all([
   openPinnedBuilderSources(builder), readJson(stagePath), readJson(evidencePath),
 ]);
 const scope = villagePlacementStageScope(bundle.placement);
-assert.ok(bundle.layout?.endsWith('-city') && scope && evidence.builderHead === builderHead);
+assert.ok((village ? bundle.layout === 'generated-desert-village' : bundle.layout?.endsWith('-city')) &&
+  scope && evidence.builderHead === builderHead);
 assert.deepEqual(scope, evidence.scope);
-assert.equal(sha(bundle.placement), evidence.placementSha256);
-assert.equal(sha(bundle.paved), evidence.native.paved.stageSha256);
+const exact = village ? { placementSha256: evidence.materialized.placementSha256, paved: evidence.materialized.paved,
+  selection: evidence.plotted.map(({ id, version, origin, turns }) => ({ canonicalId: id, sourceVersion: version, origin, turns })) }
+  : { placementSha256: evidence.placementSha256, paved: evidence.native.paved, selection: evidence.selection };
+assert.equal(sha(bundle.placement), exact.placementSha256);
+assert.equal(sha(bundle.paved), exact.paved.stageSha256);
 const { stage } = openVillagePlacementStage(bundle.placement, scope);
-assert.deepEqual(stage.plots, evidence.selection);
+assert.deepEqual(stage.plots, exact.selection);
 const doors = checkRoutes && await import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs')));
 
 
@@ -73,10 +78,10 @@ const housing = await inspectSavedVillageStage(bundle.paved, async world => {
 });
 const beds = housing.flatMap(home => home.beds);
 assert.equal(new Set(beds.map(({ anchor }) => anchor.join(','))).size, beds.length);
-console.log(JSON.stringify({ builderHead, scope, placementSha256: evidence.placementSha256,
-  pavedStageSha256: evidence.native.paved.stageSha256, placedBuildings: stage.plots.length,
+console.log(JSON.stringify({ builderHead, scope, placementSha256: exact.placementSha256,
+  pavedStageSha256: exact.paved.stageSha256, placedBuildings: stage.plots.length,
   residences: housing.length, authoredResidentialBeds: beds.length,
   groundedResidentialPositions: beds.filter(({ standing }) => standing).length,
   ...(checkRoutes ? { bidirectionalHomeRoutes: beds.filter(({ route }) => route?.forward.ok && route.reverse.ok).length } : {}),
-  proposedCityResidentRange: [32, 64],
+  ...(village ? { settlement: 'village' } : { proposedCityResidentRange: [32, 64] }),
   homes: housing, exactColdHousing: true }, null, 2));

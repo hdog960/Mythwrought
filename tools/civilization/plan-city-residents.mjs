@@ -8,15 +8,18 @@ import { DEFAULT_ACTIVE_MOBS } from '../../src/mobs/engine.mjs';
 const [stagePath, routePath, ...extra] = process.argv.slice(2);
 const runtimeSource = extra.find(arg => arg.startsWith('--runtime-source='))?.slice('--runtime-source='.length);
 const mobReport = extra.find(arg => arg.startsWith('--mob-report='))?.slice('--mob-report='.length);
-assert.ok(stagePath && routePath && (!extra.length || extra.length === 2 && runtimeSource && mobReport),
-  'Pass the exact paved city bundle and verified home route report. For runtime source, add --runtime-source=PATH and --mob-report=PATH.');
+const village = extra.includes('--village');
+assert.ok(stagePath && routePath && (village ? mobReport && !runtimeSource : Boolean(runtimeSource) === Boolean(mobReport)) &&
+  extra.length === Number(village) + Number(Boolean(runtimeSource)) + Number(Boolean(mobReport)),
+  'Pass the exact paved settlement bundle and verified home routes. Use --mob-report=PATH with --village or --runtime-source=PATH.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 }
 const sha = value => createHash('sha256').update(value).digest('hex');
 const [bundle, verified] = await Promise.all([readRecord(stagePath), readRecord(routePath)]);
-assert.ok(bundle.layout?.endsWith('-city') && verified.exactColdHousing);
+assert.ok((village ? bundle.layout === 'generated-desert-village' && verified.settlement === 'village' :
+  bundle.layout?.endsWith('-city')) && verified.exactColdHousing);
 const scope = villagePlacementStageScope(bundle.placement);
 assert.deepEqual(scope, verified.scope);
 assert.equal(sha(bundle.placement), verified.placementSha256);
@@ -25,8 +28,9 @@ const { stage } = openVillagePlacementStage(bundle.placement, scope);
 const { stage: paved } = openVillagePlacementStage(bundle.paved, scope);
 assert.deepEqual(paved.plots, stage.plots);
 assert.deepEqual(paved.before, stage.staged);
-const cityId = /^civ:surface-v1:(-?\d+:-?\d+:-?\d+)$/.exec(scope.site)?.[1];
-assert.ok(cityId);
+const region = /^civ:surface-v1:(-?\d+:-?\d+:-?\d+)$/.exec(scope.site)?.[1];
+assert.ok(region);
+const settlement = village ? 'village' : 'city';
 const plots = new Map(stage.plots.map(plot => [plot.canonicalId, plot]));
 const beds = new Set(), standingPositions = new Set(), identities = new Set();
 const residents = [];
@@ -38,7 +42,8 @@ if (mobility) {
   assert.equal(mobility.pavedStageSha256, verified.pavedStageSha256);
 }
 for (const { canonicalId, sourceVersion, beds: homeBeds } of verified.homes) {
-  const house = /^r1:house:([a-z-]+):((?:medium|large):\d+)$/.exec(canonicalId);
+  const house = (village ? /^r1:house:([a-z-]+):((?:small|medium):\d+)$/ :
+    /^r1:house:([a-z-]+):((?:medium|large):\d+)$/).exec(canonicalId);
   assert.ok(house);
   const [, biome, variant] = house;
   const plot = plots.get(canonicalId);
@@ -51,7 +56,7 @@ for (const { canonicalId, sourceVersion, beds: homeBeds } of verified.homes) {
     assert.deepEqual([home[0] - .5, home[1], home[2] - .5], standing);
     const roomBeds = homeBeds.filter(item => item.room === room);
     const suffix = roomBeds.length === 1 ? room : room + '-' + anchor.join('-');
-    const id = 'citizen:' + biome + '-city:' + cityId + ':' + variant.replace(':', '-') + '-' + suffix;
+    const id = 'citizen:' + biome + '-' + settlement + ':' + region + ':' + variant.replace(':', '-') + '-' + suffix;
     const bedKey = anchor.join(','), standingKey = standing.join(',');
     assert.ok(!beds.has(bedKey) && !standingPositions.has(standingKey) && !identities.has(id));
     beds.add(bedKey);
@@ -66,7 +71,7 @@ for (const { canonicalId, sourceVersion, beds: homeBeds } of verified.homes) {
       assert.equal(witness?.sourceVersion, sourceVersion);
       assert.equal(witness.pathSha256, homeRouteSha256);
       assert.ok(witness.homeToDoor.ok && witness.doorToHome.ok && witness.homeToDoor.grounded && witness.doorToHome.grounded);
-      sourceHomes.push({ id, house: canonicalId, sourceVersion, origin: plot.origin, turns: plot.turns,
+      if (runtimeSource) sourceHomes.push({ id, house: canonicalId, sourceVersion, origin: plot.origin, turns: plot.turns,
         room, bed: anchor, bedVariant: furnishingVariant, route: route.waypoints });
     }
   }

@@ -11,16 +11,18 @@ import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 
 const [stagePath, routePath, ...extra] = process.argv.slice(2);
-const streetPath = extra[0]?.startsWith('--street-routes=') && extra[0].slice('--street-routes='.length);
-assert.ok(stagePath && routePath && extra.length === Number(Boolean(streetPath)),
-  'Pass the exact city bundle and verified home route report. Add --street-routes=PATH to replay links from a house to a tavern.');
+const streetPath = extra.find(flag => flag.startsWith('--street-routes='))?.slice('--street-routes='.length);
+const village = extra.includes('--village');
+assert.ok(stagePath && routePath && extra.length === Number(Boolean(streetPath)) + Number(village),
+  'Pass the exact settlement bundle and verified home routes. Add --village for a desert village or --street-routes=PATH for tavern links.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 }
 const sha = value => createHash('sha256').update(value).digest('hex');
 const [bundle, verified] = await Promise.all([readRecord(stagePath), readRecord(routePath)]);
-assert.ok(bundle.layout?.endsWith('-city') && verified.exactColdHousing);
+assert.ok((village ? bundle.layout === 'generated-desert-village' && verified.settlement === 'village' :
+  bundle.layout?.endsWith('-city')) && verified.exactColdHousing);
 const scope = villagePlacementStageScope(bundle.paved);
 assert.deepEqual(scope, verified.scope);
 assert.equal(sha(bundle.placement), verified.placementSha256);
