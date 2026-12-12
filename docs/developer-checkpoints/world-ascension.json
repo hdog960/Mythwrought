@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "31662458e2d6a4f6b1c1d1c37c229ab725932b22",
+  "head": "831853c33b636e76cd48b3b3417cc47aba08a2eb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Celestial Frontier original Cordage craft and installed mixed receipt recovery",
+  "phase": "Celestial Frontier timed, native Gleamstep rush renewal",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The same v55 inventory now accepts the original three Plant Fiber to one Cordage Artifice handcraft and retains the original duration and receipt checks. Stock Chromium gathered three distinct native plants through Mine, crafted once in Advanced, confirmed the control became disabled and recovered one Cordage with zero fiber and three depleted source cells after a cold offline reopen.",
-  "blocker": "Final Alpha content, the exact integrated physical iPhone Home Screen check and exact-head production release remain open. Creator acceptance of the renderer is already recorded.",
-  "remaining": "Qualify bounded natural regeneration, broaden the verified seed cohort, add further ecosystems and complete the outstanding Celestial Frontier, World Ascension and CIV release scope.",
-  "next": "Qualify timed natural Gleamstep rush renewal through the existing game clock duration and terrain owner. Keep new receipt cycles exact, preserve old inventories and already-cut legacy saves, and protect edits and construction from recovery.",
+  "done": "Timestamped harvest receipts now qualify a natural renewal cycle after one existing 24-minute world day. Regrowth restores the original plant only over its original intact terrace and on an empty, previously cut cell. Older undated receipts retain their finite depletion and inventory. Stock Chromium advanced its clock by one world day, reopened offline, restored the rush without awarding anything, and earned a second fiber only after using Mine again.",
+  "blocker": "Private renderer acceptance is recorded. Full Alpha content, the integrated target iPhone Home Screen run and exact-head production release remain open.",
+  "remaining": "Make Surface Updrafts discoverable through the normal map, broaden the verified native seed cohort, and continue the remaining Frontier, regional and CIV scope.",
+  "next": "Register Windcut and the two Gleamstep updrafts as ordinary landmarks only when a grounded Survival player actually stands on the original resident surface. Preserve earlier map records and replay the normal map in the stock game.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Stock Chromium verified three actual Mine actions, original Artifice crafting, an insufficient-stock control state, and a cold offline mixed receipt replay with the earlier save byte-exact.",
-    "993 pinned cache sources verified."
+    "Native checks refused renewal over changed support or inside a player replacement.",
+    "Installed Chromium restored the plant after a simulated 24-minute world day and cold offline reopen, retained the first fiber and awarded exactly one more following a new Mine action.",
+    "993 release-pinned cache assets verified."
   ],
   "files": [
     "src/veilreach-expansion/gleamstep-harvest.mjs",
     "src/main.mjs",
-    "tests/veilreach-expansion-windcut-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v523-gleamstep-cordage-browser.json"
+    "tests/veilreach-expansion-gleamstep-rush.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v524-gleamstep-renewal-browser.json"
   ],
   "recovery": [
-    "Use tests/veilreach-expansion-windcut-browser.mjs --rush --cordage for the stock replay. Use the existing clock duration and original Aetherwilds renewal as reference for the next lifecycle step."
+    "Use node --test tests/veilreach-expansion-gleamstep-rush.test.mjs and tests/veilreach-expansion-windcut-browser.mjs --rush --renew. The stock test advances the browser's Date clock at reopen and never adjusts the in-game sky time."
   ]
 }
