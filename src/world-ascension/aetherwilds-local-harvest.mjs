@@ -66,7 +66,8 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
   const [x, y, z] = target.cell;
   const renewal = aetherwildsFloraRenewal(terrain.world.seed, target.cell, material.id, terrain.generator);
   if (renewal && !terrain.isNaturalRenewal(x, y, z, material.id)) return null;
-  if (!family && !renewal && !mature.has(material.id)) return null;
+  if (!family && !renewal &&
+      (!mature.has(material.id) || !terrain.isNaturalHarvest(x, y, z, material.id))) return null;
   if (material.solid) {
     if (!family && !renewal && !terrain.isNaturalBloom(x, y, z)) return null;
     const afterCut = { get: (X, Y, Z) => X === x && Y === y && Z === z ? BLOCK.AIR : terrain.world.get(X, Y, Z) };

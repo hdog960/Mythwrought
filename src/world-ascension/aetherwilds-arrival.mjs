@@ -305,7 +305,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   }
 
   const terrain = Object.freeze({ world, arrival, generator, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, applyFloraRenewal, refreshFlora, isNaturalBloom, isNaturalDeposit, isNaturalRenewal,
+    applyHarvest, applyFloraRenewal, refreshFlora, isNaturalHarvest: originalFlora, isNaturalBloom, isNaturalDeposit, isNaturalRenewal,
     hasOriginalSeedSoil, seedPlotReady, seedPlotOccupied, applySeedPropagation, refreshSeedPropagation,
     hasPlantedCrop: (x, y, z) => seedPlots.get(x + ',' + y + ',' + z)?.mature === true,
     admitNativeHabitat, nearCaveMouth, harvestRevision: () => harvestEpoch,
