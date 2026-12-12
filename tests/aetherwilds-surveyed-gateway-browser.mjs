@@ -8,7 +8,8 @@ import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWI
   WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -17,7 +18,9 @@ import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/
 
 const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
-const withRegionalWildlife=withPrismaticWildlife||process.argv.includes('--regional-wildlife');
+const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
+const withRegionalWildlife=withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
+const wildlifeRegion=withElderwoodWildlife?'elderwood':withPrismaticWildlife?'prismatic':null;
 const withGoldenCounterweight=process.argv.includes('--golden-counterweight');
 const withPropagation=process.argv.includes('--seed-propagation');
 const withFungal=process.argv.includes('--fungal-trial');
@@ -28,16 +31,19 @@ const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
+const generator=withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
+  withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const habitats=withVerdantWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
 const fungalHabitats=withFungalWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v571-fungal-native-habitats.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
-const regionalHabitats=withRegionalWildlife?(await Promise.all((withPrismaticWildlife?['prismatic']:['golden','dreadmire']).map(async area=>{
-  const name=area==='prismatic'?'v726-physical-section-prismatic-original-aetherwilds-habitats.json':
-    'v612-'+area+'-original-aetherwilds-habitats.json';
+const regionalHabitats=withRegionalWildlife?(await Promise.all((wildlifeRegion?[wildlifeRegion]:['golden','dreadmire']).map(async area=>{
+  const name={
+    prismatic:'v726-physical-section-prismatic-original-aetherwilds-habitats.json',
+    elderwood:'v732-physical-section-elderwood-original-aetherwilds-habitats.json',
+  }[area]??'v612-'+area+'-original-aetherwilds-habitats.json';
   const file=new URL('../docs/developer-checkpoints/evidence/2026-12-12/'+name,import.meta.url);
   return JSON.parse(await readFile(file,'utf8')).observed.map(row=>({...row,area,
     travel:row.travel.map(({x,feet,z})=>[x+.5,feet,z+.5])}));
@@ -871,7 +877,8 @@ async function expedition(){
     await walkVerdantShelf(expected.x,expected.feet);
   }
   if(withRegionalWildlife){
-    report.stage=withPrismaticWildlife?'recover the original Prismatic Valley wildlife offline':
+    report.stage=withElderwoodWildlife?'recover the original Elderwood wildlife offline':
+      withPrismaticWildlife?'recover the original Prismatic Valley wildlife offline':
       'recover the original Golden Savannah and Dreadmire wildlife offline';
     const last=regionalHabitats.at(-1);
     assert.equal((await observeHabitat(last)).id,report.regionalWildlife[last.id].id);
@@ -937,7 +944,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withPrismaticWildlife?'prismatic-wildlife':
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(wildlifeRegion?wildlifeRegion+'-wildlife':
     withRegionalWildlife?'regional-wildlife':withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
     {waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));

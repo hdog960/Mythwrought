@@ -1,0 +1,193 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v94",
+  "region": "elderwood",
+  "observed": [
+    {
+      "id": "aw:bark-lantern",
+      "home": [
+        733.5,
+        32,
+        1475.5
+      ],
+      "body": {
+        "collision": "aabb",
+        "radius": 0.5650000000000001,
+        "height": 1.6949999999999998
+      },
+      "stance": [
+        740.5,
+        32,
+        1470.5
+      ],
+      "admission": [
+        739.5,
+        32,
+        1463.5
+      ],
+      "admissionIndex": 681,
+      "stanceIndex": 689,
+      "travel": [
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1463
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1464
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1465
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1466
+        },
+        {
+          "x": 740,
+          "feet": 32,
+          "z": 1466
+        },
+        {
+          "x": 740,
+          "feet": 32,
+          "z": 1467
+        },
+        {
+          "x": 740,
+          "feet": 32,
+          "z": 1468
+        },
+        {
+          "x": 740,
+          "feet": 32,
+          "z": 1469
+        },
+        {
+          "x": 740,
+          "feet": 32,
+          "z": 1470
+        }
+      ],
+      "screened": {
+        "columns": 15,
+        "grounded": 15,
+        "native": 3,
+        "visible": 1
+      },
+      "outward": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      },
+      "returning": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      },
+      "model": {
+        "biome": "elderwood",
+        "hostile": false,
+        "behavior": "seek-shelter"
+      }
+    },
+    {
+      "id": "aw:root-tortoise",
+      "home": [
+        746.5,
+        29,
+        1461.5
+      ],
+      "body": {
+        "collision": "aabb",
+        "radius": 0.95,
+        "height": 1.15
+      },
+      "stance": [
+        739.5,
+        32,
+        1457.5
+      ],
+      "admission": [
+        738.5,
+        32,
+        1451.5
+      ],
+      "admissionIndex": 668,
+      "stanceIndex": 675,
+      "travel": [
+        {
+          "x": 738,
+          "feet": 32,
+          "z": 1451
+        },
+        {
+          "x": 738,
+          "feet": 32,
+          "z": 1452
+        },
+        {
+          "x": 738,
+          "feet": 32,
+          "z": 1453
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1453
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1454
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1455
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1456
+        },
+        {
+          "x": 739,
+          "feet": 32,
+          "z": 1457
+        }
+      ],
+      "screened": {
+        "columns": 177,
+        "grounded": 21,
+        "native": 1,
+        "visible": 1
+      },
+      "outward": {
+        "ok": true,
+        "frames": 105,
+        "reached": 8,
+        "reason": null
+      },
+      "returning": {
+        "ok": true,
+        "frames": 104,
+        "reached": 8,
+        "reason": null
+      },
+      "model": {
+        "biome": "elderwood",
+        "hostile": false,
+        "behavior": "withdraw-shell"
+      }
+    }
+  ],
+  "refused": []
+}

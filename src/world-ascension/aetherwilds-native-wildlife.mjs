@@ -1,7 +1,8 @@
 import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
@@ -116,6 +117,10 @@ const surveyedTrialWildlife = [...surveyedFungalAnimals,
   surveyedAnimal(wraithling.id, 'thornwraith', [-896.5,18,1053.5], nativeIntent),
 ];
 
+const surveyedPrismaticAnimals = [...surveyedTrialWildlife,
+  surveyedAnimal(hopper.id, 'rabbit', [-83.5, 44, 1111.5], nativeIntent),
+  surveyedAnimal('aw:facet-stinger', 'giant-spider', [-96.5, 42, 1091.5], batch2Intent),
+];
 const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR, surveyedVerdantAnimals],
   [WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, surveyedFungalAnimals],
@@ -123,9 +128,10 @@ const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, surveyedTrialWildlife],
-  [WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR, [...surveyedTrialWildlife,
-    surveyedAnimal(hopper.id, 'rabbit', [-83.5, 44, 1111.5], nativeIntent),
-    surveyedAnimal('aw:facet-stinger', 'giant-spider', [-96.5, 42, 1091.5], batch2Intent),
+  [WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR, surveyedPrismaticAnimals],
+  [WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR, [...surveyedPrismaticAnimals,
+    surveyedAnimal(lantern.id, 'fox', [733.5, 32, 1475.5], nativeIntent),
+    surveyedAnimal('aw:root-tortoise', 'rabbit', [746.5, 29, 1461.5], batch2Intent),
   ]],
 ]);
 
