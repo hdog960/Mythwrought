@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gunzip } from 'node:zlib';
 import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { villageExtensionPlacementOutcome, villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
 import { settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
@@ -49,6 +50,7 @@ async function readPackedSource(url) {
 const effectiveVersions = new Set();
 const scopes = new Set();
 const packets = [];
+const reviews = new Map();
 const directories = await readdir(assets, { withFileTypes: true });
 for (const { name } of directories.filter(entry => entry.isDirectory())) {
   const module = new URL(name + '/review.mjs', assets);
@@ -94,7 +96,66 @@ for (const { name } of directories.filter(entry => entry.isDirectory())) {
 
   packets.push({ directory: name, scope, biome, settlement, buildings: admitted.length,
     indexSha256: review.indexSha256, approvalSha256: review.approvalSha256 });
+  reviews.set(name, review);
 }
+
+async function inspectCommissionedExtensions() {
+  if (!receivingHead) return [];
+  const directory = 'seed32231-v55-desert-city';
+  const asset = 'assets/civilization/' + directory + '/saffrongate-school.json.gz';
+  if (gitReceiving('ls-tree', '--name-only', receivingHead, '--', asset) === '') return [];
+
+  const readBlob = path => execFileSync('git', ['-C', receiving, 'show', receivingHead + ':' + path], {
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  const evidence = 'docs/developer-checkpoints/evidence/2026-12-12/v567-desert-schoolhouse';
+  const intake = JSON.parse(readBlob(evidence + '-intake.json'));
+  const browser = JSON.parse(readBlob(evidence + '-browser.json'));
+  const review = reviews.get(directory);
+  const { scope } = review;
+  assert.equal(intake.builderHead, builderHead);
+  assert.deepEqual(intake.scope, scope);
+  assert.deepEqual(browser.scope, scope);
+  assert.deepEqual(intake.predecessors, { placementSha256: review.placementSha256, pavingSha256: review.pavedStageSha256 });
+
+  const { record } = JSON.parse(await bytesFromGzip(readBlob(asset)));
+  const digest = createHash('sha256').update(record).digest('hex');
+  assert.equal(digest, intake.extensionSha256);
+  const reference = villagePlacementReceiptReference(scope, digest, 'extension', intake.extension);
+  const outcome = villageExtensionPlacementOutcome(reference, record);
+  assert.ok(outcome, 'The tracked record must be a valid extension of the reviewed site');
+  assert.equal(browser.receipt.outcome, outcome);
+  assert.equal(browser.receipt.request.evidence, reference);
+  assert.equal(browser.receipt.request.source, 'civ:extension');
+  assert.equal(browser.receipt.request.expectedRevision, 2);
+  assert.equal(browser.receipt.revision, 3);
+  assert.equal(browser.receipt.revision, intake.extensionReceiptRevision);
+  assert.equal(browser.pass, true);
+  assert.equal(browser.priorCityReceiptsExact, true);
+  assert.equal(intake.coldReopen, true);
+  assert.deepEqual(browser.errors, []);
+  assert.equal(browser.restoredFixtures, intake.originalFixtures);
+
+  const { placements } = JSON.parse(outcome);
+  assert.deepEqual(placements.slice(0, -1), review.selection);
+  const placement = placements.at(-1);
+  assert.deepEqual(placement, intake.plot);
+  const { canonicalId, sourceVersion } = placement;
+  assert.equal(canonicalId, browser.school);
+  assert.equal(sourceVersion, intake.boundedOriginalSource);
+  const entry = inherited.get(canonicalId);
+  assert.equal(entry?.sourceVersion, sourceVersion);
+  assert.ok(await inherited.inspectBlueprint(canonicalId, sourceVersion), canonicalId);
+  assert.deepEqual(intake.approvedSettlementClasses, []);
+  assert.deepEqual(entry.settlements, []);
+
+  return [{ directory, scope, extension: intake.extension, digest, placement,
+    receiptRevision: browser.receipt.revision, restoredOriginalFixtures: browser.restoredFixtures }];
+}
+
+const extensions = await inspectCommissionedExtensions();
+const combinedVersions = new Set(effectiveVersions);
+for (const { placement: { canonicalId, sourceVersion } } of extensions) combinedVersions.add(canonicalId + ':' + sourceVersion);
 
 async function inspectFrozenFixtures() {
   const root = resolve(builder, 'docs/building-pool/unified');
@@ -117,7 +178,7 @@ async function inspectFrozenFixtures() {
     assert.ok(catalogEntry, canonicalId);
     if (catalogEntry.sourceVersion !== sourceVersion)
       superseded.push({ canonicalId, fixtureVersion: sourceVersion, currentVersion: catalogEntry.sourceVersion });
-    if (effectiveVersions.has(version)) alreadyScoped++;
+    if (combinedVersions.has(version)) alreadyScoped++;
 
     const evidence = testedSite.evidence;
     if (!evidenceHashes.has(evidence)) {
@@ -129,7 +190,7 @@ async function inspectFrozenFixtures() {
     assert.ok(testedSite.foundationFill <= contract.maxFoundationCells);
   }
   const outstanding = rows.filter(({ canonicalId, sourceVersion }) =>
-    inherited.get(canonicalId).sourceVersion === sourceVersion && !effectiveVersions.has(canonicalId + ':' + sourceVersion));
+    inherited.get(canonicalId).sourceVersion === sourceVersion && !combinedVersions.has(canonicalId + ':' + sourceVersion));
   const awaitingByBiome = Object.fromEntries(Object.entries(Object.groupBy(outstanding, row => inherited.get(row.canonicalId).biome))
     .map(([biome, fixtures]) => [biome, fixtures.length]));
   return { records: rows.length, evidenceFiles: evidenceHashes.size, alreadyScoped, awaitingByBiome, superseded };
@@ -148,5 +209,8 @@ console.log(JSON.stringify({
   reviewedPlacementApprovals: packets.reduce((count, packet) => count + packet.buildings, 0),
   uniqueScopedVersions: effectiveVersions.size,
   versionsWithoutScopedReview: frozenEntries.length - effectiveVersions.size,
+  commissionedExtensions: extensions,
+  uniqueVersionsWithBoundedReviewOrCommissionedExtension: combinedVersions.size,
+  versionsWithoutBoundedReviewOrCommissionedExtension: frozenEntries.length - combinedVersions.size,
   packets,
 }, null, 2));
