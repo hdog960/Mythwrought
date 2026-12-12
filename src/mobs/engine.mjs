@@ -9,7 +9,7 @@ const MAX_STEPS = 4;
 const MAX_EVENTS = 256;
 const awake = new Set(['active', 'idle']);
 const encounterIdentity = id => typeof id === 'string' && id.length <= 512 &&
-  /^(?:fd:v1:-?\d+:-?\d+:-?\d+\/fd1:[0-9a-f]+\/encounter:[a-z0-9.:-]+:(?:member:\d+|boss)|veilreach:needlewalk-survey-vault-v1:-?\d+\/encounter:needlewatch-warden:boss)$/.test(id);
+  /^(?:fd:v1:-?\d+:-?\d+:-?\d+\/fd1:[0-9a-f]+\/encounter:[a-z0-9.:-]+:(?:member:\d+|boss)|veilreach:needlewalk-survey-vault-v1:-?\d+\/encounter:needlewatch-warden:boss|veilreach:celestial-frontier-[a-z-]+-v1:-?\d+\/encounter:frontier-[a-z-]+:boss)$/.test(id);
 
 function encounterProfile(authority, id, modelId) {
   const raw = authority.profile(id, modelId);

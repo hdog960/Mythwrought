@@ -1,4 +1,5 @@
 import {frontierScenarioProfiles} from './frontier-scenario-profiles.mjs';
+import {frontierEncounterProfiles} from './frontier-encounter-profiles.mjs';
 
 export const island=(id,x,z,floor,radius,radiusZ,relief,size)=>Object.freeze({id,x,z,floor,radius,radiusZ,relief,size});
 export const layout=(id,nodes,links)=>Object.freeze({id,nodes:Object.freeze(nodes),links:Object.freeze(links.map(Object.freeze))});
@@ -221,7 +222,8 @@ const faunaWorldByLayout=new Map([
 export const FRONTIER_FAUNA_SEED=27206;
 const faunaLayoutByWorld=new Map([...faunaWorldByLayout].map(([layout,generator])=>[generator,layout]));
 const layoutByWorldGenerator=new Map([...archipelagoLayouts.map(({id})=>[worldPrefix+id,id]),...faunaLayoutByWorld,
-  ...frontierScenarioProfiles.filter(row=>!row.structure).map(({generator,layout})=>[generator,layout])]);
+  ...frontierScenarioProfiles.filter(row=>!row.structure).map(({generator,layout})=>[generator,layout]),
+  ...frontierEncounterProfiles.map(({generator,layout})=>[generator,layout])]);
 export const archipelagoWorldGenerators=Object.freeze([...layoutByWorldGenerator.keys()]);
 export const worldGeneratorForFrontierFauna=layout=>faunaWorldByLayout.get(layout)??null;
 export const frontierFaunaLayoutForGenerator=generator=>faunaLayoutByWorld.get(generator)??null;

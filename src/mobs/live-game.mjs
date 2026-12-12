@@ -87,7 +87,8 @@ export function createLiveMobSession({
     throw TypeError('Invalid canonical health lease');
   if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
     throw TypeError('Missing dungeon world for creature encounter authority');
-  const authorityFor=id=>id===frontierEncounter?.actorId?frontierEncounter.authority:encounterAuthority;
+  const authorityFor=id=>id===frontierEncounter?.actorId||frontierEncounter?.ownsActor?.(id)?
+    frontierEncounter.authority:encounterAuthority;
   const weapon=encounterAuthority&&typeof readEquipment==='function'?createForgottenDepthsWeaponAction(readEquipment):null;
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not

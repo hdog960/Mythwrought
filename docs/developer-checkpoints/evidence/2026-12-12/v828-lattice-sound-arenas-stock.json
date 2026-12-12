@@ -1,0 +1,134 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v111-lattice-encounters",
+  "layout": "lattice-sound",
+  "fought": [
+    {
+      "id": "frontier-sunspire-dune-furnace",
+      "warning": {
+        "id": "veilreach:celestial-frontier-lattice-sound-v1:27206/encounter:frontier-sunspire-dune-furnace:boss",
+        "encounter": "frontier-sunspire-dune-furnace",
+        "health": 38,
+        "state": "idle",
+        "ability": "lantern-flare",
+        "mode": "warning",
+        "cells": 6,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 598.5,
+        "z": 518.2763149351264,
+        "feet": 147.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "lantern-flare",
+        "hit": false,
+        "cells": 6,
+        "body": [
+          598.5,
+          147.001535642,
+          518.3520479879563
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-lattice-sound-v1",
+          "attemptId": "frontier-sunspire-dune-furnace",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-sunspire-dune-furnace\",\"actorId\":\"veilreach:celestial-frontier-lattice-sound-v1:27206/encounter:frontier-sunspire-dune-furnace:boss\",\"point\":[600,147,516],\"artifact\":\"veilreach:artifact:dune-furnace-brace\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\"}"
+        },
+        "claim": "frontier-sunspire-dune-furnace",
+        "outcome": "{\"encounter\":\"frontier-sunspire-dune-furnace\",\"actorId\":\"veilreach:celestial-frontier-lattice-sound-v1:27206/encounter:frontier-sunspire-dune-furnace:boss\",\"point\":[600,147,516],\"artifact\":\"veilreach:artifact:dune-furnace-brace\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-lattice-gate-whelp",
+      "warning": {
+        "id": "veilreach:celestial-frontier-lattice-sound-v1:27206/encounter:frontier-lattice-gate-whelp:boss",
+        "encounter": "frontier-lattice-gate-whelp",
+        "health": 38,
+        "state": "idle",
+        "ability": "snap-lunge",
+        "mode": "warning",
+        "cells": 1,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 494.5,
+        "z": 575.2680811373943,
+        "feet": 149.00189838899996,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "snap-lunge",
+        "hit": false,
+        "cells": 1,
+        "body": [
+          494.5,
+          149.00189838899996,
+          575.2730688160437
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-lattice-sound-v1",
+          "attemptId": "frontier-lattice-gate-whelp",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-lattice-gate-whelp\",\"actorId\":\"veilreach:celestial-frontier-lattice-sound-v1:27206/encounter:frontier-lattice-gate-whelp:boss\",\"point\":[496,149,573],\"artifact\":\"veilreach:artifact:gate-whelp-spur\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\"}"
+        },
+        "claim": "frontier-lattice-gate-whelp",
+        "outcome": "{\"encounter\":\"frontier-lattice-gate-whelp\",\"actorId\":\"veilreach:celestial-frontier-lattice-sound-v1:27206/encounter:frontier-lattice-gate-whelp:boss\",\"point\":[496,149,573],\"artifact\":\"veilreach:artifact:gate-whelp-spur\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc1",
+  "pass": true,
+  "noRespawn": true,
+  "award": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:floor-of-two-watches",
+      "expectedRevision": 0,
+      "sourceRevision": "adventure:frontier-encounter-settlement:1.2",
+      "evidence": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\",\"encounters\":[{\"source\":\"frontier-sunspire-dune-furnace\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-lattice-gate-whelp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+    },
+    "claim": "veilreach:achievement:floor-of-two-watches",
+    "outcome": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\",\"encounters\":[{\"source\":\"frontier-sunspire-dune-furnace\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-lattice-gate-whelp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+  },
+  "exactOfflineRecovery": true,
+  "digest": [
+    "d8f3722a1a38110100f386dd2398774898cf2df6c53f6478588d4b53394cda60",
+    "f4fd5a1b280f3bd5d8cd92762ef46a8eff44a2ba4c05bbe77ba288b31c659f1b"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v113-cradle-encounters",
+  "layout": "cradle-run",
+  "fought": [
+    {
+      "id": "frontier-runnel-stoneback",
+      "warning": {
+        "id": "veilreach:celestial-frontier-cradle-run-v1:27206/encounter:frontier-runnel-stoneback:boss",
+        "encounter": "frontier-runnel-stoneback",
+        "health": 38,
+        "state": "idle",
+        "ability": "piston-strike",
+        "mode": "warning",
+        "cells": 8,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 546.5,
+        "z": 629.2763589091525,
+        "feet": 140.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "piston-strike",
+        "hit": false,
+        "cells": 8,
+        "body": [
+          546.5,
+          140.001535642,
+          629.3523177022968
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-cradle-run-v1",
+          "attemptId": "frontier-runnel-stoneback",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-runnel-stoneback\",\"actorId\":\"veilreach:celestial-frontier-cradle-run-v1:27206/encounter:frontier-runnel-stoneback:boss\",\"point\":[548,140,627],\"artifact\":\"veilreach:artifact:stoneback-runnel-shield\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\"}"
+        },
+        "claim": "frontier-runnel-stoneback",
+        "outcome": "{\"encounter\":\"frontier-runnel-stoneback\",\"actorId\":\"veilreach:celestial-frontier-cradle-run-v1:27206/encounter:frontier-runnel-stoneback:boss\",\"point\":[548,140,627],\"artifact\":\"veilreach:artifact:stoneback-runnel-shield\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-highridge-loom-heart",
+      "warning": {
+        "id": "veilreach:celestial-frontier-cradle-run-v1:27206/encounter:frontier-highridge-loom-heart:boss",
+        "encounter": "frontier-highridge-loom-heart",
+        "health": 38,
+        "state": "idle",
+        "ability": "arcane-orbit",
+        "mode": "warning",
+        "cells": 8,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 546.5,
+        "z": 462.2684952042733,
+        "feet": 160.00160174299998,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "arcane-orbit",
+        "hit": false,
+        "cells": 8,
+        "body": [
+          546.5,
+          160.00160174299998,
+          462.3446528231922
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-cradle-run-v1",
+          "attemptId": "frontier-highridge-loom-heart",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-highridge-loom-heart\",\"actorId\":\"veilreach:celestial-frontier-cradle-run-v1:27206/encounter:frontier-highridge-loom-heart:boss\",\"point\":[548,160,460],\"artifact\":\"veilreach:artifact:highridge-loom-hub\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\"}"
+        },
+        "claim": "frontier-highridge-loom-heart",
+        "outcome": "{\"encounter\":\"frontier-highridge-loom-heart\",\"actorId\":\"veilreach:celestial-frontier-cradle-run-v1:27206/encounter:frontier-highridge-loom-heart:boss\",\"point\":[548,160,460],\"artifact\":\"veilreach:artifact:highridge-loom-hub\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc1",
+  "pass": true,
+  "noRespawn": true,
+  "award": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:cradle-held-ends",
+      "expectedRevision": 0,
+      "sourceRevision": "adventure:frontier-encounter-settlement:1.2",
+      "evidence": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\",\"encounters\":[{\"source\":\"frontier-runnel-stoneback\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-highridge-loom-heart\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+    },
+    "claim": "veilreach:achievement:cradle-held-ends",
+    "outcome": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\",\"encounters\":[{\"source\":\"frontier-runnel-stoneback\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-highridge-loom-heart\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+  },
+  "exactOfflineRecovery": true,
+  "digest": [
+    "e2c0c27fb0abbf6a058e2af982701d42889de33f21c7d7a61a6cb1be1cebdfe5",
+    "2d326b67999acedd059492cd7f937fc054eba0e6dc3d951be9a10d70547372d1"
+  ]
+}

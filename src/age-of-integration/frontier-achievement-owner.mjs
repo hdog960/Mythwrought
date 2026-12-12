@@ -7,6 +7,8 @@ import { frontierLandmarkGeneration, isFrontierLandmarkAward } from './frontier-
 import { frontierFaunaGeneration, isFrontierFaunaAward } from './frontier-fauna-observation.mjs';
 import { frontierScenarioGeneration } from './frontier-timed-scenario.mjs';
 import { frontierScenarioProfiles } from '../veilreach-expansion/frontier-scenario-profiles.mjs';
+import { frontierEncounterGeneration } from './frontier-encounter-settlement.mjs';
+import { frontierEncounterProfiles } from '../veilreach-expansion/frontier-encounter-profiles.mjs';
 
 const actorId = 'player:veilreach';
 const generation = 'adventure:frontier-achievements';
@@ -35,13 +37,17 @@ const isDungeonAward = ({ requires }) => requires.length === dungeonKinds.length
 const scenarioSources = new Set(frontierScenarioProfiles.map(({ scenario }) => scenario.id));
 const isScenarioAward = ({ requires }) => requires.length === 1 &&
   requires[0].kind === 'frontier-scenario-completed' && scenarioSources.has(requires[0].source);
+const encounterSources = new Set(frontierEncounterProfiles.flatMap(({ encounters }) => encounters));
+const isEncounterAward = ({ requires }) => requires.length === 2 &&
+  requires.every(({ kind, source }) => kind === 'frontier-encounter-defeated' && encounterSources.has(source));
 const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAchievements]
   .filter(({ requires }) => requires.every(({ kind }) => gatheringKinds.has(kind)))
   .map(({ id }) => [id, id === mineralAward ? 'minerals' : 'resources']));
 const definitions = [...frontierAchievements, ...frontierProgressAchievements]
   .filter(definition => definition.id === treeAward || definition.id === trapAward || gatheringAwards.has(definition.id) ||
     questSources.has(definition.requires[0].source) || isDungeonAward(definition) || frontierRouteAwards.has(definition.id) ||
-    isFrontierLandmarkAward(definition.id) || isFrontierFaunaAward(definition.id) || isScenarioAward(definition));
+    isFrontierLandmarkAward(definition.id) || isFrontierFaunaAward(definition.id) || isScenarioAward(definition) ||
+    isEncounterAward(definition));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
 
 function gatheringReference(definition, field, rows) {
@@ -65,6 +71,7 @@ function gatheringReference(definition, field, rows) {
 
 function sourceRevision(reference) {
   const gathered = reference.minerals ?? reference.resources;
+  if (reference.encounters) return reference.sourceGeneration + ':' + reference.encounters.map(row => row.revision).join('.');
   if (reference.fauna) return reference.sourceGeneration + ':' + reference.fauna.map(row => row.revision).join('.');
   if (reference.landmarks) return reference.sourceGeneration + ':' + reference.landmarks.map(row => row.revision).join('.');
   if (reference.routes) return reference.sourceGeneration + ':' + reference.routes.map(row => row.revision).join('.');
@@ -75,7 +82,7 @@ function sourceRevision(reference) {
 }
 
 export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources,
-  readDungeonSettlement, readRoutes, readLandmarks, readFauna, readScenario }) {
+  readDungeonSettlement, readRoutes, readLandmarks, readFauna, readScenario, readEncounters }) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
@@ -154,6 +161,16 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       requirements: [frontierScenarioGeneration + ':' + revision] };
   }
 
+  function encounterReference(definition, sourceVersion, rows) {
+    if (!sourceVersion || sourceVersion !== base.upperSourceProfile?.sourceVersion || !Array.isArray(rows)) return null;
+    const selected = definition.requires.map(({ source, kind }) => rows.find(row => row?.source === source && row.kind === kind));
+    if (selected.some(row => !Number.isSafeInteger(row?.revision) || row.revision < 1) ||
+        new Set(selected.map(row => row.revision)).size !== selected.length) return null;
+    const encounters = selected.map(({ source, kind, revision }) => ({ source, kind, revision }));
+    return { sourceGeneration: frontierEncounterGeneration, sourceVersion, encounters,
+      requirements: encounters.map(row => frontierEncounterGeneration + ':' + row.revision) };
+  }
+
   function dungeonReference(definition, sourceGeneration, dungeonId, puzzle, reward) {
     const plan = base.celestialFrontierDungeon;
     const [puzzleNeed, rewardNeed] = definition.requires;
@@ -214,6 +231,9 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       if (ownerScope?.worldId !== scope.worldId || ownerScope.profileId !== profileId ||
           ownerScope.generation !== frontierScenarioGeneration || ownerScope.actorId !== actorId) return null;
       reference = scenarioReference(definition, evidence);
+    } else if (isEncounterAward(definition)) {
+      const evidence = readEncounters?.();
+      reference = encounterReference(definition, evidence?.sourceVersion, scopedRecords(evidence, frontierEncounterGeneration));
     } else if (definition.id === trapAward || isDungeonAward(definition)) {
       const evidence = readDungeonSettlement?.(), ownerScope = evidence?.scope;
       if (ownerScope?.worldId !== scope.worldId || ownerScope.profileId !== profileId || ownerScope.actorId !== dungeonActor)
@@ -273,6 +293,7 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
           isFrontierLandmarkAward(definition.id) ? landmarkReference(definition, saved?.sourceVersion, saved?.landmarks) :
           isFrontierFaunaAward(definition.id) ? faunaReference(definition, saved?.sourceVersion, saved?.fauna) :
           isScenarioAward(definition) ? scenarioReference(definition, saved) :
+          isEncounterAward(definition) ? encounterReference(definition, saved?.sourceVersion, saved?.encounters) :
           definition.id === trapAward ? trapReference(definition, saved?.sourceGeneration, saved?.dungeonId, saved?.puzzle, saved?.warning) :
           isDungeonAward(definition) ? dungeonReference(definition, saved?.sourceGeneration, saved?.dungeonId, saved?.puzzle, saved?.reward) :
           questReference(definition, { ...saved, scope: { ...actorScope, generation: saved?.sourceGeneration } });

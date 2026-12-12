@@ -1,0 +1,446 @@
+[
+  {
+    "layout": "lattice-sound",
+    "candidates": [
+      {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v111-lattice-encounters",
+        "source": "celestial-frontier-lattice-sound-v1",
+        "encounters": [
+          {
+            "id": "frontier-sunspire-dune-furnace",
+            "actorClear": true,
+            "origin": [
+              600.5,
+              147,
+              516.5
+            ],
+            "activation": {
+              "encounter": "frontier-sunspire-dune-furnace",
+              "point": [
+                600,
+                147,
+                516
+              ]
+            },
+            "entry": [
+              598.5,
+              147,
+              516.5
+            ],
+            "dodge": {
+              "stance": [
+                598.5,
+                147,
+                518.5
+              ],
+              "samples": 13,
+              "entryHit": true
+            },
+            "retreat": [
+              [
+                591.5,
+                147,
+                516.5
+              ],
+              [
+                590.5,
+                147,
+                516.5
+              ],
+              [
+                589.5,
+                147,
+                516.5
+              ]
+            ],
+            "moves": [
+              {
+                "id": "lantern-flare",
+                "hazard": 6,
+                "warning": 60,
+                "recovery": 63
+              },
+              {
+                "id": "chain-ring",
+                "hazard": 32,
+                "warning": 55,
+                "recovery": 62
+              },
+              {
+                "id": "overhead-cleave",
+                "hazard": 4,
+                "warning": 69,
+                "recovery": 72
+              }
+            ],
+            "artifact": "veilreach:artifact:dune-furnace-brace",
+            "state": "surveyed"
+          },
+          {
+            "id": "frontier-lattice-gate-whelp",
+            "actorClear": true,
+            "origin": [
+              496.5,
+              149,
+              573.5
+            ],
+            "activation": {
+              "encounter": "frontier-lattice-gate-whelp",
+              "point": [
+                496,
+                149,
+                573
+              ]
+            },
+            "entry": [
+              494.5,
+              149,
+              573.5
+            ],
+            "dodge": {
+              "stance": [
+                494.5,
+                149,
+                575.5
+              ],
+              "samples": 13,
+              "entryHit": false
+            },
+            "retreat": [
+              [
+                489.5,
+                149,
+                573.5
+              ],
+              [
+                488.5,
+                149,
+                573.5
+              ],
+              [
+                487.5,
+                149,
+                573.5
+              ]
+            ],
+            "moves": [
+              {
+                "id": "snap-lunge",
+                "hazard": 1,
+                "warning": 42,
+                "recovery": 49
+              },
+              {
+                "id": "rune-bolt",
+                "hazard": 5,
+                "warning": 52,
+                "recovery": 54
+              }
+            ],
+            "artifact": "veilreach:artifact:gate-whelp-spur",
+            "state": "surveyed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "layout": "storm-outworks",
+    "candidates": [
+      {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v112-outworks-encounters",
+        "source": "celestial-frontier-storm-outworks-v1",
+        "encounters": [
+          {
+            "id": "frontier-outworks-stormhorn",
+            "actorClear": true,
+            "origin": [
+              607.5,
+              154,
+              516.5
+            ],
+            "activation": {
+              "encounter": "frontier-outworks-stormhorn",
+              "point": [
+                607,
+                154,
+                516
+              ]
+            },
+            "entry": [
+              605.5,
+              154,
+              516.5
+            ],
+            "dodge": {
+              "stance": [
+                605.5,
+                154,
+                518.5
+              ],
+              "samples": 13,
+              "entryHit": true
+            },
+            "retreat": [
+              [
+                598.5,
+                154,
+                516.5
+              ],
+              [
+                597.5,
+                154,
+                516.5
+              ],
+              [
+                596.5,
+                154,
+                516.5
+              ]
+            ],
+            "moves": [
+              {
+                "id": "straight-charge",
+                "hazard": 10,
+                "warning": 68,
+                "recovery": 61
+              },
+              {
+                "id": "chain-ring",
+                "hazard": 32,
+                "warning": 54,
+                "recovery": 62
+              },
+              {
+                "id": "dragging-swipe",
+                "hazard": 6,
+                "warning": 43,
+                "recovery": 46
+              }
+            ],
+            "artifact": "veilreach:artifact:stormhorn-front-ring",
+            "state": "surveyed"
+          },
+          {
+            "id": "frontier-storm-east-clamp",
+            "actorClear": true,
+            "origin": [
+              666.5,
+              148,
+              516.5
+            ],
+            "activation": {
+              "encounter": "frontier-storm-east-clamp",
+              "point": [
+                666,
+                148,
+                516
+              ]
+            },
+            "entry": [
+              664.5,
+              148,
+              516.5
+            ],
+            "dodge": {
+              "stance": [
+                664.5,
+                148,
+                518.5
+              ],
+              "samples": 13,
+              "entryHit": true
+            },
+            "retreat": [
+              [
+                658.5,
+                148,
+                516.5
+              ],
+              [
+                657.5,
+                148,
+                516.5
+              ],
+              [
+                656.5,
+                148,
+                516.5
+              ]
+            ],
+            "moves": [
+              {
+                "id": "piston-strike",
+                "hazard": 8,
+                "warning": 56,
+                "recovery": 59
+              },
+              {
+                "id": "bone-slam",
+                "hazard": 8,
+                "warning": 53,
+                "recovery": 54
+              }
+            ],
+            "artifact": "veilreach:artifact:east-clamp-jaw-plate",
+            "state": "surveyed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "layout": "cradle-run",
+    "candidates": [
+      {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v113-cradle-encounters",
+        "source": "celestial-frontier-cradle-run-v1",
+        "encounters": [
+          {
+            "id": "frontier-runnel-stoneback",
+            "actorClear": true,
+            "origin": [
+              548.5,
+              140,
+              627.5
+            ],
+            "activation": {
+              "encounter": "frontier-runnel-stoneback",
+              "point": [
+                548,
+                140,
+                627
+              ]
+            },
+            "entry": [
+              546.5,
+              140,
+              627.5
+            ],
+            "dodge": {
+              "stance": [
+                546.5,
+                140,
+                629.5
+              ],
+              "samples": 13,
+              "entryHit": true
+            },
+            "retreat": [
+              [
+                539.5,
+                140,
+                627.5
+              ],
+              [
+                538.5,
+                140,
+                627.5
+              ],
+              [
+                537.5,
+                140,
+                627.5
+              ]
+            ],
+            "moves": [
+              {
+                "id": "piston-strike",
+                "hazard": 8,
+                "warning": 58,
+                "recovery": 64
+              },
+              {
+                "id": "ward-pulse",
+                "hazard": 16,
+                "warning": 53,
+                "recovery": 61
+              },
+              {
+                "id": "silk-field",
+                "hazard": 9,
+                "warning": 61,
+                "recovery": 58
+              }
+            ],
+            "artifact": "veilreach:artifact:stoneback-runnel-shield",
+            "state": "surveyed"
+          },
+          {
+            "id": "frontier-highridge-loom-heart",
+            "actorClear": true,
+            "origin": [
+              548.5,
+              160,
+              460.5
+            ],
+            "activation": {
+              "encounter": "frontier-highridge-loom-heart",
+              "point": [
+                548,
+                160,
+                460
+              ]
+            },
+            "entry": [
+              546.5,
+              160,
+              460.5
+            ],
+            "dodge": {
+              "stance": [
+                546.5,
+                160,
+                462.5
+              ],
+              "samples": 13,
+              "entryHit": true
+            },
+            "retreat": [
+              [
+                539.5,
+                160,
+                460.5
+              ],
+              [
+                538.5,
+                160,
+                460.5
+              ],
+              [
+                537.5,
+                160,
+                460.5
+              ]
+            ],
+            "moves": [
+              {
+                "id": "arcane-orbit",
+                "hazard": 8,
+                "warning": 58,
+                "recovery": 63
+              },
+              {
+                "id": "silk-field",
+                "hazard": 9,
+                "warning": 65,
+                "recovery": 58
+              },
+              {
+                "id": "piston-strike",
+                "hazard": 8,
+                "warning": 73,
+                "recovery": 69
+              }
+            ],
+            "artifact": "veilreach:artifact:highridge-loom-hub",
+            "state": "surveyed"
+          }
+        ]
+      }
+    ]
+  }
+]
