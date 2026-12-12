@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-second-snow-village-rc1';
-const ASSET_RELEASE='20261212-second-snow-village-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-second-snow-village-rc2';
+const ASSET_RELEASE='20261212-second-snow-village-rc2';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -487,6 +487,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed38612-v55-snow/b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224.json.gz",
   "./assets/civilization/seed38612-v55-snow/catalog.json.gz",
   "./assets/civilization/seed38612-v55-snow/fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da.json.gz",
+  "./assets/civilization/seed38612-v55-snow/residents.mjs",
   "./assets/civilization/seed38612-v55-snow/review.mjs",
   "./assets/civilization/seed27193-v55-temperate-town/1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8.json.gz",
   "./assets/civilization/seed27193-v55-temperate-town/201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b.json.gz",

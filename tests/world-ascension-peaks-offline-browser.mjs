@@ -50,6 +50,8 @@ assert.ok(!alternateSnowViews && !alternateSnowPictures || alternateSnowStage &&
   'Snow captures need the exact alternate stage, native camera survey and output directory');
 const proceduralSnowStage = alternateSnowStage ??
   process.argv.find(arg => arg.startsWith('--procedural-snow-stage='))?.slice('--procedural-snow-stage='.length);
+const alternateSnowServices = process.argv.includes('--alternate-snow-services');
+assert.ok(!alternateSnowServices || alternateSnowStage, 'Snow services require the exact alternate Snow stage');
 const proceduralSnowShelter = process.argv.includes('--procedural-snow-shelter');
 assert.ok(!proceduralSnowShelter || proceduralSnowStage && !alternateSnowStage,
   'The animal shelter requires the exact seed 27193 procedural Snow stage');
@@ -241,18 +243,18 @@ async function readGeneratedVillage(identity, includePack3 = false) {
 async function observeWorker(worker, probe, intent, restored = false) {
   await moveToDungeonStation(worker.view);
   await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, y + 1, z), worker.at);
-  const staff = await page.waitForFunction(({ probe, intent, restored }) => {
-    const game = window.__mythwroughtTest, current = game[probe]();
+  const staff = await page.waitForFunction(({ probe, intent, restored, id }) => {
+    const game = window.__mythwroughtTest, current = game[probe](id);
     if (current?.intent !== intent || !current.actor?.grounded || current.restored !== restored) return null;
     const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(current.actor.id);
     return tracked && drawn && glError === 0 && !contextLost ? current : null;
-  }, { probe, intent, restored }, { timeout: 210000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
-    const actual = await page.evaluate(probe => {
-      const game = window.__mythwroughtTest, staff = game[probe]();
+  }, { probe, intent, restored, id: worker.id }, { timeout: 210000, polling: 125 }).then(handle => handle.jsonValue()).catch(async error => {
+    const actual = await page.evaluate(({ probe, id }) => {
+      const game = window.__mythwroughtTest, staff = game[probe](id);
       const { tracked, drawn, glError, contextLost, renderedFrames } = game.mobAcceptanceSnapshot(staff?.actor?.id);
       return { staff, pose: game.m5ObservedPose(), writer: document.querySelector('#scene').dataset.mobWriter,
         tracked: Boolean(tracked), drawn, glError, contextLost, renderedFrames };
-    }, probe);
+    }, { probe, id: worker.id });
     throw Error(probe + ' did not reach its grounded serving pose: ' + JSON.stringify(actual), { cause: error });
   });
   assert.equal(staff.id, worker.id);
@@ -261,9 +263,9 @@ async function observeWorker(worker, probe, intent, restored = false) {
   return staff;
 }
 
-async function saveServingWorker(probe, intent) {
+async function saveServingWorker(probe, intent, id) {
   await page.locator('#menu').tap();
-  const saved = await page.evaluate(probe => window.__mythwroughtTest[probe](), probe);
+  const saved = await page.evaluate(({ probe, id }) => window.__mythwroughtTest[probe](id), { probe, id });
   assert.equal(saved.intent, intent);
   const advanced = page.locator('#advancedMenu');
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
@@ -474,13 +476,17 @@ async function verifyGeneratedFrostmug(identity, receipt) {
 }
 
 async function verifyProceduralSnowResident(identity) {
-  const { proceduralSnowHomes: [home] } = await import('../assets/civilization/seed27193-v55-snow/procedural-residents.mjs');
+  const { proceduralSnowHomes: [home] } = await (alternateSnowStage
+    ? import('../assets/civilization/seed38612-v55-snow/residents.mjs')
+    : import('../assets/civilization/seed27193-v55-snow/procedural-residents.mjs'));
   const [x, y, z] = home.route[0];
   const worker = { id: home.id, view: [Math.floor(x), y, Math.floor(z) - 6], at: home.route[0] };
   const probe = 'stockRimepineResident', intent = 'pause-at-home-door';
   const key = V8_STORAGE_PREFIX + 'mythwrought-civ-' + home.id + '-workday-v1:' + identity.seed;
   startPhase('observe the Rimepine Shelter resident reach the original front door');
-  const first = await observeWorker(worker, probe, intent);
+  const previous = alternateSnowStage ? await page.waitForFunction(() => window.__mythwroughtTest.stockRimepineResident(),
+    null, { timeout: startupTimeout }).then(handle => handle.jsonValue()) : null;
+  const first = await observeWorker(worker, probe, intent, previous?.restored ?? false);
   const saved = await saveServingWorker(probe, intent);
   assert.ok(Math.hypot(saved[0] - x, saved[2] - z) < .15);
   const closingSnapshot = 'mythwrought-test-closing-rimepine';
@@ -500,9 +506,41 @@ async function verifyProceduralSnowResident(identity) {
   return { bed: home.bed, originalRoutePositions: home.route.length, resident, exactOfflineWorkday: true };
 }
 
+async function verifyBrumewickResidents(identity) {
+  const { proceduralSnowHomes } = await import('../assets/civilization/seed38612-v55-snow/residents.mjs');
+  const residents = [];
+  const probe = 'stockSnowVillageResident', intent = 'rest-at-bedside';
+  for (const home of proceduralSnowHomes.filter(row => row.house === 'r1:house:snow:small:011')) {
+    const worker = { id: home.id, view: home.route.at(-4).map(Math.floor), at: home.route.at(-1) };
+    const key = V8_STORAGE_PREFIX + 'mythwrought-civ-' + home.id + '-workday-v1:' + identity.seed;
+    startPhase('observe the grounded Brumewick resident of the ' + home.room);
+    const previous = await page.waitForFunction(id => window.__mythwroughtTest.stockSnowVillageResident(id),
+      home.id, { timeout: startupTimeout }).then(handle => handle.jsonValue());
+    const arrived = await observeWorker(worker, probe, intent, previous.restored);
+    assert.ok(Math.hypot(...arrived.actor.position.map((value, axis) => value - worker.at[axis])) < .14);
+    await saveServingWorker(probe, intent, home.id);
+    const closingSnapshot = 'mythwrought-test-snow-workday:' + home.id;
+    await page.evaluate(({ closingSnapshot, key }) => {
+      window.addEventListener('pagehide', () => sessionStorage.setItem(closingSnapshot, localStorage.getItem(key)), { once: true });
+    }, { closingSnapshot, key });
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await settle(page, identity.seed, identity.generator);
+    const [closing, reopened] = await page.evaluate(({ closingSnapshot, key }) =>
+      [sessionStorage.getItem(closingSnapshot), localStorage.getItem(key)], { closingSnapshot, key });
+    assert.ok(closing);
+    assert.equal(reopened, closing);
+    const resident = await observeWorker(worker, probe, intent, true);
+    assert.deepEqual(resident.actor.position, JSON.parse(JSON.parse(closing).payload).movement.position);
+    residents.push({ bed: home.bed, room: home.room, resident, exactOfflineWorkday: true });
+  }
+  assert.equal(residents.length, 2);
+  return residents;
+}
+
 async function verifyProceduralSnowShelter(identity) {
   const [{ review }, { mobSaveKey }] = await Promise.all([
-    import('../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
+    alternateSnowStage ? import('../assets/civilization/seed38612-v55-snow/review.mjs')
+      : import('../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
     import('../src/mobs/live-game.mjs'),
   ]);
   const stable = review.selection.find(plot => plot.canonicalId === 'r1:stable:snow:small:004');
@@ -1203,9 +1241,11 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   const dungeon = await dungeonSource();
 
   const views = alternateSnowViews ? await captureAlternateSnowViews(stage.plots) : null;
-  const services = alternateSnowStage ? null : await verifyGeneratedFrostmug(identity, snow.receipts.placement);
-  const residence = proceduralSnowStage && !alternateSnowStage ? await verifyProceduralSnowResident(identity) : null;
-  const shelter = proceduralSnowShelter ? await verifyProceduralSnowShelter(identity) : null;
+  const qualifyServices = !alternateSnowStage || alternateSnowServices;
+  const services = qualifyServices ? await verifyGeneratedFrostmug(identity, snow.receipts.placement) : null;
+  const residence = proceduralSnowStage && qualifyServices ? await verifyProceduralSnowResident(identity) : null;
+  const brumewick = alternateSnowServices ? await verifyBrumewickResidents(identity) : null;
+  const shelter = proceduralSnowShelter || alternateSnowServices ? await verifyProceduralSnowShelter(identity) : null;
   if (proceduralSnowStage) {
     startPhase('reopen the procedural Snow layout without an active placement reservation');
     const response = await page.goto(appUrl + '&civ-qualification=reviewed-v55', { waitUntil: 'domcontentloaded' });
@@ -1225,6 +1265,7 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
     createdOfflineThroughStockSeedControl: true, ...(proceduralSnowStage ? { exactColdOffline: true } : {}),
     ...(views ? { views } : {}),
     ...(residence ? { residence } : {}),
+    ...(brumewick ? { brumewick } : {}),
     ...(shelter ? { shelter } : {}),
     startupTimings }, null, 2));
   await context.close();

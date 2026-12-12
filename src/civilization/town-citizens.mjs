@@ -32,8 +32,7 @@ export async function openCombinedSeed19TownCitizens(ports) {
 export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
-  const snowSite = world.seed === 27193 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
-    ? 'civ:surface-v1:27193:-8:-5' : undefined;
+  const snowSite = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR ? proceduralSnowSites.get(world.seed) : undefined;
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: snowSite }) ??
     (world.seed === -1247 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: 'civ:surface-v1:-1247:2:3' }) : null);
@@ -79,15 +78,29 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
 }
 
+const proceduralSnowSites = new Map([[27193, 'civ:surface-v1:27193:-8:-5'], [38612, 'civ:surface-v1:38612:-4:2']]);
+
 async function openReviewedProceduralSnowResidents(ports, receipts) {
+  const alternate = receipts.scope.seed === 38612;
   const [{ review }, { proceduralSnowHomes }, { openReviewedSettlementResidents }] = await Promise.all([
-    import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
-    import('../../assets/civilization/seed27193-v55-snow/procedural-residents.mjs'),
+    alternate ? import('../../assets/civilization/seed38612-v55-snow/review.mjs')
+      : import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
+    alternate ? import('../../assets/civilization/seed38612-v55-snow/residents.mjs')
+      : import('../../assets/civilization/seed27193-v55-snow/procedural-residents.mjs'),
     import('./reviewed-settlement-residents.mjs'),
   ]);
-  const citizens = await openReviewedSettlementResidents(ports, receipts,
-    { review, homes: proceduralSnowHomes, displayName: 'Rimepine Shelter Resident', biome: 'snow' });
-  return { citizens };
+  const sheltered = homes => openReviewedSettlementResidents(ports, receipts, {
+    review, homes, displayName: 'Rimepine Shelter Resident', biome: 'snow',
+  });
+  if (!alternate) return { citizens: await sheltered(proceduralSnowHomes) };
+  const [pine, brumewick] = await Promise.all([
+    sheltered(proceduralSnowHomes.filter(home => home.house === 'r1:house:snow:small:001')),
+    openReviewedSettlementResidents(ports, receipts, {
+      review, homes: proceduralSnowHomes.filter(home => home.house === 'r1:house:snow:small:011'),
+      displayName: 'Brumewick Resident', biome: 'snow',
+    }),
+  ]);
+  return { citizens: [...pine, ...brumewick] };
 }
 
 async function openAlternateReviewedTownResidents(ports, seed, generator) {

@@ -17,11 +17,16 @@ const penRows = z => z >= 3 && z < 9 || z >= 10 && z < 17;
 export async function openIcetrailAnimalShelter({ indexedDB, getWorld, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
-  if (world?.seed !== 27193 || ![WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR]
-    .includes(generator) || !isCurrent()) return null;
+  if (!isCurrent()) return null;
+  const site = world?.seed === 27193 &&
+    [WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR].includes(generator)
+    ? 'civ:surface-v1:27193:-8:-5'
+    : world?.seed === 38612 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+      ? 'civ:surface-v1:38612:-4:2' : null;
+  if (!site) return null;
   const current = () => getWorld() === world && isCurrent();
   const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator,
-    site: 'civ:surface-v1:27193:-8:-5', verifyCurrent: current });
+    site, verifyCurrent: current });
   if (!receipts || !current()) return null;
   const { placement } = receipts;
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);

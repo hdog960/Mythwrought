@@ -3,6 +3,7 @@ import { review as extendedSnow } from '../../assets/civilization/seed27070-snow
 import { review as rootMazeSnow } from '../../assets/civilization/seed27193-v52-snow/review.mjs';
 import { review as gleamstepSnow } from '../../assets/civilization/seed27193-v55-snow/review.mjs';
 import { review as proceduralSnow } from '../../assets/civilization/seed27193-v55-snow/procedural-review.mjs';
+import { review as alternateSnow } from '../../assets/civilization/seed38612-v55-snow/review.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
@@ -16,7 +17,7 @@ const placement = Object.freeze({
   digest: '6ff450dd830043414fba2f851cad0e8b202ed1d52a2819d069f946d0eed357ef',
 });
 export const frostmugInnkeeperReference = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', 'frostmug-hearth');
-const generatedSnowRegions = [extendedSnow, rootMazeSnow, gleamstepSnow, proceduralSnow];
+const generatedSnowRegions = [extendedSnow, rootMazeSnow, gleamstepSnow, proceduralSnow, alternateSnow];
 const generatedFrostmugReferences = new Set(generatedSnowRegions.map(({ scope, placementSha256 }) =>
   villagePlacementReceiptReference(scope, placementSha256)));
 const tavern = Object.freeze({

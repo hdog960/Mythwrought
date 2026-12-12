@@ -7743,8 +7743,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       stockRimepineResident(){
-        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:snow-village:'));
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:snow-village:')&&id.includes(':rimepine-shelter:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockSnowVillageResident(id){
+        if(!id?.startsWith('citizen:snow-village:')||!stockSettlement?.citizens.some(citizen=>citizen.id===id))return null;
+        return mobSession?.citizenStatus?.(id)??null;
       },
       stockRedwashMerchant(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'));
