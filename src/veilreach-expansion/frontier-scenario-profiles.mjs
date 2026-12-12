@@ -11,9 +11,19 @@ for(const {id,complete} of frontierScenarios){
   if(complete.kind!=='frontier-structure-observed'||sourceProfiles.some(([existing])=>existing===slug))continue;
   sourceProfiles.push([slug,'mythwrought-world-ascension-v115-'+slug,complete.sourceRef]);
 }
+const originalVisitRoutes=new Map([
+  ['paired-spurs-dawn',['paired-spurs','windfold-headland']],
+  ['pilgrim-high-turn',['pilgrim-court','pilgrim-high-turn','pilgrim-overlook']],
+  ['lockwater-closed-loop',['locks-first-court','locks-upper-divider','locks-lower-divider','locks-buttress','locks-second-court']],
+  ['haregate-blind-tail',['haregate-east-lower','haregate-blind-end']],
+]);
+for(const slug of originalVisitRoutes.keys())
+  sourceProfiles.push([slug,'mythwrought-world-ascension-v116-'+slug,null]);
 export const frontierScenarioProfiles=Object.freeze(sourceProfiles.map(([slug,generator,structure])=>{
   const scenario=frontierScenarios.find(({id})=>id==='veilreach:event:'+slug);
-  return Object.freeze({slug,generator,structure,scenario,layout:scenario.layout});
+  const route=originalVisitRoutes.get(slug);
+  return Object.freeze({slug,generator,structure,scenario,layout:scenario.layout,
+    ...(route?{route:Object.freeze(route)}:{})});
 }));
 const scenarioBySlug=new Map(frontierScenarioProfiles.map(row=>[row.slug,row]));
 const scenarioByGenerator=new Map(frontierScenarioProfiles.map(row=>[row.generator,row]));

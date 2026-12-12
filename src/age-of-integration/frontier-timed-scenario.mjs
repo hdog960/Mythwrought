@@ -29,20 +29,28 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
   };
   const start=islandPoint(scenario.anchor);
   const destination=goalKind===visit?islandPoint(goal):null;
-  const span=goalKind===visit?createFrontierSpanWitness(world,
-    scenario.anchor.replace('veilreach:island:','')+':'+goal.replace('veilreach:island:',''),resident):null;
+  const route=goalKind===visit?edition.route??[scenario.anchor,goal].map(id=>id.replace('veilreach:island:','')):null;
+  const spans=route?.slice(1).map((next,index)=>createFrontierSpanWitness(world,route[index]+':'+next,resident));
   const masonry=goalKind===structureKind?mountedArchipelagoStructure(world):null;
   const creature=goalKind===wildlifeKind?fauna.find(owner=>owner.species.id===goal):null;
-  if(!start||(goalKind===visit&&(!span||!destination))||
+  if(!start||(goalKind===visit&&(!destination||!spans?.length||spans.some(witness=>!witness)))||
      (goalKind===structureKind&&masonry?.structure.id!==goal)||(goalKind===wildlifeKind&&!creature))return null;
   const scope={worldId:'world:'+base.seed,profileId,generation:frontierScenarioGeneration};
   const actorScope={...scope,actorId};
   const observedScope={...actorScope,generation:profile.sourceVersion};
   const actorPrefix='mob-'+(base.seed>>>0).toString(36)+'-';
-  let latest={...initial},revision=0,pending=null,crossed=false;
+  const visitProof=spans?.length===1?{point:destination,span:spans[0].proof}:
+    spans?{point:destination,spans:spans.map(({proof})=>proof)}:null;
+  let latest={...initial},revision=0,pending=null,crossed=0,lastRoutePose=null;
+
+  function resetRoute(){
+    crossed=0;
+    lastRoutePose=null;
+    spans?.forEach(witness=>witness.reset());
+  }
 
   function canonicalGoal(proof){
-    if(goalKind===visit)return text(proof)===text({point:destination,span:span.proof})?proof:null;
+    if(goalKind===visit)return text(proof)===text(visitProof)?proof:null;
     if(goalKind===structureKind){
       const {point,signature}=masonry.structure;
       return text(proof)===text({point,signature})?proof:null;
@@ -122,8 +130,7 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
     pending=input;
     return owner.commit(request).catch(()=>owner.recover(request)).then(async result=>{
       if(!await refresh()||!result.ok||result.replayed)return null;
-      crossed=false;
-      span?.reset();
+      resetRoute();
       return action===openingKind?scenario.name+' · '+scenario.briefing:
         action===expiryKind?'The Frontier watch interval has ended':latest.completed.recognition;
     }).finally(()=>{pending=null;});
@@ -133,7 +140,7 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
     if(!player)return null;
     if(goalKind===visit){
       const observed=observeExpeditionIsland(source,world,player,resident);
-      return crossed&&observed?.id===goal?{point:destination,span:span.proof}:null;
+      return crossed===spans.length&&observed?.id===goal?visitProof:null;
     }
     if(goalKind===structureKind){
       const observed=inspecting&&observeArchipelagoStructure(masonry,world,player,resident);
@@ -160,11 +167,14 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
   return Object.freeze({
     advance:()=>advance(),
     inspect:()=>advance(true),
-    sampleMovement:span?(before,after,result,dt)=>{
-      if(!latest.opening||!readPlayer()){span.reset();return;}
-      if(!crossed&&span.sample(before,after,result,dt))crossed=true;
+    sampleMovement:spans?(before,after,result,dt)=>{
+      if(!latest.opening){resetRoute();return;}
+      if(!readPlayer()){spans[crossed]?.reset();return;}
+      if(lastRoutePose&&['x','feet','z'].some(axis=>lastRoutePose[axis]!==before[axis]))resetRoute();
+      if(spans[crossed]?.sample(before,after,result,dt))crossed++;
+      lastRoutePose={x:after.x,feet:after.feet,z:after.z};
     }:null,
-    resetMovement:()=>span?.reset(),
+    resetMovement:resetRoute,
     readLore:()=>isCurrent()&&(latest.opening||latest.completed)?{name:'Frontier watches',entries:[
       {name:scenario.name,text:latest.completed?.recognition??scenario.briefing},
     ]}:null,

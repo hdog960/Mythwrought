@@ -154,9 +154,25 @@ try{
   const started=await records(frontierScenarioGeneration);
   await reopen();
   assert.equal(await records(frontierScenarioGeneration),started);
+  if(plan.legs&&slug!=='four-gates-south'){
+    report.stage='refuse the endpoint without the original approaches';
+    await place(plan.end);
+    await page.waitForTimeout(350);
+    assert.equal(await records(frontierScenarioGeneration),started);
+    report.shortcutRefused=true;
+    if(plan.legs.length>1){
+      report.stage='refuse the last span without its earlier spans';
+      await place(point(plan.legs.at(-2).course.at(-1)));
+      await walkTo(plan.end);
+      assert.equal(await records(frontierScenarioGeneration),started);
+      report.lastSpanAloneRefused=true;
+    }
+  }
   await place(plan.start);
   report.stage=scenario.complete.sourceRef;
-  if(plan.end)await walkTo(plan.end);
+  if(plan.legs){
+    for(const leg of plan.legs)await walkTo(point(leg.course.at(-1)));
+  }else if(plan.end)await walkTo(plan.end);
   else if(plan.structure){
     const readingRoute=plan.path?.slice(1)??plan.structure.walk.toReversed();
     for(const cell of readingRoute)await walkTo(cell);
@@ -178,6 +194,12 @@ try{
   }
   const result=await event(finishKind,opening.revision);
   const completion=JSON.parse(result.outcome).completed;
+  const finishProof=JSON.parse(result.request.evidence).proof;
+  if(plan.legs){
+    const spans=finishProof.spans??[finishProof.span];
+    assert.deepEqual(spans.map(({source})=>source),plan.legs.map(({from,to})=>from+':'+to));
+    report.originalSpans=spans.length;
+  }
   assert.equal(completion.open.revision,opening.revision);
   assert.equal(completion.finish.sourceRef,scenario.complete.sourceRef);
   assert.ok(completion.finish.committedMs-completion.open.committedMs<=scenario.durationMs);
@@ -195,7 +217,7 @@ try{
   assert.deepEqual(await Promise.all(generations.map(records)),snapshots);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
-  Object.assign(report,{stage:'complete',pass:true,completion,proof:JSON.parse(result.request.evidence).proof,
+  Object.assign(report,{stage:'complete',pass:true,completion,proof:finishProof,
     badge:award?.id??null,exactOfflineRecovery:true,priorSavePreserved:true});
   console.log('Recovered',scenario.name,'and the original timed observations offline');
 }catch(error){

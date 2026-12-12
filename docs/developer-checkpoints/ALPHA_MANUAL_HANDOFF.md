@@ -801,3 +801,7 @@ Open the loopback Alpha Preview at `?alpha-preview&civ-qualification=reviewed-st
 ## v835 seven original timed inscription watches
 
 Use an unused seed 27206 with the Alpha Preview `frontier-scenario` parameter and the original scenario ID suffix in the native report. Reach the listed island anchor during the original hours, walk to the inscription and use Read inscription. The Frontier watches section of the Adventure Journal keeps the active briefing or completed recognition after reopening offline. [Native hours and supports](evidence/2026-12-12/v835-frontier-watch-native-approaches.json) · [Installed replays](evidence/2026-12-12/v835-frontier-inscription-watches)
+
+## v836 five original timed route watches
+
+Use seed 27206 and the Alpha Preview `frontier-scenario` parameter. The native report lists the opening point and every directed span for `paired-spurs-dawn`, `pilgrim-high-turn`, `lockwater-closed-loop`, `haregate-blind-tail` and `four-gates-south`. Reach the first island during the original hours and walk every span to reach the final island. Frontier watches in the Adventure Journal keeps the original observation offline. [Original routes](evidence/2026-12-12/v836-frontier-original-watch-routes.json) · [Installed replays](evidence/2026-12-12/v836-frontier-route-watches)
