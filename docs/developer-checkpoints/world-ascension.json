@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f8d028ca42d97eafd79328181b98d5a0983c442d",
+  "head": "084126a1b7773f465f60b596849d1c09b085b76a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 all six original timed Gathering watches v839",
+  "phase": "Alpha 1.0 all 24 original timed Frontier watches v843",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Installed stock Survival qualified both original botanical and all four mineral watches. Each native scenario refused an identical gathering source already collected before the watch, then completed from a distinct original action performed after opening. The exact timed scenario, Gathering receipt and Adventure Journal note recovered offline in every profile. Nineteen of the twenty-four original timed scenarios now have installed qualification.",
-  "blocker": "Physical target creator iPhone Home Screen REC and Share, independent creator approval for deployment and exact deployed verification.",
-  "remaining": "Original Springhare, Harbor underquay and three dungeon watches, other Frontier tool uses and progression, ordinary Civilization, UNI, World Ascension, Aetherwilds and physical Alpha qualification.",
-  "next": "Finish Light Dust Marker use and offline reversal, then integrate the remaining wildlife, cavern and dungeon timed watches through the original owners.",
+  "done": "Mounted the final five original Springhare, Underquay, Runnel, Keeper and Shipping Table watches. All five completed through stock Survivor controls and recovered the exact watch receipts and original journal recognition offline. This brings installed qualification to all 24 original timed Frontier watches. The original Ringbat still passed. Corrected the twilight phase classifier and fixed live Gathering replay after older district geometry left the bounded cache.",
+  "blocker": "Final release requires the creator iPhone Home Screen REC and Share, independent creator production approval and exact deployed verification. Ordinary Civilization has zero admitted full settlements.",
+  "remaining": "Frontier field recipe effects, original regional ecology, canonical World Ascension and Aetherwilds, ordinary Civilization approvals and 150-stock qualification, 19 UNI groups and physical Alpha qualification.",
+  "next": "Qualify the original Light Dust Marker end to end in the canonical candidate and continue the independent native Civilization and Aetherwilds surveys.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Six native source surveys with original grounded anchor and repeated distinct gathering cells",
-    "Six installed journeys verified pre-watch gathering refusal, original time, fresh herb or ore collection, canonical receipt comparison and cold journal recovery",
-    "Focused candidate artifice, achievement and staged-cache tests, 1209 assets"
+    "Five exact native source and route surveys plus five exact installed watch and offline journal replays",
+    "Original Ringbat same-build offline regression",
+    "Three Windfold Field Vial outputs updated live inventory after old native twig source left bounded cache, and exact receipts reopened offline",
+    "45 targeted sky, height, Voxel, live world, achievement, artifice and staged cache tests. 1209 source-verified assets."
   ],
   "files": [
     "src/age-of-integration/frontier-timed-scenario.mjs",
+    "src/age-of-integration/frontier-dungeon-owner.mjs",
     "src/main.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "src/veilreach-expansion/frontier-scenario-profiles.mjs",
-    "src/veilreach-expansion/gleamstep-harvest.mjs",
+    "src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs",
+    "src/veilreach-expansion/frontier-material-sources.mjs",
+    "src/voxel.mjs",
     "tests/frontier-timed-scenario-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v839-frontier-original-gathering-watch-sources.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v839-frontier-gathering-watches"
+    "tests/frontier-frame-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v843-final-frontier-watch-stock"
   ],
   "recovery": [
-    "Use v839-frontier-original-gathering-watch-sources.json as FRONTIER_SCENARIO_PLAN and the original ID suffix as FRONTIER_SCENARIO_SLUG for tests/frontier-timed-scenario-browser.mjs. Ore scenarios require the original Bound Wedge."
+    "Set FRONTIER_SCENARIO_PLAN to v843-native-final-frontier-watch-sites.json and FRONTIER_SCENARIO_SLUG to the desired original watch for tests/frontier-timed-scenario-browser.mjs."
   ]
 }
