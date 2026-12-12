@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-surveyed-fungal-trial-rc1';
-const ASSET_RELEASE='20261212-surveyed-fungal-trial-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-harbors-underquay-rc1';
+const ASSET_RELEASE='20261212-harbors-underquay-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -444,6 +444,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/review.mjs",
   "./assets/civilization/seed32231-v55-desert-city/residents.mjs",
+  "./assets/civilization/seed32231-v55-desert-city/tavern-workday.mjs",
   "./assets/civilization/seed27070-desert-village/approvals.json.gz",
   "./assets/civilization/seed27070-desert-village/catalog.json.gz",
   "./assets/civilization/seed27070-desert-village/review.mjs",
@@ -564,6 +565,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/avalanche-hospital-health.mjs",
   "./src/civilization/hearth-materializer.mjs",
   "./src/civilization/duneflute-citizen.mjs",
+  "./src/civilization/duneflute-city-workday.mjs",
   "./src/civilization/seed180-citizens.mjs",
   "./src/civilization/frostmug-citizen.mjs",
   "./src/civilization/workplace-citizen.mjs",

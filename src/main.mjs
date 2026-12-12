@@ -7,7 +7,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
-  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,
+  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,
   WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
@@ -216,6 +216,7 @@ function newWorldGeneratorFor(seed){
   if(frontier==='lattice-sound')return WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
   if(frontier==='lattice-groundcover')return WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR;
   if(frontier==='cloudwell-rim-fall')return WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR;
+  if(frontier==='harbors-underquay')return WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
   if(frontier==='obsidian-steps')return WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
   if(frontier==='cloudwell-tube')return WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
   if(frontier==='cloudwell-ring')return WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
@@ -6825,6 +6826,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:twin-wing-athenaeum:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockDunefluteCityPublican(){return stockSettlement?.readDunefluteCityPublican?.()??null;},
       stockDesertCityPublican(){
         const publican=stockDesertCity?.publican;
         return publican?{citizen:mobSession?.citizenStatus?.(publican.id),access:stockDesertCity.counter?.read()??null}:null;

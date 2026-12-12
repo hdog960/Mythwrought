@@ -12,11 +12,13 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
+const harborsArg=process.argv.find(argument=>argument.startsWith('--harbors-underquay='));
+const harbors=harborsArg!==undefined;
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
 const obsidian=obsidianArg!==undefined;
 const cloudwellArg=process.argv.find(argument=>argument.startsWith('--cloudwell-ring='));
@@ -34,7 +36,7 @@ const groundcover=groundcoverArg!==undefined;
 const wildlifeArg=process.argv.find(argument=>argument.startsWith('--lattice-wildlife='));
 const wildlife=wildlifeArg!==undefined;
 const lattice=wildlife||groundcover||latticeArg!==undefined;
-const archipelago=obsidian||cloudwell||lattice||cavern||archipelagoArg!==undefined;
+const archipelago=harbors||obsidian||cloudwell||lattice||cavern||archipelagoArg!==undefined;
 const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
 const lens=lensArg!==undefined;
 const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
@@ -46,7 +48,7 @@ const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed=')
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const hollow=hollowArg!==undefined;
-const seed=obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=harbors?Number(harborsArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -54,7 +56,7 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=harbors?WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
@@ -124,7 +126,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(harbors?'=harbors-underquay':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -289,12 +291,14 @@ try{
       console.log('Walked through both original Cloudwell Tube mouths in both directions and recorded its native chamber');
     }
 
-    async function visitObsidianFault(){
-      const {cavern}=source, riser=islands[1];
+    async function visitAuthoredCave(){
+      const {cavern}=source, host=harbors?islands[5]:islands[1];
       const [mouthX,rim,mouthZ]=cavern.approaches[0];
-      const rimTurns=[[riser.x+8,rim,mouthZ],[riser.x+8,rim,mouthZ+2],[mouthX,rim,mouthZ+2]];
-      const route=[...rimTurns,cavern.approaches[0],...cavern.walk,...rimTurns.toReversed(),[riser.x,rim,riser.z]];
-      const observed=page.locator('#navLandmarkList option[value="steps-fault"]');
+      const turnX=host.x+(harbors?11:8);
+      const rimTurns=[[turnX,rim,mouthZ],[turnX,rim,mouthZ+2],[mouthX,rim,mouthZ+2]];
+      const route=[...rimTurns,cavern.approaches[0],...cavern.walk,...rimTurns.toReversed(),[host.x,rim,host.z]];
+      const observed=page.locator('#navLandmarkList option[value="'+cavern.id+'"]');
+      const label=harbors?'Harbors Underquay':'Obsidian Steps Fault';
       const reached=[];
       for(const [x,feet,z] of route){
         const initial=await pose(),dx=x+.5-initial.x,dz=z+.5-initial.z,length=Math.hypot(dx,dz);
@@ -311,12 +315,12 @@ try{
           const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
           await wait(last=>Number(document.querySelector('#scene').dataset.renderedFrames)>last+36,frame);
           await page.locator('#miniMapButton').click();
-          assert.equal(await observed.textContent({timeout:10000}),'Obsidian Steps Fault');
+          assert.equal(await observed.textContent({timeout:10000}),label);
           await page.locator('#closeExploration').click();
         }
       }
       report.fault={landmark:cavern.landmark,cutCells:cavern.cuts.length,reached};
-      console.log('Walked the original fault galleries and recorded the grounded chamber');
+      console.log('Walked the original cave and recorded the grounded chamber',label);
     }
 
     report.islands=[];
@@ -442,7 +446,7 @@ try{
       report.offline=true;
       console.log('Mined the original rooted Seep Paddlewort and recovered its edit and Updraft marker offline');
     }else{
-      const course=tube?[0,1,2,1,0].map(index=>islands[index]):cloudwell?[0,1,2,3,0,3,2,1,0].map(index=>islands[index]):lattice?[0,1,2,5,4,3,0,1,4,1,0].map(index=>islands[index]):[...islands,...islands.slice(0,-1).toReversed()];
+      const course=harbors?[0,1,2,3,5,3,4,1,4,3,2,1,0].map(index=>islands[index]):tube?[0,1,2,1,0].map(index=>islands[index]):cloudwell?[0,1,2,3,0,3,2,1,0].map(index=>islands[index]):lattice?[0,1,2,5,4,3,0,1,4,1,0].map(index=>islands[index]):[...islands,...islands.slice(0,-1).toReversed()];
       for(const island of course){
         const current=await pose();
         const axis=Math.abs(island.x+.5-current.x)>=Math.abs(island.z+.5-current.z)?'x':'z';
@@ -454,14 +458,14 @@ try{
         report.islands.push({id:island.id,pose:reached});
         console.log('Reached archipelago island',island.id);
         if(cavern&&island===islands.at(-1))await visitCavern();
-        if(obsidian&&island===islands[1]&&!report.fault)await visitObsidianFault();
+        if(!report.fault&&(obsidian&&island===islands[1]||harbors&&island===islands[5]))await visitAuthoredCave();
         if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
       }
       report.archipelagoStream=await page.locator('#scene').evaluate(e=>Object.fromEntries(
         ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
       assert.ok(report.archipelagoStream.loadedChunks<=25&&report.archipelagoStream.upperGpuOwners<=8&&
         report.archipelagoStream.upperGpuBytes<=7077888);
-      if(tube||obsidian){
+      if(tube||obsidian||harbors){
         await turn(-Math.PI/2);
         const clearMouth=await holdForwardTo({x:approach.x-.15,z:approach.z,ux:-1,uz:0,margin:.03});
         assert.ok(clearMouth,JSON.stringify(await pose()));
@@ -482,6 +486,8 @@ try{
       assert.equal(await marker.textContent({timeout:10000}),'Archipelago Updraft');
       if(tube)assert.equal(await page.locator('#navLandmarkList option[value="cloudwell-tube"]').textContent({timeout:10000}),
         'Cloudwell Tube');
+      if(harbors)assert.equal(await page.locator('#navLandmarkList option[value="harbors-underquay"]').textContent({timeout:10000}),
+        'Harbors Underquay');
       if(obsidian)assert.equal(await page.locator('#navLandmarkList option[value="steps-fault"]').textContent({timeout:10000}),
         'Obsidian Steps Fault');
       if(cavern)assert.equal(await page.locator('#navLandmarkList option[value="lee-root-gallery"]').textContent({timeout:10000}),
@@ -490,7 +496,8 @@ try{
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      console.log(obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
+      console.log(harbors?'Walked all six original Twin Harbors spans and recovered both markers offline':
+        obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
         cloudwell?'Walked all four Cloudwell spans in both directions and recovered its original updraft offline':
         lattice?'Walked the Lattice Sound perimeter and central span and recovered its original updraft offline':
         'Walked both Windfold spans both ways and recovered its original updraft offline');

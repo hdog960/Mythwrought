@@ -7,7 +7,7 @@ import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } fro
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
-  canStartAtWorkplace, continueUnloaded = false, participates, workplaceSeconds = restSeconds }) {
+  canStartAtWorkplace, continueUnloaded = false, startUnloaded = true, participates, workplaceSeconds = restSeconds }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -54,7 +54,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
         servesAtWorkplace: observer => isCurrent() && canStartAtWorkplace(observer) === true } : {}),
       ...(watchHostiles ? { watchHostiles: true } : {}),
       // Opt-in: the schedule keeps walking its authored route while the route lies outside resident terrain.
-      ...(continueUnloaded ? { continueUnloaded: true, unloadedSpeed: species.movement.speed * citizenWalkPace } : {}),
+      ...(continueUnloaded ? { continueUnloaded: true, startUnloaded, unloadedSpeed: species.movement.speed * citizenWalkPace } : {}),
       ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });
   } finally { owner.close(); }
 }

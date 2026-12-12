@@ -10,7 +10,7 @@ const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:
  'underworld-lowest':'Lowest Underworld Landing'});
 const namedNaturalLandmarks=new Map([
  ['windcut-gate','Windcut Gate'],['windcut-hollow','Windcut Hollow'],['needlewalk','Needlewalk'],['needlewatch-relay','Needlewatch Relay'],['gleamstep-ravine','Gleamstep Ravine'],['gleamstep-lens','Gleamstep Lens'],['windcut-updraft','Windcut Updraft'],
- ['lee-root-gallery','Lee-root Gallery'],['cloudwell-tube','Cloudwell Tube'],['steps-fault','Obsidian Steps Fault'],['gleamstep-north-updraft','Gleamstep Updraft North'],['gleamstep-south-updraft','Gleamstep Updraft South'],['frontier-archipelago-updraft','Archipelago Updraft']
+ ['lee-root-gallery','Lee-root Gallery'],['cloudwell-tube','Cloudwell Tube'],['steps-fault','Obsidian Steps Fault'],['harbors-underquay','Harbors Underquay'],['gleamstep-north-updraft','Gleamstep Updraft North'],['gleamstep-south-updraft','Gleamstep Updraft South'],['frontier-archipelago-updraft','Archipelago Updraft']
 ]);
 const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
 const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&

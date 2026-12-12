@@ -84,6 +84,7 @@ export const WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR='mythwrought-world-ascensi
 export const WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR='mythwrought-world-ascension-v75';
 export const WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR='mythwrought-world-ascension-v74';
 export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR='mythwrought-world-ascension-v76';
+export const WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR='mythwrought-world-ascension-v77';
 export const usesSurveyedAetherwildsWillow=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
 export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR||
@@ -98,7 +99,7 @@ export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_
   generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR||generator===WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR||
   generator===WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR||generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR||
   generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR||generator===WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR||
-  generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
+  generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR||generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
 export const isGleamstepHarvestGenerator=generator=>generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
   isSurveyedFrontierGenerator(generator);
 export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR||

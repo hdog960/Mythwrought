@@ -263,7 +263,8 @@ export function createLiveMobSession({
     if(!citizen.actorId&&!queryResident(workday.start)){
       workday=owner.firstWorkdayAtWorkplace?.(playerAt(),queryResident);
       if(!workday){
-        if(owner.continueUnloaded&&owner.isCurrent()&&beyondStreaming(citizen.workday.start))
+        if(owner.continueUnloaded&&(owner.startUnloaded!==false||citizen.workday.restored)&&
+           owner.isCurrent()&&beyondStreaming(citizen.workday.start))
           enterUnloaded(citizen,citizen.workday.start,'restored-far');
         return;
       }

@@ -16,6 +16,8 @@ const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),value:JSON.s
 const wait=(callback,arg,timeout=180000)=>page.waitForFunction(callback,arg,{timeout,polling:200});
 const menu=()=>page.locator('#menu').tap();
 const verifyResidents=process.argv.includes('--residents');
+const verifyTavern=process.argv.includes('--duneflute');
+const tavern=verifyTavern?(await import('../assets/civilization/seed32231-v55-desert-city/tavern-workday.mjs')).tavernWorkday:null;
 const homes=verifyResidents?(await import('../assets/civilization/seed32231-v55-desert-city/residents.mjs')).desertCityHomes:[];
 const first=homes[0];
 const workdayKey=first?V8_STORAGE_PREFIX+'mythwrought-civ-'+first.id+'-workday-v1:'+review.scope.seed:null;
@@ -32,6 +34,26 @@ async function visitHome(openMenu=true){
 function assertRegistered(rows){
   assert.deepEqual(rows.map(({id})=>id).sort(),homes.map(({id})=>id).sort());
   assert.ok(rows.every(({registrationRevision,placementRevision})=>registrationRevision===1&&placementRevision===1));
+}
+
+const tavernKey=tavern?V8_STORAGE_PREFIX+'mythwrought-civ-'+tavern.residentId+':duneflute-ledger-workday-v1:'+review.scope.seed:null;
+const readTavernWorkday=()=>page.evaluate(key=>localStorage.getItem(key),tavernKey);
+const dunefluteMarker=()=>page.locator('#navLandmarkList option[value="duneflute-tavern"]');
+async function visitLedger(point,openMenu=true){
+  if(openMenu)await menu();
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(x,y,z),point);
+  await page.locator('#closeHelp').tap();
+  await wait(([x,y,z])=>{
+    const stance=window.__mythwroughtTest.m5ObservedPose();
+    return stance.onGround&&!stance.creative&&Math.floor(stance.x)===x&&Math.floor(stance.z)===z&&Math.abs(stance.feet-y)<.03;
+  },point);
+}
+async function awaitPublican(){
+  return wait(({id,counter})=>{
+    const row=window.__mythwroughtTest.stockDunefluteCityPublican();
+    return row?.id===id&&row.registrationRevision===1&&row.placementRevision===1&&row.intent==='staff-tavern-ledger'&&
+      row.actor?.grounded&&Math.hypot(...row.actor.position.map((value,axis)=>value-counter[axis]))<.21?row:null;
+  },{id:tavern.residentId,counter:tavern.counter}).then(handle=>handle.jsonValue());
 }
 
 async function readWorld(){
@@ -122,6 +144,20 @@ try{
     assert.ok(awake>0&&awake<=DEFAULT_ACTIVE_MOBS);
     report.residents={registered:homes.length,awake,moving};
   }
+  if(verifyTavern){
+    report.stage='observe the original grounded Duneflute workday';
+    const [x,y,z]=tavern.standing;
+    await visitLedger([x+1,y,z]);
+    await page.locator('#miniMapButton').tap();
+    assert.equal(await dunefluteMarker().count(),0);
+    await page.locator('#closeExploration').tap();
+    await visitLedger(tavern.standing);
+    const publican=await awaitPublican();
+    await page.locator('#miniMapButton').tap();
+    assert.equal(await dunefluteMarker().textContent({timeout:15000}),'Duneflute Caravan Tavern');
+    await page.locator('#closeExploration').tap();
+    report.tavern={publican,neighborRefused:true,mapWitness:true};
+  }
   await menu();
   const advanced=page.locator('#advancedMenu');
   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
@@ -134,6 +170,13 @@ try{
     assert.equal(payload.id,first.id);
     assert.equal(payload.placement,review.placementSha256);
     report.residents.savedPosition=payload.movement.position;
+  }
+  if(verifyTavern){
+    report.tavern.workday=await readTavernWorkday();
+    const payload=JSON.parse(JSON.parse(report.tavern.workday).payload);
+    assert.equal(payload.id,tavern.residentId);
+    assert.equal(payload.placement,review.placementSha256);
+    assert.ok(payload.movement.wait>0);
   }
   const saved=await readWorld();
   assert.deepEqual(saved,placed);
@@ -155,6 +198,18 @@ try{
     report.residents.restored=restored;
     report.residents.exactColdWorkday=true;
   }
+  if(verifyTavern){
+    report.stage='restore the original staffed Duneflute venue offline';
+    assert.equal(await readTavernWorkday(),report.tavern.workday);
+    await visitLedger(tavern.standing,!(await page.locator('#closeHelp').isVisible()));
+    const restored=await awaitPublican();
+    assert.equal(restored.restored,true);
+    await page.locator('#miniMapButton').tap();
+    assert.equal(await dunefluteMarker().textContent({timeout:15000}),'Duneflute Caravan Tavern');
+    await page.locator('#closeExploration').tap();
+    report.tavern.restored=restored;
+    report.tavern.exactColdWorkday=true;
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.value);
   assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
   assert.deepEqual(report.errors,[]);
@@ -170,6 +225,8 @@ try{
   report.failure=error.message;
   report.status=await page.locator('#status').textContent().catch(()=>null);
   report.observed=await page.evaluate(()=>({scene:document.querySelector('#scene')?.dataset,
+    publican:window.__mythwroughtTest?.stockDunefluteCityPublican?.(),
+    cityResidents:window.__mythwroughtTest?.stockDesertCityResidents?.()?.length,
     text:document.body.innerText.slice(-700)})).catch(()=>null);
   throw error;
 }finally{

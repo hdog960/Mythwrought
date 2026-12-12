@@ -12,7 +12,7 @@ export function openReviewedDesertVillageResidents(ports, receipts) {
 }
 
 export async function openReviewedDesertResidents({ indexedDB, storage, getWorld, isCurrent }, receipts,
-  { review, homes, displayName }) {
+  { review, homes, displayName, workday }) {
   const { scope, placementSha256: digest, pavedStageSha256 } = review;
   const placementReference = villagePlacementReceiptReference(scope, digest);
   const pavingReference = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
@@ -43,12 +43,14 @@ export async function openReviewedDesertResidents({ indexedDB, storage, getWorld
         cell.rotation === bedRotation && !collides(world, x, y, z) && collides(world, x, y - .002, z);
     };
     if (!atOriginalBed()) return null;
+    const occupation=workday?.(id);
     return openWorkplaceCitizen({ indexedDB, storage, scope: residentScope, placement: { scope, digest },
       placementReceipt: placement, reference: placementReference, isCurrent: atOriginalBed,
       registryGeneration: id, workplace: id, displayName, appearance: 'aw:seed-trader', biome: 'desert',
-      assignment: { id, occupation: 'resident', home, bed, room, placement: digest },
       shifts: [route.toReversed().slice(1), route.slice(1)],
-      intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] } });
+      intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] },
+      ...occupation,
+      assignment: { id, occupation: 'resident', home, bed, room, placement: digest, ...occupation?.assignment } });
   }));
   return current() ? residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []) : [];
 }
