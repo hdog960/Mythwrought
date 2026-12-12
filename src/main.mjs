@@ -6,7 +6,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
-  WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
+  WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
@@ -89,6 +89,7 @@ import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} fr
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
 import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
+import {openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
 import {GLEAMSTEP_RUSH_ID} from './veilreach/flora.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
@@ -205,6 +206,7 @@ function newWorldGeneratorFor(seed){
   if(frontier==='windfold-cavern')return WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR;
   if(frontier==='lattice-sound')return WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
   if(frontier==='lattice-groundcover')return WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR;
+  if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
@@ -835,7 +837,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
-  let desertCityResidents=[],stockDesertCity=null,stockSettlement=null;
+  let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=null;
   let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
@@ -858,13 +860,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
+    nativeFauna=openLatticeWildlife(world);
     const dungeonEncounter=dungeonEncounterRuntime?.world===world?dungeonEncounterRuntime:null;
     if(world.forgottenDepthsLayout&&!dungeonEncounter){
       canvas.dataset.mobWriter='pending';
       return;
     }
     const options={
-      world,seed:world.seed,storage:localStorage,
+      world,seed:world.seed,storage:localStorage,nativeFauna,
+      allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
       sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
@@ -878,7 +882,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
-      resident:(cx,cz,section)=>chunks.has(depthMeshKey(cx,cz,section)),
+      resident:(cx,cz,section)=>chunks.has(nativeFauna?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
       biomeAt:point=>{
         // Every genuine deep mined shaft is underground, not just the
         // separately saved opt-in Cave World profile.
@@ -1039,6 +1043,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{
       const scopedModels=new Map(dungeonModels);
+      if(nativeFauna)scopedModels.set(nativeFauna.species.id,nativeFauna.mesh);
       for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
       for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
       for(const {species,mesh} of stockSettlement?.citizens??[])scopedModels.set(species.id,mesh);
@@ -4584,7 +4589,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.mobGpuBytes=String(mobDraw.bytes);
         canvas.dataset.mobTotal=String(mobSession.status().counts.total);
         canvas.dataset.mobHealth=String(mobSession.status().health);
-        canvas.dataset.mobSpecies='40';
+        canvas.dataset.mobSpecies=String(mobSession.status().species);
         }catch(error){
           mobRuntimeError=String(error?.message||error);
           console.error('MYTHWROUGHT CREATURE GPU PAUSED',error);
@@ -6780,6 +6785,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      latticeWildlife(){return mobSession?.nativeFaunaStatus?.()??null;},
       stockRedwashCounter(){return stockSettlement?.readStaffedCounter?.(id=>mobSession?.citizenStatus?.(id))??null;},
       stockDesertVillageResidents(){
         return (stockSettlement?.citizens??[]).filter(({id})=>id.startsWith('citizen:desert-village:'))

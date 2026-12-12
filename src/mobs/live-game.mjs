@@ -15,6 +15,7 @@ import {PopulationManager} from './ecology.mjs';
 import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionChunkRadius,sectionForY} from '../depth.mjs';
+import {runtimeSectionForY} from '../world-height.mjs';
 import {outlineVertices} from '../voxel.mjs';
 import {observeLivestockCareSource} from '../civilization/livestock-care-source.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
@@ -73,7 +74,7 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
+  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -97,7 +98,8 @@ export function createLiveMobSession({
   const watchesHostiles=protectedCitizens.some(owner=>owner.watchHostiles);
   if(citizens.size!==protectedCitizens.length)throw TypeError('Duplicate projected citizen');
   const engineOptions={
-    ...(citizens.size?{resolveSpecies:id=>citizens.get(id)?.owner.species??getSpecies(id)}:{}),
+    ...(citizens.size||nativeFauna?{resolveSpecies:id=>nativeFauna?.species.id===id?nativeFauna.species:
+      citizens.get(id)?.owner.species??getSpecies(id)}:{}),
     encounterAuthority
   };
   const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
@@ -129,7 +131,9 @@ export function createLiveMobSession({
   // The fallback alone is NOT proof of source edit consistency.
   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
     throw new TypeError('Invalid live mob source revision authority');
+  const mobSectionAt=nativeFauna?runtimeSectionForY:sectionForY;
   const query=createMobHostView(collisionWorld,{
+    sectionAt:mobSectionAt,
     // The committed snapshot is restored before GPU chunks exist. Validate it
     // against physical terrain at startup, then render only resident actors.
     resident:projection?()=>true:resident,revision:sourceRevision??(()=>world.editRevision||0),
@@ -163,7 +167,7 @@ export function createLiveMobSession({
     const x=Math.floor(point[0]/16),z=Math.floor(point[2]/16);
     // Surface section 0 owns EVERY original Y from -3 through +19;
     // deep sections are offset from -3, not multiples of 16 at origin.
-    const section=sectionForY(Math.floor(point[1]));
+    const section=mobSectionAt(Math.floor(point[1]));
     return section!==null&&resident(x,z,section);
   }
   // Active-world residency is checked by createWorldQuery for every collision
@@ -205,6 +209,7 @@ export function createLiveMobSession({
     bossBattle=createDungeonBossBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
   }
   const citizenActors=new Map();
+  let faunaActorId=null,faunaAdmitted=false,nextFaunaReview=0;
   let residentHostiles=[];
   // An opt-in citizen whose authored route leaves the surface streaming window keeps its schedule there
   // without a physical actor. Only points that cannot become resident around the player qualify, so terrain
@@ -452,6 +457,26 @@ export function createLiveMobSession({
     const current=mob&&drawDungeon().some(actor=>actor.id===mob.id);
     return bossBattle.step(mob,current?target?.position??null:null);
   }
+  function updateNativeFauna(observer){
+    const phase=skyAt(observer)?.dayPhase;
+    if(!nativeFauna.active(phase)){
+      if(faunaActorId)engine.transition(faunaActorId,'removed');
+      faunaActorId=null;faunaAdmitted=false;
+      return;
+    }
+    const live=faunaActorId&&engine.get(faunaActorId);
+    if(live){
+      if(live.state==='dormant'&&query.volume(live.position,live.species.body)==='clear')engine.transition(live.id,'idle');
+      return;
+    }
+    if(faunaAdmitted||elapsed<nextFaunaReview)return;
+    nextFaunaReview=elapsed+.35;
+    const point=nativeFauna.observe(query,observer,phase);
+    if(!point||engine.all().some(mob=>Math.abs(mob.position[1]-point[1])<1.5&&
+       Math.hypot(mob.position[0]-point[0],mob.position[2]-point[2])<mob.species.body.radius+nativeFauna.species.body.radius))return;
+    faunaActorId=engine.spawn(nativeFauna.species.id,point);
+    faunaAdmitted=Boolean(faunaActorId);
+  }
   function advance(seconds,regions=[]){
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
@@ -480,6 +505,7 @@ export function createLiveMobSession({
       if(child)onLivestockBirth(engine.get(child).species.displayName);
     }
     const observer=player.position;
+    if(nativeFauna&&player.alive&&allowNativeFauna()===true)updateNativeFauna(observer);
     const revision=trackBirth?query.revision():null;
     const {spawned}=ecology.advance(dt,observer,regions);
     if(nativeStarterBirths&&nativeStarterBirths.size<starterWitnessLimit&&spawned&&revision===query.revision()&&canAct()){
@@ -499,7 +525,8 @@ export function createLiveMobSession({
       ...(bossBattle?{encounterExposure}:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
-      override:mob=>mob.id===bossBattle?.actorId?{state:'arena',heading:[0,0]}:animals.directive(mob)??
+      override:mob=>mob.id===bossBattle?.actorId?{state:'arena',heading:[0,0]}:
+        mob.id===faunaActorId?nativeFauna.directive(mob,query,elapsed):animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
         // An owned animal must not run from its own player as though the
         // threatening flag represented a stranger. Stay approachable within
@@ -795,9 +822,9 @@ export function createLiveMobSession({
       for(const id of creativeSpawnIds)if(!live.has(id))creativeSpawnIds.delete(id);
       // The CIV registration owns this resident. The legacy creature
       // sidecar continues to serialize its original roster and ownership.
-      const savedEngine=citizenActors.size||!persistEncounterActors?{checkpoint:()=>{
+      const savedEngine=citizenActors.size||faunaActorId||!persistEncounterActors?{checkpoint:()=>{
         const state=engine.checkpoint();
-        return {...state,entities:state.entities.filter(mob=>!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
+        return {...state,entities:state.entities.filter(mob=>mob.id!==faunaActorId&&!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
       }}:engine;
       value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
       // Revalidate the authoritative source before both early-return and
@@ -827,7 +854,7 @@ export function createLiveMobSession({
     health=100;damageCooldown=2;return health;
   }
   function status(){return {
-    enabled:!disposed,species:LIVE_MOB_COUNT,counts:engine.counts(),
+    enabled:!disposed,species:LIVE_MOB_COUNT+Number(Boolean(nativeFauna)),counts:engine.counts(),
     health:playerHealth(),readonly:readOnly,damaged,companions:companions.slots().length,
     ...(canonicalHealth?{healthAuthority:'canonical'}:{}),
     mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed,
@@ -845,6 +872,7 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
+    ...(nativeFauna?{nativeFaunaStatus:()=>faunaActorId?engine.get(faunaActorId)??null:null}:{}),
     ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
       citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),
     ...(encounterAuthority?{

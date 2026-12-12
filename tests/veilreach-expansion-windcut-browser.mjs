@@ -12,7 +12,7 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -23,7 +23,9 @@ const cavern=cavernArg!==undefined;
 const latticeArg=process.argv.find(argument=>argument.startsWith('--lattice-sound='));
 const groundcoverArg=process.argv.find(argument=>argument.startsWith('--lattice-groundcover='));
 const groundcover=groundcoverArg!==undefined;
-const lattice=groundcover||latticeArg!==undefined;
+const wildlifeArg=process.argv.find(argument=>argument.startsWith('--lattice-wildlife='));
+const wildlife=wildlifeArg!==undefined;
+const lattice=wildlife||groundcover||latticeArg!==undefined;
 const archipelago=lattice||cavern||archipelagoArg!==undefined;
 const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
 const lens=lensArg!==undefined;
@@ -36,7 +38,7 @@ const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed=')
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const hollow=hollowArg!==undefined;
-const seed=groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -44,7 +46,7 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
@@ -114,7 +116,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -199,6 +201,7 @@ try{
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
   }else if(archipelago){
     const {approach,islands}=source.archipelago;
+    if(wildlife)await page.locator('#skySetDay').click();
     const marker=page.locator('#navLandmarkList option[value="frontier-archipelago-updraft"]');
     await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
       {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
@@ -247,7 +250,55 @@ try{
       console.log('Walked into Lee-root Gallery, discovered its chamber and returned through its original mouth');
     }
     report.islands=[];
-    if(groundcover){
+
+
+    if(wildlife){
+      const species='frontier-verdant-driftstilt',origin=[499.5,145,521.5];
+      async function observeFauna(){
+        await walk('x',islands[0].x+.5,Math.PI/2);
+        const actor=await wait(({id,origin})=>{
+          const value=window.__mythwroughtTest.latticeWildlife();
+          return value?.species.id===id&&value.grounded&&value.origin.every((coordinate,axis)=>coordinate===origin[axis])?value:null;
+        },{id:species,origin}).then(handle=>handle.jsonValue());
+        const moving=await wait(previous=>{
+          const value=window.__mythwroughtTest.latticeWildlife();
+          return value?.grounded&&Math.hypot(...value.position.map((coordinate,axis)=>coordinate-previous[axis]))>.22?value:null;
+        },actor.position).then(handle=>handle.jsonValue());
+        await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y+.65,z),moving.position);
+        await wait(()=>Number(document.querySelector('#scene').dataset.mobActors)>0&&
+          Number(document.querySelector('#scene').dataset.mobDrawCalls)>0);
+        return {species:moving.species.id,origin:moving.origin,position:moving.position,grounded:moving.grounded,
+          draws:Number(await page.locator('#scene').getAttribute('data-mob-draw-calls'))};
+      }
+      const drawn=await observeFauna();
+      await menu();
+      await page.locator('#skySetNight').click();
+      await page.locator('#closeHelp').click();
+      await wait(()=>window.__mythwroughtTest.latticeWildlife()===null);
+      await menu();
+      await page.locator('#skySetDay').click();
+      await page.locator('#closeHelp').click();
+      await wait(()=>window.__mythwroughtTest.latticeWildlife()?.grounded===true);
+      await context.setOffline(true);
+      assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+      await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+      await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:90000});
+      await menu();
+      await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
+        {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
+      await page.locator('#closeHelp').click();
+      await wait(()=>document.querySelector('#status').textContent==='Archipelago Updraft · Jump to ascend');
+      await page.locator('#jump').tap();
+      await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,approach.upper);
+      const reopened=await observeFauna();
+      assert.deepEqual(reopened.origin,drawn.origin);
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+      assert.deepEqual(report.errors,[]);
+      report.wildlife={drawn,reopened,nightInactive:true};
+      report.offline=true;
+      report.pass=true;
+      console.log('Observed the original Driftstilt walking, verified its night inactivity and reobserved it offline');
+    }else if(groundcover){
       const plant=[493,144,512];
       const placed=source.groundcover.find(({cell})=>cell.every((value,axis)=>value===plant[axis]));
       assert.equal(placed.plant.id,'veilreach:flora:seep-paddlewort');
