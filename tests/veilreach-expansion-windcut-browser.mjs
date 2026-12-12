@@ -40,6 +40,8 @@ const frontierCave=process.argv.find(arg=>arg.startsWith('--frontier-cavern='))?
 const frontierDungeon=process.argv.find(arg=>arg.startsWith('--frontier-dungeon='))?.split('=')[1]??null;
 const botany=process.argv.find(argument=>argument.startsWith('--frontier-botany='))?.split('=')[1]??null;
 const botanicalYield=process.argv.find(argument=>argument.startsWith('--botanical-yield='))?.split('=')[1]??null;
+const waxSealRoute=process.argv.includes('--frontier-wax-seal')?JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v660-native-original-wax-seal-routes.json',import.meta.url),'utf8')):null;
 const harvestBotany=botany!==null&&(process.argv.includes('--harvest-botany')||botanicalYield!==null);
 const botanistEvidence='../docs/developer-checkpoints/evidence/2026-12-12/';
 const sourceBotanyRoute=botany?JSON.parse(await readFile(new URL(botanistEvidence+
@@ -298,6 +300,77 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(waxSealRoute){
+    const {fiber,wax,ravine,oneSide}=waxSealRoute;
+    assert.equal(generator,waxSealRoute.generator);
+    assert.equal(seed,waxSealRoute.seed);
+    assert.ok(oneSide&&[fiber,...wax].every(witness=>witness.side===oneSide));
+    const vent=gleamstepVent(ravine,oneSide),lower=ravine.launches[oneSide<0?0:1];
+    report.stage='ascend the original Gleamstep ravine lift';
+    await page.evaluate(({vent,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(vent.x),lower,Math.floor(vent.z),
+      {offsetZ:vent.z-Math.floor(vent.z)}),{vent,lower});
+    await page.locator('#closeHelp').click();
+    await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+    await page.locator('#scene').focus();
+    await page.keyboard.down('Space');
+    try{
+      await wait(feet=>window.__mythwroughtTest.m5ObservedPose().feet>=feet-.02,vent.upper);
+    }finally{await page.keyboard.up('Space');}
+    const path=async points=>{
+      for(const {x,feet,z} of points){
+        const current=await pose(),dx=x-current.x,dz=z-current.z,distance=Math.hypot(dx,dz);
+        if(distance>.12){
+          await turn(Math.atan2(dx,dz));
+          assert.ok(await holdForwardTo({x,z,ux:dx/distance,uz:dz/distance,margin:.065}));
+        }
+        await wait(({x,feet,z})=>{
+          const p=window.__mythwroughtTest.m5ObservedPose();
+          return p.onGround&&Math.abs(p.feet-feet)<.035&&Math.hypot(p.x-x,p.z-z)<.28;
+        },{x,feet,z});
+      }
+    };
+    report.stage='harvest the original Rush and two Crown Cushions along the native ravine';
+    const ingredients=[];
+    for(const witness of [fiber,...wax]){
+      await path(witness.route);
+      await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
+      await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell);
+      await page.locator('#dig').tap();
+      await wait(cell=>window.__mythwroughtTest.block(...cell)===0,witness.cell);
+      const settled=JSON.parse(await readVaultRecord('frontier-survival-v1'));
+      ingredients.push(JSON.parse(settled.receipts.at(-1).outcome));
+      await path(witness.route.slice(0,-1).reverse());
+    }
+    assert.deepEqual(ingredients.map(row=>row.cell),[fiber,...wax].map(row=>row.cell));
+    report.stage='use the original Wax Seal handcraft recipe from the grounded player menu';
+    await menu();
+    const advanced=page.locator('#advancedMenu');
+    if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+    const inventory=page.locator('#frontierInventory');
+    const item='artifice:material:frontier-weather-sealant';
+    const craft=inventory.getByRole('button',{name:'Craft Weather Sealant',exact:true});
+    await inventory.getByText('1 × Plant Fiber',{exact:true}).waitFor();
+    await inventory.getByText('2 × Crown Cushion Wax',{exact:true}).waitFor();
+    await craft.tap();
+    await inventory.getByText('1 × Weather Sealant',{exact:true}).waitFor();
+    assert.equal(await craft.isDisabled(),true);
+    const record=await readVaultRecord('frontier-survival-v1'),data=JSON.parse(record),receipt=data.receipts.at(-1);
+    assert.equal(data.receipts.length,4);
+    assert.equal(receipt.request.source,'artifice:recipe:frontier-wax-seal');
+    assert.equal(JSON.parse(receipt.request.evidence).elapsedTicks,16);
+    assert.deepEqual(JSON.parse(data.state).inventory.stock,{[item]:1});
+    await page.locator('#save').click();
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    assert.equal(await readVaultRecord('frontier-survival-v1'),record);
+    assert.ok(await page.evaluate(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),ingredients.map(row=>row.cell)));
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.waxSeal={ingredients,item,receipt,exactColdRecord:true,record};
+    report.offline=true;
+    report.pass=true;
+    console.log('Crafted the original Weather Sealant and recovered it offline');
   }else if(archipelago){
     const {approach,islands}=source.archipelago;
     const formationId=landform?'formation-'+landform:null;

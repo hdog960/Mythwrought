@@ -2,6 +2,7 @@ import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activi
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
   grantPrivateBotanicalHarvest, privateBotanicalItem, privateHandcraftRecipe, privateInventoryItems,
+  privateWaxSeal, privateWeatherSealant,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
@@ -13,7 +14,6 @@ export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:co
 export const gleamstepCordage = privateInventoryItems.find(item => item.id === gleamstepCordageRecipe.outputs[0].itemId);
 const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:gleamstep-rush',
   block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
-const recipe = gleamstepCordageRecipe;
 const initialState = '{}';
 const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every(Number.isSafeInteger);
 const sameCell = (a,b) => validCell(a) && validCell(b) && a.every((value,index) => value === b[index]);
@@ -51,6 +51,16 @@ function bindingAt(world, cell) {
 export function frontierBotanicalItems(world) {
   const base=world.base??world, sources=base.celestialFrontierBotany??base.celestialFrontierLanterncaps??[];
   return [...new Set(sources.map(({plant})=>privateBotanicalItem(plant.id)).filter(Boolean))];
+}
+
+export function frontierInventoryCatalog(world) {
+  const base=world.base??world, botanical=frontierBotanicalItems(world);
+  const rushes=isGleamstepHarvestGenerator(base.generationProfile?.generator);
+  const wax=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:gleamstep-crown-cushion'));
+  return {
+    items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[])],
+    recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[])],
+  };
 }
 
 function originalCell(world, cell) {
@@ -92,6 +102,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany && !base.celestialFrontierLanterncaps) || !isCurrent())
     throw Error('Frontier gathering is unavailable');
   const scope = {worldId:'world:'+base.seed,profileId,generation:'frontier-survival-v1'};
+  const recipes = new Map(frontierInventoryCatalog(world).recipes.map(recipe=>[recipe.id,recipe]));
   const identify = (binding,cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,
     attempt:claim(binding,cell,cycle),source:binding.source,kind:'foraging',cell});
   const evidence = (binding,cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(binding,cell,cycle),expectedRevision:epoch,outcome:'harvest-request'});
@@ -118,15 +129,15 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       grantPrivateBotanicalHarvest(before,binding.plantId);
     return after && replacePrivateInventory(raw,actorId,after);
   }
-  const craftEvidence = (pose,worldRevision) => JSON.stringify({elapsedTicks:recipe.durationTicks,worldRevision,pose});
+  const craftEvidence = (recipe,pose,worldRevision) => JSON.stringify({elapsedTicks:recipe.durationTicks,worldRevision,pose});
   const atCraftPose = (pose,worldRevision) => available() && readRevision() === worldRevision &&
     JSON.stringify(pose) === JSON.stringify(readCraftPose());
-  function planCraft(request,raw) {
+  function planCraft(recipe,request,raw) {
     const before = readPrivateInventory(raw,actorId);
     const {pose,worldRevision} = JSON.parse(request.evidence);
     if (!before || request.actorId !== actorId || request.sourceRevision !== String(before.revision) ||
         !Array.isArray(pose) || pose.length !== 3 || !pose.every(Number.isFinite) ||
-        !Number.isSafeInteger(worldRevision) || worldRevision < 0 || request.evidence !== craftEvidence(pose,worldRevision)) return null;
+        !Number.isSafeInteger(worldRevision) || worldRevision < 0 || request.evidence !== craftEvidence(recipe,pose,worldRevision)) return null;
     const after = craftPrivateHandcraft(before,recipe,request.attemptId,recipe.durationTicks);
     const state = after && replacePrivateInventory(raw,actorId,after);
     return state && {claim:'craft:'+request.attemptId,state,outcome:privateHandcraftOutcome(recipe,after)};
@@ -172,9 +183,10 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       return Object.keys(state).every(key => key === 'inventory') && Boolean(readPrivateInventory(raw,actorId));
     },
     plan(request,raw) {
-      if (request.source === recipe.id) {
+      const recipe=recipes.get(request.source);
+      if (recipe) {
         return crafting && JSON.stringify(request) === JSON.stringify(crafting.request) &&
-          atCraftPose(crafting.pose,crafting.worldRevision) ? planCraft(request,raw) : null;
+          atCraftPose(crafting.pose,crafting.worldRevision) ? planCraft(recipe,request,raw) : null;
       }
       if (!pending || request.attemptId !== pending.attempt || request.evidence !== JSON.stringify({activity:pending,time:pendingTime}) ||
           observation(pending)?.revision !== pending.expectedRevision) return null;
@@ -193,8 +205,9 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     let replayed = initialState;
     for (const receipt of saved.receipts) {
       const {request} = receipt;
-      if (request.source === recipe.id) {
-        const plan = planCraft(request,replayed);
+      const recipe=recipes.get(request.source);
+      if (recipe) {
+        const plan = planCraft(recipe,request,replayed);
         if (!plan || plan.claim !== receipt.claim || plan.outcome !== receipt.outcome) return false;
         replayed = plan.state;
         activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
@@ -261,8 +274,8 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       }
     },
     async craft(recipeId) {
-      const pose = available() && readCraftPose(), worldRevision = readRevision();
-      if (recipeId !== recipe.id || !pose || inFlight || crafting || activity.snapshot()) return false;
+      const pose = available() && readCraftPose(), worldRevision = readRevision(),recipe=recipes.get(recipeId);
+      if (!recipe || !pose || inFlight || crafting || activity.snapshot()) return false;
       crafting = {pose,worldRevision,request:null};
       try {
         for (let tick=0;tick<recipe.durationTicks;tick++) {
@@ -270,7 +283,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
           if (!atCraftPose(pose,worldRevision)) return false;
         }
         const request = {actorId,source:recipe.id,attemptId:crypto.randomUUID(),expectedRevision:revision,
-          sourceRevision:String(inventory.revision),evidence:craftEvidence(pose,worldRevision)};
+          sourceRevision:String(inventory.revision),evidence:craftEvidence(recipe,pose,worldRevision)};
         crafting.request = request;
         const committed = await owner.commit(request).catch(() => null);
         const result = committed?.ok ? committed : await owner.recover(request);

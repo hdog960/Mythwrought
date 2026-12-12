@@ -1818,7 +1818,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         .then(async ([harvest,{mountPrivateInventory}])=>{
           if(!current())return;
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
-            readRevision,readCraftPose:()=>!botany&&current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
+            readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
               !intersectsPlayerBlock(player,[x,y,z])&&!(hasLiveScenery()&&stagedScene()?.bodyIntersects([x,y,z,x+1,y+1,z+1])),
             readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
@@ -1830,8 +1830,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             const crafted=await owner.craft(recipe);
             if(frontierHarvest===owner)frontierInventoryView?.(owner.inventory());
             return crafted;
-          },null,{id:'frontierInventory',items:botany?harvest.frontierBotanicalItems(next):[harvest.gleamstepFiber,harvest.gleamstepCordage],
-            recipes:botany?[]:[harvest.gleamstepCordageRecipe]});
+          },null,{id:'frontierInventory',...harvest.frontierInventoryCatalog(next)});
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
     const owner=frontierHarvest;
