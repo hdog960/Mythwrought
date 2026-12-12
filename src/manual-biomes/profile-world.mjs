@@ -88,6 +88,7 @@ import {planFrontierSpillway} from '../veilreach-expansion/frontier-watercourses
 import {openFrontierArchipelago,openFrontierLandform} from '../veilreach-expansion/frontier-archipelago.mjs';
 import {mountArchipelagoStructure} from '../veilreach-expansion/frontier-archipelago-structures.mjs';
 import {structureForWorldGenerator,structureWorldGenerators,WINDFOLD_FRAME_GENERATOR} from '../veilreach-expansion/frontier-structure-catalog.mjs';
+import {frontierScenarioForGenerator} from '../veilreach-expansion/frontier-scenario-profiles.mjs';
 import {landformForWorldGenerator,landformWorldGenerators} from '../veilreach-expansion/frontier-landform-catalog.mjs';
 import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {expeditionForGenerator,frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
@@ -491,8 +492,10 @@ export class FourRegionWorld extends VoxelWorld{
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const forest=archipelagoForestForGenerator(identity.generator);
         const structure=structureForWorldGenerator(identity.generator);
+        const scenario=frontierScenarioForGenerator(identity.generator);
         const botany=identity.generator===WINDFOLD_FRAME_GENERATOR?structure.layout:
-          expeditionForGenerator(identity.generator)?.layout??archipelagoBotanyForGenerator(identity.generator);
+          expeditionForGenerator(identity.generator)?.layout??archipelagoBotanyForGenerator(identity.generator)??
+          (scenario?.gathering?scenario.layout:null);
         const frontierCavern=frontierCavernForGenerator(identity.generator);
         const frontierDungeon=frontierDungeonForGenerator(identity.generator);
         const archipelago=frontierDungeon?.layout??frontierCavern?.layout??structure?.layout??botany??forest??archipelagoForWorldGenerator(identity.generator)??

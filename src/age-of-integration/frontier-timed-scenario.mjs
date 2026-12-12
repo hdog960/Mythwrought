@@ -16,7 +16,7 @@ const validMoment=({committedMs,phaseMs})=>Number.isSafeInteger(committedMs)&&co
   Number.isFinite(phaseMs)&&phaseMs>=0&&phaseMs<SKY_DAY_MS;
 
 export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readPlayer,resident,
-  readPhase,readTime=Date.now,readSightings,fauna}){
+  readPhase,readTime=Date.now,readSightings,readGathering,fauna}){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago,profile=base.upperSourceProfile;
   const profileId=base.generationProfile?.generator,edition=frontierScenarioForGenerator(profileId);
   if(base.seed!==FRONTIER_SCENARIO_SEED||!edition||archipelago?.id!==edition.layout||!profile||!isCurrent())return null;
@@ -34,7 +34,8 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
   const masonry=goalKind===structureKind?mountedArchipelagoStructure(world):null;
   const creature=goalKind===wildlifeKind?fauna.find(owner=>owner.species.id===goal):null;
   if(!start||(goalKind===visit&&(!destination||!spans?.length||spans.some(witness=>!witness)))||
-     (goalKind===structureKind&&masonry?.structure.id!==goal)||(goalKind===wildlifeKind&&!creature))return null;
+     (goalKind===structureKind&&masonry?.structure.id!==goal)||(goalKind===wildlifeKind&&!creature)||
+     (edition.gathering&&typeof readGathering!=='function'))return null;
   const scope={worldId:'world:'+base.seed,profileId,generation:frontierScenarioGeneration};
   const actorScope={...scope,actorId};
   const observedScope={...actorScope,generation:profile.sourceVersion};
@@ -54,6 +55,12 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
     if(goalKind===structureKind){
       const {point,signature}=masonry.structure;
       return text(proof)===text({point,signature})?proof:null;
+    }
+    if(edition.gathering){
+      if(proof?.resourceId!==goal||!Number.isSafeInteger(proof.revision)||proof.revision<1||
+         typeof proof.claim!=='string'||!proof.claim||!Number.isSafeInteger(proof.takenAt)||proof.takenAt<0)return null;
+      const {resourceId,revision,claim,takenAt}=proof;
+      return {resourceId,revision,claim,takenAt};
     }
     const id=proof?.actorId;
     if(typeof id!=='string'||!id.startsWith(actorPrefix)||!/^[1-9a-z][0-9a-z]*$/.test(id.slice(actorPrefix.length))||
@@ -78,6 +85,7 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
     if(!open)return null;
     if(action===expiryKind)return proof===null&&committedMs-open.committedMs>scenario.durationMs?initial:null;
     if(action!==endingKind||text(proof)!==text(canonicalGoal(proof))||proof===null)return null;
+    if(edition.gathering&&(proof.takenAt<=open.committedMs||proof.takenAt>committedMs))return null;
     const finish=observation(input,nextRevision,goalKind,goal);
     const result=proposeFrontierScenarioOutcome({source,id:scenario.id,open,finish,
       verifyObservation:witness=>witness===open||witness===finish});
@@ -146,6 +154,7 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
       const observed=inspecting&&observeArchipelagoStructure(masonry,world,player,resident);
       return observed?.id===goal?{point:masonry.structure.point,signature:masonry.structure.signature}:null;
     }
+    if(edition.gathering)return canonicalGoal(readGathering(goal));
     const live=readSightings?.().find(row=>row.source===goal);
     return canonicalGoal(live&&{actorId:live.actorId,perch:live.perch,airborne:live.airborne});
   }

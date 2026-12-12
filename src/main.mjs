@@ -2716,6 +2716,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const mount=Promise.all([import('./age-of-integration/frontier-timed-scenario.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([scenarios,journal])=>{
         const owner=await scenarios.openFrontierTimedScenario({...ports,fauna:nativeFauna,readSightings,
+          readGathering:id=>frontierHarvestWorld===currentWorld?frontierHarvest?.readGatheringWitness(id):null,
           readPhase:()=>sampleSkyClock(skyClock,performance.now())});
         if(frontierScenarioMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierScenarioResolved=true;

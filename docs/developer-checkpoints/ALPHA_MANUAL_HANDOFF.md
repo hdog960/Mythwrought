@@ -809,3 +809,7 @@ Use seed 27206 and the Alpha Preview `frontier-scenario` parameter. The native r
 ## v838 eight original Field Vial samples
 
 Use seed 27206 with `?alpha-preview&frontier-material=windfold-frame`, `?alpha-preview&frontier-botany=cloudwell-ring` or `?alpha-preview&frontier-botany=lattice-sound`. Craft and equip the Field Vial, then stand on one of the listed natural positions during the specified hours. The collection control names the available sample and the inventory reopens with each authenticated sample offline. [Original positions and hours](evidence/2026-12-12/v838-native-frontier-atmosphere-materials.json) · [Installed replays](evidence/2026-12-12/v838-frontier-atmosphere-stock)
+
+## v839 original timed Gathering watches
+
+Use seed 27206 and the Alpha Preview `frontier-scenario` parameter with one of the six original IDs in the native report. Reach the original opening point during the authored hours, then gather the required material from intact ground before time expires. The four mineral watches use the equipped Bound Wedge. The Adventure Journal recovers the authenticated watch offline. [Original anchors and specimens](evidence/2026-12-12/v839-frontier-original-gathering-watch-sources.json) · [Installed watch replays](evidence/2026-12-12/v839-frontier-gathering-watches)

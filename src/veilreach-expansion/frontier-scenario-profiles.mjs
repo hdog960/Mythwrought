@@ -19,11 +19,17 @@ const originalVisitRoutes=new Map([
 ]);
 for(const slug of originalVisitRoutes.keys())
   sourceProfiles.push([slug,'mythwrought-world-ascension-v116-'+slug,null]);
+const resourceKinds=new Set(['frontier-plant-harvest-verified','frontier-mineral-acquired']);
+for(const {id,complete} of frontierScenarios){
+  if(!resourceKinds.has(complete.kind))continue;
+  const slug=id.slice('veilreach:event:'.length);
+  sourceProfiles.push([slug,'mythwrought-world-ascension-v117-'+slug,null]);
+}
 export const frontierScenarioProfiles=Object.freeze(sourceProfiles.map(([slug,generator,structure])=>{
   const scenario=frontierScenarios.find(({id})=>id==='veilreach:event:'+slug);
   const route=originalVisitRoutes.get(slug);
   return Object.freeze({slug,generator,structure,scenario,layout:scenario.layout,
-    ...(route?{route:Object.freeze(route)}:{})});
+    ...(route?{route:Object.freeze(route)}:{}),gathering:resourceKinds.has(scenario.complete.kind)});
 }));
 const scenarioBySlug=new Map(frontierScenarioProfiles.map(row=>[row.slug,row]));
 const scenarioByGenerator=new Map(frontierScenarioProfiles.map(row=>[row.generator,row]));

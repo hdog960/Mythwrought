@@ -22,6 +22,7 @@ const context=await browser.newContext({viewport:{width:932,height:430},hasTouch
 const page=await context.newPage();
 const report={seed,generator,scenario:scenario.id,errors:[],groundedStartStaging:true,waypoints:[]};
 const awards='adventure:frontier-achievements';
+const gathering='frontier-survival-v1';
 const openKind='frontier-scenario-opened',finishKind='frontier-scenario-completed',expiryKind='frontier-scenario-expired';
 const wait=(predicate,arg,timeout=45000)=>page.waitForFunction(predicate,arg,{timeout,polling:80});
 const ready=()=>wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected&&
@@ -98,6 +99,51 @@ async function setSky(day){
   await page.locator('#closeHelp').tap();
 }
 
+async function gatherOriginal({stance,aim,cell}){
+  await page.evaluate(({stance:[x,y,z],aim})=>{
+    const game=window.__mythwroughtTest,atX=Math.floor(x),atZ=Math.floor(z);
+    game.teleportCave(atX,y,atZ,{offsetX:x-atX,offsetZ:z-atZ});
+    game.aimAtStagedPoint(...aim);
+  },{stance,aim});
+  await wait(expected=>{
+    const game=window.__mythwroughtTest;
+    return game.m5ObservedPose().onGround&&game.flightInfo().resident&&
+      document.querySelector('#scene').dataset.targetBlock===expected.join(',');
+  },cell);
+  const revision=JSON.parse(await records(gathering)).revision;
+  for(let attempt=0;attempt<6;attempt++){
+    await page.locator('#dig').tap();
+    if(await wait(cell=>window.__mythwroughtTest.block(...cell)===0,cell,6000).then(()=>true,error=>{
+      if(error.name!=='TimeoutError')throw error;
+      return false;
+    }))break;
+  }
+  const result=await waitReceipt(gathering,row=>row.revision===revision+1);
+  assert.deepEqual(JSON.parse(result.outcome).cell,cell);
+  return result;
+}
+
+async function prepareBoundWedge(){
+  const {twig,shards,fiber}=JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8'));
+  for(const witness of [twig,...shards]){
+    const stance=witness.stance??witness.pose??[witness.body.x,witness.body.feet,witness.body.z];
+    await gatherOriginal({...witness,stance});
+  }
+  const stance=fiber.stance??fiber.pose??[fiber.body.x,fiber.body.feet,fiber.body.z];
+  const first=await gatherOriginal({...fiber,stance});
+  await page.clock.setSystemTime(new Date(JSON.parse(first.outcome).readyAt));
+  await wait(({cell,block})=>window.__mythwroughtTest.block(...cell)===block,fiber);
+  await gatherOriginal({...fiber,stance});
+  await page.locator('#menu').tap();
+  const inventory=page.locator('#frontierInventory'),advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await tap('Craft Bound Wedge',inventory);
+  await waitReceipt(gathering,row=>row.request.source==='artifice:recipe:bound-wedge');
+  await tap('Equip Bound Wedge',inventory);
+  await page.locator('#closeHelp').tap();
+}
+
 async function reopen(){
   if(!offline){await context.setOffline(true);offline=true;}
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -127,6 +173,10 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   report.stage='refuse opening outside the authored interval';
   await setSky(false);
+  if(plan.found){
+    if(plan.tool)await prepareBoundWedge();
+    report.beforeWatch=await gatherOriginal(plan.found[0]);
+  }
   await place(plan.start);
   await page.waitForTimeout(350);
   assert.equal(JSON.parse(await records(frontierScenarioGeneration)).revision,0);
@@ -154,6 +204,19 @@ try{
   const started=await records(frontierScenarioGeneration);
   await reopen();
   assert.equal(await records(frontierScenarioGeneration),started);
+  if(plan.found){
+    await place(plan.start);
+    await page.waitForTimeout(350);
+    assert.equal(await records(frontierScenarioGeneration),started);
+    report.previousGatheringRefused=true;
+    if(plan.tool){
+      await page.locator('#menu').tap();
+      const inventory=page.locator('#frontierInventory'),advanced=page.locator('#advancedMenu');
+      if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+      await tap('Equip Bound Wedge',inventory);
+      await page.locator('#closeHelp').tap();
+    }
+  }
   if(plan.legs&&slug!=='four-gates-south'){
     report.stage='refuse the endpoint without the original approaches';
     await place(plan.end);
@@ -172,7 +235,8 @@ try{
   report.stage=scenario.complete.sourceRef;
   if(plan.legs){
     for(const leg of plan.legs)await walkTo(point(leg.course.at(-1)));
-  }else if(plan.end)await walkTo(plan.end);
+  }else if(plan.found)report.newGathering=await gatherOriginal(plan.found[1]);
+  else if(plan.end)await walkTo(plan.end);
   else if(plan.structure){
     const readingRoute=plan.path?.slice(1)??plan.structure.walk.toReversed();
     for(const cell of readingRoute)await walkTo(cell);
@@ -195,6 +259,13 @@ try{
   const result=await event(finishKind,opening.revision);
   const completion=JSON.parse(result.outcome).completed;
   const finishProof=JSON.parse(result.request.evidence).proof;
+  if(plan.found){
+    assert.equal(finishProof.resourceId,plan.expected);
+    assert.equal(finishProof.claim,report.newGathering.claim);
+    assert.equal(finishProof.revision,report.newGathering.revision);
+    assert.equal(finishProof.takenAt,JSON.parse(report.newGathering.request.evidence).time);
+    assert.ok(finishProof.takenAt>completion.open.committedMs);
+  }
   if(plan.legs){
     const spans=finishProof.spans??[finishProof.span];
     assert.deepEqual(spans.map(({source})=>source),plan.legs.map(({from,to})=>from+':'+to));
@@ -204,6 +275,7 @@ try{
   assert.equal(completion.finish.sourceRef,scenario.complete.sourceRef);
   assert.ok(completion.finish.committedMs-completion.open.committedMs<=scenario.durationMs);
   const generations=[frontierScenarioGeneration];
+  if(plan.found)generations.push(gathering);
   if(award){
     const badge=await waitReceipt(awards,row=>row.claim===award.id);
     assert.equal(JSON.parse(badge.outcome).revision,result.revision);

@@ -1,0 +1,81 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v117-tidebreak-copper",
+  "scenario": "veilreach:event:tidebreak-copper",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-gather-watches-rc1",
+  "stage": "complete",
+  "beforeWatch": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:sunspire-copper-flake",
+      "attemptId": "sunspire-copper-flake:589:138:636:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-tidebreak-copper\",\"actor\":\"civ-builder\",\"attempt\":\"sunspire-copper-flake:589:138:636:1\",\"source\":\"harvest:mining:sunspire-copper-flake\",\"kind\":\"mining\",\"cell\":[589,138,636],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797107087934}"
+    },
+    "claim": "sunspire-copper-flake:589:138:636:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[589,138,636],\"itemId\":\"artifice:material:frontier-sunspire-copper-flake\",\"quantity\":1}"
+  },
+  "outsideIntervalRefused": true,
+  "previousGatheringRefused": true,
+  "newGathering": {
+    "revision": 9,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:sunspire-copper-flake",
+      "attemptId": "sunspire-copper-flake:589:138:637:1",
+      "sourceRevision": "1",
+      "expectedRevision": 8,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-tidebreak-copper\",\"actor\":\"civ-builder\",\"attempt\":\"sunspire-copper-flake:589:138:637:1\",\"source\":\"harvest:mining:sunspire-copper-flake\",\"kind\":\"mining\",\"cell\":[589,138,637],\"expectedRevision\":1,\"outcome\":\"mining-request\"},\"time\":1797108192313}"
+    },
+    "claim": "sunspire-copper-flake:589:138:637:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[589,138,637],\"itemId\":\"artifice:material:frontier-sunspire-copper-flake\",\"quantity\":1}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:tidebreak-copper:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-tidebreak-copper",
+        "generation": "celestial-frontier-botany-tidebreak-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:tidebreak-outfall",
+      "committedMs": 1797108183818,
+      "phaseMs": 375036
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:tidebreak-copper:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-tidebreak-copper",
+        "generation": "celestial-frontier-botany-tidebreak-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-mineral-acquired",
+      "sourceRef": "veilreach:resource:sunspire-copper-flake",
+      "committedMs": 1797108192855,
+      "phaseMs": 384073
+    },
+    "recognition": "Recorded a native copper exposure on the outfall fan."
+  },
+  "proof": {
+    "resourceId": "veilreach:resource:sunspire-copper-flake",
+    "revision": 9,
+    "claim": "sunspire-copper-flake:589:138:637:1",
+    "takenAt": 1797108192313
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

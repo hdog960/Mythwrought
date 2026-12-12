@@ -165,6 +165,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   const hasFieldVial=recipes.has(frontierFieldVialRecipe.id);
   let adventureEvents=Object.freeze([]);
   let sourceEvents=Object.freeze([]);
+  let gatheringWitnesses=new Map();
   let pending = null, pendingTime = null, crafting = null, inFlight = false, disposed = false;
   const available = () => !disposed && isCurrent() === true;
   function observation(attempt) {
@@ -291,7 +292,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if(readyAt!==null&&!Number.isSafeInteger(readyAt))return null;
     const exact=evidence(binding,cell,epoch,cycle);
     if (request.attemptId!==exact.attempt || request.evidence!==JSON.stringify(modern?{activity:exact,time:parsed.time}:exact)) return null;
-    return {binding,cell,cycle,readyAt};
+    return {binding,cell,cycle,readyAt,takenAt:modern?parsed.time:null};
   }
   function project() {
     if (!available()) return false;
@@ -353,6 +354,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     const snapshot = await owner.snapshot();
     if (!snapshot.ok || !available()) return false;
     const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), knownAtmosphere=new Map(), activities=[], sources=new Map();
+    const witnesses=new Map();
     let replayed = initialState;
     for (const receipt of saved.receipts) {
       const {request} = receipt;
@@ -396,8 +398,11 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
         kind:'gathering-harvested',sourceRef:record.binding.source}));
       const resourceId=record.binding.resourceId??record.binding.plantId;
-      if(resourceId&&!sources.has(resourceId))
-        sources.set(resourceId,Object.freeze({resourceId,revision:receipt.revision,claim:receipt.claim}));
+      if(resourceId){
+        const source=Object.freeze({resourceId,revision:receipt.revision,claim:receipt.claim});
+        if(!sources.has(resourceId))sources.set(resourceId,source);
+        if(record.takenAt!==null)witnesses.set(resourceId,Object.freeze({...source,takenAt:record.takenAt}));
+      }
       replayed = grant(replayed,record);
       if (!replayed) return false;
     }
@@ -409,6 +414,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     inventory = readPrivateInventory(saved.state,actorId);
     adventureEvents=Object.freeze(activities);
     sourceEvents=Object.freeze([...sources.values()]);
+    gatheringWitnesses=witnesses;
     return project();
   }
   try {
@@ -423,6 +429,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     inventory:() => inventory,
     adventureEvidence:()=>available()?{revision,events:adventureEvents}:null,
     resourceEvidence:()=>available()?{scope:{...scope,actorId},events:sourceEvents}:null,
+    readGatheringWitness:resourceId=>available()?gatheringWitnesses.get(resourceId)??null:null,
     moltActionLabel:molt?.label??null,
     supportsWindReading:kitePerches.length>0,
     supportsFieldVial:hasFieldVial,

@@ -1,0 +1,81 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v117-compass-strike-grains",
+  "scenario": "veilreach:event:compass-strike-grains",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-gather-watches-rc1",
+  "stage": "complete",
+  "beforeWatch": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:crown-pyrite",
+      "attemptId": "crown-pyrite:555:150:494:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-compass-strike-grains\",\"actor\":\"civ-builder\",\"attempt\":\"crown-pyrite:555:150:494:1\",\"source\":\"harvest:mining:crown-pyrite\",\"kind\":\"mining\",\"cell\":[555,150,494],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797107042220}"
+    },
+    "claim": "crown-pyrite:555:150:494:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[555,150,494],\"itemId\":\"artifice:material:frontier-crown-pyrite\",\"quantity\":1}"
+  },
+  "outsideIntervalRefused": true,
+  "previousGatheringRefused": true,
+  "newGathering": {
+    "revision": 9,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:crown-pyrite",
+      "attemptId": "crown-pyrite:555:150:495:1",
+      "sourceRevision": "1",
+      "expectedRevision": 8,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-compass-strike-grains\",\"actor\":\"civ-builder\",\"attempt\":\"crown-pyrite:555:150:495:1\",\"source\":\"harvest:mining:crown-pyrite\",\"kind\":\"mining\",\"cell\":[555,150,495],\"expectedRevision\":1,\"outcome\":\"mining-request\"},\"time\":1797108387309}"
+    },
+    "claim": "crown-pyrite:555:150:495:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[555,150,495],\"itemId\":\"artifice:material:frontier-crown-pyrite\",\"quantity\":1}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:compass-strike-grains:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-compass-strike-grains",
+        "generation": "celestial-frontier-botany-broken-compass-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:compass-table",
+      "committedMs": 1797108378334,
+      "phaseMs": 615177
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:compass-strike-grains:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-compass-strike-grains",
+        "generation": "celestial-frontier-botany-broken-compass-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-mineral-acquired",
+      "sourceRef": "veilreach:resource:crown-pyrite",
+      "committedMs": 1797108387916,
+      "phaseMs": 624759
+    },
+    "recognition": "Verified original pyrite on the central plateau."
+  },
+  "proof": {
+    "resourceId": "veilreach:resource:crown-pyrite",
+    "revision": 9,
+    "claim": "crown-pyrite:555:150:495:1",
+    "takenAt": 1797108387309
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}
