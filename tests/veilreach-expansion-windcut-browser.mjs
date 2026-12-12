@@ -11,7 +11,7 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
-  WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -19,7 +19,9 @@ import {SKY_DAY_MS} from '../src/world-clock.mjs';
 const archipelagoArg=process.argv.find(argument=>argument.startsWith('--windfold-archipelago='));
 const cavernArg=process.argv.find(argument=>argument.startsWith('--windfold-cavern='));
 const cavern=cavernArg!==undefined;
-const archipelago=cavern||archipelagoArg!==undefined;
+const latticeArg=process.argv.find(argument=>argument.startsWith('--lattice-sound='));
+const lattice=latticeArg!==undefined;
+const archipelago=lattice||cavern||archipelagoArg!==undefined;
 const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
 const lens=lensArg!==undefined;
 const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
@@ -31,7 +33,7 @@ const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed=')
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const hollow=hollowArg!==undefined;
-const seed=cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -39,7 +41,7 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
@@ -109,7 +111,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -242,13 +244,17 @@ try{
       console.log('Walked into Lee-root Gallery, discovered its chamber and returned through its original mouth');
     }
     report.islands=[];
-    for(const island of [...islands,...islands.slice(0,-1).toReversed()]){
+    const course=lattice?[0,1,2,5,4,3,0,1,4,1,0].map(index=>islands[index]):[...islands,...islands.slice(0,-1).toReversed()];
+    for(const island of course){
       const current=await pose();
-      await walk('x',island.x+.5,island.x+.5>current.x?Math.PI/2:-Math.PI/2);
+      const axis=Math.abs(island.x+.5-current.x)>=Math.abs(island.z+.5-current.z)?'x':'z';
+      const target=island[axis]+.5,sign=Math.sign(target-current[axis]);
+      const yaw=axis==='x'?Math.PI/2*sign:sign>0?0:Math.PI;
+      await walk(axis,target,yaw);
       const reached=await pose();
       assert.ok(reached.onGround&&Math.abs(reached.feet-island.floor-1)<.04);
       report.islands.push({id:island.id,pose:reached});
-      console.log('Walked to Windfold island',island.id);
+      console.log('Reached archipelago island',island.id);
       if(cavern&&island===islands.at(-1))await visitCavern();
     }
     report.archipelagoStream=await page.locator('#scene').evaluate(e=>Object.fromEntries(
@@ -256,10 +262,8 @@ try{
     assert.ok(report.archipelagoStream.loadedChunks<=25&&report.archipelagoStream.upperGpuOwners<=8&&
       report.archipelagoStream.upperGpuBytes<=7077888);
     await walk('x',approach.x-.09,-Math.PI/2);
-    await wait(({x,z})=>{
-      const p=window.__mythwroughtTest.m5ObservedPose();
-      return p.x>=x-.3&&p.x<=x-.04&&Math.abs(p.z-z)<.15;
-    },approach);
+    await page.waitForFunction(()=>document.querySelector('#status').textContent===
+      'Archipelago Updraft · Move toward the island, or Jump to descend',null,{timeout:20000});
     await page.keyboard.press('Space');
     await wait(({lower,x,z})=>{
       const p=window.__mythwroughtTest.m5ObservedPose();
@@ -278,7 +282,8 @@ try{
     assert.deepEqual(report.errors,[]);
     report.offline=true;
     report.pass=true;
-    console.log('Walked both Windfold spans both ways and recovered its original updraft offline');
+    console.log(lattice?'Walked the Lattice Sound perimeter and central span and recovered its original updraft offline':
+      'Walked both Windfold spans both ways and recovered its original updraft offline');
   }else if(lens){
     const {ravine,lens:cave}=source;
     const vents=[-1,1].map((side,index)=>({...gleamstepVent(ravine,side),lower:ravine.launches[index]}));
