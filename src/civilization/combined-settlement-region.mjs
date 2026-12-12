@@ -5,6 +5,7 @@ import { matchesVillagePlacementPlans, openVillagePlacementStage } from './place
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
 import { describeProceduralSettlement } from './settlement-identity.mjs';
+import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
@@ -99,21 +100,43 @@ async function prepareSettlementRegion({
   const status = await inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent });
   if (!status.ok || status.state !== 'empty') return status;
 
-  const getCurrentWorld = () => isCurrent() ? world : null;
-  const survey = await surveySettlementBatched({ ...surveyOptions, getWorld: getCurrentWorld }, scheduling);
-  if (!survey.ok) return survey;
-  const cohort = survey.preparePlacement();
-  if (!cohort.ok) return cohort;
+  async function previewLayout(survey) {
+    const cohort = survey.preparePlacement();
+    if (!cohort.ok) return cohort;
 
-  const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
-  // Paving uses the primary that just passed the native terrain and Pack 2
-  // readback. Its storage copy is private to this synchronous preparation.
-  let readback;
-  const draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
-  if (!draft.ok) return draft;
-  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,
-    verifyNavigation: verifyPavedNavigation }, readback);
-  if (!road.ok) return road;
+    const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
+    // Paving uses the primary that just passed native readback in the
+    // private draft. The live terrain and receipt stores are untouched.
+    let readback;
+    let draft;
+    try {
+      draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
+    } catch (error) {
+      if (!surveyOptions.retryObstructedLayouts || !(error instanceof SettlementLayoutRefusal)) throw error;
+      return { ok: false, state: 'construction-layout-refused', reason: error.message };
+    }
+    if (!draft.ok) return draft;
+    const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,
+      verifyNavigation: verifyPavedNavigation }, readback);
+    return road.ok ? { ok: true, cohort, materializer, draft, road } : road;
+  }
+
+  const getCurrentWorld = () => isCurrent() ? world : null;
+  let preview;
+  const survey = await surveySettlementBatched({ ...surveyOptions, getWorld: getCurrentWorld },
+    surveyOptions.retryObstructedLayouts ? {
+      ...scheduling,
+      async verifyLayout(candidate) {
+        preview = await previewLayout(candidate);
+        if (preview.ok) return preview;
+        return { ...preview,
+          retry: ['road-preflight', 'road-navigation', 'plot-changed', 'construction-layout-refused'].includes(preview.state) };
+      },
+    } : scheduling);
+  if (!survey.ok) return survey;
+  preview ??= await previewLayout(survey);
+  if (!preview.ok) return preview;
+  const { cohort, materializer, draft, road } = preview;
   const writeNative = reviewed ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
     if (!stage || !writeReviewedVillageSave(storage, stage)) throw Error('Reviewed settlement source changed');

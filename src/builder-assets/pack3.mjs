@@ -20,6 +20,8 @@ export const PACK3_BUILDER_AVAILABILITY=Object.freeze({
 if(!validatePack3Manifest() || lookup.size!==17 || new Set(PACK3_BUILDER_IDS).size!==17)
   throw Error('Pack 3 builder registry is incomplete or duplicates an approved ID');
 
+export class Pack3UncertifiedRotation extends RangeError {}
+
 function yawOf(orientation){
   if(Number.isInteger(orientation)&&orientation>=0&&orientation<=3)return orientation;
   if(typeof orientation==='string'&&Object.hasOwn(TURNS,orientation))return TURNS[orientation];
@@ -37,7 +39,7 @@ export function resolvePack3BuilderAsset(symbol,orientation='north'){
   if(typeof symbol!=='string'||!/^pack3:\d{3}$/.test(symbol)||!lookup.has(symbol))
     throw new RangeError('Unknown Pack 3 construction symbol');
   const yaw=yawOf(orientation),id=lookup.get(symbol);
-  if(id<=112 && yaw!==0)throw new RangeError('Roof-surface rotations 109–112 are not certified');
+  if(id<=112 && yaw!==0)throw new Pack3UncertifiedRotation('Roof-surface rotations 109–112 are not certified');
   const source=pack3CandidateById(id,yaw);
   if(!source||source.id!==id||!validateShape({boxes:source.boxes}) ||
      source.parts?.length!==source.boxes.length)

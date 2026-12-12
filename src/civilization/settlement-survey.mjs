@@ -89,25 +89,36 @@ export function surveySettlement(options) {
   return step.value;
 }
 
-/** Suspend planning between groups of plot attempts and before native route checks. */
+/** Suspend between pose batches and optionally verify an entire linked layout. */
 export async function surveySettlementBatched(options, {
-  yieldToHost, posesPerBatch = 8,
+  yieldToHost, posesPerBatch = 8, verifyLayout,
 } = {}) {
   if (yieldToHost !== undefined && typeof yieldToHost !== 'function' ||
+      verifyLayout !== undefined && typeof verifyLayout !== 'function' ||
       !Number.isSafeInteger(posesPerBatch) || posesPerBatch < 1 || posesPerBatch > 32)
     throw TypeError('Invalid settlement survey scheduling options');
   const host = yieldToHost === undefined ? openSettlementHostYield() : null;
   const yieldNow = yieldToHost ?? host.schedule;
-  const survey = scanSettlement(options);
+  const survey = scanSettlement(options, Boolean(verifyLayout));
   let poses = 0;
   try {
     let step = survey.next();
     while (!step.done) {
-      if (step.value || ++poses === posesPerBatch) {
+      let verification;
+      if (typeof step.value === 'object') {
+        const { layout } = step.value;
+        await yieldNow('layout-preflight');
+        try {
+          if (layout.isCurrent()) verification = await verifyLayout(layout);
+        } catch (error) {
+          if (layout.isCurrent()) throw error;
+        }
+        poses = 0;
+      } else if (step.value || ++poses === posesPerBatch) {
         await yieldNow(step.value ?? 'plot');
         poses = 0;
       }
-      step = survey.next();
+      step = survey.next(verification);
     }
     return step.value;
   } finally {
@@ -136,7 +147,7 @@ function openSettlementHostYield() {
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
-  requireFunctionalComposition = false, retryObstructedLayouts = false }) {
+  requireFunctionalComposition = false, retryObstructedLayouts = false }, checkLayout = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -227,7 +238,16 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return false;
   }
 
-  let searchOptions = plotOptions, firstFailure, links;
+  function proposal(links) {
+    const byContract = new Map(plots.map(({ entry }) => [entry.placement, entry]));
+    const proposedPlots = plots.slice(), positions = placementOptions.slice();
+    const preparePlacement = () => prepareCohort[site.classification]({ getWorld, site, plots: positions,
+      planBuildingPlacement: (contract, pose, terrain) => planFor(byContract.get(contract), pose, terrain),
+      sourceIsCurrent: isCurrent, isReserved: reservedGround });
+    return { ok: true, site, plots: proposedPlots, links, isCurrent, preparePlacement, ...(oasisAccess ? { oasisAccess } : {}) };
+  }
+
+  let searchOptions = plotOptions, firstFailure, nativeRefusal;
   const rewinds = retryObstructedLayouts ? layoutRewindDepths : [];
   for (let attempt = 0; ; attempt++) {
     while (plots.length < offer.count) {
@@ -247,14 +267,28 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     } else if (missing?.length) {
       failure = { state: 'incomplete-settlement-functions', missing };
     } else {
-      links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
+      const links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
-      if (links) break;
-      failure = { state: 'disconnected-settlement', plotsFound: plots.length };
+      if (!links) {
+        failure = { state: 'disconnected-settlement', plotsFound: plots.length };
+      } else {
+        const layout = proposal(links);
+        if (!checkLayout) return layout;
+        const verified = yield { layout };
+        if (!isCurrent()) return { ok: false, state: 'stale-world' };
+        if (verified?.ok === true) return layout;
+        if (verified?.ok !== false || typeof verified.state !== 'string')
+          throw TypeError('Settlement layout verification returned no decision');
+        if (verified.retry !== true) return { ...verified, site };
+        nativeRefusal = failure = verified;
+      }
     }
 
     firstFailure ??= failure;
-    if (!plots.length || attempt === rewinds.length) return { ok: false, ...firstFailure, site };
+    if (!plots.length || attempt === rewinds.length) {
+      const { retry, ...refusal } = nativeRefusal ?? firstFailure;
+      return { ok: false, ...refusal, site };
+    }
     // Keep the verified prefix. A replacement may need the ground or lane
     // held by any of the withdrawn plots. Drop their reservations together.
     const rewind = Math.max(0, plots.length - rewinds[attempt]);
@@ -270,11 +304,6 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     yield 'alternate-layout';
     if (!isCurrent()) return { ok: false, state: 'stale-world' };
   }
-  const byContract = new Map(plots.map(({ entry }) => [entry.placement, entry]));
-  const preparePlacement = () => prepareCohort[site.classification]({ getWorld, site, plots: placementOptions,
-    planBuildingPlacement: (contract, pose, terrain) => planFor(byContract.get(contract), pose, terrain),
-    sourceIsCurrent: isCurrent, isReserved: reservedGround });
-  return { ok: true, site, plots, links, isCurrent, preparePlacement, ...(oasisAccess ? { oasisAccess } : {}) };
 }
 
 function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearingColumnAt) {

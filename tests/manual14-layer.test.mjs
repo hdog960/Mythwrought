@@ -99,6 +99,12 @@ test('unloaded 128-piece dense construction fails before any source overlay or s
  assert.throws(()=>layer.placeMany(dense),/pre-save GPU chunk vertex budget exceeded/);
  assert.equal(layer.size(),0,'Oversized unloaded physical chunk cannot become world state');
  assert.equal(JSON.stringify(world.save()),prior,'Legacy schema-1 save must not change');
+ const storage=store(),bridge=createManual14SavedBridge(world,storage);
+ const result=bridge.placeMany(dense);
+ assert.equal(result.ok,false);
+ assert.equal(result.layoutConstraint,true);
+ assert.match(result.reason,/pre-save GPU chunk vertex budget exceeded/);
+ assert.equal(storage.getItem(bridge.key),null);
 });
 test('512 properly distributed Pack1/4 objects pass source-owned chunk budget, save and reload deterministically',()=>{
  const world=new VoxelWorld(179),storage=store(),bridge=createManual14SavedBridge(world,storage);

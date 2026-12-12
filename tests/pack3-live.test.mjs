@@ -108,3 +108,12 @@ test('a failed roof batch restores the previous primary, backup and runtime cell
  assert.deepEqual(live.placeMany(batch),{ok:true,added:2});
  assert.equal(s.getItem(live.backupKey),prior);
 });
+
+test('an uncertified roof rotation reports a layout refusal before touching storage',()=>{
+ const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);
+ assert.deepEqual(live.placeMany([{at:[84,17,84],asset:'pack3:023',orientation:1}]),{
+  ok:false,reason:'Roof-surface rotations 109–112 are not certified',layoutConstraint:true,
+ });
+ assert.equal(live.runtime.size(),0);
+ assert.equal(s.data.size,0);
+});

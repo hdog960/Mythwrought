@@ -1,5 +1,6 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
 
@@ -45,8 +46,7 @@ export function placeVillageTrade(world, { manual14, pack5 }, blueprint, candida
       requirePlacement(placed.ok, placed.reason);
     }
   }
-  const manual = manual14.placeMany(furnishings);
-  requirePlacement(manual.ok, manual.reason);
+  requireFittedConstruction(manual14.placeMany(furnishings));
   const state = { rotation: plan.turns, open: true };
   const panel = resolveManualFivePackAsset('pack2:020', { orientation: plan.turns, state });
   const doors = blueprint.openings.filter(opening => opening.type === 'entrance');

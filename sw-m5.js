@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-natural-cave-witness-rc1';
-const ASSET_RELEASE='20261212-natural-cave-witness-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-civilization-native-fit-rc1';
+const ASSET_RELEASE='20261212-civilization-native-fit-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -714,6 +714,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-institution.mjs",
   "./src/civilization/settlement-catalog-offer.mjs",
   "./src/civilization/settlement-identity.mjs",
+  "./src/civilization/settlement-fit.mjs",
   "./src/civilization/settlement-materializer.mjs",
   "./src/civilization/settlement-oasis-access.mjs",
   "./src/civilization/settlement-survey.mjs",

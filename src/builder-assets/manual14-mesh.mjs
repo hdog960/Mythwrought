@@ -8,6 +8,7 @@ import {candidateSurface,candidateFaceTexture} from '../block-packs/pack-1/webgl
 import {pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
 
 export const MANUAL14_VERTICES_PER_CHUNK=12000;
+export class Manual14ChunkBudgetExceeded extends RangeError {}
 const MATERIAL_COLOR=0; // Preserve source RGB without legacy terrain-specific art.
 const MATERIAL_ALPHA=20; // Existing blended, source-alpha Pack 2 shader path.
 const FACE_LIGHT={west:.78,east:.91,bottom:.54,top:1,north:.84,south:.94};
@@ -160,7 +161,7 @@ export function validateManual14ChunkBudgets(entries,{
   const vertices=(shape.opaque.length+shape.transparent.length)/9;
   const current=(buckets.get(name)??0)+vertices;
   if(current>maxVertices)
-   throw RangeError('Manual 1/4 pre-save GPU chunk vertex budget exceeded: '+name);
+   throw new Manual14ChunkBudgetExceeded('Manual 1/4 pre-save GPU chunk vertex budget exceeded: '+name);
   buckets.set(name,current);
   busiest=Math.max(busiest,current);
  }

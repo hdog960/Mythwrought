@@ -11,7 +11,7 @@ import {raycastShapes} from '../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {saveFingerprint} from '../persistence.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './manual-five-pack.mjs';
-import {validateManual14ChunkBudgets} from './manual14-mesh.mjs';
+import {validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
 export const MANUAL14_MAX_CELLS=2048;
@@ -232,7 +232,8 @@ export function createManual14SavedBridge(world,storage,opts={}){
    }catch(rollback){
     readOnly='Manual 1/4 rollback cannot be verified; editing disabled: '+String(rollback);
    }
-   return {ok:false,reason:readOnly??String(err?.message||err)};
+   const layoutConstraint=!readOnly&&!primaryWriteAttempted&&err instanceof Manual14ChunkBudgetExceeded;
+   return {ok:false,reason:readOnly??String(err?.message||err),...(layoutConstraint?{layoutConstraint}:{})};
   }
  }
  return Object.freeze({layer,key:id,

@@ -1,8 +1,8 @@
 // Pack 3 live-game construction overlay. The canonical VoxelWorld schema-1
 // format is NEVER extended: shaped IDs 109–125 are held in a verified, seed-bound
 // independent sidecar. No terrain or legacy block edits are synthesized.
-import {createPack3RuntimeStage,PACK3_RUNTIME_LIMIT,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT} from './pack3-runtime.mjs';
-import {resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS} from './pack3.mjs';
+import {createPack3RuntimeStage,PACK3_RUNTIME_LIMIT,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,Pack3ChunkBudgetExceeded} from './pack3-runtime.mjs';
+import {resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS,Pack3UncertifiedRotation} from './pack3.mjs';
 
 export const PACK3_OVERLAY_STORAGE_PREFIX='mythwrought-pack3-construction-v1:';
 export const PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX=':previous-good';
@@ -87,7 +87,9 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       }catch(rollbackError){
         blocked='Pack 3 storage rollback not verified; editing disabled: '+String(rollbackError);
       }
-      return {ok:false,reason:blocked||String(error?.message||error)};
+      const layoutConstraint=!blocked&&!added&&
+        (error instanceof Pack3ChunkBudgetExceeded||error instanceof Pack3UncertifiedRotation);
+      return {ok:false,reason:blocked||String(error?.message||error),...(layoutConstraint?{layoutConstraint}:{})};
     }
   }
   function mutate({mode,cell,id=null,orientation=0,player=null,rebuild}){

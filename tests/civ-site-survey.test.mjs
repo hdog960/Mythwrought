@@ -41,7 +41,7 @@ test('procedural discovery leaves a suitable primary site first and unique', () 
   assert.deepEqual(survey.read(1).sites, [primary]);
 });
 
-function obstructedVillage() {
+function obstructedVillage({ spareLots = 1 } = {}) {
   const regionX = 4, regionZ = -2;
   const world = {
     seed: 180, generationProfile: { generator }, edits: new Map(), environmentCaves: new Map(),
@@ -51,6 +51,7 @@ function obstructedVillage() {
   const site = discoverSettlementSite(world, regionX, regionZ);
   assert.equal(site?.classification, 'village');
   const [cx, y, cz] = site.center;
+  const spareCenters = Array.from({ length: spareLots }, (_, index) => cx + 20 + index * 12);
   const plots = [
     ['house', cx - 24], ['greenhouse', cx - 16], ['bakery', cx - 8],
     ['tavern', cx], ['tailor', cx + 8], ['bookshop', cx + 8],
@@ -81,7 +82,7 @@ function obstructedVillage() {
     plotOptions(entry) {
       const [, x] = plots.find(([category]) => entry.category === category);
       const centers = entry.category === 'tailor' || entry.category === 'bookshop'
-        ? [[x, y, cz], [x + 12, y, cz]]
+        ? [[x, y, cz], ...spareCenters.map(center => [center, y, cz])]
         : [[x, y, cz]];
       return { centers, radius: 1, stride: 1 };
     },
@@ -91,7 +92,8 @@ function obstructedVillage() {
       // These two trades contend for the same first lot. Whichever is
       // selected first can use the spare lot; the other has only one fit.
       if (entry.category === 'tailor' || entry.category === 'bookshop')
-        return plan.origin[2] === cz - 1 && (centerX === x || centerX === x + 12 && entry.category === alternateTrade);
+        return plan.origin[2] === cz - 1 &&
+          (centerX === x || spareCenters.includes(centerX) && entry.category === alternateTrade);
       return centerX === x && plan.origin[2] === cz - 1;
     },
   };
@@ -132,4 +134,39 @@ test('a revision change during a layout retry invalidates the whole survey', asy
   });
   assert.deepEqual(result, { ok: false, state: 'stale-world' });
   assert.equal(world.edits.size, 0);
+});
+
+test('a native paving refusal lets the survey offer a different complete layout', async () => {
+  const { host, world, alternateTrade } = obstructedVillage({ spareLots: 2 });
+  const proposed = [];
+  const result = await surveySettlementBatched({ ...host, retryObstructedLayouts: true }, {
+    yieldToHost: () => {},
+    async verifyLayout(layout) {
+      assert.equal(layout.plots.length, 6);
+      assert.equal(layout.links.length, 5);
+      proposed.push(layout);
+      return proposed.length === 1 ? { ok: false, state: 'road-navigation', retry: true } : { ok: true };
+    },
+  });
+  assert.equal(proposed.length, 2);
+  assert.equal(result, proposed[1]);
+  const origin = layout => layout.plots.find(({ entry }) => entry.category === alternateTrade).candidate.plan.origin;
+  assert.notDeepEqual(origin(proposed[0]), origin(result));
+  assert.equal(world.edits.size, 0);
+});
+
+test('an asynchronous native preview is invalid after a source revision change', async () => {
+  for (const interrupted of [false, true]) {
+    const { host, world } = obstructedVillage();
+    const result = await surveySettlementBatched({ ...host, retryObstructedLayouts: true }, {
+      yieldToHost: () => {},
+      async verifyLayout() {
+        await Promise.resolve();
+        markMobSourceMutation(world);
+        if (interrupted) throw Error('Native source changed during draft');
+        return { ok: true };
+      },
+    });
+    assert.deepEqual(result, { ok: false, state: 'stale-world' });
+  }
 });

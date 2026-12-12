@@ -1,6 +1,7 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
   'live:dirt': BLOCK.DIRT, 'live:deepstone': BLOCK.DEEPSTONE };
@@ -36,12 +37,10 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
     placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualRows, roofRows);
   if (roofRows.length) {
     requirePlacement(pack3, 'House requires its Pack 3 construction owner');
-    const roofs = pack3.placeMany(roofRows);
-    requirePlacement(roofs.ok, roofs.reason);
+    requireFittedConstruction(pack3.placeMany(roofRows));
   }
   if (manualRows.length) {
-    const manual = manual14.placeMany(manualRows);
-    requirePlacement(manual.ok, manual.reason);
+    requireFittedConstruction(manual14.placeMany(manualRows));
   }
   for (const { overlay, plan, at } of plots) {
     for (const door of overlay.doors) {
