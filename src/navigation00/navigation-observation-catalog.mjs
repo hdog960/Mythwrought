@@ -8,6 +8,7 @@ const coord=n=>Number.isSafeInteger(n)&&Math.abs(n)<=10000000;
 const tile=t=>Array.isArray(t)&&t.length===4&&coord(t[0])&&coord(t[1])&&/^#[0-9a-f]{6}$/i.test(t[2])&&Number.isInteger(t[3])&&t[3]>=-210&&t[3]<=257;
 const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock',
  'underworld-lowest':'Lowest Underworld Landing'});
+const namedNaturalLandmarks=new Map([['windcut-gate','Windcut Gate'],['gleamstep-ravine','Gleamstep Ravine']]);
 const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
 const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&
  (Object.hasOwn(landmarkTitles,p.kind)||p.kind==='institution'&&institutionLabel(p.label))&&
@@ -67,7 +68,8 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    if(marks.size>=LANDMARK_LIMIT){warning='Landmark capacity reached';return false;}
    marks.set(p.id,landmarkData(p));dirty=true;return true;
   },
-  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.label??(p.kind==='alpine'&&p.id==='windcut-gate'?'Windcut Gate':landmarkTitles[p.kind])}));},
+  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,
+   label:p.label??(p.kind==='alpine'?namedNaturalLandmarks.get(p.id):undefined)??landmarkTitles[p.kind]}));},
   flush(){
    if(readOnly)return false;
    if(!dirty)return true;

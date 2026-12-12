@@ -4151,7 +4151,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(mountForgottenDepths)updateDungeonDiscovery(now);
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
-      if(frame%12===0&&world.base?.celestialFrontierGate)exploration.observeFrontier();
+      if(frame%12===0&&(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine))exploration.observeFrontier();
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
         if(!g2CreativeEnabled)exploration.observeUnderworldLanding();

@@ -60,5 +60,6 @@ export function openCelestialFrontierSource(seed,{gleamstep=false}={}){
     revision:()=>1
   }));
   const source=registry.open({kind:'mythwrought-upper-source-profile',version:1,generator,sourceVersion,seed});
-  return Object.freeze({...source,gate:terrain.gate,supportedCells:terrain.supportedCells,sectionMask:terrain.sectionMask});
+  return Object.freeze({...source,gate:terrain.gate,ravine:terrain.ravine,
+    supportedCells:terrain.supportedCells,sectionMask:terrain.sectionMask});
 }

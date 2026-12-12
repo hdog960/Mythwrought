@@ -1,5 +1,5 @@
 import {ENVIRONMENT_GROUND as material} from '../environment-ground.mjs';
-import {BLOCK} from '../voxel.mjs';
+import {BLOCK,worldKey} from '../voxel.mjs';
 
 const sites=[[414,290],[282,509],[516,490],[388,534],[261,372],[550,332]];
 const radius=32;
@@ -34,4 +34,18 @@ export function gleamstepBlock(site,x,y,z){
   if(y===top)return bank<11?material.gneiss:material.scree;
   if(y<=bottom+2)return BLOCK.DEEPSTONE;
   return (y+Math.floor(side*.4))%7<3?material.slate:material.gneiss;
+}
+
+export function observeGleamstepRavine(world,player,isResident){
+  const site=(world.base??world).celestialFrontierRavine;
+  if(!site||!player.onGround||Math.abs(player.feet-site.floor-1)>.025||
+     Math.abs(player.x-site.x-.5)>1.5||Math.abs(player.z-site.z-.5)>5)return null;
+  const x=Math.floor(player.x),z=Math.floor(player.z),{floor}=site;
+  const features=[[x,floor,z],[site.x-7,floor+1,z],[site.x+7,floor+1,z]];
+  for(const cell of features){
+    const key=worldKey(...cell),source=gleamstepBlock(site,...cell);
+    if(!isResident(...cell)||!source||world.get(...cell)!==source||
+       world.edits?.has(key)||world.pack2Cells?.has(key))return null;
+  }
+  return [site.x,floor+1,site.z];
 }

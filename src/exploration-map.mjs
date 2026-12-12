@@ -15,6 +15,7 @@ import {MOUNTAIN_V8_MATERIAL,mountainV8Material} from './manual-biomes/mountain-
 import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-height.mjs';
 import {observeWindcutGate} from './veilreach-expansion/windcut-gate.mjs';
+import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 
 export const MAP_CELL_SIZE=4;
 export const MAP_REVEAL_RADIUS=3;
@@ -456,10 +457,12 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
     },
     observeFrontier(){
       if(!overlay.hidden||!canOpen()||!canDiscoverFrontier())return false;
-      const point=observeWindcutGate(getWorld(),getPlayer(),residentAt);
+      const world=getWorld(),player=getPlayer();
+      const gate=observeWindcutGate(world,player,residentAt);
+      const point=gate??observeGleamstepRavine(world,player,residentAt);
       if(!point)return false;
       syncSeed();
-      const id='windcut-gate';
+      const id=gate?'windcut-gate':'gleamstep-ravine';
       if(catalog.visible().some(marker=>marker.id===id))return true;
       const [x,y,z]=point;
       if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||

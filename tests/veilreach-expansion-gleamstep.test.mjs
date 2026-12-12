@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {placeWindcutGate} from '../src/veilreach-expansion/windcut-gate.mjs';
-import {placeGleamstepRavine,gleamstepBlock} from '../src/veilreach-expansion/gleamstep-ravine.mjs';
+import {placeGleamstepRavine,gleamstepBlock,observeGleamstepRavine} from '../src/veilreach-expansion/gleamstep-ravine.mjs';
 import {BLOCK,meshChunk} from '../src/voxel.mjs';
 import {stepPlayer} from '../src/physics.mjs';
 import {runtimeSectionBounds,runtimeSectionForY} from '../src/world-height.mjs';
@@ -60,6 +60,13 @@ test('Gleamstep has two native ridges and a walkable exposed fault bookended by 
       }
     }
   assert.ok(visible>8);
+  const witness={x:x+.5,z:z+.5,feet:floor+1,onGround:true};
+  assert.deepEqual(observeGleamstepRavine(world,witness,()=>true),[x,floor+1,z]);
+  assert.equal(observeGleamstepRavine(previous,witness,()=>true),null);
+  assert.equal(observeGleamstepRavine(world,{...witness,onGround:false},()=>true),null);
+  assert.equal(observeGleamstepRavine(world,witness,px=>px!==x-7),null);
+  assert.ok(world.set(x+7,floor+1,z,BLOCK.AIR));
+  assert.equal(observeGleamstepRavine(world,witness,()=>true),null);
   assert.ok(world.set(...rock,BLOCK.AIR));
   const restored=restoreFourRegionWorld(world.save(),profile);
   assert.deepEqual(restored.save(),world.save());

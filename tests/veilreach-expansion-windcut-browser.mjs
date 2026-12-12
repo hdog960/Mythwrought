@@ -85,6 +85,23 @@ try{
     },[x,floor+8,z]);
     assert.ok(ridgeBlocks.every(Boolean));
     report.ridgeBlocks=ridgeBlocks;
+    if(process.argv.includes('--discover')){
+      const initialFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+      await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+24,initialFrame);
+      const marker=page.locator('#navLandmarkList option[value="gleamstep-ravine"]');
+      const openMap=()=>page.locator('#miniMapButton').click();
+      await openMap();
+      assert.equal(await marker.textContent({timeout:10000}),'Gleamstep Ravine');
+      await page.locator('#closeExploration').click();
+      await context.setOffline(true);
+      const response=await page.reload({waitUntil:'domcontentloaded'});
+      assert.ok(response.fromServiceWorker());
+      await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+      await openMap();
+      assert.equal(await marker.textContent({timeout:10000}),'Gleamstep Ravine');
+      report.landmark='Gleamstep Ravine';
+      report.offline=true;
+    }
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.pass=true;
