@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..a46bcf9a069ffeee77c6819a104b5f08d31c1fd7`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..44562a55bd1bc8312dcc36d482f045c4394b4095`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -26,9 +26,25 @@ After both owners' increments land, enumerate the added module, source and fixtu
 
 ## CIV-UNI-4 Exact v55 receiving scope
 
-The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json)
+The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json) · [Disposable ordinary startup](v55-desert-ordinary-browser.json)
 
 Acceptance. Test New World under that exact v55 profile, preserve previously selected v55 and v56 saves, complete the paired write exactly once, then check the Redwash counter and Sunshale court through their existing owners. Confirm eight unique residents register, the active limit holds, and the same home workday resumes after a cold save. If the release adopts a newer generator for this site, recalculate the native stages and obtain a new exact scoped approval before registering it there.
+
+## Rehearse ordinary v55 startup
+
+Create a detached receiving checkout of the verified Civilization source. Apply `uni-v55-reviewed-startup.patch` there. On Windows with automatic line-ending conversion, pipe the tracked patch bytes through `git show HEAD:docs/developer-checkpoints/parallel/civilization/uni-v55-reviewed-startup.patch | git apply -` from a shell that preserves native pipeline bytes. The browser replay uses the normal seed selector and reads the actual placement and paving receipts. For the resident assertion, add this read-only method after `stockRedwashCounter()` in the disposable checkout’s `window.__mythwroughtTest` object in `src/main.mjs`.
+
+```js
+stockGeneratedVillageResidents() {
+  const candidates = stockSettlement?.citizens ?? [];
+  return candidates.filter(({ id }) => id.startsWith('citizen:desert-village:'))
+    .map(({ id }) => mobSession?.citizenStatus?.(id)).filter(Boolean);
+},
+```
+
+```sh
+node tools/civilization/rehearse-reviewed-v55-browser.mjs RECEIVING_CHECKOUT docs/developer-checkpoints/parallel/civilization/v55-desert-stage.json.gz
+```
 
 ## Reproduce focused evidence
 
@@ -36,6 +52,7 @@ Acceptance. Test New World under that exact v55 profile, preserve previously sel
 node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-identity.test.mjs tests/civ-village-connection.test.mjs tests/civ-site-survey.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-plot-surface-kind.test.mjs
 node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-settlement-catalog-offer.mjs BUILDER_CHECKOUT
+node tools/civilization/audit-village-plot.mjs BUILDER_CHECKOUT --v55-seed=27206 --building=r1:house:desert:small:015 --rank-native-plots --replay --stage=HOUSE_STAGE
 node tools/civilization/audit-site-distribution.mjs --current-alpha
 node tools/civilization/audit-site-distribution.mjs --current-alpha --seed=-757
 node tools/civilization/audit-wall-perimeter.mjs BUILDER_CHECKOUT --v52-site=7,-8 --all-center-positions
