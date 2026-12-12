@@ -7,7 +7,7 @@ import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
 import { harvestRecipes } from '../age-of-harvest/starter-recipes.mjs';
 import { archipelagoFlora } from '../veilreach-expansion/frontier-archipelago-flora-catalog.mjs';
 import { frontierFlora } from '../veilreach-expansion/frontier-flora-catalog.mjs';
-import { frontierRecipes } from '../veilreach-expansion/frontier-recipes.mjs';
+import { frontierMaterialBindings, frontierRecipes } from '../veilreach-expansion/frontier-recipes.mjs';
 import { frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
@@ -37,19 +37,35 @@ export const privateWeatherSealant = Object.freeze({
 export const privateSurveyMarkerPlates = Object.freeze({
   id:privateSplitSlate.outputs[0].itemId,name:'Survey Marker Plates',stackMax:32,
 });
+export const frontierWindWindow=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-cut-wind-window');
+export const frontierLichenDye=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-lichen-dye');
+export const frontierKiteVane=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-kite-vane');
+export const frontierKiteQuill=Object.freeze({
+  id:frontierMaterialBindings['veilreach:resource:molted-kite-quill'],name:'Molted Kite Quill',stackMax:32,
+});
+export const frontierVaneFletching=Object.freeze({id:frontierKiteVane.outputs[0].itemId,name:'Vane Fletching',stackMax:32});
+export const frontierRimeSightWindow=Object.freeze({
+  id:frontierWindWindow.outputs[0].itemId,name:'Rime Sight Window',stackMax:32,
+});
+export const frontierLichenMordant=Object.freeze({
+  id:frontierLichenDye.outputs[0].itemId,name:'Lichen Mordant',stackMax:32,
+});
+const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
-  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...frontierMineralItems]);
+  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...frontierMineralItems,...instrumentParts]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
-  ...botanicalItems.map(item=>item.id),privateWeatherSealant.id,privateSurveyMarkerPlates.id,...frontierMineralItems.map(item=>item.id)]);
+  ...[...botanicalItems,privateWeatherSealant,privateSurveyMarkerPlates,...frontierMineralItems,...instrumentParts].map(item=>item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
-const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate].map(recipe => [recipe.id, recipe]));
+const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,frontierKiteVane]
+  .map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
+outputLimits.set(frontierKiteQuill.id,frontierKiteQuill.stackMax);
 for (const { id, stackMax } of [...botanicalItems,...frontierMineralItems]) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
@@ -97,6 +113,10 @@ export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta 
   return { ...inventory, stock, revision: inventory.revision + 1 };
 }
 export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
+
+export function grantPrivateWindcutQuill(inventory) {
+  return grantPrivateSourceItem(inventory,frontierKiteQuill);
+}
 
 export function grantPrivateBotanicalHarvest(inventory, plantId) {
   return grantPrivateSourceItem(inventory,privateBotanicalItem(plantId));

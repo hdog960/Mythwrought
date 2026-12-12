@@ -99,7 +99,8 @@ import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} fr
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
 import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
-import {openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
+import {openFrontierBotanicalWildlife,openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
+import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
 import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
@@ -918,7 +919,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
-  let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=null;
+  let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
   let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
@@ -942,7 +943,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
-    nativeFauna=openLatticeWildlife(world);
+    nativeFauna=[openLatticeWildlife(world)??openFrontierBotanicalWildlife(world),openWindcutKite(world)].filter(Boolean);
     const dungeonEncounter=dungeonEncounterRuntime?.world===world?dungeonEncounterRuntime:null;
     const ownerWorld=world;
     const sourceRevision=dungeonEncounter?.readRevision??createMobSourceRevision(world);
@@ -976,7 +977,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
-      resident:(cx,cz,section)=>chunks.has(nativeFauna||frontierEncounter?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
+      resident:(cx,cz,section)=>chunks.has(nativeFauna.length||frontierEncounter?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
       biomeAt:point=>{
         // Every genuine deep mined shaft is underground, not just the
         // separately saved opt-in Cave World profile.
@@ -1141,7 +1142,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       const scopedModels=new Map(dungeonModels);
       if(needlewatchEncounter)scopedModels.set('frontier-needlewatch-warden',buildNeedlewatchWardenModel());
-      if(nativeFauna)scopedModels.set(nativeFauna.species.id,nativeFauna.mesh);
+      for(const fauna of nativeFauna)scopedModels.set(fauna.species.id,fauna.mesh);
       for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
       for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
       for(const {species,mesh} of stockSettlement?.citizens??[])scopedModels.set(species.id,mesh);
@@ -1779,11 +1780,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
   let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
-  let frontierMiningTool=null,frontierToolButton=null;
+  let frontierMiningTool=null,frontierToolButton=null,frontierQuillAction=null;
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
     frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
     frontierMiningTool=null;frontierToolButton=null;
+    frontierQuillAction?.remove();frontierQuillAction=null;
     frontierRenewalCheck=0;
   }
   function showFrontierInventory(owner){
@@ -1834,6 +1836,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             readEquipped:()=>frontierMiningTool,
+            readNearbyMolts:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!graphicsLost&&!document.hidden&&
+              help.hidden&&!exploration.isOpen()&&player.onGround?
+              mobSession?.nearbyFaunaMolt?.()??[]:[],
             canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
               !intersectsPlayerBlock(player,[x,y,z])&&!(hasLiveScenery()&&stagedScene()?.bodyIntersects([x,y,z,x+1,y+1,z+1])),
             readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
@@ -1855,11 +1860,34 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               showFrontierInventory(owner);
             };
             document.getElementById('frontierInventory').append(frontierToolButton);
+            if(owner.supportsQuill){
+              const actions=document.createElement('div'),collect=document.createElement('button');
+              actions.className='world-context-actions';
+              actions.hidden=true;
+              collect.type='button';
+              collect.className='action';
+              collect.textContent='Collect molted quill';
+              collect.onclick=async()=>{
+                if(frontierHarvest!==owner)return;
+                collect.disabled=true;
+                try{
+                  const result=await owner.collectQuill();
+                  if(frontierHarvest!==owner)return;
+                  showFrontierInventory(owner);
+                  if(result.ok)message('Collected '+result.item);
+                }catch{if(frontierHarvest===owner)message('The quill could not be saved.');}
+                finally{collect.disabled=false;}
+              };
+              actions.append(collect);
+              canvas.parentElement.append(actions);
+              frontierQuillAction=actions;
+            }
             showFrontierInventory(owner);
           }
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
     const owner=frontierHarvest;
+    if(frontierQuillAction)frontierQuillAction.hidden=!owner?.quillAvailable();
     const now=performance.now();
     if(owner&&now>=frontierRenewalCheck){
       frontierRenewalCheck=now+1000;
@@ -2402,7 +2430,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let hollowAdventure=null,hollowJournal=null,hollowMount=null,lanterncapAction=null;
   let returnAdventure=null,returnJournal=null,returnMount=null;
   let crewAdventure=null,crewJournal=null,crewMount=null;
+  let returnMarkAdventure=null,returnMarkJournal=null,returnMarkMount=null;
   function disposeWindcutAdventure(){
+    returnMarkJournal?.dispose();returnMarkJournal=null;
+    returnMarkAdventure?.dispose();returnMarkAdventure=null;returnMarkMount=null;
     crewJournal?.dispose();crewJournal=null;
     crewAdventure?.dispose();crewAdventure=null;crewMount=null;
     returnJournal?.dispose();returnJournal=null;
@@ -2524,6 +2555,32 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const advance=crew.advance();
       if(advance)void advance.then(updated=>{
         if(updated&&crewAdventure===crew)crewJournal?.refresh();
+      }).catch(()=>{});
+    }
+    if(!returnMarkMount&&!returnMarkAdventure&&isCurrent()&&crew?.status()==='completed'&&
+        currentWorld.base?.celestialFrontierNeedlewatchRelay&&readHarvest()){
+      const current=()=>isCurrent()&&crewAdventure===crew&&crew.status()==='completed'&&Boolean(readHarvest());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openMissingReturnMark({...ports,isCurrent:current},current,readHarvest);
+        if(!owner)return;
+        if(returnMarkMount!==mount||!current()){owner.dispose();return;}
+        returnMarkAdventure=owner;
+        returnMarkJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.missingReturnMarkQuest,
+          'Find the original Needlewatch sighting line and craft the Survey Marker Plates.');
+      }).catch(()=>{
+        if(current()){
+          message('Needlewatch survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(returnMarkMount===mount&&result!==false)returnMarkMount=null;});
+      returnMarkMount=mount;
+    }
+    if(returnMarkAdventure&&isCurrent()){
+      const owner=returnMarkAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&returnMarkAdventure===owner)returnMarkJournal?.refresh();
       }).catch(()=>{});
     }
     if(!readPlayer()){
@@ -7321,6 +7378,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       latticeWildlife(){return mobSession?.nativeFaunaStatus?.()??null;},
+      frontierWildlife(species){return mobSession?.nativeFaunaActors?.(species)??[];},
       stockRedwashCounter(){return stockSettlement?.readStaffedCounter?.(id=>mobSession?.citizenStatus?.(id))??null;},
       stockDesertVillageResidents(){
         return (stockSettlement?.citizens??[]).filter(({id})=>id.startsWith('citizen:desert-village:'))

@@ -4,11 +4,13 @@ import { HOLLOW_LANTERNCAP_ID } from '../veilreach/flora.mjs';
 import { raycast, worldKey } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { createGleamstepCrossingWitness } from '../veilreach-expansion/gleamstep-crossing.mjs';
-import { frontierSurveyQuests, windcutSurveyorLore } from '../veilreach-expansion/frontier-quests.mjs';
+import { frontierSurveyQuests, needlewatchMysteryQuests, windcutSurveyorLore } from '../veilreach-expansion/frontier-quests.mjs';
+import { observeNeedlewatchRelay } from '../veilreach-expansion/needlewatch-source.mjs';
 import { observeWindcutGate, observeWindcutHollow } from '../veilreach-expansion/windcut-gate.mjs';
 import { observeFrontierUpdraft, windcutVent } from '../veilreach-expansion/windcut-lift.mjs';
 
 const [ascentDefinition,hollowDefinition,returnDefinition]=frontierSurveyQuests;
+const [returnMarkDefinition]=needlewatchMysteryQuests;
 const actorId='player:veilreach';
 const initial = JSON.stringify({ run:null });
 const accepted = 'adventure:quest:accept';
@@ -18,6 +20,7 @@ const comparable = value=>JSON.stringify(value);
 export const firstAscentQuest=Object.freeze({id:ascentDefinition.id,name:ascentDefinition.name});
 export const underCrownQuest=Object.freeze({id:hollowDefinition.id,name:hollowDefinition.name});
 export const returnRouteQuest=Object.freeze({id:returnDefinition.id,name:returnDefinition.name});
+export const missingReturnMarkQuest=Object.freeze({id:returnMarkDefinition.id,name:returnMarkDefinition.name});
 
 export function readWindcutSurveyorLore(firstAscent,underCrown,returnRoute){
   const completed=[firstAscent,underCrown,returnRoute].flatMap((owner,index)=>
@@ -42,7 +45,35 @@ export function openReturnRoute(ports,hasCompletedHollow){
   return openWindcutChapter({...ports,isCurrent},returnDefinition,'adventure:gleamstep-return-route');
 }
 
-async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent }, definition,generation) {
+export function openMissingReturnMark(ports,hasCompletedCrew,readHarvest){
+  const base=ports.world.base??ports.world,relay=base.celestialFrontierNeedlewatchRelay;
+  const isCurrent=()=>ports.isCurrent()&&hasCompletedCrew()&&Boolean(readHarvest());
+  if(!relay||!isCurrent())return null;
+  const relayId=returnMarkDefinition.stages[0][0].sourceRef;
+  const recipeId=returnMarkDefinition.stages[1][0].sourceRef;
+  const proofs={
+    landmark:'needlewatch-relay',
+    evidence(step,receipts,live,saved){
+      const harvest=readHarvest();
+      if(!harvest)return null;
+      if(step===1){
+        if(live){
+          const player=ports.readPlayer();
+          if(!player||!observeNeedlewatchRelay(ports.world,player,ports.resident))return null;
+        }
+        const before=live?harvest.revision:saved?.before;
+        if(!Number.isSafeInteger(before)||before<0||before>harvest.revision)return null;
+        return {id:relayId,point:relay.sightingLine,before};
+      }
+      const {before}=JSON.parse(receipts[1].outcome);
+      const event=harvest.events.find(row=>row.revision>before&&row.kind==='artifice-crafted'&&row.sourceRef===recipeId);
+      return event?{id:recipeId,claim:event.claim,revision:event.revision}:null;
+    },
+  };
+  return openWindcutChapter({...ports,isCurrent},returnMarkDefinition,'adventure:needlewatch-return-mark',proofs);
+}
+
+async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent }, definition,generation,proofs=null) {
   const hollow=definition===hollowDefinition, crossing=definition===returnDefinition;
   const orderedSources=[accepted,...definition.stages.map(([objective])=>objective.kind),completed];
   const claims=[definition.id,...definition.stages.map(([objective])=>objective.sourceRef),definition.id+':complete'];
@@ -107,16 +138,17 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       validateQuestRun(definition,run);
   }
 
-  function evidenceFor(step, run, live, saved) {
+  function evidenceFor(step, run, live, saved, receipts) {
     if(step===0)return {quest:definition.id};
     if(step===orderedSources.length-1)return run?.status==='ready'?questCompletionPlan(definition,run):null;
     if(run?.status!=='active'||run.stage!==step-1)return null;
+    if(proofs)return proofs.evidence(step,receipts,live,saved);
     if(hollow&&step===2)return live?witnessed(step):nativePlant(saved)?saved:null;
     return live?witnessed(step):(survey?.expected??sites)[step-1];
   }
 
-  function settle(step, request, before, live) {
-    const evidence=evidenceFor(step,before,live,live?null:JSON.parse(request.evidence));
+  function settle(step, request, before, live, receipts) {
+    const evidence=evidenceFor(step,before,live,live?null:JSON.parse(request.evidence),receipts);
     if(!evidence||request.actorId!==actorId||request.source!==orderedSources[step]||
       request.attemptId!==claims[step]||request.expectedRevision!==step||
       request.sourceRevision!==sourceRevision(step)||request.evidence!==comparable(evidence))return null;
@@ -129,7 +161,7 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       const receipt={claim:claims[step],receiptRevision:step+1};
       run=confirmQuestCompletion(definition,before,receipt,proof=>proof===receipt).run;
     }else{
-      if(hollow&&step===2?!nativePlant(evidence):comparable(evidence)!==comparable((survey?.expected??sites)[step-1]))return null;
+      if(!proofs&&(hollow&&step===2?!nativePlant(evidence):comparable(evidence)!==comparable((survey?.expected??sites)[step-1])))return null;
       const objective=definition.stages[step-1][0];
       const event={scope:actorScope,id:evidence.id,kind:objective.kind,sourceRef:evidence.id,quantity:1,revision:step+1};
       const result=applyQuestReceipt(definition,before,event,proof=>proof===event);
@@ -139,11 +171,12 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     return { claim:claims[step],state:comparable({run}),outcome:comparable(evidence) };
   }
 
-  let projected=null, revision=0, busy=false;
+  let projected=null, revision=0, busy=false, receiptTrail=[];
   const context=()=>({...actorScope,mode:'survival',active:isCurrent(),writable:isCurrent()});
   const owner=await openGameplayTransactions({indexedDB,scope,readContext:context,
     canInitialize:isCurrent,initialState:initial,validateState,
-    plan:(request,before)=>settle(request.expectedRevision,request,JSON.parse(before).run,true)});
+    plan:(request,before,raw)=>settle(request.expectedRevision,request,JSON.parse(before).run,true,
+      proofs?JSON.parse(raw).receipts:null)});
   async function refresh(){
     const snapshot=await owner.snapshot();
     if(!snapshot.ok)return false;
@@ -151,13 +184,14 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     if(receipts.length>orderedSources.length)return false;
     let run=null;
     for(const [step,receipt] of receipts.entries()){
-      const resolution=settle(step,receipt.request,run,false);
+      const resolution=settle(step,receipt.request,run,false,receipts);
       if(!resolution||receipt.revision!==step+1||receipt.claim!==resolution.claim||receipt.outcome!==resolution.outcome)return false;
       run=JSON.parse(resolution.state).run;
     }
     if(state!==comparable({run}))return false;
     projected=run;
     revision=receipts.length;
+    if(proofs)receiptTrail=receipts;
     return true;
   }
   try{
@@ -170,7 +204,7 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     if(busy||step!==revision||!isCurrent())return false;
     busy=true;
     try{
-      const evidence=evidenceFor(step,projected,true);
+      const evidence=evidenceFor(step,projected,true,null,receiptTrail);
       if(!evidence)return false;
       const request={actorId,source:orderedSources[step],sourceRevision:sourceRevision(step),
         attemptId:claims[step],expectedRevision:step,evidence:comparable(evidence)};
@@ -182,8 +216,8 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
 
   return Object.freeze({
     status:()=>projected?.status??'available',
-    nextLandmark:()=>crossing?['gleamstep-north-updraft','gleamstep-south-updraft'][projected?.stage??0]:
-      sites[projected?.stage??0]?.id??sites[0].id,
+    nextLandmark:()=>proofs?.landmark??(crossing?['gleamstep-north-updraft','gleamstep-south-updraft'][projected?.stage??0]:
+      sites[projected?.stage??0]?.id??sites[0].id),
     accept:()=>commit(0),
     advance:()=>projected?.status==='active'&&!(hollow&&revision===2)?commit(revision):false,
     canInspect:()=>hollow&&projected?.status==='active'&&revision===2&&Boolean(witnessed(2)),

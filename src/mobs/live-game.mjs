@@ -99,8 +99,10 @@ export function createLiveMobSession({
   const citizens=new Map(protectedCitizens.map(owner=>[owner.id,{owner,workday:owner.createWorkday(),actorId:null}]));
   const watchesHostiles=protectedCitizens.some(owner=>owner.watchHostiles);
   if(citizens.size!==protectedCitizens.length)throw TypeError('Duplicate projected citizen');
+  const faunaOwners=Array.isArray(nativeFauna)?nativeFauna:nativeFauna?[nativeFauna]:[];
+  const faunaSpecies=new Map(faunaOwners.map(owner=>[owner.species.id,owner.species]));
   const engineOptions={
-    ...(citizens.size||nativeFauna?{resolveSpecies:id=>nativeFauna?.species.id===id?nativeFauna.species:
+    ...(citizens.size||faunaOwners.length?{resolveSpecies:id=>faunaSpecies.get(id)??
       citizens.get(id)?.owner.species??getSpecies(id)}:{}),
     encounterAuthority:frontierEncounter?{
       profile:(id,model)=>authorityFor(id)?.profile(id,model),
@@ -138,7 +140,7 @@ export function createLiveMobSession({
   // The fallback alone is NOT proof of source edit consistency.
   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
     throw new TypeError('Invalid live mob source revision authority');
-  const mobSectionAt=nativeFauna||frontierEncounter?runtimeSectionForY:sectionForY;
+  const mobSectionAt=faunaOwners.length||frontierEncounter?runtimeSectionForY:sectionForY;
   const query=createMobHostView(collisionWorld,{
     sectionAt:mobSectionAt,
     // The committed snapshot is restored before GPU chunks exist. Validate it
@@ -216,7 +218,10 @@ export function createLiveMobSession({
     bossBattle=createDungeonBossBattle({plan:arena.plan,world,readRevision:()=>String(query.revision()),resident:queryResident});
   }
   const citizenActors=new Map();
-  let faunaActorId=null,faunaAdmitted=false,nextFaunaReview=0;
+  const faunaActors=new Map();
+  const moltOwner=faunaOwners.find(owner=>typeof owner.nearbyMolt==='function');
+  const faunaSlots=faunaOwners.flatMap(owner=>Array.from({length:owner.count??1},(_,index)=>
+    ({owner,index,actorId:null,admitted:false,nextReview:0,born:0,phase:null})));
   let residentHostiles=[];
   // An opt-in citizen whose authored route leaves the surface streaming window keeps its schedule there
   // without a physical actor. Only points that cannot become resident around the player qualify, so terrain
@@ -467,23 +472,40 @@ export function createLiveMobSession({
   }
   function updateNativeFauna(observer){
     const phase=skyAt(observer)?.dayPhase;
-    if(!nativeFauna.active(phase)){
-      if(faunaActorId)engine.transition(faunaActorId,'removed');
-      faunaActorId=null;faunaAdmitted=false;
-      return;
+    for(const slot of faunaSlots){
+      const {owner,actorId,index}=slot;
+      slot.phase=phase;
+      if(!owner.active(phase)){
+        if(actorId){
+          engine.transition(actorId,'removed');
+          faunaActors.delete(actorId);
+        }
+        slot.actorId=null;
+        slot.admitted=false;
+        continue;
+      }
+      const live=actorId&&engine.get(actorId);
+      if(live){
+        if(live.state==='dormant'&&query.volume(live.position,live.species.body)==='clear')engine.transition(live.id,'idle');
+        continue;
+      }
+      if(slot.admitted||elapsed<slot.nextReview)continue;
+      slot.nextReview=elapsed+.35;
+      const point=owner.observe(query,observer,phase,index);
+      if(!point||engine.all().some(mob=>Math.abs(mob.position[1]-point[1])<1.5&&
+         Math.hypot(mob.position[0]-point[0],mob.position[2]-point[2])<mob.species.body.radius+owner.species.body.radius))continue;
+      const admitted=engine.spawn(owner.species.id,point);
+      if(admitted){
+        slot.actorId=admitted;
+        slot.admitted=true;
+        slot.born=elapsed;
+        faunaActors.set(admitted,slot);
+      }
     }
-    const live=faunaActorId&&engine.get(faunaActorId);
-    if(live){
-      if(live.state==='dormant'&&query.volume(live.position,live.species.body)==='clear')engine.transition(live.id,'idle');
-      return;
-    }
-    if(faunaAdmitted||elapsed<nextFaunaReview)return;
-    nextFaunaReview=elapsed+.35;
-    const point=nativeFauna.observe(query,observer,phase);
-    if(!point||engine.all().some(mob=>Math.abs(mob.position[1]-point[1])<1.5&&
-       Math.hypot(mob.position[0]-point[0],mob.position[2]-point[2])<mob.species.body.radius+nativeFauna.species.body.radius))return;
-    faunaActorId=engine.spawn(nativeFauna.species.id,point);
-    faunaAdmitted=Boolean(faunaActorId);
+  }
+  function faunaDirective(mob,observer){
+    const slot=faunaActors.get(mob.id);
+    return slot?.owner.directive(mob,query,slot.owner.count?elapsed-slot.born:elapsed,observer,slot.phase,slot.index);
   }
   function advance(seconds,regions=[]){
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
@@ -514,7 +536,7 @@ export function createLiveMobSession({
       if(child)onLivestockBirth(engine.get(child).species.displayName);
     }
     const observer=player.position;
-    if(nativeFauna&&player.alive&&allowNativeFauna()===true)updateNativeFauna(observer);
+    if(faunaSlots.length&&player.alive&&allowNativeFauna()===true)updateNativeFauna(observer);
     const revision=trackBirth?query.revision():null;
     const {spawned}=ecology.advance(dt,observer,regions);
     if(nativeStarterBirths&&nativeStarterBirths.size<starterWitnessLimit&&spawned&&revision===query.revision()&&canAct()){
@@ -537,7 +559,7 @@ export function createLiveMobSession({
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
       override:mob=>mob.id===bossBattle?.actorId||mob.id===frontierEncounter?.actorId?{state:'arena',heading:[0,0]}:
-        mob.id===faunaActorId?nativeFauna.directive(mob,query,elapsed):animals.directive(mob)??
+        faunaDirective(mob,observer)??animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
         // An owned animal must not run from its own player as though the
         // threatening flag represented a stranger. Stay approachable within
@@ -548,6 +570,12 @@ export function createLiveMobSession({
             {state:'tamed-calm',heading:[0,0]}:
             {state:'tamed-follow',destination:player.position}):null)
     });
+    if(moltOwner&&allowNativeFauna()===true){
+      for(const slot of faunaSlots){
+        const mob=slot.actorId&&engine.get(slot.actorId);
+        if(mob?.state==='active'||mob?.state==='idle')slot.owner.afterMovement?.(mob,query,slot.index);
+      }
+    }
     engine.drainEvents();
   }
   function drawEntities(){
@@ -838,9 +866,9 @@ export function createLiveMobSession({
       for(const id of creativeSpawnIds)if(!live.has(id))creativeSpawnIds.delete(id);
       // The CIV registration owns this resident. The legacy creature
       // sidecar continues to serialize its original roster and ownership.
-      const savedEngine=citizenActors.size||faunaActorId||!persistEncounterActors?{checkpoint:()=>{
+      const savedEngine=citizenActors.size||faunaActors.size||!persistEncounterActors?{checkpoint:()=>{
         const state=engine.checkpoint();
-        return {...state,entities:state.entities.filter(mob=>mob.id!==faunaActorId&&!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
+        return {...state,entities:state.entities.filter(mob=>!faunaActors.has(mob.id)&&!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
       }}:engine;
       value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
       // Revalidate the authoritative source before both early-return and
@@ -870,7 +898,7 @@ export function createLiveMobSession({
     health=100;damageCooldown=2;return health;
   }
   function status(){return {
-    enabled:!disposed,species:LIVE_MOB_COUNT+Number(Boolean(nativeFauna)),counts:engine.counts(),
+    enabled:!disposed,species:LIVE_MOB_COUNT+faunaSpecies.size,counts:engine.counts(),
     health:playerHealth(),readonly:readOnly,damaged,companions:companions.slots().length,
     ...(canonicalHealth?{healthAuthority:'canonical'}:{}),
     mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed,
@@ -888,7 +916,12 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
-    ...(nativeFauna?{nativeFaunaStatus:()=>faunaActorId?engine.get(faunaActorId)??null:null}:{}),
+    ...(moltOwner?{nearbyFaunaMolt:()=>allowNativeFauna()===true&&canAct()&&player.alive?
+      moltOwner.nearbyMolt(query,player.position):[]}:{}),
+    ...(faunaSlots.length?{
+      nativeFaunaStatus:()=>engine.get(faunaSlots[0].actorId)??null,
+      nativeFaunaActors:speciesId=>engine.all().filter(mob=>faunaActors.has(mob.id)&&mob.species.id===speciesId),
+    }:{}),
     ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
       citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),
     ...(encounterAuthority?{

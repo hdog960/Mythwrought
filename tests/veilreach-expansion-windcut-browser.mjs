@@ -44,7 +44,9 @@ const waxSealRoute=process.argv.includes('--frontier-wax-seal')?JSON.parse(await
   '../docs/developer-checkpoints/evidence/2026-12-12/v660-native-original-wax-seal-routes.json',import.meta.url),'utf8')):null;
 const plateCourse=process.argv.includes('--frontier-slate-plates')?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v668-native-slate-plate-ingredients.json',import.meta.url),'utf8')):null;
-const wedgeCourse=process.argv.includes('--frontier-bound-wedge')||plateCourse?JSON.parse(await readFile(new URL(
+const windowCourse=process.argv.includes('--frontier-wind-window')?JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v684-native-wind-window-mordant-ingredients.json',import.meta.url),'utf8')):null;
+const wedgeCourse=process.argv.includes('--frontier-bound-wedge')||plateCourse||windowCourse?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8')):null;
 const harvestBotany=botany!==null&&(process.argv.includes('--harvest-botany')||botanicalYield!==null);
 const botanistEvidence='../docs/developer-checkpoints/evidence/2026-12-12/';
@@ -91,9 +93,15 @@ const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewal
 const needlewalk=relay||needlewalkArg!==undefined;
 const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
-const surveyed=surveyedArg!==undefined||botany!==null&&process.argv.includes('--frontier-survey');
+const returnMark=botany!==null&&process.argv.includes('--frontier-return-mark');
+const springhareWitness=botany!==null&&process.argv.includes('--frontier-springhare')?JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v680-native-skyroot-springhare.json',import.meta.url),'utf8')):null;
+const kiteMolt=botany!==null&&process.argv.includes('--frontier-kite-molt');
+const kiteWitness=botany!==null&&(kiteMolt||process.argv.includes('--frontier-kite'))?JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v688-native-windcut-kite.json',import.meta.url),'utf8')):null;
+const surveyed=surveyedArg!==undefined||botany!==null&&(process.argv.includes('--frontier-survey')||returnMark);
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
-const crewCordage=surveyed&&process.argv.includes('--crew-cordage');
+const crewCordage=surveyed&&(process.argv.includes('--crew-cordage')||returnMark);
 const surveyorLore=surveyed&&process.argv.includes('--surveyor-lore');
 const returnRoute=surveyed&&(crewCordage||surveyorLore||process.argv.includes('--return-route'));
 const underCrown=surveyed&&(returnRoute||process.argv.includes('--under-crown'));
@@ -125,6 +133,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const context=await browser.newContext({viewport:{width:640,height:300},hasTouch:true,isMobile:true});
 const page=await context.newPage();
+if(springhareWitness)await page.clock.install();
 const report={seed,generator,site:[x,floor,z],browser:browser.version(),errors:[]};
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:360000,polling:120});
 const menu=()=>page.locator('#menu').click();
@@ -141,6 +150,50 @@ const readVaultRecord=(generationOverride)=>page.evaluate(({database,table,key})
   };
 }),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
   key:JSON.stringify(['world:'+seed,generator,generationOverride??(source.dungeon?source.dungeonSource:source.vault)?.sourceVersion])});
+
+async function positionAtMaterial(witness){
+  const [x,feet,z]=witness.stance??[witness.body.x,witness.body.feet,witness.body.z];
+  await page.evaluate(({x,feet,z})=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
+    {offsetZ:z-Math.floor(z)}),{x,feet,z});
+  await page.waitForFunction(({x,feet,z})=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.035&&Math.hypot(p.x-x,p.z-z)<.17&&
+      window.__mythwroughtTest.flightInfo().resident;
+  },{x,feet,z},{timeout:120000,polling:120});
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
+  await page.waitForFunction(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell,
+    {timeout:120000,polling:120});
+}
+
+async function gatherAtNativeSite(witness){
+  await positionAtMaterial(witness);
+  const dig=page.locator('#dig'),cell=witness.cell;
+  const progressed=async()=>{
+    try{
+      await page.waitForFunction(cell=>window.__mythwroughtTest.block(...cell)===0,cell,{timeout:7500,polling:100});
+      return true;
+    }catch(error){
+      if(error.name!=='TimeoutError')throw error;
+      return false;
+    }
+  };
+  for(let attempt=0;attempt<6;attempt++){
+    const state=await page.evaluate(cell=>({block:window.__mythwroughtTest.block(...cell),
+      aimed:document.querySelector('#scene').dataset.targetBlock===cell.join(',')}),cell);
+    if(state.block===0)break;
+    assert.ok(state.aimed,'Native gathered cell lost its real aim: '+cell);
+    await dig.tap();
+    if(await progressed())break;
+    const status=await page.locator('#status').textContent();
+    console.log('Waiting for native material admission',cell.join(','),status);
+    assert.ok(status.startsWith('Stand within reach of '),'Native material control did not settle: '+status);
+    assert.ok(attempt<5,'Original gathered cell did not become physically admissible: '+cell);
+  }
+  const data=JSON.parse(await readVaultRecord('frontier-survival-v1')),receipt=data.receipts.at(-1);
+  assert.deepEqual(JSON.parse(receipt.outcome).cell,witness.cell);
+  console.log('Gathered',JSON.parse(receipt.outcome).itemId,'from native cell',witness.cell.join(','));
+  return receipt;
+}
 
 function archipelagoRoundTrip({islands,spans}){
   const byId=new Map(islands.map(island=>[island.id,island])),covered=new Set();
@@ -304,37 +357,184 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(kiteWitness){
+    const {species,approach,origins}=kiteWitness;
+    assert.equal(generator,kiteWitness.generator);
+    const closer=page.locator('#closeHelp');
+    const night=page.locator('#skySetNight'),day=page.locator('#skySetDay');
+    const nativeWait=(fn,argument)=>page.waitForFunction(fn,argument,{timeout:95000,polling:120}).then(handle=>handle.jsonValue());
+    async function perchAtApproach(){
+      if(!await closer.isVisible())await menu();
+      await night.click();
+      await page.evaluate(([x,y,z])=>{
+        const game=window.__mythwroughtTest;
+        game.teleportCave(Math.floor(x),y,Math.floor(z));
+        game.setOrientation(Math.PI,0);
+      },approach);
+      await closer.click();
+      return nativeWait(species=>{
+        const actors=window.__mythwroughtTest.frontierWildlife(species);
+        return actors.length===2&&actors.every(actor=>actor.grounded)?actors.map(({origin})=>origin).sort((a,b)=>b[2]-a[2]):null;
+      },species);
+    }
+    report.stage='observe the original Windcut Kite pair on native perches';
+    const perches=await perchAtApproach();
+    assert.deepEqual(perches,origins);
+    await nativeWait(()=>Number(document.querySelector('#scene').dataset.mobActors)>=2&&
+      Number(document.querySelector('#scene').dataset.mobDrawCalls)>0,true);
+    await menu();
+    await day.click();
+    await closer.click();
+    report.stage='observe the original pair take off over the sill';
+    const flying=await nativeWait(({species,height})=>{
+      const actors=window.__mythwroughtTest.frontierWildlife(species);
+      return actors.length===2&&actors.every(actor=>actor.motionMode==='fly'&&actor.position[1]>actor.origin[1]+height)?
+        actors.map(({origin,position})=>({origin,position})):null;
+    },{species,height:kiteMolt?3.3:2});
+    report.stage=kiteMolt?'collect both original molted quills after a grounded return':
+      'observe the original kite flee a grounded approach';
+    await menu();
+    await night.click();
+    await closer.click();
+    await nativeWait(species=>{
+      const actors=window.__mythwroughtTest.frontierWildlife(species);
+      return actors.length===2&&actors.every(actor=>actor.grounded);
+    },species);
+    if(kiteMolt){
+      const quill=page.getByRole('button',{name:'Collect molted quill',exact:true});
+      const pickups=[];
+      for(const [index,origin] of origins.entries()){
+        const reached=await holdForwardTo({x:origin[0],z:origin[2]+.85,ux:0,uz:-1});
+        const stance=await pose();
+        assert.ok(reached&&stance.onGround&&!stance.creative);
+        await quill.tap({timeout:45000});
+        await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Collected Molted Kite Quill'),
+          {},{timeout:45000,polling:120});
+        const saved=JSON.parse(await readVaultRecord('frontier-survival-v1'));
+        assert.equal(saved.receipts.length,index+1);
+        const receipt=saved.receipts.at(-1);
+        assert.deepEqual(JSON.parse(receipt.outcome).origin,origin);
+        assert.equal(receipt.request.source,'harvest:foraging:windcut-kite-molt');
+        pickups.push({origin,stance,receipt});
+      }
+      report.stage='craft an original Wooden Peg and the Kite Vane';
+      const {twig}=JSON.parse(await readFile(new URL(
+        '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8'));
+      await gatherAtNativeSite(twig);
+      await menu();
+      const advanced=page.locator('#advancedMenu');
+      if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+      const inventory=page.locator('#frontierInventory');
+      await inventory.getByText('2 × Molted Kite Quill',{exact:true}).waitFor();
+      const vane=inventory.getByRole('button',{name:'Craft Vane Fletching',exact:true});
+      assert.equal(await vane.isDisabled(),true);
+      await inventory.getByRole('button',{name:'Craft Wooden Peg',exact:true}).tap();
+      await inventory.getByText('2 × Wooden Peg',{exact:true}).waitFor();
+      await vane.tap();
+      await inventory.getByText('1 × Vane Fletching',{exact:true}).waitFor();
+      await inventory.getByText('1 × Wooden Peg',{exact:true}).waitFor();
+      const raw=await readVaultRecord('frontier-survival-v1'),record=JSON.parse(raw);
+      assert.equal(record.receipts.length,5);
+      assert.equal(JSON.parse(record.receipts[3].request.evidence).elapsedTicks,5);
+      assert.equal(JSON.parse(record.receipts[4].request.evidence).elapsedTicks,12);
+      assert.equal(record.receipts[4].request.source,'artifice:recipe:frontier-kite-vane');
+      report.stage='recover two original molt receipts and the Vane Fletching offline';
+      await context.setOffline(true);
+      assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+      await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+      assert.equal(await readVaultRecord('frontier-survival-v1'),raw);
+      await wait(()=>[...document.querySelectorAll('#frontierInventory li')].some(item=>item.textContent==='1 × Vane Fletching'));
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+      assert.deepEqual(report.errors,[]);
+      report.windcutMolt={pickups,flying,receipts:record.receipts,stock:JSON.parse(record.state).inventory.stock,exactCold:true};
+      report.offline=true;
+      report.pass=true;
+      console.log('Collected both original kite molts and recovered the crafted Vane Fletching offline');
+    }else{
+    const approached=await holdForwardTo({x:approach[0],z:origins[0][2]+2,ux:0,uz:-1});
+    const standing=await pose();
+    assert.ok(approached&&standing.onGround&&!standing.creative);
+    const fled=await nativeWait(({id,originZ})=>{
+      const actor=window.__mythwroughtTest.frontierWildlife(id).find(row=>row.origin[2]===originZ);
+      return actor?.motionMode==='fly'&&actor.position[1]>actor.origin[1]+.7?actor.position:null;
+    },{id:species,originZ:origins[0][2]});
+    report.stage='reobserve both original perches after cold offline reopen';
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    const reopened=await perchAtApproach();
+    assert.deepEqual(reopened,origins);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.windcutKite={perches,flying,fled,reopened};
+    report.offline=true;
+    report.pass=true;
+    console.log('Observed both original Windcut Kites flying and returning to native perches offline');
+    }
+  }else if(springhareWitness){
+    assert.equal(generator,springhareWitness.generator);
+    const {species,center}=springhareWitness;
+    async function dawnAtPairedSpurs(){
+      if(!await page.locator('#closeHelp').isVisible())await menu();
+      await page.locator('#skySetNight').click();
+      await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z)),center);
+      await page.locator('#closeHelp').click();
+      await wait(()=>window.__mythwroughtTest.flightInfo().resident);
+      await page.clock.fastForward(365000);
+      const actor=await page.waitForFunction(({id,center})=>{
+        const value=window.__mythwroughtTest.latticeWildlife();
+        return value?.species.id===id&&value.grounded&&Math.hypot(value.origin[0]-center[0],value.origin[2]-center[2])<16?value:null;
+      },{id:species,center},{timeout:45000,polling:120}).then(handle=>handle.jsonValue());
+      report.springhareAdmission={origin:actor.origin,position:actor.position,grounded:actor.grounded,state:actor.state};
+      console.log('Observed Springhare admission '+JSON.stringify(report.springhareAdmission));
+      await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y+.3,z),actor.position);
+      await page.waitForFunction(()=>Number(document.querySelector('#scene').dataset.mobActors)>0&&
+        Number(document.querySelector('#scene').dataset.mobDrawCalls)>0,{}, {timeout:30000,polling:120});
+      report.springhareRendered=true;
+      const samples=[];
+      for(let frame=0;frame<16;frame++){
+        await page.clock.fastForward(180);
+        const sample=await page.evaluate(()=>{
+          const value=window.__mythwroughtTest.latticeWildlife();
+          return {actor:value,phase:Number(document.querySelector('#scene').dataset.skyClockPhaseMs)};
+        });
+        samples.push({p:sample.actor?.position,state:sample.actor?.state,phase:sample.phase});
+        if(sample.actor&&Math.hypot(...sample.actor.position.map((coordinate,axis)=>coordinate-actor.origin[axis]))>.22)break;
+      }
+      report.springhareSamples=samples;
+      const moving=await page.evaluate(()=>window.__mythwroughtTest.latticeWildlife());
+      assert.ok(moving&&Math.hypot(...moving.position.map((coordinate,axis)=>coordinate-actor.origin[axis]))>.22,
+        'Original actor must move from its native admission point');
+      return {species:moving.species.id,origin:moving.origin,position:moving.position,grounded:moving.grounded,
+        draws:Number(await page.locator('#scene').getAttribute('data-mob-draw-calls'))};
+    }
+    report.stage='observe the original Springhare at dawn and confirm daytime inactivity';
+    const drawn=await dawnAtPairedSpurs();
+    await menu();
+    await page.locator('#skySetDay').click();
+    await page.locator('#closeHelp').click();
+    await wait(()=>window.__mythwroughtTest.latticeWildlife()===null);
+    report.stage='reobserve the original native actor offline at dawn';
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    const reopened=await dawnAtPairedSpurs();
+    assert.equal(reopened.species,drawn.species);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.springhare={drawn,reopened,dayInactive:true,controlledDawn:true};
+    report.offline=true;
+    report.pass=true;
+    console.log('Observed original Springhare movement, daytime inactivity and native readmission offline');
   }else if(wedgeCourse){
     const {twig,shards,fiber,ore}=wedgeCourse;
     const tool='artifice:tool:bound-wedge',quartz='artifice:material:frontier-gleamstep-rime-quartz';
     assert.equal(generator,wedgeCourse.generator);
     assert.equal(seed,wedgeCourse.seed);
     await page.locator('#closeHelp').click();
-    const positionAt=async witness=>{
-      const [x,feet,z]=witness.stance??[witness.body.x,witness.body.feet,witness.body.z];
-      await page.evaluate(({x,feet,z})=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
-        {offsetZ:z-Math.floor(z)}),{x,feet,z});
-      await page.waitForFunction(({x,feet,z})=>{
-        const p=window.__mythwroughtTest.m5ObservedPose();
-        return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.035&&Math.hypot(p.x-x,p.z-z)<.17&&
-          window.__mythwroughtTest.flightInfo().resident;
-      },{x,feet,z},{timeout:120000,polling:120});
-      await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
-      await page.waitForFunction(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell,
-        {timeout:120000,polling:120});
-    };
-    const collect=async witness=>{
-      await positionAt(witness);
-      await page.locator('#dig').tap();
-      await wait(cell=>window.__mythwroughtTest.block(...cell)===0,witness.cell);
-      const data=JSON.parse(await readVaultRecord('frontier-survival-v1'));
-      const receipt=data.receipts.at(-1);
-      assert.deepEqual(JSON.parse(receipt.outcome).cell,witness.cell);
-      console.log('Gathered',JSON.parse(receipt.outcome).itemId,'from native cell',witness.cell.join(','));
-      return receipt;
-    };
+    const collect=gatherAtNativeSite;
     report.stage='verify the original seam refuses a bare-handed strike';
-    await positionAt(ore);
+    await positionAtMaterial(ore);
     await page.locator('#dig').tap();
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Equip the Bound Wedge'),
       null,{timeout:30000,polling:120});
@@ -384,8 +584,32 @@ try{
       expectedStock['artifice:material:flint-flake']=1;
       expectedStock['artifice:material:frontier-survey-marker-plates']=1;
     }
+    if(windowCourse){
+      report.stage='gather original Rime Quartz, Sill Lichen and the flint for Stone Grit';
+      const other=windowCourse.quartz.find(row=>row.cell.join(',')!==ore.cell.join(','));
+      assert.ok(other&&windowCourse.generator===generator);
+      for(const witness of [other,...windowCourse.lichen,windowCourse.grit]){
+        await collect(witness);
+        checkedCells.push(witness.cell);
+      }
+      report.stage='craft original Stone Grit, Rime Sight Window and Lichen Mordant';
+      await menu();
+      if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+      await inventory.getByRole('button',{name:'Craft Stone Grit',exact:true}).tap();
+      await inventory.getByText('3 × Stone Grit',{exact:true}).waitFor();
+      await inventory.getByRole('button',{name:'Craft Rime Sight Window',exact:true}).tap();
+      await inventory.getByText('1 × Rime Sight Window',{exact:true}).waitFor();
+      await inventory.getByRole('button',{name:'Craft Lichen Mordant',exact:true}).tap();
+      await inventory.getByText('1 × Lichen Mordant',{exact:true}).waitFor();
+      await inventory.getByText('1 × Stone Grit',{exact:true}).waitFor();
+      delete expectedStock[quartz];
+      Object.assign(expectedStock,{
+        'artifice:material:stone-grit':1,'artifice:material:frontier-rime-sight-window':1,
+        'artifice:material:frontier-lichen-mordant':1,
+      });
+    }
     const record=await readVaultRecord('frontier-survival-v1'),data=JSON.parse(record);
-    assert.equal(data.receipts.length,plateCourse?13:8);
+    assert.equal(data.receipts.length,windowCourse?15:plateCourse?13:8);
     assert.equal(data.receipts[6].request.source,'artifice:recipe:bound-wedge');
     assert.equal(JSON.parse(data.receipts[6].request.evidence).elapsedTicks,16);
     assert.equal(extracted.request.source,'harvest:mining:gleamstep-rime-quartz');
@@ -397,9 +621,14 @@ try{
       assert.equal(JSON.parse(flake.request.evidence).elapsedTicks,8);
       assert.equal(JSON.parse(plates.request.evidence).elapsedTicks,20);
       report.slatePlates={flake,plates,expectedStock};
-    }else await menu();
-    if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
-    await page.locator('#save').click();
+    }
+    if(windowCourse){
+      const receipts=data.receipts.slice(-3);
+      assert.deepEqual(receipts.map(row=>row.request.source),[
+        'artifice:recipe:stone-grit','artifice:recipe:frontier-cut-wind-window','artifice:recipe:frontier-lichen-dye']);
+      assert.deepEqual(receipts.map(row=>JSON.parse(row.request.evidence).elapsedTicks),[7,24,18]);
+      report.windWindow={receipts,expectedStock};
+    }
     await context.setOffline(true);
     assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
@@ -1509,6 +1738,7 @@ try{
       const scope=[GAMEPLAY_DB,GAMEPLAY_STORE,V8_ACTIVE_KEY,V8_STORAGE_PREFIX];
       const ascentScope='adventure:windcut-first-ascent', hollowScope='adventure:windcut-under-crown';
       const gleamstepScope='adventure:gleamstep-return-route', crewScope='adventure:gleamstep-crew-cordage';
+      const returnMarkScope='adventure:needlewatch-return-mark';
       const readRecord=([name,store,activeKey,storagePrefix,key,revision])=>new Promise((resolve,reject)=>{
         const request=indexedDB.open((localStorage.getItem(activeKey)==='1'?storagePrefix:'')+name);
         request.onerror=()=>reject(request.error);
@@ -1537,7 +1767,8 @@ try{
       const underCrownRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Under the Crown',exact:true})});
       const returnRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The Return Route',exact:true})});
       const crewRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'A Line for the Next Crew',exact:true})});
-      let hollowSettled=null,returnSettled=null,crewSettled=null;
+      const markRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The Missing Return Mark',exact:true})});
+      let hollowSettled=null,returnSettled=null,crewSettled=null,markSettled=null;
       const verifyLore=async count=>{
         if(!surveyorLore)return [];
         const {windcutSurveyorLore}=await import('../src/veilreach-expansion/frontier-quests.mjs');
@@ -1681,10 +1912,12 @@ try{
       }
       if(crewCordage){
         report.stage='accept A Line for the Next Crew';
+        const course=botany?'v676-botanical-crew-rush-witnesses.json':'v568-crew-cordage-native.json';
         const plants=JSON.parse(await readFile(new URL(
-          '../docs/developer-checkpoints/evidence/2026-12-12/v568-crew-cordage-native.json',import.meta.url),'utf8')).plants;
+          '../docs/developer-checkpoints/evidence/2026-12-12/'+course,import.meta.url),'utf8')).plants;
         const inventory=page.locator('#frontierInventory');
         await journal.click();
+        if(returnMark)assert.equal(await page.getByRole('button',{name:'Begin The Missing Return Mark',exact:true}).count(),0);
         await page.getByRole('button',{name:'Begin A Line for the Next Crew',exact:true}).click();
         await crewRow.getByText('active',{exact:true}).waitFor();
         await recordAt(1,crewScope);
@@ -1694,6 +1927,12 @@ try{
         const harvest=[];
         for(const [index,plant] of plants.entries()){
           report.stage='walk to and gather the original rush '+(index+1);
+          if(botany){
+            await gatherAtNativeSite({...plant,stance:plant.pose});
+            await recordAt(index+2,crewScope);
+            harvest.push({cell:plant.cell,stance:await pose()});
+            continue;
+          }
           await walk('z',plant.pose[2],0);
           const stance=await pose();
           assert.ok(stance.onGround&&!stance.creative);
@@ -1719,11 +1958,66 @@ try{
         await page.getByRole('button',{name:'Complete A Line for the Next Crew',exact:true}).click();
         await crewRow.getByText('completed',{exact:true}).waitFor();
         crewSettled=await recordAt(6,crewScope);
-        report.crewCordage={harvest,receipts:JSON.parse(crewSettled).receipts.map(({request,claim,outcome})=>
+        report.crewCordage={harvest,stagedGroundedHarvest:Boolean(botany),receipts:JSON.parse(crewSettled).receipts.map(({request,claim,outcome})=>
           ({source:request.source,claim,outcome:JSON.parse(outcome)}))};
         assert.deepEqual(report.crewCordage.receipts.map(row=>row.source),[
           'adventure:quest:accept','gathering-harvested','gathering-harvested','gathering-harvested','artifice-crafted',
           'adventure:quest:complete']);
+        await closeJournal();
+      }
+      if(returnMark){
+        report.stage='accept The Missing Return Mark and walk to the original sighting line';
+        await journal.click();
+        await page.getByRole('button',{name:'Begin The Missing Return Mark',exact:true}).click();
+        await markRow.getByText('active',{exact:true}).waitFor();
+        await recordAt(1,returnMarkScope);
+        await closeJournal();
+        await placeAt(windcut,0);
+        await ascend(windcut);
+        await walk('z',gate.z+.49,0);
+        await walk('x',source.spur.x+.5,-Math.PI/2);
+        await walk('x',source.relay.entrance[0]+.65,-Math.PI/2);
+        await walk('z',source.relay.sightingLine[2]+.52,Math.PI);
+        const relayVisit=JSON.parse(await recordAt(2,returnMarkScope));
+        assert.deepEqual(JSON.parse(relayVisit.receipts[1].outcome).point,source.relay.sightingLine);
+        const sighting=await pose();
+        assert.ok(sighting.onGround&&!sighting.creative);
+
+        report.stage='gather and craft the original Windcut Survey Marker Plates after the Relay visit';
+        const [{twig,shards,fiber},{knapping,markSlates}]=await Promise.all([
+          'v664-bound-wedge-quartz-native-course.json','v668-native-slate-plate-ingredients.json',
+        ].map(file=>readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/'+file,import.meta.url),'utf8').then(JSON.parse)));
+        for(const witness of [twig,...shards,knapping])await gatherAtNativeSite(witness);
+        const {wedgeFiber}=JSON.parse(await readFile(new URL(
+          '../docs/developer-checkpoints/evidence/2026-12-12/v676-botanical-crew-rush-witnesses.json',import.meta.url),'utf8'));
+        await gatherAtNativeSite(fiber);
+        await gatherAtNativeSite(wedgeFiber);
+        const advanced=page.locator('#advancedMenu'),inventory=page.locator('#frontierInventory');
+        await menu();
+        if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+        await inventory.getByRole('button',{name:'Craft Bound Wedge',exact:true}).tap();
+        await inventory.getByText('1 × Bound Wedge',{exact:true}).waitFor();
+        await inventory.getByRole('button',{name:'Equip Bound Wedge',exact:true}).tap();
+        await inventory.getByRole('button',{name:'Craft Flint Flake',exact:true}).tap();
+        await inventory.getByText('2 × Flint Flake',{exact:true}).waitFor();
+        await closer.click();
+        for(const witness of markSlates)await gatherAtNativeSite(witness);
+        await menu();
+        if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+        await inventory.getByRole('button',{name:'Craft Survey Marker Plates',exact:true}).tap();
+        await inventory.getByText('1 × Survey Marker Plates',{exact:true}).waitFor();
+        const craftProof=JSON.parse(await recordAt(3,returnMarkScope)).receipts.at(-1);
+        const harvest=JSON.parse(await readVaultRecord('frontier-survival-v1'));
+        const event=JSON.parse(craftProof.outcome),sourceReceipt=harvest.receipts.at(-1);
+        assert.equal(event.claim,sourceReceipt.claim);
+        assert.equal(event.revision,sourceReceipt.revision);
+        assert.equal(sourceReceipt.request.source,'artifice:recipe:frontier-split-slate-marks');
+        await closer.click();
+        await journal.click();
+        await page.getByRole('button',{name:'Complete The Missing Return Mark',exact:true}).click();
+        await markRow.getByText('completed',{exact:true}).waitFor();
+        markSettled=await recordAt(4,returnMarkScope);
+        report.returnMark={sighting,sourceReceipt,stagedGroundedMaterialVisits:true,receipts:JSON.parse(markSettled).receipts};
         await closeJournal();
       }
       report.stage='reopen the same Adventure receipts offline';
@@ -1762,7 +2056,16 @@ try{
         }
         await crewRow.getByText('completed',{exact:true}).waitFor();
         assert.equal(await recordAt(6,crewScope),crewSettled);
-        await wait(()=>document.querySelector('#frontierInventory li')?.textContent==='1 × Cordage');
+        await wait(()=>[...document.querySelectorAll('#frontierInventory li')].some(item=>item.textContent==='1 × Cordage'));
+      }
+      if(returnMark){
+        if(!await markRow.isVisible()){
+          await closeJournal();
+          await journal.click();
+        }
+        await markRow.getByText('completed',{exact:true}).waitFor();
+        assert.equal(await recordAt(4,returnMarkScope),markSettled);
+        report.returnMark.exactCold=true;
       }
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
       assert.deepEqual(report.errors,[]);
