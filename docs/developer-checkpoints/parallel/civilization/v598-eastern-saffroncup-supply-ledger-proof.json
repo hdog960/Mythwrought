@@ -1,0 +1,51 @@
+{
+  "head": "149febff4446fb3ffc06a7dd45447764cde40628",
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "fixture": "archived v598 ledger and verified native cycle",
+  "originalStaffedCounter": [
+    1939,
+    14,
+    2751
+  ],
+  "originalResident": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+  "cycleZeroPreserved": true,
+  "unstaffedCounterRefused": true,
+  "retiredCounterRefused": true,
+  "before": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 3
+  },
+  "after": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 8,
+    "revision": 4,
+    "lastSupplyCycle": 1
+  },
+  "preservedInventory": {
+    "artifice:material:dry-twig": 1
+  },
+  "retainedReceipts": 12,
+  "receipt": {
+    "revision": 13,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 12,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"itemId\":\"artifice:material:dry-twig\",\"cycle\":1,\"quantity\":1}"
+  },
+  "simultaneousRefreshesSettledOnce": true,
+  "exactOfflineOwnerReopen": true
+}

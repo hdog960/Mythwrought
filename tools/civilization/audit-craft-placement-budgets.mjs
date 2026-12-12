@@ -10,15 +10,21 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, biome = 'desert', y = '10', ...extra] = process.argv.slice(2);
 const baseY = Number(y);
-const largeOnly = extra[0] === '--large';
+const largeOnly = extra.includes('--large');
+const through = extra.find(flag => /^--through=-?\d+$/.test(flag));
+const lastY = through ? Number(through.slice('--through='.length)) : baseY;
 assert.ok(builder && /^[a-z-]+$/.test(biome) && y.trim() === String(baseY) &&
-  Number.isSafeInteger(baseY) && runtimeSectionForY(baseY) !== null && extra.length === Number(largeOnly),
-  'Pass the pinned Builder checkout, optional biome and optional footing height. Add --large for city-size original craft sources.');
+  Number.isSafeInteger(baseY) && runtimeSectionForY(baseY) !== null && Number.isSafeInteger(lastY) &&
+  lastY >= baseY && runtimeSectionForY(lastY) !== null && extra.length === Number(largeOnly) + Number(Boolean(through)),
+  'Pass the pinned Builder checkout, optional biome and optional footing height. Add --through=HEIGHT for an inclusive range or --large for city-size original craft sources.');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const categories = ['armorer', 'blacksmith', 'carpenter', 'lumberyard', 'mill', 'mining-workshop', 'stonemason'];
 const entries = categories.flatMap(category => inherited.query({ biome, category }).filter(({ size }) => largeOnly ? size === 'large' : size !== 'large'));
 assert.ok(entries.length);
-const checked = [];
+const reports = Array.from({ length: lastY - baseY + 1 }, (_, offset) => ({ builderHead, biome, baseY: baseY + offset,
+  ...(largeOnly ? { sizeFilter: 'large' } : {}), horizontalChunkPhases: CHUNK_SIZE ** 2,
+  pack3VerticesPerChunkSection: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, manual14VerticesPerChunkSection: MANUAL14_VERTICES_PER_CHUNK,
+  manual14TotalCells: MANUAL14_MAX_CELLS, checked: [], productionAdmitted: false }));
 for (const { canonicalId, sourceVersion } of entries) {
   const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
   assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), sourceVersion);
@@ -28,22 +34,32 @@ for (const { canonicalId, sourceVersion } of entries) {
   const unresolved = cells.filter(([, , , asset, authored]) => asset.startsWith('pack5:') && !authored?.variant);
   const summary = { canonicalId, sourceVersion, authoredManualCells: originalManual.length,
     originalPack5CellsWithoutVariant: unresolved.length };
-  if (cells.some(([, y]) => runtimeSectionForY(baseY + y) === null)) {
-    checked.push({ ...summary, state: 'native-vertical-bounds' });
-    continue;
+  let geometry;
+  for (const report of reports) {
+    const { baseY, checked } = report;
+    if (cells.some(([, y]) => runtimeSectionForY(baseY + y) === null)) {
+      checked.push({ ...summary, state: 'native-vertical-bounds' });
+      continue;
+    }
+    if (unresolved.length || originalManual.length > MANUAL14_MAX_CELLS) {
+      checked.push({ ...summary, state: unresolved.length ? 'original-variant-missing' : 'manual14-cell-budget' });
+      continue;
+    }
+    geometry ??= {
+      roofs: cells.filter(([, , , asset]) => asset.startsWith('pack3:')).map(([x, y, z, asset, authored]) =>
+        ({ x, y, z, vertices: meshPack3PhysicalAsset(asset, authored?.orientation ?? 'north').vertexCount })),
+      manual: originalManual.map(([x, y, z, asset, authored]) => {
+        const shape = resolveManualFivePackAsset(asset, { orientation: authored?.orientation ?? 'north', variant: authored?.variant });
+        return { at: [x, y, z], asset, numericId: shape.numericId, sourcePack: shape.sourcePack,
+          orientation: shape.orientation, variant: shape.variant, shape };
+      }),
+    };
+    checked.push({ ...summary, ...screenChunkAlignments(geometry, baseY) });
   }
-  if (unresolved.length || originalManual.length > MANUAL14_MAX_CELLS) {
-    checked.push({ ...summary, state: unresolved.length ? 'original-variant-missing' : 'manual14-cell-budget' });
-    continue;
-  }
+}
 
-  const roofs = cells.filter(([, , , asset]) => asset.startsWith('pack3:')).map(([x, y, z, asset, authored]) =>
-    ({ x, z, section: runtimeSectionForY(baseY + y), vertices: meshPack3PhysicalAsset(asset, authored?.orientation ?? 'north').vertexCount }));
-  const manual = originalManual.map(([x, y, z, asset, authored]) => {
-    const shape = resolveManualFivePackAsset(asset, { orientation: authored?.orientation ?? 'north', variant: authored?.variant });
-    return { at: [x, baseY + y, z], asset, numericId: shape.numericId, sourcePack: shape.sourcePack,
-      orientation: shape.orientation, variant: shape.variant, shape };
-  });
+function screenChunkAlignments(geometry, baseY) {
+  const roofs = geometry.roofs.map(roof => ({ ...roof, section: runtimeSectionForY(baseY + roof.y) }));
   let roofPhases = 0;
   const bothPhases = [];
   for (let z = 0; z < CHUNK_SIZE; z++) for (let x = 0; x < CHUNK_SIZE; x++) {
@@ -55,7 +71,7 @@ for (const { canonicalId, sourceVersion } of entries) {
     const pack3Peak = Math.max(0, ...sections.values());
     if (pack3Peak > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) continue;
     roofPhases++;
-    const positioned = manual.map(({ at: [dx, y, dz], ...cell }) => ({ ...cell, at: [x + dx, y, z + dz] }));
+    const positioned = geometry.manual.map(({ at: [dx, y, dz], ...cell }) => ({ ...cell, at: [x + dx, baseY + y, z + dz] }));
     try {
       const { busiestVertices: manual14Peak } = validateManual14ChunkBudgets(positioned);
       bothPhases.push({ phase: [x, z], pack3Peak, manual14Peak });
@@ -63,10 +79,8 @@ for (const { canonicalId, sourceVersion } of entries) {
       if (!error.message.startsWith('Manual 1/4 pre-save GPU chunk vertex budget exceeded')) throw error;
     }
   }
-  checked.push({ ...summary, state: bothPhases.length ? 'owner-budgets-pass' : roofPhases ? 'manual14-chunk-budget' : 'pack3-chunk-budget',
+  return { state: bothPhases.length ? 'owner-budgets-pass' : roofPhases ? 'manual14-chunk-budget' : 'pack3-chunk-budget',
     roofCells: roofs.length, pack3Phases: roofPhases, phasesPassingBothOwners: bothPhases.length,
-    sample: bothPhases.toSorted((a, b) => Math.max(a.manual14Peak, a.pack3Peak) - Math.max(b.manual14Peak, b.pack3Peak)).slice(0, 3) });
+    sample: bothPhases.toSorted((a, b) => Math.max(a.manual14Peak, a.pack3Peak) - Math.max(b.manual14Peak, b.pack3Peak)).slice(0, 3) };
 }
-console.log(JSON.stringify({ builderHead, biome, baseY, ...(largeOnly ? { sizeFilter: 'large' } : {}), horizontalChunkPhases: CHUNK_SIZE ** 2,
-  pack3VerticesPerChunkSection: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, manual14VerticesPerChunkSection: MANUAL14_VERTICES_PER_CHUNK,
-  manual14TotalCells: MANUAL14_MAX_CELLS, checked, productionAdmitted: false }, null, 2));
+console.log(JSON.stringify(through ? { builderHead, biome, reports } : reports[0], null, 2));
