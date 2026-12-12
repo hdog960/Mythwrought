@@ -1,7 +1,7 @@
 import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
@@ -123,6 +123,10 @@ const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, surveyedTrialWildlife],
+  [WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR, [...surveyedTrialWildlife,
+    surveyedAnimal(hopper.id, 'rabbit', [-83.5, 44, 1111.5], nativeIntent),
+    surveyedAnimal('aw:facet-stinger', 'giant-spider', [-96.5, 42, 1091.5], batch2Intent),
+  ]],
 ]);
 
 let seed19Actors;

@@ -24,7 +24,8 @@ import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
 import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, usesSurveyedAetherwildsFungalTrial } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, usesSurveyedAetherwildsRegionalWildlife,
+  usesSurveyedAetherwildsFungalTrial } from '../environment-ground.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -62,7 +63,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   }) : null;
   const surveyedRegional = seed === SURVEYED_AETHERWILDS_GATEWAY_SEED;
   const surveyedDreadmire = surveyedRegional && (generator === WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR ||
-    generator === WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR);
+    usesSurveyedAetherwildsRegionalWildlife(generator));
   const surveyedGolden = surveyedRegional && generator === WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR;
   const regionalTrials = seed === 19 ? createAetherwildsRegionalTrials(composed) :
     surveyedDreadmire ? createAetherwildsRegionalTrials(composed, {

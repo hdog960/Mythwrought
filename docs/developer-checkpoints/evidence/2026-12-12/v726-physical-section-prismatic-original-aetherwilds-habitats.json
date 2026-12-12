@@ -1,0 +1,173 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v89",
+  "region": "prismatic",
+  "observed": [
+    {
+      "id": "aw:prism-hopper",
+      "home": [
+        -83.5,
+        44,
+        1111.5
+      ],
+      "body": {
+        "collision": "aabb",
+        "radius": 0.45999999999999996,
+        "height": 1.375
+      },
+      "stance": [
+        -75.5,
+        44,
+        1115.5
+      ],
+      "admission": [
+        -71.5,
+        44,
+        1116.5
+      ],
+      "admissionIndex": 477,
+      "stanceIndex": 482,
+      "travel": [
+        {
+          "x": -72,
+          "feet": 44,
+          "z": 1116
+        },
+        {
+          "x": -73,
+          "feet": 44,
+          "z": 1116
+        },
+        {
+          "x": -74,
+          "feet": 44,
+          "z": 1116
+        },
+        {
+          "x": -75,
+          "feet": 44,
+          "z": 1116
+        },
+        {
+          "x": -75,
+          "feet": 44,
+          "z": 1115
+        },
+        {
+          "x": -76,
+          "feet": 44,
+          "z": 1115
+        }
+      ],
+      "screened": {
+        "columns": 3,
+        "grounded": 3,
+        "native": 1,
+        "visible": 1
+      },
+      "outward": {
+        "ok": true,
+        "frames": 76,
+        "reached": 6,
+        "reason": null
+      },
+      "returning": {
+        "ok": true,
+        "frames": 77,
+        "reached": 6,
+        "reason": null
+      },
+      "model": {
+        "biome": "prismatic-valley",
+        "hostile": false,
+        "behavior": "hop-away"
+      }
+    },
+    {
+      "id": "aw:facet-stinger",
+      "home": [
+        -96.5,
+        42,
+        1091.5
+      ],
+      "body": {
+        "collision": "aabb",
+        "radius": 0.9500000000000001,
+        "height": 1.45
+      },
+      "stance": [
+        -93.5,
+        43,
+        1099.5
+      ],
+      "admission": [
+        -91.5,
+        44,
+        1103.5
+      ],
+      "admissionIndex": 510,
+      "stanceIndex": 516,
+      "travel": [
+        {
+          "x": -92,
+          "feet": 44,
+          "z": 1103
+        },
+        {
+          "x": -92,
+          "feet": 44,
+          "z": 1102
+        },
+        {
+          "x": -93,
+          "feet": 44,
+          "z": 1102
+        },
+        {
+          "x": -93,
+          "feet": 44,
+          "z": 1101
+        },
+        {
+          "x": -94,
+          "feet": 44,
+          "z": 1101
+        },
+        {
+          "x": -94,
+          "feet": 44,
+          "z": 1100
+        },
+        {
+          "x": -94,
+          "feet": 43,
+          "z": 1099
+        }
+      ],
+      "screened": {
+        "columns": 1084,
+        "grounded": 228,
+        "native": 6,
+        "visible": 1
+      },
+      "outward": {
+        "ok": true,
+        "frames": 111,
+        "reached": 7,
+        "reason": null
+      },
+      "returning": {
+        "ok": true,
+        "frames": 94,
+        "reached": 7,
+        "reason": null
+      },
+      "model": {
+        "biome": "prismatic-valley",
+        "hostile": true,
+        "behavior": "sting-windup"
+      }
+    }
+  ],
+  "refused": []
+}
