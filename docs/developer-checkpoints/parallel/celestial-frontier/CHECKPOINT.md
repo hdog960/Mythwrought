@@ -6,6 +6,7 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier route checkpoint | `6a75b1e588ec3ccc980a844269e2469deb692e28` |
 | Canonical gameplay and v525 evidence source | `885d3472f1d9fa23b37b206bd0c339e86d1c61b8` |
 | Public baseline | `9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f` |
 | Creator-accepted private v512 renderer source | `e2bd0b7ad0f030d82a934cf43f72e33aca5c7fe4` |
@@ -30,6 +31,8 @@ The surveyed upper provider fits Windcut and Gleamstep against the inherited isl
 
 Native verification used the actual v48 underlying world and Pack 2 composition, the candidate upper provider, and the stock Survival physics. Each seed completed the Windcut round trip and both Gleamstep crossing directions. It retained the original dungeon witnesses, used dry landings, and wrote no edits. The test composes the upper provider directly with the native world. Fresh-profile registration, live map residency, Chromium Home Screen save recovery and phone results for the surveyed profile remain open.
 
+Windcut Hollow adds a natural vaulted chamber inside the east buttress. Two entrances from the existing sill make a continuous loop with retained rock above, original walkable support below and a return to the same updraft. The surveyed variant with the Hollow has upper identity `mythwrought-upper-veilreach-frontier-v5` / `celestial-frontier-windcut-hollow-v1`. The native seed 27206 test ascended in Survival from the original ground, walked both passages and the chamber, returned to dry ground and left no edits. The test uses the original v48 ground and the actual upper provider and movement controller in a native composition harness.
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
@@ -40,7 +43,7 @@ Native verification used the actual v48 underlying world and Pack 2 composition,
 | VR03 | Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
 | VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
 | VR05 | Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
-| VR06 | Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
+| VR06 | Windcut Hollow supplies one native composition cave witness. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
 | VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
 | VR08 | Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
 | VR09 | Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
@@ -51,8 +54,8 @@ Native verification used the actual v48 underlying world and Pack 2 composition,
 
 G01 has the v512 acceptance and a creator-assigned Frontier branch. G02–G16 remain open for final closure. Existing native, browser, offline and scope-limited performance receipts are linked through the earlier Frontier history and the canonical evidence register. No weighted Alpha or Frontier completion figure is asserted.
 
-Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492), [#498](https://github.com/hdog960/Mythwrought/issues/498), [#501](https://github.com/hdog960/Mythwrought/issues/501) and [#509](https://github.com/hdog960/Mythwrought/issues/509) govern integration. Private branch publication alone does not select a new release generator or trigger main-only jobs.
+Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492), [#498](https://github.com/hdog960/Mythwrought/issues/498), [#501](https://github.com/hdog960/Mythwrought/issues/501) and [#509](https://github.com/hdog960/Mythwrought/issues/509) govern integration. Frontier branch publication alone does not select a new release generator or trigger main-only jobs.
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. Continue with a natural cave directly reachable from the existing Windcut sill, then resume physical geography and botanical content while UNI evaluates the surveyed provider admission.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. Continue with a disposable integration rehearsal for the fresh profile. Resume physical geography and botanical content while UNI evaluates production admission.

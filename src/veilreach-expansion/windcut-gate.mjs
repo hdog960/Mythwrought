@@ -40,6 +40,21 @@ export function windcutGateBlock(gate,x,y,z){
   return bedding%9<3?material.slate:material.gneiss;
 }
 
+
+// A low loop through the east buttress. The two side passages open onto the
+// original natural sill and join behind the arch wall in a vaulted chamber.
+export function windcutHollowBlock(gate,x,y,z){
+  const height=y-gate.floor;
+  const dx=x+.5-gate.x;
+  const dz=z+.5-gate.z;
+  if(height>=1&&height<=7&&dx>=4.5&&dx<=20.5){
+    const centerline=Math.abs(Math.abs(dz)-6.5);
+    const passage=dx<=16.5&&centerline<=1&&height<=4-centerline;
+    const chamber=Math.hypot((dx-15.5)/5.5,dz/9.5);
+    if(passage||chamber<1&&height<=2+Math.floor(5*Math.sqrt(1-chamber)))return BLOCK.AIR;
+  }
+  return windcutGateBlock(gate,x,y,z);
+}
 export function observeWindcutGate(world,player,isResident){
   const gate=(world.base??world).celestialFrontierGate;
   if(!gate||!player.onGround||Math.abs(player.feet-(gate.floor+1))>.025||
