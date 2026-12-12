@@ -228,3 +228,9 @@ Mount `frontierFieldBindings` and `frontierFieldRecipes` after reviewing the ear
 **Owner** UNI Adventure, Progression and the contributing activity owners. **Status** Requested in the Frontier branch.
 
 Register the initial `frontierAchievements` and the 36 `frontierProgressAchievements` through the original progression owner. Resolve all required receipts in the current world, profile, generation and actor scope. Use `proposeFrontierAchievement` with the authenticated canonical receipt and prior-claim readers, then settle the achievement and optional notification transactionally in the host. Verify stale and wrong-scope receipts, multiple independent witnesses, existing saves and offline idempotence.
+
+## CF-28 · Complete authored aerial dungeon catalog
+
+**Owner** UNI world profiles, Dungeon, Adventure and Artifice. **Status** Requested in the Frontier branch.
+
+Apply the CF-15 and CF-25 receiving contracts to all 24 authored layouts and the corresponding original rewards. The later plans add independently hinged panels and eight distinct multilevel routes. Preserve the primary reward binding and current original world geometry. Use the existing Dungeon owner for real hazard release, puzzle commits, individual panel projection, world edits and scoped quest and reward recovery. Verify exact profile and actor continuity for each admitted layout and repeat the representative offline and mobile path once the owner mounts it.

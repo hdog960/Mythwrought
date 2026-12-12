@@ -14,8 +14,9 @@ const terrain={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 const seed=27206;
 const native=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
 
-test('twelve native dungeons expose seventy-two rooms and distinct guarded progression',()=>{
-  assert.equal(archipelagoDungeons.length,12);
+test('twenty-three native dungeons expose one hundred thirty-eight rooms and distinct guarded progression',()=>{
+  assert.equal(archipelagoDungeons.length,23);
+  let multiLevel=0;
   let hiddenRooms=0;
   const puzzles=new Set(),traps=new Set(),rooms=new Set(),rewards=new Set();
   for(const spec of archipelagoDungeons){
@@ -25,6 +26,7 @@ test('twelve native dungeons expose seventy-two rooms and distinct guarded progr
     assert.equal(plan.rooms.length,6,spec.id);
     assert.equal(reachGraph(plan).rooms.size,6-plan.secretRooms.length,spec.id);
     hiddenRooms+=plan.secretRooms.length;
+    if(new Set(plan.rooms.map(room=>room.y)).size>1)multiLevel++;
     assert.equal(reachGraph(plan,{revealSecrets:true}).rooms.size,6,spec.id);
     assert.equal(reachGraph(plan,{start:plan.secret,revealSecrets:true}).rooms.size,6,spec.id);
     for(const row of plan.rooms)rooms.add(row.id);
@@ -127,9 +129,9 @@ test('twelve native dungeons expose seventy-two rooms and distinct guarded progr
     }
     walk(plan.approach);
   }
-  assert.deepEqual([rooms.size,rewards.size,puzzles.size,traps.size],[72,12,4,traps.size]);
-  assert.ok(traps.size>=8);
-  assert.equal(hiddenRooms,16);
+  assert.deepEqual([rooms.size,rewards.size,puzzles.size,traps.size],[138,23,4,14]);
+  assert.equal(hiddenRooms,35);
+  assert.ok(multiLevel>=6);
 });
 
 test('dungeon provider refuses a rejected site and retains closed original stone',()=>{

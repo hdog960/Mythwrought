@@ -4,9 +4,10 @@ import {trapCatalog} from '../forgotten-depths/traps.mjs';
 import {mountArchipelagoCuts} from './frontier-caverns.mjs';
 import {openFrontierArchipelago} from './frontier-archipelago.mjs';
 import {supplementalArchipelagoDungeons} from './frontier-extra-dungeons.mjs';
+import {lateArchipelagoDungeons} from './frontier-late-dungeons.mjs';
 
 const stone=new Set([BLOCK.DEEPSTONE,rock.gneiss,rock.slate,rock.scree]);
-const room=(id,role,x,z,halfX=2,halfZ=2,height=3)=>Object.freeze({id,role,x,z,halfX,halfZ,height});
+const room=(id,role,x,z,halfX=2,halfZ=2,height=3,level=0)=>Object.freeze({id,role,x,z,halfX,halfZ,height,level});
 function dungeon(slug,layout,island,mouth,depth,rooms,edges,secretRoute,kind,target,solution,relic,clue,extraSecretRoutes=[]){
   return Object.freeze({
     id:'veilreach:'+slug,layout,island,mouth,depth,rooms:Object.freeze(rooms),
@@ -58,7 +59,8 @@ export const archipelagoDungeons=Object.freeze([
   ],[[0,1],[1,2],[2,3],[3,0,'loop'],[3,4],[4,5,'hidden']],[3,4],
   'weighted-pedestals',[1,3,0,2],[],'keel-ballast-measure',
   'Set weights on the two long-axis seals. The crosswise marks indicate empty pans.'),
-  ...supplementalArchipelagoDungeons(dungeon,room)
+  ...supplementalArchipelagoDungeons(dungeon,room),
+  ...lateArchipelagoDungeons(dungeon,room)
 ]);
 
 function definition(id){
@@ -91,7 +93,7 @@ export function planArchipelagoDungeon(source,id){
     for(let dx=row.x-row.halfX;dx<=row.x+row.halfX;dx++)
       for(let dz=row.z-row.halfZ;dz<=row.z+row.halfZ;dz++){
         if(onMouthRamp(dx,dz))continue;
-        if(!clear(dx,dz,bed,row.height,true))return null;
+        if(!clear(dx,dz,bed+row.level,row.height,true))return null;
       }
 
   const doors=new Map();
@@ -99,15 +101,19 @@ export function planArchipelagoDungeon(source,id){
     const door=[];
     const first=spec.rooms[a],last=spec.rooms[b],isX=first.z===last.z;
     if(!isX&&first.x!==last.x)return null;
-    const low=Math.min(isX?first.x:first.z,isX?last.x:last.z);
-    const high=Math.max(isX?first.x:first.z,isX?last.x:last.z);
-    const midpoint=Math.floor((low+high)/2);
+    const axis=isX?'x':'z',width=isX?'halfX':'halfZ';
+    const lowRoom=first[axis]<last[axis]?first:last,highRoom=lowRoom===first?last:first;
+    const low=lowRoom[axis],high=highRoom[axis],midpoint=Math.floor((low+high)/2);
+    const start=low+lowRoom[width],end=high-highRoom[width],rise=highRoom.level-lowRoom.level;
+    if(rise&&end-start<Math.abs(rise))return null;
     for(let along=low;along<=high;along++)for(let across=-1;across<=1;across++){
       const dx=isX?along:first.x+across,dz=isX?first.z+across:along;
       if(onMouthRamp(dx,dz))continue;
-      if(!clear(dx,dz,bed,3,true))return null;
+      const grade=rise?Math.round(rise*Math.max(0,Math.min(1,(along-start)/(end-start)))):0;
+      const support=bed+lowRoom.level+grade;
+      if(!clear(dx,dz,support,3,true))return null;
       if(kind==='hidden'&&along===midpoint)
-        for(let y=bed+1;y<=bed+3;y++){
+        for(let y=support+1;y<=support+3;y++){
           const key=worldKey(x+dx,y,z+dz);
           if(!cuts.has(key))return null;
           door.push(cuts.get(key));
@@ -125,7 +131,7 @@ export function planArchipelagoDungeon(source,id){
      source.get(...approach)!==BLOCK.AIR)return null;
 
   const rooms=Object.freeze(spec.rooms.map(row=>Object.freeze({
-    ...row,x:x+row.x,y:bed,z:z+row.z,point:point(row.x,row.z),optional:row.role==='secret'
+    ...row,x:x+row.x,y:bed+row.level,z:z+row.z,point:point(row.x,row.z,bed+row.level),optional:row.role==='secret'
   })));
   const edges=Object.freeze(spec.edges.map(([a,b,kind='passage'],index)=>Object.freeze({
     id:id+':path-'+index,a:rooms[a].id,b:rooms[b].id,kind
@@ -134,7 +140,7 @@ export function planArchipelagoDungeon(source,id){
   const [trap]=trapCatalog({dungeonId:id,rooms},{gates:[],view:()=>({cell:(...cell)=>read(...cell)===BLOCK.AIR?2:1})});
   const workshop=rooms.find(row=>row.role==='puzzle');
   const stations=Object.freeze([[-3,0],[0,-3],[3,0],[0,3]].map(([dx,dz],index)=>Object.freeze({
-    id:'station-'+index,cell:Object.freeze([workshop.x+dx,bed+1,workshop.z+dz])
+    id:'station-'+index,cell:Object.freeze([workshop.x+dx,workshop.y+1,workshop.z+dz])
   })));
   const puzzle=Object.freeze({
     id:'puzzle:'+workshop.id,roomId:workshop.id,kind:spec.kind,target:spec.target,stations,clue:spec.clue
