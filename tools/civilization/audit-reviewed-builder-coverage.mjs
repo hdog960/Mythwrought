@@ -6,15 +6,18 @@ import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gunzip } from 'node:zlib';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { villageExtensionPlacementOutcome, villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
 import { settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, receivingFlag, ...extra] = process.argv.slice(2);
+const [builder, ...flags] = process.argv.slice(2);
+const receivingFlag = flags.find(flag => flag.startsWith('--receiving='));
 const receiving = receivingFlag?.startsWith('--receiving=') && receivingFlag.slice('--receiving='.length);
-assert.ok(builder && !extra.length && (receivingFlag === undefined || receiving),
-  'Pass the detached Builder source checkout and optionally --receiving=CHECKOUT for the review packets.');
+const inspectMaterials = flags.includes('--fixture-materials');
+assert.ok(builder && flags.length === Number(Boolean(receiving)) + Number(inspectMaterials),
+  'Pass the detached Builder source checkout and optionally --receiving=CHECKOUT. Add --fixture-materials to inspect the outstanding exact versions.');
 const gitReceiving = (...args) => execFileSync('git', ['-C', receiving, ...args], { encoding: 'utf8' }).trim();
 const receivingHead = receiving && gitReceiving('rev-parse', 'HEAD');
 if (receiving) assert.equal(gitReceiving('status', '--porcelain', '--untracked-files=all', '--', 'assets/civilization'), '',
@@ -157,6 +160,43 @@ const extensions = await inspectCommissionedExtensions();
 const combinedVersions = new Set(effectiveVersions);
 for (const { placement: { canonicalId, sourceVersion } } of extensions) combinedVersions.add(canonicalId + ':' + sourceVersion);
 
+async function inspectOriginalMaterials(outstanding) {
+  const screened = [];
+  for (const { canonicalId, sourceVersion } of outstanding) {
+    const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+    assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), sourceVersion, canonicalId);
+    const cells = blueprint.placements ?? blueprint.voxels ?? blueprint.cells;
+    assert.ok(Array.isArray(cells), canonicalId);
+    const dependencies = new Set(), unresolved = new Map();
+    for (const cell of cells) {
+      const asset = cell.asset ?? cell.material ?? cell.ref;
+      if (!/^pack[1-5]:/.test(asset ?? '')) continue;
+      const numericId = cell.numericId ?? cell.candidateId ?? null, variant = cell.variant ?? null;
+      const orientation = cell.orientation ?? cell.facing;
+      const facing = ['north', 'east', 'south', 'west', 0, 1, 2, 3].includes(orientation) ? orientation : 'north';
+      const key = JSON.stringify([asset, numericId, variant, facing]);
+      if (dependencies.has(key)) {
+        if (unresolved.has(key)) unresolved.get(key).cells++;
+        continue;
+      }
+      dependencies.add(key);
+      try {
+        // Resolve the serialized variant and family only. Native support and orientation still require a separate check.
+        resolveManualFivePackAsset(asset, { numericId, variant, orientation: facing });
+      } catch (error) {
+        if (!(error instanceof RangeError || error instanceof TypeError) &&
+            !/^(Ambiguous manual family|Pack 5 requires an explicit authored variant)/.test(error.message)) throw error;
+        unresolved.set(key, { asset, firstAt: cell.at ?? [cell.x, cell.y, cell.z], cells: 1, reason: error.message });
+      }
+    }
+    const { biome, category, size } = inherited.get(canonicalId);
+    screened.push({ canonicalId, sourceVersion, biome, category, size, dependencySignatures: dependencies.size,
+      unresolved: [...unresolved.values()] });
+  }
+  return { sources: screened.length, sourcesWithUnresolvedReferences: screened.filter(row => row.unresolved.length).length,
+    screened };
+}
+
 async function inspectFrozenFixtures() {
   const root = resolve(builder, 'docs/building-pool/unified');
   const { rows } = JSON.parse(await readFile(resolve(root, 'qualification/fixture-placement-candidates.json'), 'utf8'));
@@ -193,7 +233,8 @@ async function inspectFrozenFixtures() {
     inherited.get(canonicalId).sourceVersion === sourceVersion && !combinedVersions.has(canonicalId + ':' + sourceVersion));
   const awaitingByBiome = Object.fromEntries(Object.entries(Object.groupBy(outstanding, row => inherited.get(row.canonicalId).biome))
     .map(([biome, fixtures]) => [biome, fixtures.length]));
-  return { records: rows.length, evidenceFiles: evidenceHashes.size, alreadyScoped, awaitingByBiome, superseded };
+  return { records: rows.length, evidenceFiles: evidenceHashes.size, alreadyScoped, awaitingByBiome, superseded,
+    ...(inspectMaterials ? { serializedMaterialScreen: await inspectOriginalMaterials(outstanding) } : {}) };
 }
 
 const frozenFixtures = await inspectFrozenFixtures();

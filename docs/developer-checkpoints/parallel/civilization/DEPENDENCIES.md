@@ -143,6 +143,7 @@ The partial native Desert town network on seed −1247 has both original Redwash
 ```sh
 node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-identity.test.mjs tests/civ-village-connection.test.mjs tests/civ-site-survey.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-plot-surface-kind.test.mjs
 node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT
+node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT --receiving=V590_CHECKOUT --fixture-materials
 node tools/civilization/audit-settlement-catalog-offer.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-city-actor-step.mjs CITY_STAGE ACTOR_STREET_REPORT
 node tools/civilization/audit-original-schoolhouse-workday.mjs BUILDER_CHECKOUT SCHOOLHOUSE_STAGE SCHOOLHOUSE_REPORT
