@@ -1,0 +1,53 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "catalogIdentities": 3030,
+  "expectedIndexSha256": "ae218fbdd48126fde507161852c482da7512a3c32c18129048fd43de903ed608",
+  "indexBytes": 913611,
+  "indexRequests": 4,
+  "wrongIndexRefused": true,
+  "geometryReadsDuringOpen": 0,
+  "streamedIdentities": [
+    {
+      "canonicalId": "r1:house:desert:medium:019",
+      "producerId": "r1:house:desert:medium:019",
+      "version": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:010",
+      "producerId": "r1:house:desert:medium:010",
+      "version": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "producerId": "r1:house:desert:medium:011",
+      "version": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4"
+    }
+  ],
+  "browserProof": {
+    "chromium": "156.0.8078.79",
+    "available": 12,
+    "productionAdmissions": 0,
+    "secureContext": true,
+    "geometryReadsDuringOpen": 0,
+    "canonicalId": "r1:house:desert:medium:019",
+    "producerId": "r1:house:desert:medium:019",
+    "version": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+    "bytes": 981673,
+    "reviewed": {
+      "wrongPin": true,
+      "wrongScope": true,
+      "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+      "pavingSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+      "admittedVersions": 12,
+      "geometryReads": 0
+    }
+  },
+  "exactStreamedVersions": 3,
+  "largestPayload": 981673,
+  "sameSourceCoalesced": true,
+  "twoLoadBound": true,
+  "truncatedRefused": true,
+  "unavailableRefused": true,
+  "oversizedStreamCanceled": true
+}

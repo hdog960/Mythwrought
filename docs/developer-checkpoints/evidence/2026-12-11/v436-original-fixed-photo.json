@@ -1,0 +1,83 @@
+{
+  "release": "20261211-polish-photo-rc1",
+  "testedRuntimeHead": "18d2bf58e55ed5352b24e3096d077e9f750fd1bc",
+  "testedHarnessHead": "35468547a3e2d4209aef069acb5f25f2172bce90",
+  "canonicalRuntimeHead": "e14c136cb75ca032be56d07b3d8681fb2e4702b7",
+  "originalSourceHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "manifestSha256": "bb78edbf069e833ebdb186047d1d4ba22877e2525c79ff814bcdf6a79d7deb41",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "cacheSources": 939,
+  "publicAssets": 937,
+  "focusedTestsPassed": 162,
+  "retainedPhotoNativeTestsPassed": 33,
+  "installedPhotoRecorderReplay": {
+    "release": "20261211-polish-photo-rc1",
+    "chromium": "156.0.8078.79",
+    "png": {
+      "dimensions": [
+        596,
+        369
+      ],
+      "bytes": 234512,
+      "sampledColors": 1496,
+      "sha256": "2bc290bb28d638dd237fe1dc4a3c796b758a22fb25a8e526d4aad15757a89029",
+      "verifiedDownload": true,
+      "sameFrameCanvas": [
+        596,
+        369
+      ]
+    },
+    "replacedUrlRevoked": true,
+    "resizeReleased": true,
+    "contextLossReleased": true,
+    "gameplayPosePreserved": true,
+    "recorderExcludedDuringPhoto": true,
+    "recorderAfterPhoto": {
+      "fps": 24,
+      "audio": 0,
+      "video": 1
+    },
+    "saveSha256": "96da6a1ea213165ccdd826d5a302913397e42423bf6fe85af5222ce88a0e55c8",
+    "coldOfflineSaveExact": true
+  },
+  "chromiumInstalledUpdate": {
+    "priorRelease": "20261211-polish-camera-motion-rc1",
+    "release": "20261211-polish-photo-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/photo/live.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 931,
+    "verifiedCandidateAssets": 937,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/*.test.mjs tests/polish/{camera,photo,sound}/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs tests/*camera*.test.mjs",
+    "Serve the exact checkout over loopback HTTP and run node tests/polish/photo-browser.mjs with optional MYTHWROUGHT_PHOTO_URL."
+  ],
+  "scope": [
+    "The six Photo source modules match the original UNI source. The host confirms only a completed actual frame at the original field of view.",
+    "The browser exercised a real native PNG encode and download, URL replacement, resize and WebGL loss, reciprocal video exclusion and the existing video-only recorder after release.",
+    "Original Photo file limits, the original video source and the 24 MiB video cap remain in force. Physical iPhone recording and native share are open.",
+    "The focused suite passed on exact v436. The complete 2,612-test root regression was last verified at v428."
+  ],
+  "nextSource": {
+    "twilightModule": "src/polish/sky/twilight-stars.mjs",
+    "twilightTests": "tests/polish/sky/twilight-stars.test.mjs",
+    "originalCommit": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+    "isolatedTestsPassed": 8,
+    "mountedInCurrentRelease": false
+  }
+}

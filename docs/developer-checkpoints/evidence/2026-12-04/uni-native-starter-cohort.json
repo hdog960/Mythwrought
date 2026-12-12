@@ -1,0 +1,240 @@
+{
+  "release": "20261204-uni-starter-cohort-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+  "revision": 2,
+  "actor": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "position": [
+      103.5,
+      -61,
+      98.5
+    ],
+    "state": "idle"
+  },
+  "nativeDrawOnColdReopen": false,
+  "canonicalReadOnly": true,
+  "legacyAndOrdinarySidecarsUnchanged": true,
+  "starterBirth": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "origin": [
+      103.5,
+      -61,
+      98.5
+    ],
+    "homeChunk": "6,6,-4",
+    "observer": [
+      96.5,
+      -65,
+      104.5
+    ],
+    "worldRevision": 0
+  },
+  "manualSpawnRefused": true,
+  "staleSourceRevoked": true,
+  "nativeMineCommitted": true,
+  "coldHealth": null,
+  "combat": {
+    "revision": 26,
+    "settlement": "civ:surface-v1:180:-4:-3",
+    "attackPending": null,
+    "inventory": {
+      "revision": 2,
+      "stock": {
+        "artifice:material:dry-twig": 3
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100
+      }
+    },
+    "health": null,
+    "receipts": [
+      "civ:placement",
+      "mob:adopt-legacy-roster",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear"
+    ],
+    "lootReceipt": {
+      "revision": 13,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "mob:starter-lethal-hit",
+        "sourceRevision": "civ-native-1",
+        "attemptId": "152cbb3d-953e-476e-b9ed-6d342d48b0c9",
+        "expectedRevision": 12,
+        "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"152cbb3d-953e-476e-b9ed-6d342d48b0c9\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"f4c65a02\",\"hitId\":\"152cbb3d-953e-476e-b9ed-6d342d48b0c9\",\"eye\":[104.5,-59.44900375,98.5],\"forward\":[-0.6893121397389309,-0.7244644739450904,4.220819527723474e-17],\"worldRevision\":1}"
+      },
+      "claim": "loot:mob-50-1",
+      "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-1\",\"speciesId\":\"goblin\",\"sourceRevision\":\"civ-native-1\",\"tableId\":\"artifice:loot:goblin-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"inventoryRevision\":1,\"actorId\":\"civ-builder\",\"healthBefore\":7,\"healthAfter\":0,\"rosterBefore\":\"f4c65a02\",\"rosterAfter\":\"f510b882\"}"
+    },
+    "priorDigest": "3900b0d7cecc8f44668c3aa26e7bd75c1c93a30be8dca27036b061ebe210d688",
+    "clearStatuses": [
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed"
+    ]
+  },
+  "coldDefeatAndLootPreserved": true,
+  "visibleInventory": "2 × Dry Twig",
+  "inventoryUpdatedOnAwardAndReopen": true,
+  "cohort": {
+    "births": [
+      {
+        "id": "mob-50-1",
+        "species": "goblin",
+        "origin": [
+          103.5,
+          -61,
+          98.5
+        ],
+        "homeChunk": "6,6,-4",
+        "observer": [
+          96.5,
+          -65,
+          104.5
+        ],
+        "worldRevision": 0
+      },
+      {
+        "id": "mob-50-2",
+        "species": "zombie",
+        "origin": [
+          105.5,
+          -60,
+          93.5
+        ],
+        "homeChunk": "6,5,-4",
+        "observer": [
+          104.5,
+          -59,
+          88.5
+        ],
+        "worldRevision": 0
+      }
+    ],
+    "second": {
+      "revision": 26,
+      "settlement": "civ:surface-v1:180:-4:-3",
+      "attackPending": null,
+      "inventory": {
+        "revision": 2,
+        "stock": {
+          "artifice:material:dry-twig": 3
+        },
+        "capacity": {
+          "artifice:equipment:flint-dirk": 100,
+          "artifice:equipment:flint-knife": 100,
+          "artifice:equipment:splitwood-sword": 100,
+          "artifice:equipment:stoneback-seax": 100,
+          "artifice:material:clay-lump": 100,
+          "artifice:material:dry-twig": 100,
+          "artifice:material:flint-shard": 100,
+          "artifice:material:plant-fiber": 100,
+          "artifice:tool:bound-wedge": 100,
+          "artifice:tool:clay-faced-mallet": 100,
+          "artifice:tool:flint-edge-chisel": 100,
+          "artifice:tool:flint-point-pick": 100
+        }
+      },
+      "health": null,
+      "receipts": [
+        "civ:placement",
+        "mob:adopt-legacy-roster",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-lethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-lethal-hit",
+        "mob:attack-clear"
+      ],
+      "lootReceipt": {
+        "revision": 25,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-lethal-hit",
+          "sourceRevision": "civ-native-2",
+          "attemptId": "5098f38e-35a3-4802-988b-31e9c41eb9ec",
+          "expectedRevision": 24,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"5098f38e-35a3-4802-988b-31e9c41eb9ec\",\"sourceRevision\":\"civ-native-2\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"b2d3689f\",\"hitId\":\"5098f38e-35a3-4802-988b-31e9c41eb9ec\",\"eye\":[104.5,-58.44900375,92.5],\"forward\":[0.6228625772932802,-0.4733755587428917,0.6228625772932803],\"worldRevision\":2}"
+        },
+        "claim": "loot:mob-50-2",
+        "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-2\",\"speciesId\":\"zombie\",\"sourceRevision\":\"civ-native-2\",\"tableId\":\"artifice:loot:zombie-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1}],\"inventoryRevision\":2,\"actorId\":\"civ-builder\",\"healthBefore\":8,\"healthAfter\":0,\"rosterBefore\":\"b2d3689f\",\"rosterAfter\":\"b304d07c\"}"
+      },
+      "priorDigest": "3900b0d7cecc8f44668c3aa26e7bd75c1c93a30be8dca27036b061ebe210d688",
+      "clearStatuses": [
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed",
+        "committed"
+      ]
+    },
+    "visibleInventory": [
+      "3 × Dry Twig"
+    ],
+    "earlierLootPreserved": true
+  },
+  "physicalPlacementUnchanged": true
+}

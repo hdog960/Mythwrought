@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated photo fixture</title>
+<style>body{font:1rem system-ui;background:#20282e;color:white;margin:1rem}canvas{display:block;max-width:100%;height:auto}button,input{margin:.35rem;min-height:44px}img{max-width:100%;display:block} [hidden]{display:none!important} :focus-visible{outline:3px solid orange}</style>
+<h1>Photo mode fixture</h1><canvas width="320" height="180" aria-label="Test scene"></canvas><p data-hud>Ordinary HUD</p><div data-controls></div>
+<script type="module">
+import {createPhotoSession} from '../../../src/polish/photo/session.mjs';
+import {createPhotoExport} from '../../../src/polish/photo/export.mjs';
+import {mountPhotoControls} from '../../../src/polish/photo/controls.mjs';
+const canvas=document.querySelector('canvas'),hud=document.querySelector('[data-hud]'),root=document.querySelector('[data-controls]');
+const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:false});if(!gl)throw Error('WebGL2 unavailable');
+const hostState={fov:73.5,actions:true,cosmetics:true,recording:false,leased:false};
+function draw(){gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0.5,1,1);gl.clear(gl.COLOR_BUFFER_BIT);}
+draw();
+const host={acquire(){if(hostState.recording||hostState.leased)return null;const prior={...hostState},hidden=hud.hidden;hostState.leased=true;hud.hidden=true;hostState.actions=false;hostState.cosmetics=false;return {originalFov:prior.fov,setFov(fov){hostState.fov=fov;return true;},release(){Object.assign(hostState,prior);hud.hidden=hidden;}};},afterDraw(callback){const frame=requestAnimationFrame(()=>{draw();callback(canvas);});return ()=>cancelAnimationFrame(frame);}};
+const liveURLs=new Set();const urls={createObjectURL(blob){const url=URL.createObjectURL(blob);liveURLs.add(url);return url;},revokeObjectURL(url){liveURLs.delete(url);URL.revokeObjectURL(url);}};
+const session=createPhotoSession({host,urls}),exporter=createPhotoExport({session,document,navigator}),controls=mountPhotoControls({root,session,exporter,canvas});
+// Fixture inspection only; no production host implementation.
+window.photoFixture={hostState,session,controls,liveURLs,gl};
+</script></html>

@@ -1,0 +1,30 @@
+{
+  "release": "20261204-aw-lightning-rod-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 545,
+  "site": "aw:gateway:v2:19:122:-27:146",
+  "firstOreRecovery": 3,
+  "craftedRevision": 12,
+  "receipt": {
+    "revision": 12,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:lightning-rod",
+      "attemptId": "aw:gateway:v2:19:122:-27:146:rod",
+      "expectedRevision": 11,
+      "sourceRevision": "terrain:5",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:19:122:-27:146\",\"pedestal\":{\"x\":122,\"y\":-24,\"z\":146},\"revision\":5}"
+    },
+    "claim": "aw:gateway:v2:19:122:-27:146:rod",
+    "outcome": "{\"inputs\":[{\"item\":\"aetherheart\",\"quantity\":1},{\"item\":\"veil-metal\",\"quantity\":3},{\"item\":\"luminal-stone\",\"quantity\":2}],\"output\":{\"item\":\"aetherwilds-lightning-rod\",\"quantity\":1}}"
+  },
+  "inventory": {
+    "aetherheart": 0,
+    "veil-metal": 0,
+    "luminal-stone": 0,
+    "aetherwilds-lightning-rod": 1
+  },
+  "atomicAbort": true,
+  "insufficientInputsHidden": true,
+  "exactColdReplay": true
+}

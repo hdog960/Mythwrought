@@ -1,0 +1,509 @@
+import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activity.mjs';
+import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
+  grantPrivateBotanicalHarvest, grantPrivateMineralHarvest, privateBotanicalItem, privateHandcraftRecipe, privateInventoryItems,
+  privateWaxSeal, privateWeatherSealant, privateSplitSlate, privateSurveyMarkerPlates,
+  frontierWindWindow, frontierLichenDye, frontierRimeSightWindow, frontierLichenMordant,
+  frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
+  frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
+  grantPrivateMeadowDew,
+  frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
+  readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
+import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
+import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
+import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
+import { SKY_DAY_MS } from '../world-clock.mjs';
+import { windcutKitePerches } from './mounted-windcut-kite.mjs';
+import { NEEDLEBEAK_MOLT_SPECIES, needlebeakMoltPerch } from './mounted-surveyed-frontier-fauna.mjs';
+import { frontierAncientItem, frontierAncientSource, frontierClayLump, frontierMineralItems, frontierNativeMaterial,
+  frontierStarterItems } from './frontier-material-sources.mjs';
+import { observeAncientFrontierMaterial, observeArchipelagoOrganic } from './frontier-rare-materials.mjs';
+import { frontierFieldVial, frontierFieldVialRecipe, hasFrontierFieldVial, meadowDawnDew, meadowDewResource,
+  verifyFrontierDewEvidence } from './frontier-field-vial.mjs';
+
+export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
+export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
+export const gleamstepCordage = privateInventoryItems.find(item => item.id === gleamstepCordageRecipe.outputs[0].itemId);
+const flintFlakeRecipe=privateHandcraftRecipe('artifice:recipe:flint-flake');
+const flintFlake=privateInventoryItems.find(item=>item.id===flintFlakeRecipe.outputs[0].itemId);
+const stoneGritRecipe=privateHandcraftRecipe('artifice:recipe:stone-grit');
+const stoneGrit=privateInventoryItems.find(item=>item.id===stoneGritRecipe.outputs[0].itemId);
+const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:gleamstep-rush',
+  block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
+const initialState = '{}';
+const needlebeakResource='veilreach:resource:needlebeak-flight-feather';
+const dewSource='harvest:foraging:meadow-dawn-dew';
+const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every(Number.isSafeInteger);
+const sameCell = (a,b) => validCell(a) && validCell(b) && a.every((value,index) => value === b[index]);
+const claim = (binding,cell,cycle) => binding.slug + ':' + cell.join(':') + (cycle===null?'':':'+cycle);
+const validTime = time => Number.isSafeInteger(time) && time >= 0 && time <= Number.MAX_SAFE_INTEGER-SKY_DAY_MS;
+const harvestKind = binding => binding.kind??'foraging';
+const attemptOutcome = Object.freeze({foraging:'harvest-request',mining:'mining-request',woodcutting:'timber-request'});
+
+function nextCycle(previous,time) {
+  if (!validTime(time)) return null;
+  if (!previous) return 1;
+  return previous.readyAt!==null && time>=previous.readyAt ? previous.cycle+1 : null;
+}
+
+function naturalRush(world, cell) {
+  const base = world.base ?? world;
+  return isGleamstepHarvestGenerator(base.generationProfile?.generator) && validCell(cell) &&
+    base.naturalAndLandmarkBlock(...cell) === GLEAMSTEP_RUSH_ID;
+}
+
+const hasConstruction = (world,cell) => world.getPack2State?.(...cell) || world.pack3Runtime?.get?.(cell) ||
+  world.manual14Layer?.get?.(cell) || world.pack5Layer?.cell?.(cell);
+
+function bindingAt(world, cell) {
+  if (naturalRush(world, cell)) return rush;
+  if (!validCell(cell)) return null;
+  const base = world.base ?? world;
+  const row = (base.celestialFrontierBotany??base.celestialFrontierLanterncaps)?.find(row => sameCell(row.cell,cell));
+  if(!row)return frontierNativeMaterial(world,cell);
+  const {plant}=row,item=privateBotanicalItem(plant.id);
+  if(!item)return null;
+  const slug=plant.id.slice('veilreach:flora:'.length);
+  return {slug,source:'harvest:foraging:'+slug,block:veilreachBotanicalId(plant.id),item,
+    renewal:plant.harvest.renewAfter,sourceClass:slug==='hollow-lanterncap'?'fungal':'herb',plantId:plant.id};
+}
+
+export function frontierBotanicalItems(world) {
+  const base=world.base??world, sources=base.celestialFrontierBotany??base.celestialFrontierLanterncaps??[];
+  return [...new Set(sources.map(({plant})=>privateBotanicalItem(plant.id)).filter(Boolean))];
+}
+
+export function frontierInventoryCatalog(world) {
+  const base=world.base??world, botanical=frontierBotanicalItems(world);
+  const rushes=isGleamstepHarvestGenerator(base.generationProfile?.generator);
+  const wax=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:gleamstep-crown-cushion'));
+  const mining=Boolean(base.celestialFrontierBotany),kites=windcutKitePerches(world).length>0;
+  const ancient=frontierAncientItem(world);
+  const canFitBearing=mining&&Boolean(base.celestialFrontierNeedlewalkVault);
+  const pegRecipe=privateHandcraftRecipe('artifice:recipe:wooden-peg');
+  const peg=privateInventoryItems.find(item=>item.id==='artifice:material:wooden-peg');
+  const field=hasFrontierFieldVial(world);
+  const blank=privateInventoryItems.find(item=>item.id==='artifice:material:clay-blank');
+  const slat=privateInventoryItems.find(item=>item.id==='artifice:material:splitwood-slat');
+  const slatRecipe=privateHandcraftRecipe('artifice:recipe:splitwood-slat');
+  const hasLichen=mining&&botanical.includes(privateBotanicalItem('veilreach:flora:windcut-sill-lichen'));
+  return {
+    items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
+      ...(mining?[...frontierStarterItems,...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
+      ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
+      ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
+      ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,meadowDawnDew]:[]),
+      ...(kites&&hasLichen?[slat,frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
+    recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
+      ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge'),flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
+      ...(hasLichen?[frontierLichenDye]:[]),...(kites||field?[pegRecipe]:[]),...(kites?[frontierKiteVane]:[]),
+      ...(field?[privateHandcraftRecipe('artifice:recipe:clay-blank'),frontierFieldVialRecipe]:[]),
+      ...(kites&&hasLichen?[slatRecipe,frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
+  };
+}
+
+function originalCell(world, cell) {
+  const base = world.base ?? world;
+  return !world.edits?.has(worldKey(...cell)) && !hasConstruction(world,cell) &&
+    world.get(...cell) === base.naturalAndLandmarkBlock(...cell);
+}
+
+function support(cell) { return [cell[0], cell[1] - 1, cell[2]]; }
+
+export function canRenewGleamstepRush(world,cell) {
+  if (!naturalRush(world,cell) || world.get(...cell)!==BLOCK.AIR || world.edits?.get(worldKey(...cell))!==BLOCK.AIR ||
+      hasConstruction(world,cell)) return false;
+  return originalCell(world,support(cell));
+}
+
+export function observeFrontierHarvest({world,player,eye,direction,residentAt,creative,revision,tool=null}) {
+  if (creative !== false || !player?.onGround || !Number.isSafeInteger(revision) || revision < 0 ||
+      !collides(world,player.x,player.feet-.025,player.z)) return null;
+  const hit = raycast(world,eye,direction,6);
+  const cell = hit?.hit;
+  const binding = bindingAt(world,cell);
+  if (!binding || world.get(...cell) !== binding.block || binding.tool&&binding.tool!==tool) return null;
+  for (const point of [cell,...(binding.witness??[support(cell)])]) {
+    if (!residentAt(...point) || !originalCell(world,point)) return null;
+  }
+  if(binding.preserve&&observeAncientFrontierMaterial({source:frontierAncientSource(world),world,eye,direction,
+    mode:'survival',tool,isResident:residentAt,verifyAction:({cell:sample})=>sameCell(sample,cell)})?.id!==binding.resourceId)
+    return null;
+  return {cell,distance:hit.distance,revision};
+}
+
+export function observeGleamstepFiber(options) {
+  const observed = observeFrontierHarvest(options);
+  return observed && naturalRush(options.world,observed.cell) ? observed : null;
+}
+
+export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime,
+  canRenewBotany=()=>false,readEquipped=()=>null,readNearbyMolts=()=>[],readDew=()=>null}) {
+  const base = world.base ?? world;
+  const profileId = base.generationProfile?.generator;
+  if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany && !base.celestialFrontierLanterncaps) || !isCurrent())
+    throw Error('Frontier gathering is unavailable');
+  const scope = {worldId:'world:'+base.seed,profileId,generation:'frontier-survival-v1'};
+  const recipes = new Map(frontierInventoryCatalog(world).recipes.map(recipe=>[recipe.id,recipe]));
+  const identify = (binding,cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,
+    attempt:claim(binding,cell,cycle),source:binding.source,kind:harvestKind(binding),cell});
+  const evidence = (binding,cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(binding,cell,cycle),expectedRevision:epoch,
+    outcome:attemptOutcome[harvestKind(binding)]});
+  const outcome = ({binding,cell,readyAt}) => JSON.stringify({kind:'harvest-collected',cell,itemId:binding.item.id,quantity:1,
+    ...(readyAt===null?{}:{readyAt})});
+  let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
+  const kitePerches=windcutKitePerches(world), needlebeak=needlebeakMoltPerch(world);
+  const molt=kitePerches.length?{perches:kitePerches,source:'harvest:foraging:windcut-kite-molt',prefix:'kite-molt',
+    item:frontierKiteQuill,grant:grantPrivateWindcutQuill,label:'Collect molted quill'}:
+    needlebeak?{perches:[needlebeak],source:'harvest:foraging:needlebeak-flight-feather',prefix:'needlebeak-flight-feather',
+      item:frontierNeedlebeakFeather,grant:grantPrivateNeedlebeakFeather,label:'Collect Flight Feather',resourceId:needlebeakResource}:null;
+  let quills=new Map(),pendingMolt=null;
+  let dewSamples=new Map(),pendingDew=null;
+  const hasFieldVial=recipes.has(frontierFieldVialRecipe.id);
+  let adventureEvents=Object.freeze([]);
+  let sourceEvents=Object.freeze([]);
+  let pending = null, pendingTime = null, crafting = null, inFlight = false, disposed = false;
+  const available = () => !disposed && isCurrent() === true;
+  function observation(attempt) {
+    const target = available() && readTarget();
+    if (!target || !sameCell(target.cell,attempt.cell)) return null;
+    const binding = bindingAt(world,target.cell);
+    const cycle=nextCycle(harvested.get(worldKey(...target.cell)),readTime());
+    if (!binding || cycle===null || claim(binding,target.cell,cycle)!==attempt.attempt ||
+        binding.tool&&(readEquipped()!==binding.tool||!(inventory.stock[binding.tool]>0))) return null;
+    return {...identify(binding,target.cell,cycle),revision:target.revision,distance:target.distance,durationMs:500,
+      resident:true,creative:false,placed:false,allowed:true,protected:false,natural:true,
+      eligible:true,toolEligible:true,available:true,obstructed:false,sourceClass:binding.sourceClass,harvestable:true,
+      extractionAllowed:true};
+  }
+  function grant(raw, {binding}) {
+    const before = readPrivateInventory(raw,actorId);
+    if (!before || (before.stock[binding.item.id] ?? 0) >= binding.item.stackMax ||
+        binding.tool&&!(before.stock[binding.tool]>0)) return null;
+    const after = binding.plantId ? grantPrivateBotanicalHarvest(before,binding.plantId) :
+      binding.tool ? grantPrivateMineralHarvest(before,binding.item.id) :
+      applyPrivateInventoryDelta(before,{itemId:binding.item.id,playerItemDelta:1});
+    return after && replacePrivateInventory(raw,actorId,after);
+  }
+  const craftEvidence = (recipe,pose,worldRevision) => JSON.stringify({elapsedTicks:recipe.durationTicks,worldRevision,pose});
+  const atCraftPose = (pose,worldRevision) => available() && readRevision() === worldRevision &&
+    JSON.stringify(pose) === JSON.stringify(readCraftPose());
+  function moltIdentity(origin,bird,landedAt,takenAt,previous,airborneAt){
+    const cycle=nextCycle(previous,takenAt);
+    if(cycle===null||!validTime(landedAt)||landedAt>takenAt||previous&&landedAt<previous.readyAt||
+       !/^mob-[a-z0-9]+-[a-z0-9]+$/.test(bird)||
+       !molt.perches.some(point=>Array.isArray(origin)&&origin.length===3&&point.every((value,axis)=>value===origin[axis]))||
+       molt.resourceId&&(!validTime(airborneAt)||airborneAt>=landedAt))return null;
+    const key=origin.join(':'),coordinates=molt.resourceId?origin.map(Math.floor).join(':'):key;
+    const attemptId=molt.prefix+':'+coordinates+':'+cycle;
+    return {key,attemptId,cycle,readyAt:takenAt+SKY_DAY_MS,
+      evidence:JSON.stringify({origin,bird,landedAt,takenAt,...(molt.resourceId?{airborneAt}:{})})};
+  }
+  function currentMolt(){
+    if(!available()||!molt||(inventory.stock[molt.item.id]??0)>=molt.item.stackMax)return null;
+    const takenAt=readTime();
+    for(const {origin,bird,landedAt,airborneAt,species} of readNearbyMolts()){
+      if(molt.resourceId){
+        const source={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago};
+        const receipt={profile:source.profile,species,kind:'verified-molt',mode:'survival'};
+        if(observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt&&species===NEEDLEBEAK_MOLT_SPECIES})
+          ?.id!==molt.resourceId)continue;
+      }
+      const proof=moltIdentity(origin,bird,landedAt,takenAt,quills.get(origin.join(':')),airborneAt);
+      if(proof)return proof;
+    }
+    return null;
+  }
+  function replayMolt(request,raw,known){
+    const {origin,bird,landedAt,takenAt,airborneAt}=JSON.parse(request.evidence),epoch=Number(request.sourceRevision);
+    if(!Array.isArray(origin)||request.actorId!==actorId||!Number.isSafeInteger(epoch)||epoch<0||
+       request.sourceRevision!==String(epoch))return null;
+    const proof=moltIdentity(origin,bird,landedAt,takenAt,known.get(origin.join(':')),airborneAt);
+    if(!proof||request.attemptId!==proof.attemptId||request.evidence!==proof.evidence)return null;
+    const inventory=molt.grant(readPrivateInventory(raw,actorId));
+    const state=inventory&&replacePrivateInventory(raw,actorId,inventory);
+    return state&&{proof,claim:proof.attemptId,state,outcome:JSON.stringify({kind:'harvest-collected',
+      origin,itemId:molt.item.id,quantity:1,readyAt:proof.readyAt})};
+  }
+  function atMolt(request){
+    if(!available()||!pendingMolt||readRevision()!==Number(request.sourceRevision)||
+       JSON.stringify(request)!==JSON.stringify(pendingMolt))return false;
+    const {origin,bird,landedAt,airborneAt}=JSON.parse(request.evidence);
+    return readNearbyMolts().some(proof=>proof.bird===bird&&proof.landedAt===landedAt&&
+      (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===NEEDLEBEAK_MOLT_SPECIES)&&
+      proof.origin.every((value,axis)=>value===origin[axis]));
+  }
+  function currentDew(){
+    if(!hasFieldVial||!available()||readEquipped()!==frontierFieldVial.id||!inventory.stock[frontierFieldVial.id]||
+       (inventory.stock[meadowDawnDew.id]??0)>=meadowDawnDew.stackMax)return null;
+    const observation=readDew();
+    if(!observation)return null;
+    const takenAt=readTime(),key=worldKey(...observation.cell),cycle=nextCycle(dewSamples.get(key),takenAt);
+    return cycle===null?null:{...observation,takenAt,cycle};
+  }
+  const dewClaim=(cell,cycle)=>'meadow-dawn-dew:'+cell.join(':')+':'+cycle;
+  function planDew(request,raw,known){
+    const {cell,phaseMs,sourceVersion,takenAt,cycle}=JSON.parse(request.evidence);
+    const epoch=Number(request.sourceRevision),before=readPrivateInventory(raw,actorId);
+    if(!hasFieldVial||request.actorId!==actorId||!before?.stock[frontierFieldVial.id]||
+       !Number.isSafeInteger(epoch)||epoch<0||request.sourceRevision!==String(epoch)||
+       !Number.isSafeInteger(phaseMs)||!verifyFrontierDewEvidence(world,{cell,phaseMs,sourceVersion}))return null;
+    const key=worldKey(...cell),expected=nextCycle(known.get(key),takenAt);
+    if(expected===null||cycle!==expected||request.attemptId!==dewClaim(cell,cycle)||
+       request.evidence!==JSON.stringify({cell,phaseMs,sourceVersion,takenAt,cycle}))return null;
+    const readyAt=takenAt+SKY_DAY_MS;
+    const inventory=grantPrivateMeadowDew(before),state=inventory&&replacePrivateInventory(raw,actorId,inventory);
+    return state&&{key,sample:{cycle,readyAt},claim:request.attemptId,state,
+      outcome:JSON.stringify({kind:'harvest-collected',cell,itemId:meadowDawnDew.id,quantity:1,readyAt})};
+  }
+  function atDew(request){
+    if(!pendingDew||JSON.stringify(request)!==JSON.stringify(pendingDew)||readRevision()!==Number(request.sourceRevision))return false;
+    const current=currentDew();
+    if(!current)return false;
+    const expected=JSON.parse(request.evidence);
+    return sameCell(current.cell,expected.cell)&&current.sourceVersion===expected.sourceVersion&&current.cycle===expected.cycle;
+  }
+  function planCraft(recipe,request,raw) {
+    const before = readPrivateInventory(raw,actorId);
+    const {pose,worldRevision} = JSON.parse(request.evidence);
+    if (!before || request.actorId !== actorId || request.sourceRevision !== String(before.revision) ||
+        !Array.isArray(pose) || pose.length !== 3 || !pose.every(Number.isFinite) ||
+        !Number.isSafeInteger(worldRevision) || worldRevision < 0 || request.evidence !== craftEvidence(recipe,pose,worldRevision)) return null;
+    const after = craftPrivateHandcraft(before,recipe,request.attemptId,recipe.durationTicks);
+    const state = after && replacePrivateInventory(raw,actorId,after);
+    return state && {claim:'craft:'+request.attemptId,state,outcome:privateHandcraftOutcome(recipe,after)};
+  }
+  function recordHarvest(request,known) {
+    const parsed=JSON.parse(request.evidence), modern=Object.hasOwn(parsed,'activity');
+    const detail=modern?parsed.activity:parsed, {cell}=detail, epoch=Number(request.sourceRevision);
+    const binding=bindingAt(world,cell);
+    if (!binding || !modern&&binding!==rush || request.source!==binding.source || request.actorId!==actorId ||
+        !Number.isSafeInteger(epoch) || epoch<0 || request.sourceRevision!==String(epoch)) return null;
+    const previous=known.get(worldKey(...cell));
+    const cycle=modern?nextCycle(previous,parsed.time):null;
+    if (modern?cycle===null:Boolean(previous)) return null;
+    const readyAt=modern&&binding.renewal!==null?parsed.time+binding.renewal:null;
+    if(readyAt!==null&&!Number.isSafeInteger(readyAt))return null;
+    const exact=evidence(binding,cell,epoch,cycle);
+    if (request.attemptId!==exact.attempt || request.evidence!==JSON.stringify(modern?{activity:exact,time:parsed.time}:exact)) return null;
+    return {binding,cell,cycle,readyAt};
+  }
+  function project() {
+    if (!available()) return false;
+    const time=readTime();
+    if (!validTime(time)) return false;
+    const changes=[];
+    for (const {binding,cell,readyAt} of harvested.values()) {
+      if(binding.preserve)continue;
+      const mature=readyAt!==null&&time>=readyAt;
+      if (mature) {
+        const admitted = binding === rush ? canRenewGleamstepRush(world,cell) :
+          world.get(...cell)===BLOCK.AIR && world.edits?.get(worldKey(...cell))===BLOCK.AIR &&
+          !hasConstruction(world,cell) && originalCell(world,support(cell)) && canRenewBotany(cell);
+        if (admitted) changes.push([...cell,binding.block]);
+      } else if (world.get(...cell)===binding.block && (binding === rush || originalCell(world,cell))) {
+        changes.push([...cell,BLOCK.AIR]);
+      }
+    }
+    return changes.length===0 || projectHarvest(changes)===true;
+  }
+  const owner = await openGameplayTransactions({indexedDB,scope,
+    readContext:()=>({...scope,actorId,mode:'survival',active:available(),writable:available()}),
+    canInitialize:available,initialState,
+    validateState(raw) {
+      const state = JSON.parse(raw);
+      return Object.keys(state).every(key => key === 'inventory') && Boolean(readPrivateInventory(raw,actorId));
+    },
+    commitGuard(_prior,_next,request){
+      if(request?.source===dewSource)return atDew(request);
+      return !molt||request?.source!==molt.source||atMolt(request);
+    },
+    plan(request,raw) {
+      if(request.source===dewSource){
+        const planned=atDew(request)&&planDew(request,raw,dewSamples);
+        return planned&&{claim:planned.claim,state:planned.state,outcome:planned.outcome};
+      }
+      if(request.source===molt?.source){
+        if(!atMolt(request))return null;
+        const planned=replayMolt(request,raw,quills);
+        return planned&&{claim:planned.claim,state:planned.state,outcome:planned.outcome};
+      }
+      const recipe=recipes.get(request.source);
+      if (recipe) {
+        return crafting && JSON.stringify(request) === JSON.stringify(crafting.request) &&
+          atCraftPose(crafting.pose,crafting.worldRevision) ? planCraft(recipe,request,raw) : null;
+      }
+      if (!pending || request.attemptId !== pending.attempt || request.evidence !== JSON.stringify({activity:pending,time:pendingTime}) ||
+          observation(pending)?.revision !== pending.expectedRevision) return null;
+      const record=recordHarvest(request,harvested);
+      if (!record) return null;
+      const state = grant(raw,record);
+      return state && {claim:pending.attempt,state,outcome:outcome(record)};
+    }
+  });
+  const createActivity = () => createHarvestActivity({observe:observation,submit:request => { pending = request; }});
+  let activity = createActivity();
+  async function refresh() {
+    const snapshot = await owner.snapshot();
+    if (!snapshot.ok || !available()) return false;
+    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), knownDew=new Map(), activities=[], sources=new Map();
+    let replayed = initialState;
+    for (const receipt of saved.receipts) {
+      const {request} = receipt;
+      if(request.source===dewSource){
+        const planned=planDew(request,replayed,knownDew);
+        if(!planned||planned.claim!==receipt.claim||planned.outcome!==receipt.outcome)return false;
+        replayed=planned.state;
+        knownDew.set(planned.key,planned.sample);
+        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,kind:'gathering-harvested',sourceRef:dewSource}));
+        if(!sources.has(meadowDewResource))
+          sources.set(meadowDewResource,Object.freeze({resourceId:meadowDewResource,revision:receipt.revision,claim:receipt.claim}));
+        continue;
+      }
+      if(request.source===molt?.source){
+        const planned=replayMolt(request,replayed,knownQuills);
+        if(!planned||planned.claim!==receipt.claim||planned.outcome!==receipt.outcome)return false;
+        replayed=planned.state;
+        knownQuills.set(planned.proof.key,planned.proof);
+        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
+          kind:'gathering-harvested',sourceRef:molt.source}));
+        if(molt.resourceId&&!sources.has(molt.resourceId))
+          sources.set(molt.resourceId,Object.freeze({resourceId:molt.resourceId,revision:receipt.revision,claim:receipt.claim}));
+        continue;
+      }
+      const recipe=recipes.get(request.source);
+      if (recipe) {
+        const plan = planCraft(recipe,request,replayed);
+        if (!plan || plan.claim !== receipt.claim || plan.outcome !== receipt.outcome) return false;
+        replayed = plan.state;
+        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
+          kind:'artifice-crafted',sourceRef:recipe.id}));
+        if(recipe===frontierFieldVialRecipe&&!sources.has(recipe.id))
+          sources.set(recipe.id,Object.freeze({resourceId:recipe.id,revision:receipt.revision,claim:receipt.claim}));
+        continue;
+      }
+      const record=recordHarvest(request,known);
+      if (!record || receipt.claim!==request.attemptId || receipt.outcome!==outcome(record)) return false;
+      known.set(worldKey(...record.cell),record);
+      activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
+        kind:'gathering-harvested',sourceRef:record.binding.source}));
+      const resourceId=record.binding.resourceId??record.binding.plantId;
+      if(resourceId&&!sources.has(resourceId))
+        sources.set(resourceId,Object.freeze({resourceId,revision:receipt.revision,claim:receipt.claim}));
+      replayed = grant(replayed,record);
+      if (!replayed) return false;
+    }
+    if (replayed !== saved.state || !available()) return false;
+    harvested = known;
+    quills=knownQuills;
+    dewSamples=knownDew;
+    revision = saved.revision;
+    inventory = readPrivateInventory(saved.state,actorId);
+    adventureEvents=Object.freeze(activities);
+    sourceEvents=Object.freeze([...sources.values()]);
+    return project();
+  }
+  try {
+    const snapshot = await owner.read();
+    if ((!snapshot.ok && (snapshot.reason !== 'missing-profile' || !(await owner.initialize()).ok)) || !await refresh())
+      throw Error('Gleamstep harvest receipt recovery failed');
+  } catch(error) {
+    owner.close();
+    throw error;
+  }
+  return Object.freeze({
+    inventory:() => inventory,
+    adventureEvidence:()=>available()?{revision,events:adventureEvents}:null,
+    resourceEvidence:()=>available()?{scope:{...scope,actorId},events:sourceEvents}:null,
+    moltActionLabel:molt?.label??null,
+    supportsWindReading:kitePerches.length>0,
+    supportsFieldVial:hasFieldVial,
+    hasWindReader:()=>Boolean(inventory.stock[frontierWindReader.id]),
+    moltAvailable:()=>!inFlight&&!crafting&&!activity.snapshot()&&currentMolt()!==null,
+    async collectMolt(){
+      if(inFlight||crafting||activity.snapshot())return {ok:false};
+      const proof=currentMolt();
+      if(!proof)return {ok:false};
+      const request={actorId,source:molt.source,attemptId:proof.attemptId,sourceRevision:String(readRevision()),
+        expectedRevision:revision,evidence:proof.evidence};
+      inFlight=true;
+      pendingMolt=request;
+      try{
+        const committed=await owner.commit(request).catch(()=>null);
+        const result=committed?.ok?committed:await owner.recover(request);
+        return {ok:await refresh()&&result.ok,item:molt.item.name};
+      }finally{
+        pendingMolt=null;
+        inFlight=false;
+      }
+    },
+    dewAvailable:()=>!inFlight&&!crafting&&!activity.snapshot()&&currentDew()!==null,
+    async collectDew(){
+      if(inFlight||crafting||activity.snapshot())return false;
+      const proof=currentDew();
+      if(!proof)return false;
+      const request={actorId,source:dewSource,attemptId:dewClaim(proof.cell,proof.cycle),sourceRevision:String(readRevision()),
+        expectedRevision:revision,evidence:JSON.stringify(proof)};
+      inFlight=true;
+      pendingDew=request;
+      try{
+        const committed=await owner.commit(request).catch(()=>null);
+        const result=committed?.ok?committed:await owner.recover(request);
+        return await refresh()&&result.ok;
+      }finally{
+        pendingDew=null;
+        inFlight=false;
+      }
+    },
+    dispose() { disposed = true; owner.close(); },
+    renew() { if (!inFlight&&!crafting) return project(); },
+    start(now) {
+      const observed = available() && readTarget();
+      if (crafting || inFlight || !observed) return false;
+      const binding=bindingAt(world,observed.cell);
+      const cycle=nextCycle(harvested.get(worldKey(...observed.cell)),readTime());
+      return binding && cycle!==null && activity.start(identify(binding,observed.cell,cycle),now).ok;
+    },
+    working:() => !inFlight && activity.snapshot() !== null,
+    async advance(now) {
+      if (inFlight || !activity.snapshot()) return null;
+      const progress = activity.advance(now);
+      if (!progress.ok || progress.stage !== 'ready') return progress.ok ? null : progress;
+      if (!activity.finish(now).ok || !pending) return {ok:false};
+      inFlight = true;
+      try {
+        pendingTime=readTime();
+        const binding=bindingAt(world,pending.cell);
+        if(!binding)return {ok:false};
+        const request = {actorId,source:binding.source,attemptId:pending.attempt,sourceRevision:String(pending.expectedRevision),
+          expectedRevision:revision,evidence:JSON.stringify({activity:pending,time:pendingTime})};
+        const committed = await owner.commit(request).catch(() => null);
+        const result = committed?.ok ? committed : await owner.recover(request);
+        const ok=await refresh() && result.ok;
+        return binding===rush ? {ok} : {ok,item:binding.item.name};
+      } finally {
+        pending = null;
+        pendingTime = null;
+        inFlight = false;
+        activity = createActivity();
+      }
+    },
+    async craft(recipeId) {
+      const pose = available() && readCraftPose(), worldRevision = readRevision(),recipe=recipes.get(recipeId);
+      if (!recipe || !pose || inFlight || crafting || activity.snapshot()) return false;
+      crafting = {pose,worldRevision,request:null};
+      try {
+        for (let tick=0;tick<recipe.durationTicks;tick++) {
+          await new Promise(requestAnimationFrame);
+          if (!atCraftPose(pose,worldRevision)) return false;
+        }
+        const request = {actorId,source:recipe.id,attemptId:crypto.randomUUID(),expectedRevision:revision,
+          sourceRevision:String(inventory.revision),evidence:craftEvidence(recipe,pose,worldRevision)};
+        crafting.request = request;
+        const committed = await owner.commit(request).catch(() => null);
+        const result = committed?.ok ? committed : await owner.recover(request);
+        return await refresh() && result.ok;
+      } finally { crafting = null; }
+    },
+  });
+}

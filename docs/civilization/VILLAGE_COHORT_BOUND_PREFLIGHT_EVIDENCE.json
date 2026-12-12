@@ -1,0 +1,37 @@
+{
+  "sourceHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v2",
+  "contracts": [
+    [
+      "r1:house:desert:small:015",
+      "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78"
+    ],
+    [
+      "r1:house:desert:small:016",
+      "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9"
+    ]
+  ],
+  "site": "civ:surface-v1:180:-4:-3",
+  "cohort-preflight": {
+    "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+    "revertedEditRefusedBeforeWitness": true,
+    "worldSwitchRefusedBeforeWitness": true,
+    "differentVersionRefusedBeforeWitness": true,
+    "midPlacementRevocationPreservedSaves": true,
+    "validCohortPlacedExactOwnerBytes": true
+  },
+  "productionAdmitted": false,
+  "worldSaveChanged": false,
+  "qualification": {
+    "receivingHead": "bdf29000cf75ba991c7541e4cbacb5938607e30a",
+    "node": "v24.22.3",
+    "sourceDigests": {
+      "src/civilization/cohort-placement.mjs": "7c43359d196593b656dc58f06a044a106ebf0d73613b66b2faea46079049ac4c",
+      "src/civilization/village-plot.mjs": "3b6f764a0611832941432d8a97b5895cbff26129e3a2721b0b988a4d998766e3",
+      "src/civilization/placement-stage.mjs": "c1d9cb565a8c887c065bf62fcf5ea81e4a1a8536a01571eb7c06da9194916334",
+      "tools/civilization/audit-village-cohort.mjs": "67dfa4c99261fcd1b606a0a20532ff0b687b1d6d636f5a93a8a4ca9cb181c3ae",
+      "tools/civilization/village-plot-replay.mjs": "0c2edbb7e7b860f4dbdb50f16c413cc5f07b4f6f77903c5e3c0cbdef17fa1761"
+    }
+  }
+}

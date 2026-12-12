@@ -1,0 +1,57 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v109-bell-ravine",
+  "scenario": "veilreach:event:bell-ravine-ringbat",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-scenarios-rc2",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:bell-ravine-ringbat:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v109-bell-ravine",
+        "generation": "celestial-frontier-bell-ravine-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:bell-ledge",
+      "committedMs": 1797099637190,
+      "phaseMs": 1140306
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:bell-ravine-ringbat:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v109-bell-ravine",
+        "generation": "celestial-frontier-bell-ravine-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-wildlife-observed",
+      "sourceRef": "frontier-hollowstone-ringbat",
+      "committedMs": 1797099648275,
+      "phaseMs": 1151391
+    },
+    "recognition": "Observed the Ringbat in its native ravine habitat."
+  },
+  "proof": {
+    "actorId": "mob-kzq-5",
+    "perch": [
+      600.5,
+      152,
+      587.5
+    ],
+    "airborne": true
+  },
+  "badge": "veilreach:achievement:bell-ravine-at-dusk",
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

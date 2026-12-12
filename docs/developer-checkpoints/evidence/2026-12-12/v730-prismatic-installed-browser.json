@@ -1,0 +1,227 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v94",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-prismatic-wildlife-rc1",
+  "stage": "return through the paired rod",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "glider": {
+    "id": "mob-1z141e3-1",
+    "species": "aw:meadow-glider",
+    "originalHome": [
+      315.5,
+      31,
+      1224.5
+    ],
+    "position": [
+      315.6236572469036,
+      31.021200271557785,
+      1224.5108549495883
+    ],
+    "motion": "fly",
+    "intent": "forage",
+    "state": "active",
+    "health": 7,
+    "grounded": true,
+    "clearance": "clear",
+    "modelVertices": 144
+  },
+  "regionalWildlife": {
+    "aw:prism-hopper": {
+      "id": "mob-1z141e3-2",
+      "species": "aw:prism-hopper",
+      "originalHome": [
+        -83.5,
+        44,
+        1111.5
+      ],
+      "position": [
+        -82.85932212762437,
+        44,
+        1112.4033418769025
+      ],
+      "motion": "walk",
+      "intent": "forage",
+      "state": "active",
+      "health": 7,
+      "grounded": true,
+      "clearance": "clear",
+      "modelVertices": 144
+    },
+    "aw:facet-stinger": {
+      "id": "mob-1z141e3-3",
+      "species": "aw:facet-stinger",
+      "originalHome": [
+        -96.5,
+        42,
+        1091.5
+      ],
+      "position": [
+        -96.03274349959342,
+        42,
+        1092.7969549081474
+      ],
+      "motion": "walk",
+      "intent": "patrol",
+      "state": "active",
+      "health": 24,
+      "grounded": true,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 180
+    },
+    "exactOfflineRecovery": true
+  },
+  "savedWildlife": {
+    "seed": -757,
+    "next": 3,
+    "maxEntities": 11,
+    "maxActive": 8,
+    "entities": [
+      {
+        "id": "mob-1z141e3-1",
+        "species": "aw:meadow-glider",
+        "origin": [
+          315.5,
+          31,
+          1224.5
+        ],
+        "position": [
+          315.7579613024564,
+          31.120388528465156,
+          1225.3538555371324
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "yaw": -0.6292036732051035,
+        "state": "dormant",
+        "health": 7,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 1640531122
+      },
+      {
+        "id": "mob-1z141e3-2",
+        "species": "aw:prism-hopper",
+        "origin": [
+          -83.5,
+          44,
+          1111.5
+        ],
+        "position": [
+          -84.36075192855878,
+          44,
+          1112.1248388100764
+        ],
+        "velocity": [
+          0.03604038929737083,
+          0,
+          -0.5748713685158566
+        ],
+        "yaw": 3.078981633974483,
+        "state": "active",
+        "health": 7,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 3281063545
+      },
+      {
+        "id": "mob-1z141e3-3",
+        "species": "aw:facet-stinger",
+        "origin": [
+          -96.5,
+          42,
+          1091.5
+        ],
+        "position": [
+          -96.2888155604357,
+          42,
+          1092.9382115598328
+        ],
+        "velocity": [
+          -0.5245665621021701,
+          0,
+          0.17185436254081543
+        ],
+        "yaw": -1.2542036732051036,
+        "state": "active",
+        "health": 24,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 626626592
+      }
+    ]
+  },
+  "gliderRecoveredOffline": true,
+  "arrival": {
+    "x": 296.5,
+    "z": 1225.5,
+    "feet": 23.001,
+    "yaw": -2.356194490192345,
+    "seed": -757,
+    "creative": false,
+    "onGround": true
+  },
+  "returnReceipt": {
+    "revision": 19,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:17",
+      "expectedRevision": 18,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:17\",\"revision\":17,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:17",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:17\",\"expectedRevision\":18,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

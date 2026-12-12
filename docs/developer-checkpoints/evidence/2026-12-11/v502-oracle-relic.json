@@ -1,0 +1,72 @@
+{
+  "release": "20261211-forgotten-depths-relics-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v47",
+  "generation": "fd-v47-generated-site-r1",
+  "controlledDefeatSetup": true,
+  "originalKeyGates": [
+    "e102",
+    "e30",
+    "e45",
+    "e59",
+    "e74",
+    "e89"
+  ],
+  "lockedBeforeDefeat": true,
+  "reward": {
+    "id": "reward:r6.7",
+    "claimId": "fd-claim:d829cd68680c91d837ea3542342e1ed9",
+    "fullKey": "[27051,\"mythwrought-world-ascension-v47\",\"fd-v47-generated-site-r1\",\"fd:v1:27051:0:0\",1,\"fd1:45e73d4cd889a3fc\",\"reward:r6.7\"]",
+    "sourceRef": "fd:boss:shattered-oracle",
+    "roomId": "r6.7",
+    "kind": "boss",
+    "defeat": "encounter:r6.7",
+    "tier": "legendary",
+    "cell": [
+      467,
+      -208,
+      171
+    ],
+    "head": [
+      467,
+      -207,
+      171
+    ],
+    "support": [
+      467,
+      -209,
+      171
+    ],
+    "seed": "fd-seed:faf5e167cdf74b56e88367051b2e4e7b"
+  },
+  "itemId": "artifice:material:oracle-lens",
+  "claim": {
+    "revision": 44,
+    "request": {
+      "actorId": "player:forgotten-depths",
+      "source": "artifice:loot:dungeon-site",
+      "sourceRevision": "fd1:45e73d4cd889a3fc",
+      "attemptId": "reward:r6.7",
+      "evidence": "{\"authority\":\"dungeon-proposal\",\"identity\":{\"seed\":27051,\"profile\":\"mythwrought-world-ascension-v47\",\"sourceVersion\":\"fd-v47-generated-site-r1\",\"dungeonId\":\"fd:v1:27051:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:45e73d4cd889a3fc\"},\"claimId\":\"fd-claim:d829cd68680c91d837ea3542342e1ed9\",\"fullKey\":\"[27051,\\\"mythwrought-world-ascension-v47\\\",\\\"fd-v47-generated-site-r1\\\",\\\"fd:v1:27051:0:0\\\",1,\\\"fd1:45e73d4cd889a3fc\\\",\\\"reward:r6.7\\\"]\",\"sourceRef\":\"fd:boss:shattered-oracle\",\"seed\":\"fd-seed:faf5e167cdf74b56e88367051b2e4e7b\",\"rewardId\":\"reward:r6.7\",\"sourceRevision\":\"fd1:45e73d4cd889a3fc/1\"}",
+      "expectedRevision": 43
+    },
+    "claim": "fd-claim:d829cd68680c91d837ea3542342e1ed9",
+    "outcome": "{\"kind\":\"dungeon-reward-taken\",\"rewardId\":\"reward:r6.7\",\"tableId\":\"artifice:loot:shattered-oracle\",\"receipt\":{\"claimId\":\"fd-claim:d829cd68680c91d837ea3542342e1ed9\",\"fullKey\":\"[27051,\\\"mythwrought-world-ascension-v47\\\",\\\"fd-v47-generated-site-r1\\\",\\\"fd:v1:27051:0:0\\\",1,\\\"fd1:45e73d4cd889a3fc\\\",\\\"reward:r6.7\\\"]\",\"sourceRef\":\"fd:boss:shattered-oracle\",\"sourceRevision\":\"fd1:45e73d4cd889a3fc/1\",\"status\":\"committed\",\"receiptId\":\"gi2:44\"},\"awards\":[{\"itemId\":\"artifice:material:oracle-lens\",\"quantity\":1}]}"
+  },
+  "exactOfflineColdRecovery": true,
+  "decodedInventoryIcon": true,
+  "unchangedTerrain": true,
+  "startupTimings": [
+    {
+      "phase": "prepare the exact native generated save",
+      "seed": 27051,
+      "elapsedMs": 16705
+    },
+    {
+      "phase": "reopen Oracle Lens from the exact offline dungeon save",
+      "seed": 27051,
+      "elapsedMs": 20446
+    }
+  ]
+}

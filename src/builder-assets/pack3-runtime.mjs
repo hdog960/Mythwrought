@@ -5,6 +5,8 @@ import {resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS} from './pack3.mjs';
 import {FULL_CUBE,raycastShapes} from '../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {CHUNK_SIZE,BLOCK} from '../voxel.mjs';
+import {environmentGround} from '../environment-ground.mjs';
+import {veilreachPlant} from '../veilreach/flora.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
@@ -154,6 +156,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   function available(entry,temporary){
     const k=key(entry.at);
     if((overlays.has(k)&&!temporary?.has(k))||world.edits.has(k)||
+       world.ownsForgottenDepthsConstructionCell?.(...entry.at)||
        world.manual14Layer?.get?.(entry.at)||world.pack5Layer?.cell?.(entry.at)||
        world.get(...entry.at)!==BLOCK.AIR)
       throw new Error('Occupied or player-edited voxel cannot be replaced');
@@ -202,16 +205,20 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     for(const e of planned.values())register(e);
     return records.length;
   }
-  function readShape(x,y,z){
+  function shapeAt(x,y,z,sampledId){
     // Player eyes and targeting rays may legitimately be above the highest
     // voxel or below the minimum depth. Treat those empty cells as air.
-    if(![x,y,z].every(Number.isSafeInteger))throw new TypeError('Invalid shape cell');
+    if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||!Number.isSafeInteger(z))throw new TypeError('Invalid shape cell');
     if(y<WORLD_MIN_Y||y>WORLD_MAX_Y)return null;
-    const k=key([x,y,z]),e=overlays.get(k);
+    const e=overlays.get(x+','+y+','+z);
     if(e)return resolvePack3BuilderAsset(e.asset,e.yaw).shape;
-    const id=world.get(x,y,z);
+    const id=sampledId??world.get(x,y,z);
     if(id===BLOCK.AIR)return null;
-    if(mountainV8Material(id))return {boxes:mountainV8Material(id).boxes};
+    const mountain=mountainV8Material(id);
+    if(mountain)return {boxes:mountain.boxes};
+    if(environmentGround(id))return FULL_CUBE;
+    const plant=veilreachPlant(id);
+    if(plant)return {boxes:plant.boxes};
     if(isBiome130BlockId(id)){
       const source=biome130Block(id,world.rotationAt?.(x,y,z)??0);
       return {boxes:source.boxes};
@@ -226,15 +233,16 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(Number.isInteger(id)&&id>0&&id<=BLOCK.DEEPSTONE)return FULL_CUBE;
     throw new Error('Unknown live block identity; cannot synthesize geometry');
   }
+  function readShape(x,y,z){return shapeAt(x,y,z);}
   function readCollisionShape(x,y,z){
     // Biome130 intentionally includes nonsolid plants. The Pack 3 combined
     // collision path must keep those passable, exactly as the live engine does.
     const id=world.get(x,y,z);
-    if(id===76)return null;
+    if(id===76||veilreachPlant(id)?.solid===false)return null;
     if(mountainV8Material(id)?.solid===false)return null;
     if(isBiome130BlockId(id)&&!biome130Block(id,world.rotationAt?.(x,y,z)??0).solid)
       return null;
-    return readShape(x,y,z);
+    return shapeAt(x,y,z,id);
   }
   function remove(at){return unregister(at);}
   function get(at){

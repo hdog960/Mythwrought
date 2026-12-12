@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "2914a5935658f902bdf8ab0206d6337158665e30",
+  "sourceSiteCommit": "a507ff4ec3a6c1cb04e98edf0d28a06997ea5373",
+  "release": "20261211-veilreach-nearby-rec20-rc2",
+  "deployment": {
+    "id": "appgdep_6b1c8dde1b788191bde6b31be792d235",
+    "project_id": "appgprj_6b1c853d6c048191bc766a9ea8a4d034",
+    "title": "Mythwrought Renderer Check",
+    "version_id": "appgprj_6b1c853d6c048191bc766a9ea8a4d034~appgver_3c7fbde8a76c8191bdefd32e77e9e94a",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://mythwrought-floating-fix-v492-9637.amberfawn17.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b1c8588ae7481919693484dae39ee08",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-11T23:57:23.702546+00:00"
+  },
+  "access": {
+    "mode": "custom",
+    "users": 1,
+    "groups": 0
+  },
+  "zipSha256": "34e7fb625f72551ed74a4b49258ba007f05342f4715ceceeb07fffeb8a5204a9",
+  "verifiedSourceAssets": 979,
+  "unchangedFromV499": [
+    "manifest.webmanifest",
+    "src/main.mjs",
+    "src/gameplay-recorder.mjs",
+    "src/world-height-stream.mjs",
+    "src/physics.mjs",
+    "src/preflight.mjs"
+  ],
+  "verifiedHostedPaths": [
+    "/",
+    "/build.json",
+    "/manifest.webmanifest",
+    "/sw-m5.js",
+    "/sw-nonblock-stage.js",
+    "/nonblock-stage-assets.json",
+    "/src/main.mjs",
+    "/src/gameplay-recorder.mjs",
+    "/src/world-height-stream.mjs",
+    "/src/app-update.mjs",
+    "/index.html?mw-refresh=20261211-veilreach-nearby-rec20-rc2",
+    "/index.html?mw-cache-install=mythwrought-m5-shell-20261211-veilreach-nearby-rec20-rc2",
+    "/src/app-update.mjs?mw-release=20261211-veilreach-nearby-rec20-rc2",
+    "/src/main.mjs?mw-release=20261211-veilreach-nearby-rec20-rc2",
+    "/styles.css?mw-release=20261211-veilreach-nearby-rec20-rc2"
+  ],
+  "hostedTransport": "Authenticated HTTPS bytes and MIME. Uncached, versioned requests repeated with the target iPhone browser's reported user agent because the host rejected the default Python client on query URLs."
+}

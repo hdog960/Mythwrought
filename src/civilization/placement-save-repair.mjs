@@ -1,0 +1,144 @@
+import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
+import { createPack3LiveBridge, pack3OverlayKey, PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX } from '../builder-assets/pack3-live.mjs';
+import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
+import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
+import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
+import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
+import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
+import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
+import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
+
+function baseKeys(seed) {
+  const primary = worldSlotKey(seed);
+  return [primary, primary + SAVE_JOURNAL_SUFFIX, primary + SAVE_BACKUP_SUFFIX];
+}
+
+export function villagePlacementSaveKeys(seed, { includePack3 = false } = {}) {
+  const base = baseKeys(seed);
+  const profile = base[0] + BIOME_PROFILE_SUFFIX;
+  const pack2 = pack2StorageKey(seed);
+  const manual14 = MANUAL14_STORAGE_PREFIX + seed;
+  const pack5 = pack5SidecarKey(seed);
+  const pack3 = includePack3 ? pack3OverlayKey(seed) : null;
+  return {
+    base,
+    profile: [profile, profile + '-journal'],
+    pack2: [pack2, pack2 + '-journal', pack2 + '-backup'],
+    manual14: [manual14, manual14 + ':previous-good'],
+    pack5: [pack5, pack5 + '.journal', pack5 + '.backup'],
+    ...(pack3 ? { pack3: [pack3, pack3 + PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX] } : {}),
+  };
+}
+
+export function readVillagePlacementSave(storage, seed, options) {
+  return Object.fromEntries(Object.entries(villagePlacementSaveKeys(seed, options)).map(([owner, keys]) =>
+    [owner, keys.map(key => storage.getItem(key))]));
+}
+
+export function draftVillagePlacementStorage(seed, snapshot) {
+  const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(snapshot, 'pack3') }))) {
+    keys.forEach((key, index) => {
+      const value = snapshot[owner][index];
+      if (value !== null) bytes.set(key, value);
+    });
+  }
+  return { getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
+    removeItem: key => bytes.delete(key) };
+}
+
+// Publish a native draft whose complete stage has already been matched to the
+// reviewed source. Every interrupted key must still match one of its two images.
+export function writeReviewedVillageSave(storage, { seed, before, staged }) {
+  const options = { includePack3: Object.hasOwn(staged, 'pack3') };
+  const observed = readVillagePlacementSave(storage, seed, options);
+  if (Object.entries(observed).some(([owner, values]) => values.some((bytes, index) =>
+    bytes !== before[owner][index] && bytes !== staged[owner][index]))) return false;
+  const keys = villagePlacementSaveKeys(seed, options);
+  // Keep the original previous-good and journal ordering before each primary.
+  for (const [owner, group] of Object.entries(keys)) {
+    if (owner === 'profile') continue;
+    for (let index = group.length - 1; index >= 0; index--) {
+      const key = group[index], bytes = staged[owner][index], prior = storage.getItem(key);
+      if (prior === bytes) continue;
+      if (prior !== observed[owner][index]) return false;
+      if (bytes === null) storage.removeItem(key);
+      else storage.setItem(key, bytes);
+      if (storage.getItem(key) !== bytes) throw Error('Reviewed settlement save readback failed');
+    }
+  }
+  return true;
+}
+
+// The durable owner may also complete an interrupted Pack 2 or base journal
+// when all construction sidecars already match the verified staging.
+export function repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority,
+  resumePartial = false } = {}) {
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof hasWriteAuthority !== 'function')
+    return { ok: false, state: 'invalid-request' };
+
+  const includePack3 = staged && Object.hasOwn(staged, 'pack3');
+  const keyOptions = { includePack3 };
+  const snapshot = () => readVillagePlacementSave(storage, seed, keyOptions);
+  const inspect = () => classifyVillagePlacementRecovery(before, staged, snapshot()).state;
+  const choice = planM2WorldChoice(String(seed));
+  function reopen(source, savedStorage = storage) {
+    const result = openM2World(savedStorage, choice);
+    if (result.source !== source || result.mode !== 'four-regions' ||
+        JSON.stringify(result.base.save()) !== staged.base[0]) throw Error('Village base readback does not match staging');
+    const pack2 = result.world.pack2Snapshot();
+    if (staged.pack2[0] === null ? pack2.cells.length > 0 : JSON.stringify(pack2) !== staged.pack2[0])
+      throw Error('Village Pack 2 readback does not match staging');
+    if (includePack3) {
+      const readOnly = () => { throw Error('Village verification cannot write Pack 3'); };
+      const roof = createPack3LiveBridge(result.world, {
+        getItem: key => savedStorage.getItem(key), setItem: readOnly, removeItem: readOnly,
+      });
+      if (roof.blocked || (staged.pack3[0] === null ? roof.runtime.size() > 0 : roof.runtime.serialize() !== staged.pack3[0]))
+        throw Error('Village Pack 3 readback does not match staging');
+    }
+    return result.world;
+  }
+
+  try {
+    const observed = snapshot();
+    const { state, ownerStates } = classifyVillagePlacementRecovery(before, staged, observed);
+    if (state === 'staged') {
+      reopen('primary');
+      return { ok: true, state, repaired: false };
+    }
+    const earlyInterrupt = resumePartial && state === 'partial' &&
+      (ownerStates.base === 'prior' || ownerStates.base === 'staged-backup') &&
+      (includePack3 ? ['manual14', 'pack5', 'pack3'] : ['manual14', 'pack5'])
+        .every(owner => observed[owner].every((bytes, i) => bytes === staged[owner][i]));
+    if (state !== 'journal-recoverable' && !earlyInterrupt) return { ok: false, state };
+    if (hasWriteAuthority(seed) !== true) return { ok: false, state: 'write-authority' };
+    const keyGroups = villagePlacementSaveKeys(seed, keyOptions);
+    const expected = new Map(Object.entries(keyGroups).flatMap(([owner, keys]) =>
+      keys.map((key, index) => [key, staged[owner][index]])));
+    const world = earlyInterrupt ? reopen('primary', { getItem: key => expected.get(key) ?? null }) : reopen('journal');
+    if (hasWriteAuthority(seed) !== true || JSON.stringify(snapshot()) !== JSON.stringify(observed))
+      return { ok: false, state: 'stale-repair' };
+    const keys = new Set(keyGroups.base);
+    const resumePack2 = earlyInterrupt && ownerStates.pack2 === 'prior' &&
+      observed.pack2.some((bytes, i) => bytes !== staged.pack2[i]);
+    if (resumePack2) keyGroups.pack2.forEach(key => keys.add(key));
+    const writer = {
+      getItem: key => storage.getItem(key),
+      setItem(key, bytes) {
+        if (!keys.has(key) || expected.get(key) !== bytes || hasWriteAuthority(seed) !== true)
+          throw Error('Village repair write is outside the verified staged owner bytes');
+        storage.setItem(key, bytes);
+      },
+    };
+    if (resumePack2 && !savePack2LiveWorld(writer, world).ok)
+      return { ok: false, state: 'write-failed', observed: inspect() };
+    const saved = saveWorldSafe(writer, world.base, { select: false });
+    if (!saved.ok) return { ok: false, state: 'write-failed', observed: inspect() };
+    if (inspect() !== 'staged') return { ok: false, state: 'readback-conflict' };
+    reopen('primary');
+    return { ok: true, state: 'staged', repaired: true };
+  } catch {
+    return { ok: false, state: 'owner-verification-failed' };
+  }
+}

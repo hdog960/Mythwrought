@@ -1,0 +1,16 @@
+diff --git a/tests/world-ascension-sands-offline-browser.mjs b/tests/world-ascension-sands-offline-browser.mjs
+index ef7b923..637fb3a 100644
+--- a/tests/world-ascension-sands-offline-browser.mjs
++++ b/tests/world-ascension-sands-offline-browser.mjs
+@@ -48 +48 @@ const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235],
+-  wildsCanopy ? { name: 'Titanveil', cell: [-44, 8, -587], material: 402,
++  wildsCanopy ? { name: 'Titanveil', cell: [-45, 8, -587], material: 402,
+@@ -224 +224 @@ try {
+-    for (const [name, digest] of assets) {
++    const verify = async ([name, digest]) => {
+@@ -230 +230,4 @@ try {
+-    }
++    };
++    const batchSize = 12;
++    for (let offset = 0; offset < assets.length; offset += batchSize)
++      await Promise.all(assets.slice(offset, offset + batchSize).map(verify));

@@ -1,0 +1,2145 @@
+{
+  "release": "20261204-aw-regional-final-loops-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 628,
+  "permissions": [
+    {
+      "archiveLoop": {
+        "biome": 1,
+        "crossing": "crossing-admission",
+        "archive": "archive-admission",
+        "returnGate": "return-verified",
+        "workshop": "workshop-admission",
+        "observatory": "observatory-admission",
+        "observatoryReturn": "return-verified"
+      },
+      "councilLoop": {
+        "biome": 1,
+        "reservoir": "reservoir-admission",
+        "council": "council-admission",
+        "returnGate": "return-verified",
+        "vault": "vault-admission",
+        "retreat": "retreat-admission",
+        "retreatReturn": "return-verified"
+      }
+    },
+    {
+      "archiveLoop": {
+        "biome": 2,
+        "crossing": "crossing-admission",
+        "archive": "archive-admission",
+        "returnGate": "return-verified",
+        "workshop": "workshop-admission",
+        "observatory": "observatory-admission",
+        "observatoryReturn": "return-verified"
+      },
+      "councilLoop": {
+        "biome": 2,
+        "reservoir": "reservoir-admission",
+        "council": "council-admission",
+        "returnGate": "return-verified",
+        "vault": "vault-admission",
+        "retreat": "retreat-admission",
+        "retreatReturn": "return-verified"
+      }
+    },
+    {
+      "archiveLoop": {
+        "biome": 4,
+        "crossing": "crossing-admission",
+        "archive": "archive-admission",
+        "returnGate": "return-verified",
+        "workshop": "workshop-admission",
+        "observatory": "observatory-admission",
+        "observatoryReturn": "return-verified"
+      },
+      "councilLoop": {
+        "biome": 4,
+        "reservoir": "reservoir-admission",
+        "council": "council-admission",
+        "returnGate": "return-verified",
+        "vault": "vault-admission",
+        "retreat": "retreat-admission",
+        "retreatReturn": "return-verified"
+      }
+    },
+    {
+      "archiveLoop": {
+        "biome": 5,
+        "crossing": "crossing-admission",
+        "archive": "archive-admission",
+        "returnGate": "return-verified",
+        "workshop": "workshop-admission",
+        "observatory": "observatory-admission",
+        "observatoryReturn": "return-verified"
+      },
+      "councilLoop": {
+        "biome": 5,
+        "reservoir": "reservoir-admission",
+        "council": "council-admission",
+        "returnGate": "return-verified",
+        "vault": "vault-admission",
+        "retreat": "retreat-admission",
+        "retreatReturn": "return-verified"
+      }
+    },
+    {
+      "archiveLoop": {
+        "biome": 3,
+        "crossing": "crossing-admission",
+        "archive": "archive-admission",
+        "returnGate": "return-verified",
+        "workshop": "workshop-admission",
+        "observatory": "observatory-admission",
+        "observatoryReturn": "return-verified"
+      },
+      "councilLoop": {
+        "biome": 3,
+        "reservoir": "reservoir-admission",
+        "council": "council-admission",
+        "returnGate": "return-verified",
+        "vault": "vault-admission",
+        "retreat": "retreat-admission",
+        "retreatReturn": "return-verified"
+      }
+    }
+  ],
+  "arrival": {
+    "pose": {
+      "x": 1300.6322093776403,
+      "z": 490.8956141015393,
+      "feet": -64.99900375,
+      "yaw": 0,
+      "seed": 19,
+      "creative": false,
+      "onGround": true
+    },
+    "owners": {
+      "owners": 12,
+      "nonempty": 12,
+      "bytes": 2098224,
+      "peakStagedBytes": 1747872,
+      "loaded": 25,
+      "retired": 17,
+      "refreshed": 23,
+      "keys": [
+        "sky:-123,-127,0",
+        "-26,-161,-4",
+        "-27,-162,-4",
+        "-31,-163,-4",
+        "-31,-165,-4",
+        "-32,-165,-4",
+        "81,28,-4",
+        "81,31,-4",
+        "79,31,-4",
+        "79,30,-4",
+        "80,30,-4",
+        "81,30,-4"
+      ]
+    },
+    "vertices": 58284,
+    "fog": [
+      0.05299999937415123,
+      0.06800000369548798,
+      0.08799999952316284,
+      1
+    ],
+    "error": 0,
+    "compass": "S · 180°"
+  },
+  "restored": {
+    "pose": {
+      "x": 1300.6322093776403,
+      "z": 490.89561424486254,
+      "feet": -64.99900375,
+      "yaw": 0,
+      "seed": 19,
+      "creative": false,
+      "onGround": true
+    },
+    "owners": {
+      "owners": 5,
+      "nonempty": 5,
+      "bytes": 1929960,
+      "peakStagedBytes": 1747872,
+      "loaded": 1,
+      "retired": 0,
+      "refreshed": 0,
+      "keys": [
+        "sky:-123,-127,0",
+        "sky:-124,-127,0",
+        "sky:-123,-128,0",
+        "sky:-124,-128,0",
+        "81,30,-4"
+      ]
+    },
+    "vertices": 53610,
+    "fog": [
+      0.05299999937415123,
+      0.06800000369548798,
+      0.08799999952316284,
+      1
+    ],
+    "error": 0,
+    "compass": "S · 180°"
+  },
+  "canonical": {
+    "version": 1,
+    "scope": "[\"world:19\",\"private-aetherwilds\",\"mythwrought-world-ascension-v43\"]",
+    "revision": 150,
+    "state": "{\"claimedSite\":\"aw:gateway:v2:19:122:-27:146\",\"inventory\":{\"aetherheart\":0,\"veil-metal\":0,\"luminal-stone\":0,\"aetherwilds-lightning-rod\":0,\"rosebell-petal\":1},\"ore\":{\"mined\":[\"120,-20,143\",\"124,-20,143\",\"118,-26,145\",\"118,-26,146\",\"120,-20,149\"],\"pending\":null},\"rodInstallation\":{\"id\":\"aw:pair:19:122:-27:146\",\"a\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030}},\"crossing\":{\"player\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030},\"pending\":null,\"lastCrossingId\":\"crossing:13\"},\"harvestedFlora\":[{\"cell\":[-1966,34,-2026],\"plant\":\"aw:rosebell\",\"item\":\"rosebell-petal\"}],\"windReliquary\":{\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"},\"aetherwildsPosition\":{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":1300.6322093776403,\"feet\":-64.99900375,\"z\":490.89561424486254,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.1301268482807,34.17999999999978,-2022.625299092152],\"velocity\":[-0.05346557208877236,1.0418688134450348e-13,0.46996854426782675],\"yaw\":-0.11327713730717241,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}},\"rootMaze\":{\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true,\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"},\"sporeTrial\":{\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"},\"regionalTrials\":{\"shadow\":{\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"},\"facet\":{\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":5,\"expectedRevision\":4,\"values\":[2,1,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"},\"counterweight\":{\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}},\"regionalBranches\":{\"1\":{\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"},\"2\":{\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"},\"3\":{\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"},\"4\":{\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"},\"5\":{\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}},\"regionalCouncils\":{\"1\":{\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"},\"2\":{\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"},\"3\":{\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"},\"4\":{\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"},\"5\":{\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}}}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:gateway-relic",
+          "attemptId": "aw:gateway:v2:19:122:-27:146",
+          "expectedRevision": 0,
+          "sourceRevision": "terrain:1",
+          "evidence": "{\"siteId\":\"aw:gateway:v2:19:122:-27:146\",\"pedestal\":{\"x\":122,\"y\":-24,\"z\":146},\"revision\":1}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146",
+        "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 1,
+          "attemptId": "2",
+          "sourceRevision": "terrain:1",
+          "evidence": "{\"cell\":[120,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"08e37f1d\",\"after\":\"beac754b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:2",
+        "outcome": "{\"pending\":true,\"cell\":[120,-20,143]}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 2,
+          "attemptId": "3",
+          "sourceRevision": "world:beac754b",
+          "evidence": "{\"cell\":[120,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"08e37f1d\",\"after\":\"beac754b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:120:-20:143",
+        "outcome": "{\"item\":\"veil-metal\",\"cell\":[120,-20,143],\"quantity\":1}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 3,
+          "attemptId": "4",
+          "sourceRevision": "terrain:1",
+          "evidence": "{\"cell\":[124,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"beac754b\",\"after\":\"2d9f568b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:4",
+        "outcome": "{\"pending\":true,\"cell\":[124,-20,143]}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 4,
+          "attemptId": "5",
+          "sourceRevision": "world:2d9f568b",
+          "evidence": "{\"cell\":[124,-20,143],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"beac754b\",\"after\":\"2d9f568b\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:124:-20:143",
+        "outcome": "{\"item\":\"veil-metal\",\"cell\":[124,-20,143],\"quantity\":1}"
+      },
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 5,
+          "attemptId": "6",
+          "sourceRevision": "terrain:2",
+          "evidence": "{\"cell\":[118,-26,145],\"item\":\"luminal-stone\",\"terrain\":2,\"before\":\"2d9f568b\",\"after\":\"b1717dae\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:6",
+        "outcome": "{\"pending\":true,\"cell\":[118,-26,145]}"
+      },
+      {
+        "revision": 7,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 6,
+          "attemptId": "7",
+          "sourceRevision": "world:b1717dae",
+          "evidence": "{\"cell\":[118,-26,145],\"item\":\"luminal-stone\",\"terrain\":2,\"before\":\"2d9f568b\",\"after\":\"b1717dae\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:118:-26:145",
+        "outcome": "{\"item\":\"luminal-stone\",\"cell\":[118,-26,145],\"quantity\":1}"
+      },
+      {
+        "revision": 8,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 7,
+          "attemptId": "8",
+          "sourceRevision": "terrain:3",
+          "evidence": "{\"cell\":[118,-26,146],\"item\":\"luminal-stone\",\"terrain\":3,\"before\":\"b1717dae\",\"after\":\"436444ec\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:8",
+        "outcome": "{\"pending\":true,\"cell\":[118,-26,146]}"
+      },
+      {
+        "revision": 9,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 8,
+          "attemptId": "9",
+          "sourceRevision": "world:436444ec",
+          "evidence": "{\"cell\":[118,-26,146],\"item\":\"luminal-stone\",\"terrain\":3,\"before\":\"b1717dae\",\"after\":\"436444ec\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:118:-26:146",
+        "outcome": "{\"item\":\"luminal-stone\",\"cell\":[118,-26,146],\"quantity\":1}"
+      },
+      {
+        "revision": 10,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-reservation",
+          "expectedRevision": 9,
+          "attemptId": "10",
+          "sourceRevision": "terrain:4",
+          "evidence": "{\"cell\":[120,-20,149],\"item\":\"veil-metal\",\"terrain\":4,\"before\":\"436444ec\",\"after\":\"a13b156e\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:reserve:10",
+        "outcome": "{\"pending\":true,\"cell\":[120,-20,149]}"
+      },
+      {
+        "revision": 11,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:ore-settlement",
+          "expectedRevision": 10,
+          "attemptId": "11",
+          "sourceRevision": "world:a13b156e",
+          "evidence": "{\"cell\":[120,-20,149],\"item\":\"veil-metal\",\"terrain\":4,\"before\":\"436444ec\",\"after\":\"a13b156e\"}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:ore:120:-20:149",
+        "outcome": "{\"item\":\"veil-metal\",\"cell\":[120,-20,149],\"quantity\":1}"
+      },
+      {
+        "revision": 12,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:lightning-rod",
+          "attemptId": "aw:gateway:v2:19:122:-27:146:rod",
+          "expectedRevision": 11,
+          "sourceRevision": "terrain:5",
+          "evidence": "{\"siteId\":\"aw:gateway:v2:19:122:-27:146\",\"pedestal\":{\"x\":122,\"y\":-24,\"z\":146},\"revision\":5}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:rod",
+        "outcome": "{\"inputs\":[{\"item\":\"aetherheart\",\"quantity\":1},{\"item\":\"veil-metal\",\"quantity\":3},{\"item\":\"luminal-stone\",\"quantity\":2}],\"output\":{\"item\":\"aetherwilds-lightning-rod\",\"quantity\":1}}"
+      },
+      {
+        "revision": 13,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:rod-installation",
+          "attemptId": "aw:gateway:v2:19:122:-27:146:rod-installed",
+          "expectedRevision": 12,
+          "sourceRevision": "terrain:2",
+          "evidence": "{\"pair\":{\"id\":\"aw:pair:19:122:-27:146\",\"a\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030}},\"revision\":2}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:rod-installed",
+        "outcome": "{\"installed\":{\"id\":\"aw:pair:19:122:-27:146\",\"a\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030}}}"
+      },
+      {
+        "revision": 14,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:crossing-reserved",
+          "attemptId": "crossing:13",
+          "expectedRevision": 13,
+          "sourceRevision": "pair:aw:pair:19:122:-27:146",
+          "evidence": "{\"dimension\":\"main\",\"x\":122,\"y\":-26,\"z\":144}"
+        },
+        "claim": "aw:reserve:crossing:13",
+        "outcome": "{\"id\":\"crossing:13\",\"revision\":13,\"pairId\":\"aw:pair:19:122:-27:146\",\"source\":{\"dimension\":\"main\",\"x\":122,\"y\":-26,\"z\":144},\"sourceRod\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030}}"
+      },
+      {
+        "revision": 15,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:crossing-settled",
+          "attemptId": "crossing:13",
+          "expectedRevision": 14,
+          "sourceRevision": "pair:aw:pair:19:122:-27:146",
+          "evidence": "{\"id\":\"crossing:13\",\"revision\":13,\"pairId\":\"aw:pair:19:122:-27:146\",\"source\":{\"dimension\":\"main\",\"x\":122,\"y\":-26,\"z\":144},\"sourceRod\":{\"dimension\":\"main\",\"x\":123,\"y\":-26,\"z\":145},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1964,\"y\":34,\"z\":-2030},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030}}"
+        },
+        "claim": "aw:crossed:crossing:13",
+        "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:13\",\"expectedRevision\":14,\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":-1965,\"y\":34,\"z\":-2030},\"pairId\":\"aw:pair:19:122:-27:146\"}"
+      },
+      {
+        "revision": 16,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:natural-harvest",
+          "sourceRevision": "flora:0",
+          "expectedRevision": 15,
+          "attemptId": "aw:gateway:v2:19:122:-27:146:flora:-1966:34:-2026",
+          "evidence": "{\"cell\":[-1966,34,-2026],\"plant\":\"aw:rosebell\",\"item\":\"rosebell-petal\",\"revision\":0}"
+        },
+        "claim": "aw:gateway:v2:19:122:-27:146:flora:-1966:34:-2026",
+        "outcome": "{\"cell\":[-1966,34,-2026],\"plant\":\"aw:rosebell\",\"item\":\"rosebell-petal\",\"quantity\":1}"
+      },
+      {
+        "revision": 17,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 16,
+          "attemptId": "17",
+          "evidence": "{\"kind\":\"entry\",\"position\":{\"x\":-1798,\"y\":-50,\"z\":-2249},\"cell\":[-1796,-49,-2249]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:17",
+        "outcome": "{\"action\":\"entry\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"room\":\"aw:dungeon-room:0:trial\",\"kind\":\"wind-bells\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 17,
+          "attemptId": "18",
+          "evidence": "{\"kind\":\"bell\",\"ordinal\":2,\"position\":{\"x\":-1776,\"y\":-50,\"z\":-2249},\"cell\":[-1776,-49,-2250]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:18",
+        "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 19,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 18,
+          "attemptId": "19",
+          "evidence": "{\"x\":-1775.2830707442313,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":-2.92797321033517,\"pitch\":-0.04979590592908182}"
+        },
+        "claim": "aw:save-position:19",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1775.2830707442313,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":-2.92797321033517,\"pitch\":-0.04979590592908182}}"
+      },
+      {
+        "revision": 20,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 19,
+          "attemptId": "20",
+          "evidence": "{\"kind\":\"bell\",\"ordinal\":0,\"position\":{\"x\":-1787,\"y\":-50,\"z\":-2249},\"cell\":[-1787,-49,-2250]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:20",
+        "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 21,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 20,
+          "attemptId": "21",
+          "evidence": "{\"kind\":\"bell\",\"ordinal\":1,\"position\":{\"x\":-1781,\"y\":-50,\"z\":-2249},\"cell\":[-1781,-49,-2250]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:21",
+        "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 21,
+          "attemptId": "22",
+          "evidence": "{\"x\":-1739.3102650392125,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12}"
+        },
+        "claim": "aw:save-position:22",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1739.3102650392125,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12}}"
+      },
+      {
+        "revision": 23,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 22,
+          "attemptId": "23",
+          "evidence": "{\"kind\":\"gallery\",\"position\":{\"x\":-1740,\"y\":-50,\"z\":-2249}}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:23",
+        "outcome": "{\"action\":\"gallery\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\"}"
+      },
+      {
+        "revision": 24,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 23,
+          "attemptId": "24",
+          "evidence": "{\"x\":-1726.5005770833404,\"feet\":-49.99900375,\"z\":-2214.4509417261,\"yaw\":-0.011762678928418696,\"pitch\":-0.1}"
+        },
+        "claim": "aw:save-position:24",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1726.5005770833404,\"feet\":-49.99900375,\"z\":-2214.4509417261,\"yaw\":-0.011762678928418696,\"pitch\":-0.1}}"
+      },
+      {
+        "revision": 25,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 24,
+          "attemptId": "25",
+          "evidence": "{\"kind\":\"bridge\",\"cell\":[-1726,-49,-2249]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:25",
+        "outcome": "{\"action\":\"bridge\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\"}"
+      },
+      {
+        "revision": 26,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 25,
+          "attemptId": "26",
+          "evidence": "{\"pose\":{\"x\":-1680.2357738094513,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.1141398252232,34.179997323862324,-2026.003974138683],\"velocity\":[0.09222709251389877,0.0000012860904790367364,-0.4639215056502325],\"yaw\":2.9453522483336547,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:26",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1680.2357738094513,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.1141398252232,34.179997323862324,-2026.003974138683],\"velocity\":[0.09222709251389877,0.0000012860904790367364,-0.4639215056502325],\"yaw\":2.9453522483336547,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 27,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 26,
+          "attemptId": "27",
+          "evidence": "{\"kind\":\"archive\",\"cell\":[-1667,-49,-2249]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:27",
+        "outcome": "{\"action\":\"archive\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+      },
+      {
+        "revision": 28,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 27,
+          "attemptId": "28",
+          "evidence": "{\"pose\":{\"x\":-1657.5412360157118,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.045722645258,34.17999999915232,-2026.0011116267895],\"velocity\":[0.4713469125593943,4.073740669241488e-10,0.03951060643329417],\"yaw\":1.487166941154069,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:28",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1657.5412360157118,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.045722645258,34.17999999915232,-2026.0011116267895],\"velocity\":[0.4713469125593943,4.073740669241488e-10,0.03951060643329417],\"yaw\":1.487166941154069,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 29,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 28,
+          "attemptId": "29",
+          "evidence": "{\"kind\":\"return\",\"cell\":[-1648,-49,-2249]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:29",
+        "outcome": "{\"action\":\"return\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 30,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 29,
+          "attemptId": "30",
+          "evidence": "{\"pose\":{\"x\":-1739.5,\"feet\":-49.99900375,\"z\":-2258.4370236628793,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.6265407604876,34.179999999999374,-2025.596733780428],\"velocity\":[0.16415551522505129,2.991171754729294e-13,-0.44360113482857316],\"yaw\":2.78716694115407,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:30",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1739.5,\"feet\":-49.99900375,\"z\":-2258.4370236628793,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.6265407604876,34.179999999999374,-2025.596733780428],\"velocity\":[0.16415551522505129,2.991171754729294e-13,-0.44360113482857316],\"yaw\":2.78716694115407,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 31,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 30,
+          "attemptId": "31",
+          "evidence": "{\"kind\":\"root-entry\",\"position\":{\"x\":-1792,\"y\":-56,\"z\":-712},\"cell\":[-1792,-55,-711]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:31",
+        "outcome": "{\"action\":\"root-entry\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"room\":\"aw:dungeon-room:1:trial\",\"kind\":\"root-memory\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false},\"cueObserved\":false}"
+      },
+      {
+        "revision": 32,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 31,
+          "attemptId": "32",
+          "evidence": "{\"kind\":\"root-cue\",\"position\":{\"x\":-1792,\"y\":-56,\"z\":-723}}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:32",
+        "outcome": "{\"action\":\"root-cue\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"room\":\"aw:dungeon-room:1:trial\",\"kind\":\"root-memory\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false},\"cueObserved\":true}"
+      },
+      {
+        "revision": 33,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 32,
+          "attemptId": "33",
+          "evidence": "{\"kind\":\"root-recall\",\"ordinal\":1,\"position\":{\"x\":-1792,\"y\":-56,\"z\":-697},\"cell\":[-1791,-55,-697]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:33",
+        "outcome": "{\"action\":\"root-recall\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"},\"cueObserved\":true}"
+      },
+      {
+        "revision": 34,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 33,
+          "attemptId": "34",
+          "evidence": "{\"kind\":\"root-recall\",\"ordinal\":2,\"position\":{\"x\":-1792,\"y\":-56,\"z\":-692},\"cell\":[-1791,-55,-692]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:34",
+        "outcome": "{\"action\":\"root-recall\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"},\"cueObserved\":true}"
+      },
+      {
+        "revision": 35,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 34,
+          "attemptId": "35",
+          "evidence": "{\"pose\":{\"x\":-1791.5,\"feet\":-55.99900375,\"z\":-691.2697090225903,\"yaw\":1.7971398731406625,\"pitch\":-0.04965466324211225},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.9547654519329,34.17999999999978,-2025.4997595498478],\"velocity\":[0.39705215191695364,1.0418688134450348e-13,-0.25705755903710814],\"yaw\":2.1453522483336576,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:35",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1791.5,\"feet\":-55.99900375,\"z\":-691.2697090225903,\"yaw\":1.7971398731406625,\"pitch\":-0.04965466324211225},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.9547654519329,34.17999999999978,-2025.4997595498478],\"velocity\":[0.39705215191695364,1.0418688134450348e-13,-0.25705755903710814],\"yaw\":2.1453522483336576,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 36,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 35,
+          "attemptId": "36",
+          "evidence": "{\"kind\":\"root-recall\",\"ordinal\":0,\"position\":{\"x\":-1792,\"y\":-56,\"z\":-702},\"cell\":[-1791,-55,-702]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:36",
+        "outcome": "{\"action\":\"root-recall\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true}"
+      },
+      {
+        "revision": 37,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 36,
+          "attemptId": "37",
+          "evidence": "{\"kind\":\"root-gallery\",\"position\":{\"x\":-1780,\"y\":-56,\"z\":-704},\"cell\":[-1779,-55,-704]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:37",
+        "outcome": "{\"action\":\"root-gallery\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true,\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 38,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 37,
+          "attemptId": "38",
+          "evidence": "{\"pose\":{\"x\":-1738.5067861022785,\"feet\":-56.00000980642019,\"z\":-703.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.358965104848,34.17999999999978,-2025.346565541807],\"velocity\":[0.3541794826870245,1.0418688134450348e-13,-0.31350581181782217],\"yaw\":2.295352248333656,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:38",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1738.5067861022785,\"feet\":-56.00000980642019,\"z\":-703.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.358965104848,34.17999999999978,-2025.346565541807],\"velocity\":[0.3541794826870245,1.0418688134450348e-13,-0.31350581181782217],\"yaw\":2.295352248333656,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 39,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:root-maze",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 38,
+          "attemptId": "39",
+          "evidence": "{\"kind\":\"root-sanctum\",\"position\":{\"x\":-1739,\"y\":-56,\"z\":-704}}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1792:-56:-734:0:39",
+        "outcome": "{\"action\":\"root-sanctum\",\"site\":\"aw:underground25:entry-trial:2082165618:-1792:-56:-734:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true,\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      },
+      {
+        "revision": 40,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 39,
+          "attemptId": "40",
+          "evidence": "{\"pose\":{\"x\":-1715.406508679577,\"feet\":-56.00000980642019,\"z\":-703.6407072988395,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.8684745952278,34.17999999999978,-2025.076578123922],\"velocity\":[0.2656063211974757,1.0418688134450348e-13,-0.39138508165225633],\"yaw\":2.545352248333656,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:40",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1715.406508679577,\"feet\":-56.00000980642019,\"z\":-703.6407072988395,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.8684745952278,34.17999999999978,-2025.076578123922],\"velocity\":[0.2656063211974757,1.0418688134450348e-13,-0.39138508165225633],\"yaw\":2.545352248333656,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 41,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 40,
+          "attemptId": "41",
+          "evidence": "{\"kind\":\"spore-entry\",\"position\":{\"x\":-1796,\"y\":-45,\"z\":-3271},\"cell\":[-1794,-44,-3271]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3:41",
+        "outcome": "{\"action\":\"spore-entry\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3\",\"gate\":\"entry-verified\",\"relays\":{\"room\":\"aw:dungeon-room:2:trial\",\"kind\":\"spore-relays\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 42,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 41,
+          "attemptId": "42",
+          "evidence": "{\"kind\":\"spore-toggle\",\"ordinal\":0,\"position\":{\"x\":-1784,\"y\":-45,\"z\":-3271},\"cell\":[-1784,-44,-3272]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3:42",
+        "outcome": "{\"action\":\"spore-toggle\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[1,1,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 43,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 42,
+          "attemptId": "43",
+          "evidence": "{\"pose\":{\"x\":-1783.36159963347,\"feet\":-44.99900375,\"z\":-3270.5,\"yaw\":-3.004114957311916,\"pitch\":-0.05047218896268872},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1963.4729078689315,34.17999999999978,-2024.5970387570267],\"velocity\":[0.10756886605498771,1.0418688134450348e-13,-0.4606060562515913],\"yaw\":2.91216694115407,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:43",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1783.36159963347,\"feet\":-44.99900375,\"z\":-3270.5,\"yaw\":-3.004114957311916,\"pitch\":-0.05047218896268872},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1963.4729078689315,34.17999999999978,-2024.5970387570267],\"velocity\":[0.10756886605498771,1.0418688134450348e-13,-0.4606060562515913],\"yaw\":2.91216694115407,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 44,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 43,
+          "attemptId": "44",
+          "evidence": "{\"kind\":\"spore-toggle\",\"ordinal\":1,\"position\":{\"x\":-1777,\"y\":-45,\"z\":-3271},\"cell\":[-1777,-44,-3272]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3:44",
+        "outcome": "{\"action\":\"spore-toggle\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 45,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 44,
+          "attemptId": "45",
+          "evidence": "{\"kind\":\"spore-gallery\",\"position\":{\"x\":-1764,\"y\":-45,\"z\":-3271},\"cell\":[-1763,-44,-3271]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3:45",
+        "outcome": "{\"action\":\"spore-gallery\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 46,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 45,
+          "attemptId": "46",
+          "evidence": "{\"kind\":\"spore-sanctum\",\"position\":{\"x\":-1747,\"y\":-45,\"z\":-3271}}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3:46",
+        "outcome": "{\"action\":\"spore-sanctum\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-45:-3271:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      },
+      {
+        "revision": 47,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 46,
+          "attemptId": "47",
+          "evidence": "{\"pose\":{\"x\":-1674.3730147410824,\"feet\":-44.99900375,\"z\":-3270.4392585620376,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1963.2930477819611,34.17999999999978,-2024.5879877561326],\"velocity\":[0.4650092618136402,1.0418688134450348e-13,0.08657589980781813],\"yaw\":1.3867228626928276,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:47",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1674.3730147410824,\"feet\":-44.99900375,\"z\":-3270.4392585620376,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1963.2930477819611,34.17999999999978,-2024.5879877561326],\"velocity\":[0.4650092618136402,1.0418688134450348e-13,0.08657589980781813],\"yaw\":1.3867228626928276,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 48,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 47,
+          "attemptId": "48",
+          "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"shadow\",\"position\":{\"x\":1296,\"y\":-63,\"z\":545},\"cell\":[1298,-62,545]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:1269:-63:545:3:48",
+        "outcome": "{\"action\":\"regional-entry\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:3:trial\",\"kind\":\"shadow-timing\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 49,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 48,
+          "attemptId": "49",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":0,\"position\":{\"x\":1308,\"y\":-63,\"z\":545},\"cell\":[1308,-62,544]},\"tick\":2}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:1269:-63:545:3:49",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":2,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 50,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 49,
+          "attemptId": "50",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":1,\"position\":{\"x\":1314,\"y\":-63,\"z\":545},\"cell\":[1314,-62,544]},\"tick\":4}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:1269:-63:545:3:50",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":4,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 51,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 50,
+          "attemptId": "51",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":2,\"position\":{\"x\":1320,\"y\":-63,\"z\":545},\"cell\":[1320,-62,544]},\"tick\":6}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:1269:-63:545:3:51",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 52,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 51,
+          "attemptId": "52",
+          "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"facet\",\"position\":{\"x\":-1286,\"y\":-48,\"z\":-2047},\"cell\":[-1284,-47,-2047]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:52",
+        "outcome": "{\"action\":\"regional-entry\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:4:trial\",\"kind\":\"prism-alignment\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 53,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 52,
+          "attemptId": "53",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"facet\",\"ordinal\":0,\"position\":{\"x\":-1275,\"y\":-48,\"z\":-2047},\"cell\":[-1275,-47,-2048]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:53",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[1,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 54,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 53,
+          "attemptId": "54",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"facet\",\"ordinal\":0,\"position\":{\"x\":-1275,\"y\":-48,\"z\":-2047},\"cell\":[-1275,-47,-2048]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:54",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[2,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 55,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 54,
+          "attemptId": "55",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"facet\",\"ordinal\":1,\"position\":{\"x\":-1269,\"y\":-48,\"z\":-2047},\"cell\":[-1269,-47,-2048]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:55",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[2,1,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 56,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 55,
+          "attemptId": "56",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"facet\",\"ordinal\":2,\"position\":{\"x\":-1264,\"y\":-48,\"z\":-2047},\"cell\":[-1264,-47,-2048]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:56",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":4,\"expectedRevision\":3,\"values\":[2,1,1],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 57,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 56,
+          "attemptId": "57",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"facet\",\"ordinal\":2,\"position\":{\"x\":-1264,\"y\":-48,\"z\":-2047},\"cell\":[-1264,-47,-2048]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:57",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":5,\"expectedRevision\":4,\"values\":[2,1,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 58,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 57,
+          "attemptId": "58",
+          "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"counterweight\",\"position\":{\"x\":-501,\"y\":-65,\"z\":-2528},\"cell\":[-499,-64,-2528]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:58",
+        "outcome": "{\"action\":\"regional-entry\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:5:trial\",\"kind\":\"sun-counterweights\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 59,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 58,
+          "attemptId": "59",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":0,\"position\":{\"x\":-490,\"y\":-65,\"z\":-2528},\"cell\":[-490,-64,-2529],\"weight\":[-491,-64,-2529]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:59",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[1,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 60,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 59,
+          "attemptId": "60",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":0,\"position\":{\"x\":-490,\"y\":-65,\"z\":-2528},\"cell\":[-490,-64,-2529],\"weight\":[-489,-64,-2529]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:60",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[2,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 61,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 60,
+          "attemptId": "61",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":1,\"position\":{\"x\":-485,\"y\":-65,\"z\":-2528},\"cell\":[-485,-64,-2529],\"weight\":[-486,-64,-2529]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:61",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[2,1,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 62,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 61,
+          "attemptId": "62",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":1,\"position\":{\"x\":-485,\"y\":-65,\"z\":-2528},\"cell\":[-485,-64,-2529],\"weight\":[-484,-64,-2529]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:62",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":4,\"expectedRevision\":3,\"values\":[2,2,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 63,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 62,
+          "attemptId": "63",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":2,\"position\":{\"x\":-480,\"y\":-65,\"z\":-2528},\"cell\":[-480,-64,-2529],\"weight\":[-481,-64,-2529]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:63",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":5,\"expectedRevision\":4,\"values\":[2,2,1],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 64,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 63,
+          "attemptId": "64",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":2,\"position\":{\"x\":-480,\"y\":-65,\"z\":-2528},\"cell\":[-480,-64,-2529],\"weight\":[-479,-64,-2529]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:64",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 65,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 64,
+          "attemptId": "65",
+          "evidence": "{\"pose\":{\"x\":-479.48575213049116,\"feet\":-64.99900375,\"z\":-2527.5,\"yaw\":-3.127345748084113,\"pitch\":-0.05094694965078966},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1963.5763900313264,34.17999999999978,-2023.3979356492334],\"velocity\":[-0.42225011030085846,1.0418688134450348e-13,-0.2131521624354602],\"yaw\":-2.0382771373071695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:65",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-479.48575213049116,\"feet\":-64.99900375,\"z\":-2527.5,\"yaw\":-3.127345748084113,\"pitch\":-0.05094694965078966},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1963.5763900313264,34.17999999999978,-2023.3979356492334],\"velocity\":[-0.42225011030085846,1.0418688134450348e-13,-0.2131521624354602],\"yaw\":-2.0382771373071695,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 66,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 65,
+          "attemptId": "66",
+          "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"shadow\",\"position\":{\"x\":1326,\"y\":-63,\"z\":545},\"cell\":[1327,-62,545]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:1269:-63:545:3:66",
+        "outcome": "{\"action\":\"regional-gallery\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 67,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 66,
+          "attemptId": "67",
+          "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"shadow\",\"position\":{\"x\":1343,\"y\":-63,\"z\":521}},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:1269:-63:545:3:67",
+        "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:2082165618:1269:-63:545:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      },
+      {
+        "revision": 68,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 67,
+          "attemptId": "68",
+          "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"facet\",\"position\":{\"x\":-1258,\"y\":-48,\"z\":-2047},\"cell\":[-1257,-47,-2047]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:68",
+        "outcome": "{\"action\":\"regional-gallery\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":5,\"expectedRevision\":4,\"values\":[2,1,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 69,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 68,
+          "attemptId": "69",
+          "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"facet\",\"position\":{\"x\":-1231,\"y\":-48,\"z\":-2047}},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3:69",
+        "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"facet\",\"site\":\"aw:underground25:entry-trial:2082165618:-1309:-48:-2047:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"prism-alignment\",\"room\":\"aw:dungeon-room:4:trial\",\"revision\":5,\"expectedRevision\":4,\"values\":[2,1,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      },
+      {
+        "revision": 70,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 69,
+          "attemptId": "70",
+          "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"counterweight\",\"position\":{\"x\":-475,\"y\":-65,\"z\":-2528},\"cell\":[-474,-64,-2528]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:70",
+        "outcome": "{\"action\":\"regional-gallery\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 71,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 70,
+          "attemptId": "71",
+          "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"counterweight\",\"position\":{\"x\":-461,\"y\":-65,\"z\":-2528}},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-520:-65:-2528:3:71",
+        "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:2082165618:-520:-65:-2528:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      },
+      {
+        "revision": 72,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 71,
+          "attemptId": "72",
+          "evidence": "{\"pose\":{\"x\":-432.4941975730639,\"feet\":-69.99942522785184,\"z\":-2532.720009989151,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.867755383858,34.17999999999978,-2022.8443432885617],\"velocity\":[-0.47220564382790337,1.0418688134450348e-13,0.027401276194280743],\"yaw\":-1.512833058845931,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:72",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-432.4941975730639,\"feet\":-69.99942522785184,\"z\":-2532.720009989151,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.867755383858,34.17999999999978,-2022.8443432885617],\"velocity\":[-0.47220564382790337,1.0418688134450348e-13,0.027401276194280743],\"yaw\":-1.512833058845931,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 73,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 72,
+          "attemptId": "73",
+          "evidence": "{\"kind\":\"cistern\",\"cell\":[-1791,-49,-2239]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:73",
+        "outcome": "{\"action\":\"cistern\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\"}"
+      },
+      {
+        "revision": 74,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 73,
+          "attemptId": "74",
+          "evidence": "{\"kind\":\"council\",\"cell\":[-1791,-49,-2210]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:74",
+        "outcome": "{\"action\":\"council\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\"}"
+      },
+      {
+        "revision": 75,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 74,
+          "attemptId": "75",
+          "evidence": "{\"kind\":\"council-return\",\"cell\":[-1780,-49,-2196]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:75",
+        "outcome": "{\"action\":\"council-return\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 76,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 75,
+          "attemptId": "76",
+          "evidence": "{\"pose\":{\"x\":-1777.279990034904,\"feet\":-51.999425892755525,\"z\":-2196.7200099209826,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.3377022788447,34.17999999999978,-2022.4628506670715],\"velocity\":[-0.47293135747879794,1.0418688134450348e-13,-0.008057984441620314],\"yaw\":-1.5878330588459302,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:76",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1777.279990034904,\"feet\":-51.999425892755525,\"z\":-2196.7200099209826,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1962.3377022788447,34.17999999999978,-2022.4628506670715],\"velocity\":[-0.47293135747879794,1.0418688134450348e-13,-0.008057984441620314],\"yaw\":-1.5878330588459302,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 77,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 76,
+          "attemptId": "77",
+          "evidence": "{\"kind\":\"workshop\",\"cell\":[-1664,-49,-2239]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:77",
+        "outcome": "{\"action\":\"workshop\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\"}"
+      },
+      {
+        "revision": 78,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 77,
+          "attemptId": "78",
+          "evidence": "{\"kind\":\"observatory\",\"cell\":[-1664,-49,-2217]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:78",
+        "outcome": "{\"action\":\"observatory\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\"}"
+      },
+      {
+        "revision": 79,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 78,
+          "attemptId": "79",
+          "evidence": "{\"kind\":\"observatory-return\",\"cell\":[-1657,-49,-2200]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:79",
+        "outcome": "{\"action\":\"observatory-return\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 80,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 79,
+          "attemptId": "80",
+          "evidence": "{\"pose\":{\"x\":-1653.418544778962,\"feet\":-49.998398257000005,\"z\":-2239.599441736343,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.488758224576,34.17999999999978,-2022.429262923144],\"velocity\":[-0.3542490845449281,1.0418688134450348e-13,0.31342716235048995],\"yaw\":-0.8464624444867582,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:80",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1653.418544778962,\"feet\":-49.998398257000005,\"z\":-2239.599441736343,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.488758224576,34.17999999999978,-2022.429262923144],\"velocity\":[-0.3542490845449281,1.0418688134450348e-13,0.31342716235048995],\"yaw\":-0.8464624444867582,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 81,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 80,
+          "attemptId": "81",
+          "evidence": "{\"kind\":\"vault\",\"cell\":[-1791,-49,-2189]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:81",
+        "outcome": "{\"action\":\"vault\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\",\"vault\":\"vault-admission\"}"
+      },
+      {
+        "revision": 82,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 81,
+          "attemptId": "82",
+          "evidence": "{\"kind\":\"retreat\",\"cell\":[-1791,-49,-2160]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:82",
+        "outcome": "{\"action\":\"retreat\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\"}"
+      },
+      {
+        "revision": 83,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:wind-reliquary",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 82,
+          "attemptId": "83",
+          "evidence": "{\"kind\":\"retreat-return\",\"cell\":[-1782,-57,-2156]}"
+        },
+        "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:83",
+        "outcome": "{\"action\":\"retreat-return\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"cistern\":\"reservoir-admission\",\"council\":\"council-admission\",\"councilReturn\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 84,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 83,
+          "attemptId": "84",
+          "evidence": "{\"pose\":{\"x\":-1781.4732638540495,\"feet\":-57.99942546618305,\"z\":-2180.526214658159,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1960.899521781333,34.17999999999978,-2023.2560686618501],\"velocity\":[0.41499580793902374,1.0418688134450348e-13,0.22695259283171204],\"yaw\":1.0703522483336547,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:84",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1781.4732638540495,\"feet\":-57.99942546618305,\"z\":-2180.526214658159,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1960.899521781333,34.17999999999978,-2023.2560686618501],\"velocity\":[0.41499580793902374,1.0418688134450348e-13,0.22695259283171204],\"yaw\":1.0703522483336547,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 85,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 84,
+          "attemptId": "85",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":1,\"name\":\"Sap bridge hall\",\"cell\":[-1733,-55,-692]}"
+        },
+        "claim": "aetherwilds:regional-crossing:1",
+        "outcome": "{\"biome\":1,\"crossing\":\"crossing-admission\"}"
+      },
+      {
+        "revision": 86,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 85,
+          "attemptId": "86",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":2,\"name\":\"Cap crossing\",\"cell\":[-1735,-44,-3284]}"
+        },
+        "claim": "aetherwilds:regional-crossing:2",
+        "outcome": "{\"biome\":2,\"crossing\":\"crossing-admission\"}"
+      },
+      {
+        "revision": 87,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 86,
+          "attemptId": "87",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":3,\"name\":\"Spectral crossing\",\"cell\":[1341,-62,507]}"
+        },
+        "claim": "aetherwilds:regional-crossing:3",
+        "outcome": "{\"biome\":3,\"crossing\":\"crossing-admission\"}"
+      },
+      {
+        "revision": 88,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 87,
+          "attemptId": "88",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":4,\"name\":\"Facet crossing\",\"cell\":[-1224,-47,-2032]}"
+        },
+        "claim": "aetherwilds:regional-crossing:4",
+        "outcome": "{\"biome\":4,\"crossing\":\"crossing-admission\"}"
+      },
+      {
+        "revision": 89,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 88,
+          "attemptId": "89",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":5,\"name\":\"Bone crossing\",\"cell\":[-461,-64,-2544]}"
+        },
+        "claim": "aetherwilds:regional-crossing:5",
+        "outcome": "{\"biome\":5,\"crossing\":\"crossing-admission\"}"
+      },
+      {
+        "revision": 90,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 89,
+          "attemptId": "90",
+          "evidence": "{\"pose\":{\"x\":-460.5,\"feet\":-64.99900375,\"z\":-2558.5611761904743,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1960.8972105682662,34.17999999999978,-2023.2892334168528],\"velocity\":[0.47168600337701294,1.0418688134450348e-13,-0.03523228942632779],\"yaw\":1.6453522483336576,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:90",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-460.5,\"feet\":-64.99900375,\"z\":-2558.5611761904743,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1960.8972105682662,34.17999999999978,-2023.2892334168528],\"velocity\":[0.47168600337701294,1.0418688134450348e-13,-0.03523228942632779],\"yaw\":1.6453522483336576,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 91,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 90,
+          "attemptId": "91",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":1,\"name\":\"Elder archive\",\"cell\":[-1732,-57,-662],\"stage\":\"archive\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:1:archive",
+        "outcome": "{\"biome\":1,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+      },
+      {
+        "revision": 92,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 91,
+          "attemptId": "92",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":1,\"name\":\"Elder archive return\",\"cell\":[-1742,-57,-661],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:1:returnGate",
+        "outcome": "{\"biome\":1,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 93,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 92,
+          "attemptId": "93",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":2,\"name\":\"Spore archive\",\"cell\":[-1729,-43,-3315],\"stage\":\"archive\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:2:archive",
+        "outcome": "{\"biome\":2,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+      },
+      {
+        "revision": 94,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 93,
+          "attemptId": "94",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":2,\"name\":\"Spore archive return\",\"cell\":[-1740,-43,-3316],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:2:returnGate",
+        "outcome": "{\"biome\":2,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 95,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 94,
+          "attemptId": "95",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":3,\"name\":\"Mourning archive\",\"cell\":[1341,-62,481],\"stage\":\"archive\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:3:archive",
+        "outcome": "{\"biome\":3,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+      },
+      {
+        "revision": 96,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 95,
+          "attemptId": "96",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":3,\"name\":\"Mourning archive return\",\"cell\":[1329,-64,477],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:3:returnGate",
+        "outcome": "{\"biome\":3,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 97,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 96,
+          "attemptId": "97",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":4,\"name\":\"Aurora archive\",\"cell\":[-1224,-49,-1983],\"stage\":\"archive\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:4:archive",
+        "outcome": "{\"biome\":4,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+      },
+      {
+        "revision": 98,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 97,
+          "attemptId": "98",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":4,\"name\":\"Aurora archive return\",\"cell\":[-1237,-49,-1982],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:4:returnGate",
+        "outcome": "{\"biome\":4,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 99,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 98,
+          "attemptId": "99",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":5,\"name\":\"Titan archive\",\"cell\":[-461,-64,-2574],\"stage\":\"archive\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:5:archive",
+        "outcome": "{\"biome\":5,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+      },
+      {
+        "revision": 100,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 99,
+          "attemptId": "100",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":5,\"name\":\"Titan archive return\",\"cell\":[-475,-64,-2575],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:5:returnGate",
+        "outcome": "{\"biome\":5,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 101,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 100,
+          "attemptId": "101",
+          "evidence": "{\"pose\":{\"x\":-472.3695631099263,\"feet\":-64.99900375,\"z\":-2542.3496887943634,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.415573602686,34.17999999999978,-2023.0061998295794],\"velocity\":[0.25573971570385806,1.0418688134450348e-13,-0.3979022465527304],\"yaw\":2.5703522483336547,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:101",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-472.3695631099263,\"feet\":-64.99900375,\"z\":-2542.3496887943634,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1961.415573602686,34.17999999999978,-2023.0061998295794],\"velocity\":[0.25573971570385806,1.0418688134450348e-13,-0.3979022465527304],\"yaw\":2.5703522483336547,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 102,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 101,
+          "attemptId": "102",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":1,\"name\":\"Sap reservoir\",\"cell\":[-1805,-55,-704]}"
+        },
+        "claim": "aetherwilds:regional-reservoir:1",
+        "outcome": "{\"biome\":1,\"reservoir\":\"reservoir-admission\"}"
+      },
+      {
+        "revision": 103,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 102,
+          "attemptId": "103",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":2,\"name\":\"Spore reservoir\",\"cell\":[-1788,-44,-3281]}"
+        },
+        "claim": "aetherwilds:regional-reservoir:2",
+        "outcome": "{\"biome\":2,\"reservoir\":\"reservoir-admission\"}"
+      },
+      {
+        "revision": 104,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 103,
+          "attemptId": "104",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":3,\"name\":\"Mist cistern\",\"cell\":[1314,-62,534]}"
+        },
+        "claim": "aetherwilds:regional-reservoir:3",
+        "outcome": "{\"biome\":3,\"reservoir\":\"reservoir-admission\"}"
+      },
+      {
+        "revision": 105,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 104,
+          "attemptId": "105",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":4,\"name\":\"Prism reservoir\",\"cell\":[-1273,-47,-2059]}"
+        },
+        "claim": "aetherwilds:regional-reservoir:4",
+        "outcome": "{\"biome\":4,\"reservoir\":\"reservoir-admission\"}"
+      },
+      {
+        "revision": 106,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 105,
+          "attemptId": "106",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":5,\"name\":\"Titan cistern\",\"cell\":[-493,-64,-2541]}"
+        },
+        "claim": "aetherwilds:regional-reservoir:5",
+        "outcome": "{\"biome\":5,\"reservoir\":\"reservoir-admission\"}"
+      },
+      {
+        "revision": 107,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 106,
+          "attemptId": "107",
+          "evidence": "{\"pose\":{\"x\":-492.5,\"feet\":-64.99900375,\"z\":-2556.3822761905035,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1960.6347523101817,34.17999999999978,-2022.9814660801253],\"velocity\":[0.21436374697037958,1.0418688134450348e-13,0.42163631720336786],\"yaw\":0.4703522483336568,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:107",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-492.5,\"feet\":-64.99900375,\"z\":-2556.3822761905035,\"yaw\":3.141592653589793,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1960.6347523101817,34.17999999999978,-2022.9814660801253],\"velocity\":[0.21436374697037958,1.0418688134450348e-13,0.42163631720336786],\"yaw\":0.4703522483336568,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 108,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 107,
+          "attemptId": "108",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":1,\"name\":\"Root council\",\"cell\":[-1857,-55,-704],\"stage\":\"council\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:1:council",
+        "outcome": "{\"biome\":1,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\"}"
+      },
+      {
+        "revision": 109,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 108,
+          "attemptId": "109",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":1,\"name\":\"Root council return\",\"cell\":[-1860,-55,-695],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:1:returnGate",
+        "outcome": "{\"biome\":1,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 110,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 109,
+          "attemptId": "110",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":2,\"name\":\"Cap council\",\"cell\":[-1793,-42,-3336],\"stage\":\"council\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:2:council",
+        "outcome": "{\"biome\":2,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\"}"
+      },
+      {
+        "revision": 111,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 110,
+          "attemptId": "111",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":2,\"name\":\"Cap council return\",\"cell\":[-1791,-42,-3368],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:2:returnGate",
+        "outcome": "{\"biome\":2,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 112,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 111,
+          "attemptId": "112",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":4,\"name\":\"Lumen council\",\"cell\":[-1279,-53,-2089],\"stage\":\"council\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:4:council",
+        "outcome": "{\"biome\":4,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\"}"
+      },
+      {
+        "revision": 113,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 112,
+          "attemptId": "113",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":4,\"name\":\"Lumen council return\",\"cell\":[-1268,-53,-2092],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:4:returnGate",
+        "outcome": "{\"biome\":4,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 114,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 113,
+          "attemptId": "114",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":5,\"name\":\"Sun council\",\"cell\":[-493,-64,-2572],\"stage\":\"council\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:5:council",
+        "outcome": "{\"biome\":5,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\"}"
+      },
+      {
+        "revision": 115,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 114,
+          "attemptId": "115",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":5,\"name\":\"Sun council return\",\"cell\":[-491,-64,-2573],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:5:returnGate",
+        "outcome": "{\"biome\":5,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 116,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 115,
+          "attemptId": "116",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":3,\"name\":\"Eclipse council\",\"cell\":[1314,-62,507],\"stage\":\"council\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:3:council",
+        "outcome": "{\"biome\":3,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\"}"
+      },
+      {
+        "revision": 117,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 116,
+          "attemptId": "117",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":3,\"name\":\"Eclipse council return\",\"cell\":[1300,-64,503],\"stage\":\"returnGate\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:3:returnGate",
+        "outcome": "{\"biome\":3,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\"}"
+      },
+      {
+        "revision": 118,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 117,
+          "attemptId": "118",
+          "evidence": "{\"pose\":{\"x\":1300.5,\"feet\":-64.99900375,\"z\":529.8802011904583,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.8801771249305,34.17999999999978,-2022.8057781898733],\"velocity\":[0.1263245389287988,1.0418688134450348e-13,0.45581916465241606],\"yaw\":0.2703522483336575,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:118",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":1300.5,\"feet\":-64.99900375,\"z\":529.8802011904583,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.8801771249305,34.17999999999978,-2022.8057781898733],\"velocity\":[0.1263245389287988,1.0418688134450348e-13,0.45581916465241606],\"yaw\":0.2703522483336575,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 119,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 118,
+          "attemptId": "119",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":1,\"name\":\"Sap workshop\",\"cell\":[-1741,-57,-642],\"stage\":\"workshop\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:1:workshop",
+        "outcome": "{\"biome\":1,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\"}"
+      },
+      {
+        "revision": 120,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 119,
+          "attemptId": "120",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":1,\"name\":\"Root observatory\",\"cell\":[-1741,-57,-618],\"stage\":\"observatory\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:1:observatory",
+        "outcome": "{\"biome\":1,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\"}"
+      },
+      {
+        "revision": 121,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 120,
+          "attemptId": "121",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":2,\"name\":\"Spore workshop\",\"cell\":[-1741,-43,-3327],\"stage\":\"workshop\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:2:workshop",
+        "outcome": "{\"biome\":2,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\"}"
+      },
+      {
+        "revision": 122,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 121,
+          "attemptId": "122",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":2,\"name\":\"Cap observatory\",\"cell\":[-1768,-42,-3328],\"stage\":\"observatory\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:2:observatory",
+        "outcome": "{\"biome\":2,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\"}"
+      },
+      {
+        "revision": 123,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 122,
+          "attemptId": "123",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":3,\"name\":\"Mist workshop\",\"cell\":[1328,-64,467],\"stage\":\"workshop\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:3:workshop",
+        "outcome": "{\"biome\":3,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\"}"
+      },
+      {
+        "revision": 124,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 123,
+          "attemptId": "124",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":3,\"name\":\"Eclipse observatory\",\"cell\":[1306,-64,467],\"stage\":\"observatory\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:3:observatory",
+        "outcome": "{\"biome\":3,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\"}"
+      },
+      {
+        "revision": 125,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 124,
+          "attemptId": "125",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":4,\"name\":\"Facet workshop\",\"cell\":[-1210,-49,-1970],\"stage\":\"workshop\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:4:workshop",
+        "outcome": "{\"biome\":4,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\"}"
+      },
+      {
+        "revision": 126,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 125,
+          "attemptId": "126",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":4,\"name\":\"Aurora observatory\",\"cell\":[-1185,-51,-1968],\"stage\":\"observatory\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:4:observatory",
+        "outcome": "{\"biome\":4,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\"}"
+      },
+      {
+        "revision": 127,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 126,
+          "attemptId": "127",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":5,\"name\":\"Bone workshop\",\"cell\":[-446,-64,-2576],\"stage\":\"workshop\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:5:workshop",
+        "outcome": "{\"biome\":5,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\"}"
+      },
+      {
+        "revision": 128,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 127,
+          "attemptId": "128",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":5,\"name\":\"Titan observatory\",\"cell\":[-420,-64,-2576],\"stage\":\"observatory\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:5:observatory",
+        "outcome": "{\"biome\":5,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\"}"
+      },
+      {
+        "revision": 129,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 128,
+          "attemptId": "129",
+          "evidence": "{\"pose\":{\"x\":-405.6130461109955,\"feet\":-64.99900375,\"z\":-2575.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.7637111773915,34.17999999999978,-2023.3350494368512],\"velocity\":[0.47239832850617625,1.0418688134450348e-13,0.023849931332621706],\"yaw\":1.5203522483336576,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:129",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-405.6130461109955,\"feet\":-64.99900375,\"z\":-2575.5,\"yaw\":1.5707963267948966,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.7637111773915,34.17999999999978,-2023.3350494368512],\"velocity\":[0.47239832850617625,1.0418688134450348e-13,0.023849931332621706],\"yaw\":1.5203522483336576,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      },
+      {
+        "revision": 130,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 129,
+          "attemptId": "130",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":1,\"name\":\"Root observatory return\",\"cell\":[-1734,-57,-615],\"stage\":\"observatoryReturn\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:1:observatoryReturn",
+        "outcome": "{\"biome\":1,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 131,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 130,
+          "attemptId": "131",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":1,\"name\":\"Heartwood vault\",\"cell\":[-1866,-55,-691],\"stage\":\"vault\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:1:vault",
+        "outcome": "{\"biome\":1,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\"}"
+      },
+      {
+        "revision": 132,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 131,
+          "attemptId": "132",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":1,\"name\":\"Canopy retreat\",\"cell\":[-1866,-55,-659],\"stage\":\"retreat\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:1:retreat",
+        "outcome": "{\"biome\":1,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\"}"
+      },
+      {
+        "revision": 133,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 132,
+          "attemptId": "133",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":1,\"name\":\"Canopy retreat return\",\"cell\":[-1878,-55,-659],\"stage\":\"retreatReturn\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:1:retreatReturn",
+        "outcome": "{\"biome\":1,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 134,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 133,
+          "attemptId": "134",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":2,\"name\":\"Cap observatory return\",\"cell\":[-1830,-49,-3330],\"stage\":\"observatoryReturn\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:2:observatoryReturn",
+        "outcome": "{\"biome\":2,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 135,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 134,
+          "attemptId": "135",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":2,\"name\":\"Mycelium vault\",\"cell\":[-1782,-42,-3384],\"stage\":\"vault\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:2:vault",
+        "outcome": "{\"biome\":2,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\"}"
+      },
+      {
+        "revision": 136,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 135,
+          "attemptId": "136",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":2,\"name\":\"Gill retreat\",\"cell\":[-1722,-40,-3386],\"stage\":\"retreat\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:2:retreat",
+        "outcome": "{\"biome\":2,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\"}"
+      },
+      {
+        "revision": 137,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 136,
+          "attemptId": "137",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":2,\"name\":\"Gill retreat return\",\"cell\":[-1691,-38,-3385],\"stage\":\"retreatReturn\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:2:retreatReturn",
+        "outcome": "{\"biome\":2,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 138,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 137,
+          "attemptId": "138",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":4,\"name\":\"Aurora observatory return\",\"cell\":[-1181,-51,-1965],\"stage\":\"observatoryReturn\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:4:observatoryReturn",
+        "outcome": "{\"biome\":4,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 139,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 138,
+          "attemptId": "139",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":4,\"name\":\"Lumen vault\",\"cell\":[-1264,-53,-2103],\"stage\":\"vault\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:4:vault",
+        "outcome": "{\"biome\":4,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\"}"
+      },
+      {
+        "revision": 140,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 139,
+          "attemptId": "140",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":4,\"name\":\"Prism retreat\",\"cell\":[-1231,-56,-2106],\"stage\":\"retreat\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:4:retreat",
+        "outcome": "{\"biome\":4,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\"}"
+      },
+      {
+        "revision": 141,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 140,
+          "attemptId": "141",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":4,\"name\":\"Prism retreat return\",\"cell\":[-1231,-56,-2091],\"stage\":\"retreatReturn\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:4:retreatReturn",
+        "outcome": "{\"biome\":4,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 142,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 141,
+          "attemptId": "142",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":5,\"name\":\"Titan observatory return\",\"cell\":[-418,-64,-2584],\"stage\":\"observatoryReturn\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:5:observatoryReturn",
+        "outcome": "{\"biome\":5,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 143,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 142,
+          "attemptId": "143",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":5,\"name\":\"Sun vault\",\"cell\":[-491,-64,-2597],\"stage\":\"vault\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:5:vault",
+        "outcome": "{\"biome\":5,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\"}"
+      },
+      {
+        "revision": 144,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 143,
+          "attemptId": "144",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":5,\"name\":\"Dune retreat\",\"cell\":[-491,-64,-2631],\"stage\":\"retreat\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:5:retreat",
+        "outcome": "{\"biome\":5,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\"}"
+      },
+      {
+        "revision": 145,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 144,
+          "attemptId": "145",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":5,\"name\":\"Dune retreat return\",\"cell\":[-505,-64,-2631],\"stage\":\"retreatReturn\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:5:retreatReturn",
+        "outcome": "{\"biome\":5,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 146,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-crossing",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 145,
+          "attemptId": "146",
+          "evidence": "{\"kind\":\"regional-crossing\",\"biome\":3,\"name\":\"Eclipse observatory return\",\"cell\":[1305,-64,463],\"stage\":\"observatoryReturn\"}"
+        },
+        "claim": "aetherwilds:regional-crossing:3:observatoryReturn",
+        "outcome": "{\"biome\":3,\"crossing\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\",\"workshop\":\"workshop-admission\",\"observatory\":\"observatory-admission\",\"observatoryReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 147,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 146,
+          "attemptId": "147",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":3,\"name\":\"Veil vault\",\"cell\":[1296,-64,498],\"stage\":\"vault\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:3:vault",
+        "outcome": "{\"biome\":3,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\"}"
+      },
+      {
+        "revision": 148,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 147,
+          "attemptId": "148",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":3,\"name\":\"Shadow retreat\",\"cell\":[1266,-64,498],\"stage\":\"retreat\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:3:retreat",
+        "outcome": "{\"biome\":3,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\"}"
+      },
+      {
+        "revision": 149,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-reservoir",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 148,
+          "attemptId": "149",
+          "evidence": "{\"kind\":\"regional-reservoir\",\"biome\":3,\"name\":\"Shadow retreat return\",\"cell\":[1266,-64,484],\"stage\":\"retreatReturn\"}"
+        },
+        "claim": "aetherwilds:regional-reservoir:3:retreatReturn",
+        "outcome": "{\"biome\":3,\"reservoir\":\"reservoir-admission\",\"council\":\"council-admission\",\"returnGate\":\"return-verified\",\"vault\":\"vault-admission\",\"retreat\":\"retreat-admission\",\"retreatReturn\":\"return-verified\"}"
+      },
+      {
+        "revision": 150,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:save-position",
+          "sourceRevision": "crossing:13",
+          "expectedRevision": 149,
+          "attemptId": "150",
+          "evidence": "{\"pose\":{\"x\":1300.6322093776403,\"feet\":-64.99900375,\"z\":490.89561424486254,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.1301268482807,34.17999999999978,-2022.625299092152],\"velocity\":[-0.05346557208877236,1.0418688134450348e-13,0.46996854426782675],\"yaw\":-0.11327713730717241,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+        },
+        "claim": "aw:save-position:150",
+        "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":1300.6322093776403,\"feet\":-64.99900375,\"z\":490.89561424486254,\"yaw\":0,\"pitch\":-0.12},\"wildlife\":{\"seed\":19,\"next\":1,\"maxEntities\":6,\"maxActive\":6,\"entities\":[{\"id\":\"mob-j-1\",\"species\":\"aw:meadow-glider\",\"origin\":[-1960.5,34,-2026.5],\"position\":[-1959.1301268482807,34.17999999999978,-2022.625299092152],\"velocity\":[-0.05346557208877236,1.0418688134450348e-13,0.46996854426782675],\"yaw\":-0.11327713730717241,\"state\":\"active\",\"health\":7,\"homeChunk\":null,\"important\":false,\"juvenile\":false,\"randomState\":2654435754}]}}"
+      }
+    ]
+  },
+  "mainSavePreserved": true
+}

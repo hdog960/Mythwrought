@@ -1,0 +1,135 @@
+{
+  "release": "20261212-stock-redwash-rc1",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "site": "civ:surface-v1:27206:-1:-3",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "paving": [
+    -470,
+    10,
+    -1838
+  ],
+  "dungeon": {
+    "id": "fd:v1:27206:0:0",
+    "graph": "fd1:0f5adc125e04e293",
+    "entrance": [
+      567,
+      -182,
+      390
+    ],
+    "hub": [
+      597,
+      -182,
+      390
+    ],
+    "socket": [
+      556,
+      -182,
+      390
+    ],
+    "theme": "fallen-sanctuary",
+    "architecture": 6,
+    "closedGates": 10
+  },
+  "services": null,
+  "residents": null,
+  "trade": {
+    "counter": [
+      -486,
+      10,
+      -1882
+    ],
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 8,
+    "receiptCount": 9,
+    "buy": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 7,
+      "revision": 1
+    },
+    "committed": [
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "3f1f530e-22fa-4b33-bdd3-46858b10e168:action",
+          "expectedRevision": 4,
+          "evidence": "{\"scope\":{\"worldId\":\"world:27206:civ:surface-v1:27206:-1:-3\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"3f1f530e-22fa-4b33-bdd3-46858b10e168:action\",\"itemId\":\"artifice:material:dry-twig\",\"merchantId\":\"r2:butcher:desert:small:01\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":0,\"expectedCatalogRevision\":\"civ:redwash:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:redwash-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:redwash-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "3f1f530e-22fa-4b33-bdd3-46858b10e168:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"3f1f530e-22fa-4b33-bdd3-46858b10e168\",\"quoteId\":\"3f1f530e-22fa-4b33-bdd3-46858b10e168\",\"merchantId\":\"r2:butcher:desert:small:01\",\"itemId\":\"artifice:material:dry-twig\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      },
+      {
+        "revision": 8,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "c5eb88c5-708e-4dab-af19-669542470c08:action",
+          "expectedRevision": 7,
+          "evidence": "{\"scope\":{\"worldId\":\"world:27206:civ:surface-v1:27206:-1:-3\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"c5eb88c5-708e-4dab-af19-669542470c08:action\",\"itemId\":\"artifice:material:dry-twig\",\"merchantId\":\"r2:butcher:desert:small:01\",\"side\":\"sell\",\"quantity\":1,\"expectedAggregateRevision\":7,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:redwash:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:redwash-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:redwash-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":80}"
+        },
+        "claim": "c5eb88c5-708e-4dab-af19-669542470c08:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"c5eb88c5-708e-4dab-af19-669542470c08\",\"quoteId\":\"c5eb88c5-708e-4dab-af19-669542470c08\",\"merchantId\":\"r2:butcher:desert:small:01\",\"itemId\":\"artifice:material:dry-twig\",\"side\":\"sell\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":80}"
+      }
+    ],
+    "neighborRefused": true,
+    "exactOfflineRecovery": true,
+    "supply": {
+      "staffed": 1,
+      "receipt": {
+        "revision": 13,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:1:restock",
+          "expectedRevision": 12,
+          "sourceRevision": "0",
+          "evidence": "1"
+        },
+        "claim": "supply:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:butcher:desert:small:01\",\"itemId\":\"artifice:material:dry-twig\",\"cycle\":1,\"quantity\":1}"
+      },
+      "exactOfflineRecovery": true
+    }
+  },
+  "existingSlotsByteExact": true,
+  "stockNewWorld": true,
+  "startupTimings": [
+    {
+      "phase": "create the exact reviewed v55 village through New World",
+      "seed": 27206,
+      "elapsedMs": 41243
+    },
+    {
+      "phase": "reopen the exact Redwash purse, inventory and trade receipts offline",
+      "seed": 27206,
+      "elapsedMs": 15705
+    },
+    {
+      "phase": "buy again and wait for an original Redwash workday to complete",
+      "seed": 27206,
+      "elapsedMs": 15834
+    },
+    {
+      "phase": "open pre-existing v55 and v56 saves without a settlement reservation",
+      "seed": 27206,
+      "elapsedMs": 14505
+    },
+    {
+      "phase": "open pre-existing v55 and v56 saves without a settlement reservation",
+      "seed": 27070,
+      "elapsedMs": 28791
+    }
+  ]
+}

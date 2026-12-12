@@ -1,0 +1,126 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-windfold-chain",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-original-botanical-yields-rc2",
+  "islands": [
+    {
+      "id": "windfold-verge",
+      "pose": {
+        "x": 496.35323650651014,
+        "z": 516.5,
+        "feet": 141.99999025981907,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "paired-spurs",
+      "pose": {
+        "x": 540.3673062570504,
+        "z": 516.5000041963451,
+        "feet": 147.00070803325656,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "windfold-headland",
+      "pose": {
+        "x": 605.3699217943876,
+        "z": 516.5000041963451,
+        "feet": 141.9999900797883,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "paired-spurs",
+      "pose": {
+        "x": 540.5492935786845,
+        "z": 516.5000041963451,
+        "feet": 147.00070785322578,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "windfold-verge",
+      "pose": {
+        "x": 496.6331762287174,
+        "z": 516.5000041963451,
+        "feet": 141.99999033703023,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "stage": "descend the original archipelago updraft",
+  "botany": {
+    "id": "veilreach:flora:rill-lace",
+    "name": "Rill Lace",
+    "cell": [
+      500,
+      142,
+      513
+    ],
+    "route": 9,
+    "harvest": {
+      "item": "artifice:material:frontier-rill-lace",
+      "first": {
+        "kind": "harvest-collected",
+        "cell": [
+          500,
+          142,
+          513
+        ],
+        "itemId": "artifice:material:frontier-rill-lace",
+        "quantity": 1,
+        "readyAt": 1797082714764
+      },
+      "claims": [
+        "rill-lace:500:142:513:1",
+        "rill-lace:500:142:513:2"
+      ],
+      "raw": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":2,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":2,\\\"stock\\\":{\\\"artifice:material:frontier-rill-lace\\\":2},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-rill-lace\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:rill-lace\",\"attemptId\":\"rill-lace:500:142:513:1\",\"sourceRevision\":\"1\",\"expectedRevision\":0,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"rill-lace:500:142:513:1\\\",\\\"source\\\":\\\"harvest:foraging:rill-lace\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[500,142,513],\\\"expectedRevision\\\":1,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797079834764}\"},\"claim\":\"rill-lace:500:142:513:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[500,142,513],\\\"itemId\\\":\\\"artifice:material:frontier-rill-lace\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797082714764}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:rill-lace\",\"attemptId\":\"rill-lace:500:142:513:2\",\"sourceRevision\":\"2\",\"expectedRevision\":1,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"rill-lace:500:142:513:2\\\",\\\"source\\\":\\\"harvest:foraging:rill-lace\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[500,142,513],\\\"expectedRevision\\\":2,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797082714764}\"},\"claim\":\"rill-lace:500:142:513:2\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[500,142,513],\\\"itemId\\\":\\\"artifice:material:frontier-rill-lace\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797085594764}\"}]}",
+      "exactColdSettlements": true
+    }
+  },
+  "archipelagoStream": {
+    "loadedChunks": 25,
+    "upperGpuOwners": 8,
+    "upperGpuBytes": 694872
+  },
+  "returned": {
+    "x": 483.5257814942606,
+    "z": 516.5000041963451,
+    "feet": 6.999991988738994,
+    "yaw": -1.5707963267948966,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "offline": true,
+  "pass": true,
+  "originalLayout": {
+    "id": "windfold-chain",
+    "spans": 2,
+    "reopenedWithoutSelection": true
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "medium": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "site": "civ:surface-v1:180:4:0",
+    "generator": "mythwrought-world-ascension-v39",
+    "surveys": [
+      {
+        "canonicalId": "r1:house:temperate:medium:011",
+        "attempts": 2192,
+        "refusals": {
+          "plot-surface": 1892,
+          "plot-reserved": 272,
+          "foundation-depth": 26,
+          "entrance": 2
+        }
+      },
+      {
+        "canonicalId": "r1:house:temperate:medium:016",
+        "attempts": 2192,
+        "refusals": {
+          "plot-reserved": 312,
+          "plot-surface": 1862,
+          "foundation-depth": 16,
+          "entrance": 2
+        }
+      },
+      {
+        "canonicalId": "r1:house:temperate:medium:019",
+        "attempts": 2192,
+        "refusals": {
+          "plot-reserved": 326,
+          "plot-surface": 1860,
+          "foundation-depth": 6
+        }
+      }
+    ],
+    "residence": {
+      "schema": 1,
+      "baseEdits": 22691,
+      "pack2Cells": 125,
+      "manual14Cells": 107,
+      "pack5Instances": 5,
+      "pack5ReplaySource": "journal",
+      "snapshotSha256": "4e0265e3d9bdfd2a8b31b354aa1eb24701ac2f6b61a821397e83e16ed7ca8194",
+      "buildings": [],
+      "upperSections": 0,
+      "maximumUpperBytes": 0,
+      "priorConstructionRetained": true
+    },
+    "productionAdmitted": false
+  },
+  "small": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "site": "civ:surface-v1:180:4:0",
+    "generator": "mythwrought-world-ascension-v39",
+    "surveys": [
+      {
+        "canonicalId": "r1:house:temperate:small:017",
+        "attempts": 454,
+        "refusals": {
+          "plot-surface": 350,
+          "plot-reserved": 99,
+          "entrance": 4
+        },
+        "origin": [
+          3458,
+          6,
+          501
+        ],
+        "foundationCells": 734
+      }
+    ],
+    "residence": {
+      "schema": 1,
+      "baseEdits": 27431,
+      "pack2Cells": 150,
+      "manual14Cells": 125,
+      "pack5Instances": 7,
+      "pack5ReplaySource": "journal",
+      "snapshotSha256": "e6bdb1bd8e1e8a0f3cc1eedee0c0be65d6a33ec9b7d81f54ba9336b4d39ff41f",
+      "buildings": [
+        {
+          "id": "r1:house:temperate:small:017",
+          "walkableCellsChecked": 478,
+          "doorPairsChecked": 8,
+          "exteriorWalk": {
+            "frames": 95,
+            "stepUps": 1,
+            "from": [
+              3473.6,
+              6,
+              496.5
+            ],
+            "to": [
+              3473.6,
+              7.00063671875,
+              503.0145833333341
+            ]
+          },
+          "links": [
+            {
+              "forward": {
+                "ok": true,
+                "frames": 887,
+                "reached": 59,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 849,
+                "reached": 59,
+                "reason": null
+              }
+            }
+          ]
+        }
+      ],
+      "upperSections": 0,
+      "maximumUpperBytes": 0,
+      "priorConstructionRetained": true,
+      "stage": {
+        "rejected": "Village stage exceeds its save budget"
+      }
+    },
+    "productionAdmitted": false
+  }
+}

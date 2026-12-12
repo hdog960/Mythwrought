@@ -1,0 +1,164 @@
+{
+  "release": "20261211-generated-aetherwilds-gateway-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v49",
+  "generation": "fd-v48-generated-site-r1",
+  "prepared": {
+    "frames": 16762,
+    "revision": 32,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.10",
+      "r0.13",
+      "r0.15",
+      "r0.4",
+      "r0.5",
+      "r1.0",
+      "r1.1",
+      "r1.15",
+      "r1.2",
+      "r2.0",
+      "r2.12",
+      "r2.4",
+      "r2.5",
+      "r3.0",
+      "r3.1",
+      "r3.14",
+      "r3.2",
+      "r3.3",
+      "r3.4",
+      "r4.0",
+      "r4.3",
+      "r4.9"
+    ],
+    "openDoors": [
+      "e119",
+      "e47",
+      "e70",
+      "e95"
+    ]
+  },
+  "combat": {
+    "id": "fd:v1:27193:0:0/fd1:f264a80017c0f541/encounter:r4.9:boss",
+    "encounterId": "encounter:r4.9",
+    "hits": [
+      66,
+      58,
+      50,
+      42,
+      34,
+      26,
+      18,
+      10,
+      2,
+      0
+    ],
+    "warnings": [
+      {
+        "actorId": "fd:v1:27193:0:0/fd1:f264a80017c0f541/encounter:r4.9:boss",
+        "phase": 0,
+        "mode": "warning",
+        "ability": "tidal-lane",
+        "serial": 1,
+        "tick": 1,
+        "lastPulse": null,
+        "vertices": 504
+      },
+      {
+        "actorId": "fd:v1:27193:0:0/fd1:f264a80017c0f541/encounter:r4.9:boss",
+        "phase": 1,
+        "mode": "warning",
+        "ability": "undertow",
+        "serial": 2,
+        "tick": 66,
+        "lastPulse": {
+          "hit": false,
+          "cells": 42
+        },
+        "vertices": 384
+      },
+      {
+        "actorId": "fd:v1:27193:0:0/fd1:f264a80017c0f541/encounter:r4.9:boss",
+        "phase": 2,
+        "mode": "warning",
+        "ability": "royal-deluge",
+        "serial": 3,
+        "tick": 79,
+        "lastPulse": {
+          "hit": false,
+          "cells": 42
+        },
+        "vertices": 336
+      }
+    ]
+  },
+  "terminal": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[27193,\"mythwrought-world-ascension-v49\",\"fd-v48-generated-site-r1\",\"fd:v1:27193:0:0\",1,\"fd1:f264a80017c0f541\",\"defeat\",\"encounter:r4.9\"]",
+      "encounterId": "encounter:r4.9",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:27193:0:0/fd1:f264a80017c0f541/encounter:r4.9:boss"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:33"
+    }
+  },
+  "reward": {
+    "id": "reward:r4.9",
+    "claimId": "fd-claim:75907e43b4bfc866d8bbb82f2157cd03",
+    "fullKey": "[27193,\"mythwrought-world-ascension-v49\",\"fd-v48-generated-site-r1\",\"fd:v1:27193:0:0\",1,\"fd1:f264a80017c0f541\",\"reward:r4.9\"]",
+    "sourceRef": "fd:boss:drowned-monarch",
+    "roomId": "r4.9",
+    "kind": "boss",
+    "defeat": "encounter:r4.9",
+    "tier": "legendary",
+    "cell": [
+      569,
+      -206,
+      159
+    ],
+    "head": [
+      569,
+      -205,
+      159
+    ],
+    "support": [
+      569,
+      -207,
+      159
+    ],
+    "seed": "fd-seed:5558b3a6938e3d74ac243d71ea4f5f25"
+  },
+  "gatewayReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:27193:139:-31:123",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:27193:139:-31:123",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "exactColdRecovery": true,
+  "terrainSaveExact": true,
+  "startupTimings": [
+    {
+      "phase": "walk the original Drowned Monarch route and open its four native hatches",
+      "seed": 27193,
+      "elapsedMs": 22275
+    },
+    {
+      "phase": "recover the defeat offline and verify the independent gateway on the same save",
+      "seed": 27193,
+      "elapsedMs": 18161
+    }
+  ]
+}

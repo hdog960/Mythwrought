@@ -46,7 +46,7 @@ jobs:
           node --check src/cave-runes.mjs
           node --check src/sky.mjs
           node --test tests/ci/*.test.mjs
-          if [ "$MODE" != 'docs-only' ]; then npm test; fi
+          if [ "$MODE" != 'docs-only' ]; then bash scripts/ci/run-root-regression.sh; fi
       - name: Focused native tests for changed independent lanes
         if: steps.scope.outputs.mode == 'isolated'
         env:

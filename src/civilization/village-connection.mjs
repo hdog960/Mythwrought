@@ -1,0 +1,130 @@
+import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
+import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
+import { STEP_HEIGHT } from '../physics.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+
+const maxRouteAttempts = 4;
+const routeSearchBatch = 256;
+const maxCachedWalkCells = 8192;
+
+// A native walk is synchronous and read-only. Cache repeated block reads
+// within that walk and delegate the remaining collision ports to the world.
+function walkWorld(world) {
+  const rows = new Map();
+  const methods = new Map();
+  let cached = 0;
+  const get = (x, y, z) => {
+    let levels = rows.get(x);
+    let column = levels?.get(y);
+    if (column?.has(z)) return column.get(z);
+    const id = world.get(x, y, z);
+    if (cached >= maxCachedWalkCells) return id;
+    if (!levels) rows.set(x, levels = new Map());
+    if (!column) levels.set(y, column = new Map());
+    column.set(z, id);
+    cached++;
+    return id;
+  };
+  return new Proxy({}, { get(_, property) {
+    if (property === 'get') return get;
+    if (methods.has(property)) return methods.get(property);
+    const value = Reflect.get(world, property, world);
+    if (typeof value !== 'function') return value;
+    const bound = value.bind(world);
+    methods.set(property, bound);
+    return bound;
+  } });
+}
+
+/** Walk each selected connection on the fully constructed, paved draft. */
+export function verifyPavedVillageConnections(world, routes) {
+  for (const [routeIndex, route] of routes.entries()) {
+    const poses = route.map(([x, feet, z]) => world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID
+      ? pavedRoadPosition(world, x, feet, z) : { x, feet, z });
+    const terrain = walkWorld(world);
+    const forward = traverseRetainedDescent(terrain, poses);
+    const reverse = traverseRetainedDescent(terrain, poses.toReversed());
+    if (!forward.ok || !reverse.ok) return { ok: false, routeIndex, forward, reverse };
+  }
+  return { ok: true };
+}
+
+export function findVillageConnection(...args) {
+  const search = scanVillageConnection(...args);
+  let step = search.next();
+  while (!step.done) step = search.next();
+  return step.value;
+}
+
+export function* scanVillageConnection(world, site, start, end, reserved, {
+  canUseStep, bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
+  isCurrent = () => true,
+} = {}) {
+  const { seed } = world;
+  const key = (x, z) => x + ',' + z;
+  const edge = (a, b) => a < b ? a + ':' + b : b + ':' + a;
+  const cellKey = ([x, , z]) => key(x, z);
+  const endKey = key(end[0], end[2]);
+  const x0 = Math.min(start[0], end[0]) - 12, x1 = Math.max(start[0], end[0]) + 12;
+  const z0 = Math.min(start[2], end[2]) - 12, z1 = Math.max(start[2], end[2]) + 12;
+  const neighbors = [[1, 0], [0, -1], [-1, 0], [0, 1]];
+  const surfaces = new Map();
+  const blocked = new Set();
+  function* shortestRoute() {
+    const queue = [{ cell: start, prior: null }];
+    const visited = new Set([key(start[0], start[2])]);
+    for (let index = 0; index < queue.length; index++) {
+      if (index && index % routeSearchBatch === 0) {
+        yield 'route-search';
+        if (!isCurrent()) return null;
+      }
+      const current = queue[index];
+      const [x, feet, z] = current.cell;
+      const here = key(x, z);
+      if (here === endKey) {
+        const route = [];
+        for (let entry = current; entry; entry = entry.prior) route.push(entry.cell);
+        return route.reverse();
+      }
+      for (const [dx, dz] of neighbors) {
+        const nx = x + dx, nz = z + dz, id = key(nx, nz);
+        if (nx < x0 || nx > x1 || nz < z0 || nz > z1 || visited.has(id)) continue;
+        if (id !== endKey && reserved(nx, nz)) continue;
+        if (blocked.size && blocked.has(edge(here, id))) continue;
+        if (!surfaces.has(id)) surfaces.set(id, settlementBiomeAt(nx, nz, seed) === site.biome
+          ? bearingColumnAt(nx, nz) : null);
+        const column = surfaces.get(id);
+        if (!column || column.water || Math.abs(column.topY + 1 - feet) > STEP_HEIGHT) continue;
+        const next = [nx, column.topY + 1, nz];
+        if (canUseStep && !canUseStep(current.cell, next)) continue;
+        visited.add(id);
+        queue.push({ cell: next, prior: current });
+      }
+    }
+    return null;
+  }
+
+  // An adjacent height check can miss a thin obstacle between cell centers.
+  // Preserve a valid shortest route; otherwise use the native failed segment
+  // to search the same bounded terrain for a walkable alternative.
+  let first = null;
+  for (let attempt = 0; attempt < maxRouteAttempts; attempt++) {
+    if (!isCurrent()) return null;
+    const route = yield* shortestRoute();
+    if (!isCurrent()) return null;
+    if (!route) break;
+    const poses = route.map(([x, feet, z]) => ({ x, feet, z }));
+    const forward = traverseRetainedDescent(walkWorld(world), poses);
+    yield 'route-walk';
+    if (!isCurrent()) return null;
+    const reverse = traverseRetainedDescent(walkWorld(world), poses.toReversed());
+    const candidate = { route, forward, reverse };
+    if (forward.ok && reverse.ok) return candidate;
+    first ??= candidate;
+    if ((!forward.ok && !forward.reached) || (!reverse.ok && !reverse.reached)) break;
+    if (!forward.ok) blocked.add(edge(cellKey(route[forward.reached - 1]), cellKey(route[forward.reached])));
+    if (!reverse.ok) blocked.add(edge(cellKey(route[route.length - reverse.reached]),
+      cellKey(route[route.length - reverse.reached - 1])));
+  }
+  return first;
+}

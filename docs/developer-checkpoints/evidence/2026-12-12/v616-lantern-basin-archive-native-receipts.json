@@ -1,0 +1,174 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v90-lantern-basin-archive",
+  "kind": "paired-switches",
+  "item": "veilreach:artifact:lantern-basin-keeper-seal",
+  "doorStand": [
+    612,
+    133,
+    586
+  ],
+  "locked": true,
+  "unloaded": true,
+  "physicallyOpen": true,
+  "duplicate": true,
+  "restored": true,
+  "withdrawn": true,
+  "projected": 18,
+  "rune": [
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-0",
+      "progress": {
+        "id": "puzzle:lamp-tally",
+        "step": 0,
+        "dials": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 1
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-solved",
+      "station": "station-1",
+      "progress": {
+        "id": "puzzle:lamp-tally",
+        "step": 0,
+        "dials": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "solved": true,
+        "revision": 2
+      }
+    }
+  ],
+  "opened": {
+    "kind": "dungeon-concealed-door-revealed",
+    "edgeId": "second-ledger-niche",
+    "remove": [
+      [
+        611,
+        133,
+        585
+      ],
+      [
+        611,
+        134,
+        585
+      ],
+      [
+        611,
+        135,
+        585
+      ],
+      [
+        612,
+        133,
+        585
+      ],
+      [
+        612,
+        134,
+        585
+      ],
+      [
+        612,
+        135,
+        585
+      ],
+      [
+        613,
+        133,
+        585
+      ],
+      [
+        613,
+        134,
+        585
+      ],
+      [
+        613,
+        135,
+        585
+      ]
+    ],
+    "layoutDigest": "celestial-frontier-dungeon-lantern-basin-archive-v1"
+  },
+  "reward": {
+    "kind": "dungeon-reward-taken",
+    "room": "second-ledger-niche",
+    "awards": [
+      {
+        "itemId": "veilreach:artifact:lantern-basin-keeper-seal",
+        "quantity": 1
+      }
+    ]
+  },
+  "aggregate": {
+    "version": 1,
+    "scope": "[\"world:27206\",\"mythwrought-world-ascension-v90-lantern-basin-archive\",\"celestial-frontier-dungeon-lantern-basin-archive-v1\"]",
+    "revision": 4,
+    "state": "{\"progress\":{\"id\":\"puzzle:lamp-tally\",\"step\":0,\"dials\":[1,0,1,0],\"solved\":true,\"revision\":2},\"openDoors\":[\"second-ledger-niche\"],\"inventory\":{\"revision\":1,\"stock\":{\"veilreach:artifact:lantern-basin-keeper-seal\":1},\"capacity\":{\"veilreach:artifact:lantern-basin-keeper-seal\":1},\"claimed\":[\"veilreach:lantern-basin-archive:second-ledger-niche\"]}}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+          "attemptId": "puzzle:lamp-tally/1",
+          "expectedRevision": 0,
+          "evidence": "{\"station\":\"station-0\",\"body\":[625.5,133,589.5]}"
+        },
+        "claim": "puzzle:lamp-tally/1",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-0\",\"progress\":{\"id\":\"puzzle:lamp-tally\",\"step\":0,\"dials\":[1,1,0,0],\"solved\":false,\"revision\":1}}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+          "attemptId": "puzzle:lamp-tally/2",
+          "expectedRevision": 1,
+          "evidence": "{\"station\":\"station-1\",\"body\":[628.5,133,586.5]}"
+        },
+        "claim": "puzzle:lamp-tally/2",
+        "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"station-1\",\"progress\":{\"id\":\"puzzle:lamp-tally\",\"step\":0,\"dials\":[1,0,1,0],\"solved\":true,\"revision\":2}}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:concealed-door:reveal",
+          "sourceRevision": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+          "attemptId": "concealed:second-ledger-niche",
+          "expectedRevision": 2,
+          "evidence": "{\"station\":\"second-ledger-niche\",\"body\":[612.5,133,586.5]}"
+        },
+        "claim": "concealed:second-ledger-niche",
+        "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"edgeId\":\"second-ledger-niche\",\"remove\":[[611,133,585],[611,134,585],[611,135,585],[612,133,585],[612,134,585],[612,135,585],[613,133,585],[613,134,585],[613,135,585]],\"layoutDigest\":\"celestial-frontier-dungeon-lantern-basin-archive-v1\"}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "artifice:loot:dungeon-site",
+          "sourceRevision": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+          "attemptId": "veilreach:lantern-basin-archive:second-ledger-niche",
+          "expectedRevision": 3,
+          "evidence": "{\"station\":\"second-ledger-niche\",\"body\":[612.5,133,581.5]}"
+        },
+        "claim": "veilreach:lantern-basin-archive:second-ledger-niche",
+        "outcome": "{\"kind\":\"dungeon-reward-taken\",\"room\":\"second-ledger-niche\",\"awards\":[{\"itemId\":\"veilreach:artifact:lantern-basin-keeper-seal\",\"quantity\":1}]}"
+      }
+    ]
+  }
+}

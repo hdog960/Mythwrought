@@ -1,0 +1,241 @@
+{
+  "runtimeCommit": "ca9e51cd615aa9f69cc23bc0bef1b36d8d2ce647",
+  "stockPreview": {
+    "release": "20261211-civ-forgotten-depths-rc1",
+    "chromium": "156.0.8078.79",
+    "offlineAssets": 916,
+    "historicSeed": 2026,
+    "peaksSeed": -743,
+    "generator": "mythwrought-world-ascension-v45",
+    "firstRunCreatedCurrent": true,
+    "normalNewWorldCreatedCurrent": true,
+    "stairCell": [
+      404,
+      -177,
+      124
+    ],
+    "creatureWriterLeaseActive": true,
+    "offlineCreatedWorldBytesPreserved": true,
+    "historicalV1BytesPreserved": true,
+    "startupTimeout": 600000,
+    "startupTimings": [
+      {
+        "phase": "first-run fresh World Ascension creation",
+        "seed": 180,
+        "elapsedMs": 222113
+      },
+      {
+        "phase": "ordinary New World and shell installation",
+        "seed": 2026,
+        "elapsedMs": 10633
+      },
+      {
+        "phase": "ordinary New World and shell installation",
+        "seed": -743,
+        "elapsedMs": 82825
+      },
+      {
+        "phase": "offline new world and historical profile reopening",
+        "seed": -743,
+        "elapsedMs": 31786
+      },
+      {
+        "phase": "walk and mine the original north gallery in the newly created offline world",
+        "seed": -743,
+        "elapsedMs": 36379
+      },
+      {
+        "phase": "create the original Aetherwilds expedition world offline through New World",
+        "seed": 19,
+        "elapsedMs": 179861
+      },
+      {
+        "phase": "create the original Aetherwilds expedition world offline through New World",
+        "seed": 19,
+        "elapsedMs": 38977
+      },
+      {
+        "phase": "refuse reuse of all three Alpha preview seeds",
+        "seed": 2026,
+        "elapsedMs": 20228
+      }
+    ],
+    "previewEvidence": {
+      "firstSeed": 180,
+      "secondSeed": -743,
+      "dungeon": {
+        "id": "fd:v1:-743:-1:-1",
+        "graph": "fd1:5023b94cfabe1726",
+        "entrance": [
+          -56,
+          -149,
+          375
+        ],
+        "hub": [
+          -26,
+          -149,
+          375
+        ],
+        "socket": [
+          -67,
+          -149,
+          375
+        ],
+        "theme": "shattered-conclave",
+        "architecture": 6,
+        "closedGates": 10
+      },
+      "mushroom": "nb1:scene48%3Abutton-mushroom:-743:-37,6,-14:1",
+      "firstJournal": {
+        "galleryThreshold": [
+          405,
+          -181,
+          128
+        ],
+        "dungeon": {
+          "id": "fd:v1:180:-1:0",
+          "graph": "fd1:ea34827bc9b99ae0",
+          "entrance": [
+            445,
+            -121,
+            124
+          ],
+          "hub": [
+            475,
+            -121,
+            124
+          ],
+          "socket": [
+            434,
+            -121,
+            124
+          ],
+          "theme": "sunken-treasury",
+          "architecture": 6,
+          "closedGates": 18
+        },
+        "firstDescent": true,
+        "forgottenPassages": true
+      },
+      "gallery": {
+        "stairJunction": [
+          -118,
+          -170,
+          364
+        ],
+        "elbow": [
+          -118,
+          -173,
+          360
+        ],
+        "threshold": [
+          -116,
+          -175,
+          360
+        ],
+        "wall": [
+          -115,
+          -174,
+          360
+        ],
+        "support": [
+          -116,
+          -176,
+          360
+        ],
+        "nativeMine": true,
+        "exactColdRecovery": true
+      },
+      "expeditionSeed": 19,
+      "expeditionRelicReopened": true,
+      "aetherheartCollected": true,
+      "occupiedSeedsRefused": true,
+      "firstSignedWorldPreserved": true
+    }
+  },
+  "nativeAetherwildsChecks": [
+    "tests/aetherwilds-aerial-catalog-native.mjs",
+    "tests/aetherwilds-civic-buildings-native.mjs",
+    "tests/aetherwilds-complete-roster-native.mjs",
+    "tests/aetherwilds-lantern-lily-native.mjs",
+    "tests/aetherwilds-rosebell-renewal-native.mjs",
+    "tests/aetherwilds-second-signed-gateway-native.mjs",
+    "tests/aetherwilds-underground-catalog-native.mjs",
+    "tests/aetherwilds-willow-cutting-native.mjs"
+  ],
+  "installedOfflineRecorder": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "sourceHead": "9b4bbd375f153b9dd43f93e7737194b459bb71ca",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 30,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+    "physicalIphone": false,
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": true,
+    "clips": [
+      {
+        "label": "three",
+        "filename": "real-original-game-three-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "17828a716bfa6d9d0e73ff142d0e5a5212791732e630caca9557e3ba27ae9894",
+        "bytes": 39251,
+        "duration": 2.330167,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 7,
+        "averageFramesPerSecond": 3.0040765318537255,
+        "encodedRate": "42000/13981",
+        "distinctFrameSamples": 7,
+        "ffmpegDecoded": true
+      },
+      {
+        "label": "30",
+        "filename": "real-original-game-30-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "a648beaf10c9648d37deb32ba9bc0998d438e89bbabdad887f3dd1fd84bd7052",
+        "bytes": 351128,
+        "duration": 28.126467,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 60,
+        "averageFramesPerSecond": 2.1332220644704503,
+        "encodedRate": "1005000/421897",
+        "distinctFrameSamples": 60,
+        "ffmpegDecoded": true
+      }
+    ],
+    "errors": [],
+    "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC",
+    "installedOffline": true
+  },
+  "recordingConditions": "Linux Chromium SwiftShader with other browser verification running on the same machine. Physical iPhone duration qualification is still open.",
+  "installedUpgrade": {
+    "priorRelease": "20261211-civ-cinnabar-quest-rc1",
+    "release": "20261211-civ-forgotten-depths-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/forgotten-depths/closed-v41-entrance.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 916,
+    "verifiedCandidateAssets": 916,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  }
+}

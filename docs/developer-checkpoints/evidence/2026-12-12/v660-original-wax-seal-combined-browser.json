@@ -1,0 +1,68 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-windfold-chain",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-original-wax-seal-rc1",
+  "stage": "use the original Wax Seal handcraft recipe from the grounded player menu",
+  "waxSeal": {
+    "ingredients": [
+      {
+        "kind": "harvest-collected",
+        "cell": [
+          275,
+          166,
+          524
+        ],
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 1,
+        "readyAt": 1797081476375
+      },
+      {
+        "kind": "harvest-collected",
+        "cell": [
+          266,
+          174,
+          518
+        ],
+        "itemId": "artifice:material:frontier-crown-cushion-wax",
+        "quantity": 1,
+        "readyAt": 1797084369006
+      },
+      {
+        "kind": "harvest-collected",
+        "cell": [
+          267,
+          174,
+          517
+        ],
+        "itemId": "artifice:material:frontier-crown-cushion-wax",
+        "quantity": 1,
+        "readyAt": 1797084389752
+      }
+    ],
+    "item": "artifice:material:frontier-weather-sealant",
+    "receipt": {
+      "revision": 4,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:frontier-wax-seal",
+        "attemptId": "86f04daf-a957-47d5-b65d-e9b20fa3a0eb",
+        "expectedRevision": 3,
+        "sourceRevision": "3",
+        "evidence": "{\"elapsedTicks\":16,\"worldRevision\":4,\"pose\":[282.46949083973743,164.9999904576384,530.5035541536746]}"
+      },
+      "claim": "craft:86f04daf-a957-47d5-b65d-e9b20fa3a0eb",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-wax-seal\",\"ingredients\":[{\"itemId\":\"artifice:material:frontier-crown-cushion-wax\",\"quantity\":2},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:frontier-weather-sealant\",\"quantity\":1}],\"inventoryRevision\":4}"
+    },
+    "exactColdRecord": true,
+    "record": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":4,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":4,\\\"stock\\\":{\\\"artifice:material:frontier-weather-sealant\\\":1},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-crown-cushion-wax\\\":32,\\\"artifice:material:frontier-weather-sealant\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-rush\",\"attemptId\":\"gleamstep-rush:275:166:524:1\",\"sourceRevision\":\"1\",\"expectedRevision\":0,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rush:275:166:524:1\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-rush\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[275,166,524],\\\"expectedRevision\\\":1,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797080036375}\"},\"claim\":\"gleamstep-rush:275:166:524:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[275,166,524],\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797081476375}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-crown-cushion\",\"attemptId\":\"gleamstep-crown-cushion:266:174:518:1\",\"sourceRevision\":\"2\",\"expectedRevision\":1,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-crown-cushion:266:174:518:1\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-crown-cushion\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[266,174,518],\\\"expectedRevision\\\":2,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797080049006}\"},\"claim\":\"gleamstep-crown-cushion:266:174:518:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[266,174,518],\\\"itemId\\\":\\\"artifice:material:frontier-crown-cushion-wax\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797084369006}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-crown-cushion\",\"attemptId\":\"gleamstep-crown-cushion:267:174:517:1\",\"sourceRevision\":\"3\",\"expectedRevision\":2,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-crown-cushion:267:174:517:1\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-crown-cushion\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[267,174,517],\\\"expectedRevision\\\":3,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797080069752}\"},\"claim\":\"gleamstep-crown-cushion:267:174:517:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[267,174,517],\\\"itemId\\\":\\\"artifice:material:frontier-crown-cushion-wax\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797084389752}\"},{\"revision\":4,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:frontier-wax-seal\",\"attemptId\":\"86f04daf-a957-47d5-b65d-e9b20fa3a0eb\",\"expectedRevision\":3,\"sourceRevision\":\"3\",\"evidence\":\"{\\\"elapsedTicks\\\":16,\\\"worldRevision\\\":4,\\\"pose\\\":[282.46949083973743,164.9999904576384,530.5035541536746]}\"},\"claim\":\"craft:86f04daf-a957-47d5-b65d-e9b20fa3a0eb\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:frontier-wax-seal\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-crown-cushion-wax\\\",\\\"quantity\\\":2},{\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-weather-sealant\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":4}\"}]}"
+  },
+  "offline": true,
+  "pass": true
+}

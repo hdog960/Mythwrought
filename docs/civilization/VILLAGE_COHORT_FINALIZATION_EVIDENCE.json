@@ -1,0 +1,49 @@
+{
+  "sourceHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v2",
+  "contracts": [
+    [
+      "r1:house:desert:small:015",
+      "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78"
+    ],
+    [
+      "r1:house:desert:small:016",
+      "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9"
+    ]
+  ],
+  "site": "civ:surface-v1:180:-4:-3",
+  "finalize": {
+    "receipt": {
+      "uniHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+      "recordBytes": 343305,
+      "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+      "referenceBytes": 167,
+      "oversizedRecordRefused": true,
+      "changedStageRefused": true,
+      "writeAuthorityRefused": true,
+      "receiptRevision": 1,
+      "exactReceiptReplay": true,
+      "physicalBytesPreserved": true
+    },
+    "uncommittedReceiptRefused": true,
+    "wrongReceiptRefused": true,
+    "changedWitnessPreserved": true,
+    "revokedOwnerRefused": true,
+    "witnessSlotReleased": true,
+    "physicalBytesPreserved": true
+  },
+  "productionAdmitted": false,
+  "worldSaveChanged": false,
+  "qualification": {
+    "receivingHead": "419685b149a19e2876b86b4956fee1461655c683",
+    "node": "v24.22.3",
+    "sourceDigests": {
+      "src/civilization/placement-owner.mjs": "2f83740403b81c33dad2f18ccc6f3896d5a93554def1a7716815dd1c93f841d1",
+      "src/civilization/placement-stage.mjs": "dba77666eb9967de650bd13e824f9ccd1209bd28811303d5114602b37b20c8b2",
+      "tools/civilization/audit-village-cohort.mjs": "c43b416b05bc45c0d324430ec6d6eaa560e721364d51377b182ada392c844bf3",
+      "tools/civilization/village-gi2-receipt.mjs": "fb76e087995a550d85c9947f99ce5362f8cb53463c5efc3a92e66027a470b222",
+      "tools/civilization/village-plot-replay.mjs": "6eb3fab55817e3a8ed993f08503b715f2d84f9e5489f2aa52c028a06b28690c3"
+    }
+  }
+}

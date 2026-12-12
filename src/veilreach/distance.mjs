@@ -1531,8 +1531,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   }
 }
 
-// Export the same yielded builder for focused native terrain qualification.
-export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null){
+// Prepare the original contour and terrain snapshot before allocating native shells.
+export function* prepareAtlasContour(terrain,x,z,world,feet,stats={},readDetailFocus=null){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const columnCache=adaptiveSource?createVeilreachColumnCache(stats):null;
@@ -1655,13 +1655,29 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=nu
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
     yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats,readDetailFocus);
+  }
+  return {rows,edits};
+}
+
+// Export the same yielded builder for focused native terrain qualification.
+export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null){
+  // Both refinement stages use the view sampled when the middle pass starts.
+  let focus;
+  const readFocus=()=>focus??=(readDetailFocus?.()??{x,z,feet});
+  const {rows,edits}=yield* prepareAtlasContour(terrain,x,z,world,feet,stats,readFocus);
+  if(terrain.version===VEILREACH_SOURCE_V2){
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
     // Retain only a bounded, exact compact CPU representation of the
     // pre-shell contour. A focus-only refresh can skip contour meshing.
-    if(captureContour)captureContour(yield* encodeVeilreachContour(rows));
-    yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus);
+    // An upward camera can change the contour itself during middle refinement.
+    // Reuse only geometry that remains independent of the sampled camera view.
+    if(captureContour){
+      const viewDependent=focus?.reserveConnected&&focus.masked instanceof Set;
+      captureContour(viewDependent?null:yield* encodeVeilreachContour(rows));
+    }
+    yield* applyDetailFocus(terrain,rows,edits,stats,readFocus());
   }
   return rows;
 }
@@ -1711,8 +1727,7 @@ export function* decodeVeilreachContour(cache){
   }
   return rows;
 }
-function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
-  const focus=readDetailFocus?.()??{x,z,feet};
+function* applyDetailFocus(terrain,rows,edits,stats,focus){
   const delivery=focus.masked instanceof Set?{masked:focus.masked,underside:focus.reserveConnected===true}:null;
   // Only the mounted visual lane supplies a bounded current-view selector.
   // It changes attempt order, never the source, radius, or acceptance guards.
@@ -1738,7 +1753,7 @@ export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDeta
   const edits=yield* editSnapshot(world,x,z);
   const rows=yield* decodeVeilreachContour(cache);
   stats.contourCacheReuses=(stats.contourCacheReuses??0)+1;
-  yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus);
+  yield* applyDetailFocus(terrain,rows,edits,stats,readDetailFocus?.()??{x,z,feet});
   return rows;
 }
 

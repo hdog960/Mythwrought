@@ -1,0 +1,312 @@
+{
+  "release": "20261211-pack3-body-read-rc1",
+  "canonicalRuntimeHead": "4171ef4a4e14cf64a7264dcc022e48586b222587",
+  "testedRuntimeHead": "947d7fec7bd5505b3a738a75688d0201d691aff7",
+  "cacheManifestSha256": "7b94cbbaed99a8bc87299c65114040de239afd4a2733d21f3f2110efdbfd3b5e",
+  "verifiedManifestEntries": 918,
+  "focusedTestsPassed": 48,
+  "native": {
+    "stageFileSha256": "4edc1a80793f43e53f18db075636840e9922f3b354ab5524a2b38263bb56b46f",
+    "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+    "pavedStageSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7",
+    "exactArchivedStage": true,
+    "nativeTestsPassed": 13,
+    "body": {
+      "bodies": 3344,
+      "rays": 304,
+      "overlayCells": 324,
+      "nativeShapeResultsExact": true,
+      "samples": {
+        "original": [
+          {
+            "rows": 10396,
+            "ms": 412
+          },
+          {
+            "rows": 10396,
+            "ms": 157
+          },
+          {
+            "rows": 10396,
+            "ms": 49
+          },
+          {
+            "rows": 10396,
+            "ms": 81
+          },
+          {
+            "rows": 10396,
+            "ms": 97
+          },
+          {
+            "rows": 10396,
+            "ms": 63
+          }
+        ],
+        "singleRead": [
+          {
+            "rows": 5198,
+            "ms": 97
+          },
+          {
+            "rows": 5198,
+            "ms": 30
+          },
+          {
+            "rows": 5198,
+            "ms": 52
+          },
+          {
+            "rows": 5198,
+            "ms": 33
+          },
+          {
+            "rows": 5198,
+            "ms": 313
+          },
+          {
+            "rows": 5198,
+            "ms": 179
+          }
+        ]
+      }
+    }
+  },
+  "chromium": {
+    "release": "20261211-pack3-body-read-rc1",
+    "chromium": "156.0.8078.79",
+    "site": "civ:surface-v1:180:3:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45",
+    "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+    "placementReceiptRevision": 1,
+    "entrances": [
+      {
+        "id": "r1:tavern:desert:large:002",
+        "anchor": {
+          "at": [
+            2542,
+            13,
+            2704
+          ],
+          "facing": "north",
+          "road": true
+        }
+      }
+    ],
+    "exactColdWorld": true,
+    "road": {
+      "receiptRevision": 2,
+      "pavingCells": 870,
+      "walk": {
+        "from": [
+          2544,
+          11,
+          2698
+        ],
+        "to": [
+          2545,
+          12,
+          2698
+        ]
+      },
+      "witnessStorageBytes": 248572,
+      "retainedApproachWalk": {
+        "from": [
+          2694,
+          13,
+          2694
+        ],
+        "to": [
+          2693,
+          14,
+          2694
+        ]
+      }
+    },
+    "dunefluteTown": {
+      "exactColdSidecars": true,
+      "exactPavingAfterStockSave": true,
+      "exactRoadReceiptRetry": true
+    },
+    "primaryPlacementIdentities": {
+      "recordedPlacements": [
+        {
+          "canonicalId": "r1:tavern:desert:large:002",
+          "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+          "origin": [
+            2532,
+            12,
+            2703
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:011",
+          "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+          "origin": [
+            2479,
+            8,
+            2717
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:010",
+          "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+          "origin": [
+            2581,
+            12,
+            2620
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:butcher:desert:small:01",
+          "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+          "origin": [
+            2618,
+            13,
+            2713
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:019",
+          "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+          "origin": [
+            2542,
+            11,
+            2600
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:market-square:desert:medium:04",
+          "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+          "origin": [
+            2541,
+            13,
+            2645
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:015",
+          "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+          "origin": [
+            2545,
+            13,
+            2553
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:stable:desert:medium:001",
+          "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+          "origin": [
+            2675,
+            10,
+            2728
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:018",
+          "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+          "origin": [
+            2731,
+            11,
+            2725
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r2:theater:desert:small:01",
+          "sourceVersion": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+          "origin": [
+            2610,
+            9,
+            2676
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r2:temple:desert:small:03",
+          "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+          "origin": [
+            2654,
+            14,
+            2678
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:small:011",
+          "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+          "origin": [
+            2573,
+            10,
+            2731
+          ],
+          "turns": 3
+        }
+      ],
+      "foreignPoseRefused": true,
+      "exactLegacyRetry": true
+    }
+  },
+  "installedOfflineRecorder": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "sourceHead": "947d7fec7bd5505b3a738a75688d0201d691aff7",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 30,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+    "physicalIphone": false,
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": true,
+    "clips": [
+      {
+        "label": "three",
+        "filename": "real-original-game-three-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "c42e9880fb8e88fc2181bd24a5a37b621949ff53e2c8ebb80f14dd1d6c47a128",
+        "bytes": 118327,
+        "duration": 2.901833,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 22,
+        "averageFramesPerSecond": 7.58141491946642,
+        "encodedRate": "132000/17411",
+        "distinctFrameSamples": 22,
+        "ffmpegDecoded": true
+      },
+      {
+        "label": "30",
+        "filename": "real-original-game-30-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "22e23a1cfc5d9c925c932abbc99c934a0d5b9e050325200ce59539c6739b11b0",
+        "bytes": 815458,
+        "duration": 29.476367,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 136,
+        "averageFramesPerSecond": 4.613865745395286,
+        "encodedRate": "520000/97947",
+        "distinctFrameSamples": 136,
+        "ffmpegDecoded": true
+      }
+    ],
+    "errors": [],
+    "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC",
+    "installedOffline": true
+  }
+}

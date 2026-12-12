@@ -1,0 +1,338 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v84",
+  "sourceVersion": "needlewalk-survey-vault-v1",
+  "plan": {
+    "proposal": {
+      "id": "frontier-needlewatch-warden",
+      "name": "Needlewatch Warden",
+      "archetype": "miniboss",
+      "radius": 0.42,
+      "height": 1.84,
+      "arena": "needlewalk-east-shelf",
+      "activation": "The original Needlewatch relay inscription has been examined.",
+      "reward": "veilreach:artifact:warden-vane",
+      "moves": [
+        {
+          "ability": "guarded-lunge",
+          "cue": "The vane pitches forward and locks onto its illuminated lane.",
+          "warningTicks": 46,
+          "recoveryTicks": 54
+        },
+        {
+          "ability": "ward-pulse",
+          "cue": "The warden draws both counterweights in and flashes the floor ring.",
+          "warningTicks": 56,
+          "recoveryTicks": 64
+        }
+      ]
+    },
+    "bounds": [
+      223,
+      145,
+      270,
+      231,
+      147,
+      274
+    ],
+    "anchor": [
+      226,
+      145,
+      272
+    ],
+    "retreat": [
+      [
+        231,
+        145,
+        272
+      ],
+      [
+        232,
+        145,
+        272
+      ],
+      [
+        233,
+        145,
+        272
+      ],
+      [
+        234,
+        145,
+        272
+      ],
+      [
+        235,
+        145,
+        272
+      ],
+      [
+        236,
+        145,
+        272
+      ],
+      [
+        237,
+        145,
+        272
+      ],
+      [
+        238,
+        145,
+        272
+      ]
+    ]
+  },
+  "route": {
+    "path": [
+      {
+        "x": 214.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 215.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 216.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 217.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 218.5,
+        "feet": 148,
+        "z": 264.5
+      },
+      {
+        "x": 219.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 220.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 221.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 222.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 223.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 224.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 225.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 226.5,
+        "feet": 147,
+        "z": 264.5
+      },
+      {
+        "x": 226.5,
+        "feet": 146,
+        "z": 265.5
+      },
+      {
+        "x": 226.5,
+        "feet": 146,
+        "z": 266.5
+      },
+      {
+        "x": 226.5,
+        "feet": 146,
+        "z": 267.5
+      },
+      {
+        "x": 226.5,
+        "feet": 145,
+        "z": 268.5
+      },
+      {
+        "x": 226.5,
+        "feet": 145,
+        "z": 269.5
+      },
+      {
+        "x": 226.5,
+        "feet": 145,
+        "z": 270.5
+      },
+      {
+        "x": 226.5,
+        "feet": 145,
+        "z": 271.5
+      },
+      {
+        "x": 226.5,
+        "feet": 145,
+        "z": 272.5
+      }
+    ],
+    "outward": {
+      "ok": true,
+      "frames": 344,
+      "reached": 21,
+      "reason": null
+    },
+    "returning": {
+      "ok": true,
+      "frames": 305,
+      "reached": 21,
+      "reason": null
+    }
+  },
+  "moves": [
+    {
+      "ability": "guarded-lunge",
+      "cue": "The vane pitches forward and locks onto its illuminated lane.",
+      "warningTicks": 46,
+      "recoveryTicks": 54,
+      "cells": [
+        [
+          227,
+          145,
+          272
+        ],
+        [
+          227,
+          146,
+          272
+        ],
+        [
+          228,
+          145,
+          272
+        ],
+        [
+          228,
+          146,
+          272
+        ],
+        [
+          229,
+          145,
+          272
+        ],
+        [
+          229,
+          146,
+          272
+        ]
+      ]
+    },
+    {
+      "ability": "ward-pulse",
+      "cue": "The warden draws both counterweights in and flashes the floor ring.",
+      "warningTicks": 56,
+      "recoveryTicks": 64,
+      "cells": [
+        [
+          224,
+          145,
+          270
+        ],
+        [
+          224,
+          145,
+          271
+        ],
+        [
+          224,
+          145,
+          272
+        ],
+        [
+          224,
+          145,
+          273
+        ],
+        [
+          224,
+          145,
+          274
+        ],
+        [
+          225,
+          145,
+          270
+        ],
+        [
+          225,
+          145,
+          274
+        ],
+        [
+          226,
+          145,
+          270
+        ],
+        [
+          226,
+          145,
+          274
+        ],
+        [
+          227,
+          145,
+          270
+        ],
+        [
+          227,
+          145,
+          274
+        ],
+        [
+          228,
+          145,
+          270
+        ],
+        [
+          228,
+          145,
+          271
+        ],
+        [
+          228,
+          145,
+          272
+        ],
+        [
+          228,
+          145,
+          273
+        ],
+        [
+          228,
+          145,
+          274
+        ]
+      ]
+    }
+  ],
+  "modelVertices": 468,
+  "removedSupportRefused": true,
+  "staleAndOutsideRefused": true
+}

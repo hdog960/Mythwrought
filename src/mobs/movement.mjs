@@ -22,17 +22,21 @@ function attemptAxis(world, mob, axis, displacement, riderHeight) {
   }
   if (axis !== 1 && collision === 'solid' && mob.grounded) {
     const maxRise = mob.species.movement.stepHeight;
-    for (let rise = Math.min(RISE_SAMPLE, maxRise); rise > 0; rise = Math.min(maxRise, rise + RISE_SAMPLE)) {
-      const raised = [start[0], start[1] + rise, start[2]];
-      if (bodyClear(world, mob, raised, riderHeight) !== 'clear') break;
-      const raisedDestination = [...next];
-      raisedDestination[1] += rise;
-      if (bodyClear(world, mob, raisedDestination, riderHeight) === 'clear' &&
-          world.grounded(raisedDestination, mob.species.body)) {
-        mob.position = raisedDestination;
-        return;
+    // Keep the original choices first, then test the gaps between samples.
+    // A small ledge can fit within the grounded tolerance at a midpoint only.
+    for (const firstRise of [Math.min(RISE_SAMPLE, maxRise), RISE_SAMPLE / 2]) {
+      for (let rise = firstRise; rise > 0 && rise <= maxRise; rise = Math.min(maxRise, rise + RISE_SAMPLE)) {
+        const raised = [start[0], start[1] + rise, start[2]];
+        if (bodyClear(world, mob, raised, riderHeight) !== 'clear') break;
+        const raisedDestination = [...next];
+        raisedDestination[1] += rise;
+        if (bodyClear(world, mob, raisedDestination, riderHeight) === 'clear' &&
+            world.grounded(raisedDestination, mob.species.body)) {
+          mob.position = raisedDestination;
+          return;
+        }
+        if (rise >= maxRise) break;
       }
-      if (rise >= maxRise) break;
     }
   }
   let low = 0;

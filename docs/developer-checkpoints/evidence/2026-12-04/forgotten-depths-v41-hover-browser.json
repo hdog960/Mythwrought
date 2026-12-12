@@ -1,0 +1,95 @@
+{
+  "release": "20261204-fd-v41-rune-wraith-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 738,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 2088,
+    "revision": 4,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.2",
+      "r0.4"
+    ],
+    "openDoors": []
+  },
+  "occupants": [
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.4:member:0",
+      "species": "fd-species:cursed-scholar",
+      "position": [
+        469.5,
+        -121,
+        64.5
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.4:member:1",
+      "species": "fd-species:rune-wraith",
+      "position": [
+        475.5,
+        -120,
+        70.5
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.4:member:2",
+      "species": "fd-species:cursed-scholar",
+      "position": [
+        472.5,
+        -121,
+        67.5
+      ],
+      "state": "idle"
+    }
+  ],
+  "origin": [
+    475.5,
+    -120,
+    70.5
+  ],
+  "hover": {
+    "position": [
+      475.5,
+      -120,
+      70.04666666666662
+    ],
+    "health": 26,
+    "state": "active",
+    "height": 1.8,
+    "grounded": false,
+    "motionMode": "fly",
+    "travel": 0.4533333333333758,
+    "underfoot": 0
+  },
+  "warningVertices": 120,
+  "glError": 0,
+  "exactColdRecovery": true,
+  "unchangedWorld": true
+}

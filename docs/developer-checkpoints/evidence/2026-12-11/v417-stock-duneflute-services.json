@@ -1,0 +1,1392 @@
+{
+  "release": "20261211-civ-duneflute-services-rc1",
+  "runtimeHead": "adc2ad5068299a486e8e7b159971a848ad4a68ea",
+  "cacheManifestSha256": "d21c177725106e9d4124910614f74e3deda4cb828ec41e87bb7ac9d2fb34efca",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "verifiedManifestEntries": 918,
+  "focusedTestsPassed": 54,
+  "native": {
+    "sunshale": {
+      "id": "citizen:sunshale:180:3:3:attendant",
+      "court": {
+        "id": "sunshale-court-180-3-3",
+        "label": "Sunshale Court of the Five Lamps",
+        "point": [
+          2672,
+          16,
+          2694
+        ]
+      },
+      "home": [
+        2665.5,
+        16,
+        2706.5
+      ],
+      "route": [
+        [
+          2665.5,
+          16,
+          2706.5
+        ],
+        [
+          2665.5,
+          16,
+          2705.5
+        ],
+        [
+          2665.5,
+          16,
+          2704.5
+        ],
+        [
+          2665.5,
+          16,
+          2703.5
+        ],
+        [
+          2666.5,
+          16,
+          2703.5
+        ],
+        [
+          2667.5,
+          16,
+          2703.5
+        ],
+        [
+          2667.5,
+          16,
+          2702.5
+        ],
+        [
+          2668.5,
+          16,
+          2702.5
+        ],
+        [
+          2668.5,
+          16,
+          2701.5
+        ],
+        [
+          2668.5,
+          16,
+          2700.5
+        ],
+        [
+          2668.5,
+          16,
+          2699.5
+        ],
+        [
+          2668.5,
+          16,
+          2698.5
+        ],
+        [
+          2669.5,
+          16,
+          2698.5
+        ],
+        [
+          2669.5,
+          16,
+          2697.5
+        ],
+        [
+          2669.5,
+          16,
+          2696.5
+        ],
+        [
+          2669.5,
+          16,
+          2695.5
+        ],
+        [
+          2669.5,
+          16,
+          2694.5
+        ],
+        [
+          2670.5,
+          16,
+          2694.5
+        ],
+        [
+          2671.5,
+          16,
+          2694.5
+        ],
+        [
+          2672.5,
+          16,
+          2694.5
+        ]
+      ]
+    },
+    "redwash": {
+      "id": "citizen:redwash:180:3:3:merchant",
+      "counter": {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "sourceRevision": 0,
+        "point": [
+          2638,
+          15,
+          2723
+        ]
+      },
+      "point": [
+        2638,
+        15,
+        2723
+      ],
+      "home": [
+        2630.5,
+        15,
+        2732.5
+      ],
+      "shifts": [
+        [
+          [
+            2630.5,
+            15,
+            2731.5
+          ],
+          [
+            2630.5,
+            15,
+            2730.5
+          ],
+          [
+            2630.5,
+            15,
+            2729.5
+          ],
+          [
+            2630.5,
+            15,
+            2728.5
+          ],
+          [
+            2631.5,
+            15,
+            2728.5
+          ],
+          [
+            2632.5,
+            15,
+            2728.5
+          ],
+          [
+            2633.5,
+            15,
+            2728.5
+          ],
+          [
+            2634.5,
+            15,
+            2728.5
+          ],
+          [
+            2635.5,
+            15,
+            2728.5
+          ],
+          [
+            2635.5,
+            15,
+            2727.5
+          ],
+          [
+            2635.5,
+            15,
+            2726.5
+          ],
+          [
+            2635.5,
+            15,
+            2725.5
+          ],
+          [
+            2635.5,
+            15,
+            2724.5
+          ],
+          [
+            2635.5,
+            15,
+            2723.5
+          ],
+          [
+            2636.5,
+            15,
+            2723.5
+          ]
+        ],
+        [
+          [
+            2636.5,
+            15,
+            2724.5
+          ],
+          [
+            2636.5,
+            15,
+            2725.5
+          ],
+          [
+            2636.5,
+            15,
+            2726.5
+          ],
+          [
+            2636.5,
+            15,
+            2727.5
+          ],
+          [
+            2635.5,
+            15,
+            2727.5
+          ],
+          [
+            2635.5,
+            15,
+            2728.5
+          ],
+          [
+            2634.5,
+            15,
+            2728.5
+          ],
+          [
+            2634.5,
+            15,
+            2729.5
+          ],
+          [
+            2633.5,
+            15,
+            2729.5
+          ],
+          [
+            2633.5,
+            15,
+            2730.5
+          ],
+          [
+            2632.5,
+            15,
+            2730.5
+          ],
+          [
+            2632.5,
+            15,
+            2731.5
+          ],
+          [
+            2631.5,
+            15,
+            2731.5
+          ],
+          [
+            2631.5,
+            15,
+            2732.5
+          ],
+          [
+            2630.5,
+            15,
+            2732.5
+          ]
+        ]
+      ]
+    },
+    "walks": {
+      "courtOut": {
+        "ok": true,
+        "frames": 284,
+        "reached": 20,
+        "reason": null
+      },
+      "courtBack": {
+        "ok": true,
+        "frames": 283,
+        "reached": 20,
+        "reason": null
+      },
+      "packingOut": {
+        "ok": true,
+        "frames": 220,
+        "reached": 16,
+        "reason": null
+      },
+      "packingBack": {
+        "ok": true,
+        "frames": 234,
+        "reached": 16,
+        "reason": null
+      }
+    }
+  },
+  "nativeCreature": {
+    "secondsPerStep": 0.03333333333333333,
+    "march": {
+      "completed": 1,
+      "frames": 775,
+      "changes": [
+        {
+          "goal": [
+            2630.5,
+            15,
+            2731.5
+          ],
+          "intent": "out",
+          "frames": 1
+        },
+        {
+          "goal": [
+            2630.5,
+            15,
+            2730.5
+          ],
+          "intent": "out",
+          "frames": 16
+        },
+        {
+          "goal": [
+            2630.5,
+            15,
+            2729.5
+          ],
+          "intent": "out",
+          "frames": 33
+        },
+        {
+          "goal": [
+            2630.5,
+            15,
+            2728.5
+          ],
+          "intent": "out",
+          "frames": 49
+        },
+        {
+          "goal": [
+            2631.5,
+            15,
+            2728.5
+          ],
+          "intent": "out",
+          "frames": 66
+        },
+        {
+          "goal": [
+            2632.5,
+            15,
+            2728.5
+          ],
+          "intent": "out",
+          "frames": 81
+        },
+        {
+          "goal": [
+            2633.5,
+            15,
+            2728.5
+          ],
+          "intent": "out",
+          "frames": 98
+        },
+        {
+          "goal": [
+            2634.5,
+            15,
+            2728.5
+          ],
+          "intent": "out",
+          "frames": 114
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2728.5
+          ],
+          "intent": "out",
+          "frames": 131
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2727.5
+          ],
+          "intent": "out",
+          "frames": 148
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2726.5
+          ],
+          "intent": "out",
+          "frames": 163
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2725.5
+          ],
+          "intent": "out",
+          "frames": 180
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2724.5
+          ],
+          "intent": "out",
+          "frames": 196
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2723.5
+          ],
+          "intent": "out",
+          "frames": 213
+        },
+        {
+          "goal": [
+            2636.5,
+            15,
+            2723.5
+          ],
+          "intent": "out",
+          "frames": 230
+        },
+        {
+          "goal": [
+            2636.5,
+            15,
+            2723.5
+          ],
+          "intent": "serve",
+          "frames": 245
+        },
+        {
+          "goal": [
+            2636.5,
+            15,
+            2724.5
+          ],
+          "intent": "back",
+          "frames": 395
+        },
+        {
+          "goal": [
+            2636.5,
+            15,
+            2725.5
+          ],
+          "intent": "back",
+          "frames": 410
+        },
+        {
+          "goal": [
+            2636.5,
+            15,
+            2726.5
+          ],
+          "intent": "back",
+          "frames": 427
+        },
+        {
+          "goal": [
+            2636.5,
+            15,
+            2727.5
+          ],
+          "intent": "back",
+          "frames": 443
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2727.5
+          ],
+          "intent": "back",
+          "frames": 460
+        },
+        {
+          "goal": [
+            2635.5,
+            15,
+            2728.5
+          ],
+          "intent": "back",
+          "frames": 475
+        },
+        {
+          "goal": [
+            2634.5,
+            15,
+            2728.5
+          ],
+          "intent": "back",
+          "frames": 490
+        },
+        {
+          "goal": [
+            2634.5,
+            15,
+            2729.5
+          ],
+          "intent": "back",
+          "frames": 505
+        },
+        {
+          "goal": [
+            2633.5,
+            15,
+            2729.5
+          ],
+          "intent": "back",
+          "frames": 520
+        },
+        {
+          "goal": [
+            2633.5,
+            15,
+            2730.5
+          ],
+          "intent": "back",
+          "frames": 535
+        },
+        {
+          "goal": [
+            2632.5,
+            15,
+            2730.5
+          ],
+          "intent": "back",
+          "frames": 550
+        },
+        {
+          "goal": [
+            2632.5,
+            15,
+            2731.5
+          ],
+          "intent": "back",
+          "frames": 565
+        },
+        {
+          "goal": [
+            2631.5,
+            15,
+            2731.5
+          ],
+          "intent": "back",
+          "frames": 580
+        },
+        {
+          "goal": [
+            2631.5,
+            15,
+            2732.5
+          ],
+          "intent": "back",
+          "frames": 595
+        },
+        {
+          "goal": [
+            2630.5,
+            15,
+            2732.5
+          ],
+          "intent": "back",
+          "frames": 610
+        },
+        {
+          "goal": [
+            2630.5,
+            15,
+            2732.5
+          ],
+          "intent": "home",
+          "frames": 625
+        },
+        {
+          "goal": [
+            2630.5,
+            15,
+            2731.5
+          ],
+          "intent": "out",
+          "frames": 775
+        }
+      ],
+      "last": [
+        2630.602937674812,
+        15,
+        2732.427147387957
+      ],
+      "goal": [
+        2630.5,
+        15,
+        2731.5
+      ],
+      "intent": "out"
+    },
+    "court": {
+      "completed": 1,
+      "frames": 905,
+      "changes": [
+        {
+          "goal": [
+            2665.5,
+            16,
+            2705.5
+          ],
+          "intent": "out",
+          "frames": 1
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2704.5
+          ],
+          "intent": "out",
+          "frames": 16
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2703.5
+          ],
+          "intent": "out",
+          "frames": 33
+        },
+        {
+          "goal": [
+            2666.5,
+            16,
+            2703.5
+          ],
+          "intent": "out",
+          "frames": 49
+        },
+        {
+          "goal": [
+            2667.5,
+            16,
+            2703.5
+          ],
+          "intent": "out",
+          "frames": 64
+        },
+        {
+          "goal": [
+            2667.5,
+            16,
+            2702.5
+          ],
+          "intent": "out",
+          "frames": 81
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2702.5
+          ],
+          "intent": "out",
+          "frames": 96
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2701.5
+          ],
+          "intent": "out",
+          "frames": 111
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2700.5
+          ],
+          "intent": "out",
+          "frames": 126
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2699.5
+          ],
+          "intent": "out",
+          "frames": 143
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2698.5
+          ],
+          "intent": "out",
+          "frames": 159
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2698.5
+          ],
+          "intent": "out",
+          "frames": 176
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2697.5
+          ],
+          "intent": "out",
+          "frames": 191
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2696.5
+          ],
+          "intent": "out",
+          "frames": 206
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2695.5
+          ],
+          "intent": "out",
+          "frames": 223
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2694.5
+          ],
+          "intent": "out",
+          "frames": 239
+        },
+        {
+          "goal": [
+            2670.5,
+            16,
+            2694.5
+          ],
+          "intent": "out",
+          "frames": 256
+        },
+        {
+          "goal": [
+            2671.5,
+            16,
+            2694.5
+          ],
+          "intent": "out",
+          "frames": 271
+        },
+        {
+          "goal": [
+            2672.5,
+            16,
+            2694.5
+          ],
+          "intent": "out",
+          "frames": 288
+        },
+        {
+          "goal": [
+            2672.5,
+            16,
+            2694.5
+          ],
+          "intent": "serve",
+          "frames": 304
+        },
+        {
+          "goal": [
+            2671.5,
+            16,
+            2694.5
+          ],
+          "intent": "back",
+          "frames": 454
+        },
+        {
+          "goal": [
+            2670.5,
+            16,
+            2694.5
+          ],
+          "intent": "back",
+          "frames": 467
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2694.5
+          ],
+          "intent": "back",
+          "frames": 484
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2695.5
+          ],
+          "intent": "back",
+          "frames": 500
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2696.5
+          ],
+          "intent": "back",
+          "frames": 515
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2697.5
+          ],
+          "intent": "back",
+          "frames": 532
+        },
+        {
+          "goal": [
+            2669.5,
+            16,
+            2698.5
+          ],
+          "intent": "back",
+          "frames": 548
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2698.5
+          ],
+          "intent": "back",
+          "frames": 565
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2699.5
+          ],
+          "intent": "back",
+          "frames": 580
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2700.5
+          ],
+          "intent": "back",
+          "frames": 595
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2701.5
+          ],
+          "intent": "back",
+          "frames": 612
+        },
+        {
+          "goal": [
+            2668.5,
+            16,
+            2702.5
+          ],
+          "intent": "back",
+          "frames": 628
+        },
+        {
+          "goal": [
+            2667.5,
+            16,
+            2702.5
+          ],
+          "intent": "back",
+          "frames": 645
+        },
+        {
+          "goal": [
+            2667.5,
+            16,
+            2703.5
+          ],
+          "intent": "back",
+          "frames": 660
+        },
+        {
+          "goal": [
+            2666.5,
+            16,
+            2703.5
+          ],
+          "intent": "back",
+          "frames": 675
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2703.5
+          ],
+          "intent": "back",
+          "frames": 690
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2704.5
+          ],
+          "intent": "back",
+          "frames": 707
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2705.5
+          ],
+          "intent": "back",
+          "frames": 722
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2706.5
+          ],
+          "intent": "back",
+          "frames": 739
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2706.5
+          ],
+          "intent": "home",
+          "frames": 755
+        },
+        {
+          "goal": [
+            2665.5,
+            16,
+            2705.5
+          ],
+          "intent": "out",
+          "frames": 905
+        }
+      ],
+      "last": [
+        2665.5000718713477,
+        16,
+        2706.322836175518
+      ],
+      "goal": [
+        2665.5,
+        16,
+        2705.5
+      ],
+      "intent": "out"
+    }
+  },
+  "freshChromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "startupProbe": {
+      "deadlineMs": 480000,
+      "timings": [
+        {
+          "seed": 180,
+          "elapsedMs": 296601
+        },
+        {
+          "seed": 180,
+          "elapsedMs": 13505
+        }
+      ]
+    },
+    "workdayProbe": {
+      "deadlineMs": 220000,
+      "timings": [
+        {
+          "restored": false,
+          "elapsedMs": 129408,
+          "renderedFrames": 240
+        },
+        {
+          "restored": true,
+          "elapsedMs": 824,
+          "renderedFrames": 6
+        }
+      ]
+    },
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "duneflute": {
+      "scope": {
+        "site": "civ:surface-v1:180:3:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+      "pavedStageSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7"
+    },
+    "runs": {
+      "firstLaunch": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+        "receipts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 36,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "coldReopenExact": true
+      }
+    },
+    "merchant": {
+      "publicCounter": {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "point": [
+          2638,
+          15,
+          2723
+        ]
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:redwash:180:3:3:merchant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-counter",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-50-1",
+            "position": [
+              2636.399937465291,
+              15,
+              2723.5083683584153
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:redwash:180:3:3:merchant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-counter",
+          "restored": true,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-50-3",
+            "position": [
+              2636.399937465291,
+              15,
+              2723.5083683584153
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "recoveredChromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "workdayProbe": {
+      "deadlineMs": 220000,
+      "timings": [
+        {
+          "restored": false,
+          "elapsedMs": 111301,
+          "renderedFrames": 303
+        },
+        {
+          "restored": true,
+          "elapsedMs": 2710,
+          "renderedFrames": 14
+        }
+      ]
+    },
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "duneflute": {
+      "scope": {
+        "site": "civ:surface-v1:180:3:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+      "pavedStageSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7"
+    },
+    "runs": {
+      "recoveredExactArchive": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+        "receipts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 36,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "reviewedPairsReplayed": 5,
+        "freshGeneration": false
+      }
+    },
+    "attendant": {
+      "marker": {
+        "id": "sunshale-court-180-3-3",
+        "kind": "institution",
+        "x": 2672.5,
+        "y": 16,
+        "z": 2694.5,
+        "label": "Sunshale Court of the Five Lamps"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:sunshale:180:3:3:attendant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-lamp-court",
+          "restored": false,
+          "actor": {
+            "id": "mob-50-1",
+            "position": [
+              2672.3843037546494,
+              16,
+              2694.5000805052014
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:sunshale:180:3:3:attendant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-lamp-court",
+          "restored": true,
+          "actor": {
+            "id": "mob-50-2",
+            "position": [
+              2672.3843037546494,
+              16,
+              2694.5000805052014
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "historical": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "larkhollow": {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavedStageSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263"
+    },
+    "brookmere": {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d"
+    },
+    "duneflute": {
+      "scope": {
+        "site": "civ:surface-v1:180:3:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+      "pavedStageSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7"
+    },
+    "runs": {
+      "historical": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "existingSaveExact": true,
+        "playerEditPreserved": true,
+        "cityReceiptsCreated": 0,
+        "attendantAbsent": true
+      }
+    }
+  },
+  "softwareDiagnostics": {
+    "initialRedwashObservationDeadlineMs": 105000,
+    "initialRedwashGroundedAndRenderedWhileStillWalking": true,
+    "initialSeed19RedwashGroundedAndRenderedWhileStillWalking": true,
+    "initialOfflineWebKitStartupTimedOutMs": 480000
+  }
+}

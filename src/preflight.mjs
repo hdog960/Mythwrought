@@ -5,11 +5,11 @@ export class FrameHistory {
     if(!Number.isInteger(capacity)||capacity<1||capacity>3600)throw Error('Invalid frame history capacity');
     this.samples=new Float64Array(capacity);this.index=0;this.count=0;this.previous=null;
   }
-  frame(now,active){
+  frame(now,active,maxGapMs=1000){
     if(!active||!Number.isFinite(now)){this.previous=null;return;}
     if(this.previous!==null){
       const gap=now-this.previous;
-      if(gap>0&&gap<=1000){
+      if(gap>0&&gap<=maxGapMs){
         this.samples[this.index]=gap;this.index=(this.index+1)%this.samples.length;
         this.count=Math.min(this.count+1,this.samples.length);
       }
@@ -17,14 +17,37 @@ export class FrameHistory {
     this.previous=now;
   }
   stats(){
-    if(!this.count)return {frames:0,p50Ms:null,p95Ms:null,worstMs:null,approxFps:null,slowFrames:0};
+    if(!this.count)return {frames:0,durationMs:0,p50Ms:null,p95Ms:null,p99Ms:null,worstMs:null,approxFps:null,slowFrames:0};
     const times=Array.from(this.samples.slice(0,this.count)).sort((a,b)=>a-b);
     const percentile=p=>Math.round(times[Math.min(times.length-1,Math.ceil(p*times.length)-1)]*10)/10;
     const total=times.reduce((n,t)=>n+t,0);
-    return {frames:times.length,p50Ms:percentile(.5),p95Ms:percentile(.95),
+    return {frames:times.length,durationMs:Math.round(total),p50Ms:percentile(.5),p95Ms:percentile(.95),p99Ms:percentile(.99),
       worstMs:percentile(1),approxFps:Math.round(1000*times.length/total),
       slowFrames:times.filter(t=>t>33.4).length};
   }
+}
+
+export function createRendererFlightCapture(){
+  const frames=new FrameHistory(3600);
+  const peaks={physicalOwners:0,physicalGpuBytes:0,visibleUpperVertices:0,maxUpperUploadBytes:0};
+  let uploadedUpperBytes=0,framesWithVisibleUpper=0,contextLosses=0;
+  return {
+    frame(now,upper,drawnVertices){
+      frames.frame(now,true,Infinity);
+      peaks.physicalOwners=Math.max(peaks.physicalOwners,upper.owners);
+      peaks.physicalGpuBytes=Math.max(peaks.physicalGpuBytes,upper.bytes);
+      peaks.visibleUpperVertices=Math.max(peaks.visibleUpperVertices,drawnVertices);
+      if(drawnVertices>0)framesWithVisibleUpper++;
+    },
+    uploadUpper(bytes){
+      uploadedUpperBytes+=bytes;
+      peaks.maxUpperUploadBytes=Math.max(peaks.maxUpperUploadBytes,bytes);
+    },
+    pause(){frames.frame(0,false);},
+    contextLost(){contextLosses++;frames.frame(0,false);},
+    report(){return {renderer:'resident-chunks',foregroundFrameIntervals:frames.stats(),framesWithVisibleUpper,
+      peaks:{...peaks},uploadedUpperBytes,contextLosses};}
+  };
 }
 export function gripClearance(left,right,view){
   const horizontalGapL=Math.round((view.left-left.right)*10)/10;
@@ -49,16 +72,18 @@ export function probeTemporaryStorage(storage,key){
   finally{if(written&&!clean){try{storage.removeItem(key);}catch(_){/* reported by probe; no world keys touched */}}}
 }
 export function formatPreflightReport(data){
-  const {stamp,agent,dimensions,grips,frames,render,save,probe,quota,homeScreen}=data;
+  const {stamp,agent,dimensions,grips,frames,render,save,probe,quota,homeScreen,build,world}=data;
   const ms=v=>v===null?'insufficient foreground samples':v+' ms';
   return [
     'MYTHWROUGHT — v0.10 Gate A diagnostic (not certification)',
     'Captured: '+stamp,
+    ...(build?['Build '+build]:[]),
+    ...(world?['World '+world]:[]),
     'Browser: '+agent,
     'Display: '+dimensions+', Home Screen hint: '+homeScreen,
     'World viewport: '+grips.viewportWidth+'×'+grips.viewportHeight+' px; left/right grip clearance '+grips.horizontalGapL+'/'+grips.horizontalGapR+' px; geometry '+(grips.unobstructed?'PASS':'FAIL'),
     'Rendering: '+render,
-    'Foreground play frames: '+frames.frames+'; approx '+(frames.approxFps??'n/a')+' FPS; p50 '+ms(frames.p50Ms)+'; p95 '+ms(frames.p95Ms)+'; worst '+ms(frames.worstMs)+'; >33ms frames '+frames.slowFrames,
+    'Foreground play frames: '+frames.frames+'; approx '+(frames.approxFps??'n/a')+' FPS; p50 '+ms(frames.p50Ms)+'; p95 '+ms(frames.p95Ms)+'; p99 '+ms(frames.p99Ms)+'; worst '+ms(frames.worstMs)+'; >33ms frames '+frames.slowFrames,
     'Save check: '+save,
     'Temporary storage: '+(probe.ok?'PASS':'FAIL')+' — '+probe.detail,
     'Storage estimate: '+quota,
@@ -67,7 +92,7 @@ export function formatPreflightReport(data){
     '[ ] Hold both thumb pads while looking/walking; check notch and comfort',
     '[ ] Build/mine then force-quit and reopen; verify edits and exports',
     '[ ] Switch away/back, rotate, use 10+ minutes; note heat, stutters, reloads',
-    '[ ] Check offline behavior separately; not claimed until implemented/tested',
+    '[ ] Reopen the installed app with the connection off and verify a prior edit',
     '[ ] Inspect original fantasy art and personally approve or reject it'
   ].join('\n');
 }

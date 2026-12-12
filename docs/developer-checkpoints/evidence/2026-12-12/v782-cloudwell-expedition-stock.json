@@ -1,0 +1,61 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v99-cloudwell-expedition",
+  "sourceVersion": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+  "errors": [],
+  "chapters": [
+    {
+      "id": "discovery:quest:frontier-expedition-rim-pair",
+      "name": "Two Rim Marks",
+      "revision": 4
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-clean-sounding",
+      "name": "A Clean Sounding",
+      "revision": 8
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-bench-for-returns",
+      "name": "A Bench for Returns",
+      "revision": 13
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-forgotten-rib-order",
+      "name": "The Forgotten Rib Order",
+      "revision": 17
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-fifth-sounding",
+      "name": "The Fifth Sounding",
+      "revision": 21
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-carry-the-sounding",
+      "name": "Carry the Sounding Home",
+      "revision": 26
+    }
+  ],
+  "groundedTestStaging": true,
+  "build": "20261212-cloudwell-expedition-rc1",
+  "stage": "complete",
+  "pass": true,
+  "questRevision": 26,
+  "harvestRevision": 9,
+  "dungeonRevision": 6,
+  "badge": {
+    "revision": 2,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:carry-the-sounding",
+      "expectedRevision": 1,
+      "sourceRevision": "adventure:cloudwell-soundings:26",
+      "evidence": "{\"questId\":\"discovery:quest:frontier-expedition-carry-the-sounding\",\"sourceGeneration\":\"adventure:cloudwell-soundings\",\"revision\":26,\"claim\":\"discovery:quest:frontier-expedition-carry-the-sounding:complete\",\"requirements\":[\"adventure:cloudwell-soundings:26\"]}"
+    },
+    "claim": "veilreach:achievement:carry-the-sounding",
+    "outcome": "{\"questId\":\"discovery:quest:frontier-expedition-carry-the-sounding\",\"sourceGeneration\":\"adventure:cloudwell-soundings\",\"revision\":26,\"claim\":\"discovery:quest:frontier-expedition-carry-the-sounding:complete\",\"requirements\":[\"adventure:cloudwell-soundings:26\"]}"
+  },
+  "recoveredLoreEntries": 6,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

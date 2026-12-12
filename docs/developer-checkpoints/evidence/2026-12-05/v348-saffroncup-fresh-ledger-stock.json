@@ -1,0 +1,81 @@
+{
+  "release": "20261205-city-ledger-rc2",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:-88:-3:-1",
+  "seed": -88,
+  "generator": "mythwrought-world-ascension-v45",
+  "publicCounter": {
+    "point": [
+      -2018,
+      11,
+      -262
+    ],
+    "fixture": [
+      -2018,
+      11,
+      -263
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "rotation": 0
+  },
+  "status": {
+    "pose": {
+      "x": -2017.5,
+      "z": -261.5,
+      "feet": 11.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": -88,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-in-taproom",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z141wo-1",
+        "position": [
+          -2017.5,
+          11,
+          -263.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pack5": {
+      "symbolicId": "pack5:086",
+      "anchor": [
+        -2018,
+        11,
+        -263
+      ],
+      "rotation": 0,
+      "variant": "ledger-service"
+    },
+    "access": {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "citizenId": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "sourceRevision": 1,
+      "point": [
+        -2018,
+        11,
+        -262
+      ]
+    }
+  },
+  "freshWorkplaceStart": true,
+  "landmark": {
+    "id": "saffroncup-shade-tavern--88--3--1",
+    "label": "Saffroncup Shade Tavern",
+    "kind": "institution",
+    "x": -2017.5,
+    "y": 11,
+    "z": -276.5
+  }
+}

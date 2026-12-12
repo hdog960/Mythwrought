@@ -73,6 +73,10 @@ export function describeCandidateObject(seed, placement) {
     ceiling ? [[ax,ay+1,az]] : [[ax,ay-1,az]];
   if (family.wall&&family.wallHeight===2) supports.push([ax+wallX,ay,az+wallZ]);
   if (family.attachment==='span') supports.push([ax,ay+3,az]);
+  for (const [dx,dy,dz] of source.supportOffsets??[]) {
+    const [x,z]=rotation(dx,dz,orientation);
+    supports.push([ax+x,ay+dy,az+z]);
+  }
   if (family.corner) {
     const [sideX,sideZ] = rotation(-1,0,orientation);
     supports.push([ax+sideX,ay,az+sideZ]);
@@ -177,7 +181,7 @@ function readSidecar(raw,{version,seed,worldId}) {
 }
 
 export function createCandidateScene(seed,worldId,layout,{
-  storage,blockAt,voxelPick,editedAt=()=>false,residentAt=()=>true
+  storage,blockAt,voxelPick,editedAt=()=>false,residentAt=()=>true,ownedRemoval=()=>false
 }) {
   validateLayout(layout);
   const objects = layout.map(placement=>describeCandidateObject(seed,placement));
@@ -200,7 +204,7 @@ export function createCandidateScene(seed,worldId,layout,{
   const distantObjects=new Set();
   let uncertain = false;
   let epoch = 0;
-  const mounted=object=>!removed.has(object.instanceKey)&&residentAt(...object.anchor)&&
+  const mounted=object=>!removed.has(object.instanceKey)&&!ownedRemoval(object.instanceKey)&&residentAt(...object.anchor)&&
     object.supports.every(support=>residentAt(...support))&&canAttach(object,blockAt,editedAt);
   function visible(){return objects.filter(mounted);}
   function pickFrom(origin,direction,max,checkedObjects=null) {

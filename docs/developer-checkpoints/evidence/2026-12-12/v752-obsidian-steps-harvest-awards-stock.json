@@ -1,0 +1,59 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-obsidian-steps",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-frontier-harvest-awards-rc2",
+  "stage": "recover the original harvest achievements from the installed cache",
+  "harvestAwards": {
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:frost-and-white",
+          "expectedRevision": 0,
+          "sourceRevision": "frontier-survival-v1:8.9",
+          "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:sleet-tassel\",\"revision\":8,\"claim\":\"sleet-tassel:536:152:509:1\"},{\"resourceId\":\"veilreach:resource:frost-line-tin\",\"revision\":9,\"claim\":\"frost-line-tin:544:147:513:1\"}],\"requirements\":[\"frontier-survival-v1:8\",\"frontier-survival-v1:9\"]}"
+        },
+        "claim": "veilreach:achievement:frost-and-white",
+        "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:sleet-tassel\",\"revision\":8,\"claim\":\"sleet-tassel:536:152:509:1\"},{\"resourceId\":\"veilreach:resource:frost-line-tin\",\"revision\":9,\"claim\":\"frost-line-tin:544:147:513:1\"}],\"requirements\":[\"frontier-survival-v1:8\",\"frontier-survival-v1:9\"]}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:hemp-and-poppy",
+          "expectedRevision": 1,
+          "sourceRevision": "frontier-survival-v1:10.11",
+          "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:sill-hemp\",\"revision\":10,\"claim\":\"sill-hemp:500:138:521:1\"},{\"resourceId\":\"veilreach:flora:sun-drum-poppy\",\"revision\":11,\"claim\":\"sun-drum-poppy:501:151:508:1\"}],\"requirements\":[\"frontier-survival-v1:10\",\"frontier-survival-v1:11\"]}"
+        },
+        "claim": "veilreach:achievement:hemp-and-poppy",
+        "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:sill-hemp\",\"revision\":10,\"claim\":\"sill-hemp:500:138:521:1\"},{\"resourceId\":\"veilreach:flora:sun-drum-poppy\",\"revision\":11,\"claim\":\"sun-drum-poppy:501:151:508:1\"}],\"requirements\":[\"frontier-survival-v1:10\",\"frontier-survival-v1:11\"]}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:root-and-vault",
+          "expectedRevision": 2,
+          "sourceRevision": "frontier-survival-v1:12.13",
+          "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:arch-runner\",\"revision\":12,\"claim\":\"arch-runner:535:158:468:1\"},{\"resourceId\":\"veilreach:flora:echo-filigree\",\"revision\":13,\"claim\":\"echo-filigree:530:156:469:1\"}],\"requirements\":[\"frontier-survival-v1:12\",\"frontier-survival-v1:13\"]}"
+        },
+        "claim": "veilreach:achievement:root-and-vault",
+        "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:arch-runner\",\"revision\":12,\"claim\":\"arch-runner:535:158:468:1\"},{\"resourceId\":\"veilreach:flora:echo-filigree\",\"revision\":13,\"claim\":\"echo-filigree:530:156:469:1\"}],\"requirements\":[\"frontier-survival-v1:12\",\"frontier-survival-v1:13\"]}"
+      }
+    ],
+    "exactCold": true
+  },
+  "offline": true,
+  "pass": true
+}

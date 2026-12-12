@@ -1,0 +1,293 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v100-lantern-expedition",
+  "previous": "mythwrought-world-ascension-v90-lantern-basin-archive",
+  "slug": "lantern",
+  "sourceVersion": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+  "starter": [
+    {
+      "cell": [
+        38,
+        9,
+        94
+      ],
+      "aim": [
+        38.5,
+        9.5,
+        94.5
+      ],
+      "stance": [
+        37.5,
+        8,
+        93.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        166,
+        493
+      ],
+      "aim": [
+        292.5,
+        166.5,
+        493.5
+      ],
+      "stance": [
+        291.5,
+        167,
+        492.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        168,
+        495
+      ],
+      "aim": [
+        292.5,
+        168.5,
+        495.5
+      ],
+      "stance": [
+        291.5,
+        168,
+        494.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        170,
+        498
+      ],
+      "aim": [
+        292.5,
+        170.5,
+        498.5
+      ],
+      "stance": [
+        291.5,
+        169,
+        497.5
+      ]
+    },
+    {
+      "cell": [
+        275,
+        166,
+        524
+      ],
+      "aim": [
+        275.42,
+        166.28,
+        524.47
+      ],
+      "stance": [
+        278.5,
+        165,
+        529.5
+      ]
+    },
+    {
+      "cell": [
+        288,
+        167,
+        495
+      ],
+      "aim": [
+        288.42,
+        167.28,
+        495.47
+      ],
+      "stance": [
+        283.5,
+        165,
+        492.5
+      ]
+    }
+  ],
+  "ore": {
+    "cell": [
+      538,
+      154,
+      514
+    ],
+    "aim": [
+      538.5,
+      154.5,
+      514.5
+    ],
+    "stance": [
+      539.5,
+      155,
+      514.5
+    ]
+  },
+  "islands": {
+    "veilreach:island:lantern-approach": [
+      496.5,
+      164,
+      516.5
+    ],
+    "veilreach:island:lantern-high-saddle": [
+      554.5,
+      155,
+      516.5
+    ],
+    "veilreach:island:lantern-east-shield": [
+      623.5,
+      148,
+      516.5
+    ],
+    "veilreach:island:lantern-basin": [
+      623.5,
+      142,
+      589.5
+    ]
+  },
+  "rooms": {
+    "veilreach:lantern-basin-archive:archive-entry": [
+      635.5,
+      133,
+      589.5
+    ],
+    "veilreach:lantern-basin-archive:stock-ledger": [
+      620.5,
+      133,
+      589.5
+    ],
+    "veilreach:lantern-basin-archive:silt-lock": [
+      620.5,
+      133,
+      598.5
+    ],
+    "veilreach:lantern-basin-archive:keeper-bench": [
+      612.5,
+      133,
+      589.5
+    ],
+    "veilreach:lantern-basin-archive:second-ledger-niche": [
+      612.5,
+      133,
+      581.5
+    ]
+  },
+  "dungeon": {
+    "id": "veilreach:lantern-basin-archive",
+    "puzzle": {
+      "id": "puzzle:lamp-tally",
+      "roomId": "lamp-tally",
+      "kind": "paired-switches",
+      "target": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "stations": [
+        {
+          "id": "station-0",
+          "cell": [
+            625,
+            133,
+            589
+          ]
+        },
+        {
+          "id": "station-1",
+          "cell": [
+            628,
+            133,
+            586
+          ]
+        },
+        {
+          "id": "station-2",
+          "cell": [
+            631,
+            133,
+            589
+          ]
+        },
+        {
+          "id": "station-3",
+          "cell": [
+            628,
+            133,
+            592
+          ]
+        }
+      ],
+      "clue": "Keep a lit mark on the opposing storage doors. Adjacent lamps share a lever."
+    },
+    "solution": [
+      0,
+      1
+    ],
+    "reward": {
+      "room": "second-ledger-niche",
+      "item": "veilreach:artifact:lantern-basin-keeper-seal"
+    },
+    "door": [
+      [
+        611,
+        133,
+        585
+      ],
+      [
+        611,
+        134,
+        585
+      ],
+      [
+        611,
+        135,
+        585
+      ],
+      [
+        612,
+        133,
+        585
+      ],
+      [
+        612,
+        134,
+        585
+      ],
+      [
+        612,
+        135,
+        585
+      ],
+      [
+        613,
+        133,
+        585
+      ],
+      [
+        613,
+        134,
+        585
+      ],
+      [
+        613,
+        135,
+        585
+      ]
+    ],
+    "doorStand": [
+      612.5,
+      133,
+      586.5
+    ],
+    "rewardStand": [
+      612.5,
+      133,
+      581.5
+    ]
+  },
+  "preservedOriginalDungeon": true,
+  "sourceSavePreserved": true
+}

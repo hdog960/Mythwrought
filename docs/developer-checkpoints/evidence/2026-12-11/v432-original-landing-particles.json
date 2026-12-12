@@ -1,0 +1,105 @@
+{
+  "release": "20261211-polish-landing-particles-rc1",
+  "testedHead": "9f161100d68b99042b18eb76e6db6328e9075b74",
+  "canonicalRuntimeHead": "cd7a486613895cd3165fe3c3d4c10cabb1d10fb9",
+  "retainedSourceHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "manifestSha256": "ae05a627516a2cc642d6a10cb0724daa2c64e8f54c3bd7a697ee4b36d96429fd",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "cacheSources": 930,
+  "publicAssets": 928,
+  "focusedTestsPassed": 81,
+  "installedChromiumLandingReplay": {
+    "release": "20261211-polish-landing-particles-rc1",
+    "chromium": "156.0.8078.79",
+    "persistedEvents": [
+      0.13441666666666666,
+      0.09241666666666666
+    ],
+    "storedWorldSha256": "8de267b29611ae562901ab7ddbd8d2b73830e8dcb81b2245c7591f1f572ff3fd",
+    "saveAfterReloadExact": true,
+    "trustedAudioContexts": 1,
+    "rejectedEditSilent": true,
+    "mutedEditSilent": true,
+    "recorder": {
+      "fps": 24,
+      "audioTracks": 0,
+      "videoTracks": 1,
+      "dimensions": [
+        596,
+        369
+      ]
+    },
+    "particleInstances": [
+      12,
+      11,
+      10,
+      6,
+      2,
+      5
+    ],
+    "rejectedEditNoParticles": true,
+    "reducedMotionSuppressesParticles": true,
+    "particleRecovery": {
+      "lost": false,
+      "lossCount": 1,
+      "restoredCount": 1,
+      "shaderReady": true
+    },
+    "landingReplay": {
+      "touchJumps": 2,
+      "activeInstances": 8,
+      "disabledDraws": 0,
+      "editBytesPreserved": true
+    }
+  },
+  "chromiumInstalledUpdate": {
+    "priorRelease": "20261211-polish-edit-particles-rc1",
+    "release": "20261211-polish-landing-particles-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/particle/live-edits.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 928,
+    "verifiedCandidateAssets": 928,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "persistentLinuxWebKitInstalledUpdate": {
+    "priorRelease": "20261211-polish-edit-particles-rc1",
+    "release": "20261211-polish-landing-particles-rc1",
+    "webkit": "26.5",
+    "persistentWebKitProfile": true,
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 928,
+    "verifiedCandidateAssets": 928,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": false
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/particle-{observations,pool,renderer}.test.mjs tests/polish/view-canopy.test.mjs tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs",
+    "Serve the exact checkout over loopback HTTP and run node tests/polish/sound/live-browser.mjs --particles --landings with optional MYTHWROUGHT_SOUND_URL."
+  ],
+  "scope": [
+    "Original particles require a confirmed airborne to grounded landing from the native ordinary player step and resident non-water support.",
+    "The installed Chromium replay exercised real touch jumps and actual WebGL instancing with the particle switch on and off.",
+    "Persistent Linux WebKit 26.5 verified installation and offline legacy save fidelity. Its MediaRecorder API was unavailable.",
+    "The recorder duration and native share remain open on physical iPhone."
+  ]
+}

@@ -1,4 +1,6 @@
-import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {GAME_RELEASE} from '../src/app-update.mjs';
+import {SELECTED_SEED_KEY} from '../src/seeds.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +15,7 @@ test('compact default menu retains requested controls without old generators or 
   assert.ok(!html.includes('id="g2bFlightProfile"'));
   assert.ok(!html.includes('id="newSnowWorld"'));
   assert.ok(src.includes('if(seedRow&&developerWorldFixtures)'));
-  assert.ok(src.includes("!new URLSearchParams(location.search).has('production-ui')"));
+  assert.ok(src.includes("!launchOptions.has('production-ui')"));
   assert.ok(menu.includes('<details id="advancedMenu">'));
 });
 test('HUD creative checkbox and REC are siblings within world header',()=>{
@@ -30,7 +32,7 @@ test('runtime generated legacy and palette controls remain in Advanced',()=>{
   assert.ok(src.includes("document.getElementById('advancedMenu').open=false"));
 });
 test('release ID matches HTML, updater and existing worker cache',()=>{
-  const release='20261130-veilreach-near-field-v4';
+  const release=GAME_RELEASE;
   assert.ok(html.includes('data-mw-release="'+release+'"'));
   assert.ok(html.includes('styles.css?mw-release='+release));
   assert.ok(html.includes('src/main.mjs?mw-release='+release));
@@ -43,25 +45,56 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
   const end=src.indexOf("  document.getElementById('switchWorld').onclick=",begin);
   assert.ok(begin>=0&&end>begin);
   const calls=[],seedMessage={textContent:''},newWorld={},createEnchantedButton={},seedInput={value:'179'};
-  const world={seed:179},storage={},rawStorage={};
+  const world={seed:179},rawStorage={};
+  const scoped=new Map();
+  const storage={getItem:key=>scoped.get(key)??null,setItem(key,value){
+    scoped.set(key,value);
+    if(key===SELECTED_SEED_KEY)calls.push(['select',value]);
+  }};
   const document={getElementById:id=>{assert.equal(id,'newWorld');return newWorld}};
   const crypto={getRandomValues:a=>{a[0]=candidates.shift()??179;return a}};
-  const source=src.slice(begin,end),importLine="const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');";
-  assert.ok(source.includes(importLine));
-  Function('world','localStorage','rawStorage','window','storageReadOnly','save','readFourRegionProfile','isUnclaimedWorldSeed','mountainEnabled','changed','createMountainV8IsolatedWorld','mountainV8Storage','saveM2World','setMountainV8Active','location','createEnchantedButton','seedInput','seedMessage','worldSeedFromText','document','crypto','DEFAULT_WORLD_SEED','VEILREACH_GENERATOR','canAdmitCombinedRandomSeed',source.replace(importLine,''))(
-    world,storage,rawStorage,{confirm:text=>{calls.push(['confirm',text]);return !cancel}},readOnly,()=>{calls.push(['save-old']);return saveOK},
-    (_,n)=>n===2026?{}:null,(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),true,false,
-    async(seed,opts)=>{calls.push(['admit',seed,opts.confirmed,opts.generator]);assert.equal(opts.storage,rawStorage);return {world:{seed:Number(seed)}};},
-    raw=>{assert.equal(raw,rawStorage);return storage;},
-    (scope)=>{assert.equal(scope,storage);calls.push(['save-new']);return {ok:writeOK,reason:'fixture write refused'};},
-    (raw,active)=>{assert.equal(raw,rawStorage);assert.equal(active,true);calls.push(['activate']);},
-    {reload:()=>calls.push(['reload'])},createEnchantedButton,seedInput,seedMessage,Number,document,crypto,179,VEILREACH_GENERATOR,n=>!unsafe.includes(n));
+  const source=src.slice(begin,end).replace(/\bimport\(/g,'loadModule(');
+  const chooseSeed=src.slice(src.indexOf('async function unusedCombinedSeed('),src.indexOf('if(!gl)fatal('));
+  const bindings={
+    world, rawStorage, document, crypto, createEnchantedButton, seedInput, seedMessage,
+    window:{confirm:text=>{calls.push(['confirm',text]);return !cancel}},
+    storageReadOnly:readOnly, mountainEnabled:true, changed:false, requireWorldTransfer:()=>{},
+    newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false,
+    WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:'mythwrought-world-ascension-v47',
+    DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
+    save:()=>{calls.push(['save-old']);return saveOK},
+    isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),
+    canAdmitCombinedRandomSeed:n=>!unsafe.includes(n),
+    async loadModule(path){
+      assert.equal(path,'./manual-biomes/mountain-v8-new-world-admission.mjs');
+      return {async createMountainV8IsolatedWorld(seed,opts){
+        calls.push(['admit',seed,opts.confirmed,opts.generator]);
+        assert.equal(opts.storage,rawStorage);
+        return {world:{seed:Number(seed)}};
+      }};
+    },
+    mountainV8Storage:raw=>{assert.equal(raw,rawStorage);return storage;},
+    saveM2World:(scope,world,options)=>{
+      assert.equal(scope,storage);
+      assert.equal(world.seed,7654321);
+      assert.deepEqual(options,{select:false});
+      calls.push(['save-new']);
+      return {ok:writeOK,reason:'fixture write refused'};
+    },
+    setMountainV8Active:(raw,active)=>{
+      assert.equal(raw,rawStorage);
+      assert.equal(active,true);
+      calls.push(['activate']);
+    },
+    location:{reload:()=>calls.push(['reload'])}
+  };
+  Function(...Object.keys(bindings),chooseSeed+source)(...Object.values(bindings));
   return {click:()=>newWorld.onclick(),calls,seedMessage};
 }
-test('NEW WORLD skips current and claimed seeds then uses verified Veilreach admission',async()=>{
+test('NEW WORLD skips current and claimed seeds then uses verified combined world admission',async()=>{
   const f=fixture();await f.click();
-  assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,VEILREACH_GENERATOR]);
-  assert.deepEqual(f.calls.map(x=>x[0]),['confirm','save-old','admit','save-new','activate','reload']);
+  assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,generator]);
+  assert.deepEqual(f.calls.map(x=>x[0]),['confirm','save-old','admit','save-new','select','activate','reload']);
 });
 test('cancel NEW WORLD before creating or saving any new seed',async()=>{
   const f=fixture({cancel:true});await f.click();
@@ -73,7 +106,7 @@ test('old save refusal prevents latest world activation',async()=>{
 });
 test('new save refusal never enters candidate world',async()=>{
   const f=fixture({writeOK:false});await f.click();
-  assert.ok(f.calls.some(x=>x[0]==='save-new'));assert.ok(!f.calls.some(x=>x[0]==='activate'||x[0]==='reload'));
+  assert.ok(f.calls.some(x=>x[0]==='save-new'));assert.ok(!f.calls.some(x=>['select','activate','reload'].includes(x[0])));
   assert.match(f.seedMessage.textContent,/not verified/);
 });
 test('bounded random search never creates claimed seed',async()=>{
@@ -85,5 +118,5 @@ test('random NEW WORLD skips cave-refused seeds before any confirmation or write
   const f=fixture({candidates:[1606283545,7654321],unsafe:[1606283545]});await f.click();
   assert.equal(f.calls.filter(x=>x[0]==='confirm').length,1);
   assert.match(f.calls[0][1],/7654321/);
-  assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,VEILREACH_GENERATOR]);
+  assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,generator]);
 });

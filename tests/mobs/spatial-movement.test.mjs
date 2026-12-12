@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BLOCK } from '../../src/voxel.mjs';
 import { MobEngine, FIXED_STEP } from '../../src/mobs/engine.mjs';
+import { moveBody } from '../../src/mobs/movement.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { steerInVolume } from '../../src/mobs/navigation.mjs';
 import { arena } from './fixture.mjs';
@@ -98,4 +99,37 @@ test('fluid declarations without a loaded canonical shape fail closed', () => {
   assert.equal(query.medium([.5, -2, .5]),'unknown');
   assert.equal(query.volume([.5, -2, .5], { radius:.2,height:.4 }),'unknown');
   assert.equal(new MobEngine(query).spawn('reedwhisker',[.5,-2,.5]),null);
+});
+
+test('grounded creatures take a supported low ledge between the original rise samples', () => {
+  const ledge = 99001, beam = 99002;
+  const shapes = new Map([
+    [ledge, { solid: true, boxes: [[0, 0, 0, 1, .012, 1]] }],
+    [beam, { solid: true, boxes: [[0, .810, 0, 1, 1, 1]] }],
+  ]);
+  const body = { radius: .2, height: .8 };
+  function traverse(stepHeight, blocked = false) {
+    const world = {
+      get(x, y, z) {
+        if (y === -1) return BLOCK.STONE;
+        if (y === 0 && z === 0 && x === 1) return ledge;
+        if (blocked && y === 0 && z === 0 && x === 0) return beam;
+        return BLOCK.AIR;
+      },
+      mobMountainShape: id => shapes.get(id),
+    };
+    const query = createWorldQuery(world, { resident: () => true });
+    const mob = {
+      position: [.77, 0, .5], grounded: true, velocity: [0, 0, 0],
+      species: { body, movement: { speed: 3, stepHeight, capabilities: ['walk'] }, riding: { eligible: false } },
+    };
+    for (let frame = 0; frame < 8; frame++) moveBody(query, mob, [1, 0], FIXED_STEP);
+    assert.equal(query.volume(mob.position, body), 'clear');
+    assert.equal(mob.grounded, true);
+    return mob.position;
+  }
+  const ascended = traverse(.8);
+  assert.ok(ascended[0] > 1.05 && Math.abs(ascended[1] - .012) < .002);
+  assert.ok(traverse(.008)[0] <= .801);
+  assert.ok(traverse(.8, true)[0] <= .801);
 });

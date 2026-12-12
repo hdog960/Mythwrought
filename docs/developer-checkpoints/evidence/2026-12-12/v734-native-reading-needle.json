@@ -1,0 +1,925 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "retainedKiteIds": [
+    "mob-kzq-1",
+    "mob-kzq-2"
+  ],
+  "exactHabitatReadmission": true,
+  "perches": [
+    [
+      272.5,
+      145,
+      257.5
+    ],
+    [
+      272.5,
+      145,
+      255.5
+    ]
+  ],
+  "flying": [
+    {
+      "origin": [
+        272.5,
+        145,
+        257.5
+      ],
+      "position": [
+        272.50064810801405,
+        148.61805983919533,
+        257.4997929704453
+      ]
+    },
+    {
+      "origin": [
+        272.5,
+        145,
+        255.5
+      ],
+      "position": [
+        272.66689271554867,
+        148.95572743780215,
+        255.49134206982626
+      ]
+    }
+  ],
+  "landing": {
+    "kind": "updraft",
+    "id": "windcut-updraft",
+    "point": [
+      272,
+      8,
+      251
+    ],
+    "rise": 137.12
+  },
+  "relay": {
+    "kind": "relay",
+    "id": "windcut-updraft",
+    "point": [
+      214,
+      147,
+      264
+    ],
+    "bearing": 77,
+    "rise": 137.12
+  },
+  "expected": {
+    "artifice:tool:bound-wedge": 1,
+    "artifice:material:wooden-peg": 1,
+    "artifice:material:stone-grit": 1,
+    "artifice:tool:frontier-wind-reader": 1
+  },
+  "questReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "attemptId": "discovery:quest:frontier-survey-needlewatch-reading",
+        "expectedRevision": 0,
+        "evidence": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-reading\"}"
+      },
+      "claim": "discovery:quest:frontier-survey-needlewatch-reading",
+      "outcome": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-reading\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "artifice-crafted",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:artifice:recipe:frontier-wind-reader",
+        "attemptId": "artifice:recipe:frontier-wind-reader",
+        "expectedRevision": 1,
+        "evidence": "{\"id\":\"artifice:recipe:frontier-wind-reader\",\"claim\":\"craft:3696515a-0a56-4e72-84f5-07fb4bb26662\",\"revision\":24}"
+      },
+      "claim": "artifice:recipe:frontier-wind-reader",
+      "outcome": "{\"id\":\"artifice:recipe:frontier-wind-reader\",\"claim\":\"craft:3696515a-0a56-4e72-84f5-07fb4bb26662\",\"revision\":24}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "frontier-site-visited",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:needlewalk-survey-vault",
+        "attemptId": "veilreach:needlewalk-survey-vault",
+        "expectedRevision": 2,
+        "evidence": "{\"id\":\"veilreach:needlewalk-survey-vault\",\"point\":[219,140,279]}"
+      },
+      "claim": "veilreach:needlewalk-survey-vault",
+      "outcome": "{\"id\":\"veilreach:needlewalk-survey-vault\",\"point\":[219,140,279]}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:quest:complete",
+        "sourceRevision": "1",
+        "attemptId": "discovery:quest:frontier-survey-needlewatch-reading:complete",
+        "expectedRevision": 3,
+        "evidence": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-reading\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:needlewatch-reading\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-needlewatch-reader\":1,\"discovery:objective:frontier-survey-needlewatch-vault\":1}}"
+      },
+      "claim": "discovery:quest:frontier-survey-needlewatch-reading:complete",
+      "outcome": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-reading\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:needlewatch-reading\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-needlewatch-reader\":1,\"discovery:objective:frontier-survey-needlewatch-vault\":1}}"
+    }
+  ],
+  "questBytes": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"adventure:needlewatch-reading\\\"]\",\"revision\":4,\"state\":\"{\\\"run\\\":{\\\"version\\\":1,\\\"questId\\\":\\\"discovery:quest:frontier-survey-needlewatch-reading\\\",\\\"definitionVersion\\\":1,\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"generation\\\":\\\"adventure:needlewatch-reading\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"attempt\\\":1,\\\"status\\\":\\\"completed\\\",\\\"stage\\\":1,\\\"counts\\\":{\\\"discovery:objective:frontier-survey-needlewatch-reader\\\":1,\\\"discovery:objective:frontier-survey-needlewatch-vault\\\":1},\\\"lastRevision\\\":3,\\\"seen\\\":[\\\"artifice:recipe:frontier-wind-reader\\\",\\\"veilreach:needlewalk-survey-vault\\\"],\\\"completionClaim\\\":\\\"discovery:quest:frontier-survey-needlewatch-reading:complete\\\"}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"adventure:quest:accept\",\"sourceRevision\":\"1\",\"attemptId\":\"discovery:quest:frontier-survey-needlewatch-reading\",\"expectedRevision\":0,\"evidence\":\"{\\\"quest\\\":\\\"discovery:quest:frontier-survey-needlewatch-reading\\\"}\"},\"claim\":\"discovery:quest:frontier-survey-needlewatch-reading\",\"outcome\":\"{\\\"quest\\\":\\\"discovery:quest:frontier-survey-needlewatch-reading\\\"}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"artifice-crafted\",\"sourceRevision\":\"celestial-frontier-needlewalk-survey-vault-v1:artifice:recipe:frontier-wind-reader\",\"attemptId\":\"artifice:recipe:frontier-wind-reader\",\"expectedRevision\":1,\"evidence\":\"{\\\"id\\\":\\\"artifice:recipe:frontier-wind-reader\\\",\\\"claim\\\":\\\"craft:3696515a-0a56-4e72-84f5-07fb4bb26662\\\",\\\"revision\\\":24}\"},\"claim\":\"artifice:recipe:frontier-wind-reader\",\"outcome\":\"{\\\"id\\\":\\\"artifice:recipe:frontier-wind-reader\\\",\\\"claim\\\":\\\"craft:3696515a-0a56-4e72-84f5-07fb4bb26662\\\",\\\"revision\\\":24}\"},{\"revision\":3,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"frontier-site-visited\",\"sourceRevision\":\"celestial-frontier-needlewalk-survey-vault-v1:veilreach:needlewalk-survey-vault\",\"attemptId\":\"veilreach:needlewalk-survey-vault\",\"expectedRevision\":2,\"evidence\":\"{\\\"id\\\":\\\"veilreach:needlewalk-survey-vault\\\",\\\"point\\\":[219,140,279]}\"},\"claim\":\"veilreach:needlewalk-survey-vault\",\"outcome\":\"{\\\"id\\\":\\\"veilreach:needlewalk-survey-vault\\\",\\\"point\\\":[219,140,279]}\"},{\"revision\":4,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"adventure:quest:complete\",\"sourceRevision\":\"1\",\"attemptId\":\"discovery:quest:frontier-survey-needlewatch-reading:complete\",\"expectedRevision\":3,\"evidence\":\"{\\\"questId\\\":\\\"discovery:quest:frontier-survey-needlewatch-reading\\\",\\\"definitionVersion\\\":1,\\\"attempt\\\":1,\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"generation\\\":\\\"adventure:needlewatch-reading\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"objectiveCounts\\\":{\\\"discovery:objective:frontier-survey-needlewatch-reader\\\":1,\\\"discovery:objective:frontier-survey-needlewatch-vault\\\":1}}\"},\"claim\":\"discovery:quest:frontier-survey-needlewatch-reading:complete\",\"outcome\":\"{\\\"questId\\\":\\\"discovery:quest:frontier-survey-needlewatch-reading\\\",\\\"definitionVersion\\\":1,\\\"attempt\\\":1,\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"generation\\\":\\\"adventure:needlewatch-reading\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"objectiveCounts\\\":{\\\"discovery:objective:frontier-survey-needlewatch-reader\\\":1,\\\"discovery:objective:frontier-survey-needlewatch-vault\\\":1}}\"}]}",
+  "earlierCraftAccepted": true,
+  "receiptBytes": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":24,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":24,\\\"stock\\\":{\\\"artifice:tool:bound-wedge\\\":1,\\\"artifice:material:wooden-peg\\\":1,\\\"artifice:material:stone-grit\\\":1,\\\"artifice:tool:frontier-wind-reader\\\":1},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-molted-kite-quill\\\":32,\\\"artifice:material:frontier-gleamstep-rime-quartz\\\":32,\\\"artifice:material:frontier-sill-lichen-flakes\\\":32,\\\"artifice:material:wooden-peg\\\":64,\\\"artifice:material:frontier-vane-fletching\\\":32,\\\"artifice:material:stone-grit\\\":64,\\\"artifice:material:frontier-rime-sight-window\\\":32,\\\"artifice:material:frontier-lichen-mordant\\\":32,\\\"artifice:material:splitwood-slat\\\":64,\\\"artifice:tool:frontier-wind-reader\\\":1}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:257.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":0,\"evidence\":\"{\\\"origin\\\":[272.5,145,257.5],\\\"bird\\\":\\\"mob-kzq-1\\\",\\\"landedAt\\\":100000,\\\"takenAt\\\":100000}\"},\"claim\":\"kite-molt:272.5:145:257.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,257.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1540000}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:255.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":1,\"evidence\":\"{\\\"origin\\\":[272.5,145,255.5],\\\"bird\\\":\\\"mob-kzq-2\\\",\\\"landedAt\\\":100000,\\\"takenAt\\\":100000}\"},\"claim\":\"kite-molt:272.5:145:255.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,255.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1540000}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"attemptId\":\"fallen-bough:38:9:94:1\",\"sourceRevision\":\"0\",\"expectedRevision\":2,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"fallen-bough:38:9:94:1\\\",\\\"source\\\":\\\"harvest:woodcutting:fallen-giant-bough\\\",\\\"kind\\\":\\\"woodcutting\\\",\\\"cell\\\":[38,9,94],\\\"expectedRevision\\\":0,\\\"outcome\\\":\\\"timber-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"fallen-bough:38:9:94:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[38,9,94],\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1}\"},{\"revision\":4,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"attemptId\":\"fallen-bough:40:9:94:1\",\"sourceRevision\":\"1\",\"expectedRevision\":3,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"fallen-bough:40:9:94:1\\\",\\\"source\\\":\\\"harvest:woodcutting:fallen-giant-bough\\\",\\\"kind\\\":\\\"woodcutting\\\",\\\"cell\\\":[40,9,94],\\\"expectedRevision\\\":1,\\\"outcome\\\":\\\"timber-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"fallen-bough:40:9:94:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[40,9,94],\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1}\"},{\"revision\":5,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"attemptId\":\"fallen-bough:42:9:94:1\",\"sourceRevision\":\"2\",\"expectedRevision\":4,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"fallen-bough:42:9:94:1\\\",\\\"source\\\":\\\"harvest:woodcutting:fallen-giant-bough\\\",\\\"kind\\\":\\\"woodcutting\\\",\\\"cell\\\":[42,9,94],\\\"expectedRevision\\\":2,\\\"outcome\\\":\\\"timber-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"fallen-bough:42:9:94:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[42,9,94],\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1}\"},{\"revision\":6,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"attemptId\":\"fallen-bough:-54:10:-98:1\",\"sourceRevision\":\"3\",\"expectedRevision\":5,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"fallen-bough:-54:10:-98:1\\\",\\\"source\\\":\\\"harvest:woodcutting:fallen-giant-bough\\\",\\\"kind\\\":\\\"woodcutting\\\",\\\"cell\\\":[-54,10,-98],\\\"expectedRevision\\\":3,\\\"outcome\\\":\\\"timber-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"fallen-bough:-54:10:-98:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[-54,10,-98],\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1}\"},{\"revision\":7,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:166:493:1\",\"sourceRevision\":\"4\",\"expectedRevision\":6,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:166:493:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,166,493],\\\"expectedRevision\\\":4,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"surface-flint:292:166:493:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,166,493],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":8,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:168:495:1\",\"sourceRevision\":\"5\",\"expectedRevision\":7,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:168:495:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,168,495],\\\"expectedRevision\\\":5,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"surface-flint:292:168:495:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,168,495],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":9,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:170:498:1\",\"sourceRevision\":\"6\",\"expectedRevision\":8,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:170:498:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,170,498],\\\"expectedRevision\\\":6,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"surface-flint:292:170:498:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,170,498],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":10,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-rush\",\"attemptId\":\"gleamstep-rush:275:166:524:1\",\"sourceRevision\":\"7\",\"expectedRevision\":9,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rush:275:166:524:1\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-rush\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[275,166,524],\\\"expectedRevision\\\":7,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"gleamstep-rush:275:166:524:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[275,166,524],\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2980000}\"},{\"revision\":11,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-rush\",\"attemptId\":\"gleamstep-rush:288:167:495:1\",\"sourceRevision\":\"8\",\"expectedRevision\":10,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rush:288:167:495:1\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-rush\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[288,167,495],\\\"expectedRevision\\\":8,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"gleamstep-rush:288:167:495:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[288,167,495],\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2980000}\"},{\"revision\":12,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:bound-wedge\",\"attemptId\":\"9ad1f1ac-10ad-41cd-9700-db6e28b60806\",\"expectedRevision\":11,\"sourceRevision\":\"11\",\"evidence\":\"{\\\"elapsedTicks\\\":16,\\\"worldRevision\\\":9,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:9ad1f1ac-10ad-41cd-9700-db6e28b60806\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:bound-wedge\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":3},{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1},{\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":2}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:tool:bound-wedge\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":12}\"},{\"revision\":13,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:gleamstep-rime-quartz\",\"attemptId\":\"gleamstep-rime-quartz:271:168:498:1\",\"sourceRevision\":\"9\",\"expectedRevision\":12,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rime-quartz:271:168:498:1\\\",\\\"source\\\":\\\"harvest:mining:gleamstep-rime-quartz\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[271,168,498],\\\"expectedRevision\\\":9,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"gleamstep-rime-quartz:271:168:498:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[271,168,498],\\\"itemId\\\":\\\"artifice:material:frontier-gleamstep-rime-quartz\\\",\\\"quantity\\\":1}\"},{\"revision\":14,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:gleamstep-rime-quartz\",\"attemptId\":\"gleamstep-rime-quartz:271:168:500:1\",\"sourceRevision\":\"10\",\"expectedRevision\":13,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rime-quartz:271:168:500:1\\\",\\\"source\\\":\\\"harvest:mining:gleamstep-rime-quartz\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[271,168,500],\\\"expectedRevision\\\":10,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"gleamstep-rime-quartz:271:168:500:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[271,168,500],\\\"itemId\\\":\\\"artifice:material:frontier-gleamstep-rime-quartz\\\",\\\"quantity\\\":1}\"},{\"revision\":15,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-sill-lichen\",\"attemptId\":\"windcut-sill-lichen:266:145:263:1\",\"sourceRevision\":\"11\",\"expectedRevision\":14,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"windcut-sill-lichen:266:145:263:1\\\",\\\"source\\\":\\\"harvest:foraging:windcut-sill-lichen\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[266,145,263],\\\"expectedRevision\\\":11,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"windcut-sill-lichen:266:145:263:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[266,145,263],\\\"itemId\\\":\\\"artifice:material:frontier-sill-lichen-flakes\\\",\\\"quantity\\\":1,\\\"readyAt\\\":4420000}\"},{\"revision\":16,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-sill-lichen\",\"attemptId\":\"windcut-sill-lichen:266:145:264:1\",\"sourceRevision\":\"12\",\"expectedRevision\":15,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"windcut-sill-lichen:266:145:264:1\\\",\\\"source\\\":\\\"harvest:foraging:windcut-sill-lichen\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[266,145,264],\\\"expectedRevision\\\":12,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"windcut-sill-lichen:266:145:264:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[266,145,264],\\\"itemId\\\":\\\"artifice:material:frontier-sill-lichen-flakes\\\",\\\"quantity\\\":1,\\\"readyAt\\\":4420000}\"},{\"revision\":17,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:169:496:1\",\"sourceRevision\":\"13\",\"expectedRevision\":16,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:169:496:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,169,496],\\\"expectedRevision\\\":13,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"surface-flint:292:169:496:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,169,496],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":18,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:wooden-peg\",\"attemptId\":\"3f9a8ce6-707c-4e8a-8806-74052c9c322c\",\"expectedRevision\":17,\"sourceRevision\":\"17\",\"evidence\":\"{\\\"elapsedTicks\\\":5,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:3f9a8ce6-707c-4e8a-8806-74052c9c322c\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:wooden-peg\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:wooden-peg\\\",\\\"quantity\\\":2}],\\\"inventoryRevision\\\":18}\"},{\"revision\":19,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:frontier-kite-vane\",\"attemptId\":\"a9f1c13e-0938-4bd7-8934-5274c6b4cef4\",\"expectedRevision\":18,\"sourceRevision\":\"18\",\"evidence\":\"{\\\"elapsedTicks\\\":12,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:a9f1c13e-0938-4bd7-8934-5274c6b4cef4\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:frontier-kite-vane\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":2},{\\\"itemId\\\":\\\"artifice:material:wooden-peg\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-vane-fletching\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":19}\"},{\"revision\":20,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:stone-grit\",\"attemptId\":\"99f98bec-8a55-49d4-ac5e-0077fff64759\",\"expectedRevision\":19,\"sourceRevision\":\"19\",\"evidence\":\"{\\\"elapsedTicks\\\":7,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:99f98bec-8a55-49d4-ac5e-0077fff64759\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:stone-grit\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:stone-grit\\\",\\\"quantity\\\":3}],\\\"inventoryRevision\\\":20}\"},{\"revision\":21,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:frontier-cut-wind-window\",\"attemptId\":\"32638f25-171b-4138-8257-b159480298bf\",\"expectedRevision\":20,\"sourceRevision\":\"20\",\"evidence\":\"{\\\"elapsedTicks\\\":24,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:32638f25-171b-4138-8257-b159480298bf\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:frontier-cut-wind-window\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-gleamstep-rime-quartz\\\",\\\"quantity\\\":2},{\\\"itemId\\\":\\\"artifice:material:stone-grit\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-rime-sight-window\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":21}\"},{\"revision\":22,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:frontier-lichen-dye\",\"attemptId\":\"21418132-9a08-4447-9b53-afd8737bd84a\",\"expectedRevision\":21,\"sourceRevision\":\"21\",\"evidence\":\"{\\\"elapsedTicks\\\":18,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:21418132-9a08-4447-9b53-afd8737bd84a\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:frontier-lichen-dye\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-sill-lichen-flakes\\\",\\\"quantity\\\":2},{\\\"itemId\\\":\\\"artifice:material:stone-grit\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-lichen-mordant\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":22}\"},{\"revision\":23,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:splitwood-slat\",\"attemptId\":\"05c09288-77c3-4704-aa50-8f99a64d2553\",\"expectedRevision\":22,\"sourceRevision\":\"22\",\"evidence\":\"{\\\"elapsedTicks\\\":9,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:05c09288-77c3-4704-aa50-8f99a64d2553\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:splitwood-slat\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":2}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:splitwood-slat\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":23}\"},{\"revision\":24,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:frontier-wind-reader\",\"attemptId\":\"3696515a-0a56-4e72-84f5-07fb4bb26662\",\"expectedRevision\":23,\"sourceRevision\":\"23\",\"evidence\":\"{\\\"elapsedTicks\\\":23,\\\"worldRevision\\\":14,\\\"pose\\\":[37.5,8,93.5]}\"},\"claim\":\"craft:3696515a-0a56-4e72-84f5-07fb4bb26662\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:frontier-wind-reader\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-vane-fletching\\\",\\\"quantity\\\":1},{\\\"itemId\\\":\\\"artifice:material:frontier-lichen-mordant\\\",\\\"quantity\\\":1},{\\\"itemId\\\":\\\"artifice:material:frontier-rime-sight-window\\\",\\\"quantity\\\":1},{\\\"itemId\\\":\\\"artifice:material:splitwood-slat\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:tool:frontier-wind-reader\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":24}\"}]}",
+  "receipts": [
+    {
+      "source": "harvest:foraging:windcut-kite-molt",
+      "claim": "kite-molt:272.5:145:257.5:1",
+      "evidence": {
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "bird": "mob-kzq-1",
+        "landedAt": 100000,
+        "takenAt": 100000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "itemId": "artifice:material:frontier-molted-kite-quill",
+        "quantity": 1,
+        "readyAt": 1540000
+      }
+    },
+    {
+      "source": "harvest:foraging:windcut-kite-molt",
+      "claim": "kite-molt:272.5:145:255.5:1",
+      "evidence": {
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "bird": "mob-kzq-2",
+        "landedAt": 100000,
+        "takenAt": 100000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "itemId": "artifice:material:frontier-molted-kite-quill",
+        "quantity": 1,
+        "readyAt": 1540000
+      }
+    },
+    {
+      "source": "harvest:woodcutting:fallen-giant-bough",
+      "claim": "fallen-bough:38:9:94:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "fallen-bough:38:9:94:1",
+          "source": "harvest:woodcutting:fallen-giant-bough",
+          "kind": "woodcutting",
+          "cell": [
+            38,
+            9,
+            94
+          ],
+          "expectedRevision": 0,
+          "outcome": "timber-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          38,
+          9,
+          94
+        ],
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:woodcutting:fallen-giant-bough",
+      "claim": "fallen-bough:40:9:94:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "fallen-bough:40:9:94:1",
+          "source": "harvest:woodcutting:fallen-giant-bough",
+          "kind": "woodcutting",
+          "cell": [
+            40,
+            9,
+            94
+          ],
+          "expectedRevision": 1,
+          "outcome": "timber-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          40,
+          9,
+          94
+        ],
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:woodcutting:fallen-giant-bough",
+      "claim": "fallen-bough:42:9:94:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "fallen-bough:42:9:94:1",
+          "source": "harvest:woodcutting:fallen-giant-bough",
+          "kind": "woodcutting",
+          "cell": [
+            42,
+            9,
+            94
+          ],
+          "expectedRevision": 2,
+          "outcome": "timber-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          42,
+          9,
+          94
+        ],
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:woodcutting:fallen-giant-bough",
+      "claim": "fallen-bough:-54:10:-98:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "fallen-bough:-54:10:-98:1",
+          "source": "harvest:woodcutting:fallen-giant-bough",
+          "kind": "woodcutting",
+          "cell": [
+            -54,
+            10,
+            -98
+          ],
+          "expectedRevision": 3,
+          "outcome": "timber-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          -54,
+          10,
+          -98
+        ],
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:mining:surface-flint",
+      "claim": "surface-flint:292:166:493:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "surface-flint:292:166:493:1",
+          "source": "harvest:mining:surface-flint",
+          "kind": "mining",
+          "cell": [
+            292,
+            166,
+            493
+          ],
+          "expectedRevision": 4,
+          "outcome": "mining-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          166,
+          493
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:mining:surface-flint",
+      "claim": "surface-flint:292:168:495:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "surface-flint:292:168:495:1",
+          "source": "harvest:mining:surface-flint",
+          "kind": "mining",
+          "cell": [
+            292,
+            168,
+            495
+          ],
+          "expectedRevision": 5,
+          "outcome": "mining-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          168,
+          495
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:mining:surface-flint",
+      "claim": "surface-flint:292:170:498:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "surface-flint:292:170:498:1",
+          "source": "harvest:mining:surface-flint",
+          "kind": "mining",
+          "cell": [
+            292,
+            170,
+            498
+          ],
+          "expectedRevision": 6,
+          "outcome": "mining-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          170,
+          498
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:foraging:gleamstep-rush",
+      "claim": "gleamstep-rush:275:166:524:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "gleamstep-rush:275:166:524:1",
+          "source": "harvest:foraging:gleamstep-rush",
+          "kind": "foraging",
+          "cell": [
+            275,
+            166,
+            524
+          ],
+          "expectedRevision": 7,
+          "outcome": "harvest-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          275,
+          166,
+          524
+        ],
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 1,
+        "readyAt": 2980000
+      }
+    },
+    {
+      "source": "harvest:foraging:gleamstep-rush",
+      "claim": "gleamstep-rush:288:167:495:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "gleamstep-rush:288:167:495:1",
+          "source": "harvest:foraging:gleamstep-rush",
+          "kind": "foraging",
+          "cell": [
+            288,
+            167,
+            495
+          ],
+          "expectedRevision": 8,
+          "outcome": "harvest-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          288,
+          167,
+          495
+        ],
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 1,
+        "readyAt": 2980000
+      }
+    },
+    {
+      "source": "artifice:recipe:bound-wedge",
+      "claim": "craft:9ad1f1ac-10ad-41cd-9700-db6e28b60806",
+      "evidence": {
+        "elapsedTicks": 16,
+        "worldRevision": 9,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:bound-wedge",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 3
+          },
+          {
+            "itemId": "artifice:material:dry-twig",
+            "quantity": 1
+          },
+          {
+            "itemId": "artifice:material:plant-fiber",
+            "quantity": 2
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:tool:bound-wedge",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 12
+      }
+    },
+    {
+      "source": "harvest:mining:gleamstep-rime-quartz",
+      "claim": "gleamstep-rime-quartz:271:168:498:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "gleamstep-rime-quartz:271:168:498:1",
+          "source": "harvest:mining:gleamstep-rime-quartz",
+          "kind": "mining",
+          "cell": [
+            271,
+            168,
+            498
+          ],
+          "expectedRevision": 9,
+          "outcome": "mining-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          271,
+          168,
+          498
+        ],
+        "itemId": "artifice:material:frontier-gleamstep-rime-quartz",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:mining:gleamstep-rime-quartz",
+      "claim": "gleamstep-rime-quartz:271:168:500:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "gleamstep-rime-quartz:271:168:500:1",
+          "source": "harvest:mining:gleamstep-rime-quartz",
+          "kind": "mining",
+          "cell": [
+            271,
+            168,
+            500
+          ],
+          "expectedRevision": 10,
+          "outcome": "mining-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          271,
+          168,
+          500
+        ],
+        "itemId": "artifice:material:frontier-gleamstep-rime-quartz",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "harvest:foraging:windcut-sill-lichen",
+      "claim": "windcut-sill-lichen:266:145:263:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "windcut-sill-lichen:266:145:263:1",
+          "source": "harvest:foraging:windcut-sill-lichen",
+          "kind": "foraging",
+          "cell": [
+            266,
+            145,
+            263
+          ],
+          "expectedRevision": 11,
+          "outcome": "harvest-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          266,
+          145,
+          263
+        ],
+        "itemId": "artifice:material:frontier-sill-lichen-flakes",
+        "quantity": 1,
+        "readyAt": 4420000
+      }
+    },
+    {
+      "source": "harvest:foraging:windcut-sill-lichen",
+      "claim": "windcut-sill-lichen:266:145:264:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "windcut-sill-lichen:266:145:264:1",
+          "source": "harvest:foraging:windcut-sill-lichen",
+          "kind": "foraging",
+          "cell": [
+            266,
+            145,
+            264
+          ],
+          "expectedRevision": 12,
+          "outcome": "harvest-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          266,
+          145,
+          264
+        ],
+        "itemId": "artifice:material:frontier-sill-lichen-flakes",
+        "quantity": 1,
+        "readyAt": 4420000
+      }
+    },
+    {
+      "source": "harvest:mining:surface-flint",
+      "claim": "surface-flint:292:169:496:1",
+      "evidence": {
+        "activity": {
+          "version": "harvest-activity-v1",
+          "world": "world:27206",
+          "profile": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "actor": "civ-builder",
+          "attempt": "surface-flint:292:169:496:1",
+          "source": "harvest:mining:surface-flint",
+          "kind": "mining",
+          "cell": [
+            292,
+            169,
+            496
+          ],
+          "expectedRevision": 13,
+          "outcome": "mining-request"
+        },
+        "time": 1540000
+      },
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          169,
+          496
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "source": "artifice:recipe:wooden-peg",
+      "claim": "craft:3f9a8ce6-707c-4e8a-8806-74052c9c322c",
+      "evidence": {
+        "elapsedTicks": 5,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:wooden-peg",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:dry-twig",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:wooden-peg",
+            "quantity": 2
+          }
+        ],
+        "inventoryRevision": 18
+      }
+    },
+    {
+      "source": "artifice:recipe:frontier-kite-vane",
+      "claim": "craft:a9f1c13e-0938-4bd7-8934-5274c6b4cef4",
+      "evidence": {
+        "elapsedTicks": 12,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:frontier-kite-vane",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "quantity": 2
+          },
+          {
+            "itemId": "artifice:material:wooden-peg",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:frontier-vane-fletching",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 19
+      }
+    },
+    {
+      "source": "artifice:recipe:stone-grit",
+      "claim": "craft:99f98bec-8a55-49d4-ac5e-0077fff64759",
+      "evidence": {
+        "elapsedTicks": 7,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:stone-grit",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:stone-grit",
+            "quantity": 3
+          }
+        ],
+        "inventoryRevision": 20
+      }
+    },
+    {
+      "source": "artifice:recipe:frontier-cut-wind-window",
+      "claim": "craft:32638f25-171b-4138-8257-b159480298bf",
+      "evidence": {
+        "elapsedTicks": 24,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:frontier-cut-wind-window",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:frontier-gleamstep-rime-quartz",
+            "quantity": 2
+          },
+          {
+            "itemId": "artifice:material:stone-grit",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:frontier-rime-sight-window",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 21
+      }
+    },
+    {
+      "source": "artifice:recipe:frontier-lichen-dye",
+      "claim": "craft:21418132-9a08-4447-9b53-afd8737bd84a",
+      "evidence": {
+        "elapsedTicks": 18,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:frontier-lichen-dye",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:frontier-sill-lichen-flakes",
+            "quantity": 2
+          },
+          {
+            "itemId": "artifice:material:stone-grit",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:frontier-lichen-mordant",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 22
+      }
+    },
+    {
+      "source": "artifice:recipe:splitwood-slat",
+      "claim": "craft:05c09288-77c3-4704-aa50-8f99a64d2553",
+      "evidence": {
+        "elapsedTicks": 9,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:splitwood-slat",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:dry-twig",
+            "quantity": 2
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:splitwood-slat",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 23
+      }
+    },
+    {
+      "source": "artifice:recipe:frontier-wind-reader",
+      "claim": "craft:3696515a-0a56-4e72-84f5-07fb4bb26662",
+      "evidence": {
+        "elapsedTicks": 23,
+        "worldRevision": 14,
+        "pose": [
+          37.5,
+          8,
+          93.5
+        ]
+      },
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:frontier-wind-reader",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:frontier-vane-fletching",
+            "quantity": 1
+          },
+          {
+            "itemId": "artifice:material:frontier-lichen-mordant",
+            "quantity": 1
+          },
+          {
+            "itemId": "artifice:material:frontier-rime-sight-window",
+            "quantity": 1
+          },
+          {
+            "itemId": "artifice:material:splitwood-slat",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:tool:frontier-wind-reader",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 24
+      }
+    }
+  ],
+  "emptyBeforeFlight": true,
+  "concurrentDuplicateDenied": true,
+  "staleMoltDenied": true,
+  "exactCold": true
+}

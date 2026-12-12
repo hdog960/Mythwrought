@@ -1,0 +1,82 @@
+{
+  "release": "20261204-redwash-commerce-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "digest": "c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673",
+  "stageBytes": 2026910,
+  "extension": "first-six",
+  "doors": [
+    [
+      -2692,
+      10,
+      -1907
+    ],
+    [
+      -2587,
+      14,
+      -1868
+    ],
+    [
+      -2633,
+      12,
+      -2025
+    ]
+  ],
+  "access": {
+    "frames": 81,
+    "stepUps": 2,
+    "from": [
+      -2686.5,
+      9,
+      -1906.4
+    ],
+    "to": [
+      -2692.019317078035,
+      10.000771009657122,
+      -1906.4
+    ]
+  },
+  "receipts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "mountHeldForExtensionReceipt": true,
+  "coldNativeAccess": true,
+  "earlierReceiptsPreserved": true,
+  "redwash": {
+    "canonicalId": "r2:butcher:desert:small:01",
+    "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+    "sourceRevision": 0,
+    "point": [
+      -2613,
+      13,
+      -1901
+    ],
+    "serviceWitnessSha256": "f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706",
+    "nativeCounterWalk": true,
+    "awayRefused": true,
+    "revertedEditRefused": true
+  },
+  "commerce": {
+    "fixtureTerms": true,
+    "itemId": "artifice:material:dry-twig",
+    "actionReceipts": [
+      2,
+      7
+    ],
+    "finalRevision": 8,
+    "coldPendingRecovery": true,
+    "cancelledWithoutDebits": true,
+    "economy": {
+      "wallet": 920,
+      "funds": 1080,
+      "stock": 8,
+      "revision": 2
+    },
+    "stock": {
+      "artifice:material:dry-twig": 2
+    }
+  }
+}

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {permitsRenderPitch} from '../../src/polish/camera/view-guard.mjs';
+import {observeNonblockCanopy} from '../../src/polish/particle/nonblock-canopy.mjs';
+const base={pitch:0,offset:.002,maxPitch:1.5,clear:()=>true,creatureNear:()=>false,sceneryPick:()=>null,furniturePick:()=>null,voxelPick:()=>({hit:[0,0,2],adjacent:[0,0,1]})};
+test('render pitch allowed only for matching authoritative voxel targets',()=>{assert.equal(permitsRenderPitch(base),true);assert.equal(permitsRenderPitch({...base,voxelPick:p=>({hit:[0,0,p?3:2],adjacent:[0,0,1]})}),false);assert.equal(permitsRenderPitch({...base,voxelPick:p=>({hit:[0,0,2],adjacent:[0,p?1:0,1]})}),false);});
+test('camera guard fails closed at clearance, nearby creatures, furnishings, scenery and limits',()=>{for(const edit of [{clear:()=>false},{creatureNear:()=>true},{furniturePick:()=>({})},{sceneryPick:()=>({})},{offset:.1},{pitch:1.5},{voxelPick:()=>{throw Error('lost');}}])assert.equal(permitsRenderPitch({...base,...edit}),false);});
+const plant={sceneId:'scene48:woodland-sapling',instanceKey:'sapling',anchor:[0,0,2],positions:[0,0,2,0,1,2,1,0,2],materials:[1],palette:[[.3,.2,.1],[.2,.5,.3]]};
+const input={objects:[plant],eye:[1/3,1/3,0],forward:[0,0,1],residentAt:()=>true,pick:()=>({instanceKey:'sapling',distance:2})};
+test('nonblock canopy samples an actual leaf triangle and verifies the first hit',()=>{const point=observeNonblockCanopy(input);assert.equal(point.visible,true);assert.deepEqual(point.color,[.2,.5,.3]);assert.deepEqual(point.at,[1/3,1/3,1.965]);assert.equal(observeNonblockCanopy({...input,pick:()=>({instanceKey:'wall',distance:1})}),null);assert.equal(observeNonblockCanopy({...input,pick:()=>({instanceKey:'sapling',distance:1})}),null);});
+test('nonblock canopy rejects trunks, far detail, nonresident and out-of-view plants',()=>{for(const edit of [{objects:[{...plant,materials:[0]}]},{objects:[{...plant,detail:'far'}]},{residentAt:()=>false},{forward:[0,0,-1]},{objects:[{...plant,sceneId:'scene36:rope-coil'}]}])assert.equal(observeNonblockCanopy({...input,...edit}),null);});

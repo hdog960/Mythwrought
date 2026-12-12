@@ -1,0 +1,13 @@
+{
+  "build": "20261211-breeding-cooldown-rc1",
+  "node": "24.22.3",
+  "nativeParentCooldownMs": 18000,
+  "remainingAfterReopenMs": 16000,
+  "processedThroughLiveBreedAndSave": true,
+  "liveImmediateRetryRefusedAfterReopen": true,
+  "existingExpiryAllowsNextBirth": true,
+  "legacyRosterBytesPreserved": true,
+  "forgedCooldownRecordsRefused": ["duplicate parent", "missing parent", "zero remaining time", "above native duration"],
+  "tests": { "creatureAndRoster": 27, "cacheAndUpdater": 16 },
+  "sourceVerifiedAssets": 950
+}

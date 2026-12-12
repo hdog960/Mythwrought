@@ -1,23 +1,47 @@
-import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
-import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
-import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
+import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,
+  isGeneratedDungeonGenerator,isSurveyedFrontierGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
+  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+  WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
+  WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
+  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR,
+  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  isGleamstepHarvestGenerator} from './environment-ground.mjs';
+import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
+  regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
-import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {createVeilreachNearbyTerrain} from './veilreach/nearby-terrain.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
+import {buttonMushroomScene,buttonMushroomSites} from './age-of-harvest/button-mushroom-sites.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
 import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-batch.mjs';
-import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,raycast,outlineVertices,collides} from './voxel.mjs';
+import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
+import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
-import {meshDepthSection} from './depth-mesh.mjs';
+import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
+import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream} from './world-height-stream.mjs';
-import {admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
+import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
-import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER} from './sky.mjs';
+import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
 import {loadLunarEpoch,sampleLunarAge,sampleThreeMoons,S3_LUNAR_CONTRACT} from './sky-moons.mjs';
 import {sampleS4Sky,SKY_S4_CONTRACT} from './sky-stars.mjs';
@@ -34,7 +58,7 @@ import {normalizedStick,safePointerDelta,stickLookDelta,selectedLookMode,isWorld
 import {chunkKey,editAffectedChunks} from './chunks.mjs';
 import {desertSeamEditAffectedChunks} from './manual-biomes/desert-seam-invalidation.mjs';
 import {calculateGripWidth,normalizeControlSize} from './layout.mjs';
-import {newPlayer,stepPlayer,findSafeSpawn} from './physics.mjs';
+import {newPlayer,stepPlayer,findSafeSpawn,waterImmersion} from './physics.mjs';
 import {applyBlockAction,inspectBlockTarget,intersectsPlayerBlock,BLOCK_NAMES} from './blocks.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block} from './biome130-registry.mjs';
 import {Pack2LiveWorld,loadPack2LiveWorld,savePack2LiveWorld,pack2ExportBundle,pack2ImportBundle} from './pack2-world.mjs';
@@ -43,26 +67,47 @@ import {PACK2_LIVE_IDS,PACK2_LIVE_NAMES,isPack2LiveId,pack2IsHinged,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {recordWorldEditFeedback,sampleWorldEditFeedback} from './edit-feedback.mjs';
 import {naturalCaveCorridor,updateCaveDiscovery} from './exploration-cues.mjs';
-import {loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
+import {authoredTerrainSlotKey,authoredTerrainSlotRecord,loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
 import {FourRegionWorld,M2_FOUR_REGION_GENERATOR,M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,isEnvironmentGenerator,canAdmitCombinedRandomSeed} from './manual-biomes/profile-world.mjs';
 import {ensureM5OfflineCache} from './manual-biomes/m5-offline-registration.mjs';
-import {isUnclaimedWorldSeed,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
+import {isUnclaimedWorldSeed,loadFourRegionWorld,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
 import {M2_WORLD_MODE,planM2WorldChoice,openM2World,saveM2World,
   exportM2World,inspectM2WorldExport,inspectSnapshotWorld} from './manual-biomes/m2-runtime-bridge.mjs';
-import {FrameHistory,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
+import {FrameHistory,createRendererFlightCapture,gripClearance,probeTemporaryStorage,formatPreflightReport} from './preflight.mjs';
 import {installGameplayRecorder} from './gameplay-recorder.mjs';
-import {installGameUpdater} from './app-update.mjs';
+import {mountWorldEditSound} from './polish/sound/live-edits.mjs';
+import {mountWorldEditParticles} from './polish/particle/live-edits.mjs';
+import {createCameraEffects} from './polish/camera/effects.mjs';
+import {permitsRenderPitch} from './polish/camera/view-guard.mjs';
+import {mountFixedPhoto} from './polish/photo/live.mjs';
+import {GAME_RELEASE,installGameUpdater} from './app-update.mjs';
+import {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
+  from './civilization/placement-owner.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
+import {createNeedlewatchLiveEncounter} from './age-of-integration/needlewatch-live-encounter.mjs';
+import {buildNeedlewatchWardenModel} from './veilreach-expansion/needlewatch-warden.mjs';
+import {createFrontierLiveArena} from './age-of-integration/frontier-live-arena.mjs';
+import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
+import {adoptOrdinaryCreatureRoster,readOrdinaryCreatureRoster} from './age-of-integration/ordinary-roster-adoption.mjs';
 import {createLiveMobRenderer} from './mobs/live-render.mjs';
 import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer} from './gpu-recovery.mjs';
 import {buildGpuPipeline} from './gpu-pipeline.mjs';
+import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
+import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
 import {createVaultBackup,listVaultBackups,inspectVaultBackup,deleteVaultBackup} from './vault.mjs';
 import {mountainV8Storage,mountainV8DatabaseFactory,V8_ACTIVE_KEY,setMountainV8Active} from './manual-biomes/mountain-v8-isolated-storage.mjs';
 import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} from './mirror.mjs';
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
+import {observeFrontierWindReading,readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
+import {openFrontierBotanicalWildlife,openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
+import {needlebeakMoltPerch,surveyedFrontierFauna} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
+import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
+import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
+import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
+import {frontierFieldVial,observeFrontierDew} from './veilreach-expansion/frontier-field-vial.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -78,8 +123,32 @@ import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
 import {exportPack3Portable,inspectPack3Portable,restorePack3Portable} from './builder-assets/pack3-portable.mjs';
 import {createCaveFarWallGpu} from './manual-caves/c6-far-wall-gpu.mjs';
 import * as nonblockGeometry from './nonblock/candidate-scene.mjs';
-import {environmentalWaterEffects,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
+import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
+import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
+import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
+import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator,worldGeneratorForArchipelago,worldGeneratorForFrontierFauna} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {FRONTIER_SCENARIO_SEED,frontierScenarioForGenerator,worldGeneratorForFrontierScenario} from './veilreach-expansion/frontier-scenario-profiles.mjs';
+import {FRONTIER_ENCOUNTER_SEED,frontierEncounterForGenerator,worldGeneratorForFrontierEncounter} from './veilreach-expansion/frontier-encounter-profiles.mjs';
+import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
+  worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
+import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
+import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
+import {WINDFOLD_FRAME_GENERATOR,worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
+import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
+import {worldGeneratorForArchipelagoBotany} from './veilreach-expansion/frontier-botany-catalog.mjs';
+import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
+import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
+import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
+import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
+import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
+import {observeAetherwildsSkyRoute,supportedAetherwildsLanding} from './world-ascension/aetherwilds-sky-access.mjs';
+import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
+import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
+import {aetherwildsRenewalRecords} from './world-ascension/aetherwilds-flora-renewal.mjs';
+import {observeAetherwildsSeedPlot} from './world-ascension/aetherwilds-seed-propagation.mjs';
+import {WIND_BELL_NAMES,WIND_BELL_SEQUENCE} from './world-ascension/aetherwilds-wind-reliquary.mjs';
+import {ROOT_MAZE_CUE,ROOT_MAZE_MARKERS} from './world-ascension/aetherwilds-root-maze.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -106,10 +175,169 @@ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,powe
 function message(s){status.textContent=s;}
 function fatal(s){notice.hidden=false;notice.textContent=s;message('3D renderer unavailable');}
 // Rule #492: alternate generators exist only in loopback developer fixtures.
-const developerWorldFixtures=['localhost','127.0.0.1'].includes(location.hostname)&&
-  !new URLSearchParams(location.search).has('production-ui');
+const loopback=['localhost','127.0.0.1'].includes(location.hostname);
+const launchOptions=new URLSearchParams(location.search);
+const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
+const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
+const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
+const alphaSignedSeeds=[180,-743,19,-88];
+const alphaReviewedVillageSeed=27051;
+const alphaReviewedExtendedVillageSeed=27070;
+const alphaReviewedGleamstepVillageSeed=27206;
+const alphaReviewedGleamstepSnowSeed=27193;
+const alphaReviewedAlternateSnowSeed=38612;
+const alphaReviewedGleamstepCitySeed=32231;
+const alphaReviewedWesternTownSeed=-1247;
+const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
+const alphaReviewedTemperateTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-temperate-town';
+const alphaReviewedEasternTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-eastern-desert-town';
+const alphaReviewedProceduralSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow';
+const alphaReviewedAlternateSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow-38612';
+function requestedSettlementReview(seed){
+  if(alphaReviewedTemperateTown&&seed===alphaReviewedGleamstepSnowSeed)return 'temperate-town';
+  if(alphaReviewedEasternTown&&seed===alphaReviewedWesternTownSeed)return 'eastern-desert-town';
+  if(alphaReviewedProceduralSnow&&seed===alphaReviewedGleamstepSnowSeed)return 'procedural-snow';
+  if(alphaReviewedAlternateSnow&&seed===alphaReviewedAlternateSnowSeed)return 'procedural-snow-38612';
+}
+const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get('civ-extension')==='desert-schoolhouse';
+const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
+const alphaVerdantGateway=alphaPreview?regionalAetherwildsGateway(launchOptions.get('aetherwilds-qualification')):null;
+const alphaFrontierExpedition=alphaPreview?worldGeneratorForFrontierExpedition(launchOptions.get('frontier-expedition')):null;
+const alphaFrontierFauna=alphaPreview?worldGeneratorForFrontierFauna(launchOptions.get('frontier-fauna')):null;
+const alphaFrontierScenario=alphaPreview?worldGeneratorForFrontierScenario(launchOptions.get('frontier-scenario')):null;
+const alphaFrontierEncounter=alphaPreview?worldGeneratorForFrontierEncounter(launchOptions.get('frontier-encounter')):null;
+async function unusedCombinedSeed(storage,currentSeed){
+  const isolated=mountainV8Storage(storage);
+  const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
+    isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
+  if(alphaPreview){
+    if(alphaFrontierExpedition&&available(FRONTIER_EXPEDITION_SEED)&&
+       canAdmitCombinedRandomSeed(FRONTIER_EXPEDITION_SEED,alphaFrontierExpedition))
+      return FRONTIER_EXPEDITION_SEED;
+    if(alphaFrontierFauna&&available(FRONTIER_FAUNA_SEED)&&canAdmitCombinedRandomSeed(FRONTIER_FAUNA_SEED,alphaFrontierFauna))
+      return FRONTIER_FAUNA_SEED;
+    if(alphaFrontierScenario&&available(FRONTIER_SCENARIO_SEED)&&
+       canAdmitCombinedRandomSeed(FRONTIER_SCENARIO_SEED,alphaFrontierScenario))
+      return FRONTIER_SCENARIO_SEED;
+    if(alphaFrontierEncounter&&available(FRONTIER_ENCOUNTER_SEED)&&
+       canAdmitCombinedRandomSeed(FRONTIER_ENCOUNTER_SEED,alphaFrontierEncounter))
+      return FRONTIER_ENCOUNTER_SEED;
+    if(alphaVerdantGateway&&available(alphaVerdantGateway.seed)&&
+       canAdmitCombinedRandomSeed(alphaVerdantGateway.seed,alphaVerdantGateway.generator))
+      return alphaVerdantGateway.seed;
+    if(alphaReviewedEasternTown&&available(alphaReviewedWesternTownSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedWesternTownSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedWesternTownSeed;
+    if((alphaReviewedTemperateTown||alphaReviewedProceduralSnow)&&available(alphaReviewedGleamstepSnowSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedGleamstepSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedGleamstepSnowSeed;
+    if(alphaReviewedAlternateSnow&&available(alphaReviewedAlternateSnowSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedAlternateSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedAlternateSnowSeed;
+    if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedGleamstepVillageSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedGleamstepVillageSeed;
+    const signedSeed=alphaSignedSeeds.find(seed=>available(seed)&&canAdmitCombinedRandomSeed(seed));
+    if(signedSeed!==undefined)return signedSeed;
+    if(available(alphaReviewedVillageSeed)&&canAdmitCombinedRandomSeed(alphaReviewedVillageSeed,
+      newWorldGeneratorFor(alphaReviewedVillageSeed)))return alphaReviewedVillageSeed;
+    if(available(GENERATED_AETHERWILDS_GATEWAY_SEED)&&canAdmitCombinedRandomSeed(GENERATED_AETHERWILDS_GATEWAY_SEED,
+      newWorldGeneratorFor(GENERATED_AETHERWILDS_GATEWAY_SEED)))return GENERATED_AETHERWILDS_GATEWAY_SEED;
+  }
+  for(let attempt=0;attempt<32;attempt++){
+    const seed=crypto.getRandomValues(new Int32Array(1))[0];
+    if(!available(seed))continue;
+    const generator=newWorldGeneratorFor(seed);
+    if(isGeneratedDungeonGenerator(generator))
+      await new Promise(resolve=>setTimeout(resolve,0));
+    if(canAdmitCombinedRandomSeed(seed,generator))return seed;
+  }
+  return null;
+}
+function newWorldGeneratorFor(seed){
+  if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
+  if(alphaFrontierExpedition&&seed===FRONTIER_EXPEDITION_SEED)return alphaFrontierExpedition;
+  if(alphaFrontierFauna&&seed===FRONTIER_FAUNA_SEED)return alphaFrontierFauna;
+  if(alphaFrontierScenario&&seed===FRONTIER_SCENARIO_SEED)return alphaFrontierScenario;
+  if(alphaFrontierEncounter&&seed===FRONTIER_ENCOUNTER_SEED)return alphaFrontierEncounter;
+  if(alphaVerdantGateway?.seed===seed)return alphaVerdantGateway.generator;
+  if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED){
+    const aetherwilds=launchOptions.get('aetherwilds-qualification');
+    if(aetherwilds==='surveyed')return WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+    if(aetherwilds==='wildlife')return WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR;
+    if(aetherwilds==='dreamwood')return WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR;
+    if(aetherwilds==='fungal-trial')return WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
+    if(aetherwilds==='verdant-wildlife')return WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR;
+    if(aetherwilds==='fungal-wildlife')return WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR;
+    if(aetherwilds==='seed-propagation')return WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR;
+    if(aetherwilds==='golden-counterweight')return WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR;
+    if(aetherwilds==='dreadmire-shadow')return WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR;
+    if(aetherwilds==='regional-wildlife')return WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR;
+    if(aetherwilds==='prismatic-wildlife')return WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR;
+    if(aetherwilds==='elderwood-wildlife')return WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR;
+    if(aetherwilds==='prism-and-mire')return WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
+    if(aetherwilds==='wind-reliquary')return WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
+    if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
+    if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
+  }
+  if(requestedSettlementReview(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  if(launchOptions.get('frontier-material')==='windfold-frame')return WINDFOLD_FRAME_GENERATOR;
+  if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
+      seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
+    return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const botanyGenerator=worldGeneratorForArchipelagoBotany(launchOptions.get('frontier-botany'));
+  if(botanyGenerator)return botanyGenerator;
+  const forestGenerator=worldGeneratorForArchipelagoForest(launchOptions.get('frontier-forest'));
+  if(forestGenerator)return forestGenerator;
+  const cavernGenerator=worldGeneratorForFrontierCavern(launchOptions.get('frontier-cavern'));
+  if(cavernGenerator)return cavernGenerator;
+  const frontierDungeonGenerator=worldGeneratorForFrontierDungeon(launchOptions.get('frontier-dungeon'));
+  if(frontierDungeonGenerator)return frontierDungeonGenerator;
+  const archipelagoGenerator=worldGeneratorForArchipelago(launchOptions.get('frontier-archipelago'));
+  if(archipelagoGenerator)return archipelagoGenerator;
+  const landformGenerator=worldGeneratorForLandform(launchOptions.get('frontier-landform'));
+  if(landformGenerator)return landformGenerator;
+  const structureGenerator=worldGeneratorForStructure(launchOptions.get('frontier-structure'));
+  if(structureGenerator)return structureGenerator;
+  const frontier=launchOptions.get('frontier-qualification');
+  if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+  if(frontier==='hollow')return WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
+  if(frontier==='hollow-lanterncap')return WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR;
+  if(frontier==='needlewalk')return WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
+  if(frontier==='needlewatch-relay')return WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
+  if(frontier==='needlewalk-vault')return WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR;
+  if(frontier==='gleamstep-lens')return WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
+  if(frontier==='windfold-archipelago')return WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR;
+  if(frontier==='windfold-cavern')return WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR;
+  if(frontier==='lattice-sound')return WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
+  if(frontier==='lattice-groundcover')return WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR;
+  if(frontier==='cloudwell-rim-fall')return WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR;
+  if(frontier==='harbors-underquay')return WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
+  if(frontier==='obsidian-steps')return WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
+  if(frontier==='cloudwell-tube')return WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
+  if(frontier==='cloudwell-ring')return WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
+  if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
+  if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
+  if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  if(frontier==='gleamstep-ecology')return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  return frontier==='gleamstep'?
+    WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
+}
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
-else if(['localhost','127.0.0.1'].includes(location.hostname)&&
+else if(civGameFixture)void startCivGameFixture();
+else if(loopback&&(alphaPreview||launchOptions.has('forgotten-depths-fixture')))
+  void Promise.all([import('./forgotten-depths/closed-v41-entrance.mjs'),import('./forgotten-depths/render-models.mjs')])
+    .then(([{mountClosedV41Entrance},{createDungeonRenderModels,createMimicCofferModel}])=>{
+      const models=new Map(Object.entries(createDungeonRenderModels()));
+      models.set(MIMIC_COFFER_MODEL,createMimicCofferModel());
+      if(!alphaPreview)return start(null,null,mountClosedV41Entrance,models);
+      return startLatestProductionWorld((world,storage)=>isAetherwildsRelicGenerator(world.base.generationProfile.generator)?
+        mountClosedV41Entrance(world,storage):world,models);
+    })
+    .catch(error=>fatal('Forgotten Depths candidate unavailable. '+error.message));
+else if(loopback&&
     new URLSearchParams(location.search).has('nonblock-stage')){
   const url=new URL(location.href);
   let layout;
@@ -124,47 +352,214 @@ else if(['localhost','127.0.0.1'].includes(location.hostname)&&
   start(layout?{layout,offline,effects}:null);
 }else void startLatestProductionWorld();
 
-async function startLatestProductionWorld(){
+async function startCivGameFixture(){
+  function paused(reason){
+    canvas.dataset.civHost=reason;
+    notice.hidden=false;
+    notice.textContent='Civilization fixture paused · '+reason;
+    message('Civilization save remains protected');
+  }
+  try{
+    const {mountCivGameFixture}=await import('./civilization/game-host-fixture.mjs');
+    const result=await mountCivGameFixture({storage:window.localStorage,indexedDB:globalThis.indexedDB,
+      locks:navigator.locks,hostname:location.hostname,requestedSeed:new URL(location.href).searchParams.get('civ-seed')},async host=>{
+      start(null,host);
+      canvas.dataset.civHost='active';
+      window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+      await new Promise(resolve=>window.addEventListener('pagehide',()=>resolve(),{once:true}));
+      return {ok:true,state:'closed'};
+    });
+    if(!result.ok)paused(result.state);
+  }catch(error){paused(String(error.message||error));}
+}
+
+async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
+  const storage=mountainV8Storage(raw);
+  const witness=villagePlacementWitnessKey(seed),reservation=reviewedSettlementReservationKey(seed);
+  let preparedTerrain;
+  if(storage.getItem(reservation)!==null||storage.getItem(witness)!==null){
+    notice.setAttribute('role','status');
+    notice.textContent='Checking the settlement save…';
+    notice.hidden=false;
+    try{
+      const pending=storage.getItem(reservation);
+      const generator=readFourRegionProfile(storage,seed)?.profile.generator;
+      const authored=pending!==null&&(await import('./civilization/reviewed-authored-source.mjs')).reviewedAuthoredReservationVersion(seed,generator,pending);
+      if(authored){
+        notice.textContent='Preparing reviewed settlements…';
+        const {finishReviewedAuthoredStartup}=await import('./civilization/reviewed-authored-startup.mjs');
+        const result=await finishReviewedAuthoredStartup({storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
+          reservation:pending,verifyCurrent});
+        if(!result.ok&&!(result.state==='startup-changed'&&storage.getItem(reservation)===null))
+          throw Error('Settlement preparation paused ('+result.state+'). Reload to retry');
+        preparedTerrain=result.authoredTerrain;
+      }else await withReviewedSettlementStartup(seed,()=>{
+        if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
+        return recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,witness,reservation});
+      });
+    }finally{
+      notice.hidden=true;
+      notice.textContent='';
+      notice.setAttribute('role','alert');
+    }
+  }
+  if(alphaReviewedDesertSchool&&seed===alphaReviewedGleamstepCitySeed&&
+     readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR){
+    const {openReviewedDesertSchool}=await import('./civilization/reviewed-desert-school.mjs');
+    const extended=await withReviewedSettlementStartup(seed,()=>openReviewedDesertSchool({
+      storage:raw,indexedDB:globalThis.indexedDB,verifyWriteAuthority:()=>verifyCurrent(),
+    }));
+    if(!extended.ok)throw Error('Original schoolhouse preparation paused ('+extended.state+'). The reviewed city is still available');
+  }
+  if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
+  const lease=await openCombinedVillagePlayLease({storage:raw,seed});
+  try{
+    const descriptor=storage.getItem(authoredTerrainSlotKey(seed));
+    if(descriptor===null){
+      if(seed===-88&&readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+        const {hasReviewedAuthoredReceiptPairs}=await import('./civilization/reviewed-authored-startup.mjs');
+        if(await hasReviewedAuthoredReceiptPairs({indexedDB:globalThis.indexedDB,seed,
+          generator:WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
+          throw Error('World requires its saved authored terrain reference');
+      }
+      return lease;
+    }
+    if(preparedTerrain&&verifyCurrent()&&descriptor===authoredTerrainSlotRecord(preparedTerrain))
+      return Object.freeze({...lease,authoredTerrain:preparedTerrain});
+    const {openReadyReviewedAuthoredSlot}=await import('./civilization/reviewed-authored-startup.mjs');
+    const ready=await openReadyReviewedAuthoredSlot({storage:raw,indexedDB:globalThis.indexedDB,seed,
+      generator:readFourRegionProfile(storage,seed)?.profile.generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()});
+    if(!ready)throw Error('World requires its verified settlement source and receipts');
+    return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain});
+  }catch(error){lease.close();throw error;}
+}
+
+async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,witness,reservation}){
+  const pending=storage.getItem(reservation);
+  let generator;
+  if(pending!==null||storage.getItem(witness)!==null){
+    generator=readFourRegionProfile(storage,seed)?.profile.generator;
+    if(!isWorldAscensionGenerator(generator))throw Error('Settlement recovery could not verify the world profile');
+  }
+  const reviewed=pending!==null?await import('./civilization/reviewed-settlement-startup.mjs'):null;
+  if(reviewed&&!reviewed.matchesReviewedSettlementReservation(seed,generator,pending))
+    throw Error('New settlement reservation does not match the world profile');
+  if(storage.getItem(witness)!==null){
+    const {recoverCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
+    const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
+      verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
+    let result=await recoverCombinedVillagePlacement(host);
+    if(!result.ok&&seed===alphaReviewedGleamstepCitySeed&&generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR){
+      const {openReviewedDesertSchool}=await import('./civilization/reviewed-desert-school.mjs');
+      const recovered=await openReviewedDesertSchool({...host,recoverOnly:true});
+      if(recovered.ok)result=recovered;
+    }
+    if(!result.ok&&(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||isGeneratedDungeonGenerator(generator))){
+      const {recoverNewReviewedSettlement}=reviewed??await import('./civilization/reviewed-settlement-startup.mjs');
+      const resumed=await recoverNewReviewedSettlement(host);
+      if(resumed?.ok)result=resumed;
+    }
+    if(!result.ok)throw Error(result.state==='receipt-unverified'?
+      'World settlement recovery needs its exact saved receipt':'World settlement recovery paused ('+result.state+')');
+  }
+  if(pending!==null){
+    const result=await reviewed.placeNewReviewedSettlement({
+      storage:raw,seed,generator,reservation:pending,indexedDB:globalThis.indexedDB,verifyCurrent,
+      onProgress({completed,total}){
+        notice.textContent='Preparing settlement '+(completed+1)+' of '+total+'…';
+      },
+    });
+    if(!result?.ok)throw Error('New settlement preparation paused ('+(result?.state??'world-unavailable')+'). Reload to retry');
+    const latest=storage.getItem(reservation);
+    if(!verifyCurrent()||latest!==null&&latest!==pending)
+      throw Error('New settlement reservation changed while verifying the save');
+    if(latest===pending)storage.removeItem(reservation);
+    if(storage.getItem(reservation)!==null)throw Error('New settlement reservation could not be retired');
+  }
+}
+
+async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModels=null){
   // A completely new installation gets the same combined generator as
   // NEW WORLD. Existing selections and historical saves are never migrated.
   if(developerWorldFixtures){start();return;}
+  let villagePlayLease;
   try{
     const raw=window.localStorage,scope=mountainV8Storage(raw);
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
-      let seed=null;
-      for(let i=0;i<32;i++){
-        const n=crypto.getRandomValues(new Int32Array(1))[0];
-        if(n!==DEFAULT_WORLD_SEED&&isUnclaimedWorldSeed(raw,n)&&isUnclaimedWorldSeed(scope,n)&&canAdmitCombinedRandomSeed(n)){seed=n;break;}
-      }
-      if(seed===null)throw Error('No safe unused world seed available');
-      const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:WORLD_ASCENSION_GENERATOR,storage:raw});
-      const stored=saveM2World(scope,loaded.world);
-      if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
-      setMountainV8Active(raw,true);
+      const [{initializeFirstMountainV8World},settlements]=await Promise.all([
+        import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
+        alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
+      ]);
+      const initialized=await initializeFirstMountainV8World({generator:newWorldGeneratorFor,chooseSeed:unusedCombinedSeed,
+        beforeSelection:settlements?(storage,seed,generator)=>
+          settlements.reserveNewReviewedSettlement(storage,seed,generator,undefined,requestedSettlementReview(seed)):undefined,storage:raw});
+      if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
     }
-    start();
+    if(raw.getItem(V8_ACTIVE_KEY)==='1'){
+      const selected=scope.getItem(SELECTED_SEED_KEY);
+      if(selected===null)throw Error('No combined world selected');
+      const current=()=>raw.getItem(V8_ACTIVE_KEY)==='1'&&scope.getItem(SELECTED_SEED_KEY)===selected;
+      villagePlayLease=await openStockCombinedPlayLease(raw,worldSeedFromText(selected),current);
+      if(!current())throw Error('Selected world changed in another tab. Reload to reopen it.');
+    }
+    start(null,null,mountForgottenDepths,dungeonModels,villagePlayLease);
   }catch(error){
+    villagePlayLease?.close();
     notice.hidden=false;notice.textContent='World creation refused: '+String(error.message||error)+'. Existing saves were not replaced.';
     message('World not created');
   }
 }
 
-function start(nonblockStage=null){
-  const rawStorage=window.localStorage;
+function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null,villagePlayLease=null){
+  const rawStorage=developmentHost?.rawStorage??window.localStorage;
   // Combined production profile uses internal storage isolation, not a player opt-in.
   const mountainEnabled=!nonblockStage;
   const isolatedMountain=mountainEnabled&&rawStorage.getItem(V8_ACTIVE_KEY)==='1';
   // Bind once for the lifetime of this game session; no closure can retain an
   // ordinary storage writer after entering the isolated candidate.
-  const localStorage=isolatedMountain?mountainV8Storage(rawStorage):rawStorage;
-  const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(globalThis.indexedDB):globalThis.indexedDB;
+  const localStorage=developmentHost?.storage??(isolatedMountain?mountainV8Storage(rawStorage):rawStorage);
+  const rawDatabase=developmentHost?.databaseFactory??globalThis.indexedDB;
+  const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase;
+  const authoredSnapshots=new Map();
+  if(villagePlayLease?.authoredTerrain)authoredSnapshots.set(villagePlayLease.seed,villagePlayLease.authoredTerrain);
+  const snapshotOptions={resolveAuthoredTerrain:seed=>authoredSnapshots.get(seed)};
+  function requireWorldTransfer(){
+    if(developmentHost)throw Error('This Civilization fixture is bound to one world');
+    if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
+  }
   let gameplayRecorder=null;
-  let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null;
+  let photoMode=null;
+  let worldEditSound=null;
+  let worldEditParticles=null;
+  let cameraEffects=null,cameraMotion=null;
+  const cameraControl=document.getElementById('worldCameraMotion');
+  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
+  const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
+    (alphaPreview||launchOptions.has('button-mushroom-fixture'));
+  let buttonForage=null,buttonForageWorld=null,buttonForageView=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
-  function loadWorld(seed){
+  async function enterCombinedVillageSlot(seed, enter){
+    const previous=villagePlayLease;
+    if(!previous)return enter();
+    if(!previous.isCurrent())throw Error('World save lock closed. Reload before changing worlds.');
+    if(seed===previous.seed)return enter(previous.authoredTerrain);
+    const active=world;
+    const current=()=>previous.isCurrent()&&villagePlayLease===previous&&world===active&&!changed;
+    const lease=await openStockCombinedPlayLease(rawStorage,seed,current);
+    try{
+      if(!current())
+        throw Error('Active world changed before the destination opened');
+      if(lease.authoredTerrain)authoredSnapshots.set(seed,lease.authoredTerrain);
+      enter(lease.authoredTerrain);
+    }finally{
+      if(villagePlayLease===previous&&world!==active&&world.seed===seed){villagePlayLease=lease;previous.close();}
+      else lease.close();
+    }
+  }
+  function loadWorld(seed,authoredTerrain){
     // Legacy startup must NEVER silently reuse a seed reserved for the
     // creator's explicitly chosen new cave profile sidecar.
     rejectLegacyWorldWhereCaveExists(localStorage,seed);
@@ -175,10 +570,10 @@ function start(nonblockStage=null){
     if(storedProfile){
       if(usesMountainV8Terrain(storedProfile.generator)!==isolatedMountain)
         throw Error('Mountain V8 profile requires its isolated storage session');
-      const result=openM2World(localStorage,planM2WorldChoice(String(seed)));
+      const result=openM2World(localStorage,planM2WorldChoice(String(seed)),{authoredTerrain});
       if(result.recovered)recoveryNote=result.warning||
         'Recovered a verified four-biome profile; export a backup';
-      return result.world;
+      return mountForgottenDepths?.(result.world,localStorage)??result.world;
     }
     if(isolatedMountain)throw Error('No isolated Mountain V8 world for this seed');
     const result=loadWorldSafe(localStorage,seed);
@@ -194,7 +589,7 @@ function start(nonblockStage=null){
   }
   try{
     const choice=localStorage.getItem(SELECTED_SEED_KEY);
-    world=loadWorld(choice===null?DEFAULT_WORLD_SEED:worldSeedFromText(choice));
+    world=loadWorld(choice===null?DEFAULT_WORLD_SEED:worldSeedFromText(choice),villagePlayLease?.authoredTerrain);
   }catch(err){
     // A damaged seed is NEVER replaced by auto-saving a fresh starter world.
     storageReadOnly=true;world=new Pack2LiveWorld(new VoxelWorld(DEFAULT_WORLD_SEED));
@@ -204,10 +599,12 @@ function start(nonblockStage=null){
   let nonblockWorld,nonblockChunk,nonblockScene,nonblockBuffer,nonblockDrawKey='',nonblockVertexCount=0;
   let nonblockParents=new Set();
   let effectBuffer,effectBytes=0,effectVertexCount=0,lastEffectUpload=-Infinity,worldEffects=null;
+  let frostfireAnchor=null,frostfireEffects=null;
   function retireLiveScenery(){
     if(nonblockBuffer)gl.deleteBuffer(nonblockBuffer);
     nonblockWorld=null;nonblockScene=null;nonblockBuffer=null;nonblockVertexCount=0;nonblockDrawKey='';
     nonblockParents.clear();effectVertexCount=0;lastEffectUpload=-Infinity;worldEffects=null;
+    frostfireAnchor=null;frostfireEffects=null;
     for(const key of ['nonblockVertices','nonblockInstances','nonblockFarInstances',
       'nonblockGpuBytes','nonblockDrawCalls','nonblockEffects','nonblockEffectVertices','nonblockWaterEffects'])
       canvas.dataset[key]='0';
@@ -241,6 +638,10 @@ function start(nonblockStage=null){
             return block!==BLOCK.AIR&&block!==76;
           },
           editedAt:(x,y,z)=>world.edits.has([x,y,z].join(','))||Boolean(streamed&&placed(x,y,z)),
+          ...(buttonForageEnabled?{ownedRemoval:key=>{
+            if(!buttonMushroomSites(world)?.some(site=>site.instanceKey===key))return false;
+            return buttonForageWorld!==world||!buttonForage||buttonForage.isDepleted(key);
+          }}:{}),
           voxelPick:(origin,direction,maxDistance)=>{
             const voxel=raycast(world,origin,direction,maxDistance);
             const furniture=pack5Builder?.layer.raycast(origin,direction,maxDistance);
@@ -261,10 +662,11 @@ function start(nonblockStage=null){
 
   function drawStagedScene(){
     const origin=eye();
+    const direction=help.hidden?facing():null;
     const scene=stagedScene();
     const saveState=scene?(scene.recovered?'recovered':'ready'):'unavailable';
     if(canvas.dataset.nonblockSaveState!==saveState)canvas.dataset.nonblockSaveState=saveState;
-    const {objects,hit}=scene?.frame(origin,help.hidden?facing():null)??{objects:[],hit:null};
+    const {objects,hit}=scene?.frame(origin,direction)??{objects:[],hit:null};
     const key=objects.map(o=>o.instanceKey+(o.detail==='far'?'#far':'')).join('|');
     if(key!==nonblockDrawKey){
       const vertices=nonblockGeometry.candidateVertices(objects);
@@ -305,6 +707,8 @@ function start(nonblockStage=null){
       gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
       gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
       gl.drawArrays(gl.TRIANGLES,0,nonblockVertexCount);
+      if(scene&&direction&&!exploration.isOpen())
+        worldEditParticles?.canopy(world,objects,origin,direction,scene.pick,polishTerrainResident);
     }
     canvas.dataset.nonblockVertices=String(nonblockVertexCount);
     canvas.dataset.nonblockInstances=String(objects.length);
@@ -314,21 +718,37 @@ function start(nonblockStage=null){
     canvas.dataset.nonblockTarget=hit?.instanceKey??'';
     return hit;
   }
+  function polishTerrainResident(x,y,z){
+    const section=runtimeSectionForY(y);
+    return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+  }
   const emptyEffects={instances:0,vertices:new Float32Array()};
-  function drawStagedEffects(now,sampleEffects,waterChunks){
+  function combineEffects(first,second){
+    if(!second.instances)return first;
+    if(!first.instances)return second;
+    const vertices=new Float32Array(first.vertices.length+second.vertices.length);
+    vertices.set(first.vertices);vertices.set(second.vertices,first.vertices.length);
+    return {instances:first.instances+second.instances,vertices};
+  }
+  function drawStagedEffects(now,sampleEffects,waterChunks,allowFrostfire){
     if(now-lastEffectUpload>=65){
       lastEffectUpload=now;
       const parents=nonblockBuffer?nonblockParents:new Set();
       const state={seconds:now/1000,seed:world.seed,viewer:eye(),parents};
       let effects=sampleEffects?.(state)??emptyEffects;
-      const water=waterChunks?.length?environmentalWaterEffects(world,waterChunks,state.viewer,16-effects.instances):[];
-      canvas.dataset.nonblockWaterEffects=String(water.length);
-      if(water.length){
-        const wet=prepareCandidateEffects(water)(state);
-        const vertices=new Float32Array(effects.vertices.length+wet.vertices.length);
-        vertices.set(effects.vertices);vertices.set(wet.vertices,effects.vertices.length);
-        effects={instances:effects.instances+wet.instances,vertices};
+      const nearby=allowFrostfire?world.base.frostfireNear(player.x,player.z):null;
+      const anchor=nearby&&chunks.has(runtimeMeshKey(chunkCoord(nearby[0]),chunkCoord(nearby[2]),0))?nearby:null;
+      if(anchor!==frostfireAnchor){
+        frostfireAnchor=anchor;
+        frostfireEffects=anchor?prepareFrostfireShrineEffects(world,{anchor}):null;
       }
+      const fire=effects.instances<=MAX_EFFECTS-2?frostfireEffects?.(state)??emptyEffects:emptyEffects;
+      effects=combineEffects(effects,fire);
+      canvas.dataset.frostfireEmitters=String(fire.instances);
+      canvas.dataset.frostfireVertices=String(fire.vertices.length/9);
+      const water=waterChunks?.length?environmentalWaterEffects(world,waterChunks,state.viewer,MAX_EFFECTS-effects.instances):[];
+      canvas.dataset.nonblockWaterEffects=String(water.length);
+      if(water.length)effects=combineEffects(effects,prepareCandidateEffects(water)(state));
       const {vertices}=effects;
       effectVertexCount=vertices.length/9;
       canvas.dataset.nonblockEffects=String(effects.instances);
@@ -360,16 +780,21 @@ function start(nonblockStage=null){
   }
   // Every supported offline profile uses the original installation scope.
   function ensureWorldOfflineCache(){
+    if(developmentHost)return Promise.resolve({supported:false,reason:'Closed fixture uses its own online shell'});
     if(!nonblockStage?.offline)return ensureM5OfflineCache();
     return import('./nonblock/stage-offline.mjs').then(async ({ensureStagedOfflineCache})=>{
       const registration=await ensureStagedOfflineCache();
       return registration?{supported:true,registration}:{supported:false,reason:'Staged offline worker unavailable'};
     }).catch(error=>({supported:false,reason:String(error)}));
   }
-  if(nonblockStage?.offline||(world.base instanceof FourRegionWorld&&
-      [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR].includes(
-        world.base.generationProfile.generator)))
-    void ensureWorldOfflineCache();
+  const shouldRegisterWorldOfflineCache=()=>{
+    if(nonblockStage?.offline)return true;
+    if(!(world.base instanceof FourRegionWorld))return false;
+    const {generator}=world.base.generationProfile;
+    return isVeilreachGenerator(generator)||
+      [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR].includes(generator);
+  };
+  if(shouldRegisterWorldOfflineCache())void ensureWorldOfflineCache();
   seedLabel.textContent='WORLD '+world.seed;
   // S1: separate per-seed clock sidecar; never modify original schema-1 saves.
   // The monotonic clock advances even while settings overlay is open.
@@ -447,41 +872,36 @@ function start(nonblockStage=null){
     'in vec3 aPos; in vec3 aColor; in vec2 aUv; in float aMat;',
     'uniform vec3 uEye,uForward,uRight,uUp;',
     'uniform float uAspect,uTan,uVeilreachWorld;',
-    'out vec3 vColor,vSkyWorld; out float vDistance; out vec2 vTextureUv; flat out int vMat; flat out int vVeilreachSky,vVeilreachRepeat; out float vPack2Alpha;',
+    'out vec3 vColor,vSkyWorld; out float vDistance; out vec2 vTextureUv; flat out int vMat,vVeilreachSky; out float vPack2Alpha;',
     'void main(){ vec3 d=aPos-uEye;',
     'float x=dot(d,uRight); float y=dot(d,uUp); float z=dot(d,uForward);',
-    `int farOwner=int(aMat>=${VEILREACH_DISTANCE_OFFSET}.0);`,
-    'vVeilreachSky=int(farOwner==1||(uVeilreachWorld>.5&&aPos.y>=35.0));',
-    'float pz=vVeilreachSky==1&&z>68.0?z-0.0481:1.0015*z-0.1501;',
-    'gl_Position=vec4(x/(uAspect*uTan),y/uTan,pz,z);',
-    'vColor=aColor; vSkyWorld=aPos; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001))-farOwner*'+VEILREACH_DISTANCE_OFFSET+';'+
-    'vVeilreachRepeat=int(farOwner==1&&vMat>0&&vMat<20); vPack2Alpha=fract(aMat); }'
+    'vVeilreachSky=int(uVeilreachWorld>.5&&aPos.y>=35.0);',
+    'gl_Position=vec4(x/(uAspect*uTan),y/uTan,1.0015*z-0.1501,z);',
+    'vColor=aColor; vSkyWorld=aPos; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001));'+
+    'vPack2Alpha=fract(aMat); }'
   ].join('\n');
   // Reserved transparent-water material 20; legacy materials stay unchanged.
   const FS=STORYBOOK_MATERIAL_FRAGMENT_SHADER
     .replace('uniform vec3 uFog;',
-      'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze; in vec3 vSkyWorld;'+
-      'flat in int vVeilreachSky,vVeilreachRepeat;'+
+      'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze,uIslandView; in vec3 vSkyWorld;'+
+      'flat in int vVeilreachSky;'+
       VEILREACH_DEEPSTONE_ART+
-      // Nearby sampled cliffs still resolve their block art when one axis
-      // is foreshortened. Restore the usual filter as the cliff recedes.
-      'float veilreachArtFilter(vec2 uv,float distanceToEye){ vec2 footprint=fwidth(uv);'+
-        'float nearby=vVeilreachRepeat==1?1.0-smoothstep(24.0,50.0,distanceToEye):0.0;'+
-        'return 1.0-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y)); }'+
-      'float worldFog(float distanceToEye){ if(vVeilreachSky==1) return .88*smoothstep(55.0,460.0,distanceToEye); return smoothstep(mix(29.0,9.0,uCaveHaze),'+
-        'mix(68.0,27.0,uCaveHaze),distanceToEye); }')
+      'float veilreachArtFilter(vec2 uv){ vec2 footprint=fwidth(uv);'+
+        'return 1.0-smoothstep(.035,.11,max(footprint.x,footprint.y)); }'+
+      'float worldFog(float distanceToEye){ return smoothstep(mix(29.0,9.0,uCaveHaze),'+
+        'mix(68.0+28.0*uIslandView*float(vVeilreachSky),27.0,uCaveHaze),distanceToEye); }')
     .replace('mix(vColor,uFog,distant)','mix(vColor*uSkyLight,uFog,distant)')
     .replace('mix(colored,uFog,fog)','mix(colored*uSkyLight,uFog,fog)')
     .replace('in vec2 vUv;','in vec2 vTextureUv;')
     .replace('1.0-smoothstep(10.0,38.0,vDistance)',
       'vVeilreachSky==1?(1.0-smoothstep(25.0,105.0,vDistance))*'+
-        'veilreachArtFilter(vTextureUv,vDistance):1.0-smoothstep(10.0,38.0,vDistance)')
+        'veilreachArtFilter(vTextureUv):1.0-smoothstep(10.0,38.0,vDistance)')
     .replace('  float tile=hashCell',
       '  if(vVeilreachSky==1&&near==0.0){ outColor=vec4(mix(vColor*uSkyLight,uFog,worldFog(vDistance)),1.0); return; }\n'+
       '  float tile=hashCell')
     .replace('in float vDistance;','in float vDistance; in float vPack2Alpha;')
     .replace('void main(){',
-      'void main(){ vec2 vUv=vVeilreachRepeat==1?fract(vTextureUv):vTextureUv;'+
+      'void main(){ vec2 vUv=vTextureUv;'+
       'vec2 rockUv=veilreachRockUV(vSkyWorld); vec2 rockFootprint=fwidth(rockUv);'+
       'if(uArtQuality>=.5&&vVeilreachSky==1&&vMat==19){'+
       'vec3 rock=veilreachDeepstoneArt(vColor,rockUv,max(rockFootprint.x,rockFootprint.y),vDistance);'+
@@ -495,15 +915,20 @@ function start(nonblockStage=null){
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao;
   function initializeGpuPipeline(){
+    const lunarFragment=refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true});
     const resources=buildGpuPipeline(gl,{
       terrainVertex:VS,terrainFragment:FS,
-      skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER
+      skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER,
+      skyFragmentOverride:lunarFragment,
+      skyFragmentAppearance:lunarFragment===SKY_FRAGMENT_SHADER?undefined:refineTwilightShader(lunarFragment)
     });
     program=resources.terrainProgram;skyProgram=resources.skyProgram;
+    canvas.dataset.polishLunar=resources.skyRefined?'refined':'original';
     atPos=resources.atPos;atColor=resources.atColor;
     atUv=resources.atUv;atMat=resources.atMat;
     U=resources.uniforms;skyU=resources.skyUniforms;
     U.uVeilreachWorld=gl.getUniformLocation(program,'uVeilreachWorld');
+    U.uIslandView=gl.getUniformLocation(program,'uIslandView');
     outlineBuffer=resources.outlineBuffer;
     // The fullscreen sky uses gl_VertexID, never the terrain attribute state.
     skyVao=gl.createVertexArray();
@@ -511,73 +936,271 @@ function start(nonblockStage=null){
     gl.viewport(0,0,canvas.width,canvas.height);
   }
   try{initializeGpuPipeline();}
-  catch(error){fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
+  catch(error){villagePlayLease?.close();fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
 
   let caveDiscovery={inside:false,last:-Infinity,discoveries:0};
+  let caveObservationWorld=null;
   let selected=BLOCK.STONE,selectedRotation=0,pack3Yaw=0;
   let pack2Selection=null;
   let outlineKey='',outlineCount=0,editFeedback=[];
   const targetInfo=document.getElementById('targetInfo');
-  let lastTargetText='';
+  let lastTargetText='',dungeonGatePrompt='',puzzleCluePrompt='';
   const chunks=new Map(),pending=new Map();
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
   const caveFarGpu=createCaveFarWallGpu(gl);
-  const veilreachDistance=createVeilreachMountedRenderer(gl);
   const name=chunkKey;
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
+  let dungeonEncounterRuntime=null;
+  let needlewatchEncounter=null;
+  let frontierLiveArena=null,frontierArenaOwner=null,frontierArenaOwnerWorld=null;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
+  let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
+  const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
+    (world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
+      world.base?.generationProfile?.generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||
+      world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||
+      isAetherwildsGatewayGenerator(world.base?.generationProfile?.generator));
+  let committedMobRoster=developmentHost?.canonicalRoster;
+  const civCitizens=[...(developmentHost?.citizens??[])];
+  let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
+  let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
+  const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
+  const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
+  const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
+  const snowLibraryLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:snow-library:'));
+  const meltglassInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:meltglass:'));
+  const saffroncupPublican=civCitizens.find(citizen=>citizen.id.startsWith('citizen:saffroncup:'));
+  const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
+  const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
+  let avalancheHealth=null,mountAvalancheHealth=null;
+  let gardenCourtHealth=null;
+  const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
+  const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
+  const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
+  const willowsettingCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowsetting:'));
+  const willowchoirCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:willowchoir:'));
+  const streetGuard=civCitizens.find(citizen=>citizen.watchHostiles);
+  const townGuard=streetGuard?.id.startsWith('citizen:town-street:');
+  let lastStreetGuardWarning=null;
+  const hillwoodScholar=civCitizens.find(citizen=>citizen.id.startsWith('citizen:hillwood:'));
   function resetLiveMobSession(){
-    mobSession?.dispose();mobSession=null;mobEnvironment=null;
-    mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
-    try{
-      mobSession=createLiveMobSession({
-        world,seed:world.seed,storage:localStorage,
-        sourceRevision:createMobSourceRevision(world),
-        worldKind:caveSession?'cave':'normal',
-        spawnOnFirstVisit:combinedWorld(),
-        resident:(cx,cz,section)=>chunks.has(depthMeshKey(cx,cz,section)),
-        biomeAt:point=>{
-          // Every genuine deep mined shaft is underground, not just the
-          // separately saved opt-in Cave World profile.
-          if(point[1]<-3.5)return 'cave';
-          const region=hasValidatedV6SkyProfile(world)?
-            resolveV6SkyBiome(world,point[0],point[2]):
-            resolveS6Biome(world,point[0],point[2],s6Source);
-          return region?.name??'plains';
+    releaseLiveMobSession(false);
+    mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
+    nativeFauna=[openLatticeWildlife(world)??openFrontierBotanicalWildlife(world),openWindcutKite(world),
+      ...surveyedFrontierFauna(world)].filter(Boolean);
+    const dungeonEncounter=dungeonEncounterRuntime?.world===world?dungeonEncounterRuntime:null;
+    const ownerWorld=world;
+    const sourceRevision=dungeonEncounter?.readRevision??createMobSourceRevision(world);
+    const encounterPorts={
+      world:ownerWorld,
+      readPlayer:()=>world===ownerWorld&&!g2CreativeEnabled&&!nativeDimension?shrinePlayer():null,
+      readEngine:()=>world===ownerWorld?mobSession?.engine:null,
+      readRevision:sourceRevision,notify:message,
+      resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+    };
+    needlewatchEncounter=alphaPreview?createNeedlewatchLiveEncounter({...encounterPorts,
+      readRegister:()=>needlewalkRegisterWorld===ownerWorld?needlewalkRegister?.read():null}):null;
+    frontierLiveArena=alphaPreview?createFrontierLiveArena({...encounterPorts,
+      readCleared:()=>frontierArenaOwnerWorld===ownerWorld?frontierArenaOwner?.readCleared():null}):null;
+    const frontierEncounter=needlewatchEncounter??frontierLiveArena;
+    if(world.forgottenDepthsLayout&&!dungeonEncounter){
+      canvas.dataset.mobWriter='pending';
+      return;
+    }
+    const physicalSections=nativeFauna.length>0||Boolean(frontierEncounter)||!nativeDimension&&
+      (world.base?.generationProfile??world.generationProfile)?.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+    const options={
+      world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
+      allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
+      canonicalRoster:committedMobRoster,
+      protectedCitizens:civCitizens,
+      sourceRevision,frontierEncounter,persistEncounterActors:!dungeonEncounter&&!frontierEncounter,
+      allowLivestockGrowth:()=>alphaPreview&&!g2CreativeEnabled&&!nativeDimension,
+      onLivestockBirth:name=>message('New '+name+' offspring born'),
+      consumeDungeonTrap:apply=>needlewalkTrap?.consumeDamage(apply)===true||
+        (dungeonEncounterRuntime===dungeonEncounter&&dungeonDiscovery?.consumeTrapDamage(apply)===true),
+      ...(dungeonEncounter?{
+        encounterAuthority:dungeonEncounter.authority,
+        readEquipment:()=>dungeonDiscovery?.read().equipment??null,
+        onWeaponImpact:hit=>message(hit.weapon+' hit '+hit.name+' · '+(hit.downed?'downed':Math.ceil(hit.health)+' health')),
+      }:{}),
+      worldKind:caveSession?'cave':'normal',
+      spawnOnFirstVisit:combinedWorld(),
+      resident:(cx,cz,section)=>chunks.has(physicalSections?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
+      biomeAt:point=>{
+        // Every genuine deep mined shaft is underground, not just the
+        // separately saved opt-in Cave World profile.
+        if(point[1]<-3.5)return 'cave';
+        const region=hasValidatedV6SkyProfile(world)?
+          resolveV6SkyBiome(world,point[0],point[2]):
+          resolveS6Biome(world,point[0],point[2],s6Source);
+        return region?.name??'plains';
+      },
+      caveAt:point=>({underground:point[1]<-3.5}),
+      skyAt:point=>{
+        const sunlight=mobEnvironment??sampleSkyAtmosphere(
+          sampleSkyClock(skyClock,performance.now()));
+        const under=point[1]<-3.5;
+        return {light:under?.29:Math.max(.42,Math.min(1,sunlight.daylight)),
+          dayPhase:sunlight.daylight>.8?'day':sunlight.daylight<.17?'night':
+            sunlight.elevation>=0?'dawn':'dusk'};
+      },
+      playerAt:()=>[player.x,player.feet,player.z],
+      allowWrites:()=>!storageReadOnly&&(!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
+      onPlayerDamage:event=>{
+        if(event.down){
+          respawnPrototype();
+          void mobSession?.revive();
+          message('CREATURE ENCOUNTER · returned safely to spawn');
+        }else if(event.health<50){
+          message('CREATURE ATTACK · health '+Math.ceil(event.health)+'/100');
+        }
+      }
+    };
+    function unavailable(error){
+      mobRuntimeError='Creature writer unavailable';
+      canvas.dataset.mobWriter='unavailable';
+      console.error('MYTHWROUGHT CREATURE SYSTEM UNAVAILABLE',error);
+    }
+    if(!usesMobWriterLease()){
+      delete canvas.dataset.mobWriter;
+      try{mobSession=createLiveMobSession(options);mountAvalancheHealth?.(mobSession);}
+      catch(error){unavailable(error);}
+      return;
+    }
+
+    const epoch=mobWriterEpoch;
+    canvas.dataset.mobWriter='pending';
+    mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
+      if(epoch!==mobWriterEpoch)return;
+      let population=null,settlement=null;
+      const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
+        async loadCanonicalRoster(storage,isHeld){
+          const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
+            isCurrent:()=>epoch===mobWriterEpoch&&isHeld()});
+          if(!result.ok)throw Error('Ordinary creature roster needs recovery: '+result.state);
+          return result.roster??undefined;
         },
-        caveAt:point=>({underground:point[1]<-3.5}),
-        skyAt:point=>{
-          const sunlight=mobEnvironment??sampleSkyAtmosphere(
-            sampleSkyClock(skyClock,performance.now()));
-          const under=point[1]<-3.5;
-          return {light:under?.29:Math.max(.42,Math.min(1,sunlight.daylight)),
-            dayPhase:sunlight.daylight>.8?'day':sunlight.daylight<.17?'night':
-              sunlight.elevation>=0?'dawn':'dusk'};
-        },
-        playerAt:()=>[player.x,player.feet,player.z],
-        allowWrites:()=>!storageReadOnly,
-        onPlayerDamage:event=>{
-          if(event.down){
-            mobSession?.revive();
-            respawnPrototype();
-            message('CREATURE ENCOUNTER · returned safely to spawn');
-          }else if(event.health<50){
-            message('CREATURE ATTACK · health '+Math.ceil(event.health)+'/100');
+        async loadProtectedCitizens(storage,isHeld){
+          const lease=villagePlayLease;
+          if(!lease?.isCurrent()||!ownerWorld.pack5Layer)return civCitizens;
+          const generator=ownerWorld.base?.generationProfile?.generator;
+          const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
+            lease.isCurrent()&&isHeld()&&!storageReadOnly;
+          const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
+            readCitizen:id=>mobSession?.citizenStatus?.(id),
+            canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
+          if(isGeneratedDungeonGenerator(generator)){
+            const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
+            settlement=await openCombinedGeneratedVillageCitizens(ports).catch(()=>null);
+            return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
           }
+          if(generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
+          let openSettlement;
+          switch(ownerWorld.seed){
+            case -88:
+              openSettlement=(await import('./civilization/temperate-city-institutions.mjs')).openCombinedTemperateCityCitizens;
+              break;
+            case 19:
+              openSettlement=(await import('./civilization/town-citizens.mjs')).openCombinedSeed19TownCitizens;
+              break;
+            case 42:
+              openSettlement=(await import('./civilization/saffroncup-publican.mjs')).openCombinedSaffroncupPublican;
+              break;
+            case 180:
+              openSettlement=(await import('./civilization/seed180-citizens.mjs')).openCombinedSeed180Citizens;
+              break;
+          }
+          if(openSettlement){
+            settlement=await openSettlement(ports).catch(()=>null);
+            if(ownerWorld.seed!==-88||settlement&&!ownerWorld.base.authoredTerrain)
+              return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
+          }
+          if(ownerWorld.base.authoredTerrain?.version===2){
+            const {openCombinedDuneclaspMarket}=await import('./civilization/town-citizens.mjs');
+            const market=await openCombinedDuneclaspMarket(ports).catch(()=>null);
+            if(market){
+              const temperate=settlement;
+              settlement={...temperate,citizens:[...(temperate?.citizens??[]),...market.citizens],
+                observe:()=>temperate?.observe()??market.observe()};
+            }
+          }
+          const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
+          population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
+            ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current})
+            .catch(()=>null);
+          return [...civCitizens,...(settlement?.citizens??[]),...(population?.citizens??[])];
         }
       });
-    }catch(error){
-      mobSession=null;console.error('MYTHWROUGHT CREATURE SYSTEM UNAVAILABLE',error);
-    }
+      if(epoch!==mobWriterEpoch){await writer?.close();return;}
+      if(!writer){
+        canvas.dataset.mobWriter='busy';
+        mobRuntimeError='Another tab is using this creature roster';
+        return;
+      }
+      mobWriter=writer;
+      mobSession=writer.session;
+      stockDesertCity=population;
+      stockSettlement=settlement;
+      if(settlement?.createTemperateTreatment)void mountGardenCourtHealth(settlement,writer);
+      if(population||settlement)restartMobRenderer();
+      const merchant=stockTradeVenue();
+      if(merchant?.commerce)void mountStockCityInventory(merchant);
+      canvas.dataset.mobWriter='active';
+    }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
-  function disposeLiveMobSession(){
-    if(mobSession){mobSession.save();mobSession.dispose();mobSession=null;}
+  function releaseLiveMobSession(save){
+    closeStockCommerce();
+    stockCityInventory?.dispose();
+    stockCityInventory=null;
+    stockDesertCity=null;
+    stockSettlement=null;
+    if(mobWriter){
+      mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
+      mobWriter=null;
+    }else if(mobSession){
+      if(save)mobSession.save();
+      mobSession.dispose();
+    }
+    mobWriterEpoch++;
+    avalancheHealth?.close();
+    avalancheHealth=null;
+    gardenCourtHealth?.close();
+    gardenCourtHealth=null;
+    mobSession=null;
+  }
+  function disposeLiveMobSession(){releaseLiveMobSession(true);}
+  async function rehearseOrdinaryMobAdoption(){
+    const writer=mobWriter,ownerWorld=world;
+    if(!writer||!usesMobWriterLease()||storageReadOnly||writer.session.status().readonly||mobAdoptionPending)
+      return {ok:false,state:'write-authority'};
+    mobAdoptionPending=true;
+    try{
+      const result=await adoptOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage:localStorage,
+        writer,isCurrent:()=>mobWriter===writer&&world===ownerWorld&&!storageReadOnly});
+      return result.ok?{ok:true,revision:result.revision,receipt:result.receipt}:result;
+    }catch{
+      return {ok:false,state:'adoption-interrupted'};
+    }finally{
+      mobAdoptionPending=false;
+      if(mobWriter===writer&&!writer.session.status().enabled)resetLiveMobSession();
+    }
   }
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
-    try{mobRenderer=createLiveMobRenderer(gl);mobRuntimeError=null;}
+    try{
+      const scopedModels=new Map(dungeonModels);
+      if(needlewatchEncounter)scopedModels.set('frontier-needlewatch-warden',buildNeedlewatchWardenModel());
+      for(const [id,mesh] of frontierLiveArena?.models??[])scopedModels.set(id,mesh);
+      for(const fauna of nativeFauna)scopedModels.set(fauna.species.id,fauna.mesh);
+      for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
+      for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
+      for(const {species,mesh} of stockSettlement?.citizens??[])scopedModels.set(species.id,mesh);
+      mobRenderer=createLiveMobRenderer(gl,scopedModels);
+      mobRuntimeError=null;
+    }
     catch(error){
       mobRuntimeError='WebGL2 creature renderer unavailable';
       console.error('MYTHWROUGHT MOB GPU UNAVAILABLE',error);
@@ -589,25 +1212,25 @@ function start(nonblockStage=null){
   mobActions.className='looksetting';
   mobActions.setAttribute('aria-label','Wildlife and creatures');
   mobActions.innerHTML='<h2 class="audit-title">CREATURES · 20 PASSIVE + 20 HOSTILE</h2>'+
-    '<p id="mobInfo" class="controlhint" role="status">Creatures appear in loaded world chunks. MINE attacks a creature in reach. INTERACT befriends, tames or rescues an eligible creature.</p>'+
+    '<p id="mobInfo" class="controlhint" role="status">MINE attacks a creature in reach. INTERACT befriends, tames or rescues. Look at a tamed animal before choosing Follow or Stay.</p>'+
     '<div class="helpbuttons"><button id="mobInteract" type="button">INTERACT WITH NEARBY CREATURE</button>'+
     '<button id="mobMount" type="button">MOUNT / DISMOUNT</button>'+
     '<button id="mobBreed" type="button">BREED NEARBY PAIR</button>'+
-    '<button id="mobFollow" type="button">COMPANION FOLLOW</button>'+
-    '<button id="mobStay" type="button">COMPANION STAY</button>'+
+    '<button id="mobFollow" type="button">FOLLOW</button>'+
+    '<button id="mobStay" type="button">STAY</button>'+
+    '<button id="mobRelease" type="button">RELEASE TAMED ANIMAL</button>'+
     '<button id="mobStatus" type="button">CREATURE STATUS</button></div>';
   document.getElementById('advancedTools').append(mobActions);
   const mobInfo=mobActions.querySelector('#mobInfo');
   mobActions.querySelector('#mobInteract').onclick=()=>{
-    const result=mobRuntimeError||!mobRenderer?'Creature simulation paused for GPU safety':
-      mobSession?.interact()??'Creature runtime not available';
+    const result=mobRuntimeError||(!mobRenderer?'Creature simulation paused for GPU safety':
+      mobSession?.interact()??'Creature runtime not available');
     mobInfo.textContent=result;mobSession?.save();message(result);
   };
   for(const [id,action] of [
     ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
-    ['mobBreed',session=>session.breedNearby()],
-    ['mobFollow',session=>session.companionOrder('follow')],
-    ['mobStay',session=>session.companionOrder('stay')]
+    ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled,aim:{eye:eye(),forward:facing()}})],
+    ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled,aim:{eye:eye(),forward:facing()}})]
   ]){
     mobActions.querySelector('#'+id).onclick=()=>{
       const result=mobSession&&!mobRuntimeError&&mobRenderer?
@@ -617,13 +1240,45 @@ function start(nonblockStage=null){
       message(result);
     };
   }
+  mobActions.querySelector('#mobBreed').onclick=()=>{
+    const alpha=isConnectedUnderworldGenerator(world.base?.generationProfile?.generator);
+    const result=mobSession&&!mobRuntimeError&&mobRenderer?
+      mobSession.breedNearby({requireOwnership:alpha||alphaPreview,gestation:alphaPreview,survival:!(alpha||alphaPreview)||!g2CreativeEnabled}):'Creature interaction is unavailable';
+    if(!alpha&&mobSession&&!mobSession.status().readonly)mobSession.save();
+    mobInfo.textContent=result;message(result);
+  };
+  mobActions.querySelector('#mobRelease').onclick=()=>{
+    const session=mobSession;
+    const target=!g2CreativeEnabled&&!mobRuntimeError&&mobRenderer?session?.releaseCandidate():null;
+    if(!target){mobInfo.textContent='No nearby tamed animal can be released in Survival';return;}
+    if(!window.confirm('Release the nearby '+target.name+' into the wild?'))return;
+    const result=session===mobSession&&!g2CreativeEnabled?session.releaseTamedAnimal(target.id,true):'Creature release is unavailable';
+    mobInfo.textContent=result;message(result);
+  };
+  if(alphaPreview)for(const [command,label] of [['graze','GRAZE OWNED ANIMAL'],['drink','WATER OWNED ANIMAL']]){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;
+    button.onclick=()=>{
+      const result=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError&&mobRenderer?
+        mobSession?.careForAnimal(eye(),facing(),command):null;
+      mobInfo.textContent=result??'Livestock care is available in Survival';
+      message(mobInfo.textContent);
+    };
+    mobActions.querySelector('.helpbuttons').append(button);
+  }
   mobActions.querySelector('#mobStatus').onclick=()=>{
     const state=mobSession?.status();
+    const shelter=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
+      mobSession?.ownedAnimalShelter(eye(),facing(),stockSettlement?.readAnimalShelter):null;
+    const care=alphaPreview&&!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
+      mobSession?.ownedAnimalCare(eye(),facing()):null;
     mobInfo.textContent=mobRuntimeError?'Creature system paused: '+mobRuntimeError:state?
       '40 authored species · '+state.counts.total+' present · '+state.counts.awake+
         ' active · '+state.companions+' companions · health '+Math.ceil(state.health)+
         '/100'+(state.mounted?' · RIDING':'')+
-        (state.readonly?' · protected read-only save':''):
+        (state.readonly?' · protected read-only save':'')+
+        (shelter?' · '+shelter.animal+' sheltered at '+shelter.shelter:'')+
+        (care?.graze?' · grazed recently':'')+(care?.drink?' · watered recently':''):
       'Creature runtime not available';
   };
   const manual14Ids=new Set(MANUAL_FIVE_PACK_CATALOG.filter(x=>x.pack===1||x.pack===4).map(x=>x.numericId));
@@ -732,6 +1387,9 @@ function start(nonblockStage=null){
   }
   function g2NewWorld(){
     // The original world-change code immediately installs a safe newPlayer.
+    worldEditSound?.suspend();
+    worldEditParticles?.pause();
+    photoMode?.interrupt('Photo mode closed: world changed.');
     g2CreativeEnabled=false;g2Flight=null;g2Controls=createG2ControlState();
     creativeActivationEpoch++;creativeSpawnSpecies=null;creativeHistory.reset();
     g2TouchVertical.up=g2TouchVertical.down=false;g2Epoch++;g2Sync();
@@ -864,6 +1522,7 @@ function start(nonblockStage=null){
   // Creative enablement is separate from flying: enabling never lifts the player.
   // A failed physical landing cannot silently turn Creative off midair.
   g2Toggle.addEventListener('change',()=>{
+    if(nativeDimension||crossingBusy){g2Toggle.checked=g2CreativeEnabled;return;}
     if(g2Toggle.checked)g2CreativeEnabled=true;
     else if(g2Active()&&!g2Land()){
       g2CreativeEnabled=true;
@@ -876,8 +1535,74 @@ function start(nonblockStage=null){
     g2Sync();
   });
   // Manual UI-owned feature: distinct from the five autonomous world-content lanes.
+  let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,dungeonPlatformButton=null,dungeonInventory=null;
+  let needlewalkTrapWorld=null,needlewalkTrap=null;
+  let needlewalkRegisterWorld=null,needlewalkRegister=null;
+  const needlewalkRegisterControls=document.createElement('div');
+  needlewalkRegisterControls.className='world-context-actions';
+  needlewalkRegisterControls.hidden=true;
+  const needlewalkRegisterAction=document.createElement('button');
+  needlewalkRegisterAction.type='button';
+  needlewalkRegisterAction.className='action';
+  const needlewalkLevelInspect=document.createElement('button');
+  needlewalkLevelInspect.type='button';
+  needlewalkLevelInspect.className='action';
+  needlewalkLevelInspect.textContent='Inspect Surveyor’s Spirit Level';
+  needlewalkRegisterControls.append(needlewalkRegisterAction,needlewalkLevelInspect);
+  if(alphaPreview)canvas.parentElement.append(needlewalkRegisterControls);
+  needlewalkRegisterAction.onclick=async event=>{
+    const owner=needlewalkRegister;
+    if(!owner)return;
+    if(!owner.interaction()){
+      if(!owner.level?.()||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround)return;
+      const target=inspectBlockTarget(world,eye(),facing(),selected,player);
+      if(!target.canPlace||!target.adjacent){message('Aim at an open step placement to read its level.');return;}
+      const level=target.adjacent[1],footing=Math.floor(player.feet+.025)-1;
+      const difference=level-footing;
+      message('Placement level '+level+' · '+(difference===0?'even with your footing':
+        Math.abs(difference)+(Math.abs(difference)===1?' block ':' blocks ')+(difference>0?'above':'below')+' your footing'));
+      return;
+    }
+    needlewalkRegisterAction.disabled=true;
+    try{
+      const result=await owner.use();
+      if(owner!==needlewalkRegister||!result)return;
+      if(result.kind==='needlewatch-inscription-read')message(result.text);
+      else if(result.kind==='needlewatch-warden-defeated')message('Warden Vane recovered');
+      else if(result.kind==='dungeon-puzzle-inspected-verified')message('Wind Register inspected');
+      else if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
+      else if(result.kind==='dungeon-puzzle-solved')message(world.base?.celestialFrontierDungeon?'Dungeon puzzle solved':'Wind Register solved');
+      else if(result.kind==='dungeon-reward-taken'){
+        const name=result.awards[0].itemId.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+        message(world.base?.celestialFrontierDungeon?'Recovered '+name:'Surveyor’s Spirit Level recovered');
+      }
+      else message('Wind Register · '+result.progress.dials.join(' '));
+    }catch{if(owner===needlewalkRegister)message('The Wind Register record could not be saved.');}
+    finally{needlewalkRegisterAction.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+  };
+  needlewalkLevelInspect.onclick=async()=>{
+    const owner=needlewalkRegister;
+    if(!owner?.canInspectLevel?.())return;
+    needlewalkLevelInspect.disabled=true;
+    try{
+      const result=await owner.use({inspectLevel:true});
+      if(owner===needlewalkRegister&&result?.kind==='dungeon-reward-inspected-verified')
+        message('Surveyor’s Spirit Level inspected');
+    }catch{if(owner===needlewalkRegister)message('The Spirit Level inspection could not be saved.');}
+    finally{needlewalkLevelInspect.disabled=false;}
+  };
+  let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
-    onOpen:()=>cancelAllPointers(),canOpen:()=>help.hidden&&!document.hidden&&!graphicsLost,
+    readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
+    canDiscoverFrontier:()=>!g2CreativeEnabled&&!storageReadOnly,
+    frontierFormationResidentAt:(x,y,z)=>{
+      const section=runtimeSectionForY(y);
+      if(section===null)return false;
+      const key=runtimeMeshKey(chunkCoord(x),chunkCoord(z),section);
+      return chunks.has(key)||nearbyIslandTerrain.entries.has(key);
+    },
+    onOpen:()=>{worldEditSound?.suspend();worldEditParticles?.pause();cancelAllPointers();},
+    canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
     upperOccupiedAt:(x,z,s)=>upperOccupancy(world,runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
     upperResidentAt:(x,z,s)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
@@ -888,9 +1613,10 @@ function start(nonblockStage=null){
   let precisionHeld=false;
   let frame=0,lastFrame=performance.now(),changed=false;
   const frameHistory=new FrameHistory(360);
+  let rendererFlightCapture=null;
   const meshCadence=new MeshFrameCadence({budgetMs:12,maxCooldown:2});
   const gpuRetry=new GpuUploadRetry({baseDelayMs:250,maxDelayMs:8000});
-  const mirrorQueue=new MirrorWriteQueue(raw=>writeMirror(raw,databaseFactory));
+  const mirrorQueue=new MirrorWriteQueue(raw=>writeMirror(raw,databaseFactory,snapshotOptions));
   const mirrorStatus=document.getElementById('mirrorStatus');
   const mirrorSlot=document.getElementById('mirrorSlot');
   const mirrorDownload=document.getElementById('mirrorDownload');
@@ -908,7 +1634,7 @@ function start(nonblockStage=null){
     if(!raw||raw!==JSON.stringify(world.save()))
       throw Error('Live world does not match a verified primary save. Use SAVE first.');
     if(world.base instanceof FourRegionWorld){
-      const verified=openM2World(localStorage,planM2WorldChoice(String(world.seed)));
+      const verified=openM2World(localStorage,planM2WorldChoice(String(world.seed)),{authoredTerrain:world.base.authoredTerrain});
       const bundle=exportM2World(world);
       if(verified.warning||exportM2World(verified.world)!==bundle)
         throw Error('Live profile or Pack 2 state differs from the verified save. Use SAVE first.');
@@ -917,7 +1643,7 @@ function start(nonblockStage=null){
     return raw;
   }
   function queueMirror(seed,raw){
-    return mirrorQueue.enqueue(raw).then(
+    return mirrorQueue.enqueue(raw,snapshotOptions).then(
       result=>{mirrorStatus.textContent='Verified device mirror for seed '+seed+
         ', '+result.edits+' edits. The prior verified copy is retained.';return result;},
       error=>{mirrorStatus.textContent='MIRROR NOT VERIFIED for seed '+seed+': '+String(error)+
@@ -963,6 +1689,2613 @@ function start(nonblockStage=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
+  function safePolishPitch(offset){
+    if(!offset||!help.hidden||exploration.isOpen()||graphicsLost||nativeDimension||crossingBusy||
+      g2Active()||pack5Mode||storageReadOnly||!player.onGround)return false;
+    const origin=eye(),direction=pitch=>forwardVector(player.yaw,pitch);
+    return permitsRenderPitch({pitch:player.pitch,offset,maxPitch:MAX_PITCH,
+      clear:()=>polishTerrainResident(...origin.map(Math.floor))&&!collides(world,player.x,player.feet,player.z),
+      creatureNear:()=>{
+        if(!mobSession)return false;
+        const actors=mobSession.engine?.all?.();
+        return !Array.isArray(actors)||actors.some(actor=>['active','idle'].includes(actor.state)&&
+          Math.hypot(actor.position[0]-origin[0],actor.position[1]-origin[1],actor.position[2]-origin[2])<6);
+      },
+      voxelPick:pitch=>raycast(world,origin,direction(pitch),6),
+      sceneryPick:pitch=>{
+        if(!hasLiveScenery())return null;
+        const scene=stagedScene();
+        return scene?scene.pick(origin,direction(pitch),6):{};
+      },
+      furniturePick:pitch=>pack5Builder?.layer.raycast(origin,direction(pitch),6)??null});
+  }
+  let privateInventory=developmentHost?.inventory, fishingEquipped=false, fishingReview=null;
+  const privateFishing=developmentHost?.connectFishing?.({
+    getWorld:()=>world, readPlayer:()=>starterInputActive()?player:null, readInventory:()=>privateInventory,
+    isEquipped:()=>fishingEquipped,
+    submitCatch:new URLSearchParams(location.search).has('oasis-fishing-settlement-fixture')?
+      (request,current)=>starterCombat?.settleFishing(request,current):undefined,
+    isResident:([x,y,z])=>{
+      const section=runtimeSectionForY(y);
+      return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+    }
+  });
+  const renderPrivateInventory=developmentHost?.mountInventory?.(document.getElementById('advancedMenu'),
+    privateInventory,craftPrivateItem,privateFishing?{equipped:()=>fishingEquipped,toggle:()=>{
+      fishingEquipped=!fishingEquipped;
+      clearPrivateCast();
+      showFishingControl();
+    }}:null);
+  function updatePrivateInventory(inventory){
+    privateInventory=inventory;
+    renderPrivateInventory?.(inventory);
+  }
+  function showFishingControl(stage){
+    const button=document.getElementById('dig');
+    const label=fishingEquipped?(stage==='bite'?'Reel in':stage==='cast'?'Reel early':'Cast'): 'Mine targeted block';
+    button.textContent=fishingEquipped?(stage==='cast'||stage==='bite'?'REEL':'CAST'):'MINE';
+    button.setAttribute('aria-label',label);
+  }
+  function clearPrivateCast(){
+    if(privateFishing?.cancel())showFishingControl();
+  }
+  function presentPrivateFishing(result){
+    if(!result)return;
+    showFishingControl(result.stage);
+    if(result.stage==='cast')message('Cast · wait for a bite');
+    else if(result.stage==='bite')message('Bite! Reel in');
+    else if(result.stage==='submitted'){
+      fishingReview=result.request;
+      if(result.settlement){
+        message('Verifying catch');
+        void finishPrivateFishing(result.settlement);
+      }else message('Successful reel · catch settlement pending');
+    }else if(result.reason==='early-reel')message('Reeled too early');
+    else if(result.reason==='missed-bite')message('Missed the bite');
+    else if(result.reason==='await-owner-recovery')message('Verifying catch');
+    else message('Fishing needs an equipped kit and a clear view of nearby natural water');
+  }
+  async function finishPrivateFishing(settlement){
+    try{
+      const result=await settlement;
+      if(starterCombatClosed)return;
+      if(result?.ok){
+        const canonical=await developmentHost.readRoster();
+        if(starterCombatClosed)return;
+        if(canonical.ok){
+          updatePrivateInventory(canonical.inventory);
+          if(!privateInventory.stock['artifice:consumable:fiber-lure'])fishingEquipped=false;
+          showFishingControl();
+          message('Caught Oasis Perch');
+          return;
+        }
+      }
+    }catch{if(starterCombatClosed)return;}
+    message('Oasis catch could not be verified');
+  }
+  function observePrivateCraft(){
+    return help.hidden||!document.getElementById('advancedMenu').open||storageReadOnly||document.hidden||graphicsLost||g2Active()||
+      !player.onGround||!(mobSession?.status().health>0)?null:[player.x,player.feet,player.z];
+  }
+  async function craftPrivateItem(recipeId){
+    try{
+      const result=await starterCombat?.craft(recipeId);
+      if(!result?.ok||starterCombatClosed)return false;
+      const canonical=await developmentHost.readRoster();
+      if(!canonical.ok||starterCombatClosed)return false;
+      updatePrivateInventory?.(canonical.inventory);
+      return true;
+    }catch{return false;}
+  }
+  let redwashCounter=null;
+  function readRedwashAccess(){
+    if(redwashCounter)return redwashCounter.read();
+    const candidate=developmentHost?.connectRedwash?.(()=>world,()=>
+      storageReadOnly||document.hidden||graphicsLost||g2Active()?null:player);
+    const access=candidate?.read()??null;
+    // Scenery collision mounts with the visible chunks. Capture the epoch on
+    // the first supported arrival, after the native counter floor is resident.
+    if(access)redwashCounter=candidate;
+    return access;
+  }
+  const pauseAdventure=()=>{
+    if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost)return false;
+    cancelAllPointers();help.hidden=false;help.classList.add('mw-inventory-paused');return true;
+  };
+  const resumeAdventure=()=>{
+    cancelAllPointers();help.classList.remove('mw-inventory-paused');help.hidden=true;
+    canvas.focus({preventScroll:true});
+  };
+  function updateButtonForaging(){
+    if(!buttonForageEnabled)return;
+    const sites=buttonMushroomSites(world);
+    const next=sites&&!storageReadOnly&&mobWriter?.isCurrent()===true?world:null;
+    if(buttonForageWorld!==next){
+      buttonForage?.dispose();buttonForage=null;buttonForageWorld=next;
+      buttonForageView?.dispose();buttonForageView=null;
+      if(!next)return;
+      const isCurrent=()=>world===next&&buttonForageWorld===next&&!storageReadOnly&&mobWriter?.isCurrent()===true;
+      void Promise.all([import('./age-of-integration/private-button-mushroom-foraging.mjs'),
+        import('./civilization/private-inventory-view.mjs')]).then(async ([forage,view])=>{
+        if(!isCurrent())return;
+        const owner=await forage.openButtonMushroomForaging({indexedDB:databaseFactory,world:next,sites,isCurrent,
+          readCraftPose:()=>isCurrent()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
+          readRevision:createMobSourceRevision(next),readHit:()=>
+            isCurrent()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
+              !exploration.isOpen()&&player.onGround&&mobSession?.status().health>0&&nonblockBuffer?
+              stagedScene()?.pick(eye(),facing()):null});
+        if(!isCurrent()){owner.dispose();return;}
+        buttonForage=owner;
+        buttonForageView=view.mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),async recipe=>{
+          const crafted=await owner.craft(recipe);
+          if(buttonForage===owner)buttonForageView?.(owner.inventory());
+          return crafted;
+        },null,{...forage.buttonMushroomCrafts,id:'fieldHarvestInventory',titleText:'Foraging inventory',
+          consumable:{...forage.trailRationSupply,read:owner.endurance,eat:async()=>{
+            const eaten=await owner.eat();
+            if(buttonForage===owner)buttonForageView?.(owner.inventory());
+            return eaten;
+          }}});
+      }).catch(()=>{if(isCurrent())message('Foraging records unavailable');});
+    }
+    const owner=buttonForage;
+    if(!owner?.working())return;
+    void owner.advance(Math.floor(performance.now())).then(result=>{
+      if(result&&buttonForage===owner){
+        if(result.ok)buttonForageView?.(owner.inventory());
+        message(result.ok?'Button Mushroom collected · '+result.count:'Gathering stopped');
+      }
+    }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
+  }
+  let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
+  let frontierEquippedTool=null,frontierMoltAction=null,frontierWindReaderAction=null,frontierDewAction=null;
+  const frontierToolButtons=new Map();
+  function closeFrontierHarvest(){
+    frontierHarvest?.dispose();frontierInventoryView?.dispose();
+    frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
+    frontierEquippedTool=null;frontierToolButtons.clear();
+    frontierMoltAction?.remove();frontierMoltAction=null;
+    frontierWindReaderAction?.remove();frontierWindReaderAction=null;
+    frontierDewAction?.remove();frontierDewAction=null;
+    frontierRenewalCheck=0;
+  }
+  function showFrontierInventory(owner){
+    const inventory=owner.inventory();
+    frontierInventoryView?.(inventory);
+    if(!inventory.stock[frontierEquippedTool])frontierEquippedTool=null;
+    for(const [id,{button,label}] of frontierToolButtons){
+      const equipped=frontierEquippedTool===id;
+      button.hidden=!inventory.stock[id];
+      button.textContent=(equipped?'Unequip ':'Equip ')+label;
+      button.setAttribute('aria-pressed',String(equipped));
+    }
+  }
+  function readWindReader(owner){
+    if(!owner?.hasWindReader()||!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||
+       nativeDimension||g2CreativeEnabled)return null;
+    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    return observeFrontierWindReading(world,player,resident);
+  }
+  function updateFrontierHarvest(){
+    const generator=world.base?.generationProfile?.generator;
+    const botany=Boolean(world.base?.celestialFrontierBotany||world.base?.celestialFrontierLanterncaps);
+    const label=botany?'Frontier':'Gleamstep';
+    const next=alphaPreview&&!storageReadOnly&&(isGleamstepHarvestGenerator(generator)||botany)?world:null;
+    if(next!==frontierHarvestWorld){
+      closeFrontierHarvest();
+      frontierHarvestWorld=next;
+      if(!next)return;
+      const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
+      const readRevision=createMobSourceRevision(next);
+      const growthTimeOrigin=Date.now()-performance.now();
+      const readTime=botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
+      const residentAt=(x,y,z)=>{
+        const section=runtimeSectionForY(y);
+        return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+      };
+      const projectHarvest=changes=>{
+        if(!current())return false;
+        const affected=[];
+        let complete=true;
+        for(const [x,y,z,block] of changes){
+          if(!next.set(x,y,z,block)){complete=false;break;}
+          affected.push([x,y,z]);
+        }
+        if(!affected.length)return complete;
+        changed=true;
+        const [x,y,z]=affected[0];
+        refreshEditedMeshes(x,z,y,affected);
+        return save()&&complete;
+      };
+      void Promise.all([import('./veilreach-expansion/gleamstep-harvest.mjs'),import('./civilization/private-inventory-view.mjs')])
+        .then(async ([harvest,{mountPrivateInventory}])=>{
+          if(!current())return;
+          const canGather=()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&
+            help.hidden&&!exploration.isOpen();
+          const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
+            readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
+            readEquipped:()=>frontierEquippedTool,
+            readNearbyMolts:()=>canGather()&&player.onGround?mobSession?.nearbyFaunaMolt?.()??[]:[],
+            readDew:()=>canGather()?observeFrontierDew({world:next,player,tool:frontierEquippedTool,residentAt,
+              phaseMs:sampleSkyClock(skyClock,performance.now())}):null,
+            canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
+              !intersectsPlayerBlock(player,[x,y,z])&&!(hasLiveScenery()&&stagedScene()?.bodyIntersects([x,y,z,x+1,y+1,z+1])),
+            readTarget:()=>canGather()?harvest.observeFrontierHarvest({world:next,player,eye:eye(),direction:facing(),
+                residentAt,creative:false,revision:readRevision(),tool:frontierEquippedTool}):null});
+          if(!current()){owner.dispose();return;}
+          frontierHarvest=owner;
+          frontierInventoryView=mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),async recipe=>{
+            const crafted=await owner.craft(recipe);
+            if(frontierHarvest===owner)showFrontierInventory(owner);
+            return crafted;
+          },null,{id:'frontierInventory',...harvest.frontierInventoryCatalog(next)});
+          const equipment=[];
+          if(next.base?.celestialFrontierBotany)equipment.push([boundWedgeTool,'Bound Wedge']);
+          if(owner.supportsFieldVial)equipment.push([frontierFieldVial.id,frontierFieldVial.name]);
+          for(const [id,label] of equipment){
+            const button=document.createElement('button');
+            button.type='button';
+            button.onclick=()=>{
+              if(frontierHarvest!==owner||g2CreativeEnabled||nativeDimension||!owner.inventory().stock[id])return;
+              frontierEquippedTool=frontierEquippedTool===id?null:id;
+              showFrontierInventory(owner);
+            };
+            frontierToolButtons.set(id,{button,label});
+            document.getElementById('frontierInventory').append(button);
+          }
+          if(owner.moltActionLabel){
+            const actions=document.createElement('div'),collect=document.createElement('button');
+            actions.className='world-context-actions';
+            actions.hidden=true;
+            collect.type='button';
+            collect.className='action';
+            collect.textContent=owner.moltActionLabel;
+            collect.onclick=async()=>{
+              if(frontierHarvest!==owner)return;
+              collect.disabled=true;
+              try{
+                const result=await owner.collectMolt();
+                if(frontierHarvest!==owner)return;
+                showFrontierInventory(owner);
+                if(result.ok)message('Collected '+result.item);
+              }catch{if(frontierHarvest===owner)message('The molt could not be saved.');}
+              finally{collect.disabled=false;}
+            };
+            actions.append(collect);
+            canvas.parentElement.append(actions);
+            frontierMoltAction=actions;
+          }
+          if(owner.supportsWindReading){
+            const reading=document.createElement('div'),read=document.createElement('button');
+            reading.className='world-context-actions';
+            reading.hidden=true;
+            read.type='button';
+            read.className='action';
+            read.textContent='Read wind';
+            read.onclick=()=>{
+              if(frontierHarvest!==owner)return;
+              const observation=readWindReader(owner);
+              if(!observation)return;
+              const lift='Updraft rises '+Math.round(observation.rise)+' blocks';
+              message(observation.kind==='relay'?'Windcut Updraft '+observation.bearing+'° · '+lift:lift);
+            };
+            reading.append(read);
+            canvas.parentElement.append(reading);
+            frontierWindReaderAction=reading;
+          }
+          if(owner.supportsFieldVial){
+            const actions=document.createElement('div'),collect=document.createElement('button');
+            actions.className='world-context-actions';
+            actions.hidden=true;
+            collect.type='button';
+            collect.className='action';
+            collect.textContent='Collect dawn dew';
+            collect.onclick=async()=>{
+              if(frontierHarvest!==owner)return;
+              collect.disabled=true;
+              try{
+                if(await owner.collectDew()&&frontierHarvest===owner){
+                  showFrontierInventory(owner);
+                  message('Collected Meadow Dawn Dew');
+                }
+              }catch{if(frontierHarvest===owner)message('The dawn dew could not be saved.');}
+              finally{collect.disabled=false;}
+            };
+            actions.append(collect);
+            canvas.parentElement.append(actions);
+            frontierDewAction=actions;
+          }
+          showFrontierInventory(owner);
+        }).catch(()=>{if(current())message(label+' gathering records unavailable');});
+    }
+    const owner=frontierHarvest;
+    if(frontierMoltAction)frontierMoltAction.hidden=!owner?.moltAvailable();
+    if(frontierWindReaderAction)frontierWindReaderAction.hidden=!readWindReader(owner);
+    if(frontierDewAction)frontierDewAction.hidden=!owner?.dewAvailable();
+    const now=performance.now();
+    if(owner&&now>=frontierRenewalCheck){
+      frontierRenewalCheck=now+1000;
+      try{owner.renew();}catch{if(frontierHarvest===owner)message(label+' regrowth needs a verified save');}
+    }
+    if(!owner?.working())return;
+    void owner.advance(Math.floor(now)).then(result=>{
+      if(!result||frontierHarvest!==owner)return;
+      showFrontierInventory(owner);
+      message(result.ok?'Collected '+(result.item??'Plant Fiber'):label+' gathering stopped');
+    }).catch(()=>{if(frontierHarvest===owner)message(label+' gathering could not be saved');});
+  }
+  let lastFrontierTreeCheck=-Infinity;
+  function updateFrontierTrees(now){
+    if(storageReadOnly||nativeDimension||g2CreativeEnabled||!help.hidden||exploration.isOpen()||
+       now-lastFrontierTreeCheck<1000)return;
+    const base=world.base;
+    if(!base?.celestialFrontierTrees)return;
+    lastFrontierTreeCheck=now;
+    try{
+      const cells=base.renewFrontierTree(world,Date.now(),cell=>{
+        const [x,y,z]=cell,section=runtimeSectionForY(y);
+        return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section))&&
+          !manual14.supportsLegacyCell(cell)&&!pack5Builder?.supportsLegacyCell(cell)&&
+          !intersectsPlayerBlock(player,cell,base.naturalAndLandmarkBlock(...cell))&&
+          !(hasLiveScenery()&&stagedScene()?.bodyIntersects([...cell,x+1,y+1,z+1]));
+      },cells=>{
+        const [[x,y,z]]=cells;
+        refreshEditedMeshes(x,z,y,cells);
+      });
+      if(!cells)return;
+      changed=true;
+      if(!save())storageReadOnly=true;
+    }catch{
+      storageReadOnly=true;
+      message('Tree regrowth needs a verified save');
+    }
+  }
+  let redwashCommerceView=null;
+  if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
+     new URLSearchParams(location.search).has('redwash-commerce-ui-fixture')){
+    const marketWorld=world;
+    void import('./civilization/private-redwash-commerce-view.mjs').then(({mountPrivateRedwashCommerce})=>{
+      redwashCommerceView=mountPrivateRedwashCommerce({
+        root:status.parentElement,readAccess:readRedwashAccess,
+        openOwner:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess),
+        onTrade:visit=>{
+          if(world===marketWorld)exploration.observeInstitution({id:'redwash',label:'Redwash Provision House',point:visit.point});
+        },
+        pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,
+      });
+    });
+  }
+  const firstDescentEnabled=loopback&&!civGameFixture&&(alphaPreview||launchOptions.has('first-descent-fixture'));
+  const canWriteFirstDescent=()=>!alphaPreview||mobWriter?.isCurrent()===true;
+  let firstDescent=null, questWorld=null, firstDescentLocation=null, lastDescentAttempt=-Infinity;
+  function updateFirstDescent(now){
+    if(!firstDescentEnabled)return;
+    const generator=world.base?.generationProfile?.generator;
+    const signed=world.seed===180&&(alphaPreview?isAetherwildsRelicGenerator(generator):generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+    const generated=alphaPreview&&isFullUnderworldGenerator(generator)&&
+      world.base.generatedUnderworldDescentCells?.length>0;
+    const supported=signed||generated;
+    const next=supported&&canWriteFirstDescent()?world:null;
+    if(questWorld!==next){
+      firstDescent?.dispose();firstDescent=null;
+      questWorld=next;lastDescentAttempt=-Infinity;
+      if(!next)return;
+      const isCurrent=()=>world===next&&questWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&
+        canWriteFirstDescent();
+      void Promise.all([import('./age-of-integration/first-descent-fixture.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([quest,journal])=>{
+        const owner=await quest.openFirstDescent({
+          indexedDB:databaseFactory,world:next,readPlayer:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null,
+          readRevision:createMobSourceRevision(next),resident:([x,y,z])=>
+            chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+          isCurrent,
+        });
+        if(!isCurrent()){owner.dispose();return;}
+        firstDescentLocation=owner.location;
+        firstDescent=journal.mountFirstDescentJournal({root:status.parentElement,owner,
+          pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,notify:message});
+      }).catch(()=>{
+        if(isCurrent())message('Adventure Journal is unavailable');
+      });
+    }
+    if(firstDescent&&now-lastDescentAttempt>=350&&help.hidden&&!exploration.isOpen()&&firstDescentLocation(player)){
+      lastDescentAttempt=now;firstDescent.advance();
+    }
+  }
+  function readDungeonAim(){
+    if(!discoveryWorld||world!==discoveryWorld||storageReadOnly||nativeDimension||g2Active()||
+       document.hidden||graphicsLost||!help.hidden||exploration.isOpen()||!player.onGround)return null;
+    return {eye:eye(),forward:facing()};
+  }
+  function readDungeonFocus(){
+    const aim=readDungeonAim();
+    if(!aim)return null;
+    const target=raycast(world,aim.eye,aim.forward,3);
+    if(!target?.hit)return null;
+    const [x,y,z]=target.hit;
+    if(!chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))))return null;
+    return target.hit;
+  }
+  function readDungeonGate(){
+    const gate=world.forgottenDepthsLayout?.gateAt(readDungeonFocus());
+    return gate?.kind==='concealed-door'?gate:null;
+  }
+  function projectDungeonProgress(mounted,doors,walkways,retractions,floods,platforms,ambushes){
+    const layout=mounted.forgottenDepthsLayout;
+    const cells=[...layout.projectOpenDoors(doors),...layout.projectWalkways(walkways),...layout.projectRetractions(retractions),
+      ...layout.projectFloods(floods),...layout.projectPlatforms(platforms),...layout.projectAmbushDoors(ambushes)];
+    if(!cells.length)return;
+    const [[x,y,z]]=cells;
+    try{refreshEditedMeshes(x,z,y,cells);}
+    catch{
+      // The canonical terrain transition is already durable. Retire stale resident geometry
+      // and let the original GPU queue rebuild from the same collision source.
+      for(const chunk of chunks.values())deleteChunkBuffers(chunk);
+      chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
+    }
+  }
+  function updateDungeonInventory(discovery){
+    const {inventory,equipment}=discovery.read();
+    if(!inventory)return;
+    if(!dungeonInventory){
+      dungeonInventory=document.createElement('section');
+      dungeonInventory.className='looksetting';
+      dungeonInventory.setAttribute('aria-label','Dungeon inventory');
+      const title=document.createElement('h2');
+      title.className='audit-title';title.textContent='Inventory';
+      dungeonInventory.append(title,document.createElement('ul'));
+      document.querySelector('#advancedMenu > summary').after(dungeonInventory);
+    }
+    const revision=inventory.revision+'/'+(equipment??'');
+    if(dungeonInventory.dataset.revision===revision)return;
+    const rows=discovery.readInventory().map(item=>{
+      const row=document.createElement('li');
+      if(item.icon){
+        const icon=document.createElement('img');
+        icon.src=item.icon;icon.alt='';icon.width=24;icon.height=24;
+        row.append(icon);
+      }
+      const label=document.createElement('span');
+      label.className='dungeon-inventory-item';label.textContent=item.count+' × '+item.name;
+      row.append(label);
+      if(item.canEquip){
+        const equip=document.createElement('button');
+        equip.type='button';equip.textContent=(item.equipped?'Unequip ':'Equip ')+item.name;
+        equip.setAttribute('aria-pressed',String(item.equipped));
+        equip.addEventListener('click',async()=>{
+          equip.disabled=true;
+          try{
+            const changed=await discovery.equipMainHand(item.equipped?null:item.id);
+            if(dungeonDiscovery===discovery){
+              if(changed)updateDungeonInventory(discovery);
+              message(changed?(item.equipped?'Weapon unequipped':'Weapon equipped'):'Equipment could not be changed');
+            }
+          }catch{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');}
+          finally{equip.disabled=false;}
+        });
+        row.append(equip);
+      }
+      return row;
+    });
+    dungeonInventory.querySelector('ul').replaceChildren(...rows);
+    dungeonInventory.dataset.revision=revision;
+  }
+  function updateDungeonDiscovery(now){
+    const next=world.forgottenDepthsLayout?world:null;
+    if(discoveryWorld!==next){
+      dungeonPlatformButton?.remove();dungeonPlatformButton=null;
+      dungeonInventory?.remove();dungeonInventory=null;
+      dungeonJournal?.dispose();dungeonJournal=null;
+      dungeonDiscovery?.dispose();dungeonDiscovery=null;
+      dungeonEncounterRuntime=null;
+      discoveryWorld=next;lastDungeonAttempt=-Infinity;lastDungeonCamp=null;
+      if(!next)return;
+      const isCurrent=()=>world===next&&discoveryWorld===next&&!storageReadOnly&&!nativeDimension&&!g2Active();
+      const readPlayer=()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()?player:null;
+      const resident=([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+      void Promise.all([import('./age-of-integration/forgotten-depths-discovery.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs'),
+        import('./age-of-integration/forgotten-depths-live-encounter.mjs')]).then(async ([dungeon,journal,encounters])=>{
+        const discovery=await dungeon.openForgottenDepthsDiscovery({
+          indexedDB:databaseFactory,world:next,isCurrent,readGate:readDungeonGate,
+          onProgress:(...progress)=>projectDungeonProgress(next,...progress),notify:message,
+          canAccept:()=>!document.hidden&&!graphicsLost&&help.classList.contains('mw-inventory-paused'),
+          canEquip:()=>!document.hidden&&!graphicsLost&&!help.hidden&&document.getElementById('advancedMenu').open,
+          readPlayer,
+          readGravityPlayer:()=>mobSession?.riderPosition()?null:readPlayer(),
+          readAmbush:()=>next.forgottenDepthsLayout.ambushAt(readDungeonFocus()),
+          readEncounterEngine:()=>mobSession?.admitDungeonEncounter?mobSession.engine:null,
+          deliverAlarm:(alert,point)=>isCurrent()&&mobSession?.hearDungeonAlarm(alert,point)===true,
+          readBodies:()=>{
+            const creatures=mobSession?.physicalBodies();
+            if(!creatures)return null;
+            const {x,feet,z}=player;
+            return [[x-BODY_RADIUS,feet,z-BODY_RADIUS,x+BODY_RADIUS,feet+BODY_HEIGHT,z+BODY_RADIUS],...creatures];
+          },
+          resident,
+        });
+        if(!isCurrent()){discovery.dispose();return;}
+        dungeonDiscovery=discovery;
+        dungeonEncounterRuntime=encounters.createForgottenDepthsLiveEncounter({world:next,owner:discovery,
+          readPlayer,readSession:()=>mobSession,resident,isCurrent});
+        resetLiveMobSession();
+        dungeonJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner:discovery,
+          pauseWorld:pauseAdventure,resumeWorld:resumeAdventure,questId:'discovery:quest:forgotten-passages',questName:'Forgotten Passages',
+          trackingHint:'Explore rooms you have not already recorded.'});
+        dungeonPlatformButton=document.createElement('button');
+        dungeonPlatformButton.type='button';
+        dungeonPlatformButton.className='adventure-fixture-entry';
+        dungeonPlatformButton.hidden=true;
+        dungeonPlatformButton.addEventListener('click',()=>discovery.usePlatform());
+        status.parentElement.append(dungeonPlatformButton);
+
+      }).catch(()=>{if(isCurrent())message('Forgotten Depths records are unavailable');});
+    }
+    dungeonDiscovery?.sampleRoute(now);
+    dungeonDiscovery?.tickWalkway();
+    dungeonDiscovery?.tickRetractions();
+    dungeonDiscovery?.tickFloods();
+    dungeonDiscovery?.tickPlatforms();
+    dungeonDiscovery?.tickTraps();
+    dungeonDiscovery?.tickGravity();
+    dungeonDiscovery?.tickAmbushes();
+    if(dungeonPlatformButton){
+      const action=dungeonDiscovery.platformInteraction();
+      dungeonPlatformButton.hidden=!action;
+      if(action){
+        if(dungeonPlatformButton.textContent!==action.label)dungeonPlatformButton.textContent=action.label;
+        dungeonPlatformButton.disabled=action.busy;
+      }
+    }
+    if(dungeonDiscovery&&now-lastDungeonAttempt>=350){
+      lastDungeonAttempt=now;
+      const discovery=dungeonDiscovery;
+      updateDungeonInventory(discovery);
+      if(mobSession?.admitDungeonEncounter){
+        const session=mobSession;
+        dungeonEncounterRuntime?.admit();
+        const defeat=discovery.recordEncounterDefeat();
+        if(defeat){
+          void defeat.then(committed=>{
+            if(!committed||dungeonDiscovery!==discovery||mobSession!==session)return;
+            session.reconcileDungeonEncounters();
+            message('Dungeon creature defeated');
+          }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        }
+      }
+      const camp=discovery.readCamp(), campKey=camp?camp.id+'/'+camp.status:null;
+      if(campKey!==lastDungeonCamp){
+        lastDungeonCamp=campKey;
+        if(camp)message(camp.sheltered?'Sheltered expedition camp':
+          camp.status==='unfinished'?'Expedition camp needs a roof and posts':'Expedition camp is obstructed or unsupported');
+      }
+      void discovery.recordRoom().then(added=>{
+        if(added&&dungeonDiscovery===discovery)message('Forgotten Depths room discovered');
+      }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+    }
+  }
+  function updateNeedlewalkTrap(){
+    const next=world.base?.celestialFrontierNeedlewalkVault||world.base?.celestialFrontierDungeon?world:null;
+    if(next!==needlewalkTrapWorld){
+      needlewalkTrapWorld=next;
+      needlewalkTrap=null;
+      if(!next)return;
+      const current=()=>world===next&&needlewalkTrapWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
+      const loadTrap=next.base.celestialFrontierDungeon?
+        import('./age-of-integration/frontier-dungeon-traps.mjs').then(module=>module.mountArchipelagoDungeonTrap):
+        import('./age-of-integration/needlewalk-vault-traps.mjs').then(module=>module.mountNeedlewalkVaultTrap);
+      void loadTrap.then(mountTrap=>{
+        if(world!==next||needlewalkTrapWorld!==next)return;
+        needlewalkTrap=mountTrap({world:next,readPlayer:shrinePlayer,isCurrent:current,notify:message,
+          resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))});
+      }).catch(()=>{if(current())message('The dungeon trap mechanism is unavailable.');});
+    }
+    needlewalkTrap?.step();
+  }
+  function updateNeedlewalkRegister(){
+    const next=alphaPreview&&(world.base?.celestialFrontierNeedlewalkVault||world.base?.celestialFrontierDungeon)?world:null;
+    if(next!==needlewalkRegisterWorld){
+      needlewalkRegister?.dispose();
+      needlewalkRegister=null;
+      needlewalkRegisterWorld=next;
+      if(next){
+        const current=()=>world===next&&needlewalkRegisterWorld===next&&!storageReadOnly;
+        const readPlayer=()=>g2CreativeEnabled||nativeDimension?null:shrinePlayer();
+        const loadOwner=next.base.celestialFrontierDungeon?
+          import('./age-of-integration/frontier-dungeon-owner.mjs').then(module=>module.openFrontierDungeon):
+          import('./age-of-integration/needlewalk-register.mjs').then(module=>module.openNeedlewalkRegister);
+        void loadOwner.then(async openOwner=>{
+          const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
+            resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+            readWardenDefeat:()=>world===next?needlewatchEncounter?.downed():null,
+            readTrapWarning:()=>world===next&&needlewalkTrapWorld===next&&mobWriter?.isCurrent()===true?
+              needlewalkTrap?.readWarning?.():null,
+            onOpen(cells){
+              if(!cells.length||!current())return;
+              const [[x,y,z]]=cells;
+              markMobSourceMutation(next);
+              try{refreshEditedMeshes(x,z,y,cells);}
+              catch{
+                for(const chunk of chunks.values())deleteChunkBuffers(chunk);
+                chunks.clear();pending.clear();lastStreamingCenter='';caveFarGpu.invalidate();
+              }
+            },
+          });
+          if(current())needlewalkRegister=owner;
+          else owner?.dispose();
+        }).catch(()=>{if(current())message('The Wind Register record is unavailable.');});
+      }
+    }
+    const warning=needlewalkRegister?.recordTrapWarning?.();
+    if(warning)void warning.catch(()=>{});
+    const action=needlewalkRegister?.interaction();
+    const level=action||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround?null:needlewalkRegister?.level?.();
+    const inspectLevel=needlewalkRegister?.canInspectLevel?.()===true;
+    needlewalkLevelInspect.hidden=!inspectLevel;
+    needlewalkRegisterAction.hidden=!action&&!level;
+    needlewalkRegisterControls.hidden=!action&&!level&&!inspectLevel;
+    if(action){
+      const frontier=world.base?.celestialFrontierDungeon;
+      const kind=frontier?.puzzle.kind;
+      const station=frontier&&frontier.puzzle.stations.findIndex(row=>row.id===action.station)+1;
+      const item=action.item?.name??action.item?.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+      const control=kind==='rune-sequence'?'Activate rune '+station:kind==='paired-switches'?'Flip switch '+station:
+        kind==='weighted-pedestals'?'Inspect weighted pedestals':'Turn '+(frontier?station:action.station)+' dial';
+      const label=action.inscription?'Read Needlewatch inscription':item?'Take '+item:
+        action.source==='dungeon:puzzle:inspect'?'Inspect Wind Register':action.clue?control+' · '+action.clue:'Open concealed stone panel';
+      if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
+    }else if(level){
+      const label='Read '+level.name;
+      if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
+    }
+  }
+  let willowchoirAltar=null,willowchoirCourt=null;
+  const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
+  let frontierInscription=null;
+  function updateFrontierInscription(){
+    if(!frontierInscription&&!world.base?.celestialFrontierStructure)return;
+    if(!frontierInscription){
+      const controls=document.createElement('div');
+      controls.className='world-context-actions';
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='action';
+      button.textContent='Read inscription';
+      controls.append(button);
+      canvas.parentElement.append(controls);
+      frontierInscription={controls,button};
+      button.onclick=event=>{
+        const inscription=readFrontierInscription();
+        if(inscription){
+          message(inscription);
+          const inspected=frontierLandmarkOwner?.inspect();
+          if(inspected)void inspected.catch(()=>message('The Frontier inscription could not be saved'));
+          const recorded=frontierScenarioOwner?.inspect();
+          if(recorded)void recorded.then(reading=>{if(reading)message(reading);})
+            .catch(()=>message('The Frontier watch record could not be saved'));
+        }
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      };
+    }
+    frontierInscription.controls.hidden=!readFrontierInscription();
+  }
+  function readFrontierInscription(){
+    return !nativeDimension&&!g2CreativeEnabled?readMountedArchipelagoInscription(world,shrinePlayer(),
+      (x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))):null;
+  }
+  const publicanObservation={
+    getWorld:()=>world,
+    readPlayer:()=>nativeDimension||g2CreativeEnabled||!(mobSession?.status().health>0)?null:shrinePlayer(),
+    readCitizen:id=>mobSession?.citizenStatus?.(id)
+  };
+  function stockTradeVenue(){return stockDesertCity??(stockSettlement?.openCommerce?stockSettlement:null);}
+  function closeStockCommerce(){
+    stockCommercePanel?.dispose();
+    stockCommercePanel=null;
+    if(stockCommerceDialog?.open)stockCommerceDialog.close();
+    if(stockCommerceControls)stockCommerceControls.hidden=true;
+    if(stockCityInventory)stockCityInventory(stockTradeVenue()?.commerce?.readInventory());
+  }
+  async function mountStockCityInventory(city){
+    try{
+      const {mountPrivateInventory}=await import('./civilization/private-inventory-view.mjs');
+      if(stockTradeVenue()!==city)return;
+      const host=city.commerce;
+      const paidUnits=receipt=>JSON.parse(receipt.outcome).units;
+      const recovered=city.production?.funded??[];
+      if(recovered.length)message('Paid '+recovered.reduce((total,receipt)=>total+paidUnits(receipt),0)+' '+host.currencyLabel+
+        ' for earlier crafting.');
+      stockCityInventory=mountPrivateInventory(document.getElementById('advancedMenu'),host.readInventory(),async recipe=>{
+        if(stockTradeVenue()!==city)return false;
+        try{
+          const crafted=await city.craft(recipe);
+          await host.refresh();
+          if(stockTradeVenue()===city)stockCityInventory?.(host.readInventory());
+          if(!crafted)return false;
+          const {payout}=crafted;
+          if(payout.ok)return 'Paid '+paidUnits(payout.receipt)+' '+host.currencyLabel+'.';
+          return payout.state==='treasury-exhausted'?'The production treasury is empty.':'Payment pending.';
+        }catch{return false;}
+      },null,{recipes:host.craftRecipe?[host.craftRecipe]:[],purse:{read:host.readWallet,label:host.currencyLabel}});
+    }catch{if(stockTradeVenue()===city)message('City inventory unavailable.');}
+  }
+  if(!developmentHost){
+    stockCommerceControls=document.createElement('div');
+    stockCommerceControls.className='world-context-actions';
+    stockCommerceControls.hidden=true;
+    const trade=document.createElement('button');
+    trade.type='button';
+    trade.className='action';
+    trade.textContent='Trade';
+    stockCommerceControls.append(trade);
+    canvas.parentElement.append(stockCommerceControls);
+    stockCommerceDialog=document.createElement('dialog');
+    stockCommerceDialog.className='adventure-fixture-dialog stock-commerce-dialog';
+    stockCommerceDialog.setAttribute('aria-label','Trade at Saffroncup');
+    stockCommerceDialog.addEventListener('close',closeStockCommerce);
+    document.body.append(stockCommerceDialog);
+    trade.addEventListener('click',async()=>{
+      const city=stockTradeVenue();
+      if(!city?.isTradeAvailable()||stockCommerceDialog.open||trade.disabled)return;
+      trade.disabled=true;
+      try{
+        const previous=city.commerce;
+        const [{mountCommercePanel},host]=await Promise.all([
+          import('./age-of-discovery/commerce-interface.mjs'),city.openCommerce()
+        ]);
+        if(!host||!(previous?await host.refresh():host.isAvailable())||stockTradeVenue()!==city)return;
+        if(!previous)void mountStockCityInventory(city);
+        stockCommercePanel=mountCommercePanel(stockCommerceDialog,{...host,onClose:closeStockCommerce});
+        stockCommerceDialog.setAttribute('aria-label','Trade at '+(city.commerceLabel??'Saffroncup'));
+        stockCommerceDialog.showModal();
+      }catch{message('Commerce unavailable.');}
+      finally{trade.disabled=false;}
+    });
+  }
+  const desertCityPublicanCounter=developmentHost?.connectDesertCityPublicanCounter?.(publicanObservation);
+  let hospitalControls=null;
+  const gardenCourtControls=document.createElement('div');
+  gardenCourtControls.className='world-context-actions';
+  gardenCourtControls.hidden=true;
+  const gardenCourtAid=document.createElement('button');
+  gardenCourtAid.type='button';
+  gardenCourtAid.className='action';
+  gardenCourtAid.textContent='Ask Garden-Court Healer for aid';
+  gardenCourtControls.append(gardenCourtAid);
+  if(alphaPreview)canvas.parentElement.append(gardenCourtControls);
+  async function mountGardenCourtHealth(settlement,writer){
+    const healthWorld=world,session=writer.session;
+    const isCurrent=()=>world===healthWorld&&mobSession===session&&mobWriter===writer&&writer.isCurrent()&&!storageReadOnly;
+    const readPlayer=()=>!nativeDimension&&!g2CreativeEnabled?shrinePlayer():null;
+    try{
+      const {openGardenCourtHealth}=await import('./civilization/garden-court-health.mjs');
+      if(!isCurrent())return;
+      const owner=await openGardenCourtHealth({
+        indexedDB:databaseFactory,createTreatment:settlement.createTemperateTreatment,
+        readTreatment:()=>readPlayer()?settlement.readTemperateTreatment():null,isPatientPresent:()=>Boolean(readPlayer()),
+        isCurrent,legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
+        authorizeDamage(event){
+          if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          const source=session.engine.get(event.source);
+          return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
+            session.query.residentAt(source.position);
+        },
+        candidateRespawn(){
+          const spawn=newPlayer(healthWorld);
+          return isCurrent()&&Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&
+            Math.abs(player.feet-spawn.feet)<.2&&!collides(healthWorld,player.x,player.feet,player.z);
+        },
+      });
+      if(!owner||!isCurrent()||!session.useCanonicalHealth(owner.health)){owner?.close();return;}
+      gardenCourtHealth=owner;
+      if(owner.health.project()?.health===0){respawnPrototype();void session.revive();}
+    }catch{if(isCurrent())message('The Garden-Court health record is unavailable.');}
+  }
+  gardenCourtAid.onclick=async event=>{
+    const owner=gardenCourtHealth;
+    if(!owner?.observe()||nativeDimension||g2CreativeEnabled)return;
+    gardenCourtAid.disabled=true;
+    try{
+      const result=await owner.treat();
+      if(owner!==gardenCourtHealth)return;
+      if(result.ok){
+        const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+        message('Garden-Court Healer restored '+(healthAfter-healthBefore)+' health.');
+      }else message(result.reason==='full-health'?'Your health is already full.':'Stand in the staffed treatment room for aid.');
+    }catch{if(owner===gardenCourtHealth)message('The treatment could not be saved. Try again.');}
+    finally{gardenCourtAid.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+  };
+  if(connectAvalancheHospital&&avalancheHospitalHealer){
+    hospitalControls=document.createElement('div');
+    hospitalControls.className='world-context-actions';
+    hospitalControls.hidden=true;
+    const treatment=document.createElement('button');
+    treatment.type='button';
+    treatment.className='action';
+    treatment.textContent='Ask Avalanche Field Healer for aid';
+    hospitalControls.append(treatment);
+    canvas.parentElement.append(hospitalControls);
+    const readPlayer=()=>g2CreativeEnabled?null:shrinePlayer();
+    mountAvalancheHealth=session=>{
+      if(!session)return;
+      const hospitalWorld=world;
+      const isCurrent=()=>mobSession===session&&world===hospitalWorld&&!storageReadOnly;
+      void connectAvalancheHospital({ getWorld:()=>world,readPlayer,isCurrent,
+        readHealer:()=>session.aimedCitizen?.(avalancheHospitalHealer.id,eye(),facing()),
+        legacyHealth:()=>session.status().health,
+        now:()=>Math.floor(session.status().elapsed*1000),
+        authorizeDamage(event){
+          if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          const source=session.engine.get(event.source);
+          return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
+            session.query.residentAt(source.position);
+        },
+        candidateRespawn(){
+          if(!isCurrent())return false;
+          const spawn=newPlayer(hospitalWorld);
+          return Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&Math.abs(player.feet-spawn.feet)<.2&&
+            !collides(hospitalWorld,player.x,player.feet,player.z);
+        },
+      }).then(owner=>{
+        if(!owner||!isCurrent()||!session.useCanonicalHealth(owner.health)){owner?.close();return;}
+        avalancheHealth=owner;
+        if(owner.health.project()?.health===0){
+          respawnPrototype();
+          void session.revive();
+        }
+      }).catch(()=>{if(isCurrent())message('The field hospital health record is unavailable.');});
+    };
+    mountAvalancheHealth(mobSession);
+    treatment.onclick=async event=>{
+      const owner=avalancheHealth;
+      if(!owner?.observe())return;
+      treatment.disabled=true;
+      try{
+        const result=await owner.treat();
+        if(owner!==avalancheHealth)return;
+        if(result.ok){
+          const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+          message('Avalanche Field Healer restored '+(healthAfter-healthBefore)+' health.');
+        }else message(result.reason==='full-health'?'Your health is already full.':'Face the field healer in the treatment room for aid.');
+      }catch{if(owner===avalancheHealth)message('The treatment could not be saved. Try again.');}
+      finally{treatment.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+    };
+  }
+  const observedInstitutions=new Set();
+  let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null,closeStockCinnabar=null;
+  let stockTemple=null;
+  let windcutAdventureWorld=null,windcutAdventure=null,windcutJournal=null,windcutMount=null;
+  let hollowAdventure=null,hollowJournal=null,hollowMount=null,lanterncapAction=null;
+  let returnAdventure=null,returnJournal=null,returnMount=null;
+  let crewAdventure=null,crewJournal=null,crewMount=null;
+  let returnMarkAdventure=null,returnMarkJournal=null,returnMarkMount=null;
+  let readingNeedleAdventure=null,readingNeedleJournal=null,readingNeedleMount=null;
+  let sealedRegisterAdventure=null,sealedRegisterJournal=null,sealedRegisterMount=null;
+  let settlesNeedleAdventure=null,settlesNeedleJournal=null,settlesNeedleMount=null;
+  let frontierExpedition=null,frontierExpeditionMount=null,frontierExpeditionJournals=[];
+  let frontierRouteOwner=null,frontierRouteMount=null,frontierRouteResolved=false,frontierProgressJournal=null;
+  let frontierLandmarkOwner=null,frontierLandmarkMount=null,frontierLandmarkResolved=false;
+  let frontierFaunaOwner=null,frontierFaunaMount=null,frontierFaunaResolved=false;
+  let frontierScenarioOwner=null,frontierScenarioMount=null,frontierScenarioResolved=false;
+  let frontierArenaMount=null,frontierArenaResolved=false,frontierArenaAction=null;
+  let frontierAchievementOwner=null,frontierAchievementMount=null;
+  let visibleFrontierAchievements='';
+  function disposeWindcutAdventure(){
+    frontierProgressJournal?.dispose();frontierProgressJournal=null;
+    frontierRouteOwner?.dispose();frontierRouteOwner=null;frontierRouteMount=null;frontierRouteResolved=false;
+    frontierLandmarkOwner?.dispose();frontierLandmarkOwner=null;frontierLandmarkMount=null;frontierLandmarkResolved=false;
+    frontierFaunaOwner?.dispose();frontierFaunaOwner=null;frontierFaunaMount=null;frontierFaunaResolved=false;
+    frontierScenarioOwner?.dispose();frontierScenarioOwner=null;frontierScenarioMount=null;frontierScenarioResolved=false;
+    frontierArenaOwner?.dispose();frontierArenaOwner=null;frontierArenaOwnerWorld=null;frontierArenaMount=null;frontierArenaResolved=false;
+    frontierArenaAction?.remove();frontierArenaAction=null;
+    frontierAchievementOwner?.dispose();frontierAchievementOwner=null;frontierAchievementMount=null;
+    visibleFrontierAchievements='';
+    for(const entry of frontierExpeditionJournals)entry.dispose();
+    frontierExpeditionJournals=[];
+    frontierExpedition?.dispose();frontierExpedition=null;frontierExpeditionMount=null;
+    settlesNeedleJournal?.dispose();settlesNeedleJournal=null;
+    settlesNeedleAdventure?.dispose();settlesNeedleAdventure=null;settlesNeedleMount=null;
+    sealedRegisterJournal?.dispose();sealedRegisterJournal=null;
+    sealedRegisterAdventure?.dispose();sealedRegisterAdventure=null;sealedRegisterMount=null;
+    readingNeedleJournal?.dispose();readingNeedleJournal=null;
+    readingNeedleAdventure?.dispose();readingNeedleAdventure=null;readingNeedleMount=null;
+    returnMarkJournal?.dispose();returnMarkJournal=null;
+    returnMarkAdventure?.dispose();returnMarkAdventure=null;returnMarkMount=null;
+    crewJournal?.dispose();crewJournal=null;
+    crewAdventure?.dispose();crewAdventure=null;crewMount=null;
+    returnJournal?.dispose();returnJournal=null;
+    returnAdventure?.dispose();returnAdventure=null;returnMount=null;
+    hollowJournal?.dispose();hollowJournal=null;
+    hollowAdventure?.dispose();hollowAdventure=null;hollowMount=null;
+    lanterncapAction?.remove();lanterncapAction=null;
+    windcutJournal?.dispose();windcutJournal=null;
+    windcutAdventure?.dispose();windcutAdventure=null;windcutMount=null;
+  }
+  function updateWindcutAdventure(){
+    const currentWorld=world;
+    if(windcutAdventureWorld!==currentWorld){
+      disposeWindcutAdventure();
+      windcutAdventureWorld=currentWorld;
+    }
+    const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&
+      !g2CreativeEnabled&&!g2Active()&&!nativeDimension&&mobWriter?.isCurrent()===true;
+    const readPlayer=()=>isCurrent()&&help.hidden&&!exploration.isOpen()?player:null;
+    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    const ports={indexedDB:databaseFactory,world:currentWorld,readPlayer,resident,isCurrent,readSight:()=>({eye:eye(),direction:facing()})};
+    const journalFor=(mount,owner,{id,name},trackingHint,readLore)=>mount({root:status.parentElement,owner,readLore,
+      readAchievements:()=>frontierAchievementOwner?.read()??[],
+      pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure,questId:id,questName:name,trackingHint,
+      trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
+    const profile=currentWorld.base?.generationProfile;
+    const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
+    const readRoutes=()=>frontierRouteOwner?.readEvidence();
+    const readSightings=()=>readPlayer()?mobSession?.observeNativeFauna?.(eye(),facing())??[]:[];
+    function openAchievementJournal(journal){
+      frontierProgressJournal??=journal.mountFrontierAchievementJournal({root:status.parentElement,
+        readAchievements:()=>frontierAchievementOwner?.read()??[],
+        readLore:()=>frontierArenaOwner?.readLore(),
+        pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure});
+    }
+    if(!frontierRouteResolved&&!frontierRouteMount&&isCurrent()&&currentWorld.base?.celestialFrontierArchipelago){
+      const mount=Promise.all([import('./age-of-integration/frontier-route-owner.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([routes,journal])=>{
+        const owner=await routes.openFrontierRouteOwner(ports);
+        if(frontierRouteMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierRouteResolved=true;
+        if(!owner)return;
+        frontierRouteOwner=owner;
+        openAchievementJournal(journal);
+      }).catch(()=>{
+        if(frontierRouteMount!==mount||!isCurrent())return;
+        frontierRouteResolved=true;
+        message('Frontier route records are unavailable');
+      }).finally(()=>{if(frontierRouteMount===mount)frontierRouteMount=null;});
+      frontierRouteMount=mount;
+    }
+    const routeAdvance=frontierRouteOwner?.advance();
+    if(routeAdvance)void routeAdvance.catch(()=>{if(isCurrent())message('The Frontier route could not be saved');});
+    if(!frontierLandmarkResolved&&!frontierLandmarkMount&&isCurrent()&&
+       (currentWorld.base?.celestialFrontierStructure||currentWorld.base?.celestialFrontierCavern)){
+      const mount=Promise.all([import('./age-of-integration/frontier-landmark-owner.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([landmarks,journal])=>{
+        const owner=await landmarks.openFrontierLandmarkOwner({...ports,readRoutes});
+        if(frontierLandmarkMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierLandmarkResolved=true;
+        if(!owner)return;
+        frontierLandmarkOwner=owner;
+        openAchievementJournal(journal);
+      }).catch(()=>{
+        if(frontierLandmarkMount!==mount||!isCurrent())return;
+        frontierLandmarkResolved=true;
+        message('Frontier landmark records are unavailable');
+      }).finally(()=>{if(frontierLandmarkMount===mount)frontierLandmarkMount=null;});
+      frontierLandmarkMount=mount;
+    }
+    const landmarkAdvance=frontierLandmarkOwner?.advance();
+    if(landmarkAdvance)void landmarkAdvance.catch(()=>{if(isCurrent())message('The Frontier landmark could not be saved');});
+    if(!frontierFaunaResolved&&!frontierFaunaMount&&isCurrent()&&frontierFaunaLayoutForGenerator(profile?.generator)){
+      const mount=Promise.all([import('./age-of-integration/frontier-fauna-observation.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([fauna,journal])=>{
+        const owner=await fauna.openFrontierFaunaObservation({...ports,fauna:nativeFauna,readSightings});
+        if(frontierFaunaMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierFaunaResolved=true;
+        if(!owner)return;
+        frontierFaunaOwner=owner;
+        openAchievementJournal(journal);
+      }).catch(()=>{
+        if(frontierFaunaMount!==mount||!isCurrent())return;
+        frontierFaunaResolved=true;
+        message('Frontier wildlife records are unavailable');
+      }).finally(()=>{if(frontierFaunaMount===mount)frontierFaunaMount=null;});
+      frontierFaunaMount=mount;
+    }
+    const faunaAdvance=frontierFaunaOwner?.advance();
+    if(faunaAdvance)void faunaAdvance.then(id=>{
+      if(id&&isCurrent())message('Wildlife recorded · '+nativeFauna.find(owner=>owner.species.id===id)?.species.displayName);
+    }).catch(()=>{if(isCurrent())message('The Frontier wildlife sighting could not be saved');});
+    if(!frontierScenarioResolved&&!frontierScenarioMount&&isCurrent()&&frontierScenarioForGenerator(profile?.generator)){
+      const mount=Promise.all([import('./age-of-integration/frontier-timed-scenario.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([scenarios,journal])=>{
+        const owner=await scenarios.openFrontierTimedScenario({...ports,fauna:nativeFauna,readSightings,
+          readPhase:()=>sampleSkyClock(skyClock,performance.now())});
+        if(frontierScenarioMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierScenarioResolved=true;
+        if(!owner)return;
+        frontierScenarioOwner=owner;
+        openAchievementJournal(journal);
+      }).catch(()=>{
+        if(frontierScenarioMount!==mount||!isCurrent())return;
+        frontierScenarioResolved=true;
+        message('Frontier watch records are unavailable');
+      }).finally(()=>{if(frontierScenarioMount===mount)frontierScenarioMount=null;});
+      frontierScenarioMount=mount;
+    }
+    const scenarioAdvance=frontierScenarioOwner?.advance();
+    if(scenarioAdvance)void scenarioAdvance.then(reading=>{if(reading&&isCurrent())message(reading);})
+      .catch(()=>{if(isCurrent())message('The Frontier watch record could not be saved');});
+    if(!frontierArenaResolved&&!frontierArenaMount&&isCurrent()&&frontierEncounterForGenerator(profile?.generator)){
+      const mount=Promise.all([import('./age-of-integration/frontier-encounter-settlement.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([encounters,journal])=>{
+        const owner=await encounters.openFrontierEncounterSettlement({...ports,
+          readDowned:()=>readPlayer()?frontierLiveArena?.downed():null});
+        if(frontierArenaMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierArenaResolved=true;
+        if(!owner)return;
+        frontierArenaOwner=owner;
+        frontierArenaOwnerWorld=currentWorld;
+        openAchievementJournal(journal);
+        const actions=document.createElement('div'),collect=document.createElement('button');
+        actions.className='world-context-actions';
+        actions.hidden=true;
+        collect.type='button';
+        collect.className='action';
+        collect.textContent='Recover Frontier relic';
+        collect.onclick=async()=>{
+          if(frontierArenaOwner!==owner)return;
+          collect.disabled=true;
+          try{
+            const recovered=await owner.collect();
+            if(recovered&&frontierArenaOwner===owner){
+              frontierProgressJournal?.refresh();
+              message('Recovered '+recovered);
+            }
+          }catch{if(frontierArenaOwner===owner)message('The Frontier relic could not be saved');}
+          finally{collect.disabled=false;}
+        };
+        actions.append(collect);
+        canvas.parentElement.append(actions);
+        frontierArenaAction=actions;
+      }).catch(()=>{
+        if(frontierArenaMount!==mount||!isCurrent())return;
+        frontierArenaResolved=true;
+        message('Frontier encounter records are unavailable');
+      }).finally(()=>{if(frontierArenaMount===mount)frontierArenaMount=null;});
+      frontierArenaMount=mount;
+    }
+    if(frontierArenaAction)frontierArenaAction.hidden=!frontierArenaOwner?.collectible();
+    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&isFrontierExpeditionGenerator(profile?.generator)){
+      const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openFrontierExpedition({...ports,readResources,
+          readDungeon:()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.questEvidence?.():null});
+        if(!owner)return;
+        if(frontierExpeditionMount!==mount||!isCurrent()){owner.dispose();return;}
+        frontierExpedition=owner;
+        frontierExpeditionJournals=owner.chapters.map(({definition,owner:chapter})=>
+          journalFor(journal.mountCandidateAdventureJournal,chapter,definition,definition.description,owner.readLore));
+      }).catch(()=>{if(isCurrent())message('Frontier expedition records are unavailable');})
+        .finally(()=>{if(frontierExpeditionMount===mount)frontierExpeditionMount=null;});
+      frontierExpeditionMount=mount;
+    }
+    if(frontierExpedition&&isCurrent()){
+      for(const {owner} of frontierExpedition.chapters){
+        const progressed=owner.advance();
+        if(!progressed)continue;
+        void progressed.then(updated=>{if(updated)frontierExpeditionJournals[0]?.refresh();}).catch(()=>{});
+        break;
+      }
+    }
+    if(!windcutMount&&!windcutAdventure&&isCurrent()&&isSurveyedFrontierGenerator(profile?.generator)&&
+       Number.isSafeInteger(currentWorld.base?.celestialFrontierGate?.launch)){
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!isCurrent())return;
+        const owner=await adventure.openFirstAscent(ports);
+        if(!owner)return;
+        if(windcutMount!==mount||!isCurrent()){owner.dispose();return;}
+        windcutAdventure=owner;
+        windcutJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.firstAscentQuest,
+          'Follow the survey crew from the lower Windcut launch.',()=>isCurrent()&&
+            adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure));
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Windcut survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{
+        if(windcutMount===mount&&result!==false)windcutMount=null;
+      });
+      windcutMount=mount;
+    }
+    const ascent=windcutAdventure;
+    if(!hollowMount&&!hollowAdventure&&isCurrent()&&ascent?.status()==='completed'&&
+       currentWorld.base?.celestialFrontierLanterncaps?.length){
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openUnderCrown(ports,()=>windcutAdventure===ascent&&ascent.status()==='completed');
+        if(!owner)return;
+        if(hollowMount!==mount||!isCurrent()){owner.dispose();return;}
+        hollowAdventure=owner;
+        hollowJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.underCrownQuest,
+          'Follow either side passage into Windcut Hollow.');
+        const action=document.createElement('button');
+        action.type='button';action.className='adventure-fixture-entry';action.hidden=true;
+        action.textContent='Examine Hollow Lanterncap';
+        action.onclick=async()=>{
+          action.disabled=true;
+          try{if(await owner.inspect())message('Hollow Lanterncap recorded in the Adventure Journal.');}
+          catch{if(isCurrent())message('The Lanterncap record could not be saved. Try again.');}
+          finally{action.disabled=false;}
+        };
+        status.parentElement.append(action);lanterncapAction=action;
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Windcut Hollow records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(hollowMount===mount&&result!==false)hollowMount=null;});
+      hollowMount=mount;
+    }
+    if(!isCurrent()){
+      returnAdventure?.resetMovement();
+      frontierExpedition?.resetMovement();
+      frontierRouteOwner?.resetMovement();
+      frontierScenarioOwner?.resetMovement();
+    }
+    const hollow=hollowAdventure;
+    if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openReturnRoute(ports,()=>hollowAdventure===hollow&&hollow.status()==='completed');
+        if(!owner)return;
+        if(returnMount!==mount||!isCurrent()){owner.dispose();return;}
+        returnAdventure=owner;
+        returnJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.returnRouteQuest,
+          'Start at the original north Gleamstep landing.');
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Gleamstep survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(returnMount===mount&&result!==false)returnMount=null;});
+      returnMount=mount;
+    }
+    const route=returnAdventure;
+    const readHarvest=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null;
+    if(!crewMount&&!crewAdventure&&isCurrent()&&route?.status()==='completed'&&readHarvest()){
+      const mount=Promise.all([import('./veilreach-expansion/gleamstep-crew-cordage-quest.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const current=()=>isCurrent()&&returnAdventure===route&&route.status()==='completed'&&Boolean(readHarvest());
+        if(!current())return;
+        const owner=await adventure.openCrewCordageQuest({indexedDB:databaseFactory,world:currentWorld,
+          isCurrent:current,readHarvest});
+        if(crewMount!==mount||!current()){owner.dispose();return;}
+        crewAdventure=owner;
+        crewJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.crewCordageQuest,
+          'Gather Plant Fiber from the rooted rush on the Gleamstep terraces.');
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Gleamstep crew records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(crewMount===mount&&result!==false)crewMount=null;});
+      crewMount=mount;
+    }
+    const crew=crewAdventure;
+    if(crew&&isCurrent()){
+      const advance=crew.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&crewAdventure===crew)crewJournal?.refresh();
+      }).catch(()=>{});
+    }
+    if(!returnMarkMount&&!returnMarkAdventure&&isCurrent()&&crew?.status()==='completed'&&
+        currentWorld.base?.celestialFrontierNeedlewatchRelay&&readHarvest()){
+      const current=()=>isCurrent()&&crewAdventure===crew&&crew.status()==='completed'&&Boolean(readHarvest());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openMissingReturnMark({...ports,isCurrent:current},current,readHarvest);
+        if(!owner)return;
+        if(returnMarkMount!==mount||!current()){owner.dispose();return;}
+        returnMarkAdventure=owner;
+        returnMarkJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.missingReturnMarkQuest,
+          'Find the original Needlewatch sighting line and craft the Survey Marker Plates.');
+      }).catch(()=>{
+        if(current()){
+          message('Needlewatch survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(returnMarkMount===mount&&result!==false)returnMarkMount=null;});
+      returnMarkMount=mount;
+    }
+    if(returnMarkAdventure&&isCurrent()){
+      const owner=returnMarkAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&returnMarkAdventure===owner)returnMarkJournal?.refresh();
+      }).catch(()=>{});
+    }
+    const mark=returnMarkAdventure;
+    if(!readingNeedleMount&&!readingNeedleAdventure&&isCurrent()&&mark?.status()==='completed'&&
+       currentWorld.base?.celestialFrontierNeedlewalkVault&&currentWorld.base?.celestialFrontierBotany&&readHarvest()){
+      const current=()=>isCurrent()&&returnMarkAdventure===mark&&mark.status()==='completed'&&Boolean(readHarvest());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openReadingNeedle(ports,current,readHarvest);
+        if(!owner)return;
+        if(readingNeedleMount!==mount||!current()){owner.dispose();return;}
+        readingNeedleAdventure=owner;
+        readingNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.readingNeedleQuest,
+          'Assemble a Wind Reader, then descend the original stair to the Survey Vault.');
+      }).catch(()=>{
+        if(current()){
+          message('Needlewalk survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(readingNeedleMount===mount&&result!==false)readingNeedleMount=null;});
+      readingNeedleMount=mount;
+    }
+    if(readingNeedleAdventure&&isCurrent()){
+      const owner=readingNeedleAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&readingNeedleAdventure===owner)readingNeedleJournal?.refresh();
+      }).catch(()=>{});
+    }
+    const reading=readingNeedleAdventure;
+    const readRegister=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.adventureEvidence?.()??null:null;
+    const observeConcealed=()=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
+      needlewalkRegister?.observeConcealed?.()??null:null;
+    if(!sealedRegisterMount&&!sealedRegisterAdventure&&isCurrent()&&reading?.status()==='completed'&&readRegister()){
+      const current=()=>isCurrent()&&readingNeedleAdventure===reading&&reading.status()==='completed'&&Boolean(readRegister());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openSealedRegister(ports,current,readRegister,observeConcealed);
+        if(!owner)return;
+        if(sealedRegisterMount!==mount||!current()){owner.dispose();return;}
+        sealedRegisterAdventure=owner;
+        sealedRegisterJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.sealedRegisterQuest,
+          'Inspect the solved Wind Register, then enter the concealed part of the Vault.');
+      }).catch(()=>{
+        if(current()){
+          message('The sealed register record is unavailable');
+          return false;
+        }
+      }).then(result=>{if(sealedRegisterMount===mount&&result!==false)sealedRegisterMount=null;});
+      sealedRegisterMount=mount;
+    }
+    if(sealedRegisterAdventure&&isCurrent()){
+      const owner=sealedRegisterAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&sealedRegisterAdventure===owner)sealedRegisterJournal?.refresh();
+      }).catch(()=>{});
+    }
+    const sealed=sealedRegisterAdventure;
+    if(!settlesNeedleMount&&!settlesNeedleAdventure&&isCurrent()&&sealed?.status()==='completed'&&readRegister()&&readHarvest()){
+      const current=()=>isCurrent()&&sealedRegisterAdventure===sealed&&sealed.status()==='completed'&&
+        Boolean(readRegister())&&Boolean(readHarvest());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openNeedleSettles(ports,current,readRegister,readHarvest);
+        if(!owner)return;
+        if(settlesNeedleMount!==mount||!current()){owner.dispose();return;}
+        settlesNeedleAdventure=owner;
+        settlesNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.settlesNeedleQuest,
+          'Inspect the recovered Spirit Level, craft its replacement bearing and return to the Needlewatch sighting line.');
+      }).catch(()=>{
+        if(current()){
+          message('The Spirit Level journal record is unavailable');
+          return false;
+        }
+      }).then(result=>{if(settlesNeedleMount===mount&&result!==false)settlesNeedleMount=null;});
+      settlesNeedleMount=mount;
+    }
+    if(settlesNeedleAdventure&&isCurrent()){
+      const owner=settlesNeedleAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&settlesNeedleAdventure===owner)settlesNeedleJournal?.refresh();
+      }).catch(()=>{});
+    }
+    const readDungeonSettlement=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.settlementEvidence?.():null;
+    const expeditionChapters=frontierExpedition?.chapters??[];
+    if(!frontierAchievementMount&&!frontierAchievementOwner&&isCurrent()&&
+       (returnAdventure?.status()==='completed'||readResources()?.events.length||readDungeonSettlement()||
+        expeditionChapters.some(({owner})=>owner.status()==='completed')||
+        frontierRouteOwner?.readEvidence()?.receipts.length||
+        frontierLandmarkOwner?.readEvidence()?.receipts.length||
+        frontierFaunaOwner?.readEvidence()?.receipts.length||
+        frontierScenarioOwner?.readEvidence()||
+        frontierArenaOwner?.readEvidence()?.receipts.length||
+        currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
+      const readQuestSettlement=id=>{
+        for(const chapter of [returnAdventure,settlesNeedleAdventure,...(frontierExpedition?.chapters??[]).map(row=>row.owner)]){
+          const evidence=chapter?.settlementEvidence();
+          if(evidence?.questId===id)return evidence;
+        }
+        return null;
+      };
+      const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
+        if(!isCurrent())return;
+        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources,readDungeonSettlement,
+          readRoutes,readLandmarks:()=>frontierLandmarkOwner?.readEvidence(),
+          readFauna:()=>frontierFaunaOwner?.readEvidence(),readScenario:()=>frontierScenarioOwner?.readEvidence(),
+          readEncounters:()=>frontierArenaOwner?.readEvidence()});
+        if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierAchievementOwner=owner;
+      }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})
+        .finally(()=>{if(frontierAchievementMount===mount)frontierAchievementMount=null;});
+      frontierAchievementMount=mount;
+    }
+    const achievement=frontierAchievementOwner;
+    if(achievement&&isCurrent()){
+      const visible=achievement.read().map(definition=>definition.id).join(',');
+      if(visible!==visibleFrontierAchievements){
+        visibleFrontierAchievements=visible;
+        (returnJournal??windcutJournal??frontierExpeditionJournals[0]??frontierProgressJournal)?.refresh();
+      }
+    }
+    const award=achievement?.advance();
+    if(award)void award.then(definition=>{
+      if(!definition||frontierAchievementOwner!==achievement||!isCurrent())return;
+      message('Achievement earned · '+definition.name);
+    }).catch(()=>{if(frontierAchievementOwner===achievement&&isCurrent())message('The achievement could not be saved');});
+    if(!readPlayer()){
+      if(lanterncapAction)lanterncapAction.hidden=true;
+      return;
+    }
+    if(ascent)void Promise.resolve(ascent.advance()).catch(()=>{});
+    if(returnAdventure)void Promise.resolve(returnAdventure.advance()).catch(()=>{});
+    if(hollowAdventure){
+      void Promise.resolve(hollowAdventure.advance()).catch(()=>{});
+      lanterncapAction.hidden=!hollowAdventure.canInspect();
+    }
+  }
+  window.addEventListener('pagehide',disposeWindcutAdventure,{once:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)return;
+    returnAdventure?.resetMovement();
+    frontierExpedition?.resetMovement();
+    frontierRouteOwner?.resetMovement();
+    frontierScenarioOwner?.resetMovement();
+  });
+
+  function updateInstitutionDiscovery(){
+    if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
+    if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
+      const active=world,lease=villagePlayLease;
+      stockInstitutionWorld=active;
+      readStockInstitution=null;
+      closeStockCinnabar?.();closeStockCinnabar=null;
+      stockTemple?.close();stockTemple=null;
+      institutionPresent=null;
+      observedInstitutions.clear();
+      const generator=active.base?.generationProfile?.generator;
+      const reviewedDesertTown=generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR&&active.seed===alphaReviewedWesternTownSeed;
+      if(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||reviewedDesertTown){
+        const current=()=>world===active&&villagePlayLease===lease&&lease.isCurrent();
+        const openVisits=reviewedDesertTown?
+          import('./civilization/town-citizens.mjs').then(module=>module.openReviewedDesertCinnabarTownVisits):
+          active.seed===180?
+          import('./civilization/seed180-village-visits.mjs').then(module=>module.openCombinedSeed180VillageVisits):
+          active.seed===19?import('./civilization/town-citizens.mjs').then(module=>module.openCombinedCinnabarTownVisits):
+          import('./civilization/desert-city-resident.mjs').then(module=>module.openCombinedDesertCityVisits);
+        void openVisits.then(open=>open({indexedDB:rawDatabase,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current}))
+          .then(stock=>{
+            if(!stock||!current())return;
+            readStockInstitution=stock.observe;
+            if(stock.connectCinnabarQuest)closeStockCinnabar=mountCinnabarQuest(stock.connectCinnabarQuest,stock.observe,current);
+            if(stock.temple){
+              const available=()=>current()&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
+              let ownerPromise;
+              const open=()=>ownerPromise??=stock.temple.connect(available).catch(error=>{ownerPromise=null;throw error;});
+              stockTemple=mountTempleControls({open,readVisit:()=>available()?stock.temple.read():null,
+                closeOwner:()=>void ownerPromise?.then(owner=>owner.close(),()=>{})});
+            }
+          }).catch(()=>{});
+      }
+    }
+    const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
+      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlement?.observe?.()??readStockInstitution?.()??null;
+    if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
+      observedInstitutions.add(visit.id);
+    institutionPresent=visit?.id??null;
+    updateCinnabarQuest?.(visit);
+  }
+  function mountCinnabarQuest(connect,observe,isHostCurrent){
+    const questWorld=world,readRevision=createMobSourceRevision(questWorld);
+    let closed=false,quest=null,questJournal=null;
+    const isCurrent=()=>!closed&&world===questWorld&&isHostCurrent()&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&!g2Active();
+    const readVisit=()=>{
+      if(!isCurrent())return null;
+      const visit=observe();
+      return visit?{...visit,sourceRevision:readRevision()}:null;
+    };
+    const controls=document.createElement('div');
+    controls.className='world-context-actions';
+    controls.hidden=true;
+    const begin=document.createElement('button');
+    begin.type='button';
+    begin.className='action';
+    controls.append(begin);
+    canvas.parentElement.append(controls);
+    const close=()=>{
+      closed=true;
+      updateCinnabarQuest=null;
+      questJournal?.dispose();
+      quest?.dispose();
+      controls.remove();
+      window.removeEventListener('pagehide',close);
+    };
+    window.addEventListener('pagehide',close,{once:true});
+    void Promise.all([
+      connect(readVisit,isCurrent),
+      import('./age-of-discovery/first-descent-journal.mjs')
+    ]).then(([owner,journal])=>{
+      if(!isCurrent()){owner.dispose();return;}
+      quest=owner;
+      begin.textContent=owner.questName;
+      function showJournal(){
+        if(questJournal||!isCurrent()||owner.status()==='available')return;
+        questJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
+          resumeWorld:resumeAdventure,questId:owner.questId,questName:owner.questName,
+          trackingHint:'Follow the arcade to the low red market court.',
+          trackLandmark:close=>isCurrent()&&exploration.openLandmark(
+            owner.status()==='active'?owner.arrivalId:owner.marketId,close)});
+      }
+      showJournal();
+      begin.onclick=async()=>{
+        begin.disabled=true;
+        try{
+          if(await owner.begin()){
+            showJournal();
+            message(owner.questName+' started');
+          }
+        }catch{if(isCurrent())message('The Cinnabar quest could not be started');}
+        finally{begin.disabled=false;canvas.focus({preventScroll:true});}
+      };
+      let lastMarketAttempt=-Infinity;
+      updateCinnabarQuest=visit=>{
+        const available=visit?.id===owner.arrivalId&&owner.canBegin();
+        if(controls.hidden===available)controls.hidden=!available;
+        if(visit?.id!==owner.marketId||owner.status()!=='active')return;
+        const now=performance.now();
+        if(now-lastMarketAttempt<500)return;
+        lastMarketAttempt=now;
+        void Promise.resolve(owner.recordMarket()).then(recorded=>{
+          if(recorded&&isCurrent())message('Cinnabar market recorded in the Adventure Journal');
+        }).catch(()=>{if(isCurrent())message('The Cinnabar market could not be recorded');});
+      };
+    }).catch(()=>{if(isCurrent())message('The Cinnabar Adventure Journal is unavailable');});
+    return close;
+  }
+  if(civGameFixture&&launchOptions.has('civ-cinnabar-quest')&&developmentHost?.connectCinnabarQuest)
+    mountCinnabarQuest(developmentHost.connectCinnabarQuest,()=>developmentHost.readInstitutionVisit(()=>world,shrinePlayer),()=>true);
+  function readWillowchoirVisit(){
+    if(willowchoirAltar)return willowchoirAltar.read();
+    const candidate=developmentHost?.connectWillowchoir?.(()=>world,shrinePlayer);
+    const visit=candidate?.read()??null;
+    if(visit)willowchoirAltar=candidate;
+    return visit;
+  }
+  function readWillowchoirCourt(){
+    if(willowchoirCourt)return willowchoirCourt.read();
+    const candidate=developmentHost?.connectWillowchoirCourt?.(()=>world,shrinePlayer);
+    const visit=candidate?.read()??null;
+    if(visit)willowchoirCourt=candidate;
+    return visit;
+  }
+  let willowchoirQuest=null,willowchoirQuestControls=null,updateWillowchoirQuestControls=null;
+  if(civGameFixture&&hillwoodScholar&&developmentHost?.connectWillowchoirQuest&&
+     new URLSearchParams(location.search).has('civ-willowchoir-quest')){
+    const readScholar=()=>!g2CreativeEnabled&&shrinePlayer()?.onGround?
+      mobSession?.aimedCitizen?.(hillwoodScholar.id,eye(),facing())??null:null;
+    willowchoirQuestControls=document.createElement('div');
+    willowchoirQuestControls.className='world-context-actions';
+    willowchoirQuestControls.hidden=true;
+    const speak=document.createElement('button');
+    speak.type='button';
+    speak.className='action';
+    willowchoirQuestControls.append(speak);
+    canvas.parentElement.append(willowchoirQuestControls);
+    void Promise.all([developmentHost.connectWillowchoirQuest(readScholar,()=>g2CreativeEnabled?null:readWillowchoirVisit()),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(([owner,journal])=>{
+      willowchoirQuest=owner;
+      let questJournal=null;
+      const studyLandmark='hillwood-study';
+      const showJournal=()=>{
+        if(questJournal||!hillwoodScholar.isCurrent()||owner.status()==='available')return;
+        // Acceptance is recorded only after speaking to this registered scholar at the study.
+        exploration.observeInstitution({id:studyLandmark,label:'Hillwood Study',point:hillwoodScholar.study.map(Math.floor)});
+        questJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
+          resumeWorld:resumeAdventure,questId:'discovery:quest:willowchoir-visit',questName:'A Visit to Willowchoir',
+          trackingHint:'Read the altar inscription at Willowchoir, then report to the Hillwood Scholar.',
+          trackLandmark:close=>hillwoodScholar.isCurrent()&&owner.status()==='ready'&&exploration.openLandmark(studyLandmark,close)});
+      };
+      showJournal();
+      updateWillowchoirQuestControls=()=>{
+        const hidden=!owner.canSpeak();
+        if(willowchoirQuestControls.hidden!==hidden)willowchoirQuestControls.hidden=hidden;
+        if(hidden)return;
+        const label=owner.status()==='ready'?'Report to Hillwood Scholar':'Ask Hillwood Scholar about Willowchoir';
+        if(speak.textContent!==label)speak.textContent=label;
+      };
+      speak.onclick=async()=>{
+        speak.disabled=true;
+        try{
+          if(!await owner.speak()){message('The Hillwood Scholar is unavailable.');return;}
+          showJournal();
+          message(owner.status()==='completed'?'A Visit to Willowchoir completed':'A Visit to Willowchoir started');
+        }catch{message('The quest could not be recorded.');}
+        finally{speak.disabled=false;canvas.focus({preventScroll:true});}
+      };
+    }).catch(()=>message('The Hillwood Scholar quest is unavailable.'));
+  }
+  let templeOwnerPromise=null;
+  function openTempleDiscovery(){
+    return templeOwnerPromise??=(developmentHost.connectTempleDiscovery(readWillowchoirVisit,readWillowchoirCourt).catch(error=>{
+      templeOwnerPromise=null;
+      throw error;
+    }));
+  }
+  let courtPresent=false;
+  function updateCourtDiscovery(){
+    const atCourt=Boolean(readWillowchoirCourt());
+    if(atCourt&&!courtPresent)void openTempleDiscovery().then(owner=>owner.discoverCourt()).then(result=>{
+      if(!result.ok)return;
+      if(result.credited&&!result.replayed)message('Choir court discovered · '+result.credited+' devotion');
+      else message('Choir court recorded');
+    }).catch(()=>message('Choir court discovery could not be recorded. Return to try again.'));
+    courtPresent=atCourt;
+  }
+  function mountTempleControls({open,readVisit,onDiscovery,closeOwner}){
+    const templeControls=document.createElement('div');
+    templeControls.className='world-context-actions';
+    templeControls.hidden=true;
+    const inscriptionButton=document.createElement('button');
+    inscriptionButton.type='button';
+    inscriptionButton.className='action';
+    inscriptionButton.textContent='Read inscription';
+    const affiliationButton=document.createElement('button');
+    affiliationButton.type='button';
+    affiliationButton.className='action';
+    affiliationButton.hidden=true;
+    templeControls.append(inscriptionButton,affiliationButton);
+    canvas.parentElement.append(templeControls);
+    const showAffiliation=async owner=>{
+      const saved=await owner.read();
+      if(!saved.ok)return;
+      const state=JSON.parse(saved.state);
+      const kind=state.divinity.core.active?'leave':'join';
+      affiliationButton.dataset.action=kind;
+      affiliationButton.textContent=(kind==='join'?'Join ':'Leave ')+owner.covenantName;
+      affiliationButton.hidden=!state[owner.discoveryKey].known||Boolean(state.divinityPending);
+    };
+    inscriptionButton.onclick=async event=>{
+      const visit=readVisit(), templeWorld=world;
+      if(!visit)return;
+      inscriptionButton.disabled=true;
+      try{
+        const owner=await open();
+        const result=await owner.discover();
+        if(!result.ok){
+          message('The inscription must be read at the altar.');
+          return;
+        }
+        if(world!==templeWorld)return;
+        const response=await onDiscovery?.(visit,result.receipt,owner);
+        message(response??(
+          result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName));
+        await showAffiliation(owner);
+      }catch{
+        message('The inscription could not be recorded. Try again.');
+      }finally{
+        inscriptionButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    affiliationButton.onclick=async event=>{
+      if(!readVisit())return;
+      const kind=affiliationButton.dataset.action;
+      affiliationButton.disabled=true;
+      try{
+        const owner=await open();
+        const result=await owner.changeAffiliation(kind);
+        if(result.ok)message((kind==='join'?'Joined ':'Left ')+owner.covenantName);
+        else message('Affiliation could not be changed. Try again.');
+        await showAffiliation(owner);
+      }catch{
+        message('Affiliation could not be changed. Try again.');
+      }finally{
+        affiliationButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    const close=()=>{
+      window.removeEventListener('pagehide',close);
+      templeControls.remove();
+      closeOwner();
+    };
+    window.addEventListener('pagehide',close,{once:true});
+    return {close,update(){
+      const hidden=!readVisit();
+      if(templeControls.hidden===hidden)return;
+      templeControls.hidden=hidden;
+      if(!hidden)void open().then(showAffiliation).catch(()=>{});
+    }};
+  }
+  const willowchoirTemple=developmentHost?.connectTempleDiscovery?mountTempleControls({
+    open:openTempleDiscovery,readVisit:readWillowchoirVisit,
+    async onDiscovery(visit,receipt,owner){
+      exploration.observeInstitution({id:'willowchoir',label:'Willowchoir',point:visit.point});
+      if(willowchoirQuest?.status()==='active'&&await willowchoirQuest.recordVisit(receipt,owner.recover))
+        return 'Inscription recorded · report to the Hillwood Scholar';
+    },
+    closeOwner:()=>void templeOwnerPromise?.then(owner=>owner.close(),()=>{}),
+  }):null;
+  let relicRuntime=null,relicRuntimeWorld=null;
+  function syncRelicRuntime(){
+    if(!loopback||!isolatedMountain||relicRuntimeWorld===world)return;
+    relicRuntime?.close();
+    relicRuntimeWorld=world;
+    // The relic host requires the ordinary creature writer. A closed civic
+    // world uses its own save owner and cannot authorize relic transactions.
+    const site=usesMobWriterLease()?world.base?.aetherwildsGatewaySite:null;
+    relicRuntime=site?.artifactEligible?mountRelicRuntime(world,site):null;
+  }
+  function mountRelicRuntime(relicWorld,relicSite){
+    let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
+    let oreReadback=null,savingOre=false;
+    let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
+    let arrivalTerrain=null,destination=null,restoredLocation=false;
+    let windTrialBusy=false,windBells=null,rootMazeState=null,sporeTrialState=null;
+    let regionalTrialState={},shadowElapsed=0,shadowTickBase=0;
+    const shadowTick=()=>shadowTickBase+Math.floor(shadowElapsed/1.5);
+    const regionalBranchActions={'regional-crossing':'actOnRegionalCrossing','regional-reservoir':'actOnRegionalReservoir'};
+    const regionalTrialLabels={
+      shadow:{name:'Shadow trial',action:'Pulse %s shadow rune',status:'Shadow timing',
+        gallery:'Mourning Gallery',sanctum:'Eclipse Sanctum'},
+      facet:{name:'Facet trial',action:'Rotate %s facet mirror',status:'Facet alignment',
+        gallery:'Spectrum Gallery',sanctum:'Prism Sanctum'},
+      counterweight:{name:'Sandstone trial',action:'Set %s counterweight',status:'Sun counterweights',
+        gallery:'Bone Gallery',sanctum:'Sun Sanctum'},
+    };
+    let positionSaveBusy=false,creatureStrikeBusy=false,skyTransferBusy=false,savedNativeWildlife=null;
+    let canonicalHealth=null,healthBinding=null,healthSession=null;
+    let nativeInventory={};
+    let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
+    const growthTimeOrigin=Date.now()-performance.now();
+    const readGrowthTime=()=>Math.floor(growthTimeOrigin+performance.now());
+    const rodRetry=new GpuUploadRetry();
+    let pedestalReachable=false,anchorReachable=false;
+    const readRevision=createMobSourceRevision(relicWorld);
+    const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
+    const healthHost={
+      legacyHealth:()=>mobSession?.status().health,
+      now:()=>Math.floor(healthActiveTime*1000),
+      authorizeDamage(event){
+        if(!shrinePlayer()||crossingBusy||creatureStrikeBusy||event?.type!=='damage'||event.target!=='player')return false;
+        if(nativeDimension)return nativeDimension.authorizesDamage(event,player);
+        if(dungeonDiscovery?.authorizesTrapDamage(event))return true;
+        const source=mobSession?.engine.get(event.source);
+        return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
+          mobSession.query.residentAt(source.position);
+      },
+      candidateRespawn(){
+        if(!shrinePlayer()||crossingBusy)return false;
+        if(nativeDimension){
+          const arrival=nativeDimension.arrival;
+          return Math.hypot(player.x-arrival.x,player.z-arrival.z)<.05&&Math.abs(player.feet-arrival.feet)<.05&&
+            Boolean(readPosition()&&nativeDimension.inspectRod(pair.b)?.safe);
+        }
+        if(healthRealm!=='main')return false;
+        const spawn=newPlayer(relicWorld);
+        return Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&Math.abs(player.feet-spawn.feet)<.2&&
+          !collides(relicWorld,player.x,player.feet,player.z);
+      },
+    };
+    const resident=(x,y,z)=>{
+      const section=runtimeSectionForY(y);
+      return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+    };
+    const readPedestal=()=>verifyWriter()&&mobSession?.status().health>0?
+      observeAetherwildsPedestal(relicWorld,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    const oreBytesCurrent=reads=>[...reads].every(([key,bytes])=>rawStorage.getItem(key)===bytes);
+    function observeOreStorage(writable=false){
+      const reads=new Map();
+      const view=mountainV8Storage({
+        getItem(key){
+          if(writable||!reads.has(key))reads.set(key,rawStorage.getItem(key));
+          return reads.get(key);
+        },
+        key:index=>rawStorage.key(index),get length(){return rawStorage.length;},
+        setItem(key,bytes){
+          if(!writable)throw Error('Ore verification cannot write save storage');
+          rawStorage.setItem(key,bytes);
+          reads.set(key,bytes);
+        },
+        removeItem(key){
+          if(!writable)throw Error('Ore verification cannot remove save storage');
+          rawStorage.removeItem(key);
+          reads.set(key,null);
+        },
+      });
+      return {view,reads};
+    }
+    function rememberOreSave({world:saved,source},reads){
+      if((source!=='primary'&&source!=='journal')||
+        (saved.base??saved).generationProfile?.generator!==relicWorld.base.generationProfile.generator||!oreBytesCurrent(reads))return null;
+      const data=saved.save();
+      oreReadback={reads,data,canonical:JSON.stringify(data)};
+      return oreReadback;
+    }
+    function readOreSave(){
+      if(oreReadback&&oreBytesCurrent(oreReadback.reads))return oreReadback;
+      const {view,reads}=observeOreStorage();
+      return rememberOreSave(loadFourRegionWorld(view,relicWorld.seed),reads);
+    }
+    function saveOreWorld(candidate){
+      if(!savingOre||candidate!==relicWorld)return null;
+      const {view,reads}=observeOreStorage(true);
+      const result=saveM2World(view,relicWorld,{includeReadback:true});
+      // This is the result of the existing native save and profile readback.
+      // The ore receipt can reuse it while the observed bytes still match.
+      if(result.ok)rememberOreSave(result.reopened,reads);
+      return result;
+    }
+    const oreHost={
+      observeOre(cell){
+        if(!verifyWriter()||!shrinePlayer()?.onGround||pack5Mode||fishingEquipped||
+          !resident(...cell)||relicWorld.edits.has(cell.join(',')))return null;
+        const target=inspectBlockTarget(relicWorld,eye(),facing(),selected,player,selectedRotation);
+        if(!target.canMine||target.hit?.join(',')!==cell.join(','))return null;
+        const symbol=relicWorld.base.aetherwildsGatewayMaterial(target.block)?.symbol;
+        return isAetherwildsRecipeOre(relicSite,cell,symbol)?{symbol,revision:readRevision()}:null;
+      },
+      readDurableWorld(requireCurrent=false){
+        const saved=readOreSave();
+        return saved&&(!requireCurrent||saved.canonical===JSON.stringify(relicWorld.save()))?saved.data:null;
+      },
+      currentIsAir:cell=>relicWorld.get(...cell)===BLOCK.AIR,
+    };
+    const controls=document.createElement('div');
+    controls.className='world-context-actions';
+    controls.hidden=true;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='action';
+    button.textContent='Claim Aetherheart';
+    const craftButton=document.createElement('button');
+    craftButton.type='button';
+    craftButton.className='action';
+    craftButton.hidden=true;
+    craftButton.textContent='Craft Lightning Rod';
+    const installButton=document.createElement('button');
+    installButton.type='button';
+    installButton.className='action';
+    installButton.hidden=true;
+    installButton.textContent='Place Lightning Rod';
+    const crossButton=document.createElement('button');
+    crossButton.type='button';
+    crossButton.className='action';
+    crossButton.hidden=true;
+    crossButton.textContent='Enter Aetherwilds';
+    const trialButton=document.createElement('button');
+    trialButton.type='button';
+    trialButton.className='action';
+    trialButton.hidden=true;
+    controls.append(button,craftButton,installButton,crossButton,trialButton);
+    canvas.parentElement.append(controls);
+    const readAnchor=()=>verifyWriter()&&pair?
+      observeAetherwildsRodAnchor(relicWorld,pair,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    function readPosition(){
+      if(!nativeDimension||!verifyWriter()||!player.onGround||document.hidden||graphicsLost||crossingBusy||
+         !nativeDimension.ready()||!nativeDimension.contains(player)||
+         !collides(nativeDimension.world,player.x,player.feet-.05,player.z))return null;
+      const {x,feet,z,yaw,pitch}=player;
+      return {x,feet,z,yaw,pitch};
+    }
+    function readPlant(admitObservation=false){
+      if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
+      const view=nativeDimension,pose=shrinePlayer(),origin=eye(),direction=facing();
+      if(!admitObservation)return observeAetherwildsHarvest(arrivalTerrain,pose,origin,direction,view.resident);
+      let missingOwner=false;
+      const observed=observeAetherwildsHarvest(arrivalTerrain,pose,origin,direction,(...cell)=>{
+        const loaded=view.resident(...cell);
+        if(!loaded)missingOwner=true;
+        return loaded;
+      });
+      if(observed||!missingOwner)return observed;
+      const witnesses=[];
+      const potential=observeAetherwildsHarvest(arrivalTerrain,pose,origin,direction,(...cell)=>{
+        witnesses.push(cell);
+        return true;
+      });
+      if(potential)view.requestObservation(pose,witnesses,performance.now());
+      return null;
+    }
+    function readSeedPlot(admitObservation=false){
+      const pose=readPosition();
+      if(!pose)return null;
+      const view=nativeDimension, origin=eye(), direction=facing(), grounded={...pose,onGround:true};
+      const target=observeAetherwildsSeedPlot(arrivalTerrain,grounded,origin,direction,view.resident);
+      if(!target&&admitObservation){
+        const visible=observeAetherwildsSeedPlot(arrivalTerrain,grounded,origin,direction,()=>true);
+        if(visible){
+          const [x,y,z]=visible.cell;
+          view.requestObservation(grounded,[[x,y-1,z],[x,y,z]],performance.now());
+        }
+      }
+      return target;
+    }
+    function readStrike(){
+      return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
+        nativeDimension?.aimedHostile(eye(),facing())??null:null;
+    }
+    function readWorkplaceAction(kind){
+      const target=readPosition()?nativeDimension.aimedWorkplaceActor(eye(),facing()):null;
+      return target?.kind===kind?target:null;
+    }
+    function readSkyRoute(admitObservation=false){
+      const pose=readPosition();
+      if(!pose||healthRecovery||!(canonicalHealth?.project()?.health>0))return null;
+      const view=nativeDimension,origin=eye(),direction=facing();
+      const route=observeAetherwildsSkyRoute(view.world,{...pose,onGround:true},origin,direction,view.resident);
+      if(!route&&admitObservation){
+        const candidate=observeAetherwildsSkyRoute(view.world,{...pose,onGround:true},origin,direction,()=>true);
+        if(candidate){
+          const {x,y,z}=candidate.marker;
+          view.requestObservation(player,[[x,y-1,z],[x,y,z],[x,y+1,z]],performance.now());
+        }
+      }
+      return route;
+    }
+    function readPreparedSkyRoute(){
+      const route=skyTransferBusy?readSkyRoute():null;
+      return route&&nativeDimension.contains(route.destination)&&supportedAetherwildsLanding(nativeDimension.world,route.destination)?
+        route:null;
+    }
+    function readTrialAction(admitObservation=false){
+      const pose=shrinePlayer();
+      if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy||!readPosition())return null;
+      const skyRoute=readSkyRoute(admitObservation);
+      if(skyRoute)return {kind:'sky-route',route:skyRoute};
+      const origin=eye(), direction=facing();
+      const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState)??nativeDimension.aimedWorkplaceActor(origin,direction);
+      if(!target&&admitObservation){
+        // Prefetch the source geometry. Owner actions still require a fresh resident hit.
+        const candidate=arrivalTerrain.regionalReservoirs?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
+          arrivalTerrain.regionalCrossings?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
+          arrivalTerrain.regionalTrials?.observe(pose,origin,direction,()=>true,arrivalTerrain,regionalTrialState);
+        if(candidate?.cell)nativeDimension.requestObservation(pose,
+          candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
+      }
+      if(!target||target.kind==='bell'&&windBells?.complete||
+         target.kind==='cistern'&&!windBells?.complete||
+         target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
+         target.kind==='spore-toggle'&&sporeTrialState?.relays.complete||
+         target.kind==='spore-gallery'&&!sporeTrialState?.relays.complete||
+         target.kind==='regional-device'&&target.region==='shadow'&&shadowTick()<=regionalTrialState.shadow?.puzzle.lastTick||
+         target.kind==='root-recall'&&(!rootMazeState?.cueObserved||rootMazeState.memory.complete))return null;
+      return target;
+    }
+    function currentCrossingPose(){
+      if(!verifyWriter()||!installed||!shrinePlayer()?.onGround||canonicalHealth?.project()?.health===0)return null;
+      const active=nativeDimension;
+      if(active){
+        if(!active.ready()||!active.contains(player)||!collides(active.world,player.x,player.feet-.05,player.z))return null;
+      }else if(!readAnchor())return null;
+      return {dimension:active?pair.b.dimension:pair.a.dimension,
+        x:Math.floor(player.x),y:Math.floor(player.feet),z:Math.floor(player.z)};
+    }
+    const mainLanding=()=>({dimension:'main',x:pair.a.x-1,y:pair.a.y,z:pair.a.z-1});
+    function inspectCrossingRod(rod){
+      if(!installed)return null;
+      if(rod.dimension===pair.b.dimension)return destination?.inspectRod(rod)??null;
+      const landing=mainLanding(),{x,y,z}=landing;
+      if(!resident(rod.x,rod.y,rod.z)||!resident(x,y,z))return null;
+      const safe=relicWorld.base.aetherwildsGatewayMaterial(relicWorld.get(rod.x,rod.y-1,rod.z))?.symbol==='aw:ancient-rune-masonry'&&
+        relicWorld.get(rod.x,rod.y,rod.z)===BLOCK.AIR&&relicWorld.get(rod.x,rod.y+1,rod.z)===BLOCK.AIR&&
+        !collides(relicWorld,x+.5,y,z+.5)&&collides(relicWorld,x+.5,y-.05,z+.5);
+      return {loaded:true,rod:true,safe,landing};
+    }
+    function ensureDestination(){
+      if(destination?.ready())return destination;
+      destination?.close();
+      if(graphicsLost||gl.isContextLost())throw Error('Aetherwilds renderer is unavailable');
+      const view=stageAetherwildsCrossingView(gl,arrivalTerrain,chunks,{
+        current:()=>nativeDimension===view?canonicalHealth?.project()?.health:null,
+        async settle(event){
+          if(nativeDimension!==view||!canonicalHealth?.isCurrent())return null;
+          const damage=canonicalHealth.settleDamage(event);
+          nativeDamagePending=damage;
+          try{
+            const result=await damage;
+            if(nativeDimension===view&&result?.status==='committed'&&result.playEffect&&result.health.health<50)
+              message('CREATURE ATTACK · health '+Math.ceil(result.health.health)+'/100');
+            return result;
+          }finally{if(nativeDamagePending===damage)nativeDamagePending=null;}
+        },
+      });
+      destination=view;
+      return destination;
+    }
+    function ensureMainLanding(){
+      for(const {x,y,z} of [mainLanding(),pair.a]){
+        const cx=chunkCoord(x),cz=chunkCoord(z);
+        for(const section of new Set([y-1,y,y+1].map(runtimeSectionForY))){
+          const key=runtimeMeshKey(cx,cz,section);
+          if(chunks.has(key))continue;
+          const vertices=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section);
+          const staged=uploadPack2Chunk(vertices,water,section);
+          chunks.set(key,{x:cx,z:cz,section,...staged});
+          pending.delete(key);
+        }
+      }
+      if(!inspectCrossingRod(pair.a)?.safe)throw Error('The gateway return landing is unavailable');
+    }
+    function applyCrossingLocation(point,savedPose=null){
+      const active=point.dimension===pair.b.dimension;
+      let pose=null;
+      if(active){
+        nativeDimension=ensureDestination();
+        nativeDimension.restoreWildlife(savedNativeWildlife);
+        if(savedPose&&!collides(nativeDimension.world,savedPose.x,savedPose.feet,savedPose.z)&&
+           collides(nativeDimension.world,savedPose.x,savedPose.feet-.05,savedPose.z)&&
+           nativeDimension.preparePosition(savedPose,performance.now()))pose=savedPose;
+      }else{
+        ensureMainLanding();
+        nativeDimension=null;
+        destination?.close();destination=null;
+      }
+      mobSession?.dismount();
+      cancelAllPointers();
+      Object.assign(player,pose??{x:point.x+.5,feet:point.y+.001,z:point.z+.5,
+        yaw:active?-Math.PI*.75:0,pitch:0},{vX:0,vY:0,vZ:0,onGround:true});
+      seedLabel.textContent=active?'AETHERWILDS':'WORLD '+world.seed;
+      canvas.dataset.activeDimension=point.dimension;
+      healthRealm=point.dimension;
+      return Boolean(pose);
+    }
+    function observeFirstPair(rod){
+      if(rod.dimension===pair.a.dimension){
+        if(!readAnchor()||!installed||!rodBuffer||!gl.isBuffer(rodBuffer))return null;
+        return {loaded:true,rod:true,pairId:null,firstPairEligible:pairStatus==='unpaired'};
+      }
+      const target=destination?.inspectRod(rod);
+      if(!target?.loaded||!target.safe)return null;
+      const unedited=arrivalTerrain.getVisual(rod.x,rod.y,rod.z)===BLOCK.AIR&&
+        arrivalTerrain.getVisual(rod.x,rod.y+1,rod.z)===BLOCK.AIR;
+      return {loaded:true,unedited,placementSafe:target.safe,pairId:null};
+    }
+    function nearReturn(){
+      const point=currentCrossingPose();
+      return point?.dimension===pair.b.dimension&&Math.abs(point.x-pair.b.x)+
+        Math.abs(point.y-pair.b.y)+Math.abs(point.z-pair.b.z)<=4;
+    }
+    const openRelicOwner=()=>ownerPromise??=import('./world-ascension/aetherwilds-arrival.mjs')
+      .then(({createAetherwildsArrival})=>{
+        arrivalTerrain=createAetherwildsArrival(relicWorld.seed,{generator:relicWorld.base.generationProfile.generator});
+        pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
+        return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
+          seed:relicWorld.seed,generation:relicWorld.base.generationProfile.generator,
+          readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,
+            readPlant,readSeedPlot,readPosition,readGrowthTime,
+            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readSkyRoute:readPreparedSkyRoute,
+            readArchivist:()=>readWorkplaceAction('archivist-lore'),
+            readSeedTrader:()=>readWorkplaceAction('seed-exchange'),readLeafWeaver:()=>readWorkplaceAction('leaf-weaving'),
+            readCanopyHealer:()=>readWorkplaceAction('canopy-aid'),
+            windTrial:arrivalTerrain.trial&&{observe:()=>{
+              const target=readTrialAction();
+              return target&&target.kind!=='sky-route'&&!target.region&&!regionalBranchActions[target.kind]&&
+                !target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
+            },trial:arrivalTerrain.trial},
+            rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind.startsWith('root-')?target:null;
+            },trial:arrivalTerrain.rootMaze},
+            sporeTrial:arrivalTerrain.sporeTrial&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind.startsWith('spore-')?target:null;
+            },trial:arrivalTerrain.sporeTrial},
+            regionalTrial:arrivalTerrain.regionalTrials&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.region?target:null;
+            },trials:arrivalTerrain.regionalTrials.trials,readTick:shadowTick},
+            regionalCrossing:arrivalTerrain.regionalCrossings&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind==='regional-crossing'?target:null;
+            },crossings:arrivalTerrain.regionalCrossings},
+            regionalReservoir:arrivalTerrain.regionalReservoirs&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind==='regional-reservoir'?target:null;
+            },reservoirs:arrivalTerrain.regionalReservoirs},
+            crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
+            firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
+      }).catch(error=>{
+        ownerPromise=null;
+        throw error;
+      });
+    const recoverOre=()=>recovery??=openRelicOwner().then(owner=>owner.recoverOre()).catch(()=>{
+      recovery=null;
+      return {ok:false,reason:'ore-recovery-unavailable'};
+    }).finally(()=>{oreReadback=null;});
+    const updateControls=(trialTarget=null)=>{
+      button.hidden=Boolean(nativeDimension)||!pedestalReachable;
+      craftButton.hidden=Boolean(nativeDimension)||!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
+      craftButton.textContent=craftedStatus==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
+      installButton.hidden=Boolean(nativeDimension)||!anchorReachable||craftedStatus!=='crafted'&&craftedStatus!=='installed';
+      installButton.textContent=pairStatus==='unpaired'?'Pair Lightning Rod':installed?'Inspect placed Lightning Rod':'Place Lightning Rod';
+      crossButton.hidden=pairStatus!=='paired'||!(nativeDimension?nearReturn():anchorReachable);
+      crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
+      trialButton.hidden=!trialTarget;
+      if(trialTarget){
+        const regional=regionalTrialLabels[trialTarget.region];
+        const label=trialTarget.kind==='sky-route'?
+          (trialTarget.route.direction==='ascend'?'Ascend to ':'Return to ')+trialTarget.route.name:
+          trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
+          trialTarget.kind==='seed-exchange'?'Trade Rootbell Nectar for Moon Burr Seed':
+          trialTarget.kind==='leaf-weaving'?'Weave 2 Hush Fibers':
+          trialTarget.kind==='canopy-aid'?'Ask Canopy Healer for aid':
+          regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
+          regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
+          trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
+          trialTarget.kind==='regional-sanctum'?'Inspect '+regional.gallery:
+          regional.action.replace('%s',['first','second','third'][trialTarget.ordinal])):
+          trialTarget.kind==='spore-entry'?'Open Spore Lantern gate':
+          trialTarget.kind==='spore-toggle'?'Toggle '+['first','second','third'][trialTarget.ordinal]+' spore relay':
+          trialTarget.kind==='spore-gallery'?'Open Mycelial Gallery':trialTarget.kind==='spore-sanctum'?'Inspect Mycelial Gallery':
+          trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
+          trialTarget.kind==='root-gallery'?'Open Canopy Gallery':trialTarget.kind==='root-sanctum'?'Inspect Canopy Gallery':
+          trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
+          trialTarget.kind==='vault'?'Open Petal vault':trialTarget.kind==='retreat'?'Open Gale retreat':
+          trialTarget.kind==='retreat-return'?'Open Gale retreat return':
+          trialTarget.kind==='workshop'?'Open Wind instrument workshop':trialTarget.kind==='observatory'?'Open Cloud observatory':
+          trialTarget.kind==='observatory-return'?'Open Cloud observatory return':
+          trialTarget.kind==='cistern'?'Open Wind Cistern':trialTarget.kind==='council'?'Open Gale Council':
+          trialTarget.kind==='council-return'?'Open Gale Council return':
+          trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
+          trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
+          'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
+        if(trialButton.textContent!==label)trialButton.textContent=label;
+      }
+      controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden&&crossButton.hidden&&trialButton.hidden;
+    };
+    const bindHealth=owner=>healthBinding??=(async()=>{
+      if(!canonicalHealth?.isCurrent())canonicalHealth=await owner.bindHealth();
+      if(!canonicalHealth||!mobSession?.useCanonicalHealth(canonicalHealth))return;
+      healthSession=mobSession;
+    })().catch(()=>{}).finally(()=>{healthBinding=null;});
+    const recoverPlayerHealth=()=>{
+      if(healthRecovery||crossingBusy||positionSaveBusy||!shrinePlayer()||
+         canonicalHealth?.project()?.health!==0)return;
+      const view=nativeDimension;
+      if(healthRealm!==(view?view.arrival.dimension:'main'))return;
+      healthRecovery=(async()=>{
+        if(view){
+          const {x,feet,z}=view.arrival;
+          const pose={x,feet:feet+.001,z,yaw:-Math.PI*.75,pitch:0};
+          if(!view.preparePosition(pose,performance.now())||!view.inspectRod(pair.b)?.safe)return;
+          cancelAllPointers();
+          Object.assign(player,pose,{vX:0,vY:0,vZ:0,onGround:true});
+          view.pauseWildlife(true);
+          const saved=await (await openRelicOwner()).savePosition();
+          if(!saved.ok||nativeDimension!==view)return;
+          if(saved.position)savedNativeWildlife=saved.position.wildlife??null;
+        }else respawnPrototype();
+        const result=await canonicalHealth.revive();
+        if(view&&result?.status==='committed')message('CREATURE ENCOUNTER · returned safely to the lightning rod');
+      })().catch(()=>{}).finally(()=>{view?.pauseWildlife(false);healthRecovery=null;});
+    };
+    const syncControls=async()=>{
+      const owner=await openRelicOwner();
+      const saved=await owner.read();
+      if(!saved.ok)return;
+      const state=JSON.parse(saved.state);
+      nativeInventory=state.inventory;
+      healthRealm=state.crossing?.player.dimension??'main';
+      await bindHealth(owner);
+      savedNativeWildlife=state.aetherwildsPosition?.wildlife??null;
+      if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
+      craftedStatus=privateAetherwildsRodStatus(state);
+      if(state.harvestedFlora?.length||state.minedResources?.length){
+        const {foliage,solid}=arrivalTerrain.applyHarvest(state.harvestedFlora??[],state.minedResources);
+        nativeDimension?.requestRefresh(foliage);
+        nativeDimension?.requestRefresh(solid,{blockMotion:true});
+      }
+      for(const growth of [...aetherwildsRenewalRecords(state.willowCuttings),...aetherwildsRenewalRecords(state.rosebellHarvests)]){
+        const changed=arrivalTerrain.applyFloraRenewal(growth,readGrowthTime(),nativeDimension?player:state.aetherwildsPosition?.pose);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(state.seedPropagation?.length){
+        const changed=arrivalTerrain.applySeedPropagation(state.seedPropagation,readGrowthTime());
+        nativeDimension?.requestRefresh(changed);
+      }
+      if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
+        const changed=arrivalTerrain.trial.restoreProgress(state.windReliquary,saved.revision);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+        windBells=state.windReliquary.bells;
+      }
+      if(state.rootMaze){
+        rootMazeState=state.rootMaze;
+        const changed=arrivalTerrain.rootMaze.openTrial();
+        const gallery=state.rootMaze.gallery?arrivalTerrain.rootMaze.openGallery(state.rootMaze.memory,saved.revision):[];
+        const sanctum=state.rootMaze.sanctum?arrivalTerrain.rootMaze.openSanctum(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
+      }
+      if(state.sporeTrial){
+        sporeTrialState=state.sporeTrial;
+        const changed=arrivalTerrain.sporeTrial.openTrial();
+        const gallery=state.sporeTrial.gallery?arrivalTerrain.sporeTrial.openGallery(state.sporeTrial.relays,saved.revision):[];
+        const sanctum=state.sporeTrial.sanctum?arrivalTerrain.sporeTrial.openSanctum(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
+      }
+      if(state.regionalTrials){
+        if(state.regionalTrials.shadow&&!regionalTrialState.shadow){
+          const last=state.regionalTrials.shadow.puzzle.lastTick;
+          // A prior timing window expires when the play session closes.
+          shadowTickBase=last===null?0:last+5;
+        }
+        regionalTrialState=state.regionalTrials;
+        const {trials}=arrivalTerrain.regionalTrials;
+        const changed=Object.entries(regionalTrialState).flatMap(([region,record])=>{
+          const trial=trials[region], gate=trial.openTrial();
+          const gallery=record.gallery?trial.openGallery(record.puzzle,saved.revision):[];
+          const sanctum=record.sanctum?trial.openSanctum(saved.revision):[];
+          return [...gate,...gallery,...sanctum];
+        });
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(state.regionalBranches){
+        const changed=arrivalTerrain.regionalCrossings.restore(state.regionalBranches,saved.revision);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(state.regionalCouncils){
+        const changed=arrivalTerrain.regionalReservoirs.restore(state.regionalCouncils,saved.revision);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(!installed&&state.rodInstallation){
+        installed=state.rodInstallation;
+        rodMesh=aetherwildsRodVertices(installed.a);
+      }
+      pairStatus=installed?(state.firstPair===null?'unpaired':'paired'):'none';
+      updateControls();
+    };
+    const recoverHarvest=async()=>{
+      oreInFlight=true;
+      try{
+        recovery=null;
+        const result=await recoverOre();
+        oreNeedsRecovery=!result.ok;
+        message(!result.ok?'Gateway ore needs save recovery.':
+          result.receipt&&JSON.parse(result.receipt.outcome).quantity?'Recovered gateway ore':'Gateway ore is ready.');
+      }finally{oreInFlight=false;}
+    };
+    const harvest=async(cell,apply)=>{
+      oreInFlight=true;
+      try{
+        const ready=await recoverOre();
+        if(!ready.ok){
+          oreNeedsRecovery=true;
+          message('Gateway ore needs save recovery.');
+          return;
+        }
+        const result=await (await openRelicOwner()).harvest(cell,()=>{
+          savingOre=true;
+          try{apply();}finally{savingOre=false;}
+        });
+        if(result.ok&&result.receipt){
+          const {item,quantity}=JSON.parse(result.receipt.outcome);
+          if(quantity)message('Collected '+(item==='veil-metal'?'Veil Metal':'Luminal Stone'));
+          else message('Ore left in place. Aim at the block and try again.');
+        }else{
+          oreNeedsRecovery=result.reason==='ore-save-needs-recovery';
+          message(oreNeedsRecovery?'Gateway ore needs save recovery.':'Gateway ore was not collected.');
+        }
+        if(!controls.hidden)await syncControls();
+      }catch{
+        oreNeedsRecovery=true;
+        message('Gateway ore was not collected. Try again.');
+      }
+      finally{oreReadback=null;oreInFlight=false;}
+    };
+    const refresh=dt=>{
+      if(verifyWriter()){
+        if(shrinePlayer()&&!crossingBusy)healthActiveTime+=dt;
+        if(canonicalHealth&&healthSession!==mobSession)void openRelicOwner().then(bindHealth).catch(()=>{});
+        recoverPlayerHealth();
+        const health=canonicalHealth;
+        if(health&&healthSession===mobSession&&!nativeDimension&&!crossingBusy&&dungeonDiscovery?.trapStatus()?.exposure.length)
+          void dungeonDiscovery.settleTrapDamage(event=>health.settleDamage(event)).catch(()=>{});
+      }
+      if(verifyWriter()&&!recovery&&!oreInFlight)void recoverOre().then(result=>{
+        if(!result.ok){
+          oreNeedsRecovery=true;
+          message('Gateway ore needs save recovery.');
+        }else{
+          if(result.receipt&&JSON.parse(result.receipt.outcome).quantity)message('Recovered gateway ore');
+          return syncControls().then(async()=>{
+            if(!installed||restoredLocation||crossingBusy)return;
+            restoredLocation=true;
+            const saved=await (await openRelicOwner()).recoverCrossing();
+            if(!saved.ok){message('The crossing needs save recovery.');return;}
+            const state=JSON.parse(saved.state),point=state.crossing?.player;
+            if(point){
+              const savedPose=state.aetherwildsPosition?.crossingId===state.crossing.lastCrossingId?
+                state.aetherwildsPosition.pose:null;
+              const restored=applyCrossingLocation(point,savedPose);
+              message(point.dimension===pair.b.dimension?(restored?'Restored your Aetherwilds position':
+                'Returned to your Aetherwilds landing'):'Recovered the gateway crossing');
+            }
+          });
+        }
+      }).catch(()=>message('The crossing could not be reopened safely.'));
+      if(nativeDimension){
+        const growthTime=readGrowthTime();
+        nativeDimension.requestRefresh(arrivalTerrain.refreshFlora(growthTime,player),{blockMotion:true});
+        nativeDimension.requestRefresh(arrivalTerrain.refreshSeedPropagation(growthTime));
+        if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
+           arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
+        const target=readStrike(),plant=target?null:readPlant(true),seedPlot=target||plant?null:readSeedPlot(true);
+        const label=target?target.species.displayName+' · Attack with Mine':
+          plant?.resource?aetherwildsItemName(plant.item)+' · Mine':plant?.cutting?aetherwildsItemName(plant.plant)+' · Cut with Mine':
+          plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':seedPlot?seedPlotLabel(seedPlot):
+          arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
+        if(targetInfo.textContent!==label)targetInfo.textContent=label;
+        updateControls(readTrialAction(true));
+        return;
+      }
+      const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
+      if(pedestalReachable===atPedestal&&anchorReachable===atRod)return;
+      pedestalReachable=atPedestal;
+      anchorReachable=atRod;
+      updateControls();
+      if(atPedestal||atRod)void syncControls().catch(()=>{});
+    };
+    button.onclick=async event=>{
+      if(!readPedestal())return;
+      button.disabled=true;
+      try{
+        const result=await (await openRelicOwner()).claim();
+        if(result.ok){
+          message(result.replayed?'Aetherheart already collected':'Collected Aetherheart');
+          await syncControls();
+        }else message('The pedestal must be reached to claim its relic.');
+      }catch{
+        message('The Aetherheart could not be recorded. Try again.');
+      }finally{
+        button.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    craftButton.onclick=async event=>{
+      if(!readPedestal()||oreInFlight||oreNeedsRecovery)return;
+      craftButton.disabled=true;
+      try{
+        const result=await (await openRelicOwner()).craftRod();
+        if(result.ok){
+          message(result.replayed?'Lightning Rod already crafted':'Crafted Lightning Rod');
+          await syncControls();
+        }else message('The Lightning Rod needs an Aetherheart, three Veil Metal and two Luminal Stone.');
+      }catch{message('The Lightning Rod could not be crafted. Try again.');}
+      finally{
+        craftButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    installButton.onclick=async event=>{
+      if(!readAnchor()||crossingBusy||oreInFlight||oreNeedsRecovery)return;
+      const pairing=pairStatus==='unpaired';
+      installButton.disabled=true;
+      crossingBusy=pairing;
+      try{
+        const owner=await openRelicOwner();
+        if(pairing)ensureDestination();
+        const result=await (pairing?owner.pairRod():owner.installRod());
+        if(result.ok){
+          await syncControls();
+          if(pairing)message('Paired Lightning Rod');
+          else if(result.replayed)message('Lightning Rod is paired');
+          else message('Placed Lightning Rod');
+        }else message(pairing?'Both original rod sites must be ready.':'The Lightning Rod needs its original gateway footing.');
+      }catch{
+        message(pairing?'The Lightning Rod could not be paired. Try again.':'The Lightning Rod could not be placed. Try again.');
+      }finally{
+        if(pairing){destination?.close();destination=null;}
+        crossingBusy=false;
+        installButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    const gather=async()=>{
+      if(harvestInFlight||!readPlant())return;
+      harvestInFlight=true;
+      try{
+        const result=await (await openRelicOwner()).gather();
+        if(result.ok){
+          const {item,resource}=JSON.parse(result.receipt.outcome);
+          const cutting=result.receipt.request.source==='aetherwilds:renewable-cutting';
+          await syncControls();
+          message((resource?'Mined ':cutting?'Cut ':'Gathered ')+aetherwildsItemName(item));
+        }else message('Aim at a reachable natural resource.');
+      }catch{message('The harvest could not be recorded. Try again.');}
+      finally{harvestInFlight=false;}
+    };
+    function seedPlotLabel(plot){
+      const name=aetherwildsItemName(plot.plant);
+      if(plot.action==='growing')return name+' · Growing';
+      if(plot.action==='mature')return name+' · Mature';
+      if(plot.action==='harvest')return name+' · Reap with Mine';
+      return nativeInventory[plot.item]>0?name+' · Sow with Place':name+' · Needs '+aetherwildsItemName(plot.item);
+    }
+    async function propagateSeed(action){
+      if(positionSaveBusy||creatureStrikeBusy||harvestInFlight||windTrialBusy||healthRecovery)return;
+      const plot=readSeedPlot();
+      if(plot?.action!==action)return;
+      harvestInFlight=true;
+      try{
+        const result=await (await openRelicOwner()).propagate(action);
+        if(!result.ok){
+          message(result.reason==='seed-unavailable'?'Needs '+aetherwildsItemName(plot.item):'The crop action could not be recorded.');
+          return;
+        }
+        await syncControls();
+        message(action==='plant'?'Sowed '+aetherwildsItemName(plot.plant):'Reaped '+aetherwildsItemName(plot.item));
+      }catch{message('The crop action could not be recorded.');}
+      finally{harvestInFlight=false;}
+    }
+    const nativeMine=async()=>{
+      if(!nativeDimension||positionSaveBusy||creatureStrikeBusy||harvestInFlight||windTrialBusy||healthRecovery)return;
+      const target=readStrike();
+      if(!target){
+        if(readSeedPlot()?.action==='harvest')await propagateSeed('harvest');
+        else await gather();
+        return;
+      }
+      const view=nativeDimension;
+      creatureStrikeBusy=true;
+      positionSaveBusy=true;
+      view.pauseWildlife(true);
+      try{
+        await nativeDamagePending?.catch(()=>{});
+        const result=await (await openRelicOwner()).strikeCreature();
+        if(!result.ok){message('Creature attack could not be saved.');return;}
+        if(nativeDimension!==view)return;
+        const {id,healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+        const applied=view.applyStrike(id,healthBefore,healthAfter);
+        if(result.position){
+          savedNativeWildlife=result.position.wildlife;
+          if(!applied)view.recoverWildlife(savedNativeWildlife);
+        }else if(applied)savedNativeWildlife=view.captureWildlife();
+        message('Hit '+target.species.displayName+' · '+(healthAfter===0?'downed':healthAfter+' health'));
+      }catch{message('Creature attack could not be saved.');}
+      finally{view.pauseWildlife(false);positionSaveBusy=false;creatureStrikeBusy=false;}
+    };
+    async function travelSkyRoute(route){
+      if(positionSaveBusy||harvestInFlight||healthRecovery||nativeDamagePending)return;
+      const view=nativeDimension;
+      skyTransferBusy=true;
+      positionSaveBusy=true;
+      view.pauseWildlife(true);
+      try{
+        if(!supportedAetherwildsLanding(view.world,route.destination)||
+           !view.prepareTransfer(player,route.destination,route.marker,performance.now())){
+          message('The landing is unavailable. Wait and try again.');
+          return;
+        }
+        const result=await (await openRelicOwner()).transferSkyRoute();
+        if(!result.ok){message('The sky route could not be saved. Try again.');return;}
+        if(nativeDimension!==view||!verifyWriter())return;
+        const {pose}=JSON.parse(result.receipt.outcome);
+        cancelAllPointers();
+        jumpQueued=false;
+        Object.assign(player,pose,{vX:0,vY:0,vZ:0,onGround:true});
+        message(route.direction==='ascend'?'Arrived at '+route.name:'Returned to '+route.name);
+      }catch{message('The sky route could not be saved. Try again.');}
+      finally{
+        view.pauseWildlife(false);
+        skyTransferBusy=false;
+        positionSaveBusy=false;
+      }
+    }
+    trialButton.onclick=async event=>{
+      const target=windTrialBusy?null:readTrialAction();
+      if(!target)return;
+      if(target.kind==='root-cue'&&rootMazeState?.cueObserved){
+        message(ROOT_MAZE_CUE.join(' · '));
+        return;
+      }
+      windTrialBusy=true;
+      trialButton.disabled=true;
+      try{
+        if(target.kind==='sky-route'){await travelSkyRoute(target.route);return;}
+        const owner=await openRelicOwner();
+        if(target.kind==='archivist-lore'){
+          const result=await owner.readArchivistLore();
+          message(result.ok?ROOT_ARCHIVIST_LORE:'Face the Root Archivist at his record shelf to speak.');
+          return;
+        }
+        if(target.kind==='canopy-aid'){
+          const result=await owner.receiveCanopyAid();
+          if(result.ok){
+            const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+            await canonicalHealth?.refresh();
+            message('Canopy Healer restored '+(healthAfter-healthBefore)+' health.');
+          }else message(result.reason==='full-health'?'Your health is already full.':'Face the Canopy Healer at the treatment cot for aid.');
+          return;
+        }
+        if(target.kind==='seed-exchange'||target.kind==='leaf-weaving'){
+          const weaving=target.kind==='leaf-weaving';
+          const entry=weaving?LEAF_WEAVING:SEED_EXCHANGE;
+          const result=await owner.performWorkplaceInventory(entry.source);
+          if(result.ok)message(weaving?'Wove Hush Fiber into Woven Fiber.':'Traded Rootbell Nectar for a Moon Burr Seed.');
+          else if(result.reason===entry.shortage)
+            message(weaving?'Bring 2 Hush Fibers to weave.':'Bring Rootbell Nectar to trade for a Moon Burr Seed.');
+          else message(weaving?'Face the Leaf Weaver at the loom.':'Face the Seed Trader at the exchange counter to trade.');
+          return;
+        }
+        const root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
+        const regional=regionalTrialLabels[target.region];
+        const regionalBranch=regionalBranchActions[target.kind];
+        const result=await (regionalBranch?owner[regionalBranch]():regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
+          spore?owner.actOnSporeTrial():owner.actOnWindTrial());
+        if(!result.ok){message(root?'The Root Maze action could not be recorded. Try again.':
+          spore?'The Spore Lantern action could not be recorded. Try again.':
+          regional?'The '+regional.name+' action could not be recorded. Try again.':
+          regionalBranch?'The '+target.name+' action could not be recorded. Try again.':
+          'The Wind Reliquary action could not be recorded. Try again.');return;}
+        await syncControls();
+        if(regionalBranch){
+          message(target.name+' opened');
+          return;
+        }
+        const {action,bells,memory,relays,puzzle}=JSON.parse(result.receipt.outcome);
+        if(regional){
+          const progress=target.region==='shadow'?puzzle.progress+'/3':puzzle.values.join(' ');
+          message(action==='regional-entry'?regional.name+' gate opened':
+            action==='regional-gallery'?regional.gallery+' opened':action==='regional-sanctum'?regional.sanctum+' opened':regional.status+
+            (puzzle.complete?' verified':' · '+progress));
+          return;
+        }
+        if(spore){
+          message(action==='spore-entry'?'Spore Lantern gate opened':action==='spore-gallery'?'Mycelial Gallery opened':
+            action==='spore-sanctum'?'Bloom Sanctum opened':relays.complete?'Spore relays aligned':
+            'Spore relays · '+relays.values.join(' '));
+          return;
+        }
+        if(root){
+          message(action==='root-entry'?'Root Maze gate opened':action==='root-cue'?ROOT_MAZE_CUE.join(' · '):
+            action==='root-gallery'?'Canopy Gallery opened':action==='root-sanctum'?'Heartwood Sanctum opened':
+            memory.complete?'Root Memory complete':memory.progress?'Root Memory · '+memory.progress+'/3':'Root Memory reset');
+          return;
+        }
+        message(action==='vault'?'Petal vault opened':action==='retreat'?'Gale retreat opened':
+          action==='retreat-return'?'Gale retreat return opened':
+          action==='workshop'?'Wind instrument workshop opened':action==='observatory'?'Cloud observatory opened':
+          action==='observatory-return'?'Cloud observatory return opened':
+          action==='cistern'?'Wind Cistern opened':action==='council'?'Gale Council opened':
+          action==='council-return'?'Gale Council return opened':
+          action==='return'?'Cloud Gallery return opened':action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
+          action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
+          bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
+      }catch{message(target.kind==='archivist-lore'?'The Root Archivist conversation could not be saved. Try again.':
+        target.kind==='seed-exchange'?'The seed exchange could not be saved. Try again.':
+        target.kind==='leaf-weaving'?'The weaving could not be saved. Try again.':
+        target.kind==='canopy-aid'?'The treatment could not be saved. Try again.':
+        'The Wind Reliquary action could not be recorded. Try again.');}
+      finally{
+        windTrialBusy=false;
+        trialButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    crossButton.onclick=async event=>{
+      if(crossingBusy||oreInFlight||harvestInFlight||windTrialBusy||positionSaveBusy||oreNeedsRecovery||!currentCrossingPose())return;
+      crossingBusy=true;
+      crossButton.disabled=true;
+      try{
+        if(nativeDimension)ensureMainLanding();
+        else ensureDestination();
+        const result=await (await openRelicOwner()).cross();
+        if(result.ok){
+          applyCrossingLocation(JSON.parse(result.receipt.outcome).destination);
+          message(nativeDimension?'Entered Aetherwilds':'Returned through the gateway');
+          updateControls();
+        }else message('Both rods and their landings must be available.');
+      }catch{
+        message('Crossing interrupted. The last verified landing is preserved.');
+      }finally{
+        if(!nativeDimension){destination?.close();destination=null;}
+        crossingBusy=false;
+        crossButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    const savePosition=async()=>{
+      if(positionSaveBusy||healthRecovery||!nativeDimension)return;
+      const savedView=nativeDimension;
+      positionSaveBusy=true;
+      savedView.pauseWildlife(true);
+      try{
+        const result=await (await openRelicOwner()).savePosition();
+        if(result.position)savedNativeWildlife=result.position.wildlife??null;
+        const text=result.ok?'Aetherwilds position saved':'Stand on solid terrain to save your Aetherwilds position.';
+        saveHealth.textContent=text;
+        message(text);
+      }catch{message('The Aetherwilds position could not be saved. Try again.');}
+      finally{savedView.pauseWildlife(false);positionSaveBusy=false;}
+    };
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,saveOreWorld,nativeMine,nativePlant:()=>propagateSeed('plant'),savePosition,
+      get playerDown(){return canonicalHealth?.project()?.health===0;},
+      get creatureStrikeBusy(){return creatureStrikeBusy||skyTransferBusy;},
+      get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
+      restoreGraphics(){
+        if(!nativeDimension)return;
+        const wildlife=nativeDimension.captureWildlife();
+        nativeDimension=ensureDestination();
+        nativeDimension.restoreWildlife(wildlife);
+        if(!nativeDimension.preparePosition(player,performance.now()))
+          throw Error('The active Aetherwilds terrain could not be restored');
+      },
+      protects(cell){
+        return Boolean(installed&&cell&&aetherwildsRodFootprint(installed).some(point=>point.join(',')===cell.join(',')));
+      },
+      drawRod(){
+        if(!installed||!rodMesh||!resident(installed.a.x,installed.a.y,installed.a.z))return 0;
+        if(!rodBuffer||!gl.isBuffer(rodBuffer)){
+          const now=performance.now();
+          if(!rodRetry.ready('rod',now))return 0;
+          try{
+            rodBuffer=uploadChunkBuffer(gl,rodMesh);
+            rodRetry.success('rod');
+          }catch(error){rodRetry.fail('rod',now,error.message);return 0;}
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER,rodBuffer);
+        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
+        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
+        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
+        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+        gl.drawArrays(gl.TRIANGLES,0,rodMesh.length/9);
+        return rodMesh.length/9;
+      },
+      close(){
+        controls.remove();
+        canonicalHealth?.retire();
+        destination?.close();
+        nativeDimension=null;
+        if(rodBuffer&&!gl.isContextLost()&&gl.isBuffer(rodBuffer))gl.deleteBuffer(rodBuffer);
+        void ownerPromise?.then(owner=>owner.close(),()=>{});
+      },
+    };
+  }
+  window.addEventListener('pagehide',()=>{
+    relicRuntime?.close();
+    relicRuntime=null;
+    relicRuntimeWorld=null;
+  });
+  let starterCombat=null,starterCombatClosed=false;
+  const starterInputActive=()=>!starterCombatClosed&&!storageReadOnly&&!document.hidden&&!graphicsLost&&
+    help.hidden&&!exploration.isOpen()&&!g2Active()&&mobSession?.status().health>0;
+  if(mobSession&&developmentHost?.connectStarter){
+    window.addEventListener('pagehide',()=>{
+      starterCombatClosed=true;
+      void starterCombat?.close();
+    },{once:true});
+    void developmentHost.connectStarter(mobSession.query,starterInputActive,observePrivateCraft).then(combat=>{
+      if(starterCombatClosed)return combat.close();
+      starterCombat=combat;
+      canvas.dataset.civCombat='ready';
+    }).catch(()=>{canvas.dataset.civCombat='unavailable';});
+  }
+  async function commitStarterHit(target,origin,direction){
+    if(!starterCombat){message('Creature attack is unavailable');return;}
+    try{
+      const result=await starterCombat.attack(origin,direction);
+      if(starterCombatClosed)return;
+      if(!result.ok){message('Creature attack is unavailable');return;}
+      const canonical=await developmentHost.readRoster();
+      if(starterCombatClosed)return;
+      if(!canonical.ok||!canonical.roster){message('Creature roster needs to reopen');return;}
+      committedMobRoster=canonical.roster;
+      updatePrivateInventory?.(canonical.inventory);
+      resetLiveMobSession();
+      const {kind,healthAfter,awards}=JSON.parse(result.receipt.outcome);
+      if(kind==='starter-mob-defeat'){
+        const loot=awards.map(({itemId,quantity})=>quantity+' × '+itemId.split(':').at(-1).replaceAll('-',' '));
+        message('Defeated '+target.species.displayName+(loot.length?' · '+loot.join(', '):''));
+      }else message('Hit '+target.species.displayName+' · '+healthAfter+' health');
+    }catch{if(!starterCombatClosed)message('Creature roster needs to reopen');}
+  }
   function look(dx,dy,scale=.008){
     const precise=precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight');
     const adjusted=clampLook(player.yaw,player.pitch,dx,dy,sensitivity,scale*(precise ? .4 : 1));
@@ -984,6 +4317,11 @@ function start(nonblockStage=null){
   const saveHealth=document.getElementById('saveHealth');
   function save(){return traceMeasure?traceMeasure('saveAndExistingReadback',saveOriginal):saveOriginal();}
   function saveOriginal(){
+    if(nativeDimension){message('Gateway crossing saved');return true;}
+    if(villagePlayLease&&(villagePlayLease.seed!==world.seed||!villagePlayLease.isCurrent())){
+      saveHealth.textContent='World save lock closed. Reload before saving.';
+      return false;
+    }
     if(storageReadOnly){
       message('SAVE PROTECTION ACTIVE — damaged original world not overwritten');
       saveHealth.textContent='READ ONLY: original damaged save preserved. Import a verified backup or choose another seed.';
@@ -1002,7 +4340,7 @@ function start(nonblockStage=null){
       }
     }
     if(world.base instanceof FourRegionWorld){
-      const result=saveM2World(localStorage,world);
+      const result=relicRuntime?.saveOreWorld(world)??saveM2World(localStorage,world);
       if(!result.ok){
         message('Four-biome save blocked; export your world');
         saveHealth.textContent='SAVE PROTECTION '+result.stage+': '+result.reason+
@@ -1044,6 +4382,7 @@ function start(nonblockStage=null){
     try{
       if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
+      if(section>0)rendererFlightCapture?.uploadUpper(vertices.byteLength+water.byteLength);
       return {buffer,count:vertices.length/9,waterBuffer,waterCount:water.length/9,visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
     }catch(error){
       if(buffer)gl.deleteBuffer(buffer);
@@ -1070,13 +4409,22 @@ function start(nonblockStage=null){
     combined.set(base);combined.set(extra,base.length);
     return combined;
   }
-  function meshPlayableChunk(cx,cz,section,upperPack5Override=null){
+  function finishPlayableMesh(original,cx,cz,section,upperPack5Override){
     const key=runtimeMeshKey(cx,cz,section);
-    if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return new Float32Array();
-    const original=section>=0?meshChunk(world,cx,cz,section):meshDepthSection(world,cx,cz,section);
     const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
     const combined=combineVertices(pack3Mesh,manual14AtChunk(cx,cz,section).opaque);
     return section>0?combineVertices(combined,upperPack5Override??world.pack5Layer?.upperMesh?.(key)??new Float32Array()):combined;
+  }
+  function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
+    const key=runtimeMeshKey(cx,cz,section);
+    if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return new Float32Array();
+    const original=section>=0?meshChunk(world,cx,cz,section,readBlock):
+      meshDepthSection(world,cx,cz,section,readBlock,world.base?.aetherwildsGatewayMaterial);
+    return finishPlayableMesh(original,cx,cz,section,upperPack5Override);
+  }
+  function* prepareNearbyIslandMesh(cx,cz,section){
+    const original=yield*prepareChunkMesh(world,cx,cz,section);
+    return {vertices:finishPlayableMesh(original,cx,cz,section),water:meshPlayableWater(cx,cz,section)};
   }
   function meshPlayableWater(cx,cz,section){
     return combineVertices(pack2WaterSectionVertices(world,cx,cz,section),
@@ -1089,7 +4437,8 @@ function start(nonblockStage=null){
   function publishEditedChunkBatch(batch){return traceMeasure?traceMeasure('gpuBatchPublish',()=>publishEditedChunkBatchOriginal(batch)):publishEditedChunkBatchOriginal(batch);}
   function publishEditedChunkBatchOriginal(batch){
     if(gl.isContextLost())throw Error('Graphics context lost before edit mesh staging');
-    admitUpperGpuBatch(chunks,batch);
+    const admission=admitUpperGpuBatch(chunks,batch);
+    nearbyIslandTerrain.fit(admission.bytes);
     const owner=world;
     const originals=batch.map(item=>chunks.get(item.key));
     if(originals.some(item=>!item))throw Error('Edited chunk no longer resident');
@@ -1114,6 +4463,7 @@ function start(nonblockStage=null){
   }
   function refreshEditedMeshes(x,z,y=0,affectedCells=null){return traceMeasure?traceMeasure('editMeshTransaction',()=>refreshEditedMeshesOriginal(x,z,y,affectedCells)):refreshEditedMeshesOriginal(x,z,y,affectedCells);}
   function refreshEditedMeshesOriginal(x,z,y=0,affectedCells=null){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     // Rebuild every LOADED neighboring horizontal chunk AND adjacent vertical
     // sections at Y-seams. All buffers stage before any published replacement.
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
@@ -1121,23 +4471,30 @@ function start(nonblockStage=null){
     // before the edited source reaches the one-voxel physics seam. Preserve
     // existing depth/geometry refresh for all legacy or non-surface edits.
     const seen=new Set();
-    for(const [px,py,pz] of affectedCells??[[x,y,z]])
+    const cells=affectedCells??[[x,y,z]];
+    const readBlock=cells.length===1&&cells[0][1]<0?
+      createSharedMeshBlockReader(world,GALLERY_CONSTRUCTION_LIMITS.originalNaturalReads):undefined;
+    for(const [px,py,pz] of cells)
       for(const section of runtimeEditSections(py))
       for(const {cx,cz} of desertSeamEditAffectedChunks(world,px,pz,py)){
         const key=runtimeMeshKey(cx,cz,section);
         if(seen.has(key)||section<=0&&!chunks.has(key))continue;
         seen.add(key);
-        const vertices=traceMeasure?traceMeasure('cpuOpaqueMesh',()=>meshPlayableChunk(cx,cz,section)):meshPlayableChunk(cx,cz,section);
+        const vertices=traceMeasure?
+          traceMeasure('cpuOpaqueMesh',()=>meshPlayableChunk(cx,cz,section,null,readBlock)):
+          meshPlayableChunk(cx,cz,section,null,readBlock);
         const water=traceMeasure?traceMeasure('cpuWaterMesh',()=>meshPlayableWater(cx,cz,section)):meshPlayableWater(cx,cz,section);
         staged.add({key,cx,cz,section,vertices,water});
       }
     const ready=publishEditedChunkBatch(staged.finish());
+    nearbyIslandTerrain.invalidate(seen);
     editMeshBatches++;
     lastEditMeshKeys=ready.map(item=>item.key);
     if(caveSession||combinedWorld())caveFarGpu.invalidate();
     // Unloaded deep sections always use the current saved world.get on arrival.
   }
   function rebuildUpperPack5(next,affected){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
     for(const key of affected){
       const [cx,cz,s]=key.slice(4).split(',').map(Number),section=s+1;
@@ -1146,8 +4503,10 @@ function start(nonblockStage=null){
       staged.add({key,cx,cz,section,vertices,water});
     }
     publishEditedChunkBatch(staged.finish());
+    nearbyIslandTerrain.invalidate(affected);
   }
   function refreshPhysicalChunk(x,z,y){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     const section=runtimeSectionForY(y);
     if(section===null)throw Error('Physical Pack 3 block is outside loaded depth');
     const cx=chunkCoord(x),cz=chunkCoord(z),key=runtimeMeshKey(cx,cz,section);
@@ -1155,12 +4514,14 @@ function start(nonblockStage=null){
     const vertices=meshPlayableChunk(cx,cz,section);
     const water=meshPlayableWater(cx,cz,section);
     if(section>0)validateUpperSectionGeometry(vertices,water);
-    if(!chunks.has(key))return;
+    if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
     publishEditedChunkBatch([{key,cx,cz,section,vertices,water}]);
+    nearbyIslandTerrain.invalidate([key]);
     editMeshBatches++;
     lastEditMeshKeys=[key];
   }
   function refreshManual14Cells(cells){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     if(!Array.isArray(cells)||cells.some(c=>!Array.isArray(c)||c.length!==3))
       throw Error('Invalid mounted construction update batch');
     // Stage all affected loaded sections first; partial GPU uploads are
@@ -1179,6 +4540,7 @@ function start(nonblockStage=null){
       vertices:meshPlayableChunk(item.cx,item.cz,item.section),
       water:meshPlayableWater(item.cx,item.cz,item.section)});
     const ready=publishEditedChunkBatch(staged.finish());
+    nearbyIslandTerrain.invalidate(unique.keys());
     if(ready.length){
       editMeshBatches++;
       lastEditMeshKeys=ready.map(x=>x.key);
@@ -1226,7 +4588,8 @@ function start(nonblockStage=null){
     Number.isInteger(s.id)&&s.id>=0&&s.id<=8;
   const safeCreativeVoxelWorld=()=>caveSession?safeCaveHistoryWorld():(world.base?.constructor===VoxelWorld||
     world.base?.constructor===FourRegionWorld&&!world.base.experimentalEnchantedTrees&&
-    ([M2_FOUR_REGION_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR]
+    (isVeilreachGenerator(world.base.generationProfile?.generator)||
+      [M2_FOUR_REGION_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR]
       .includes(world.base.generationProfile?.generator)||historicalXericWorld()));
   // The released Veilreach source owns natural upper support footprints.
   // Share the exact physical support query with the normal history checks.
@@ -1325,6 +4688,75 @@ function start(nonblockStage=null){
     // No world mutation behind settings, during app suspension, or on lost WebGL.
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
+    if(crossingBusy)return;
+    if(world.forgottenDepthsSource){
+      const discovery=mode==='place'?dungeonDiscovery:null;
+      const interaction=discovery?.keyInteraction();
+      if(interaction){
+        void discovery.useKeyInteraction(interaction).then(accepted=>{
+          if(dungeonDiscovery!==discovery)return;
+          if(interaction.kind==='key')message(accepted?'Dungeon key taken':'Dungeon key was not taken');
+          else message(accepted?'Stair hatch opened':interaction.hasKey?
+            'Stair hatch was not opened':'Take this floor’s dungeon key to unlock the stair hatch');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
+      const puzzle=discovery?.puzzleInteraction();
+      if(puzzle){
+        void discovery.usePuzzleInteraction(puzzle).then(accepted=>{
+          if(dungeonDiscovery!==discovery)return;
+          message(accepted?(discovery.read().dungeon.solvedPuzzles.includes(puzzle.spec.id)?
+            'Dungeon puzzle solved':'Dungeon station activated'):'Dungeon station did not change');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
+      const secret=discovery?.secretInteraction();
+      if(secret){
+        void discovery.revealConcealedGate(secret).then(opened=>{
+          if(dungeonDiscovery===discovery)message(opened?'Concealed stone door opened':secret.locked?
+            'Solve the room’s puzzle to reveal this passage':'Concealed door was not opened');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
+      if(discovery?.ambushInteraction()){
+        discovery.inspectAmbush();
+        return;
+      }
+      const cofferAim=readDungeonAim();
+      if(discovery?.mimicCofferInteraction(cofferAim)){
+        discovery.inspectMimicCoffer(cofferAim);
+        return;
+      }
+      const reward=discovery?.rewardInteraction();
+      if(reward){
+        void discovery.takeReward(reward).then(taken=>{
+          if(dungeonDiscovery!==discovery)return;
+          if(taken)updateDungeonInventory(discovery);
+          message(taken?'Dungeon reward taken':'Dungeon reward could not be taken');
+        }).catch(()=>{if(dungeonDiscovery===discovery)message('Forgotten Depths records are unavailable');});
+        return;
+      }
+      const cell=mode==='place'?raycast(world,eye(),facing(),6)?.adjacent:null;
+      if(cell&&world.ownsForgottenDepthsCell(...cell)){
+        message('Forgotten Depths source stone preserved');return;
+      }
+    }
+    if(nativeDimension){
+      if(mode==='mine')void relicRuntime?.nativeMine();
+      if(mode==='place')void relicRuntime?.nativePlant();
+      return;
+    }
+    syncRelicRuntime();
+    if(relicRuntime&&(relicRuntime.busy||!relicRuntime.verifyWriter()))return;
+    if(relicRuntime?.needsRecovery){
+      void relicRuntime.recoverHarvest();
+      return;
+    }
+    if(mode==='mine'&&fishingEquipped){
+      fishingReview=null;
+      presentPrivateFishing(privateFishing.action(Math.floor(performance.now())));
+      return;
+    }
     if(mode==='place'&&creativeSpawnSpecies){
       const species=getSpecies(creativeSpawnSpecies),target=raycast(world,eye(),facing(),6);
       if(!g2CreativeEnabled||!species||!target?.adjacent||!mobSession||!mobRenderer||mobRuntimeError){
@@ -1336,9 +4768,21 @@ function start(nonblockStage=null){
       clearCreativeHistory();message('Summoned '+species.displayName+' · verified creature roster saved');return;
     }
     if(mode==='mine'&&mobRenderer&&!mobRuntimeError){
-      const hit=mobSession?.attack(eye(),facing());
+      const origin=eye(),direction=facing();
+      if(committedMobRoster!==undefined){
+        const target=mobSession?.aimedMob(origin,direction);
+        if(target){void commitStarterHit(target,origin,direction);return;}
+      }
+      const hit=mobSession?.attack(origin,direction);
+      if(hit?.pending){message('Swinging '+hit.weapon);return;}
       if(hit){mobSession.save();message('Hit '+hit.name+' · '+
         (hit.downed?'downed':Math.ceil(hit.health)+' health'));return;}
+    }
+    if(mode==='mine'&&world.forgottenDepthsSource){
+      const cell=raycast(world,eye(),facing(),6)?.hit;
+      if(cell&&world.ownsForgottenDepthsCell(...cell)){
+        message('Forgotten Depths source stone preserved');return;
+      }
     }
     // The cave profile stores ordinary schema-1 cube edits ONLY. Reject any
     // shaped/Pack2 placement BEFORE it can write a separate construction
@@ -1373,6 +4817,11 @@ function start(nonblockStage=null){
       const origin=eye(), direction=facing();
       const hit=scene?.pick(origin,direction);
       if(hit){
+        if(buttonForageEnabled&&hit.sceneId===buttonMushroomScene&&
+           buttonMushroomSites(world)?.some(site=>site.instanceKey===hit.instanceKey)){
+          if(buttonForage?.start(hit,Math.floor(performance.now())))message('Gathering Button Mushroom…');
+          return;
+        }
         const removed=scene.breakHit(hit,origin,direction);
         if(removed)markMobSourceMutation(world);
         if(removed)clearCreativeHistory();
@@ -1383,6 +4832,35 @@ function start(nonblockStage=null){
     }
     const physicalState=inspectBlockTarget(world,eye(),facing(),selected,player,
       isPack3BlockId(selected)?pack3Yaw:selectedRotation);
+    const editedGateCell=mode==='mine'?physicalState.hit:physicalState.adjacent;
+    const frontierDoors=world.base?.celestialFrontierDungeon?.secretRooms;
+    if(editedGateCell&&frontierDoors?.some(room=>room.door.some(cell=>cell.every((value,axis)=>value===editedGateCell[axis])))){
+      message('The concealed stone panel can only be opened by the dungeon mechanism.');
+      return;
+    }
+    if(world.base?.celestialFrontierNeedlewalkVault?.protectsCell(editedGateCell)){
+      message('The Survey Vault’s concealed stone panel is sealed.');
+      return;
+    }
+    const plant=veilreachPlant(physicalState.block);
+    const harvestablePlant=plant?.harvest&&(world.base?.celestialFrontierBotany||world.base?.celestialFrontierLanterncaps);
+    const originalMaterial=mode==='mine'&&alphaPreview&&!g2CreativeEnabled&&physicalState.hit&&
+      !world.edits?.has(worldKey(...physicalState.hit))?frontierNativeMaterial(world,physicalState.hit):null;
+    const material=originalMaterial?.block===physicalState.block?originalMaterial:null;
+    const gatherName=physicalState.block===GLEAMSTEP_RUSH_ID?'Gleamstep rush':harvestablePlant?plant.name:material?.item.name;
+    if(mode==='mine'&&gatherName&&alphaPreview&&!g2CreativeEnabled){
+      if(material?.tool&&frontierEquippedTool!==material.tool){
+        message('Equip the Bound Wedge to extract '+gatherName);
+        return;
+      }
+      const collecting=frontierHarvest?.start(Math.floor(performance.now()));
+      message(collecting?'Gathering '+gatherName+'…':'Stand within reach of an uncut '+gatherName);
+      return;
+    }
+    if(relicRuntime?.protects(mode==='mine'?physicalState.hit:physicalState.adjacent)){
+      message('The paired Lightning Rod needs its footing and clear space.');
+      return;
+    }
     if(mode==='place'&&hasLiveScenery()&&physicalState.adjacent){
       const cell=physicalState.adjacent;
       if(stagedScene()?.bodyIntersects([...cell,...cell.map(n=>n+1)])){
@@ -1470,16 +4948,24 @@ function start(nonblockStage=null){
       const existing=targeted?world.getPack2State?.(...targeted):null;
       if(existing?.id===selected){
         const next=pack2CycleState(selected,existing,'toggle');
-        if(!next.open&&pack2BodyIntersects(selected,next,targeted,
-          {x:player.x,z:player.z,feet:player.feet,radius:.28,height:1.78})){
+        const readState=(...cell)=>world.getPack2State(...cell);
+        const mate=developmentHost?.readDoorMate?.(targeted,existing,readState);
+        const leaves=mate?[targeted,mate]:[targeted];
+        const previous=leaves.map(cell=>readState(...cell));
+        if(!next.open&&leaves.some(cell=>pack2BodyIntersects(selected,next,cell,
+          {x:player.x,z:player.z,feet:player.feet,radius:.28,height:1.78}))){
           message('Cannot close a door or gate through the player');return;
         }
-        world.updatePack2State(...targeted,next);
-        try{refreshEditedMeshes(targeted[0],targeted[2],targeted[1]);}
-        catch(error){world.updatePack2State(...targeted,existing);
-          message('Gate update failed; original shape retained: '+error.message);return;}
+        try{
+          for(const cell of leaves)if(!world.updatePack2State(...cell,next))throw Error('Door leaf is missing');
+          refreshEditedMeshes(targeted[0],targeted[2],targeted[1],leaves);
+        }
+        catch(error){
+          leaves.forEach((cell,index)=>world.updatePack2State(...cell,previous[index]));
+          message('Gate update failed; original shape retained: '+error.message);return;
+        }
         changed=true;const persisted=save();
-        if(persisted&&g2CreativeEnabled&&safeCreativeVoxelWorld()&&world.pack2Cells?.has(targeted.join(',')))
+        if(persisted&&!mate&&g2CreativeEnabled&&safeCreativeVoxelWorld()&&world.pack2Cells?.has(targeted.join(',')))
           recordCreativeOwner('voxel',targeted,{id:existing.id,rotation:0,pack2:{...existing}});
         else clearCreativeHistory();
         message((next.open?'Opened ':'Closed ')+BLOCK_NAMES[selected]+
@@ -1504,34 +4990,52 @@ function start(nonblockStage=null){
       rotation:selectedRotation,
       allowAffectedCell:c=>!manual14.supportsLegacyCell(c)&&!pack5Builder?.supportsLegacyCell(c)
     });
-    const result=traceMeasure?traceMeasure('applyBlockAction',apply):apply();
-    miningTrace?.mark(result.ok?'voxelApplied':'voxelRejected',{block:result.block??null});
-    if(result.requiresRecovery){storageReadOnly=true;clearCreativeHistory();}
-    editFeedback=recordWorldEditFeedback(editFeedback,result,performance.now(),inspection);
-    if(!result.ok){message(result.reason);return;}
-    changed=true;
-    const persisted=save();
-    miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
-    // A failed cave write may have a recoverable pending journal. Never
-    // append history or continue mutating it until the profile is reopened.
-    if(caveSession&&!persisted){storageReadOnly=true;clearCreativeHistory();}
-    if(persisted&&historyBefore&&!historyBefore.foreign&&historyCell.join(',')===result.cell.join(',')){
-      if(!result.affectedCells?.length)recordCreativeOwner('voxel',historyCell,historyBefore);
-      else try{
-        const cells=result.affectedCells;
-        if(!batchBefore||cells.length>512||new Set(cells.map(c=>c.join(','))).size!==cells.length)throw Error('Untracked batch');
-        const before=cells.map(c=>batchBefore.get(c.join(','))),after=cells.map(c=>creativeOwnerState('voxel',c));
-        if([...before,...after].some(d=>!d||d.foreign||d.pack2))throw Error('Mixed owner');
-        creativeHistory.record({worldToken:g2Token(),owner:'voxel-batch',target:cells,before,after});
-        creativeInventory?.syncHistory();
-      }catch(_){clearCreativeHistory();}
-    }else clearCreativeHistory();
-    const label=BLOCK_NAMES[result.block]||'block';
-    const action=mode==='mine'?'Removed':'Placed';
-    message(action+' '+label+(persisted?' · saved':' · save failed, export backup'));
+    function commitVoxel(){
+      const forestBase=world.base;
+      const treeWitness=mode==='mine'&&!g2CreativeEnabled?
+        forestBase?.observeFrontierTreeHarvest?.(world,physicalState.hit,Date.now()):null;
+      const result=traceMeasure?traceMeasure('applyBlockAction',apply):apply();
+      miningTrace?.mark(result.ok?'voxelApplied':'voxelRejected',{block:result.block??null});
+      if(result.requiresRecovery){storageReadOnly=true;clearCreativeHistory();}
+      editFeedback=recordWorldEditFeedback(editFeedback,result,performance.now(),inspection);
+      if(!result.ok){message(result.reason);return;}
+      if(treeWitness)forestBase.recordFrontierTreeHarvest(treeWitness);
+      changed=true;
+      const persisted=save();
+      if(persisted){
+        worldEditSound?.playPersistedEdit(result,[player.x,player.feet,player.z]);
+        worldEditParticles?.persistedEdit(world,result);
+      }
+      miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
+      // A failed cave write may have a recoverable pending journal. Never
+      // append history or continue mutating it until the profile is reopened.
+      if(caveSession&&!persisted){storageReadOnly=true;clearCreativeHistory();}
+      if(persisted&&historyBefore&&!historyBefore.foreign&&historyCell.join(',')===result.cell.join(',')){
+        if(!result.affectedCells?.length)recordCreativeOwner('voxel',historyCell,historyBefore);
+        else try{
+          const cells=result.affectedCells;
+          if(!batchBefore||cells.length>512||new Set(cells.map(c=>c.join(','))).size!==cells.length)throw Error('Untracked batch');
+          const before=cells.map(c=>batchBefore.get(c.join(','))),after=cells.map(c=>creativeOwnerState('voxel',c));
+          if([...before,...after].some(d=>!d||d.foreign||d.pack2))throw Error('Mixed owner');
+          creativeHistory.record({worldToken:g2Token(),owner:'voxel-batch',target:cells,before,after});
+          creativeInventory?.syncHistory();
+        }catch(_){clearCreativeHistory();}
+      }else clearCreativeHistory();
+      const label=BLOCK_NAMES[result.block]||'block';
+      const action=mode==='mine'?'Removed':'Placed';
+      message(action+' '+label+(persisted?' · saved':' · save failed, export backup'));
+    }
+    if(mode==='mine'&&relicRuntime&&physicalState.hit&&
+       isAetherwildsRecipeOre(relicRuntime.site,physicalState.hit,world.base.aetherwildsGatewayMaterial(physicalState.block)?.symbol)){
+      void relicRuntime.harvest(physicalState.hit,commitVoxel);
+      return;
+    }
+    commitVoxel();
   }
   let lastStreamingCenter='';
   let wanted=new Set();
+  let islandRangeProbes=[],islandRangeChanged=false;
+  const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl);
   let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
   function streamOriginal(){
@@ -1545,22 +5049,24 @@ function start(nonblockStage=null){
     const bodyKeys=new Set((physicalBodyRegions(player)??[]).map(r=>r.key));
     const skySource=world.base?.upperSourceProfile;
     if(veilreachStreamStats?.source!==skySource)
-      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,uncovered:0,
-        lastUncovered:null,bodyWaiting:0,flightWaits:0}:null;
+      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,bodyWaiting:0,flightWaits:0,
+        rangeProbes:0,slowestRangeProbeMs:0}:null;
     const bufferedSky=Boolean(skySource&&player.feet>=32);
     const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
-    const caveFocus=visibleSections.length>1&&world.base?.generationProfile?.generator===WORLD_ASCENSION_GENERATOR?
+    const caveFocus=visibleSections.length>1&&isWorldAscensionGenerator(world.base?.generationProfile?.generator)?
       '|cave:'+Math.floor(player.x/8)+','+Math.floor(player.z/8)+':'+[...bodyKeys].join(';'):'';
     const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
       (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
-    if(center!==lastStreamingCenter){
+    if(center!==lastStreamingCenter||islandRangeChanged){
+      if(center!==lastStreamingCenter)meshCadence.resetCooldown();
       lastStreamingCenter=center;
-      meshCadence.resetCooldown();
+      islandRangeChanged=false;
+      islandRangeProbes=[];
       const legacy=visibleSections.flatMap(section=>
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
       const basePlan=planHeightStream(world,player,legacy);
-      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks):basePlan;
+      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
@@ -1583,7 +5089,8 @@ function start(nonblockStage=null){
       (x-cx)**2+(z-cz)**2+(section-activeSection)**2*12;
     const queue=[...pending.entries()].sort((a,b)=>
       Number(bodyKeys.has(b[0]))-Number(bodyKeys.has(a[0]))||
-      Number(lookahead?.has(b[0])??false)-Number(lookahead?.has(a[0])??false)||weight(a[1])-weight(b[1])||
+      Number(lookahead?.has(b[0])??false)-Number(lookahead?.has(a[0])??false)||
+      weight(a[1])-weight(b[1])||
       a[1][2]-b[1][2]||a[1][1]-b[1][1]||a[1][0]-b[1][0]);
     if(bufferedSky){
       veilreachStreamStats.predicted=Math.max(veilreachStreamStats.predicted,lookahead?.size??0);
@@ -1591,39 +5098,30 @@ function start(nonblockStage=null){
       if(g2Active()&&g2Flight.reason==='Unloaded region; holding position')veilreachStreamStats.flightWaits++;
     }
     const now=performance.now();
-    const visualPending=bufferedSky&&veilreachDistance.pendingVisuals();
-    const exchange=visualPending&&queue.length?veilreachCoveredExchange(chunks,wanted,veilreachDistance.hasVisual):null;
-    const next=queue.find(([k,[,,section]])=>{
-      if(!gpuRetry.ready(k,now))return false;
-      if(!exchange||bodyKeys.has(k)||lookahead?.has(k))return true;
-      return section>0&&upperOccupancy(world,k)?exchange.occupied:exchange.empty;
-    });
-    function recordRetirement(key,owner){
-      if(!bufferedSky||!owner.count||veilreachDistance.hasVisual(key))return;
-      veilreachStreamStats.uncovered++;
-      veilreachStreamStats.lastUncovered={key,vertices:owner.count,visualPending};
-    }
+    const next=queue.find(([key])=>gpuRetry.ready(key,now));
     if(next&&meshCadence.ready()){
       const [k,[x,z,section]]=next;
       const begin=performance.now();
       try{
+        if(section>0)nearbyIslandTerrain.reserveStaging(2*UPPER_SECTION_BYTES);
         const data=meshPlayableChunk(x,z,section);
         const water=meshPlayableWater(x,z,section);
-        // While the atlas stages, an urgent body or flight request can use a
-        // speculative resident slot before retiring exposed unrepresented rock.
-        const protectedKeys=visualPending&&(bodyKeys.has(k)||lookahead?.has(k))?
-          new Set([...bodyKeys,...(lookahead?.keys()??[])]):null;
+        // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
-          {section,bytes:data.byteLength+water.byteLength},veilreachDistance.hasVisual,protectedKeys):[];
+          {section,bytes:data.byteLength+water.byteLength}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
-        admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);
+        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);
         const buffers=uploadPack2Chunk(data,water,section);
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
+        if(bufferedSky){
+          nearbyIslandTerrain.remove(k);
+          nearbyIslandTerrain.fit(admission.bytes);
+        }
         for(const key of retiring){
           const old=chunks.get(key);
-          recordRetirement(key,old);
-          deleteChunkBuffers(old);chunks.delete(key);
+          if(!nearbyIslandTerrain.retain(key,old))deleteChunkBuffers(old);
+          chunks.delete(key);
         }
         if(bufferedSky){
           if(lookahead?.has(k))veilreachStreamStats.served++;
@@ -1639,12 +5137,20 @@ function start(nonblockStage=null){
       }finally{
         meshCadence.finished(performance.now()-begin);
       }
+    }else if(!next&&!pending.size&&islandRangeProbes.length&&meshCadence.ready()){
+      // The wider ring uses the regular mesh cadence. Cold natural masks can
+      // be expensive, so resolve one only after the normal queue has settled.
+      const begin=performance.now();
+      islandRangeChanged=islandRangeProbes.shift().check();
+      const duration=performance.now()-begin;
+      veilreachStreamStats.rangeProbes++;
+      veilreachStreamStats.slowestRangeProbeMs=Math.max(veilreachStreamStats.slowestRangeProbeMs,Math.round(duration*10)/10);
+      meshCadence.finished(duration,{mesh:false});
     }
     if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
       if(!wanted.has(k)){
-        if(visualPending&&c.count&&!veilreachDistance.hasVisual(k))continue;
-        recordRetirement(k,c);
-        deleteChunkBuffers(c);chunks.delete(k);
+        if(!nearbyIslandTerrain.retain(k,c))deleteChunkBuffers(c);
+        chunks.delete(k);
       }
     }
   }
@@ -1655,20 +5161,71 @@ function start(nonblockStage=null){
     message('Returned to a safe surface near spawn (prototype void recovery)');
   }
   function jump(){if(!g2Active()&&help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost)jumpQueued=true;}
+  let windcutPrompt=null;
   function move(dt){
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
-    if(g2Active()){jumpQueued=false;g2Move(dt);}
+    let ordinaryMotion=false;
+    if(crossingBusy||dungeonDiscovery?.holdsGravity())jumpQueued=false;
+    else if(nativeDimension){
+      const next={...player};
+      stepPlayer(nativeDimension.world,next,{strafe,forward,jump:jumpQueued},dt);
+      jumpQueued=false;
+      if(nativeDimension.approach(player,next,performance.now()))Object.assign(player,next);
+      else player.vX=player.vY=player.vZ=0;
+    }
+    else if(g2Active()){jumpQueued=false;g2Move(dt);}
     else if(mobSession?.steerMount(strafe,forward,player.yaw,keys.has('ShiftLeft'))){
       // Rider movement belongs to the source creature physics, not a second
       // independent stepPlayer call that would detach the camera on iPhone.
       jumpQueued=false;
     }else{
-      const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt);
+      ordinaryMotion=true;
+      const beforeX=player.x,beforeZ=player.z,beforeFeet=player.feet,wasGrounded=player.onGround;
+      const hasFrontier=world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine;
+      const lift=!g2CreativeEnabled&&hasFrontier?point=>readFrontierLift(world,point):null;
+      const wind=lift?.(player);
+      const name=wind?.name??'Windcut Updraft';
+      const exit=wind?.name==='Archipelago Updraft'?'the island':wind?.name?'the ravine':'the arch';
+      const prompt=wind&&(Math.abs(player.feet-wind.lower)<.04?name+' · Jump to ascend':
+        Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
+      if(prompt&&prompt!==windcutPrompt)message(prompt);
+      windcutPrompt=prompt;
+      const prior=returnAdventure||frontierRouteOwner||frontierExpedition?.sampleMovement||frontierScenarioOwner?.sampleMovement?
+        {x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
+      const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
+      if(prior){
+        returnAdventure?.sampleMovement(prior,player,result);
+        frontierExpedition?.sampleMovement?.(prior,player,result);
+        frontierRouteOwner?.sampleMovement(prior,player,result,dt);
+        frontierScenarioOwner?.sampleMovement?.(prior,player,result,dt);
+      }
       jumpQueued=false;
-      if(result.landed && !result.stepped)
+      const landed=result.landed&&!result.stepped;
+      if(landed)
         canvas.dataset.landings=String((Number(canvas.dataset.landings)||0)+1);
+      const distance=Math.hypot(player.x-beforeX,player.z-beforeZ);
+      const continuous=player.onGround&&dt>0&&dt<=.05&&distance<=dt*5.5+.03&&Math.abs(player.feet-beforeFeet)<=1.05;
+      const footstep=continuous&&wasGrounded&&!result.jumped&&distance>=.002&&worldEditSound?.effectsActive();
+      const landing=continuous&&!wasGrounded&&landed&&worldEditParticles;
+      const cameraTracking=continuous&&cameraControl?.checked&&reducedMotion?.matches!==true;
+      if(!continuous||!wasGrounded||result.jumped)worldEditSound?.resetWalking();
+      if(footstep||landing||cameraTracking){
+        const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet-.065);
+        const block=polishTerrainResident(x,y,z)?world.get(x,y,z):BLOCK.AIR;
+        if(block!==BLOCK.AIR&&world.stagedNonblockClimb?.(player)!==true&&waterImmersion(world,player)<.35){
+          if(footstep)worldEditSound.walk(distance,player,block,eye());
+          if(landing)worldEditParticles.landing(world,player,result,block);
+          if(cameraTracking&&(wasGrounded&&!result.jumped||landed)){
+            cameraMotion={epoch:world,active:true,dt,distance,grounded:true,
+              landed:!wasGrounded&&landed,sprinting:false};
+          }
+        }else{
+          worldEditSound?.resetWalking();
+        }
+      }
     }
+    if(!ordinaryMotion)worldEditSound?.resetWalking();
     const arrowsX=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0);
     const arrowsY=(keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0);
     if(arrowsX||arrowsY)look(arrowsX*dt*1.9,arrowsY*dt*1.6,1);
@@ -1678,6 +5235,11 @@ function start(nonblockStage=null){
     }
     if(player.feet<WORLD_MIN_Y-12)respawnPrototype();
   }
+  function updateCompass(){
+    const deg=compassDegrees(player.yaw);
+    const heading=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' · '+String(deg).padStart(3,'0')+'°';
+    if(compass.textContent!==heading)compass.textContent=heading;
+  }
   function draw(now){
     if(!miningTrace)return drawOriginal(now);
     const eligible=!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost;
@@ -1685,21 +5247,77 @@ function start(nonblockStage=null){
   }
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
-    if(!veilreachDistance.canStartFrame()){
-      // Input and swept collision continue while the previous image renders.
-      // The same resident-region checks still guard every flight step.
-      if(!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen())move(dt);
+    if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
+    redwashCommerceView?.update(help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost);
+    syncRelicRuntime();
+    relicRuntime?.refresh(dt);
+    if(nativeDimension){
+      stockTemple?.update();
+      if(!document.hidden&&!graphicsLost){
+        if(help.hidden&&!exploration.isOpen()&&!relicRuntime?.playerDown&&!relicRuntime?.creatureStrikeBusy)move(dt);
+        updateCompass();
+        const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
+        if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+        canvas.dataset.aetherwildsRenderedVertices=String(nativeDimension.draw(player,width,height,program,
+          {atPos,atColor,atUv,atMat},U,help.hidden&&!exploration.isOpen()?dt:0));
+        canvas.dataset.aetherwildsWildlife=JSON.stringify(nativeDimension.wildlife());
+        canvas.dataset.aetherwildsOwners=JSON.stringify(nativeDimension.stats());
+        if(mobSession)canvas.dataset.mobHealth=String(mobSession.status().health??'');
+        canvas.dataset.playerGrounded=String(player.onGround);
+      }
       return;
     }
+    delete canvas.dataset.aetherwildsRenderedVertices;
+    delete canvas.dataset.aetherwildsWildlife;
+    delete canvas.dataset.aetherwildsOwners;
+    updateInstitutionDiscovery();
+    if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
+    if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
+    gardenCourtControls.hidden=nativeDimension||g2CreativeEnabled||!gardenCourtHealth?.observe();
+    updateWillowchoirQuestControls?.();
+    stockTemple?.update();
+    willowchoirTemple?.update();
+    if(willowchoirTemple)updateCourtDiscovery();
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
-      frame++;if(help.hidden&&!exploration.isOpen())move(dt);
+      const wetCells=world.advanceNaturalWater?.(dt);
+      if(wetCells?.length){
+        const [x,y,z]=wetCells[0];
+        refreshEditedMeshes(x,z,y,wetCells);
+      }
+      worldEditParticles?.begin(world,help.hidden&&!exploration.isOpen(),dt);
+      cameraMotion=null;
+      frame++;
+      if(help.hidden&&!exploration.isOpen()){
+        const x=player.x,z=player.z;
+        move(dt);
+        const forage=buttonForageWorld===world?buttonForage:null;
+        if(forage&&!g2CreativeEnabled&&player.onGround&&mobSession?.status().health>0&&
+           forage.recordActivity(Math.round(dt*1000),Math.hypot(player.x-x,player.z-z)>.0001))
+          void forage.flushActivity().catch(()=>{});
+      }
+      updateButtonForaging();
+      updateFrontierHarvest();
+      updateFrontierTrees(now);
+      updateFirstDescent(now);
+      if(mountForgottenDepths)updateDungeonDiscovery(now);
+      updateNeedlewalkTrap();
+      updateNeedlewalkRegister();
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
+      if(frame%12===0){
+        if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine||world.base?.celestialFrontierArchipelago)
+          exploration.observeFrontier();
+        if(!nativeDimension&&world.base?.celestialFrontierBotany)exploration.observeFrontierBotany(eye(),facing());
+        updateWindcutAdventure();
+        updateFrontierInscription();
+      }
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
+        if(!g2CreativeEnabled)exploration.observeUnderworldLanding();
         caveDiscovery=updateCaveDiscovery(caveDiscovery,naturalCaveCorridor(world,player),now);
+        caveObservationWorld=world;
         if(caveDiscovery.entered){exploration.observeCavePassage();message('Natural cave passage discovered · explore carefully');}
       }
       const buffer=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
@@ -1710,29 +5328,42 @@ function start(nonblockStage=null){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
       // S2 uses one authoritative S1 timestamp for the sky, terrain fog and
       // ambient block lighting. Movement's clamped dt never drives solar time.
+      let renderPitch=player.pitch;
+      if(cameraMotion)renderPitch+=cameraEffects?.step(cameraMotion).pitch??0;
+      else if(cameraControl?.checked)cameraEffects?.reset();
       const atmosphere=sampleSkyAtmosphere(sampleSkyClock(skyClock,now));
       const s6V6=hasValidatedV6SkyProfile(world);
       const s6Biome=s6V6?resolveV6SkyBiome(world,player.x,player.z):
         resolveS6Biome(world,player.x,player.z,s6Source);
       const s6Mood=sampleS6BiomeSky(atmosphere,s6Biome);
       const sunScreen=projectSunToScreen(atmosphere.sunDirection,
-        player.yaw,player.pitch,w/h);
+        player.yaw,renderPitch,w/h);
       const lunar=sampleThreeMoons(atmosphere.phaseMs,
         sampleLunarAge(lunarClock,now),atmosphere.daylight);
       const nightCanvas=sampleS4Sky(atmosphere.phaseMs,atmosphere.daylight);
       const moonScreens=lunar.moons.map(m=>projectSunToScreen(m.direction,
-        player.yaw,player.pitch,w/h));
+        player.yaw,renderPitch,w/h));
       const skyEvent=sampleS5Events(atmosphere.phaseMs,lunar,atmosphere.daylight);
       const skyEventCenter=skyEvent.kind===0?[-10,-10]:
-        projectSunToScreen(skyEvent.direction,player.yaw,player.pitch,w/h);
+        projectSunToScreen(skyEvent.direction,player.yaw,renderPitch,w/h);
       const skyLight=atmosphere.light.map((v,i)=>
         Math.min(1,v+lunar.moonlight*[.71,.84,1][i]));
       // Deep cave visibility falls into a dark atmosphere beyond the real
       // near and far rock meshes. Surface entrances keep their outdoor sky.
       const caveShade=combinedWorld()?Math.max(0,Math.min(1,(-player.feet-10)/10)):0;
-      // Submit bounded visual uploads before this frame's terrain draws.
-      const veilreachCamera={eye:eye(),forward:facing(),right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)],aspect:w/h,tan:Math.tan(72*Math.PI/360)};
-      veilreachDistance.prepare({world:world.base,player,chunks,caveShade,camera:veilreachCamera});
+      if(worldEditSound?.ambienceActive()){
+        const section=runtimeSectionForY(player.feet);
+        const resident=section!==null&&chunks.has(runtimeMeshKey(chunkCoord(player.x),chunkCoord(player.z),section));
+        const caveKnown=caveObservationWorld===world,underground=caveKnown&&caveDiscovery.inside;
+        const biome=s6Biome?.name??(s6V6||s6SourceState==='authoritative-profile-source'?'plains':null);
+        worldEditSound.observeEnvironment({epoch:world,
+          loaded:resident&&caveKnown&&(underground||caveShade===0&&biome!==null),
+          underground,biome,daylight:atmosphere.daylight},dt);
+      }
+      const veilreachCamera={eye:eye(),forward:forwardVector(player.yaw,renderPitch),
+        right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],
+        up:[-Math.sin(renderPitch)*Math.sin(player.yaw),Math.cos(renderPitch),-Math.sin(renderPitch)*Math.cos(player.yaw)],
+        aspect:w/h,tan:Math.tan(72*Math.PI/360)};
       const caveFog=[.053,.068,.088];
       const fadeCave=(color,target=caveFog)=>caveShade===0?color:
         color.map((value,i)=>value+(target[i]-value)*caveShade);
@@ -1745,15 +5376,18 @@ function start(nonblockStage=null){
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       // Cheap procedural WebGL sky; the depth buffer is reserved for editable voxels.
       if(caveShade<1){
+        const stillStars=reducedMotion?.matches===true;
+        const appearance=skyU.twinkleAmplitude&&composeTwilightStars({atmosphere:s6Mood,stars:nightCanvas},
+          {enabled:true,reducedMotion:stillStars}).appearance;
         gl.disable(gl.DEPTH_TEST);
         gl.useProgram(skyProgram);
         gl.uniform2f(skyU.resolution,w,h);
         gl.uniform1f(skyU.yaw,player.yaw);
-        gl.uniform1f(skyU.pitch,player.pitch);
+        gl.uniform1f(skyU.pitch,renderPitch);
         gl.uniform2f(skyU.sunScreen,...sunScreen);
         gl.uniform1f(skyU.sunVisibility,atmosphere.sunVisibility*(1-caveShade));
-        gl.uniform3fv(skyU.horizon,fadeCave(s6Mood.horizon));
-        gl.uniform3fv(skyU.zenith,fadeCave(s6Mood.zenith));
+        gl.uniform3fv(skyU.horizon,fadeCave(appearance?.horizon??s6Mood.horizon));
+        gl.uniform3fv(skyU.zenith,fadeCave(appearance?.zenith??s6Mood.zenith));
         gl.uniform3fv(skyU.cloud,fadeCave(s6Mood.cloud));
         gl.uniform3fv(skyU.ridge,fadeCave(s6Mood.ridge));
         gl.uniform3fv(skyU.fog,fadeCave(s6Mood.fog));
@@ -1762,14 +5396,10 @@ function start(nonblockStage=null){
         gl.uniform2fv(skyU.lunarPhase,lunar.moons.flatMap(m=>m.terminator));
         gl.uniform3fv(skyU.lunarColor,lunar.moons.flatMap(m=>m.color));
         gl.uniform1fv(skyU.lunarRadius,lunar.moons.map(m=>m.radius));
-        if(caveShade>0){
-          gl.uniform1fv(skyU.lunarVisibility,lunar.moons.map(m=>m.visibility*(1-caveShade)));
-          gl.uniform1f(skyU.starVisibility,nightCanvas.starVisibility*(1-caveShade));
-        }else{
-          gl.uniform1fv(skyU.lunarVisibility,lunar.moons.map(m=>m.visibility));
-          gl.uniform1f(skyU.starVisibility,nightCanvas.starVisibility);
-        }
-        gl.uniform1f(skyU.twinkleAngle,nightCanvas.twinkleAngle);
+        gl.uniform1fv(skyU.lunarVisibility,lunar.moons.map(m=>m.visibility*(1-caveShade)));
+        gl.uniform1f(skyU.starVisibility,(appearance?.starVisibility??nightCanvas.starVisibility)*(1-caveShade));
+        gl.uniform1f(skyU.twinkleAngle,stillStars?0:nightCanvas.twinkleAngle);
+        if(skyU.twinkleAmplitude)gl.uniform1f(skyU.twinkleAmplitude,appearance?.twinkleAmplitude??-1);
         gl.uniform2fv(skyU.cloudShiftA,nightCanvas.cloudA);
         gl.uniform2fv(skyU.cloudShiftB,nightCanvas.cloudB);
         gl.uniform1i(skyU.s5Type,skyEvent.kind);
@@ -1786,10 +5416,10 @@ function start(nonblockStage=null){
       }
       gl.enable(gl.DEPTH_TEST);
       gl.useProgram(program);
-      gl.uniform3fv(U.uEye,eye());
-      gl.uniform3fv(U.uForward,facing());
-      gl.uniform3fv(U.uRight,[-Math.cos(player.yaw),0,Math.sin(player.yaw)]);
-      gl.uniform3fv(U.uUp,[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)]);
+      gl.uniform3fv(U.uEye,veilreachCamera.eye);
+      gl.uniform3fv(U.uForward,veilreachCamera.forward);
+      gl.uniform3fv(U.uRight,veilreachCamera.right);
+      gl.uniform3fv(U.uUp,veilreachCamera.up);
       gl.uniform1f(U.uAspect,w/h);
       gl.uniform1f(U.uTan,Math.tan(72*Math.PI/360));
       if(caveShade>0)gl.uniform3fv(U.uFog,fog);
@@ -1799,6 +5429,7 @@ function start(nonblockStage=null){
       }
       gl.uniform1f(U.uCaveHaze,caveShade);
       gl.uniform1f(U.uVeilreachWorld,world.base?.upperSourceProfile?1:0);
+      gl.uniform1f(U.uIslandView,extendedIslandView(player.feet));
       // Preserve S2's exact live ambient uniform path, then layer only the
       // bounded S3 lunar contribution if at least one moon illuminates night.
       gl.uniform3fv(U.uSkyLight,atmosphere.light);
@@ -1842,7 +5473,9 @@ function start(nonblockStage=null){
         canvas.dataset.skyS5EventDirection=JSON.stringify(skyEvent.direction.map(v=>Number(v.toFixed(4))));
         canvas.dataset.skyS5EventTypes=String(S5_EVENT_CONTRACT.kinds);
       }
+      const terrainStart=performance.now();
       stream();
+      nearbyIslandTerrain.step(world,player,veilreachCamera,chunks,prepareNearbyIslandMesh,terrainStart);
       mobEnvironment=atmosphere;
       if(help.hidden&&!exploration.isOpen()&&mobSession&&mobRenderer&&
          !mobAcceptanceFrozen&&!mobRuntimeError){
@@ -1853,6 +5486,16 @@ function start(nonblockStage=null){
             ((b.x*16+8-player.x)**2+(b.z*16+8-player.z)**2))
           .slice(0,32).map(c=>({cx:c.x,cz:c.z,section:c.section,feet:player.feet}));
         mobSession.advance(dt,regions);
+        const easternTownGuard=stockSettlement?.easternTownGuard;
+        const activeStreetGuard=streetGuard??stockDesertCity?.guard??easternTownGuard;
+        if(activeStreetGuard){
+          const guard=mobSession.citizenStatus?.(activeStreetGuard.id);
+          const seen=guard?.actor&&guard.alert&&Math.hypot(guard.actor.position[0]-player.x,guard.actor.position[2]-player.z)<=8?
+            guard.alert:null;
+          if(seen&&lastStreetGuardWarning!==seen.id)
+            message(((townGuard||activeStreetGuard===easternTownGuard)?'Town':'City')+' guard spotted '+getSpecies(seen.species).displayName);
+          lastStreetGuardWarning=seen?.id??null;
+        }
         const riding=mobSession.riderPosition();
         if(riding){
           [player.x,player.feet,player.z]=riding;
@@ -1910,31 +5553,49 @@ function start(nonblockStage=null){
       // Draw-only rejection of actual uploaded upper geometry. Physical
       // residency, collision, masks, edits and retirement remain untouched.
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
-      let upperCulled=0,upperCulledVertices=0,groundCulled=0,groundCulledVertices=0;
-      for(const c of chunks.values()){
+      let upperCulled=0,upperCulledVertices=0,upperDrawnVertices=0,groundCulled=0,groundCulledVertices=0;
+      const visibleIslandOwners=loopback?[]:null;
+      const terrainAttributes={atPos,atColor,atUv,atMat};
+      const nearbyIslandStats=nearbyIslandTerrain.stats();
+      const visibleIslandExtras=[];
+      const drawTerrainBuffer=(buffer,count)=>{
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
+        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
+        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
+        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+        gl.drawArrays(gl.TRIANGLES,0,count);
+      };
+      for(const [key,c] of chunks){
         if(!c.buffer||!c.count)continue;
         if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,c.visualBounds)){
           if(c.section>0){upperCulled++;upperCulledVertices+=c.count;}
           else{groundCulled++;groundCulledVertices+=c.count;}
           continue;
         }
-        gl.bindBuffer(gl.ARRAY_BUFFER,c.buffer);
-        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
-        gl.drawArrays(gl.TRIANGLES,0,c.count);
+        drawTerrainBuffer(c.buffer,c.count);
+        if(c.section>0){upperDrawnVertices+=c.count;visibleIslandOwners?.push(key);}
       }
+      for(const [key,c] of nearbyIslandTerrain.entries){
+        if(chunks.has(key))continue;
+        const part=c.opaque;
+        if(part&&!veilreachOutsideSideFrustum(upperPlanes,part.bounds)){
+          if(!nearbyIslandTerrain.draw(part,terrainAttributes))drawTerrainBuffer(part.buffer,part.count);
+          upperDrawnVertices+=part.count;
+          visibleIslandOwners?.push(key);
+        }
+        if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
+          waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
+      }
+      if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+      if(loopback)canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
+      if(relicRuntime)canvas.dataset.aetherwildsRodVertices=String(relicRuntime.drawRod());
+      else delete canvas.dataset.aetherwildsRodVertices;
       canvas.dataset.veilreachPhysicalCulled=String(upperCulled);
       canvas.dataset.veilreachPhysicalCulledVertices=String(upperCulledVertices);
       canvas.dataset.veilreachGroundCulled=String(groundCulled);
       canvas.dataset.veilreachGroundCulledVertices=String(groundCulledVertices);
-      // Original source-composed far-rock opaque pass: same terrain shader,
-      // depth buffer and fog, before the existing transparent-water draw.
-      canvas.dataset.veilreachDistanceVertices=String(veilreachDistance.draw({
-        world:world.base,player,chunks,caveShade,atPos,atColor,atUv,atMat,program,camera:veilreachCamera,
-        appearance:{skyLight:fadeCave(lunar.moonlight>0?skyLight:atmosphere.light,[.76,.81,.91]),fog,artQuality:renderPreset==='economy'?0:1,fastReject:true}
-      }));
+      canvas.dataset.upperDrawnVertices=String(upperDrawnVertices);
       canvas.dataset.c6FarDrawn=String(caveFarGpu?.draw({atPos,atColor,atUv,atMat})??0);
       // Pack 5 uses the EXISTING game terrain program and fog, exactly one
       // optional shaped-triangle draw, with bounded GPU memory and streaming.
@@ -1965,11 +5626,9 @@ function start(nonblockStage=null){
       // Real depth-tested 40-model instancing, inside the existing WebGL pass.
       if(mobRenderer&&mobSession&&!mobRuntimeError){
         try{
-        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:mobSession.drawEntities(),{
-          eye:eye(),forward:facing(),
-          right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],
-          up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),
-            -Math.sin(player.pitch)*Math.cos(player.yaw)],
+        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:[...mobSession.drawEntities(),...(dungeonDiscovery?.mimicCofferDraw()??[])],{
+          eye:veilreachCamera.eye,forward:veilreachCamera.forward,
+          right:veilreachCamera.right,up:veilreachCamera.up,
           aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:program
         });
         canvas.dataset.mobActors=String(mobDraw.actors);
@@ -1977,7 +5636,7 @@ function start(nonblockStage=null){
         canvas.dataset.mobGpuBytes=String(mobDraw.bytes);
         canvas.dataset.mobTotal=String(mobSession.status().counts.total);
         canvas.dataset.mobHealth=String(mobSession.status().health);
-        canvas.dataset.mobSpecies='40';
+        canvas.dataset.mobSpecies=String(mobSession.status().species);
         }catch(error){
           mobRuntimeError=String(error?.message||error);
           console.error('MYTHWROUGHT CREATURE GPU PAUSED',error);
@@ -1990,7 +5649,7 @@ function start(nonblockStage=null){
         canvas.dataset.mobDrawCalls='0';canvas.dataset.mobSpecies='0';
       }
       // Genuine transparent-water pass, only for chunks with water candidates.
-      const waterChunks=[...chunks.values()].filter(c=>c.waterBuffer);
+      const waterChunks=[...chunks.values()].filter(c=>c.waterBuffer).concat(visibleIslandExtras);
       canvas.dataset.waterSections=String(waterChunks.length);
       let waterCulled=0,waterCulledVertices=0;
       if(waterChunks.length){
@@ -2003,24 +5662,23 @@ function start(nonblockStage=null){
         });
         for(const chunk of waterChunks){
           if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,chunk.waterVisualBounds)){waterCulled++;waterCulledVertices+=chunk.waterCount;continue;}
-          gl.bindBuffer(gl.ARRAY_BUFFER,chunk.waterBuffer);
-          gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-          gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-          gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-          gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
-          gl.drawArrays(gl.TRIANGLES,0,chunk.waterCount);
+          if(chunk.indexedWater&&nearbyIslandTerrain.draw(chunk.indexedWater,terrainAttributes))continue;
+          drawTerrainBuffer(chunk.waterBuffer,chunk.waterCount);
         }
+        if(visibleIslandExtras.length)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         gl.depthMask(true);gl.disable(gl.BLEND);
       }
       canvas.dataset.veilreachWaterCulled=String(waterCulled);
       canvas.dataset.veilreachWaterCulledVertices=String(waterCulledVertices);
       const effects=nonblockStage?.effects??worldEffects;
       const wet=combinedWorld()&&!nonblockStage?.effects?waterChunks:null;
-      if(effects||wet?.length)drawStagedEffects(now,effects,wet);
+      const drawFrostfire=!nonblockStage&&world.base?.hasFrostfireShrines;
+      if(effects||wet?.length||drawFrostfire)drawStagedEffects(now,effects,wet,drawFrostfire);
       else if(effectVertexCount){
         effectVertexCount=0;lastEffectUpload=-Infinity;
         canvas.dataset.nonblockEffects='0';canvas.dataset.nonblockEffectVertices='0';
         canvas.dataset.nonblockWaterEffects='0';
+        canvas.dataset.frostfireEmitters='0';canvas.dataset.frostfireVertices='0';
       }
       // A faint world-space targeted-block outline, never a HUD covering the scene.
       const focused=help.hidden&&!sceneryHit?inspectBlockTarget(world,eye(),facing(),selected,player,selectedRotation):null;
@@ -2029,11 +5687,41 @@ function start(nonblockStage=null){
       canvas.dataset.targetBlock=focusKey;
       canvas.dataset.targetPlace=placeKey;
       canvas.dataset.canPlace=String(Boolean(placeKey));
-      const display=sceneryHit
+      const dungeonGate=dungeonDiscovery?.secretInteraction();
+      const keyAction=dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.keyInteraction():null;
+      const puzzle=keyAction||!dungeonDiscovery||g2Active()||nativeDimension?null:dungeonDiscovery.puzzleInteraction();
+      const ambush=keyAction||puzzle||dungeonGate?null:dungeonDiscovery?.ambushInteraction();
+      const coffer=keyAction||puzzle||dungeonGate||ambush?null:dungeonDiscovery?.mimicCofferInteraction(readDungeonAim());
+      const reward=keyAction||puzzle||dungeonGate||ambush||coffer?null:dungeonDiscovery?.rewardInteraction();
+      const hint=puzzle?.clue??(dungeonDiscovery&&!g2Active()&&!nativeDimension?dungeonDiscovery.puzzleClue():null);
+      const clue=hint?hint.title+' · '+hint.clue:'';
+      if(clue!==puzzleCluePrompt){
+        puzzleCluePrompt=clue;
+        if(clue)message(clue);
+      }
+      const gatePrompt=keyAction?.kind??(puzzle?'puzzle':dungeonGate?'door':ambush?'ambush':coffer?'coffer':reward?'reward':'');
+      if(dungeonGatePrompt!==gatePrompt){
+        dungeonGatePrompt=gatePrompt;
+        if(!g2Active()){
+          const place=document.getElementById('place');
+          place.textContent=['key','reward'].includes(gatePrompt)?'TAKE':gatePrompt==='puzzle'?'USE':
+            gatePrompt==='ambush'||gatePrompt==='coffer'?'INSPECT':gatePrompt?'OPEN':'PLACE';
+          place.setAttribute('aria-label',gatePrompt==='key'?'Take dungeon key':gatePrompt==='hatch'?'Open stair hatch':
+            gatePrompt==='puzzle'?'Use dungeon station':gatePrompt==='door'?'Open concealed stone door':
+            gatePrompt==='ambush'?'Inspect stone alcove':gatePrompt==='coffer'?'Inspect old coffer':
+            gatePrompt==='reward'?'Take dungeon reward':'Place selected block');
+        }
+      }
+      const display=gatePrompt==='key'?'DUNGEON KEY\nTAKE KEY':gatePrompt==='hatch'?
+        (keyAction.hasKey?'STAIR HATCH\nOPEN':'STAIR HATCH\nDUNGEON KEY REQUIRED'):
+        gatePrompt==='puzzle'?(clue||'DUNGEON PUZZLE')+'\nUSE STATION':
+        gatePrompt==='door'?(dungeonGate.locked?'CONCEALED STONE DOOR\nPUZZLE REQUIRED':'CONCEALED STONE DOOR\nOPEN'):
+        gatePrompt==='ambush'?'STONE ALCOVE\nINSPECT':gatePrompt==='coffer'?'OLD COFFER\nINSPECT':
+        gatePrompt==='reward'?'DUNGEON REWARD\nTAKE':sceneryHit
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
-        (BLOCK_NAMES[focused.block]||'block').toUpperCase()+' · '+focused.distance.toFixed(1)+'m'+
+        (BLOCK_NAMES[focused.block]||world.base?.aetherwildsGatewayMaterialName?.(focused.block)||'block').toUpperCase()+' · '+focused.distance.toFixed(1)+'m'+
         '\n'+(focused.canPlace?'GOLD = BUILD SPACE':'PLACE BLOCKED'):
         'LOOK AT A BLOCK';
       if(display!==lastTargetText){
@@ -2046,16 +5734,30 @@ function start(nonblockStage=null){
           message('Build space clear · choose MINE or PLACE');
       }
       const echo=help.hidden?sampleWorldEditFeedback(editFeedback,now):{key:'',vertices:new Float32Array()};
-      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key;
+      const showHazards=help.hidden&&!exploration.isOpen();
+      const trap=showHazards?(needlewalkTrap?.picture()??dungeonDiscovery?.trapPicture()):null;
+      const gravity=showHazards?dungeonDiscovery?.gravityPicture():null;
+      const alarm=showHazards?dungeonDiscovery?.alarmPicture():null;
+      const boss=showHazards?mobSession?.dungeonBossPicture?.():null;
+      const encounter=showHazards&&!mobAcceptanceHidden?mobSession?.dungeonEncounterPicture?.():null;
+      if(mountForgottenDepths||needlewatchEncounter)canvas.dataset.dungeonEncounterVertices=String((encounter?.vertices.length??0)/9);
+      if(mountForgottenDepths){
+        canvas.dataset.dungeonTrapVertices=String((trap?.vertices.length??0)/9);
+        canvas.dataset.dungeonGravityVertices=String((gravity?.vertices.length??0)/9);
+        canvas.dataset.dungeonAlarmVertices=String((alarm?.vertices.length??0)/9);
+        canvas.dataset.dungeonBossVertices=String((boss?.vertices.length??0)/9);
+      }
+      const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'')+'|'+(boss?.key??'')+'|'+(encounter?.key??'');
       if(nextOutlineKey!==outlineKey){
         outlineKey=nextOutlineKey;
         // Teal indicates the mineable target; amber marks the adjacent
         // valid placement cell. Both are world-space geometry, not HUD.
         const mine=focused?.hit?outlineVertices(focused.hit,[.44,.90,.81]):new Float32Array();
         const preview=placeKey?outlineVertices(focused.adjacent,[.97,.76,.38]):new Float32Array();
-        const data=new Float32Array(mine.length+preview.length+echo.vertices.length);
-        data.set(mine);data.set(preview,mine.length);
-        data.set(echo.vertices,mine.length+preview.length);
+        const layers=[mine,preview,echo.vertices,trap?.vertices,gravity?.vertices,alarm?.vertices,boss?.vertices,encounter?.vertices].filter(Boolean);
+        const data=new Float32Array(layers.reduce((length,vertices)=>length+vertices.length,0));
+        let offset=0;
+        for(const vertices of layers){data.set(vertices,offset);offset+=vertices.length;}
         gl.bindBuffer(gl.ARRAY_BUFFER,outlineBuffer);
         gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
         outlineCount=data.length/9;
@@ -2068,8 +5770,8 @@ function start(nonblockStage=null){
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
         gl.drawArrays(gl.LINES,0,outlineCount);
       }
-      const deg=compassDegrees(player.yaw);
-      compass.textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' · '+String(deg).padStart(3,'0')+'°';
+      worldEditParticles?.draw(veilreachCamera,w,h);
+      updateCompass();
       canvas.dataset.skyDrawn='true';
       canvas.dataset.cameraYaw=String(player.yaw);
       canvas.dataset.cameraPitch=String(player.pitch);
@@ -2083,7 +5785,12 @@ function start(nonblockStage=null){
       canvas.dataset.playerColliding=String(collides(world,player.x,player.feet,player.z));
       canvas.dataset.lookMode=lookMode;
       canvas.dataset.precision=String(precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight'));
-      veilreachDistance.finishFrame();
+      if(rendererFlightCapture){
+        if(help.hidden&&!exploration.isOpen())
+          rendererFlightCapture.frame(now,upperStats,upperDrawnVertices);
+        else rendererFlightCapture.pause();
+      }
+      photoMode?.confirm();
     }
   }
   const frameDriver=new ForegroundFrameDriver(
@@ -2271,6 +5978,7 @@ function start(nonblockStage=null){
       .some(t=>t.identifier===precisionTouchId))releasePrecision();
   },true);
   function cancelAllPointers(){
+    mobSession?.cancelWeaponAction?.();
     for(const stop of [...heldPointers.values()])stop();
     lookStick.x=lookStick.y=0;
     precisionPointer=null;precisionTouchId=null;precisionHeld=false;
@@ -2314,11 +6022,17 @@ function start(nonblockStage=null){
   document.addEventListener('visibilitychange',()=>{
     miningTrace?.resetContinuity();
     if(document.hidden){
+      worldEditSound?.suspend();
+      worldEditParticles?.pause();
+      cameraEffects?.reset();
+      clearPrivateCast();
       frameDriver.pause();
       frameHistory.frame(performance.now(),false);
+      rendererFlightCapture?.pause();
       cancelAllPointers();
       if(mirrorEnabled&&pendingMirrors.size)flushMirror();
     }else if(!graphicsLost){
+      if(canvas.dataset.mobWriter==='busy'&&usesMobWriterLease())resetLiveMobSession();
       lastFrame=performance.now(); // never simulate hidden time as movement
       frameDriver.resume();
     }
@@ -2561,6 +6275,20 @@ function start(nonblockStage=null){
       pack5Builder=candidate;pack5Gpu=renderer;
       world.pack5Collision=box=>candidate.collision(box);
       world.pack5Layer=candidate.layer;
+      if(developmentHost?.connectDesertCityResidents&&!desertCityResidents.length){
+        void developmentHost.connectDesertCityResidents(requestedWorld).then(residents=>{
+          if(world!==requestedWorld||!residents.length||desertCityResidents.length)return;
+          desertCityResidents=residents;
+          civCitizens.push(...residents);
+          resetLiveMobSession();
+          restartMobRenderer();
+        });
+      }
+      if(villagePlayLease?.isCurrent()&&requestedWorld.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+        void import('./civilization/desert-city-resident.mjs').then(({isOriginalDesertCity})=>{
+          if(world===requestedWorld&&isOriginalDesertCity(requestedWorld))resetLiveMobSession();
+        }).catch(()=>{});
+      }
       pack5Family.replaceChildren();
       for(const f of candidate.layer.catalog){
         const option=document.createElement('option');
@@ -2863,26 +6591,48 @@ function start(nonblockStage=null){
     };
   }
   document.getElementById('menu').onclick=()=>{
+    clearPrivateCast();
+    worldEditSound?.suspend();
+    worldEditParticles?.pause();
     gameplayRecorder?.interrupt('Settings opened');cancelAllPointers();
     document.getElementById('advancedMenu').open=false;
     miningTrace?.resetContinuity();
     help.querySelector('.helpbody').scrollTop=0;help.hidden=false;
+    buttonForageView?.refreshActions();
   };
   document.getElementById('closeHelp').onclick=()=>{
+    photoMode?.interrupt('Photo mode closed.');
     cancelAllPointers();document.getElementById('advancedMenu').open=false;help.hidden=true;
     if(g2CreativeEnabled)creativeInventory?.syncSelection();
     // Return keyboard/gamepad-like input focus to world after closing modal.
     canvas.focus({preventScroll:true});
   };
-  document.getElementById('save').onclick=()=>{if(save())message('World edits verified and saved');};
+  document.getElementById('save').onclick=()=>{
+    if(nativeDimension){void relicRuntime?.savePosition();return;}
+    if(save()){
+      const citizenSaved=mobSession?.saveCitizen?.();
+      message(citizenSaved===false?'World edits saved. The citizen work shift could not be saved.':'World edits verified and saved');
+      const forage=buttonForageWorld===world?buttonForage:null;
+      if(forage)void forage.flushActivity().then(ok=>{
+        if(!ok&&buttonForage===forage)message('World edits saved. Food and water could not be saved.');
+      }).catch(()=>{if(buttonForage===forage)message('World edits saved. Food and water could not be saved.');});
+    }
+  };
   // User-initiated diagnostics only; no world write, migration, auto-repair or
   // fabricated physical-device acceptance. On-screen report can be copied on iOS.
   const auditReport=document.getElementById('auditReport');
   const auditStatus=document.getElementById('auditStatus');
+  const rendererCaptureStatus=document.getElementById('rendererCaptureStatus');
+  document.getElementById('startRendererCapture').onclick=()=>{
+    rendererFlightCapture=createRendererFlightCapture();
+    rendererCaptureStatus.textContent='Recording. Return to play, then run Device Check to finish and copy.';
+  };
   document.getElementById('runAudit').onclick=async()=>{
     // Never show or copy an outdated report while a new asynchronous probe runs.
     auditReport.value='';
     auditStatus.textContent='Gathering read-only session measurements…';
+    const rendererReport=rendererFlightCapture?.report();
+    rendererFlightCapture=null;
     try{
       const left=document.querySelector('.left').getBoundingClientRect();
       const right=document.querySelector('.right').getBoundingClientRect();
@@ -2896,7 +6646,7 @@ function start(nonblockStage=null){
         if(raw===null)saved='No canonical save for this seed yet';
         else{
           const loaded=world.base instanceof FourRegionWorld?
-            openM2World(localStorage,planM2WorldChoice(String(world.seed))):
+            openM2World(localStorage,planM2WorldChoice(String(world.seed)),{authoredTerrain:world.base.authoredTerrain}):
             loadWorldSafe(localStorage,world.seed);
           const same=JSON.stringify(loaded.world.save())===JSON.stringify(world.save());
           saved=(same?'Current world matches stored edits':'MISMATCH: world edits differ')+
@@ -2915,7 +6665,8 @@ function start(nonblockStage=null){
       }catch(err){quota='unavailable: '+String(err);}
       const standalone=Boolean(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
       auditReport.value=formatPreflightReport({
-        stamp:new Date().toISOString(),agent:navigator.userAgent,
+        stamp:new Date().toISOString(),agent:navigator.userAgent,build:GAME_RELEASE,
+        world:world.seed+' · '+(world.base.generationProfile?.generator??'legacy schema-1'),
         dimensions:innerWidth+'×'+innerHeight+' CSS px, DPR '+(devicePixelRatio||1),
         homeScreen:standalone?'standalone reported, not independently confirmed':'browser or unknown',
         grips,frames:frameHistory.stats(),
@@ -2926,6 +6677,12 @@ function start(nonblockStage=null){
         auditReport.value+='\nMINING TRACE v1 (diagnostic only; CPU wall times, nested phases not additive; not GPU presentation)\n'+JSON.stringify({baselineSource:'40f0fbd7fbbc5fe0e5df289001ded91d19295d7f',release:document.querySelector('meta[name="mythwrought-release"]')?.content,moduleUrl:import.meta.url,startedAt:traceStartedAt,context:traceContext(),...miningTrace.report()});
         miningTrace=null;traceMeasure=null;traceStartedAt=null;
         traceStatus.textContent='Capture finished. COPY REPORT. Recording is off.';
+      }
+      if(rendererReport){
+        const {source:_source,...stream}=veilreachStreamStats??{};
+        auditReport.value+='\nVEILREACH FLIGHT CAPTURE · FOREGROUND SUBMITTED FRAMES\n'+JSON.stringify({
+          ...rendererReport,stream,nearbyTerrain:nearbyIslandTerrain.stats(),position:{x:player.x,feet:player.feet,z:player.z,yaw:player.yaw,pitch:player.pitch},graphicsLossCount});
+        rendererCaptureStatus.textContent='Capture finished. Copy the report from Device Check.';
       }
       auditStatus.textContent='Report ready. Copy it for Gate A review; manual iPhone and art approval remain open.';
     }catch(err){auditStatus.textContent='Device check could not finish: '+String(err);}
@@ -2950,7 +6707,7 @@ function start(nonblockStage=null){
   let vaultBusy=false,vaultObjectUrl=null;
   function prepareSnapshotRestore(raw,seed){
     rejectLegacyWorldWhereCaveExists(localStorage,seed);
-    const restored=inspectSnapshotWorld(raw,seed);
+    const restored=inspectSnapshotWorld(raw,seed,snapshotOptions);
     const profile=readFourRegionProfile(localStorage,seed)?.profile;
     if(restored instanceof Pack2LiveWorld){
       if(!profile||JSON.stringify(profile)!==JSON.stringify(restored.base.generationProfile))
@@ -2979,13 +6736,24 @@ function start(nonblockStage=null){
     if(vaultBusy)return;
     vaultBusy=true;vaultButtons.forEach(button=>button.disabled=true);
     vaultStatus.textContent='Checking on-device backup storage…';
-    try{await action();}
+    try{
+      if(isolatedMountain&&authoredSnapshots.size===0){
+        const {reviewedAuthoredSeed,openReviewedAuthoredReadback}=await import('./civilization/reviewed-authored-source.mjs');
+        const descriptor=localStorage.getItem(authoredTerrainSlotKey(reviewedAuthoredSeed));
+        if(descriptor!==null){
+          const input=await openReviewedAuthoredReadback(reviewedAuthoredSeed,readFourRegionProfile(localStorage,reviewedAuthoredSeed)?.profile.generator);
+          if(input&&descriptor===authoredTerrainSlotRecord(input.authoredTerrain))
+            authoredSnapshots.set(reviewedAuthoredSeed,input.authoredTerrain);
+        }
+      }
+      await action();
+    }
     catch(error){vaultStatus.textContent='Device vault: '+String(error.message||error)+'. Live world unchanged unless explicitly stated.';}
     finally{vaultButtons.forEach(button=>button.disabled=false);vaultBusy=false;}
   }
   async function refreshVault(prefer=''){
     clearVaultLink();
-    const records=await listVaultBackups(databaseFactory);
+    const records=await listVaultBackups(databaseFactory,snapshotOptions);
     const selected=prefer||vaultSelect.value;
     vaultSelect.replaceChildren();
     const prompt=document.createElement('option');
@@ -3009,7 +6777,7 @@ function start(nonblockStage=null){
     const capturedSeed=world.seed;
     const raw=world.base instanceof FourRegionWorld?exportM2World(world):JSON.stringify(world.pack2Cells.size?
       pack2ExportBundle(world):world.save());
-    const snapshot=await createVaultBackup(raw,databaseFactory);
+    const snapshot=await createVaultBackup(raw,databaseFactory,snapshotOptions);
     if(capturedSeed!==snapshot.seed)throw Error('Snapshot seed mismatch');
     await refreshVault(snapshot.id);
     vaultStatus.textContent='Verified device backup for seed '+snapshot.seed+
@@ -3019,7 +6787,7 @@ function start(nonblockStage=null){
   });
   document.getElementById('vaultPrepare').onclick=()=>useVault(async()=>{
     clearVaultLink();
-    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory);
+    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory,snapshotOptions);
     // A second user tap on the actual link preserves Safari's download gesture.
     vaultObjectUrl=URL.createObjectURL(new Blob([snapshot.raw],{type:'application/json'}));
     vaultLink.href=vaultObjectUrl;
@@ -3028,9 +6796,10 @@ function start(nonblockStage=null){
     vaultStatus.textContent='Backup verified. Tap DOWNLOAD VERIFIED JSON BACKUP; use regular IMPORT to restore this file later.';
   });
   document.getElementById('vaultRestore').onclick=()=>useVault(async()=>{
+    requireWorldTransfer();
     clearVaultLink();
     const activeSeed=world.seed;
-    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory);
+    const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory,snapshotOptions);
     const candidate=prepareSnapshotRestore(snapshot.raw,snapshot.seed);
     // Always require approval, including when restoring a different seed.
     if(!window.confirm('RESTORE device backup for seed '+snapshot.seed+' with '+snapshot.edits+
@@ -3042,10 +6811,12 @@ function start(nonblockStage=null){
     let damaged=false;
     try{loadWorldSafe(localStorage,candidate.seed);}catch(_){damaged=true;}
     if(candidate.base instanceof FourRegionWorld){
-      const status=saveM2World(localStorage,candidate,{allowReplaceCorrupt:damaged});
-      if(!status.ok)throw Error('Profile snapshot restore failed: '+status.reason);
-      enterPreparedM2World(candidate,'Restored device backup for seed '+candidate.seed);
-      vaultStatus.textContent='Verified device snapshot restored with the matching generation profile.';
+      await enterCombinedVillageSlot(candidate.seed,()=>{
+        const status=saveM2World(localStorage,candidate,{allowReplaceCorrupt:damaged});
+        if(!status.ok)throw Error('Profile snapshot restore failed: '+status.reason);
+        enterPreparedM2World(candidate,'Restored device backup for seed '+candidate.seed);
+        vaultStatus.textContent='Verified device snapshot restored with the matching generation profile.';
+      });
       return;
     }
     const result=saveWorldSafe(localStorage,candidate.base,{allowReplaceCorrupt:damaged});
@@ -3071,7 +6842,7 @@ function start(nonblockStage=null){
   document.getElementById('vaultDelete').onclick=()=>useVault(async()=>{
     clearVaultLink();
     const id=chosenVaultId();
-    const all=await listVaultBackups(databaseFactory);
+    const all=await listVaultBackups(databaseFactory,snapshotOptions);
     const entry=all.find(item=>item.id===id);
     if(!entry)throw Error('Selected backup no longer exists');
     if(!window.confirm('Permanently DELETE only this device backup from seed '+(entry.seed??'?')+
@@ -3139,7 +6910,7 @@ function start(nonblockStage=null){
   });
   document.getElementById('mirrorCheck').onclick=()=>withMirror(async()=>{
     await settleMirrorWrites();
-    const state=await inspectMirror(world.seed,databaseFactory);
+    const state=await inspectMirror(world.seed,databaseFactory,snapshotOptions);
     if(!state.exists){mirrorStatus.textContent='No device mirror for seed '+world.seed+'. Save and SYNC to make one.';return;}
     const summarize=(label,slot)=>label+': '+(slot===null?'absent':
       slot.valid?'verified, '+slot.edits+' edits, '+slot.createdAt:'DAMAGED ('+slot.error+')');
@@ -3151,7 +6922,7 @@ function start(nonblockStage=null){
   document.getElementById('mirrorPrepare').onclick=()=>withMirror(async()=>{
     await settleMirrorWrites();
     const selectedSeed=world.seed,selectedVersion=mirrorSlot.value;
-    const snap=await getMirrorCopy(selectedSeed,selectedVersion,databaseFactory);
+    const snap=await getMirrorCopy(selectedSeed,selectedVersion,databaseFactory,snapshotOptions);
     if(world.seed!==selectedSeed)throw Error('Active world changed during export; select this seed again');
     mirrorDownloadUrl=URL.createObjectURL(new Blob([snap.raw],{type:'application/json'}));
     mirrorDownload.href=mirrorDownloadUrl;
@@ -3160,10 +6931,11 @@ function start(nonblockStage=null){
     mirrorStatus.textContent='Verified '+mirrorSlot.value+' copy. Tap the separate DOWNLOAD link to export the verified world JSON.';
   });
   document.getElementById('mirrorRestore').onclick=()=>withMirror(async()=>{
+    requireWorldTransfer();
     if(storageReadOnly)throw Error('Read-only startup protection active; use the regular IMPORT flow to repair damaged saved bytes');
     await settleMirrorWrites(); // Never let an older queued write race a restore.
     const seed=world.seed,which=mirrorSlot.value;
-    const snap=await getMirrorCopy(seed,which,databaseFactory);
+    const snap=await getMirrorCopy(seed,which,databaseFactory,snapshotOptions);
     const candidate=prepareSnapshotRestore(snap.raw,seed);
     if(!window.confirm('RESTORE the '+which+' verified mirror of seed '+seed+
       ' with '+snap.edits+' edits? The current primary will be kept in the previous-good local backup. Cancel changes nothing.')){
@@ -3200,6 +6972,7 @@ function start(nonblockStage=null){
   const caveWorldStatus=document.getElementById('caveWorldStatus');
   async function openExplicitCaveWorld(action){
     try{
+      requireWorldTransfer();
       const next=worldSeedFromText(seedInput.value);
       if(!window.confirm(action==='create'?
         'CREATE a separate NEW CAVE WORLD for seed '+next+'? Existing worlds are never converted. Use a seed you have not used before.':
@@ -3302,6 +7075,7 @@ function start(nonblockStage=null){
     createEnchantedButton.insertAdjacentElement('afterend',enchantedHint);
   }
   function enterPreparedM2World(candidate,statusText){
+    requireWorldTransfer();
     // This commits only a PREVIOUSLY verified and persisted candidate.
     for(const c of chunks.values())deleteChunkBuffers(c);
     chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
@@ -3314,10 +7088,7 @@ function start(nonblockStage=null){
     pack3=createPack3LiveBridge(world,localStorage);
     reactivateSkyClock(); // S1/S3/S6 must rebind after an explicit profiled M5 world is committed.
     // Register *after* the explicit unused-seed v5 creation is safely saved.
-    if(nonblockStage?.offline||(world.base instanceof FourRegionWorld&&
-        [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR].includes(
-          world.base.generationProfile.generator)))
-      void ensureWorldOfflineCache();
+    if(shouldRegisterWorldOfflineCache())void ensureWorldOfflineCache();
     resetManual14ForWorld();resetPack5ForWorld();
     storageReadOnly=false;resetLiveMobSession();changed=false;respawnPrototype();
     clearMirrorDownload();
@@ -3396,7 +7167,7 @@ function start(nonblockStage=null){
     if(isolatedMountain){
       const exit=document.createElement('button');exit.id='exitMountainV8Candidate';exit.type='button';
       exit.textContent='RETURN TO PREVIOUS SAVED WORLD';seedRow.append(exit);
-      exit.onclick=()=>{try{if(!storageReadOnly&&!save())throw Error('Save Mountain V8 first');
+      exit.onclick=()=>{try{requireWorldTransfer();if(!storageReadOnly&&!save())throw Error('Save Mountain V8 first');
         setMountainV8Active(rawStorage,false);location.reload();
       }catch(error){seedMessage.textContent=String(error.message||error);}};
     }
@@ -3447,17 +7218,27 @@ function start(nonblockStage=null){
     }
   }
   async function createLatestMenuWorld(next){
+    requireWorldTransfer();
     if(next===world.seed)throw Error('Choose a different unused seed for a new world');
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
-    if(!window.confirm('CREATE NEW WORLD with all current released systems for unused seed '+next+'? Existing worlds stay intact.'))return false;
+    if(!window.confirm(newWorldLabel+' for unused seed '+next+'? Existing worlds stay intact.'))return false;
     if(storageReadOnly||!save())throw Error('Save current world before creating a new seed');
     const former=world;
-    const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:WORLD_ASCENSION_GENERATOR,storage:rawStorage});
+    const generator=newWorldGeneratorFor(next);
+    const [{createMountainV8IsolatedWorld},city]=await Promise.all([
+      import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
+      alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
+    ]);
+    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
-    const stored=saveM2World(mountainV8Storage(rawStorage),loaded.world);
+    const scoped=mountainV8Storage(rawStorage);
+    const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    setMountainV8Active(rawStorage,true);location.reload();
+    city?.reserveNewReviewedSettlement(scoped,next,generator,undefined,requestedSettlementReview(next));
+    scoped.setItem(SELECTED_SEED_KEY,String(next));
+    if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
+    setMountainV8Active(rawStorage,true);
+    location.reload();
     return true;
   }
   createEnchantedButton.onclick=async()=>{
@@ -3467,26 +7248,32 @@ function start(nonblockStage=null){
   document.getElementById('newWorld').onclick=async()=>{
     const button=document.getElementById('newWorld');if(button.disabled)return;button.disabled=true;
     try{
-      // A fresh random signed 32-bit seed, checked against the actual existing
-      // profile/slot/sidecar gate. No old world is reinterpreted or deleted.
-      let next=null;
-      for(let attempt=0;attempt<32;attempt++){
-        const candidate=crypto.getRandomValues(new Int32Array(1))[0];
-        if(candidate===DEFAULT_WORLD_SEED||candidate===world.seed||readFourRegionProfile(localStorage,candidate)||
-           !isUnclaimedWorldSeed(localStorage,candidate)||!canAdmitCombinedRandomSeed(candidate))continue;
-        next=candidate;break;
-      }
+      requireWorldTransfer();
+      if(alphaPreview)seedMessage.textContent='Checking the new world site…';
+      const next=await unusedCombinedSeed(rawStorage,world.seed);
       if(next===null)throw Error('Could not find a safe unused seed. Try again.');
-      await createLatestMenuWorld(next);
+      if(!await createLatestMenuWorld(next)&&alphaPreview)seedMessage.textContent='';
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;}
   };
   document.getElementById('switchWorld').onclick=async()=>{
     try{
+      if(nativeDimension||crossingBusy)throw Error('Use the Aetherwilds return rod before switching worlds.');
       const next=worldSeedFromText(seedInput.value);
       if(caveSession&&next===world.seed)
         throw Error('This seed belongs to a cave profile. LOAD CAVE PROFILE or enter a different ordinary world seed.');
       if(next===world.seed&&!storageReadOnly){seedMessage.textContent='Already exploring this seed.';return;}
+      if(developmentHost){
+        const result=await developmentHost.switchSavedWorld(next,()=>{
+          if(storageReadOnly||!save())return {ok:false,state:'source-save'};
+          const destination=new URL(location.href);
+          destination.searchParams.set('civ-seed',String(next));
+          location.assign(destination);
+          return {ok:true,state:'selected'};
+        });
+        if(!result.ok)seedMessage.textContent='Saved world unavailable · '+result.state;
+        return;
+      }
       if(!developerWorldFixtures){
         // Explicit test codes may open saved worlds, or create the exact
         // same latest profile as NEW WORLD; never create a legacy generator.
@@ -3507,29 +7294,31 @@ function start(nonblockStage=null){
       }
       rejectLegacyWorldWhereCaveExists(localStorage,next);
       if(!storageReadOnly&&!save())throw Error('Current world is not verified saved. Export before switching.');
-      const candidate=loadWorld(next);
-      const result=candidate.base instanceof FourRegionWorld?
-        saveM2World(localStorage,candidate):
-        saveWorldSafe(localStorage,candidate);
-      if(!result.ok)throw Error(result.reason||result.detail||'World save refused');
-      if(candidate.base instanceof FourRegionWorld){
-        enterPreparedM2World(candidate,'World '+next+' ready to explore.');
-        return;
-      }
-      caveFarGpu.invalidate();
-      for(const c of chunks.values())deleteChunkBuffers(c);
-      chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
-    gpuRetry.clear();
-      outlineKey='';outlineCount=0;lastEditMeshKeys=[];
-      disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();
-      storageReadOnly=false;changed=false;respawnPrototype();
-      reactivateSkyClock();
-      clearMirrorDownload();
-      seedLabel.textContent='WORLD '+world.seed;seedInput.value=String(world.seed);
-      saveHealth.textContent='Verified separate seed '+world.seed+'; other world slots preserved.';
-      seedMessage.textContent='World '+world.seed+' loaded safely. Other seeds remain separate.';
-      message('Loaded seed '+world.seed+' with saved world edits');
-      scheduleMirrorForWorld();
+      await enterCombinedVillageSlot(next,authoredTerrain=>{
+        const candidate=loadWorld(next,authoredTerrain);
+        const result=candidate.base instanceof FourRegionWorld?
+          saveM2World(localStorage,candidate):
+          saveWorldSafe(localStorage,candidate);
+        if(!result.ok)throw Error(result.reason||result.detail||'World save refused');
+        if(candidate.base instanceof FourRegionWorld){
+          enterPreparedM2World(candidate,'World '+next+' ready to explore.');
+          return;
+        }
+        caveFarGpu.invalidate();
+        for(const c of chunks.values())deleteChunkBuffers(c);
+        chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
+        gpuRetry.clear();
+        outlineKey='';outlineCount=0;lastEditMeshKeys=[];
+        disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();
+        storageReadOnly=false;changed=false;respawnPrototype();
+        reactivateSkyClock();
+        clearMirrorDownload();
+        seedLabel.textContent='WORLD '+world.seed;seedInput.value=String(world.seed);
+        saveHealth.textContent='Verified separate seed '+world.seed+'; other world slots preserved.';
+        seedMessage.textContent='World '+world.seed+' loaded safely. Other seeds remain separate.';
+        message('Loaded seed '+world.seed+' with saved world edits');
+        scheduleMirrorForWorld();
+      });
     }catch(err){seedMessage.textContent='World not changed: '+err.message;}
   };
   document.getElementById('export').onclick=()=>{
@@ -3550,7 +7339,7 @@ function start(nonblockStage=null){
       const exported=profiled?JSON.parse(exportM2World(world)):
         (world.pack2Cells.size?pack2ExportBundle(world):world.save());
       const data=JSON.stringify(exported,null,2);
-      if(profiled)inspectM2WorldExport(data); // Profile and Pack 2 must BOTH survive.
+      if(profiled)inspectM2WorldExport(data,{authoredTerrain:world.base.authoredTerrain});
       else{
         importWorldData(data); // Legacy schema-1 fields remain valid and unchanged.
         if(exported.pack2)pack2ImportBundle(exported,world.base);
@@ -3567,6 +7356,7 @@ function start(nonblockStage=null){
   document.getElementById('importFile').addEventListener('change',async e=>{
     const f=e.target.files?.[0];if(!f)return;
     try{
+      requireWorldTransfer();
       if(caveSession)throw Error('Ordinary WORLD IMPORT is disabled while cave profile is selected. Save/export Cave World or switch to another seed first.');
       if(f.size>MAX_IMPORT_BYTES)throw Error('Backup file is too large');
       const rawImport=await f.text();
@@ -3574,6 +7364,26 @@ function start(nonblockStage=null){
       if(isolatedMountain&&!usesMountainV8Terrain(incoming?.profile?.generator))
         throw Error('Return to the ordinary world to import a non-Mountain profile');
       if(incoming?.kind==='mythwrought-four-biomes-export'){
+        if(incoming.version===2&&Object.hasOwn(incoming,'authoredTerrain')){
+          const seed=incoming.profile?.seed;
+          if(!mountainEnabled||storageReadOnly||!Number.isInteger(seed)||seed===world.seed)
+            throw Error('Choose a healthy world and an unused seed for the reviewed import');
+          if(!window.confirm('Import the reviewed Alpha world for unused seed '+seed+'?'))return;
+          if(!save())throw Error('Save your current world before importing');
+          const former=world,scoped=mountainV8Storage(rawStorage);
+          const previousMode=rawStorage.getItem(V8_ACTIVE_KEY),previousSeed=scoped.getItem(SELECTED_SEED_KEY);
+          const selected=localStorage.getItem(SELECTED_SEED_KEY);
+          const current=()=>world===former&&!changed&&rawStorage.getItem(V8_ACTIVE_KEY)===previousMode&&
+            scoped.getItem(SELECTED_SEED_KEY)===previousSeed&&localStorage.getItem(SELECTED_SEED_KEY)===selected;
+          message('Preparing the reviewed world backup…');
+          const {importReviewedAuthoredWorld}=await import('./civilization/reviewed-authored-import.mjs');
+          const imported=await importReviewedAuthoredWorld(rawImport,{confirmed:true,storage:rawStorage,
+            indexedDB:rawDatabase,verifyCurrent:current});
+          if(!current())throw Error('Current world changed; the imported seed is saved separately');
+          scoped.setItem(SELECTED_SEED_KEY,String(imported.seed));
+          if(scoped.getItem(SELECTED_SEED_KEY)!==String(imported.seed))throw Error('Imported world selection could not be verified');
+          setMountainV8Active(rawStorage,true);location.reload();return;
+        }
         // Never flatten a profiled world through the legacy importer.
         // New-seed-only restore; no destructive overwrite of a prior seed.
         const examined=inspectM2WorldExport(rawImport);
@@ -3658,9 +7468,14 @@ function start(nonblockStage=null){
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    rendererFlightCapture?.contextLost();
+    nearbyIslandTerrain.clear();
+    worldEditSound?.suspend();
+    worldEditParticles?.contextLost();
+    cameraEffects?.reset();
+    clearPrivateCast();
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     mobRenderer=null;
-    veilreachDistance.invalidate(true);
     caveFarGpu?.resetForLostContext();
     pack5Gpu?.invalidate();
     frameDriver.pause();cancelAllPointers();
@@ -3684,6 +7499,7 @@ function start(nonblockStage=null){
       outlineKey='';outlineCount=0;lastTargetText='';
       lastEditMeshKeys=[];lastFrame=performance.now();
       graphicsLost=false;graphicsRestoreCount++;
+      relicRuntime?.restoreGraphics();
       notice.hidden=true;
       message('Graphics restored · rebuilding the nearby world without reloading saves');
       if(!document.hidden)frameDriver.resume();
@@ -3693,23 +7509,45 @@ function start(nonblockStage=null){
       fatal('Graphics recovery failed safely: '+error.message+' Reload to retry; saved worlds were not changed.');
     }
   });
-  window.addEventListener('pagehide',()=>{
-    veilreachDistance.invalidate(graphicsLost);
-    mobSession?.save();
+  window.addEventListener('pagehide',event=>{
+    cameraEffects?.reset();
+    if(event.persisted){
+      worldEditSound?.suspend();
+      worldEditParticles?.pause();
+    }else{
+      worldEditSound?.dispose();
+      worldEditParticles?.dispose();
+      photoMode?.dispose();
+      cameraControl?.removeEventListener('change',configureCameraEffects);
+      reducedMotion?.removeEventListener?.('change',configureCameraEffects);
+    }
+    redwashCommerceView?.close();
+    firstDescent?.close();
+    dungeonJournal?.dispose();dungeonJournal=null;
+    dungeonPlatformButton?.remove();dungeonPlatformButton=null;
+    dungeonInventory?.remove();dungeonInventory=null;
+    dungeonDiscovery?.dispose();dungeonDiscovery=null;discoveryWorld=null;
+    dungeonEncounterRuntime=null;
+    if(usesMobWriterLease())disposeLiveMobSession();
+    else mobSession?.save();
     if(graphicsLost)caveFarGpu?.resetForLostContext();
     else caveFarGpu?.invalidate();
     frameDriver.pause();
     frameHistory.frame(performance.now(),false);
     cancelAllPointers();
+    closeFrontierHarvest();
     // Do not rewrite valid/externally damaged saves on an ordinary reload.
     // Actual edits already save synchronously; only retry if still dirty.
     if(changed&&!storageReadOnly)save();
+    villagePlayLease?.close();
     // Best effort only: Safari may terminate pending IndexedDB transactions.
     // Already-verified localStorage remains authoritative on force quit.
     if(mirrorEnabled&&pendingMirrors.size)flushMirror();
   });
-  window.addEventListener('pageshow',()=>{
+  window.addEventListener('pageshow',event=>{
     // iOS Safari BFCache restoration can resume without rerunning this module.
+    if(event.persisted&&villagePlayLease){location.reload();return;}
+    if(event.persisted&&usesMobWriterLease())resetLiveMobSession();
     if(!document.hidden&&!graphicsLost){
       lastFrame=performance.now();
       frameDriver.resume();
@@ -3724,12 +7562,30 @@ function start(nonblockStage=null){
           name:e.name,mouth:e.mouth}))??[],
         sourceCounts:caveSession?.world.base.cavePlanReport??null,
         saveIsolation:!caveSession||localStorage.getItem(worldSlotKey(world.seed))===null};},
+      async verifyAetherwildsArrival(){
+        if(!developerWorldFixtures||graphicsLost||document.hidden)throw Error('Local arrival verification unavailable');
+        const [{createAetherwildsArrival},{verifyAetherwildsArrivalGpu}]=await Promise.all([
+          import('./world-ascension/aetherwilds-arrival.mjs'),import('./world-ascension/aetherwilds-arrival-gpu.mjs')
+        ]);
+        const terrain=createAetherwildsArrival(19),{batch,budget}=terrain.stageArrival();
+        const frame=verifyAetherwildsArrivalGpu(gl,terrain.arrival,batch,
+          {program,atPos,atColor,atUv,atMat,uniforms:U});
+        return {arrival:terrain.arrival,metadata:terrain.metadata,budget,frame,
+          owners:batch.map(item=>({key:item.key,bytes:item.vertices.byteLength}))};
+      },
       fourBiomeMode(){return world.base instanceof FourRegionWorld?'four-regions':'legacy';},
       fourBiomeProfile(){return world.base instanceof FourRegionWorld?world.base.generationProfile:null;},
       environmentEntrances(){return world.base?.environmentCaves?.entranceSites??[];},
       // M5 read-only local browser acceptance: no displacement/rotation methods.
+      frontierFormationResidency(cells){return cells.map(([x,y,z])=>{
+        const section=runtimeSectionForY(y),key=runtimeMeshKey(chunkCoord(x),chunkCoord(z),section);
+        return {cell:[x,y,z],key,resident:chunks.has(key),nearbyResident:nearbyIslandTerrain.entries.has(key),value:world.get(x,y,z)};
+      });},
+      nearbyIslandStatus(){return {ready:[...nearbyIslandTerrain.entries.keys()],...nearbyIslandTerrain.stats(),...nearbyIslandTerrain.debug()};},
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
+      observedWaterImmersion(){return waterImmersion(world,player);},
+      civFishingReview(){return fishingReview;},
       gpuUploadFaults(){return [...gpuRetry.faults.entries()].map(([key,value])=>({key,...value}));},
       // Localhost-only acceptance uses actual edit+save and never synthetic
       // screenshot fixtures. Production Pages never exposes this diagnostic.
@@ -3744,13 +7600,16 @@ function start(nonblockStage=null){
         jumpQueued=false;
         return {...pos};
       },
-      teleportCave(x,y,z){
+      teleportCave(x,y,z,{offsetX=.5,offsetZ=.5}={}){
         // Local regression-only camera for inspecting actual underground art.
         // Never accessible from the public GitHub Pages build.
-        if(![x,y,z].every(Number.isInteger)||collides(world,x+.5,y+.01,z+.5))
+        if(![x,y,z].every(Number.isInteger)||![offsetX,offsetZ].every(value=>Number.isFinite(value)&&value>=0&&value<1))
           throw Error('Unsafe local-only underground camera position');
-        Object.assign(player,{x:x+.5,feet:y+.01,z:z+.5,
-          vX:0,vY:0,vZ:0,onGround:true});
+        const pose={x:x+offsetX,feet:y+.01,z:z+offsetZ}, realm=nativeDimension?.world??world;
+        if(collides(realm,pose.x,pose.feet,pose.z)||nativeDimension&&
+           (!collides(realm,pose.x,pose.feet-.05,pose.z)||!nativeDimension.preparePosition(pose,performance.now())))
+          throw Error('Unsafe local-only underground camera position');
+        Object.assign(player,pose,{vX:0,vY:0,vZ:0,onGround:true});
         jumpQueued=false;
         return {x:player.x,feet:player.feet,z:player.z};
       },
@@ -3767,6 +7626,7 @@ function start(nonblockStage=null){
       },
       block(x,y,z){return manual14.layer.get([x,y,z])?.numericId??pack3.getAt(x,y,z)?.id??world.get(x,y,z);},
       manual14Block(x,y,z){return manual14.layer.get([x,y,z])??null;},
+      pack5Block(x,y,z){return pack5Builder?.layer.cell([x,y,z])??null;},
       // Localhost-only building-roadmap acceptance: the actual internal
       // production builder contract, not a separate mock voxel world.
       placeBuilderAsset(row){return fivePackBuilder.place(row);},
@@ -3899,24 +7759,28 @@ function start(nonblockStage=null){
         bodyClear:g2Clear({x:player.x,y:player.feet,z:player.z}),
         resident:g2Ready({x:player.x,y:player.feet,z:player.z}),
         residentChunks:chunks.size};},
-      mobAcceptanceFixture(speciesId){
+      mobAcceptanceFixture(speciesId,{freeze=true,preserveCitizens=false}={}){
         // Localhost ONLY. Real game GPU, voxel collision and camera; no fake
         // models, fabricated blocks, offscreen canvas or save mutations.
         const species=getSpecies(speciesId);
         if(!species||!mobSession||!mobRenderer||mobRuntimeError||mobSession.status().readonly)
           throw Error('Creature fixture requires active, healthy live game');
-        mobAcceptanceFrozen=true;mobAcceptanceHidden=false;
+        mobAcceptanceFrozen=freeze;mobAcceptanceHidden=false;
+        const keptCitizens=preserveCitizens?
+          [...civCitizens,...(stockSettlement?.citizens??[]),...(stockDesertCity?.citizens??[])]:[];
         for(const mob of mobSession.engine.all()){
+          if(keptCitizens.some(citizen=>citizen.id===mob.species.id))continue;
           if(mob.important)throw Error('Cannot replace a real bonded companion');
           if(mobSession.engine.get(mob.id))mobSession.engine.transition(mob.id,'removed');
         }
         const body=species.body,query=mobSession.query;
         const baseYaw=player.yaw,eyePos=eye();
+        const distances=freeze?[5.5,4.5,6.5,3.5,7.5,8.5,2.6]:[1.25,1.75,2.6];
         let placed=null;
         for(const delta of [0,.22,-.22,.48,-.48,.8,-.8]){
           if(placed)break;
           const yaw=baseYaw+delta;
-          for(const radius of [5.5,4.5,6.5,3.5,7.5,8.5,2.6]){
+          for(const radius of distances){
             if(placed)break;
             const x=Math.floor(player.x+Math.sin(yaw)*radius)+.5;
             const z=Math.floor(player.z+Math.cos(yaw)*radius)+.5;
@@ -3941,8 +7805,9 @@ function start(nonblockStage=null){
           schema:world.save().schema};
       },
       mobAcceptanceVisible(value){mobAcceptanceHidden=value===false;return !mobAcceptanceHidden;},
-      mobAcceptanceSnapshot(){return {
+      mobAcceptanceSnapshot(trackedId){return {
         ...mobSession?.status(),visible:!mobAcceptanceHidden,
+        ...(trackedId?{tracked:mobSession?.drawEntities().find(actor=>actor.id===trackedId)??null}:{}),
         drawn:Number(canvas.dataset.mobActors||0),
         drawCalls:Number(canvas.dataset.mobDrawCalls||0),
         gpuBytes:Number(canvas.dataset.mobGpuBytes||0),
@@ -3950,8 +7815,183 @@ function start(nonblockStage=null){
         scene:canvas.dataset.skyDrawn,renderedFrames:Number(canvas.dataset.renderedFrames)
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
+      redwashAccess:readRedwashAccess,
+      ...(civGameFixture&&redwashCitizen?{redwashCitizen:()=>mobSession?.citizenStatus?.(redwashCitizen.id)??null}:{}),
+      ...(civGameFixture&&cinnabarWorker?{cinnabarWorker:()=>mobSession?.citizenStatus?.(cinnabarWorker.id)??null}:{}),
+      ...(civGameFixture&&athenaeumLibrarian?
+        {athenaeumLibrarian:()=>mobSession?.citizenStatus?.(athenaeumLibrarian.id)??null}:{}),
+      ...(civGameFixture&&snowLibraryLibrarian?
+        {snowLibraryLibrarian:()=>mobSession?.citizenStatus?.(snowLibraryLibrarian.id)??null}:{}),
+      ...(civGameFixture&&meltglassInnkeeper?
+        {meltglassInnkeeper:()=>mobSession?.citizenStatus?.(meltglassInnkeeper.id)??null}:{}),
+      ...(civGameFixture&&saffroncupPublican?
+        {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
+      stockDunefluteInnkeeper(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:duneflute:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockFrostmugInnkeeper(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:frostmug:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockRimepineResident(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:snow-village:')&&id.includes(':rimepine-shelter:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockSnowVillageResident(id){
+        if(!id?.startsWith('citizen:snow-village:')||!stockSettlement?.citizens.some(citizen=>citizen.id===id))return null;
+        return mobSession?.citizenStatus?.(id)??null;
+      },
+      stockRedwashMerchant(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      latticeWildlife(){return mobSession?.nativeFaunaStatus?.()??null;},
+      frontierWildlife(species){return mobSession?.nativeFaunaActors?.(species)??[];},
+      stockRedwashCounter(){return stockSettlement?.readStaffedCounter?.(id=>mobSession?.citizenStatus?.(id))??null;},
+      stockDesertVillageResidents(){
+        return (stockSettlement?.citizens??[]).filter(({id})=>id.startsWith('citizen:desert-village:'))
+          .map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
+      },
+      stockSunshaleAttendant(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:sunshale:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockCinnabarWorker(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:cinnabar:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockSaffroncupPublican(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:saffroncup:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockAthenaeumLibrarian(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:twin-wing-athenaeum:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockSaffrongateTeacher(){
+        const teacher=stockSettlement?.citizens?.find(owner=>owner.id==='citizen:saffrongate-school:32231:teacher');
+        return teacher?mobSession?.citizenStatus?.(teacher.id)??null:null;
+      },
+      stockEasternTownPublican(){
+        const citizen=stockSettlement?.readEasternTownPublican?.();
+        return citizen?{citizen,access:stockSettlement.observe()}:null;
+      },
+      needlewalkTrapStatus(){return needlewalkTrap?.status()??null;},
+      needlewalkRegisterState(){return needlewalkRegister?.read()??null;},
+      needlewatchEncounterStatus(){return needlewatchEncounter?.status()??null;},
+      frontierArenaStatus(){return frontierLiveArena?.status()??null;},
+      stockEasternDesertTownResidents(){
+        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:2:3:'))
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+      },
+      stockTemperateTownResidents(){
+        return (stockSettlement?.temperateTownResidents??[])
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+      },
+      stockTemperateTownStaff(){
+        return (stockSettlement?.temperateTownStaff??[])
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+      },
+      stockTemperateTownService(){
+        return { library:stockSettlement?.readTemperateLibrary?.()??null,
+          treatment:stockSettlement?.readTemperateTreatment?.()??null };
+      },
+      stockDunefluteCityPublican(){return stockSettlement?.readDunefluteCityPublican?.()??null;},
+      stockDesertCityPublican(){
+        const publican=stockDesertCity?.publican;
+        return publican?{citizen:mobSession?.citizenStatus?.(publican.id),access:stockDesertCity.counter?.read()??null}:null;
+      },
+      stockDesertCityRoute(){
+        const blocked=stockDesertCity?.readBlockedRoute();
+        return blocked?{blocked:[...blocked],publicanCurrent:Boolean(stockDesertCity.publican?.isCurrent())}:null;
+      },
+      stockDesertCityRouteCost(repeats=20){
+        if(!stockDesertCity)return null;
+        return {live:stockDesertCity.readRouteCheckCost(),measured:stockDesertCity.measureRouteCheck(repeats)};
+      },
+      stockDesertCityTransitions(){
+        const publican=stockDesertCity?.publican;
+        return publican?mobSession?.citizenTransitions?.(publican.id)??null:null;
+      },
+      stockDesertCityProduction(){
+        const production=stockDesertCity?.production;
+        return production?{ok:production.ok,funded:(production.funded??[]).map(receipt=>receipt.claim),
+          unpaid:production.unpaid??null,refused:production.refused??production.state??null}:null;
+      },
+      stockDesertCityResidents(){
+        const residents=stockDesertCity?.residents??stockSettlement?.citizens.filter(({id})=>id.startsWith('citizen:desert-city:'));
+        return (residents??[]).map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
+      },
+      stockDesertCityRoles(){
+        return {
+          marketWorker:mobSession?.citizenStatus?.(stockDesertCity?.marketWorker?.id)??null,
+          guard:mobSession?.citizenStatus?.(stockDesertCity?.guard?.id)??null,
+          awake:mobSession?.status().counts.awake??0,
+        };
+      },
+      ...(civGameFixture&&developmentHost?.connectDesertCityResidents?{
+        desertCityResident:()=>mobSession?.citizenStatus?.(desertCityResidents[0]?.id)??null,
+        desertCityResidents:()=>desertCityResidents.map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean),
+        desertCityPublicanAccess:()=>desertCityPublicanCounter?.read()??null
+      }:{}),
+      ...(civGameFixture&&avalancheHospitalHealer?
+        {avalancheHospitalHealer:()=>mobSession?.citizenStatus?.(avalancheHospitalHealer.id)??null}:{}),
+      ...(civGameFixture&&sunshaleAttendant?
+        {sunshaleAttendant:()=>mobSession?.citizenStatus?.(sunshaleAttendant.id)??null}:{}),
+      ...(civGameFixture&&dunefluteInnkeeper?
+        {dunefluteInnkeeper:()=>mobSession?.citizenStatus?.(dunefluteInnkeeper.id)??null}:{}),
+      ...(civGameFixture&&frostmugInnkeeper?
+        {frostmugInnkeeper:()=>mobSession?.citizenStatus?.(frostmugInnkeeper.id)??null}:{}),
+      ...(civGameFixture&&willowsettingCitizen?{willowsettingCitizen:()=>mobSession?.citizenStatus?.(willowsettingCitizen.id)??null}:{}),
+      ...(civGameFixture&&willowchoirCitizen?{willowchoirCitizen:()=>mobSession?.citizenStatus?.(willowchoirCitizen.id)??null}:{}),
+      ...(civGameFixture&&streetGuard?{[townGuard?'townGuard':'cityGuard']:()=>mobSession?.citizenStatus?.(streetGuard.id)??null}:{}),
+      ...(civGameFixture&&hillwoodScholar?
+        {hillwoodScholar:()=>mobSession?.citizenStatus?.(hillwoodScholar.id)??null}:{}),
+      ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
+        developmentHost?.connectTempleDiscovery?{
+          willowchoirVisit:readWillowchoirVisit,
+          willowchoirCourt:readWillowchoirCourt,
+          openTempleDiscovery
+        }:{}),
+      ...(civGameFixture&&new URLSearchParams(location.search).has('production-funding-fixture')&&
+        developmentHost?.connectProductionFunding?{openProductionFunding:terms=>developmentHost.connectProductionFunding(terms)}:{}),
+      ...(civGameFixture&&new URLSearchParams(location.search).has('redwash-commerce-fixture')&&
+        developmentHost?.connectRedwashCommerce?{
+          openRedwashCommerce:terms=>developmentHost.connectRedwashCommerce(terms,readRedwashAccess)
+        }:{}),
+      ...(world.forgottenDepthsSource?{
+        forgottenDepthsSource:()=>world.forgottenDepthsSource??null,
+        forgottenDepthsDiscovery:()=>dungeonDiscovery?.read()??null,
+        forgottenDepthsReward:()=>dungeonDiscovery?.rewardProposal()??null,
+        forgottenDepthsModelCount:()=>dungeonModels?dungeonModels.size-Number(dungeonModels.has(MIMIC_COFFER_MODEL)):0,
+        forgottenDepthsMimicCoffers:()=>dungeonDiscovery?.mimicCofferDraw()??[],
+        forgottenDepthsEncounterTerminal:(id,encounterId)=>dungeonDiscovery?.isEncounterTerminal(id,encounterId)??null,
+        forgottenDepthsLiveEncounter:(reference=false)=>{
+          const runtime=dungeonEncounterRuntime;
+          const candidate=reference===true?runtime?.boss:reference==='keeper'?runtime?.keeper:
+            typeof reference==='string'?runtime?.candidate(reference):runtime?.archer;
+          if(!candidate||!mobSession?.admitDungeonEncounter)return null;
+          const actor=mobSession.engine.get(candidate.actorId);
+          return {id:candidate.actorId,encounterId:candidate.encounterId,
+            actor:actor?{position:actor.position,health:actor.health,state:actor.state,height:actor.species.body.height,
+              grounded:actor.grounded,motionMode:actor.motionMode}:null,
+            visible:mobSession.drawEntities().some(entity=>entity.id===candidate.actorId),
+            ...(reference===true?{battle:mobSession.dungeonBossStatus()}:{}),
+          };
+        },
+        forgottenDepthsTrap:()=>dungeonDiscovery?.trapStatus()??null,
+        forgottenDepthsAlarm:()=>dungeonDiscovery?.alarmStatus()??null,
+        forgottenDepthsCamp:()=>dungeonDiscovery?.readCamp()??null,
+        forgottenDepthsFloodCells:id=>world.forgottenDepthsLayout?.floods.find(spec=>spec.id===id)?.cells??[],
+        forgottenDepthsPlatformStations:id=>world.forgottenDepthsLayout?.platforms.find(spec=>spec.id===id)?.stations??[],
+        forgottenDepthsAmbushDoor:id=>world.forgottenDepthsLayout?.ambushes.find(spec=>spec.id===id)?.door??[],
+      }:{}),
       mobStatus(){return mobSession?.status()??null;},
+      ...(new URLSearchParams(location.search).has('ordinary-roster-adoption')?{rehearseOrdinaryMobAdoption}:{}),
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},
+      mobCommittedHealth(id){return committedMobRoster===undefined?null:
+        mobSession?.engine.checkpoint().entities.find(actor=>actor.id===id)?.health??null;},
       mobPersistedRoster(){return mobSession?.engine.checkpoint().entities.map(m=>({
         id:m.id,species:m.species,position:[...m.position],state:m.state,important:m.important
       }))??[];},
@@ -4060,6 +8100,7 @@ function start(nonblockStage=null){
   if(!document.hidden)frameDriver.resume();
   // Recorder is installed only after a valid world and WebGL render loop exist.
   // Recording never touches canonical saves, gameplay controls or GPU state.
+  document.getElementById('gameBuild').textContent='Build '+GAME_RELEASE;
   installGameUpdater({
     button:document.getElementById('checkGameUpdate'),
     status:document.getElementById('gameUpdateStatus'),
@@ -4074,6 +8115,41 @@ function start(nonblockStage=null){
     saveLink:document.getElementById('captureSave'),
     shareButton:document.getElementById('captureShare'),
     closeButton:document.getElementById('captureClose'),
-    canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost
+    canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost&&!photoMode?.active()
   });
+  const audioContext=globalThis.AudioContext??globalThis.webkitAudioContext;
+  const soundControl=document.getElementById('worldSoundEffects');
+  const ambienceControl=document.getElementById('worldAmbience');
+  if(soundControl&&ambienceControl&&typeof audioContext==='function'){
+    worldEditSound=mountWorldEditSound({gestureTarget:document,control:soundControl,ambienceControl,
+      createContext:()=>new audioContext(),
+      canUnlock:()=>help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost,
+      blockNames:BLOCK_NAMES});
+  }else{
+    if(soundControl)soundControl.disabled=true;
+    if(ambienceControl)ambienceControl.disabled=true;
+  }
+  const particleControl=document.getElementById('worldEditParticles');
+  if(particleControl){
+    worldEditParticles=mountWorldEditParticles({gl,control:particleControl,
+      mediaQuery:reducedMotion,blockNames:BLOCK_NAMES});
+  }
+  function configureCameraEffects(){
+    cameraEffects?.configure({enabled:cameraControl.checked,reducedMotion:reducedMotion?.matches===true});
+  }
+  if(cameraControl){
+    cameraEffects=createCameraEffects({clearance:offset=>safePolishPitch(offset.pitch)});
+    configureCameraEffects();
+    cameraControl.addEventListener('change',configureCameraEffects);
+    reducedMotion?.addEventListener?.('change',configureCameraEffects);
+  }
+  const photoRoot=document.getElementById('worldPhotoControls');
+  if(photoRoot&&cameraEffects){
+    const photoSettings=photoRoot.closest('details');
+    photoMode=mountFixedPhoto({canvas,root:photoRoot,camera:cameraEffects,urls:URL,worldToken:()=>world,
+      recorderState:()=>gameplayRecorder.state(),
+      canEnter:()=>photoSettings?.open===true&&!document.hidden&&!graphicsLost&&!help.hidden&&!exploration.isOpen()&&
+        !help.classList.contains('mw-inventory-paused')&&!g2Active()&&!nativeDimension&&!crossingBusy&&
+        document.getElementById('capturePanel').hidden});
+  }
 }

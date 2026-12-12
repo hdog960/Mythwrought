@@ -1,0 +1,158 @@
+{
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "roomId": "r0.2",
+  "proposal": {
+    "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0",
+    "modelId": "fd-species:spectral-archer",
+    "center": [
+      472.5,
+      -121,
+      91.5
+    ],
+    "revision": "fd1:ea34827bc9b99ae0"
+  },
+  "balanceSource": "skeleton",
+  "combat": {
+    "health": 24,
+    "damage": 5,
+    "reach": 4.9,
+    "windup": 0.65,
+    "cooldown": 1.45
+  },
+  "cover": [
+    472,
+    -120,
+    93
+  ],
+  "clear": {
+    "actorId": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0",
+    "actionId": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0/volley/1",
+    "ability": "aimed-volley",
+    "revision": "fd1:ea34827bc9b99ae0",
+    "tick": 1,
+    "cells": [
+      [
+        473,
+        -120,
+        92
+      ],
+      [
+        473,
+        -120,
+        93
+      ],
+      [
+        473,
+        -120,
+        94
+      ],
+      [
+        473,
+        -120,
+        95
+      ],
+      [
+        473,
+        -120,
+        96
+      ],
+      [
+        472,
+        -120,
+        92
+      ],
+      [
+        472,
+        -120,
+        93
+      ],
+      [
+        472,
+        -120,
+        94
+      ],
+      [
+        472,
+        -120,
+        95
+      ],
+      [
+        472,
+        -120,
+        96
+      ],
+      [
+        471,
+        -120,
+        92
+      ],
+      [
+        471,
+        -120,
+        93
+      ],
+      [
+        471,
+        -120,
+        94
+      ],
+      [
+        471,
+        -120,
+        95
+      ],
+      [
+        471,
+        -120,
+        96
+      ]
+    ],
+    "hit": true
+  },
+  "covered": {
+    "actorId": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0",
+    "actionId": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0/volley/1",
+    "ability": "aimed-volley",
+    "revision": "fd1:ea34827bc9b99ae0",
+    "tick": 1,
+    "cells": [
+      [
+        473,
+        -120,
+        92
+      ],
+      [
+        473,
+        -120,
+        93
+      ],
+      [
+        472,
+        -120,
+        92
+      ],
+      [
+        471,
+        -120,
+        92
+      ],
+      [
+        471,
+        -120,
+        93
+      ]
+    ],
+    "hit": false
+  },
+  "frames": 29,
+  "warning": true,
+  "playerDamage": [
+    {
+      "health": 95,
+      "amount": 5,
+      "down": false
+    }
+  ],
+  "unchangedWorld": true
+}

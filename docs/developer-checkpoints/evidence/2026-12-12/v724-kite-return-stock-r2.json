@@ -1,0 +1,238 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-frontier-wildlife-return-rc1",
+  "stage": "recover two original molt receipts and the Vane Fletching offline",
+  "habitatReturn": {
+    "original": [
+      {
+        "id": "mob-kzq-6",
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "state": "idle"
+      },
+      {
+        "id": "mob-kzq-7",
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "state": "idle"
+      }
+    ],
+    "dormant": [
+      {
+        "id": "mob-kzq-6",
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "state": "dormant"
+      },
+      {
+        "id": "mob-kzq-7",
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "state": "dormant"
+      }
+    ],
+    "returned": [
+      {
+        "id": "mob-kzq-6",
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "state": "idle"
+      },
+      {
+        "id": "mob-kzq-7",
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "state": "idle"
+      }
+    ],
+    "sameActors": true
+  },
+  "windcutMolt": {
+    "pickups": [
+      {
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "stance": {
+          "x": 272.5,
+          "z": 258.46441599407524,
+          "feet": 145.00099625,
+          "yaw": 3.141592653589793,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "receipt": {
+          "revision": 1,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:windcut-kite-molt",
+            "attemptId": "kite-molt:272.5:145:257.5:1",
+            "sourceRevision": "1",
+            "expectedRevision": 0,
+            "evidence": "{\"origin\":[272.5,145,257.5],\"bird\":\"mob-kzq-6\",\"landedAt\":1797088208265,\"takenAt\":1797088210770}"
+          },
+          "claim": "kite-molt:272.5:145:257.5:1",
+          "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[272.5,145,257.5],\"itemId\":\"artifice:material:frontier-molted-kite-quill\",\"quantity\":1,\"readyAt\":1797089650770}"
+        }
+      },
+      {
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "stance": {
+          "x": 272.5,
+          "z": 256.4726436794131,
+          "feet": 145.00099625,
+          "yaw": 3.141592653589793,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "receipt": {
+          "revision": 2,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:windcut-kite-molt",
+            "attemptId": "kite-molt:272.5:145:255.5:1",
+            "sourceRevision": "1",
+            "expectedRevision": 1,
+            "evidence": "{\"origin\":[272.5,145,255.5],\"bird\":\"mob-kzq-7\",\"landedAt\":1797088208266,\"takenAt\":1797088211990}"
+          },
+          "claim": "kite-molt:272.5:145:255.5:1",
+          "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[272.5,145,255.5],\"itemId\":\"artifice:material:frontier-molted-kite-quill\",\"quantity\":1,\"readyAt\":1797089651990}"
+        }
+      }
+    ],
+    "flying": [
+      {
+        "origin": [
+          272.5,
+          145,
+          257.5
+        ],
+        "position": [
+          272.5,
+          148.61806199999975,
+          257.5
+        ]
+      },
+      {
+        "origin": [
+          272.5,
+          145,
+          255.5
+        ],
+        "position": [
+          272.79332464606654,
+          148.56642280701303,
+          255.47391187378958
+        ]
+      }
+    ],
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:257.5:1",
+          "sourceRevision": "1",
+          "expectedRevision": 0,
+          "evidence": "{\"origin\":[272.5,145,257.5],\"bird\":\"mob-kzq-6\",\"landedAt\":1797088208265,\"takenAt\":1797088210770}"
+        },
+        "claim": "kite-molt:272.5:145:257.5:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[272.5,145,257.5],\"itemId\":\"artifice:material:frontier-molted-kite-quill\",\"quantity\":1,\"readyAt\":1797089650770}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:255.5:1",
+          "sourceRevision": "1",
+          "expectedRevision": 1,
+          "evidence": "{\"origin\":[272.5,145,255.5],\"bird\":\"mob-kzq-7\",\"landedAt\":1797088208266,\"takenAt\":1797088211990}"
+        },
+        "claim": "kite-molt:272.5:145:255.5:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[272.5,145,255.5],\"itemId\":\"artifice:material:frontier-molted-kite-quill\",\"quantity\":1,\"readyAt\":1797089651990}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:woodcutting:fallen-giant-bough",
+          "attemptId": "fallen-bough:38:9:94:1",
+          "sourceRevision": "2",
+          "expectedRevision": 2,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"fallen-bough:38:9:94:1\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"kind\":\"woodcutting\",\"cell\":[38,9,94],\"expectedRevision\":2,\"outcome\":\"timber-request\"},\"time\":1797088213782}"
+        },
+        "claim": "fallen-bough:38:9:94:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[38,9,94],\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "artifice:recipe:wooden-peg",
+          "attemptId": "329a66f0-1d20-442f-a105-db391f4318d4",
+          "expectedRevision": 3,
+          "sourceRevision": "3",
+          "evidence": "{\"elapsedTicks\":5,\"worldRevision\":3,\"pose\":[37.5,8.000996249999998,93.5]}"
+        },
+        "claim": "craft:329a66f0-1d20-442f-a105-db391f4318d4",
+        "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:wooden-peg\",\"ingredients\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":2}],\"inventoryRevision\":4}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "artifice:recipe:frontier-kite-vane",
+          "attemptId": "24ee4795-440a-44b4-89f6-3a1a0d44e069",
+          "expectedRevision": 4,
+          "sourceRevision": "4",
+          "evidence": "{\"elapsedTicks\":12,\"worldRevision\":3,\"pose\":[37.5,8.000996249999998,93.5]}"
+        },
+        "claim": "craft:24ee4795-440a-44b4-89f6-3a1a0d44e069",
+        "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-kite-vane\",\"ingredients\":[{\"itemId\":\"artifice:material:frontier-molted-kite-quill\",\"quantity\":2},{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:frontier-vane-fletching\",\"quantity\":1}],\"inventoryRevision\":5}"
+      }
+    ],
+    "stock": {
+      "artifice:material:wooden-peg": 1,
+      "artifice:material:frontier-vane-fletching": 1
+    },
+    "exactCold": true
+  },
+  "offline": true,
+  "pass": true
+}

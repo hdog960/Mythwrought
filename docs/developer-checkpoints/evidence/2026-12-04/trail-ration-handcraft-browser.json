@@ -1,0 +1,62 @@
+{
+  "release": "20261204-trail-ration-handcraft-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 749,
+  "generator": "mythwrought-world-ascension-v43",
+  "seed": 180,
+  "inventory": {
+    "revision": 3,
+    "stock": {
+      "artifice:consumable:trail-ration": 1
+    },
+    "capacity": {
+      "artifice:material:button-mushroom": 32,
+      "artifice:consumable:trail-ration": 16
+    }
+  },
+  "receipt": {
+    "revision": 3,
+    "request": {
+      "actorId": "player:field-harvest",
+      "source": "artifice:recipe:trail-ration",
+      "attemptId": "field:trail-ration:1",
+      "expectedRevision": 2,
+      "sourceRevision": "2",
+      "evidence": "{\"elapsedTicks\":24,\"terrainRevision\":1,\"pose\":[-11.5,8.000996249999998,-20.5]}"
+    },
+    "claim": "craft:field:trail-ration:1",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:trail-ration\",\"ingredients\":[{\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:consumable:trail-ration\",\"quantity\":1}],\"inventoryRevision\":3}"
+  },
+  "earlierReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:-10:8:-21:3",
+        "expectedRevision": 0,
+        "sourceRevision": "1",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:-10:8:-21:3\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[-10,8,-21],\"expectedRevision\":1,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:-10:8:-21:3",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:29:7:-27:3",
+        "expectedRevision": 1,
+        "sourceRevision": "2",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:29:7:-27:3\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[29,7,-27],\"expectedRevision\":2,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:29:7:-27:3",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:29,7,-27:3\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    }
+  ],
+  "cancelledCraftUnchanged": true,
+  "duplicateUnavailable": true,
+  "exactColdRecovery": true,
+  "raw": "{\"version\":1,\"scope\":\"[\\\"world:180\\\",\\\"mythwrought-world-ascension-v43\\\",\\\"alpha-button-mushroom-forage-v1\\\"]\",\"revision\":3,\"state\":\"{\\\"collected\\\":[\\\"harvest:button-mushroom:180:-10:8:-21:3\\\",\\\"harvest:button-mushroom:180:29:7:-27:3\\\"],\\\"inventory\\\":{\\\"revision\\\":3,\\\"stock\\\":{\\\"artifice:consumable:trail-ration\\\":1},\\\"capacity\\\":{\\\"artifice:material:button-mushroom\\\":32,\\\"artifice:consumable:trail-ration\\\":16}},\\\"prepared\\\":true}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:field-harvest\",\"source\":\"harvest:foraging:button-mushroom\",\"attemptId\":\"harvest:button-mushroom:180:-10:8:-21:3\",\"expectedRevision\":0,\"sourceRevision\":\"1\",\"evidence\":\"{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:180\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v43\\\",\\\"actor\\\":\\\"player:field-harvest\\\",\\\"attempt\\\":\\\"harvest:button-mushroom:180:-10:8:-21:3\\\",\\\"source\\\":\\\"scene48:button-mushroom\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[-10,8,-21],\\\"expectedRevision\\\":1,\\\"outcome\\\":\\\"harvest-request\\\"}\"},\"claim\":\"harvest:button-mushroom:180:-10:8:-21:3\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"sourceId\\\":\\\"nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3\\\",\\\"itemId\\\":\\\"artifice:material:button-mushroom\\\",\\\"quantity\\\":1}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:field-harvest\",\"source\":\"harvest:foraging:button-mushroom\",\"attemptId\":\"harvest:button-mushroom:180:29:7:-27:3\",\"expectedRevision\":1,\"sourceRevision\":\"2\",\"evidence\":\"{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:180\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v43\\\",\\\"actor\\\":\\\"player:field-harvest\\\",\\\"attempt\\\":\\\"harvest:button-mushroom:180:29:7:-27:3\\\",\\\"source\\\":\\\"scene48:button-mushroom\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[29,7,-27],\\\"expectedRevision\\\":2,\\\"outcome\\\":\\\"harvest-request\\\"}\"},\"claim\":\"harvest:button-mushroom:180:29:7:-27:3\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"sourceId\\\":\\\"nb1:scene48%3Abutton-mushroom:180:29,7,-27:3\\\",\\\"itemId\\\":\\\"artifice:material:button-mushroom\\\",\\\"quantity\\\":1}\"},{\"revision\":3,\"request\":{\"actorId\":\"player:field-harvest\",\"source\":\"artifice:recipe:trail-ration\",\"attemptId\":\"field:trail-ration:1\",\"expectedRevision\":2,\"sourceRevision\":\"2\",\"evidence\":\"{\\\"elapsedTicks\\\":24,\\\"terrainRevision\\\":1,\\\"pose\\\":[-11.5,8.000996249999998,-20.5]}\"},\"claim\":\"craft:field:trail-ration:1\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:trail-ration\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:button-mushroom\\\",\\\"quantity\\\":2}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:consumable:trail-ration\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":3}\"}]}"
+}

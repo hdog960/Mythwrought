@@ -15,7 +15,7 @@ test('M2 live: legacy startup path remains in place; profiled seeds opt into aut
   assert.equal(usesMountainV8Terrain(M7_ENVIRONMENT_GENERATOR),false);
   assert.equal(usesMountainV8Terrain(undefined),false);
   assert.match(main,/if\(isolatedMountain\)throw Error\('No isolated Mountain V8 world for this seed'\)/);
-  assert.match(main,/openM2World\(localStorage,planM2WorldChoice\(String\(seed\)\)\)/);
+  assert.match(main,/openM2World\(localStorage,planM2WorldChoice\(String\(seed\)\),\{authoredTerrain\}\)/);
   assert.match(main,/const result=loadWorldSafe\(localStorage,seed\)/);
   assert.match(main,/loadPack2LiveWorld\(localStorage,result\.world\)/);
   assert.doesNotMatch(main,/createSurfaceBiomeWorldView\(/);
@@ -29,14 +29,17 @@ test('M2 live: separate new-world selection requires explicit confirmation and u
   assert.match(main,/new unused seed/);
 });
 test('M2 live: saves and seed switching use profiled baseline without changing legacy save path',()=>{
-  assert.match(main,/if\(world\.base instanceof FourRegionWorld\)\{\s*const result=saveM2World/);
+  assert.match(main,/if\(world\.base instanceof FourRegionWorld\)\{\s*const result=relicRuntime\?\.saveOreWorld\(world\)\?\?saveM2World\(localStorage,world\)/);
+  const oreSave=main.slice(main.indexOf('function saveOreWorld('),main.indexOf('const oreHost='));
+  assert.match(oreSave,/if\(!savingOre\|\|candidate!==relicWorld\)return null/);
+  assert.match(oreSave,/saveM2World\(view,relicWorld,\{includeReadback:true\}\)/);
   assert.match(main,/const overlay=savePack2LiveWorld\(localStorage,world\);/);
   assert.match(main,/const result=saveWorldSafe\(localStorage,world\);/);
   assert.match(main,/const result=candidate\.base instanceof FourRegionWorld\?/);
 });
 test('M2 live: exports include profile, and unsafe import/vault/mirror restore refuse',()=>{
   assert.match(main,/JSON\.parse\(exportM2World\(world\)\)/);
-  assert.match(main,/inspectM2WorldExport\(data\)/);
+  assert.match(main,/if\(profiled\)inspectM2WorldExport\(data,\{authoredTerrain:world\.base\.authoredTerrain\}\)/);
   assert.match(main,/const examined=inspectM2WorldExport\(rawImport\)/);
   assert.match(main,/readFourRegionProfile\(localStorage,imported\.seed\)/);
   assert.match(main,/prepareSnapshotRestore\(snapshot\.raw,snapshot\.seed\)/);

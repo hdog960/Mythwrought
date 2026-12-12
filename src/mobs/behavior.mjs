@@ -4,9 +4,27 @@ import { validPoint } from './world-query.mjs';
 import { familiarWildlife } from './familiar-wildlife.mjs';
 import { originalWildlife } from './original-wildlife.mjs';
 import { hostileTactics } from './hostile-tactics.mjs';
+import { sameSpeciesProfile } from './species.mjs';
 
 export const distanceTo = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const atEye = (point, height) => [point[0], point[1] + height * .72, point[2]];
+
+const MELEE_REACH = 2.6;
+export function aimedCreature(actors, query, eye, forward, dungeonReach = MELEE_REACH) {
+  let best = null, bestDistance = Math.max(MELEE_REACH, dungeonReach);
+  for (const actor of actors) {
+    const [x, y, z] = actor.position;
+    const center = [x, y + actor.species.body.height * .58, z];
+    const ray = center.map((value, axis) => value - eye[axis]);
+    const distance = Math.hypot(...ray);
+    if (distance > bestDistance || distance < .05 || distance > (actor.encounter === true ? dungeonReach : MELEE_REACH)) continue;
+    const dot = ray.reduce((sum, value, axis) => sum + value * forward[axis], 0) / distance;
+    if (dot < .965 || !query.lineOfSight(eye, center)) continue;
+    best = actor;
+    bestDistance = distance;
+  }
+  return best;
+}
 
 export function eligibleTarget(target) {
   return typeof target?.id === 'string' && target.id.length > 0 && validPoint(target.position) &&
@@ -178,7 +196,7 @@ export class BehaviorController {
       }
     }
     const leader = peers.find(other => other.id !== mob.id && other.id < mob.id &&
-      other.species === mob.species && other.state !== 'dormant' &&
+      sameSpeciesProfile(other.species, mob.species) && other.state !== 'dormant' &&
       distanceTo(other.position, mob.position) < 6);
     if (leader && distanceTo(leader.position, mob.position) > 1.65) {
       setState(memory, profile.travel);
@@ -259,7 +277,7 @@ export class BehaviorController {
         }
       }
       if (mob.species.id === 'cloudfinch') {
-        const lead = peers.find(other => other.id < mob.id && other.species === mob.species &&
+        const lead = peers.find(other => other.id < mob.id && sameSpeciesProfile(other.species, mob.species) &&
           other.motionMode === 'fly' && distanceTo(mob.position,other.position) < 5);
         if (lead) goal = [lead.position[0]-.7,lead.position[1]-.14,lead.position[2]-.55];
       }
@@ -332,7 +350,7 @@ export class BehaviorController {
       return { direction:[dx/distance,dz/distance],pace:.65 };
     }
     if (tactic.pack && seen.visible && seen.distance > 2.25 && memory.state === 'pursue') {
-      const leader = peers.find(other=>other.id<mob.id && other.species===mob.species &&
+      const leader = peers.find(other=>other.id<mob.id && sameSpeciesProfile(other.species, mob.species) &&
         other.state==='active' && distanceTo(other.position,mob.position)<4.4);
       if (leader) {
         const dx=seen.target.position[0]-mob.position[0], dz=seen.target.position[2]-mob.position[2];
@@ -446,6 +464,8 @@ export class BehaviorController {
     for (const id of this.#memory.keys()) if (!alive.has(id)) this.forget(id);
     this.#navigator.beginTick();
     return this.#engine.advance(seconds, (mob, dt) => {
+      const citizen = context.citizenCommand?.(mob, dt);
+      if (citizen) return citizen;
       let memory = this.#memory.get(mob.id);
       if (!memory) {
         memory = { state: 'idle', age: 0, dt, lost: 0, engaged: 0 };
@@ -465,6 +485,13 @@ export class BehaviorController {
       const tactic = Object.hasOwn(hostileTactics,mob.species.id) ? hostileTactics[mob.species.id] : null;
       const destination = mob.species.classification === 'hostile' ?
         this.#hostile(mob, memory, seen, context,tactic) : this.#passive(mob, memory, seen);
+      const encounterMode = mob.encounter === true ? context.encounterMovement?.(mob) : null;
+      if (encounterMode === 'hover') {
+        const [x,,z] = destination ?? mob.position;
+        return steerInVolume(this.#world, mob, [x,mob.origin[1],z], 'fly');
+      }
+      if (encounterMode === 'hold') return [0, 0];
+      if (encounterMode === 'lunge') return this.#movesForHostile(mob, memory, seen, { attack: 'lunge' }, destination, peers);
       if (tactic) return this.#movesForHostile(mob,memory,seen,tactic,destination,peers);
       if (!destination) return [0, 0];
       const heading = this.#navigator.steer(mob, destination);

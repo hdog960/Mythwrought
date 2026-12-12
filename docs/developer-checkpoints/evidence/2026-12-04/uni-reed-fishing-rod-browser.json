@@ -1,0 +1,316 @@
+{
+  "release": "20261204-uni-reed-fishing-rod-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+  "revision": 2,
+  "actor": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "position": [
+      79.57232834811255,
+      -29,
+      102.70415886215153
+    ],
+    "state": "idle"
+  },
+  "nativeDrawOnColdReopen": false,
+  "canonicalReadOnly": true,
+  "legacyAndOrdinarySidecarsUnchanged": true,
+  "starterBirth": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "origin": [
+      84.5,
+      -29,
+      102.5
+    ],
+    "homeChunk": "5,6,-2",
+    "observer": [
+      79.5,
+      -29,
+      103.5
+    ],
+    "worldRevision": 0
+  },
+  "nativeMineCommitted": true,
+  "coldHealth": null,
+  "combat": {
+    "revision": 45,
+    "settlement": "civ:surface-v1:180:-4:-3",
+    "attackPending": null,
+    "inventory": {
+      "revision": 5,
+      "stock": {
+        "artifice:material:dry-twig": 1,
+        "artifice:material:flint-shard": 1,
+        "artifice:tool:reed-fishing-rod": 1
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100,
+        "artifice:tool:reed-fishing-rod": 1
+      }
+    },
+    "health": null,
+    "receipts": [
+      "civ:placement",
+      "mob:adopt-legacy-roster",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-lethal-hit",
+      "mob:attack-clear",
+      "artifice:recipe:reed-fishing-rod"
+    ],
+    "lootReceipt": {
+      "revision": 13,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "mob:starter-lethal-hit",
+        "sourceRevision": "civ-native-1",
+        "attemptId": "9c4b7df3-92e1-4b9f-a674-7dac7b3bfb19",
+        "expectedRevision": 12,
+        "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"9c4b7df3-92e1-4b9f-a674-7dac7b3bfb19\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"7cb3593a\",\"hitId\":\"9c4b7df3-92e1-4b9f-a674-7dac7b3bfb19\",\"eye\":[80.5,-27.449003749999996,100.5],\"forward\":[-0.3670570442323365,-0.32350437652563874,0.8721318963598215],\"worldRevision\":1}"
+      },
+      "claim": "loot:mob-50-1",
+      "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-1\",\"speciesId\":\"goblin\",\"sourceRevision\":\"civ-native-1\",\"tableId\":\"artifice:loot:goblin-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"inventoryRevision\":1,\"actorId\":\"civ-builder\",\"healthBefore\":7,\"healthAfter\":0,\"rosterBefore\":\"7cb3593a\",\"rosterAfter\":\"e4ba57b4\"}"
+    },
+    "rodReceipt": {
+      "revision": 45,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:reed-fishing-rod",
+        "attemptId": "e88c7173-8ec1-4470-bd26-4391cc708e3b",
+        "expectedRevision": 44,
+        "sourceRevision": "4",
+        "evidence": "{\"elapsedTicks\":20,\"worldRevision\":3,\"pose\":[63.5,-35.99900375,90.5]}"
+      },
+      "claim": "craft:e88c7173-8ec1-4470-bd26-4391cc708e3b",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:reed-fishing-rod\",\"ingredients\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":3},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":3},{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:reed-fishing-rod\",\"quantity\":1}],\"inventoryRevision\":5}"
+    },
+    "priorDigest": "df88f794a6049dd515c8c48cd7a19adfde9efb3a451bac32690955a3fbabbaf9",
+    "clearStatuses": [
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed",
+      "committed"
+    ]
+  },
+  "coldDefeatAndLootPreserved": true,
+  "visibleInventory": [
+    "1 × Dry Twig",
+    "1 × Flint Shard",
+    "1 × Reed Fishing Rod"
+  ],
+  "inventoryUpdatedOnAwardAndReopen": true,
+  "handcraft": {
+    "births": [
+      {
+        "id": "mob-50-1",
+        "species": "goblin",
+        "origin": [
+          84.5,
+          -29,
+          102.5
+        ],
+        "homeChunk": "5,6,-2",
+        "observer": [
+          79.5,
+          -29,
+          103.5
+        ],
+        "worldRevision": 0
+      },
+      {
+        "id": "mob-50-2",
+        "species": "giant-spider",
+        "origin": [
+          78.5,
+          -29,
+          101.5
+        ],
+        "homeChunk": "4,6,-2",
+        "observer": [
+          73.5,
+          -30,
+          104.5
+        ],
+        "worldRevision": 0
+      },
+      {
+        "id": "mob-50-3",
+        "species": "skeleton",
+        "origin": [
+          73.5,
+          -30,
+          104.5
+        ],
+        "homeChunk": "4,6,-2",
+        "observer": [
+          78.5,
+          -29,
+          103.5
+        ],
+        "worldRevision": 0
+      },
+      {
+        "id": "mob-50-4",
+        "species": "goblin",
+        "origin": [
+          65.5,
+          -36,
+          91.5
+        ],
+        "homeChunk": "4,5,-3",
+        "observer": [
+          63.5,
+          -38,
+          83.5
+        ],
+        "worldRevision": 0
+      }
+    ],
+    "before": {
+      "artifice:material:dry-twig": 4,
+      "artifice:material:plant-fiber": 3,
+      "artifice:material:flint-shard": 2
+    },
+    "after": {
+      "artifice:material:dry-twig": 1,
+      "artifice:material:flint-shard": 1,
+      "artifice:tool:reed-fishing-rod": 1
+    },
+    "receipt": {
+      "revision": 45,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:reed-fishing-rod",
+        "attemptId": "e88c7173-8ec1-4470-bd26-4391cc708e3b",
+        "expectedRevision": 44,
+        "sourceRevision": "4",
+        "evidence": "{\"elapsedTicks\":20,\"worldRevision\":3,\"pose\":[63.5,-35.99900375,90.5]}"
+      },
+      "claim": "craft:e88c7173-8ec1-4470-bd26-4391cc708e3b",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:reed-fishing-rod\",\"ingredients\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":3},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":3},{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:reed-fishing-rod\",\"quantity\":1}],\"inventoryRevision\":5}"
+    },
+    "lootReceipts": [
+      {
+        "revision": 13,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-lethal-hit",
+          "sourceRevision": "civ-native-1",
+          "attemptId": "9c4b7df3-92e1-4b9f-a674-7dac7b3bfb19",
+          "expectedRevision": 12,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"9c4b7df3-92e1-4b9f-a674-7dac7b3bfb19\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"7cb3593a\",\"hitId\":\"9c4b7df3-92e1-4b9f-a674-7dac7b3bfb19\",\"eye\":[80.5,-27.449003749999996,100.5],\"forward\":[-0.3670570442323365,-0.32350437652563874,0.8721318963598215],\"worldRevision\":1}"
+        },
+        "claim": "loot:mob-50-1",
+        "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-1\",\"speciesId\":\"goblin\",\"sourceRevision\":\"civ-native-1\",\"tableId\":\"artifice:loot:goblin-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"inventoryRevision\":1,\"actorId\":\"civ-builder\",\"healthBefore\":7,\"healthAfter\":0,\"rosterBefore\":\"7cb3593a\",\"rosterAfter\":\"e4ba57b4\"}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-lethal-hit",
+          "sourceRevision": "civ-native-1",
+          "attemptId": "d68b1521-55be-45fa-a511-d803fddaa612",
+          "expectedRevision": 21,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"d68b1521-55be-45fa-a511-d803fddaa612\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"ad248490\",\"hitId\":\"d68b1521-55be-45fa-a511-d803fddaa612\",\"eye\":[80.5,-27.449003749999996,104.5],\"forward\":[-0.773651612095134,-0.45088415952904465,-0.44515913759956377],\"worldRevision\":1}"
+        },
+        "claim": "loot:mob-50-2",
+        "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-2\",\"speciesId\":\"giant-spider\",\"sourceRevision\":\"civ-native-1\",\"tableId\":\"artifice:loot:giant-spider-starter\",\"awards\":[{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":3}],\"inventoryRevision\":2,\"actorId\":\"civ-builder\",\"healthBefore\":8,\"healthAfter\":0,\"rosterBefore\":\"ad248490\",\"rosterAfter\":\"58bcfe7a\"}"
+      },
+      {
+        "revision": 31,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-lethal-hit",
+          "sourceRevision": "civ-native-2",
+          "attemptId": "28ed21bb-3953-459b-8106-91af78658194",
+          "expectedRevision": 30,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"28ed21bb-3953-459b-8106-91af78658194\",\"sourceRevision\":\"civ-native-2\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"4ad1d36e\",\"hitId\":\"28ed21bb-3953-459b-8106-91af78658194\",\"eye\":[75.5,-28.449003749999996,104.5],\"forward\":[-0.9558843529565966,-0.2937432616635635,5.853103566016674e-17],\"worldRevision\":2}"
+        },
+        "claim": "loot:mob-50-3",
+        "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-3\",\"speciesId\":\"skeleton\",\"sourceRevision\":\"civ-native-2\",\"tableId\":\"artifice:loot:skeleton-starter\",\"awards\":[{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":2}],\"inventoryRevision\":3,\"actorId\":\"civ-builder\",\"healthBefore\":8,\"healthAfter\":0,\"rosterBefore\":\"4ad1d36e\",\"rosterAfter\":\"8186d62d\"}"
+      },
+      {
+        "revision": 43,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-lethal-hit",
+          "sourceRevision": "civ-native-3",
+          "attemptId": "6bef85c1-159d-45c4-a089-1dd2bdc6d1f7",
+          "expectedRevision": 42,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"6bef85c1-159d-45c4-a089-1dd2bdc6d1f7\",\"sourceRevision\":\"civ-native-3\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"3b01db22\",\"hitId\":\"6bef85c1-159d-45c4-a089-1dd2bdc6d1f7\",\"eye\":[63.5,-34.44900375,90.5],\"forward\":[0.8400344145359345,-0.3434060686622865,0.4200172072679674],\"worldRevision\":3}"
+        },
+        "claim": "loot:mob-50-4",
+        "outcome": "{\"version\":1,\"kind\":\"starter-mob-defeat\",\"deathId\":\"mob-50-4\",\"speciesId\":\"goblin\",\"sourceRevision\":\"civ-native-3\",\"tableId\":\"artifice:loot:goblin-starter\",\"awards\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":2}],\"inventoryRevision\":4,\"actorId\":\"civ-builder\",\"healthBefore\":7,\"healthAfter\":0,\"rosterBefore\":\"3b01db22\",\"rosterAfter\":\"5d75ff76\"}"
+      }
+    ],
+    "visibleInventory": [
+      "1 × Dry Twig",
+      "1 × Flint Shard",
+      "1 × Reed Fishing Rod"
+    ]
+  },
+  "handcraftReopened": true,
+  "physicalPlacementUnchanged": true
+}

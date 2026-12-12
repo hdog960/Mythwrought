@@ -1,0 +1,133 @@
+import { worldSeedFromText } from '../seeds.mjs';
+import { settlementClassAtRegion } from './site-discovery.mjs';
+
+const sizes = ['small', 'medium', 'large'];
+const policies = {
+  village: { min: 6, max: 8, weights: [80, 20, 0] },
+  town: { min: 12, max: 16, weights: [15, 70, 15] },
+  city: { min: 20, max: 30, weights: [0, 60, 40] },
+};
+const craft = ['armorer', 'blacksmith', 'carpenter', 'lumberyard', 'mill', 'mining-workshop', 'stonemason'];
+const requiredFunctions = {
+  village: {
+    housing: ['house'],
+    agriculture: ['farm-barn', 'greenhouse'],
+    'rural-production': ['bakery', 'butcher', 'carpenter', 'fishing-lodge', 'mill', 'stable'],
+    'local-service': ['bathhouse', 'general-store', 'inn', 'market-square', 'tavern'],
+  },
+  town: {
+    housing: ['house'],
+    market: ['market-square'],
+    lodging: ['inn', 'tavern'],
+    craft,
+    'specialized-trade': ['bakery', 'bookshop', 'butcher', 'jeweler', 'potion-shop', 'tailor'],
+  },
+  city: {
+    housing: ['house'],
+    market: ['market-square'],
+    industry: craft,
+    civic: ['castle-palace', 'civic-hall', 'embassy'],
+    education: ['arcane-academy', 'grand-archive', 'library', 'magical-research-institute', 'observatory', 'schoolhouse'],
+    religion: ['temple'],
+  },
+};
+const sourceVersion = /^[a-f0-9]{64}$/;
+const siteId = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/;
+const roll = (site, slot, purpose, limit) => (worldSeedFromText(site + ':' + slot + ':' + purpose) >>> 0) % limit;
+
+function weightedSize(weights, value) {
+  for (const size of sizes) {
+    value -= weights.get(size) ?? 0;
+    if (value < 0) return size;
+  }
+  return null;
+}
+
+export function representedSettlementFunctions(classification, categories) {
+  const present = new Set(categories);
+  const functions = Object.hasOwn(requiredFunctions, classification) ? requiredFunctions[classification] : {};
+  return Object.keys(functions).filter(role => functions[role].some(category => present.has(category)));
+}
+
+/** Offer the original catalog's admitted building metadata for a surveyed site.
+ * The host supplies observed geography. Only the catalog can plan a physical fit. */
+export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false } = {}) {
+  const policy = site && Object.hasOwn(policies, site.classification) ? policies[site.classification] : null;
+  const parts = siteId.exec(site?.id ?? '');
+  if (!policy || !parts || typeof site.biome !== 'string' ||
+      typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' ||
+      typeof catalog.planPlacement !== 'function' || typeof isGeographicallyEligible !== 'function') {
+    return { ok: false, state: 'invalid-settlement-offer' };
+  }
+  const { id, biome, classification } = site;
+  const [seed, rx, rz] = parts.slice(1).map(Number);
+  if (seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
+      id !== 'civ:surface-v1:' + [seed, rx, rz].join(':') || settlementClassAtRegion(seed, rx, rz) !== classification) {
+    return { ok: false, state: 'invalid-settlement-offer' };
+  }
+  const weights = new Map(sizes.map((size, index) => [size, policy.weights[index]]));
+  const isEligible = entry =>
+    catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
+    weights.get(entry.size) > 0 && sourceVersion.test(entry.sourceVersion ?? '') &&
+    entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion &&
+    isGeographicallyEligible(entry, site) === true;
+  const entries = catalog.query({ biome, settlement: classification }).filter(isEligible);
+  const admitted = new Map(entries.map(entry => [entry.canonicalId, entry]));
+  const groups = new Map(sizes.map(size => [size, entries.filter(entry => entry.size === size)
+    .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'))]));
+  const capacity = entries.filter(entry => entry.category === 'house').length +
+    new Set(entries.filter(entry => entry.category !== 'house').map(entry => entry.category)).size;
+  if (capacity < policy.min) return { ok: false, state: 'insufficient-eligible-buildings', eligible: capacity, minimum: policy.min };
+
+  const functions = requireFunctionalComposition ? requiredFunctions[classification] : {};
+  function unrepresented(categories) {
+    return Object.keys(functions).filter(role => !functions[role].some(category => categories.has(category)));
+  }
+  const missing = unrepresented(new Set(entries.map(entry => entry.category)));
+  if (missing.length) return { ok: false, state: 'insufficient-settlement-functions', missing };
+  const missingFunctions = selected => unrepresented(new Set(selected.map(key => admitted.get(key)?.category)));
+
+  const count = Math.min(capacity, policy.min + roll(id, 0, 'count', policy.max - policy.min + 1));
+  const preferredSize = slot => weightedSize(weights, roll(id, slot, 'size', 100));
+
+  function candidates(slot, placed, limit = Infinity) {
+    if (!Number.isInteger(slot) || slot < 0 || slot >= count || !Array.isArray(placed) || placed.length !== slot ||
+        new Set(placed).size !== placed.length || !placed.every(key => admitted.has(key)) ||
+        limit !== Infinity && (!Number.isSafeInteger(limit) || limit < 1)) return [];
+    const used = new Set(placed);
+    const placedTypes = placed.map(key => admitted.get(key).category).filter(type => type !== 'house');
+    const usedTypes = new Set(placedTypes);
+    if (usedTypes.size !== placedTypes.length) return [];
+    const required = functions[missingFunctions(placed)[0]];
+    const available = new Map(sizes.map(size => [size, groups.get(size).filter(entry =>
+      !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || required.includes(entry.category)))]));
+    const availableSizes = sizes.filter(size => available.get(size).length);
+    if (!availableSizes.length) return [];
+    const preferred = preferredSize(slot);
+    const fallbackWeights = new Map(availableSizes.map(size => [size, weights.get(size)]));
+    const total = availableSizes.reduce((sum, size) => sum + weights.get(size), 0);
+    const first = availableSizes.includes(preferred) ? preferred :
+      weightedSize(fallbackWeights, roll(id, slot, 'available-size', total));
+    const order = [first, ...availableSizes.filter(size => size !== first)];
+    const considered = order.slice(0, limit);
+    let remaining = limit;
+    return considered.flatMap((size, index) => {
+      const bucket = available.get(size);
+      const start = roll(id, slot, size, bucket.length);
+      // Preserve the preferred size's first choices while keeping at least
+      // one attempt for each later eligible size when the budget permits it.
+      const attempts = Math.min(bucket.length, remaining - (considered.length - index - 1));
+      remaining -= attempts;
+      return Array.from({ length: attempts }, (_, offset) => bucket[(start + offset) % bucket.length]);
+    });
+  }
+
+  function plan(candidate, { origin, turns } = {}, terrain) {
+    if (!candidate || admitted.get(candidate.canonicalId) !== candidate || !isEligible(candidate)) return null;
+    return catalog.planPlacement(candidate.canonicalId,
+      { settlement: classification, version: candidate.sourceVersion, origin, turns }, terrain);
+  }
+
+  return Object.freeze({ ok: true, count, minimum: policy.min, preferredSize, candidates, plan,
+    ...(requireFunctionalComposition ? { missingFunctions } : {}) });
+}

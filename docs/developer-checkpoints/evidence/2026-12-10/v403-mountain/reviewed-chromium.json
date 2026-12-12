@@ -1,0 +1,53 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "catalogIdentities": 3030,
+  "expectedIndexSha256": "95ca023582099f8e2f30338f4d6475c46b13e2a9fdc3df69cb33add2f6995b24",
+  "indexBytes": 903717,
+  "indexRequests": 4,
+  "wrongIndexRefused": true,
+  "geometryReadsDuringOpen": 0,
+  "streamedIdentities": [
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "producerId": "r1:house:mountain:small:013",
+      "version": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da"
+    },
+    {
+      "canonicalId": "r1:bathhouse:mountain:small:001",
+      "producerId": "r1:bathhouse:mountain:small:001",
+      "version": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954"
+    },
+    {
+      "canonicalId": "r1:farm-barn:mountain:small:001",
+      "producerId": "r1:farm-barn:mountain:small:001",
+      "version": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f"
+    }
+  ],
+  "browserProof": {
+    "chromium": "156.0.8078.79",
+    "available": 6,
+    "productionAdmissions": 0,
+    "secureContext": true,
+    "geometryReadsDuringOpen": 0,
+    "canonicalId": "r1:house:mountain:small:013",
+    "producerId": "r1:house:mountain:small:013",
+    "version": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+    "bytes": 592579,
+    "reviewed": {
+      "wrongPin": true,
+      "wrongScope": true,
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavingSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b",
+      "admittedVersions": 6,
+      "geometryReads": 0
+    }
+  },
+  "exactStreamedVersions": 3,
+  "largestPayload": 592579,
+  "sameSourceCoalesced": true,
+  "twoLoadBound": true,
+  "truncatedRefused": true,
+  "unavailableRefused": true,
+  "oversizedStreamCanceled": true
+}

@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "sha": "53285328d83487bc2620f554fa9ef7721ad26fd4",
+  "prefix": "src",
+  "scanned": 780,
+  "bytes": 4754329,
+  "skipped": [],
+  "suppressed": 0,
+  "findings": [
+    {
+      "rule": "import-cycle",
+      "file": "src/rotunda-approach-stones.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/fallen-giant.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/voxel-trees.mjs",
+      "line": 4,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/voxel-canopy-gate.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/experimental-cave-route.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/branched-cave-world.mjs",
+      "line": 2,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/west-gallery-world.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/voxel-forest-twinwood.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/stone-rotunda.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/voxel-pilgrim-court.mjs",
+      "line": 4,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/voxel-ruined-arch.mjs",
+      "line": 2,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/south-gallery-cave.mjs",
+      "line": 3,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/live-voxel-world.mjs",
+      "line": 6,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/voxel.mjs"
+    },
+    {
+      "rule": "import-cycle",
+      "file": "src/manual-biomes/shattered-peaks-basal.mjs",
+      "line": 5,
+      "confidence": "candidate",
+      "severity": "P3",
+      "detail": "Back edge to src/manual-biomes/profile-world.mjs"
+    }
+  ],
+  "completeWithinLimits": true,
+  "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates.",
+  "extended": {
+    "formatVersion": 1,
+    "sha": "53285328d83487bc2620f554fa9ef7721ad26fd4",
+    "scanned": 781,
+    "skipped": [],
+    "suppressed": 0,
+    "findings": [],
+    "completeWithinLimits": true
+  }
+}

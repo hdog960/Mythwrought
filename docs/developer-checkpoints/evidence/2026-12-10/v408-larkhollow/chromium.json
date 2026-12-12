@@ -1,0 +1,388 @@
+{
+  "release": "20261210-civ-saffroncup-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:180:-1:3",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v45",
+  "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:house:enchanted-forest:small:014",
+      "anchor": {
+        "at": [
+          -274,
+          11,
+          2782
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:small:001",
+      "anchor": {
+        "at": [
+          -307,
+          9,
+          2726
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:stable:enchanted-forest:small:004",
+      "anchor": {
+        "at": [
+          -317,
+          10,
+          2703
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:small:001",
+      "anchor": {
+        "at": [
+          -179,
+          13,
+          2742
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:020",
+      "anchor": {
+        "at": [
+          -311,
+          10,
+          2689
+        ],
+        "facing": "south",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:small:001",
+      "anchor": {
+        "at": [
+          -387,
+          12,
+          2746
+        ],
+        "facing": "north",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 377,
+    "walk": {
+      "from": [
+        -274,
+        10,
+        2774
+      ],
+      "to": [
+        -274,
+        10,
+        2773
+      ]
+    }
+  },
+  "woodlandVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "woodlandCaptures": [
+    {
+      "file": "house-enchanted-forest-small-014.png",
+      "sha256": "380faa5ad475d82586f5dede7d5caa30c54b69ee7b1b17847b94c5ae5ba60123",
+      "bytes": 266359,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:enchanted-forest:small:014",
+      "sourceVersion": "7e9f257bb12228eca3ce1280d77f04c319543f0a8889d1bc3fc9ad94d09c7113",
+      "origin": [
+        -287,
+        10,
+        2781
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -273.4,
+          "z": 2776.5,
+          "feet": 10.000996249999998,
+          "yaw": -0.016665123713944536,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 69,
+        "pack5Bytes": 88128
+      }
+    },
+    {
+      "file": "greenhouse-enchanted-forest-small-001.png",
+      "sha256": "21d3dccac4e298e14a3ffecefa99eea7872247a15dc059a34144a55fd198de4c",
+      "bytes": 238574,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:greenhouse:enchanted-forest:small:001",
+      "sourceVersion": "5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91",
+      "origin": [
+        -314,
+        8,
+        2725
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -306.5,
+          "z": 2720.5,
+          "feet": 6.00099625,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 1,
+        "upperBytes": 3672,
+        "manual14Instances": 151,
+        "pack5Bytes": 0
+      }
+    },
+    {
+      "file": "stable-enchanted-forest-small-004.png",
+      "sha256": "692f9a506dc9f75b120e5936ae90d2bd9aa59ad5ea9addfdac5a210f2f357a98",
+      "bytes": 243073,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:stable:enchanted-forest:small:004",
+      "sourceVersion": "36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd",
+      "origin": [
+        -325,
+        9,
+        2702
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -316.5,
+          "z": 2697.5,
+          "feet": 9.000996249999998,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 108,
+        "pack5Bytes": 88128
+      }
+    },
+    {
+      "file": "farm-barn-enchanted-forest-small-001.png",
+      "sha256": "fc5807e0988a29382e3f4a509dea48cd5cce134a77a3a295ae9d76948360fda6",
+      "bytes": 257106,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:farm-barn:enchanted-forest:small:001",
+      "sourceVersion": "5ecf7a897b1d8a3c4c30f0848186dbe455324ed35d0c1ce2339559c1f32dafb0",
+      "origin": [
+        -188,
+        12,
+        2741
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -178.5,
+          "z": 2736.5,
+          "feet": 11.000996249999998,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 6,
+        "upperBytes": 181440,
+        "manual14Instances": 8,
+        "pack5Bytes": 0
+      }
+    },
+    {
+      "file": "house-enchanted-forest-small-020.png",
+      "sha256": "45e92a6c01c42ba04f75b7e9bfadcfd09c9e6c9959fcda77143d0d8828352a6a",
+      "bytes": 254814,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:enchanted-forest:small:020",
+      "sourceVersion": "79133b436b479f1b5b7c7da18fa8ffcd0c4d50b289fe2a0028084cbaa54c6b92",
+      "origin": [
+        -323,
+        9,
+        2655
+      ],
+      "turns": 2,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -310.6,
+          "z": 2695.5,
+          "feet": 9.000996249999998,
+          "yaw": 3.1249275298758485,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 108,
+        "pack5Bytes": 88128
+      }
+    },
+    {
+      "file": "bathhouse-enchanted-forest-small-001.png",
+      "sha256": "198a810c24ac94ca98fb25415d1088b42dd0dfc3130f7d276bc34710b66709de",
+      "bytes": 253232,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:bathhouse:enchanted-forest:small:001",
+      "sourceVersion": "4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f",
+      "origin": [
+        -395,
+        11,
+        2745
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -386.5,
+          "z": 2740.5,
+          "feet": 10.000996249999998,
+          "yaw": 0,
+          "seed": 180,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 6,
+        "upperBytes": 301536,
+        "manual14Instances": 6,
+        "pack5Bytes": 0
+      }
+    }
+  ],
+  "generatedRecovery": {
+    "repairedBeforeGameStartup": true,
+    "unknownSavePreserved": true,
+    "foreignStageRefused": true
+  },
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:014",
+        "sourceVersion": "7e9f257bb12228eca3ce1280d77f04c319543f0a8889d1bc3fc9ad94d09c7113",
+        "origin": [
+          -287,
+          10,
+          2781
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:greenhouse:enchanted-forest:small:001",
+        "sourceVersion": "5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91",
+        "origin": [
+          -314,
+          8,
+          2725
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:stable:enchanted-forest:small:004",
+        "sourceVersion": "36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd",
+        "origin": [
+          -325,
+          9,
+          2702
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:farm-barn:enchanted-forest:small:001",
+        "sourceVersion": "5ecf7a897b1d8a3c4c30f0848186dbe455324ed35d0c1ce2339559c1f32dafb0",
+        "origin": [
+          -188,
+          12,
+          2741
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:020",
+        "sourceVersion": "79133b436b479f1b5b7c7da18fa8ffcd0c4d50b289fe2a0028084cbaa54c6b92",
+        "origin": [
+          -323,
+          9,
+          2655
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:bathhouse:enchanted-forest:small:001",
+        "sourceVersion": "4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f",
+        "origin": [
+          -395,
+          11,
+          2745
+        ],
+        "turns": 0
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}

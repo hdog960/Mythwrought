@@ -1,0 +1,117 @@
+{
+  "release": "20261212-veilreach-continuous-rec20-rc1",
+  "authenticated": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "sha256": "7e942160123cb83e5fa9db4b8e262387986b1b25a57cf6de5c940139f380411c"
+    },
+    {
+      "path": "/recover",
+      "status": 200,
+      "mime": "text/html",
+      "sha256": "8f380a1d97e81d3146d5185e0e713c8c5adc538f41cdc1a8cf4438caa1211f29"
+    },
+    {
+      "path": "/recover.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "mime": "application/manifest+json",
+      "sha256": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8"
+    },
+    {
+      "path": "/build.json",
+      "status": 200,
+      "mime": "application/json",
+      "sha256": "953f69074e6de0601485b3ee8b57509f3eb4965e6903529e4692a33acfd0bd97"
+    },
+    {
+      "path": "/sw-m5.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "1131f4bd522dbdfd6a9523a19080f51058c25e91234d1af5002db11ba8df2601"
+    },
+    {
+      "path": "/sw-nonblock-stage.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "be028b6695dee1d228ec9d02f01ab273d1a1337878a68b1b7926f066cb8e777c"
+    },
+    {
+      "path": "/nonblock-stage-assets.json",
+      "status": 200,
+      "mime": "application/json",
+      "sha256": "8d7bfd806f4ad628568a0f45d406b393dc22186e1ea734aba32325c78a2f4b86"
+    },
+    {
+      "path": "/?mw-refresh=20261212-veilreach-continuous-rec20-rc1",
+      "status": 200,
+      "mime": "text/html",
+      "sha256": "7e942160123cb83e5fa9db4b8e262387986b1b25a57cf6de5c940139f380411c"
+    },
+    {
+      "path": "/?mw-cache-install=mythwrought-m5-shell-20261212-veilreach-continuous-rec20-rc1",
+      "status": 200,
+      "mime": "text/html",
+      "sha256": "7e942160123cb83e5fa9db4b8e262387986b1b25a57cf6de5c940139f380411c"
+    },
+    {
+      "path": "/src/main.mjs?mw-release=20261212-veilreach-continuous-rec20-rc1",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "14bb7a22615d1782c13d1f69e1e400d31b07abc367f09be933fe0d3bf6174863"
+    },
+    {
+      "path": "/src/app-update.mjs?mw-release=20261212-veilreach-continuous-rec20-rc1",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "787381af98bce5151fce491ff687e88d587fcb58d32f18327cb425d3ba431aa8"
+    },
+    {
+      "path": "/src/veilreach/nearby-terrain.mjs?mw-release=20261212-veilreach-continuous-rec20-rc1",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "4c4c30f05236fb206a77b722b9504e0ea4d7dfc584c4312032b7cc120448cce4"
+    },
+    {
+      "path": "/src/gameplay-recorder.mjs?mw-release=20261212-veilreach-continuous-rec20-rc1",
+      "status": 200,
+      "mime": "text/javascript",
+      "sha256": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165"
+    }
+  ],
+  "unauthenticated": [
+    {
+      "path": "/recover",
+      "status": 401,
+      "redirectHost": null,
+      "redirectPath": null,
+      "mime": "text/html",
+      "mentionsSignIn": true
+    },
+    {
+      "path": "/?mw-refresh=20261212-veilreach-continuous-rec20-rc1",
+      "status": 401,
+      "redirectHost": null,
+      "redirectPath": null,
+      "mime": "text/html",
+      "mentionsSignIn": true
+    }
+  ],
+  "recoveryAlias": {
+    "path": "/recover.html",
+    "status": 307,
+    "target": "/recover"
+  },
+  "indexAlias": {
+    "path": "/index.html",
+    "status": 307,
+    "target": "/"
+  }
+}

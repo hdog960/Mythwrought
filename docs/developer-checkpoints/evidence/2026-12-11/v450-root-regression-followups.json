@@ -1,0 +1,18 @@
+{
+  "frozenHead": "a714d9d5727ab8671de6d8d67f38111d570ffbf7",
+  "release": "20261211-tamed-release-rc1",
+  "node": "v24.22.3",
+  "rootGlob": "tests/*.test.mjs",
+  "rootCounts": { "tests": 2613, "passed": 2605, "failed": 6, "cancelled": 1, "skipped": 1, "todo": 0 },
+  "observations": [
+    "Four source contracts asserted pre-integration spelling for map cancellation, walking, profiled startup or profiled export.",
+    "The missing Veilreach shell reference caused one failure and absent parity reference left one test skipped.",
+    "Pack 2 did not publish its final Chromium witness before its four-minute timeout while the native tests also ran. The dependent G2B browser test refused to proceed without it. The timed-out Pack 2 process took all 18 gallery screenshots afterward and was stopped to release the original runner."
+  ],
+  "resolvedChecks": {
+    "frozenV450RendererReferenceChecksWithAllThreePins": { "passed": 3, "failed": 0 },
+    "currentV452MovementAndSaveContracts": { "passed": 31, "failed": 0 },
+    "currentV452GenuinePack2AndG2BBrowserPartition": "isolated rerun in progress at this checkpoint"
+  },
+  "physicalIphoneQualified": false
+}

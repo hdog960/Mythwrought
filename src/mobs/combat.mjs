@@ -73,6 +73,9 @@ export class MobCombat {
   #maxProjectiles;
   #sequence = 0;
   #time = 0;
+  #pendingDamage = null;
+  #settledDamage = null;
+  #target = null;
 
   constructor(engine, world, behavior, access = null, { maxProjectiles = 32 } = {}) {
     if (!Number.isInteger(maxProjectiles) || maxProjectiles < 1 || maxProjectiles > 32)
@@ -92,6 +95,37 @@ export class MobCombat {
 
   clearProjectiles() {
     this.#projectiles.length = 0;
+    if(this.#pendingDamage)this.#pendingDamage.cancelled=true;
+    this.#settledDamage = null;
+    this.#target = null;
+  }
+
+  // Only the explicit trusted host settlement port may return an async receipt.
+  // Legacy target.damage remains synchronous and must affirm primitive true.
+  #applyTargetDamage(target, event) {
+    if (typeof target.settleDamage !== 'function') {
+      if (target.damage(event.amount) !== true) return false;
+      this.#events.push(event);
+      return true;
+    }
+    if (this.#pendingDamage || this.#settledDamage) return false;
+    const token = { target, event };
+    this.#pendingDamage = token;
+    Promise.resolve().then(() => {
+      if (this.#pendingDamage !== token || token.cancelled || this.#target !== target) return null;
+      return target.settleDamage(event);
+    }).then(ack => {
+      if (this.#pendingDamage !== token) return;
+      this.#pendingDamage = null;
+      if (!token.cancelled && this.#target === target && ack?.status === 'committed' && ack.playEffect === true &&
+          ack.outcome?.kind === 'damage' && Number.isSafeInteger(ack.receiptRevision) &&
+          ack.receiptRevision > 0 && ack.outcome.healthBefore > ack.outcome.healthAfter &&
+          ack.outcome.healthBefore - ack.outcome.healthAfter <= event.amount)
+        this.#settledDamage = token;
+    }).catch(() => {
+      if (this.#pendingDamage === token) this.#pendingDamage = null;
+    });
+    return false; // pending is never a successful strike
   }
 
   #launch(mob,target) {
@@ -117,7 +151,7 @@ export class MobCombat {
       const bolt=this.#projectiles[index];
       const next=bolt.position.map((value,axis)=>value+bolt.velocity[axis]*seconds);
       if (!this.#world.residentAt(next) || !this.#world.lineOfSight(bolt.position,next) ||
-          !eligibleTarget(target) || typeof target.damage!=='function' || target.id!==bolt.targetId) {
+          !eligibleTarget(target) || (typeof target.damage!=='function' && typeof target.settleDamage!=='function') || target.id!==bolt.targetId) {
         this.#projectiles.splice(index,1);
         continue;
       }
@@ -127,8 +161,7 @@ export class MobCombat {
         (8*seconds)**2;
       const closest=bolt.position.map((value,axis)=>value+displacement[axis]*Math.max(0,Math.min(1,projection)));
       if (distanceTo(closest,center)<.29 && this.#world.lineOfSight(closest,center)) {
-        if (target.damage(bolt.damage))
-          this.#events.push(Object.freeze({type:'damage',source:bolt.source,target:bolt.targetId,amount:bolt.damage}));
+        this.#applyTargetDamage(target,Object.freeze({type:'damage',source:bolt.source,target:bolt.targetId,amount:bolt.damage}));
         this.#projectiles.splice(index,1);
         continue;
       }
@@ -144,9 +177,18 @@ export class MobCombat {
         !this.#world.lineOfSight(eye(mob.position, mob.species.body.height), eye(target.position, target.height)))
       return false;
     const { damage } = mob.species.combat;
-    if (damage <= 0 || !applyDamage(damage)) return false;
+    if (damage <= 0) return false;
+    if (applyDamage === null) return this.#applyTargetDamage(target,Object.freeze({type:'damage',source:mob.id,target:target.id,amount:damage}));
+    if (applyDamage(damage) !== true) return false;
     this.#events.push(Object.freeze({ type: 'damage', source: mob.id, target: target.id, amount: damage }));
     return true;
+  }
+
+  #strikeEncounter(mob, target) {
+    const damage = mob?.species.combat.damage ?? 0;
+    if (!active(mob) || mob.encounter !== true || !eligibleTarget(target) || damage <= 0 ||
+        (typeof target.damage !== 'function' && typeof target.settleDamage !== 'function')) return false;
+    return this.#applyTargetDamage(target, Object.freeze({ type: 'damage', source: mob.id, target: target.id, amount: damage }));
   }
 
   defend(companion, targetId) {
@@ -171,14 +213,25 @@ export class MobCombat {
 
   advance(seconds, target = null, context = {}) {
     this.#events = [];
+    if (this.#target !== target) { if(this.#pendingDamage)this.#pendingDamage.cancelled=true; this.#projectiles.length=0; this.#target=target; this.#settledDamage=null; }
+    if (this.#settledDamage) {
+      if (this.#settledDamage.target===target) this.#events.push(this.#settledDamage.event);
+      this.#settledDamage=null;
+    }
     if (Number.isFinite(seconds) && seconds >= 0) this.#time += Math.min(seconds, 4 / 30);
+    const encounter = context.encounterExposure?.(target);
+    if (encounter) this.#strikeEncounter(this.#engine.get(encounter), target);
     for (const id of this.#attempts.keys()) if (!this.#engine.get(id)) this.#attempts.delete(id);
     const steps = this.#behavior.advance(seconds, {
       ...context, target,
       onAttack: (mob, candidate) => {
-        if (candidate !== target || typeof target.damage !== 'function') return;
+        if (candidate !== target || (typeof target.damage !== 'function' && typeof target.settleDamage !== 'function')) return;
+        if (mob.encounter === true) {
+          if (context.encounterStrike?.(mob, target) === true) this.#strikeEncounter(mob, target);
+          return;
+        }
         if (hostileTactics[mob.species.id]?.attack === 'ranged') this.#launch(mob,target);
-        else this.#strike(mob,target,damage => target.damage(damage));
+        else this.#strike(mob,target,null);
       },
       onBlocked: (mob, seen) => this.#tryObject(mob, seen)
     });

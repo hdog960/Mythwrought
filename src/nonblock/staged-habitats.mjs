@@ -1,8 +1,16 @@
 import {BLOCK,terrainHeight,worldKey} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
-import {ENVIRONMENT_GROUND as G,WORLD_ASCENSION_GENERATOR} from '../environment-ground.mjs';
+import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator,WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,
+  WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
+  WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,isAetherwildsGatewayGenerator} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
+import {addFrostboundScenery} from '../frostbound/frostbound-scenery.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
 import {M3_DESERT_IDS} from '../manual-biomes/desert-m3.mjs';
 import {M4_PHYSICAL_MATERIALS} from '../manual-biomes/three-regions-m4.mjs';
@@ -218,7 +226,7 @@ function environmentalCaveSite(world,baseline,x,z,section,hash,options){
 
 export function planEnvironmentalScenery(world,cx,cz,options={}){
   if(!isEnvironmentGenerator(world.generationProfile?.generator))return [];
-  const ascension=world.generationProfile?.generator===WORLD_ASCENSION_GENERATOR;
+  const ascension=isWorldAscensionGenerator(world.generationProfile?.generator);
   if(ascension)registerWinterGroundCover();
   const requests=[];
   const cave=[];
@@ -268,7 +276,21 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
     const families=habitats.get(habitat).families;
     requests.push({habitat,column:[x,z],sceneId:families[(hash>>>12)%families.length],variant:hash%4});
   }
-  return Number.isInteger(options.caveSection)?cave:[...planStagedHabitat(world,requests,options),...props];
+  if(Number.isInteger(options.caveSection))return cave;
+  const layout=[...planStagedHabitat(world,requests,options),...props];
+  const generator=world.generationProfile.generator;
+  const includeRoster=generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR||
+    generator===WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR||
+    generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR||generator===WORLD_ASCENSION_ECHOING_HALL_GENERATOR||
+    generator===WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR||
+    generator===WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR||generator===WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR||
+    generator===WORLD_ASCENSION_WORLDSCAR_GENERATOR||generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR||
+    generator===WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR||generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
+    generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||
+    isAetherwildsGatewayGenerator(generator);
+  const includeDebris=includeRoster||generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
+  return includeDebris||generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR?
+    addFrostboundScenery(world,cx,cz,layout,{includeDebris,includeRoster}):layout;
 }
 
 const winterPockets=[[6,8,FROST_LICHEN_SCENE,42],[10,7,RIMED_SEEDHEADS_SCENE,38]];

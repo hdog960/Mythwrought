@@ -1,0 +1,2529 @@
+{
+  "revision": "9b02c26cee57665ebedc3998aaac5385832ed5bf",
+  "seed": 180,
+  "crown": {
+    "id": "0,0:0",
+    "x": 57,
+    "z": 39,
+    "y": 118,
+    "family": 0,
+    "rx": 55.16116365314908,
+    "rz": 44.73958241925995,
+    "direction": 0.45,
+    "bulk": 47,
+    "seed": -838543625,
+    "landform": "asymmetric",
+    "reach": 92.63404769129419,
+    "monumental": false
+  },
+  "viewport": {
+    "width": 640,
+    "height": 300
+  },
+  "editReturn": false,
+  "editStance": false,
+  "stripStance": false,
+  "stripResident": false,
+  "stripArtCompare": false,
+  "undersideOnly": false,
+  "closeOnly": false,
+  "checks": {
+    "normalNewWorld": {
+      "profile": {
+        "kind": "mythwrought-generation-profile",
+        "version": 1,
+        "generator": "mythwrought-upper-veilreach-v2",
+        "seed": 180
+      },
+      "historicalSaveUnchanged": true
+    },
+    "ground": {
+      "chunks": 25,
+      "distanceVertices": 27738,
+      "upperVertices": 0,
+      "upperBytes": 0,
+      "upperOwners": 0,
+      "daylight": 1,
+      "ambient": "[1,1,1]",
+      "moons": 3
+    },
+    "mountedGround": {
+      "mode": "native-v2",
+      "drawable": true,
+      "pending": false,
+      "baselineBuilds": 1,
+      "baselineSteps": 685,
+      "anchor": {
+        "x": 8,
+        "z": 8,
+        "feet": 8
+      },
+      "revision": 0,
+      "owners": 211,
+      "volumes": 0,
+      "meshOnlyAccepted": 0,
+      "meshPromoted": 0,
+      "meshPromotionVertices": 0,
+      "visibleAttempts": 0,
+      "requestedFocus": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 3,
+        "underside": true
+      },
+      "pendingFocus": null,
+      "queuedFocus": null,
+      "hybridSteps": 3,
+      "hybridReady": false,
+      "fenced": false,
+      "ordinaryAttempts": 0,
+      "visibleVolumes": 0,
+      "maskedCount": 0,
+      "publications": 0,
+      "requests": 3,
+      "allocatedBytes": 761856,
+      "triangleVertices": 31668,
+      "peakCpu": 596200,
+      "viewCacheBytes": 4632,
+      "sourceChecks": 0,
+      "sourceWrongFaces": 0,
+      "sourceExcluded": 33,
+      "drawnFrames": 25,
+      "missingFrames": 57,
+      "prepareMs": 0,
+      "drawMs": 100.6000000089407,
+      "meshMs": 0,
+      "volumeMs": 0,
+      "stateMs": 95.1000000089407,
+      "upstreamMs": 5.299999997019768,
+      "meshCulled": 30,
+      "meshCulledVertices": 3930,
+      "volumeCulled": 0,
+      "backgroundMs": 1133.199999973178,
+      "superseded": 0,
+      "upstreamErrors": 0,
+      "lastError": null,
+      "lastFailure": null,
+      "baselineFailures": 0,
+      "retryAt": 0,
+      "baselinePriorityOwners": [],
+      "baselinePriorityAttempts": 0,
+      "baselinePriorityAccepted": 0,
+      "connectedReserveRequested": 0,
+      "connectedReserveBefore": 5196,
+      "connectedReserveRemaining": 5196,
+      "middleUndersideRequested": 0,
+      "middleUndersideAccepted": 0,
+      "middleUndersideErrorReduction": 0,
+      "middleUndersideTiles": [],
+      "middleUndersideCandidates": 0,
+      "middleUndersideRefusals": {},
+      "middleUndersideShellRecovered": 0,
+      "middleUndersideShellCount": 0,
+      "middleUndersideShellCliffGain": 0
+    },
+    "underside": {
+      "position": {
+        "x": 42.68245377204567,
+        "y": 49.11586874999997,
+        "z": 28.62163584803046
+      },
+      "chunks": 22,
+      "distanceVertices": 1146,
+      "upperVertices": 17394,
+      "upperBytes": 626184,
+      "upperOwners": 8,
+      "daylight": 1,
+      "ambient": "[1,1,1]",
+      "moons": 3,
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": true,
+        "baselineBuilds": 2,
+        "baselineSteps": 2314,
+        "anchor": {
+          "x": 8,
+          "z": 8,
+          "feet": 40
+        },
+        "revision": 0,
+        "owners": 210,
+        "volumes": 19,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 6,
+        "meshPromotionVertices": 5256,
+        "visibleAttempts": 8,
+        "requestedFocus": {
+          "x": 27.148906827052386,
+          "z": 18.265937884701586,
+          "feet": 49.11586874999997,
+          "underside": false
+        },
+        "pendingFocus": {
+          "x": 27.148906827052386,
+          "z": 18.265937884701586,
+          "feet": 49.11586874999997,
+          "underside": false
+        },
+        "queuedFocus": null,
+        "hybridSteps": 6437,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 27,
+        "visibleVolumes": 0,
+        "maskedCount": 8,
+        "publications": 3,
+        "requests": 13,
+        "allocatedBytes": 883440,
+        "triangleVertices": 36540,
+        "peakCpu": 1455280,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 76,
+        "sourceWrongFaces": 31,
+        "sourceExcluded": 3,
+        "drawnFrames": 165,
+        "missingFrames": 57,
+        "prepareMs": 6.299999997019768,
+        "drawMs": 0.20000000298023224,
+        "meshMs": 0.10000000894069672,
+        "volumeMs": 0,
+        "stateMs": 0,
+        "upstreamMs": 0,
+        "meshCulled": 188,
+        "meshCulledVertices": 28986,
+        "volumeCulled": 17,
+        "backgroundMs": 5474.500000372529,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [
+          "sky:0,2,3",
+          "sky:1,0,4",
+          "sky:1,3,2",
+          "sky:2,1,3",
+          "sky:1,2,3",
+          "sky:2,0,4",
+          "sky:0,1,3",
+          "sky:2,-1,5",
+          "sky:0,1,4",
+          "sky:0,0,5"
+        ],
+        "baselinePriorityAttempts": 2,
+        "baselinePriorityAccepted": 2,
+        "connectedReserveRequested": 768,
+        "connectedReserveBefore": 3816,
+        "connectedReserveRemaining": 786,
+        "middleUndersideRequested": 1,
+        "middleUndersideAccepted": 4,
+        "middleUndersideErrorReduction": 767,
+        "middleUndersideTiles": [
+          "1,1",
+          "2,1",
+          "1,2",
+          "3,0"
+        ],
+        "middleUndersideCandidates": 23,
+        "middleUndersideRefusals": {
+          "cliff": 3,
+          "capacity": 7
+        },
+        "middleUndersideShellRecovered": 4,
+        "middleUndersideShellCount": 6,
+        "middleUndersideShellCliffGain": 1492
+      }
+    },
+    "undersideDetail": {
+      "settled": true,
+      "arrivalSample": 241,
+      "endSample": 254,
+      "position": {
+        "x": 42.68245377204567,
+        "y": 49.11586874999997,
+        "z": 28.62163584803046
+      },
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": false,
+        "baselineBuilds": 3,
+        "baselineSteps": 2882,
+        "anchor": {
+          "x": 40,
+          "z": 24,
+          "feet": 56
+        },
+        "revision": 0,
+        "owners": 185,
+        "volumes": 10,
+        "meshOnlyAccepted": 1,
+        "meshPromoted": 4,
+        "meshPromotionVertices": 3354,
+        "visibleAttempts": 8,
+        "requestedFocus": {
+          "x": 42.68245377204567,
+          "z": 28.62163584803046,
+          "feet": 49.11586874999997,
+          "underside": true
+        },
+        "pendingFocus": null,
+        "queuedFocus": null,
+        "hybridSteps": 7881,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 4,
+        "visibleVolumes": 9,
+        "maskedCount": 8,
+        "publications": 4,
+        "requests": 14,
+        "allocatedBytes": 883440,
+        "triangleVertices": 36756,
+        "peakCpu": 1455280,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 76,
+        "sourceWrongFaces": 28,
+        "sourceExcluded": 57,
+        "drawnFrames": 171,
+        "missingFrames": 57,
+        "prepareMs": 3.2999999970197678,
+        "drawMs": 0.09999999403953552,
+        "meshMs": 0,
+        "volumeMs": 0,
+        "stateMs": 0.09999999403953552,
+        "upstreamMs": 0,
+        "meshCulled": 22,
+        "meshCulledVertices": 3282,
+        "volumeCulled": 1,
+        "backgroundMs": 6427.20000050962,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [
+          "sky:3,2,3",
+          "sky:2,3,3",
+          "sky:9,1,6",
+          "sky:5,5,6",
+          "sky:4,5,4",
+          "sky:3,5,4",
+          "sky:3,4,5",
+          "sky:2,6,5",
+          "sky:3,1,3",
+          "sky:4,1,6",
+          "sky:4,2,5",
+          "sky:2,4,5",
+          "sky:3,0,4",
+          "sky:2,2,6",
+          "sky:1,3,3",
+          "sky:3,-1,4"
+        ],
+        "baselinePriorityAttempts": 5,
+        "baselinePriorityAccepted": 2,
+        "connectedReserveRequested": 768,
+        "connectedReserveBefore": 7104,
+        "connectedReserveRemaining": 792,
+        "middleUndersideRequested": 1,
+        "middleUndersideAccepted": 2,
+        "middleUndersideErrorReduction": 414,
+        "middleUndersideTiles": [
+          "2,3",
+          "3,0"
+        ],
+        "middleUndersideCandidates": 28,
+        "middleUndersideRefusals": {
+          "cliff": 7,
+          "capacity": 2,
+          "owner-set": 1
+        },
+        "middleUndersideShellRecovered": 2,
+        "middleUndersideShellCount": 3,
+        "middleUndersideShellCliffGain": 768
+      },
+      "priority": [
+        {
+          "key": "sky:3,2,3",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 19.90728648753948,
+          "removedFaces": 323,
+          "group": [
+            "sky:3,2,3",
+            "sky:3,2,4"
+          ],
+          "meshPromoted": true,
+          "meshPromotionVertices": 990,
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,2,3",
+                "sky:3,2,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 2,
+                "sourceBytes": 16384,
+                "unitFaces": 677,
+                "transitions": 95,
+                "sourceStyles": 85,
+                "proxyStyles": 10,
+                "globalChecked": 4,
+                "oldSeam": 112,
+                "newSeam": 112
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 721,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,1,3",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 19.61852978573214,
+          "removedFaces": 399,
+          "group": [
+            "sky:3,1,3",
+            "sky:3,1,4"
+          ],
+          "meshPromoted": true,
+          "meshPromotionVertices": 1326,
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,1,3",
+                "sky:3,1,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 2,
+                "sourceBytes": 16384,
+                "unitFaces": 491,
+                "transitions": 69,
+                "sourceStyles": 35,
+                "proxyStyles": 34,
+                "globalChecked": 2,
+                "oldSeam": 90,
+                "newSeam": 90
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 494,
+              "meshOnly": 1
+            }
+          ]
+        },
+        {
+          "key": "sky:2,3,3",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 27.057926939689334,
+          "removedFaces": 322,
+          "cliffGain": 0,
+          "meshPromoted": true,
+          "meshPromotionVertices": 984,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:3,2,4",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 35.44844503355504,
+          "removedFaces": 176,
+          "group": [
+            "sky:3,2,3",
+            "sky:3,2,4"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,2,3",
+                "sky:3,2,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 2,
+                "sourceBytes": 16384,
+                "unitFaces": 677,
+                "transitions": 95,
+                "sourceStyles": 85,
+                "proxyStyles": 10,
+                "globalChecked": 4,
+                "oldSeam": 112,
+                "newSeam": 112
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 721,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,0,4",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 37.476453973581165,
+          "removedFaces": 409,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:1,3,4",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 41.310270258925435,
+          "removedFaces": 335,
+          "cliffGain": 423,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:3,0,3",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 23.32793180789816,
+          "removedFaces": 119,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:2,1,3",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 18.88413125000003,
+          "removedFaces": 99,
+          "cliffGain": 84,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:1,3,3",
+          "reason": "connected-admitted",
+          "attempts": 0,
+          "distance": 29.090311597943714,
+          "removedFaces": 399,
+          "group": [
+            "sky:1,3,3"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:1,3,3"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 606,
+                "transitions": 207,
+                "sourceStyles": 118,
+                "proxyStyles": 89,
+                "globalChecked": 2,
+                "oldSeam": 112,
+                "newSeam": 112
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 0,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,1,4",
+          "reason": "connected-mesh-admitted",
+          "attempts": 0,
+          "distance": 35.28709269624887,
+          "removedFaces": 0,
+          "group": [
+            "sky:3,1,3",
+            "sky:3,1,4"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,1,3",
+                "sky:3,1,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 2,
+                "sourceBytes": 16384,
+                "unitFaces": 491,
+                "transitions": 69,
+                "sourceStyles": 35,
+                "proxyStyles": 34,
+                "globalChecked": 2,
+                "oldSeam": 90,
+                "newSeam": 90
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 494,
+              "meshOnly": 1
+            }
+          ]
+        },
+        {
+          "key": "sky:3,3,3",
+          "reason": "connected-admitted",
+          "attempts": 0,
+          "distance": 27.575491077404173,
+          "removedFaces": 15,
+          "group": [
+            "sky:3,3,3",
+            "sky:3,3,4"
+          ],
+          "meshPromoted": true,
+          "meshPromotionVertices": 54,
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,3,3",
+                "sky:3,3,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 2,
+                "sourceBytes": 16384,
+                "unitFaces": 405,
+                "transitions": 67,
+                "sourceStyles": 64,
+                "proxyStyles": 3,
+                "globalChecked": 8,
+                "oldSeam": 76,
+                "newSeam": 76
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 330,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,3,4",
+          "reason": "connected-admitted",
+          "attempts": 0,
+          "distance": 40.257917335103144,
+          "removedFaces": 307,
+          "group": [
+            "sky:3,3,3",
+            "sky:3,3,4"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,3,3",
+                "sky:3,3,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 2,
+                "sourceBytes": 16384,
+                "unitFaces": 405,
+                "transitions": 67,
+                "sourceStyles": 64,
+                "proxyStyles": 3,
+                "globalChecked": 8,
+                "oldSeam": 76,
+                "newSeam": 76
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 330,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,-1,4",
+          "reason": "unattempted",
+          "attempts": 0,
+          "distance": 45.4354151468975,
+          "connectedTrials": []
+        }
+      ],
+      "attempt": {
+        "ownersCount": 10,
+        "meshOnlyAccepted": 1,
+        "meshPromoted": 4,
+        "meshPromotionVertices": 3354,
+        "connectedReserveRefusals": 0,
+        "bytes": 776960,
+        "ordinaryAttempts": 4,
+        "visibleAttempts": 8,
+        "attempts": 12,
+        "underside": true,
+        "priorityOutcomes": [
+          {
+            "key": "sky:3,2,3",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 19.90728648753948,
+            "removedFaces": 323,
+            "group": [
+              "sky:3,2,3",
+              "sky:3,2,4"
+            ],
+            "meshPromoted": true,
+            "meshPromotionVertices": 990,
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,2,3",
+                  "sky:3,2,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 2,
+                  "sourceBytes": 16384,
+                  "unitFaces": 677,
+                  "transitions": 95,
+                  "sourceStyles": 85,
+                  "proxyStyles": 10,
+                  "globalChecked": 4,
+                  "oldSeam": 112,
+                  "newSeam": 112
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 721,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,1,3",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 19.61852978573214,
+            "removedFaces": 399,
+            "group": [
+              "sky:3,1,3",
+              "sky:3,1,4"
+            ],
+            "meshPromoted": true,
+            "meshPromotionVertices": 1326,
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,1,3",
+                  "sky:3,1,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 2,
+                  "sourceBytes": 16384,
+                  "unitFaces": 491,
+                  "transitions": 69,
+                  "sourceStyles": 35,
+                  "proxyStyles": 34,
+                  "globalChecked": 2,
+                  "oldSeam": 90,
+                  "newSeam": 90
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 494,
+                "meshOnly": 1
+              }
+            ]
+          },
+          {
+            "key": "sky:2,3,3",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 27.057926939689334,
+            "removedFaces": 322,
+            "cliffGain": 0,
+            "meshPromoted": true,
+            "meshPromotionVertices": 984,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:3,2,4",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 35.44844503355504,
+            "removedFaces": 176,
+            "group": [
+              "sky:3,2,3",
+              "sky:3,2,4"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,2,3",
+                  "sky:3,2,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 2,
+                  "sourceBytes": 16384,
+                  "unitFaces": 677,
+                  "transitions": 95,
+                  "sourceStyles": 85,
+                  "proxyStyles": 10,
+                  "globalChecked": 4,
+                  "oldSeam": 112,
+                  "newSeam": 112
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 721,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,0,4",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 37.476453973581165,
+            "removedFaces": 409,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:1,3,4",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 41.310270258925435,
+            "removedFaces": 335,
+            "cliffGain": 423,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:3,0,3",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 23.32793180789816,
+            "removedFaces": 119,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:2,1,3",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 18.88413125000003,
+            "removedFaces": 99,
+            "cliffGain": 84,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:1,3,3",
+            "reason": "connected-admitted",
+            "attempts": 0,
+            "distance": 29.090311597943714,
+            "removedFaces": 399,
+            "group": [
+              "sky:1,3,3"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:1,3,3"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 606,
+                  "transitions": 207,
+                  "sourceStyles": 118,
+                  "proxyStyles": 89,
+                  "globalChecked": 2,
+                  "oldSeam": 112,
+                  "newSeam": 112
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 0,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,1,4",
+            "reason": "connected-mesh-admitted",
+            "attempts": 0,
+            "distance": 35.28709269624887,
+            "removedFaces": 0,
+            "group": [
+              "sky:3,1,3",
+              "sky:3,1,4"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,1,3",
+                  "sky:3,1,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 2,
+                  "sourceBytes": 16384,
+                  "unitFaces": 491,
+                  "transitions": 69,
+                  "sourceStyles": 35,
+                  "proxyStyles": 34,
+                  "globalChecked": 2,
+                  "oldSeam": 90,
+                  "newSeam": 90
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 494,
+                "meshOnly": 1
+              }
+            ]
+          },
+          {
+            "key": "sky:3,3,3",
+            "reason": "connected-admitted",
+            "attempts": 0,
+            "distance": 27.575491077404173,
+            "removedFaces": 15,
+            "group": [
+              "sky:3,3,3",
+              "sky:3,3,4"
+            ],
+            "meshPromoted": true,
+            "meshPromotionVertices": 54,
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,3,3",
+                  "sky:3,3,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 2,
+                  "sourceBytes": 16384,
+                  "unitFaces": 405,
+                  "transitions": 67,
+                  "sourceStyles": 64,
+                  "proxyStyles": 3,
+                  "globalChecked": 8,
+                  "oldSeam": 76,
+                  "newSeam": 76
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 330,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,3,4",
+            "reason": "connected-admitted",
+            "attempts": 0,
+            "distance": 40.257917335103144,
+            "removedFaces": 307,
+            "group": [
+              "sky:3,3,3",
+              "sky:3,3,4"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,3,3",
+                  "sky:3,3,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 2,
+                  "sourceBytes": 16384,
+                  "unitFaces": 405,
+                  "transitions": 67,
+                  "sourceStyles": 64,
+                  "proxyStyles": 3,
+                  "globalChecked": 8,
+                  "oldSeam": 76,
+                  "newSeam": 76
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 330,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,-1,4",
+            "reason": "unattempted",
+            "attempts": 0,
+            "distance": 45.4354151468975,
+            "connectedTrials": []
+          }
+        ],
+        "focus": {
+          "x": 42.68245377204567,
+          "z": 28.62163584803046,
+          "feet": 49.11586874999997,
+          "underside": true
+        },
+        "request": 14,
+        "outcome": "published"
+      }
+    },
+    "close": {
+      "position": {
+        "x": 57.05129009025488,
+        "y": 127.31086875000014,
+        "z": 39.192962363079374
+      },
+      "chunks": 25,
+      "distanceVertices": 15090,
+      "upperVertices": 26490,
+      "upperBytes": 953640,
+      "upperOwners": 8,
+      "daylight": 1,
+      "ambient": "[1,1,1]",
+      "moons": 3,
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": false,
+        "baselineBuilds": 7,
+        "baselineSteps": 6596,
+        "anchor": {
+          "x": 40,
+          "z": 24,
+          "feet": 120
+        },
+        "revision": 0,
+        "owners": 185,
+        "volumes": 35,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "visibleAttempts": 19,
+        "requestedFocus": {
+          "x": 54.53582042545331,
+          "z": 37.471708063023335,
+          "feet": 127.31086875000014,
+          "underside": false
+        },
+        "pendingFocus": null,
+        "queuedFocus": null,
+        "hybridSteps": 31760,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 45,
+        "visibleVolumes": 22,
+        "maskedCount": 8,
+        "publications": 6,
+        "requests": 25,
+        "allocatedBytes": 883440,
+        "triangleVertices": 36744,
+        "peakCpu": 1455280,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 88,
+        "sourceWrongFaces": 38,
+        "sourceExcluded": 9,
+        "drawnFrames": 380,
+        "missingFrames": 57,
+        "prepareMs": 1.6000000089406967,
+        "drawMs": 0.09999999403953552,
+        "meshMs": 0,
+        "volumeMs": 0,
+        "stateMs": 0,
+        "upstreamMs": 0,
+        "meshCulled": 114,
+        "meshCulledVertices": 19602,
+        "volumeCulled": 13,
+        "backgroundMs": 13939.5000012815,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [
+          "sky:4,1,6",
+          "sky:3,3,6",
+          "sky:4,2,7",
+          "sky:2,3,6",
+          "sky:4,1,7",
+          "sky:4,1,5",
+          "sky:3,2,5",
+          "sky:4,5,4",
+          "sky:4,5,5",
+          "sky:3,4,6",
+          "sky:6,3,7",
+          "sky:3,3,7",
+          "sky:4,4,7",
+          "sky:4,3,7"
+        ],
+        "baselinePriorityAttempts": 7,
+        "baselinePriorityAccepted": 4,
+        "connectedReserveRequested": 0,
+        "connectedReserveBefore": 6732,
+        "connectedReserveRemaining": 174,
+        "middleUndersideRequested": 0,
+        "middleUndersideAccepted": 0,
+        "middleUndersideErrorReduction": 0,
+        "middleUndersideTiles": [],
+        "middleUndersideCandidates": 0,
+        "middleUndersideRefusals": {},
+        "middleUndersideShellRecovered": 0,
+        "middleUndersideShellCount": 0,
+        "middleUndersideShellCliffGain": 0
+      },
+      "priority": [
+        {
+          "key": "sky:3,4,5",
+          "reason": "admitted",
+          "attempts": 2,
+          "distance": 28.838967127364164,
+          "proposedVertices": 37194,
+          "proposedBytes": 769728,
+          "removedFaces": 668,
+          "cliffGain": 641,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,1,5",
+          "reason": "admitted",
+          "attempts": 2,
+          "distance": 15.7304175413735,
+          "proposedVertices": 36978,
+          "proposedBytes": 765696,
+          "removedFaces": 446,
+          "cliffGain": 510,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:3,1,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 12.564845443008215,
+          "removedFaces": 367,
+          "group": [
+            "sky:3,1,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,1,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 419,
+                "transitions": 49,
+                "sourceStyles": 20,
+                "proxyStyles": 29,
+                "globalChecked": 2,
+                "oldSeam": 76,
+                "newSeam": 76
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 278,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:2,2,5",
+          "reason": "admitted",
+          "attempts": 2,
+          "distance": 13.063410753455713,
+          "proposedVertices": 36900,
+          "proposedBytes": 764240,
+          "removedFaces": 479,
+          "cliffGain": 487,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:2,3,4",
+          "reason": "admitted",
+          "attempts": 2,
+          "distance": 29.990755769465277,
+          "proposedVertices": 36882,
+          "proposedBytes": 763904,
+          "removedFaces": 243,
+          "cliffGain": 315,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,1,4",
+          "reason": "connected-admitted",
+          "attempts": 2,
+          "distance": 29.417576991077212,
+          "proposedVertices": 36900,
+          "proposedBytes": 772800,
+          "removedFaces": 196,
+          "group": [
+            "sky:4,1,4"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:4,1,4"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 246,
+                "transitions": 50,
+                "sourceStyles": 45,
+                "proxyStyles": 5,
+                "globalChecked": 4,
+                "oldSeam": 56,
+                "newSeam": 56
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 236,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:4,5,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 45.0129099478773,
+          "removedFaces": 457,
+          "group": [
+            "sky:4,5,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:4,5,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 762,
+                "transitions": 305,
+                "sourceStyles": 303,
+                "proxyStyles": 2,
+                "globalChecked": 4,
+                "oldSeam": 56,
+                "newSeam": 56
+              },
+              "restored": [
+                "sky:4,4,5",
+                "sky:4,4,7",
+                "sky:4,4,6"
+              ],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 260,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,3,6",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 10.528291936976665,
+          "removedFaces": 358,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,1,6",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 10.932075930317232,
+          "removedFaces": 397,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:2,4,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 29.57030560557269,
+          "removedFaces": 576,
+          "group": [
+            "sky:2,4,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:2,4,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 825,
+                "transitions": 249,
+                "sourceStyles": 186,
+                "proxyStyles": 63,
+                "globalChecked": 2,
+                "oldSeam": 110,
+                "newSeam": 110
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 523,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:4,2,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 14.748099772479048,
+          "removedFaces": 236,
+          "group": [
+            "sky:4,2,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:4,2,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 330,
+                "transitions": 94,
+                "sourceStyles": 82,
+                "proxyStyles": 12,
+                "globalChecked": 8,
+                "oldSeam": 68,
+                "newSeam": 68
+              },
+              "restored": [
+                "sky:5,2,6"
+              ],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 271,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:2,3,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 16.777891155437572,
+          "removedFaces": 203,
+          "cliffGain": 183,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,3,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 18.120468482056538,
+          "removedFaces": 379,
+          "cliffGain": 283,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:2,3,3",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 45.048787238101305,
+          "removedFaces": 322,
+          "cliffGain": 331,
+          "connectedTrials": []
+        }
+      ],
+      "attempt": {
+        "ownersCount": 35,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "connectedReserveRefusals": 0,
+        "bytes": 819536,
+        "ordinaryAttempts": 45,
+        "visibleAttempts": 19,
+        "attempts": 64,
+        "underside": false,
+        "priorityOutcomes": [
+          {
+            "key": "sky:3,4,5",
+            "reason": "admitted",
+            "attempts": 2,
+            "distance": 28.838967127364164,
+            "proposedVertices": 37194,
+            "proposedBytes": 769728,
+            "removedFaces": 668,
+            "cliffGain": 641,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,1,5",
+            "reason": "admitted",
+            "attempts": 2,
+            "distance": 15.7304175413735,
+            "proposedVertices": 36978,
+            "proposedBytes": 765696,
+            "removedFaces": 446,
+            "cliffGain": 510,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:3,1,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 12.564845443008215,
+            "removedFaces": 367,
+            "group": [
+              "sky:3,1,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,1,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 419,
+                  "transitions": 49,
+                  "sourceStyles": 20,
+                  "proxyStyles": 29,
+                  "globalChecked": 2,
+                  "oldSeam": 76,
+                  "newSeam": 76
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 278,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:2,2,5",
+            "reason": "admitted",
+            "attempts": 2,
+            "distance": 13.063410753455713,
+            "proposedVertices": 36900,
+            "proposedBytes": 764240,
+            "removedFaces": 479,
+            "cliffGain": 487,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:2,3,4",
+            "reason": "admitted",
+            "attempts": 2,
+            "distance": 29.990755769465277,
+            "proposedVertices": 36882,
+            "proposedBytes": 763904,
+            "removedFaces": 243,
+            "cliffGain": 315,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,1,4",
+            "reason": "connected-admitted",
+            "attempts": 2,
+            "distance": 29.417576991077212,
+            "proposedVertices": 36900,
+            "proposedBytes": 772800,
+            "removedFaces": 196,
+            "group": [
+              "sky:4,1,4"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:4,1,4"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 246,
+                  "transitions": 50,
+                  "sourceStyles": 45,
+                  "proxyStyles": 5,
+                  "globalChecked": 4,
+                  "oldSeam": 56,
+                  "newSeam": 56
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 236,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:4,5,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 45.0129099478773,
+            "removedFaces": 457,
+            "group": [
+              "sky:4,5,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:4,5,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 762,
+                  "transitions": 305,
+                  "sourceStyles": 303,
+                  "proxyStyles": 2,
+                  "globalChecked": 4,
+                  "oldSeam": 56,
+                  "newSeam": 56
+                },
+                "restored": [
+                  "sky:4,4,5",
+                  "sky:4,4,7",
+                  "sky:4,4,6"
+                ],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 260,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,3,6",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 10.528291936976665,
+            "removedFaces": 358,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,1,6",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 10.932075930317232,
+            "removedFaces": 397,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:2,4,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 29.57030560557269,
+            "removedFaces": 576,
+            "group": [
+              "sky:2,4,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:2,4,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 825,
+                  "transitions": 249,
+                  "sourceStyles": 186,
+                  "proxyStyles": 63,
+                  "globalChecked": 2,
+                  "oldSeam": 110,
+                  "newSeam": 110
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 523,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:4,2,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 14.748099772479048,
+            "removedFaces": 236,
+            "group": [
+              "sky:4,2,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:4,2,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 330,
+                  "transitions": 94,
+                  "sourceStyles": 82,
+                  "proxyStyles": 12,
+                  "globalChecked": 8,
+                  "oldSeam": 68,
+                  "newSeam": 68
+                },
+                "restored": [
+                  "sky:5,2,6"
+                ],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 271,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:2,3,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 16.777891155437572,
+            "removedFaces": 203,
+            "cliffGain": 183,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,3,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 18.120468482056538,
+            "removedFaces": 379,
+            "cliffGain": 283,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:2,3,3",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 45.048787238101305,
+            "removedFaces": 322,
+            "cliffGain": 331,
+            "connectedTrials": []
+          }
+        ],
+        "focus": {
+          "x": 54.53582042545331,
+          "z": 37.471708063023335,
+          "feet": 127.31086875000014,
+          "underside": false
+        },
+        "request": 25,
+        "outcome": "published"
+      }
+    },
+    "performance": {
+      "raf": {
+        "count": 888,
+        "p95": 216.6999999999971,
+        "p99": 616.5999999999985,
+        "max": 6266.400000000009
+      },
+      "prepare": {
+        "count": 888,
+        "p95": 7.300000011920929,
+        "p99": 33.79999999701977,
+        "max": 99.70000000298023
+      },
+      "draw": {
+        "count": 888,
+        "p95": 91.59999999403954,
+        "p99": 193.40000000596046,
+        "max": 421.1000000089407
+      },
+      "mesh": {
+        "count": 888,
+        "p95": 0.10000000894069672,
+        "p99": 0.20000000298023224,
+        "max": 0.29999999701976776
+      },
+      "volume": {
+        "count": 888,
+        "p95": 0.09999999403953552,
+        "p99": 0.20000000298023224,
+        "max": 0.9000000059604645
+      },
+      "state": {
+        "count": 888,
+        "p95": 0.20000000298023224,
+        "p99": 104.19999998807907,
+        "max": 233.80000001192093
+      },
+      "upstream": {
+        "count": 888,
+        "p95": 10.100000008940697,
+        "p99": 168.29999999701977,
+        "max": 412.29999999701977
+      },
+      "meshCulled": {
+        "count": 888,
+        "p95": 197,
+        "p99": 200,
+        "max": 202
+      },
+      "meshCulledVertices": {
+        "count": 888,
+        "p95": 34926,
+        "p99": 35592,
+        "max": 35592
+      },
+      "volumeCulled": {
+        "count": 888,
+        "p95": 28,
+        "p99": 28,
+        "max": 28
+      },
+      "physicalCulled": {
+        "count": 888,
+        "p95": 8,
+        "p99": 8,
+        "max": 8
+      },
+      "physicalCulledVertices": {
+        "count": 888,
+        "p95": 27630,
+        "p99": 33282,
+        "max": 36522
+      },
+      "groundCulled": {
+        "count": 888,
+        "p95": 9,
+        "p99": 21,
+        "max": 25
+      },
+      "groundCulledVertices": {
+        "count": 888,
+        "p95": 30564,
+        "p99": 62688,
+        "max": 77028
+      },
+      "waterCulled": {
+        "count": 888,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "waterCulledVertices": {
+        "count": 888,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "drawable": 901,
+      "frames": 901,
+      "physicalMasks": 744
+    },
+    "flightErrorGate": {
+      "failedFrames": 0
+    },
+    "contextRecovery": {
+      "before": {
+        "profile": {
+          "kind": "mythwrought-generation-profile",
+          "version": 1,
+          "generator": "mythwrought-upper-veilreach-v2",
+          "seed": 180
+        },
+        "flight": {
+          "creativeEnabled": true,
+          "active": true,
+          "profile": "travel",
+          "position": {
+            "x": 57.05129009025488,
+            "y": 127.31086875000014,
+            "z": 39.192962363079374
+          },
+          "blocked": false,
+          "reason": "Hover ready",
+          "controlsPaused": false,
+          "heldKeys": [],
+          "token": "180#0",
+          "pendingPlans": 0,
+          "minY": -210,
+          "maxY": 255.22,
+          "bodyClear": true,
+          "resident": true,
+          "residentChunks": 25
+        },
+        "block": 0
+      },
+      "after": {
+        "profile": {
+          "kind": "mythwrought-generation-profile",
+          "version": 1,
+          "generator": "mythwrought-upper-veilreach-v2",
+          "seed": 180
+        },
+        "flight": {
+          "creativeEnabled": true,
+          "active": true,
+          "profile": "travel",
+          "position": {
+            "x": 57.05129009025488,
+            "y": 127.31086875000014,
+            "z": 39.192962363079374
+          },
+          "blocked": false,
+          "reason": "Hover ready",
+          "controlsPaused": false,
+          "heldKeys": [],
+          "token": "180#0",
+          "pendingPlans": 0,
+          "minY": -210,
+          "maxY": 255.22,
+          "bodyClear": true,
+          "resident": true,
+          "residentChunks": 14
+        },
+        "block": 0
+      },
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": true,
+        "baselineBuilds": 1,
+        "baselineSteps": 897,
+        "anchor": {
+          "x": 56,
+          "z": 40,
+          "feet": 120
+        },
+        "revision": 0,
+        "owners": 188,
+        "volumes": 0,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "visibleAttempts": 0,
+        "requestedFocus": {
+          "x": 57.05129009025488,
+          "z": 39.192962363079374,
+          "feet": 127.31086875000014,
+          "underside": false
+        },
+        "pendingFocus": {
+          "x": 57.05129009025488,
+          "z": 39.192962363079374,
+          "feet": 127.31086875000014,
+          "underside": false
+        },
+        "queuedFocus": null,
+        "hybridSteps": 1,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 0,
+        "visibleVolumes": 0,
+        "maskedCount": 8,
+        "publications": 0,
+        "requests": 1,
+        "allocatedBytes": 761856,
+        "triangleVertices": 36822,
+        "peakCpu": 691856,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 120,
+        "sourceWrongFaces": 43,
+        "sourceExcluded": 5,
+        "drawnFrames": 1,
+        "missingFrames": 19,
+        "prepareMs": 18.599999994039536,
+        "drawMs": 0.20000000298023224,
+        "meshMs": 0,
+        "volumeMs": 0,
+        "stateMs": 0,
+        "upstreamMs": 0,
+        "meshCulled": 118,
+        "meshCulledVertices": 16578,
+        "volumeCulled": 0,
+        "backgroundMs": 1524.6000001728535,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [
+          "sky:3,4,5",
+          "sky:3,2,5",
+          "sky:4,1,5",
+          "sky:3,1,5",
+          "sky:4,3,5",
+          "sky:4,5,4",
+          "sky:4,5,5"
+        ],
+        "baselinePriorityAttempts": 6,
+        "baselinePriorityAccepted": 3,
+        "connectedReserveRequested": 0,
+        "connectedReserveBefore": 6822,
+        "connectedReserveRemaining": 42,
+        "middleUndersideRequested": 0,
+        "middleUndersideAccepted": 0,
+        "middleUndersideErrorReduction": 0,
+        "middleUndersideTiles": [],
+        "middleUndersideCandidates": 0,
+        "middleUndersideRefusals": {},
+        "middleUndersideShellRecovered": 0,
+        "middleUndersideShellCount": 0,
+        "middleUndersideShellCliffGain": 0
+      }
+    },
+    "contextNativeDetail": {
+      "mount": {
+        "mode": "native-v2",
+        "drawable": true,
+        "pending": false,
+        "baselineBuilds": 1,
+        "baselineSteps": 897,
+        "anchor": {
+          "x": 56,
+          "z": 40,
+          "feet": 120
+        },
+        "revision": 0,
+        "owners": 188,
+        "volumes": 36,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "visibleAttempts": 13,
+        "requestedFocus": {
+          "x": 57.05129009025488,
+          "z": 39.192962363079374,
+          "feet": 127.31086875000014,
+          "underside": false
+        },
+        "pendingFocus": null,
+        "queuedFocus": null,
+        "hybridSteps": 3888,
+        "hybridReady": false,
+        "fenced": false,
+        "ordinaryAttempts": 51,
+        "visibleVolumes": 21,
+        "maskedCount": 8,
+        "publications": 1,
+        "requests": 1,
+        "allocatedBytes": 883440,
+        "triangleVertices": 36360,
+        "peakCpu": 1436720,
+        "viewCacheBytes": 4632,
+        "sourceChecks": 120,
+        "sourceWrongFaces": 43,
+        "sourceExcluded": 5,
+        "drawnFrames": 12,
+        "missingFrames": 19,
+        "prepareMs": 1.5,
+        "drawMs": 0.29999999701976776,
+        "meshMs": 0.09999999403953552,
+        "volumeMs": 0.10000000894069672,
+        "stateMs": 0,
+        "upstreamMs": 0,
+        "meshCulled": 118,
+        "meshCulledVertices": 18156,
+        "volumeCulled": 15,
+        "backgroundMs": 2301.500000178814,
+        "superseded": 0,
+        "upstreamErrors": 0,
+        "lastError": null,
+        "lastFailure": null,
+        "baselineFailures": 0,
+        "retryAt": 0,
+        "baselinePriorityOwners": [
+          "sky:3,4,5",
+          "sky:3,2,5",
+          "sky:4,1,5",
+          "sky:3,1,5",
+          "sky:4,3,5",
+          "sky:4,5,4",
+          "sky:4,5,5"
+        ],
+        "baselinePriorityAttempts": 6,
+        "baselinePriorityAccepted": 3,
+        "connectedReserveRequested": 0,
+        "connectedReserveBefore": 6822,
+        "connectedReserveRemaining": 42,
+        "middleUndersideRequested": 0,
+        "middleUndersideAccepted": 0,
+        "middleUndersideErrorReduction": 0,
+        "middleUndersideTiles": [],
+        "middleUndersideCandidates": 0,
+        "middleUndersideRefusals": {},
+        "middleUndersideShellRecovered": 0,
+        "middleUndersideShellCount": 0,
+        "middleUndersideShellCliffGain": 0
+      },
+      "priority": [
+        {
+          "key": "sky:3,2,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 11.31086875000014,
+          "removedFaces": 260,
+          "group": [
+            "sky:3,2,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,2,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 305,
+                "transitions": 45,
+                "sourceStyles": 8,
+                "proxyStyles": 37,
+                "globalChecked": 8,
+                "oldSeam": 52,
+                "newSeam": 52
+              },
+              "restored": [
+                "sky:5,0,7",
+                "sky:5,0,6"
+              ],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 223,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:3,4,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 27.263984818792103,
+          "removedFaces": 668,
+          "group": [
+            "sky:3,4,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,4,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 986,
+                "transitions": 318,
+                "sourceStyles": 222,
+                "proxyStyles": 96,
+                "globalChecked": 2,
+                "oldSeam": 126,
+                "newSeam": 126
+              },
+              "restored": [
+                "sky:1,3,5",
+                "sky:1,1,5",
+                "sky:1,1,6"
+              ],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 641,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:2,2,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 14.486600849670564,
+          "removedFaces": 477,
+          "cliffGain": 397,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,1,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 15.098312119114379,
+          "removedFaces": 446,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:3,1,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 13.404270194098824,
+          "removedFaces": 367,
+          "group": [
+            "sky:3,1,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:3,1,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 419,
+                "transitions": 49,
+                "sourceStyles": 20,
+                "proxyStyles": 29,
+                "globalChecked": 2,
+                "oldSeam": 76,
+                "newSeam": 76
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 278,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:4,1,4",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 29.08447745527158,
+          "removedFaces": 196,
+          "cliffGain": 236,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,5,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 42.91194055260815,
+          "removedFaces": 457,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,1,6",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 10.001163780604058,
+          "removedFaces": 397,
+          "cliffGain": 440,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:2,4,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 28.727177384791432,
+          "removedFaces": 576,
+          "group": [
+            "sky:2,4,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:2,4,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 825,
+                "transitions": 249,
+                "sourceStyles": 186,
+                "proxyStyles": 63,
+                "globalChecked": 2,
+                "oldSeam": 110,
+                "newSeam": 110
+              },
+              "restored": [
+                "sky:4,4,5",
+                "sky:4,4,7",
+                "sky:4,4,6"
+              ],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 523,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:4,3,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 15.930606806636593,
+          "removedFaces": 379,
+          "cliffGain": 0,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:4,2,5",
+          "reason": "connected-admitted",
+          "attempts": 1,
+          "distance": 13.274800235390353,
+          "removedFaces": 236,
+          "group": [
+            "sky:4,2,5"
+          ],
+          "connectedTrials": [
+            {
+              "keys": [
+                "sky:4,2,5"
+              ],
+              "diagnostic": {
+                "reason": "accepted",
+                "owners": 1,
+                "sourceBytes": 8192,
+                "unitFaces": 330,
+                "transitions": 94,
+                "sourceStyles": 82,
+                "proxyStyles": 12,
+                "globalChecked": 8,
+                "oldSeam": 68,
+                "newSeam": 68
+              },
+              "restored": [],
+              "reclaimedVertices": 0,
+              "reason": "admitted",
+              "cliffGain": 271,
+              "meshOnly": 0
+            }
+          ]
+        },
+        {
+          "key": "sky:2,3,5",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 16.95362840561903,
+          "removedFaces": 199,
+          "cliffGain": 157,
+          "connectedTrials": []
+        },
+        {
+          "key": "sky:2,3,4",
+          "reason": "admitted",
+          "attempts": 1,
+          "distance": 30.089421997037707,
+          "removedFaces": 243,
+          "cliffGain": 247,
+          "connectedTrials": []
+        }
+      ],
+      "attempt": {
+        "ownersCount": 36,
+        "meshOnlyAccepted": 0,
+        "meshPromoted": 0,
+        "meshPromotionVertices": 0,
+        "connectedReserveRefusals": 0,
+        "bytes": 814080,
+        "ordinaryAttempts": 51,
+        "visibleAttempts": 13,
+        "attempts": 64,
+        "underside": false,
+        "priorityOutcomes": [
+          {
+            "key": "sky:3,2,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 11.31086875000014,
+            "removedFaces": 260,
+            "group": [
+              "sky:3,2,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,2,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 305,
+                  "transitions": 45,
+                  "sourceStyles": 8,
+                  "proxyStyles": 37,
+                  "globalChecked": 8,
+                  "oldSeam": 52,
+                  "newSeam": 52
+                },
+                "restored": [
+                  "sky:5,0,7",
+                  "sky:5,0,6"
+                ],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 223,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:3,4,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 27.263984818792103,
+            "removedFaces": 668,
+            "group": [
+              "sky:3,4,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,4,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 986,
+                  "transitions": 318,
+                  "sourceStyles": 222,
+                  "proxyStyles": 96,
+                  "globalChecked": 2,
+                  "oldSeam": 126,
+                  "newSeam": 126
+                },
+                "restored": [
+                  "sky:1,3,5",
+                  "sky:1,1,5",
+                  "sky:1,1,6"
+                ],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 641,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:2,2,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 14.486600849670564,
+            "removedFaces": 477,
+            "cliffGain": 397,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,1,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 15.098312119114379,
+            "removedFaces": 446,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:3,1,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 13.404270194098824,
+            "removedFaces": 367,
+            "group": [
+              "sky:3,1,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:3,1,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 419,
+                  "transitions": 49,
+                  "sourceStyles": 20,
+                  "proxyStyles": 29,
+                  "globalChecked": 2,
+                  "oldSeam": 76,
+                  "newSeam": 76
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 278,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:4,1,4",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 29.08447745527158,
+            "removedFaces": 196,
+            "cliffGain": 236,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,5,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 42.91194055260815,
+            "removedFaces": 457,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,1,6",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 10.001163780604058,
+            "removedFaces": 397,
+            "cliffGain": 440,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:2,4,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 28.727177384791432,
+            "removedFaces": 576,
+            "group": [
+              "sky:2,4,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:2,4,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 825,
+                  "transitions": 249,
+                  "sourceStyles": 186,
+                  "proxyStyles": 63,
+                  "globalChecked": 2,
+                  "oldSeam": 110,
+                  "newSeam": 110
+                },
+                "restored": [
+                  "sky:4,4,5",
+                  "sky:4,4,7",
+                  "sky:4,4,6"
+                ],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 523,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:4,3,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 15.930606806636593,
+            "removedFaces": 379,
+            "cliffGain": 0,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:4,2,5",
+            "reason": "connected-admitted",
+            "attempts": 1,
+            "distance": 13.274800235390353,
+            "removedFaces": 236,
+            "group": [
+              "sky:4,2,5"
+            ],
+            "connectedTrials": [
+              {
+                "keys": [
+                  "sky:4,2,5"
+                ],
+                "diagnostic": {
+                  "reason": "accepted",
+                  "owners": 1,
+                  "sourceBytes": 8192,
+                  "unitFaces": 330,
+                  "transitions": 94,
+                  "sourceStyles": 82,
+                  "proxyStyles": 12,
+                  "globalChecked": 8,
+                  "oldSeam": 68,
+                  "newSeam": 68
+                },
+                "restored": [],
+                "reclaimedVertices": 0,
+                "reason": "admitted",
+                "cliffGain": 271,
+                "meshOnly": 0
+              }
+            ]
+          },
+          {
+            "key": "sky:2,3,5",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 16.95362840561903,
+            "removedFaces": 199,
+            "cliffGain": 157,
+            "connectedTrials": []
+          },
+          {
+            "key": "sky:2,3,4",
+            "reason": "admitted",
+            "attempts": 1,
+            "distance": 30.089421997037707,
+            "removedFaces": 243,
+            "cliffGain": 247,
+            "connectedTrials": []
+          }
+        ],
+        "focus": {
+          "x": 57.05129009025488,
+          "z": 39.192962363079374,
+          "feet": 127.31086875000014,
+          "underside": false
+        },
+        "request": 1,
+        "outcome": "published"
+      }
+    }
+  },
+  "errors": [],
+  "webglWarnings": [],
+  "screenshotFailures": [],
+  "pass": true
+}

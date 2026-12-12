@@ -1,0 +1,1012 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile,writeFile} from 'node:fs/promises';
+import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR} from '../src/environment-ground.mjs';
+import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {SKY_DAY_MS} from '../src/world-clock.mjs';
+import {physicalRegionAt} from '../src/world-height.mjs';
+import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
+
+const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
+const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
+const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
+const withPrismAndMire=process.argv.includes('--prism-and-mire');
+const withRegionalWildlife=withPrismAndMire||withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
+const wildlifeRegion=withPrismAndMire?'prism-and-mire':withElderwoodWildlife?'elderwood':withPrismaticWildlife?'prismatic':null;
+const withGoldenCounterweight=process.argv.includes('--golden-counterweight');
+const withPropagation=process.argv.includes('--seed-propagation');
+const withFungal=process.argv.includes('--fungal-trial');
+const withWind=process.argv.includes('--wind-reliquary');
+const withWillow=process.argv.includes('--silver-willow');
+const withStone=process.argv.includes('--verdant-stone');
+const withDreamwood=process.argv.includes('--dreamwood');
+const withFungalWildlife=process.argv.includes('--fungal-wildlife');
+const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
+const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
+const generator=withPrismAndMire?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
+  withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
+  withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
+  withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const gliderHome=[315.5,31,1224.5];
+const habitats=withVerdantWildlife?(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
+const fungalHabitats=withFungalWildlife?(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v571-fungal-native-habitats.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
+const regionalHabitats=withRegionalWildlife?(await Promise.all((wildlifeRegion?[wildlifeRegion]:['golden','dreadmire']).map(async area=>{
+  const name={
+    prismatic:'v726-physical-section-prismatic-original-aetherwilds-habitats.json',
+    elderwood:'v732-physical-section-elderwood-original-aetherwilds-habitats.json',
+    'prism-and-mire':'v742-physical-section-prism-and-mire-original-aetherwilds-habitats.json',
+  }[area]??'v612-'+area+'-original-aetherwilds-habitats.json';
+  const file=new URL('../docs/developer-checkpoints/evidence/2026-12-12/'+name,import.meta.url);
+  return JSON.parse(await readFile(file,'utf8')).observed.map(row=>({...row,area,
+    flying:withPrismAndMire&&['aw:mirror-finch','aw:veil-moth'].includes(row.id),
+    travel:row.travel.map(({x,feet,z})=>[x+.5,feet,z+.5])}));
+}))).flat():[];
+const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
+const waitForGlider=()=>wait(home=>{
+  const wildlife=JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}');
+  const glider=wildlife.meadowGlider;
+  return !wildlife.error&&glider?.species==='aw:meadow-glider'&&glider.clearance==='clear'&&
+    glider.originalHome.every((value,index)=>value===home[index]);
+},gliderHome);
+
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const context=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
+const page=await context.newPage();
+const report={seed,generator,browser:browser.version(),errors:[]};
+const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
+const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:180000,polling:120});
+const menu=()=>page.locator('#menu').tap();
+const readReceipt=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,reject)=>{
+  const open=indexedDB.open(dbName);
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+    const db=open.result;
+    if(!db.objectStoreNames.contains(store)){db.close();resolve(null);return;}
+    const tx=db.transaction(store),request=tx.objectStore(store).get(key);
+    tx.oncomplete=()=>{db.close();resolve(request.result);};
+    tx.onabort=()=>{db.close();reject(tx.error);};
+  };
+}),{dbName:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
+  key:JSON.stringify(['world:'+seed,'private-aetherwilds',generator])});
+const waitForWorld=async()=>{
+  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:180000});
+};
+const approach=async()=>{
+  await menu();
+  await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(96,-27,157);
+    game.aimAtStagedPoint(96.5,-24.5,155.5);
+  });
+  await page.locator('#closeHelp').tap();
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround&&
+    window.__mythwroughtTest.flightInfo().resident);
+};
+const status=expected=>wait(label=>document.querySelector('#status').textContent===label,expected);
+const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
+
+const readPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+async function followWildlifeTrail(points){
+  for(const [x,feet,z] of points){
+    const initial=await readPose();
+    const dx=x-initial.x,dz=z-initial.z,range=Math.hypot(dx,dz);
+    if(range<.12)continue;
+    await page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),Math.atan2(dx,dz));
+    await page.keyboard.down('w');
+    try{
+      const reached=await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
+        const end=performance.now()+20000;
+        function sample(){
+          const p=window.__mythwroughtTest.m5ObservedPose();
+          const near=(x-p.x)*ux+(z-p.z)*uz<=.10;
+          if(near||performance.now()>=end){
+            document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
+            resolve(near);
+          }else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }),{x,z,ux:dx/range,uz:dz/range});
+      assert.ok(reached,JSON.stringify({x,feet,z,initial,reached}));
+      await page.waitForFunction(([x,feet,z])=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.34;
+      },[x,feet,z],{timeout:12000,polling:'raf'});
+    }finally{await page.keyboard.up('w');}
+  }
+}
+async function stageNativePosition([x,feet,z]){
+  await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
+    {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),[x,feet,z]);
+  await wait(([x,feet,z])=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.15;
+  },[x,feet,z]);
+}
+async function observeHabitat({id,home,flying=false}){
+  return (await wait(({id,home,flying})=>{
+    const scene=document.querySelector('#scene');
+    const wildlife=JSON.parse(scene.dataset.aetherwildsWildlife??'{}');
+    const actor=wildlife.surveyedAnimals?.find(row=>row.species===id);
+    const moving=flying?actor?.motion==='fly'&&actor.position[1]>home[1]+.05:actor?.grounded;
+    return moving&&actor.clearance==='clear'&&actor.modelVertices>0&&
+      actor.originalHome.every((coordinate,i)=>coordinate===home[i])?actor:null;
+  },{id,home,flying})).jsonValue();
+}
+
+async function walkVerdantShelf(x,feet){
+  const before=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const direction=Math.sign(x-before.x);
+  await page.evaluate(yaw=>window.__mythwroughtTest.setOrientation(yaw,0),direction*Math.PI/2);
+  await page.keyboard.down('w');
+  try{
+    await wait(({x,direction})=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return (x-pose.x)*direction<=.13;
+    },{x,direction});
+  }finally{await page.keyboard.up('w');}
+  await wait(({x,feet})=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&Math.abs(p.x-x)<.32&&Math.abs(p.feet-feet)<.03&&Math.abs(p.z-1225.5)<.08;
+  },{x,feet});
+}
+
+const dreamwood={cell:[264,24,1224],material:'aw:dreamwood-trunk',resource:'verdant-timber',item:'dreamwood-log'};
+const dreamwoodLabel='Dreamwood Log · Mine';
+async function aimAtDreamwood(){
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),dreamwood.cell);
+}
+
+async function collectDreamwood(){
+  await walkVerdantShelf(267.5,24);
+  await aimAtDreamwood();
+  await wait(label=>document.querySelector('#targetInfo').textContent===label,dreamwoodLabel);
+  const previous=JSON.parse(await readReceipt());
+  await page.locator('#dig').tap();
+  await status('Mined Dreamwood Log');
+  const mined=JSON.parse(await readReceipt()),state=JSON.parse(mined.state);
+  assert.equal(mined.revision,previous.revision+1);
+  assert.deepEqual(mined.receipts.slice(0,previous.revision),previous.receipts);
+  assert.deepEqual(state.minedResources,[dreamwood]);
+  assert.equal(state.inventory[dreamwood.item],1);
+  const receipt=mined.receipts.at(-1);
+  assert.deepEqual(JSON.parse(receipt.outcome),{...dreamwood,quantity:1});
+  console.log('Walked to the original Dreamwood trunk and mined one log');
+  return {resource:dreamwood,receipt};
+}
+
+
+async function sampleVerdantStone({ready}){
+  const deposit={cell:[24,41,1058],material:'aw:verdant-stone',resource:'verdant-stone',item:'verdant-stone'};
+  const purePose=[24,40,1056],label='Verdant Stone · Mine';
+  const aim=()=>page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),deposit.cell);
+  await page.evaluate(point=>window.__mythwroughtTest.teleportCave(...point),purePose);
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+  await aim();
+  await wait(text=>document.querySelector('#targetInfo').textContent===text,label);
+  const before=JSON.parse(await readReceipt());
+  await page.locator('#dig').tap();
+  await status('Mined Verdant Stone');
+  const mined=JSON.parse(await readReceipt()),state=JSON.parse(mined.state);
+  assert.equal(mined.revision,before.revision+1);
+  assert.deepEqual(mined.receipts.slice(0,before.revision),before.receipts);
+  assert.deepEqual(state.minedResources,[deposit]);
+  assert.equal(state.inventory[deposit.item],1);
+  const receipt=mined.receipts.at(-1);
+  assert.deepEqual(JSON.parse(receipt.outcome),{...deposit,quantity:1});
+
+  await menu();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved=await readReceipt();
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+  await aim();
+  await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+    physicalRegionAt(...deposit.cell).key);
+  await page.evaluate(()=>new Promise(resolve=>{
+    let frames=0;
+    const settled=()=>++frames===12?resolve():requestAnimationFrame(settled);
+    requestAnimationFrame(settled);
+  }));
+  assert.notEqual(await page.locator('#targetInfo').textContent(),label);
+  await page.locator('#dig').tap();
+  assert.equal(await readReceipt(),saved);
+  report.verdantStone={deposit,stagedCaveStance:purePose,receipt,exactOfflineDepletion:true};
+  console.log('Mined the original exposed Verdant Stone, and reopened the exhausted cell offline');
+}
+async function walkWillowLeg(axis, target, feet) {
+  const before = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  const sign = Math.sign(target - before[axis]);
+  const yaw = axis === 'x' ? sign * Math.PI / 2 : sign < 0 ? Math.PI : 0;
+  await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), yaw);
+  await page.keyboard.down('w');
+  try {
+    await page.waitForFunction(({axis,target,sign}) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return (target - pose[axis]) * sign < .105;
+    }, {axis,target,sign}, {timeout:45000});
+  } finally {
+    await page.keyboard.up('w');
+  }
+  await wait(({axis,target,feet}) => {
+    const pose = window.__mythwroughtTest.m5ObservedPose();
+    return pose.onGround && Math.abs(pose.feet - feet) < .04 && Math.abs(pose[axis] - target) < .32;
+  }, {axis,target,feet});
+}
+
+async function sampleSilverWillow({ready}) {
+  const cell = [310,30,1236], plant = 'aw:silver-willow-leaves', item = 'silver-willow-cutting';
+  const label = 'Silver Willow Leaves · Cut with Mine';
+  const aim = () => page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5), cell);
+  const targetVisible = expected => wait(({label,expected}) =>
+    (document.querySelector('#targetInfo').textContent === label) === expected, {label,expected});
+  async function cut(previous, count) {
+    await targetVisible(true);
+    await page.locator('#dig').tap();
+    await status('Cut Silver Willow Cutting');
+    await targetVisible(false);
+    const saved = JSON.parse(await readReceipt()), state = JSON.parse(saved.state);
+    const receipt = saved.receipts.at(-1);
+    const readyAt = JSON.parse(receipt.request.evidence).time + SKY_DAY_MS;
+    assert.equal(saved.revision, previous.revision + 1);
+    assert.deepEqual(saved.receipts.slice(0, previous.revision), previous.receipts);
+    assert.deepEqual(state.willowCuttings, {cell,plant,item,count,readyAt});
+    assert.equal(state.inventory[item], count);
+    assert.deepEqual(JSON.parse(receipt.outcome), {cell,plant,item,quantity:1,readyAt});
+    return {receipt,readyAt};
+  }
+  async function coldOpen() {
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+    await aim();
+    await wait(key => JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners ?? '{}').keys?.includes(key),
+      physicalRegionAt(...cell).key);
+  }
+  report.stage = 'walk from the rod to the original Silver Willow';
+  await walkWillowLeg('x',308.5,27);
+  await walkWillowLeg('z',1233.5,27);
+  await aim();
+  const first = await cut(JSON.parse(await readReceipt()), 1);
+  await menu();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved = await readReceipt();
+  report.stage = 'reopen the original unexpired cutting offline';
+  await coldOpen();
+  await targetVisible(false);
+  await page.locator('#dig').tap();
+  assert.equal(await readReceipt(), saved);
+  report.stage = 'harvest the original leaf after one world day';
+  await page.clock.setFixedTime(new Date(first.readyAt + 1000));
+  await coldOpen();
+  const second = await cut(JSON.parse(saved), 2);
+  assert.notEqual(first.receipt.claim, second.receipt.claim);
+  assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()), 0);
+  await walkWillowLeg('z',1225.5,27);
+  await walkWillowLeg('x',296.5,23);
+  report.silverWillow = {cell,first:first.receipt,second:second.receipt,walkedFromAndToRod:true,
+    unexpiredHarvestRefused:true,exactOfflineRecovery:true,originalGrowthMs:SKY_DAY_MS};
+  console.log('Walked to the original Silver Willow, recovered its unexpired cut offline and gathered a second cutting after one day');
+}
+
+async function sampleWindReliquary({ready}) {
+  const site = 'aw:underground25:entry-trial:3009692879:1505:-39:1335:3';
+  const gallery = [1586,-39,1335];
+  const archive = [1586,-39,1399];
+  const caveStance = [1504,-44,1312];
+  const aim = point => page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAt(x,y,z), point);
+  const zone = name => wait(text => document.querySelector('#targetInfo').textContent === text, name);
+  async function walk(point) {
+    await page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+1.55,z+.5), point);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(([x,y,z]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.abs(pose.feet-y) < .04 && Math.hypot(pose.x-x-.5,pose.z-z-.5) < .24;
+      }, point, {timeout:90000});
+    } finally {
+      await page.keyboard.up('w');
+    }
+  }
+  async function follow(points) {
+    for (const point of points) await walk(point);
+  }
+  const prior = JSON.parse(await readReceipt());
+  let current = prior;
+  async function action(button, feedback, expected, cell) {
+    if (cell) await aim(cell);
+    await tap(button);
+    await status(feedback);
+    const next = JSON.parse(await readReceipt());
+    assert.equal(next.revision, current.revision + 1);
+    assert.deepEqual(next.receipts.slice(0,current.revision), current.receipts);
+    const outcome = JSON.parse(next.receipts.at(-1).outcome);
+    assert.equal(outcome.action, expected);
+    assert.equal(outcome.site, site);
+    current = next;
+  }
+  async function coldSave(expectedZone) {
+    await menu();
+    const advanced = page.locator('#advancedMenu');
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await page.locator('#save').tap();
+    await status('Aetherwilds position saved');
+    const saved = await readReceipt();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+    assert.equal(await readReceipt(), saved);
+    if (expectedZone) await zone(expectedZone);
+    current = JSON.parse(saved);
+  }
+  report.stage = 'walk from the original lower ramp to the Wind Reliquary gate';
+  await page.evaluate(cell=>window.__mythwroughtTest.teleportCave(...cell), caveStance);
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+  await follow([[1505,-44,1312],[1505,-39,1335],[1529,-39,1335]]);
+  await action('Open trial gate','Trial open · High bell · Low bell · Middle bell','entry',[1530,-38,1335]);
+
+  report.stage = 'ring the three original wind bells and recover their progress offline';
+  await walk([1550,-39,1335]);
+  await action('Ring high bell','Wind bells · 1/3','bell',[1550,-38,1334]);
+  await coldSave();
+  await walk([1539,-39,1335]);
+  await action('Ring low bell','Wind bells · 2/3','bell',[1539,-38,1334]);
+  await walk([1545,-39,1335]);
+  await action('Ring middle bell','Wind-bell trial complete','bell',[1545,-38,1334]);
+
+  report.stage = 'inspect Cloud Gallery and walk through Gale Sanctum';
+  await walk(gallery);
+  await zone('Cloud gallery');
+  await action('Inspect Cloud Gallery','Gale sanctum opened','gallery');
+  const sanctum = [[1587,-39,1335],[1587,-39,1326],[1586,-39,1326],[1586,-39,1320],[1599,-39,1320],[1599,-39,1301]];
+  await follow(sanctum);
+  await zone('Gale sanctum');
+  await follow([...sanctum.slice(0,-1).reverse(),gallery]);
+
+  report.stage = 'walk the original Whisper Bridge and Wind Archive';
+  await follow([[1587,-39,1335],[1587,-39,1344],[1586,-39,1344],[1586,-39,1345]]);
+  await action('Open Whisper Bridge','Whisper Bridge opened','bridge',[1586,-38,1346]);
+  await walk([1586,-39,1377]);
+  await zone('Whisper bridge chamber');
+  await walk([1586,-39,1389]);
+  await action('Open Wind Archive','Wind Archive opened','archive',[1586,-38,1390]);
+  await walk(archive);
+  await zone('Wind archive');
+
+  report.stage = 'open and walk the native sealed return, then cold reopen in Cloud Gallery';
+  await walk([1586,-39,1408]);
+  await action('Open Cloud Gallery return','Cloud Gallery return opened','return',[1586,-38,1409]);
+  await follow([[1586,-39,1409],[1586,-39,1410],[1597,-39,1410],[1597,-39,1364],[1593,-39,1364],
+    [1593,-39,1357],[1594,-39,1357],[1594,-39,1356],[1598,-39,1356],[1598,-39,1355],[1601,-39,1355],[1601,-39,1335]]);
+  await zone('Cloud Gallery return passage');
+  await walk([1599,-39,1335]);
+  await zone('Cloud gallery');
+  await coldSave('Cloud gallery');
+  assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
+  const receipts = current.receipts.slice(prior.revision)
+    .filter(row=>row.request.source==='aetherwilds:wind-reliquary');
+  assert.deepEqual(receipts.map(row=>JSON.parse(row.outcome).action),
+    ['entry','bell','bell','bell','gallery','bridge','archive','return']);
+  report.windReliquary = {site,caveStance,receipts,trial:JSON.parse(current.state).windReliquary,
+    recovered:await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose()),exactOfflineRecovery:true};
+  console.log('Walked the original Wind Reliquary progression, solved its bells, and reopened the completed Cloud Gallery return offline');
+}
+
+async function sampleSurveyedRegionalTrial({ready,entry}) {
+  const trial=withDreadmireShadow?{
+    region:'shadow', name:'Shadow trial', status:'Shadow timing', action:ordinal=>'Pulse '+ordinal+' shadow rune',
+    gallery:'Mourning Gallery', sanctum:'Eclipse Sanctum', stepsPerDevice:1, record:'dreadmireShadow',
+    evidence:'v580-dreadmire-shadow-native.json',
+  }:{
+    region:'counterweight', name:'Sandstone trial', status:'Sun counterweights', action:ordinal=>'Set '+ordinal+' counterweight',
+    gallery:'Bone Gallery', sanctum:'Sun Sanctum', stepsPerDevice:2, record:'goldenCounterweight',
+    evidence:'v575-golden-counterweight-native.json',
+  };
+  const native=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/'+trial.evidence,
+    import.meta.url),'utf8').then(JSON.parse);
+  const roomMarker=native.rooms.at(-1).name;
+  const positions=rows=>rows.map(([x,feet,z])=>[x+.5,feet,z+.5]);
+  const cave=native.caveApproach.map(({x,feet,z})=>[x,feet,z]);
+  const [gallery,sanctum]=native.chamberRoutes.map(route=>route.rows);
+  const aim=point=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
+  async function walk(rows){
+    const stations=rows.filter((point,index)=>{
+      if(!index||index===rows.length-1||index%5===0)return true;
+      const previous=rows[index-1], next=rows[index+1];
+      return point[1]!==previous[1]||point[1]!==next[1]||
+        point.some((coordinate,axis)=>coordinate-previous[axis]!==next[axis]-coordinate);
+    });
+    await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();});
+    await followWildlifeTrail(positions(stations.slice(1)));
+  }
+  const before=JSON.parse(await readReceipt());
+  report.stage='reach the original '+trial.name+' gate through its native cave';
+  await stageNativePosition(positions(cave)[0]);
+  await walk(cave);
+  await walk(native.entranceApproach);
+  await aim(native.entryAim);
+  await tap('Open '+trial.name+' gate');
+  await status(trial.name+' gate opened');
+
+  report.stage='solve the original '+trial.name+' devices';
+  const ticks=[];
+  let from=0;
+  for(const [index,ordinal] of ['first','second','third'].entries()){
+    const {station,aim:deviceAim}=native.activations[index*trial.stepsPerDevice];
+    const at=native.walkTrial.findIndex(point=>point.every((coordinate,axis)=>coordinate===station[axis]));
+    assert.ok(at>from);
+    await walk(native.walkTrial.slice(from,at+1));
+    from=at;
+    await aim(deviceAim);
+    for(const plan of native.activations.slice(index*trial.stepsPerDevice,(index+1)*trial.stepsPerDevice)){
+      await tap(trial.action(ordinal));
+      const progress=withDreadmireShadow?plan.state.progress+'/3':plan.state.values.join(' ');
+      await status(trial.status+(plan.state.complete?' verified':' · '+progress));
+      const accepted=JSON.parse(await readReceipt()).receipts.at(-1);
+      const puzzle=JSON.parse(accepted.outcome).puzzle;
+      if(withDreadmireShadow){
+        assert.deepEqual({...puzzle,lastTick:plan.state.lastTick},plan.state);
+        ticks.push(puzzle.lastTick);
+      }else{
+        assert.deepEqual(JSON.parse(accepted.request.evidence).target.weight,plan.weight);
+        assert.deepEqual(puzzle,plan.state);
+      }
+    }
+  }
+
+  assert.ok(ticks.slice(1).every((tick,index)=>tick>ticks[index]&&tick-ticks[index]<=4));
+  report.stage='open '+trial.gallery+' and traverse the original passage into '+trial.sanctum;
+  await walk(native.walkTrial.slice(from));
+  await aim(native.galleryAim);
+  await tap('Open '+trial.gallery);
+  await status(trial.gallery+' opened');
+  await walk(gallery);
+  await tap('Inspect '+trial.gallery);
+  await status(trial.sanctum+' opened');
+  await walk(sanctum);
+  await wait(label=>document.querySelector('#targetInfo').textContent===label,roomMarker);
+  const reached=await readPose();
+  assert.ok(reached.onGround&&!reached.creative);
+
+  const completed=JSON.parse(await readReceipt()), state=JSON.parse(completed.state);
+  const receipts=completed.receipts.slice(before.revision);
+  assert.equal(receipts.length,native.activations.length+3);
+  assert.ok(receipts.every(row=>row.request.source==='aetherwilds:regional-trial'));
+  const record=state.regionalTrials[trial.region];
+  assert.deepEqual(record.puzzle.values,native.activations.at(-1).state.values);
+  assert.equal(record.puzzle.complete,true);
+  assert.equal(record.site,native.site);
+  assert.equal(record.gallery,'trial-verified');
+  assert.equal(record.sanctum,'gallery-verified');
+
+  await menu();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved=await readReceipt();
+  report.stage='reopen the same original '+trial.sanctum+' and receipts offline';
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+  assert.equal(await readReceipt(),saved);
+  await wait(label=>document.querySelector('#targetInfo').textContent===label,roomMarker);
+  const restored=await readPose();
+  assert.ok(restored.onGround&&Math.hypot(restored.x-reached.x,restored.z-reached.z)<.1);
+  await walk(sanctum.toReversed());
+  await walk(gallery.toReversed());
+  await walk(native.walkTrial.toReversed());
+  await walk(native.entranceApproach.toReversed());
+  await walk(cave.toReversed());
+  report[trial.record]={site:native.site,rooms:native.rooms,reached,restored,nativeReturn:true,ticks,
+    receipts,exactOfflineRecovery:true};
+  await stageNativePosition([entry.x,entry.feet,entry.z]);
+  await aim([entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5]);
+  await tap('Return through the rod');
+  await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
+  const returned=JSON.parse(await readReceipt()), boundary=JSON.parse(saved);
+  assert.deepEqual(returned.receipts.slice(0,boundary.revision),boundary.receipts);
+  report.returnReceipt=returned.receipts.at(-1);
+  report.offlineDestination=true;
+}
+
+async function sampleSurveyedPropagation({ready,entry}) {
+  const witness=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v574-surveyed-native-propagation.json',
+    import.meta.url),'utf8').then(JSON.parse);
+  const crops=witness.sites;
+  const label=text=>wait(text=>document.querySelector('#targetInfo').textContent===text,text);
+  const aim=point=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
+  async function walkNative(path){
+    await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();});
+    await followWildlifeTrail(path.slice(1).map(([x,feet,z])=>[x+.5,feet,z+.5]));
+  }
+  const priorBytes=await readReceipt(), prior=JSON.parse(priorBytes);
+  const first=crops[0];
+  report.stage='refuse to plant with no native seed';
+  await aim(first.plot.aim);
+  await label(first.name+' · Needs '+first.itemName);
+  await page.locator('#place').tap();
+  await status('Needs '+first.itemName);
+  assert.equal(await readReceipt(),priorBytes);
+
+  for(const crop of crops){
+    report.stage='gather and sow the original '+crop.name;
+    await walkNative(crop.original.native.path);
+    await aim(crop.original.aim);
+    await label(crop.name+' · Gather with Mine');
+    await page.locator('#dig').tap();
+    await status('Gathered '+crop.itemName);
+    await walkNative(crop.original.native.path.toReversed());
+    await aim(crop.plot.aim);
+    await label(crop.name+' · Sow with Place');
+    await page.locator('#place').tap();
+    await status('Sowed '+crop.name);
+    await label(crop.name+' · Growing');
+  }
+  const planted=JSON.parse(await readReceipt()), state=JSON.parse(planted.state);
+  assert.equal(planted.revision,prior.revision+4);
+  for(const [index,crop] of crops.entries()){
+    assert.equal(state.inventory[crop.item],0);
+    assert.deepEqual(state.seedPropagation[index].cell,crop.plot.cell);
+  }
+  const [soilX,soilY,soilZ]=crops[0].plot.cell;
+  const station=await readPose();
+  assert.ok(station.onGround&&!station.creative&&Math.hypot(station.x-entry.x,station.z-entry.z)<.25);
+  assert.ok(Math.hypot(station.x-soilX,station.feet-soilY,station.z-soilZ)<5);
+  await menu();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved=await readReceipt();
+  async function reopen(){
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+  }
+  report.stage='recover the two growing plots and inventory debits offline';
+  await reopen();
+  const last=crops.at(-1);
+  await aim(last.plot.aim);
+  await label(last.name+' · Growing');
+  assert.equal(await readReceipt(),saved);
+
+  report.stage='reap both mature crops after one original world day';
+  await page.clock.setFixedTime(new Date(Math.max(...state.seedPropagation.map(crop=>crop.readyAt))+1000));
+  await reopen();
+  for(const crop of crops){
+    await aim(crop.matureAim);
+    await label(crop.name+' · Reap with Mine');
+    await page.locator('#dig').tap();
+    await status('Reaped '+crop.itemName);
+  }
+  const final=JSON.parse(await readReceipt()), restored=JSON.parse(final.state), boundary=JSON.parse(saved);
+  assert.equal(final.revision,boundary.revision+2);
+  assert.deepEqual(final.receipts.slice(0,boundary.revision),boundary.receipts);
+  assert.deepEqual(restored.seedPropagation,crops.map(crop=>({
+    cell:crop.plot.cell,plant:crop.plant,item:crop.item,cycles:1,readyAt:null,
+  })));
+  for(const crop of crops)assert.equal(restored.inventory[crop.item],1);
+  report.seedPropagation={station,worldDayMs:witness.worldDayMs,growingRecords:state.seedPropagation,
+    finalRecords:restored.seedPropagation,exactOfflineRecovery:true,
+    actions:final.receipts.filter(row=>row.request.source==='aetherwilds:seed-propagation')};
+  await aim([entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5]);
+  await tap('Return through the rod');
+  await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
+  const returned=JSON.parse(await readReceipt());
+  assert.deepEqual(returned.receipts.slice(0,final.revision),final.receipts);
+  report.returnReceipt=returned.receipts.at(-1);
+  report.offlineDestination=true;
+}
+
+async function sampleFungalTrial({ready}) {
+  const proof = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-12/v553-surveyed-fungal-native.json',import.meta.url)));
+  const {site,gate,devices,caveApproach,portal,galleryRoute,bloomRoute}=proof;
+  const [door]=gate;
+  const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const zone=name=>wait(text=>document.querySelector('#targetInfo').textContent===text,name);
+  const turns=route=>route.filter((point,index)=>index===0||index===route.length-1||
+    point.some((value,axis)=>value-route[index-1][axis]!==route[index+1][axis]-value));
+  async function walk(point){
+    if(await page.evaluate(([x,y,z])=>{
+      const p=window.__mythwroughtTest.m5ObservedPose();
+      return p.onGround&&Math.abs(p.feet-y)<.04&&Math.hypot(p.x-x-.5,p.z-z-.5)<.19;
+    },point))return;
+    await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+1.55,z+.5),point);
+    await page.keyboard.down('w');
+    try{
+      await page.waitForFunction(([x,y,z])=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        if(p.onGround&&Math.abs(p.feet-y)<.04&&Math.hypot(p.x-x-.5,p.z-z-.5)<.21)return true;
+        if(Math.hypot(p.x-x-.5,p.z-z-.5)>.15)window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+1.55,z+.5);
+        return false;
+      },point,{timeout:70000,polling:120});
+    }catch(error){throw Error('Fungal route position '+point.join(',')+' from '+JSON.stringify(await pose()),{cause:error});}
+    finally{await page.keyboard.up('w');}
+  }
+  async function follow(route){for(const point of turns(route))await walk(point);}
+  const first=JSON.parse(await readReceipt());
+  let current=first;
+  async function action(button,feedback,kind,cell){
+    if(cell)await page.evaluate(({x,y,z})=>window.__mythwroughtTest.aimAt(x,y,z),cell);
+    await tap(button);
+    await status(feedback);
+    const next=JSON.parse(await readReceipt());
+    assert.equal(next.revision,current.revision+1);
+    assert.deepEqual(next.receipts.slice(0,current.revision),current.receipts);
+    assert.equal(JSON.parse(next.receipts.at(-1).outcome).action,kind);
+    assert.equal(JSON.parse(next.state).sporeTrial.site,site);
+    current=next;
+  }
+  async function saveAndReopen(){
+    await menu();
+    const advanced=page.locator('#advancedMenu');
+    if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+    await page.locator('#save').tap();
+    await status('Aetherwilds position saved');
+    const saved=await readReceipt();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+    assert.equal(await readReceipt(),saved);
+    current=JSON.parse(saved);
+  }
+  report.stage='walk from the native ramp to the original Fungal gate';
+  const stagedAt=caveApproach[0];
+  await page.evaluate(cell=>window.__mythwroughtTest.teleportCave(...cell),stagedAt);
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+  await follow(caveApproach);
+  await walk([door.x-1,door.y,door.z]);
+  await action('Open Spore Lantern gate','Spore Lantern gate opened','spore-entry',gate[1]);
+  console.log('Walked to the original Spore Lantern gate and opened it');
+  report.stage='operate both relays with offline recovery between them';
+  for(const [ordinal,button,feedback] of [[0,'Toggle first spore relay','Spore relays · 1 1 0'],
+    [1,'Toggle second spore relay','Spore relays aligned']]){
+    const {approach,interaction}=devices[ordinal];
+    await walk([approach.x,approach.y,approach.z]);
+    await action(button,feedback,'spore-toggle',interaction);
+    if(ordinal===0)await saveAndReopen();
+  }
+  report.stage='open and walk the protected Mycelial Gallery';
+  await walk(galleryRoute[0]);
+  await walk([portal.x,door.y,portal.fromZ]);
+  await action('Open Mycelial Gallery','Mycelial Gallery opened','spore-gallery',{x:portal.x,y:door.y+1,z:portal.z});
+  await follow(galleryRoute.slice(galleryRoute.findIndex(row=>row[2]===portal.z)));
+  await zone('Mycelial gallery');
+  report.stage='open, walk and cold reopen the original Bloom Sanctum';
+  await action('Inspect Mycelial Gallery','Bloom Sanctum opened','spore-sanctum');
+  await follow(bloomRoute);
+  await zone('Bloom sanctum');
+  await saveAndReopen();
+  await zone('Bloom sanctum');
+  assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
+  const receipts=current.receipts.slice(first.revision).filter(row=>row.request.source==='aetherwilds:spore-lantern');
+  assert.deepEqual(receipts.map(row=>JSON.parse(row.outcome).action),
+    ['spore-entry','spore-toggle','spore-toggle','spore-gallery','spore-sanctum']);
+  report.fungalTrial={site,stagedAt,receipts,trial:JSON.parse(current.state).sporeTrial,
+    reopened:await pose(),exactOfflineRecovery:true};
+  console.log('Opened the original Fungal trial, walked both successor rooms and reopened Bloom Sanctum offline');
+}
+
+async function expedition(){
+  report.stage='mine the original recipe materials';
+  const ore=[
+    {name:'Veil Metal',cell:[94,-21,152],from:[94,-27,152]},
+    {name:'Veil Metal',cell:[98,-21,158],from:[98,-27,158]},
+    {name:'Veil Metal',cell:[99,-21,152],from:[99,-27,152]},
+    {name:'Luminal Stone',cell:[92,-27,154],from:[93,-27,155]},
+    {name:'Luminal Stone',cell:[92,-27,155],from:[94,-27,155]}
+  ];
+  for(const {name,cell,from} of ore){
+    report.stage='aim at '+name+' '+cell.join(',');
+    await page.evaluate(({cell,from})=>{
+      const game=window.__mythwroughtTest;
+      game.teleportCave(...from);
+      game.aimAt(...cell);
+    },{cell,from});
+    await page.waitForFunction(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),cell,{timeout:45000});
+    report.stage='mine '+name+' '+cell.join(',');
+    await page.locator('#dig').tap();
+    await wait(({name,cell})=>document.querySelector('#status').textContent==='Collected '+name&&
+      window.__mythwroughtTest.block(...cell)===0,{name,cell});
+    console.log('Collected',name,'from',cell.join(','));
+  }
+  const mined=JSON.parse(await readReceipt());
+  assert.equal(mined.revision,11);
+  assert.deepEqual(JSON.parse(mined.state).inventory,{aetherheart:1,'veil-metal':3,'luminal-stone':2});
+  report.ore=ore.map(({cell})=>cell);
+
+  report.stage='craft, install and pair the original rod';
+  await approach();
+  await tap('Craft Lightning Rod');
+  await status('Crafted Lightning Rod');
+  await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(98,-27,156);
+    game.aimAtStagedPoint(97.5,-26.28,154.5);
+  });
+  await tap('Place Lightning Rod');
+  await status('Placed Lightning Rod');
+  await tap('Pair Lightning Rod');
+  await status('Paired Lightning Rod');
+  console.log('Mined the five recipe cells, crafted, installed and paired the Lightning Rod');
+
+  report.stage='enter and cold reopen the original surveyed destination';
+  await tap('Enter Aetherwilds');
+  const ready=()=>wait(()=>{
+    const scene=document.querySelector('#scene');
+    return scene.dataset.activeDimension==='aetherwilds_v1'&&Number(scene.dataset.aetherwildsRenderedVertices)>0;
+  });
+  await ready();
+  const expected=await page.evaluate(async ({seed,generator})=>{
+    const {createAetherwildsArrival}=await import('/src/world-ascension/aetherwilds-arrival.mjs');
+    return createAetherwildsArrival(seed,{generator}).arrival;
+  },{seed,generator});
+  const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
+  assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
+  if(withDreadmireShadow||withGoldenCounterweight){
+    await sampleSurveyedRegionalTrial({ready,entry:expected});
+    return;
+  }
+  if(withPropagation){
+    await sampleSurveyedPropagation({ready,entry:expected});
+    return;
+  }
+  if(withStone){
+    report.stage='mine and recover the surveyed Verdant Stone';
+    await sampleVerdantStone({ready});
+    return;
+  }
+  if(withFungal){
+    await sampleFungalTrial({ready});
+    return;
+  }
+  if(withWind){
+    await sampleWindReliquary({ready});
+    return;
+  }
+  if(withWillow)await sampleSilverWillow({ready});
+  if(withWildlife){
+    report.stage='observe the resident Meadow Glider at its original generated habitat';
+    await waitForGlider();
+    report.glider=await readGlider();
+    assert.ok(report.glider.modelVertices>0);
+    console.log('Observed the resident Meadow Glider from the original arrival');
+  }
+  if(withVerdantWildlife){
+    report.verdantWildlife={};
+    for(const [index,habitat] of habitats.entries()){
+      report.stage='walk the original '+habitat.id+' habitat route';
+      await followWildlifeTrail(habitat.travel.slice(1));
+      report.verdantWildlife[habitat.id]=await observeHabitat(habitat);
+      console.log('Reached the rooted terrain and observed',habitat.id);
+      if(index<habitats.length-1)await followWildlifeTrail(habitat.travel.slice(0,-1).reverse());
+    }
+  }
+  if(withFungalWildlife){
+    report.fungalWildlife={};
+    for(const habitat of fungalHabitats){
+      report.stage='walk the Fungal Expanse habitat route for '+habitat.id;
+      await stageNativePosition(habitat.travel[0]);
+      await followWildlifeTrail(habitat.travel.slice(1));
+      report.fungalWildlife[habitat.id]=await observeHabitat(habitat);
+      console.log('Reached the original Fungal habitat and observed',habitat.id);
+    }
+  }
+  if(withRegionalWildlife){
+    report.regionalWildlife={};
+    for(const habitat of regionalHabitats){
+      report.stage='walk the original '+habitat.area+' habitat route for '+habitat.id;
+      await stageNativePosition(habitat.admission);
+      await followWildlifeTrail(habitat.travel.slice(1));
+      report.regionalWildlife[habitat.id]=await observeHabitat(habitat);
+      console.log('Observed the original resident '+habitat.id+' in '+habitat.area);
+    }
+  }
+  if(withDreamwood){
+    report.stage='mine the original Dreamwood and save the depleted site';
+    report.dreamwood=await collectDreamwood();
+  }
+  await menu();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved=await readReceipt();
+  if(withWildlife){
+    const {wildlife}=JSON.parse(JSON.parse(saved).state).aetherwildsPosition;
+    if(withRegionalWildlife){
+      assert.equal(new Set(wildlife.entities.map(row=>row.species)).size,wildlife.entities.length);
+      for(const habitat of regionalHabitats){
+        const actor=wildlife.entities.find(row=>row.species===habitat.id);
+        assert.equal(actor?.id,report.regionalWildlife[habitat.id].id);
+        assert.deepEqual(actor.origin,habitat.home);
+      }
+    }else assert.equal(wildlife.entities.length,1+habitats.length+fungalHabitats.length);
+    for(const habitat of fungalHabitats){
+      const actor=wildlife.entities.find(row=>row.species===habitat.id);
+      assert.equal(actor.id,report.fungalWildlife[habitat.id].id);
+      assert.deepEqual(actor.origin,habitat.home);
+    }
+    if(withVerdantWildlife)for(const habitat of habitats){
+      const actor=wildlife.entities.find(row=>row.species===habitat.id);
+      assert.equal(actor.id,report.verdantWildlife[habitat.id].id);
+      assert.deepEqual(actor.origin,habitat.home);
+    }
+    const [glider]=wildlife.entities;
+    assert.equal(glider.id,report.glider.id);
+    assert.deepEqual(glider.origin,gliderHome);
+    report.savedWildlife=wildlife;
+  }
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+  assert.equal(await readReceipt(),saved);
+  if(withDreamwood){
+    report.stage='verify the still-depleted Dreamwood offline and return to the rod';
+    await aimAtDreamwood();
+    await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+      physicalRegionAt(...dreamwood.cell).key);
+    await page.evaluate(()=>new Promise(resolve=>{
+      let frames=0;
+      const settled=()=>++frames===12?resolve():requestAnimationFrame(settled);
+      requestAnimationFrame(settled);
+    }));
+    assert.notEqual(await page.locator('#targetInfo').textContent(),dreamwoodLabel);
+    await page.locator('#dig').tap();
+    assert.equal(await readReceipt(),saved);
+    assert.equal(JSON.parse(JSON.parse(saved).state).inventory[dreamwood.item],1);
+    report.dreamwood.exactOfflineDepletion=true;
+    await walkVerdantShelf(expected.x,expected.feet);
+  }
+  if(withRegionalWildlife){
+    report.stage=withPrismAndMire?'recover the original Prismatic Valley and Dreadmire animals offline':
+      withElderwoodWildlife?'recover the original Elderwood wildlife offline':
+      withPrismaticWildlife?'recover the original Prismatic Valley wildlife offline':
+      'recover the original Golden Savannah and Dreadmire wildlife offline';
+    const last=regionalHabitats.at(-1);
+    assert.equal((await observeHabitat(last)).id,report.regionalWildlife[last.id].id);
+    await followWildlifeTrail(last.travel.slice(0,-1).reverse());
+    for(const habitat of regionalHabitats.slice(0,-1)){
+      await stageNativePosition(habitat.admission);
+      await followWildlifeTrail(habitat.travel.slice(1));
+      assert.equal((await observeHabitat(habitat)).id,report.regionalWildlife[habitat.id].id);
+      await followWildlifeTrail(habitat.travel.slice(0,-1).reverse());
+    }
+    report.regionalWildlife.exactOfflineRecovery=true;
+    await stageNativePosition([expected.x,expected.feet,expected.z]);
+  }
+  if(withFungalWildlife){
+    report.stage='recover the original Fungal Expanse wildlife offline';
+    const [first,last]=fungalHabitats;
+    assert.equal((await observeHabitat(last)).id,report.fungalWildlife[last.id].id);
+    await followWildlifeTrail(last.travel.slice(0,-1).reverse());
+    await stageNativePosition(first.travel[0]);
+    await followWildlifeTrail(first.travel.slice(1));
+    assert.equal((await observeHabitat(first)).id,report.fungalWildlife[first.id].id);
+    await followWildlifeTrail(first.travel.slice(0,-1).reverse());
+    report.fungalWildlife.exactOfflineRecovery=true;
+    await stageNativePosition(habitats.at(-1).stance);
+  }
+  if(withVerdantWildlife){
+    report.stage='reobserve the original grounded animals after cold recovery';
+    const last=habitats.at(-1);
+    const restored=await observeHabitat(last);
+    assert.equal(restored.id,report.verdantWildlife[last.id].id);
+    await followWildlifeTrail(last.travel.slice(0,-1).reverse());
+    const first=habitats[0];
+    await followWildlifeTrail(first.travel.slice(1));
+    assert.equal((await observeHabitat(first)).id,report.verdantWildlife[first.id].id);
+    await followWildlifeTrail(first.travel.slice(0,-1).reverse());
+    report.verdantWildlife.exactOfflineRecovery=true;
+  }
+  if(withWildlife){
+    await waitForGlider();
+    const restored=await readGlider();
+    assert.equal(restored.id,report.glider.id);
+    report.gliderRecoveredOffline=true;
+  }
+
+  report.stage='return through the paired rod';
+  await page.evaluate(({x,y,z})=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.72,z+.5),expected.rod);
+  await tap('Return through the rod');
+  await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
+  const returned=JSON.parse(await readReceipt()),before=JSON.parse(saved);
+  assert.deepEqual(returned.receipts.slice(0,before.revision),before.receipts);
+  assert.deepEqual(JSON.parse(returned.state).crossing.player,{dimension:'main',x:96,y:-27,z:153});
+  report.arrival=arrival;
+  report.returnReceipt=returned.receipts.at(-1);
+  report.offlineDestination=true;
+  console.log('Entered the surveyed Aetherwilds, reopened the saved position offline and returned');
+}
+page.on('pageerror',error=>report.errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+try{
+  await page.addInitScript(({selection,key,save})=>{
+    if(localStorage.getItem(selection)!==null)return;
+    localStorage.setItem(selection,'179');
+    localStorage.setItem(key,save);
+  },historical);
+  const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withPrismAndMire?'prism-and-mire':wildlifeRegion?wildlifeRegion+'-wildlife':
+    withRegionalWildlife?'regional-wildlife':withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
+    {waitUntil:'domcontentloaded',timeout:180000});
+  await wait(()=>Boolean(window.__mythwroughtTest));
+  await menu();
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').tap();
+  await waitForWorld();
+  await wait(()=>Boolean(navigator.serviceWorker.controller));
+  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
+
+  await approach();
+  const pedestal=page.getByRole('button',{name:'Claim Aetherheart',exact:true});
+  await pedestal.tap({timeout:90000});
+  report.stage='verify the original gateway relic receipt';
+  let saved;
+  const deadline=Date.now()+90000;
+  while(Date.now()<deadline){
+    saved=await readReceipt();
+    if(saved&&JSON.parse(saved).revision>=1)break;
+    await new Promise(resolve=>setTimeout(resolve,125));
+  }
+  assert.ok(saved,'The original relic receipt did not commit');
+  const record=JSON.parse(saved);
+  assert.equal(record.revision,1);
+  assert.equal(record.receipts[0].claim,'aw:gateway:v2:-757:96:-28:155');
+  assert.deepEqual(JSON.parse(record.state).inventory,{aetherheart:1});
+
+  await context.setOffline(true);
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await waitForWorld();
+  await approach();
+  await page.evaluate(()=>{
+    const status=document.querySelector('#status');
+    const log=[];
+    window.surveyRelicMessages=log;
+    new MutationObserver(records=>{
+      for(const record of records) for(const node of record.addedNodes) log.push(node.textContent);
+    }).observe(status,{childList:true});
+  });
+  await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
+  await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
+  assert.equal(await readReceipt(),saved);
+  if(withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
+  assert.deepEqual(report.errors,[]);
+  report.receipt=record.receipts[0];
+  report.offline=true;
+  report.pass=true;
+  console.log('Claimed the native Aetherheart and recovered the exact receipt offline without a duplicate award');
+}catch(error){
+  report.failure=error.message;
+  report.observed=await page.evaluate(()=>({target:document.querySelector('#scene')?.dataset.targetBlock,
+    status:document.querySelector('#status')?.textContent,wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+  throw error;
+}finally{
+  await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');
+  await browser.close();
+}

@@ -86,3 +86,25 @@ test('removal and rollback of rotated block leave old legacy saves intact',()=>{
  assert.equal(live.getAt(...cell),null);
  assert.equal(JSON.stringify(w.save()),before);
 });
+
+test('a failed roof batch restores the previous primary, backup and runtime cells',()=>{
+ const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);
+ assert.ok(placed(live,[84,17,84],124,2).ok);
+ const prior=live.runtime.serialize();
+ const backup=s.getItem(live.backupKey);
+ const set=s.setItem;
+ let interrupted=false;
+ s.setItem=(key,raw)=>{
+  if(key===live.key&&!interrupted){
+   interrupted=true;
+   set(key,raw.slice(0,-1));
+  }else set(key,raw);
+ };
+ const batch=[{at:[85,17,84],asset:'pack3:023',orientation:0},{at:[86,17,84],asset:'pack3:023',orientation:0}];
+ assert.deepEqual(live.placeMany(batch),{ok:false,reason:'Physical block save readback mismatch'});
+ assert.equal(live.runtime.serialize(),prior);
+ assert.equal(s.getItem(live.key),prior);
+ assert.equal(s.getItem(live.backupKey),backup);
+ assert.deepEqual(live.placeMany(batch),{ok:true,added:2});
+ assert.equal(s.getItem(live.backupKey),prior);
+});

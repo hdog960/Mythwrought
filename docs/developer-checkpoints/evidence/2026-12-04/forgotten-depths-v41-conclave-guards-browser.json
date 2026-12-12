@@ -1,0 +1,193 @@
+{
+  "release": "20261204-fd-v41-conclave-guards-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": -743,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 739,
+  "source": {
+    "id": "fd:v1:-743:-1:-1",
+    "graph": "fd1:5023b94cfabe1726",
+    "entrance": [
+      -56,
+      -149,
+      375
+    ],
+    "hub": [
+      -26,
+      -149,
+      375
+    ],
+    "socket": [
+      -67,
+      -149,
+      375
+    ],
+    "theme": "shattered-conclave",
+    "architecture": 6,
+    "closedGates": 10
+  },
+  "poses": [
+    {
+      "x": -110.70469529077756,
+      "z": 375.5,
+      "feet": -148.998199366,
+      "yaw": 1.5707963267948966,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -67.69659744603095,
+      "z": 375.5,
+      "feet": -148.998199366,
+      "yaw": 1.5707963267948966,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -55.61312135813175,
+      "z": 375.5,
+      "feet": -148.998199366,
+      "yaw": 1.5707963267948966,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -25.65742135813069,
+      "z": 375.5,
+      "feet": -148.998199366,
+      "yaw": 1.5707963267948966,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -55.405276159363794,
+      "z": 375.5,
+      "feet": -148.998199366,
+      "yaw": -1.5707963267948966,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -55.71395379993374,
+      "z": 345.50895657840556,
+      "feet": -148.998199366,
+      "yaw": -3.1384352027280262,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -25.630320954978156,
+      "z": 345.50002444781234,
+      "feet": -148.998199366,
+      "yaw": 1.5709839237465664,
+      "seed": -743,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "guards": [
+    {
+      "id": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r0.3:member:0",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        -58.5,
+        -149,
+        342.5
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r0.3:member:1",
+      "species": "fd-species:hollow-sentinel",
+      "position": [
+        -53.35324721675941,
+        -149,
+        348.5455549445261
+      ],
+      "state": "active"
+    },
+    {
+      "id": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r0.3:member:2",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        -55.5,
+        -149,
+        339.5
+      ],
+      "state": "idle"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r0.2:member:0",
+      "species": "fd-species:drowned-revenant",
+      "position": [
+        -23.719118433630832,
+        -149,
+        347.64805907970106
+      ],
+      "state": "active"
+    },
+    {
+      "id": "fd:v1:-743:-1:-1/fd1:5023b94cfabe1726/encounter:r0.2:member:1",
+      "species": "fd-species:hollow-beast",
+      "position": [
+        -26.519840756707314,
+        -149,
+        340.5892455579397
+      ],
+      "state": "idle"
+    }
+  ],
+  "keyReceipt": {
+    "kind": "key",
+    "operationId": "[-743,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:-743:-1:-1\",1,\"fd1:5023b94cfabe1726\",\"key\",\"k0\",\"e65\"]",
+    "scope": [
+      -743,
+      "mythwrought-world-ascension-v41",
+      "fd-v41-relocated-candidate-r2",
+      "fd:v1:-743:-1:-1",
+      1,
+      "fd1:5023b94cfabe1726"
+    ],
+    "keyId": "k0",
+    "gateId": "e65",
+    "sourceRevision": "fd1:5023b94cfabe1726",
+    "keyReceiptId": null,
+    "receiptId": "gi2:4",
+    "status": "committed"
+  },
+  "revision": 5,
+  "firstSource": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "firstRevision": 0,
+  "glError": 0,
+  "twoIsolatedWorlds": true,
+  "exactColdRecovery": true
+}

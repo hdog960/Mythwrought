@@ -1,9 +1,12 @@
-import {physicalBodyRegions,runtimeMeshKey,runtimeSectionBounds,upperOccupancy} from '../world-height.mjs';
+import {physicalBodyRegions,runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY,UPPER_SECTION_COUNT,upperOccupancy} from '../world-height.mjs';
 import {UPPER_GPU_OWNERS,UPPER_RESIDENT_BYTES,upperGpuStats} from '../world-height-budget.mjs';
 
 const maxOwners=25;
 const maxLookaheadOwners=6;
 const maxRetainedOwners=3;
+const nearbyIslandRange=2;
+const extendedIslandRange=nearbyIslandRange*2;
+export const extendedIslandView=feet=>Math.max(0,Math.min(1,(feet-48)/16));
 const meshKey=({cx,cz,section})=>runtimeMeshKey(cx,cz,section);
 const axisDistance=(v,min,max)=>Math.max(min-v,0,v-max);
 
@@ -29,7 +32,7 @@ export function veilreachFlightLookahead(requests,player){
     a[0].localeCompare(b[0])).slice(0,maxLookaheadOwners));
 }
 
-export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahead,chunks){
+export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahead,chunks,rangeProbes){
   const selected=new Map();
   const compatibilityGround=c=>c.section===0&&player.feet<=52&&
     Math.max(Math.abs(c.cx-Math.floor(player.x/16)),Math.abs(c.cz-Math.floor(player.z/16)))<=1;
@@ -62,6 +65,38 @@ export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahea
     if(insert(owner))kept++;
     if(kept>=maxRetainedOwners)break;
   }
+  const base=world.base??world;
+  if(rangeProbes&&extendedIslandView(player.feet)>0&&base.skyIslandSectionMask){
+    for(const owner of desired)if(owner.section>0&&owner.occupied)insert(owner);
+  }
+  if(rangeProbes&&occupiedOwners<UPPER_GPU_OWNERS&&extendedIslandView(player.feet)>0&&base.skyIslandSectionMask){
+    const cx=Math.floor(player.x/16),cz=Math.floor(player.z/16),active=runtimeSectionForY(player.feet)??0;
+    const extended=[];
+    const minSection=Math.max(1,active-extendedIslandRange),maxSection=Math.min(UPPER_SECTION_COUNT,active+extendedIslandRange);
+    const windowMask=(1<<maxSection)-1&~((1<<(minSection-1))-1);
+    for(let x=cx-extendedIslandRange;x<=cx+extendedIslandRange;x++){
+      for(let z=cz-extendedIslandRange;z<=cz+extendedIslandRange;z++){
+        const mask=base.skyIslandSectionMask(x,z,true);
+        if(mask===undefined){
+          rangeProbes.push({distance:axisDistance(player.x,x*16,(x+1)*16)**2+axisDistance(player.z,z*16,(z+1)*16)**2,
+            check:()=>Boolean(base.skyIslandSectionMask(x,z)&windowMask)});
+          continue;
+        }
+        if(!mask)continue;
+        const horizontal=Math.max(Math.abs(x-cx),Math.abs(z-cz));
+        for(let section=minSection;section<=maxSection;section++){
+          if(Math.max(horizontal,Math.abs(section-active))<=nearbyIslandRange||!(mask&1<<(section-1)))continue;
+          extended.push({cx:x,cz:z,section,occupied:true,distance:distanceToOwner(player,x,z,section)});
+        }
+      }
+    }
+    rangeProbes.sort((a,b)=>a.distance-b.distance);
+    extended.sort((a,b)=>a.distance-b.distance||meshKey(a).localeCompare(meshKey(b)));
+    for(const owner of extended){
+      if(occupiedOwners>=UPPER_GPU_OWNERS||selected.size>=maxOwners)break;
+      insert(owner);
+    }
+  }
   for(const owner of desired)insert(owner);
   return [...selected.values()];
 }
@@ -84,7 +119,7 @@ export function veilreachCoveredExchange(chunks,wanted,hasVisual){
 // Keep outgoing buffers resident until replacement geometry uploads. Select
 // only the losses required to fit steady-state limits, preferring owners that
 // already have a visual substitute. Admission still validates staging bytes.
-export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual,protectedKeys=null){
+export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual=()=>false,protectedKeys=null){
   const upper=upperGpuStats(chunks);
   const incomingUpper=incoming.section>0?incoming.bytes:0;
   let total=chunks.size+1,owners=upper.owners+Number(incomingUpper>0),bytes=upper.bytes+incomingUpper;

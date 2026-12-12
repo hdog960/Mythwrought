@@ -1,0 +1,170 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v83",
+  "region": "dreadmire",
+  "observed": [
+    {
+      "id": "aw:fen-turtle",
+      "home": [
+        -915.5,
+        18,
+        1060.5
+      ],
+      "body": {
+        "collision": "aabb",
+        "radius": 0.8999999999999999,
+        "height": 1.05
+      },
+      "stance": [
+        -907.5,
+        19,
+        1059.5
+      ],
+      "admission": [
+        -902.5,
+        19,
+        1059.5
+      ],
+      "admissionIndex": 1681,
+      "stanceIndex": 1686,
+      "travel": [
+        {
+          "x": -903,
+          "feet": 19,
+          "z": 1059
+        },
+        {
+          "x": -904,
+          "feet": 19,
+          "z": 1059
+        },
+        {
+          "x": -905,
+          "feet": 19,
+          "z": 1059
+        },
+        {
+          "x": -906,
+          "feet": 19,
+          "z": 1059
+        },
+        {
+          "x": -907,
+          "feet": 19,
+          "z": 1059
+        },
+        {
+          "x": -908,
+          "feet": 19,
+          "z": 1059
+        }
+      ],
+      "screened": {
+        "columns": 1108,
+        "native": 3,
+        "visible": 1
+      },
+      "outward": {
+        "ok": true,
+        "frames": 72,
+        "reached": 6,
+        "reason": null
+      },
+      "returning": {
+        "ok": true,
+        "frames": 72,
+        "reached": 6,
+        "reason": null
+      },
+      "model": {
+        "biome": "dreadmire",
+        "hostile": false
+      }
+    },
+    {
+      "id": "aw:mire-wraithling",
+      "home": [
+        -896.5,
+        18,
+        1053.5
+      ],
+      "body": {
+        "collision": "aabb",
+        "radius": 0.61,
+        "height": 1.74
+      },
+      "stance": [
+        -890.5,
+        20,
+        1059.5
+      ],
+      "admission": [
+        -884.5,
+        22,
+        1059.5
+      ],
+      "admissionIndex": 1663,
+      "stanceIndex": 1669,
+      "travel": [
+        {
+          "x": -885,
+          "feet": 22,
+          "z": 1059
+        },
+        {
+          "x": -886,
+          "feet": 21,
+          "z": 1059
+        },
+        {
+          "x": -887,
+          "feet": 21,
+          "z": 1059
+        },
+        {
+          "x": -888,
+          "feet": 21,
+          "z": 1059
+        },
+        {
+          "x": -889,
+          "feet": 20,
+          "z": 1059
+        },
+        {
+          "x": -890,
+          "feet": 20,
+          "z": 1059
+        },
+        {
+          "x": -891,
+          "feet": 20,
+          "z": 1059
+        }
+      ],
+      "screened": {
+        "columns": 261,
+        "native": 1,
+        "visible": 1
+      },
+      "outward": {
+        "ok": true,
+        "frames": 125,
+        "reached": 7,
+        "reason": null
+      },
+      "returning": {
+        "ok": true,
+        "frames": 87,
+        "reached": 7,
+        "reason": null
+      },
+      "model": {
+        "biome": "dreadmire",
+        "hostile": true,
+        "behavior": "shadow-stalk"
+      }
+    }
+  ],
+  "refused": []
+}

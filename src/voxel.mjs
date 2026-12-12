@@ -1,10 +1,10 @@
-import {VEILREACH_GRASS_ID,veilreachGrass,veilreachGrassColor} from './veilreach/flora.mjs';
+import {veilreachPlant,veilreachPlantColor} from './veilreach/flora.mjs';
 import {markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {createSnowS14EdgePigment} from './manual-biomes/snowy-s14-edge-pigment.mjs';
 // MYTHWROUGHT v0.07: deterministic editable voxel terrain with world-coherent chunk edges.
 import {WORLD_MIN_Y as DEEP_WORLD_MIN_Y,WORLD_MAX_Y,LEGACY_WORLD_MIN_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UpperIndexedMap,runtimeSectionBounds} from './world-height.mjs';
-import {UpperMeshPages} from './world-height-mesh-pages.mjs';
+import {UpperMeshPages,UPPER_PAGE_BYTES} from './world-height-mesh-pages.mjs';
 import {isPack2LiveId,pack2WorldVertices,pack2ShapeOf,pack2RayHit,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block,biome130Color,isBiome130BlockId} from './biome130-registry.mjs';
@@ -40,9 +40,9 @@ const BIOME_GROUND_COLORS=new Map([
   const {palette}=biome130Block(id);
   return [id,palette[0].map((_,index)=>palette.reduce((sum,color)=>sum+color[index],0)/palette.length)];
 }));
-const isPhysicalShape=id=>isBiome130BlockId(id)||isMountainV8Flora(id)||id===VEILREACH_GRASS_ID;
-const physicalShape=(id,rotation=0)=>id===VEILREACH_GRASS_ID?veilreachGrass:
-  isMountainV8Flora(id)?mountainV8Material(id):biome130Block(id,rotation);
+const isPhysicalShape=id=>isBiome130BlockId(id)||isMountainV8Flora(id)||Boolean(veilreachPlant(id));
+const physicalShape=(id,rotation=0)=>veilreachPlant(id)??
+  (isMountainV8Flora(id)?mountainV8Material(id):biome130Block(id,rotation));
 function terrainArtMaterial(id){
   if(isMountainV8Material(id))return mountainV8Material(id).materialTag;
   if(id<=264)return 40;
@@ -216,7 +216,7 @@ export class VoxelWorld{
   set(x,y,z,id,rotation=0){
     if(![x,y,z,id,rotation].every(Number.isSafeInteger)||
        y<DEEP_WORLD_MIN_Y||y>PHYSICAL_MAX_Y||
-       !(id>=0&&id<=8||isBiome130BlockId(id)||environmentGround(id)||isMountainV8Material(id)||id===VEILREACH_GRASS_ID&&
+       !(id>=0&&id<=8||isBiome130BlockId(id)||environmentGround(id)||isMountainV8Material(id)||veilreachPlant(id)&&
          isVeilreachGenerator(this.generationProfile?.generator)&&this.naturalAndLandmarkBlock(x,y,z)===id)||
        rotation<0||rotation>3||rotation!==0&&!isBiome130BlockId(id))return false;
     const key=worldKey(x,y,z),previous=this.edits.get(key);
@@ -265,7 +265,13 @@ export class VoxelWorld{
     return world;
   }
 }
-export function meshChunk(world,cx,cz,upperSection=0){
+export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
+  const mesh=prepareChunkMesh(world,cx,cz,upperSection,readBlock);
+  let step;
+  do{step=mesh.next();}while(!step.done);
+  return step.value;
+}
+export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
   if(!Number.isSafeInteger(upperSection)||upperSection<0||upperSection>15)throw Error('Invalid upper mesh section');
   const bounds=upperSection?runtimeSectionBounds(upperSection):{minY:LEGACY_WORLD_MIN_Y,maxY:WORLD_MAX_Y};
   // A face check repeatedly visits the same neighboring voxel (often six
@@ -345,12 +351,12 @@ export function meshChunk(world,cx,cz,upperSection=0){
     if(x<minX||x>=minX+side||z<minZ||z>=minZ+side||y<minY||y>=minY+depth){
       const key=x+','+y+','+z;
       if(extra.has(key))return extra.get(key);
-      const id=world.get(x,y,z);extra.set(key,id);return id;
+      const id=readBlock(x,y,z);extra.set(key,id);return id;
     }
     const index=((x-minX)*side+(z-minZ))*depth+(y-minY);
     const cached=cells[index];
     if(cached!==65535)return cached;
-    const id=world.get(x,y,z);
+    const id=readBlock(x,y,z);
     cells[index]=id;
     return id;
   };
@@ -383,7 +389,8 @@ export function meshChunk(world,cx,cz,upperSection=0){
     solidBuffer[solidLength++]=u;solidBuffer[solidLength++]=w;
     solidBuffer[solidLength++]=id;
   };
-  for(let x=cx*CHUNK_SIZE;x<(cx+1)*CHUNK_SIZE;x++)
+  for(let x=cx*CHUNK_SIZE;x<(cx+1)*CHUNK_SIZE;x++){
+    if(upperSection)yield upperPages.pageCount*UPPER_PAGE_BYTES+cells.byteLength;
     for(let z=cz*CHUNK_SIZE;z<(cz+1)*CHUNK_SIZE;z++)
       for(let y=bounds.minY;y<=bounds.maxY;y++){
         const id=blockAt(x,y,z);
@@ -400,6 +407,7 @@ export function meshChunk(world,cx,cz,upperSection=0){
         }
         if(isPhysicalShape(id)){
           const surface=getBiomeGeometry(id,world.rotationAt?.(x,y,z)??0);
+          const plant=veilreachPlant(id);
           const groundColor=unifiedTerrain&&!world.edits?.has(worldKey(x,y,z))?BIOME_GROUND_COLORS.get(id):undefined;
           let snowS17Rgb,snowS17Checked=false;
           // Strict surface-only Desert visual fade. Protected cave/landmark
@@ -444,7 +452,7 @@ export function meshChunk(world,cx,cz,upperSection=0){
             }
             const face=nx>0?0:nx<0?1:ny>0?2:ny<0?3:nz>0?4:5;
             const lit=[.77,.73,1,.48,.85,.67][face];
-            const color=snowS17Rgb??groundColor??(id===VEILREACH_GRASS_ID?veilreachGrassColor(x,y,z,face):
+            const color=snowS17Rgb??groundColor??(plant?veilreachPlantColor(plant,x,y,z,face):
               isMountainV8Flora(id)?mountainV8MaterialColor(id,x,y,z,face):biome130Color(id,x,y,z,face));
             for(let u=t;u<t+3;u++){
               const i=surface.indices[u]*3,px=surface.positions[i],
@@ -561,6 +569,7 @@ export function meshChunk(world,cx,cz,upperSection=0){
           }
         }
       }
+  }
   // CREATOR GEOMETRY CLEANUP: a visible world object must be editable or
   // genuinely interactable. The eight prior render-only generators (canopy
   // trees, groves, meadow blossoms, cave mushrooms/crystals, cave glyphs,
@@ -578,7 +587,7 @@ const biomeSurfaceCache=new Map(); // 57 assets x 4 rotations, bounded by regist
 // Exact voxel grid traversal: consistent selection through chunk borders and negative space.
 // Start at the eye point, traverse each crossed cell, and preserve the adjacent empty cell
 // so placement and removal share the same pixel-accurate targeting rule.
-export function raycast(world,eye,direction,maxDistance=7){
+export function raycast(world,eye,direction,maxDistance=7,{includeNaturalPack2Water=false}={}){
   if(!Array.isArray(eye)||!Array.isArray(direction)||eye.length!==3||direction.length!==3||
      ![...eye,...direction,maxDistance].every(Number.isFinite)||maxDistance<0)return null;
   const len=Math.hypot(...direction);
@@ -597,7 +606,9 @@ export function raycast(world,eye,direction,maxDistance=7){
     return {hit:overlay.cell,adjacent:overlay.normal.some(Boolean)?
       overlay.cell.map((v,i)=>v+overlay.normal[i]):null,distance:overlay.distance};
   };
-  if(world?.biomeCellCount>0||world?.pack2Cells?.size>0||
+  // Fishing can explicitly request the same fluid test before any Pack 2 placement.
+  const testWater=world?.pack2Cells?.size>0||includeNaturalPack2Water&&typeof world?.getPack2State==='function';
+  if(world?.biomeCellCount>0||testWater||
      world?.hasNaturalNonCubeShapes===true||world?.base?.hasNaturalNonCubeShapes===true){
     // Mixed physical catalogs: one box-accurate collision ray for all legacy,
     // manual solids and registered biome130 shapes. Static clear-rill water
@@ -612,7 +623,7 @@ export function raycast(world,eye,direction,maxDistance=7){
       return FULL_CUBE;
     },maxDistance);
     let nearestWater=null;
-    if(world?.pack2Cells?.size){
+    if(testWater){
       const unit=direction.map(v=>v/len),cell=eye.map(Math.floor);
       const step=unit.map(Math.sign);
       const tDelta=unit.map(v=>v===0?Infinity:Math.abs(1/v));

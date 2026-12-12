@@ -58,6 +58,38 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
   // Other engine APIs can locate actual partial shapes without changing
   // world.get(), world.set(), world.save() or world.restore().
   world.pack3Runtime=runtime;
+  function writeSlot(slot,raw,message){
+    if(raw===null)storage.removeItem(slot);
+    else storage.setItem(slot,raw);
+    if(storage.getItem(slot)!==raw)throw Error(message);
+  }
+  // A verified settlement draft owns the same native overlay key and
+  // previous-good copy as the normal single-block builder.
+  function placeMany(records){
+    if(blocked)return {ok:false,reason:blocked};
+    let prior,backup,added=0;
+    try{
+      prior=storage.getItem(key);
+      backup=storage.getItem(backupKey);
+      if(prior!==lastSeenRaw||(prior===null?runtime.size()>0:prior!==runtime.serialize()))
+        throw Error('Pack 3 construction changed outside this session; reload before editing');
+      added=runtime.placeMany(records);
+      if(prior!==null)writeSlot(backupKey,prior,'Pack 3 previous-good backup readback mismatch');
+      const raw=runtime.serialize();
+      writeSlot(key,raw,'Physical block save readback mismatch');
+      lastSeenRaw=raw;
+      return {ok:true,added};
+    }catch(error){
+      if(added)try{
+        for(const {at} of records)runtime.remove(at);
+        if(storage.getItem(key)!==prior)writeSlot(key,prior,'Rollback readback mismatch');
+        if(storage.getItem(backupKey)!==backup)writeSlot(backupKey,backup,'Pack 3 backup rollback readback mismatch');
+      }catch(rollbackError){
+        blocked='Pack 3 storage rollback not verified; editing disabled: '+String(rollbackError);
+      }
+      return {ok:false,reason:blocked||String(error?.message||error)};
+    }
+  }
   function mutate({mode,cell,id=null,orientation=0,player=null,rebuild}){
     if(blocked)return {ok:false,reason:blocked};
     if(!Array.isArray(cell)||cell.length!==3||!cell.every(Number.isSafeInteger)||
@@ -65,6 +97,8 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       return {ok:false,reason:'Invalid Pack 3 construction action'};
     if(mode==='place'&&!isPack3BlockId(id))
       return {ok:false,reason:'Unknown physical building block'};
+    if(mode==='mine'&&world.manual14Layer?.supportsLegacyCell?.(cell))
+      return {ok:false,reason:'This Pack 3 block supports mounted Pack 1/4 objects. Remove attachments first.'};
     let oldRaw,prior=null,changed=false;
     try{
       oldRaw=storage.getItem(key);
@@ -77,9 +111,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       // Preserve one confirmed previous-good copy in its own scoped key.
       // Failure to secure/read it back is a failed edit, not silent data loss.
       if(oldRaw!==null){
-        storage.setItem(backupKey,oldRaw);
-        if(storage.getItem(backupKey)!==oldRaw)
-          throw Error('Pack 3 previous-good backup readback mismatch');
+        writeSlot(backupKey,oldRaw,'Pack 3 previous-good backup readback mismatch');
       }
       if(mode==='place'){
         runtime.placeMany([{at:cell,asset:pack3SymbolForId(id),orientation}],
@@ -91,8 +123,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       }
       changed=true;
       const next=runtime.serialize();
-      storage.setItem(key,next);
-      if(storage.getItem(key)!==next)throw Error('Physical block save readback mismatch');
+      writeSlot(key,next,'Physical block save readback mismatch');
       rebuild(cell[0],cell[2],cell[1]);
       lastSeenRaw=next;
       return {ok:true,mode,cell:[...cell],previous:prior?.id??0,
@@ -102,9 +133,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
         try{
           if(mode==='place')runtime.remove(cell);
           else runtime.placeMany([{at:prior.at,asset:prior.asset,orientation:prior.yaw}]);
-          if(oldRaw===null)storage.removeItem(key);
-          else storage.setItem(key,oldRaw);
-          if(storage.getItem(key)!==oldRaw)throw Error('Rollback readback mismatch');
+          writeSlot(key,oldRaw,'Rollback readback mismatch');
           lastSeenRaw=oldRaw;
         }catch(rollbackError){
           blocked='Pack 3 storage rollback not verified; editing disabled: '+String(rollbackError);
@@ -114,7 +143,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
     }
   }
   return Object.freeze({
-    runtime,key,backupKey,mutate,
+    runtime,key,backupKey,mutate,placeMany,
     get blocked(){return blocked;},
     get lastSeenRaw(){return lastSeenRaw;},
     getAt:(x,y,z)=>runtime.get([x,y,z]),

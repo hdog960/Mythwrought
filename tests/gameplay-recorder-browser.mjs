@@ -1,24 +1,32 @@
 // Genuine original-game, no mocked media input: WebGL2 canvas -> MediaRecorder ->
-// 3-second manual stop and 10-second auto-stop -> decoded playable file.
+// Manual stop and the configured automatic stop produce playable files.
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {chromium} from 'playwright';
-const browser=await chromium.launch({headless:true,args:[
-  '--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'
+import {createRequire} from 'node:module';
+import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
+
+const captureSeconds=MAX_CAPTURE_MS/1000;
+const offline=process.argv.includes('--offline');
+const defaultGpu=process.argv.includes('--default-gpu');
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
+  '--enable-webgl',...(defaultGpu?[]:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
 ]});
 const context=await browser.newContext({
   viewport:{width:932,height:430},deviceScaleFactor:1,hasTouch:true,isMobile:true,
   acceptDownloads:true
 });
 const page=await context.newPage();
-const OUT='artifacts/gameplay-recorder';
+const OUT=process.env.RECORDER_ARTIFACT_DIR||'artifacts/gameplay-recorder';
 const sourceHead=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const sha256Of=raw=>createHash('sha256').update(raw).digest('hex');
 const report={
-  kind:'MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC_3_AND_10_SECONDS',
-  sourceHead,browser:'real Chromium WebGL2 MediaRecorder',
+  kind:'MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC',
+  sourceHead,browser:browser.version(),graphicsMode:defaultGpu?'browser-default':'forced-swiftshader',
+  captureSeconds,requestedFramesPerSecond:CAPTURE_FPS,byteLimit:MAX_CAPTURE_BYTES,
+  recorderSha256:sha256Of(await readFile(new URL('../src/gameplay-recorder.mjs',import.meta.url))),
   physicalIphone:false,productionDeployed:false,
   canonicalSchema1SavePreserved:false,
   clips:[],errors:[],status:'INCOMPLETE'
@@ -39,8 +47,10 @@ function checkVideoSize(clip,canvas){
 async function getClip(){
   await page.waitForFunction(()=>{
     const panel=document.querySelector('#capturePanel');
-    return panel&&!panel.hidden&&document.querySelector('#captureSave')?.href;
-  },null,{timeout:22000});
+    return panel&&!panel.hidden;
+  },null,{timeout:MAX_CAPTURE_MS+15000});
+  assert.ok(await page.locator('#captureSave').getAttribute('href'),
+    'No usable recorder output: '+await page.locator('#captureInfo').textContent());
   await page.waitForFunction(()=>document.querySelector('#capturePreview')?.videoWidth>0,
     null,{timeout:12000});
   return page.evaluate(async()=>{
@@ -49,11 +59,14 @@ async function getClip(){
     const blob=await(await fetch(a.href)).blob();
     return {bytes:blob.size,type:blob.type,name:a.download,width:v.videoWidth,
       height:v.videoHeight,duration:v.duration,controls:v.controls,
-      sourceMime:document.querySelector('#capturePreview').currentSrc};
+      info:document.querySelector('#captureInfo').textContent,sourceMime:document.querySelector('#capturePreview').currentSrc};
   });
 }
-async function preserveVerifiedClip(label,metadata){
-  assert.ok(['three','ten'].includes(label));
+async function preserveVerifiedClip(label,metadata,{manual=false}={}){
+  if(Number.isFinite(metadata.duration)&&metadata.duration>0){
+    assert.ok(metadata.info.startsWith('Recorded '+metadata.duration.toFixed(1)+' seconds'),
+      'Preview label did not reflect the decoded duration: '+metadata.info);
+  }
   assert.match(metadata.name,/\.((mp4)|(webm))$/);
   const format=metadata.name.endsWith('.mp4')?'mp4':'webm';
   const target=OUT+'/real-original-game-'+label+'-second.'+format;
@@ -66,13 +79,14 @@ async function preserveVerifiedClip(label,metadata){
   assert.equal(encoded.byteLength,metadata.bytes,
     'Downloaded genuine recorder output differs from original in-memory Blob');
   assert.ok(encoded.length>2048,'Actual encoded clip is empty');
+  assert.ok(encoded.length<=MAX_CAPTURE_BYTES,'Actual encoded clip exceeded the original 24 MiB budget');
   if(format==='mp4')
     assert.equal(encoded.toString('ascii',4,8),'ftyp','MP4 source does not contain valid ftyp');
   else
     assert.equal(encoded.subarray(0,4).toString('hex'),'1a45dfa3',
       'WebM source lacks genuine EBML header');
   const probe=spawnSync('ffprobe',['-v','error','-select_streams','v:0',
-    '-show_entries','stream=codec_name,width,height,duration:format=duration,format_name',
+    '-show_entries','stream=codec_name,width,height,duration,avg_frame_rate:format=duration,format_name',
     '-of','json',target],{encoding:'utf8',timeout:30000});
   assert.equal(probe.status,0,'Actual video ffprobe failed: '+String(probe.stderr||probe.error));
   const info=JSON.parse(probe.stdout),stream=info.streams?.[0];
@@ -88,22 +102,40 @@ async function preserveVerifiedClip(label,metadata){
     'Encoded video height differs from actual decoded preview beyond proven H.264 alignment');
   const duration=Number(info.format?.duration??stream.duration);
   assert.ok(Number.isFinite(duration),'Actual video duration not measurable');
-  assert.ok(label==='three'?duration>=2.3&&duration<=4.5:
-    duration>=8&&duration<=11.5,'Genuine '+label+' seconds duration invalid: '+duration);
-  const decode=spawnSync('ffmpeg',['-v','error','-i',target,'-f','null','-'],
+  assert.ok(manual?duration>=2.3&&duration<=4.5:
+    duration>=captureSeconds-2&&duration<=captureSeconds+1.5,'Genuine '+label+' seconds duration invalid: '+duration);
+  const decode=spawnSync('ffmpeg',['-v','error','-i',target,'-vf','scale=16:16','-f','framemd5','-'],
     {encoding:'utf8',timeout:45000});
   assert.equal(decode.status,0,'Real captured WebGL2 video frames could not decode: '+
     String(decode.stderr||decode.error));
+  const frames=decode.stdout.split('\n').filter(line=>/^\d+,/.test(line)).map(line=>line.split(',').at(-1).trim());
+  assert.ok(frames.length>1,'Decoded clip has too few frames');
+  if(!manual){
+    for(let third=0;third<3;third++){
+      const start=Math.floor(third*frames.length/3),end=Math.floor((third+1)*frames.length/3);
+      assert.ok(new Set(frames.slice(start,end)).size>1,'Decoded gameplay froze in part '+(third+1));
+    }
+  }
   const record={label,filename:target.split('/').at(-1),mime:metadata.type,
     sha256:sha256Of(encoded),bytes:encoded.length,duration,codec:stream.codec_name,
-    dimensions:[stream.width,stream.height],ffmpegDecoded:true};
+    dimensions:[stream.width,stream.height],frames:frames.length,averageFramesPerSecond:frames.length/duration,
+    encodedRate:stream.avg_frame_rate,distinctFrameSamples:new Set(frames).size,ffmpegDecoded:true};
   report.clips.push(record);
   console.log('GENUINE_SOURCE_VIDEO_FILE_PASS',JSON.stringify(record));
   return record;
 }
 try{
   await mkdir(OUT,{recursive:true});
-  await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
+  await page.goto(process.env.RECORDER_ORIGIN??'http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
+  if(offline){
+    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000,polling:200});
+    const release=await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
+    await context.setOffline(true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),release);
+    report.installedOffline=true;
+  }
   await page.waitForFunction(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)===25,
     null,{timeout:30000});
   const available=await page.evaluate(()=>({
@@ -113,8 +145,14 @@ try{
   }));
   assert.deepEqual(available,{media:true,stream:true,webgl:true},
     'Real Chromium capture APIs and WebGL2 required');
-  assert.equal(await page.locator('#captureToggle').getAttribute('aria-label'),
-    'Record 10 seconds of gameplay');
+  report.graphicsRenderer=await page.locator('#scene').evaluate(canvas=>{
+    const gl=canvas.getContext('webgl2');
+    const debug=gl.getExtension('WEBGL_debug_renderer_info');
+    return gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL??gl.RENDERER);
+  });
+  const rec=page.getByRole('button',{name:/^Record \d+ seconds of gameplay$/});
+  assert.equal(await rec.count(),1,'Expected exactly one REC option');
+  assert.equal(await rec.getAttribute('aria-label'),'Record '+captureSeconds+' seconds of gameplay');
   const beforeSave=await saved();
   const firstFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
   const shortCanvas=await canvasSize();
@@ -131,13 +169,12 @@ try{
   assert.ok(short.controls,'Inline video preview has no playback controls');
   assert.match(short.name,/^mythwrought-.+\.(mp4|webm)$/);
   assert.ok(Number(await page.locator('#scene').getAttribute('data-rendered-frames'))>firstFrame);
-  await mkdir('artifacts/gameplay-recorder',{recursive:true});
-  const shotPath='artifacts/gameplay-recorder/real-game-932x430.png';
+  const shotPath=OUT+'/real-game-932x430.png';
   await page.screenshot({path:shotPath});
   const bytes=await readFile(shotPath);
   assert.ok(bytes.length>15000,'Real 3D viewport screenshot is suspiciously small');
   const sha256=createHash('sha256').update(bytes).digest('hex');
-  const originalThree=await preserveVerifiedClip('three',short);
+  const originalThree=await preserveVerifiedClip('three',short,{manual:true});
   console.log('PASS REAL 3s VIDEO',short,'frame screenshot SHA256',sha256);
   await page.locator('#captureClose').click();
   assert.ok(await page.locator('#capturePanel').isHidden());
@@ -146,10 +183,10 @@ try{
   await page.locator('#captureToggle').click();
   await page.locator('#scene').focus();
   await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(2000);
-  await page.keyboard.up('ArrowRight');
-  const full=await getClip(); // natural ten-second stop; do not simulate timer
-  assert.ok(full.bytes>2048,'10-second recording has no encoded video bytes');
+  let full;
+  try{full=await getClip();} // Wait for the actual automatic stop during movement.
+  finally{await page.keyboard.up('ArrowRight');}
+  assert.ok(full.bytes>2048,'Automatic recording has no encoded video bytes');
   assert.ok(full.width>200&&full.height>100);
   checkVideoSize(full,fullCanvas);
   assert.equal(full.width,short.width,'Unexpected video resolution difference');
@@ -180,18 +217,18 @@ try{
   assert.ok(play.started,'Recorded video would not play: '+play.error);
   assert.ok(play.sums.some(x=>x>20000),'Recorded image is black or empty');
   assert.ok(new Set(play.sums).size>1,'Recorded image appears frozen, not moving gameplay');
-  const originalTen=await preserveVerifiedClip('ten',full);
-  assert.equal(originalThree.dimensions[0],originalTen.dimensions[0]);
-  assert.ok(Math.abs(originalThree.dimensions[1]-originalTen.dimensions[1])<=1,
+  const automatic=await preserveVerifiedClip(String(captureSeconds),full);
+  assert.equal(originalThree.dimensions[0],automatic.dimensions[0]);
+  assert.ok(Math.abs(originalThree.dimensions[1]-automatic.dimensions[1])<=1,
     'Actual two encoded videos have incompatible physical output dimensions');
   assert.equal(await saved(),beforeSave,'Recorder modified the canonical world save');
   report.canonicalSchema1SavePreserved=true;
-  report.status='ORIGINAL_GAME_3_AND_10_SECOND_VIDEOS_DECODED_AND_AUTHENTIC';
+  report.status='ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC';
   const glError=await page.evaluate(()=>document.querySelector('#scene').getContext('webgl2').getError());
   assert.equal(glError,0,'WebGL error after recording');
   assert.deepEqual(errors,[],'Game threw errors while recording');
   assert.deepEqual(badResponses,[],'Missing assets during recording');
-  console.log('PASS REAL 10s VIDEO',full,'decoded moving frames',play.sums,'no save changes/GL errors');
+  console.log('PASS REAL '+captureSeconds+'s VIDEO',full,'decoded moving frames',play.sums,'no save changes/GL errors');
 }catch(error){
   report.errors.push(String(error?.stack||error));
   throw error;

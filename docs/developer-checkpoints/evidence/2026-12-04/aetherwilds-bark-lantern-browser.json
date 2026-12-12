@@ -1,0 +1,115 @@
+{
+  "release": "20261204-aw-bark-lantern-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 603,
+  "first": {
+    "meadowGlider": {
+      "id": "mob-j-1",
+      "species": "aw:meadow-glider",
+      "originalHome": [
+        -1960.5,
+        34,
+        -2026.5
+      ],
+      "position": [
+        -1960.4655859505815,
+        34.02581053706395,
+        -2026.474189462936
+      ],
+      "motion": "fly",
+      "intent": "glide-away",
+      "state": "active",
+      "clearance": "clear",
+      "modelVertices": 144
+    },
+    "barkLantern": null,
+    "error": null,
+    "draws": 1,
+    "actors": 1,
+    "bytes": 4288,
+    "highWater": 4288,
+    "models": 1
+  },
+  "flown": {
+    "meadowGlider": {
+      "id": "mob-j-1",
+      "species": "aw:meadow-glider",
+      "originalHome": [
+        -1960.5,
+        34,
+        -2026.5
+      ],
+      "position": [
+        -1960.1902735552335,
+        34.23229483357552,
+        -2026.267705166424
+      ],
+      "motion": "fly",
+      "intent": "glide-away",
+      "state": "active",
+      "clearance": "clear",
+      "modelVertices": 144
+    },
+    "barkLantern": null,
+    "error": null,
+    "draws": 1,
+    "actors": 1,
+    "bytes": 4288,
+    "highWater": 4288,
+    "models": 1
+  },
+  "elderwood": {
+    "fixtureStart": {
+      "x": -2218.5,
+      "feet": 42.01,
+      "z": -1836.5
+    },
+    "frame": {
+      "meadowGlider": {
+        "id": "mob-j-1",
+        "species": "aw:meadow-glider",
+        "originalHome": [
+          -1960.5,
+          34,
+          -2026.5
+        ],
+        "position": [
+          -1959.6913495118488,
+          34.50591301363978,
+          -2025.8991531618985
+        ],
+        "motion": "fly",
+        "intent": "forage",
+        "state": "active",
+        "clearance": "clear",
+        "modelVertices": 144
+      },
+      "barkLantern": {
+        "id": "mob-j-2",
+        "species": "aw:bark-lantern",
+        "originalHome": [
+          -2221.5,
+          42,
+          -1837.5
+        ],
+        "position": [
+          -2221.5,
+          42,
+          -1837.0980833333326
+        ],
+        "motion": "walk",
+        "intent": "seek-shelter",
+        "state": "active",
+        "clearance": "clear",
+        "modelVertices": 144
+      },
+      "error": null,
+      "draws": 1,
+      "actors": 1,
+      "bytes": 8576,
+      "highWater": 8576,
+      "models": 2
+    }
+  },
+  "originalGameplayStatePreserved": true
+}

@@ -1,0 +1,39 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:weathered-seams",
+      "expectedRevision": 0,
+      "sourceRevision": "frontier-survival-v1:8.10.11",
+      "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"minerals\":[{\"resourceId\":\"veilreach:resource:windcut-banded-slate\",\"revision\":8,\"claim\":\"windcut-banded-slate:264:148:277:1\"},{\"resourceId\":\"veilreach:resource:gleamstep-rime-quartz\",\"revision\":10,\"claim\":\"gleamstep-rime-quartz:271:168:498:1\"},{\"resourceId\":\"veilreach:resource:needlewalk-vein-spar\",\"revision\":11,\"claim\":\"needlewalk-vein-spar:208:146:277:1\"}],\"requirements\":[\"frontier-survival-v1:8\",\"frontier-survival-v1:10\",\"frontier-survival-v1:11\"]}"
+    },
+    "claim": "veilreach:achievement:weathered-seams",
+    "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"minerals\":[{\"resourceId\":\"veilreach:resource:windcut-banded-slate\",\"revision\":8,\"claim\":\"windcut-banded-slate:264:148:277:1\"},{\"resourceId\":\"veilreach:resource:gleamstep-rime-quartz\",\"revision\":10,\"claim\":\"gleamstep-rime-quartz:271:168:498:1\"},{\"resourceId\":\"veilreach:resource:needlewalk-vein-spar\",\"revision\":11,\"claim\":\"needlewalk-vein-spar:208:146:277:1\"}],\"requirements\":[\"frontier-survival-v1:8\",\"frontier-survival-v1:10\",\"frontier-survival-v1:11\"]}"
+  },
+  "originalSamples": [
+    {
+      "resourceId": "veilreach:resource:windcut-banded-slate",
+      "revision": 8,
+      "claim": "windcut-banded-slate:264:148:277:1"
+    },
+    {
+      "resourceId": "veilreach:resource:gleamstep-rime-quartz",
+      "revision": 10,
+      "claim": "gleamstep-rime-quartz:271:168:498:1"
+    },
+    {
+      "resourceId": "veilreach:resource:needlewalk-vein-spar",
+      "revision": 11,
+      "claim": "needlewalk-vein-spar:208:146:277:1"
+    }
+  ],
+  "wrongWorldDenied": true,
+  "wrongActorDenied": true,
+  "duplicateOreDoesNotCount": true,
+  "duplicateClaimDenied": true,
+  "exactCold": true
+}

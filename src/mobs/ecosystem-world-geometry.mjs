@@ -2,8 +2,8 @@
 // Source-established player physics treats registered M7 terrain ID 400-410
 // as full-cube solid; world-query.mjs currently treats those IDs as unknown.
 import {BLOCK} from '../voxel.mjs';
-import {environmentGround} from '../environment-ground.mjs';
-import {isEnvironmentGenerator,M8_MOUNTAIN_GENERATOR} from '../manual-biomes/profile-world.mjs';
+import {environmentGround,usesMountainV8Terrain} from '../environment-ground.mjs';
+import {isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 
 export function createM7MobCollisionReader(world){
@@ -39,7 +39,7 @@ export function createM7MobCollisionReader(world){
     },
     // The V8 owner defines partial solid trunks and non-solid flora. Keep
     // their actual descriptors rather than silently treating them as cubes.
-    mobMountainShape:generator===M8_MOUNTAIN_GENERATOR?mountainV8Material:undefined,
+    mobMountainShape:usesMountainV8Terrain(generator)?mountainV8Material:undefined,
     getPack2State:typeof world.getPack2State==='function'?
       (...args)=>world.getPack2State(...args):undefined,
     rotationAt:typeof world.rotationAt==='function'?

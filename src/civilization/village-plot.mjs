@@ -1,0 +1,322 @@
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { STEP_HEIGHT } from '../physics.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
+import {
+  readSettlementBearingColumn, settlementBiomeAt, settlementCellProtected,
+} from './site-discovery.mjs';
+
+const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
+const approachLength = 5;
+const searchStride = 4;
+const maxClearanceColumns = 8192;
+const builderSurfaceKind = (biome, contract) =>
+  biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
+
+function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
+  isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
+  bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
+} = {}) {
+  const surfaces = new Map();
+  const clearedColumns = new Map();
+  const readRevision = createMobSourceRevision(world);
+  let revision = readRevision();
+  const gradeApproach = tradeApproach || supportApproach;
+  const surfaceKind = builderSurfaceKind(site.biome, contract);
+  function surfaceAt(x, z) {
+    if (isReserved(x, z)) return null;
+    const key = x + ',' + z;
+    if (!surfaces.has(key)) {
+      const column = bearingColumnAt(x, z);
+      surfaces.set(key, column && !column.water ? {
+        topY: column.topY, bearing: true, kind: builderSurfaceKind(settlementBiomeAt(x, z, world.seed), contract),
+      } : null);
+    }
+    return surfaces.get(key);
+  }
+
+  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
+    for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
+      if (isReserved(x, z)) return false;
+      if (!isClearColumn(x, z, y0, y1)) return false;
+    }
+    return true;
+  }
+
+  function isClearColumn(x, z, bottom, top) {
+    const key = x + ',' + z;
+    const known = clearedColumns.get(key);
+    if (known && known.bottom <= bottom && top <= known.top) return true;
+    for (let y = bottom; y < top; y++) {
+      if (known && known.bottom <= y && y < known.top) {
+        y = known.top - 1;
+        continue;
+      }
+      if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
+    }
+    // Join only overlapping or adjacent ranges, both verified cell by cell.
+    if (known && bottom <= known.top && top >= known.bottom) {
+      clearedColumns.set(key, { bottom: Math.min(bottom, known.bottom), top: Math.max(top, known.top) });
+    } else {
+      if (!known && clearedColumns.size === maxClearanceColumns) clearedColumns.clear();
+      clearedColumns.set(key, { bottom, top });
+    }
+    return true;
+  }
+
+  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0, sideLength = 0) {
+    const [dx, dz] = directions[facing];
+    const route = [], fill = [];
+    let previousY = y;
+    // The Hearth source already supplies the exterior threshold. The trade
+    // source uses its original stepped approach starting at the first cell.
+    // Supported approaches step down from the threshold and meet natural terrain.
+    const first = tradeApproach ? 1 : 2;
+    for (let step = 0; step < length; step++) {
+      const offset = first + step;
+      const lateral = Math.min(sideLength, Math.max(0, step - straightLength + 1));
+      const forward = offset - lateral;
+      const px = x + forward * dx + lateral * side * dz;
+      const pz = z + forward * dz - lateral * side * dx;
+      const surface = surfaceAt(px, pz);
+      if (surface?.kind !== surfaceKind) break;
+      const fromY = surface.topY + 1;
+      const feetY = gradeApproach && offset < 4 ? Math.max(fromY, y - offset + first - 1) : fromY;
+      if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
+          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
+          collides(world, px + .5, feetY, pz + .5)) break;
+      route.push([px, feetY, pz]);
+      if (feetY > fromY) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
+      previousY = feetY;
+    }
+    if (supportApproach) {
+      // A falling player cannot immediately step back up from a single-cell
+      // hollow. Fill that hollow when both adjoining surfaces are level.
+      for (let index = 1; index < route.length - 1; index++) {
+        const [px, feetY, pz] = route[index];
+        const raisedY = feetY + 1;
+        if (route[index - 1][1] !== raisedY || route[index + 1][1] !== raisedY) continue;
+        const support = fill.find(cell => cell.x === px && cell.z === pz);
+        const fromY = support?.fromY ?? feetY;
+        if (raisedY - fromY > 4 || !isClear({ min: [px, feetY, pz], max: [px + 1, raisedY + 2, pz + 1] }) ||
+            collides(world, px + .5, raisedY, pz + .5)) continue;
+        route[index][1] = raisedY;
+        if (support) support.toYExclusive = raisedY;
+        else fill.push({ x: px, z: pz, fromY, toYExclusive: raisedY });
+      }
+    }
+    return { route, fill };
+  }
+
+  function approach(anchor, length, inPlot) {
+    const straight = traceApproach(anchor, length);
+    const beforeTurn = straight.route.length;
+    if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0 || beforeTurn === length) return straight;
+    const { at: [x, y, z], facing } = anchor;
+    const [dx, dz] = directions[facing];
+    const lx = x + dx, lz = z + dz;
+    const lip = surfaceAt(lx, lz);
+    if (lip?.kind !== surfaceKind) return straight;
+    const fromY = lip.topY + 1, toYExclusive = y - 1;
+    const gap = toYExclusive - fromY;
+    if (gap > 4 || gap > 0 && !isClear({ min: [lx, fromY, lz], max: [lx + 1, toYExclusive, lz + 1] })) return straight;
+    let fallback;
+    for (let sideLength = length - beforeTurn; sideLength > 0; sideLength--) {
+      for (const side of [1, -1]) {
+        const bent = traceApproach(anchor, length, beforeTurn, side, sideLength);
+        if (bent.route.length !== length) continue;
+        // Supply the supported step between the native lane and the original portal.
+        if (gap > 0) bent.fill.unshift({ x: lx, z: lz, fromY, toYExclusive });
+        const [endX, , endZ] = bent.route.at(-1);
+        if (!inPlot(endX, endZ)) return bent;
+        fallback ??= bent;
+      }
+    }
+    return fallback ?? straight;
+  }
+
+  return (x, z, turns) => {
+    const current = readRevision();
+    if (current !== revision) {
+      surfaces.clear();
+      clearedColumns.clear();
+      revision = current;
+    }
+    if (site.classification !== classification || !contract.surfaceKinds.includes(surfaceKind) ||
+        !contract.orientations.includes(turns)) return { ok: false, reason: 'plot-contract' };
+    const [width, depth] = orientedFootprint(contract, turns);
+    const setback = contract.setbacks;
+    const inPlot = (px, pz) => px >= x - setback && px < x + width + setback &&
+      pz >= z - setback && pz < z + depth + setback;
+    let highest = -Infinity;
+    // The highest natural top inside the rotated clearance rectangle determines
+    // the lowest no-cut elevation. Builder still checks every source contact.
+    for (let pz = z - setback; pz < z + depth + setback; pz++) {
+      for (let px = x - setback; px < x + width + setback; px++) {
+        if (isReserved(px, pz)) return { ok: false, reason: 'plot-reserved' };
+        const surface = surfaceAt(px, pz);
+        if (surface?.kind !== surfaceKind) return { ok: false, reason: 'plot-surface' };
+        highest = Math.max(highest, surface.topY);
+      }
+    }
+    const plan = planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
+      isClear, surfaceAt,
+      canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
+      canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
+    });
+    if (!plan.ok) return plan;
+    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot));
+    return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
+      ...(gradeApproach ? { approachFill: approachFillBeyondFoundation(lanes, plan.foundation) } : {}) } };
+  };
+}
+
+function approachFillBeyondFoundation(lanes, foundation = []) {
+  const fills = lanes.flatMap(lane => lane.fill);
+  if (!fills.length || !foundation.length) return fills;
+  const footings = new Map(foundation.map(cell => [[cell.x, cell.z].join(','), cell]));
+  return fills.flatMap(cell => {
+    const footing = footings.get([cell.x, cell.z].join(','));
+    if (!footing || footing.fromY >= cell.toYExclusive || cell.fromY >= footing.toYExclusive) return [cell];
+    // The footing writer already places the shared stone. Preserve any additional approach support.
+    const remaining = [];
+    if (cell.fromY < footing.fromY) remaining.push({ ...cell, toYExclusive: footing.fromY });
+    if (cell.toYExclusive > footing.toYExclusive) remaining.push({ ...cell, fromY: footing.toYExclusive });
+    return remaining;
+  });
+}
+
+function orientedFootprint(contract, turns) {
+  const [width, , depth] = contract.dimensions;
+  return turns % 2 === 0 ? [width, depth] : [depth, width];
+}
+
+export function hearthPlotReservation({ plan: { bounds: { min: [minX, , minZ], max: [maxX, , maxZ] } }, approaches }) {
+  const lanes = new Map();
+  for (const approach of approaches) {
+    for (const [x, , z] of approach) {
+      let column = lanes.get(x);
+      if (!column) lanes.set(x, column = new Set());
+      column.add(z);
+    }
+  }
+  return (x, z) => (x >= minX && x < maxX && z >= minZ && z < maxZ) || lanes.get(x)?.has(z) === true;
+}
+
+// Return a witnessed plot and its short natural approach for development only.
+// The caller supplies the pinned Builder planner and an inspected fixture contract.
+export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'village', options);
+}
+
+export function surveyHearthTownPlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'town', options);
+}
+
+/** Survey a city house without treating the village or trade paths as city authority. */
+export function surveyHearthCityPlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'city',
+    { ...options, tradeApproach: false });
+}
+
+export function surveyCityServicePlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'city',
+    { ...options, tradeApproach: true });
+}
+
+function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, options) {
+  const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, options);
+  let step = search.next();
+  while (!step.done) step = search.next();
+  return step.value;
+}
+
+export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
+  isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
+  tradeApproach = false, supportApproach = false, detourApproach = false,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt,
+} = {}) {
+  const result = { attempts: 0, refusals: {}, candidate: null };
+  // A physical mesh budget can depend on either coordinate's parity.
+  if (![1, 2, searchStride].includes(stride) || !Number.isSafeInteger(radius) || radius < stride || radius > 48 ||
+      radius % stride !== 0)
+    return result;
+  if (site.classification !== classification || !contract.surfaceKinds.includes(builderSurfaceKind(site.biome, contract))) return result;
+  if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
+      !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
+    { isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt });
+  const offsets = [];
+  for (let dz = -radius; dz <= radius; dz += stride) {
+    for (let dx = -radius; dx <= radius; dx += stride) offsets.push([dx, dz]);
+  }
+  offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
+  const tried = new Set();
+  for (const [centerX, , centerZ] of centers) for (const [dx, dz] of offsets) for (const turns of contract.orientations) {
+    const [w, d] = orientedFootprint(contract, turns);
+    const x = centerX + dx - Math.floor(w / 2), z = centerZ + dz - Math.floor(d / 2);
+    const key = [x, z, turns].join(',');
+    if (tried.has(key)) continue;
+    tried.add(key);
+    const plot = tryPlot(x, z, turns);
+    result.attempts++;
+    if (plot.ok && acceptPlacement(plot.candidate) === true) {
+      result.candidate = plot.candidate;
+      return result;
+    }
+    const reason = plot.ok ? 'unconnected-plot' : plot.reason;
+    result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
+    yield;
+  }
+  return result;
+}
+
+// Bind one surveyed plot to the current owner's collision-source epoch.
+// Fresh exact-pose reads also guard the planner's terrain and approach inputs.
+// The resulting preflight is in-memory evidence only.
+export function prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'village', options);
+}
+
+export function prepareHearthTownPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'town', options);
+}
+
+export function prepareHearthCityPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'city', { ...options, tradeApproach: false });
+}
+
+export function prepareCityServicePlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'city', { ...options, tradeApproach: true });
+}
+
+function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, classification,
+  options = {}) {
+  const world = getWorld();
+  const revision = createMobSourceRevision(world);
+  const expectedRevision = revision();
+  const { origin: [x, , z], turns } = candidate.plan;
+  const expected = JSON.stringify(candidate);
+  let refusal = null;
+  function stale() {
+    if (getWorld() !== world) return { ok: false, reason: 'world-changed' };
+    if (revision() !== expectedRevision) return { ok: false, reason: 'stale-world-revision' };
+    return null;
+  }
+  function checkRevision() {
+    refusal ??= stale();
+    return refusal && Object.freeze(refusal);
+  }
+  function recheck() {
+    checkRevision();
+    if (refusal) return Object.freeze(refusal);
+    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, options)(x, z, turns);
+    refusal ??= stale();
+    if (!refusal && !current.ok) refusal = current;
+    if (!refusal && JSON.stringify(current.candidate) !== expected) {
+      refusal = { ok: false, reason: 'plot-changed' };
+    }
+    return refusal ? Object.freeze(refusal) : current;
+  }
+  const initial = recheck();
+  return initial.ok ? Object.freeze({ ok: true, recheck, checkRevision }) : initial;
+}

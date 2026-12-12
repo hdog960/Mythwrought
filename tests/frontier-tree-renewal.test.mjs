@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { applyBlockAction } from '../src/blocks.mjs';
+import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
+import { BLOCK } from '../src/voxel.mjs';
+import { SKY_DAY_MS } from '../src/world-clock.mjs';
+
+test('an original basal cut saves its entire footprint and restores only after the due day', () => {
+  const seed = 27206;
+  const profile = fourRegionProfile(seed, 'mythwrought-world-ascension-v88-windfold-chain');
+  const world = new FourRegionWorld(seed, profile);
+  const tree = world.celestialFrontierTrees.find(tree => tree.id === 'veilreach:tree:step-birch');
+  assert.deepEqual(tree.root, [490, 142, 511]);
+  const basal = [490, 143, 511], time = 2000;
+  const witness = world.observeFrontierTreeHarvest(world, basal, time);
+  assert.ok(witness);
+  const player = { x: 490.5, feet: 143, z: 509.5, onGround: true };
+  const cut = applyBlockAction(world, [player.x, 143.5, player.z], [0, 0, 1], 'mine', BLOCK.STONE, player, () => {});
+  assert.ok(cut.ok, cut.reason);
+  assert.deepEqual(cut.cell, basal);
+  assert.equal(cut.affectedCells.length, tree.cells.length);
+  assert.ok(world.recordFrontierTreeHarvest(witness));
+  assert.equal(world.recordFrontierTreeHarvest(witness), false);
+  const saved = JSON.parse(JSON.stringify(world.save()));
+  const restored = restoreFourRegionWorld(saved, profile);
+  assert.deepEqual(restored.save(), saved);
+  const due = time + tree.renewDays * SKY_DAY_MS;
+  const unchanged = () => assert.deepEqual(restored.save(), saved);
+  assert.equal(restored.renewFrontierTree(restored, due - 1, () => true), null);
+  assert.equal(restored.renewFrontierTree(restored, due, cell => cell[1] !== basal[1]), null);
+  unchanged();
+  const renewed = restored.renewFrontierTree(restored, due, () => true);
+  assert.equal(renewed.length, tree.cells.length);
+  assert.ok(tree.cells.every(([x, y, z, block]) => restored.get(x, y, z) === block));
+  assert.deepEqual(restored.save(), { schema: 1, seed, edits: [] });
+  assert.equal(restored.renewFrontierTree(restored, due, () => true), null);
+});

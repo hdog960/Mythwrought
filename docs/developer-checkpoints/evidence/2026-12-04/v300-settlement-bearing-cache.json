@@ -1,0 +1,355 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "candidateRelease": "20261204-settlement-survey-bearing-cache-rc1",
+  "measurement": {
+    "node": "v24.22.3",
+    "maxCachedBearingColumns": 32768,
+    "method": "Count raw-bearing requests after each existing per-plot memo lookup. A hit replaces the same raw terrain read that the previous revision performed. Geometry, eligibility, plot probes and refusal counts match the pre-cache survey.",
+    "bearingRequests": 422472,
+    "reusedObservations": 270598,
+    "nativeReads": 151874,
+    "observedWallMilliseconds": {
+      "before": 52397,
+      "after": 23705
+    }
+  },
+  "woodland": {
+    "spec": "180,-1,3",
+    "state": "incomplete-settlement",
+    "plotsFound": 2,
+    "site": {
+      "id": "civ:surface-v1:180:-1:3",
+      "classification": "village",
+      "biome": "enchanted-forest",
+      "center": [
+        -295,
+        8,
+        2739
+      ],
+      "radius": 16,
+      "minY": 4,
+      "maxY": 9,
+      "bearingSamples": 21,
+      "surfaceMaterials": [
+        1,
+        403,
+        405
+      ],
+      "waterSamples": 0
+    },
+    "attempts": [
+      {
+        "id": "r2:temple:enchanted-forest:small:02",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8379,
+          "foundation-depth": 6
+        }
+      },
+      {
+        "id": "r2:temple:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8382,
+          "foundation-depth": 3
+        }
+      },
+      {
+        "id": "r2:theater:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8377,
+          "foundation-depth": 8
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:009",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8366,
+          "foundation-depth": 16,
+          "road": 3
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:010",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8354,
+          "foundation-depth": 17,
+          "road": 14
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:014",
+        "poses": 1243,
+        "refusals": {
+          "plot-surface": 1240,
+          "foundation-depth": 2
+        },
+        "origin": [
+          -321,
+          9,
+          2658
+        ],
+        "turns": 0
+      },
+      {
+        "id": "r1:house:enchanted-forest:medium:001",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8012,
+          "plot-reserved": 373
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:009",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 8005,
+          "plot-reserved": 376,
+          "road": 3,
+          "foundation-depth": 1
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:010",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7999,
+          "plot-reserved": 376,
+          "road": 8,
+          "foundation-depth": 2
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:017",
+        "poses": 3828,
+        "refusals": {
+          "plot-surface": 3469,
+          "plot-reserved": 353,
+          "road": 5
+        },
+        "origin": [
+          -286,
+          11,
+          2789
+        ],
+        "turns": 2
+      },
+      {
+        "id": "r2:temple:enchanted-forest:small:02",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7620,
+          "plot-reserved": 765
+        }
+      },
+      {
+        "id": "r2:temple:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7623,
+          "plot-reserved": 762
+        }
+      },
+      {
+        "id": "r2:theater:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7602,
+          "plot-reserved": 783
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:009",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7623,
+          "plot-reserved": 762
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:010",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7623,
+          "plot-reserved": 762
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:018",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7607,
+          "plot-reserved": 778
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:020",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7560,
+          "plot-reserved": 825
+        }
+      },
+      {
+        "id": "r2:butcher:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7607,
+          "plot-reserved": 778
+        }
+      },
+      {
+        "id": "r2:market-square:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7620,
+          "plot-reserved": 765
+        }
+      },
+      {
+        "id": "r2:tailor:enchanted-forest:small:03",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7605,
+          "plot-reserved": 780
+        }
+      },
+      {
+        "id": "r1:house:enchanted-forest:medium:001",
+        "poses": 8385,
+        "refusals": {
+          "plot-surface": 7620,
+          "plot-reserved": 765
+        }
+      }
+    ],
+    "rawBearingInventory": {
+      "site": {
+        "id": "civ:surface-v1:180:-1:3",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          -295,
+          8,
+          2739
+        ],
+        "radius": 16,
+        "minY": 4,
+        "maxY": 9,
+        "bearingSamples": 21,
+        "surfaceMaterials": [
+          1,
+          403,
+          405
+        ],
+        "waterSamples": 0
+      },
+      "span": 160,
+      "valid": 59395,
+      "tried": 103041,
+      "results": [
+        {
+          "width": 27,
+          "depth": 33,
+          "complete": 670,
+          "clearings": [
+            {
+              "x": -275,
+              "z": 2796,
+              "max": 9,
+              "min": 7
+            },
+            {
+              "x": -316,
+              "z": 2665,
+              "max": 6,
+              "min": 4
+            }
+          ]
+        },
+        {
+          "width": 40,
+          "depth": 23,
+          "complete": 148,
+          "clearings": [
+            {
+              "x": -268,
+              "z": 2797,
+              "max": 10,
+              "min": 7
+            },
+            {
+              "x": -306,
+              "z": 2697,
+              "max": 10,
+              "min": 6
+            }
+          ]
+        },
+        {
+          "width": 36,
+          "depth": 36,
+          "complete": 42,
+          "clearings": [
+            {
+              "x": -305,
+              "z": 2694,
+              "max": 10,
+              "min": 5
+            }
+          ]
+        },
+        {
+          "width": 37,
+          "depth": 32,
+          "complete": 72,
+          "clearings": [
+            {
+              "x": -270,
+              "z": 2802,
+              "max": 10,
+              "min": 7
+            },
+            {
+              "x": -306,
+              "z": 2696,
+              "max": 10,
+              "min": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "temperate": {
+    "scope": {
+      "site": "civ:surface-v1:180:4:-2",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "exactStageBundleSha256": "10d3c35613addf9cfdec01812293f42e4d84b6c5c7280463224cfc112613291b",
+    "placementSha256": "5ba49b8023282606a954b13ce2881681f8249dd469dc392770f6970aa579100d",
+    "pavedSha256": "778b216b0a1cb89052539216efb21ca339541691e34bd1d987dc38a5a2ef6a0c",
+    "linkLengths": [
+      61,
+      35,
+      85,
+      83,
+      84
+    ],
+    "batchedSearch": {
+      "hostYields": 2473,
+      "sourceEditDuringYieldRefused": true
+    },
+    "leasedWrite": {
+      "plots": 6,
+      "exactNativeOwnerBytes": true,
+      "changedEligibilityBeforeLeaseRefused": true,
+      "newSiteReservationRefused": true,
+      "revertedTerrainEditRefused": true
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "release": "20261211-v47-reviewed-world-selection-rc1",
+  "implementation": "1084b177e42cac88008c42e027fee762c2be3397",
+  "nativeSeedSelection": true,
+  "pairedGroundedWorkersSavedThroughStockMenu": true,
+  "partialOfflineRecovery": {
+    "sunshaleBytesEqual": true,
+    "sunshalePosition": [
+      -1168.6156962453495,
+      15,
+      1792.5000805052016
+    ],
+    "redwashPosition": [
+      -1084.6000625347092,
+      15,
+      1849.5083683584157
+    ],
+    "redwashIdentityAndPositionEqual": true,
+    "redwashWaitBeforeClose": 0.5333333333333333,
+    "redwashWaitAfterClose": 0.6333333333333333,
+    "actorRehydrationObservationReached": false
+  },
+  "failure": "The probe compared bytes read before pagehide against bytes after the game saved the last active workday on close.",
+  "diagnostic": {
+    "phase": "restore both generated village workdays from the offline slot",
+    "state": {
+      "notice": "",
+      "profile": {
+        "kind": "mythwrought-generation-profile",
+        "version": 1,
+        "generator": "mythwrought-world-ascension-v47",
+        "seed": 27051
+      },
+      "status": "Move, look, mine and place · ☰ for help",
+      "journal": "Trade at Saffroncup",
+      "dungeon": {
+        "id": "fd:v1:27051:0:0",
+        "graph": "fd1:45e73d4cd889a3fc",
+        "entrance": [
+          435,
+          -136,
+          139
+        ],
+        "hub": [
+          465,
+          -136,
+          139
+        ],
+        "socket": [
+          424,
+          -136,
+          139
+        ],
+        "theme": "forbidden-archives",
+        "architecture": 6,
+        "closedGates": 15
+      },
+      "mobWriter": "active",
+      "discovery": [],
+      "dungeonRevision": 0,
+      "pose": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 7,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "loadedChunks": "18",
+      "upperGpuBytes": "0",
+      "targetBlock": ""
+    },
+    "startupTimings": [
+      {
+        "phase": "create the unused reviewed generated world through stock New World",
+        "seed": 27051,
+        "elapsedMs": 41030
+      },
+      {
+        "phase": "cold-open the reviewed generated world offline",
+        "seed": 27051,
+        "elapsedMs": 22576
+      },
+      {
+        "phase": "restore both generated village workdays from the offline slot",
+        "seed": 27051,
+        "elapsedMs": 19060
+      }
+    ],
+    "errors": []
+  }
+}

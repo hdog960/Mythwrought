@@ -1,0 +1,54 @@
+{
+  "seed": 27193,
+  "target": {
+    "kind": "spore-sanctum",
+    "position": {
+      "x": 55,
+      "y": -42,
+      "z": 61
+    }
+  },
+  "nextRevision": 5,
+  "record": {
+    "site": "aw:underground25:entry-trial:3456462574:-31:-40:57:3",
+    "gate": "entry-verified",
+    "relays": {
+      "kind": "spore-relays",
+      "room": "aw:dungeon-room:2:trial",
+      "revision": 2,
+      "expectedRevision": 1,
+      "values": [
+        1,
+        0,
+        1
+      ],
+      "progress": 0,
+      "lastTick": null,
+      "complete": true,
+      "result": "request-owner-puzzle-verification"
+    },
+    "gallery": "trial-verified",
+    "sanctum": "gallery-verified"
+  },
+  "routePositions": 75,
+  "forward": {
+    "ok": true,
+    "frames": 1337,
+    "reached": 75,
+    "reason": null
+  },
+  "backward": {
+    "ok": true,
+    "frames": 1092,
+    "reached": 75,
+    "reason": null
+  },
+  "sanctumCells": 6604,
+  "exactReconstruction": true,
+  "center": {
+    "x": 71,
+    "z": 61,
+    "floor": -56,
+    "cost": 24.400000000000002
+  }
+}

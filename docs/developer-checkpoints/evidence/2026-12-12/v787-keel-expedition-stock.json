@@ -1,0 +1,61 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v102-keel-expedition",
+  "sourceVersion": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+  "errors": [],
+  "chapters": [
+    {
+      "id": "discovery:quest:frontier-expedition-bows-and-stern",
+      "name": "Two Bows and a Stern",
+      "revision": 5
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-channel-sight-glass",
+      "name": "Channel Sight Glass",
+      "revision": 9
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-turn-at-shipping",
+      "name": "A Turn at the Shipping Table",
+      "revision": 14
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-ballast-pans",
+      "name": "Two Empty Pans",
+      "revision": 18
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-sunken-measure",
+      "name": "The Sunken Measure",
+      "revision": 22
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-last-sill",
+      "name": "Return by the Last Sill",
+      "revision": 27
+    }
+  ],
+  "groundedTestStaging": true,
+  "build": "20261212-frontier-expedition-chain-rc1",
+  "stage": "complete",
+  "pass": true,
+  "questRevision": 27,
+  "harvestRevision": 9,
+  "dungeonRevision": 3,
+  "badge": {
+    "revision": 2,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:last-berth",
+      "expectedRevision": 1,
+      "sourceRevision": "adventure:keel-trim-ledger:27",
+      "evidence": "{\"questId\":\"discovery:quest:frontier-expedition-last-sill\",\"sourceGeneration\":\"adventure:keel-trim-ledger\",\"revision\":27,\"claim\":\"discovery:quest:frontier-expedition-last-sill:complete\",\"requirements\":[\"adventure:keel-trim-ledger:27\"]}"
+    },
+    "claim": "veilreach:achievement:last-berth",
+    "outcome": "{\"questId\":\"discovery:quest:frontier-expedition-last-sill\",\"sourceGeneration\":\"adventure:keel-trim-ledger\",\"revision\":27,\"claim\":\"discovery:quest:frontier-expedition-last-sill:complete\",\"requirements\":[\"adventure:keel-trim-ledger:27\"]}"
+  },
+  "recoveredLoreEntries": 6,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

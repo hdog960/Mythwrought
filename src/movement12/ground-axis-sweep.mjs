@@ -5,7 +5,7 @@ import {BLOCK,BODY_RADIUS,BODY_HEIGHT} from '../voxel.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
 import {isBiome130BlockId,biome130Block} from '../biome130-registry.mjs';
 import {isMountainV8Flora,mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
-import {VEILREACH_GRASS_ID,veilreachGrass} from '../veilreach/flora.mjs';
+import {veilreachPlant} from '../veilreach/flora.mjs';
 import {PHYSICAL_MIN_Y,PHYSICAL_MAX_Y,physicalRegionAt} from '../world-height.mjs';
 import {FULL_CUBE,validateShape} from '../voxel-shape-interactions.mjs';
 const EPS=1e-5, CONTACT=.002;
@@ -34,13 +34,14 @@ function cellBoxes(world,x,y,z){
  const id=world.get(x,y,z);
  if(id===BLOCK.AIR)return [];
  if(!Number.isInteger(id))throw Error('unverified cell');
+ const plant=veilreachPlant(id);
  let shape;
  if(isPack2LiveId(id)){
   const state=world.getPack2State?.(x,y,z);
   if(!state)throw Error('missing Pack2 state');
   if(id===76)return [];
   shape=pack2ShapeOf(id,state);
- }else if(id===VEILREACH_GRASS_ID)shape=veilreachGrass;
+ }else if(plant)shape=plant;
  else if(isMountainV8Flora(id))shape=mountainV8Material(id);
  else if(isBiome130BlockId(id))shape=biome130Block(id,world.rotationAt?.(x,y,z)??0);
  else shape=FULL_CUBE;

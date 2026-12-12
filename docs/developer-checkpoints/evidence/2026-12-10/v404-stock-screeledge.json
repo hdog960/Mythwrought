@@ -1,0 +1,133 @@
+{
+  "release": "20261210-civ-screeledge-rc1",
+  "sourceHead": "4a29ed57aa62221adaa428b1008335c57427b84c",
+  "manifestSha256": "a3d85828589433fe2e92837e759465bfb5e976bd5fa3e3aeeb123c9d77b18f28",
+  "nativePasses": 44,
+  "chromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "firstLaunch": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "coldReopenExact": true
+      }
+    },
+    "bathhouse": {
+      "marker": {
+        "id": "screeledge-switchback-stone-baths",
+        "label": "Screeledge Switchback Stone Baths",
+        "kind": "institution",
+        "x": 1866.5,
+        "y": 13,
+        "z": 2773.5
+      },
+      "discoveredThroughOriginalEntrance": true,
+      "selectedOnStockMap": true,
+      "savedMarkerExact": true
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "installedOffline": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "bathhouse": {
+      "marker": {
+        "id": "screeledge-switchback-stone-baths",
+        "label": "Screeledge Switchback Stone Baths",
+        "kind": "institution",
+        "x": 1866.5,
+        "y": 13,
+        "z": 2773.5
+      },
+      "discoveredThroughOriginalEntrance": true,
+      "selectedOnStockMap": true,
+      "savedMarkerExact": true
+    }
+  },
+  "recorderTiming": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 30,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "scene": "Seed 180 Mountain village",
+    "recorderSha256": "44265ba78343d43d94dc263ce809ce237560ef13e151686e268cbc83018af7df",
+    "physicalIphone": "pending",
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": false,
+    "clips": [],
+    "errors": [
+      "AssertionError [ERR_ASSERTION]: Genuine three seconds duration invalid: 2.159467\n    at preserveVerifiedClip (file:///workspace/work/audit-mountain-visits/tests/gameplay-recorder-browser.mjs:108:10)\n    at async file:///workspace/work/audit-mountain-visits/tests/gameplay-recorder-browser.mjs:201:23"
+    ],
+    "status": "INCOMPLETE",
+    "sceneRender": {
+      "owners": 25,
+      "upperOwners": 8,
+      "upperBytes": 387288,
+      "furnishings": 28,
+      "pack5Bytes": 88128
+    },
+    "release": "20261210-civ-screeledge-rc1",
+    "earlyStopClickMs": 3244.7999999970198,
+    "testedRuntimeHead": "4a29ed57aa62221adaa428b1008335c57427b84c",
+    "diagnosticOnly": true,
+    "decodedEarlyStopSeconds": 2.159467
+  }
+}

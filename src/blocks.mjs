@@ -1,4 +1,4 @@
-import {VEILREACH_GRASS_ID,veilreachGrass} from './veilreach/flora.mjs';
+import {VEILREACH_PLANT_IDS,veilreachPlant} from './veilreach/flora.mjs';
 // MYTHWROUGHT v0.08 — predictable, reversible basic block interactions.
 // This prototype adds no new inventory or automated mining powers.
 import {BLOCK,BODY_RADIUS,BODY_HEIGHT,raycast} from './voxel.mjs';
@@ -20,7 +20,7 @@ export const BUILD_MATERIALS=Object.freeze([BLOCK.STONE,BLOCK.WOOD,BLOCK.CRYSTAL
 export const BLOCK_NAMES=Object.freeze({
   [BLOCK.AIR]:'air',[BLOCK.GRASS]:'grass',[BLOCK.DIRT]:'earth',
   [BLOCK.STONE]:'stone',[BLOCK.WOOD]:'timber',[BLOCK.CRYSTAL]:'crystal',
-  [VEILREACH_GRASS_ID]:veilreachGrass.name,
+  ...Object.fromEntries(VEILREACH_PLANT_IDS.map(id=>[id,veilreachPlant(id).name])),
   [BLOCK.ORE]:'ore',[BLOCK.LEAVES]:'leaf canopy',[BLOCK.DEEPSTONE]:'deepstone',
   ...Object.fromEntries(Object.values(ENVIRONMENT_GROUND).map(id=>[id,environmentGround(id).name])),
   ...Object.fromEntries(BIOME130_REGISTERED_IDS.map(id=>[id,biome130Block(id).name])),

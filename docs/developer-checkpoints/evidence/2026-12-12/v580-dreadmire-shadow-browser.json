@@ -1,0 +1,190 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v83",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-dreadmire-shadow-combined-rc1",
+  "stage": "reopen the same original Eclipse Sanctum and receipts offline",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "dreadmireShadow": {
+    "site": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3",
+    "rooms": [
+      {
+        "name": "Mourning gallery",
+        "center": [
+          -1491,
+          -35,
+          1077
+        ]
+      },
+      {
+        "name": "Eclipse sanctum",
+        "center": [
+          -1459,
+          -34,
+          1070
+        ]
+      }
+    ],
+    "reached": {
+      "x": -1458.499546325736,
+      "z": 1070.5186047748089,
+      "feet": -33.99939730468752,
+      "yaw": -3.117212655488916,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "restored": {
+      "x": -1458.499546325736,
+      "z": 1070.5186047748089,
+      "feet": -33.99939730468752,
+      "yaw": -3.117212655488916,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "nativeReturn": true,
+    "ticks": [
+      3,
+      5,
+      7
+    ],
+    "receipts": [
+      {
+        "revision": 17,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 16,
+          "attemptId": "17",
+          "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"shadow\",\"position\":{\"x\":-1538,\"y\":-39,\"z\":1080},\"cell\":[-1536,-38,1080]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:17",
+        "outcome": "{\"action\":\"regional-entry\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:3:trial\",\"kind\":\"shadow-timing\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 17,
+          "attemptId": "18",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":0,\"position\":{\"x\":-1526,\"y\":-39,\"z\":1080},\"cell\":[-1526,-38,1079]},\"tick\":3}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:18",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":3,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 19,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 18,
+          "attemptId": "19",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":1,\"position\":{\"x\":-1520,\"y\":-39,\"z\":1080},\"cell\":[-1520,-38,1079]},\"tick\":5}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:19",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":5,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 20,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 19,
+          "attemptId": "20",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":2,\"position\":{\"x\":-1514,\"y\":-39,\"z\":1080},\"cell\":[-1514,-38,1079]},\"tick\":7}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:20",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":7,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 21,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 20,
+          "attemptId": "21",
+          "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"shadow\",\"position\":{\"x\":-1508,\"y\":-39,\"z\":1080},\"cell\":[-1507,-38,1080]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:21",
+        "outcome": "{\"action\":\"regional-gallery\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":7,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 21,
+          "attemptId": "22",
+          "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"shadow\",\"position\":{\"x\":-1491,\"y\":-35,\"z\":1077}},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:22",
+        "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":7,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      }
+    ],
+    "exactOfflineRecovery": true
+  },
+  "returnReceipt": {
+    "revision": 25,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:23",
+      "expectedRevision": 24,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:23\",\"revision\":23,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:23",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:23\",\"expectedRevision\":24,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

@@ -1,0 +1,98 @@
+{
+  "release": "20261210-veilreach-focus-rc1",
+  "native": {
+    "tests": 126,
+    "pass": 125,
+    "fail": 0,
+    "skipped": 1,
+    "s26PinnedParityPassed": true
+  },
+  "installed": {
+    "priorRelease": "20261129-veilreach-corrective-v2",
+    "release": "20261210-veilreach-focus-rc1",
+    "chromium": "156.0.8078.79",
+    "historicalGenerator": "mythwrought-upper-veilreach-v2",
+    "retainedPreviousAssets": 371,
+    "verifiedCandidateAssets": 812,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true
+  },
+  "connectedRepair": {
+    "anchor": {
+      "x": 40,
+      "z": 24,
+      "feet": 120
+    },
+    "rows": 185,
+    "frames": 529,
+    "priorityFrames": 280,
+    "missing": 0,
+    "errors": [],
+    "changed": 6836,
+    "ownerChecks": 185,
+    "allocations": 1,
+    "timing": {
+      "samples": 280,
+      "p95": 471.20000000018626,
+      "p99": 604.6000000000931,
+      "max": 759.1000000000931
+    },
+    "final": {
+      "updates": 3,
+      "rollbacks": 0,
+      "failed": false,
+      "peakCpu": 1519408,
+      "preparedCount": 2,
+      "allocatedBytes": 0,
+      "triangleVertices": 0
+    },
+    "error": 0,
+    "publication": {
+      "updates": 3,
+      "rollbacks": 0,
+      "failed": false,
+      "peakCpu": 1519408,
+      "preparedCount": 2,
+      "allocatedBytes": 883440,
+      "triangleVertices": 36768
+    },
+    "priorityOutcomes": [
+      {
+        "key": "sky:3,2,5",
+        "reason": "connected-admitted",
+        "removedFaces": 260,
+        "group": [
+          "sky:3,2,5",
+          "sky:3,2,6"
+        ]
+      },
+      {
+        "key": "sky:3,1,5",
+        "reason": "connected-admitted",
+        "removedFaces": 367,
+        "group": [
+          "sky:3,1,5",
+          "sky:3,1,6"
+        ]
+      },
+      {
+        "key": "sky:3,2,6",
+        "reason": "connected-admitted",
+        "removedFaces": 334,
+        "group": [
+          "sky:3,2,5",
+          "sky:3,2,6"
+        ]
+      },
+      {
+        "key": "sky:3,1,6",
+        "reason": "connected-admitted",
+        "removedFaces": 36,
+        "group": [
+          "sky:3,1,5",
+          "sky:3,1,6"
+        ]
+      }
+    ]
+  }
+}

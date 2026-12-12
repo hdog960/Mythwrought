@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {appearanceCells} from './helpers/veilreach-appearance-cells.mjs';
 import {BLOCK} from '../src/voxel.mjs';
 import {runtimeSectionBounds} from '../src/world-height.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
@@ -103,37 +104,6 @@ test('native shell uses absolute signed world coordinates, nonperiodic source an
   console.log(JSON.stringify({signedNonperiodicFaces:faces,exactMaskCovers:masks}));
 });
 
-// Independent exact per-unit appearance census. UV is affine on each
-// original quad; reconstruct its value at each unit face center.
-function appearanceCells(row){
-  const m=new Map(),v=row.values;
-  for(let i=0;i<v.length;i+=54){
-    const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
-    const a=q.map((n,j)=>n-p[j]),b=r.map((n,j)=>n-p[j]);
-    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-    const axis=n.findIndex(k=>k!==0),[u,w]=axes[axis],plane=p[axis];
-    const loU=Math.min(p[u],q[u],r[u]),hiU=Math.max(p[u],q[u],r[u]);
-    const loV=Math.min(p[w],q[w],r[w]),hiV=Math.max(p[w],q[w],r[w]);
-    const color=v.slice(i+3,i+6),tag=v[i+8];
-    const sample=(a,b,k)=>{
-      // Solve the affine map from the first triangle's two edge vectors.
-      const det=(q[u]-p[u])*(r[w]-p[w])-(q[w]-p[w])*(r[u]-p[u]);
-      const aa=((a-p[u])*(r[w]-p[w])-(b-p[w])*(r[u]-p[u]))/det;
-      const bb=((q[u]-p[u])*(b-p[w])-(q[w]-p[w])*(a-p[u]))/det;
-      const value=v[i+k]+aa*(v[i+9+k]-v[i+k])+bb*(v[i+18+k]-v[i+k]);
-      // Canonical UV is integral/half-integral here. Normalize only floating
-      // arithmetic noise in the independent barycentric reconstruction.
-      assert.ok(Math.abs(value*2-Math.round(value*2))<1e-8);
-      return Math.round(value*2)/2;
-    };
-    for(let a=loU;a<hiU;a++)for(let b=loV;b<hiV;b++){
-      const k=[axis,Math.sign(n[axis]),plane,a,b,tag,...color,
-        sample(a+.5,b+.5,6),sample(a+.5,b+.5,7)].join('|');
-      m.set(k,(m.get(k)??0)+1);
-    }
-  }
-  return m;
-}
 test('lossless atlas compaction preserves exact unit appearance and duplicate multiplicity',()=>{
   const terrain={rockSpan:()=>({minY:80,maxY:82}),
     rock:(x,y,z)=>y>=80&&y<=82?BLOCK.STONE:0,

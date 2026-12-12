@@ -346,6 +346,10 @@ test('natural island meshes are deferred on the ground and bounded in flight',()
   const {x,z,y}=createSkylands(seed).region(0,0)[0];
   const ground=[{cx:Math.floor(x/16),cz:Math.floor(z/16),section:0}];
   assert.deepEqual(planHeightStream(world,{x:x+.5,z:z+.5,feet:9},ground),ground);
+  const ascent=planHeightStream(world,{x:x+.5,z:z+.5,feet:32},ground);
+  const topSection=runtimeSectionForY(y);
+  assert.ok(world.upperNaturalOccupied(runtimeMeshKey(ground[0].cx,ground[0].cz,topSection)));
+  assert.ok(!ascent.some(c=>c.section===topSection), 'A tall island must stay out of the early ascent window');
   const high=planHeightStream(world,{x:x+.5,z:z+.5,feet:y+10},ground);
   assert.ok(high.length<=25);
   assert.ok(high.filter(c=>c.occupied).length<=8);

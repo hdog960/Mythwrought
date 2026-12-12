@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
+import { villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { inspectSavedVillageStage } from './village-plot-replay.mjs';
+import { walkResidentRoute } from './resident-route-traversal.mjs';
+
+const [stagePath, routePath, ...extra] = process.argv.slice(2);
+const streetPath = extra[0]?.startsWith('--street-routes=') && extra[0].slice('--street-routes='.length);
+assert.ok(stagePath && routePath && extra.length === Number(Boolean(streetPath)),
+  'Pass the exact city bundle and verified home route report. Add --street-routes=PATH to replay links from a house to a tavern.');
+async function readRecord(path) {
+  const bytes = await readFile(path);
+  return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+}
+const sha = value => createHash('sha256').update(value).digest('hex');
+const [bundle, verified] = await Promise.all([readRecord(stagePath), readRecord(routePath)]);
+assert.ok(bundle.layout?.endsWith('-city') && verified.exactColdHousing);
+const scope = villagePlacementStageScope(bundle.paved);
+assert.deepEqual(scope, verified.scope);
+assert.equal(sha(bundle.placement), verified.placementSha256);
+assert.equal(sha(bundle.paved), verified.pavedStageSha256);
+const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
+
+
+const street = streetPath ? await readRecord(streetPath) : null;
+if (street) {
+  assert.deepEqual(street.scope, scope);
+  assert.equal(street.placementSha256, verified.placementSha256);
+  assert.equal(street.pavedStageSha256, verified.pavedStageSha256);
+}
+const results = await inspectSavedVillageStage(bundle.paved, world => {
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  if (street) {
+    const roadWalker = { ...species, movement: { ...species.movement, stepHeight: 1.01 } };
+    return street.routes.filter(({ from, to }) =>
+      from.includes(':house:') && to.includes(':tavern:') || to.includes(':house:') && from.includes(':tavern:'))
+      .map(({ from, to, positions }) => {
+        const points = positions.map(([x, feet, z]) => {
+          const y = world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ? pavedRoadPosition(world, x, feet, z).feet : feet;
+          return [x + .5, y, z + .5];
+        });
+        return { from, to, waypoints: points.length, pathSha256: sha(JSON.stringify(points)),
+          homeToDoor: walkResidentRoute(query, points, scope.seed, roadWalker), doorToHome: walkResidentRoute(query, points.toReversed(), scope.seed, roadWalker) };
+      });
+  }
+  return verified.homes.flatMap(({ canonicalId, sourceVersion, beds }) => beds.map(({ room, anchor, route }) => {
+    assert.ok(route?.forward.ok && route.reverse.ok && route.waypoints.length === route.positions);
+    return { canonicalId, sourceVersion, room, anchor, pathSha256: sha(JSON.stringify(route.waypoints)),
+      homeToDoor: walkResidentRoute(query, route.waypoints.toReversed(), scope.seed, species), doorToHome: walkResidentRoute(query, route.waypoints, scope.seed, species) };
+  }));
+});
+if (street) assert.ok(results.length);
+else assert.equal(results.length, verified.bidirectionalHomeRoutes);
+console.log(JSON.stringify({ scope, placementSha256: verified.placementSha256, pavedStageSha256: verified.pavedStageSha256,
+  body: species.body, routes: results.length, passedBothWays: results.filter(r => r.homeToDoor.ok && r.doorToHome.ok).length,
+  ...(street ? { streetStepHeight: 1.01 } : {}),
+  results }, null, 2));

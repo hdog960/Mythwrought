@@ -1,0 +1,143 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "placementSha256": "f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41",
+  "pavedStageSha256": "a019af298e60f858f1866f49454806ec9ff8774f05c1a2ec068bc86364d91e8c",
+  "houseId": "r1:house:desert:medium:015",
+  "room": "west-bedroom",
+  "tavernId": "r1:tavern:desert:large:002",
+  "waypoints": 203,
+  "residentTerrainOwners": 50,
+  "workday": {
+    "serving": {
+      "status": {
+        "id": "citizen:32231:3:4:tavern-ledger",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tavern-ledger",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-1",
+          "position": [
+            2788.5008875967856,
+            10.999998480902757,
+            3431.4107366791272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "seconds": 108.9
+    },
+    "savedAtLedger": {
+      "movement": {
+        "shift": 0,
+        "waypoint": 201,
+        "wait": 0.06666666666666667,
+        "position": [
+          2788.5008875967856,
+          10.999998480902757,
+          3431.4107366791272
+        ],
+        "completedCycles": 0
+      },
+      "completedCycles": 0
+    },
+    "reopened": {
+      "status": {
+        "id": "citizen:32231:3:4:tavern-ledger",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-tavern-ledger",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-1",
+          "position": [
+            2788.5008875967856,
+            10.999998480902757,
+            3431.4107366791272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "seconds": 0.1
+    },
+    "departed": {
+      "status": {
+        "id": "citizen:32231:3:4:tavern-ledger",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-bedside",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-1",
+          "position": [
+            2788.5007680468766,
+            10.999998480902757,
+            3431.288070070717
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "seconds": 4.9
+    },
+    "returned": {
+      "status": {
+        "id": "citizen:32231:3:4:tavern-ledger",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "rest-at-bedside",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-1",
+          "position": [
+            2637.619952708379,
+            10.000005425347188,
+            3436.500000000463
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "seconds": 108.5
+    },
+    "savedAtHome": {
+      "movement": {
+        "shift": 1,
+        "waypoint": 201,
+        "wait": 0.03333333333333333,
+        "position": [
+          2637.619952708379,
+          10.000005425347188,
+          3436.500000000463
+        ],
+        "completedCycles": 0
+      },
+      "completedCycles": 0
+    },
+    "completedWorkday": {
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          2637.6812860417126,
+          10.000005425347188,
+          3436.5000000004306
+        ],
+        "completedCycles": 1
+      },
+      "completedCycles": 1
+    }
+  },
+  "productionAdmitted": false
+}

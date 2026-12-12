@@ -1,0 +1,524 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:-88:3:1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "cityStageSha256": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+  "pavedStageSha256": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e",
+  "exactBuilderNativeVersions": 14,
+  "exactBuilderVisualVersions": 14,
+  "versionsWithArchivedVisuals": 20,
+  "additionalStockCaptures": 6,
+  "archivedCaptures": 84,
+  "cityAdmissions": 0,
+  "buildings": [
+    {
+      "canonicalId": "r2:jeweler:temperate:medium:01",
+      "sourceVersion": "91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1",
+      "origin": [
+        2612,
+        9,
+        1003
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "jeweler",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/workshops-and-markets-native.json",
+        "sha256": "46c48106fd362085dc9a5c187c3a2349e4a81563061909b6f7588ee4e98a9f55",
+        "snapshot": "ac603cbc33904123d74ac698cf80504ce96bbcded75392a4c8a0e949bb5a18a4"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/goldleaf-visuals/manifest.json",
+          "sha256": "de7ee3f410bd0e37c125dd023c19ab0473b9c9af3627fba046f9e020e0db561a",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:018",
+      "sourceVersion": "baa129ad11cc77d79c9512f1803cc66c998f64757290a49e18dca697cb6e5127",
+      "origin": [
+        2740,
+        11,
+        1133
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/temperate-medium-dwellings-native.json",
+        "sha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+        "snapshot": "a82d2ec69ae1f2d5ae542ca5d29445b4da322e52e6e24550b90b8bd9f694f6de"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/orchardgate-visuals/manifest.json",
+          "sha256": "6463485e702ab18f8da9d261a1a63319207344d040f2588031684078ec2b2d80",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:011",
+      "sourceVersion": "841d225a4010f9808d7ffa0531e68ec1ada2a896fdf5978989a1d4350c4df125",
+      "origin": [
+        2612,
+        10,
+        1273
+      ],
+      "turns": 3,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/medium-dwellings-native.json",
+        "sha256": "8dd5c4d441398fe83efcc3a19475930838f7d2bd650c685194e3e47e5ba89d03",
+        "snapshot": "ee57529b497a6a4d47c039585cf3d6c1c17ed0da885b077280f9c920d548c530"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/millreed-visuals/manifest.json",
+          "sha256": "6726275cc4f61111797c04cf5f4e25e21f257424b6cdbcc8d7f80112f4ac0587",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:farm-barn:temperate:medium:001",
+      "sourceVersion": "b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e",
+      "origin": [
+        2492,
+        8,
+        1385
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "farm-barn",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-entrances/farm-barn-temperate-medium-001.png",
+        "sha256": "7d98c97e1a913c3ab4ec3ee7da3c386819d74960dd2f596916f8449fde95842b",
+        "origin": [
+          2492,
+          8,
+          1385
+        ],
+        "turns": 0,
+        "release": "20261210-veilreach-focus-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:inn:temperate:medium:004",
+      "sourceVersion": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+      "origin": [
+        2612,
+        8,
+        1389
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "inn",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/inns-and-taverns-native.json",
+        "sha256": "d3eeb41bcd3af7d220c695a424453894a4f5bf2957891e197253bcac6ff6de8a",
+        "snapshot": "38bc094a27d82d4d05fad0eab49a4b30d3c3f8825cc053a6daab2357a7984cb4"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/spinnerbrook-visuals/manifest.json",
+          "sha256": "6922418f5b065ba4f500a34c66f24d845a80763c127adc0eab221b1f0ba7103f",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:015",
+      "sourceVersion": "a016cb6a9f1da45d9a0cd4880896dffbd9c9f4c9f8fc27908bf5d9d2662682eb",
+      "origin": [
+        2500,
+        10,
+        1149
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/temperate-medium-dwellings-native.json",
+        "sha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+        "snapshot": "abfce0e3f715378a221f0ed58bfc7607b0eb8f4a5c41fe1f14f6df76c0884931"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/meadowford-visuals/manifest.json",
+          "sha256": "495c312c70418b7699d7735b47479208886ed9b01d31e5e1cfbef855fe16f2ad",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:04",
+      "sourceVersion": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+      "origin": [
+        2638,
+        7,
+        1121
+      ],
+      "turns": 0,
+      "size": "large",
+      "category": "market-square",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/regional-markets-native.json",
+        "sha256": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "c681e7c48b9e852fb7ad4a6db7d6db23792050f468d0a3ea8222fa90880b6a6f"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/alderfen-visuals/manifest.json",
+          "sha256": "e3c0c173e87d32dc4c78c062303284b44e41d06470a33849744054e61ce1cf73",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:large:013",
+      "sourceVersion": "148e9b90940066addbaae39cf7dd1d340b81d67df78141efe6ec98d466652264",
+      "origin": [
+        2394,
+        8,
+        1361
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/winter-and-temperate-large-houses-native.json",
+        "sha256": "a666e801e86de3376728bea6579b662df0ccfa981cf28b474069c3bff86e2150",
+        "snapshot": "c6361a0ab3c36918a18e69cfb26b83c8b42859cb2e6f946ed91172233565002f"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/aldermere-visuals/manifest.json",
+          "sha256": "5b3a2d8da6389fb5e29286560a30d733ca57488afbfe5b63fcc6d337a6738bf7",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:012",
+      "sourceVersion": "bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e",
+      "origin": [
+        2736,
+        11,
+        1449
+      ],
+      "turns": 3,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/temperate-medium-dwellings-native.json",
+        "sha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+        "snapshot": "a3f93bf383d4c12902d72abf78b7ccb26b2bccc8eeb7d023d90701d8aded89fc"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/hazelbarrow-visuals/manifest.json",
+          "sha256": "d76603f135ee9d358b2a83cbc733c5d9453bdd8fdd04d4a89c72548f4daf82ee",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:016",
+      "sourceVersion": "d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859",
+      "origin": [
+        2540,
+        9,
+        1181
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/temperate-medium-dwellings-native.json",
+        "sha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+        "snapshot": "33211372dc64e5983dc65ee143fcdd616e59a9bfef2c27e1c9bc36f05f0d7215"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/bramblebend-visuals/manifest.json",
+          "sha256": "8878bc046e90752bcb270b5530ccfd2495809683c99874f384f106cb5868cf80",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:stable:temperate:large:001",
+      "sourceVersion": "428dd80a46850418d1f6fabcac93bb4e5f0329fa4edef308701e87c4e48a2723",
+      "origin": [
+        2736,
+        9,
+        961
+      ],
+      "turns": 3,
+      "size": "large",
+      "category": "stable",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/woodland-and-highland-services-native.json",
+        "sha256": "4a2a6f16bc7fedcccbc7417a9daed2e58177da405aca101bbffc66c2714aa554",
+        "snapshot": "da0af21b63039f4b2b1cbb405b58b7691148cc7f0cedd612172f9e218054f039"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/greenhalter-visuals/manifest.json",
+          "sha256": "68b35874ba1aaf6cbd5e5130a023cb0bc77ddd3573b337adfc31c99f688021fa",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:temple:temperate:medium:02",
+      "sourceVersion": "7cca532102b693c767bb6ff81ca8e45bcddc6eb00cf44378454214fc728d67c1",
+      "origin": [
+        2388,
+        10,
+        1277
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "temple",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/released-temples-native.json",
+        "sha256": "7fae5faefff913423494538d1bd68cdb6b8a8ec463f415a464d688ec727f7a86",
+        "snapshot": "1ea5ba9f6383819a87c3cb4bf8eb5621edf968bb5b0aa41b2d981ca87118c37a"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/yewlit-visuals/manifest.json",
+          "sha256": "41b22f4ada88f19c299c95f73a4122deb144f69c57dfed4577867dadd43709ce",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:tavern:temperate:large:002",
+      "sourceVersion": "1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec",
+      "origin": [
+        2360,
+        9,
+        1005
+      ],
+      "turns": 0,
+      "size": "large",
+      "category": "tavern",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/inns-and-taverns-native.json",
+        "sha256": "d3eeb41bcd3af7d220c695a424453894a4f5bf2957891e197253bcac6ff6de8a",
+        "snapshot": "c2644ca0126f3eed69265b0207ba8691a7e3c20733e35e98d43cbd9206f7506b"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/clovercask-visuals/manifest.json",
+          "sha256": "e936842a8186c2f847fe0e8b5631c7a8d629267bc61cda3e428d7bcc9197d71e",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:019",
+      "sourceVersion": "bb41fcde7b7581216f5b602cd6fce60af2827858e730f4a48b6004a5fdebd850",
+      "origin": [
+        2740,
+        10,
+        1073
+      ],
+      "turns": 2,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/temperate-medium-dwellings-native.json",
+        "sha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+        "snapshot": "922ff9740436f531206bb917f35ed940a1e34d51cc010446aae09ab5bf003354"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/ashdell-visuals/manifest.json",
+          "sha256": "37ae30cfa09426f3745b0cc28be9799c98ba498afc0eff63eeb9057b6a82357b",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:020",
+      "sourceVersion": "350ab2eebfa2c39d664bf4a7f708d595e8009a4abb05a4689679f5509bee57cf",
+      "origin": [
+        2784,
+        8,
+        1367
+      ],
+      "turns": 3,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/temperate-medium-dwellings-native.json",
+        "sha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+        "snapshot": "e51aadc023fd02bbd2f1c6fdc347cf5eb0c32858684dde52732b51f6a75315ad"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/cloverridge-visuals/manifest.json",
+          "sha256": "7a4a767faabf8a8837c2e6f9107069d94a2ac20c202feab014258e309a11de24",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:bathhouse:temperate:large:001",
+      "sourceVersion": "893a80460b38404c5dd02bd7a0538a0ad4d9cfddd333aacc46dcac8ccde18da5",
+      "origin": [
+        2512,
+        9,
+        1261
+      ],
+      "turns": 0,
+      "size": "large",
+      "category": "bathhouse",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-entrances/bathhouse-temperate-large-001.png",
+        "sha256": "4969cf445358ac1cd366ad07014ffc986b7e4a3c07a6e9f581b4ef5979c14761",
+        "origin": [
+          2512,
+          9,
+          1261
+        ],
+        "turns": 0,
+        "release": "20261210-veilreach-focus-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:greenhouse:temperate:medium:001",
+      "sourceVersion": "e7b8a749e04d4b8344d59722b3dd0a03d3fc40ba5a746dcc585f4df7270251b8",
+      "origin": [
+        2536,
+        11,
+        1115
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "greenhouse",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-entrances/greenhouse-temperate-medium-001.png",
+        "sha256": "125c326f0a018dbb6ebd9e23b973fae6901335f24773bf8861f4e3583335bf3b",
+        "origin": [
+          2536,
+          11,
+          1115
+        ],
+        "turns": 0,
+        "release": "20261210-veilreach-focus-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r4:healers-house:temperate:medium:01",
+      "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+      "origin": [
+        2397,
+        7,
+        929
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "healers-house",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-entrances/healers-house-temperate-medium-01.png",
+        "sha256": "0c2efac7372feaca6bc5985655a7a76e09f171aac68f7a7d7431663dc9128b56",
+        "origin": [
+          2397,
+          7,
+          929
+        ],
+        "turns": 0,
+        "release": "20261210-veilreach-focus-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r4:library:temperate:medium:01",
+      "sourceVersion": "f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c",
+      "origin": [
+        2788,
+        10,
+        1506
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "library",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-entrances/library-temperate-medium-01.png",
+        "sha256": "6eb9ddb78816db773e4bf7c2eb0f036c2bbcbb33d028331160c52977f913567d",
+        "origin": [
+          2788,
+          10,
+          1506
+        ],
+        "turns": 0,
+        "release": "20261210-veilreach-focus-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r4:schoolhouse:temperate:medium:01",
+      "sourceVersion": "0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb",
+      "origin": [
+        2913,
+        8,
+        1301
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "schoolhouse",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-entrances/schoolhouse-temperate-medium-01.png",
+        "sha256": "0de90ee2142443981837dac61b1cf0fd4cfb9a758982c685756cc8c3f16ce2f7",
+        "origin": [
+          2913,
+          8,
+          1301
+        ],
+        "turns": 0,
+        "release": "20261210-veilreach-focus-rc1"
+      },
+      "approvedSettlementClasses": []
+    }
+  ]
+}

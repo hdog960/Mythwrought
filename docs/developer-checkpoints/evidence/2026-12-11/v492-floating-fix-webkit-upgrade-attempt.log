@@ -1,0 +1,35 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Prior Home Screen shell ready 20261129-veilreach-corrective-v2 371
+Home Screen failure state {
+  profile: undefined,
+  release: '20261211-floating-fix-device-candidate-rc1',
+  distanceVertices: undefined,
+  nativeRenderer: undefined,
+  pendingChunks: undefined,
+  notice: undefined,
+  saveKeys: [
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-exploration-v1-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-mobs-v1-seed-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-navigation00-observations-v1-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-sky-s1-clock-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-sky-s3-lunar-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-backup-v009',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-four-biomes-profile-v1',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-four-biomes-profile-v1-journal',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-integrity-v009'
+  ]
+} []
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at settle (/workspace/work/mythwrought-floating-fix-v492/tests/veilreach-home-screen-browser.mjs:78:23)
+    at reload (/workspace/work/mythwrought-floating-fix-v492/tests/veilreach-home-screen-browser.mjs:94:9)
+    at async file:///workspace/work/mythwrought-floating-fix-v492/tests/veilreach-home-screen-browser.mjs:206:3 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

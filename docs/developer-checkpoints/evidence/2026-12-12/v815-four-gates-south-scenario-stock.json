@@ -1,0 +1,75 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v107-south-wall",
+  "scenario": "veilreach:event:four-gates-south",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      597,
+      156,
+      636
+    ]
+  ],
+  "build": "20261212-frontier-scenarios-rc2",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "shortcutRefused": true,
+  "expiredRevision": 2,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:four-gates-south:3",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v107-south-wall",
+        "generation": "celestial-frontier-four-gates-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 3,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:gates-junction",
+      "committedMs": 1797099379125,
+      "phaseMs": 882231
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:four-gates-south:4",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v107-south-wall",
+        "generation": "celestial-frontier-four-gates-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 4,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:gates-south-wall",
+      "committedMs": 1797099400465,
+      "phaseMs": 903571
+    },
+    "recognition": "Observed the South Wall from the lattice junction."
+  },
+  "proof": {
+    "point": [
+      597,
+      156,
+      636
+    ],
+    "span": {
+      "source": "gates-junction:gates-south-wall",
+      "kind": "frontier-route-segment-completed",
+      "from": [
+        597,
+        592
+      ],
+      "to": [
+        597,
+        615
+      ]
+    }
+  },
+  "badge": "veilreach:achievement:wall-in-the-sun",
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
+import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
+import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
+import { readVillagePlacementSave, villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
+import { encodeVillagePlacementStage, openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
+import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
+import { Pack2LiveWorld } from '../src/pack2-world.mjs';
+import { BLOCK } from '../src/voxel.mjs';
+import { openVillageDraft, storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
+
+test('a mixed settlement witness owns its original Pack 3 bytes and recovers the interrupted native primary', async () => {
+  const file = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json', import.meta.url);
+  const { site, plan } = JSON.parse(await readFile(file, 'utf8'));
+  const [, , seed] = site.id.split(':').map(Number);
+  const generator = 'mythwrought-world-ascension-v45';
+  const scope = { site: site.id, seed, generator };
+  const keyOptions = { includePack3: true };
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged: draft, before } = await openVillageDraft(world, undefined, keyOptions);
+  const { x, fromY, z } = plan.foundation[0];
+  const roofRow = { at: [-1889, 22, 364], asset: 'pack3:023', orientation: 0 };
+
+  function write(writes, candidate) {
+    const pack3 = createPack3LiveBridge(candidate, writes);
+    assert.deepEqual(pack3.placeMany([roofRow]), { ok: true, added: 1 });
+    assert.ok(candidate.set(x, fromY, z, BLOCK.STONE));
+    assert.ok(saveM2World(writes, candidate).ok);
+  }
+  write(storage, draft);
+  const staged = readVillagePlacementSave(storage, seed, keyOptions);
+  const record = encodeVillagePlacementStage({ ...scope, plans: [plan], before, staged });
+  assert.equal(JSON.parse(record).version, 8);
+  const duplicateService = ['01', '02'].map(number => ({ ...plan, canonicalId: 'r2:butcher:snow:small:' + number }));
+  assert.throws(() => encodeVillagePlacementStage({ ...scope, plans: duplicateService, before, staged }),
+    /Settlement repeats building type: butcher/);
+  const { stage } = openVillagePlacementStage(record, scope);
+  assert.deepEqual(stage.before, before);
+  assert.deepEqual(stage.staged, staged);
+
+  const options = { isolated: false, scope, verifyWriteAuthority: identity =>
+    identity.seed === seed && identity.site === scope.site && identity.generator === generator };
+  const { pack3: omittedBefore, ...legacyBefore } = before;
+  const { pack3: omittedStaged, ...legacyStage } = staged;
+  assert.deepEqual(omittedBefore, [null, null]);
+  const oldRecord = encodeVillagePlacementStage({ ...scope, plans: [plan], before: legacyBefore, staged: legacyStage });
+  assert.equal(JSON.parse(oldRecord).version, 1);
+  const oldStore = storageForVillageImage(seed, legacyBefore);
+  const [roofKey] = villagePlacementSaveKeys(seed, keyOptions).pack3;
+  await withVillagePlacementOwner({ ...options, storage: oldStore }, async owner => {
+    assert.equal((await owner.prepare(oldRecord)).state, 'prior');
+    await assert.rejects(owner.apply(writes => writes.setItem(roofKey, omittedStaged[0])), /outside the recorded save slot/);
+    assert.equal(oldStore.getItem(roofKey), null);
+  });
+
+  const target = storageForVillageImage(seed, before);
+  const witnessKey = villagePlacementWitnessKey(seed);
+  const [primary] = villagePlacementSaveKeys(seed).base;
+  const repaired = await withVillagePlacementOwner({ ...options, storage: target }, async owner => {
+    assert.equal((await owner.prepare(record)).state, 'prior');
+    assert.match(target.getItem(witnessKey), /^mythwrought-civ-witness-gzip-v1:/);
+    assert.equal((await owner.apply(writes => {
+      const { world: candidate } = openM2World(writes, planM2WorldChoice(String(seed)));
+      write(writes, candidate);
+    })).state, 'staged');
+    target.setItem(primary, before.base[0]);
+    assert.equal(owner.read().state, 'journal-recoverable');
+    return owner.repair();
+  });
+  assert.deepEqual(repaired, { ok: true, state: 'staged', repaired: true });
+  assert.deepEqual(readVillagePlacementSave(target, seed, keyOptions), staged);
+  const { world: cold } = openM2World(target, planM2WorldChoice(String(seed)));
+  assert.equal(createPack3LiveBridge(cold, target).runtime.serialize(), staged.pack3[0]);
+});
+
+test('multiple hearth roofs in one draft retain the previous committed roof image', async () => {
+  const seed = 180;
+  const generator = 'mythwrought-world-ascension-v45';
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged, layers } = await openVillageDraft(world, undefined, { includePack3: true });
+  const at = [-1889, 22, 364], asset = 'pack3:025';
+  assert.ok(layers.pack3.placeMany([{ at, asset, orientation: 0 }]).ok);
+  const prior = storage.getItem(layers.pack3.key);
+  const plots = [-1888, -1887].map(x => ({
+    overlay: { staticPlacements: [{ at: [x, 22, 364], asset, orientation: 'none' }], doors: [] },
+    plan: { foundation: [], foundationCells: 0, turns: 0 },
+    at: cell => cell,
+  }));
+  placeHouses(staged, layers, plots);
+  assert.equal(storage.getItem(layers.pack3.backupKey), prior);
+  const entries = JSON.parse(storage.getItem(layers.pack3.key)).entries;
+  assert.deepEqual(entries.map(row => row.at[0]), [-1889, -1888, -1887]);
+  assert.ok(entries.every(row => row.asset === asset && row.orientation === 0));
+});
+
+test('hearth Pack 1 construction preserves its resolved variant and transformed explicit support', async () => {
+  const seed = 180;
+  const generator = 'mythwrought-world-ascension-v45';
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged, layers } = await openVillageDraft(world);
+  const at = ([x, y, z]) => [500 - z, 24 + y, 500 + x];
+  const foliage = { at: [2, 0, 0], asset: 'pack1:052', numericId: 27, orientation: 'north' };
+  const cornice = { at: [0, 0, 0], asset: 'pack1:005', orientation: 'north' };
+  const supportAt = [2, 0, 1];
+  const plan = { foundation: [], foundationCells: 0, turns: 1 };
+  assert.ok(staged.set(...at(supportAt), BLOCK.STONE));
+  const overlay = { staticPlacements: [cornice, foliage], doors: [] };
+  assert.throws(() => placeHouses(staged, layers, [{ overlay, plan, at }]), /explicit adjacent wall support/);
+  assert.equal(layers.manual14.layer.size(), 0);
+  placeHouses(staged, layers, [{ overlay: { ...overlay, staticPlacements: [cornice, { ...foliage, supportAt }] }, plan, at }]);
+  assert.ok(saveM2World(storage, staged).ok);
+
+  const { world: cold } = openM2World(storage, planM2WorldChoice(String(seed)));
+  const { layer, blocked } = createManual14SavedBridge(cold, storage);
+  assert.equal(blocked, null);
+  const savedCornice = layer.get(at(cornice.at));
+  assert.deepEqual([savedCornice.numericId, savedCornice.orientation, savedCornice.variant], [13, 1, 'lower']);
+  const savedFoliage = layer.get(at(foliage.at));
+  assert.equal(savedFoliage.numericId, foliage.numericId);
+  assert.deepEqual(savedFoliage.supportAt, at(supportAt));
+});

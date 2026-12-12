@@ -4,8 +4,9 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {WORLD_ASCENSION_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_LOWEST_STAIR_GENERATOR} from '../src/environment-ground.mjs';
 import {GAME_RELEASE} from '../src/app-update.mjs';
+import {SELECTED_SEED_KEY} from '../src/seeds.mjs';
 
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 const out=process.env.VEILREACH_EVIDENCE??'artifacts/mounted-gameplay';
@@ -79,15 +80,12 @@ page.on('pageerror',e=>{console.error(e);report.errors.push(e.message);});
 report.webglWarnings=[];page.on('console',msg=>{const s=msg.text();if(/WebGL.*(?:INVALID_|error|invalid)/i.test(s)){report.webglWarnings.push(s);console.log('WEBGL WARNING',s);}});
 page.on('dialog',d=>d.accept());
 try{
-  await page.addInitScript(({key,save,seed})=>{
-    if(localStorage.getItem(key)===null)localStorage.setItem(key,save);
-    // Supply a repeatable random seed to the actual NEW WORLD pathway.
-    const get=crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues=array=>{
-      if(array instanceof Int32Array&&array.length===1){array[0]=seed;return array;}
-      return get(array);
-    };
-  },{key:oldKey,save:oldSave,seed});
+  await page.addInitScript(({key,save,selection})=>{
+    if(localStorage.getItem(key)===null){
+      localStorage.setItem(key,save);
+      localStorage.setItem(selection,'179');
+    }
+  },{key:oldKey,save:oldSave,selection:SELECTED_SEED_KEY});
   if(stripDiagnostic)await page.addInitScript(()=>{
     // Test-only source instrumentation. No physical or proxy ownership,
     // draw order, depth, scene state or production shader file changes.
@@ -144,8 +142,9 @@ try{
   const legacy=await stats();
   assert.equal(legacy.distanceVertices,0);
   await openMenu();
-  await page.locator('#newWorld').click();
-  await wait(g=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===g,WORLD_ASCENSION_GENERATOR);
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').click();
+  await wait(g=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===g,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
   await start();
   const oldAfterAdmission=await page.evaluate(key=>localStorage.getItem(key),oldKey);
   assert.equal(oldAfterAdmission,oldSave);
@@ -153,6 +152,8 @@ try{
     historicalSaveUnchanged:true});
   await openMenu();
   await page.locator('#skySetDay').click();
+  await page.locator('#advancedMenu summary').click();
+  await page.locator('#startRendererCapture').click();
   await closeMenu();
   await page.locator('#g2bFlightEnable').check();
   await aim(crown.x,crown.y-15,crown.z);
@@ -327,6 +328,22 @@ try{
   const restoredDetail=await mounted();assert.ok(restoredDetail.allocatedBytes<=884736&&restoredDetail.triangleVertices<=36864&&restoredDetail.peakCpu<=2097152);
   assert.equal(restoredDetail.lastFailure,null);assert.equal(restoredDetail.upstreamErrors,0);
   accept('contextNativeDetail',{mount:restoredDetail,priority:await priority(),attempt:await attempt()});await shot('05-mounted-context-native.png');
+  await doubleTap();
+  await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
+  const landing=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(landing.feet>=100);
+  accept('landing',landing);
+  await openMenu();
+  await page.locator('#advancedMenu summary').click();
+  await page.locator('#runAudit').click();
+  await wait(()=>document.querySelector('#auditReport').value.includes('VEILREACH FLIGHT CAPTURE'));
+  const deviceText=await page.locator('#auditReport').inputValue();
+  assert.ok(deviceText.includes('Build '+GAME_RELEASE));
+  const capture=JSON.parse(deviceText.split('\nVEILREACH FLIGHT CAPTURE · FOREGROUND SUBMITTED FRAMES\n').at(-1));
+  assert.ok(capture.mountedFrames>0&&capture.uploadedBytes>0);
+  assert.ok(capture.foregroundFrameIntervals.p99Ms>0&&capture.peaks.visibleVolumes>0);
+  assert.equal(capture.contextLosses,1);
+  accept('deviceCapture',capture);
   assert.equal(flightErrors,0,'renderer failure recorded during flight');
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.screenshotFailures=screenshotFailures;
   assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');

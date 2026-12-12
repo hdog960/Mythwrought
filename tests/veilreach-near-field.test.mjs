@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
+import {atlasAppearance} from './helpers/veilreach-appearance-cells.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {createVeilreachColumnCache,veilreachMiddleFieldEligible,prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachVisualNear,veilreachFlightLead,veilreachRootContacts,veilreachDrawRanges,chunkMesh,veilreachEdgeFaces,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 
@@ -26,7 +28,16 @@ test('altitude and lateral drift recenter without cancelling a bounded pending j
 // Exact released seed-180 source survey: the initial whole-island tier change
 // lost the named near owners. The corrected candidate must retain those
 // witnesses, increase near-field vertex representation, and stay bounded.
-// Vertex count is a geometry proxy, not a visual or performance acceptance.
+// Signed samples also require exact surface and vegetation coverage after compaction.
+const signedNearField=JSON.parse(readFileSync(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-10/v392-veilreach-signed-near-field.json',import.meta.url),'utf8'));
+function assertSignedNearField(pose,near,vertices,plants=0){
+  const witness=signedNearField.sites.find(({x,z,feet})=>x===pose.x&&z===pose.z&&feet===pose.feet);
+  assert.ok(witness);
+  const {vertices:referenceVertices,vegetationVertices,...appearance}=witness.reference;
+  assert.ok(referenceVertices>=vertices&&vegetationVertices>=plants);
+  assert.deepEqual(atlasAppearance(near),appearance);
+}
 const scenarios=[
  {x:56,z:40,feet:120,baselineNear:15576,refinedNear:18618,baselineOwners:188,keys:[
  'sky:3,3,4','sky:4,2,5','sky:4,1,4','sky:1,2,2','sky:3,0,4','sky:3,0,3',
@@ -47,7 +58,9 @@ for(const pose of scenarios)test('near-field refinement preserves contour witnes
   const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-pose.x,0,pose.x-(row.cx+1)*16),
     Math.max(row.cz*16-pose.z,0,pose.z-(row.cz+1)*16))<=32);
   const nearVertices=near.reduce((n,row)=>n+row.values.length/9,0);
-  assert.ok(nearVertices>=pose.refinedNear&&nearVertices>pose.baselineNear);
+  assert.ok(nearVertices>pose.baselineNear);
+  if(pose.x<0)assertSignedNearField(pose,near,pose.refinedNear);
+  else assert.ok(nearVertices>=pose.refinedNear);
   if(pose.x===56){
     for(const [cx,cz,root] of [[2,2,'tree:47,46'],[3,3,'tree:60,50'],[2,3,'tree:44,50']])
       assert.equal(veilreachRootContacts(terrain,cx,cz,rows.filter(r=>r.cx===cx&&r.cz===cz)).get(root),true,root);
@@ -84,11 +97,7 @@ for(const pose of [
   assert.ok(rows.length>=pose.owners);
   const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-pose.x,0,pose.x-(row.cx+1)*16),
     Math.max(row.cz*16-pose.z,0,pose.z-(row.cz+1)*16))<=32);
-  assert.ok(near.reduce((n,row)=>n+row.values.length/9,0)>=pose.near);
-  let plants=0;
-  for(const row of near)for(let i=8;i<row.values.length;i+=9)
-    if(row.values[i]===516||row.values[i]===530)plants++;
-  assert.ok(plants>=pose.plants);
+  assertSignedNearField(pose,near,pose.near,pose.plants);
   assert.ok(veilreachAtlasStorageBytes(rows.reduce((n,row)=>n+row.values.length/9,0))<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 

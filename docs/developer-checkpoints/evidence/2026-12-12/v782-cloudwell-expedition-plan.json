@@ -1,0 +1,295 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v99-cloudwell-expedition",
+  "previous": "mythwrought-world-ascension-v90-cloudwell-sounding-vault",
+  "sourceVersion": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+  "starter": [
+    {
+      "cell": [
+        38,
+        9,
+        94
+      ],
+      "aim": [
+        38.5,
+        9.5,
+        94.5
+      ],
+      "stance": [
+        37.5,
+        8,
+        93.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        166,
+        493
+      ],
+      "aim": [
+        292.5,
+        166.5,
+        493.5
+      ],
+      "stance": [
+        291.5,
+        167,
+        492.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        168,
+        495
+      ],
+      "aim": [
+        292.5,
+        168.5,
+        495.5
+      ],
+      "stance": [
+        291.5,
+        168,
+        494.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        170,
+        498
+      ],
+      "aim": [
+        292.5,
+        170.5,
+        498.5
+      ],
+      "stance": [
+        291.5,
+        169,
+        497.5
+      ]
+    },
+    {
+      "cell": [
+        275,
+        166,
+        524
+      ],
+      "aim": [
+        275.42,
+        166.28,
+        524.47
+      ],
+      "stance": [
+        278.5,
+        165,
+        529.5
+      ]
+    },
+    {
+      "cell": [
+        288,
+        167,
+        495
+      ],
+      "aim": [
+        288.42,
+        167.28,
+        495.47
+      ],
+      "stance": [
+        283.5,
+        165,
+        492.5
+      ]
+    }
+  ],
+  "ore": {
+    "cell": [
+      537,
+      168,
+      591
+    ],
+    "aim": [
+      537.5,
+      168.5,
+      591.5
+    ],
+    "stance": [
+      538.5,
+      170,
+      591.5
+    ]
+  },
+  "bloom": {
+    "cell": [
+      561,
+      159,
+      580
+    ],
+    "aim": [
+      561.5,
+      159.5,
+      580.5
+    ],
+    "stance": [
+      560.5,
+      160,
+      580.5
+    ]
+  },
+  "islands": {
+    "veilreach:island:cloudwell-shelf": [
+      496.5,
+      147,
+      516.5
+    ],
+    "veilreach:island:cloudwell-terraces": [
+      568.5,
+      147,
+      516.5
+    ],
+    "veilreach:island:cloudwell-crown": [
+      568.5,
+      152,
+      596.5
+    ]
+  },
+  "rooms": {
+    "veilreach:cloudwell-sounding-vault:rim-entry": [
+      583.5,
+      144,
+      596.5
+    ],
+    "veilreach:cloudwell-sounding-vault:return-bench": [
+      574.5,
+      144,
+      596.5
+    ],
+    "veilreach:cloudwell-sounding-vault:rib-workshop": [
+      574.5,
+      144,
+      604.5
+    ],
+    "veilreach:cloudwell-sounding-vault:echo-lane": [
+      565.5,
+      144,
+      596.5
+    ],
+    "veilreach:cloudwell-sounding-vault:fifth-sounding": [
+      556.5,
+      144,
+      596.5
+    ]
+  },
+  "dungeon": {
+    "id": "veilreach:cloudwell-sounding-vault",
+    "puzzle": {
+      "id": "puzzle:resonance-table",
+      "roomId": "resonance-table",
+      "kind": "rune-sequence",
+      "target": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "stations": [
+        {
+          "id": "station-0",
+          "cell": [
+            562,
+            144,
+            604
+          ]
+        },
+        {
+          "id": "station-1",
+          "cell": [
+            565,
+            144,
+            601
+          ]
+        },
+        {
+          "id": "station-2",
+          "cell": [
+            568,
+            144,
+            604
+          ]
+        },
+        {
+          "id": "station-3",
+          "cell": [
+            565,
+            144,
+            607
+          ]
+        }
+      ],
+      "clue": "Follow the rib marks in the order ridge, lower rim, basin, sheltered mouth."
+    },
+    "reward": {
+      "room": "fifth-sounding",
+      "item": "veilreach:artifact:cloudwell-resonator"
+    },
+    "door": [
+      [
+        560,
+        144,
+        595
+      ],
+      [
+        560,
+        145,
+        595
+      ],
+      [
+        560,
+        146,
+        595
+      ],
+      [
+        560,
+        144,
+        596
+      ],
+      [
+        560,
+        145,
+        596
+      ],
+      [
+        560,
+        146,
+        596
+      ],
+      [
+        560,
+        144,
+        597
+      ],
+      [
+        560,
+        145,
+        597
+      ],
+      [
+        560,
+        146,
+        597
+      ]
+    ],
+    "rewardStand": [
+      556.5,
+      144,
+      596.5
+    ]
+  },
+  "preservedOriginalDungeon": true,
+  "sourceSavePreserved": true
+}

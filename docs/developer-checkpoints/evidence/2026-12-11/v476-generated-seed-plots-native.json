@@ -1,0 +1,200 @@
+{
+  "seed": 27193,
+  "arrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 225.5,
+    "feet": 25,
+    "z": -556.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 226,
+      "y": 25,
+      "z": -557
+    }
+  },
+  "durationMs": 1440000,
+  "sites": [
+    {
+      "plant": "aw:cloud-clover",
+      "item": "clover-seed",
+      "original": {
+        "cell": [
+          221,
+          26,
+          -556
+        ],
+        "aim": [
+          221.5,
+          26.25,
+          -555.5
+        ],
+        "route": [
+          [
+            225,
+            25,
+            -557
+          ]
+        ]
+      },
+      "plot": {
+        "cell": [
+          222,
+          27,
+          -553
+        ],
+        "aim": [
+          222.5,
+          26.98,
+          -552.5
+        ],
+        "route": [
+          [
+            225,
+            25,
+            -557
+          ],
+          [
+            224,
+            26,
+            -556
+          ]
+        ]
+      },
+      "matureAim": [
+        222.5,
+        27.25,
+        -552.5
+      ],
+      "route": {
+        "original": {
+          "outward": {
+            "ok": true,
+            "frames": 0,
+            "reached": 1,
+            "reason": null
+          },
+          "inward": {
+            "ok": true,
+            "frames": 0,
+            "reached": 1,
+            "reason": null
+          }
+        },
+        "plot": {
+          "outward": {
+            "ok": true,
+            "frames": 22,
+            "reached": 2,
+            "reason": null
+          },
+          "inward": {
+            "ok": true,
+            "frames": 38,
+            "reached": 2,
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "plant": "aw:sun-grass",
+      "item": "sun-grass-grain",
+      "original": {
+        "cell": [
+          230,
+          27,
+          -550
+        ],
+        "aim": [
+          230.5,
+          27.55,
+          -549.5
+        ],
+        "route": [
+          [
+            225,
+            25,
+            -557
+          ],
+          [
+            226,
+            25,
+            -556
+          ],
+          [
+            227,
+            26,
+            -555
+          ],
+          [
+            228,
+            26,
+            -554
+          ]
+        ]
+      },
+      "plot": {
+        "cell": [
+          229,
+          26,
+          -553
+        ],
+        "aim": [
+          229.5,
+          25.98,
+          -552.5
+        ],
+        "route": [
+          [
+            225,
+            25,
+            -557
+          ],
+          [
+            226,
+            25,
+            -556
+          ]
+        ]
+      },
+      "matureAim": [
+        229.5,
+        26.549999999999997,
+        -552.5
+      ],
+      "route": {
+        "original": {
+          "outward": {
+            "ok": true,
+            "frames": 62,
+            "reached": 4,
+            "reason": null
+          },
+          "inward": {
+            "ok": true,
+            "frames": 80,
+            "reached": 4,
+            "reason": null
+          }
+        },
+        "plot": {
+          "outward": {
+            "ok": true,
+            "frames": 22,
+            "reached": 2,
+            "reason": null
+          },
+          "inward": {
+            "ok": true,
+            "frames": 22,
+            "reached": 2,
+            "reason": null
+          }
+        }
+      }
+    }
+  ],
+  "earlierPlotsRetained": true,
+  "rodAndLandingExcluded": true,
+  "originalSoilPreserved": true
+}

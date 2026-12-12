@@ -425,6 +425,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #explorationOverlay{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .exploration-panel{width:min(650px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:4px 10px}
 .exploration-heading,.map-coordinates{grid-column:1/-1}
+.exploration-heading{grid-row:1;position:sticky;top:0;z-index:1;background:#253e39}
+.map-coordinates{grid-row:2}
 #expandedMap{grid-column:1;grid-row:3;justify-self:center;width:min(100%,54dvh,320px);max-height:none}
 .map-summary{grid-column:1;grid-row:4}
 .map-controls{grid-column:1;grid-row:5}
@@ -450,3 +452,42 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .nav-marker-editor{touch-action:pan-y;scrollbar-width:thin}
 .nav-marker-editor input:focus,.nav-marker-editor select:focus{outline:2px solid #ffe2a5;outline-offset:1px}
 @media(min-width:481px){.exploration-panel{grid-template-columns:minmax(0,1fr) minmax(180px,220px)}}
+
+.world-context-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+}
+.world-context-actions:not([hidden]) {
+  display: flex;
+  gap: 6px;
+}
+.world-context-actions .action {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+
+.adventure-fixture-entry[hidden]{display:none}
+.adventure-fixture-entry{min-height:44px}
+[aria-label="Dungeon inventory"] li img{vertical-align:middle;margin-inline-end:.4rem}
+[aria-label="Dungeon inventory"] li button{min-height:44px;margin-inline-start:.5rem}
+.adventure-fixture-dialog{max-width:min(32rem,calc(100vw - 1rem));padding:0;border:1px solid #c6a95c;border-radius:.4rem;background:#182b2e;color:#f4e6b9}
+.adventure-fixture-dialog::backdrop{background:rgba(10,18,21,.68)}
+.adventure-fixture-dialog>p,.adventure-fixture-dialog>button{margin:.75rem}
+
+.stock-commerce-dialog{width:min(28rem,calc(100dvw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;touch-action:pan-y}
+.stock-commerce-dialog .adventure-commerce{padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.stock-commerce-dialog h2,.stock-commerce-dialog h3,.stock-commerce-dialog p{margin:0}
+.stock-commerce-dialog .adventure-journal-rows,.stock-commerce-dialog p{grid-column:1/-1}
+.stock-commerce-dialog article{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-block-start:1px solid #a38e65}
+.stock-commerce-dialog button{min-height:44px;padding:4px 10px;border:1px solid #af976a;border-radius:8px;background:linear-gradient(#4a615a,#2d4541);font-weight:700}
+.stock-commerce-dialog button:disabled{opacity:.65}
+
+#worldPhotoControls button{min-height:44px}
+#worldPhotoControls section{flex:1 0 100%}
+#worldPhotoControls section button{margin:0 5px 5px 0}
+#worldPhotoControls img{display:block;max-height:48dvh;object-fit:contain;margin-block:6px}
+#worldPhotoControls label[hidden],#worldPhotoControls img[hidden],#worldPhotoControls p:empty{display:none}
+#worldPhotoControls p{margin:0}

@@ -1,0 +1,57 @@
+{
+  "build": "20261211-veilreach-recovery-rec20-rc4",
+  "sourceCommit": "b374db583de7cecd0d8a5e2056183907166afcc9",
+  "observedAt": "2026-12-12T00:28:22.813Z",
+  "source": "Creator-supplied diagnostic and uploaded recording on December 11, 2026 CST",
+  "device": {
+    "iOS": "18.7",
+    "webKit": "605.1.15",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1",
+    "standalone": "Reported by browser. Existing icon launch awaits user confirmation.",
+    "displayCssPixels": [956, 381],
+    "worldCssPixels": [532, 306],
+    "dpr": 3,
+    "framebufferPixels": [798, 459],
+    "geometry": "PASS"
+  },
+  "world": {
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v41",
+    "worldMatchesPrimarySave": true,
+    "temporaryStorageRoundTrip": true
+  },
+  "rendering": {
+    "webgl2": true,
+    "loadedChunks": 25,
+    "meshUploads": 515,
+    "deferredFrames": 60,
+    "longestMeasuredMeshMs": 38,
+    "gpuUploadRetryFaults": 0,
+    "gpuUploadRetryPending": 0,
+    "play": { "frames": 360, "approxFps": 60, "p50Ms": 17, "p95Ms": 18, "p99Ms": 25, "worstMs": 31, "framesOver33Ms": 0 },
+    "flight": {
+      "renderer": "resident-chunks",
+      "foregroundFrameIntervals": { "frames": 2844, "durationMs": 48971, "p50Ms": 17, "p95Ms": 25, "p99Ms": 36, "worstMs": 83, "approxFps": 58, "slowFrames": 36 },
+      "framesWithVisibleUpper": 1847,
+      "peaks": { "physicalOwners": 8, "physicalGpuBytes": 2730456, "visibleUpperVertices": 56226, "maxUpperUploadBytes": 507816 },
+      "uploadedUpperBytes": 22756032,
+      "contextLosses": 0,
+      "stream": { "predicted": 4, "served": 71, "swapped": 157, "bodyWaiting": 0, "flightWaits": 0 },
+      "position": { "x": 8.257620345636528, "feet": 125.62204216765664, "z": 22.390419156113662, "yaw": 0.3362593202564703, "pitch": -0.430462993461564 },
+      "graphicsLossCount": 0
+    }
+  },
+  "recording": {
+    "fileName": "mythwrought-2026-12-12T00-26-56-529Z.mp4",
+    "durationSeconds": 19.995,
+    "framePixels": [798, 458],
+    "hasAudio": false,
+    "observations": [
+      "Sampled frames at 0–12 seconds show close flight beneath and alongside native rock, crystal and foliage.",
+      "The camera rises past the rim at 14–16 seconds and passes the crown cliff at 18 seconds.",
+      "The clip was delivered successfully and decoded. The specific Save Video or Share path was not reported."
+    ]
+  },
+  "creatorFeedback": "So i like the way it works much much more. But i am hoping we can double the render distance?",
+  "acceptance": "Partial. The creator requested a new range candidate. Physical landing, sustained device checks, offline cold recovery on the existing icon and acceptance of the final appearance and flight performance remain open."
+}

@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261203-v10';
+const STAGE_VERSION='20261212-v828';
 const STAGE_PREVIOUS_VERSION='20261129-v54';
-const SITE_RELEASE='20261203-world-ascension-mirrorfrost-rc1';
+const SITE_RELEASE='20261212-frontier-arenas-rc1';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
 const scopeUrl=new URL(self.registration.scope);
 const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
@@ -13,12 +13,15 @@ const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
 function fresh(url){
   const versioned=new URL(url);
   versioned.searchParams.set('mw-cache-install',CACHE_NAME);
-  return fetch(new Request(versioned.href,{cache:'reload',credentials:'same-origin'}));
+  return fetch(new Request(versioned.href,{cache:'reload',credentials:'same-origin',redirect:'manual'}));
 }
+
+const direct=response=>response?.ok&&!response.redirected&&
+  !['opaque','opaqueredirect','error'].includes(response.type)&&!response.headers.has('Location');
 
 async function populate(cache){
   const response=await fresh(manifestUrl);
-  if(!response.ok)throw new Error('Staged asset manifest unavailable');
+  if(!direct(response))throw new Error('Staged asset manifest unavailable');
   const manifest=await response.clone().json();
   const entries=Object.entries(manifest?.assets??{});
   if(manifest?.version!==STAGE_VERSION||!manifest.assets?.['./']||
@@ -30,7 +33,7 @@ async function populate(cache){
     const results=await Promise.allSettled(entries.slice(i,i+6).map(async ([path,expected])=>{
       const url=new URL(path,scopeUrl).href;
       const asset=await fresh(url);
-      if(!asset.ok||asset.type==='opaque')throw new Error('Staged asset unavailable '+path);
+      if(!direct(asset))throw new Error('Staged asset unavailable '+path);
       const bytes=await asset.clone().arrayBuffer();
       const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
         .map(value=>value.toString(16).padStart(2,'0')).join('');
@@ -83,6 +86,12 @@ self.addEventListener('fetch',event=>{
   if(url.search&&!stageNavigation&&!pinned)return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME);
-    return await cache.match(canonical.href)||fetch(request);
+    const response=await cache.match(canonical.href);
+    if(!direct(response))return fetch(request);
+    if(request.mode!=='navigate')return response;
+    const headers=new Headers(response.headers);
+    headers.delete('Content-Encoding');
+    headers.delete('Content-Length');
+    return new Response(response.body,{status:200,headers});
   })());
 });

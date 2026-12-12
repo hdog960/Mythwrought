@@ -1,0 +1,189 @@
+{
+  "release": "20261204-native-repeat-trail-ration-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 755,
+  "generator": "mythwrought-world-ascension-v43",
+  "seed": 180,
+  "further": [
+    {
+      "stance": [
+        40,
+        8,
+        5
+      ],
+      "look": [
+        38.5,
+        8.2045,
+        5.5
+      ],
+      "key": "nb1:scene48%3Abutton-mushroom:180:38,8,5:1"
+    },
+    {
+      "stance": [
+        21,
+        7,
+        -38
+      ],
+      "look": [
+        19.5,
+        7.2045,
+        -37.5
+      ],
+      "key": "nb1:scene48%3Abutton-mushroom:180:19,7,-38:1"
+    }
+  ],
+  "inventory": {
+    "revision": 8,
+    "stock": {},
+    "capacity": {
+      "artifice:material:button-mushroom": 32,
+      "artifice:consumable:trail-ration": 16
+    }
+  },
+  "survival": {
+    "version": 1,
+    "sessionId": "world:180:field-endurance",
+    "revision": 31,
+    "food": 100000,
+    "water": 99583,
+    "foodCarry": 0,
+    "waterCarry": 330,
+    "lastEndMs": 27542
+  },
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:-10:8:-21:3",
+        "expectedRevision": 0,
+        "sourceRevision": "1",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:-10:8:-21:3\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[-10,8,-21],\"expectedRevision\":1,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:-10:8:-21:3",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:-10,8,-21:3\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:29:7:-27:3",
+        "expectedRevision": 1,
+        "sourceRevision": "2",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:29:7:-27:3\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[29,7,-27],\"expectedRevision\":2,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:29:7:-27:3",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:29,7,-27:3\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "artifice:recipe:trail-ration",
+        "attemptId": "field:trail-ration:1",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"elapsedTicks\":24,\"terrainRevision\":1,\"pose\":[-11.5,8.000996249999998,-20.5]}"
+      },
+      "claim": "craft:field:trail-ration:1",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:trail-ration\",\"ingredients\":[{\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:consumable:trail-ration\",\"quantity\":1}],\"inventoryRevision\":3}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "survival:active-metabolism",
+        "attemptId": "field:metabolism:0",
+        "expectedRevision": 3,
+        "sourceRevision": "0",
+        "evidence": "{\"idleMs\":9858,\"walkMs\":280}"
+      },
+      "claim": "field:metabolism:0",
+      "outcome": "{\"kind\":\"survival-active-metabolism\",\"idleMs\":9858,\"walkMs\":280,\"food\":99896,\"water\":99844,\"survivalRevision\":11}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "artifice:consumable:trail-ration",
+        "attemptId": "field:eat-trail-ration:1",
+        "expectedRevision": 4,
+        "sourceRevision": "3",
+        "evidence": "{\"survivalRevision\":11,\"inventoryRevision\":3,\"activeMs\":10138}"
+      },
+      "claim": "field:eat-trail-ration:1",
+      "outcome": "{\"version\":1,\"kind\":\"survival-item-consumption\",\"itemId\":\"artifice:consumable:trail-ration\",\"units\":1,\"sessionId\":\"world:180:field-endurance\",\"sourceRevision\":\"3\",\"descriptorRevision\":\"endurance-starter-v1\",\"survivalRevision\":12,\"inventoryRevision\":\"4\",\"delta\":{\"food\":104,\"water\":0}}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:38:8:5:1",
+        "expectedRevision": 5,
+        "sourceRevision": "1",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:38:8:5:1\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[38,8,5],\"expectedRevision\":1,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:38:8:5:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:38,8,5:1\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "harvest:foraging:button-mushroom",
+        "attemptId": "harvest:button-mushroom:180:19:7:-38:1",
+        "expectedRevision": 6,
+        "sourceRevision": "2",
+        "evidence": "{\"version\":\"harvest-activity-v1\",\"world\":\"world:180\",\"profile\":\"mythwrought-world-ascension-v43\",\"actor\":\"player:field-harvest\",\"attempt\":\"harvest:button-mushroom:180:19:7:-38:1\",\"source\":\"scene48:button-mushroom\",\"kind\":\"foraging\",\"cell\":[19,7,-38],\"expectedRevision\":2,\"outcome\":\"harvest-request\"}"
+      },
+      "claim": "harvest:button-mushroom:180:19:7:-38:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"sourceId\":\"nb1:scene48%3Abutton-mushroom:180:19,7,-38:1\",\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":1}"
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "artifice:recipe:trail-ration",
+        "attemptId": "field:trail-ration:inventory-6",
+        "expectedRevision": 7,
+        "sourceRevision": "6",
+        "evidence": "{\"elapsedTicks\":24,\"terrainRevision\":2,\"pose\":[21.5,7.00099625,-37.5]}"
+      },
+      "claim": "craft:field:trail-ration:inventory-6",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:trail-ration\",\"ingredients\":[{\"itemId\":\"artifice:material:button-mushroom\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:consumable:trail-ration\",\"quantity\":1}],\"inventoryRevision\":7}"
+    },
+    {
+      "revision": 9,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "survival:active-metabolism",
+        "attemptId": "field:metabolism:12",
+        "expectedRevision": 8,
+        "sourceRevision": "12",
+        "evidence": "{\"idleMs\":17404,\"walkMs\":0}"
+      },
+      "claim": "field:metabolism:12",
+      "outcome": "{\"kind\":\"survival-active-metabolism\",\"idleMs\":17404,\"walkMs\":0,\"food\":99826,\"water\":99583,\"survivalRevision\":30}"
+    },
+    {
+      "revision": 10,
+      "request": {
+        "actorId": "player:field-harvest",
+        "source": "artifice:consumable:trail-ration",
+        "attemptId": "field:eat-trail-ration:inventory-7",
+        "expectedRevision": 9,
+        "sourceRevision": "7",
+        "evidence": "{\"survivalRevision\":30,\"inventoryRevision\":7,\"activeMs\":27542}"
+      },
+      "claim": "field:eat-trail-ration:inventory-7",
+      "outcome": "{\"version\":1,\"kind\":\"survival-item-consumption\",\"itemId\":\"artifice:consumable:trail-ration\",\"units\":1,\"sessionId\":\"world:180:field-endurance\",\"sourceRevision\":\"7\",\"descriptorRevision\":\"endurance-starter-v1\",\"survivalRevision\":31,\"inventoryRevision\":\"8\",\"delta\":{\"food\":174,\"water\":0}}"
+    }
+  ],
+  "exactColdRecovery": true,
+  "originalReceiptsPreserved": true,
+  "allFourDepleted": true,
+  "unmodifiedWorldAndLegacyScenery": true
+}

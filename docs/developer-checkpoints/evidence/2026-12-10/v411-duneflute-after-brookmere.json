@@ -1,0 +1,168 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v45",
+  "seed": 180,
+  "site": "civ:surface-v1:180:3:3",
+  "predecessor": {
+    "scope": {
+      "site": "civ:surface-v1:180:4:-2",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "pavedStageSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d",
+    "nativeSaveSha256": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625"
+  },
+  "tavern": {
+    "canonicalId": "r1:tavern:desert:large:002",
+    "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+    "title": "Duneflute Caravan Tavern",
+    "origin": [
+      2532,
+      12,
+      2703
+    ],
+    "turns": 0,
+    "walkableCellsChecked": 754,
+    "doorPairsChecked": 10,
+    "maximumUpperBytes": 20952,
+    "stageSha256": "2b6ade6eb2140e848a4027c44673e532c7b098e9f45232266bdc006e04a62520"
+  },
+  "residence": {
+    "canonicalId": "r1:house:desert:medium:011",
+    "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+    "origin": [
+      2479,
+      8,
+      2717
+    ],
+    "turns": 2,
+    "approachFill": [
+      {
+        "x": 2500,
+        "z": 2756,
+        "fromY": 7,
+        "toYExclusive": 8
+      },
+      {
+        "x": 2500,
+        "z": 2757,
+        "fromY": 7,
+        "toYExclusive": 8
+      }
+    ],
+    "stage": {
+      "bytes": 1743051,
+      "sha256": "7b69c63695490ca5c148a1c0848efc428a754e545ce3d7814d6f0e97f48e6d65",
+      "format": 9,
+      "exactJournalRepair": true
+    },
+    "workday": {
+      "desk": [
+        2541,
+        13,
+        2708
+      ],
+      "sourceVariant": "ledger-service",
+      "course": [
+        [
+          2544.6,
+          13,
+          2717.5
+        ],
+        [
+          2544.6,
+          13,
+          2716.5
+        ],
+        [
+          2544.6,
+          13,
+          2715.5
+        ],
+        [
+          2544.6,
+          13,
+          2714.5
+        ],
+        [
+          2544.6,
+          13,
+          2713.5
+        ],
+        [
+          2544.6,
+          13,
+          2712.5
+        ],
+        [
+          2544.6,
+          13,
+          2711.5
+        ],
+        [
+          2544.6,
+          13,
+          2710.5
+        ],
+        [
+          2544.6,
+          13,
+          2709.5
+        ],
+        [
+          2544.6,
+          13,
+          2708.5
+        ],
+        [
+          2543.5,
+          13,
+          2708.5
+        ],
+        [
+          2542.5,
+          13,
+          2708.5
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 161,
+        "reached": 12,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 160,
+        "reached": 12,
+        "reason": null
+      }
+    },
+    "road": {
+      "roadCells": 103,
+      "stage": {
+        "bytes": 1816088,
+        "sha256": "9b6996c1cbd3d3c93c0565379eeec0eab3cfc7197471235b426a649bfdafd536",
+        "format": 9,
+        "exactJournalRepair": true
+      },
+      "forward": {
+        "ok": true,
+        "frames": 1734,
+        "reached": 105,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 1789,
+        "reached": 105,
+        "reason": null
+      },
+      "constructionOutsideStreetPreserved": true,
+      "missingRoofRefusedBeforeAndWithinLease": true
+    }
+  },
+  "sourceSavePreserved": true,
+  "productionAdmitted": false,
+  "reproducedAllThreeStageFiles": true
+}

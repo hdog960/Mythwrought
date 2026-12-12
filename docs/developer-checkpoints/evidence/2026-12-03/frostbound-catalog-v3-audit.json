@@ -1,0 +1,184 @@
+{
+  "sourceHead": "9546093f7681f1dafc960318e369d0b9af0b43e2",
+  "sourceTree": "50f8429ba7ceaf4bdc22c85099043a95cf8d6c0c",
+  "catalogVersion": 3,
+  "nativeSavesPreserved": true,
+  "cases": [
+    {
+      "seed": 42,
+      "tile": [
+        -3,
+        5
+      ],
+      "family": "Sleeping Titan",
+      "origin": [
+        -367,
+        11,
+        672
+      ],
+      "probes": 2799,
+      "cells": 668,
+      "route": 19,
+      "layoutSha256": "3e58830ad23aab4cc1d36c2797bf38fbd326086ba18691e06e54d6a9b2fca608",
+      "inheritedWalk": {
+        "forward": 256,
+        "reverse": 256
+      },
+      "receiving": [
+        {
+          "generator": "mythwrought-world-ascension-v5",
+          "scanMs": 100,
+          "native": {
+            "forward": {
+              "ok": true,
+              "frames": 256,
+              "reached": 19,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 331,
+              "reached": 19,
+              "reason": null
+            },
+            "upperMeshes": [
+              {
+                "key": "sky:-24,42,0",
+                "bytes": 16632
+              },
+              {
+                "key": "sky:-23,42,0",
+                "bytes": 1296
+              },
+              {
+                "key": "sky:-24,41,0",
+                "bytes": 4752
+              }
+            ],
+            "visibility": [
+              {
+                "owners": 25,
+                "occupiedUpper": 3
+              },
+              {
+                "owners": 25,
+                "occupiedUpper": 3
+              }
+            ]
+          },
+          "earlierReceivingSelection": {
+            "origin": [
+              -368,
+              11,
+              676
+            ],
+            "probes": 2036,
+            "turn": 3,
+            "conflictingCell": [
+              -365,
+              12,
+              675,
+              273
+            ],
+            "inheritedMaterial": 273,
+            "receivingMaterial": 0,
+            "native": {
+              "forward": {
+                "ok": true,
+                "frames": 293,
+                "reached": 19,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 274,
+                "reached": 19,
+                "reason": null
+              },
+              "upperMeshes": [
+                {
+                  "key": "sky:-24,41,0",
+                  "bytes": 8424
+                },
+                {
+                  "key": "sky:-24,42,0",
+                  "bytes": 2376
+                },
+                {
+                  "key": "sky:-23,42,0",
+                  "bytes": 3024
+                },
+                {
+                  "key": "sky:-23,41,0",
+                  "bytes": 8856
+                }
+              ],
+              "visibility": [
+                {
+                  "owners": 25,
+                  "occupiedUpper": 4
+                },
+                {
+                  "owners": 25,
+                  "occupiedUpper": 4
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 179,
+      "tile": [
+        11,
+        12
+      ],
+      "family": "Frostfire Shrine",
+      "origin": [
+        1428,
+        8,
+        1634
+      ],
+      "probes": 129,
+      "cells": 36,
+      "route": 13,
+      "layoutSha256": "4d1402866d3e53dc9addbbffd80bce31792ca82b74621cc6777998388ade71b8",
+      "inheritedWalk": {
+        "forward": 172,
+        "reverse": 172
+      },
+      "receiving": [
+        {
+          "generator": "mythwrought-world-ascension-v5",
+          "scanMs": 87,
+          "native": {
+            "forward": {
+              "ok": true,
+              "frames": 190,
+              "reached": 13,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 209,
+              "reached": 13,
+              "reason": null
+            },
+            "upperMeshes": [],
+            "visibility": [
+              {
+                "owners": 25,
+                "occupiedUpper": 3
+              },
+              {
+                "owners": 25,
+                "occupiedUpper": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

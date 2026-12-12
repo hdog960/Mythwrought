@@ -1,0 +1,399 @@
+{
+  "release": "20261211-veilreach-contour-parity-rc1",
+  "canonicalRuntimeHead": "d0279761c4db73a3f1c298dfcbf463581e257738",
+  "testedRuntimeHead": "e1f49a81fee8bdc4ce002e4abfa9a60ec7cee4ef",
+  "previousExactRenderer": "caff51d4c8076dfb2ec80596369d95a72a4de3d2",
+  "pinnedS26": "a6f15043058c7f7b5971fe925087a2af9aa222d2",
+  "pinnedShellReference": "e09a6b934680c7e4729d42719de907c66ef8c980",
+  "pinnedV4": "f9d3da14dd11608bab83b7ca312cf3db68c5e06c",
+  "cacheManifestSha256": "b910bff0f52c3e51363ce0da8865acc9198c5cbbaf5ddb41b94229d6f7526b7d",
+  "verifiedManifestEntries": 918,
+  "pinnedNativeTestsPassed": 27,
+  "contours": [
+    {
+      "anchor": [
+        104,
+        184,
+        56
+      ],
+      "boundary": {
+        "oldOwners": 191,
+        "owners": 191,
+        "oldVertices": 29634,
+        "vertices": 29634,
+        "exactRows": true,
+        "exactStats": true,
+        "differentStats": [],
+        "firstDifferentOwner": null
+      },
+      "final": {
+        "owners": 191,
+        "vertices": 36666,
+        "exactOld": false
+      }
+    },
+    {
+      "anchor": [
+        88,
+        184,
+        88
+      ],
+      "boundary": {
+        "oldOwners": 185,
+        "owners": 185,
+        "oldVertices": 28320,
+        "vertices": 28320,
+        "exactRows": true,
+        "exactStats": true,
+        "differentStats": [],
+        "firstDifferentOwner": null
+      },
+      "final": {
+        "owners": 185,
+        "vertices": 35406,
+        "exactOld": false
+      }
+    },
+    {
+      "anchor": [
+        24,
+        184,
+        88
+      ],
+      "boundary": {
+        "oldOwners": 207,
+        "owners": 207,
+        "oldVertices": 31398,
+        "vertices": 31398,
+        "exactRows": true,
+        "exactStats": true,
+        "differentStats": [],
+        "firstDifferentOwner": null
+      },
+      "final": {
+        "owners": 207,
+        "vertices": 36654,
+        "exactOld": false
+      }
+    },
+    {
+      "anchor": [
+        56,
+        120,
+        40
+      ],
+      "boundary": {
+        "oldOwners": 188,
+        "owners": 188,
+        "oldVertices": 30234,
+        "vertices": 30234,
+        "exactRows": true,
+        "exactStats": true,
+        "differentStats": [],
+        "firstDifferentOwner": null
+      },
+      "final": {
+        "owners": 188,
+        "vertices": 34458,
+        "exactOld": false
+      }
+    }
+  ],
+  "final": [
+    {
+      "anchor": [
+        104,
+        184,
+        56
+      ],
+      "profile": "veilreach-natural-v2",
+      "maskedOwners": 0,
+      "finalOwners": 191,
+      "finalVertices": 36666,
+      "yieldedSteps": 982,
+      "partialOwnerPublications": [
+        149,
+        151,
+        156,
+        159,
+        166
+      ],
+      "focusReads": 0,
+      "cachedContourBytes": 235344,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    },
+    {
+      "anchor": [
+        88,
+        184,
+        88
+      ],
+      "profile": "veilreach-natural-v2",
+      "maskedOwners": 0,
+      "finalOwners": 185,
+      "finalVertices": 35406,
+      "yieldedSteps": 1260,
+      "partialOwnerPublications": [
+        98,
+        146,
+        151,
+        158
+      ],
+      "focusReads": 0,
+      "cachedContourBytes": 225360,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    },
+    {
+      "anchor": [
+        24,
+        184,
+        88
+      ],
+      "profile": "veilreach-natural-v2",
+      "maskedOwners": 0,
+      "finalOwners": 207,
+      "finalVertices": 36654,
+      "yieldedSteps": 944,
+      "partialOwnerPublications": [
+        150,
+        153,
+        157,
+        164,
+        180
+      ],
+      "focusReads": 0,
+      "cachedContourBytes": 249648,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    },
+    {
+      "anchor": [
+        56,
+        120,
+        40
+      ],
+      "profile": "veilreach-natural-v2",
+      "maskedOwners": 0,
+      "finalOwners": 188,
+      "finalVertices": 34458,
+      "yieldedSteps": 1062,
+      "partialOwnerPublications": [
+        158,
+        160,
+        162,
+        166,
+        173
+      ],
+      "focusReads": 0,
+      "cachedContourBytes": 240336,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    },
+    {
+      "anchor": [
+        -64,
+        131,
+        -104
+      ],
+      "profile": "veilreach-natural-v1",
+      "maskedOwners": 0,
+      "finalOwners": 120,
+      "finalVertices": 24498,
+      "yieldedSteps": 328,
+      "partialOwnerPublications": [
+        19,
+        78,
+        82,
+        87,
+        96,
+        112,
+        120
+      ],
+      "focusReads": 0,
+      "cachedContourBytes": null,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    },
+    {
+      "anchor": [
+        40,
+        24,
+        120
+      ],
+      "profile": "veilreach-natural-v2",
+      "maskedOwners": 2,
+      "finalOwners": 194,
+      "finalVertices": 30888,
+      "yieldedSteps": 1453,
+      "partialOwnerPublications": [
+        95,
+        139,
+        149,
+        154,
+        161,
+        177
+      ],
+      "focusReads": 1,
+      "cachedContourBytes": null,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    },
+    {
+      "anchor": [
+        8,
+        8,
+        120
+      ],
+      "profile": "veilreach-natural-v2",
+      "maskedOwners": 2,
+      "finalOwners": 224,
+      "finalVertices": 29910,
+      "yieldedSteps": 1417,
+      "partialOwnerPublications": [
+        95,
+        137,
+        147,
+        152,
+        159,
+        194,
+        205
+      ],
+      "focusReads": 1,
+      "cachedContourBytes": 239280,
+      "exactFinalGeometryAndStats": true,
+      "exactContourCache": true
+    }
+  ],
+  "shells": {
+    "partial": 33,
+    "full": 1,
+    "exactNativeInteriorFaces": 9046,
+    "sourceCells": 22757,
+    "protectedFaces": 8225,
+    "appearanceChecks": 80484
+  },
+  "installedWebKit": {
+    "priorRelease": "20261129-veilreach-corrective-v2",
+    "release": "20261211-veilreach-contour-parity-rc1",
+    "webkit": "26.5",
+    "persistentWebKitProfile": true,
+    "withheldAsset": "src/veilreach/distance.mjs",
+    "historicalGenerator": "mythwrought-upper-veilreach-v2",
+    "retainedPreviousAssets": 371,
+    "verifiedCandidateAssets": 916,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": false
+    }
+  },
+  "desktopTouchFlight": {
+    "release": "20261211-pack3-body-read-rc1",
+    "layouts": [
+      {
+        "viewport": "568x320",
+        "distance": 1.301,
+        "maxFrameGapMs": 225,
+        "heldUp": 0.525,
+        "heldDown": 0.525,
+        "landingSucceeded": true
+      },
+      {
+        "viewport": "667x375",
+        "distance": 1.301,
+        "maxFrameGapMs": 225,
+        "heldUp": 1.025,
+        "heldDown": 0.525,
+        "landingSucceeded": true
+      },
+      {
+        "viewport": "844x390",
+        "distance": 0.525,
+        "maxFrameGapMs": 225,
+        "heldUp": 0.525,
+        "heldDown": 0.525,
+        "landingSucceeded": true
+      },
+      {
+        "viewport": "932x430",
+        "distance": 0.525,
+        "maxFrameGapMs": 225,
+        "heldUp": 0.525,
+        "heldDown": 0.525,
+        "landingSucceeded": true
+      },
+      {
+        "viewport": "956x440",
+        "distance": 0.525,
+        "maxFrameGapMs": 225,
+        "heldUp": 0.525,
+        "heldDown": 0.525,
+        "landingSucceeded": true
+      },
+      {
+        "viewport": "1180x520",
+        "distance": 0.525,
+        "maxFrameGapMs": 225,
+        "heldUp": 0.249,
+        "heldDown": 0.525,
+        "landingSucceeded": true
+      }
+    ]
+  },
+  "rapidFlight": {
+    "residentReturn": true,
+    "missingFrames": 0,
+    "returnedPixelsExact": true
+  },
+  "browserFlight": {
+    "frames": 386,
+    "finalPublications": 1,
+    "allocatedGpuBytes": 883440,
+    "peakCpuBytes": 1451040,
+    "checkedOwners": 185,
+    "missingFrames": 0,
+    "restoredExactPixels": true,
+    "drawMask": {
+      "before": 40,
+      "masked": 36,
+      "restored": 40,
+      "changed": 11774,
+      "restoredExact": true
+    },
+    "returnedToResidentBank": true,
+    "olderSecondPublicationAssertionPassed": false
+  },
+  "settledBrowserFlight": {
+    "frames": 937,
+    "outbound": {
+      "frames": 306,
+      "publications": 2,
+      "committedFocus": {
+        "x": 41.36845729210631,
+        "z": 28.400559856934386,
+        "feet": 118.73302890295265
+      }
+    },
+    "arrivalFrames": 273,
+    "finalPublications": 3,
+    "allocatedGpuBytes": 883440,
+    "peakCpuBytes": 1519888,
+    "checkedOwners": 185,
+    "missingFrames": 0,
+    "restoredExactPixels": true,
+    "drawMask": {
+      "before": 40,
+      "masked": 36,
+      "restored": 40,
+      "changed": 11774,
+      "restoredExact": true
+    }
+  }
+}

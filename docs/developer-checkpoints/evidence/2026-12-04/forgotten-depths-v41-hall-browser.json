@@ -1,0 +1,122 @@
+{
+  "release": "20261204-fd-v41-keeper-hall-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 737,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 1662,
+    "revision": 3,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12"
+    ],
+    "openDoors": []
+  },
+  "appeared": [
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:1",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        505.5,
+        -121,
+        118.5
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:2",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        502.5,
+        -121,
+        121.5
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:0",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        502.5,
+        -121,
+        127.5
+      ],
+      "state": "idle"
+    }
+  ],
+  "warnings": 576,
+  "poses": [
+    {
+      "x": 503.50443559031885,
+      "z": 128.49112881936256,
+      "feet": -120.99900375,
+      "yaw": -0.4636476090008061,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "defeat": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"member-defeat\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:0\"]",
+      "encounterId": "encounter:r0.12",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:0"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:4"
+    }
+  },
+  "survivors": [
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:1",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        505.5,
+        -121,
+        118.5
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.12:member:2",
+      "species": "fd-species:vault-keeper",
+      "position": [
+        502.5,
+        -121,
+        121.5
+      ],
+      "state": "idle"
+    }
+  ],
+  "glError": 0,
+  "exactColdRecovery": true,
+  "unchangedWorld": true
+}

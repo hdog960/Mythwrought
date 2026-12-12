@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createPhotoSession} from '../../../src/polish/photo/session.mjs';
+function fixture(opts={}){
+  let frame,done,timeout,locked=false,releases=0,serial=0;
+  const revoked=[],view={hud:['map','compass'],fov:73.125,controls:true,cosmetic:true};
+  const canvas={width:1200,height:800,toBlob(cb){done=cb;}};
+  const host={acquire(){if(locked)return null;locked=true;const old={...view};Object.assign(view,{hud:[],controls:false,cosmetic:false});return {originalFov:old.fov,setFov(n){view.fov=n;return true;},release(){releases++;Object.assign(view,old);locked=false;}};},afterDraw(cb){frame=cb;return ()=>{frame=null;};}};
+  const clock={setTimeout(fn){timeout=fn;return 1;},clearTimeout(){timeout=null;}};
+  const urls={createObjectURL(){return 'blob:'+ ++serial;},revokeObjectURL(u){revoked.push(u);}};
+  const s=createPhotoSession({host,clock,urls,...opts});
+  return {s,view,canvas,revoked,host,draw:()=>frame?.(canvas),finish:(blob=new Blob(['image'],{type:'image/png'}))=>done?.(blob),expire:()=>timeout?.(),releases:()=>releases,lock:()=>{locked=true;}};
+}
+test('exact host restoration and bounded FOV',()=>{const f=fixture();assert.ok(f.s.enter());assert.equal(f.s.setFov(200),true);assert.equal(f.view.fov,90);assert.equal(f.s.setFov(1),true);assert.equal(f.view.fov,50);assert.equal(f.s.setFov(NaN),false);f.s.exit();assert.deepEqual(f.view,{hud:['map','compass'],fov:73.125,controls:true,cosmetic:true});f.s.exit();assert.equal(f.releases(),1);});
+test('recorder or another lease rejects entry',()=>{const f=fixture();f.lock();assert.equal(f.s.enter(),false);assert.equal(f.view.controls,true);});
+test('confirmed draw only, one capture, replacement and disposal revoke',()=>{const f=fixture();f.s.enter();assert.ok(f.s.capture());assert.equal(f.s.capture(),false);assert.equal(f.s.snapshot().encoding,false);f.draw();assert.equal(f.s.snapshot().encoding,true);f.finish();assert.equal(f.s.snapshot().preview.width,1200);assert.ok(f.s.capture());assert.deepEqual(f.revoked,['blob:1']);f.draw();f.finish(new Blob(['jpeg'],{type:'image/jpeg'}));assert.equal(f.s.snapshot().preview.mime,'image/jpeg');f.s.dispose();assert.deepEqual(f.revoked,['blob:1','blob:2']);assert.equal(f.s.enter(),false);assert.equal(f.releases(),1);});
+test('orientation, background, context loss and world switch invalidate old callbacks',()=>{for(const reason of ['orientation','background','context lost','world switch']){const f=fixture();f.s.enter();f.s.capture();f.draw();f.s.interrupt(reason);assert.equal(f.view.controls,true);f.s.enter();assert.equal(f.s.capture(),false);f.finish();assert.equal(f.s.snapshot().preview,null);assert.ok(f.s.capture());f.draw();f.finish();assert.equal(f.s.snapshot().state,'ready');f.s.exit();}});
+test('null, empty, oversized or unsupported blobs release host lease',()=>{for(const blob of [null,new Blob([],{type:'image/png'}),{size:16777217,type:'image/png'},{size:1,type:'text/html'}]){const f=fixture();f.s.enter();f.s.capture();f.draw();f.finish(blob);assert.equal(f.s.snapshot().state,'idle');assert.equal(f.view.controls,true);assert.equal(f.s.snapshot().preview,null);}});
+test('oversized or resized canvas rejects without preview',()=>{const f=fixture();f.s.enter();f.canvas.width=5001;f.s.capture();f.draw();assert.equal(f.s.snapshot().state,'idle');const g=fixture();g.s.enter();g.s.capture();g.draw();g.canvas.width++;g.finish();assert.equal(g.s.snapshot().state,'idle');});
+test('tainted canvas and missing frame time out safely',()=>{const f=fixture();f.canvas.toBlob=()=>{throw Error('SecurityError');};f.s.enter();f.s.capture();f.draw();assert.equal(f.s.snapshot().state,'idle');const g=fixture();g.s.enter();g.s.capture();g.expire();g.draw();assert.equal(g.releases(),1);assert.equal(g.s.snapshot().encoding,false);});
+test('encoder timeout releases lease and ignores late result',()=>{const f=fixture();f.s.enter();f.s.capture();f.draw();f.expire();assert.equal(f.view.controls,true);f.finish();assert.equal(f.s.snapshot().preview,null);assert.equal(f.s.snapshot().encoding,false);});
+test('invalid limits and explicit unsupported format fail closed',()=>{assert.throws(()=>fixture({limits:{maxPixels:4000001}}),RangeError);const f=fixture();f.s.enter();assert.equal(f.s.capture('image/svg+xml'),false);assert.equal(f.s.snapshot().state,'active');});
+test('draw cancellation failure still restores lease and revokes preview',()=>{const f=fixture();let draw;f.host.afterDraw=cb=>{draw=cb;return ()=>{throw Error('cancel failed');};};f.s.enter();f.s.capture();draw(f.canvas);f.finish();assert.equal(f.s.snapshot().state,'idle');assert.equal(f.view.controls,true);assert.deepEqual(f.revoked,['blob:1']);});

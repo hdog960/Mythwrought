@@ -1,0 +1,172 @@
+import {SKY_DAY_MS} from '../world-clock.mjs';
+import {proposeFrontierScenarioOutcome} from '../veilreach-expansion/frontier-events.mjs';
+import {FRONTIER_SCENARIO_SEED,frontierScenarioForGenerator} from '../veilreach-expansion/frontier-scenario-profiles.mjs';
+import {observeExpeditionIsland} from '../veilreach-expansion/frontier-expedition-quests.mjs';
+import {mountedArchipelagoStructure,observeArchipelagoStructure} from '../veilreach-expansion/frontier-archipelago-structures.mjs';
+import {createFrontierSpanWitness} from './frontier-route-owner.mjs';
+import {openGameplayTransactions} from './gameplay-transactions.mjs';
+
+export const frontierScenarioGeneration='adventure:frontier-scenarios';
+const actorId='player:veilreach';
+const openingKind='frontier-scenario-opened',endingKind='frontier-scenario-completed',expiryKind='frontier-scenario-expired';
+const visit='frontier-site-visited',structureKind='frontier-structure-observed',wildlifeKind='frontier-wildlife-observed';
+const initial={opening:null,completed:null};
+const text=JSON.stringify;
+const validMoment=({committedMs,phaseMs})=>Number.isSafeInteger(committedMs)&&committedMs>=0&&
+  Number.isFinite(phaseMs)&&phaseMs>=0&&phaseMs<SKY_DAY_MS;
+
+export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readPlayer,resident,
+  readPhase,readTime=Date.now,readSightings,fauna}){
+  const base=world.base??world,archipelago=base.celestialFrontierArchipelago,profile=base.upperSourceProfile;
+  const profileId=base.generationProfile?.generator,edition=frontierScenarioForGenerator(profileId);
+  if(base.seed!==FRONTIER_SCENARIO_SEED||!edition||archipelago?.id!==edition.layout||!profile||!isCurrent())return null;
+  const {scenario}=edition;
+  const {kind:goalKind,sourceRef:goal}=scenario.complete;
+  const source={archipelago,profile,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
+  const islandPoint=id=>{
+    const island=archipelago.islands.find(row=>'veilreach:island:'+row.id===id);
+    return island?[island.x,island.floor+1,island.z]:null;
+  };
+  const start=islandPoint(scenario.anchor);
+  const destination=goalKind===visit?islandPoint(goal):null;
+  const span=goalKind===visit?createFrontierSpanWitness(world,
+    scenario.anchor.replace('veilreach:island:','')+':'+goal.replace('veilreach:island:',''),resident):null;
+  const masonry=goalKind===structureKind?mountedArchipelagoStructure(world):null;
+  const creature=goalKind===wildlifeKind?fauna.find(owner=>owner.species.id===goal):null;
+  if(!start||(goalKind===visit&&(!span||!destination))||
+     (goalKind===structureKind&&masonry?.structure.id!==goal)||(goalKind===wildlifeKind&&!creature))return null;
+  const scope={worldId:'world:'+base.seed,profileId,generation:frontierScenarioGeneration};
+  const actorScope={...scope,actorId};
+  const observedScope={...actorScope,generation:profile.sourceVersion};
+  const actorPrefix='mob-'+(base.seed>>>0).toString(36)+'-';
+  let latest={...initial},revision=0,pending=null,crossed=false;
+
+  function canonicalGoal(proof){
+    if(goalKind===visit)return text(proof)===text({point:destination,span:span.proof})?proof:null;
+    if(goalKind===structureKind){
+      const {point,signature}=masonry.structure;
+      return text(proof)===text({point,signature})?proof:null;
+    }
+    const id=proof?.actorId;
+    if(typeof id!=='string'||!id.startsWith(actorPrefix)||!/^[1-9a-z][0-9a-z]*$/.test(id.slice(actorPrefix.length))||
+       text(proof.perch)!==text(creature.perch)||proof.airborne!==true)return null;
+    return {actorId:id,perch:creature.perch,airborne:true};
+  }
+  function observation(input,revision,kind,sourceRef){
+    return {mode:'survival',id:scenario.id+':'+revision,scope:observedScope,revision,kind,sourceRef,
+      committedMs:input.committedMs,phaseMs:input.phaseMs};
+  }
+  function transition(state,input,nextRevision){
+    if(state.completed||!input||!validMoment(input))return null;
+    const {action,committedMs,phaseMs,proof}=input;
+    const expected={action,committedMs,phaseMs,proof};
+    if(text(input)!==text(expected))return null;
+    const hour=phaseMs*24/SKY_DAY_MS;
+    if(action===openingKind){
+      if(state.opening||hour<scenario.opensAt||hour>=scenario.closesAt||text(proof)!==text(start))return null;
+      return {opening:observation(input,nextRevision,visit,scenario.anchor),completed:null};
+    }
+    const open=state.opening;
+    if(!open)return null;
+    if(action===expiryKind)return proof===null&&committedMs-open.committedMs>scenario.durationMs?initial:null;
+    if(action!==endingKind||text(proof)!==text(canonicalGoal(proof))||proof===null)return null;
+    const finish=observation(input,nextRevision,goalKind,goal);
+    const result=proposeFrontierScenarioOutcome({source,id:scenario.id,open,finish,
+      verifyObservation:witness=>witness===open||witness===finish});
+    return result?{opening:null,completed:{open,finish,recognition:result.recognition}}:null;
+  }
+  const requestFor=(input,revision)=>({actorId,source:input.action,sourceRevision:profile.sourceVersion,
+    attemptId:scenario.id+':'+(revision+1),expectedRevision:revision,evidence:text(input)});
+  const matches=(request,expected)=>Object.keys(expected).every(key=>request[key]===expected[key]);
+  const owner=await openGameplayTransactions({indexedDB,scope,initialState:text(initial),canInitialize:isCurrent,
+    readContext:()=>({...actorScope,mode:'survival',active:isCurrent(),writable:isCurrent()}),
+    validateState:raw=>{
+      const state=JSON.parse(raw);
+      return Boolean(state&&Object.keys(state).length===2&&Object.hasOwn(state,'opening')&&Object.hasOwn(state,'completed'));
+    },
+    plan(request,before){
+      if(!pending||!matches(request,requestFor(pending,revision)))return null;
+      const after=transition(JSON.parse(before),pending,revision+1);
+      return after?{claim:request.attemptId,state:text(after),outcome:text(after)}:null;
+    },
+  });
+  async function refresh(){
+    const snapshot=await owner.snapshot();
+    if(!snapshot.ok)return false;
+    const {state,receipts}=JSON.parse(snapshot.raw);
+    let replay=initial;
+    for(const [index,receipt] of receipts.entries()){
+      const input=JSON.parse(receipt.request.evidence),request=requestFor(input,index);
+      replay=transition(replay,input,index+1);
+      if(!replay||receipt.claim!==request.attemptId||receipt.revision!==index+1||receipt.outcome!==text(replay)||
+         !matches(receipt.request,request))return false;
+    }
+    if(text(replay)!==state)return false;
+    latest=replay;
+    revision=receipts.length;
+    return true;
+  }
+  try{
+    const loaded=await owner.read();
+    if(!loaded.ok&&loaded.reason==='missing-profile')await owner.initialize();
+    if(!await refresh())throw Error('Frontier scenario records could not be recovered');
+  }catch(error){
+    owner.close();
+    throw error;
+  }
+
+  function record(action,proof,moment){
+    const input={action,...moment,proof};
+    if(!transition(latest,input,revision+1))return null;
+    const request=requestFor(input,revision);
+    pending=input;
+    return owner.commit(request).catch(()=>owner.recover(request)).then(async result=>{
+      if(!await refresh()||!result.ok||result.replayed)return null;
+      crossed=false;
+      span?.reset();
+      return action===openingKind?scenario.name+' · '+scenario.briefing:
+        action===expiryKind?'The Frontier watch interval has ended':latest.completed.recognition;
+    }).finally(()=>{pending=null;});
+  }
+
+  function mountedGoal(player,inspecting){
+    if(!player)return null;
+    if(goalKind===visit){
+      const observed=observeExpeditionIsland(source,world,player,resident);
+      return crossed&&observed?.id===goal?{point:destination,span:span.proof}:null;
+    }
+    if(goalKind===structureKind){
+      const observed=inspecting&&observeArchipelagoStructure(masonry,world,player,resident);
+      return observed?.id===goal?{point:masonry.structure.point,signature:masonry.structure.signature}:null;
+    }
+    const live=readSightings?.().find(row=>row.source===goal);
+    return canonicalGoal(live&&{actorId:live.actorId,perch:live.perch,airborne:live.airborne});
+  }
+
+  function advance(inspecting=false){
+    if(pending||latest.completed||!isCurrent())return null;
+    const player=readPlayer(),moment={committedMs:readTime(),phaseMs:readPhase()};
+    if(!validMoment(moment))return null;
+    if(!latest.opening){
+      if(inspecting)return null;
+      const at=observeExpeditionIsland(source,world,player,resident);
+      return at?.id===scenario.anchor?record(openingKind,start,moment):null;
+    }
+    if(moment.committedMs-latest.opening.committedMs>scenario.durationMs)return record(expiryKind,null,moment);
+    const proof=mountedGoal(player,inspecting);
+    return proof?record(endingKind,proof,moment):null;
+  }
+
+  return Object.freeze({
+    advance:()=>advance(),
+    inspect:()=>advance(true),
+    sampleMovement:span?(before,after,result,dt)=>{
+      if(!latest.opening||!readPlayer()){span.reset();return;}
+      if(!crossed&&span.sample(before,after,result,dt))crossed=true;
+    }:null,
+    resetMovement:()=>span?.reset(),
+    readEvidence:()=>isCurrent()&&latest.completed?{scope:actorScope,sourceVersion:profile.sourceVersion,
+      source:scenario.id,revision:latest.completed.finish.revision}:null,
+    dispose:owner.close,
+  });
+}

@@ -1,0 +1,312 @@
+{
+  "release": "20261211-civ-serialized-startup-rc1",
+  "runtimeCommit": "c86155134e1bf53ce9be64a9bcb0753733c2e268",
+  "releaseManifestSha256": "cb55c9bfe4c67a1df1fab12c6cabf9dfb702e5a1a416a6cfe345b565842bb200",
+  "sourceVerifiedAssets": 918,
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "priorStockOrdinaryTwoTabLaunch": {
+    "release": "20261211-civ-ore-native-readback-rc1",
+    "chromium": "156.0.8078.79",
+    "generator": "mythwrought-world-ascension-v41",
+    "simultaneousFirstLaunches": 2,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active",
+      "busy"
+    ],
+    "exactInitialSave": {
+      "schema": 1,
+      "seed": 180,
+      "edits": []
+    },
+    "firstLaunchErrors": []
+  },
+  "priorAlphaTwoTabFailure": {
+    "release": "20261211-civ-ore-native-readback-rc1",
+    "seed": 180,
+    "preparingTab": "Preparing settlement 2 of 5",
+    "secondTabFailure": "New settlement preparation paused (unsaved-source)"
+  },
+  "candidateAlphaTwoTabLaunch": {
+    "release": "20261211-civ-serialized-startup-rc1",
+    "chromium": "156.0.8078.79",
+    "generator": "mythwrought-world-ascension-v45",
+    "simultaneousFirstLaunches": 2,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active",
+      "busy"
+    ],
+    "startupMs": 193030,
+    "initialTerrainEdits": 160346,
+    "reviewedSettlement": {
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "buildings": 36,
+      "receiptRevisions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "reservation": null,
+      "witness": null
+    },
+    "settlementPreparingTabs": 1,
+    "coldOfflineSaveExact": true,
+    "firstLaunchErrors": []
+  },
+  "candidateInitialOverlappingRun": {
+    "concurrentWith": "Independent installed Chromium upgrade and rollback rehearsal",
+    "primaryReachedReviewedSeed180": true,
+    "competingProfile": null,
+    "result": "Startup proof timed out after 600 seconds",
+    "competingSaveProtectionMessageCaptured": false,
+    "isolatedRepeatPassed": true
+  },
+  "candidateCinnabarTwoTabLaunch": {
+    "release": "20261211-civ-serialized-startup-rc1",
+    "chromium": "156.0.8078.79",
+    "generator": "mythwrought-world-ascension-v45",
+    "simultaneousFirstLaunches": 2,
+    "selectedSeed": 19,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "busy",
+      "active"
+    ],
+    "startupMs": 42291,
+    "initialTerrainEdits": 74860,
+    "reviewedSettlement": {
+      "digest": "e4312ae6c41e51a33392ac5f6001ea7d775cac4c6f5b324a3eb83bbbf21f8a0c",
+      "buildings": 12,
+      "receiptRevisions": [
+        [
+          1,
+          2
+        ]
+      ],
+      "reservation": null,
+      "witness": null
+    },
+    "settlementPreparingTabs": 1,
+    "coldOfflineSaveExact": true,
+    "firstLaunchErrors": []
+  },
+  "installedSameProfileUpgrade": {
+    "priorRelease": "20261211-civ-ore-native-readback-rc1",
+    "release": "20261211-civ-serialized-startup-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/civilization/placement-owner.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 916,
+    "verifiedCandidateAssets": 916,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "focusedTestsPassed": 48,
+  "publicModuleImportAudit": {
+    "parser": "5.9.3",
+    "modules": 785,
+    "relativeImports": 2279,
+    "missing": [],
+    "computed": []
+  },
+  "installedDesktopCombatRecorder": {
+    "release": "20261211-civ-ore-native-readback-rc1",
+    "chromium": "156.0.8078.79",
+    "captureSeconds": 30,
+    "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "clips": [
+      {
+        "label": "combat-30",
+        "filename": "real-original-game-combat-30-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "398c6b6a83dc88765abd3d001552ebbdcd022596c0cf1ffad708069ad81e5505",
+        "bytes": 493981,
+        "duration": 29.7256,
+        "codec": "h264",
+        "dimensions": [
+          612,
+          378
+        ],
+        "frames": 180,
+        "averageFramesPerSecond": 6.0553866027935515,
+        "encodedRate": "6120000/888227",
+        "distinctFrameSamples": 126,
+        "ffmpegDecoded": true
+      }
+    ],
+    "physicalIphone": false,
+    "health": [
+      {
+        "value": 29,
+        "elapsedMs": 3974
+      },
+      {
+        "value": 21,
+        "elapsedMs": 8969
+      },
+      {
+        "value": 13,
+        "elapsedMs": 12083
+      },
+      {
+        "value": 5,
+        "elapsedMs": 16190
+      },
+      {
+        "value": 0,
+        "elapsedMs": 19035
+      }
+    ],
+    "startHealth": 37,
+    "fightingActor": "mob-j-6",
+    "offlineDuringCapture": true,
+    "coldRevision": 102,
+    "mainSavePreserved": true,
+    "finalHealth": 0,
+    "coldActor": "mob-j-6",
+    "refusedStrikePreservedRoster": true,
+    "rendering": "Linux Chromium, ANGLE SwiftShader",
+    "movingFramesInEveryThirdOfAutomaticClip": true
+  },
+  "physicalIphoneQualified": false,
+  "qualifiedDurationSeconds": null,
+  "candidateStockOrdinaryTwoTabLaunch": {
+    "release": "20261211-civ-serialized-startup-rc1",
+    "chromium": "156.0.8078.79",
+    "generator": "mythwrought-world-ascension-v41",
+    "simultaneousFirstLaunches": 2,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active",
+      "busy"
+    ],
+    "startupMs": 15057,
+    "exactInitialSave": {
+      "schema": 1,
+      "seed": 180,
+      "edits": []
+    },
+    "firstLaunchErrors": []
+  },
+  "candidatePendingLastCohortTwoTabStart": {
+    "release": "20261211-civ-serialized-startup-rc1",
+    "original": {
+      "digest": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625",
+      "receipts": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        null,
+        null
+      ],
+      "buildings": 24,
+      "witnessRetired": true
+    },
+    "final": {
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45",
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "receipts": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "buildings": 36,
+      "witnessRetired": true
+    },
+    "writers": [
+      "busy",
+      "active"
+    ],
+    "bothReopened": true
+  },
+  "candidateOwnerClosedDuringStartup": {
+    "release": "20261211-civ-serialized-startup-rc1",
+    "original": {
+      "digest": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625",
+      "receipts": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        null,
+        null
+      ],
+      "buildings": 24,
+      "witnessRetired": true
+    },
+    "final": {
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45",
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "receipts": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "buildings": 36,
+      "witnessRetired": true
+    },
+    "writers": [
+      "active"
+    ],
+    "resumedByWaitingTab": true,
+    "exactPriorReceiptsPreserved": true
+  }
+}

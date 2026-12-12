@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { readSaffroncupPatrol, saffroncupStreetReceipt } from '../../src/civilization/city-street-guard.mjs';
+import { villagePlacementReceiptReference, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { BLOCK, CHUNK_SIZE } from '../../src/voxel.mjs';
+import { inspectSavedVillageStage } from './village-plot-replay.mjs';
+
+const [stagePath, ...extra] = process.argv.slice(2);
+assert.ok(stagePath && !extra.length, 'Pass the authenticated continued city stage bundle.');
+const { paved } = JSON.parse(await readFile(stagePath, 'utf8'));
+const scope = villagePlacementStageScope(paved);
+const digest = createHash('sha256').update(paved).digest('hex');
+assert.equal(villagePlacementReceiptReference(scope, digest, 'road'), saffroncupStreetReceipt);
+const proof = await inspectSavedVillageStage(paved, world => {
+  const course = readSaffroncupPatrol(world);
+  assert.ok(course);
+  const positions = course.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
+  const forward = traverseRetainedDescent(world, positions), reverse = traverseRetainedDescent(world, positions.toReversed());
+  assert.ok(forward.ok && reverse.ok);
+  const owners = new Set(course.map(([x, , z]) => [Math.floor(x / CHUNK_SIZE), Math.floor(z / CHUNK_SIZE)].join(',')));
+  assert.equal(owners.size, 2);
+  const cell = course[0].map(Math.floor), state = world.getPack2State(...cell);
+  assert.ok(world.set(...cell, BLOCK.AIR));
+  assert.equal(readSaffroncupPatrol(world), null);
+  assert.ok(world.placePack2(...cell, state.id, state));
+  assert.deepEqual(readSaffroncupPatrol(world), course);
+  return { course, forward, reverse, owners: [...owners], removedCobbleRefusedUntilRestored: true };
+});
+console.log(JSON.stringify({ scope, digest, ...proof }, null, 2));

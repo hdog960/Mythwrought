@@ -1,0 +1,184 @@
+{
+  "seed": 27206,
+  "source": "ce9ef3f1657d7d277422bd5ec929f308021ae72c",
+  "upper": {
+    "kind": "mythwrought-upper-source-profile",
+    "version": 1,
+    "generator": "mythwrought-upper-veilreach-frontier-lattice-groundcover-v1",
+    "sourceVersion": "celestial-frontier-lattice-groundcover-v1",
+    "seed": 27206
+  },
+  "qualified": [
+    {
+      "species": "frontier-crystalwind-threadmoth",
+      "ecosystem": "veilreach:ecosystem:crystalwind-gardens",
+      "point": [
+        537.5,
+        152,
+        513.5
+      ],
+      "displayName": "Crystalwind Threadmoth",
+      "phase": "dawn",
+      "body": {
+        "radius": 0.16,
+        "height": 0.39,
+        "collision": "aabb"
+      },
+      "modelVertices": 432,
+      "capabilities": [
+        "fly"
+      ],
+      "yield": "veilreach:resource:threadmoth-spinneret"
+    },
+    {
+      "species": "frontier-verdant-driftstilt",
+      "ecosystem": "veilreach:ecosystem:verdant-cascades",
+      "point": [
+        499.5,
+        145,
+        521.5
+      ],
+      "displayName": "Verdant Driftstilt",
+      "phase": "dawn",
+      "body": {
+        "radius": 0.25,
+        "height": 1.22,
+        "collision": "aabb"
+      },
+      "modelVertices": 396,
+      "capabilities": [
+        "walk"
+      ],
+      "yield": "veilreach:resource:driftstilt-shed-quill"
+    },
+    {
+      "species": "frontier-storm-gale-glider",
+      "ecosystem": "veilreach:ecosystem:stormshard-peaks",
+      "point": [
+        603.5,
+        163,
+        566.5
+      ],
+      "displayName": "Storm Gale Glider",
+      "phase": "dawn",
+      "body": {
+        "radius": 0.22,
+        "height": 0.44,
+        "collision": "aabb"
+      },
+      "modelVertices": 396,
+      "capabilities": [
+        "fly"
+      ],
+      "yield": "veilreach:resource:gale-glider-tail-filament"
+    },
+    {
+      "species": "frontier-sunspire-pouch-runner",
+      "ecosystem": "veilreach:ecosystem:sunspire-savannah",
+      "point": [
+        606.5,
+        149,
+        521.5
+      ],
+      "displayName": "Sunspire Pouch Runner",
+      "phase": "day",
+      "body": {
+        "radius": 0.27,
+        "height": 1.02,
+        "collision": "aabb"
+      },
+      "modelVertices": 396,
+      "capabilities": [
+        "jump",
+        "walk"
+      ],
+      "yield": "veilreach:resource:pouch-runner-seed-husk"
+    },
+    {
+      "species": "frontier-hollowstone-ledge-mole",
+      "ecosystem": "veilreach:ecosystem:hollowstone-expanse",
+      "point": [
+        503.5,
+        149,
+        580.5
+      ],
+      "displayName": "Hollowstone Ledge Mole",
+      "phase": "dusk",
+      "body": {
+        "radius": 0.23,
+        "height": 0.37,
+        "collision": "aabb"
+      },
+      "modelVertices": 360,
+      "capabilities": [
+        "crawl",
+        "walk"
+      ],
+      "yield": "veilreach:resource:ledge-mole-pad"
+    },
+    {
+      "species": "frontier-sunspire-threadburrow",
+      "ecosystem": "veilreach:ecosystem:sunspire-savannah",
+      "point": [
+        606.5,
+        149,
+        521.5
+      ],
+      "displayName": "Sunspire Threadburrow",
+      "phase": "dawn",
+      "body": {
+        "radius": 0.21,
+        "height": 0.43,
+        "collision": "aabb"
+      },
+      "modelVertices": 360,
+      "capabilities": [
+        "crawl",
+        "walk"
+      ],
+      "yield": "veilreach:resource:threadburrow-whisker"
+    },
+    {
+      "species": "frontier-crystalwind-facetslug",
+      "ecosystem": "veilreach:ecosystem:crystalwind-gardens",
+      "point": [
+        537.5,
+        152,
+        513.5
+      ],
+      "displayName": "Crystalwind Facetslug",
+      "phase": "dawn",
+      "body": {
+        "radius": 0.23,
+        "height": 0.34,
+        "collision": "aabb"
+      },
+      "modelVertices": 288,
+      "capabilities": [
+        "crawl"
+      ],
+      "yield": "veilreach:resource:facetslug-sheen"
+    },
+    {
+      "species": "frontier-crownland-tower-strider",
+      "ecosystem": "veilreach:ecosystem:ancient-crownlands",
+      "point": [
+        539.5,
+        161,
+        587.5
+      ],
+      "displayName": "Crownland Tower Strider",
+      "phase": "day",
+      "body": {
+        "radius": 0.34,
+        "height": 1.42,
+        "collision": "aabb"
+      },
+      "modelVertices": 396,
+      "capabilities": [
+        "walk"
+      ],
+      "yield": "veilreach:resource:tower-strider-leg-plume"
+    }
+  ]
+}

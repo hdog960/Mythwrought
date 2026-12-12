@@ -1,0 +1,110 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v70",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-surveyed-silver-willow-rc1",
+  "stage": "return through the paired rod",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "silverWillow": {
+    "cell": [
+      310,
+      30,
+      1236
+    ],
+    "first": {
+      "revision": 17,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:renewable-cutting",
+        "sourceRevision": "willow:0",
+        "expectedRevision": 16,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:willow:1",
+        "evidence": "{\"cell\":[310,30,1236],\"plant\":\"aw:silver-willow-leaves\",\"item\":\"silver-willow-cutting\",\"cutting\":true,\"revision\":0,\"time\":1797052682296}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:willow:1",
+      "outcome": "{\"cell\":[310,30,1236],\"plant\":\"aw:silver-willow-leaves\",\"item\":\"silver-willow-cutting\",\"quantity\":1,\"readyAt\":1797054122296}"
+    },
+    "second": {
+      "revision": 19,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:renewable-cutting",
+        "sourceRevision": "willow:0",
+        "expectedRevision": 18,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:willow:2",
+        "evidence": "{\"cell\":[310,30,1236],\"plant\":\"aw:silver-willow-leaves\",\"item\":\"silver-willow-cutting\",\"cutting\":true,\"revision\":0,\"time\":1797054125217}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:willow:2",
+      "outcome": "{\"cell\":[310,30,1236],\"plant\":\"aw:silver-willow-leaves\",\"item\":\"silver-willow-cutting\",\"quantity\":1,\"readyAt\":1797055565217}"
+    },
+    "walkedFromAndToRod": true,
+    "unexpiredHarvestRefused": true,
+    "exactOfflineRecovery": true,
+    "originalGrowthMs": 1440000
+  },
+  "arrival": {
+    "x": 296.5,
+    "z": 1225.5,
+    "feet": 23.001,
+    "yaw": -2.356194490192345,
+    "seed": -757,
+    "creative": false,
+    "onGround": true
+  },
+  "returnReceipt": {
+    "revision": 22,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:20",
+      "expectedRevision": 21,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:20\",\"revision\":20,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":22,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:20",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:20\",\"expectedRevision\":21,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

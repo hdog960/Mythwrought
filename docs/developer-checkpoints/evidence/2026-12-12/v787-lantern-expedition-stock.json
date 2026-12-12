@@ -1,0 +1,61 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v100-lantern-expedition",
+  "sourceVersion": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+  "errors": [],
+  "chapters": [
+    {
+      "id": "discovery:quest:frontier-expedition-high-saddle-lamp",
+      "name": "The High Saddle Lamp",
+      "revision": 4
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-lamp-shade-leaves",
+      "name": "Leaves for a Lamp Shade",
+      "revision": 8
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-archive-lanes",
+      "name": "The Two Archive Lanes",
+      "revision": 13
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-opposite-lights",
+      "name": "The Opposite Lights",
+      "revision": 17
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-keepers-second-mark",
+      "name": "The Keeper’s Second Mark",
+      "revision": 21
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-ledger-by-basin",
+      "name": "The Ledger by the Basin",
+      "revision": 26
+    }
+  ],
+  "groundedTestStaging": true,
+  "build": "20261212-frontier-expedition-chain-rc1",
+  "stage": "complete",
+  "pass": true,
+  "questRevision": 26,
+  "harvestRevision": 8,
+  "dungeonRevision": 4,
+  "badge": {
+    "revision": 2,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:late-ledger",
+      "expectedRevision": 1,
+      "sourceRevision": "adventure:lantern-ledger:26",
+      "evidence": "{\"questId\":\"discovery:quest:frontier-expedition-ledger-by-basin\",\"sourceGeneration\":\"adventure:lantern-ledger\",\"revision\":26,\"claim\":\"discovery:quest:frontier-expedition-ledger-by-basin:complete\",\"requirements\":[\"adventure:lantern-ledger:26\"]}"
+    },
+    "claim": "veilreach:achievement:late-ledger",
+    "outcome": "{\"questId\":\"discovery:quest:frontier-expedition-ledger-by-basin\",\"sourceGeneration\":\"adventure:lantern-ledger\",\"revision\":26,\"claim\":\"discovery:quest:frontier-expedition-ledger-by-basin:complete\",\"requirements\":[\"adventure:lantern-ledger:26\"]}"
+  },
+  "recoveredLoreEntries": 6,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

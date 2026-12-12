@@ -1,0 +1,341 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-windfold-chain",
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:woodcutting:fallen-giant-bough",
+        "attemptId": "fallen-bough:38:9:94:1",
+        "sourceRevision": "0",
+        "expectedRevision": 0,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"fallen-bough:38:9:94:1\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"kind\":\"woodcutting\",\"cell\":[38,9,94],\"expectedRevision\":0,\"outcome\":\"timber-request\"},\"time\":100000}"
+      },
+      "claim": "fallen-bough:38:9:94:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          38,
+          9,
+          94
+        ],
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:166:493:1",
+        "sourceRevision": "1",
+        "expectedRevision": 1,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:166:493:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,166,493],\"expectedRevision\":1,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:166:493:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          166,
+          493
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:168:495:1",
+        "sourceRevision": "2",
+        "expectedRevision": 2,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:168:495:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,168,495],\"expectedRevision\":2,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:168:495:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          168,
+          495
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:170:498:1",
+        "sourceRevision": "3",
+        "expectedRevision": 3,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:170:498:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,170,498],\"expectedRevision\":3,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:170:498:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          170,
+          498
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:foraging:gleamstep-rush",
+        "attemptId": "gleamstep-rush:275:166:524:1",
+        "sourceRevision": "4",
+        "expectedRevision": 4,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:166:524:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,166,524],\"expectedRevision\":4,\"outcome\":\"harvest-request\"},\"time\":100000}"
+      },
+      "claim": "gleamstep-rush:275:166:524:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          275,
+          166,
+          524
+        ],
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 1,
+        "readyAt": 1540000
+      }
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:foraging:gleamstep-rush",
+        "attemptId": "gleamstep-rush:275:166:524:2",
+        "sourceRevision": "6",
+        "expectedRevision": 5,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:166:524:2\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,166,524],\"expectedRevision\":6,\"outcome\":\"harvest-request\"},\"time\":1540000}"
+      },
+      "claim": "gleamstep-rush:275:166:524:2",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          275,
+          166,
+          524
+        ],
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 1,
+        "readyAt": 2980000
+      }
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:bound-wedge",
+        "attemptId": "1563e21a-496a-4cc4-9a48-50dad952609d",
+        "expectedRevision": 6,
+        "sourceRevision": "6",
+        "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,165,529.5]}"
+      },
+      "claim": "craft:1563e21a-496a-4cc4-9a48-50dad952609d",
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:bound-wedge",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 3
+          },
+          {
+            "itemId": "artifice:material:dry-twig",
+            "quantity": 1
+          },
+          {
+            "itemId": "artifice:material:plant-fiber",
+            "quantity": 2
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:tool:bound-wedge",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 7
+      }
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:gleamstep-rime-quartz",
+        "attemptId": "gleamstep-rime-quartz:271:168:498:1",
+        "sourceRevision": "7",
+        "expectedRevision": 7,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rime-quartz:271:168:498:1\",\"source\":\"harvest:mining:gleamstep-rime-quartz\",\"kind\":\"mining\",\"cell\":[271,168,498],\"expectedRevision\":7,\"outcome\":\"mining-request\"},\"time\":1540000}"
+      },
+      "claim": "gleamstep-rime-quartz:271:168:498:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          271,
+          168,
+          498
+        ],
+        "itemId": "artifice:material:frontier-gleamstep-rime-quartz",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 9,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:169:496:1",
+        "sourceRevision": "8",
+        "expectedRevision": 8,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:169:496:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,169,496],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1540000}"
+      },
+      "claim": "surface-flint:292:169:496:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          292,
+          169,
+          496
+        ],
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 10,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:windcut-banded-slate",
+        "attemptId": "windcut-banded-slate:264:148:277:1",
+        "sourceRevision": "9",
+        "expectedRevision": 9,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"windcut-banded-slate:264:148:277:1\",\"source\":\"harvest:mining:windcut-banded-slate\",\"kind\":\"mining\",\"cell\":[264,148,277],\"expectedRevision\":9,\"outcome\":\"mining-request\"},\"time\":1540000}"
+      },
+      "claim": "windcut-banded-slate:264:148:277:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          264,
+          148,
+          277
+        ],
+        "itemId": "artifice:material:frontier-windcut-banded-slate",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 11,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:windcut-banded-slate",
+        "attemptId": "windcut-banded-slate:264:148:279:1",
+        "sourceRevision": "10",
+        "expectedRevision": 10,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v92-windfold-chain\",\"actor\":\"civ-builder\",\"attempt\":\"windcut-banded-slate:264:148:279:1\",\"source\":\"harvest:mining:windcut-banded-slate\",\"kind\":\"mining\",\"cell\":[264,148,279],\"expectedRevision\":10,\"outcome\":\"mining-request\"},\"time\":1540000}"
+      },
+      "claim": "windcut-banded-slate:264:148:279:1",
+      "outcome": {
+        "kind": "harvest-collected",
+        "cell": [
+          264,
+          148,
+          279
+        ],
+        "itemId": "artifice:material:frontier-windcut-banded-slate",
+        "quantity": 1
+      }
+    },
+    {
+      "revision": 12,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:flint-flake",
+        "attemptId": "6826a479-929a-4edb-9df2-88d110605596",
+        "expectedRevision": 11,
+        "sourceRevision": "11",
+        "evidence": "{\"elapsedTicks\":8,\"worldRevision\":11,\"pose\":[266.5,145,277.5]}"
+      },
+      "claim": "craft:6826a479-929a-4edb-9df2-88d110605596",
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:flint-flake",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:flint-flake",
+            "quantity": 2
+          }
+        ],
+        "inventoryRevision": 12
+      }
+    },
+    {
+      "revision": 13,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:frontier-split-slate-marks",
+        "attemptId": "9335551a-e180-45fd-aec7-0c5f50af406b",
+        "expectedRevision": 12,
+        "sourceRevision": "12",
+        "evidence": "{\"elapsedTicks\":20,\"worldRevision\":11,\"pose\":[266.5,145,277.5]}"
+      },
+      "claim": "craft:9335551a-e180-45fd-aec7-0c5f50af406b",
+      "outcome": {
+        "kind": "private-handcraft",
+        "recipeId": "artifice:recipe:frontier-split-slate-marks",
+        "ingredients": [
+          {
+            "itemId": "artifice:material:frontier-windcut-banded-slate",
+            "quantity": 2
+          },
+          {
+            "itemId": "artifice:material:flint-flake",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "artifice:material:frontier-survey-marker-plates",
+            "quantity": 1
+          }
+        ],
+        "inventoryRevision": 13
+      }
+    }
+  ],
+  "award": {
+    "kind": "harvest-collected",
+    "cell": [
+      271,
+      168,
+      498
+    ],
+    "itemId": "artifice:material:frontier-gleamstep-rime-quartz",
+    "quantity": 1
+  },
+  "raw": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":13,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":13,\\\"stock\\\":{\\\"artifice:tool:bound-wedge\\\":1,\\\"artifice:material:frontier-gleamstep-rime-quartz\\\":1,\\\"artifice:material:flint-flake\\\":1,\\\"artifice:material:frontier-survey-marker-plates\\\":1},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-gleamstep-rime-quartz\\\":32,\\\"artifice:material:frontier-windcut-banded-slate\\\":32,\\\"artifice:material:flint-flake\\\":64,\\\"artifice:material:frontier-survey-marker-plates\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"attemptId\":\"fallen-bough:38:9:94:1\",\"sourceRevision\":\"0\",\"expectedRevision\":0,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"fallen-bough:38:9:94:1\\\",\\\"source\\\":\\\"harvest:woodcutting:fallen-giant-bough\\\",\\\"kind\\\":\\\"woodcutting\\\",\\\"cell\\\":[38,9,94],\\\"expectedRevision\\\":0,\\\"outcome\\\":\\\"timber-request\\\"},\\\"time\\\":100000}\"},\"claim\":\"fallen-bough:38:9:94:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[38,9,94],\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:166:493:1\",\"sourceRevision\":\"1\",\"expectedRevision\":1,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:166:493:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,166,493],\\\"expectedRevision\\\":1,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":100000}\"},\"claim\":\"surface-flint:292:166:493:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,166,493],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:168:495:1\",\"sourceRevision\":\"2\",\"expectedRevision\":2,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:168:495:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,168,495],\\\"expectedRevision\\\":2,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":100000}\"},\"claim\":\"surface-flint:292:168:495:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,168,495],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":4,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:170:498:1\",\"sourceRevision\":\"3\",\"expectedRevision\":3,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:170:498:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,170,498],\\\"expectedRevision\\\":3,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":100000}\"},\"claim\":\"surface-flint:292:170:498:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,170,498],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":5,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-rush\",\"attemptId\":\"gleamstep-rush:275:166:524:1\",\"sourceRevision\":\"4\",\"expectedRevision\":4,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rush:275:166:524:1\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-rush\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[275,166,524],\\\"expectedRevision\\\":4,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":100000}\"},\"claim\":\"gleamstep-rush:275:166:524:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[275,166,524],\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1540000}\"},{\"revision\":6,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:gleamstep-rush\",\"attemptId\":\"gleamstep-rush:275:166:524:2\",\"sourceRevision\":\"6\",\"expectedRevision\":5,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rush:275:166:524:2\\\",\\\"source\\\":\\\"harvest:foraging:gleamstep-rush\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[275,166,524],\\\"expectedRevision\\\":6,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"gleamstep-rush:275:166:524:2\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[275,166,524],\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2980000}\"},{\"revision\":7,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:bound-wedge\",\"attemptId\":\"1563e21a-496a-4cc4-9a48-50dad952609d\",\"expectedRevision\":6,\"sourceRevision\":\"6\",\"evidence\":\"{\\\"elapsedTicks\\\":16,\\\"worldRevision\\\":7,\\\"pose\\\":[278.5,165,529.5]}\"},\"claim\":\"craft:1563e21a-496a-4cc4-9a48-50dad952609d\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:bound-wedge\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":3},{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"quantity\\\":1},{\\\"itemId\\\":\\\"artifice:material:plant-fiber\\\",\\\"quantity\\\":2}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:tool:bound-wedge\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":7}\"},{\"revision\":8,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:gleamstep-rime-quartz\",\"attemptId\":\"gleamstep-rime-quartz:271:168:498:1\",\"sourceRevision\":\"7\",\"expectedRevision\":7,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"gleamstep-rime-quartz:271:168:498:1\\\",\\\"source\\\":\\\"harvest:mining:gleamstep-rime-quartz\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[271,168,498],\\\"expectedRevision\\\":7,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"gleamstep-rime-quartz:271:168:498:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[271,168,498],\\\"itemId\\\":\\\"artifice:material:frontier-gleamstep-rime-quartz\\\",\\\"quantity\\\":1}\"},{\"revision\":9,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:surface-flint\",\"attemptId\":\"surface-flint:292:169:496:1\",\"sourceRevision\":\"8\",\"expectedRevision\":8,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"surface-flint:292:169:496:1\\\",\\\"source\\\":\\\"harvest:mining:surface-flint\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[292,169,496],\\\"expectedRevision\\\":8,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"surface-flint:292:169:496:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[292,169,496],\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}\"},{\"revision\":10,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:windcut-banded-slate\",\"attemptId\":\"windcut-banded-slate:264:148:277:1\",\"sourceRevision\":\"9\",\"expectedRevision\":9,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"windcut-banded-slate:264:148:277:1\\\",\\\"source\\\":\\\"harvest:mining:windcut-banded-slate\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[264,148,277],\\\"expectedRevision\\\":9,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"windcut-banded-slate:264:148:277:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[264,148,277],\\\"itemId\\\":\\\"artifice:material:frontier-windcut-banded-slate\\\",\\\"quantity\\\":1}\"},{\"revision\":11,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:mining:windcut-banded-slate\",\"attemptId\":\"windcut-banded-slate:264:148:279:1\",\"sourceRevision\":\"10\",\"expectedRevision\":10,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"windcut-banded-slate:264:148:279:1\\\",\\\"source\\\":\\\"harvest:mining:windcut-banded-slate\\\",\\\"kind\\\":\\\"mining\\\",\\\"cell\\\":[264,148,279],\\\"expectedRevision\\\":10,\\\"outcome\\\":\\\"mining-request\\\"},\\\"time\\\":1540000}\"},\"claim\":\"windcut-banded-slate:264:148:279:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[264,148,279],\\\"itemId\\\":\\\"artifice:material:frontier-windcut-banded-slate\\\",\\\"quantity\\\":1}\"},{\"revision\":12,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:flint-flake\",\"attemptId\":\"6826a479-929a-4edb-9df2-88d110605596\",\"expectedRevision\":11,\"sourceRevision\":\"11\",\"evidence\":\"{\\\"elapsedTicks\\\":8,\\\"worldRevision\\\":11,\\\"pose\\\":[266.5,145,277.5]}\"},\"claim\":\"craft:6826a479-929a-4edb-9df2-88d110605596\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:flint-flake\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:flint-shard\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:flint-flake\\\",\\\"quantity\\\":2}],\\\"inventoryRevision\\\":12}\"},{\"revision\":13,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"artifice:recipe:frontier-split-slate-marks\",\"attemptId\":\"9335551a-e180-45fd-aec7-0c5f50af406b\",\"expectedRevision\":12,\"sourceRevision\":\"12\",\"evidence\":\"{\\\"elapsedTicks\\\":20,\\\"worldRevision\\\":11,\\\"pose\\\":[266.5,145,277.5]}\"},\"claim\":\"craft:9335551a-e180-45fd-aec7-0c5f50af406b\",\"outcome\":\"{\\\"kind\\\":\\\"private-handcraft\\\",\\\"recipeId\\\":\\\"artifice:recipe:frontier-split-slate-marks\\\",\\\"ingredients\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-windcut-banded-slate\\\",\\\"quantity\\\":2},{\\\"itemId\\\":\\\"artifice:material:flint-flake\\\",\\\"quantity\\\":1}],\\\"outputs\\\":[{\\\"itemId\\\":\\\"artifice:material:frontier-survey-marker-plates\\\",\\\"quantity\\\":1}],\\\"inventoryRevision\\\":13}\"}]}",
+  "duplicateRefused": true,
+  "unownedToolRefused": true,
+  "cold": true
+}

@@ -1,0 +1,38 @@
+{
+  "chromium": "156.0.8078.79",
+  "node": "v24.22.3",
+  "scope": {
+    "site": "civ:surface-v1:180:-4:-3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v2"
+  },
+  "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+  "competingTabRefused": true,
+  "parentTabClosedBeforeRecovery": true,
+  "strictIndexedDbReceiptReopened": true,
+  "missing": {
+    "ok": false,
+    "state": "receipt-unverified"
+  },
+  "started": {
+    "ok": true,
+    "state": "finalized",
+    "revision": 1
+  },
+  "starts": 1,
+  "persisted": {
+    "ok": true,
+    "revision": 1,
+    "state": "{\"settlement\":\"civ:surface-v1:180:-4:-3\"}"
+  },
+  "witnessCleared": true,
+  "exactPhysicalBytes": true,
+  "ordinarySlotPreserved": true,
+  "qualification": {
+    "receivingHead": "1374e805b004eeedb6823dcc6e266a4db10eab1b",
+    "uniHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+    "playwright": "1.62.1",
+    "harnessSha256": "b1788a303b5e56544a4867ec1778173645bd3b1ebcb41f1a800fa323a4463bc5",
+    "fixture": "Reuses the disposable --durable Web Storage file. Chromium serves only fixture modules from both exact checkouts."
+  }
+}

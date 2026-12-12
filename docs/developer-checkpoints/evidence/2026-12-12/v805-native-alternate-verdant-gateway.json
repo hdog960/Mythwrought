@@ -1,0 +1,109 @@
+{
+  "seed": 38612,
+  "generator": "mythwrought-world-ascension-v104",
+  "previousGenerator": "mythwrought-world-ascension-v55",
+  "site": {
+    "id": "aw:gateway:v2:38612:95:-28:150",
+    "origin": {
+      "x": 95,
+      "y": -28,
+      "z": 150
+    },
+    "pedestal": {
+      "x": 95,
+      "y": -25,
+      "z": 150
+    },
+    "artifactEligible": true
+  },
+  "sourceCells": 353,
+  "surface": {
+    "x": 190,
+    "feet": 2,
+    "z": 128
+  },
+  "anchor": {
+    "x": 102,
+    "feet": -27,
+    "z": 150
+  },
+  "naturalThresholds": true,
+  "routes": [
+    {
+      "positions": 108,
+      "outbound": {
+        "ok": true,
+        "frames": 2422,
+        "reached": 108,
+        "reason": null
+      },
+      "inbound": {
+        "ok": true,
+        "frames": 1870,
+        "reached": 108,
+        "reason": null
+      }
+    },
+    {
+      "positions": 108,
+      "outbound": {
+        "ok": true,
+        "frames": 2420,
+        "reached": 108,
+        "reason": null
+      },
+      "inbound": {
+        "ok": true,
+        "frames": 1868,
+        "reached": 108,
+        "reason": null
+      }
+    }
+  ],
+  "ownerFaces": [
+    {
+      "owner": "5,9,-2",
+      "delta": 18,
+      "growth": 18
+    },
+    {
+      "owner": "6,9,-2",
+      "delta": 144,
+      "growth": 144
+    }
+  ],
+  "arrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 492.5,
+    "feet": 23,
+    "z": -437.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 493,
+      "y": 23,
+      "z": -438
+    }
+  },
+  "budget": {
+    "bytes": 2000808,
+    "owners": 4,
+    "staged": 2000808,
+    "peak": 2000808
+  },
+  "habitat": {
+    "id": "aw:meadow-glider",
+    "home": [
+      480.5,
+      24,
+      -445.5
+    ],
+    "observation": {
+      "playerDistance": 14.45683229480096,
+      "resident": true,
+      "capacityAvailable": true,
+      "occupied": false
+    }
+  },
+  "existingDungeonAndLandingPreserved": true,
+  "schema1Reopened": true
+}

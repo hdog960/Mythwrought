@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
+import {createRequire} from 'node:module';
 import {extname,resolve,sep} from 'node:path';
-import {chromium} from 'playwright';
 import {describeCandidateObject} from '../src/nonblock/candidate-scene.mjs';
 
+const {chromium}=createRequire(import.meta.url)('playwright');
 const root=process.cwd();
 const prefix='mythwrought-nonblock-stage-shell-';
 const manifestPath='nonblock-stage-assets.json';
-const directory='artifacts/nonblock-cache-recovery';
+const directory=process.env.NONBLOCK_RECOVERY_ARTIFACT_DIR??'artifacts/nonblock-cache-recovery';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const originalWorker=await readFile('sw-nonblock-stage.js','utf8');
 const originalManifest=JSON.parse(await readFile(manifestPath,'utf8'));
@@ -72,7 +73,7 @@ const victim=describeCandidateObject(179,layout[0]).instanceKey;
 const route=origin+'/?nonblock-stage='+encodeURIComponent(JSON.stringify(layout))+'&nonblock-offline=1';
 const worldKey='mythwrought-v002-world-179';
 const saved=JSON.stringify({schema:1,seed:179,edits:[[100,12,100,3]]});
-const browser=await chromium.launch({headless:true,args:[
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
   '--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'
 ]});
 const captures=[];

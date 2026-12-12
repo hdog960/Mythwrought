@@ -1,0 +1,124 @@
+{
+  "release": "20261204-aw-wind-bells-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 601,
+  "fixtureStart": {
+    "x": -1799.5,
+    "feet": -49.99,
+    "z": -2248.5
+  },
+  "opened": {
+    "revision": 17,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:wind-reliquary",
+      "sourceRevision": "crossing:13",
+      "expectedRevision": 16,
+      "attemptId": "17",
+      "evidence": "{\"kind\":\"entry\",\"position\":{\"x\":-1798,\"y\":-50,\"z\":-2249},\"cell\":[-1796,-49,-2249]}"
+    },
+    "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:17",
+    "outcome": "{\"action\":\"entry\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"room\":\"aw:dungeon-room:0:trial\",\"kind\":\"wind-bells\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+  },
+  "saved": {
+    "revision": 19,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:save-position",
+      "sourceRevision": "crossing:13",
+      "expectedRevision": 18,
+      "attemptId": "19",
+      "evidence": "{\"x\":-1775.2830707442313,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":-2.92797321033517,\"pitch\":-0.04979590592908182}"
+    },
+    "claim": "aw:save-position:19",
+    "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1775.2830707442313,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":-2.92797321033517,\"pitch\":-0.04979590592908182}}"
+  },
+  "result": {
+    "site": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3",
+    "gate": "entry-verified",
+    "bells": {
+      "kind": "wind-bells",
+      "room": "aw:dungeon-room:0:trial",
+      "revision": 3,
+      "expectedRevision": 2,
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "progress": 3,
+      "lastTick": null,
+      "complete": true,
+      "result": "request-owner-puzzle-verification"
+    }
+  },
+  "receipts": [
+    {
+      "revision": 17,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:wind-reliquary",
+        "sourceRevision": "crossing:13",
+        "expectedRevision": 16,
+        "attemptId": "17",
+        "evidence": "{\"kind\":\"entry\",\"position\":{\"x\":-1798,\"y\":-50,\"z\":-2249},\"cell\":[-1796,-49,-2249]}"
+      },
+      "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:17",
+      "outcome": "{\"action\":\"entry\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"room\":\"aw:dungeon-room:0:trial\",\"kind\":\"wind-bells\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+    },
+    {
+      "revision": 18,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:wind-reliquary",
+        "sourceRevision": "crossing:13",
+        "expectedRevision": 17,
+        "attemptId": "18",
+        "evidence": "{\"kind\":\"bell\",\"ordinal\":2,\"position\":{\"x\":-1776,\"y\":-50,\"z\":-2249},\"cell\":[-1776,-49,-2250]}"
+      },
+      "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:18",
+      "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 19,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:save-position",
+        "sourceRevision": "crossing:13",
+        "expectedRevision": 18,
+        "attemptId": "19",
+        "evidence": "{\"x\":-1775.2830707442313,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":-2.92797321033517,\"pitch\":-0.04979590592908182}"
+      },
+      "claim": "aw:save-position:19",
+      "outcome": "{\"crossingId\":\"crossing:13\",\"pose\":{\"x\":-1775.2830707442313,\"feet\":-49.99900375,\"z\":-2248.5,\"yaw\":-2.92797321033517,\"pitch\":-0.04979590592908182}}"
+    },
+    {
+      "revision": 20,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:wind-reliquary",
+        "sourceRevision": "crossing:13",
+        "expectedRevision": 19,
+        "attemptId": "20",
+        "evidence": "{\"kind\":\"bell\",\"ordinal\":0,\"position\":{\"x\":-1787,\"y\":-50,\"z\":-2249},\"cell\":[-1787,-49,-2250]}"
+      },
+      "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:20",
+      "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 21,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:wind-reliquary",
+        "sourceRevision": "crossing:13",
+        "expectedRevision": 20,
+        "attemptId": "21",
+        "evidence": "{\"kind\":\"bell\",\"ordinal\":1,\"position\":{\"x\":-1781,\"y\":-50,\"z\":-2249},\"cell\":[-1781,-49,-2250]}"
+      },
+      "claim": "aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3:21",
+      "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+    }
+  ],
+  "abortedGatePreserved": true,
+  "originalTerrainPreserved": true
+}

@@ -1,0 +1,206 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v45",
+  "seed": 19,
+  "site": "civ:surface-v1:19:3:4",
+  "sources": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "title": "Clayarch Dogleg Terrace House",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        2781,
+        12,
+        3442
+      ],
+      "turns": 2,
+      "foundationCells": 1368
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "title": "Sandglass Three Wing House",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "origin": [
+        2735,
+        11,
+        3506
+      ],
+      "turns": 3,
+      "foundationCells": 1338
+    }
+  ],
+  "siteGeneratedLayout": {
+    "center": [
+      2776,
+      10,
+      3463
+    ],
+    "searchCenters": [
+      [
+        2776,
+        10,
+        3463
+      ],
+      [
+        2808,
+        10,
+        3463
+      ],
+      [
+        2776,
+        10,
+        3495
+      ],
+      [
+        2744,
+        10,
+        3463
+      ],
+      [
+        2776,
+        10,
+        3431
+      ],
+      [
+        2808,
+        10,
+        3495
+      ],
+      [
+        2744,
+        10,
+        3495
+      ],
+      [
+        2744,
+        10,
+        3527
+      ]
+    ],
+    "surveys": [
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "attempts": 405,
+        "refusals": {
+          "plot-surface": 309,
+          "foundation-depth": 83,
+          "entrance": 12
+        }
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "attempts": 1908,
+        "refusals": {
+          "plot-surface": 1046,
+          "plot-reserved": 715,
+          "foundation-depth": 132,
+          "entrance": 14
+        }
+      }
+    ],
+    "walking": {
+      "positions": 118,
+      "forward": {
+        "ok": true,
+        "frames": 1850,
+        "reached": 118,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 1848,
+        "reached": 118,
+        "reason": null
+      }
+    }
+  },
+  "stageHashes": {
+    "placement": "c7bfc567a67d7d83a122a65c7b05e6351bc93272a8dc3151f71bc7289756be66",
+    "road": "d1cddc32858f0e1e26edce5538a7def78b8afc22cb5f0c66fb43c0354179e643"
+  },
+  "replay": {
+    "schema": 1,
+    "baseEdits": 13434,
+    "pack2Cells": 166,
+    "manual14Cells": 29,
+    "pack5Instances": 6,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "18f17c27a7e796df3cef3f8d211d5c5fe320836ff9921432ab949b30fb333fe7",
+    "paving": "limestone-cobbled-walk",
+    "roadCells": 116,
+    "roadSha256": "3badb2e9c88552e78285e4e0e433a76aff39535d87e28a27f11fe90d97ca2a6c",
+    "roadEnds": [
+      {
+        "at": [
+          2802,
+          10,
+          3485
+        ],
+        "id": 257
+      },
+      {
+        "at": [
+          2730,
+          10,
+          3530
+        ],
+        "id": 258
+      }
+    ],
+    "houses": [
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "walkableCellsChecked": 602,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            2802.4,
+            11,
+            3485.5
+          ],
+          "to": [
+            2802.4,
+            13.0007802734375,
+            3478.9854166666655
+          ]
+        }
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "walkableCellsChecked": 576,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            2730.5,
+            11,
+            3530.4
+          ],
+          "to": [
+            2737.0145833333345,
+            12.00063671875,
+            3530.4
+          ]
+        }
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 2003,
+      "reached": 118,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 1999,
+      "reached": 118,
+      "reason": null
+    },
+    "originalConstructionPreserved": true,
+    "reservedAndStaleRefused": true
+  },
+  "productionAdmitted": false
+}

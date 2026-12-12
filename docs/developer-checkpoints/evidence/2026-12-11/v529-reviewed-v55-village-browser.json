@@ -1,0 +1,121 @@
+{
+  "release": "20261212-reviewed-v55-village-rc1",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "site": "civ:surface-v1:27206:-1:-3",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "paving": [
+    -470,
+    10,
+    -1838
+  ],
+  "dungeon": {
+    "id": "fd:v1:27206:0:0",
+    "graph": "fd1:0f5adc125e04e293",
+    "entrance": [
+      567,
+      -182,
+      390
+    ],
+    "hub": [
+      597,
+      -182,
+      390
+    ],
+    "socket": [
+      556,
+      -182,
+      390
+    ],
+    "theme": "fallen-sanctuary",
+    "architecture": 6,
+    "closedGates": 10
+  },
+  "services": {
+    "court": {
+      "id": "sunshale-court-27206--1--3",
+      "label": "Sunshale Court of the Five Lamps",
+      "point": [
+        -452,
+        13,
+        -1933
+      ]
+    },
+    "counter": {
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "sourceRevision": 0,
+      "point": [
+        -486,
+        10,
+        -1882
+      ]
+    },
+    "attendant": {
+      "id": "citizen:sunshale:27206:-1:-3:attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-lamp-court",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzq-a",
+        "position": [
+          -451.61569624535025,
+          13,
+          -1932.4999194947984
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "merchant": {
+      "id": "citizen:redwash:27206:-1:-3:merchant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": true,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-kzq-9",
+        "position": [
+          -487.6000625347099,
+          10,
+          -1881.491631641584
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactOfflineWorkdays": true
+  },
+  "existingSlotsByteExact": true,
+  "stockNewWorld": true,
+  "startupTimings": [
+    {
+      "phase": "create the exact reviewed v55 village through New World",
+      "seed": 27206,
+      "elapsedMs": 17156
+    },
+    {
+      "phase": "restore both generated village workdays from the offline slot",
+      "seed": 27206,
+      "elapsedMs": 13346
+    },
+    {
+      "phase": "open pre-existing v55 and v56 saves without a settlement reservation",
+      "seed": 27206,
+      "elapsedMs": 8987
+    },
+    {
+      "phase": "open pre-existing v55 and v56 saves without a settlement reservation",
+      "seed": 27070,
+      "elapsedMs": 14942
+    }
+  ]
+}

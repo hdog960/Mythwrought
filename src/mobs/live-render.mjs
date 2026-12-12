@@ -2,7 +2,7 @@
 // authored preview catalog; this draw path shares the REAL voxel depth buffer.
 // The old preview renderer is deliberately not used as a second game canvas.
 import {meshes} from '../../mob-preview/models.mjs';
-import {speciesRegistry} from './species.mjs';
+import {JUVENILE_RENDER_SCALE,speciesRegistry} from './species.mjs';
 import {LIVE_CREATURE_DRAW_LIMIT,LIVE_PROJECTILE_IDS,selectLiveDrawEntries} from './live-projectile-budget.mjs';
 
 const MAX_VISIBLE=LIVE_CREATURE_DRAW_LIMIT, MAX_GPU_MODELS=12, MAX_DISTANCE=32;
@@ -37,7 +37,7 @@ void main(){
   else p.z+=aJoint*cycle*aMotion.x*.12*max(0.0,.9-p.y);
   p.y+=sin(uTime*3.0+aMotion.w)*.015+abs(cycle)*aMotion.x*.016;
   if(aMotion.z>.5) p=vec3(-p.y,p.x+.24,p.z);
-  if(aMotion.z<-.5) p*=.65;
+  if(aMotion.z<-.5) p*=${JUVENILE_RENDER_SCALE};
   float sy=sin(aTransform.w),cy=cos(aTransform.w);
   vec3 pos=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z)+aTransform.xyz;
   vec3 d=pos-uEye;
@@ -80,9 +80,15 @@ function makeProgram(gl){
   }finally{for(const shader of shaders)gl.deleteShader(shader);}
 }
 
-export function createLiveMobRenderer(gl){
+export function createLiveMobRenderer(gl, scopedModels = new Map()){
   if(!gl || typeof gl.drawArraysInstanced!=='function')
     throw TypeError('Real WebGL2 instancing required for live mobs');
+  for(const [id,geometry] of scopedModels){
+    if(typeof id!=='string'||renderIds.has(id)||!(geometry instanceof Float32Array)||
+       !geometry.length||geometry.length%7!==0||geometry.length>7*4096||!geometry.every(Number.isFinite))
+      throw TypeError('Invalid scoped mob geometry');
+  }
+  const scoped=new Map(scopedModels);
   const program=makeProgram(gl),cache=new Map();
   const uniforms=Object.fromEntries(
     ['uEye','uForward','uRight','uUp','uAspect','uTan','uTime','uLight','uFog']
@@ -96,8 +102,8 @@ export function createLiveMobRenderer(gl){
   function geometry(id){
     let item=cache.get(id);
     if(item){item.last=frame;return item;}
-    const data=meshes[id];
-    if(!renderIds.has(id)||!data||data.length%7!==0) return null;
+    const data=scoped.get(id)??(renderIds.has(id)?meshes[id]:null);
+    if(!data||data.length%7!==0) return null;
     if(cache.size===MAX_GPU_MODELS){
       const old=[...cache].sort((a,b)=>a[1].last-b[1].last)[0][0];
       evict(old);
@@ -136,7 +142,7 @@ export function createLiveMobRenderer(gl){
     frame++;
     const groups=new Map(),selected=[];
     for(const e of entities){
-      if(!renderIds.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
+      if(!renderIds.has(e?.species?.id)&&!scoped.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
       const dx=e.position[0]-eye[0],dy=e.position[1]-eye[1],dz=e.position[2]-eye[2];
       if(dx*dx+dy*dy+dz*dz>MAX_DISTANCE*MAX_DISTANCE)continue;
       selected.push({e,d:dx*dx+dy*dy+dz*dz});

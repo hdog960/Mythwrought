@@ -1,0 +1,238 @@
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
+import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
+import { openIcetrailAnimalShelter } from './icetrail-animal-shelter.mjs';
+import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { openRedwashCitizen, readRedwashWorkday, readStaffedRedwashCounter } from './redwash-citizen.mjs';
+import { openPrivateRedwashCounter } from './redwash-counter.mjs';
+import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
+import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
+import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
+import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
+
+async function readReviewedServiceAuthority({ indexedDB, getWorld, isCurrent }, { seed, generator, site }) {
+  const world = getWorld();
+  if (world?.seed !== seed || world.base?.generationProfile?.generator !== generator || !isCurrent()) return null;
+  const current = () => getWorld() === world && isCurrent();
+  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent: current });
+  return receipts ? { receipts, current } : null;
+}
+
+const readReviewedSeed19Town = ports => readReviewedServiceAuthority(ports,
+  { seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
+
+export async function openCombinedSeed19TownCitizens(ports) {
+  const authority = await readReviewedSeed19Town(ports);
+  return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
+}
+
+export async function openCombinedGeneratedVillageCitizens(ports) {
+  const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
+  if (!isGeneratedDungeonGenerator(generator)) return null;
+  const snowSite = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR ? proceduralSnowSites.get(world.seed) : undefined;
+  const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: snowSite }) ??
+    (world.seed === -1247 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+      ? await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: 'civ:surface-v1:-1247:2:3' }) : null);
+  if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);
+  const currentPorts = { ...ports, isCurrent: authority.current };
+  const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
+  const easternTown = authority.receipts.scope.site === 'civ:surface-v1:-1247:2:3';
+  const reviewedCity = world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const [desert, snow, readAnimalShelter, housing, school] = await Promise.all([
+    openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
+    openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
+    openIcetrailAnimalShelter(currentPorts).catch(() => null),
+    world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+      ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
+        openReviewedDesertVillageResidents(residentPorts, authority.receipts)).then(citizens => ({ citizens })).catch(() => null)
+      : snowSite
+        ? openReviewedProceduralSnowResidents(residentPorts, authority.receipts).catch(() => null)
+      : easternTown
+        ? import('./reviewed-eastern-town-publican.mjs').then(({ openReviewedEasternTownPublican }) =>
+          openReviewedEasternTownPublican(residentPorts, authority.receipts)).catch(() => null)
+        : reviewedCity
+        ? import('./duneflute-city-workday.mjs').then(({ openReviewedDesertCity }) =>
+          openReviewedDesertCity(currentPorts, authority.receipts)).catch(() => null)
+        : null,
+    reviewedCity ? import('./saffrongate-teacher.mjs').then(({ openSaffrongateTeacher }) =>
+      openSaffrongateTeacher(currentPorts)).catch(() => null) : null,
+  ]);
+  const residents = [...(housing?.citizens ?? []), ...(school?.citizens ?? [])];
+  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
+  const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
+    ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
+      openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
+        ? desert.readStaffedCounter(ports.readCitizen) : null,
+        readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : housing?.commerce;
+  if (!currentPorts.isCurrent()) return null;
+  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
+    observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
+    readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
+    readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
+    easternTownGuard: easternTown ? housing?.citizens.find(citizen => citizen.watchHostiles) : undefined,
+    readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
+    get commerce() { return commerce?.commerce; },
+    openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
+}
+
+const proceduralSnowSites = new Map([[27193, 'civ:surface-v1:27193:-8:-5'], [38612, 'civ:surface-v1:38612:-4:2']]);
+
+async function openReviewedProceduralSnowResidents(ports, receipts) {
+  const alternate = receipts.scope.seed === 38612;
+  const [{ review }, { proceduralSnowHomes }, { openReviewedSettlementResidents }] = await Promise.all([
+    alternate ? import('../../assets/civilization/seed38612-v55-snow/review.mjs')
+      : import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
+    alternate ? import('../../assets/civilization/seed38612-v55-snow/residents.mjs')
+      : import('../../assets/civilization/seed27193-v55-snow/procedural-residents.mjs'),
+    import('./reviewed-settlement-residents.mjs'),
+  ]);
+  const sheltered = homes => openReviewedSettlementResidents(ports, receipts, {
+    review, homes, displayName: 'Rimepine Shelter Resident', biome: 'snow',
+  });
+  if (!alternate) return { citizens: await sheltered(proceduralSnowHomes) };
+  const [pine, brumewick] = await Promise.all([
+    sheltered(proceduralSnowHomes.filter(home => home.house === 'r1:house:snow:small:001')),
+    openReviewedSettlementResidents(ports, receipts, {
+      review, homes: proceduralSnowHomes.filter(home => home.house === 'r1:house:snow:small:011'),
+      displayName: 'Brumewick Resident', biome: 'snow',
+    }),
+  ]);
+  return { citizens: [...pine, ...brumewick] };
+}
+
+async function openAlternateReviewedTownResidents(ports, seed, generator) {
+  if (seed !== 27193 || generator !== WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) return null;
+  const authority = await readReviewedServiceAuthority(ports, { seed, generator, site: 'civ:surface-v1:27193:-2:-4' });
+  if (!authority) return null;
+  const [{ review }, { temperateTownHomes }, { openReviewedSettlementResidents },
+    { openReviewedTemperateTownLibrary }, { openReviewedTemperateTownClinic }] = await Promise.all([
+    import('../../assets/civilization/seed27193-v55-temperate-town/review.mjs'),
+    import('../../assets/civilization/seed27193-v55-temperate-town/residents.mjs'),
+    import('./reviewed-settlement-residents.mjs'),
+    import('./temperate-town-library.mjs'),
+    import('./temperate-town-clinic.mjs'),
+  ]);
+  const residentPorts = {
+    ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB), isCurrent: authority.current,
+  };
+  const [residents, library, clinic] = await Promise.all([
+    openReviewedSettlementResidents(residentPorts, authority.receipts,
+      { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' }),
+    openReviewedTemperateTownLibrary(residentPorts, authority.receipts).catch(() => null),
+    openReviewedTemperateTownClinic(residentPorts, authority.receipts).catch(() => null),
+  ]);
+  const staff = [library, clinic].filter(Boolean).map(service => service.citizen);
+  const citizens = [...residents, ...staff];
+  if (!authority.current() || !citizens.length) return null;
+  return {
+    citizens, temperateTownResidents: residents,
+    observe() {
+      const readingRoom = library?.observe();
+      if (readingRoom) return readingRoom;
+      const treatment = clinic?.readTreatment();
+      return treatment ? { ...treatment, id: 'temperate-town-garden-court', label: 'Garden-Court Clinic' } : null;
+    },
+    readTemperateLibrary: library?.observe,
+    readTemperateTreatment: clinic?.readTreatment,
+    createTemperateTreatment: clinic?.createTreatment,
+    temperateTownStaff: staff,
+  };
+}
+
+function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
+  const pose = readPlayer();
+  if (pose?.onGround !== true) return null;
+  const x = Math.floor(pose.x), z = Math.floor(pose.z);
+  const landmark = landmarks.find(({ point }) => point[0] === x && point[2] === z);
+  if (!landmark) return null;
+  const { id, label, point, floor = BLOCK.WOOD } = landmark;
+  return observeGroundedService({ getWorld, readPlayer, isCurrent, point, floor,
+    source: { id, label } })?.read() ?? null;
+}
+
+export function openCombinedCinnabarTownVisits(ports) {
+  return openCinnabarTownVisits(ports, { seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
+}
+
+export async function openReviewedDesertCinnabarTownVisits(ports) {
+  const expected = { seed: -1247, generator: WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR };
+  return await openCinnabarTownVisits(ports, { ...expected, site: 'civ:surface-v1:-1247:-4:4' }) ??
+    openCinnabarTownVisits(ports, { ...expected, site: 'civ:surface-v1:-1247:2:3' });
+}
+
+async function openCinnabarTownVisits(ports, expected) {
+  const authority = await readReviewedServiceAuthority(ports, expected);
+  if (!authority) return null;
+  const { receipts: { scope, placement: placementReceipt }, current } = authority;
+  const workday = readCinnabarWorkday(placementReceipt);
+  const arrival = workday && readCinnabarTown(workday);
+  if (!arrival || !current()) return null;
+  const landmarks = [arrival, readCinnabarMarket(workday)];
+  return {
+    observe: () => observeTownLandmark(ports.getWorld, ports.readPlayer, current, landmarks),
+    async connectCinnabarQuest(readVisit, available) {
+      const { openCinnabarQuest } = await import('../age-of-integration/private-cinnabar-quest.mjs');
+      return openCinnabarQuest({ indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
+        scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, readVisit,
+        isCurrent: () => current() && available() });
+    },
+  };
+}
+
+export async function openCombinedDuneclaspMarket({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+  const world = getWorld();
+  const terrain = world?.base?.authoredTerrain;
+  const site = 'civ:surface-v1:-88:-9:10';
+  if (terrain?.version !== 2 || !isCurrent()) return null;
+  const { seed, generator } = terrain;
+  const pin = reviewedAuthoredReceiptPins(seed, generator, terrain.version)?.find(source => source.site === site);
+  if (!pin || !terrain.sites.some(source => source.site === site && source.sha256 === pin.sha256)) return null;
+  const { extension, sha256 } = pin.extensionPins.at(-1);
+  const reference = villagePlacementReceiptReference({ seed, generator, site }, sha256, 'extension', extension);
+  const current = () => getWorld() === world && isCurrent();
+  const recovered = await readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: current });
+  if (!recovered?.ok || !recovered.replayed || recovered.receipt.revision !== 2 + pin.extensionPins.length) return null;
+  const placementReceipt = recovered.receipt;
+  const workday = readCinnabarWorkday(placementReceipt);
+  if (!workday || !current()) return null;
+  const scope = { worldId: 'world:' + seed, profileId: generator };
+  const worker = await openCinnabarWorker({ indexedDB: mountainV8DatabaseFactory(indexedDB), storage, scope,
+    placementReceipt, isCurrent: current }, workday);
+  if (!worker || !current()) return null;
+  const landmarks = [readCinnabarMarket(workday)];
+  return { citizens: [worker], observe: () => observeTownLandmark(getWorld, readPlayer, current, landmarks) };
+}
+
+export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent }, receipts) {
+  const { scope, placement: placementReceipt } = receipts;
+  const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
+    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent };
+  const redwash = readRedwashWorkday(placementReceipt, ports.scope);
+  const court = readSunshaleCourt(placementReceipt);
+  const cinnabar = readCinnabarWorkday(placementReceipt);
+  const market = cinnabar && readCinnabarMarket(cinnabar);
+  const [merchant, attendant, worker] = await Promise.all([
+    redwash ? openRedwashCitizen({ ...ports, registryGeneration: 'civ-stock-redwash-merchant' }).catch(() => null) : null,
+    court ? openSunshaleAttendant({ ...ports, registryGeneration: 'civ-stock-sunshale-attendant' }).catch(() => null) : null,
+    cinnabar ? openCinnabarWorker(ports, { ...cinnabar, registryGeneration: 'civ-stock-cinnabar-worker' }).catch(() => null) : null,
+  ]);
+  const citizens = [merchant, attendant, worker].filter(Boolean);
+  if (!citizens.length || !isCurrent()) return null;
+  const landmarks = [court, market].filter(Boolean);
+
+  function onTile([x, , z]) {
+    const pose = readPlayer();
+    return pose?.onGround === true && Math.floor(pose.x) === x && Math.floor(pose.z) === z;
+  }
+  function readCounter() {
+    if (!merchant || !onTile(redwash.placement.point)) return null;
+    return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
+  }
+  const observe = () => observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
+  const readStaffedCounter = readCitizen => merchant && isCurrent() ?
+    readStaffedRedwashCounter(redwash, placementReceipt.revision, readCounter, readCitizen) : null;
+  return { citizens, observe, readCounter, readStaffedCounter, readSupplyCycle: merchant?.readCompletedCycles };
+}

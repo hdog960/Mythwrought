@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "owner": "world-ascension",
+  "branch": "dev/business/mythwrought-alpha-civilization-20261203",
+  "head": "1438dcba1fa6688c5876c2dd61a0f887f62e52b2",
+  "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+  "pr": 564,
+  "systems": [
+    "world",
+    "height",
+    "materials",
+    "creatures",
+    "render",
+    "movement",
+    "persistence",
+    "offline",
+    "interfaces"
+  ],
+  "protected": [
+    {
+      "ref": "main",
+      "sha": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+    },
+    {
+      "ref": "dev/business/unified-builder-geometry-20261202",
+      "sha": "adcdef7351e4c18a0129c50624cad4f7889e828b"
+    },
+    {
+      "ref": "dev/business/world-ascension-resume-integration-20261129",
+      "sha": "a48fda19d8418c891ddedbd76b10304939b86811"
+    },
+    {
+      "ref": "dev/business/world-ascension-uni-integration-20261202",
+      "sha": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d"
+    },
+    {
+      "ref": "dev/business/floating-fix-frame-validation-20261203",
+      "sha": "9b02c26cee57665ebedc3998aaac5385832ed5bf"
+    },
+    {
+      "ref": "dev/business/world-ascension-peaks-mount-20261203",
+      "sha": "9521b38876e4e1bdd8c103d60ee80408fb832457"
+    },
+    {
+      "ref": "dev/business/world-ascension-mirrorfrost-20261203",
+      "sha": "b3e43761bae58e41a057a9c1241aa60c39e4fa8a"
+    }
+  ],
+  "evidence": [],
+  "pending": [],
+  "phase": "Alpha 1.0 six original Frontier encounters and all 40 Frontier achievements v828",
+  "session": "personal-20261211-alpha-uni-lead-01",
+  "operator": "personal",
+  "done": "Mounted all 29 original frozen encounter model and move definitions and connected six original arenas to the live MOB, native World Physics and canonical relic owner. Installed Survival read each first warning, walked the supported escape, and defeated and recovered both original relics at Lattice Sound, Storm Outworks and Cradle Run. The last three original Frontier achievements and exact receipts recovered offline. The earlier Needlewatch Warden passed the same build. The new actors reuse the previously qualified Forgotten Knight health and damage values because their frozen source specifies body, arena, moves and timings.",
+  "blocker": "Physical iPhone Home Screen qualification and Share, creator production authorization and exact deployed verification.",
+  "remaining": "Qualify the remaining 23 original arena engagements, other original Frontier field recipe outputs and content, the ordinary Civilization cohort, UNI, World Ascension, Aetherwilds, and final device and production qualification.",
+  "next": "Expand the live encounter host to the remaining original archipelago profiles after their exact native arena survey, then continue Civilization and other roadmap requirements.",
+  "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
+  "tests": [
+    "Native six original actor bodies and warning fields, original arena and physical lateral escape",
+    "Installed stock combat, crop of original relics and byte-exact offline recovery across three paired profiles",
+    "Installed v93 Needlewatch Warden and relic regression",
+    "59 MOB, Frontier and cache tests, and 1192 source-verified assets"
+  ],
+  "files": [
+    "src/age-of-integration/frontier-live-arena.mjs",
+    "src/age-of-integration/frontier-encounter-settlement.mjs",
+    "src/veilreach-expansion/frontier-encounter-profiles.mjs",
+    "src/veilreach-expansion/frontier-encounters.mjs",
+    "src/veilreach-expansion/frontier-extra-encounters.mjs",
+    "tests/frontier-live-arenas-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v828-native-mounted-arena-pairs.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v828-lattice-sound-arenas-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v828-storm-outworks-arenas-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v828-cradle-run-arenas-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v828-needlewatch-warden-regression.json",
+    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md"
+  ],
+  "recovery": [
+    "Run tests/frontier-live-arenas-browser.mjs with FRONTIER_ARENA_PLAN pointing to the native survey and FRONTIER_ARENA_LAYOUT identifying the original layout. The browser uses native ground points for initial visits, then walks the original warning escape and uses the ordinary attack and relic controls."
+  ]
+}

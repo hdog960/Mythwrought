@@ -1,0 +1,267 @@
+{
+  "release": "20261210-civ-snow-mountain-rc1",
+  "sourceHead": "f0c03f06e47c6fa9db23102a41b346ad4a6fdebf",
+  "manifestSha256": "e41ffa9a9e30d183924c88b6a244f31722a68c5607438936743ad49e090f434d",
+  "sourceVerifiedAssets": 882,
+  "nativePasses": 56,
+  "compressedAddedBytes": 149222,
+  "chromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "normal": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      },
+      "tornWrite": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "foreignBytesPreserved": true,
+        "mountainWriteRecoveredAfterSnow": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    }
+  },
+  "first": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "firstLaunch": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "coldReopenExact": true
+      }
+    }
+  },
+  "retry": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "startupRetry": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "pavedSnowPreservedBeforeMountainRetry": true,
+        "pendingSlotReaderRefused": true,
+        "completedReceiptsRetiredReservationWithoutGeometry": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "installedOffline": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+        "receipts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "innkeeper": {
+      "marker": {
+        "id": "frostmug-hearth-180--3-0",
+        "kind": "institution",
+        "x": -1824.5,
+        "y": 8,
+        "z": 395.5,
+        "label": "Frostmug Hearth"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": false,
+          "actor": {
+            "id": "mob-50-1",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": true,
+          "actor": {
+            "id": "mob-50-4",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "prior": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "mountain": {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavedStageSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b"
+    },
+    "runs": {
+      "historicalSnow": {
+        "previousRelease": "20261210-pack3-terrain-rc1",
+        "release": "20261210-civ-snow-mountain-rc1",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "4efd3fb80a781d36a6a2e5cabafe544e0fd136a89222cc0e6410303db6547766",
+        "receipts": [
+          1,
+          2,
+          null,
+          null
+        ],
+        "buildings": 6,
+        "witnessRetired": true,
+        "bothSnowReceiptsPreserved": true,
+        "noMountainReceiptsCreated": true,
+        "originalReservationCompleted": true,
+        "exactColdPreviouslyPlayedSave": true
+      }
+    }
+  }
+}

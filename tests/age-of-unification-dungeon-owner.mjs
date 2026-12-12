@@ -1,0 +1,41 @@
+// Actual generated Dungeon plans, controlled owner profiles and engine observations.
+import {candidateForRegion} from '../src/forgotten-depths/foundation.mjs';
+import {buildGraph,graphStateBinding} from '../src/forgotten-depths/graph.mjs';
+import {buildDungeonGeometry} from '../src/forgotten-depths/geometry.mjs';
+import {furnishDungeon} from '../src/forgotten-depths/interior.mjs';
+import {FD_SPECIES,compileEncounters} from '../src/forgotten-depths/encounters.mjs';
+import {FD_BOSSES,bossArena} from '../src/forgotten-depths/bosses.mjs';
+import {createDungeonEncounterAuthority} from '../src/forgotten-depths/encounter-authority.mjs';
+import {createDungeonDrawProjection} from '../src/forgotten-depths/draw-projection.mjs';
+let checks=0;const eq=(a,b)=>{checks++;if(!Object.is(a,b))throw Error(JSON.stringify({checks,a,b}));};
+const c=candidateForRegion(-4,-3,2),g=buildGraph(c),b=buildDungeonGeometry(c,g),f=furnishDungeon(b),binding=graphStateBinding(g,{profile:'uni-fixture',sourceVersion:'fd-v5'});
+let state={schema:1,...binding.identity,...Object.fromEntries(Object.keys(binding.catalog).map(k=>[k,[]])),discovered:g.rooms.map(q=>q.id),openDoors:f.gates.map(q=>q.id)};
+const encounters=compileEncounters(g,b,f,binding),arena=bossArena(g,b,f,binding),scope={...binding.identity,generation:'g'},room=b.rooms.find(r=>r.id==='r0.3');
+let revision='r1',blocked=false,terminal=false,restore=true,approved=true,badBody=false,actors=[],reads=0,stale=false;
+let lease={...scope,authorized:true,active:true,revision,roomId:room.id,player:[room.x+.5,room.y+1,room.z+.5],residentAt:()=>true};
+const readCell=(...p)=>blocked?4:(f.view(state.openDoors).materialAt(...p)??8);
+const obs={...scope,revision,roomId:room.id,player:lease.player,live:0,awake:0,existingIds:[],occupied:[]};
+const proposal=encounters.propose(state,obs,readCell,()=>revision).requests[0];
+const profile=(id,modelId)=>{const d=[...FD_SPECIES,...FD_BOSSES].find(s=>s.id===modelId);return approved&&d?{id:modelId,body:{radius:d.radius,height:d.height+(badBody?.1:0)},movement:{capabilities:[d.medium==='hover'?'fly':'walk']}}:null;};
+const engine={all:()=>actors,counts:()=>({total:actors.length,awake:actors.filter(a=>a.state==='idle'||a.state==='active').length})};
+const auth=createDungeonEncounterAuthority({scope,encounters,arena,readLease:()=>lease,readState:()=>state,readCell,readRevision:()=>{reads++;return stale&&reads>2?'r2':revision;},readEngine:()=>engine,readApprovedProfile:profile,readTerminal:()=>terminal,verifyRestore:()=>restore,readVisual:()=> 'prepare-attack'});
+const q={id:proposal.id,modelId:proposal.speciesId,center:proposal.center,revision};eq(auth.authorize(q),true);
+eq(auth.profile(q.id,q.modelId).body.radius,FD_SPECIES.find(s=>s.id===q.modelId).radius);
+eq(auth.authorize({...q,center:[q.center[0]+1,...q.center.slice(1)]}),false);
+eq(auth.authorize({...q,modelId:FD_SPECIES.find(s=>s.id!==q.modelId).id}),false);
+for(const k of ['blocked','terminal','unapproved','body','stale','lease','room']){
+ blocked=k==='blocked';terminal=k==='terminal';approved=k!=='unapproved';badBody=k==='body';stale=k==='stale';reads=0;lease.authorized=k!=='lease';lease.roomId=k==='room'?'other':room.id;
+ eq(auth.authorize(q),false);
+}
+blocked=terminal=badBody=stale=false;approved=lease.authorized=true;lease.roomId=room.id;
+const body=profile(q.id,q.modelId).body;
+actors=[{id:'ordinary',species:{id:'cow',body},position:q.center,state:'idle'}];eq(auth.authorize(q),false);
+const actor={id:q.id,encounter:true,species:{id:q.modelId,body},position:q.center,velocity:[0,0,0],yaw:0,state:'idle'};
+actors=[actor];eq(auth.authorize(q),false);eq(auth.readOwnerFrame().actors.length,1);
+const draw=createDungeonDrawProjection({scope,encounters,bossPlan:arena.plan,readOwnerFrame:auth.readOwnerFrame,readRevision:()=>revision});eq(draw()[0].id,q.id);
+terminal=true;eq(draw().length,0);eq(auth.restore({id:q.id,species:q.modelId,origin:q.center}),false);terminal=false;
+const saved={id:q.id,species:q.modelId,origin:q.center};eq(auth.restore(saved),true);restore=false;eq(auth.restore(saved),false);restore=true;eq(auth.restore({...saved,origin:[0,0,0]}),false);
+actors=[];lease={...lease,roomId:arena.plan.roomId,player:[arena.plan.center[0]+6,arena.plan.center[1],arena.plan.center[2]]};
+const bp=arena.admission(state,{...scope,revision,player:lease.player,live:0,awake:0,existingIds:[],occupied:[]},readCell,()=>revision).request;
+const boss={id:bp.id,modelId:bp.archetype,center:bp.center,revision};eq(auth.authorize(boss),true);state={...state,defeatedBosses:[arena.plan.id]};eq(auth.authorize(boss),false);
+console.log('AU9 compiled owner binding assertions:',checks);

@@ -1,0 +1,264 @@
+{
+  "release": "20261211-generated-gale-sanctum-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v50",
+  "site": "aw:gateway:v2:27193:139:-31:123",
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "pose": {
+    "x": 139.5,
+    "z": 119.28924741413508,
+    "feet": -29.999003749999996,
+    "yaw": 0,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "ordinaryNewWorldOffline": true,
+  "originalRelicReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:27193:139:-31:123",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:27193:139:-31:123",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "exactOfflineRelicReplay": false,
+  "historicalWorldsPreserved": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "expedition": {
+    "edits": [
+      [
+        135,
+        -30,
+        122,
+        0
+      ],
+      [
+        135,
+        -30,
+        123,
+        0
+      ],
+      [
+        136,
+        -24,
+        126,
+        0
+      ],
+      [
+        137,
+        -24,
+        120,
+        0
+      ],
+      [
+        137,
+        -24,
+        126,
+        0
+      ]
+    ],
+    "arrival": {
+      "pose": {
+        "x": 225.5,
+        "z": -556.5,
+        "feet": 25.001,
+        "yaw": -2.356194490192345,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "owners": {
+        "owners": 4,
+        "nonempty": 4,
+        "bytes": 1866240,
+        "peakStagedBytes": 1866240,
+        "loaded": 0,
+        "retired": 0,
+        "refreshed": 0,
+        "keys": [
+          "sky:14,-35,0",
+          "sky:13,-35,0",
+          "sky:14,-36,0",
+          "sky:13,-36,0"
+        ]
+      },
+      "error": 0
+    },
+    "reliquary": {
+      "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+      "trial": {
+        "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+        "gate": "entry-verified",
+        "bells": {
+          "kind": "wind-bells",
+          "room": "aw:dungeon-room:0:trial",
+          "revision": 3,
+          "expectedRevision": 2,
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "progress": 3,
+          "lastTick": null,
+          "complete": true,
+          "result": "request-owner-puzzle-verification"
+        },
+        "sanctum": "gallery-verified"
+      },
+      "galleryPose": {
+        "x": 308.4455159664561,
+        "z": -246.5,
+        "feet": -40.99900375,
+        "yaw": 1.5707963267948966,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "sanctumPose": {
+        "x": 321.49985251301,
+        "z": -280.47655593014036,
+        "feet": -40.99900375,
+        "yaw": 3.1352955924298223,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "exactOfflineRecovery": true,
+      "receipts": [
+        {
+          "revision": 17,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 16,
+            "attemptId": "17",
+            "evidence": "{\"kind\":\"entry\",\"position\":{\"x\":251,\"y\":-41,\"z\":-247},\"cell\":[252,-40,-247]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:17",
+          "outcome": "{\"action\":\"entry\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"room\":\"aw:dungeon-room:0:trial\",\"kind\":\"wind-bells\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+        },
+        {
+          "revision": 18,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 17,
+            "attemptId": "18",
+            "evidence": "{\"kind\":\"bell\",\"ordinal\":2,\"position\":{\"x\":272,\"y\":-41,\"z\":-247},\"cell\":[272,-40,-248]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:18",
+          "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+        },
+        {
+          "revision": 19,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:save-position",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 18,
+            "attemptId": "19",
+            "evidence": "sha256:f9cfe88b104e01b51095453f79dce086b2a51b1f6c0bc6d41853a9283f86574c"
+          },
+          "claim": "aw:save-position:19",
+          "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":272.397753466446,\"feet\":-40.99900375,\"z\":-246.5,\"yaw\":3.039700066913313,\"pitch\":-0.0506882990179486}}"
+        },
+        {
+          "revision": 20,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 19,
+            "attemptId": "20",
+            "evidence": "{\"kind\":\"bell\",\"ordinal\":0,\"position\":{\"x\":261,\"y\":-41,\"z\":-247},\"cell\":[261,-40,-248]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:20",
+          "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+        },
+        {
+          "revision": 21,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 20,
+            "attemptId": "21",
+            "evidence": "{\"kind\":\"bell\",\"ordinal\":1,\"position\":{\"x\":267,\"y\":-41,\"z\":-247},\"cell\":[267,-40,-248]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:21",
+          "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+        },
+        {
+          "revision": 22,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 21,
+            "attemptId": "22",
+            "evidence": "{\"kind\":\"gallery\",\"position\":{\"x\":308,\"y\":-41,\"z\":-247}}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:22",
+          "outcome": "{\"action\":\"gallery\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\"}"
+        },
+        {
+          "revision": 23,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:save-position",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 22,
+            "attemptId": "23",
+            "evidence": "sha256:a8b1d30730ecb74d06b77079cf2b3e93762eab1248c6ac638792647bfad82767"
+          },
+          "claim": "aw:save-position:23",
+          "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":321.49985251301,\"feet\":-40.99900375,\"z\":-280.47655593014036,\"yaw\":3.1352955924298223,\"pitch\":-0.00005243035937193916}}"
+        }
+      ]
+    },
+    "mainSaveExact": true
+  },
+  "startupTimings": [
+    {
+      "phase": "create the verified gateway seed with stock New World while offline",
+      "seed": 27193,
+      "elapsedMs": 22229
+    }
+  ]
+}
