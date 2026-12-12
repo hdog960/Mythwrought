@@ -1,6 +1,6 @@
 # Floating Fix iPhone acceptance
 
-Run this focused check before activating Celestial Frontier. The revised test build is `20261211-veilreach-recovery-rec20-rc4`. It draws islands through the ordinary nearby physical chunk stream. The current checkpoint records the exact source revision and evidence. The existing public Mythwrought icon remains the reference for the final Alpha update and save migration.
+Run this focused check before activating Celestial Frontier. The revised test build is `20261211-veilreach-wide-rec20-rc1`. It draws islands through the ordinary nearby physical chunk stream. The current checkpoint records the exact source revision and evidence. The existing public Mythwrought icon remains the reference for the final Alpha update and save migration.
 
 ## On the target iPhone
 
@@ -22,3 +22,5 @@ The initial v492 package and diagnostic remain historical evidence of the reject
 Use the actual target-device report and creator acceptance for the Floating Fix gate. A desktop rehearsal validates the candidate and its test route. [Floating Fix acceptance requirements](../civilization/UNIFIED_ALPHA_ROADMAP.md#d5--final-renderer-acceptance) · [Latest checkpoint](world-ascension.json)
 
 The creator's December 11 rc4 diagnostic confirms real iPhone gameplay, a matching primary save, 2,844 measured flight frames at approximately 58 FPS with no context loss or flight waits, and a playable 19.995-second clip showing nearby terrain. The creator preferred the corrected rendering and requested twice the island range. Existing-icon confirmation, landing, sustained touch and rotation, an offline cold edit check and acceptance of the final range candidate remain open. [Physical rc4 evidence](evidence/2026-12-11/v504-iphone-rc4-device.json)
+
+The same private Site now serves v507. From the installed test icon, choose **Menu → Advanced → Game Updates → Check & Reload Game** and confirm `20261211-veilreach-wide-rec20-rc1`. The airborne island search went from two to four chunks. Nearby geometry and flight-body owners keep priority under the original limits. Chromium drew native geometry from 63.5 blocks away, landed on the original crown and cold-reopened offline with the mined block, its journal and an older save intact. WebKit upgraded the existing rc4 worker through sign-in with exact localStorage and IndexedDB recovery. [Farther native island terrain](evidence/2026-12-11/v507-veilreach-wide/04-extended-airborne.png) · [Flight and cold save](evidence/2026-12-11/v507-veilreach-wide-browser.json) · [Installed WebKit update](evidence/2026-12-11/v507-veilreach-installed-webkit.json) · [Private deployment](evidence/2026-12-11/v507-veilreach-private-site.json)

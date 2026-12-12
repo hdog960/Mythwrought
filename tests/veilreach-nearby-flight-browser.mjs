@@ -7,6 +7,7 @@ import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator } from '../src/envi
 import { SAVE_JOURNAL_SUFFIX } from '../src/persistence.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
+import { runtimeMeshKey } from '../src/world-height.mjs';
 
 const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4211/';
 const output = process.env.VEILREACH_EVIDENCE ?? '/tmp/mythwrought-veilreach-nearby';
@@ -110,25 +111,32 @@ try {
     await sample('underside', true);
     await shot('02-near-underside.png');
 
-    if (widerRange) await checkpoint(-80, 109, crown.z);
-    else await checkpoint(0, top + 12, 0);
+    if (widerRange) {
+      await menu();
+      await checkpoint(-80, 109, crown.z);
+      await aim(-8, 93, crown.z);
+      const owner = runtimeMeshKey(-1, 2, 5);
+      try {
+        await wait(runtimeOwner => Number(document.querySelector('#scene').dataset.upperDrawnVertices) > 0 &&
+          window.__mythwroughtTest.snapshot().chunks.includes(runtimeOwner), owner, 30000);
+      } catch (error) {
+        const stream = await page.evaluate(() => ({ pose: window.__mythwroughtTest.m5ObservedPose(),
+          stream: document.querySelector('#scene').dataset.veilreachPhysicalStream,
+          ...window.__mythwroughtTest.snapshot() }));
+        throw Error('The extended island owner did not become visible: ' + JSON.stringify(stream), { cause: error });
+      }
+      await sample('extendedRange', true);
+      report.extendedRange.owner = owner;
+      report.extendedRange.minimumHorizontalBlocks = -16 - report.extendedRange.pose.x;
+      assert.ok(report.extendedRange.minimumHorizontalBlocks >= 63);
+      await back();
+      await shot('04-extended-airborne.png');
+    }
+    await checkpoint(0, top + 12, 0);
     await page.locator('#g2bFlightEnable').check();
     await flightToggle();
     await wait(() => window.__mythwroughtTest.flightInfo().active);
     await page.locator('#scene').focus();
-    if (widerRange) {
-      // In seed 180 the western edge of this island starts four chunk columns
-      // from this air position. No original nearby owner has island terrain.
-      await aim(-8, 93, crown.z);
-      await wait(() => Number(document.querySelector('#scene').dataset.upperDrawnVertices) > 0 &&
-        window.__mythwroughtTest.snapshot().chunks.includes('sky:-1,2,5'));
-      await sample('extendedRange', true);
-      report.extendedRange.owner = 'sky:-1,2,5';
-      report.extendedRange.minimumHorizontalBlocks = -16 - report.extendedRange.pose.x;
-      assert.ok(report.extendedRange.minimumHorizontalBlocks >= 63);
-      await shot('04-extended-airborne.png');
-      await hold('e', height => window.__mythwroughtTest.flightInfo().position.y >= height, top + 12);
-    }
     await aim(crown.x, top + 9, crown.z);
     await hold('w', ({ x, z }) => {
       const position = window.__mythwroughtTest.flightInfo().position;
