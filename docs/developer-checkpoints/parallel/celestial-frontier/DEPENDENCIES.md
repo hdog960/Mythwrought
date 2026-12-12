@@ -146,3 +146,11 @@ Pass `observeArchipelagoStructure` through ordinary grounded map and inscription
 Select `openArchipelagoDungeon` under a fresh pinned source profile. Retain original stone at the hidden panel until the Dungeon owner settles the associated puzzle. The supplied plans contain supported room coordinates, authored corridors, retained door cells, the canonical trap definition, puzzle stations and a unique relic request. Use the existing dungeon runtime for applied hazards, puzzle state, panel projection and persistent reward delivery.
 
 Use `observeArchipelagoDungeonReward` only after the existing authenticated Survival, profile and residency checks. Resolve its puzzle settlement against the current owner state and require the resident projected panel and original room floor. The detached fixture exercises all 24 rooms, four trap behavior configurations and the four stock puzzle reducers. It simulates door projection after settlement and leaves the production door and item claims with their owners. Verify ordinary play and offline reload before admitting each layout.
+
+## CF-16 · Upper wildlife native residency and population
+
+**Owner** UNI MOB, ecology and Gathering. **Status** Requested in the Frontier branch.
+
+Review the 24 species in `archipelagoWildlife` and their optional `createArchipelagoWildlifeModels` mesh catalog. Use `findArchipelagoWildlifeSite` with the selected original upper source, the receiving world query and a canonical original-support witness. Validate the final native source revision and residency under the existing engine limits before taking an active population slot.
+
+The branch copy of `src/mobs/species.mjs` validates habitat depth through Y32. `src/mobs/ecology.mjs` compares that value directly to the physical pose in `spawnEligible`. Add a scoped upper habitat binding in the original owner path so the same physical pose, encoded upper source generation and habitat identity remain valid through collision and spawn checks. Preserve existing surface and cave species ranges. The detached test uses the original explicit engine spawn to qualify the body and locomotion and confirms that the present natural ecology gate rejects the upper location. Review species motion, perches, instincts, organic item acquisition and profile persistence in the normal game before claiming population admission.
