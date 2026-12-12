@@ -1,21 +1,28 @@
 import { isAetherwildsRelicGenerator } from '../environment-ground.mjs';
+import { findOriginalEnvironmentalGroundCover } from '../nonblock/staged-habitats.mjs';
 
 export const buttonMushroomScene = 'scene48:button-mushroom';
 export const buttonMushroomItem = 'artifice:material:button-mushroom';
 export const buttonMushroomGeneration = 'alpha-button-mushroom-forage-v1';
+export const buttonMushroomInstancePrefix = 'nb1:' + encodeURIComponent(buttonMushroomScene) + ':';
 
-// These original streamed placements have natural support and a clear native
-// player ray. Signed positions scope the private Alpha admission.
-const signed = new Map([
-  [180, [[[-10, 8, -21], 3], [[29, 7, -27], 3], [[38, 8, 5], 1], [[19, 7, -38], 1]]],
-  [-743, [[[21, 9, 3], 0], [[-37, 6, -14], 1], [[-42, 6, 3], 0], [[-42, 8, 59], 3]]],
-].map(([seed, rows]) => [seed, Object.freeze(rows.map(([cell, variant]) => Object.freeze({
-  cell: Object.freeze(cell),
-  instanceKey: `nb1:${encodeURIComponent(buttonMushroomScene)}:${seed}:${cell.join(',')}:${variant}`,
-  id: `harvest:button-mushroom:${seed}:${cell.join(':')}:${variant}`,
-})))]));
+function siteIdentity(seed, cell, variant) {
+  return Object.freeze({
+    cell: Object.freeze(cell),
+    instanceKey: buttonMushroomInstancePrefix + seed + ':' + cell.join(',') + ':' + variant,
+    id: 'harvest:button-mushroom:' + seed + ':' + cell.join(':') + ':' + variant,
+  });
+}
 
-export function buttonMushroomSites(world) {
-  return isAetherwildsRelicGenerator(world.base?.generationProfile?.generator) ?
-    signed.get(world.seed) ?? null : null;
+export const hasButtonMushroomForaging = world => isAetherwildsRelicGenerator(world.base?.generationProfile?.generator);
+
+export function readOriginalButtonMushroom(world, id) {
+  const match = typeof id === 'string' && /^harvest:button-mushroom:(-?\d+):(-?\d+):(-?\d+):(-?\d+):([0-3])$/.exec(id);
+  if (!match || !hasButtonMushroomForaging(world)) return null;
+  const [seed, x, y, z, variant] = match.slice(1).map(Number);
+  if (seed !== world.seed || seed !== world.base.seed) return null;
+  const identity = siteIdentity(seed, [x, y, z], variant);
+  if (identity.id !== id) return null;
+  const placement = findOriginalEnvironmentalGroundCover(world.base, buttonMushroomScene, identity.cell);
+  return placement?.variant === variant ? identity : null;
 }

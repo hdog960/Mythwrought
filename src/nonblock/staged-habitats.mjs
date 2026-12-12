@@ -224,6 +224,14 @@ function environmentalCaveSite(world,baseline,x,z,section,hash,options){
   return plan?planStagedHabitat(world,[plan],options)[0]??null:null;
 }
 
+export function findOriginalEnvironmentalGroundCover(world,sceneId,cell){
+  if(!coordinates(cell,3))return null;
+  const [x,y,z]=cell;
+  return planEnvironmentalScenery(world,Math.floor(x/16),Math.floor(z/16),{originalGroundCover:true})
+    .find(placement=>placement.sceneId===sceneId&&placement.anchor[0]===x&&
+      placement.anchor[1]===y&&placement.anchor[2]===z)??null;
+}
+
 export function planEnvironmentalScenery(world,cx,cz,options={}){
   if(!isEnvironmentGenerator(world.generationProfile?.generator))return [];
   const ascension=isWorldAscensionGenerator(world.generationProfile?.generator);
@@ -277,6 +285,9 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
     requests.push({habitat,column:[x,z],sceneId:families[(hash>>>12)%families.length],variant:hash%4});
   }
   if(Number.isInteger(options.caveSection))return cave;
+  // Recovery authenticates the same authored roll and ground, even if a player
+  // has subsequently edited the collected object's cell or its support.
+  if(options.originalGroundCover)return planStagedHabitat(baseline,requests);
   const layout=[...planStagedHabitat(world,requests,options),...props];
   const generator=world.generationProfile.generator;
   const includeRoster=generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR||

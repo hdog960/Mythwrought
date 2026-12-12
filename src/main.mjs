@@ -28,7 +28,7 @@ import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,vei
 import {createVeilreachNearbyTerrain} from './veilreach/nearby-terrain.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
-import {buttonMushroomScene,buttonMushroomSites} from './age-of-harvest/button-mushroom-sites.mjs';
+import {buttonMushroomInstancePrefix,buttonMushroomScene,hasButtonMushroomForaging} from './age-of-harvest/button-mushroom-sites.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
@@ -652,8 +652,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             return block!==BLOCK.AIR&&block!==76;
           },
           editedAt:(x,y,z)=>world.edits.has([x,y,z].join(','))||Boolean(streamed&&placed(x,y,z)),
-          ...(buttonForageEnabled?{ownedRemoval:key=>{
-            if(!buttonMushroomSites(world)?.some(site=>site.instanceKey===key))return false;
+          ...(buttonForageEnabled&&streamed&&hasButtonMushroomForaging(world)?{ownedRemoval:key=>{
+            if(!key.startsWith(buttonMushroomInstancePrefix))return false;
             return buttonForageWorld!==world||!buttonForage||buttonForage.isDepleted(key);
           }}:{}),
           voxelPick:(origin,direction,maxDistance)=>{
@@ -1822,8 +1822,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   function updateButtonForaging(){
     if(!buttonForageEnabled)return;
-    const sites=buttonMushroomSites(world);
-    const next=sites&&!storageReadOnly&&mobWriter?.isCurrent()===true?world:null;
+    const next=hasButtonMushroomForaging(world)&&!storageReadOnly&&mobWriter?.isCurrent()===true?world:null;
     if(buttonForageWorld!==next){
       buttonForage?.dispose();buttonForage=null;buttonForageWorld=next;
       buttonForageView?.dispose();buttonForageView=null;
@@ -1832,7 +1831,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       void Promise.all([import('./age-of-integration/private-button-mushroom-foraging.mjs'),
         import('./civilization/private-inventory-view.mjs')]).then(async ([forage,view])=>{
         if(!isCurrent())return;
-        const owner=await forage.openButtonMushroomForaging({indexedDB:databaseFactory,world:next,sites,isCurrent,
+        const owner=await forage.openButtonMushroomForaging({indexedDB:databaseFactory,world:next,isCurrent,
           readCraftPose:()=>isCurrent()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
           readRevision:createMobSourceRevision(next),readHit:()=>
             isCurrent()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
@@ -4885,9 +4884,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const origin=eye(), direction=facing();
       const hit=scene?.pick(origin,direction);
       if(hit){
-        if(buttonForageEnabled&&hit.sceneId===buttonMushroomScene&&
-           buttonMushroomSites(world)?.some(site=>site.instanceKey===hit.instanceKey)){
-          if(buttonForage?.start(hit,Math.floor(performance.now())))message('Gathering Button Mushroom…');
+        if(buttonForageEnabled&&hasButtonMushroomForaging(world)&&hit.sceneId===buttonMushroomScene){
+          if(buttonForageWorld===world&&buttonForage?.start(hit,Math.floor(performance.now())))message('Gathering Button Mushroom…');
           return;
         }
         const removed=scene.breakHit(hit,origin,direction);
