@@ -208,3 +208,9 @@ Admit the six major and six smaller `frontierEncounters` only in the matching ph
 **Owner** UNI MOB, Combat, Dungeon and Artifice. **Status** Requested in the Frontier branch.
 
 Apply CF-23 to the full 29 archipelago encounter plans and the separate Needlewatch Warden. The active source and its named original grounded site must match the planned encounter. Consume `observeFrontierEncounterActivation` only through the current host and use the original combat, navigation, rendering and settlement paths. Verify each encounter's attack warnings, counterplay, safe retreat and re-entry, damage resolution, persisted defeat and a single original relic in normal gameplay.
+
+## CF-25 · Expanded aerial dungeon catalog and separate hidden panels
+
+**Owner** UNI world profiles, Dungeon, Adventure and Artifice. **Status** Requested in the Frontier branch.
+
+Apply CF-15 to the twelve `archipelagoDungeons` and preserve Needlewalk Survey Vault's existing path. Use each plan's `secretRooms` to bind its independently closed native panel, discovery path and resident check. The primary reward remains bound to its designated chamber. The old primary door fields remain available to the initial four mounted candidates. Verify each panel through the Dungeon owner's committed projection and the original save, provenance and offline mechanisms.

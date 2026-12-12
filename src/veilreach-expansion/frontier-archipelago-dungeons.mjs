@@ -3,13 +3,15 @@ import {ENVIRONMENT_GROUND as rock} from '../environment-ground.mjs';
 import {trapCatalog} from '../forgotten-depths/traps.mjs';
 import {mountArchipelagoCuts} from './frontier-caverns.mjs';
 import {openFrontierArchipelago} from './frontier-archipelago.mjs';
+import {supplementalArchipelagoDungeons} from './frontier-extra-dungeons.mjs';
 
 const stone=new Set([BLOCK.DEEPSTONE,rock.gneiss,rock.slate,rock.scree]);
 const room=(id,role,x,z,halfX=2,halfZ=2,height=3)=>Object.freeze({id,role,x,z,halfX,halfZ,height});
-function dungeon(slug,layout,island,mouth,depth,rooms,edges,secretRoute,kind,target,solution,relic,clue){
+function dungeon(slug,layout,island,mouth,depth,rooms,edges,secretRoute,kind,target,solution,relic,clue,extraSecretRoutes=[]){
   return Object.freeze({
     id:'veilreach:'+slug,layout,island,mouth,depth,rooms:Object.freeze(rooms),
-    edges:Object.freeze(edges.map(Object.freeze)),secretRoute:Object.freeze(secretRoute),
+    edges:Object.freeze(edges.map(Object.freeze)),
+    secretRoutes:Object.freeze([secretRoute,...extraSecretRoutes].map(Object.freeze)),
     kind,target:Object.freeze(target),solution:Object.freeze(solution),
     reward:'veilreach:artifact:'+relic,clue
   });
@@ -55,7 +57,8 @@ export const archipelagoDungeons=Object.freeze([
     room('sunken-measure','secret',-4,8,2,3,4)
   ],[[0,1],[1,2],[2,3],[3,0,'loop'],[3,4],[4,5,'hidden']],[3,4],
   'weighted-pedestals',[1,3,0,2],[],'keel-ballast-measure',
-  'Set weights on the two long-axis seals. The crosswise marks indicate empty pans.')
+  'Set weights on the two long-axis seals. The crosswise marks indicate empty pans.'),
+  ...supplementalArchipelagoDungeons(dungeon,room)
 ]);
 
 function definition(id){
@@ -91,9 +94,11 @@ export function planArchipelagoDungeon(source,id){
         if(!clear(dx,dz,bed,row.height,true))return null;
       }
 
-  const door=[];
+  const doors=new Map();
   for(const [a,b,kind] of spec.edges){
+    const door=[];
     const first=spec.rooms[a],last=spec.rooms[b],isX=first.z===last.z;
+    if(!isX&&first.x!==last.x)return null;
     const low=Math.min(isX?first.x:first.z,isX?last.x:last.z);
     const high=Math.max(isX?first.x:first.z,isX?last.x:last.z);
     const midpoint=Math.floor((low+high)/2);
@@ -108,9 +113,12 @@ export function planArchipelagoDungeon(source,id){
           door.push(cuts.get(key));
         }
     }
+    if(kind==='hidden'){
+      if(door.length!==9||last.role!=='secret'||doors.has(last.id))return null;
+      doors.set(last.id,Object.freeze(door));
+    }
   }
-  if(door.length!==9)return null;
-  for(const cell of door)cuts.delete(worldKey(...cell));
+  for(const door of doors.values())for(const cell of door)cuts.delete(worldKey(...cell));
   const point=(dx,dz,support=bed)=>Object.freeze([x+dx,support+1,z+dz]);
   const approach=point(spec.mouth+1,0,floor);
   if(!stone.has(source.get(approach[0],floor,approach[2]))||
@@ -131,12 +139,16 @@ export function planArchipelagoDungeon(source,id){
   const puzzle=Object.freeze({
     id:'puzzle:'+workshop.id,roomId:workshop.id,kind:spec.kind,target:spec.target,stations,clue:spec.clue
   });
-  const secret=rooms.find(row=>row.role==='secret').id;
+  const secrets=rooms.filter(row=>row.role==='secret');
+  if(secrets.length!==spec.secretRoutes.length||secrets.some(row=>!doors.has(row.id)))return null;
+  const secretRooms=Object.freeze(secrets.map((row,index)=>Object.freeze({
+    id:row.id,door:doors.get(row.id),approach:Object.freeze(spec.secretRoutes[index].map(slot=>rooms[slot].id))
+  })));
+  const primary=secretRooms[0];
   return Object.freeze({
-    id,rooms,edges,keys:Object.freeze([]),entrance:rooms[0].id,secret,approach,
-    secretApproach:Object.freeze(spec.secretRoute.map(index=>rooms[index].id)),
-    door:Object.freeze(door),cuts:Object.freeze([...cuts.values()]),trap,puzzle,
-    reward:Object.freeze({room:secret,item:spec.reward})
+    id,rooms,edges,keys:Object.freeze([]),entrance:rooms[0].id,secret:primary.id,approach,secretRooms,
+    secretApproach:primary.approach,door:primary.door,cuts:Object.freeze([...cuts.values()]),trap,puzzle,
+    reward:Object.freeze({room:primary.id,item:spec.reward})
   });
 }
 

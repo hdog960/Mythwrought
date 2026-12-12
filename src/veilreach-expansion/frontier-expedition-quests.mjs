@@ -243,7 +243,8 @@ export function observeExpeditionRoom(source,world,player,isResident){
   if(!plan||!pose)return null;
   const [x,feet,z]=pose;
   const room=plan.rooms.find(row=>Math.abs(x-row.x)<=1&&Math.abs(z-row.z)<=1&&feet===row.y+1);
-  if(!room||room.role==='secret'&&plan.door.some(cell=>!isResident(...cell)||world.get(...cell)!==BLOCK.AIR))
+  const hidden=plan.secretRooms.find(row=>row.id===room?.id);
+  if(!room||hidden?.door.some(cell=>!isResident(...cell)||world.get(...cell)!==BLOCK.AIR))
     return null;
   return {id:plan.id+':'+room.id,point:[...room.point]};
 }

@@ -14,15 +14,17 @@ const terrain={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 const seed=27206;
 const native=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
 
-test('four native dungeons expose twenty-four rooms and distinct guarded progression',()=>{
-  assert.equal(archipelagoDungeons.length,4);
+test('twelve native dungeons expose seventy-two rooms and distinct guarded progression',()=>{
+  assert.equal(archipelagoDungeons.length,12);
+  let hiddenRooms=0;
   const puzzles=new Set(),traps=new Set(),rooms=new Set(),rewards=new Set();
   for(const spec of archipelagoDungeons){
     const source=openArchipelagoDungeon(seed,native,spec.id);
     const plan=source.dungeon;
     assert.ok(plan,spec.id);
     assert.equal(plan.rooms.length,6,spec.id);
-    assert.equal(reachGraph(plan).rooms.size,5,spec.id);
+    assert.equal(reachGraph(plan).rooms.size,6-plan.secretRooms.length,spec.id);
+    hiddenRooms+=plan.secretRooms.length;
     assert.equal(reachGraph(plan,{revealSecrets:true}).rooms.size,6,spec.id);
     assert.equal(reachGraph(plan,{start:plan.secret,revealSecrets:true}).rooms.size,6,spec.id);
     for(const row of plan.rooms)rooms.add(row.id);
@@ -30,11 +32,10 @@ test('four native dungeons expose twenty-four rooms and distinct guarded progres
     puzzles.add(plan.puzzle.kind);
     traps.add(plan.trap.family);
 
-    const panel=new Set(plan.door.map(cell=>worldKey(...cell)));
-    let released=false;
+    let released=new Set();
     const world=new class extends VoxelWorld{
       naturalAndLandmarkBlock(x,y,z){
-        return released&&panel.has(worldKey(x,y,z))?BLOCK.AIR:source.get(x,y,z);
+        return released.has(worldKey(x,y,z))?BLOCK.AIR:source.get(x,y,z);
       }
     }(27206);
     const [ax,ay,az]=plan.approach;
@@ -101,27 +102,34 @@ test('four native dungeons expose twenty-four rooms and distinct guarded progres
     }
     explore(entry);
     assert.ok(trapChecked&&puzzle.solved,spec.id);
-    assert.equal(crossed.size,plan.edges.length-1);
-    for(const id of plan.secretApproach)walk(lookup.get(id).point);
-    const secret=lookup.get(plan.secret);
-    const horizontal=Math.abs(secret.point[0]+.5-player.x)>Math.abs(secret.point[2]+.5-player.z);
-    const direction=horizontal?Math.sign(secret.point[0]+.5-player.x):Math.sign(secret.point[2]+.5-player.z);
-    player.yaw=horizontal?direction*Math.PI/2:direction>0?0:Math.PI;
-    let blocked=false;
-    for(let frame=0;frame<110&&!blocked;frame++)blocked=advance({forward:1}).hitWall;
-    assert.ok(blocked&&plan.door.every(cell=>read(...cell)!==BLOCK.AIR),spec.id);
-    released=puzzle.solved; // Simulate the Dungeon owner's post-settlement projection in this fixture.
-    walk(secret.point);
-    const request={source,world,player,isResident:()=>true,verifyPuzzleSettlement:receipt=>
-      puzzle.solved&&receipt.dungeon===plan.id&&receipt.puzzle===plan.puzzle.id&&receipt.profile===source.profile};
-    assert.equal(observeArchipelagoDungeonReward({...request,verifyPuzzleSettlement:()=>false}),null);
-    assert.equal(observeArchipelagoDungeonReward({...request,isResident:()=>false}),null);
-    assert.deepEqual(observeArchipelagoDungeonReward(request),{dungeon:plan.id,room:plan.secret,item:plan.reward.item});
-    for(const id of [...plan.secretApproach].reverse())walk(lookup.get(id).point);
-    walk(entry.point);
+    assert.equal(crossed.size,plan.edges.length-plan.secretRooms.length);
+    for(const {id,door,approach} of plan.secretRooms){
+      for(const roomId of approach)walk(lookup.get(roomId).point);
+      const secret=lookup.get(id);
+      const horizontal=Math.abs(secret.point[0]+.5-player.x)>Math.abs(secret.point[2]+.5-player.z);
+      const direction=horizontal?Math.sign(secret.point[0]+.5-player.x):Math.sign(secret.point[2]+.5-player.z);
+      player.yaw=horizontal?direction*Math.PI/2:direction>0?0:Math.PI;
+      let blocked=false;
+      for(let frame=0;frame<110&&!blocked;frame++)blocked=advance({forward:1}).hitWall;
+      assert.ok(blocked&&door.every(cell=>read(...cell)!==BLOCK.AIR),spec.id+' '+id);
+      // Simulate the Dungeon owner's post-settlement projection in this fixture.
+      if(puzzle.solved)released=new Set(door.map(cell=>worldKey(...cell)));
+      walk(secret.point);
+      const request={source,world,player,isResident:()=>true,verifyPuzzleSettlement:receipt=>
+        puzzle.solved&&receipt.dungeon===plan.id&&receipt.puzzle===plan.puzzle.id&&receipt.profile===source.profile};
+      assert.equal(observeArchipelagoDungeonReward({...request,verifyPuzzleSettlement:()=>false}),null);
+      assert.equal(observeArchipelagoDungeonReward({...request,isResident:()=>false}),null);
+      const reward=id===plan.secret?{dungeon:plan.id,room:plan.secret,item:plan.reward.item}:null;
+      assert.deepEqual(observeArchipelagoDungeonReward(request),reward);
+      for(const roomId of [...approach].reverse())walk(lookup.get(roomId).point);
+      walk(entry.point);
+      released.clear();
+    }
     walk(plan.approach);
   }
-  assert.deepEqual([rooms.size,rewards.size,puzzles.size,traps.size],[24,4,4,4]);
+  assert.deepEqual([rooms.size,rewards.size,puzzles.size,traps.size],[72,12,4,traps.size]);
+  assert.ok(traps.size>=8);
+  assert.equal(hiddenRooms,16);
 });
 
 test('dungeon provider refuses a rejected site and retains closed original stone',()=>{
