@@ -4,18 +4,19 @@ import {writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
+const withWind=process.argv.includes('--wind-reliquary');
 const withWillow=process.argv.includes('--silver-willow');
 const withStone=process.argv.includes('--verdant-stone');
 const withDreamwood=process.argv.includes('--dreamwood');
 const withWildlife=withDreamwood||process.argv.includes('--wildlife');
-const generator=withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const generator=withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
 const waitForGlider=()=>wait(home=>{
@@ -226,6 +227,109 @@ async function sampleSilverWillow({ready}) {
   console.log('Walked to the original Silver Willow, recovered its unexpired cut offline and gathered a second cutting after one day');
 }
 
+async function sampleWindReliquary({ready}) {
+  const site = 'aw:underground25:entry-trial:3009692879:1505:-39:1335:3';
+  const gallery = [1586,-39,1335];
+  const archive = [1586,-39,1399];
+  const caveStance = [1504,-44,1312];
+  const aim = point => page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAt(x,y,z), point);
+  const zone = name => wait(text => document.querySelector('#targetInfo').textContent === text, name);
+  async function walk(point) {
+    await page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+1.55,z+.5), point);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(([x,y,z]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.abs(pose.feet-y) < .04 && Math.hypot(pose.x-x-.5,pose.z-z-.5) < .24;
+      }, point, {timeout:90000});
+    } finally {
+      await page.keyboard.up('w');
+    }
+  }
+  async function follow(points) {
+    for (const point of points) await walk(point);
+  }
+  const prior = JSON.parse(await readReceipt());
+  let current = prior;
+  async function action(button, feedback, expected, cell) {
+    if (cell) await aim(cell);
+    await tap(button);
+    await status(feedback);
+    const next = JSON.parse(await readReceipt());
+    assert.equal(next.revision, current.revision + 1);
+    assert.deepEqual(next.receipts.slice(0,current.revision), current.receipts);
+    const outcome = JSON.parse(next.receipts.at(-1).outcome);
+    assert.equal(outcome.action, expected);
+    assert.equal(outcome.site, site);
+    current = next;
+  }
+  async function coldSave(expectedZone) {
+    await menu();
+    const advanced = page.locator('#advancedMenu');
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await page.locator('#save').tap();
+    await status('Aetherwilds position saved');
+    const saved = await readReceipt();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+    assert.equal(await readReceipt(), saved);
+    if (expectedZone) await zone(expectedZone);
+    current = JSON.parse(saved);
+  }
+  report.stage = 'walk from the original lower ramp to the Wind Reliquary gate';
+  await page.evaluate(cell=>window.__mythwroughtTest.teleportCave(...cell), caveStance);
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+  await follow([[1505,-44,1312],[1505,-39,1335],[1529,-39,1335]]);
+  await action('Open trial gate','Trial open · High bell · Low bell · Middle bell','entry',[1530,-38,1335]);
+
+  report.stage = 'ring the three original wind bells and recover their progress offline';
+  await walk([1550,-39,1335]);
+  await action('Ring high bell','Wind bells · 1/3','bell',[1550,-38,1334]);
+  await coldSave();
+  await walk([1539,-39,1335]);
+  await action('Ring low bell','Wind bells · 2/3','bell',[1539,-38,1334]);
+  await walk([1545,-39,1335]);
+  await action('Ring middle bell','Wind-bell trial complete','bell',[1545,-38,1334]);
+
+  report.stage = 'inspect Cloud Gallery and walk through Gale Sanctum';
+  await walk(gallery);
+  await zone('Cloud gallery');
+  await action('Inspect Cloud Gallery','Gale sanctum opened','gallery');
+  const sanctum = [[1587,-39,1335],[1587,-39,1326],[1586,-39,1326],[1586,-39,1320],[1599,-39,1320],[1599,-39,1301]];
+  await follow(sanctum);
+  await zone('Gale sanctum');
+  await follow([...sanctum.slice(0,-1).reverse(),gallery]);
+
+  report.stage = 'walk the original Whisper Bridge and Wind Archive';
+  await follow([[1587,-39,1335],[1587,-39,1344],[1586,-39,1344],[1586,-39,1345]]);
+  await action('Open Whisper Bridge','Whisper Bridge opened','bridge',[1586,-38,1346]);
+  await walk([1586,-39,1377]);
+  await zone('Whisper bridge chamber');
+  await walk([1586,-39,1389]);
+  await action('Open Wind Archive','Wind Archive opened','archive',[1586,-38,1390]);
+  await walk(archive);
+  await zone('Wind archive');
+
+  report.stage = 'open and walk the native sealed return, then cold reopen in Cloud Gallery';
+  await walk([1586,-39,1408]);
+  await action('Open Cloud Gallery return','Cloud Gallery return opened','return',[1586,-38,1409]);
+  await follow([[1586,-39,1409],[1586,-39,1410],[1597,-39,1410],[1597,-39,1364],[1593,-39,1364],
+    [1593,-39,1357],[1594,-39,1357],[1594,-39,1356],[1598,-39,1356],[1598,-39,1355],[1601,-39,1355],[1601,-39,1335]]);
+  await zone('Cloud Gallery return passage');
+  await walk([1599,-39,1335]);
+  await zone('Cloud gallery');
+  await coldSave('Cloud gallery');
+  assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
+  const receipts = current.receipts.slice(prior.revision)
+    .filter(row=>row.request.source==='aetherwilds:wind-reliquary');
+  assert.deepEqual(receipts.map(row=>JSON.parse(row.outcome).action),
+    ['entry','bell','bell','bell','gallery','bridge','archive','return']);
+  report.windReliquary = {site,caveStance,receipts,trial:JSON.parse(current.state).windReliquary,
+    recovered:await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose()),exactOfflineRecovery:true};
+  console.log('Walked the original Wind Reliquary progression, solved its bells, and reopened the completed Cloud Gallery return offline');
+}
+
 async function expedition(){
   report.stage='mine the original recipe materials';
   const ore=[
@@ -286,6 +390,10 @@ async function expedition(){
   if(withStone){
     report.stage='mine and recover the surveyed Verdant Stone';
     await sampleVerdantStone({ready});
+    return;
+  }
+  if(withWind){
+    await sampleWindReliquary({ready});
     return;
   }
   if(withWillow)await sampleSilverWillow({ready});
@@ -363,7 +471,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill(String(seed));
@@ -394,10 +502,18 @@ try{
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await waitForWorld();
   await approach();
-  await page.getByRole('button',{name:/^(Claim Aetherheart|Inspect pedestal)$/}).tap({timeout:90000});
-  await wait(()=>document.querySelector('#status').textContent==='Aetherheart already collected');
+  await page.evaluate(()=>{
+    const status=document.querySelector('#status');
+    const log=[];
+    window.surveyRelicMessages=log;
+    new MutationObserver(records=>{
+      for(const record of records) for(const node of record.addedNodes) log.push(node.textContent);
+    }).observe(status,{childList:true});
+  });
+  await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
+  await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
   assert.equal(await readReceipt(),saved);
-  if(withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];

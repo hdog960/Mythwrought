@@ -12,6 +12,17 @@ const generatedTurns = Object.freeze([
   [308, -173], [308, -172], [319, -172], [319, -218], [315, -218], [315, -225],
   [316, -225], [316, -226], [320, -226], [320, -227], [323, -227], [323, -247],
 ].map(Object.freeze));
+const generatedGallery = Object.freeze({ x: 308, z: -247 });
+function generatedOffset(gallery) {
+  return [gallery.center.x - generatedGallery.x, gallery.center.z - generatedGallery.z];
+}
+
+export function windReturnPortal(gallery, generated) {
+  if (!generated) return WIND_RETURN_PORTAL;
+  const [dx, dz] = generatedOffset(gallery), { x, z, fromX, fromZ } = GENERATED_WIND_RETURN_PORTAL;
+  return { x: x + dx, z: z + dz, fromX: fromX + dx, fromZ: fromZ + dz };
+}
+
 const neighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const cellKey = (x, y, z) => [x, y, z].join(',');
 const columnKey = (x, z) => x + ',' + z;
@@ -28,12 +39,13 @@ function routeColumns(turns) {
 }
 
 export function createAetherwildsWindReturn(world, { gallery, archive, priorCell, generated = false }) {
-  const portal = generated ? GENERATED_WIND_RETURN_PORTAL : WIND_RETURN_PORTAL;
+  const portal = windReturnPortal(gallery, generated);
   const fromX = portal.fromX ?? portal.x - 1, fromZ = portal.fromZ ?? portal.z;
   const floor = gallery.center.y;
-  const galleryPortal = generated ? [[322, -247, shell], [321, -247, air]] :
+  const [dx, dz] = generated ? generatedOffset(gallery) : [0, 0];
+  const galleryPortal = generated ? [[322 + dx, -247 + dz, shell], [321 + dx, -247 + dz, air]] :
     [[-1740, -2261, shell], [-1740, -2260, 'aw:windstone'], [-1740, -2259, air]];
-  const arrival = world.arrival(), columns = routeColumns(generated ? generatedTurns : WIND_RETURN_TURNS);
+  const arrival = world.arrival(), columns = routeColumns(generated ? generatedTurns.map(([x, z]) => [x + dx, z + dz]) : WIND_RETURN_TURNS);
   const walked = new Set(columns.map(([x, z]) => columnKey(x, z)));
   const materials = new Map();
   const put = (x, y, z, material) => materials.set(cellKey(x, y, z), { x, y, z, material });

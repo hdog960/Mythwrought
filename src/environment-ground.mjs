@@ -78,9 +78,12 @@ export const WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR='mythwrought-wo
 export const WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR='mythwrought-world-ascension-v68';
 export const WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR='mythwrought-world-ascension-v69';
 export const WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR='mythwrought-world-ascension-v70';
+export const WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR='mythwrought-world-ascension-v71';
+export const usesSurveyedAetherwildsWillow=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR||
+  generator===WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
 export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
+  usesSurveyedAetherwildsWillow(generator);
 export const isSurveyedAetherwildsGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR||
   usesSurveyedAetherwildsWildlife(generator);
 export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||

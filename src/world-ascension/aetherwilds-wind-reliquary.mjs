@@ -11,7 +11,7 @@ import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
 import { createAetherwildsGaleSanctum } from './aetherwilds-gale-sanctum.mjs';
 import { createAetherwildsWhisperBridge, createAetherwildsWindArchive, WHISPER_GATE } from './aetherwilds-whisper-bridge.mjs';
-import { createAetherwildsWindReturn, GENERATED_WIND_RETURN_PORTAL, WIND_RETURN_PORTAL } from './aetherwilds-wind-return.mjs';
+import { createAetherwildsWindReturn, windReturnPortal } from './aetherwilds-wind-return.mjs';
 import { createAetherwildsWindCistern, createAetherwildsGaleCouncil, createAetherwildsGaleCouncilReturn,
   WIND_CISTERN_PORTAL, GALE_COUNCIL_PORTAL, GALE_COUNCIL_RETURN_PORTAL } from './aetherwilds-wind-council.mjs';
 import { createAetherwildsWindWorkshop, createAetherwildsCloudObservatory, createAetherwildsCloudObservatoryReturn,
@@ -30,6 +30,11 @@ const generatedSite = {
   anchor: { x: 227, y: -41, z: -247 },
   bounds: { L: 228, R: 279, F: -257, B: -237, minY: -42, maxY: -35 },
 };
+const surveyedSite = {
+  id: 'aw:underground25:entry-trial:3009692879:1505:-39:1335:3',
+  anchor: { x: 1505, y: -39, z: 1335 },
+  bounds: { L: 1506, R: 1557, F: 1325, B: 1345, minY: -40, maxY: -33 },
+};
 export const WIND_ENTRY = dungeonGraph12(0).edges[0];
 const galleryEdge = dungeonGraph12(0).edges[1];
 export const WIND_SANCTUM = dungeonGraph12(0).edges[2];
@@ -43,8 +48,8 @@ export const WIND_BELL_NAMES = Object.freeze(['Low bell', 'Middle bell', 'High b
 export const WIND_BELL_SEQUENCE = Object.freeze(puzzle22(0).goal.map(index => WIND_BELL_NAMES[index]));
 const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
 
-export function createAetherwildsWindReliquary(composed, { generated = false } = {}) {
-  const { id: site, anchor, bounds } = generated ? generatedSite : signedSite;
+export function createAetherwildsWindReliquary(composed, { generated = false, surveyed = false } = {}) {
+  const { id: site, anchor, bounds } = surveyed ? surveyedSite : generated ? generatedSite : signedSite;
   let view, openView, gallery, sanctum, preparedSanctum, bridge, preparedBridge, archive, preparedArchive;
   let bridgeGate = WHISPER_GATE;
   let returnPassage, preparedReturn;
@@ -294,7 +299,7 @@ export function createAetherwildsWindReliquary(composed, { generated = false } =
         return { kind, cell: hit.cell };
       }
     }
-    const portal = archive && !returnPassage ? (generated ? GENERATED_WIND_RETURN_PORTAL : WIND_RETURN_PORTAL) : bridge && !archive ? bridge.archiveGate :
+    const portal = archive && !returnPassage ? windReturnPortal(gallery, generated) : bridge && !archive ? bridge.archiveGate :
       sanctum && !bridge ? bridgeGate : null;
     if (portal && player?.onGround && Math.floor(player.x) === (portal.fromX ?? portal.x - 1) &&
         Math.floor(player.z) === (portal.fromZ ?? portal.z) && Math.abs(player.feet - anchor.y) <= .06) {

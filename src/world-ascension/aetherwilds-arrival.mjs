@@ -17,10 +17,11 @@ import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-rese
 import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
-import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
-import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR } from '../environment-ground.mjs';
+import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR } from '../environment-ground.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -47,7 +48,10 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   const generatedTrial = seed === GENERATED_AETHERWILDS_GATEWAY_SEED && isGeneratedReliquaryGenerator(generator);
   const generatedSpore = generatedTrial && isGeneratedSporeGenerator(generator);
   const generatedRoot = generatedTrial && generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
-  const reliquary = seed === 19 || generatedTrial ? createAetherwildsWindReliquary(composed, { generated: generatedTrial }) : null;
+  const surveyedTrial = seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
+  const reliquary = seed === 19 || generatedTrial || surveyedTrial ? createAetherwildsWindReliquary(composed, {
+    generated: generatedTrial || surveyedTrial, surveyed: surveyedTrial,
+  }) : null;
   const rootMaze = seed === 19 || generatedRoot ? createAetherwildsRootMaze(composed, { generated: generatedRoot }) : null;
   const sporeTrial = seed === 19 || generatedSpore ? createAetherwildsSporeTrial(composed, { generated: generatedSpore }) : null;
   const regionalTrials = seed === 19 ? createAetherwildsRegionalTrials(composed) : null;

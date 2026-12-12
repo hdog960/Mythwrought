@@ -1,7 +1,7 @@
 import { ACQUISITION16 } from '../aetherwilds/harvest-sixteen.mjs';
 import { BOUNDS, DIMENSION } from '../aetherwilds/provider.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR } from '../environment-ground.mjs';
+import { usesSurveyedAetherwildsWillow } from '../environment-ground.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const recordKeys = ['cell', 'plant', 'item', 'count', 'readyAt'];
@@ -27,7 +27,7 @@ export const AETHERWILDS_FLORA_RENEWALS = Object.freeze([
 export function aetherwildsFloraRenewal(seed, cell, material, generator) {
   return AETHERWILDS_FLORA_RENEWALS.find(entry => entry.plant === material &&
     (!entry.cellsBySeed || (seed !== SURVEYED_AETHERWILDS_GATEWAY_SEED ||
-      generator === WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR) && sameCell(entry.cellsBySeed[seed], cell)));
+      usesSurveyedAetherwildsWillow(generator)) && sameCell(entry.cellsBySeed[seed], cell)));
 }
 
 export function aetherwildsRenewalRecords(saved) {
