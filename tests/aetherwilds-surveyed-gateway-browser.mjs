@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
+
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const context=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
+const page=await context.newPage();
+const report={seed,generator,browser:browser.version(),errors:[]};
+const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
+const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:180000,polling:120});
+const menu=()=>page.locator('#menu').tap();
+const readReceipt=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,reject)=>{
+  const open=indexedDB.open(dbName);
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+    const db=open.result,tx=db.transaction(store);
+    const request=tx.objectStore(store).get(key);
+    tx.oncomplete=()=>{db.close();resolve(request.result);};
+    tx.onabort=()=>{db.close();reject(tx.error);};
+  };
+}),{dbName:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
+  key:JSON.stringify(['world:'+seed,'private-aetherwilds',generator])});
+const waitForWorld=async()=>{
+  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:180000});
+};
+const approach=async()=>{
+  await menu();
+  await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(96,-27,157);
+    game.aimAtStagedPoint(96.5,-24.5,155.5);
+  });
+  await page.locator('#closeHelp').tap();
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround&&
+    window.__mythwroughtTest.flightInfo().resident);
+};
+const status=expected=>wait(label=>document.querySelector('#status').textContent===label,expected);
+const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
+async function expedition(){
+  report.stage='mine the original recipe materials';
+  const ore=[
+    {name:'Veil Metal',cell:[94,-21,152],from:[94,-27,152]},
+    {name:'Veil Metal',cell:[98,-21,158],from:[98,-27,158]},
+    {name:'Veil Metal',cell:[99,-21,152],from:[99,-27,152]},
+    {name:'Luminal Stone',cell:[92,-27,154],from:[93,-27,155]},
+    {name:'Luminal Stone',cell:[92,-27,155],from:[94,-27,155]}
+  ];
+  for(const {name,cell,from} of ore){
+    report.stage='aim at '+name+' '+cell.join(',');
+    await page.evaluate(({cell,from})=>{
+      const game=window.__mythwroughtTest;
+      game.teleportCave(...from);
+      game.aimAt(...cell);
+    },{cell,from});
+    await page.waitForFunction(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),cell,{timeout:45000});
+    report.stage='mine '+name+' '+cell.join(',');
+    await page.locator('#dig').tap();
+    await wait(({name,cell})=>document.querySelector('#status').textContent==='Collected '+name&&
+      window.__mythwroughtTest.block(...cell)===0,{name,cell});
+    console.log('Collected',name,'from',cell.join(','));
+  }
+  const mined=JSON.parse(await readReceipt());
+  assert.equal(mined.revision,11);
+  assert.deepEqual(JSON.parse(mined.state).inventory,{aetherheart:1,'veil-metal':3,'luminal-stone':2});
+  report.ore=ore.map(({cell})=>cell);
+
+  report.stage='craft, install and pair the original rod';
+  await approach();
+  await tap('Craft Lightning Rod');
+  await status('Crafted Lightning Rod');
+  await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(98,-27,156);
+    game.aimAtStagedPoint(97.5,-26.28,154.5);
+  });
+  await tap('Place Lightning Rod');
+  await status('Placed Lightning Rod');
+  await tap('Pair Lightning Rod');
+  await status('Paired Lightning Rod');
+  console.log('Mined the five recipe cells, crafted, installed and paired the Lightning Rod');
+
+  report.stage='enter and cold reopen the original surveyed destination';
+  await tap('Enter Aetherwilds');
+  const ready=()=>wait(()=>{
+    const scene=document.querySelector('#scene');
+    return scene.dataset.activeDimension==='aetherwilds_v1'&&Number(scene.dataset.aetherwildsRenderedVertices)>0;
+  });
+  await ready();
+  const expected=await page.evaluate(async ({seed,generator})=>{
+    const {createAetherwildsArrival}=await import('/src/world-ascension/aetherwilds-arrival.mjs');
+    return createAetherwildsArrival(seed,{generator}).arrival;
+  },{seed,generator});
+  const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
+  assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
+  await menu();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved=await readReceipt();
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+  assert.equal(await readReceipt(),saved);
+
+  report.stage='return through the paired rod';
+  await page.evaluate(({x,y,z})=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.72,z+.5),expected.rod);
+  await tap('Return through the rod');
+  await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
+  const returned=JSON.parse(await readReceipt()),before=JSON.parse(saved);
+  assert.deepEqual(returned.receipts.slice(0,before.revision),before.receipts);
+  assert.deepEqual(JSON.parse(returned.state).crossing.player,{dimension:'main',x:96,y:-27,z:153});
+  report.arrival=arrival;
+  report.returnReceipt=returned.receipts.at(-1);
+  report.offlineDestination=true;
+  console.log('Entered the surveyed Aetherwilds, reopened the saved position offline and returned');
+}
+page.on('pageerror',error=>report.errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+try{
+  await page.addInitScript(({selection,key,save})=>{
+    if(localStorage.getItem(selection)!==null)return;
+    localStorage.setItem(selection,'179');
+    localStorage.setItem(key,save);
+  },historical);
+  const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification=surveyed');
+  await wait(()=>Boolean(window.__mythwroughtTest));
+  await menu();
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').tap();
+  await waitForWorld();
+  await wait(()=>Boolean(navigator.serviceWorker.controller));
+  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
+
+  await approach();
+  const pedestal=page.getByRole('button',{name:'Claim Aetherheart',exact:true});
+  await pedestal.tap({timeout:90000});
+  await wait(()=>document.querySelector('#status').textContent==='Collected Aetherheart');
+  const saved=await readReceipt(),record=JSON.parse(saved);
+  assert.equal(record.revision,1);
+  assert.equal(record.receipts[0].claim,'aw:gateway:v2:-757:96:-28:155');
+  assert.deepEqual(JSON.parse(record.state).inventory,{aetherheart:1});
+
+  await context.setOffline(true);
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await waitForWorld();
+  await approach();
+  await page.getByRole('button',{name:/^(Claim Aetherheart|Inspect pedestal)$/}).tap({timeout:90000});
+  await wait(()=>document.querySelector('#status').textContent==='Aetherheart already collected');
+  assert.equal(await readReceipt(),saved);
+  if(process.argv.includes('--expedition'))await expedition();
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
+  assert.deepEqual(report.errors,[]);
+  report.receipt=record.receipts[0];
+  report.offline=true;
+  report.pass=true;
+  console.log('Claimed the native Aetherheart and recovered the exact receipt offline without a duplicate award');
+}catch(error){
+  report.failure=error.message;
+  report.observed=await page.evaluate(()=>({target:document.querySelector('#scene')?.dataset.targetBlock,
+    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+  throw error;
+}finally{
+  await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');
+  await browser.close();
+}

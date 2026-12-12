@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {traverseRetainedDescent} from '../src/living-underworld/retained-switchback-descent-route.mjs';
+import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connectors.mjs';
+import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
+import {WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
+import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {BLOCK,collides} from '../src/voxel.mjs';
+import {createAetherwildsArrival} from '../src/world-ascension/aetherwilds-arrival.mjs';
+import {observeAetherwildsPedestal} from '../src/world-ascension/aetherwilds-relic-claim.mjs';
+import {aetherwildsRodFootprint,aetherwildsRodPair} from '../src/world-ascension/aetherwilds-rod.mjs';
+
+test('surveyed seed -757 mounts the native gateway and stable rod pair without rewriting the earlier profile',()=>{
+  const seed=-757;
+  const profile=fourRegionProfile(seed,'mythwrought-world-ascension-v58');
+  const oldProfile=fourRegionProfile(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR);
+  const ordinary=new FourRegionWorld(seed,oldProfile);
+  const base=new FourRegionWorld(seed,profile),world=new Pack2LiveWorld(base);
+  const site=base.aetherwildsGatewaySite;
+  assert.equal(site.id,'aw:gateway:v2:-757:96:-28:155');
+  assert.equal(site.artifactEligible,true);
+  assert.equal(ordinary.aetherwildsGatewaySite,undefined);
+  assert.deepEqual(base.lowestUnderworldLanding,ordinary.lowestUnderworldLanding);
+  assert.deepEqual(base.generatedDungeonSite,ordinary.generatedDungeonSite);
+  assert.deepEqual(base.save().edits,[]);
+
+  for(const {x,y,z,material} of gatewayBlueprint().cells){
+    const cell=[site.origin.x+x,site.origin.y+y,site.origin.z+z];
+    assert.equal(base.aetherwildsGatewayMaterial(world.get(...cell))?.symbol,'aw:'+material);
+  }
+  const blueprint=gatewayBlueprint();
+  const materials=[...new Set(blueprint.cells.map(cell=>'aw:'+cell.material))]
+    .map(id=>({id,solid:true,boxes:[[0,0,0,1,1,1]]}));
+  const exposedRoute=[
+    [121,2,204],[121,1,203],[120,1,202],[120,0,201],[119,0,200],
+    [119,-1,199],[118,-1,198],[118,-2,197],[118,-3,196]
+  ].map(([x,feet,z])=>({x,feet,z}));
+  const mouth=exposedRoute.at(-1);
+  const anchor={x:104,feet:-27,z:161};
+  const projected=auditGatewayConnectors(new Pack2LiveWorld(ordinary),site.origin,blueprint,materials,
+    anchor,mouth,[60,160,110,210,-35,10]);
+  const {x:surfaceX,feet:surfaceY,z:surfaceZ}=exposedRoute[0];
+  for(let y=surfaceY+2;y<=46;y++)assert.equal(world.get(surfaceX,y,surfaceZ),BLOCK.AIR);
+  for(const {route} of projected.routes){
+    const course=[...exposedRoute,...projected.surfaceAccess.projected.route.slice(1),...route.slice(1)];
+    for(const direction of [course,course.toReversed()]){
+      const run=traverseRetainedDescent(world,direction);
+      assert.equal(run.ok,true,JSON.stringify(run));
+    }
+  }
+
+  const player={x:site.origin.x+.5,feet:site.origin.y+1,z:site.origin.z+2.5,onGround:true};
+  const eye=[player.x,player.feet+1.55,player.z];
+  const target=[site.pedestal.x+.5,site.pedestal.y+.5,site.pedestal.z+.5];
+  const direction=target.map((point,index)=>point-eye[index]);
+  const length=Math.hypot(...direction);
+  assert.equal(observeAetherwildsPedestal(world,player,eye,direction.map(value=>value/length),()=>true,()=>0)?.site,site);
+
+  const destination=createAetherwildsArrival(seed,{generator:profile.generator});
+  const {x,feet,z}=destination.arrival;
+  assert.equal(collides(destination.world,x,feet,z),false);
+  assert.equal(collides(destination.world,x,feet-.002,z),true);
+  const pair=aetherwildsRodPair(site,destination.arrival);
+  assert.equal(pair.id,'aw:pair:-757:96:-28:155');
+  const [floor,rodTop,head]=aetherwildsRodFootprint(pair);
+  assert.equal(base.aetherwildsGatewayMaterial(world.get(...floor))?.symbol,'aw:ancient-rune-masonry');
+  assert.equal(world.get(...rodTop),BLOCK.AIR);
+  assert.equal(world.get(...head),BLOCK.AIR);
+
+  const cell=[42,240,-42];
+  assert.ok(world.set(...cell,BLOCK.STONE));
+  const saved=world.save();
+  const reopened=restoreFourRegionWorld(saved,profile);
+  assert.equal(reopened.get(...cell),BLOCK.STONE);
+  assert.deepEqual(reopened.aetherwildsGatewaySite,site);
+  assert.deepEqual(reopened.save(),saved);
+});
