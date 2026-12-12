@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "fdf54fc96f62e3b0a216c04852b41e699d140f3a",
+  "head": "7dda034565ba503b76c9f8f5404fcf4c40b0e7fa",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Celestial Frontier Gleamstep Ravine discovery and installed observation recovery",
+  "phase": "Celestial Frontier ground-to-ground Gleamstep Survival traversal",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "The regular map now records Gleamstep Ravine through its existing observations owner. Grounded Survival must witness the native fault and both original ridges in resident terrain. Stock Chromium used real movement from a local test setup, found the landmark in the normal map and recovered it from the installed app offline. Earlier save bytes and the Windcut marker schema are preserved.",
-  "blocker": "The creator accepted the private floating-island renderer. Full Alpha scope, another integrated iPhone Home Screen check and exact-head release remain open.",
-  "remaining": "Qualify access to the ravine from ordinary ground and advance other unfinished Celestial Frontier, regional, and CIV requirements.",
-  "next": "Connect the two ravine mouths to original Frostbound surfaces in seed 27206 with reversible updrafts using the existing Survival motion owner. Qualify a north-to-south and south-to-north ground-to-ground route.",
+  "done": "Connected both ravine mouths to original Frostbound snow through reversible natural updrafts and the original swept Survival controller. Native seed 27206 completed both full ground-to-ground directions and retained the existing Windcut route. Stock Chromium used normal Jump to climb from northern snow, walked the ravine and used Jump again to land on the southern snow. The browser placed the initial player on the original surface and used no further relocation.",
+  "blocker": "Full Alpha content gates and the separate integrated physical iPhone and exact-head release gates remain. The creator has approved the private renderer.",
+  "remaining": "Expand geographic and ecosystem admission, finish original resources and quests, and continue CIV and regional Alpha work before exact integrated device and production qualification.",
+  "next": "Add the first original naturally supported wind-adapted flora to a new v55 profile; preserve the earlier v54, original terrain and normal Mine owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native rejected the ravine observation for an earlier profile, airborne witness, unloaded ridge and modified rock. Fifteen original navigation catalog tests passed.",
-    "Installed Chromium reopened the discovered landmark offline and retained raw earlier save bytes.",
-    "992 release-pinned assets verified."
+    "Exact native Gleamstep route and original Windcut route passed with original collision. The native Gleamstep test verified both dry Frostbound landings in both directions.",
+    "Exact stock Chromium completed north-to-south in the existing controls, with an earlier save byte-exact.",
+    "All 992 release-pinned assets verified."
   ],
   "files": [
-    "src/exploration-map.mjs",
-    "src/navigation00/navigation-observation-catalog.mjs",
-    "src/veilreach-expansion/gleamstep-ravine.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v519-gleamstep-discovery-browser.json"
+    "src/veilreach-expansion/windcut-lift.mjs",
+    "src/main.mjs",
+    "tests/veilreach-expansion-gleamstep-route.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v520-gleamstep-route-browser.json"
   ],
   "recovery": [
-    "Run node --test tests/veilreach-expansion-gleamstep.test.mjs tests/navigation00-observation-catalog.test.mjs and use tests/veilreach-expansion-windcut-browser.mjs --gleamstep --discover in stock Chromium. Use the existing Player controller for follow-up rather than creating a movement owner."
+    "Run node --test tests/veilreach-expansion-gleamstep-route.test.mjs. The stock whole route uses tests/veilreach-expansion-windcut-browser.mjs --gleamstep --surface-launch and the isolated port 4211."
   ]
 }
