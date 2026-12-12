@@ -33,7 +33,7 @@ This ledger counts named source identities and the qualification actually record
 | G09 Gameplay authority | Partial. v56 uses canonical movement and Gleamstep harvest. New equipment and vault receipts are pending. |
 | G10 Adventure | Partial. Authored survey quest chain validated with isolated receipts. |
 | G11 Persistence | Partial. Native and Chromium witness scope recorded. Remaining content requires real save interruption recovery. |
-| G12 Compatibility | Partial. Inherited world profile and dungeon checks executed on the named cohort. |
+| G12 Compatibility | Partial. Inherited world profile and dungeon checks executed on the named cohort. Twenty additional stock Survival approach round trips passed on ten seeds. |
 | G13 Performance | Open. Seven native scene cap checks and desktop Lattice Sound Chrome cap and pacing measurements recorded. Representative target-device performance remains open. |
 | G14 Browser and PWA | Partial. v56 27070 offline map and old-slot recovery witnessed. Separate Needlewatch rehearsal saved and reopened seed 27206 offline. Broader and exact release-profile qualification remains open. |
 | G15 Physical iPhone | Open for the expanded integrated game. The accepted renderer result belongs to v512. |

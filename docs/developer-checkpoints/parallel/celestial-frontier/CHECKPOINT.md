@@ -177,6 +177,8 @@ The branch audit authenticates the public V2 baseline, creator-accepted v512 ren
 
 UNI authenticated the Frontier through CF-39 at exact source 40f85f82a594dd27c08cb0feb7ee93f10a7caafa. The canonical v543 checkpoint retains its active writer and the Frontier write lease. [Canonical register](https://github.com/hdog960/Mythwrought/blob/1329c1832eb30f77a0ff5b73c9c0aab9cd3b1e3f/docs/developer-checkpoints/parallel/README.md)
 
+A ten-seed native cohort verified twenty additional dry stock Survival round trips across ten archipelago approaches and ten sculpted islands. It compared the original Windcut, Gleamstep and Needlewalk geometry to the earlier saved-profile source on every seed. Where a prior generator declined a historical site, the expanded source retained the same decision. The run used the original Pack 2 lower world and preserved original support and collision. [Cohort results](native-cohort.md)
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |

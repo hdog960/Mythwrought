@@ -17,6 +17,7 @@ Run the Frontier fixture suite on Windows with Node 26 from the Frontier checkou
 
 ```powershell
 node --test 'tests/veilreach-expansion-*.test.mjs'
+node --test tests/veilreach-expansion-frontier-cohort.native.mjs
 ```
 
 Use the existing shared verification commands on the exact receiving checkout.
